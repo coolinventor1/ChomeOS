@@ -23,21 +23,21 @@
 #include "mtk-mdp3-regs.h"
 
 struct mdp_module_base_va {
-	void __iomem *MDP_RDMA0;
-	void __iomem *MDP_RDMA1;
-	void __iomem *MDP_AAL0;
-	void __iomem *MDP_AAL1;
-	void __iomem *MDP_HDR0;
-	void __iomem *MDP_HDR1;
-	void __iomem *MDP_RSZ0;
-	void __iomem *MDP_RSZ1;
-	void __iomem *MDP_WROT0;
-	void __iomem *MDP_WROT1;
-	void __iomem *MDP_TDSHP0;
-	void __iomem *MDP_TDSHP1;
-	void __iomem *MDP_COLOR0;
-	void __iomem *MDP_COLOR1;
-	void __iomem *SMI_LARB2;
+	volatile void __iomem *MDP_RDMA0;
+	volatile void __iomem *MDP_RDMA1;
+	volatile void __iomem *MDP_AAL0;
+	volatile void __iomem *MDP_AAL1;
+	volatile void __iomem *MDP_HDR0;
+	volatile void __iomem *MDP_HDR1;
+	volatile void __iomem *MDP_RSZ0;
+	volatile void __iomem *MDP_RSZ1;
+	volatile void __iomem *MDP_WROT0;
+	volatile void __iomem *MDP_WROT1;
+	volatile void __iomem *MDP_TDSHP0;
+	volatile void __iomem *MDP_TDSHP1;
+	volatile void __iomem *MDP_COLOR0;
+	volatile void __iomem *MDP_COLOR1;
+	volatile void __iomem *SMI_LARB2;
 };
 
 struct RegDef {
@@ -49,7 +49,7 @@ struct mdp_debug_context {
 	struct platform_device *mdp_device;
 	struct mdp_func_struct mdp_func_pointer;
 	struct mdp_module_base_va mdp_mod_base_va;
-	void __iomem *mdp_mmsys_base_va;
+	volatile void __iomem *mdp_mmsys_base_va;
 };
 
 static struct mdp_debug_context g_mdp_debug;
@@ -70,7 +70,7 @@ static struct mdp_debug_context g_mdp_debug;
 #define MDP_COLOR0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_COLOR0
 #define MDP_COLOR1_BASE		g_mdp_debug.mdp_mod_base_va.MDP_COLOR1
 
-#define MDP_REG_GET32(addr)	(readl((void *)addr) & 0xffffffff)
+#define MDP_REG_GET32(addr)	(readl((void *)(addr)) & 0xffffffff)
 #define MDP_REG_SET32(addr, val)	writel(val, addr)
 
 static const char *mdp_get_rsz_state(const uint32_t state);
@@ -89,7 +89,7 @@ static void __iomem *mdp_alloc_reference_VA_by_name(const char *ref_name)
 	node = of_parse_phandle(dev->of_node, ref_name, 0);
 	if (!node) {
 		mdp_err("DEV: cannot parse node name:%s\n", ref_name);
-		return 0;
+		return NULL;
 	}
 
 	VA = of_iomap(node, 0);
@@ -99,7 +99,7 @@ static void __iomem *mdp_alloc_reference_VA_by_name(const char *ref_name)
 	return VA;
 }
 
-static void mdp_free_module_base_VA(void __iomem *VA)
+static void mdp_free_module_base_VA(volatile void __iomem *VA)
 {
 	iounmap(VA);
 }
@@ -183,7 +183,7 @@ static uint32_t mdp_wdma_get_reg_offset_dst_addr_virtual(void)
 }
 
 /* MDP engine dump */
-static void mdp_dump_rsz_common(void __iomem *base, const char *label)
+static void mdp_dump_rsz_common(volatile void __iomem *base, const char *label)
 {
 	uint32_t value[8];
 	uint32_t request[8];
@@ -240,7 +240,7 @@ static void mdp_dump_rsz_common(void __iomem *base, const char *label)
 		 request[4], request[5], request[6], request[7]);
 }
 
-static void mdp_dump_tdshp_common(void __iomem *base, const char *label)
+static void mdp_dump_tdshp_common(volatile void __iomem *base, const char *label)
 {
 	uint32_t value[8];
 
@@ -547,7 +547,7 @@ static const char *mdp_get_rsz_state(const uint32_t state)
 	}
 }
 
-static void mdp_dump_rdma_common(void __iomem *base, const char *label)
+static void mdp_dump_rdma_common(volatile void __iomem *base, const char *label)
 {
 	uint32_t value[18];
 	uint32_t state;
@@ -615,7 +615,7 @@ static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 	mdp_err("RDMA grep:%d => suggest to ask SMI help:%d\n", grep, grep);
 }
 
-static void mdp_dump_rot_common(void __iomem *base, const char *label)
+static void mdp_dump_rot_common(volatile void __iomem *base, const char *label)
 {
 	uint32_t value[47];
 
@@ -760,7 +760,7 @@ static void mdp_dump_rot_common(void __iomem *base, const char *label)
 		value[45], value[46]);
 }
 
-static void mdp_dump_color_common(void __iomem *base, const char *label)
+static void mdp_dump_color_common(volatile void __iomem *base, const char *label)
 {
 	uint32_t value[13];
 
@@ -803,7 +803,7 @@ static void mdp_dump_color_common(void __iomem *base, const char *label)
 	     value[11], value[12]);
 }
 
-static void mdp_dump_rsz(void __iomem *base, const char *label)
+static void mdp_dump_rsz(volatile void __iomem *base, const char *label)
 {
 	uint32_t value[11];
 	uint32_t request[4];
@@ -856,7 +856,7 @@ static void mdp_dump_rsz(void __iomem *base, const char *label)
 		mdp_get_rsz_state(state));
 }
 
-static void mdp_dump_tdshp(void __iomem *base, const char *label)
+static void mdp_dump_tdshp(volatile void __iomem *base, const char *label)
 {
 	uint32_t value[10];
 
@@ -889,7 +889,7 @@ static void mdp_dump_tdshp(void __iomem *base, const char *label)
 		value[7], value[9]);
 }
 
-static void mdp_dump_aal(void __iomem *base, const char *label)
+static void mdp_dump_aal(volatile void __iomem *base, const char *label)
 {
 	uint32_t value[9];
 

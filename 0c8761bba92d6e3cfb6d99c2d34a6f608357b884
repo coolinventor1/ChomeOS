@@ -116,6 +116,30 @@
       },
       "revId": "0c8761bba92d6e3cfb6d99c2d34a6f608357b884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e54abc_ac50a431",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2021-10-28T02:43:13Z",
+      "side": 1,
+      "message": "I mean I think CONFIG_EROFS_FS is the only config you need to manually enable.\nAccording to fs/erofs/Kconfig, other three configs depend on CONFIG_EROFS_FS and they are enabled by default.",
+      "parentUuid": "b194f3f3_81ceb605",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 23
+      },
+      "revId": "0c8761bba92d6e3cfb6d99c2d34a6f608357b884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

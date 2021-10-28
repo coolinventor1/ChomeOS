@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1313db_c33f7ae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-10-28T17:15:48Z",
+      "side": 1,
+      "message": "I followed the code but I have problem with actually digesting what will be the result/difference of \"ppi\" link handling.\nZyta can you please put here the sysfs directory listing in long mode, so we could make sure the directory structure is actually the same as before this patch?\nWe do not want to break established userspace API.",
+      "revId": "1cf641aaed4d9b2d04836ef2613ef14cdbad3196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

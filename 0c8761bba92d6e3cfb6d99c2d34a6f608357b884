@@ -92,6 +92,30 @@
       },
       "revId": "0c8761bba92d6e3cfb6d99c2d34a6f608357b884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b194f3f3_81ceb605",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2021-10-28T02:26:21Z",
+      "side": 1,
+      "message": "CONFIG_EROFS_FS seems to be unset without this CL\n\nhatch_cheets:/ $ zcat /proc/config.gz | grep EROFS                                                                                                              \n# CONFIG_EROFS_FS is not set\nhatch_cheets:/ $ uname -r\n5.10.43-05139-geb803e283562\n\nLet me double check if we need the other 3 configs",
+      "parentUuid": "75aefeba_0c5afdb6",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 23
+      },
+      "revId": "0c8761bba92d6e3cfb6d99c2d34a6f608357b884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4aadb63_b38442fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-29T06:09:10Z",
+      "side": 1,
+      "message": "There are conflicts (see Seanbot\u0027s message).\n\n1bbce7792bd1 watchdog: mtk: support pre-timeout when the bark irq is available\nShould fix.",
+      "revId": "07777d65ef10bfb14f8d09cdaf25e090aef75937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

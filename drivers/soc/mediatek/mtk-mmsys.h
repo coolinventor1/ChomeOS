@@ -88,6 +88,14 @@ struct mtk_mmsys_routes {
 	u32 val;
 };
 
+struct mtk_mmsys_config {
+	enum mtk_mmsys_config_type config;
+	u32 id;
+	u32 addr;
+	u32 mask;
+	u32 shift;
+};
+
 struct mtk_mmsys_driver_data {
 	const char *clk_driver;
 	const struct mtk_mmsys_routes *routes;
@@ -98,6 +106,8 @@ struct mtk_mmsys_driver_data {
 	const u32 *mdp_mmsys_configs;
 	const unsigned int mdp_num_mmsys_configs;
 	bool vppsys;
+	const struct mtk_mmsys_config *config;
+	const unsigned int num_configs;
 };
 
 /*

@@ -108,6 +108,8 @@ struct mtk_mmsys_driver_data {
 	bool vppsys;
 	const struct mtk_mmsys_config *config;
 	const unsigned int num_configs;
+	u32 sw_reset_start;
+	u32 num_resets;
 };
 
 /*

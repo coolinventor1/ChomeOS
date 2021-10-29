@@ -21,6 +21,7 @@ mediatek-drm-y := mtk_disp_aal.o \
 		  mtk_dp.o \
 		  mtk_dp_hal.o \
 		  mtk_dp_autotest.o \
+		  mtk_ethdr.o \
 		  mtk_mdp_rdma.o
 
 obj-$(CONFIG_DRM_MEDIATEK) += mediatek-drm.o

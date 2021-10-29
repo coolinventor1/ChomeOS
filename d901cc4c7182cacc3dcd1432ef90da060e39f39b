@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfeb7b86_cab23a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-10-29T18:35:38Z",
+      "side": 1,
+      "message": "please cherry-pick fixup commit mentioned by bot",
+      "revId": "d901cc4c7182cacc3dcd1432ef90da060e39f39b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

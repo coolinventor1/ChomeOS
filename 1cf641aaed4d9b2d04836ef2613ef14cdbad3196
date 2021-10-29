@@ -50,6 +50,24 @@
       "message": "Indeed there is a mistake in thinking again, because ppi is a directory of attributes and the others are links to attributes. Let me modify the patch a bit.",
       "revId": "1cf641aaed4d9b2d04836ef2613ef14cdbad3196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b93f875_2619886a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-10-29T15:12:07Z",
+      "side": 1,
+      "message": "Though the listing of directories look different.\nThere is a lot of attributes missing.\nAre those listing before and after your patch? (this is what I asked for).",
+      "parentUuid": "55cfc000_e27e8a69",
+      "revId": "1cf641aaed4d9b2d04836ef2613ef14cdbad3196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "I followed the code but I have problem with actually digesting what will be the result/difference of \"ppi\" link handling.\nZyta can you please put here the sysfs directory listing in long mode, so we could make sure the directory structure is actually the same as before this patch?\nWe do not want to break established userspace API.",
       "revId": "1cf641aaed4d9b2d04836ef2613ef14cdbad3196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb01774c_7d5fdf21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522597
+      },
+      "writtenOn": "2021-10-29T10:44:28Z",
+      "side": 1,
+      "message": "The original one:\nlocalhost ~ # ls -la /sys/devices/pnp0/00\\:06/tpm/tpm0/\ntotal 0\ndrwxr-xr-x. 5 root root    0 Oct 29 12:25 .\ndrwxr-xr-x. 3 root root    0 Oct 29 12:25 ..\n-r--r--r--. 1 root root 4096 Oct 29 12:29 active\n--w-------. 1 root root 4096 Oct 29 12:29 cancel\n-r--r--r--. 1 root root 4096 Oct 29 12:29 caps\n-r--r--r--. 1 root root 4096 Oct 29 12:29 dev\nlrwxrwxrwx. 1 root root    0 Oct 29 12:25 device -\u003e ../../../00:06\n-r--r--r--. 1 root root 4096 Oct 29 12:25 did_vid\n-r--r--r--. 1 root root 4096 Oct 29 12:29 durations\n-r--r--r--. 1 root root 4096 Oct 29 12:29 enabled\n-r--r--r--. 1 root root 4096 Oct 29 12:29 owned\ndrwxr-xr-x. 2 root root    0 Oct 29 12:25 pcr-sha1\n-r--r--r--. 1 root root 4096 Oct 29 12:29 pcrs\ndrwxr-xr-x. 2 root root    0 Oct 29 12:25 power\ndrwxr-xr-x. 2 root root    0 Oct 29 12:25 ppi\n-r--r--r--. 1 root root 4096 Oct 29 12:29 pubek\nlrwxrwxrwx. 1 root root    0 Oct 29 12:25 subsystem -\u003e ../../../../../class/tpm\n-r--r--r--. 1 root root 4096 Oct 29 12:29 temp_deactivated\n-r--r--r--. 1 root root 4096 Oct 29 12:29 timeouts\n-r--r--r--. 1 root root 4096 Oct 29 12:29 tpm_version_major\n-rw-r--r--. 1 root root 4096 Oct 29 12:25 uevent\n\nThe one with links (parent):\nlocalhost ~ # ls -la /sys/devices/pnp0/00\\:06/         \ntotal 0\ndrwxr-xr-x.  4 root root    0 Oct 29 12:25 .\ndrwxr-xr-x. 10 root root    0 Oct 29 12:25 ..\nlrwxrwxrwx.  1 root root    0 Oct 29 12:29 did_vid -\u003e tpm/tpm0/did_vid\nlrwxrwxrwx.  1 root root    0 Oct 29 12:29 driver -\u003e ../../../bus/pnp/drivers/tpm_tis\nlrwxrwxrwx.  1 root root    0 Oct 29 12:29 firmware_node -\u003e ../../LNXSYSTM:00/LNXSYBUS:00/PNP0A08:00/device:01/PNP0C31:00\n-r--r--r--.  1 root root 4096 Oct 29 12:29 id\n-r--r--r--.  1 root root 4096 Oct 29 12:29 options\ndrwxr-xr-x.  2 root root    0 Oct 29 12:25 power\nlrwxrwxrwx.  1 root root    0 Oct 29 12:29 ppi -\u003e tpm/tpm0/ppi\n-rw-r--r--.  1 root root 4096 Oct 29 12:29 resources\nlrwxrwxrwx.  1 root root    0 Oct 29 12:25 subsystem -\u003e ../../../bus/pnp\ndrwxr-xr-x.  3 root root    0 Oct 29 12:25 tpm\n-rw-r--r--.  1 root root 4096 Oct 29 12:25 uevent\n\n",
+      "revId": "1cf641aaed4d9b2d04836ef2613ef14cdbad3196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

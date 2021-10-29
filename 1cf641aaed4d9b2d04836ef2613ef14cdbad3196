@@ -68,6 +68,23 @@
       "parentUuid": "55cfc000_e27e8a69",
       "revId": "1cf641aaed4d9b2d04836ef2613ef14cdbad3196",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2597c216_3a94bd04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522597
+      },
+      "writtenOn": "2021-10-29T18:03:01Z",
+      "side": 1,
+      "message": "This is before the patch. There are 2 more bugs related to this code (except for the one attempted to be fixed) that I discovered in the meantime:\n1 - the missing attributes caused by the tis group added before sysfs group\n2 - kernel panic happening when accessing chip-\u003egroups[i]-\u003ename.",
+      "revId": "1cf641aaed4d9b2d04836ef2613ef14cdbad3196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

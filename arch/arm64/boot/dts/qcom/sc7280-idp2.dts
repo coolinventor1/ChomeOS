@@ -36,3 +36,7 @@
 &bluetooth {
 	vddio-supply = <&vreg_l18b_1p8>;
 };
+
+&pm8350c_pwm {
+	status = "okay";
+};

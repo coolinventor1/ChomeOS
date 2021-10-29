@@ -659,7 +659,7 @@ static int mtk_dpi_bridge_atomic_check(struct drm_bridge *bridge,
 		if (dpi->conf->num_output_fmts)
 			out_bus_format = dpi->conf->output_fmts[0];
 
-	dev_dbg(dpi->dev, "input format 0x%04x, output format 0x%04x\n",
+	dev_info(dpi->dev, "input format 0x%04x, output format 0x%04x\n",
 		bridge_state->input_bus_cfg.format,
 		bridge_state->output_bus_cfg.format);
 
@@ -687,12 +687,16 @@ static void mtk_dpi_bridge_mode_set(struct drm_bridge *bridge,
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
 
+	dev_info(dpi->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	drm_mode_copy(&dpi->mode, adjusted_mode);
 }
 
 static void mtk_dpi_bridge_disable(struct drm_bridge *bridge)
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
+
+	dev_info(dpi->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	mtk_dpi_power_off(dpi);
 }
@@ -701,8 +705,11 @@ static void mtk_dpi_bridge_enable(struct drm_bridge *bridge)
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
 
+	dev_info(dpi->dev, "[jitao test]%s line %d start\n", __func__, __LINE__);
+
 	mtk_dpi_power_on(dpi);
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
+	dev_info(dpi->dev, "[jitao test]%s line %d done\n", __func__, __LINE__);
 }
 
 static enum drm_mode_status
@@ -752,6 +759,8 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 	struct drm_device *drm_dev = data;
 	int ret;
 
+	dev_info(dpi->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	ret = drm_simple_encoder_init(drm_dev, &dpi->encoder,
 				      DRM_MODE_ENCODER_TMDS);
 	if (ret) {
@@ -775,6 +784,8 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 		goto err_cleanup;
 	}
 	drm_connector_attach_encoder(dpi->connector, &dpi->encoder);
+
+	dev_info(dpi->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	return 0;
 
@@ -953,6 +964,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	dpi->conf = (struct mtk_dpi_conf *)of_device_get_match_data(dev);
 	dpi->output_fmt = MEDIA_BUS_FMT_RGB888_1X24;
 
+	dev_info(dpi->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	dpi->pinctrl = devm_pinctrl_get(&pdev->dev);
 	if (IS_ERR(dpi->pinctrl)) {
 		dpi->pinctrl = NULL;
@@ -1038,12 +1051,16 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 
 	drm_bridge_add(&dpi->bridge);
 
+	dev_info(dpi->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	ret = component_add(dev, &mtk_dpi_component_ops);
 	if (ret) {
 		drm_bridge_remove(&dpi->bridge);
 		dev_err(dev, "Failed to add component: %d\n", ret);
 		return ret;
 	}
+
+	dev_info(dpi->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	return 0;
 }

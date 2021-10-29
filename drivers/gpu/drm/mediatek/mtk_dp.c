@@ -317,9 +317,30 @@ static void mtk_dp_msa_bypass_disable(struct mtk_dp *mtk_dp)
 			   bits_to_set);
 }
 
+void printvideomode(struct videomode *vm)
+{
+	pr_info("[jitao test]vm->hactive = %d\n", vm->hactive);
+	pr_info("[jitao test]vm->hfront_porch = %d\n", vm->hfront_porch);
+	pr_info("[jitao test]vm->hback_porch = %d\n", vm->hback_porch);
+	pr_info("[jitao test]vm->hsync_len = %d\n", vm->hsync_len);
+	pr_info("[jitao test]vm->htotal = %d\n", vm->hsync_len + vm->hactive + vm->hfront_porch + vm->hback_porch);
+
+	pr_info("[jitao test]vm->vactive = %d\n", vm->vactive);
+	pr_info("[jitao test]vm->vfront_porch = %d\n", vm->vfront_porch);
+	pr_info("[jitao test]vm->vback_porch = %d\n", vm->vback_porch);
+	pr_info("[jitao test]vm->vsync_len = %d\n", vm->vsync_len);
+	pr_info("[jitao test]vm->vtotal = %d\n", vm->vsync_len + vm->vactive + vm->vfront_porch + vm->vback_porch);
+	pr_info("[jitao test]vm->pixelclock = %d KHz\n", vm->pixelclock / 1000);
+}
+
 static void mtk_dp_set_msa(struct mtk_dp *mtk_dp)
 {
 	struct mtk_dp_timings *timings = &mtk_dp->info.timings;
+
+	printvideomode(&timings->vm);
+
+	dev_info(mtk_dp->dev, "%s %d timings->htotal = %d\n", __func__, __LINE__, timings->htotal);
+	dev_info(mtk_dp->dev, "%s %d timings->vtotal = %d\n", __func__, __LINE__, timings->vtotal);
 
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3010, timings->htotal,
 			   HTOTAL_SW_DP_ENC0_P0_MASK);
@@ -1020,6 +1041,8 @@ static void mtk_dp_hwirq_enable(struct mtk_dp *mtk_dp, bool enable)
 {
 	u32 val = 0;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d enable = %s\n", __func__, __LINE__, enable ? "true" : "false");
+
 	if (!enable)
 		val = IRQ_MASK_DP_TRANS_P0_DISC_IRQ |
 		      IRQ_MASK_DP_TRANS_P0_CONN_IRQ |
@@ -1221,6 +1244,8 @@ static void mtk_dp_video_mute(struct mtk_dp *mtk_dp, bool enable)
 {
 	u32 val = BIT(VIDEO_MUTE_SEL_DP_ENC0_P0_SHIFT);
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d %s\n", __func__, __LINE__, enable ? "mute" : "unmute");
+
 	if (enable)
 		val |= BIT(VIDEO_MUTE_SW_DP_ENC0_P0_SHIFT);
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3000, val,
@@ -1263,6 +1288,8 @@ static void mtk_dp_audio_mute(struct mtk_dp *mtk_dp, bool mute)
 
 static void mtk_dp_power_enable(struct mtk_dp *mtk_dp)
 {
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_RESET_AND_PROBE, 0,
 			   SW_RST_B_PHYD);
 	usleep_range(10, 200);
@@ -1272,6 +1299,8 @@ static void mtk_dp_power_enable(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_power_disable(struct mtk_dp *mtk_dp)
 {
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	mtk_dp_write(mtk_dp, MTK_DP_TOP_PWR_STATE, 0);
 	usleep_range(10, 200);
 	mtk_dp_write(mtk_dp, MTK_DP_0034,
@@ -1545,6 +1574,8 @@ static void mtk_dp_train_update_swing_pre(struct mtk_dp *mtk_dp, int lanes,
 		if (preemphasis == 3)
 			val |= DP_TRAIN_MAX_PRE_EMPHASIS_REACHED;
 
+		dev_info(mtk_dp->dev, "[jitao test]%s line %d lane %d, swing %d, preemphasis %d\n", __func__, __LINE__, lane, swing, preemphasis);
+
 		mtk_dp_set_swing_pre_emphasis(mtk_dp, lane, swing, preemphasis);
 		drm_dp_dpcd_writeb(&mtk_dp->aux, DP_TRAINING_LANE0_SET + lane,
 				   val);
@@ -1573,6 +1604,8 @@ static int mtk_dp_train_flow(struct mtk_dp *mtk_dp, int target_link_rate,
 	int iteration_count;
 	u8 prev_lane_adjust;
 	u8 val;
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d target_link_rate %d, target_link_rate %d\n", __func__, __LINE__, target_link_rate, target_link_rate);
 
 	drm_dp_dpcd_writeb(&mtk_dp->aux, DP_LINK_BW_SET, target_link_rate);
 	drm_dp_dpcd_writeb(&mtk_dp->aux, DP_LANE_COUNT_SET,
@@ -1634,6 +1667,8 @@ static int mtk_dp_train_flow(struct mtk_dp *mtk_dp, int target_link_rate,
 				pass_tps1 = true;
 				train_retries = 0;
 				iteration_count = 1;
+				
+				dev_info(mtk_dp->dev, "[jitao test]%s line %d cr training pass\n", __func__, __LINE__);
 			} else if (prev_lane_adjust == link_status[4]) {
 				iteration_count++;
 				if (prev_lane_adjust &
@@ -1679,6 +1714,7 @@ static int mtk_dp_train_flow(struct mtk_dp *mtk_dp, int target_link_rate,
 
 			if (!drm_dp_clock_recovery_ok(link_status,
 						      target_lane_count)) {
+				dev_info(mtk_dp->dev, "[jitao test]%s line %d eq training train fail\n", __func__, __LINE__);
 				mtk_dp->train_info.cr_done = false;
 				mtk_dp->train_info.eq_done = false;
 				break;
@@ -1688,6 +1724,7 @@ static int mtk_dp_train_flow(struct mtk_dp *mtk_dp, int target_link_rate,
 						 target_lane_count)) {
 				mtk_dp->train_info.eq_done = true;
 				pass_tps2_3 = true;
+				dev_info(mtk_dp->dev, "[jitao test]%s line %d eq training pass\n", __func__, __LINE__);
 				break;
 			}
 
@@ -1740,16 +1777,24 @@ static bool mtk_dp_parse_capabilities(struct mtk_dp *mtk_dp)
 	u8 val;
 	struct mtk_dp_train_info *train_info = &mtk_dp->train_info;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	if (!mtk_dp_plug_state(mtk_dp))
 		return false;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	drm_dp_dpcd_writeb(&mtk_dp->aux, DP_SET_POWER, DP_SET_POWER_D0);
 	usleep_range(2000, 5000);
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	drm_dp_dpcd_read(&mtk_dp->aux, DP_DPCD_REV, buf, sizeof(buf));
 
 	memcpy(mtk_dp->rx_cap, buf, min(sizeof(mtk_dp->rx_cap), sizeof(buf)));
 	mtk_dp->rx_cap[DP_TRAINING_AUX_RD_INTERVAL] &= DP_TRAINING_AUX_RD_MASK;
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	if (buf[DP_DPCD_REV] >= DP_DPCD_REV_14)
 		mtk_dp_fec_set_capabilities(mtk_dp);
@@ -1759,22 +1804,29 @@ static bool mtk_dp_parse_capabilities(struct mtk_dp *mtk_dp)
 	train_info->lane_count =
 		min_t(int, MTK_DP_MAX_LANES, drm_dp_max_lane_count(buf));
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	train_info->tps3 = drm_dp_tps3_supported(buf);
 	train_info->tps4 = drm_dp_tps4_supported(buf);
 
 	train_info->sink_ssc =
 		!!(buf[DP_MAX_DOWNSPREAD] & DP_MAX_DOWNSPREAD_0_5);
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	drm_dp_dpcd_readb(&mtk_dp->aux, DP_MSTM_CAP, &val);
 	if (val & DP_MST_CAP) {
 		// Clear DP_DEVICE_SERVICE_IRQ_VECTOR_ESI0
 		drm_dp_dpcd_readb(&mtk_dp->aux,
 				  DP_DEVICE_SERVICE_IRQ_VECTOR_ESI0, &val);
+		dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 		if (val)
 			drm_dp_dpcd_writeb(&mtk_dp->aux,
 					   DP_DEVICE_SERVICE_IRQ_VECTOR_ESI0,
 					   val);
 	}
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	return true;
 }
@@ -1859,6 +1911,8 @@ static int mtk_dp_train_start(struct mtk_dp *mtk_dp)
 	link_rate = mtk_dp->train_info.link_rate;
 	lane_count = mtk_dp->train_info.lane_count;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d maxlink_rate %d, maxlane_count %d\n", __func__, __LINE__, link_rate, lane_count);
+
 	switch (link_rate) {
 	case MTK_DP_LINKRATE_RBR:
 	case MTK_DP_LINKRATE_HBR:
@@ -1920,13 +1974,19 @@ static int mtk_dp_train_handler(struct mtk_dp *mtk_dp)
 {
 	int ret = 0;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	ret = mtk_dp_train_hpd_handle(mtk_dp);
 
 	if (!mtk_dp->train_info.cable_plugged_in)
 		return -ENODEV;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	if (mtk_dp->train_state == MTK_DP_TRAIN_STATE_NORMAL)
 		return ret;
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	switch (mtk_dp->train_state) {
 	case MTK_DP_TRAIN_STATE_STARTUP:
@@ -1993,6 +2053,8 @@ static int mtk_dp_train_handler(struct mtk_dp *mtk_dp)
 	default:
 		break;
 	}
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	return ret;
 }
@@ -2063,8 +2125,12 @@ static int mtk_dp_state_handler(struct mtk_dp *mtk_dp)
 {
 	int ret = 0;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	if (!mtk_dp->train_info.cable_plugged_in)
 		return -ENODEV;
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	switch (mtk_dp->state) {
 	case MTK_DP_STATE_INITIAL:
@@ -2103,11 +2169,15 @@ static int mtk_dp_state_handler(struct mtk_dp *mtk_dp)
 		break;
 	}
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	return ret;
 }
 
 static void mtk_dp_init_port(struct mtk_dp *mtk_dp)
 {
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	mtk_dp_set_idle_pattern(mtk_dp, true);
 	mtk_dp_initialize_priv_data(mtk_dp);
 
@@ -2133,8 +2203,10 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 	if (event < 0)
 		return IRQ_HANDLED;
 
-	if (mtk_dp->drm_dev)
+	if (mtk_dp->drm_dev) {
+		dev_info(mtk_dp->dev, "drm_helper_hpd_irq_event\n");
 		drm_helper_hpd_irq_event(mtk_dp->bridge.dev);
+	}
 
 	if (mtk_dp->train_info.irq_status & MTK_DP_HPD_INTERRUPT) {
 		dev_info(mtk_dp->dev, "MTK_DP_HPD_INTERRUPT\n");
@@ -2236,11 +2308,17 @@ static enum drm_connector_status mtk_dp_bdg_detect(struct drm_bridge *bridge)
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	enum drm_connector_status ret;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	ret = mtk_dp_plug_state(mtk_dp) ? connector_status_connected :
 			connector_status_disconnected;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d %s\n", __func__, __LINE__, (ret == connector_status_connected) ? "connected" : "disconnected");
+
 	if (mtk_dp_is_edp(mtk_dp))
 		return connector_status_connected;
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	mtk_dp_update_plugged_status(mtk_dp);
 	return ret;
@@ -2253,14 +2331,19 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 	bool enabled = mtk_dp->enabled;
 	struct edid *new_edid = NULL;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d  enabled = %s\n", __func__, __LINE__, enabled ? "true" : "false");
+
 	if (!enabled)
 		drm_bridge_chain_pre_enable(bridge);
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	if (mtk_dp_plug_state(mtk_dp))
 		new_edid = drm_get_edid(connector, &mtk_dp->aux.ddc);
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	if (!enabled)
 		drm_bridge_chain_post_disable(bridge);
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	mutex_lock(&mtk_dp->edid_lock);
 	if (mtk_dp->edid)
@@ -2357,6 +2440,9 @@ static void mtk_dp_aux_init(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_poweroff(struct mtk_dp *mtk_dp)
 {
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	mutex_lock(&mtk_dp->dp_lock);
 
 	mtk_dp_hwirq_enable(mtk_dp, false);
@@ -2371,6 +2457,8 @@ static int mtk_dp_poweron(struct mtk_dp *mtk_dp)
 {
 	int ret = 0;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	mutex_lock(&mtk_dp->dp_lock);
 
 	ret = clk_prepare_enable(mtk_dp->dp_tx_clk);
@@ -2378,22 +2466,25 @@ static int mtk_dp_poweron(struct mtk_dp *mtk_dp)
 		dev_err(mtk_dp->dev, "Fail to enable clock: %d\n", ret);
 		goto err;
 	}
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 	ret = phy_init(mtk_dp->phy);
 	if (ret) {
 		dev_err(mtk_dp->dev, "Failed to initialize phy: %d\n", ret);
 		goto err_phy_init;
 	}
-
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 	ret = mtk_dp_phy_configure(mtk_dp, MTK_DP_LINKRATE_RBR, 1);
 	if (ret) {
 		dev_err(mtk_dp->dev, "Failed to configure phy: %d\n", ret);
 		goto err_phy_config;
 	}
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 	mtk_dp_init_port(mtk_dp);
 	mtk_dp_power_enable(mtk_dp);
 	mtk_dp_hwirq_enable(mtk_dp, true);
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 err_phy_config:
 	phy_exit(mtk_dp->phy);
 err_phy_init:
@@ -2408,6 +2499,8 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	int ret;
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
 		dev_err(mtk_dp->dev, "Driver does not provide a connector!");
@@ -2429,6 +2522,7 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 	}
 
 	mtk_dp->drm_dev = bridge->dev;
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	return 0;
 
@@ -2442,6 +2536,7 @@ static void mtk_dp_bridge_detach(struct drm_bridge *bridge)
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 
 	mtk_dp->drm_dev = NULL;
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	mtk_dp_poweroff(mtk_dp);
 }
@@ -2450,6 +2545,8 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 					 struct drm_bridge_state *old_state)
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	mtk_dp->enabled = false;
 }
@@ -2476,6 +2573,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 	int ret = 0;
 	int i;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	conn = drm_atomic_get_new_connector_for_encoder(old_state->base.state,
 							bridge->encoder);
 	if (!conn) {
@@ -2483,8 +2582,10 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 			"Can't enable bridge as connector is missing\n");
 		return;
 	}
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	memcpy(mtk_dp->connector_eld, conn->eld, MAX_ELD_BYTES);
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	conn_state =
 		drm_atomic_get_new_connector_state(old_state->base.state, conn);
@@ -2493,6 +2594,7 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 			"Can't enable bridge as connector state is missing\n");
 		return;
 	}
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	crtc = conn_state->crtc;
 	if (!crtc) {
@@ -2500,6 +2602,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 			"Can't enable bridge as connector state doesn't have a crtc\n");
 		return;
 	}
+	
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 	crtc_state = drm_atomic_get_new_crtc_state(old_state->base.state, crtc);
 	if (!crtc_state) {
 		drm_err(mtk_dp->drm_dev,
@@ -2507,13 +2611,19 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 		return;
 	}
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	mtk_dp_parse_drm_mode_timings(mtk_dp, &crtc_state->adjusted_mode);
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	if (!mtk_dp_parse_capabilities(mtk_dp)) {
 		drm_err(mtk_dp->drm_dev,
 			"Can't enable bridge as nothing is plugged in\n");
 		return;
 	}
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	//training
 	for (i = 0; i < 50; i++) {
@@ -2524,6 +2634,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 			return;
 		}
 
+		dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 		ret = mtk_dp_state_handler(mtk_dp);
 		if (ret) {
 			drm_err(mtk_dp->drm_dev, "State handler failed %d\n",
@@ -2531,6 +2643,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 			return;
 		}
 	}
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	mtk_dp->enabled = true;
 }
@@ -2659,6 +2773,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 
 	mtk_dp->dev = dev;
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 	irq_num = platform_get_irq(pdev, 0);
 	if (irq_num < 0) {
 		dev_err(dev, "failed to request dp irq resource\n");
@@ -2687,6 +2802,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 		}
 	}
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 	ret = mtk_dp_dt_parse_pdata(mtk_dp, pdev);
 	if (ret)
 		return ret;
@@ -2745,6 +2861,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 			     DRM_BRIDGE_OP_HPD;
 	drm_bridge_add(&mtk_dp->bridge);
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d done\n", __func__, __LINE__);
 	pm_runtime_enable(dev);
 	pm_runtime_get_sync(dev);
 
@@ -2770,6 +2887,8 @@ static int mtk_dp_suspend(struct device *dev)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
+
 	mtk_dp_power_disable(mtk_dp);
 	mtk_dp_hwirq_enable(mtk_dp, false);
 
@@ -2781,6 +2900,8 @@ static int mtk_dp_suspend(struct device *dev)
 static int mtk_dp_resume(struct device *dev)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
+
+	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	pm_runtime_get_sync(dev);
 

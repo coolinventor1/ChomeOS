@@ -46,6 +46,30 @@
       },
       "revId": "9b83261efd8c44bc3a89c1565d266b530217dc90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6503e6_a96c43ea",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000303
+      },
+      "writtenOn": "2021-10-30T06:53:56Z",
+      "side": 0,
+      "message": "I think this is correct. I don\u0027t know the details but it looks like kernel\u0027s build script specially handles the \"not set\" comment. Without the CL, fs/io_uring.c is not compiled, and with this CL, it is compiled.\n\nAlso, even if I add CONFIG_IO_URING\u003dy, \"chromeos/scripts/kernelconfig olddefconfig\" script (which formats the config file) removes it.\n\n+Chirantan to confirm.",
+      "parentUuid": "fa3b0048_43a32ffe",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 28
+      },
+      "revId": "9b83261efd8c44bc3a89c1565d266b530217dc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

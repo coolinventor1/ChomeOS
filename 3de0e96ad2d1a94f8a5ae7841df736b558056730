@@ -22,6 +22,30 @@
       },
       "revId": "3de0e96ad2d1a94f8a5ae7841df736b558056730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c990c44d_9da6d47c",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-10-30T00:26:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f2584b3_68952c7d",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 84
+      },
+      "revId": "3de0e96ad2d1a94f8a5ae7841df736b558056730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

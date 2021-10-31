@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfe8ecd_4dc8a797",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-10-31T16:56:00Z",
+      "side": 1,
+      "message": "Hi Guenter and William,\n\nThe reverted patch is regressing the mt8183 sensor read on kernel 5.10. The patch is not applied to 4.19.\nThe issue is reported to the list in [1]. \nAs this is failing many auto tests, can we revert it now then apply again until there is a fix?\n\n[1] https://lore.kernel.org/lkml/20210926073028.11045-1-hui.liu@mediatek.com/T/#m9cf5b0a86adb423cad4162456a03da10a32224d2",
+      "revId": "bb9bf39696ea9faf1afa325743e65c7fb2d09d5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

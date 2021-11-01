@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee66a6c3_755068b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2021-11-01T18:07:17Z",
+      "side": 1,
+      "message": "This commit has recently landed on media_tree [0]. The Chromium kernel dev\u0027s prefer use of [media_tree] over [media_staging] since [media_staging] may be rebased later. Would you please change the commit message to reference the media_tree commit? Many thanks!\n\n[0]: https://git.linuxtv.org/media_tree.git/commit/?h\u003dmaster\u0026id\u003d8c404ebae527515ea5274d03e23976b55fdb26fc",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 48
+      },
+      "revId": "491eb1b8568538b2d462bcffb20c285efb863dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e34a3c_338742f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-01T18:45:09Z",
+      "side": 1,
+      "message": "* Looks like a singleton fix. https://lore.kernel.org/r/20210604004338.GA140710@embeddedor/\n* No obvious missing dependencies.\n",
+      "revId": "57a8460f50ef34a411f6da6293bb044030093b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

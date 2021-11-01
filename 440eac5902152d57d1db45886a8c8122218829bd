@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2bbae0d_4054c2ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2021-11-01T17:24:36Z",
+      "side": 1,
+      "message": "Do you know what the plan for this branch is with respect to landing in Linus\u0027s tree?",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 91
+      },
+      "revId": "440eac5902152d57d1db45886a8c8122218829bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

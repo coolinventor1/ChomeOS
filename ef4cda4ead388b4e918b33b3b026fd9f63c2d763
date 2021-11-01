@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d596b75_7eab44d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2021-11-01T16:43:13Z",
+      "side": 1,
+      "message": "Kernel team uses these conventions for commit messages: \n\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you\n",
+      "revId": "ef4cda4ead388b4e918b33b3b026fd9f63c2d763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

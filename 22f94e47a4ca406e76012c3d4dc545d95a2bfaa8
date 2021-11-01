@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31150d5_82d3bad3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-01T18:45:32Z",
+      "side": 1,
+      "message": "Missing \"Conflicts:\" section, which should be left in for BACKPORTs along with a discussion of why BACKPORT was done (instead of finding a way to pick more cleanly).\n\nIn this case, at least one of the conflicts can be easily avoided by adding an extra pick before this one. Add a pick of commit ea9f91199ca9 (\"media: docs: ext-ctrls-codec: Document cyclic intra-refresh zero control value\") before this one.\n\n...and actually, an even better reason to include that commit is that it seems like it was part of the same series upstream. This is patch #2 in the series and that was patch #1. It\u0027s generally good policy to pick earlier patches in a series just to keep things consistent. See \u003chttps://lore.kernel.org/r/20210622113958.809173-1-stanimir.varbanov@linaro.org/\u003e for the series.\n\n\nEven after that pick, though, there\u0027s still a conflict because we don\u0027t have commit 71c689dc2e73 (\"media: v4l2-ctrls: split up into four source files\"). That\u0027s one of those commits that\u0027s pretty hard to pick back cleanly, so still ending up with a BACKPORT looks right. This is the kind of thing you\u0027d document after the \"Conflicts\" in the commit message, though.",
+      "revId": "22f94e47a4ca406e76012c3d4dc545d95a2bfaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -70,6 +70,30 @@
       },
       "revId": "9b83261efd8c44bc3a89c1565d266b530217dc90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba8cd84_f37bc87d",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002983
+      },
+      "writtenOn": "2021-11-01T10:07:26Z",
+      "side": 0,
+      "message": "CONFIG_IO_URING defaults to \"y\" (https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-5.10/init/Kconfig#1624) and removing this line is equivalent to accepting the default.",
+      "parentUuid": "dd6503e6_a96c43ea",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 28
+      },
+      "revId": "9b83261efd8c44bc3a89c1565d266b530217dc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

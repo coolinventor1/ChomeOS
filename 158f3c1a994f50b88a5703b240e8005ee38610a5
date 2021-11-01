@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85f778e3_f8e92b7d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-01T21:15:28Z",
+      "side": 1,
+      "message": "nit: one space",
+      "range": {
+        "startLine": 116,
+        "startChar": 17,
+        "endLine": 116,
+        "endChar": 19
+      },
+      "revId": "158f3c1a994f50b88a5703b240e8005ee38610a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

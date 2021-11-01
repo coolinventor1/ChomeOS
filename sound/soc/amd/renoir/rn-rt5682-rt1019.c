@@ -32,7 +32,7 @@
 
 #define RT1019_DEV0_DEV1	1
 #define RT1019_DEV1_DEV2	2
-
+/*  sujith  */
 static struct snd_soc_jack pco_jack;
 static struct clk *rt5682_dai_wclk;
 static struct clk *rt5682_dai_bclk;
@@ -390,8 +390,8 @@ SND_SOC_DAILINK_DEF(rt1019,
 			COMP_CODEC("i2c-10EC1019:01", "rt1019-aif")));
 
 SND_SOC_DAILINK_DEF(rt1019_1,
-	DAILINK_COMP_ARRAY(COMP_CODEC("i2c-10EC1019:01", "rt1019-aif"),
-			COMP_CODEC("i2c-10EC1019:02", "rt1019-aif")));
+	DAILINK_COMP_ARRAY(COMP_CODEC("i2c-10EC1019:00", "rt1019-aif"),
+			COMP_CODEC("i2c-10EC1019:01", "rt1019-aif")));
 
 static struct snd_soc_codec_conf rt1019_conf[] = {
 	{
@@ -406,11 +406,11 @@ static struct snd_soc_codec_conf rt1019_conf[] = {
 
 static struct snd_soc_codec_conf rt1019_conf_1[] = {
 	{
-		.dlc = COMP_CODEC_CONF("i2c-10EC1019:01"),
+		.dlc = COMP_CODEC_CONF("i2c-10EC1019:00"),
 		.name_prefix = "Left",
 	},
 	{
-		.dlc = COMP_CODEC_CONF("i2c-10EC1019:02"),
+		.dlc = COMP_CODEC_CONF("i2c-10EC1019:01"),
 		.name_prefix = "Right",
 	},
 };

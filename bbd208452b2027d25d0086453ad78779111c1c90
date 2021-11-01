@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9bf2565_ad6bb43a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-11-01T16:08:47Z",
+      "side": 1,
+      "message": "Wrong approach. Since the code in the upstream kernel isn\u0027t really wrong, it is unlikely to be reverted there. The problem will show up again in chromeos-5.15 and all subsequent releases, and we\u0027ll have to carry this patch forever for no good reason.\nA better fix would have been to adjust the temperature lookup tables in the affected dts file(s).\n",
+      "revId": "bbd208452b2027d25d0086453ad78779111c1c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

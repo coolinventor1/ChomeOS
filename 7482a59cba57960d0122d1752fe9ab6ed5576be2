@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d162b6fe_7bf1a665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-01T18:46:31Z",
+      "side": 1,
+      "message": "* Singleton patch. https://lore.kernel.org/all/20210729113040.21386-1-mansur@codeaurora.org/\n* No obvious missing dependencies.\n",
+      "revId": "7482a59cba57960d0122d1752fe9ab6ed5576be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

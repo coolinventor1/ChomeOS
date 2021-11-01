@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b228cdea_3ac979f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-11-01T08:12:03Z",
+      "side": 1,
+      "message": "Hi Alain, based on the discussion on crrev.com/c/3093950 I this we can submit this CL upstream. I only edited the commit message and a single line of comment.\n\nPTAL, thanks.",
+      "revId": "21a15e918c2c45eed524ea568e43a28d0494d80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -3,6 +3,7 @@
  * Copyright (C) 2021 MediaTek Inc.
  */
 /dts-v1/;
+#include <dt-bindings/clock/mt8186-clk.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 / {
@@ -73,10 +74,34 @@
 		};
 	};
 
+	mcusys: syscon@0c53a000 {
+		compatible = "mediatek,mt8186-mcusys", "syscon";
+		reg = <0 0x0c53a000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	topckgen: syscon@10000000 {
+		compatible = "mediatek,mt8186-topckgen", "syscon";
+		reg = <0 0x10000000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	infracfg_ao: syscon@10001000 {
+		compatible = "mediatek,mt8186-infracfg_ao", "syscon";
+		reg = <0 0x10001000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
 	watchdog: watchdog@10007000 {
 		compatible = "mediatek,mt8186-wdt",
 				"mediatek,mt6589-wdt";
 		reg = <0 0x10007000 0 0x1000>;
+	};
+
+	apmixedsys: syscon@1000c000 {
+		compatible = "mediatek,mt8186-apmixedsys", "syscon";
+		reg = <0 0x1000c000 0 0x1000>;
+		#clock-cells = <1>;
 	};
 
 	sys_timer@10017000 {
@@ -100,5 +125,82 @@
 		interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;
 		clocks = <&clk26m>, <&clk26m>;
 		clock-names = "baud", "bus";
+	};
+	imp_iic_wrap: clock-controller@11017000 {
+		compatible = "mediatek,mt8186-imp_iic_wrap";
+		reg = <0 0x11017000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	mfgsys: clock-controller@13000000 {
+		compatible = "mediatek,mt8186-mfgsys";
+		reg = <0 0x13000000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	mmsys: syscon@14000000 {
+		compatible = "mediatek,mt8186-mmsys", "syscon";
+		reg = <0 0x14000000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	wpesys: clock-controller@14020000 {
+		compatible = "mediatek,mt8186-wpesys";
+		reg = <0 0x14020000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	imgsys1: clock-controller@15020000 {
+		compatible = "mediatek,mt8186-imgsys1";
+		reg = <0 0x15020000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	imgsys2: clock-controller@15820000 {
+		compatible = "mediatek,mt8186-imgsys2";
+		reg = <0 0x15820000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	vdecsys: clock-controller@1602f000 {
+		compatible = "mediatek,mt8186-vdecsys";
+		reg = <0 0x1602f000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	vencsys: clock-controller@17000000 {
+		compatible = "mediatek,mt8186-vencsys";
+		reg = <0 0x17000000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	camsys: clock-controller@1a000000 {
+		compatible = "mediatek,mt8186-camsys";
+		reg = <0 0x1a000000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	camsys_rawa: clock-controller@1a04f000 {
+		compatible = "mediatek,mt8186-camsys_rawa";
+		reg = <0 0x1a04f000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	camsys_rawb: clock-controller@1a06f000 {
+		compatible = "mediatek,mt8186-camsys_rawb";
+		reg = <0 0x1a06f000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	mdpsys: clock-controller@1b000000 {
+		compatible = "mediatek,mt8186-mdpsys";
+		reg = <0 0x1b000000 0 0x1000>;
+		#clock-cells = <1>;
+	};
+
+	ipesys: clock-controller@1c000000 {
+		compatible = "mediatek,mt8186-ipesys";
+		reg = <0 0x1c000000 0 0x1000>;
+		#clock-cells = <1>;
 	};
 };

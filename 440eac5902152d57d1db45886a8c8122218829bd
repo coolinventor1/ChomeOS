@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60f83db8_62b06659",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2021-11-01T18:05:20Z",
+      "side": 1,
+      "message": "The FROMGIT prefix is designed to indicate that the change is from an upstream to Linus\u0027s tree. This appears to be in a maintainer\u0027s branch, so it may be more appropriate to label this as FROMLIST.\n\nWould you please be able to change the commit message prefix? Thanks!",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "440eac5902152d57d1db45886a8c8122218829bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2bbae0d_4054c2ec",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7

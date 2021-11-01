@@ -16,6 +16,24 @@
       "message": "Kernel team uses these conventions for commit messages: \n\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you\n",
       "revId": "ef4cda4ead388b4e918b33b3b026fd9f63c2d763",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd7a442_6cca6b6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2021-11-01T16:50:43Z",
+      "side": 1,
+      "message": "This patch has not yet made it to any mailing list or upstream so we decided to go with CHROMIUM",
+      "parentUuid": "2d596b75_7eab44d8",
+      "revId": "ef4cda4ead388b4e918b33b3b026fd9f63c2d763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

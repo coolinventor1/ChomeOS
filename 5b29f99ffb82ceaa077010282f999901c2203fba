@@ -16,6 +16,24 @@
       "message": "senozhatsky@, can you take another look at this?",
       "revId": "5b29f99ffb82ceaa077010282f999901c2203fba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee53480_14051036",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-11-01T08:44:17Z",
+      "side": 1,
+      "message": "Oh, sorry. Sure.",
+      "parentUuid": "8d030a92_f4d6bfd6",
+      "revId": "5b29f99ffb82ceaa077010282f999901c2203fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

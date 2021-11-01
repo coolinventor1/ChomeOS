@@ -45,6 +45,23 @@
       },
       "revId": "440eac5902152d57d1db45886a8c8122218829bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23eedaff_90760991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-01T18:49:49Z",
+      "side": 1,
+      "message": "Actually, I see this in something that looks like a legit pull request. https://lore.kernel.org/r/20211101085616.023abb03@sal.lan/\n\n...so your two options are:\n* Update the git reference to a more proper git branch.\n* Wait a few days for Linus Torvalds to accept the pull request and change this to UPSTREAM.",
+      "revId": "440eac5902152d57d1db45886a8c8122218829bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

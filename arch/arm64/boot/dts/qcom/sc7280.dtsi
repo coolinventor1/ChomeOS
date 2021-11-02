@@ -4717,3 +4717,5 @@
 			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>;
 	};
 };
+
+#include "sc7280-camera.dtsi"

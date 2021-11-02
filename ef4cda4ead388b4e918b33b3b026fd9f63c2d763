@@ -34,6 +34,23 @@
       "parentUuid": "2d596b75_7eab44d8",
       "revId": "ef4cda4ead388b4e918b33b3b026fd9f63c2d763",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44134c8_487300f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1517229
+      },
+      "writtenOn": "2021-11-02T13:02:48Z",
+      "side": 1,
+      "message": "Not sure about the backporting policy for ChromeOS kernels but does it make sense to separate the runtime pm changes from i915 side of things? For instance separately bringing in the backport of:\n\ncommit c111566bea7ccd8a05e2c56f1fb3cbb6f4b7b441\nAuthor: Sakari Ailus \u003csakari.ailus@linux.intel.com\u003e\nDate:   Tue Feb 25 11:31:02 2020 +0200\n\n    PM: runtime: Add pm_runtime_get_if_active()\n    \nAnd on i915 side of things:\n\ncommit 9d58aa46291d4d696bb1eac3436d3118f7bf2573\nAuthor: Imre Deak \u003cimre.deak@intel.com\u003e\nDate:   Mon Mar 22 22:28:17 2021 +0200\n\n    drm/i915: Fix the GT fence revocation runtime PM logic\n    \nAnd then on top of those two have a smaller i915 TLB flushing patch.\n",
+      "revId": "ef4cda4ead388b4e918b33b3b026fd9f63c2d763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "crrev/c/3258714 is also failing for the same reasons -- it looks like there\u0027s a missing change that includes the function declarations needed to compile arch/arm64/kernel/vdso/vgettimeofday.c.",
       "revId": "7acf1fc494c0299c38c44b2cb9e86efbf24d938d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db91afb_e77b826f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-11-03T23:23:40Z",
+      "side": 1,
+      "message": "This isn\u0027t a failing build, but instead noise. Marking resolved.",
+      "parentUuid": "f960da2a_ca75d07b",
+      "revId": "7acf1fc494c0299c38c44b2cb9e86efbf24d938d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

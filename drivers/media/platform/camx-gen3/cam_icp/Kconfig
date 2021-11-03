@@ -1,0 +1,7 @@
+config QTI_ICP_A5_GEN3
+	bool "Qualcomm ICP/A5 driver"
+	depends on (QTI_CAMERA_SYNC_GEN3 && QTI_CAMERA_SMMU_GEN3 && QTI_CAMERA_CRM_GEN3)
+	default y
+	help
+	  Say Y here to enable selecting module
+	  Support for the ICP/A5 engine

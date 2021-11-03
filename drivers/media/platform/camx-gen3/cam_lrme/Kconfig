@@ -1,0 +1,7 @@
+config QTI_LRME_GEN3
+	bool "Qualcomm LRME driver"
+	default n
+	depends on (QTI_CAMERA_SYNC_GEN3 && QTI_CAMERA_SMMU_GEN3 && QTI_CAMERA_CRM_GEN3)
+	help
+	  Say Y here to enable selecting module
+	  Support for the LRME engine

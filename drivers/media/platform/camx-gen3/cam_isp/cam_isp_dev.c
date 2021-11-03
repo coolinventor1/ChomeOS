@@ -18,7 +18,7 @@
 #include "cam_node.h"
 #include "cam_debug_util.h"
 #include "cam_smmu_api.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 static struct cam_isp_dev g_isp_dev;
 
@@ -258,14 +258,18 @@ static void cam_isp_dev_component_unbind(struct device *dev,
 	memset(&g_isp_dev, 0, sizeof(g_isp_dev));
 }
 
+#if 0
 const static struct component_ops cam_isp_dev_component_ops = {
 	.bind = cam_isp_dev_component_bind,
 	.unbind = cam_isp_dev_component_unbind,
 };
+#endif
 
 static int cam_isp_dev_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_isp_dev_component_ops);
+#endif
 	return 0;
 }
 
@@ -273,10 +277,12 @@ static int cam_isp_dev_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_ISP, "Adding ISP dev component");
 	rc = component_add(&pdev->dev, &cam_isp_dev_component_ops);
 	if (rc)
 		CAM_ERR(CAM_ISP, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }

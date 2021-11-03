@@ -9,7 +9,6 @@
 #include "cam_compat.h"
 #include "cam_debug_util.h"
 #include "cam_cpas_api.h"
-#include "camera_main.h"
 
 #if KERNEL_VERSION(5, 4, 0) <= LINUX_VERSION_CODE
 int cam_reserve_icp_fw(struct cam_fw_alloc_info *icp_fw, size_t fw_length)
@@ -55,6 +54,8 @@ int cam_ife_notify_safe_lut_scm(bool safe_trigger)
 	const uint32_t smmu_se_ife = 0;
 	uint32_t camera_hw_version, rc = 0;
 
+// TODO qcom_scm_smmu_notify_secure_lut no implemented
+#if 0
 	rc = cam_cpas_get_cpas_hw_version(&camera_hw_version);
 	if (!rc && qcom_scm_smmu_notify_secure_lut(smmu_se_ife, safe_trigger)) {
 		switch (camera_hw_version) {
@@ -68,6 +69,7 @@ int cam_ife_notify_safe_lut_scm(bool safe_trigger)
 			break;
 		}
 	}
+#endif
 
 	return rc;
 }
@@ -80,11 +82,14 @@ int cam_csiphy_notify_secure_mode(struct csiphy_device *csiphy_dev,
 	if (offset >= CSIPHY_MAX_INSTANCES_PER_PHY) {
 		CAM_ERR(CAM_CSIPHY, "Invalid CSIPHY offset");
 		rc = -EINVAL;
+// TODO: qcom_scm_camera_protect_phy_lanes no implemented
+#if 0
 	} else if (qcom_scm_camera_protect_phy_lanes(protect,
 			csiphy_dev->csiphy_info[offset]
 				.csiphy_cpas_cp_reg_mask)) {
 		CAM_ERR(CAM_CSIPHY, "SCM call to hypervisor failed");
 		rc = -EINVAL;
+#endif
 	}
 
 	return rc;
@@ -196,6 +201,7 @@ static inline int camera_component_compare_dev(struct device *dev, void *data)
 }
 
 /* Add component matches to list for master of aggregate driver */
+#if 0
 int camera_component_match_add_drivers(struct device *master_dev,
 	struct component_match **match_list)
 {
@@ -234,3 +240,4 @@ int camera_component_match_add_drivers(struct device *master_dev,
 end:
 	return rc;
 }
+#endif

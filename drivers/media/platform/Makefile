@@ -90,3 +90,5 @@ obj-y					+= sunxi/
 obj-$(CONFIG_VIDEO_MESON_GE2D)		+= meson/ge2d/
 
 obj-y					+= camx/
+
+obj-y					+= camx-gen3/

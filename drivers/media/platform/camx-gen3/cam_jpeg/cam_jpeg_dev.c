@@ -15,7 +15,7 @@
 #include "cam_jpeg_dev.h"
 #include "cam_debug_util.h"
 #include "cam_smmu_api.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 #define CAM_JPEG_DEV_NAME "cam-jpeg"
 
@@ -186,14 +186,18 @@ static void cam_jpeg_dev_component_unbind(struct device *dev,
 		CAM_ERR(CAM_JPEG, "Unregister failed %d", rc);
 }
 
+#if 0
 const static struct component_ops cam_jpeg_dev_component_ops = {
 	.bind = cam_jpeg_dev_component_bind,
 	.unbind = cam_jpeg_dev_component_unbind,
 };
+#endif
 
 static int cam_jpeg_dev_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_jpeg_dev_component_ops);
+#endif
 	return 0;
 }
 
@@ -201,10 +205,12 @@ static int cam_jpeg_dev_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_JPEG, "Adding JPEG component");
 	rc = component_add(&pdev->dev, &cam_jpeg_dev_component_ops);
 	if (rc)
 		CAM_ERR(CAM_JPEG, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 

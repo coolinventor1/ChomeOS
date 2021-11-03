@@ -17,7 +17,7 @@
 #include "cam_subdev.h"
 #include "cam_cpas_hw_intf.h"
 #include "cam_cpas_soc.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 #include "cam_cpas_api.h"
 
 #define CAM_CPAS_DEV_NAME    "cam-cpas"
@@ -928,26 +928,32 @@ static void cam_cpas_dev_component_unbind(struct device *dev,
 	g_cpas_intf = NULL;
 }
 
+#if 0
 const static struct component_ops cam_cpas_dev_component_ops = {
 	.bind = cam_cpas_dev_component_bind,
 	.unbind = cam_cpas_dev_component_unbind,
 };
+#endif
 
 static int cam_cpas_dev_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_CPAS, "Adding CPAS INTF component");
 	rc = component_add(&pdev->dev, &cam_cpas_dev_component_ops);
 	if (rc)
 		CAM_ERR(CAM_CPAS, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
 
 static int cam_cpas_dev_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_cpas_dev_component_ops);
+#endif
 	return 0;
 }
 

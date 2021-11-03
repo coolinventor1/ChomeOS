@@ -22,6 +22,30 @@
       },
       "revId": "4ce7f722678e2190764e662892ab4989548ec7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89afe895_81c15b7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2021-11-03T16:29:21Z",
+      "side": 1,
+      "message": "Thanks for fixing the commit message formatting now that the commit is upstream. ✔",
+      "parentUuid": "853887b0_f9d3eb19",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "4ce7f722678e2190764e662892ab4989548ec7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

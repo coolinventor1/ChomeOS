@@ -22,6 +22,30 @@
       },
       "revId": "3864fbe53b98a5c704d4deb069fcdfe3d0ae2a62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e71387e_2f977f6f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-cozmo.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2021-11-03T10:02:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fc6960f_4124c90a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "3864fbe53b98a5c704d4deb069fcdfe3d0ae2a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -20,7 +20,7 @@
 #include "cam_lrme_hw_mgr.h"
 #include "cam_mem_mgr_api.h"
 #include "cam_smmu_api.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 static int cam_lrme_hw_dev_util_cdm_acquire(struct cam_lrme_core *lrme_core,
 	struct cam_hw_info *lrme_hw)
@@ -275,27 +275,32 @@ deinit_platform_res:
 	mutex_destroy(&lrme_hw->hw_mutex);
 	kfree(lrme_hw);
 }
-
+#if 0
 const static struct component_ops cam_lrme_hw_dev_component_ops = {
 	.bind = cam_lrme_hw_dev_component_bind,
 	.unbind = cam_lrme_hw_dev_component_unbind,
 };
+#endif
 
 static int cam_lrme_hw_dev_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_LRME, "Adding LRME HW component");
 	rc = component_add(&pdev->dev, &cam_lrme_hw_dev_component_ops);
 	if (rc)
 		CAM_ERR(CAM_LRME, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
 
 static int cam_lrme_hw_dev_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_lrme_hw_dev_component_ops);
+#endif
 	return 0;
 }
 

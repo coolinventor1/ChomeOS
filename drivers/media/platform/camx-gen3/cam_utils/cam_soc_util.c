@@ -2598,3 +2598,21 @@ int cam_soc_util_print_clk_freq(struct cam_hw_soc_info *soc_info)
 
 	return 0;
 }
+
+int cam_util_of_fdt_get_ddrtype(void)
+{
+	int ret;
+	u32 ddr_type;
+	struct device_node *mem_node;
+
+	mem_node = of_find_node_by_path("/memory");
+	if (!mem_node)
+		return -ENOENT;
+
+	ret = of_property_read_u32(mem_node, "ddr_device_type", &ddr_type);
+	of_node_put(mem_node);
+	if (ret < 0)
+		return -ENOENT;
+
+	return ddr_type;
+}

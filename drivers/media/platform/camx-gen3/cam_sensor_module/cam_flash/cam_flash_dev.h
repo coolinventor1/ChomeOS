@@ -21,7 +21,7 @@
 
 #if IS_REACHABLE(CONFIG_LEDS_QPNP_FLASH_V2)
 #include <linux/leds-qpnp-flash.h>
-#elif IS_REACHABLE(CONFIG_LEDS_QTI_FLASH)
+#elif IS_REACHABLE(CONFIG_QTI_FLASH_GEN3)
 #include <linux/leds-qti-flash.h>
 #endif
 

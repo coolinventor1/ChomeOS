@@ -7,7 +7,7 @@
 #include "cam_req_mgr_dev.h"
 #include "cam_cci_soc.h"
 #include "cam_cci_core.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 #define CCI_MAX_DELAY 1000000
 
@@ -557,26 +557,32 @@ static void cam_cci_component_unbind(struct device *dev,
 	devm_kfree(&pdev->dev, cci_dev);
 }
 
+#if 0
 const static struct component_ops cam_cci_component_ops = {
 	.bind = cam_cci_component_bind,
 	.unbind = cam_cci_component_unbind,
 };
+#endif
 
 static int cam_cci_platform_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_CCI, "Adding CCI component");
 	rc = component_add(&pdev->dev, &cam_cci_component_ops);
 	if (rc)
 		CAM_ERR(CAM_CCI, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
 
 static int cam_cci_device_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_cci_component_ops);
+#endif
 	return 0;
 }
 

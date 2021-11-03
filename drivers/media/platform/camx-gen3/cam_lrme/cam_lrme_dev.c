@@ -14,7 +14,7 @@
 #include "cam_lrme_context.h"
 #include "cam_lrme_hw_mgr.h"
 #include "cam_lrme_hw_mgr_intf.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 #define CAM_LRME_DEV_NAME "cam-lrme"
 
@@ -215,27 +215,32 @@ static void cam_lrme_component_unbind(struct device *dev,
 	kfree(g_lrme_dev);
 	g_lrme_dev = NULL;
 }
-
+#if 0
 const static struct component_ops cam_lrme_component_ops = {
 	.bind = cam_lrme_component_bind,
 	.unbind = cam_lrme_component_unbind,
 };
+#endif
 
 static int cam_lrme_dev_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_LRME, "Adding LRME component");
 	rc = component_add(&pdev->dev, &cam_lrme_component_ops);
 	if (rc)
 		CAM_ERR(CAM_LRME, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
 
 static int cam_lrme_dev_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_lrme_component_ops);
+#endif
 	return 0;
 }
 

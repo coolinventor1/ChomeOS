@@ -11,20 +11,20 @@
 #include <linux/slab.h>
 #include <linux/dma-mapping.h>
 #include <linux/of_address.h>
-#include <linux/msm_dma_iommu_mapping.h>
+//#include <linux/msm_dma_iommu_mapping.h>
 #include <linux/workqueue.h>
 #include <linux/genalloc.h>
 #include <linux/debugfs.h>
 #include <linux/dma-iommu.h>
 
-#include <soc/qcom/secure_buffer.h>
+//#include <soc/qcom/secure_buffer.h>
 
 #include <media/cam_req_mgr.h>
 
 #include "cam_compat.h"
 #include "cam_smmu_api.h"
 #include "cam_debug_util.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 #include "cam_trace.h"
 #include "cam_common_util.h"
 
@@ -226,6 +226,7 @@ static const char *qdss_region_name = "qdss";
 
 static struct cam_iommu_cb_set iommu_cb_set;
 
+#if 0
 static enum dma_data_direction cam_smmu_translate_dir(
 	enum cam_smmu_map_dir dir);
 
@@ -4335,10 +4336,96 @@ const static struct component_ops cam_smmu_component_ops = {
 	.bind = cam_smmu_component_bind,
 	.unbind = cam_smmu_component_unbind,
 };
+#else
+
+int cam_smmu_get_handle(char *identifier, int *handle_ptr) { return -ENODEV; }
+
+int cam_smmu_ops(int handle, enum cam_smmu_ops_param op) { return -ENODEV; }
+
+int cam_smmu_map_user_iova(int handle, int ion_fd, bool dis_delayed_unmap,
+	enum cam_smmu_map_dir dir, dma_addr_t *dma_addr, size_t *len_ptr,
+	enum cam_smmu_region_id region_id, bool is_internal) { return -ENODEV; }
+
+int cam_smmu_map_kernel_iova(int handle,
+	struct dma_buf *buf, enum cam_smmu_map_dir dir,
+	dma_addr_t *dma_addr, size_t *len_ptr,
+	enum cam_smmu_region_id region_id) { return -ENODEV; }
+
+int cam_smmu_unmap_user_iova(int handle,
+	int ion_fd, enum cam_smmu_region_id region_id) { return -ENODEV; }
+
+int cam_smmu_unmap_kernel_iova(int handle,
+	struct dma_buf *buf, enum cam_smmu_region_id region_id) { return -ENODEV; }
+
+int cam_smmu_get_scratch_iova(int handle,
+	enum cam_smmu_map_dir dir,
+	dma_addr_t *paddr_ptr,
+	size_t virt_len,
+	size_t phys_len) { return -ENODEV; }
+
+int cam_smmu_put_scratch_iova(int handle,
+	dma_addr_t paddr) { return -ENODEV; }
+
+int cam_smmu_destroy_handle(int handle) { return -ENODEV; }
+
+int cam_smmu_find_index_by_handle(int hdl) { return -ENODEV; }
+
+void cam_smmu_set_client_page_fault_handler(int handle,
+	void (*handler_cb)(struct cam_smmu_pf_info  *pf_info), void *token) { }
+
+void cam_smmu_unset_client_page_fault_handler(int handle, void *token) { }
+
+int cam_smmu_get_iova(int handle, int ion_fd,
+	dma_addr_t *paddr_ptr, size_t *len_ptr) { return -ENODEV; }
+
+int cam_smmu_get_stage2_iova(int handle, int ion_fd,
+	dma_addr_t *paddr_ptr, size_t *len_ptr) { return -ENODEV; }
+
+int cam_smmu_put_iova(int handle, int ion_fd) { return -ENODEV; }
+
+int cam_smmu_map_stage2_iova(int handle,
+	int ion_fd, enum cam_smmu_map_dir dir, dma_addr_t *dma_addr,
+	size_t *len_ptr) { return -ENODEV; }
+
+int cam_smmu_unmap_stage2_iova(int handle, int ion_fd) { return -ENODEV; }
+
+int cam_smmu_alloc_firmware(int32_t smmu_hdl,
+	dma_addr_t *iova,
+	uintptr_t *kvaddr,
+	size_t *len) { return -ENODEV; }
+
+int cam_smmu_dealloc_firmware(int32_t smmu_hdl) { return -ENODEV; }
+
+int cam_smmu_get_region_info(int32_t smmu_hdl,
+	enum cam_smmu_region_id region_id,
+	struct cam_smmu_region_info *region_info) { return -ENODEV; }
+
+int cam_smmu_reserve_sec_heap(int32_t smmu_hdl,
+	struct dma_buf *buf,
+	dma_addr_t *iova,
+	size_t *request_len) { return -ENODEV; }
+
+int cam_smmu_release_sec_heap(int32_t smmu_hdl) { return -ENODEV; }
+
+int cam_smmu_alloc_qdss(int32_t smmu_hdl,
+	dma_addr_t *iova,
+	size_t *len) { return -ENODEV; }
+
+int cam_smmu_dealloc_qdss(int32_t smmu_hdl) { return -ENODEV; }
+
+int cam_smmu_get_io_region_info(int32_t smmu_hdl,
+	dma_addr_t *iova, size_t *len,
+	dma_addr_t *discard_iova_start, size_t *discard_iova_len) { return -ENODEV; }
+
+void cam_smmu_reset_cb_page_fault_cnt(void) { }
+
+int cam_smmu_need_force_alloc_cached(bool *force_alloc_cached) { return -ENODEV; }
+#endif
 
 static int cam_smmu_probe(struct platform_device *pdev)
 {
 	int rc = 0;
+#if 0
 	struct device *dev = &pdev->dev;
 
 	dev->dma_parms = NULL;
@@ -4367,12 +4454,14 @@ static int cam_smmu_probe(struct platform_device *pdev)
 
 	if (rc < 0)
 		CAM_ERR(CAM_SMMU, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
 
 static int cam_smmu_remove(struct platform_device *pdev)
 {
+#if 0
 	struct device *dev = &pdev->dev;
 
 	CAM_DBG(CAM_SMMU, "Removing SMMU component: %s", pdev->name);
@@ -4390,6 +4479,7 @@ static int cam_smmu_remove(struct platform_device *pdev)
 		CAM_ERR(CAM_SMMU, "Unrecognized child device: %s", pdev->name);
 		return -ENODEV;
 	}
+#endif
 
 	return 0;
 }

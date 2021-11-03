@@ -25,6 +25,7 @@ static struct cam_mem_table tbl = {
 
 static atomic_t cam_mem_mgr_refcnt = ATOMIC_INIT(0);
 
+#if 0
 static void cam_mem_mgr_print_tbl(void)
 {
 	int i;
@@ -1006,6 +1007,7 @@ static void cam_mem_mgr_unmap_active_buf(int idx)
 			tbl.bufq[idx].kmdvaddr);
 }
 
+
 static int cam_mem_mgr_cleanup_table(void)
 {
 	int i;
@@ -1555,3 +1557,38 @@ int cam_mem_mgr_free_memory_region(struct cam_mem_mgr_memory_desc *inp)
 	return rc;
 }
 EXPORT_SYMBOL(cam_mem_mgr_free_memory_region);
+#else
+
+int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
+	struct cam_mem_mgr_memory_desc *out) { return -ENODEV; }
+
+int cam_mem_mgr_release_mem(struct cam_mem_mgr_memory_desc *inp) { return -ENODEV; }
+
+int cam_mem_get_io_buf(int32_t buf_handle, int32_t mmu_handle,
+	dma_addr_t *iova_ptr, size_t *len_ptr) { return -ENODEV; }
+
+int cam_mem_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr,
+	size_t *len) { return -ENODEV; }
+
+int cam_mem_mgr_reserve_memory_region(struct cam_mem_mgr_request_desc *inp,
+		enum cam_smmu_region_id region,
+		struct cam_mem_mgr_memory_desc *out) { return -ENODEV; }
+
+int cam_mem_mgr_free_memory_region(struct cam_mem_mgr_memory_desc *inp) { return -ENODEV; }
+
+int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd) { return -ENODEV; }
+
+int cam_mem_mgr_release(struct cam_mem_mgr_release_cmd *cmd) { return -ENODEV; }
+
+int cam_mem_mgr_map(struct cam_mem_mgr_map_cmd *cmd) { return -ENODEV; }
+
+int cam_mem_mgr_cache_ops(struct cam_mem_cache_ops_cmd *cmd) { return -ENODEV; }
+
+void cam_mem_mgr_close(void) { }
+
+int cam_mem_mgr_init(void) { return -ENODEV; }
+
+void cam_mem_mgr_exit(struct platform_device *pdev) { }
+
+void cam_mem_mgr_deinit(void) { }
+#endif

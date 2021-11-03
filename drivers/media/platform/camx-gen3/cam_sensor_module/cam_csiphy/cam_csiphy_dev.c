@@ -9,7 +9,7 @@
 #include "cam_csiphy_core.h"
 #include <media/cam_sensor.h>
 #include <dt-bindings/msm/msm-camera.h>
-#include "camera_main.h"
+//#include "camera_main.h"
 
 static struct dentry *root_dentry;
 
@@ -344,19 +344,22 @@ static void cam_csiphy_component_unbind(struct device *dev,
 	devm_kfree(&pdev->dev, csiphy_dev);
 }
 
+#if 0
 const static struct component_ops cam_csiphy_component_ops = {
 	.bind = cam_csiphy_component_bind,
 	.unbind = cam_csiphy_component_unbind,
 };
+#endif
 
 static int32_t cam_csiphy_platform_probe(struct platform_device *pdev)
 {
 	int rc = 0;
-
+#if 0
 	CAM_DBG(CAM_CSIPHY, "Adding CSIPHY component");
 	rc = component_add(&pdev->dev, &cam_csiphy_component_ops);
 	if (rc)
 		CAM_ERR(CAM_CSIPHY, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
@@ -364,7 +367,9 @@ static int32_t cam_csiphy_platform_probe(struct platform_device *pdev)
 
 static int32_t cam_csiphy_device_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_csiphy_component_ops);
+#endif
 	return 0;
 }
 

@@ -12,7 +12,7 @@
 #include "cam_debug_util.h"
 #include "cam_res_mgr_api.h"
 #include "cam_res_mgr_private.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 static struct cam_res_mgr *cam_res;
 
@@ -942,26 +942,33 @@ static void cam_res_mgr_component_unbind(struct device *dev,
 	CAM_DBG(CAM_RES, "Component unbound successfully");
 }
 
+#if 0
 const static struct component_ops cam_res_mgr_component_ops = {
 	.bind = cam_res_mgr_component_bind,
 	.unbind = cam_res_mgr_component_unbind,
 };
+#endif
 
 static int cam_res_mgr_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
+
 	CAM_DBG(CAM_RES, "Adding Res mgr component");
 	rc = component_add(&pdev->dev, &cam_res_mgr_component_ops);
 	if (rc)
 		CAM_ERR(CAM_RES, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
 
 static int cam_res_mgr_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_res_mgr_component_ops);
+#endif
 	return 0;
 }
 

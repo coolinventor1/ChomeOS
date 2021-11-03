@@ -7,7 +7,7 @@
 #include "cam_req_mgr_dev.h"
 #include "cam_sensor_soc.h"
 #include "cam_sensor_core.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 static int cam_sensor_subdev_close_internal(struct v4l2_subdev *sd,
 	struct v4l2_subdev_fh *fh)
@@ -367,14 +367,18 @@ static void cam_sensor_component_unbind(struct device *dev,
 	devm_kfree(&pdev->dev, s_ctrl);
 }
 
+#if 0
 const static struct component_ops cam_sensor_component_ops = {
 	.bind = cam_sensor_component_bind,
 	.unbind = cam_sensor_component_unbind,
 };
+#endif
 
 static int cam_sensor_platform_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_sensor_component_ops);
+#endif
 	return 0;
 }
 
@@ -416,10 +420,12 @@ static int32_t cam_sensor_driver_platform_probe(
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_SENSOR, "Adding Sensor component");
 	rc = component_add(&pdev->dev, &cam_sensor_component_ops);
 	if (rc)
 		CAM_ERR(CAM_SENSOR, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }

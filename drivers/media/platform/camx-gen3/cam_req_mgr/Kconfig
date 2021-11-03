@@ -1,0 +1,8 @@
+config QTI_CAMERA_CRM_GEN3
+	bool "Qualcomm Camera Request Manager (CRM)"
+	default y
+	depends on (QTI_CAMERA_SYNC_GEN3 && QTI_CAMERA_SMMU_GEN3)
+	select VIDEOBUF2_DMA_SG
+	help
+	  Say Y here to enable selecting module
+	  Support for camera drivers memory requests

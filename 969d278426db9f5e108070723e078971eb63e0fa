@@ -16,6 +16,24 @@
       "message": "Adding Jorge here as well - AFAIU, this is incompatible with lockdown, since it breaks kernel data integrity. We should really resolve that conversation before switching on CONFIG_HIBERNATION.",
       "revId": "969d278426db9f5e108070723e078971eb63e0fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52733f20_28cb7207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2021-11-03T22:05:19Z",
+      "side": 1,
+      "message": "This makes sense to me. At least we should convince ourselves that we have a path forward before enabling this.",
+      "parentUuid": "2ae1d92f_5da9828c",
+      "revId": "969d278426db9f5e108070723e078971eb63e0fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

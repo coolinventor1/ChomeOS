@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc6960f_4124c90a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-cozmo.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-11-03T09:36:34Z",
+      "side": 1,
+      "message": "remove this since it\u0027s already in icarus.dtsi",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "3864fbe53b98a5c704d4deb069fcdfe3d0ae2a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

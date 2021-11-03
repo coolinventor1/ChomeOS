@@ -83,68 +83,6 @@ static const struct apu_ipi mt81xx_ipi_attrs[APU_IPI_MAX] = {
 		   },
 };
 
-static void apu_setup_iommu(struct mtk_apu *apu, int boundary, int ns,
-			    int domain)
-{
-	/*Setup IOMMU */
-	iowrite32(boundary, apu->apu_sctrl_reviser + 0x100);
-	iowrite32(boundary, apu->apu_sctrl_reviser + 0x104);
-	iowrite32((ns << 4) | domain, apu->apu_ao_ctl + 0x10);
-}
-
-static void apu_reset_mp(struct mtk_apu *apu)
-{
-	/* reset uP */
-	iowrite32(0, apu->md32_sysctrl);
-	mdelay(100);
-	/* Enable IOMMU only(iommu_tr_en = 1/acp_en = 0) */
-	iowrite32(0xEA9, apu->md32_sysctrl);
-}
-
-static void apu_setup_boot(struct mtk_apu *apu)
-{
-	int boot_from_tcm;
-
-	if (TCM_OFFSET == 0)
-		boot_from_tcm = 1;
-	else
-		boot_from_tcm = 0;
-
-	/* Set uP boot addr to DRAM.
-	 * If boot from tcm == 1, boot addr will always map to
-	 * 0x1d700000 no matter what value boot_addr is
-	 */
-	iowrite32((u32)CODE_BUF_DA | boot_from_tcm, apu->apu_ao_ctl + 0x4);
-
-	/* set predefined MPU region for cache access */
-	iowrite32(0xAB, apu->apu_ao_ctl);
-}
-
-static void apu_start_mp(struct mtk_apu *apu)
-{
-	unsigned long flags;
-
-	spin_lock_irqsave(&apu->reg_lock, flags);
-	/* Release runstall */
-	iowrite32(0x0, apu->apu_ao_ctl + 0x8);
-	spin_unlock_irqrestore(&apu->reg_lock, flags);
-}
-
-static void apu_stop_mp(struct mtk_apu *apu)
-{
-	unsigned long flags;
-
-	spin_lock_irqsave(&apu->reg_lock, flags);
-	/* disable apu wdt */
-	iowrite32(ioread32(apu->apu_wdt + 4) &
-		(~(0x1U << 31)), apu->apu_wdt + 4);
-	/* clear wdt interrupt */
-	iowrite32(0x1, apu->apu_wdt);
-	/* Hold runstall */
-	iowrite32(0x1, apu->apu_ao_ctl + 0x8);
-	spin_unlock_irqrestore(&apu->reg_lock, flags);
-}
-
 static void apu_reset_mcu(struct mtk_apu *apu)
 {
 	u32 reg;
@@ -215,6 +153,69 @@ static int mt8192_rproc_stop(struct mtk_apu *apu)
 	return 0;
 }
 
+#if 0
+static void apu_setup_iommu(struct mtk_apu *apu, int boundary, int ns,
+			    int domain)
+{
+	/*Setup IOMMU */
+	iowrite32(boundary, apu->apu_sctrl_reviser + 0x100);
+	iowrite32(boundary, apu->apu_sctrl_reviser + 0x104);
+	iowrite32((ns << 4) | domain, apu->apu_ao_ctl + 0x10);
+}
+
+static void apu_reset_mp(struct mtk_apu *apu)
+{
+	/* reset uP */
+	iowrite32(0, apu->md32_sysctrl);
+	mdelay(100);
+	/* Enable IOMMU only(iommu_tr_en = 1/acp_en = 0) */
+	iowrite32(0xEA9, apu->md32_sysctrl);
+}
+
+static void apu_setup_boot(struct mtk_apu *apu)
+{
+	int boot_from_tcm;
+
+	if (TCM_OFFSET == 0)
+		boot_from_tcm = 1;
+	else
+		boot_from_tcm = 0;
+
+	/* Set uP boot addr to DRAM.
+	 * If boot from tcm == 1, boot addr will always map to
+	 * 0x1d700000 no matter what value boot_addr is
+	 */
+	iowrite32((u32)CODE_BUF_DA | boot_from_tcm, apu->apu_ao_ctl + 0x4);
+
+	/* set predefined MPU region for cache access */
+	iowrite32(0xAB, apu->apu_ao_ctl);
+}
+
+static void apu_start_mp(struct mtk_apu *apu)
+{
+	unsigned long flags;
+
+	spin_lock_irqsave(&apu->reg_lock, flags);
+	/* Release runstall */
+	iowrite32(0x0, apu->apu_ao_ctl + 0x8);
+	spin_unlock_irqrestore(&apu->reg_lock, flags);
+}
+
+static void apu_stop_mp(struct mtk_apu *apu)
+{
+	unsigned long flags;
+
+	spin_lock_irqsave(&apu->reg_lock, flags);
+	/* disable apu wdt */
+	iowrite32(ioread32(apu->apu_wdt + 4) &
+		(~(0x1U << 31)), apu->apu_wdt + 4);
+	/* clear wdt interrupt */
+	iowrite32(0x1, apu->apu_wdt);
+	/* Hold runstall */
+	iowrite32(0x1, apu->apu_ao_ctl + 0x8);
+	spin_unlock_irqrestore(&apu->reg_lock, flags);
+}
+
 static int mt8195_rproc_start(struct mtk_apu *apu)
 {
 	int ns = 1; /* Non Secure */
@@ -251,6 +252,39 @@ static int mt8195_rproc_stop(struct mtk_apu *apu)
 	apu_stop_mp(apu);
 	return 0;
 }
+#else
+static int mt81xx_rproc_start(struct mtk_apu *apu)
+{
+	apu_reset_mcu(apu);
+	apu_start_mcu(apu);
+
+	return 0;
+}
+
+static int mt81xx_rproc_resume(struct mtk_apu *apu)
+{
+	apu_start_mcu(apu);
+
+	return 0;
+}
+
+static int mt81xx_rproc_stop(struct mtk_apu *apu)
+{
+	unsigned long flags;
+
+	spin_lock_irqsave(&apu->reg_lock, flags);
+	/* disable apu wdt */
+	iowrite32(ioread32(apu->apu_wdt + WDT_CTRL0) & ~WDT_EN,
+		  apu->apu_wdt + WDT_CTRL0);
+	/* clear wdt interrupt */
+	iowrite32(0x1, apu->apu_wdt);
+	spin_unlock_irqrestore(&apu->reg_lock, flags);
+
+	/* Hold runstall */
+	apu_stop_mcu(apu);
+	return 0;
+}
+#endif
 
 static int mt81xx_apu_power_init(struct mtk_apu *apu)
 {
@@ -548,9 +582,9 @@ const struct mtk_apu_platdata mt8195_platdata = {
 	.ops		= {
 		.init	= NULL,
 		.exit	= NULL,
-		.start	= mt8195_rproc_start,
-		.stop	= mt8195_rproc_stop,
-		.resume	= mt8195_rproc_resume,
+		.start	= mt81xx_rproc_start,
+		.stop	= mt81xx_rproc_stop,
+		.resume	= mt81xx_rproc_resume,
 		.apu_memmap_init = mt8195_apu_memmap_init,
 		.apu_memmap_remove = mt8195_apu_memmap_remove,
 		.cg_gating = NULL,

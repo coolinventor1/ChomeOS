@@ -212,7 +212,6 @@ struct qcom_pcie {
 	struct gpio_desc *reset;
 	const struct qcom_pcie_ops *ops;
 	unsigned int pipe_clk_need_muxing:1;
-	struct gpio_desc *nvme;
 };
 
 #define to_qcom_pcie(x)		dev_get_drvdata((x)->dev)
@@ -1580,14 +1579,6 @@ static int qcom_pcie_probe(struct platform_device *pdev)
 		goto err_pm_runtime_put;
 	}
 
-	pcie->nvme = devm_gpiod_get_optional(dev, "nvme", GPIOD_OUT_HIGH);
-	if (IS_ERR(pcie->nvme)) {
-		 ret = PTR_ERR(pcie->nvme);
-		 pr_err("%s get nvme gpio err %d\n",__func__,ret);
-	}
-
-	gpiod_set_value_cansleep(pcie->nvme, 0);
-
 	pcie->parf = devm_platform_ioremap_resource_byname(pdev, "parf");
 	if (IS_ERR(pcie->parf)) {
 		ret = PTR_ERR(pcie->parf);
@@ -1611,8 +1602,6 @@ static int qcom_pcie_probe(struct platform_device *pdev)
 		goto err_pm_runtime_put;
 
 	pp->ops = &qcom_pcie_dw_ops;
-
-	gpiod_set_value_cansleep(pcie->nvme, 1);
 
 	ret = phy_init(pcie->phy);
 	if (ret) {
@@ -1638,38 +1627,6 @@ err_pm_runtime_put:
 	return ret;
 }
 
-static void qcom_pcie_downstream_dev_to_D3(struct qcom_pcie *pcie, pci_power_t state)
-{
-	struct dw_pcie *pci = pcie->pci;
-	struct pcie_port *pp = &pci->pp;
-        struct pci_bus *child, *root_bus = NULL;
-        struct pci_dev *pdev;
-
-	dev_err(pci->dev, "Setting power state from D0 to D3cold\n");
-
-        list_for_each_entry(child, &pp->bridge->bus->children, node) {
-                if (child->parent == pp->bridge->bus) {
-                        root_bus = child;
-                        break;
-                }
-        }
-
-        if (!root_bus) {
-                dev_err(pci->dev, "Failed to find downstream devices\n");
-                return;
-        }
-
-        list_for_each_entry(pdev, &root_bus->devices, bus_list) {
-                if (PCI_SLOT(pdev->devfn) == 0) {
-                        if (pci_set_power_state(pdev, state))
-                                dev_err(pci->dev,
-                                        "Failed to transition %s to D3cold state\n",
-                                        dev_name(&pdev->dev));
-                }
-        }
-	dev_err(pci->dev, "Device transitioned into D3 cold state\n");
-}
-
 static void qcom_pcie_host_disable(struct device *dev)
 {
 	struct qcom_pcie *pcie = dev_get_drvdata(dev);
@@ -1688,49 +1645,31 @@ static void qcom_pcie_host_disable(struct device *dev)
 
 	clk_set_parent(res->pipe_clk_src, res->ref_clk_src);
 
-	dev_err(dev, "PCIe: host has disabled\n");
+	dev_err(dev, "PCIe: host disabled\n");
 }
 
-static int __maybe_unused qcom_pcie_pm_suspend(struct device *dev)
+static int __maybe_unused qcom_pcie_pm_suspend_noirq(struct device *dev)
 {
 	int ret = 0;
 	u32 val = 0, poll_val = 0;
 	uint64_t l23_rdy_poll_timeout = 100000;
-	unsigned long flags;
 	struct qcom_pcie *pcie = dev_get_drvdata(dev);
 	struct dw_pcie *pci = pcie->pci;
 	struct pcie_port *pp = &pci->pp;
 
-	dev_err(dev, "PCIe: suspend has been intiated\n");
+	dev_err(dev, "PCIe: suspending....\n");
 
 	if (!dw_pcie_link_up(pci)) {
 		dev_dbg(dev, "PCIe: power has been turned off already.\n");
 		return ret;
 	}
 
-	qcom_pcie_downstream_dev_to_D3(pcie, PCI_D3cold);
+	dw_pcie_host_deinit(pp);
 
-	raw_spin_lock_irqsave(&pp->cfg_lock, flags);
-	pp->suspending = true;
-	raw_spin_unlock_irqrestore(&pp->cfg_lock, flags);
-
-	raw_spin_lock_irqsave(&pp->lock, flags);
-	pp->msi_access = false;
-	raw_spin_unlock_irqrestore(&pp->lock, flags);
-
-	/* Clear PARF PM control bit to enter L1 state */
-	val = readl(pcie->parf + PCIE20_PARF_PM_CTRL);
-	val &= ~BIT(5);
-	writel(val, pcie->parf + PCIE20_PARF_PM_CTRL);
-
-	val = dw_pcie_readl_dbi(pci, PCI_COMMAND);
-	val &= ~PCI_COMMAND_MEMORY;
-	dw_pcie_writel_dbi(pci, PCI_COMMAND, val);
-
-	/* disable PCIe clocks and resets */
-	val = readl(pcie->parf + PCIE20_PARF_PHY_CTRL);
-	val &= BIT(0);
-	writel(val, pcie->parf + PCIE20_PARF_PHY_CTRL);
+ 	/* Clear PARF PM control bit to enter L1 state */
+      	val = readl(pcie->parf + PCIE20_PARF_PM_CTRL);
+      	val &= ~BIT(5);
+       	writel(val, pcie->parf + PCIE20_PARF_PM_CTRL);
 
 	/* Send PME_TURNOFF_MSG */
 	val = readl(pcie->elbi + PCIE20_ELBI_SYS_CTRL);
@@ -1752,37 +1691,24 @@ static int __maybe_unused qcom_pcie_pm_suspend(struct device *dev)
 
 	qcom_pcie_host_disable(dev);
 
-	dw_pcie_host_deinit(pp);
 
-	gpiod_set_value_cansleep(pcie->nvme, 0);
-
-	dev_err(dev, "PCIe: Suspend has been completed\n");
+	dev_err(dev, "PCIe: Suspend completed\n");
 
 	return ret;
 }
 
 /* Resume the PCIe link */
-static int __maybe_unused qcom_pcie_pm_resume(struct device *dev)
+static int __maybe_unused qcom_pcie_pm_resume_noirq(struct device *dev)
 {
 	int ret = 0;
-	unsigned long flags;
 	struct qcom_pcie *pcie = dev_get_drvdata(dev);
 	struct dw_pcie *pci = pcie->pci;
 	struct pcie_port *pp = &pci->pp;
 
-	dev_dbg(dev, "PCIe: PM : %s () Resume has been initiated\n", __func__);
+	dev_dbg(dev, "PCIe: PM : Resuming %s() \n", __func__);
 
 	pp->resume_in_progress = true;
 
-	raw_spin_lock_irqsave(&pp->cfg_lock, flags);
-	pp->suspending = false;
-	raw_spin_unlock_irqrestore(&pp->cfg_lock, flags);
-	raw_spin_lock_irqsave(&pp->lock, flags);
-	pp->msi_access = true; 
-	raw_spin_unlock_irqrestore(&pp->lock, flags);
-
-	gpiod_set_value_cansleep(pcie->nvme, 1);
-	
 	ret = phy_init(pcie->phy);
 	if (ret) {
 		dev_err(dev,"Failed to init PHY\n");
@@ -1793,14 +1719,13 @@ static int __maybe_unused qcom_pcie_pm_resume(struct device *dev)
 		dev_err(dev, "cannot initialize host\n");
  	}
 
-	qcom_pcie_downstream_dev_to_D3(pcie, PCI_D0);
 	pp->resume_in_progress = false;
 
 	return ret;
 }
 
 static const struct dev_pm_ops qcom_pcie_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(qcom_pcie_pm_suspend, qcom_pcie_pm_resume)
+	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(qcom_pcie_pm_suspend_noirq, qcom_pcie_pm_resume_noirq)
 };
 
 static const struct of_device_id qcom_pcie_match[] = {

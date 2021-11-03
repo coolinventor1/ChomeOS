@@ -3,6 +3,7 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 
+#include <linux/arm-smccc.h>
 #include <linux/clk.h>
 #include <linux/clk-provider.h>
 #include <linux/init.h>
@@ -17,10 +18,12 @@
 #include <linux/pm_domain.h>
 #include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
+#include <linux/soc/mediatek/mtk_sip_svc.h>
 
 #define APU_PD_IPUIF_HW_CG		BIT(0)
 #define APU_PD_RPC_AUTO_BUCK		BIT(1)
 #define APU_PD_ACC			BIT(2)
+#define APU_PD_SEC_PWR			BIT(3)
 #define APU_PD_CAPS(_pd, _x)		((_pd)->data->caps & (_x))
 
 #define MTK_POLL_DELAY_US		10
@@ -100,6 +103,8 @@ static const struct reg_sequence mt8195_acc_cfg[] = {
 	{ MT8195_ACC_CFG_SET5, BIT(BIT_SEL_APU_DIV2) },
 };
 
+#define MTK_SIP_APU_MD32_CG_ON	0x02
+
 struct apu_top_domain {
 	u32 spm_ext_buck_iso;
 	u32 spm_ext_buck_iso_mask;
@@ -117,15 +122,13 @@ struct apu_top_domain {
 	u32 pwr_rdy;
 	const struct reg_sequence *rpc_sw_type;
 	int rpc_sw_ntype;
-	u32 ao_ctrl_offset;
-	u32 ao_ctrl_offset_bits;
-	u32 acc_inverse;
 	u32 acc_set;
 	u32 acc_clr;
 	u32 acc2nd_set;
 	u32 acc2nd_clr;
 	const struct reg_sequence *acc_cfg;
 	int acc_cfg_ncfg;
+	u32 cg_sip;
 };
 
 static struct apu_top_domain mt8192_top_reg = {
@@ -161,15 +164,13 @@ static struct apu_top_domain mt8195_top_reg = {
 	.rpc_top_sel = 0x004,
 	.rpc_top_intf_pwr_rdy = 0x044,
 	.pwr_rdy = BIT(0),
-	.ao_ctrl_offset = 0x024,
-	.ao_ctrl_offset_bits = GENMASK(1, 0),
-	.acc_inverse = 0x0,
 	.acc_set = MT8195_ACC_CFG_SET0,
 	.acc_clr = MT8195_ACC_CFG_CLR0,
 	.acc2nd_set = MT8195_ACC_CFG_SET7,
 	.acc2nd_clr = MT8195_ACC_CFG_SET7,
 	.acc_cfg = mt8195_acc_cfg,
 	.acc_cfg_ncfg = ARRAY_SIZE(mt8195_acc_cfg),
+	.cg_sip = MTK_SIP_APU_MD32_CG_ON,
 };
 
 struct apusys {
@@ -265,7 +266,7 @@ static const struct apu_domain_data apu_domain_data_mt8195[] = {
 	{
 		.domain_idx = 0,
 		.name = "apu-top",
-		.caps = APU_PD_RPC_AUTO_BUCK | APU_PD_ACC,
+		.caps = APU_PD_RPC_AUTO_BUCK | APU_PD_ACC | APU_PD_SEC_PWR,
 		.topd = &mt8195_top_reg,
 	}
 };
@@ -285,6 +286,7 @@ static int apu_top_power_on(struct generic_pm_domain *genpd)
 	struct apu_domain *pd = to_apu_domain(genpd);
 	struct apusys *apusys = pd->apusys;
 	int ret, tmp;
+	struct arm_smccc_res ares;
 
 	if (apusys->vsram_supply) {
 		ret = regulator_enable(apusys->vsram_supply);
@@ -361,10 +363,15 @@ static int apu_top_power_on(struct generic_pm_domain *genpd)
 		goto err_clk;
 	}
 
-	if (apusys->ao_ctrl)
-		regmap_clear_bits(apusys->ao_ctrl,
-				  pd->data->topd->ao_ctrl_offset,
-				  pd->data->topd->ao_ctrl_offset_bits);
+	if (APU_PD_CAPS(pd, APU_PD_SEC_PWR)) {
+		arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, MTK_SIP_APU_MD32_CG_ON,
+				  0, 0, 0, 0, 0, 0, &ares);
+		if (ares.a0) {
+			dev_err(apusys->dev, "apu md32 cg smc fail: %lu\n", ares.a0);
+			goto err_clk;
+		}
+	}
+
 	if (apusys->vcore)
 		regmap_write(apusys->vcore, pd->data->topd->vcore_clr, CG_CLR);
 
@@ -732,11 +739,6 @@ static int apu_pm_probe(struct platform_device *pdev)
 	apusys->acc = syscon_regmap_lookup_by_phandle_optional(np, "mediatek,apu-acc");
 	if (IS_ERR(apusys->acc))
 		dev_info(dev, "No optional phandle apu-acc\n");
-
-	/* apusys apu-ao */
-	apusys->ao_ctrl = syscon_regmap_lookup_by_phandle_optional(np, "mediatek,apu-ao-ctrl");
-	if (IS_ERR(apusys->ao_ctrl))
-		dev_info(dev, "No optional phandle apu-ao-ctrl\n");
 
 	for_each_available_child_of_node(np, node) {
 		struct generic_pm_domain *domain;

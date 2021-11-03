@@ -5,11 +5,10 @@
 
 #include <linux/module.h>
 #include <linux/slab.h>
+#include <linux/slab_def.h>
 #include <linux/platform_device.h>
 #include <linux/highmem.h>
 #include <linux/types.h>
-
-#include <mm/slab.h>
 
 #include <media/v4l2-fh.h>
 #include <media/v4l2-device.h>
@@ -594,9 +593,9 @@ static int cam_video_device_setup(void)
 	g_dev.video->fops = &g_cam_fops;
 	g_dev.video->ioctl_ops = &g_cam_ioctl_ops;
 	g_dev.video->minor = -1;
-	g_dev.video->vfl_type = VFL_TYPE_GRABBER;
+	g_dev.video->vfl_type = VFL_TYPE_VIDEO;
 	g_dev.video->device_caps |= V4L2_CAP_VIDEO_CAPTURE;
-	rc = video_register_device(g_dev.video, VFL_TYPE_GRABBER, -1);
+	rc = video_register_device(g_dev.video, VFL_TYPE_VIDEO, -1);
 	if (rc) {
 		CAM_ERR(CAM_CRM,
 			"video device registration failure rc = %d, name = %s, device_caps = %d",
@@ -905,6 +904,7 @@ static int cam_req_mgr_remove(struct platform_device *pdev)
 static int cam_req_mgr_probe(struct platform_device *pdev)
 {
 	int rc = 0;
+#if 0
 	struct component_match *match_list = NULL;
 	struct device *dev = &pdev->dev;
 
@@ -927,6 +927,7 @@ static int cam_req_mgr_probe(struct platform_device *pdev)
 	}
 
 end:
+#endif
 	return rc;
 }
 

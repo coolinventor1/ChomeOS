@@ -93,3 +93,5 @@ obj-$(CONFIG_VIDEO_QCOM_VENUS)		+= qcom/venus/
 obj-y					+= sunxi/
 
 obj-y					+= camx/
+
+obj-y					+= camx-gen3/

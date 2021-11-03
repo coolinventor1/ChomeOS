@@ -8,7 +8,7 @@
 #include "cam_eeprom_soc.h"
 #include "cam_eeprom_core.h"
 #include "cam_debug_util.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 static int cam_eeprom_subdev_close_internal(struct v4l2_subdev *sd,
 	struct v4l2_subdev_fh *fh)
@@ -541,27 +541,33 @@ static void cam_eeprom_component_unbind(struct device *dev,
 	kfree(e_ctrl);
 }
 
+#if 0
 const static struct component_ops cam_eeprom_component_ops = {
 	.bind = cam_eeprom_component_bind,
 	.unbind = cam_eeprom_component_unbind,
 };
+#endif
 
 static int32_t cam_eeprom_platform_driver_probe(
 	struct platform_device *pdev)
 {
 	int rc = 0;
+#if 0
 
 	CAM_DBG(CAM_EEPROM, "Adding EEPROM Sensor component");
 	rc = component_add(&pdev->dev, &cam_eeprom_component_ops);
 	if (rc)
 		CAM_ERR(CAM_EEPROM, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
 
 static int cam_eeprom_platform_driver_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_eeprom_component_ops);
+#endif
 	return 0;
 }
 

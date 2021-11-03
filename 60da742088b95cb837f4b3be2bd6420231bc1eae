@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb54e56_f1000cfd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-pico6.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2021-11-03T09:39:28Z",
+      "side": 1,
+      "message": "remove empty lines.",
+      "revId": "60da742088b95cb837f4b3be2bd6420231bc1eae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

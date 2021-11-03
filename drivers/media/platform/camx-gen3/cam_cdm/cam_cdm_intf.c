@@ -16,7 +16,7 @@
 #include "cam_soc_util.h"
 #include "cam_cdm_soc.h"
 #include "cam_cdm_core_common.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 static struct cam_cdm_intf_mgr cdm_mgr;
 static DEFINE_MUTEX(cam_cdm_mgr_lock);
@@ -701,26 +701,32 @@ end:
 	mutex_unlock(&cam_cdm_mgr_lock);
 }
 
+#if 0
 const static struct component_ops cam_cdm_intf_component_ops = {
 	.bind = cam_cdm_intf_component_bind,
 	.unbind = cam_cdm_intf_component_unbind,
 };
+#endif
 
 static int cam_cdm_intf_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_CDM, "Adding CDM INTF component");
 	rc = component_add(&pdev->dev, &cam_cdm_intf_component_ops);
 	if (rc)
 		CAM_ERR(CAM_CDM, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
 
 static int cam_cdm_intf_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_cdm_intf_component_ops);
+#endif
 	return 0;
 }
 

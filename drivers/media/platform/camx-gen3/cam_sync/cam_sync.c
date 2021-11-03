@@ -16,7 +16,6 @@
 #include "cam_sync_util.h"
 #include "cam_debug_util.h"
 #include "cam_common_util.h"
-#include "camera_main.h"
 #include "cam_req_mgr_workq.h"
 
 struct sync_device *sync_dev;
@@ -1187,9 +1186,9 @@ static int cam_sync_component_bind(struct device *dev,
 	sync_dev->vdev->ioctl_ops = &g_cam_sync_ioctl_ops;
 	sync_dev->vdev->minor     = -1;
 	sync_dev->vdev->device_caps |= V4L2_CAP_VIDEO_CAPTURE;
-	sync_dev->vdev->vfl_type  = VFL_TYPE_GRABBER;
+	sync_dev->vdev->vfl_type  = VFL_TYPE_VIDEO;
 	rc = video_register_device(sync_dev->vdev,
-		VFL_TYPE_GRABBER, -1);
+		VFL_TYPE_VIDEO, -1);
 	if (rc < 0) {
 		CAM_ERR(CAM_SYNC,
 			"video device registration failure rc = %d, name = %s, device_caps = %d",
@@ -1266,26 +1265,32 @@ static void cam_sync_component_unbind(struct device *dev,
 	sync_dev = NULL;
 }
 
+#if 0
 const static struct component_ops cam_sync_component_ops = {
 	.bind = cam_sync_component_bind,
 	.unbind = cam_sync_component_unbind,
 };
+#endif
 
 static int cam_sync_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_SYNC, "Adding Sync component");
 	rc = component_add(&pdev->dev, &cam_sync_component_ops);
 	if (rc)
 		CAM_ERR(CAM_SYNC, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
 
 static int cam_sync_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_sync_component_ops);
+#endif
 	return 0;
 }
 

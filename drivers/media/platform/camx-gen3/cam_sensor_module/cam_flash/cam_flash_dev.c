@@ -8,7 +8,7 @@
 #include "cam_flash_soc.h"
 #include "cam_flash_core.h"
 #include "cam_common_util.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 static int32_t cam_flash_driver_cmd(struct cam_flash_ctrl *fctrl,
 		void *arg, struct cam_flash_private_soc *soc_private)
@@ -573,14 +573,18 @@ static void cam_flash_component_unbind(struct device *dev,
 	CAM_INFO(CAM_FLASH, "Flash Sensor component unbind");
 }
 
+#if 0
 const static struct component_ops cam_flash_component_ops = {
 	.bind = cam_flash_component_bind,
 	.unbind = cam_flash_component_unbind,
 };
+#endif
 
 static int cam_flash_platform_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_flash_component_ops);
+#endif
 	return 0;
 }
 
@@ -589,9 +593,11 @@ static int32_t cam_flash_platform_probe(struct platform_device *pdev)
 	int rc = 0;
 
 	CAM_DBG(CAM_FLASH, "Adding Flash Sensor component");
+#if 0
 	rc = component_add(&pdev->dev, &cam_flash_component_ops);
 	if (rc)
 		CAM_ERR(CAM_FLASH, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }

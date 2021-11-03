@@ -21,7 +21,7 @@
 #include "cam_jpeg_enc_hw_info_ver_4_2_0.h"
 #include "cam_jpeg_enc_165_hw_info_ver_4_2_0.h"
 #include "cam_jpeg_enc_580_hw_info_ver_4_2_0.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 static int cam_jpeg_enc_register_cpas(struct cam_hw_soc_info *soc_info,
 	struct cam_jpeg_enc_device_core_info *core_info,
@@ -213,14 +213,18 @@ free_jpeg_hw_intf:
 	kfree(jpeg_enc_dev_intf);
 }
 
+#if 0
 const static struct component_ops cam_jpeg_enc_component_ops = {
 	.bind = cam_jpeg_enc_component_bind,
 	.unbind = cam_jpeg_enc_component_unbind,
 };
+#endif
 
 static int cam_jpeg_enc_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_jpeg_enc_component_ops);
+#endif
 	return 0;
 }
 
@@ -228,10 +232,12 @@ static int cam_jpeg_enc_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_JPEG, "Adding JPEG component");
 	rc = component_add(&pdev->dev, &cam_jpeg_enc_component_ops);
 	if (rc)
 		CAM_ERR(CAM_JPEG, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }

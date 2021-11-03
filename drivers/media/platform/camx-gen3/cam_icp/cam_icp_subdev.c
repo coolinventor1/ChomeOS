@@ -30,7 +30,7 @@
 #include "cam_icp_hw_mgr_intf.h"
 #include "cam_debug_util.h"
 #include "cam_smmu_api.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 #define CAM_ICP_DEV_NAME        "cam-icp"
 
@@ -268,26 +268,32 @@ static void cam_icp_component_unbind(struct device *dev,
 	mutex_destroy(&g_icp_dev.icp_lock);
 }
 
+#if 0
 const static struct component_ops cam_icp_component_ops = {
 	.bind = cam_icp_component_bind,
 	.unbind = cam_icp_component_unbind,
 };
+#endif
 
 static int cam_icp_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_ICP, "Adding ICP component");
 	rc = component_add(&pdev->dev, &cam_icp_component_ops);
 	if (rc)
 		CAM_ERR(CAM_ICP, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
 
 static int cam_icp_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_icp_component_ops);
+#endif
 	return 0;
 }
 

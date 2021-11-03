@@ -23,7 +23,7 @@
 #include "cam_cdm_hw_reg_1_2.h"
 #include "cam_cdm_hw_reg_2_0.h"
 #include "cam_cdm_hw_reg_2_1.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 #include "cam_trace.h"
 #include "cam_req_mgr_workq.h"
 #include "cam_common_util.h"
@@ -2481,26 +2481,32 @@ static void cam_hw_cdm_component_unbind(struct device *dev,
 	cdm_hw = NULL;
 }
 
+#if 0
 const static struct component_ops cam_hw_cdm_component_ops = {
 	.bind = cam_hw_cdm_component_bind,
 	.unbind = cam_hw_cdm_component_unbind,
 };
+#endif
 
 int cam_hw_cdm_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_CDM, "Adding HW CDM component");
 	rc = component_add(&pdev->dev, &cam_hw_cdm_component_ops);
 	if (rc)
 		CAM_ERR(CAM_CDM, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
 
 int cam_hw_cdm_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_hw_cdm_component_ops);
+#endif
 	return 0;
 }
 

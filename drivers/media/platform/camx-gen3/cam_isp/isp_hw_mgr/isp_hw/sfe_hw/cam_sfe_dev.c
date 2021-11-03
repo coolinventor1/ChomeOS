@@ -12,7 +12,7 @@
 #include "cam_sfe_soc.h"
 #include "cam_sfe680.h"
 #include "cam_debug_util.h"
-#include "camera_main.h"
+//#include "camera_main.h"
 
 static struct cam_hw_intf *cam_sfe_hw_list[CAM_SFE_HW_NUM_MAX];
 
@@ -188,26 +188,32 @@ free_sfe_hw_intf:
 	kfree(sfe_hw_intf);
 }
 
+#if 0
 const static struct component_ops cam_sfe_component_ops = {
 	.bind = cam_sfe_component_bind,
 	.unbind = cam_sfe_component_unbind,
 };
+#endif
 
 int cam_sfe_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 
+#if 0
 	CAM_DBG(CAM_SFE, "Adding SFE component");
 	rc = component_add(&pdev->dev, &cam_sfe_component_ops);
 	if (rc)
 		CAM_ERR(CAM_SFE, "failed to add component rc: %d", rc);
+#endif
 
 	return rc;
 }
 
 int cam_sfe_remove(struct platform_device *pdev)
 {
+#if 0
 	component_del(&pdev->dev, &cam_sfe_component_ops);
+#endif
 	return 0;
 }
 

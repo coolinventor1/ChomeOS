@@ -16,6 +16,23 @@
       "message": "Add Wifi pmu pin changed, We will try to verify with rework board.",
       "revId": "104ac67609a9a245403fd6f699787af556c83cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6b5fb2_de8be85d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-pico6.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2021-11-03T07:29:38Z",
+      "side": 1,
+      "message": "compatible \u003d \"google,pico-sku2\", \"google,pico\", \"mediatek,mt8183\";",
+      "revId": "104ac67609a9a245403fd6f699787af556c83cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

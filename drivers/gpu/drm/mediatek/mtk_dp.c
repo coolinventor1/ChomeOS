@@ -155,6 +155,7 @@ struct mtk_dp {
 
 	struct mtk_dp_train_info train_info;
 	enum mtk_dp_train_state train_state;
+	unsigned int input_fmt;
 
 	struct regmap *regs;
 	struct clk *dp_tx_clk;
@@ -1610,7 +1611,7 @@ static int mtk_dp_train_flow(struct mtk_dp *mtk_dp, int target_link_rate,
 				pass_tps1 = true;
 				train_retries = 0;
 				iteration_count = 1;
-				dev_dbg(mtk_dp->dev, "Link train CR pass \n");
+				dev_dbg(mtk_dp->dev, "Link train CR pass\n");
 			} else if (prev_lane_adjust == link_status[4]) {
 				iteration_count++;
 				if (prev_lane_adjust &
@@ -1619,7 +1620,7 @@ static int mtk_dp_train_flow(struct mtk_dp *mtk_dp, int target_link_rate,
 			} else {
 				prev_lane_adjust = link_status[4];
 			}
-			dev_dbg(mtk_dp->dev, "Link train CQ fail \n");
+			dev_dbg(mtk_dp->dev, "Link train CQ fail\n");
 		} else if (pass_tps1 && !pass_tps2_3) {
 			if (status_control == 1) {
 				status_control = 2;
@@ -1659,7 +1660,7 @@ static int mtk_dp_train_flow(struct mtk_dp *mtk_dp, int target_link_rate,
 						      target_lane_count)) {
 				mtk_dp->train_info.cr_done = false;
 				mtk_dp->train_info.eq_done = false;
-				dev_dbg(mtk_dp->dev, "Link train EQ fail \n");
+				dev_dbg(mtk_dp->dev, "Link train EQ fail\n");
 				break;
 			}
 
@@ -1667,7 +1668,7 @@ static int mtk_dp_train_flow(struct mtk_dp *mtk_dp, int target_link_rate,
 						 target_lane_count)) {
 				mtk_dp->train_info.eq_done = true;
 				pass_tps2_3 = true;
-				dev_dbg(mtk_dp->dev, "Link train EQ pass \n", __func__);
+				dev_dbg(mtk_dp->dev, "Link train EQ pass\n");
 				break;
 			}
 
@@ -2104,6 +2105,7 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 {
 	struct mtk_dp *mtk_dp = dev;
 	int event;
+	u8 buf[DP_RECEIVER_CAP_SIZE] = {};
 
 	event = mtk_dp_plug_state(mtk_dp) ? connector_status_connected :
 		connector_status_disconnected;
@@ -2132,6 +2134,12 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 			mtk_dp_sdp_stop_sending(mtk_dp);
 
 			mtk_dp_edid_free(mtk_dp);
+		} else {
+			drm_dp_read_dpcd_caps(&mtk_dp->aux, buf);
+			mtk_dp->train_info.link_rate =
+				min_t(int, MTK_DP_MAX_LINK_RATE, buf[DP_MAX_LINK_RATE]);
+			mtk_dp->train_info.lane_count =
+				min_t(int, MTK_DP_MAX_LANES, drm_dp_max_lane_count(buf));
 		}
 	}
 
@@ -2522,7 +2530,7 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 			"Can't enable bridge as connector state doesn't have a crtc\n");
 		return;
 	}
-	
+
 	crtc_state = drm_atomic_get_new_crtc_state(old_state->base.state, crtc);
 	if (!crtc_state) {
 		drm_err(mtk_dp->drm_dev,
@@ -2564,10 +2572,11 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	u32 rx_linkrate;
+	u32 bpp;
 
+	bpp = info->color_formats & DRM_COLOR_FORMAT_YCRCB422 ? 16 : 24;
 	rx_linkrate = (u32)mtk_dp->train_info.link_rate * 27000;
-
-	if (rx_linkrate * mtk_dp->train_info.lane_count < mode->clock * 24 / 8)
+	if (rx_linkrate * mtk_dp->train_info.lane_count < mode->clock * bpp / 8)
 		return MODE_CLOCK_HIGH;
 
 	if (mode->clock > 600000)
@@ -2579,9 +2588,96 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 	return MODE_OK;
 }
 
+static u32 *mtk_dp_bridge_atomic_get_output_bus_fmts(struct drm_bridge *bridge,
+						      struct drm_bridge_state *bridge_state,
+						      struct drm_crtc_state *crtc_state,
+						      struct drm_connector_state *conn_state,
+						      unsigned int *num_output_fmts)
+{
+	u32 *output_fmts;
+
+	*num_output_fmts = 0;
+	output_fmts = kcalloc(1, sizeof(*output_fmts), GFP_KERNEL);
+	if (!output_fmts)
+		return NULL;
+	*num_output_fmts = 1;
+	output_fmts[0] = MEDIA_BUS_FMT_FIXED;
+	return output_fmts;
+}
+
+static const u32 mt8195_input_fmts[] = {
+	MEDIA_BUS_FMT_RGB888_1X24,
+	MEDIA_BUS_FMT_YUV8_1X24,
+	MEDIA_BUS_FMT_YUYV8_1X16,
+};
+
+static u32 *mtk_dp_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
+						     struct drm_bridge_state *bridge_state,
+						     struct drm_crtc_state *crtc_state,
+						     struct drm_connector_state *conn_state,
+						     u32 output_fmt,
+						     unsigned int *num_input_fmts)
+{
+	u32 *input_fmts;
+	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
+	struct drm_display_mode *mode = &crtc_state->adjusted_mode;
+	struct drm_display_info *display_info = &conn_state->connector->display_info;
+	u32 rx_linkrate;
+	u32 bpp;
+
+	bpp = (display_info->color_formats & DRM_COLOR_FORMAT_YCRCB422) ? 16 : 24;
+	rx_linkrate = (u32)mtk_dp->train_info.link_rate * 27000;
+	*num_input_fmts = 0;
+	input_fmts = kcalloc(ARRAY_SIZE(mt8195_input_fmts), sizeof(*input_fmts), GFP_KERNEL);
+	if (!input_fmts)
+		return NULL;
+
+	*num_input_fmts = ARRAY_SIZE(mt8195_input_fmts);
+
+	memcpy(input_fmts, mt8195_input_fmts,
+	       sizeof(*input_fmts) * ARRAY_SIZE(mt8195_input_fmts));
+
+	if (((rx_linkrate * mtk_dp->train_info.lane_count) < (mode->clock * 24 / 8)) &&
+		((rx_linkrate * mtk_dp->train_info.lane_count) > (mode->clock * 16 / 8)) &&
+		(display_info->color_formats & DRM_COLOR_FORMAT_YCRCB422)) {
+		kfree(input_fmts);
+		input_fmts = kcalloc(1, sizeof(*input_fmts), GFP_KERNEL);
+		*num_input_fmts = 1;
+		input_fmts[0] = MEDIA_BUS_FMT_YUYV8_1X16;
+	}
+
+	return input_fmts;
+}
+
+static int mtk_dp_bridge_atomic_check(struct drm_bridge *bridge,
+				       struct drm_bridge_state *bridge_state,
+				       struct drm_crtc_state *crtc_state,
+				       struct drm_connector_state *conn_state)
+{
+	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
+	unsigned int input_bus_format;
+
+	input_bus_format = bridge_state->input_bus_cfg.format;
+
+	dev_info(mtk_dp->dev, "input format 0x%04x, output format 0x%04x\n",
+		bridge_state->input_bus_cfg.format,
+		bridge_state->output_bus_cfg.format);
+
+	mtk_dp->input_fmt = input_bus_format;
+	if (mtk_dp->input_fmt == MEDIA_BUS_FMT_YUYV8_1X16)
+		mtk_dp->info.format = MTK_DP_COLOR_FORMAT_YUV_422;
+	else 
+		mtk_dp->info.format = MTK_DP_COLOR_FORMAT_RGB_444;
+
+	return 0;
+}
+
 static const struct drm_bridge_funcs mtk_dp_bridge_funcs = {
+	.atomic_check = mtk_dp_bridge_atomic_check,
 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
+	.atomic_get_output_bus_fmts = mtk_dp_bridge_atomic_get_output_bus_fmts,
+	.atomic_get_input_bus_fmts = mtk_dp_bridge_atomic_get_input_bus_fmts,
 	.atomic_reset = drm_atomic_helper_bridge_reset,
 	.attach = mtk_dp_bridge_attach,
 	.detach = mtk_dp_bridge_detach,

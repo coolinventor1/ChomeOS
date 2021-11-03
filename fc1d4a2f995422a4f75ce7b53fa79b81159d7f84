@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ea5693_52a0bd8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-11-03T16:07:36Z",
+      "side": 1,
+      "message": "I\u0027m willing to bet this change can be abandoned. Sean, if this isn\u0027t being used, can you abandon this (and any related) changes?",
+      "revId": "fc1d4a2f995422a4f75ce7b53fa79b81159d7f84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77128996_42f7e97b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-11-04T02:02:51Z",
+      "side": 1,
+      "message": "I would split this CL in 3. Leave the removal of chromiumos_sb_eat_lsm_opts(), in this CL, but remove the changes in fs/namespace.c using 2 CLs:\n\nRevert commit 49a5a1360 (\"CHROMIUM: fs/namespace.c: WARN for old nosymfollow option\")\n\nand\n\nRevert commit 90a3c9336 (\"CHROMIUM: fs/namespace.c: Copy nosymfollow to flags\")\n\nIt will make rebasing easier.",
+      "revId": "de217ce1358e4b49dcd8965a20c46a9f575400e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

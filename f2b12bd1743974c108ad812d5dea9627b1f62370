@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "731aebf0_8294b9af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160860
+      },
+      "writtenOn": "2021-11-04T18:54:52Z",
+      "side": 1,
+      "message": "Gwendal - what\u0027s the plan with this CL? ",
+      "revId": "f2b12bd1743974c108ad812d5dea9627b1f62370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

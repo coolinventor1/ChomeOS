@@ -1,6 +1,6 @@
-/* SPDX-License-Identifier: GPL-2.0 */
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * Copyright (c) 2019 MediaTek Inc.
+ * Copyright (c) 2021 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -129,11 +129,5 @@
 #define RSZ_ETC_SIMILARITY_PROTECTION_GAINCONTROL_2_MASK  (0xFF3FFF00)
 #define RSZ_ETC_SIMILARITY_PROTECTION_GAINCONTROL_3_MASK  (0x7F0FF0F)
 #define RSZ_ETC_BLEND_MASK                                (0xFC000000)
-
-
-
-
-
-
 
 #endif // __MDP_REG_RSZ_H__

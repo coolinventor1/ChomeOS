@@ -34,6 +34,24 @@
       "parentUuid": "2ca31e3d_5253bf65",
       "revId": "99a1f4479cb53c7b545c4be4b1506563c053c3e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce22fd3_4700ea80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2021-11-04T20:26:00Z",
+      "side": 1,
+      "message": "We\u0027re cleaning up usages of the string \"nosymfollow\" mount option string throughout platform2 (https://buganizer.corp.google.com/issues/205048102): the current usage (passing both the flag and the mount option and relying on the LSM to parse out the string) limits login/other basic functionalities from working with an upstream kernel.\n\nI don\u0027t think any of the arcvm/manatee kernel trees use it, so it\u0027s mostly just to keep trees in sync and have a stronger guarantee that removing \"nosymfollow\" from the string options doesn\u0027t break anything. The -gw and -ht trees look more likely to use it though.",
+      "parentUuid": "4a6ff95a_585ed96a",
+      "revId": "99a1f4479cb53c7b545c4be4b1506563c053c3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

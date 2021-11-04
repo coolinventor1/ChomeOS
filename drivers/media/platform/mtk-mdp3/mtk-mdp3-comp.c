@@ -42,16 +42,16 @@ static int init_rdma(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 	/* Disable RSZ1 */
 	if (ctx->comp->id == MDP_RDMA0 && prz1)
 		MM_REG_WRITE_S(cmd, subsys_id, prz1->reg_base, PRZ_ENABLE,
-			     0x00000000, 0x00000001);
+			       0x00000000, 0x00000001);
 #endif
 
 	/* Reset RDMA */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_RESET, 0x00000001,
-		     0x00000001);
+		       0x00000001);
 	MM_REG_POLL_S(cmd, subsys_id, base, MDP_RDMA_MON_STA_1, 0x00600100,
-		    0x00600100);
+		      0x00600100);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_RESET, 0x00000000,
-		     0x00000001);
+		       0x00000001);
 	return 0;
 }
 
@@ -68,62 +68,62 @@ static int config_rdma_frame(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd,
 #if RDMA_SUPPORT_10BIT
 	if (block10bit)
 		MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_RESV_DUMMY_0,
-			     0x00000007, 0x00000007);
+			       0x00000007, 0x00000007);
 	else
 		MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_RESV_DUMMY_0,
-			     0x00000000, 0x00000007);
+		               0x00000000, 0x00000007);
 #endif
 	/* Setup smi control */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_GMCIF_CON,
-		     (1 <<  0) +
-		     (7 <<  4) + //burst type to 8
-		     (1 << 16),  //enable pre-ultra
-		     0x00030071);
+		       (1 <<  0) +
+		       (7 <<  4) + //burst type to 8
+		       (1 << 16),  //enable pre-ultra
+		       0x00030071);
 	/* Setup source frame info */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SRC_CON,  rdma->src_ctrl,
-		     0x03C8FE0F);
+		       0x03C8FE0F);
 #if RDMA_SUPPORT_10BIT
 	if (en_ufo) {
 		/* Setup source buffer base */
 		MM_REG_WRITE_S(cmd, subsys_id,
-			     base, MDP_RDMA_UFO_DEC_LENGTH_BASE_Y,
-			     rdma->ufo_dec_y, 0xFFFFFFFF);
+			       base, MDP_RDMA_UFO_DEC_LENGTH_BASE_Y,
+			       rdma->ufo_dec_y, 0xFFFFFFFF);
 		MM_REG_WRITE_S(cmd, subsys_id,
-			     base, MDP_RDMA_UFO_DEC_LENGTH_BASE_C,
-			     rdma->ufo_dec_c, 0xFFFFFFFF);
+			       base, MDP_RDMA_UFO_DEC_LENGTH_BASE_C,
+			       rdma->ufo_dec_c, 0xFFFFFFFF);
 		/* Set 10bit source frame pitch */
 		if (block10bit)
 			MM_REG_WRITE_S(cmd, subsys_id,
-				     base, MDP_RDMA_MF_BKGD_SIZE_IN_PXL,
-				     rdma->mf_bkgd_in_pxl, 0x001FFFFF);
+				       base, MDP_RDMA_MF_BKGD_SIZE_IN_PXL,
+				       rdma->mf_bkgd_in_pxl, 0x001FFFFF);
 	}
 #endif
-    MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_CON, rdma->control,
-             0x00001110);
+	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_CON, rdma->control,
+		       0x00001110);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_COMP_CON, rdma->comp_ctrl,
-		     rdma->comp_ctrl);
+		       rdma->comp_ctrl);
 	/* Setup source buffer base */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SRC_BASE_0, rdma->iova[0],
-		     0xFFFFFFFF);
+		       0xFFFFFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SRC_BASE_1, rdma->iova[1],
-		     0xFFFFFFFF);
+		       0xFFFFFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SRC_BASE_2, rdma->iova[2],
-		     0xFFFFFFFF);
+		       0xFFFFFFFF);
 	/* Setup source buffer end */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SRC_END_0,
-		     rdma->iova_end[0], 0xFFFFFFFF);
+		       rdma->iova_end[0], 0xFFFFFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SRC_END_1,
-		     rdma->iova_end[1], 0xFFFFFFFF);
+		       rdma->iova_end[1], 0xFFFFFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SRC_END_2,
-		     rdma->iova_end[2], 0xFFFFFFFF);
+		       rdma->iova_end[2], 0xFFFFFFFF);
 	/* Setup source frame pitch */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_MF_BKGD_SIZE_IN_BYTE,
-		     rdma->mf_bkgd, 0x001FFFFF);
+		       rdma->mf_bkgd, 0x001FFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SF_BKGD_SIZE_IN_BYTE,
-		     rdma->sf_bkgd, 0x001FFFFF);
+		       rdma->sf_bkgd, 0x001FFFFF);
 	/* Setup color transform */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_TRANSFORM_0,
-		     rdma->transform, 0x0F110000);
+		       rdma->transform, 0x0F110000);
 
 	return 0;
 }
@@ -141,37 +141,37 @@ static int config_rdma_subfrm(struct mdp_comp_ctx *ctx,
 
 	/* Enable RDMA */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_EN, 0x00000001,
-		     0x00000001);
+		       0x00000001);
 
 	/* Set Y pixel offset */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SRC_OFFSET_0,
-		     subfrm->offset[0], 0xFFFFFFFF);
+		       subfrm->offset[0], 0xFFFFFFFF);
 #if RDMA_SUPPORT_10BIT
 	/* Set 10bit UFO mode */
 	if (block10bit && en_ufo)
 		MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SRC_OFFSET_0_P,
-			     subfrm->offset_0_p, 0xFFFFFFFF);
+			       subfrm->offset_0_p, 0xFFFFFFFF);
 #endif
 	/* Set U pixel offset */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SRC_OFFSET_1,
-		     subfrm->offset[1], 0xFFFFFFFF);
+		       subfrm->offset[1], 0xFFFFFFFF);
 	/* Set V pixel offset */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_SRC_OFFSET_2,
-		     subfrm->offset[2], 0xFFFFFFFF);
+		       subfrm->offset[2], 0xFFFFFFFF);
 	/* Set source size */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_MF_SRC_SIZE, subfrm->src,
-		     0x1FFF1FFF);
+		       0x1FFF1FFF);
 	/* Set target size */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_MF_CLIP_SIZE,
-		     subfrm->clip, 0x1FFF1FFF);
+		       subfrm->clip, 0x1FFF1FFF);
 	/* Set crop offset */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_MF_OFFSET_1,
-		     subfrm->clip_ofst, 0x003F001F);
+		       subfrm->clip_ofst, 0x003F001F);
 
 #if RDMA_UPSAMPLE_REPEAT_ONLY
 	if ((csf->in.right - csf->in.left + 1) > 320)
 		MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_RESV_DUMMY_0,
-			     0x00000004, 0x00000004);
+			       0x00000004, 0x00000004);
 #endif
 
 	return 0;
@@ -191,7 +191,7 @@ static int wait_rdma_event(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 
 	/* Disable RDMA */
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_RDMA_EN, 0x00000000,
-		     0x00000001);
+		       0x00000001);
 	return 0;
 }
 
@@ -214,12 +214,12 @@ static int init_rsz(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 
 	/* Reset RSZ */
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_ENABLE, 0x00010000,
-		     0x00010000);
+		       0x00010000);
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_ENABLE, 0x00000000,
-		     0x00010000);
+		       0x00010000);
 	/* Enable RSZ */
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_ENABLE, 0x00000001,
-		     0x00000001);
+		       0x00000001);
 	return 0;
 }
 
@@ -232,25 +232,25 @@ static int config_rsz_frame(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd,
 
 #ifdef RSZ_ETC_CONTROL
 	MM_REG_WRITE_S(cmd, subsys_id, base, RSZ_ETC_CONTROL, 0,
-		     0xFFFFFFFF);
+		       0xFFFFFFFF);
 #endif
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_CONTROL_1, rsz->control1,
-		     0x03FFFDF3);
+		       0x03FFFDF3);
 	if (ctx->param->frame.bypass) {
 		/* Disable RSZ */
 		MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_ENABLE, 0x00000000,
-			     0x00000001);
+			       0x00000001);
 		return 0;
 	}
 
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_CONTROL_1, rsz->control1,
-		     0x07FF01F3);
+		       0x07FF01F3);
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_CONTROL_2, rsz->control2,
-		     0x0FFFC290);
+		       0x0FFFC290);
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_HORIZONTAL_COEFF_STEP,
-		     rsz->coeff_step_x, 0x007FFFFF);
+		       rsz->coeff_step_x, 0x007FFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_VERTICAL_COEFF_STEP,
-		     rsz->coeff_step_y, 0x007FFFFF);
+		       rsz->coeff_step_y, 0x007FFFFF);
 	return 0;
 }
 
@@ -262,29 +262,29 @@ static int config_rsz_subfrm(struct mdp_comp_ctx *ctx,
 	u16 subsys_id = ctx->comp->subsys_id;
 
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_CONTROL_2, subfrm->control2,
-		     0x00003800);
+		       0x00003800);
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_INPUT_IMAGE, subfrm->src,
-		     0xFFFFFFFF);
+		       0xFFFFFFFF);
 #if RSZ_DISABLE_DCM_SMALL_TILE
 	if ((csf->in.right - csf->in.left + 1) <= 16)
 		MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_CONTROL_1, 1 << 27,
-			     1 << 27);
+			       1 << 27);
 #endif
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_LUMA_HORIZONTAL_INTEGER_OFFSET,
-		     subfrm->luma_h_int_ofst, 0x0000FFFF);
+		       subfrm->luma_h_int_ofst, 0x0000FFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_LUMA_HORIZONTAL_SUBPIXEL_OFFSET,
-		     subfrm->luma_h_sub_ofst, 0x001FFFFF);
+		       subfrm->luma_h_sub_ofst, 0x001FFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_LUMA_VERTICAL_INTEGER_OFFSET,
-		     subfrm->luma_v_int_ofst, 0x0000FFFF);
+		       subfrm->luma_v_int_ofst, 0x0000FFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_LUMA_VERTICAL_SUBPIXEL_OFFSET,
-		     subfrm->luma_v_int_ofst, 0x001FFFFF);
+		       subfrm->luma_v_int_ofst, 0x001FFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_CHROMA_HORIZONTAL_INTEGER_OFFSET,
-		     subfrm->chroma_h_int_ofst, 0x001FFFFF);
+		       subfrm->chroma_h_int_ofst, 0x001FFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_CHROMA_HORIZONTAL_SUBPIXEL_OFFSET,
-		     subfrm->chroma_h_sub_ofst, 0x001FFFFF);
+		       subfrm->chroma_h_sub_ofst, 0x001FFFFF);
 
 	MM_REG_WRITE_S(cmd, subsys_id, base, PRZ_OUTPUT_IMAGE, subfrm->clip,
-		     0xFFFFFFFF);
+		       0xFFFFFFFF);
 
 	return 0;
 }
@@ -351,11 +351,11 @@ static int config_aal_subfrm(struct mdp_comp_ctx *ctx,
 	u16 subsys_id = ctx->comp->subsys_id;
 
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_AAL_SIZE,
-			subfrm->src, 0xFFFFFFFF);
+		       subfrm->src, 0xFFFFFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_AAL_OUTPUT_OFFSET,
-			subfrm->clip_ofst, 0x00FF00FF);
+		       subfrm->clip_ofst, 0x00FF00FF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_AAL_OUTPUT_SIZE,
-			subfrm->clip, 0xFFFFFFFF);
+		       subfrm->clip, 0xFFFFFFFF);
 
 	return 0;
 }
@@ -392,21 +392,21 @@ static int config_hdr_subfrm(struct mdp_comp_ctx *ctx,
 	u16 subsys_id = ctx->comp->subsys_id;
 
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_HDR_TILE_POS,
-			subfrm->win_size, MDP_HDR_TILE_POS_MASK);
+		       subfrm->win_size, MDP_HDR_TILE_POS_MASK);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_HDR_SIZE_0,
-			subfrm->src, 0x1FFF1FFF);
+		       subfrm->src, 0x1FFF1FFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_HDR_SIZE_1,
-			subfrm->clip_ofst0, 0x1FFF1FFF);
+		       subfrm->clip_ofst0, 0x1FFF1FFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_HDR_SIZE_2,
-			subfrm->clip_ofst1, 0x1FFF1FFF);
+		       subfrm->clip_ofst1, 0x1FFF1FFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_HDR_HIST_CTRL_0,
-			subfrm->hist_ctrl_0, 0x00001FFF);
+		       subfrm->hist_ctrl_0, 0x00001FFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_HDR_HIST_CTRL_1,
-			subfrm->hist_ctrl_1, 0x00001FFF);
+		       subfrm->hist_ctrl_1, 0x00001FFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_HDR_TOP,
-			subfrm->hdr_top, 0x00000060);
+		       subfrm->hdr_top, 0x00000060);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_HDR_HIST_ADDR,
-			subfrm->hist_addr, 0x00000200);
+		       subfrm->hist_addr, 0x00000200);
 
 	return 0;
 }
@@ -428,33 +428,33 @@ static int init_tdshp(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 	phys_addr_t base = ctx->comp->reg_base;
 	u16 subsys_id = ctx->comp->subsys_id;
 
-    MM_REG_WRITE_S(cmd, subsys_id, base, MDP_TDSHP_CTRL, 0x00000001,
-            0x00000001);
-    MM_REG_WRITE_S(cmd, subsys_id, base, MDP_HFG_CTRL, 0x00000000,
-            0x00000303);
-    MM_REG_WRITE_S(cmd, subsys_id, base, MDP_TDSHP_CFG, 0x00000001,
-            0x00000001);
+	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_TDSHP_CTRL, 0x00000001,
+		       0x00000001);
+	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_HFG_CTRL, 0x00000000,
+		       0x00000303);
+	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_TDSHP_CFG, 0x00000001,
+		       0x00000001);
 
 	return 0;
 }
 
 static int config_tdshp_subfrm(struct mdp_comp_ctx *ctx,
-			     struct mdp_cmd *cmd, u32 index)
+			       struct mdp_cmd *cmd, u32 index)
 {
 	const struct mdp_tdshp_subfrm *subfrm = &ctx->param->tdshp.subfrms[index];
 	phys_addr_t base = ctx->comp->reg_base;
 	u16 subsys_id = ctx->comp->subsys_id;
 
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_TDSHP_INPUT_SIZE,
-			subfrm->src, 0xFFFFFF);
+		       subfrm->src, 0xFFFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_TDSHP_OUTPUT_OFFSET,
-			subfrm->clip_ofst, 0xFFFFFF);
+		       subfrm->clip_ofst, 0xFFFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_TDSHP_OUTPUT_SIZE,
-			subfrm->clip, 0xFFFFFF);
+		       subfrm->clip, 0xFFFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_HIST_CFG_00,
-			subfrm->hist_cfg_0, 0xFFFFFFFF);
+		       subfrm->hist_cfg_0, 0xFFFFFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, MDP_HIST_CFG_00,
-			subfrm->hist_cfg_1, 0xFFFFFFFF);
+		       subfrm->hist_cfg_1, 0xFFFFFFFF);
 
 	return 0;
 }
@@ -485,16 +485,16 @@ static int init_color(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 }
 
 static int config_color_subfrm(struct mdp_comp_ctx *ctx,
-			     struct mdp_cmd *cmd, u32 index)
+			       struct mdp_cmd *cmd, u32 index)
 {
 	const struct mdp_color_subfrm *subfrm = &ctx->param->color.subfrms[index];
 	phys_addr_t base = ctx->comp->reg_base;
 	u16 subsys_id = ctx->comp->subsys_id;
 
 	MM_REG_WRITE_S(cmd, subsys_id, base, DISP_COLOR_INTERNAL_IP_WIDTH,
-			subfrm->src>>16, 0x3FFF);
+		       subfrm->src>>16, 0x3FFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, DISP_COLOR_INTERNAL_IP_HEIGHT,
-			subfrm->src&0xFFFF, 0x3FFF);
+		       subfrm->src&0xFFFF, 0x3FFF);
 
 	return 0;
 }
@@ -526,10 +526,10 @@ static int init_wrot(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 	/* Reset WROT */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_SOFT_RST, 0x01, 0x00000001);
 	MM_REG_POLL_S(cmd, subsys_id, base, VIDO_SOFT_RST_STAT, 0x01,
-		    0x00000001);
+		      0x00000001);
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_SOFT_RST, 0x00, 0x00000001);
 	MM_REG_POLL_S(cmd, subsys_id, base, VIDO_SOFT_RST_STAT, 0x00,
-		    0x00000001);
+		      0x00000001);
 	return 0;
 }
 
@@ -542,41 +542,41 @@ static int config_wrot_frame(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd,
 
 	/* Write frame base address */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_BASE_ADDR, wrot->iova[0],
-		     0xFFFFFFFF);
+		       0xFFFFFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_BASE_ADDR_C, wrot->iova[1],
-		     0xFFFFFFFF);
+		       0xFFFFFFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_BASE_ADDR_V, wrot->iova[2],
-		     0xFFFFFFFF);
+		       0xFFFFFFFF);
 	/* Write frame related registers */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_CTRL, wrot->control,
-		     0xF131510F);
+		       0xF131510F);
 	/* Write frame Y pitch */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_STRIDE, wrot->stride[0],
-		     0x0000FFFF);
+		       0x0000FFFF);
 	/* Write frame UV pitch */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_STRIDE_C, wrot->stride[1],
-		     0x0000FFFF);
+		       0x0000FFFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_STRIDE_V, wrot->stride[2],
-		     0x0000FFFF);
+		       0x0000FFFF);
 	/* Write matrix control */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_MAT_CTRL, wrot->mat_ctrl,
-		     0x000000F3);
+		       0x000000F3);
 
 	/* Set the fixed ALPHA as 0xFF */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_DITHER, 0xFF000000,
-		     0xFF000000);
+		       0xFF000000);
 	/* Set VIDO_EOL_SEL */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_RSV_1, 0x80000000,
-		     0x80000000);
+		       0x80000000);
 	/* Set VIDO_FIFO_TEST */
 	if (wrot->fifo_test != 0)
 		MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_FIFO_TEST,
-			     wrot->fifo_test, 0x00000FFF);
+			       wrot->fifo_test, 0x00000FFF);
 
 #if WROT_FILTER_CONSTRAINT
 	/* Filter enable */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_MAIN_BUF_SIZE, wrot->filter,
-		     0x00000077);
+		       0x00000077);
 #endif
 
 	return 0;
@@ -591,24 +591,24 @@ static int config_wrot_subfrm(struct mdp_comp_ctx *ctx,
 
 	/* Write Y pixel offset */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_OFST_ADDR,
-		     subfrm->offset[0], 0x0FFFFFFF);
+		       subfrm->offset[0], 0x0FFFFFFF);
 	/* Write U pixel offset */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_OFST_ADDR_C,
-		     subfrm->offset[1], 0x0FFFFFFF);
+		       subfrm->offset[1], 0x0FFFFFFF);
 	/* Write V pixel offset */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_OFST_ADDR_V,
-		     subfrm->offset[2], 0x0FFFFFFF);
+		       subfrm->offset[2], 0x0FFFFFFF);
 	/* Write source size */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_IN_SIZE, subfrm->src,
-		     0x1FFF1FFF);
+		       0x1FFF1FFF);
 	/* Write target size */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_TAR_SIZE, subfrm->clip,
-		     0x1FFF1FFF);
+		       0x1FFF1FFF);
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_CROP_OFST, subfrm->clip_ofst,
-		     0x1FFF1FFF);
+		       0x1FFF1FFF);
 
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_MAIN_BUF_SIZE,
-		     subfrm->main_buf, 0x1FFF7F00);
+		       subfrm->main_buf, 0x1FFF7F00);
 
 	/* Enable WROT */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_ROT_EN, 0x01, 0x00000001);
@@ -630,9 +630,8 @@ static int wait_wrot_event(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 #if WROT_FILTER_CONSTRAINT
 	/* Filter disable */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_MAIN_BUF_SIZE,
-		     (0 << 4) +
-		(0 << 0),
-		0x00000077);
+		       (0 << 4) + (0 << 0),
+		       0x00000077);
 #endif
 	/* Disable WROT */
 	MM_REG_WRITE_S(cmd, subsys_id, base, VIDO_ROT_EN, 0x00, 0x00000001);
@@ -664,15 +663,15 @@ static int init_isp(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 		/* Reset MDP_DL_ASYNC_TX */
 		/* Bit  3: MDP_DL_ASYNC_TX / MDP_RELAY */
 		MM_REG_WRITE_S(cmd, subsys_id, mmsys, MMSYS_SW0_RST_B, 0x0,
-			     0x00000008);
+			       0x00000008);
 		MM_REG_WRITE_S(cmd, subsys_id, mmsys, MMSYS_SW0_RST_B, 1 << 3,
-			     0x00000008);
+			       0x00000008);
 		/* Reset MDP_DL_ASYNC_RX */
 		/* Bit  10: MDP_DL_ASYNC_RX */
 		MM_REG_WRITE_S(cmd, subsys_id, mmsys, MMSYS_SW1_RST_B, 0x0,
-			     0x00000400);
+			       0x00000400);
 		MM_REG_WRITE_S(cmd, subsys_id, mmsys, MMSYS_SW1_RST_B, 1 << 10,
-			     0x00000400);
+			       0x00000400);
 
 		/* Enable sof mode */
 		//MM_REG_WRITE_S(cmd, subsys_id, mmsys, ISP_RELAY_CFG_WD, 0 << 31,
@@ -684,15 +683,15 @@ static int init_isp(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 		/* Reset MDP_DL_ASYNC2_TX */
 		/* Bit  4: MDP_DL_ASYNC2_TX / MDP_RELAY2 */
 		MM_REG_WRITE_S(cmd, subsys_id, mmsys, MMSYS_SW0_RST_B, 0x0,
-			     0x00000010);
+			       0x00000010);
 		MM_REG_WRITE_S(cmd, subsys_id, mmsys, MMSYS_SW0_RST_B, 1 << 4,
-			     0x00000010);
+			       0x00000010);
 		/* Reset MDP_DL_ASYNC2_RX */
 		/* Bit  11: MDP_DL_ASYNC2_RX */
 		MM_REG_WRITE_S(cmd, subsys_id, mmsys, MMSYS_SW1_RST_B, 0x0,
-			     0x00000800);
+			       0x00000800);
 		MM_REG_WRITE_S(cmd, subsys_id, mmsys, MMSYS_SW1_RST_B, 1 << 11,
-			     0x00000800);
+			       0x00000800);
 
 		/* Enable sof mode */
 		//MM_REG_WRITE_S(cmd, subsys_id, mmsys, IPU_RELAY_CFG_WD, 0 << 31,
@@ -975,12 +974,12 @@ static const struct mdp_comp_ops *mdp_comp_ops[MDP_COMP_TYPE_COUNT] = {
 	[MDP_COMP_TYPE_RSZ] =		&rsz_ops,
 	[MDP_COMP_TYPE_AAL] =		&aal_ops,
 	[MDP_COMP_TYPE_HDR] =		&hdr_ops,
-	[MDP_COMP_TYPE_TDSHP] =	&tdshp_ops,
-	[MDP_COMP_TYPE_COLOR] =	&color_ops,
+	[MDP_COMP_TYPE_TDSHP] =		&tdshp_ops,
+	[MDP_COMP_TYPE_COLOR] =		&color_ops,
 	[MDP_COMP_TYPE_WROT] =		&wrot_ops,
 	[MDP_COMP_TYPE_WDMA] =		NULL,
 	[MDP_COMP_TYPE_PATH] =		NULL,
-	[MDP_COMP_TYPE_CCORR] =	NULL,
+	[MDP_COMP_TYPE_CCORR] =		NULL,
 	[MDP_COMP_TYPE_IMGI] =		&imgi_ops,
 	[MDP_COMP_TYPE_EXTO] =		NULL,
 	[MDP_COMP_TYPE_DL_PATH] =	&camin_ops,
@@ -1017,56 +1016,56 @@ static const struct mdp_comp_match mdp_comp_matches[MDP_MAX_COMP_COUNT] = {
 };
 
 static const char * const gce_event_names[MDP_MAX_EVENT_COUNT] = {
-    [RDMA0_SOF]				= "RDMA0_SOF",
-    [RDMA1_SOF]				= "RDMA1_SOF",
-    [AAL0_SOF]				= "AAL0_SOF",
-    [AAL1_SOF]				= "AAL1_SOF",
-    [HDR0_SOF]				= "HDR0_SOF",
-    [HDR1_SOF]				= "HDR1_SOF",
-    [RSZ0_SOF]				= "RSZ0_SOF",
-    [RSZ1_SOF]				= "RSZ1_SOF",
-    [WROT0_SOF]				= "WROT0_SOF",
-    [WROT1_SOF]				= "WROT1_SOF",
-    [TDSHP0_SOF]			= "TDSHP0_SOF",
-    [TDSHP1_SOF]			= "TDSHP1_SOF",
-    [DL_RELAY0_SOF]		= "DL_RELAY0_SOF",
-    [DL_RELAY1_SOF]		= "DL_RELAY1_SOF",
-    [COLOR0_SOF]			= "COLOR0_SOF",
-    [COLOR1_SOF]			= "COLOR1_SOF",
-    [WROT1_FRAME_DONE]		= "WROT1_FRAME_DONE",
-    [WROT0_FRAME_DONE]		= "WROT0_FRAME_DONE",
-    [TDSHP1_FRAME_DONE]	= "TDSHP1_FRAME_DONE",
-    [TDSHP0_FRAME_DONE]	= "TDSHP0_FRAME_DONE",
-    [RSZ1_FRAME_DONE]		= "RSZ1_FRAME_DONE",
-    [RSZ0_FRAME_DONE]		= "RSZ0_FRAME_DONE",
-    [RDMA1_FRAME_DONE]		= "RDMA1_FRAME_DONE",
-    [RDMA0_FRAME_DONE]		= "RDMA0_FRAME_DONE",
-    [HDR1_FRAME_DONE]		= "HDR1_FRAME_DONE",
-    [HDR0_FRAME_DONE]		= "HDR0_FRAME_DONE",
-    [COLOR1_FRAME_DONE]	= "COLOR1_FRAME_DONE",
-    [COLOR0_FRAME_DONE]	= "COLOR0_FRAME_DONE",
-    [AAL1_FRAME_DONE]		= "AAL1_FRAME_DONE",
-    [AAL0_FRAME_DONE]		= "AAL0_FRAME_DONE",
-    [STREAM_DONE_0]		= "STREAM_DONE_0",
-    [STREAM_DONE_1]		= "STREAM_DONE_1",
-    [STREAM_DONE_2]		= "STREAM_DONE_2",
-    [STREAM_DONE_3]		= "STREAM_DONE_3",
-    [STREAM_DONE_4]		= "STREAM_DONE_4",
-    [STREAM_DONE_5]		= "STREAM_DONE_5",
-    [STREAM_DONE_6]		= "STREAM_DONE_6",
-    [STREAM_DONE_7]		= "STREAM_DONE_7",
-    [STREAM_DONE_8]		= "STREAM_DONE_8",
-    [STREAM_DONE_9]		= "STREAM_DONE_9",
-    [STREAM_DONE_10]		= "STREAM_DONE_10",
-    [STREAM_DONE_11]		= "STREAM_DONE_11",
-    [STREAM_DONE_12]		= "STREAM_DONE_12",
-    [STREAM_DONE_13]		= "STREAM_DONE_13",
-    [STREAM_DONE_14]		= "STREAM_DONE_14",
-    [STREAM_DONE_15]		= "STREAM_DONE_15",
-    [WROT1_SW_RST_DONE]	= "WROT1_SW_RST_DONE",
-    [WROT0_SW_RST_DONE]	= "WROT0_SW_RST_DONE",
-    [RDMA1_SW_RST_DONE]	= "RDMA1_SW_RST_DONE",
-    [RDMA0_SW_RST_DONE]	= "RDMA0_SW_RST_DONE",
+	[RDMA0_SOF]		= "RDMA0_SOF",
+	[RDMA1_SOF]		= "RDMA1_SOF",
+	[AAL0_SOF]		= "AAL0_SOF",
+	[AAL1_SOF]		= "AAL1_SOF",
+	[HDR0_SOF]		= "HDR0_SOF",
+	[HDR1_SOF]		= "HDR1_SOF",
+	[RSZ0_SOF]		= "RSZ0_SOF",
+	[RSZ1_SOF]		= "RSZ1_SOF",
+	[WROT0_SOF]		= "WROT0_SOF",
+	[WROT1_SOF]		= "WROT1_SOF",
+	[TDSHP0_SOF]		= "TDSHP0_SOF",
+	[TDSHP1_SOF]		= "TDSHP1_SOF",
+	[DL_RELAY0_SOF]		= "DL_RELAY0_SOF",
+	[DL_RELAY1_SOF]		= "DL_RELAY1_SOF",
+	[COLOR0_SOF]		= "COLOR0_SOF",
+	[COLOR1_SOF]		= "COLOR1_SOF",
+	[WROT1_FRAME_DONE]	= "WROT1_FRAME_DONE",
+	[WROT0_FRAME_DONE]	= "WROT0_FRAME_DONE",
+	[TDSHP1_FRAME_DONE]	= "TDSHP1_FRAME_DONE",
+	[TDSHP0_FRAME_DONE]	= "TDSHP0_FRAME_DONE",
+	[RSZ1_FRAME_DONE]	= "RSZ1_FRAME_DONE",
+	[RSZ0_FRAME_DONE]	= "RSZ0_FRAME_DONE",
+	[RDMA1_FRAME_DONE]	= "RDMA1_FRAME_DONE",
+	[RDMA0_FRAME_DONE]	= "RDMA0_FRAME_DONE",
+	[HDR1_FRAME_DONE]	= "HDR1_FRAME_DONE",
+	[HDR0_FRAME_DONE]	= "HDR0_FRAME_DONE",
+	[COLOR1_FRAME_DONE]	= "COLOR1_FRAME_DONE",
+	[COLOR0_FRAME_DONE]	= "COLOR0_FRAME_DONE",
+	[AAL1_FRAME_DONE]	= "AAL1_FRAME_DONE",
+	[AAL0_FRAME_DONE]	= "AAL0_FRAME_DONE",
+	[STREAM_DONE_0]		= "STREAM_DONE_0",
+	[STREAM_DONE_1]		= "STREAM_DONE_1",
+	[STREAM_DONE_2]		= "STREAM_DONE_2",
+	[STREAM_DONE_3]		= "STREAM_DONE_3",
+	[STREAM_DONE_4]		= "STREAM_DONE_4",
+	[STREAM_DONE_5]		= "STREAM_DONE_5",
+	[STREAM_DONE_6]		= "STREAM_DONE_6",
+	[STREAM_DONE_7]		= "STREAM_DONE_7",
+	[STREAM_DONE_8]		= "STREAM_DONE_8",
+	[STREAM_DONE_9]		= "STREAM_DONE_9",
+	[STREAM_DONE_10]	= "STREAM_DONE_10",
+	[STREAM_DONE_11]	= "STREAM_DONE_11",
+	[STREAM_DONE_12]	= "STREAM_DONE_12",
+	[STREAM_DONE_13]	= "STREAM_DONE_13",
+	[STREAM_DONE_14]	= "STREAM_DONE_14",
+	[STREAM_DONE_15]	= "STREAM_DONE_15",
+	[WROT1_SW_RST_DONE]	= "WROT1_SW_RST_DONE",
+	[WROT0_SW_RST_DONE]	= "WROT0_SW_RST_DONE",
+	[RDMA1_SW_RST_DONE]	= "RDMA1_SW_RST_DONE",
+	[RDMA0_SW_RST_DONE]	= "RDMA0_SW_RST_DONE",
 };
 
 static const struct of_device_id mdp_comp_dt_ids[] = {
@@ -1122,8 +1121,8 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 	int i, err;
 
 	if (comp->larb_dev) {
-	    err = pm_runtime_get_sync(comp->larb_dev);
-	    if (err < 0)
+		err = pm_runtime_get_sync(comp->larb_dev);
+		if (err < 0)
 			dev_err(dev,
 				"Failed to try get larb once, err %d. type:%d id:%d\n",
 				err, comp->type, comp->id);
@@ -1229,11 +1228,11 @@ static void __mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 	/* comp->dev_node = of_node_get(node); */
 	comp->regs = of_iomap(node, 0);
 	comp->reg_base = base;
-    for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
-        comp->clks[i] = of_clk_get(node, i);
-        if (IS_ERR(comp->clks[i]))
-            break;
-    }
+	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
+		comp->clks[i] = of_clk_get(node, i);
+		if (IS_ERR(comp->clks[i]))
+			break;
+	}
 }
 
 static int mdp_mm_init(struct mdp_dev *mdp,
@@ -1287,27 +1286,27 @@ static int mdp_comp_init(struct device *dev, struct mdp_dev *mdp,
 
     /* Only DMA capable components need the LARB property */
     comp->larb_dev = NULL;
-    if (comp->type != MDP_COMP_TYPE_RDMA &&
-        comp->type != MDP_COMP_TYPE_WROT &&
-        comp->type != MDP_COMP_TYPE_WDMA)
-        return 0;
+	if (comp->type != MDP_COMP_TYPE_RDMA &&
+	    comp->type != MDP_COMP_TYPE_WROT &&
+	    comp->type != MDP_COMP_TYPE_WDMA)
+	return 0;
 
-    larb_node = of_parse_phandle(node, "mediatek,larb", 0);
-    if (!larb_node) {
-        dev_err(dev, "Missing mediatek,larb phandle in %pOF node\n",
-            node);
-        return -EINVAL;
-    }
+	larb_node = of_parse_phandle(node, "mediatek,larb", 0);
+	if (!larb_node) {
+		dev_err(dev, "Missing mediatek,larb phandle in %pOF node\n",
+			node);
+		return -EINVAL;
+	}
 
-    larb_pdev = of_find_device_by_node(larb_node);
-    if (!larb_pdev) {
-        dev_warn(dev, "Waiting for larb device %pOF\n", larb_node);
-        of_node_put(larb_node);
-        return -EPROBE_DEFER;
-    }
-    of_node_put(larb_node);
+	larb_pdev = of_find_device_by_node(larb_node);
+	if (!larb_pdev) {
+		dev_warn(dev, "Waiting for larb device %pOF\n", larb_node);
+		of_node_put(larb_node);
+		return -EPROBE_DEFER;
+	}
+	of_node_put(larb_node);
 
-    comp->larb_dev = &larb_pdev->dev;
+	comp->larb_dev = &larb_pdev->dev;
 
 	return 0;
 }

@@ -797,10 +797,9 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc,
 	drm_panel_init(&panel->base, dev, &panel_simple_funcs, connector_type);
 
 	err = drm_panel_of_backlight(&panel->base);
-	if (err) {
-		err = -EPROBE_DEFER;
+	if (err)
 		goto disable_pm_runtime;
-	}
+
 	drm_panel_add(&panel->base);
 
 	return 0;

@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26e9eba3_8513d8f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-11-04T22:13:35Z",
+      "side": 1,
+      "message": "Oh, I think it\u0027s better to use chromium.org account by default:\n\n```\n(cros_sdk) $ git config --global user.email melhuishj@chromium.org\n(cros_sdk) $ git commit --amend --reset-author #also edit the sign-off-by\n(cros_sdk) $ repo upload . --cbr\n```",
+      "revId": "9fb060b0f4aff41b6f9b82de06760627700743be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d7ae3c3_ec955384",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3

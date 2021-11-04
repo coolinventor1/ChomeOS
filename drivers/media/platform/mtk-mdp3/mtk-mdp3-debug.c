@@ -118,7 +118,7 @@ static void mdp_init_module_base_VA(void)
 	} else
 		mdp_err("%s:MDP_RDMA node missing!\n", __func__);
 
-    mod_base_va->MDP_RDMA1 = mdp_alloc_reference_VA_by_name("mdp_rdma1");
+	mod_base_va->MDP_RDMA1 = mdp_alloc_reference_VA_by_name("mdp_rdma1");
 	mod_base_va->MDP_AAL0 = mdp_alloc_reference_VA_by_name("mdp_aal0");
 	mod_base_va->MDP_AAL1 = mdp_alloc_reference_VA_by_name("mdp_aal1");
 	mod_base_va->MDP_HDR0 = mdp_alloc_reference_VA_by_name("mdp_hdr0");
@@ -140,19 +140,19 @@ static void mdp_deinit_module_base_VA(void)
 	struct mdp_module_base_va *mod_base_va = &(g_mdp_debug.mdp_mod_base_va);
 
 	mdp_free_module_base_VA(mod_base_va->MDP_RDMA1);
-    mdp_free_module_base_VA(mod_base_va->MDP_AAL0);
-    mdp_free_module_base_VA(mod_base_va->MDP_AAL1);
-    mdp_free_module_base_VA(mod_base_va->MDP_HDR0);
-    mdp_free_module_base_VA(mod_base_va->MDP_HDR1);
-    mdp_free_module_base_VA(mod_base_va->MDP_RSZ0);
-    mdp_free_module_base_VA(mod_base_va->MDP_RSZ1);
-    mdp_free_module_base_VA(mod_base_va->MDP_WROT0);
-    mdp_free_module_base_VA(mod_base_va->MDP_WROT1);
-    mdp_free_module_base_VA(mod_base_va->MDP_TDSHP0);
-    mdp_free_module_base_VA(mod_base_va->MDP_TDSHP1);
-    mdp_free_module_base_VA(mod_base_va->MDP_COLOR0);
-    mdp_free_module_base_VA(mod_base_va->MDP_COLOR1);
-    mdp_free_module_base_VA(mod_base_va->SMI_LARB2);
+	mdp_free_module_base_VA(mod_base_va->MDP_AAL0);
+	mdp_free_module_base_VA(mod_base_va->MDP_AAL1);
+	mdp_free_module_base_VA(mod_base_va->MDP_HDR0);
+	mdp_free_module_base_VA(mod_base_va->MDP_HDR1);
+	mdp_free_module_base_VA(mod_base_va->MDP_RSZ0);
+	mdp_free_module_base_VA(mod_base_va->MDP_RSZ1);
+	mdp_free_module_base_VA(mod_base_va->MDP_WROT0);
+	mdp_free_module_base_VA(mod_base_va->MDP_WROT1);
+	mdp_free_module_base_VA(mod_base_va->MDP_TDSHP0);
+	mdp_free_module_base_VA(mod_base_va->MDP_TDSHP1);
+	mdp_free_module_base_VA(mod_base_va->MDP_COLOR0);
+	mdp_free_module_base_VA(mod_base_va->MDP_COLOR1);
+	mdp_free_module_base_VA(mod_base_va->SMI_LARB2);
 	memset(mod_base_va, 0, sizeof(struct mdp_module_base_va));
 }
 
@@ -290,207 +290,207 @@ static void mdp_dump_mmsys_config(void)
 	uint32_t value;
 	static const struct RegDef configRegisters[] = {
 		{0x000, "MMSYS_INTEN"},
-        {0x004, "MMSYS_INTSTA"},
-        {0x0F0, "MMSYS_MISC"},
-        {0x0F4, "MMSYS_MODULE_DBG"},
-        {0x0F8, "MMSYS_EMI_REQ_CTL"},
-        {0x0FC, "MMSYS_RPT"},
-        {0x100, "MMSYS_CG_CON0"},
-        {0x104, "MMSYS_CG_SET0"},
-        {0x108, "MMSYS_CG_CLR0"},
-        {0x110, "MMSYS_CG_CON1"},
-        {0x114, "MMSYS_CG_SET1"},
-        {0x118, "MMSYS_CG_CLR1"},
-        {0x120, "MMSYS_CG_CON2"},
-        {0x124, "MMSYS_CG_SET2"},
-        {0x128, "MMSYS_CG_CLR2"},
-        {0x130, "MMSYS_CG_CON3"},
-        {0x134, "MMSYS_CG_SET3"},
-        {0x138, "MMSYS_CG_CLR3"},
-        {0x140, "MMSYS_CG_CON4"},
-        {0x144, "MMSYS_CG_SET4"},
-        {0x148, "MMSYS_CG_CLR4"},
-        {0x150, "MMSYS_HW_DCM_1ST_DIS0"},
-        {0x154, "MMSYS_HW_DCM_1ST_DIS_SET0"},
-        {0x158, "MMSYS_HW_DCM_1ST_DIS_CLR0"},
-        {0x160, "MMSYS_HW_DCM_1ST_DIS1"},
-        {0x164, "MMSYS_HW_DCM_1ST_DIS_SET1"},
-        {0x168, "MMSYS_HW_DCM_1ST_DIS_CLR1"},
-        {0x170, "MMSYS_HW_DCM_1ST_DIS2"},
-        {0x174, "MMSYS_HW_DCM_1ST_DIS_SET2"},
-        {0x178, "MMSYS_HW_DCM_1ST_DIS_CLR2"},
-        {0x180, "MMSYS_HW_DCM_1ST_DIS3"},
-        {0x184, "MMSYS_HW_DCM_1ST_DIS_SET3"},
-        {0x188, "MMSYS_HW_DCM_1ST_DIS_CLR3"},
-        {0x190, "MMSYS_HW_DCM_1ST_DIS4"},
-        {0x194, "MMSYS_HW_DCM_1ST_DIS_SET4"},
-        {0x198, "MMSYS_HW_DCM_1ST_DIS_CLR4"},
-        {0x1a0, "MMSYS_HW_DCM_2ND_DIS0"},
-        {0x1a4, "MMSYS_HW_DCM_2ND_DIS_SET0"},
-        {0x1a8, "MMSYS_HW_DCM_2ND_DIS_CLR0"},
-        {0x1b0, "MMSYS_HW_DCM_2ND_DIS1"},
-        {0x1b4, "MMSYS_HW_DCM_2ND_DIS_SET1"},
-        {0x1b8, "MMSYS_HW_DCM_2ND_DIS_CLR1"},
-        {0x1c0, "MMSYS_HW_DCM_2ND_DIS2"},
-        {0x1c4, "MMSYS_HW_DCM_2ND_DIS_SET2"},
-        {0x1c8, "MMSYS_HW_DCM_2ND_DIS_CLR2"},
-        {0x1d0, "MMSYS_HW_DCM_2ND_DIS3"},
-        {0x1d4, "MMSYS_HW_DCM_2ND_DIS_SET3"},
-        {0x1d8, "MMSYS_HW_DCM_2ND_DIS_CLR3"},
-        {0x1e0, "MMSYS_HW_DCM_2ND_DIS4"},
-        {0x1e4, "MMSYS_HW_DCM_2ND_DIS_SET4"},
-        {0x1e8, "MMSYS_HW_DCM_2ND_DIS_CLR4"},
-        {0x700, "MMSYS_SW0_RST_B"},
-        {0x704, "MMSYS_SW1_RST_B"},
-        {0x708, "MMSYS_SW2_RST_B"},
-        {0x70c, "MMSYS_SW3_RST_B"},
-        {0x710, "MMSYS_SW4_RST_B"},
-        {0x1f0, "MMSYS_LCM_RST_B"},
-        {0x1f4, "MMSYS_PROC_TRACK_EMI_BUSY_CON"},
-        {0x200, "MDP_FAKE_ENG0_EN"},
-        {0x204, "MDP_FAKE_ENG0_RST"},
-        {0x208, "MDP_FAKE_ENG0_CON0"},
-        {0x20C, "MDP_FAKE_ENG0_CON1"},
-        {0x210, "MDP_FAKE_ENG0_RD_ADDR"},
-        {0x214, "MDP_FAKE_ENG0_WR_ADDR"},
-        {0x218, "MDP_FAKE_ENG0_STATE"},
-        {0x220, "MDP_FAKE_ENG1_EN"},
-        {0x224, "MDP_FAKE_ENG1_RST"},
-        {0x228, "MDP_FAKE_ENG1_CON0"},
-        {0x22C, "MDP_FAKE_ENG1_CON1"},
-        {0x230, "MDP_FAKE_ENG1_RD_ADDR"},
-        {0x234, "MDP_FAKE_ENG1_WR_ADDR"},
-        {0x238, "MDP_FAKE_ENG1_STATE"},
-        {0x240, "MMSYS_APMCU_GALS_ctrl"},
-        {0x300, "MMSYS_DEBUG_OUT_SEL"},
-        {0x400, "MMSYS_DUMMY0"},
-        {0x404, "MMSYS_DUMMY1"},
-        {0x408, "MMSYS_DUMMY2"},
-        {0x40C, "MMSYS_DUMMY3"},
-        {0x600, "MMSYS_MBIST_CON"},
-        {0x604, "MMSYS_MBIST_DONE0"},
-        {0x608, "MMSYS_MBIST_DONE1"},
-        {0x60C, "MMSYS_MBIST_HOLDB"},
-        {0x610, "MMSYS_MBIST_MODE0"},
-        {0x614, "MMSYS_MBIST_MODE1"},
-        {0x618, "MMSYS_MBIST_DIAG_SCANOUT0"},
-        {0x61C, "MMSYS_MBIST_DIAG_SCANOUT1"},
-        {0x620, "MMSYS_MBIST_FAIL0"},
-        {0x624, "MMSYS_MBIST_FAIL1"},
-        {0x628, "MMSYS_MBIST_FAIL2"},
-        {0x62C, "MMSYS_MBIST_FAIL3"},
-        {0x630, "MMSYS_MBIST_DEBUG"},
-        {0x638, "MMSYS_MBIST_PRE_FUSE"},
-        {0x640, "MMSYS_MBIST_BSEL0"},
-        {0x644, "MMSYS_MBIST_BSEL1"},
-        {0x660, "MMSYS_MBIST_HDEN0"},
-        {0x664, "MMSYS_MBIST_HDEN1"},
-        {0x668, "MMSYS_MBIST_HDEN2"},
-        {0x66C, "MMSYS_MBIST_HDEN3"},
-        {0x670, "MMSYS_MBIST_DREQ0"},
-        {0x674, "MMSYS_MBIST_DREQ1"},
-        {0x678, "MMSYS_MBIST_DREQ2"},
-        {0x67C, "MMSYS_MBIST_DREQ3"},
-        {0x680, "MMSYS_MBIST_DELSEL0"},
-        {0x684, "MMSYS_MBIST_DELSEL1"},
-        {0x688, "MMSYS_MBIST_DELSEL2"},
-        {0x68C, "MMSYS_MBIST_DELSEL3"},
-        {0x690, "MMSYS_MBIST_DELSEL4"},
-        {0x694, "MMSYS_MBIST_DELSEL5"},
-        {0x698, "MMSYS_MBIST_DELSEL6"},
-        {0x69C, "MMSYS_MBIST_DELSEL7"},
-        {0x6A0, "MMSYS_MBIST_DELSEL8"},
-        {0x6B0, "MMSYS_MBIST_DELSEL9"},
-        {0x6B4, "MMSYS_MBIST_DELSEL10"},
-        {0x6B8, "MMSYS_MBIST_DELSEL11"},
-        {0x6BC, "MMSYS_MBIST_DELSEL12"},
-        {0x6C0, "MMSYS_MBIST_DELSEL13"},
-        {0x6C4, "MMSYS_MBIST_DELSEL14"},
-        {0x6C8, "MMSYS_MBIST_DELSEL15"},
-        {0x720, "MMSYS_MBIST_DELSEL16"},
-        {0x724, "MMSYS_MBIST_DELSEL17"},
-        {0x728, "MMSYS_MBIST_DELSEL18"},
-        {0x72C, "MMSYS_MBIST_DELSEL19"},
-        {0x730, "MMSYS_MBIST_DELSEL20"},
-        {0x734, "MMSYS_MBIST_DELSEL21"},
-        {0x738, "MMSYS_MBIST_DELSEL22"},
-        {0x73C, "MMSYS_MBIST_DELSEL23"},
-        {0x740, "MMSYS_MBIST_DELSEL24"},
-        {0x744, "MMSYS_MBIST_DELSEL25"},
-        {0x748, "MMSYS_MBIST_DELSEL26"},
-        {0x74C, "MMSYS_MBIST_DELSEL27"},
-        {0x750, "MMSYS_MBIST_DELSEL28"},
-        {0x754, "MMSYS_MBIST_DELSEL29"},
-        {0x6D0, "MMSYS_MBIST_RP_RST_B"},
-        {0x6E0, "MMSYS_MBIST_RP_FAIL0"},
-        {0x6E4, "MMSYS_MBIST_RP_FAIL1"},
-        {0x6E8, "MMSYS_MBIST_RP_FAIL2"},
-        {0x6EC, "MMSYS_MBIST_RP_FAIL3"},
-        {0x6F0, "MMSYS_MBIST_RP_OK0"},
-        {0x6F4, "MMSYS_MBIST_RP_OK1"},
-        {0x6F8, "MMSYS_MBIST_RP_OK2"},
-        {0x6FC, "MMSYS_MBIST_RP_OK3"},
-        {0x804, "MMSYS_SMI_BIST"},
-        {0x808, "MMSYS_SMI_TX_IDLE"},
-        {0x8DC, "MMSYS_SMI_LARB_GREQ"},
-        {0x8F0, "MMSYS_HRT_WEIGHT_READ"},
-        {0x900, "MMSYS_PWR_METER_CTL0"},
-        {0x904, "MMSYS_PWR_METER_CTL1"},
-        {0x920, "MDP_DL_RELAY0_CFG_WD"},
-        {0x924, "MDP_DL_RELAY1_CFG_WD"},
-        {0x928, "MDP_DL_RELAY2_CFG_WD"},
-        {0x92c, "MDP_DL_RELAY3_CFG_WD"},
-        {0x930, "MDP_DL_RELAY0_CFG_RD"},
-        {0x934, "MDP_DL_RELAY1_CFG_RD"},
-        {0x938, "MDP_DL_RELAY2_CFG_RD"},
-        {0x93C, "MDP_DL_RELAY3_CFG_RD"},
-        {0x940, "MDP_DL_ASYNC_CFG_RD0"},
-        {0x948, "MDP_DL_ASYNC_CFG_RD1"},
-        {0x950, "MDP_DL_ASYNC1_CFG_RD0"},
-        {0x954, "MDP_DL_ASYNC1_CFG_RD1"},
-        {0x960, "MDP_DL_ASYNC2_CFG_RD0"},
-        {0x964, "MDP_DL_ASYNC2_CFG_RD1"},
-        {0x970, "MDP_DL_ASYNC3_CFG_RD0"},
-        {0x974, "MDP_DL_ASYNC3_CFG_RD1"},
-        {0xE00, "MMSYS_BUF_UNDERRUN"},
-        {0xE04, "MMSYS_BUF_UNDERRUN_ID"},
-        {0xF00, "MMSYS_MOUT_RST"},
-        {0xF10, "ISP0_MOUT_EN"},
-        {0xF14, "ISP1_MOUT_EN"},
-        {0xF20, "MDP_RDMA0_MOUT_EN"},
-        {0xF24, "MDP_RDMA1_MOUT_EN"},
-        {0xF30, "MDP_PQ0_SEL_IN"},
-        {0xF34, "MDP_PQ1_SEL_IN"},
-        {0xF70, "MDP_WROT0_SEL_IN"},
-        {0xF74, "MDP_WROT1_SEL_IN"},
-        {0xFD0, "MMSYS_MOUT_MASK0"},
-        {0xFD4, "MMSYS_MOUT_MASK1"},
-        {0xFD8, "MMSYS_MOUT_MASK2"},
-        {0xFE0, "MMSYS_DL_VALID0"},
-        {0xFE4, "MMSYS_DL_VALID1"},
-        {0xFE8, "MMSYS_DL_VALID2"},
-        {0xFF0, "MMSYS_DL_READY0"},
-        {0xFF4, "MMSYS_DL_READY1"},
-        {0xFF8, "MMSYS_DL_READY2"},
-        {0x770, "MMSYS_FUSE_0"},
-        {0x774, "MMSYS_FUSE_1"},
-        {0x778, "MMSYS_FUSE_2"},
-        {0x77C, "MMSYS_FUSE_3"},
-        {0x780, "MMSYS_FUSE_4"},
-        {0x784, "MMSYS_FUSE_5"},
-        {0x788, "MMSYS_FUSE_6"},
-        {0x78C, "MMSYS_FUSE_7"},
-        {0x790, "MMSYS_FUSE_8"},
-        {0x794, "MMSYS_FUSE_9"},
-        {0x798, "MMSYS_FUSE_10"},
-        {0x79C, "MMSYS_FUSE_11"},
-        {0x7A0, "MMSYS_FUSE_12"},
-        {0x7A4, "MMSYS_FUSE_13"},
-        {0x7A8, "MMSYS_FUSE_14"},
-        {0x7AC, "MMSYS_FUSE_15"},
-        {0x7B0, "MMSYS_FUSE_16"},
-        {0x7B4, "MMSYS_FUSE_CTRL"},
-        {0x6D4, "MMSYS_USE_DEFAULT_DELSEL"}
+		{0x004, "MMSYS_INTSTA"},
+		{0x0F0, "MMSYS_MISC"},
+		{0x0F4, "MMSYS_MODULE_DBG"},
+		{0x0F8, "MMSYS_EMI_REQ_CTL"},
+		{0x0FC, "MMSYS_RPT"},
+		{0x100, "MMSYS_CG_CON0"},
+		{0x104, "MMSYS_CG_SET0"},
+		{0x108, "MMSYS_CG_CLR0"},
+		{0x110, "MMSYS_CG_CON1"},
+		{0x114, "MMSYS_CG_SET1"},
+		{0x118, "MMSYS_CG_CLR1"},
+		{0x120, "MMSYS_CG_CON2"},
+		{0x124, "MMSYS_CG_SET2"},
+		{0x128, "MMSYS_CG_CLR2"},
+		{0x130, "MMSYS_CG_CON3"},
+		{0x134, "MMSYS_CG_SET3"},
+		{0x138, "MMSYS_CG_CLR3"},
+		{0x140, "MMSYS_CG_CON4"},
+		{0x144, "MMSYS_CG_SET4"},
+		{0x148, "MMSYS_CG_CLR4"},
+		{0x150, "MMSYS_HW_DCM_1ST_DIS0"},
+		{0x154, "MMSYS_HW_DCM_1ST_DIS_SET0"},
+		{0x158, "MMSYS_HW_DCM_1ST_DIS_CLR0"},
+		{0x160, "MMSYS_HW_DCM_1ST_DIS1"},
+		{0x164, "MMSYS_HW_DCM_1ST_DIS_SET1"},
+		{0x168, "MMSYS_HW_DCM_1ST_DIS_CLR1"},
+		{0x170, "MMSYS_HW_DCM_1ST_DIS2"},
+		{0x174, "MMSYS_HW_DCM_1ST_DIS_SET2"},
+		{0x178, "MMSYS_HW_DCM_1ST_DIS_CLR2"},
+		{0x180, "MMSYS_HW_DCM_1ST_DIS3"},
+		{0x184, "MMSYS_HW_DCM_1ST_DIS_SET3"},
+		{0x188, "MMSYS_HW_DCM_1ST_DIS_CLR3"},
+		{0x190, "MMSYS_HW_DCM_1ST_DIS4"},
+		{0x194, "MMSYS_HW_DCM_1ST_DIS_SET4"},
+		{0x198, "MMSYS_HW_DCM_1ST_DIS_CLR4"},
+		{0x1a0, "MMSYS_HW_DCM_2ND_DIS0"},
+		{0x1a4, "MMSYS_HW_DCM_2ND_DIS_SET0"},
+		{0x1a8, "MMSYS_HW_DCM_2ND_DIS_CLR0"},
+		{0x1b0, "MMSYS_HW_DCM_2ND_DIS1"},
+		{0x1b4, "MMSYS_HW_DCM_2ND_DIS_SET1"},
+		{0x1b8, "MMSYS_HW_DCM_2ND_DIS_CLR1"},
+		{0x1c0, "MMSYS_HW_DCM_2ND_DIS2"},
+		{0x1c4, "MMSYS_HW_DCM_2ND_DIS_SET2"},
+		{0x1c8, "MMSYS_HW_DCM_2ND_DIS_CLR2"},
+		{0x1d0, "MMSYS_HW_DCM_2ND_DIS3"},
+		{0x1d4, "MMSYS_HW_DCM_2ND_DIS_SET3"},
+		{0x1d8, "MMSYS_HW_DCM_2ND_DIS_CLR3"},
+		{0x1e0, "MMSYS_HW_DCM_2ND_DIS4"},
+		{0x1e4, "MMSYS_HW_DCM_2ND_DIS_SET4"},
+		{0x1e8, "MMSYS_HW_DCM_2ND_DIS_CLR4"},
+		{0x700, "MMSYS_SW0_RST_B"},
+		{0x704, "MMSYS_SW1_RST_B"},
+		{0x708, "MMSYS_SW2_RST_B"},
+		{0x70c, "MMSYS_SW3_RST_B"},
+		{0x710, "MMSYS_SW4_RST_B"},
+		{0x1f0, "MMSYS_LCM_RST_B"},
+		{0x1f4, "MMSYS_PROC_TRACK_EMI_BUSY_CON"},
+		{0x200, "MDP_FAKE_ENG0_EN"},
+		{0x204, "MDP_FAKE_ENG0_RST"},
+		{0x208, "MDP_FAKE_ENG0_CON0"},
+		{0x20C, "MDP_FAKE_ENG0_CON1"},
+		{0x210, "MDP_FAKE_ENG0_RD_ADDR"},
+		{0x214, "MDP_FAKE_ENG0_WR_ADDR"},
+		{0x218, "MDP_FAKE_ENG0_STATE"},
+		{0x220, "MDP_FAKE_ENG1_EN"},
+		{0x224, "MDP_FAKE_ENG1_RST"},
+		{0x228, "MDP_FAKE_ENG1_CON0"},
+		{0x22C, "MDP_FAKE_ENG1_CON1"},
+		{0x230, "MDP_FAKE_ENG1_RD_ADDR"},
+		{0x234, "MDP_FAKE_ENG1_WR_ADDR"},
+		{0x238, "MDP_FAKE_ENG1_STATE"},
+		{0x240, "MMSYS_APMCU_GALS_ctrl"},
+		{0x300, "MMSYS_DEBUG_OUT_SEL"},
+		{0x400, "MMSYS_DUMMY0"},
+		{0x404, "MMSYS_DUMMY1"},
+		{0x408, "MMSYS_DUMMY2"},
+		{0x40C, "MMSYS_DUMMY3"},
+		{0x600, "MMSYS_MBIST_CON"},
+		{0x604, "MMSYS_MBIST_DONE0"},
+		{0x608, "MMSYS_MBIST_DONE1"},
+		{0x60C, "MMSYS_MBIST_HOLDB"},
+		{0x610, "MMSYS_MBIST_MODE0"},
+		{0x614, "MMSYS_MBIST_MODE1"},
+		{0x618, "MMSYS_MBIST_DIAG_SCANOUT0"},
+		{0x61C, "MMSYS_MBIST_DIAG_SCANOUT1"},
+		{0x620, "MMSYS_MBIST_FAIL0"},
+		{0x624, "MMSYS_MBIST_FAIL1"},
+		{0x628, "MMSYS_MBIST_FAIL2"},
+		{0x62C, "MMSYS_MBIST_FAIL3"},
+		{0x630, "MMSYS_MBIST_DEBUG"},
+		{0x638, "MMSYS_MBIST_PRE_FUSE"},
+		{0x640, "MMSYS_MBIST_BSEL0"},
+		{0x644, "MMSYS_MBIST_BSEL1"},
+		{0x660, "MMSYS_MBIST_HDEN0"},
+		{0x664, "MMSYS_MBIST_HDEN1"},
+		{0x668, "MMSYS_MBIST_HDEN2"},
+		{0x66C, "MMSYS_MBIST_HDEN3"},
+		{0x670, "MMSYS_MBIST_DREQ0"},
+		{0x674, "MMSYS_MBIST_DREQ1"},
+		{0x678, "MMSYS_MBIST_DREQ2"},
+		{0x67C, "MMSYS_MBIST_DREQ3"},
+		{0x680, "MMSYS_MBIST_DELSEL0"},
+		{0x684, "MMSYS_MBIST_DELSEL1"},
+		{0x688, "MMSYS_MBIST_DELSEL2"},
+		{0x68C, "MMSYS_MBIST_DELSEL3"},
+		{0x690, "MMSYS_MBIST_DELSEL4"},
+		{0x694, "MMSYS_MBIST_DELSEL5"},
+		{0x698, "MMSYS_MBIST_DELSEL6"},
+		{0x69C, "MMSYS_MBIST_DELSEL7"},
+		{0x6A0, "MMSYS_MBIST_DELSEL8"},
+		{0x6B0, "MMSYS_MBIST_DELSEL9"},
+		{0x6B4, "MMSYS_MBIST_DELSEL10"},
+		{0x6B8, "MMSYS_MBIST_DELSEL11"},
+		{0x6BC, "MMSYS_MBIST_DELSEL12"},
+		{0x6C0, "MMSYS_MBIST_DELSEL13"},
+		{0x6C4, "MMSYS_MBIST_DELSEL14"},
+		{0x6C8, "MMSYS_MBIST_DELSEL15"},
+		{0x720, "MMSYS_MBIST_DELSEL16"},
+		{0x724, "MMSYS_MBIST_DELSEL17"},
+		{0x728, "MMSYS_MBIST_DELSEL18"},
+		{0x72C, "MMSYS_MBIST_DELSEL19"},
+		{0x730, "MMSYS_MBIST_DELSEL20"},
+		{0x734, "MMSYS_MBIST_DELSEL21"},
+		{0x738, "MMSYS_MBIST_DELSEL22"},
+		{0x73C, "MMSYS_MBIST_DELSEL23"},
+		{0x740, "MMSYS_MBIST_DELSEL24"},
+		{0x744, "MMSYS_MBIST_DELSEL25"},
+		{0x748, "MMSYS_MBIST_DELSEL26"},
+		{0x74C, "MMSYS_MBIST_DELSEL27"},
+		{0x750, "MMSYS_MBIST_DELSEL28"},
+		{0x754, "MMSYS_MBIST_DELSEL29"},
+		{0x6D0, "MMSYS_MBIST_RP_RST_B"},
+		{0x6E0, "MMSYS_MBIST_RP_FAIL0"},
+		{0x6E4, "MMSYS_MBIST_RP_FAIL1"},
+		{0x6E8, "MMSYS_MBIST_RP_FAIL2"},
+		{0x6EC, "MMSYS_MBIST_RP_FAIL3"},
+		{0x6F0, "MMSYS_MBIST_RP_OK0"},
+		{0x6F4, "MMSYS_MBIST_RP_OK1"},
+		{0x6F8, "MMSYS_MBIST_RP_OK2"},
+		{0x6FC, "MMSYS_MBIST_RP_OK3"},
+		{0x804, "MMSYS_SMI_BIST"},
+		{0x808, "MMSYS_SMI_TX_IDLE"},
+		{0x8DC, "MMSYS_SMI_LARB_GREQ"},
+		{0x8F0, "MMSYS_HRT_WEIGHT_READ"},
+		{0x900, "MMSYS_PWR_METER_CTL0"},
+		{0x904, "MMSYS_PWR_METER_CTL1"},
+		{0x920, "MDP_DL_RELAY0_CFG_WD"},
+		{0x924, "MDP_DL_RELAY1_CFG_WD"},
+		{0x928, "MDP_DL_RELAY2_CFG_WD"},
+		{0x92c, "MDP_DL_RELAY3_CFG_WD"},
+		{0x930, "MDP_DL_RELAY0_CFG_RD"},
+		{0x934, "MDP_DL_RELAY1_CFG_RD"},
+		{0x938, "MDP_DL_RELAY2_CFG_RD"},
+		{0x93C, "MDP_DL_RELAY3_CFG_RD"},
+		{0x940, "MDP_DL_ASYNC_CFG_RD0"},
+		{0x948, "MDP_DL_ASYNC_CFG_RD1"},
+		{0x950, "MDP_DL_ASYNC1_CFG_RD0"},
+		{0x954, "MDP_DL_ASYNC1_CFG_RD1"},
+		{0x960, "MDP_DL_ASYNC2_CFG_RD0"},
+		{0x964, "MDP_DL_ASYNC2_CFG_RD1"},
+		{0x970, "MDP_DL_ASYNC3_CFG_RD0"},
+		{0x974, "MDP_DL_ASYNC3_CFG_RD1"},
+		{0xE00, "MMSYS_BUF_UNDERRUN"},
+		{0xE04, "MMSYS_BUF_UNDERRUN_ID"},
+		{0xF00, "MMSYS_MOUT_RST"},
+		{0xF10, "ISP0_MOUT_EN"},
+		{0xF14, "ISP1_MOUT_EN"},
+		{0xF20, "MDP_RDMA0_MOUT_EN"},
+		{0xF24, "MDP_RDMA1_MOUT_EN"},
+		{0xF30, "MDP_PQ0_SEL_IN"},
+		{0xF34, "MDP_PQ1_SEL_IN"},
+		{0xF70, "MDP_WROT0_SEL_IN"},
+		{0xF74, "MDP_WROT1_SEL_IN"},
+		{0xFD0, "MMSYS_MOUT_MASK0"},
+		{0xFD4, "MMSYS_MOUT_MASK1"},
+		{0xFD8, "MMSYS_MOUT_MASK2"},
+		{0xFE0, "MMSYS_DL_VALID0"},
+		{0xFE4, "MMSYS_DL_VALID1"},
+		{0xFE8, "MMSYS_DL_VALID2"},
+		{0xFF0, "MMSYS_DL_READY0"},
+		{0xFF4, "MMSYS_DL_READY1"},
+		{0xFF8, "MMSYS_DL_READY2"},
+		{0x770, "MMSYS_FUSE_0"},
+		{0x774, "MMSYS_FUSE_1"},
+		{0x778, "MMSYS_FUSE_2"},
+		{0x77C, "MMSYS_FUSE_3"},
+		{0x780, "MMSYS_FUSE_4"},
+		{0x784, "MMSYS_FUSE_5"},
+		{0x788, "MMSYS_FUSE_6"},
+		{0x78C, "MMSYS_FUSE_7"},
+		{0x790, "MMSYS_FUSE_8"},
+		{0x794, "MMSYS_FUSE_9"},
+		{0x798, "MMSYS_FUSE_10"},
+		{0x79C, "MMSYS_FUSE_11"},
+		{0x7A0, "MMSYS_FUSE_12"},
+		{0x7A4, "MMSYS_FUSE_13"},
+		{0x7A8, "MMSYS_FUSE_14"},
+		{0x7AC, "MMSYS_FUSE_15"},
+		{0x7B0, "MMSYS_FUSE_16"},
+		{0x7B4, "MMSYS_FUSE_CTRL"},
+		{0x6D4, "MMSYS_USE_DEFAULT_DELSEL"}
 	};
 
 	if (!MMSYS_CONFIG_BASE) {
@@ -591,21 +591,21 @@ static void mdp_dump_rdma_common(volatile void __iomem *base, const char *label)
 	mdp_err("RDMA_MF_CLIP_SIZE: 0x%08x, RDMA_MF_OFFSET_1: 0x%08x\n",
 		value[4], value[5]);
 	mdp_err("RDMA_SRC_END_0: 0x%08x, RDMA_SRC_OFFSET_0: 0x%08x\n",
-		 value[6], value[7]);
+		value[6], value[7]);
 	mdp_err("RDMA_SRC_OFFSET_W_0: 0x%08x, RDMA_MON_STA_0: 0x%08x\n",
-		 value[8], value[9]);
+		value[8], value[9]);
 	mdp_err("RDMA_MON_STA_1: 0x%08x, RDMA_MON_STA_2: 0x%08x\n",
-		 value[10], value[11]);
+		value[10], value[11]);
 	mdp_err("RDMA_MON_STA_4: 0x%08x, RDMA_MON_STA_6: 0x%08x\n",
-		 value[12], value[13]);
+		value[12], value[13]);
 	mdp_err("RDMA_MON_STA_8: 0x%08x, RDMA_MON_STA_26: 0x%08x\n",
-		 value[14], value[15]);
+		value[14], value[15]);
 	mdp_err("RDMA_EN: 0x%08x, MDP_RDMA_COMP_CON: 0x%08x\n",
-		 value[16], value[17]);
+		value[16], value[17]);
 
 	/* parse state */
 	mdp_err("RDMA ack:%d req:%d\n", (value[9] & (1 << 11)) >> 11,
-		 (value[9] & (1 << 10)) >> 10);
+		(value[9] & (1 << 10)) >> 10);
 	state = (value[10] >> 8) & 0x7FF;
 	grep = (value[10] >> 20) & 0x1;
 	mdp_err("RDMA state: 0x%x (%s)\n", state, mdp_get_rdma_state(state));
@@ -711,49 +711,49 @@ static void mdp_dump_rot_common(volatile void __iomem *base, const char *label)
 	mdp_err("=============== [MDP] %s Status ===============\n",
 		label);
 	mdp_err("ROT_CTRL: 0x%08x, ROT_MAIN_BUF_SIZE: 0x%08x\n",
-		 value[0], value[1]);
+		value[0], value[1]);
 	mdp_err("ROT_SUB_BUF_SIZE: 0x%08x, ROT_TAR_SIZE: 0x%08x\n",
-		 value[2], value[3]);
+		value[2], value[3]);
 	mdp_err("ROT_BASE_ADDR: 0x%08x, ROT_OFST_ADDR: 0x%08x\n",
-		 value[4], value[5]);
+		value[4], value[5]);
 	mdp_err("ROT_DMA_PERF: 0x%08x, ROT_STRIDE: 0x%08x\n",
-		 value[6], value[7]);
+		value[6], value[7]);
 	mdp_err("ROT_IN_SIZE: 0x%08x, ROT_EOL: 0x%08x\n",
-		 value[8], value[9]);
+		value[8], value[9]);
 	mdp_err("ROT_DBUGG_1: 0x%08x, ROT_DEBUBG_2: 0x%08x\n",
-		 value[10], value[11]);
+		value[10], value[11]);
 	mdp_err("ROT_DBUGG_3: 0x%08x, ROT_DBUGG_4: 0x%08x\n",
-		 value[12], value[13]);
+		value[12], value[13]);
 	mdp_err("ROT_DEBUBG_5: 0x%08x, ROT_DBUGG_6: 0x%08x\n",
-		 value[14], value[15]);
+		value[14], value[15]);
 	mdp_err("ROT_DBUGG_7: 0x%08x, ROT_DEBUBG_8: 0x%08x\n",
-		 value[16], value[17]);
+		value[16], value[17]);
 	mdp_err("ROT_DBUGG_9: 0x%08x, ROT_DBUGG_A: 0x%08x\n",
-		 value[18], value[19]);
+		value[18], value[19]);
 	mdp_err("ROT_DEBUBG_B: 0x%08x, ROT_DBUGG_C: 0x%08x\n",
-		 value[20], value[21]);
+		value[20], value[21]);
 	mdp_err("ROT_DBUGG_D: 0x%08x, ROT_DEBUBG_E: 0x%08x\n",
-		 value[22], value[23]);
+		value[22], value[23]);
 	mdp_err("ROT_DBUGG_F: 0x%08x, ROT_DBUGG_10: 0x%08x\n",
-		 value[24], value[25]);
+		value[24], value[25]);
 	mdp_err("ROT_DEBUBG_11: 0x%08x, ROT_DEBUG_12: 0x%08x\n",
-		 value[26], value[27]);
+		value[26], value[27]);
 	mdp_err("ROT_DBUGG_13: 0x%08x, ROT_DBUGG_14: 0x%08x\n",
-		 value[28], value[29]);
+		value[28], value[29]);
 	mdp_err("ROT_DEBUG_15: 0x%08x, ROT_DBUGG_16: 0x%08x\n",
-		 value[30], value[31]);
+		value[30], value[31]);
 	mdp_err("ROT_DBUGG_17: 0x%08x, ROT_DEBUG_18: 0x%08x\n",
-		 value[32], value[33]);
+		value[32], value[33]);
 	mdp_err("ROT_DBUGG_19: 0x%08x, ROT_DBUGG_1A: 0x%08x\n",
-		 value[34], value[35]);
+		value[34], value[35]);
 	mdp_err("ROT_DEBUG_1B: 0x%08x, ROT_DBUGG_1C: 0x%08x\n",
-		 value[36], value[37]);
+		value[36], value[37]);
 	mdp_err("ROT_DBUGG_1D: 0x%08x, ROT_DEBUG_1E: 0x%08x\n",
-		 value[38], value[39]);
+		value[38], value[39]);
 	mdp_err("ROT_DBUGG_1F: 0x%08x, ROT_DBUGG_20: 0x%08x\n",
-		 value[40], value[41]);
+		value[40], value[41]);
 	mdp_err("ROT_DEBUG_21: 0x%08x\n",
-		 value[42]);
+		value[42]);
 	mdp_err("VIDO_INT: 0x%08x, VIDO_ROT_EN: 0x%08x\n",
 		value[43], value[44]);
 	mdp_err("VIDO_SOFT_RST: 0x%08x, VIDO_SOFT_RST_STAT: 0x%08x\n",
@@ -833,9 +833,9 @@ static void mdp_dump_rsz(volatile void __iomem *base, const char *label)
 	mdp_err("=============== [MDP] %s Status ===============\n",
 		label);
 	mdp_err("RSZ_CONTROL_1: 0x%08x, RSZ_CONTROL_2: 0x%08x\n",
-		 value[0], value[1]);
+		value[0], value[1]);
 	mdp_err("RSZ_INPUT_IMAGE: 0x%08x, RSZ_OUTPUT_IMAGE: 0x%08x\n",
-		 value[2], value[3]);
+		value[2], value[3]);
 	mdp_err("RSZ_HORIZONTAL_COEFF_STEP: 0x%08x\n", value[4]);
 	mdp_err("RSZ_VERTICAL_COEFF_STEP: 0x%08x\n", value[5]);
 	mdp_err

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3302d38_e2be7833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2021-11-04T00:40:01Z",
+      "side": 1,
+      "message": "trogdor is not relevant for this codepath (not Intel WiFi), so extra tests on trogdor would not change the test coverage. No point in being held up by b/204904353\n\nLet\u0027s submit.",
+      "revId": "019688b6e69910bdb5d7a8867fc1a1daba173e96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

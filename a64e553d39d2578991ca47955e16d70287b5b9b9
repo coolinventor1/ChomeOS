@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0985d0_fd21fae0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-11-04T22:07:18Z",
+      "side": 1,
+      "message": "LGTM to send upstream. Abhishek, any comment?",
+      "revId": "a64e553d39d2578991ca47955e16d70287b5b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

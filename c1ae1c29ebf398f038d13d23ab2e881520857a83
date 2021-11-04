@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f85f608_9f61369c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413548
+      },
+      "writtenOn": "2021-11-04T14:36:38Z",
+      "side": 1,
+      "message": "I think within the same repo and just 2 commits simple relation chain will suffice. From what I understand, the request is to swap the DT and driver CL\u0027s (driver should be a parent.\n\nAlexandru, please confirm.",
+      "parentUuid": "464b3123_48e27876",
+      "revId": "c1ae1c29ebf398f038d13d23ab2e881520857a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fea42cc2_3b671aad",
         "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
         "patchSetId": 1
@@ -49,6 +67,24 @@
       "writtenOn": "2021-11-04T07:20:44Z",
       "side": 1,
       "message": "This change probably has to be made on something chameleonv3 specific. Not all mercury_aa1 modules contain a chameleon IP block. Stand by for a bug for this.",
+      "revId": "c1ae1c29ebf398f038d13d23ab2e881520857a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c5a67c_de07480e",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413548
+      },
+      "writtenOn": "2021-11-04T14:36:38Z",
+      "side": 1,
+      "message": "I agree. socfpga_arria10.dtsi is a common file for the arria10 family and also the socfpga_arria10_mercury_aa1.dts seems to be too generic. I propose to include the latter in a dedicated device tree for ChameleonV3 (e.g. socfpga_arria10_chameleonv3.dts) and put there all custom stuff related solely to this platform (this sound node, video driver description, etc.).",
+      "parentUuid": "fea42cc2_3b671aad",
       "revId": "c1ae1c29ebf398f038d13d23ab2e881520857a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca31e3d_5253bf65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2021-11-04T17:07:42Z",
+      "side": 1,
+      "message": "I\u0027m not opposed to cherry picking these to all the branches, but is this driven by any specific need?  If manatee and arcvm and so on aren\u0027t going to make use of the nosymfollow option, this code won\u0027t be of any benefit to them.",
+      "revId": "99a1f4479cb53c7b545c4be4b1506563c053c3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

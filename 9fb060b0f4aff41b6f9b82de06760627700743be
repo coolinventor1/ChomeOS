@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d7ae3c3_ec955384",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-11-04T21:39:28Z",
+      "side": 1,
+      "message": "You may want to add a bit of explanation how/when the race might happen. The description will help upstream reviewers understand.",
+      "revId": "9fb060b0f4aff41b6f9b82de06760627700743be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80437c56_b82e7fb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-11-04T21:39:28Z",
+      "side": 1,
+      "message": "If you\u0027re using patman, you may want to add \"Series-to: linux-bluetooth@vger.kernel.org\" (go/bt-upstreaming#annotating-your-commits-to-work-with-patman).\n\nUsing patman is optional but it can help upstreaming easier for complex patches.\n\nThis patch is actually quite simple so probably manual `git send-email` is enough, so I leave it to you which way you want to send the patch to upstream.",
+      "revId": "9fb060b0f4aff41b6f9b82de06760627700743be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

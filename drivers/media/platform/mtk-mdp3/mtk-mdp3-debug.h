@@ -22,8 +22,8 @@
 
 struct mdp_func_struct {
 	void (*mdp_dump_mmsys_config)(void);
-	void (*mdp_dump_rsz)(void __iomem *base, const char *label);
-	void (*mdp_dump_tdshp)(void __iomem *base, const char *label);
+	void (*mdp_dump_rsz)(volatile void __iomem *base, const char *label);
+	void (*mdp_dump_tdshp)(volatile void __iomem *base, const char *label);
 	uint32_t (*mdp_rdma_get_src_base_addr)(void);
 	uint32_t (*mdp_wrot_get_reg_offset_dst_addr)(void);
 	uint32_t (*mdp_wdma_get_reg_offset_dst_addr)(void);

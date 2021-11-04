@@ -34,6 +34,24 @@
       "parentUuid": "b114c6ef_b1e339d8",
       "revId": "d3f61abb9da3a3ff334d9619651a021461fb0da6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88237cff_c3a63bd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473294
+      },
+      "writtenOn": "2021-11-04T10:58:07Z",
+      "side": 1,
+      "message": "The current solution contains many changes compared to the previous draft version. Comments from the previous review may not be applicable to this final version.",
+      "parentUuid": "3f507a3d_e5c8c172",
+      "revId": "d3f61abb9da3a3ff334d9619651a021461fb0da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

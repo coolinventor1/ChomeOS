@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b989e0_7970e847",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-04T21:05:31Z",
+      "side": 1,
+      "message": "Context conflict because we don\u0027t have commit f026e431cf86 (\"drm/msm: Convert to Linux IRQ interfaces\").\n\nBACKPORT LGTM.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "7e616a6ec93f5e831db8c0383af0026531a1705f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

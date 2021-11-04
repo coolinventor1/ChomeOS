@@ -11,7 +11,7 @@
 #define CMDQ_ADDR_HIGH(addr) ((u32)(((addr) >> 16) & GENMASK(31, 0)))
 #endif
 #ifndef CMDQ_ADDR_LOW
-#define CMDQ_ADDR_LOW(addr)	 ((u16)(addr & 0xFFFF) | BIT(1))
+#define CMDQ_ADDR_LOW(addr)	 ((u16)((addr) & (0xFFFF)) | BIT(1))
 #endif
 #define UNUSED(x) (void)(x)
 
@@ -36,9 +36,9 @@
 do{ \
     UNUSED(id); \
     cmdq_pkt_assign(cmd->pkt, CMDQ_THR_SPR_0, \
-        CMDQ_ADDR_HIGH(base+ofst)); \
+        CMDQ_ADDR_HIGH((base)+(ofst))); \
 	cmdq_pkt_write_s_mask_value(cmd->pkt, CMDQ_THR_SPR_0, \
-		CMDQ_ADDR_LOW(base+ofst), (val), (mask), ##__VA_ARGS__); \
+		CMDQ_ADDR_LOW((base)+(ofst)), (val), (mask), ##__VA_ARGS__); \
 }while(0)
 
 #define MM_REG_WAIT(cmd, evt) \

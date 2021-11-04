@@ -1,3 +1,9 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/*
+ * Copyright (c) 2021 MediaTek Inc.
+ * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
+ */
+
 #ifndef __MDP_REG_COLOR_H__
 #define __MDP_REG_COLOR_H__
 #include "mmsys_reg_base.h"

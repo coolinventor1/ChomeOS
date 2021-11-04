@@ -67,6 +67,24 @@
       "message": "FYI, upstream also has aosp_do_open here. Guard them both with this if",
       "revId": "a64e553d39d2578991ca47955e16d70287b5b9b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48871483_5fb2c3dd",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2021-11-04T23:57:35Z",
+      "side": 1,
+      "message": "Checking out bluetooth-next branch in gerrit may help in this process: https://crrev.com/i/4235420.",
+      "parentUuid": "4b73b99f_1fdfc7aa",
+      "revId": "a64e553d39d2578991ca47955e16d70287b5b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -330,7 +330,7 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	struct mtk_drm_private *private = drm->dev_private;
 	struct mtk_drm_private *priv_n;
 	struct device *dma_dev = NULL;
-	int ret, i, j;
+	int ret, i, j, k;
 
 	ret = drmm_mode_config_init(drm);
 	if (ret)
@@ -374,6 +374,20 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 				if (!dma_dev)
 					dma_dev = priv_n->ddp_comp[priv_n->data->main_path[0]].dev;
 
+				for (k = 0; k < priv_n->data->main_len; k++) {
+					struct device_link *link;
+					unsigned int comp_id;
+
+					/* add devlink to comp dev, make sure pm_suspend/resume order is correct */
+					comp_id = priv_n->data->main_path[k];
+					link = device_link_add(drm->dev, priv_n->ddp_comp[comp_id].dev,
+				       DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
+					if (!link) {
+						dev_err(drm->dev, "Unable to link dev=%s\n",
+							dev_name(priv_n->ddp_comp[comp_id].dev));
+					}
+				}
+
 				continue;
 			} else if (i == 1 && priv_n->data->ext_len) {
 				ret = mtk_drm_crtc_create(drm, priv_n->data->ext_path,
@@ -384,6 +398,20 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 				if (!dma_dev)
 					dma_dev = priv_n->ddp_comp[priv_n->data->ext_path[0]].dev;
 
+				for (k = 0; k < priv_n->data->ext_len; k++) {
+					struct device_link *link;
+					unsigned int comp_id;
+
+					/* add devlink to comp dev, make sure pm_suspend/resume order is correct */
+					comp_id = priv_n->data->ext_path[k];
+					link = device_link_add(drm->dev, priv_n->ddp_comp[comp_id].dev,
+				       DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
+					if (!link) {
+						dev_err(drm->dev, "Unable to link dev=%s\n",
+							dev_name(priv_n->ddp_comp[comp_id].dev));
+					}
+				}
+
 				continue;
 			} else if (i == 2 && priv_n->data->third_len) {
 				ret = mtk_drm_crtc_create(drm, priv_n->data->third_path,
@@ -393,6 +421,20 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 
 				if (!dma_dev)
 					dma_dev = priv_n->ddp_comp[priv_n->data->third_path[0]].dev;
+
+				for (k = 0; k < priv_n->data->third_len; k++) {
+					struct device_link *link;
+					unsigned int comp_id;
+
+					/* add devlink to comp dev, make sure pm_suspend/resume order is correct */
+					comp_id = priv_n->data->main_path[k];
+					link = device_link_add(drm->dev, priv_n->ddp_comp[comp_id].dev,
+				       DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
+					if (!link) {
+						dev_err(drm->dev, "Unable to link dev=%s\n",
+							dev_name(priv_n->ddp_comp[comp_id].dev));
+					}
+				}
 
 				continue;
 			}
@@ -446,6 +488,13 @@ put_mutex_dev:
 
 static void mtk_drm_kms_deinit(struct drm_device *drm)
 {
+	struct mtk_drm_private *private = dev_get_drvdata(drm->dev);
+	int i = 0;
+
+	for (i = 0; i < DDP_COMPONENT_ID_MAX; i++)
+		if (private->ddp_comp[i].dev)
+			device_link_remove(drm->dev, private->ddp_comp[i].dev);
+
 	drm_kms_helper_poll_fini(drm);
 	drm_atomic_helper_shutdown(drm);
 

@@ -52,6 +52,80 @@
       "parentUuid": "3f507a3d_e5c8c172",
       "revId": "d3f61abb9da3a3ff334d9619651a021461fb0da6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2a9392_92b2846a",
+        "filename": "sound/soc/intel/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1413548
+      },
+      "writtenOn": "2021-11-04T15:20:18Z",
+      "side": 1,
+      "message": "Please add dependency on OF",
+      "revId": "d3f61abb9da3a3ff334d9619651a021461fb0da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db4340b_8b08779c",
+        "filename": "sound/soc/intel/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1413548
+      },
+      "writtenOn": "2021-11-04T15:20:18Z",
+      "side": 1,
+      "message": "Please shift this line to keep alphabetical sorting.",
+      "revId": "d3f61abb9da3a3ff334d9619651a021461fb0da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8cebb21_5a15a189",
+        "filename": "sound/soc/intel/arria10/chv3-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1413548
+      },
+      "writtenOn": "2021-11-04T15:20:18Z",
+      "side": 1,
+      "message": "Because this section is helpful for debugging the HW buffer contents, in the final version it should be removed or at least compiled out, using a dedicated ifdef (e.g. CHV3_COPY_TO_USER_DEBUG).\n\nFor now please extend the comment to make the purpose of the section fully clear.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 14
+      },
+      "revId": "d3f61abb9da3a3ff334d9619651a021461fb0da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "970305e2_0ecbdf37",
+        "filename": "sound/soc/intel/arria10/chv3-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1413548
+      },
+      "writtenOn": "2021-11-04T15:20:18Z",
+      "side": 1,
+      "message": "Please remove the ifdef and see my comment in Kconfig - currently if CONFIG_OF is not set the kernel compilation will fail.",
+      "revId": "d3f61abb9da3a3ff334d9619651a021461fb0da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "383d2da7_833a43e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-11-04T22:46:21Z",
+      "side": 1,
+      "message": "nit: After you remove the PRE-UPSTREAM when you send it, title should be like this IMO\n\nbluetooth: Don\u0027t initialize msft/aosp when using user channel",
+      "revId": "a64e553d39d2578991ca47955e16d70287b5b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9505f084_bec1faf3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-11-04T22:46:21Z",
+      "side": 1,
+      "message": "Upstream will probably want to see a btmon trace when the issue occurs. \n\nYou should paste the btmon output in the bug report (comment#1) in either the cover letter or as a commit message when sending it upstream.",
+      "revId": "a64e553d39d2578991ca47955e16d70287b5b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fa0985d0_fd21fae0",
@@ -14,6 +48,23 @@
       "writtenOn": "2021-11-04T22:07:18Z",
       "side": 1,
       "message": "LGTM to send upstream. Abhishek, any comment?",
+      "revId": "a64e553d39d2578991ca47955e16d70287b5b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b73b99f_1fdfc7aa",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-11-04T22:46:21Z",
+      "side": 1,
+      "message": "FYI, upstream also has aosp_do_open here. Guard them both with this if",
       "revId": "a64e553d39d2578991ca47955e16d70287b5b9b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

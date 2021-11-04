@@ -16,6 +16,23 @@
       "message": "Tested with tryjob built with Core64SP, builds successfully and fixes bug from http://issuetracker.google.com/196867609.",
       "revId": "3c8ac3c1324d0a2f8509d712f5569e29f62b7dde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7479296_88852ead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2021-11-04T00:42:26Z",
+      "side": 1,
+      "message": "trogdor is not relevant for this codepath (not Intel WiFi), so extra tests on trogdor would not change the test coverage. No point in being held up by b/204904353\n\nLet\u0027s submit.",
+      "revId": "3c8ac3c1324d0a2f8509d712f5569e29f62b7dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

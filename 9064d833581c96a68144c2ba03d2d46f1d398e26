@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c33bc3_c86f0eba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-11-04T12:47:15Z",
+      "side": 1,
+      "message": "Hi reviewers, upstream demands some changes:\nNow the decision of doing RNR or not is up to the userspace. Userspace are to send status \"DONT_CARE\" if the kernel asks for an unknown device name which has timed out the previous RNR.\n\nPlease review this series of patches and also the userspace: crrev/c/3261424.\n\nThanks!",
+      "revId": "9064d833581c96a68144c2ba03d2d46f1d398e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -11,9 +11,9 @@
 #define CMDQ_ADDR_HIGH(addr) ((u32)(((addr) >> 16) & GENMASK(31, 0)))
 #endif
 #ifndef CMDQ_ADDR_LOW
-#define CMDQ_ADDR_LOW(addr)	 ((u16)((addr) & (0xFFFF)) | BIT(1))
+#define CMDQ_ADDR_LOW(addr) ((u16)((addr) & (0xFFFF)) | BIT(1))
 #endif
-#define UNUSED(x) (void)(x)
+#define UNUSED(x) ((void)(x))
 
 #define CMDQ_THR_SPR_0	(0)
 #define CMDQ_THR_SPR_1	(1)
@@ -33,13 +33,13 @@
 			(0xffffffff) : (mask), ##__VA_ARGS__)
 
 #define MM_REG_WRITE_S(cmd, id, base, ofst, val, mask, ...) \
-do{ \
-    UNUSED(id); \
-    cmdq_pkt_assign(cmd->pkt, CMDQ_THR_SPR_0, \
-        CMDQ_ADDR_HIGH((base)+(ofst))); \
-	cmdq_pkt_write_s_mask_value(cmd->pkt, CMDQ_THR_SPR_0, \
-		CMDQ_ADDR_LOW((base)+(ofst)), (val), (mask), ##__VA_ARGS__); \
-}while(0)
+	do{ \
+		UNUSED(id); \
+		cmdq_pkt_assign(cmd->pkt, CMDQ_THR_SPR_0, \
+			CMDQ_ADDR_HIGH(addr)((base)+(ofst))); \
+		cmdq_pkt_write_s_mask_value(cmd->pkt, CMDQ_THR_SPR_0, \
+			CMDQ_ADDR_LOW(addr)((base)+(ofst)), (val), (mask), ##__VA_ARGS__); \
+	}while(0)
 
 #define MM_REG_WAIT(cmd, evt) \
 	cmdq_pkt_wfe(cmd->pkt, cmd->event[(evt)])
@@ -62,9 +62,9 @@ do{ \
 			(0xffffffff) : (mask), ##__VA_ARGS__)
 
 #define MM_REG_POLL_S(cmd, id, base, ofst, val, mask, ...) \
-do{ \
-    UNUSED(id); \
-    cmdq_pkt_poll_addr(cmd->pkt, val, ((base) + (ofst)), mask, GCE_GPR_R14); \
-}while(0)
+	do{ \
+		UNUSED(x)(id); \
+		cmdq_pkt_poll_addr(cmd->pkt, val, ((base) + (ofst)), mask, GCE_GPR_R14); \
+	}while(0)
 
 #endif  // __MM_REG_BASE_H__

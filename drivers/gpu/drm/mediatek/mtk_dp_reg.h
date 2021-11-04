@@ -10,6 +10,28 @@
 # define MTK_DP_SIP_ATF_VIDEO_UNMUTE 0x20
 # define MTK_DP_SIP_ATF_EDP_VIDEO_UNMUTE 0x21
 
+#define DP_PHY_GLB_BIAS_GEN_00 0x0000
+# define RG_XTP_GLB_BIAS_INTR_CTRL (0x1f << 16)
+
+#define DP_PHY_GLB_DPAUX_TX  0x0008
+# define RG_CKM_PT0_CKTX_IMPSEL (0xf << 20)
+
+#define DP_PHY_LANE_TX_0 0x104
+# define RG_XTP_LN0_TX_IMPSEL_PMOS (0xf << 12)
+# define RG_XTP_LN0_TX_IMPSEL_NMOS (0xf << 16)
+
+#define DP_PHY_LANE_TX_1 0x204
+# define RG_XTP_LN1_TX_IMPSEL_PMOS (0xf << 12)
+# define RG_XTP_LN1_TX_IMPSEL_NMOS (0xf << 16)
+
+#define DP_PHY_LANE_TX_2 0x304
+# define RG_XTP_LN2_TX_IMPSEL_PMOS (0xf << 12)
+# define RG_XTP_LN2_TX_IMPSEL_NMOS (0xf << 16)
+
+#define DP_PHY_LANE_TX_3 0x404
+# define RG_XTP_LN3_TX_IMPSEL_PMOS (0xf << 12)
+# define RG_XTP_LN3_TX_IMPSEL_NMOS (0xf << 16)
+
 #define TOP_OFFSET		0x2000
 #define ENC0_OFFSET		0x3000
 #define ENC1_OFFSET		0x3200

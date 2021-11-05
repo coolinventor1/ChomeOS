@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fcc1ad3_e677781d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1526607
+      },
+      "writtenOn": "2021-11-05T18:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383d2da7_833a43e7",
+      "revId": "a64e553d39d2578991ca47955e16d70287b5b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9505f084_bec1faf3",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-04T22:46:21Z",
       "side": 1,
       "message": "Upstream will probably want to see a btmon trace when the issue occurs. \n\nYou should paste the btmon output in the bug report (comment#1) in either the cover letter or as a commit message when sending it upstream.",
+      "revId": "a64e553d39d2578991ca47955e16d70287b5b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cd1af2_6096f8ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1526607
+      },
+      "writtenOn": "2021-11-05T18:20:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9505f084_bec1faf3",
       "revId": "a64e553d39d2578991ca47955e16d70287b5b9b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "Checking out bluetooth-next branch in gerrit may help in this process: https://crrev.com/i/4235420.",
       "parentUuid": "4b73b99f_1fdfc7aa",
+      "revId": "a64e553d39d2578991ca47955e16d70287b5b9b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06a2f75_11296944",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1526607
+      },
+      "writtenOn": "2021-11-05T18:20:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48871483_5fb2c3dd",
       "revId": "a64e553d39d2578991ca47955e16d70287b5b9b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

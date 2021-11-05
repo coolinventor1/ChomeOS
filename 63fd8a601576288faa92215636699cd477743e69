@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d637bece_2e1b33c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-11-05T04:03:44Z",
+      "side": 1,
+      "message": "It looks like the failure was unrelated to this change:\n\n```\n[1/5] ACTION //:trace_config-goprotos(//common-mk/toolchain:toolchain)\u001b[K\nperfetto-protos-17.0-r333: \u001b[31mFAILED: \u001b[0mgen/go/src/android.googlesource.com/platform/external/perfetto/protos/perfetto/trace/perfetto_trace.pb.go \nperfetto-protos-17.0-r333: /usr/bin/env ../../../perfetto-protos-17.0/platform2/common-mk/file_generator_wrapper.py protoc --proto_path /var/tmp/portage/dev-go/perfetto-protos-17.0-r333/work/perfetto-protos-17.0/aosp/external/perfetto/protos/perfetto/trace --proto_path /./usr/share/proto --go_out :/var/tmp/portage/dev-go/perfetto-protos-17.0-r333/work/build/out/Default/gen/go/src/android.googlesource.com/platform/external/perfetto/protos/perfetto/trace /var/tmp/portage/dev-go/perfetto-protos-17.0-r333/work/perfetto-protos-17.0/aosp/external/perfetto/protos/perfetto/trace/perfetto_trace.proto\nperfetto-protos-17.0-r333: /./usr/share/proto: warning: directory does not exist.\n```\n\nRestarting.",
+      "revId": "63fd8a601576288faa92215636699cd477743e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -38,7 +38,7 @@
 #include "intel_cdclk.h"
 #include "intel_display_types.h"
 #include "intel_global_state.h"
-#include "intel_hdcp.h"
+// #include "intel_hdcp.h"
 #include "intel_psr.h"
 #include "intel_sprite.h"
 
@@ -132,7 +132,6 @@ int intel_digital_connector_atomic_check(struct drm_connector *conn,
 		to_intel_digital_connector_state(old_state);
 	struct drm_crtc_state *crtc_state;
 
-	intel_hdcp_atomic_check(conn, old_state, new_state);
 	intel_psr_atomic_check(conn, old_state, new_state);
 
 	if (!new_state->crtc)
@@ -146,12 +145,16 @@ int intel_digital_connector_atomic_check(struct drm_connector *conn,
 	 */
 	if (new_conn_state->force_audio != old_conn_state->force_audio ||
 	    new_conn_state->broadcast_rgb != old_conn_state->broadcast_rgb ||
-	    new_conn_state->base.colorspace != old_conn_state->base.colorspace ||
-	    new_conn_state->base.picture_aspect_ratio != old_conn_state->base.picture_aspect_ratio ||
-	    new_conn_state->base.content_type != old_conn_state->base.content_type ||
-	    new_conn_state->base.scaling_mode != old_conn_state->base.scaling_mode ||
+	    new_conn_state->base.colorspace !=
+		    old_conn_state->base.colorspace ||
+	    new_conn_state->base.picture_aspect_ratio !=
+		    old_conn_state->base.picture_aspect_ratio ||
+	    new_conn_state->base.content_type !=
+		    old_conn_state->base.content_type ||
+	    new_conn_state->base.scaling_mode !=
+		    old_conn_state->base.scaling_mode ||
 	    !blob_equal(new_conn_state->base.hdr_output_metadata,
-			old_conn_state->base.hdr_output_metadata))
+			old_conn_state->base.hdr_output_metadata)) || drm_hdcp_atomic_check(conn, state))
 		crtc_state->mode_changed = true;
 
 	return 0;

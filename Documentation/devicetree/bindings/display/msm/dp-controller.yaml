@@ -19,7 +19,15 @@ properties:
       - qcom,sc7180-dp
 
   reg:
-    maxItems: 1
+    minItems: 5
+    items:
+       - description: ahb register block
+       - description: aux register block
+       - description: link register block
+       - description: p0 register block
+       - description: p1 register block
+      - description: (Optional) Registers for HDCP device key injection
+      - description: (Optional) Registers for HDCP TrustZone interaction
 
   interrupts:
     maxItems: 1
@@ -101,6 +109,13 @@ examples:
     displayport-controller@ae90000 {
         compatible = "qcom,sc7180-dp";
         reg = <0xae90000 0x1400>;
+              <0xae90200 0x200>,
+              <0xae90400 0xc00>,
+              <0xae91000 0x400>,
+              <0xae91400 0x400>;
+              <0xae91400 0x400>,
+              <0xaed1000 0x174>,
+              <0xaee1000 0x2c>;
         interrupt-parent = <&mdss>;
         interrupts = <12>;
         clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>,

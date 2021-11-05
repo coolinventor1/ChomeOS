@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a90c5ab9_083d1a02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-05T20:40:29Z",
+      "side": 1,
+      "message": "No, that\u0027s a big hammer for when the CLs are interdependent.\n\nHere it\u0027s simply a matter of the dts(enabling) logic dependent on the driver, driver doesn\u0027t care if it\u0027s being used or not (beyond the TEST\u003d line).\n\nPlease put this CL at the end of the stack",
+      "parentUuid": "8f85f608_9f61369c",
+      "revId": "c1ae1c29ebf398f038d13d23ab2e881520857a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fea42cc2_3b671aad",
         "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
         "patchSetId": 1

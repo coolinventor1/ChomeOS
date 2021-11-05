@@ -87,6 +87,24 @@
       "parentUuid": "fea42cc2_3b671aad",
       "revId": "c1ae1c29ebf398f038d13d23ab2e881520857a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b65bc79_2a3a5ccd",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473294
+      },
+      "writtenOn": "2021-11-05T11:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1c5a67c_de07480e",
+      "revId": "c1ae1c29ebf398f038d13d23ab2e881520857a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

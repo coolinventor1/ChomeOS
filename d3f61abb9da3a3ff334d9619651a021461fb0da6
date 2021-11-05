@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9d14546_1572e942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-05T20:34:33Z",
+      "side": 1,
+      "message": "It\u0027s still not good to be deleting whole CLs. I can think of a few threads in there that are still applicable, but I can\u0027t even see them anymore now.",
+      "parentUuid": "88237cff_c3a63bd2",
+      "revId": "d3f61abb9da3a3ff334d9619651a021461fb0da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a2a9392_92b2846a",
         "filename": "sound/soc/intel/Kconfig",
         "patchSetId": 1

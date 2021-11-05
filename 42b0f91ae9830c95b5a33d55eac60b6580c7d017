@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc199e8c_8f9d5d52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-05T20:34:33Z",
+      "side": 1,
+      "message": "Is there a way we can have this driver not be dependent on aaria10? There\u0027s no reason why this couldn\u0027t work on a spartan, or a xilinx fpga, especially given that enclustra modules do offer this choice.",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "42b0f91ae9830c95b5a33d55eac60b6580c7d017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

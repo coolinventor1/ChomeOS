@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ada8bee_280b1706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-05T23:29:50Z",
+      "side": 1,
+      "message": "Please correct me if this isn\u0027t the correct way to turn zstd on kernels going back to 4.14.\n\nI\u0027ve tested on 5.4 and it mounts zstd compressed squashfs images.",
+      "revId": "58584e3d0839bbfaafaf9f6532a287367f16533b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

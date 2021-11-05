@@ -1534,7 +1534,7 @@ static void mtk_dp_hpd_sink_event(struct mtk_dp *mtk_dp)
 	bool locked;
 
 	sink_count_reg = DP_SINK_COUNT_ESI;
-	link_status_reg = DP_LANE0_1_STATUS_ESI;
+	link_status_reg = DP_LANE0_1_STATUS;
 
 	ret = drm_dp_dpcd_readb(&mtk_dp->aux, sink_count_reg, &sink_count);
 	if (ret < 0) {
@@ -2576,8 +2576,10 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 	mtk_dp_video_mute(mtk_dp, true);
 	mtk_dp_audio_mute(mtk_dp, true);
 	mtk_dp->state = MTK_DP_STATE_IDLE;
+	mtk_dp->train_state = MTK_DP_TRAIN_STATE_STARTUP;
 
 	mtk_dp->enabled = false;
+	msleep(100);
 }
 
 static void mtk_dp_parse_drm_mode_timings(struct mtk_dp *mtk_dp,

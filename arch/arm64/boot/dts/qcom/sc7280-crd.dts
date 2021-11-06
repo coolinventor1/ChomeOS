@@ -141,6 +141,10 @@ ap_h1_spi: &spi14 {};
        status = "disabled";
 };
 
+&pm8350c_pwm{
+	status = "okay";
+};
+
 &soc {
 	edp_power_supply: edp_power {
 		compatible = "regulator-fixed";

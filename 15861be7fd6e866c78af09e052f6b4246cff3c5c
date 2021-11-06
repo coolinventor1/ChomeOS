@@ -33,6 +33,23 @@
       "message": "https://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform/b8831517534673272049\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform/b8831517365584555009",
       "revId": "15861be7fd6e866c78af09e052f6b4246cff3c5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65520708_904b846c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000221
+      },
+      "writtenOn": "2021-11-06T18:13:13Z",
+      "side": 1,
+      "message": "Looks like the build-test cq failure is real?\n\nchromeos-kernel-4_19-4.19.215-r2162: \u001b[1m/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-4_19-4.19.215-r2162/work/chromeos-kernel-4_19-4.19.215/drivers/scsi/ipr.c:2519:13: \u001b[0m\u001b[0;1;35mwarning: \u001b[0m\u001b[1mstack frame size (2368) exceeds limit (2048) in function \u0027ipr_handle_log_data\u0027 [-Wframe-larger-than]\u001b[0m\nch",
+      "revId": "15861be7fd6e866c78af09e052f6b4246cff3c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

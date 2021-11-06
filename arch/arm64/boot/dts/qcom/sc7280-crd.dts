@@ -153,7 +153,7 @@ ap_h1_spi: &spi14 {};
 	edp_backlight: edp_backlight {
 		compatible = "pwm-backlight";
 
-		pwms = <&pm8350c_pwm4 0 65535>;
+		pwms = <&pm8350c_pwm 0 65535>;
 		power-supply = <&edp_power_supply>;
 		enable-gpio = <&pm8350c_gpios 7 GPIO_ACTIVE_HIGH>;
 

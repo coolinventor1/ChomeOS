@@ -16,6 +16,24 @@
       "message": "chromeos-kernel-5_10-5.10.77-r1067: \u001b[1m/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.77-r1067/work/chromeos-kernel-5_10-5.10.77/drivers/gpu/drm/mediatek/mtk_drm_crtc.c:231:18: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1muse of undeclared identifier \u0027CMDQ_CB_ERROR\u0027; did you mean \u0027CMDQ_CODE_EOC\u0027?\u001b[0m\nchromeos-kernel-5_10-5.10.77-r1067:         if (data.sta \u003d\u003d CMDQ_CB_ERROR)\nchromeos-kernel-5_10-5.10.77-r1067: \u001b[0;1;32m                        ^~~~~~~~~~~~~\nchromeos-kernel-5_10-5.10.77-r1067: \u001b[0m\u001b[0;32m                        CMDQ_CODE_EOC\nchromeos-kernel-5_10-5.10.77-r1067: \u001b[0m\u001b[1m/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.77-r1067/work/chromeos-kernel-5_10-5.10.77/include/linux/mailbox/mtk-cmdq-mailbox.h:61:2: \u001b[0m\u001b[0;1;30mnote: \u001b[0m\u0027CMDQ_CODE_EOC\u0027 declared here\u001b[0m\nchromeos-kernel-5_10-5.10.77-r1067:         CMDQ_CODE_EOC \u003d 0x40,\nchromeos-kernel-5_10-5.10.77-r1067: \u001b[0;1;32m        ^\n\n\nThe CL causes build error.",
       "revId": "13f3b6bc4cb27b9809f0562c3d21aa9e618f3ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274ed35e_b225b4b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-11-07T14:44:48Z",
+      "side": 1,
+      "message": "Because this patch uses standard error instead of:\n    enum cmdq_cb_status\tsta; \n\nOther client drivers should remove the usage of cmdq_cb_status, too.\n\n\nCL:3244702 has fixed this build error.\nBut maybe remove the usage of cmdq_cb_status at MDP and IMGSYS patch is more appropriate.",
+      "parentUuid": "2852e21f_88d283a7",
+      "revId": "13f3b6bc4cb27b9809f0562c3d21aa9e618f3ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

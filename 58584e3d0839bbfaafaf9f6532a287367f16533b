@@ -52,6 +52,24 @@
       "parentUuid": "178e6675_c529bac5",
       "revId": "58584e3d0839bbfaafaf9f6532a287367f16533b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95844d3_ffc941a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2021-11-08T17:40:48Z",
+      "side": 1,
+      "message": "Thanks both!\n\n\u003eI think it\u0027s okay to clean up CONFIG_SQUASHFS_LZO (in a separate CL), as nobody seems to be using LZO.\n\nLet\u0027s followup with a cleanup for this if that\u0027s the case~",
+      "parentUuid": "0015cd19_f138bfe1",
+      "revId": "58584e3d0839bbfaafaf9f6532a287367f16533b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

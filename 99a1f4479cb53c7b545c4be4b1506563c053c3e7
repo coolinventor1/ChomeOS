@@ -52,6 +52,24 @@
       "parentUuid": "4a6ff95a_585ed96a",
       "revId": "99a1f4479cb53c7b545c4be4b1506563c053c3e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a63ec6_221c3cf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2021-11-08T16:20:04Z",
+      "side": 1,
+      "message": "SGTM.  Removing the remaining string nosymfollow flags should be a nice cleanup.",
+      "parentUuid": "bce22fd3_4700ea80",
+      "revId": "99a1f4479cb53c7b545c4be4b1506563c053c3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -50,6 +50,23 @@
       "message": "Looks like the build-test cq failure is real?\n\nchromeos-kernel-4_19-4.19.215-r2162: \u001b[1m/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-4_19-4.19.215-r2162/work/chromeos-kernel-4_19-4.19.215/drivers/scsi/ipr.c:2519:13: \u001b[0m\u001b[0;1;35mwarning: \u001b[0m\u001b[1mstack frame size (2368) exceeds limit (2048) in function \u0027ipr_handle_log_data\u0027 [-Wframe-larger-than]\u001b[0m\nch",
       "revId": "15861be7fd6e866c78af09e052f6b4246cff3c5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c3ba72_e63ed2e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2021-11-08T18:33:45Z",
+      "side": 1,
+      "message": "This CL breaks the build for board \u0027arm64-generic\u0027. Seems to be an issue in the makefiles.",
+      "revId": "15861be7fd6e866c78af09e052f6b4246cff3c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

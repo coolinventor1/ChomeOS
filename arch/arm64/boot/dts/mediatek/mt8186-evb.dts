@@ -4,6 +4,7 @@
  */
 /dts-v1/;
 #include "mt8186.dtsi"
+#include "mt6366.dtsi"
 
 / {
 	model = "MediaTek MT8186 evaluation board";

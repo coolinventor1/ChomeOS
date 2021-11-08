@@ -1260,7 +1260,7 @@ static int __cam_custom_ctx_config_dev(struct cam_context *ctx,
 			ctx_custom->init_received = true;
 		} else {
 			rc = -EINVAL;
-			CAM_ERR(CAM_CUSTOM, "Recevied INIT pkt in wrong state");
+			CAM_ERR(CAM_CUSTOM, "Received INIT pkt in wrong state");
 		}
 	} else {
 		if ((ctx->state != CAM_CTX_FLUSHED) &&
@@ -1281,7 +1281,7 @@ static int __cam_custom_ctx_config_dev(struct cam_context *ctx,
 			}
 		} else {
 			rc = -EINVAL;
-			CAM_ERR(CAM_CUSTOM, "Recevied Update in wrong state");
+			CAM_ERR(CAM_CUSTOM, "Received Update in wrong state");
 		}
 	}
 

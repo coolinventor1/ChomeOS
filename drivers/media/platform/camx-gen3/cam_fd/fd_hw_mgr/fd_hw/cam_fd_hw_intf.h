@@ -317,7 +317,7 @@ struct cam_fd_hw_dump_header {
 
 /**
  * @brief : API to register FD Hw to platform framework.
- * @return struct platform_device pointer on on success, or ERR_PTR() on error.
+ * @return struct platform_device pointer on success, or ERR_PTR() on error.
  */
 int cam_fd_hw_init_module(void);
 

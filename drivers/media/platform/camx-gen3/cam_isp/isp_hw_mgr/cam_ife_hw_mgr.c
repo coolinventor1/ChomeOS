@@ -476,8 +476,7 @@ static void cam_ife_hw_mgr_stop_hw_res(
 			hw_intf->hw_ops.stop(hw_intf->hw_priv,
 				isp_hw_res->hw_res[i],
 				sizeof(struct cam_isp_resource_node));
-		}
-		else
+		} else
 			CAM_ERR(CAM_ISP, "stop null");
 		if (hw_intf->hw_ops.process_cmd &&
 			isp_hw_res->res_type == CAM_ISP_RESOURCE_VFE_OUT) {
@@ -2141,6 +2140,7 @@ static enum cam_ife_pix_path_res_id
 	uint32_t                 out_port_type)
 {
 	enum cam_ife_pix_path_res_id path_id;
+
 	CAM_DBG(CAM_ISP, "out_port_type %x", out_port_type);
 
 	switch (out_port_type) {
@@ -8170,7 +8170,7 @@ static int cam_ife_hw_mgr_debug_register(void)
 
 	dbgfileptr = debugfs_create_dir("camera_ife", NULL);
 	if (!dbgfileptr) {
-		CAM_ERR(CAM_ISP,"DebugFS could not create directory!");
+		CAM_ERR(CAM_ISP, "DebugFS could not create directory!");
 		rc = -ENOENT;
 		goto end;
 	}

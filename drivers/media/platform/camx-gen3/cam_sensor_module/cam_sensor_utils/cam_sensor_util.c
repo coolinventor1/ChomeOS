@@ -2034,9 +2034,8 @@ int cam_sensor_core_power_up(struct cam_sensor_power_ctrl_t *ctrl,
 	}
 
 	rc = cam_sensor_util_request_gpio_table(soc_info, 1);
-	if (rc < 0) {
+	if (rc < 0)
 		no_gpio = rc;
-	}
 
 	if (ctrl->cam_pinctrl_status) {
 		ret = pinctrl_select_state(

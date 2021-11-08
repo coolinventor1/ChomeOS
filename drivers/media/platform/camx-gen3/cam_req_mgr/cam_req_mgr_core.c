@@ -2446,6 +2446,7 @@ error:
 static void __cam_req_mgr_free_link(struct cam_req_mgr_core_link *link)
 {
 	ptrdiff_t i;
+
 	kfree(link->req.in_q);
 	link->req.in_q = NULL;
 	link->parent = NULL;
@@ -3564,6 +3565,7 @@ static int __cam_req_mgr_setup_link_info(struct cam_req_mgr_core_link *link,
 	struct cam_req_mgr_req_tbl             *pd_tbl;
 	enum cam_pipeline_delay                 max_delay;
 	uint32_t num_trigger_devices = 0;
+
 	if (link_info->version == VERSION_1) {
 		if (link_info->u.link_info_v1.num_devices >
 			CAM_REQ_MGR_MAX_HANDLES)
@@ -4565,13 +4567,20 @@ end:
 
 int cam_req_mgr_core_device_init(void)
 {
+	struct tm_kmem_cache *tm_cache;
 	int i;
+
 	CAM_DBG(CAM_CRM, "Enter g_crm_core_dev %pK", g_crm_core_dev);
 
 	if (g_crm_core_dev) {
 		CAM_WARN(CAM_CRM, "core device is already initialized");
 		return 0;
 	}
+
+	/* Log an error and continue initialization */
+	if (crm_timer_cache_create(&tm_cache))
+		CAM_WARN(CAM_CRM, "Cannot create timer cache!");
+
 	g_crm_core_dev = kzalloc(sizeof(*g_crm_core_dev),
 		GFP_KERNEL);
 	if (!g_crm_core_dev)

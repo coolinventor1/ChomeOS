@@ -235,7 +235,7 @@ int cam_res_mgr_util_shared_gpio_check_hold(uint gpio)
 	bool is_shared_pctrl_gpio = false;
 
 	if (!cam_res) {
-		CAM_DBG(CAM_RES, "res mgr is not initilized");
+		CAM_DBG(CAM_RES, "res mgr is not initialized");
 		return 0;
 	}
 
@@ -273,9 +273,8 @@ int cam_res_mgr_util_shared_gpio_check_hold(uint gpio)
 				list_for_each(list, &gpio_res->dev_list)
 					dev_num++;
 
-				if (dev_num >= 2) {
+				if (dev_num >= 2)
 					return RES_MGR_GPIO_NEED_HOLD;
-				}
 			}
 		}
 	}

@@ -195,7 +195,7 @@ struct cam_tfe_hw_event_recovery_data {
 /**
  * cam_tfe_hw_mgr_init()
  *
- * @brief:              Initialize the TFE hardware manger. This is the
+ * @brief:              Initialize the TFE hardware manager. This is the
  *                      etnry functinon for the TFE HW manager.
  *
  * @hw_mgr_intf:        TFE hardware manager object returned

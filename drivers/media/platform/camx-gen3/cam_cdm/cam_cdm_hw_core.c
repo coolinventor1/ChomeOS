@@ -2110,8 +2110,7 @@ int cam_hw_cdm_deinit(void *hw_priv,
 	return rc;
 }
 
-static int cam_hw_cdm_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_hw_cdm_probe(struct platform_device *pdev)
 {
 	int rc, len = 0, i, j;
 	struct cam_hw_info *cdm_hw = NULL;
@@ -2122,7 +2121,6 @@ static int cam_hw_cdm_component_bind(struct device *dev,
 	struct cam_ahb_vote ahb_vote;
 	struct cam_axi_vote axi_vote = {0};
 	char cdm_name[128], work_q_name[128];
-	struct platform_device *pdev = to_platform_device(dev);
 
 	cdm_hw_intf = kzalloc(sizeof(struct cam_hw_intf), GFP_KERNEL);
 	if (!cdm_hw_intf)
@@ -2395,22 +2393,21 @@ release_mem:
 	cdm_hw->core_info = NULL;
 	kfree(cdm_hw);
 	cdm_hw = NULL;
+
 	return rc;
 }
 
-static void cam_hw_cdm_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_hw_cdm_remove(struct platform_device *pdev)
 {
 	int rc = -EBUSY, i;
 	struct cam_hw_info *cdm_hw = NULL;
 	struct cam_hw_intf *cdm_hw_intf = NULL;
 	struct cam_cdm *cdm_core = NULL;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	cdm_hw_intf = platform_get_drvdata(pdev);
 	if (!cdm_hw_intf) {
 		CAM_ERR(CAM_CDM, "Failed to get dev private data");
-		return;
+		return -EFAULT;
 	}
 
 	cdm_hw = cdm_hw_intf->hw_priv;
@@ -2418,7 +2415,7 @@ static void cam_hw_cdm_component_unbind(struct device *dev,
 		CAM_ERR(CAM_CDM,
 			"Failed to get hw private data for type=%d idx=%d",
 			cdm_hw_intf->hw_type, cdm_hw_intf->hw_idx);
-		return;
+		return -EFAULT;
 	}
 
 	cdm_core = cdm_hw->core_info;
@@ -2426,21 +2423,21 @@ static void cam_hw_cdm_component_unbind(struct device *dev,
 		CAM_ERR(CAM_CDM,
 			"Failed to get hw core data for type=%d idx=%d",
 			cdm_hw_intf->hw_type, cdm_hw_intf->hw_idx);
-		return;
+		return -EFAULT;
 	}
 
 	if (cdm_hw->open_count != 0) {
 		CAM_ERR(CAM_CDM, "Hw open count invalid type=%d idx=%d cnt=%d",
 			cdm_hw_intf->hw_type, cdm_hw_intf->hw_idx,
 			cdm_hw->open_count);
-		return;
+		return -EFAULT;
 	}
 
 	if (cdm_hw->hw_state == CAM_HW_STATE_POWER_UP) {
 		rc = cam_hw_cdm_deinit(cdm_hw, NULL, 0);
 		if (rc) {
 			CAM_ERR(CAM_CDM, "Deinit failed for hw");
-			return;
+			return -EFAULT;
 		}
 	}
 
@@ -2454,7 +2451,7 @@ static void cam_hw_cdm_component_unbind(struct device *dev,
 	rc = cam_cpas_unregister_client(cdm_core->cpas_handle);
 	if (rc) {
 		CAM_ERR(CAM_CDM, "CPAS unregister failed");
-		return;
+		return -EFAULT;
 	}
 
 	if (cam_soc_util_release_platform_resource(&cdm_hw->soc_info))
@@ -2479,38 +2476,11 @@ static void cam_hw_cdm_component_unbind(struct device *dev,
 	cdm_hw->core_info = NULL;
 	kfree(cdm_hw);
 	cdm_hw = NULL;
-}
 
-#if 0
-const static struct component_ops cam_hw_cdm_component_ops = {
-	.bind = cam_hw_cdm_component_bind,
-	.unbind = cam_hw_cdm_component_unbind,
-};
-#endif
-
-int cam_hw_cdm_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-#if 0
-	CAM_DBG(CAM_CDM, "Adding HW CDM component");
-	rc = component_add(&pdev->dev, &cam_hw_cdm_component_ops);
-	if (rc)
-		CAM_ERR(CAM_CDM, "failed to add component rc: %d", rc);
-#endif
-
-	return rc;
-}
-
-int cam_hw_cdm_remove(struct platform_device *pdev)
-{
-#if 0
-	component_del(&pdev->dev, &cam_hw_cdm_component_ops);
-#endif
 	return 0;
 }
 
-struct platform_driver cam_hw_cdm_driver = {
+static struct platform_driver cam_hw_cdm_driver = {
 	.probe = cam_hw_cdm_probe,
 	.remove = cam_hw_cdm_remove,
 	.driver = {
@@ -2521,15 +2491,7 @@ struct platform_driver cam_hw_cdm_driver = {
 	},
 };
 
-int cam_hw_cdm_init_module(void)
-{
-	return platform_driver_register(&cam_hw_cdm_driver);
-}
-
-void cam_hw_cdm_exit_module(void)
-{
-	platform_driver_unregister(&cam_hw_cdm_driver);
-}
+module_platform_driver(cam_hw_cdm_driver);
 
 MODULE_DESCRIPTION("MSM Camera HW CDM driver");
 MODULE_LICENSE("GPL v2");

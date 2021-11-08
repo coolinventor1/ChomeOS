@@ -34,6 +34,24 @@
       "parentUuid": "7ada8bee_280b1706",
       "revId": "58584e3d0839bbfaafaf9f6532a287367f16533b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0015cd19_f138bfe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2021-11-08T05:43:39Z",
+      "side": 1,
+      "message": "FYI, among these CONFIG_SQUASHFS_ flags, the following 3 are the flags for enabling additional compression formats.\n\nCONFIG_SQUASHFS_LZ4\u003dy\nCONFIG_SQUASHFS_LZO\u003dy\nCONFIG_SQUASHFS_ZSTD\u003dy\n\nI think it\u0027s okay to clean up CONFIG_SQUASHFS_LZO (in a separate CL), as nobody seems to be using LZO.",
+      "parentUuid": "178e6675_c529bac5",
+      "revId": "58584e3d0839bbfaafaf9f6532a287367f16533b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

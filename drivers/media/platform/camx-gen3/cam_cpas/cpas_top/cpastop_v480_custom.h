@@ -747,7 +747,7 @@ static struct cam_camnoc_err_logger_info cam480_custom_err_logger_offsets = {
 	.errlog3_high =  0x703c, /* ERRLOGGER_ERRLOG3_HIGH */
 };
 
-static struct cam_cpas_hw_errata_wa_list cam480_custom_errata_wa_list = {
+static __maybe_unused struct cam_cpas_hw_errata_wa_list cam480_custom_errata_wa_list = {
 	.camnoc_flush_slave_pending_trans = {
 		.enable = false,
 		.data.reg_info = {

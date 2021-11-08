@@ -1,0 +1,9 @@
+config QTI_CPAS_GEN3
+	bool "Qualcomm CPAS driver"
+	default y
+	depends on (QTI_CAMERA_SYNC_GEN3 && QTI_CAMERA_SMMU_GEN3 && QTI_CAMERA_CRM_GEN3)
+	depends on QCOM_CLK_RPMH
+	depends on INTERCONNECT_QCOM_SC7280
+	help
+	  Say Y here to enable selecting module
+	  Support for CDMx engines SW interface

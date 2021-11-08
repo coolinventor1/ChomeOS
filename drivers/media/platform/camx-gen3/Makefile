@@ -7,4 +7,5 @@ obj-$(CONFIG_SPECTRA_CAMERA_GEN3) += \
 	cam_smmu/ \
 	cam_sync/ \
 	cam_req_mgr/ \
-	cam_core/
+	cam_core/ \
+	cam_cpas/

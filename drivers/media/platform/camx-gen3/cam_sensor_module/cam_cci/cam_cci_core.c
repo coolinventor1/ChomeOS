@@ -862,15 +862,12 @@ static int32_t cam_cci_data_queue(struct cci_device *cci_dev,
 					case CAMERA_SENSOR_I2C_TYPE_DWORD:
 						data[i++] = (i2c_cmd->reg_data &
 							0xFF000000) >> 24;
-						/* fallthrough */
 					case CAMERA_SENSOR_I2C_TYPE_3B:
 						data[i++] = (i2c_cmd->reg_data &
 							0x00FF0000) >> 16;
-						/* fallthrough */
 					case CAMERA_SENSOR_I2C_TYPE_WORD:
 						data[i++] = (i2c_cmd->reg_data &
 							0x0000FF00) >> 8;
-						/* fallthrough */
 					case CAMERA_SENSOR_I2C_TYPE_BYTE:
 						data[i++] = i2c_cmd->reg_data &
 							0x000000FF;
@@ -1714,11 +1711,11 @@ static int32_t cam_cci_read_bytes(struct v4l2_subdev *sd,
 		else
 			read_cfg->num_byte = read_bytes;
 
-		if (read_cfg->num_byte >= CCI_READ_MAX) {
+		if (read_cfg->num_byte >= CCI_READ_MAX)
 			rc = cam_cci_burst_read(sd, c_ctrl);
-		} else {
+		else
 			rc = cam_cci_read(sd, c_ctrl);
-		}
+
 		if (rc) {
 			CAM_ERR(CAM_CCI, "Failed to read rc:%d", rc);
 			goto ERROR;

@@ -883,6 +883,7 @@ static int cam_cpastop_init_hw_version(struct cam_hw_info *cpas_hw,
 {
 	int rc = 0;
 	struct cam_hw_soc_info *soc_info = &cpas_hw->soc_info;
+
 	qchannel_info = NULL;
 
 	CAM_DBG(CAM_CPAS,

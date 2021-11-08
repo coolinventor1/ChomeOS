@@ -2676,7 +2676,7 @@ end:
 		ctx_isp->substate_activated = CAM_ISP_CTX_ACTIVATED_HW_ERROR;
 	} else {
 		CAM_ERR_RATE_LIMIT(CAM_ISP,
-			"Can not notify ERRROR to CRM for ctx %u",
+			"Can not notify ERROR to CRM for ctx %u",
 			ctx->ctx_id);
 		rc = -EFAULT;
 	}
@@ -4720,7 +4720,7 @@ static int __cam_isp_ctx_config_dev_in_top_state(
 			ctx_isp->init_received = true;
 		} else {
 			rc = -EINVAL;
-			CAM_ERR(CAM_ISP, "Recevied INIT pkt in wrong state:%d",
+			CAM_ERR(CAM_ISP, "Received INIT pkt in wrong state:%d",
 				ctx->state);
 		}
 	} else {
@@ -4744,7 +4744,7 @@ static int __cam_isp_ctx_config_dev_in_top_state(
 		} else {
 			rc = -EINVAL;
 			CAM_ERR(CAM_ISP,
-				"Recevied update req %lld in wrong state:%d",
+				"Received update req %lld in wrong state:%d",
 				req->request_id, ctx->state);
 		}
 	}
@@ -4755,9 +4755,8 @@ static int __cam_isp_ctx_config_dev_in_top_state(
 		"Preprocessing Config req_id %lld successful on ctx %u",
 		req->request_id, ctx->ctx_id);
 
-	if (ctx_isp->offline_context && atomic_read(&ctx_isp->rxd_epoch)) {
+	if (ctx_isp->offline_context && atomic_read(&ctx_isp->rxd_epoch))
 		__cam_isp_ctx_schedule_apply_req_offline(ctx_isp);
-	}
 
 	return rc;
 

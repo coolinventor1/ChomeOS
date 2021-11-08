@@ -679,7 +679,7 @@ static void cam_cdm_intf_component_unbind(struct device *dev,
 
 	mutex_lock(&cam_cdm_mgr_lock);
 	if (cdm_mgr.refcount != 0) {
-		CAM_ERR(CAM_CDM, "cdm manger refcount not zero %d",
+		CAM_ERR(CAM_CDM, "cdm manager refcount not zero %d",
 			cdm_mgr.refcount);
 		goto end;
 	}

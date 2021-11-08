@@ -2333,9 +2333,8 @@ static int cam_cpas_util_client_setup(struct cam_hw_info *cpas_hw)
 	struct cam_cpas *cpas_core = (struct cam_cpas *) cpas_hw->core_info;
 	int i;
 
-	for (i = 0; i < CAM_CPAS_MAX_CLIENTS; i++) {
+	for (i = 0; i < CAM_CPAS_MAX_CLIENTS; i++)
 		mutex_init(&cpas_core->client_mutex[i]);
-	}
 
 	return 0;
 }
@@ -2393,7 +2392,7 @@ static int cam_cpas_util_create_debugfs(struct cam_cpas *cpas_core)
 
 	dbgfileptr = debugfs_create_dir("camera_cpas", NULL);
 	if (!dbgfileptr) {
-		CAM_ERR(CAM_CPAS,"DebugFS could not create directory!");
+		CAM_ERR(CAM_CPAS, "DebugFS could not create directory!");
 		rc = -ENOENT;
 		goto end;
 	}

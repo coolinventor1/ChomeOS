@@ -269,28 +269,6 @@ int cam_cdm_reset_hw(uint32_t handle);
 struct cam_cdm_utils_ops *cam_cdm_publish_ops(void);
 
 /**
- * @brief : API to register CDM hw to platform framework.
- * @return struct platform_device pointer on success, or ERR_PTR() on error.
- */
-int cam_hw_cdm_init_module(void);
-
-/**
- * @brief : API to register CDM interface to platform framework.
- * @return struct platform_device pointer on success, or ERR_PTR() on error.
- */
-int cam_cdm_intf_init_module(void);
-
-/**
- * @brief : API to remove CDM interface from platform framework.
- */
-void cam_cdm_intf_exit_module(void);
-
-/**
- * @brief : API to remove CDM hw from platform framework.
- */
-void cam_hw_cdm_exit_module(void);
-
-/**
  * @brief : API to flush previously acquired CDM,
  *          this should be only performed only if the CDM is private.
  *

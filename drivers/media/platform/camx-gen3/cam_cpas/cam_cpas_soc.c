@@ -9,6 +9,8 @@
 #include <linux/kernel.h>
 #include <linux/platform_device.h>
 #include <linux/slab.h>
+#include <linux/interconnect.h>
+#include <linux/interconnect-provider.h>
 
 #include "cam_cpas_api.h"
 #include "cam_cpas_hw_intf.h"
@@ -126,7 +128,7 @@ static int cam_cpas_util_path_type_to_idx(uint32_t *path_data_type)
 		*path_data_type %= CAM_CPAS_MAX_GRAN_PATHS_PER_CLIENT;
 
 	if (*path_data_type >= CAM_CPAS_PATH_DATA_MAX) {
-		CAM_ERR(CAM_CPAS, "index Invalid: %d", path_data_type);
+		CAM_ERR(CAM_CPAS, "index Invalid: %d", *path_data_type);
 		return -EINVAL;
 	}
 
@@ -272,6 +274,7 @@ static int cam_cpas_parse_node_tree(struct cam_cpas *cpas_core,
 				if (soc_private->bus_icc_based) {
 					struct of_phandle_args src_args = {0},
 						dst_args = {0};
+					struct icc_node_data *icc_node;
 
 					rc = of_property_read_string(mnoc_node,
 						"interconnect-names",
@@ -295,8 +298,19 @@ static int cam_cpas_parse_node_tree(struct cam_cpas *cpas_core,
 						return -EINVAL;
 					}
 
+					icc_node = of_icc_get_from_provider(&src_args);
+					if (IS_ERR_OR_NULL(icc_node)) {
+						rc = PTR_ERR(icc_node);
+						if (rc == -EPROBE_DEFER)
+							return rc;
+
+						CAM_ERR(CAM_CPAS,
+							"failed to read axi bus src icc_node");
+						return -EINVAL;
+					}
+
 					of_node_put(src_args.np);
-					if (src_args.args_count != 1) {
+					if (src_args.args_count != 2) {
 						CAM_ERR(CAM_CPAS,
 							"Invalid number of axi src args: %d",
 							src_args.args_count);
@@ -304,7 +318,7 @@ static int cam_cpas_parse_node_tree(struct cam_cpas *cpas_core,
 					}
 
 					cpas_core->axi_port[mnoc_idx].bus_client
-					.common_data.src_id = src_args.args[0];
+					.common_data.src_id = icc_node->node->id;
 
 					rc = of_parse_phandle_with_args(
 						mnoc_node, "interconnects",
@@ -317,8 +331,19 @@ static int cam_cpas_parse_node_tree(struct cam_cpas *cpas_core,
 						return -EINVAL;
 					}
 
+					icc_node = of_icc_get_from_provider(&dst_args);
+					if (IS_ERR_OR_NULL(icc_node)) {
+						rc = PTR_ERR(icc_node);
+						if (rc == -EPROBE_DEFER)
+							return rc;
+
+						CAM_ERR(CAM_CPAS,
+							"failed to read axi bus dst icc_node");
+						return -EINVAL;
+					}
+
 					of_node_put(dst_args.np);
-					if (dst_args.args_count != 1) {
+					if (dst_args.args_count != 2) {
 						CAM_ERR(CAM_CPAS,
 							"Invalid number of axi dst args: %d",
 							dst_args.args_count);
@@ -326,7 +351,7 @@ static int cam_cpas_parse_node_tree(struct cam_cpas *cpas_core,
 					}
 
 					cpas_core->axi_port[mnoc_idx].bus_client
-					.common_data.dst_id = dst_args.args[0];
+					.common_data.dst_id = icc_node->node->id;
 					cpas_core->axi_port[mnoc_idx].bus_client
 						.common_data.num_usecases = 2;
 				} else {
@@ -671,6 +696,8 @@ int cam_cpas_get_custom_dt_info(struct cam_hw_info *cpas_hw,
 		"interconnects");
 
 	if (soc_private->bus_icc_based) {
+		struct icc_node_data *icc_node;
+
 		rc = of_property_read_string(of_node, "interconnect-names",
 			&cpas_core->ahb_bus_client.common_data.name);
 		if (rc) {
@@ -689,15 +716,26 @@ int cam_cpas_get_custom_dt_info(struct cam_hw_info *cpas_hw,
 			return rc;
 		}
 
+		icc_node = of_icc_get_from_provider(&src_args);
+		if (IS_ERR_OR_NULL(icc_node)) {
+			rc = PTR_ERR(icc_node);
+			if (rc == -EPROBE_DEFER)
+				return rc;
+
+			CAM_ERR(CAM_CPAS,
+				"failed to read ahb bus src icc_node");
+			return -EINVAL;
+		}
+
 		of_node_put(src_args.np);
-		if (src_args.args_count != 1) {
+		if (src_args.args_count != 2) {
 			CAM_ERR(CAM_CPAS,
 				"Invalid number of ahb src args: %d",
 				src_args.args_count);
 			return -EINVAL;
 		}
 
-		cpas_core->ahb_bus_client.common_data.src_id = src_args.args[0];
+		cpas_core->ahb_bus_client.common_data.src_id = icc_node->node->id;
 
 		rc = of_parse_phandle_with_args(of_node, "interconnects",
 			"#interconnect-cells", 1, &dst_args);
@@ -708,15 +746,26 @@ int cam_cpas_get_custom_dt_info(struct cam_hw_info *cpas_hw,
 			return rc;
 		}
 
+		icc_node = of_icc_get_from_provider(&dst_args);
+		if (IS_ERR_OR_NULL(icc_node)) {
+			rc = PTR_ERR(icc_node);
+			if (rc == -EPROBE_DEFER)
+				return rc;
+
+			CAM_ERR(CAM_CPAS,
+				"failed to read ahb bus dst icc_node");
+			return -EINVAL;
+		}
+
 		of_node_put(dst_args.np);
-		if (dst_args.args_count != 1) {
+		if (dst_args.args_count != 2) {
 			CAM_ERR(CAM_CPAS,
 				"Invalid number of ahb dst args: %d",
 				dst_args.args_count);
 			return -EINVAL;
 		}
 
-		cpas_core->ahb_bus_client.common_data.dst_id = dst_args.args[0];
+		cpas_core->ahb_bus_client.common_data.dst_id = icc_node->node->id;
 
 		rc = of_property_read_u32(of_node, "cam-ahb-num-cases",
 			&cpas_core->ahb_bus_client.common_data.num_usecases);

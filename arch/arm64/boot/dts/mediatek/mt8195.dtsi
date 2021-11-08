@@ -453,8 +453,8 @@
 				 <&topckgen CLK_TOP_SSUSB_REF>,
 				 <&apmixedsys CLK_APMIXED_USB1PLL>;
 			clock-names = "sys_ck", "xhci_ck", "ref_ck", "mcu_ck";
-			mediatek,syscon-wakeup = <&pericfg 0x400 103>;
-			wakeup-source;
+			#address-cells = <2>;
+			#size-cells = <2>;
 			status = "disabled";
 		};
 
@@ -475,6 +475,8 @@
 				 <&topckgen CLK_TOP_SSUSB_P1_REF>,
 				 <&apmixedsys CLK_APMIXED_USB1PLL>;
 			clock-names = "sys_ck", "xhci_ck", "ref_ck", "mcu_ck";
+			#address-cells = <2>;
+			#size-cells = <2>;
 			status = "disabled";
 		};
 
@@ -494,6 +496,8 @@
 				 <&pericfg_ao CLK_PERI_AO_SSUSB_2P_XHCI>,
 				 <&topckgen CLK_TOP_SSUSB_P2_REF>;
 			clock-names = "sys_ck", "xhci_ck", "ref_ck";
+			#address-cells = <2>;
+			#size-cells = <2>;
 			status = "disabled";
 		};
 
@@ -514,6 +518,8 @@
 				 <&topckgen CLK_TOP_SSUSB_P3_REF>;
 			clock-names = "sys_ck", "xhci_ck", "ref_ck";
 			usb2-lpm-disable;
+			#address-cells = <2>;
+			#size-cells = <2>;
 			status = "disabled";
 		};
 	};

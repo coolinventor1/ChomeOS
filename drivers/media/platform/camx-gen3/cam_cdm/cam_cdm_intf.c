@@ -616,11 +616,9 @@ int cam_cdm_intf_deregister_hw_cdm(struct cam_hw_intf *hw,
 	return rc;
 }
 
-static int cam_cdm_intf_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_cdm_intf_probe(struct platform_device *pdev)
 {
 	int i, rc;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	rc = cam_cdm_intf_mgr_soc_get_dt_properties(pdev, &cdm_mgr);
 	if (rc) {
@@ -652,27 +650,33 @@ static int cam_cdm_intf_component_bind(struct device *dev,
 			cdm_mgr.nodes[i].refcount = 0;
 		}
 		mutex_unlock(&cam_cdm_mgr_lock);
+
+		CAM_ERR(CAM_CDM, "CDM intf probe failed: %d", rc);
+
+		return rc;
 	}
 
-	CAM_DBG(CAM_CDM, "CDM Intf component bound successfully");
+	CAM_DBG(CAM_CDM, "CDM Intf probed successfully");
 
-	return rc;
+	rc = devm_of_platform_populate(&pdev->dev);
+	if (rc)
+		CAM_ERR(CAM_CDM, "devm_of_platform_populate failed: %d", rc);
+
+	return 0;
 }
 
-static void cam_cdm_intf_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_cdm_intf_remove(struct platform_device *pdev)
 {
 	int i;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	if (get_cdm_mgr_refcount()) {
 		CAM_ERR(CAM_CDM, "CDM intf mgr get refcount failed");
-		return;
+		return -EFAULT;
 	}
 
 	if (cam_virtual_cdm_remove(pdev)) {
 		CAM_ERR(CAM_CDM, "Virtual CDM remove failed");
-		return;
+		return -EFAULT;
 	}
 	put_cdm_mgr_refcount();
 
@@ -698,28 +702,7 @@ static void cam_cdm_intf_component_unbind(struct device *dev,
 
 end:
 	mutex_unlock(&cam_cdm_mgr_lock);
-}
 
-static const struct component_ops cam_cdm_intf_component_ops = {
-	.bind = cam_cdm_intf_component_bind,
-	.unbind = cam_cdm_intf_component_unbind,
-};
-
-static int cam_cdm_intf_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_CDM, "Adding CDM INTF component");
-	rc = component_add(&pdev->dev, &cam_cdm_intf_component_ops);
-	if (rc)
-		CAM_ERR(CAM_CDM, "failed to add component rc: %d", rc);
-
-	return rc;
-}
-
-static int cam_cdm_intf_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_cdm_intf_component_ops);
 	return 0;
 }
 
@@ -734,15 +717,7 @@ static struct platform_driver cam_cdm_intf_driver = {
 	},
 };
 
-int cam_cdm_intf_init_module(void)
-{
-	return platform_driver_register(&cam_cdm_intf_driver);
-}
-
-void cam_cdm_intf_exit_module(void)
-{
-	platform_driver_unregister(&cam_cdm_intf_driver);
-}
+module_platform_driver(cam_cdm_intf_driver);
 
 MODULE_DESCRIPTION("MSM Camera CDM Intf driver");
 MODULE_LICENSE("GPL v2");

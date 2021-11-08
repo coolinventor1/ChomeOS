@@ -34,6 +34,24 @@
       "parentUuid": "2852e21f_88d283a7",
       "revId": "13f3b6bc4cb27b9809f0562c3d21aa9e618f3ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c417c6_fdb9743e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-11-08T04:04:45Z",
+      "side": 1,
+      "message": "Oh, Sorry for misunderstanding the codebase...\nJust forget about the CL:3244702, its codebase is Cherry TOT.\n\n\nThis build fail is caused by the remove of CMDQ_CB_ERROR in drivers/gpu/drm/mediatek/mtk_drm_crtc.c:231.\nSo we should merge the revert patch CL:3244695 at first.",
+      "parentUuid": "274ed35e_b225b4b8",
+      "revId": "13f3b6bc4cb27b9809f0562c3d21aa9e618f3ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e520fd27_aaaaa85f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-08T09:23:01Z",
+      "side": 1,
+      "message": "\u003e\u003e\u003e\u003e\u003e\u003e\u003e Issue 1\n\nThe commit hash(es) you\u0027ve provided in your commit message could not be found\nupstream. The following hash/remote/branch tuple(s) were tried:\n  sha\u003db3c08d1ad2bb branch\u003dcpufreq/arm/linux-next remote\u003dgit://git.kernel.org/pub/scm/linux/kernel/git/vireshk/pm.git\nPlease double check your commit hash is valid in the upstream tree, and please\nfully specify the remote tree and branch for FROMGIT changes (see below):\n    (cherry picked from commit \u003ccommit SHA\u003e\n     \u003cremote git url\u003e \u003cremote git branch\u003e)",
+      "revId": "5a4b090e430e0ca0f0ea7dc2a3c3ba077107e79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

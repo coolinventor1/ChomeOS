@@ -48,10 +48,10 @@ struct cam_tfe_top_priv {
 		axi_vote_control[CAM_TFE_TOP_IN_PORT_MAX];
 	uint32_t                          irq_prepared_mask[3];
 	void                            *tasklet_info;
-	struct timeval                    sof_ts;
-	struct timeval                    epoch_ts;
-	struct timeval                    eof_ts;
-	struct timeval                    error_ts;
+	struct __kernel_old_timeval                    sof_ts;
+	struct __kernel_old_timeval                    epoch_ts;
+	struct __kernel_old_timeval                    eof_ts;
+	struct __kernel_old_timeval                    error_ts;
 	uint32_t                          top_debug;
 };
 

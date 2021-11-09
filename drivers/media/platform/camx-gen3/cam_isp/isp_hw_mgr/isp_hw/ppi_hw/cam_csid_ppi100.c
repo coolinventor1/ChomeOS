@@ -25,7 +25,7 @@ static const struct of_device_id cam_csid_ppi100_dt_match[] = {
 
 MODULE_DEVICE_TABLE(of, cam_csid_ppi100_dt_match);
 
-struct platform_driver cam_csid_ppi100_driver = {
+static struct platform_driver cam_csid_ppi100_driver = {
 	.probe  = cam_csid_ppi_probe,
 	.remove = cam_csid_ppi_remove,
 	.driver = {
@@ -35,15 +35,7 @@ struct platform_driver cam_csid_ppi100_driver = {
 	},
 };
 
-int cam_csid_ppi100_init_module(void)
-{
-	return platform_driver_register(&cam_csid_ppi100_driver);
-}
-
-void cam_csid_ppi100_exit_module(void)
-{
-	platform_driver_unregister(&cam_csid_ppi100_driver);
-}
+module_platform_driver(cam_csid_ppi100_driver);
 
 MODULE_DESCRIPTION("CAM CSID_PPI100 driver");
 MODULE_LICENSE("GPL v2");

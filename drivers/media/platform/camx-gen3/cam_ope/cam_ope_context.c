@@ -77,7 +77,6 @@ static int __cam_ope_acquire_dev_in_available(struct cam_context *ctx,
 	rc = cam_context_acquire_dev_to_hw(ctx, cmd);
 	if (!rc) {
 		ctx->state = CAM_CTX_ACQUIRED;
-		trace_cam_context_state("OPE", ctx);
 	}
 
 	return rc;
@@ -93,7 +92,6 @@ static int __cam_ope_release_dev_in_acquired(struct cam_context *ctx,
 		CAM_ERR(CAM_OPE, "Unable to release device");
 
 	ctx->state = CAM_CTX_AVAILABLE;
-	trace_cam_context_state("OPE", ctx);
 	return rc;
 }
 
@@ -105,7 +103,6 @@ static int __cam_ope_start_dev_in_acquired(struct cam_context *ctx,
 	rc = cam_context_start_dev_to_hw(ctx, cmd);
 	if (!rc) {
 		ctx->state = CAM_CTX_READY;
-		trace_cam_context_state("OPE", ctx);
 	}
 
 	return rc;
@@ -169,7 +166,6 @@ static int __cam_ope_stop_dev_in_ready(struct cam_context *ctx,
 		CAM_ERR(CAM_OPE, "Failed to stop device");
 
 	ctx->state = CAM_CTX_ACQUIRED;
-	trace_cam_context_state("OPE", ctx);
 	return rc;
 }
 

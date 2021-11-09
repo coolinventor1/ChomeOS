@@ -14,4 +14,5 @@ menuconfig SPECTRA_CAMERA_GEN3
 if SPECTRA_CAMERA_GEN3
 source "drivers/media/platform/camx-gen3/cam_icp/Kconfig"
 source "drivers/media/platform/camx-gen3/cam_jpeg/Kconfig"
+source "drivers/media/platform/camx-gen3/cam_lrme/Kconfig"
 endif

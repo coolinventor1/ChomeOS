@@ -18,7 +18,6 @@
 #include "cam_node.h"
 #include "cam_debug_util.h"
 #include "cam_smmu_api.h"
-//#include "camera_main.h"
 
 static struct cam_isp_dev g_isp_dev;
 
@@ -116,17 +115,59 @@ static const struct v4l2_subdev_internal_ops cam_isp_subdev_internal_ops = {
 	.open = cam_isp_subdev_open,
 };
 
-static int cam_isp_dev_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_isp_dev_remove(struct platform_device *pdev)
+{
+	int rc = 0;
+	int i;
+	const char *compat_str = NULL;
+
+	rc = of_property_read_string_index(pdev->dev.of_node, "arch-compat", 0,
+		(const char **)&compat_str);
+
+	cam_isp_hw_mgr_deinit(compat_str);
+	/* clean up resources */
+	for (i = 0; i < g_isp_dev.max_context; i++) {
+		rc = cam_isp_context_deinit(&g_isp_dev.ctx_isp[i]);
+		if (rc)
+			CAM_ERR(CAM_ISP, "ISP context %d deinit failed",
+				 i);
+	}
+
+	kfree(g_isp_dev.ctx);
+	g_isp_dev.ctx = NULL;
+	kfree(g_isp_dev.ctx_isp);
+	g_isp_dev.ctx_isp = NULL;
+
+	rc = cam_subdev_remove(&g_isp_dev.sd);
+	if (rc)
+		CAM_ERR(CAM_ISP, "Unregister failed rc: %d", rc);
+
+	memset(&g_isp_dev, 0, sizeof(g_isp_dev));
+
+	return rc;
+}
+
+static int cam_isp_dev_probe(struct platform_device *pdev)
 {
 	int rc = -1;
 	int i;
 	struct cam_hw_mgr_intf         hw_mgr_intf;
 	struct cam_node               *node;
 	const char                    *compat_str = NULL;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	int iommu_hdl = -1;
+
+	struct device_node *cpas_intf;
+	struct platform_device *cpas_pdev;
+
+	/* Check, that the CDM interface is available */
+	cpas_intf = of_parse_phandle(pdev->dev.of_node, "cpas_intf", 0);
+	cpas_pdev = of_find_device_by_node(cpas_intf);
+	if (!cpas_pdev || !cpas_pdev->dev.driver) {
+		CAM_DBG(CAM_ISP, "Probe deferred, until CPAS become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&cpas_pdev->dev);
 
 	rc = of_property_read_string_index(pdev->dev.of_node, "arch-compat", 0,
 		(const char **)&compat_str);
@@ -226,68 +267,7 @@ err:
 	return rc;
 }
 
-static void cam_isp_dev_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
-{
-	int rc = 0;
-	int i;
-	const char *compat_str = NULL;
-	struct platform_device *pdev = to_platform_device(dev);
-
-	rc = of_property_read_string_index(pdev->dev.of_node, "arch-compat", 0,
-		(const char **)&compat_str);
-
-	cam_isp_hw_mgr_deinit(compat_str);
-	/* clean up resources */
-	for (i = 0; i < g_isp_dev.max_context; i++) {
-		rc = cam_isp_context_deinit(&g_isp_dev.ctx_isp[i]);
-		if (rc)
-			CAM_ERR(CAM_ISP, "ISP context %d deinit failed",
-				 i);
-	}
-
-	kfree(g_isp_dev.ctx);
-	g_isp_dev.ctx = NULL;
-	kfree(g_isp_dev.ctx_isp);
-	g_isp_dev.ctx_isp = NULL;
-
-	rc = cam_subdev_remove(&g_isp_dev.sd);
-	if (rc)
-		CAM_ERR(CAM_ISP, "Unregister failed rc: %d", rc);
-
-	memset(&g_isp_dev, 0, sizeof(g_isp_dev));
-}
-
-#if 0
-const static struct component_ops cam_isp_dev_component_ops = {
-	.bind = cam_isp_dev_component_bind,
-	.unbind = cam_isp_dev_component_unbind,
-};
-#endif
-
-static int cam_isp_dev_remove(struct platform_device *pdev)
-{
-#if 0
-	component_del(&pdev->dev, &cam_isp_dev_component_ops);
-#endif
-	return 0;
-}
-
-static int cam_isp_dev_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-#if 0
-	CAM_DBG(CAM_ISP, "Adding ISP dev component");
-	rc = component_add(&pdev->dev, &cam_isp_dev_component_ops);
-	if (rc)
-		CAM_ERR(CAM_ISP, "failed to add component rc: %d", rc);
-#endif
-
-	return rc;
-}
-
-struct platform_driver isp_driver = {
+static struct platform_driver isp_driver = {
 	.probe = cam_isp_dev_probe,
 	.remove = cam_isp_dev_remove,
 	.driver = {
@@ -298,15 +278,7 @@ struct platform_driver isp_driver = {
 	},
 };
 
-int cam_isp_dev_init_module(void)
-{
-	return platform_driver_register(&isp_driver);
-}
-
-void cam_isp_dev_exit_module(void)
-{
-	platform_driver_unregister(&isp_driver);
-}
+module_platform_driver(isp_driver);
 
 MODULE_DESCRIPTION("MSM ISP driver");
 MODULE_LICENSE("GPL v2");

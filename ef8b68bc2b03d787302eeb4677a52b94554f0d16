@@ -33,6 +33,24 @@
       "message": "From what I know this is also a chameleon specific change. It should be applied to the chameleon dts file instead. See b/205333187",
       "revId": "ef8b68bc2b03d787302eeb4677a52b94554f0d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cacc79c0_97de3b99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1331721
+      },
+      "writtenOn": "2021-11-09T16:39:16Z",
+      "side": 1,
+      "message": "Should this CL be abandoned, then?\nI\u0027ve removed my CR+2 so that it can\u0027t get submitted until we work out the details.",
+      "parentUuid": "5ce3b104_d7848c72",
+      "revId": "ef8b68bc2b03d787302eeb4677a52b94554f0d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,8 +16,7 @@ static struct cam_hw_intf *cam_ife_csid_hw_list[CAM_IFE_CSID_HW_NUM_MAX] = {
 
 static char csid_dev_name[8];
 
-static int cam_ife_csid_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+int cam_ife_csid_probe(struct platform_device *pdev)
 {
 	struct cam_hw_intf             *csid_hw_intf;
 	struct cam_hw_info             *csid_hw_info;
@@ -26,7 +25,6 @@ static int cam_ife_csid_component_bind(struct device *dev,
 	struct cam_ife_csid_hw_info    *csid_hw_data = NULL;
 	uint32_t                        csid_dev_idx;
 	int                             rc = 0;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	CAM_DBG(CAM_ISP, "Binding IFE CSID component");
 
@@ -106,13 +104,11 @@ err:
 	return rc;
 }
 
-static void cam_ife_csid_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+int cam_ife_csid_remove(struct platform_device *pdev)
 {
 	struct cam_ife_csid_hw         *csid_dev = NULL;
 	struct cam_hw_intf             *csid_hw_intf;
 	struct cam_hw_info             *csid_hw_info;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	csid_dev = (struct cam_ife_csid_hw *)platform_get_drvdata(pdev);
 	csid_hw_intf = csid_dev->hw_intf;
@@ -127,28 +123,7 @@ static void cam_ife_csid_component_unbind(struct device *dev,
 	kfree(csid_dev);
 	kfree(csid_hw_info);
 	kfree(csid_hw_intf);
-}
 
-static const struct component_ops cam_ife_csid_component_ops = {
-	.bind = cam_ife_csid_component_bind,
-	.unbind = cam_ife_csid_component_unbind,
-};
-
-int cam_ife_csid_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_ISP, "Adding IFE CSID component");
-	rc = component_add(&pdev->dev, &cam_ife_csid_component_ops);
-	if (rc)
-		CAM_ERR(CAM_ISP, "failed to add component rc: %d", rc);
-
-	return rc;
-}
-
-int cam_ife_csid_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_ife_csid_component_ops);
 	return 0;
 }
 

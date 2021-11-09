@@ -1086,7 +1086,7 @@ int cam_sensor_establish_link(struct cam_req_mgr_core_dev_link_setup *link)
 		return -EINVAL;
 	}
 
-	mutex_lock(&s_ctrl->cam_sensor_mutex);
+	mutex_lock(&s_ctrl->link_mutex);
 	if (link->link_enable) {
 		s_ctrl->bridge_intf.link_hdl = link->link_hdl;
 		s_ctrl->bridge_intf.crm_cb = link->crm_cb;
@@ -1094,7 +1094,7 @@ int cam_sensor_establish_link(struct cam_req_mgr_core_dev_link_setup *link)
 		s_ctrl->bridge_intf.link_hdl = -1;
 		s_ctrl->bridge_intf.crm_cb = NULL;
 	}
-	mutex_unlock(&s_ctrl->cam_sensor_mutex);
+	mutex_unlock(&s_ctrl->link_mutex);
 
 	return 0;
 }
@@ -1325,10 +1325,10 @@ int32_t cam_sensor_apply_request(struct cam_req_mgr_apply_request *apply)
 	}
 	CAM_DBG(CAM_REQ, " Sensor update req id: %lld", apply->request_id);
 	trace_cam_apply_req("Sensor", apply->request_id);
-	mutex_lock(&(s_ctrl->cam_sensor_mutex));
+	mutex_lock(&(s_ctrl->apply_mutex));
 	rc = cam_sensor_apply_settings(s_ctrl, apply->request_id,
 		CAM_SENSOR_PACKET_OPCODE_SENSOR_UPDATE);
-	mutex_unlock(&(s_ctrl->cam_sensor_mutex));
+	mutex_unlock(&(s_ctrl->apply_mutex));
 	return rc;
 }
 

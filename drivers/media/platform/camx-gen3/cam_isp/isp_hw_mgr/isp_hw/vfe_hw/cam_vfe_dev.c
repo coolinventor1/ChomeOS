@@ -17,8 +17,7 @@
 static  struct cam_isp_hw_intf_data cam_vfe_hw_list[CAM_VFE_HW_NUM_MAX];
 static char vfe_dev_name[8];
 
-static int cam_vfe_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+int cam_vfe_probe(struct platform_device *pdev)
 {
 	struct cam_hw_info                *vfe_hw = NULL;
 	struct cam_hw_intf                *vfe_hw_intf = NULL;
@@ -26,7 +25,6 @@ static int cam_vfe_component_bind(struct device *dev,
 	struct cam_vfe_hw_core_info       *core_info = NULL;
 	struct cam_vfe_hw_info            *hw_info = NULL;
 	int                                rc = 0;
-	struct platform_device *pdev = to_platform_device(dev);
 	struct cam_vfe_soc_private   *vfe_soc_priv;
 	uint32_t  i;
 
@@ -140,19 +138,17 @@ end:
 	return rc;
 }
 
-static void cam_vfe_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+int cam_vfe_remove(struct platform_device *pdev)
 {
 	struct cam_hw_info		  *vfe_hw = NULL;
 	struct cam_hw_intf		  *vfe_hw_intf = NULL;
 	struct cam_vfe_hw_core_info	  *core_info = NULL;
 	int				   rc = 0;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	vfe_hw_intf = platform_get_drvdata(pdev);
 	if (!vfe_hw_intf) {
 		CAM_ERR(CAM_ISP, "Error! No data in pdev");
-		return;
+		return -ENODEV;
 	}
 
 	CAM_DBG(CAM_ISP, "VFE component unbind, type %d index %d",
@@ -191,29 +187,8 @@ deinit_soc:
 
 free_vfe_hw_intf:
 	kfree(vfe_hw_intf);
-}
-
-static const struct component_ops cam_vfe_component_ops = {
-	.bind = cam_vfe_component_bind,
-	.unbind = cam_vfe_component_unbind,
-};
-
-int cam_vfe_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_ISP, "Adding VFE component");
-	rc = component_add(&pdev->dev, &cam_vfe_component_ops);
-	if (rc)
-		CAM_ERR(CAM_ISP, "failed to add component rc: %d", rc);
 
 	return rc;
-}
-
-int cam_vfe_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_vfe_component_ops);
-	return 0;
 }
 
 int cam_vfe_hw_init(struct cam_isp_hw_intf_data **vfe_hw_intf,

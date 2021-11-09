@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed391eb_d0eaa684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2021-11-09T07:00:55Z",
+      "side": 1,
+      "message": "add mt8186 regulator driver\nadd temp patch for kernelconfig error",
+      "revId": "0257b9680cd5c86514daae5589a46118b440325d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

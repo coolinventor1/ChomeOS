@@ -13,4 +13,5 @@ obj-$(CONFIG_SPECTRA_CAMERA_GEN3) += \
 	cam_isp/ \
 	cam_icp/ \
 	cam_jpeg/ \
-	cam_lrme/
+	cam_lrme/ \
+	cam_sensor_module/

@@ -933,6 +933,7 @@ int32_t cam_sensor_driver_cmd(struct cam_sensor_ctrl_t *s_ctrl,
 	}
 	case CAM_START_DEV: {
 		struct cam_req_mgr_timer_notify timer;
+
 		if ((s_ctrl->sensor_state == CAM_SENSOR_INIT) ||
 			(s_ctrl->sensor_state == CAM_SENSOR_START)) {
 			rc = -EINVAL;
@@ -1405,7 +1406,6 @@ int32_t cam_sensor_apply_request(struct cam_req_mgr_apply_request *apply)
 
 	CAM_DBG(CAM_REQ, " Sensor[%d] update req id: %lld",
 		s_ctrl->soc_info.index, apply->request_id);
-	trace_cam_apply_req("Sensor", apply->request_id);
 	mutex_lock(&(s_ctrl->cam_sensor_mutex));
 	rc = cam_sensor_apply_settings(s_ctrl, apply->request_id,
 		opcode);
@@ -1432,7 +1432,6 @@ int32_t cam_sensor_notify_frame_skip(struct cam_req_mgr_apply_request *apply)
 
 	CAM_DBG(CAM_REQ, " Sensor[%d] handle frame skip for req id: %lld",
 		s_ctrl->soc_info.index, apply->request_id);
-	trace_cam_notify_frame_skip("Sensor", apply->request_id);
 	mutex_lock(&(s_ctrl->cam_sensor_mutex));
 	rc = cam_sensor_apply_settings(s_ctrl, apply->request_id,
 		opcode);

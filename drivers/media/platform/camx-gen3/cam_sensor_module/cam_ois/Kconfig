@@ -1,0 +1,6 @@
+config QTI_OIS_GEN3
+	bool "Camera OIS driver"
+	default n
+	help
+	  Say Y here to enable selecting module
+	  Support for the Camera OIS driver

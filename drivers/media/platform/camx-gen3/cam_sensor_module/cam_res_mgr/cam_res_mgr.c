@@ -12,7 +12,6 @@
 #include "cam_debug_util.h"
 #include "cam_res_mgr_api.h"
 #include "cam_res_mgr_private.h"
-#include "camera_main.h"
 
 static struct cam_res_mgr *cam_res;
 
@@ -235,7 +234,7 @@ int cam_res_mgr_util_shared_gpio_check_hold(uint gpio)
 	bool is_shared_pctrl_gpio = false;
 
 	if (!cam_res) {
-		CAM_DBG(CAM_RES, "res mgr is not initilized");
+		CAM_DBG(CAM_RES, "res mgr is not initialized");
 		return 0;
 	}
 
@@ -253,7 +252,7 @@ int cam_res_mgr_util_shared_gpio_check_hold(uint gpio)
 
 	if (is_shared_gpio && is_shared_pctrl_gpio) {
 		CAM_ERR(CAM_RES,
-			"gpio %u cannot be shared between pinctrl and gpio");
+			"gpio %u cannot be shared between pinctrl and gpio", gpio);
 		return -EINVAL;
 	}
 
@@ -273,9 +272,8 @@ int cam_res_mgr_util_shared_gpio_check_hold(uint gpio)
 				list_for_each(list, &gpio_res->dev_list)
 					dev_num++;
 
-				if (dev_num >= 2) {
+				if (dev_num >= 2)
 					return RES_MGR_GPIO_NEED_HOLD;
-				}
 			}
 		}
 	}
@@ -887,11 +885,9 @@ static int cam_res_mgr_parse_dt(struct device *dev)
 	return 0;
 }
 
-static int cam_res_mgr_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_res_mgr_probe(struct platform_device *pdev)
 {
 	int rc = 0;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	cam_res = kzalloc(sizeof(*cam_res), GFP_KERNEL);
 	if (!cam_res) {
@@ -927,8 +923,7 @@ static int cam_res_mgr_component_bind(struct device *dev,
 	return 0;
 }
 
-static void cam_res_mgr_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_res_mgr_remove(struct platform_device *pdev)
 {
 	if (cam_res) {
 		cam_res_mgr_free_res();
@@ -940,28 +935,7 @@ static void cam_res_mgr_component_unbind(struct device *dev,
 	}
 
 	CAM_DBG(CAM_RES, "Component unbound successfully");
-}
 
-const static struct component_ops cam_res_mgr_component_ops = {
-	.bind = cam_res_mgr_component_bind,
-	.unbind = cam_res_mgr_component_unbind,
-};
-
-static int cam_res_mgr_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_RES, "Adding Res mgr component");
-	rc = component_add(&pdev->dev, &cam_res_mgr_component_ops);
-	if (rc)
-		CAM_ERR(CAM_RES, "failed to add component rc: %d", rc);
-
-	return rc;
-}
-
-static int cam_res_mgr_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_res_mgr_component_ops);
 	return 0;
 }
 
@@ -971,7 +945,7 @@ static const struct of_device_id cam_res_mgr_dt_match[] = {
 };
 MODULE_DEVICE_TABLE(of, cam_res_mgr_dt_match);
 
-struct platform_driver cam_res_mgr_driver = {
+static struct platform_driver cam_res_mgr_driver = {
 	.probe = cam_res_mgr_probe,
 	.remove = cam_res_mgr_remove,
 	.driver = {
@@ -982,15 +956,7 @@ struct platform_driver cam_res_mgr_driver = {
 	},
 };
 
-int cam_res_mgr_init(void)
-{
-	return platform_driver_register(&cam_res_mgr_driver);
-}
-
-void cam_res_mgr_exit(void)
-{
-	platform_driver_unregister(&cam_res_mgr_driver);
-}
+module_platform_driver(cam_res_mgr_driver);
 
 MODULE_DESCRIPTION("Camera resource manager driver");
 MODULE_LICENSE("GPL v2");

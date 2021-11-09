@@ -298,7 +298,7 @@ static int32_t cam_sensor_get_io_buffer(
 		if ((rc < 0) || (!buf_addr)) {
 			CAM_ERR(CAM_SENSOR,
 				"invalid buffer, rc: %d, buf_addr: %pK",
-				rc, buf_addr);
+				rc, (void *)buf_addr);
 			return -EINVAL;
 		}
 		CAM_DBG(CAM_SENSOR,
@@ -306,7 +306,7 @@ static int32_t cam_sensor_get_io_buffer(
 			(void *)buf_addr, buf_size, io_cfg->offsets[0]);
 		if (io_cfg->offsets[0] >= buf_size) {
 			CAM_ERR(CAM_SENSOR,
-				"invalid size:io_cfg->offsets[0]: %d, buf_size: %d",
+				"invalid size:io_cfg->offsets[0]: %d, buf_size: %zd",
 				io_cfg->offsets[0], buf_size);
 			return -EINVAL;
 		}
@@ -342,7 +342,7 @@ int32_t cam_sensor_util_write_qtimer_to_io_buffer(
 		if ((rc < 0) || (!buf_addr)) {
 			CAM_ERR(CAM_SENSOR,
 				"invalid buffer, rc: %d, buf_addr: %pK",
-				rc, buf_addr);
+				rc, (void *)buf_addr);
 			return -EINVAL;
 		}
 		CAM_DBG(CAM_SENSOR,
@@ -350,7 +350,7 @@ int32_t cam_sensor_util_write_qtimer_to_io_buffer(
 			(void *)buf_addr, buf_size, io_cfg->offsets[0]);
 		if (io_cfg->offsets[0] >= buf_size) {
 			CAM_ERR(CAM_SENSOR,
-				"invalid size:io_cfg->offsets[0]: %d, buf_size: %d",
+				"invalid size:io_cfg->offsets[0]: %d, buf_size: %zd",
 				io_cfg->offsets[0], buf_size);
 			return -EINVAL;
 		}
@@ -360,14 +360,14 @@ int32_t cam_sensor_util_write_qtimer_to_io_buffer(
 
 		if (target_size < sizeof(uint64_t)) {
 			CAM_ERR(CAM_SENSOR,
-				"not enough size for qtimer, target_size:%d",
+				"not enough size for qtimer, target_size:%zd",
 				target_size);
 			return -EINVAL;
 		}
 
 		rc = cam_sensor_util_get_current_qtimer_ns(&qtime_ns);
 		if (rc < 0) {
-			CAM_ERR(CAM_SENSOR, "failed to get qtimer rc:%d");
+			CAM_ERR(CAM_SENSOR, "failed to get qtimer rc:%d", rc);
 			return rc;
 		}
 
@@ -753,7 +753,7 @@ int cam_sensor_i2c_command_parser(
 
 				if (tot_size > (remain_len - byte_cnt)) {
 					CAM_ERR(CAM_SENSOR,
-						"Not enough buffer provided %d, %d, %d",
+						"Not enough buffer provided %zd, %zd, %d",
 						tot_size, remain_len, byte_cnt);
 					rc = -EINVAL;
 					goto end;
@@ -794,7 +794,7 @@ int cam_sensor_i2c_command_parser(
 
 				if (tot_size > (remain_len - byte_cnt)) {
 					CAM_ERR(CAM_SENSOR,
-						"Not enough buffer provided %d, %d, %d",
+						"Not enough buffer provided %zd, %zd, %d",
 						tot_size, remain_len, byte_cnt);
 					rc = -EINVAL;
 					goto end;
@@ -2034,9 +2034,8 @@ int cam_sensor_core_power_up(struct cam_sensor_power_ctrl_t *ctrl,
 	}
 
 	rc = cam_sensor_util_request_gpio_table(soc_info, 1);
-	if (rc < 0) {
+	if (rc < 0)
 		no_gpio = rc;
-	}
 
 	if (ctrl->cam_pinctrl_status) {
 		ret = pinctrl_select_state(

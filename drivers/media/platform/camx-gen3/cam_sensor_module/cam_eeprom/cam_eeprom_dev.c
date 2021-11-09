@@ -8,7 +8,6 @@
 #include "cam_eeprom_soc.h"
 #include "cam_eeprom_core.h"
 #include "cam_debug_util.h"
-#include "camera_main.h"
 
 static int cam_eeprom_subdev_close_internal(struct v4l2_subdev *sd,
 	struct v4l2_subdev_fh *fh)
@@ -435,13 +434,12 @@ static int cam_eeprom_spi_driver_remove(struct spi_device *sdev)
 	return 0;
 }
 
-static int cam_eeprom_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int32_t cam_eeprom_platform_driver_probe(
+	struct platform_device *pdev)
 {
 	int32_t                         rc = 0;
 	struct cam_eeprom_ctrl_t       *e_ctrl = NULL;
 	struct cam_eeprom_soc_private  *soc_private = NULL;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	e_ctrl = kzalloc(sizeof(struct cam_eeprom_ctrl_t), GFP_KERNEL);
 	if (!e_ctrl)
@@ -509,18 +507,16 @@ free_e_ctrl:
 	return rc;
 }
 
-static void cam_eeprom_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_eeprom_platform_driver_remove(struct platform_device *pdev)
 {
 	int                        i;
 	struct cam_eeprom_ctrl_t  *e_ctrl;
 	struct cam_hw_soc_info    *soc_info;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	e_ctrl = platform_get_drvdata(pdev);
 	if (!e_ctrl) {
 		CAM_ERR(CAM_EEPROM, "eeprom device is NULL");
-		return;
+		return -ENODEV;
 	}
 
 	CAM_DBG(CAM_EEPROM, "Component unbind called for: %s", pdev->name);
@@ -539,29 +535,7 @@ static void cam_eeprom_component_unbind(struct device *dev,
 	platform_set_drvdata(pdev, NULL);
 	v4l2_set_subdevdata(&e_ctrl->v4l2_dev_str.sd, NULL);
 	kfree(e_ctrl);
-}
 
-const static struct component_ops cam_eeprom_component_ops = {
-	.bind = cam_eeprom_component_bind,
-	.unbind = cam_eeprom_component_unbind,
-};
-
-static int32_t cam_eeprom_platform_driver_probe(
-	struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_EEPROM, "Adding EEPROM Sensor component");
-	rc = component_add(&pdev->dev, &cam_eeprom_component_ops);
-	if (rc)
-		CAM_ERR(CAM_EEPROM, "failed to add component rc: %d", rc);
-
-	return rc;
-}
-
-static int cam_eeprom_platform_driver_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_eeprom_component_ops);
 	return 0;
 }
 
@@ -573,7 +547,7 @@ static const struct of_device_id cam_eeprom_dt_match[] = {
 
 MODULE_DEVICE_TABLE(of, cam_eeprom_dt_match);
 
-struct platform_driver cam_eeprom_platform_driver = {
+static struct platform_driver cam_eeprom_platform_driver = {
 	.driver = {
 		.name = "qcom,eeprom",
 		.owner = THIS_MODULE,
@@ -607,7 +581,8 @@ static struct spi_driver cam_eeprom_spi_driver = {
 	.probe = cam_eeprom_spi_driver_probe,
 	.remove = cam_eeprom_spi_driver_remove,
 };
-int cam_eeprom_driver_init(void)
+
+static int cam_eeprom_driver_init(void)
 {
 	int rc = 0;
 
@@ -633,12 +608,15 @@ int cam_eeprom_driver_init(void)
 	return rc;
 }
 
-void cam_eeprom_driver_exit(void)
+static void cam_eeprom_driver_exit(void)
 {
 	platform_driver_unregister(&cam_eeprom_platform_driver);
 	spi_unregister_driver(&cam_eeprom_spi_driver);
 	i2c_del_driver(&cam_eeprom_i2c_driver);
 }
+
+module_init(cam_eeprom_driver_init);
+module_exit(cam_eeprom_driver_exit);
 
 MODULE_DESCRIPTION("CAM EEPROM driver");
 MODULE_LICENSE("GPL v2");

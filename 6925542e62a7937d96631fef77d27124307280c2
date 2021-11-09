@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "956d5e8d_4dfcfad9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2021-11-09T12:44:09Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "97499afd_13aeda10",
+      "revId": "6925542e62a7937d96631fef77d27124307280c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96f0986c_548faebf",
         "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2021-11-09T10:34:13Z",
       "side": 1,
       "message": "un-needed check.\naddressed.",
+      "revId": "6925542e62a7937d96631fef77d27124307280c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5323f17_af544680",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2266,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2021-11-09T12:44:09Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "96f0986c_548faebf",
       "revId": "6925542e62a7937d96631fef77d27124307280c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1577c494_c1a2c1f8",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-09T16:38:46Z",
+      "side": 0,
+      "message": "You can\u0027t remove this. If you do then switching to VT2 won\u0027t work reliably on homestar. It sounds as if you seeing an extra suspend/resume during bootup? If you turn off serial console, does it go away?\n\nPresumably the 500 ms \"autosuspend delay\" is kicking in. I can definitely see that happening when serial console is enabled, but it really shouldn\u0027t hurt--it\u0027ll just make boot a bit slower. When serial console isn\u0027t enabled I\u0027d expect the 500 ms to be enough.\n\nIf need be we could increase the 500 ms a little bit.",
+      "range": {
+        "startLine": 646,
+        "startChar": 1,
+        "endLine": 646,
+        "endChar": 39
+      },
+      "revId": "7c4f40424f0923db0caccb86fb5f3e445939f4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

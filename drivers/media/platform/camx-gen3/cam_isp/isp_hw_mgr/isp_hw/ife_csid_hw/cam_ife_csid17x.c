@@ -94,15 +94,7 @@ static struct platform_driver cam_ife_csid17x_driver = {
 	},
 };
 
-int cam_ife_csid17x_init_module(void)
-{
-	return platform_driver_register(&cam_ife_csid17x_driver);
-}
-
-void cam_ife_csid17x_exit_module(void)
-{
-	platform_driver_unregister(&cam_ife_csid17x_driver);
-}
+module_platform_driver(cam_ife_csid17x_driver);
 
 MODULE_DESCRIPTION("CAM IFE_CSID17X driver");
 MODULE_LICENSE("GPL v2");

@@ -9,4 +9,5 @@ obj-$(CONFIG_SPECTRA_CAMERA_GEN3) += \
 	cam_req_mgr/ \
 	cam_core/ \
 	cam_cpas/ \
-	cam_cdm/
+	cam_cdm/ \
+	cam_isp/

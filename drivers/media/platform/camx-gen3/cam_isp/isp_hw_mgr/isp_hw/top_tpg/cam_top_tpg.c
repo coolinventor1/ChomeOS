@@ -38,15 +38,7 @@ static struct platform_driver cam_top_tpg_driver = {
 	},
 };
 
-int cam_top_tpg_init_module(void)
-{
-	return platform_driver_register(&cam_top_tpg_driver);
-}
-
-void cam_top_tpg_exit_module(void)
-{
-	platform_driver_unregister(&cam_top_tpg_driver);
-}
+module_platform_driver(cam_top_tpg_driver);
 
 MODULE_DESCRIPTION("CAM TOP TPG driver");
 MODULE_LICENSE("GPL v2");

@@ -82,16 +82,7 @@ static struct platform_driver cam_vfe_driver = {
 	},
 };
 
-int cam_vfe_init_module(void)
-{
-	return platform_driver_register(&cam_vfe_driver);
-}
-
-
-void cam_vfe_exit_module(void)
-{
-	platform_driver_unregister(&cam_vfe_driver);
-}
+module_platform_driver(cam_vfe_driver);
 
 MODULE_DESCRIPTION("CAM VFE driver");
 MODULE_LICENSE("GPL v2");

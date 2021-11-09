@@ -16,8 +16,7 @@ static struct cam_hw_intf *cam_top_tpg_hw_list[CAM_TOP_TPG_HW_NUM_MAX] = {
 
 static char tpg_dev_name[8];
 
-static int cam_top_tpg_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+int cam_top_tpg_probe(struct platform_device *pdev)
 {
 	struct cam_hw_intf             *tpg_hw_intf;
 	struct cam_hw_info             *hw_info;
@@ -26,7 +25,6 @@ static int cam_top_tpg_component_bind(struct device *dev,
 	struct cam_top_tpg_hw_info     *tpg_hw_info = NULL;
 	uint32_t                        tpg_dev_idx;
 	int                             rc = 0;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	CAM_DBG(CAM_ISP, "Binding TPG component");
 
@@ -102,12 +100,10 @@ err:
 	return rc;
 }
 
-static void cam_top_tpg_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+int cam_top_tpg_remove(struct platform_device *pdev)
 {
 	struct cam_top_tpg_hw          *tpg_dev = NULL;
 	struct cam_hw_intf             *tpg_hw_intf;
-	struct platform_device *pdev = to_platform_device(dev);
 	struct cam_hw_info             *hw_info;
 
 	tpg_dev = (struct cam_top_tpg_hw *)platform_get_drvdata(pdev);
@@ -121,28 +117,7 @@ static void cam_top_tpg_component_unbind(struct device *dev,
 	kfree(tpg_dev);
 	kfree(hw_info);
 	kfree(tpg_hw_intf);
-}
 
-static const struct component_ops cam_top_tpg_component_ops = {
-	.bind = cam_top_tpg_component_bind,
-	.unbind = cam_top_tpg_component_unbind,
-};
-
-int cam_top_tpg_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_ISP, "Adding TPG component");
-	rc = component_add(&pdev->dev, &cam_top_tpg_component_ops);
-	if (rc)
-		CAM_ERR(CAM_ISP, "failed to add component rc: %d", rc);
-
-	return rc;
-}
-
-int cam_top_tpg_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_top_tpg_component_ops);
 	return 0;
 }
 

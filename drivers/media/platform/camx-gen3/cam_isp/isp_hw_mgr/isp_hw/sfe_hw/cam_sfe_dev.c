@@ -7,7 +7,6 @@
 #include <linux/mod_devicetable.h>
 #include <linux/of_device.h>
 #include <linux/module.h>
-#include "cam_sfe_dev.h"
 #include "cam_sfe_core.h"
 #include "cam_sfe_soc.h"
 #include "cam_sfe680.h"
@@ -17,8 +16,7 @@ static struct cam_hw_intf *cam_sfe_hw_list[CAM_SFE_HW_NUM_MAX];
 
 static char sfe_dev_name[8];
 
-static int cam_sfe_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_sfe_probe(struct platform_device *pdev)
 {
 
 	struct cam_hw_info                *sfe_info = NULL;
@@ -26,10 +24,10 @@ static int cam_sfe_component_bind(struct device *dev,
 	const struct of_device_id         *match_dev = NULL;
 	struct cam_sfe_hw_core_info       *core_info = NULL;
 	struct cam_sfe_hw_info            *hw_info = NULL;
-	struct platform_device            *pdev = NULL;
 	int                                rc = 0;
 
-	pdev = to_platform_device(dev);
+	// TODO: should we sync with another driver?
+
 	sfe_hw_intf = kzalloc(sizeof(struct cam_hw_intf), GFP_KERNEL);
 	if (!sfe_hw_intf) {
 		rc = -ENOMEM;
@@ -130,21 +128,18 @@ end:
 	return rc;
 }
 
-static void cam_sfe_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_sfe_remove(struct platform_device *pdev)
 {
 
 	struct cam_hw_info                *sfe_info = NULL;
 	struct cam_hw_intf                *sfe_hw_intf = NULL;
 	struct cam_sfe_hw_core_info       *core_info = NULL;
-	struct platform_device            *pdev = NULL;
 	int                                rc = 0;
 
-	pdev = to_platform_device(dev);
 	sfe_hw_intf = platform_get_drvdata(pdev);
 	if (!sfe_hw_intf) {
 		CAM_ERR(CAM_SFE, "Error! No data in pdev");
-		return;
+		return -ENODEV;
 	}
 
 	CAM_DBG(CAM_SFE, "SFE component unbound type %d index %d",
@@ -185,29 +180,8 @@ deinit_soc:
 
 free_sfe_hw_intf:
 	kfree(sfe_hw_intf);
-}
-
-static const struct component_ops cam_sfe_component_ops = {
-	.bind = cam_sfe_component_bind,
-	.unbind = cam_sfe_component_unbind,
-};
-
-int cam_sfe_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_SFE, "Adding SFE component");
-	rc = component_add(&pdev->dev, &cam_sfe_component_ops);
-	if (rc)
-		CAM_ERR(CAM_SFE, "failed to add component rc: %d", rc);
 
 	return rc;
-}
-
-int cam_sfe_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_sfe_component_ops);
-	return 0;
 }
 
 int cam_sfe_hw_init(struct cam_hw_intf **sfe_hw, uint32_t hw_idx)
@@ -245,16 +219,7 @@ static struct platform_driver cam_sfe_driver = {
 	},
 };
 
-int cam_sfe_init_module(void)
-{
-	return platform_driver_register(&cam_sfe_driver);
-}
-
-
-void cam_sfe_exit_module(void)
-{
-	platform_driver_unregister(&cam_sfe_driver);
-}
+module_platform_driver(cam_sfe_driver);
 
 MODULE_DESCRIPTION("CAM SFE driver");
 MODULE_LICENSE("GPL v2");

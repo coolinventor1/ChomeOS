@@ -87,7 +87,7 @@ int cam_context_handle_crm_get_dev_info(struct cam_context *ctx,
 		return -EINVAL;
 	}
 
-	mutex_lock(&ctx->ctx_mutex);
+	mutex_lock(&ctx->req_mgr_mutex);
 	if (ctx->state_machine[ctx->state].crm_ops.get_dev_info) {
 		rc = ctx->state_machine[ctx->state].crm_ops.get_dev_info(
 			ctx, info);
@@ -96,7 +96,7 @@ int cam_context_handle_crm_get_dev_info(struct cam_context *ctx,
 			ctx->dev_hdl, ctx->state);
 		rc = -EPROTO;
 	}
-	mutex_unlock(&ctx->ctx_mutex);
+	mutex_unlock(&ctx->req_mgr_mutex);
 
 	return rc;
 }
@@ -116,7 +116,7 @@ int cam_context_handle_crm_link(struct cam_context *ctx,
 		return -EINVAL;
 	}
 
-	mutex_lock(&ctx->ctx_mutex);
+	mutex_lock(&ctx->req_mgr_mutex);
 	if (ctx->state_machine[ctx->state].crm_ops.link) {
 		rc = ctx->state_machine[ctx->state].crm_ops.link(ctx, link);
 	} else {
@@ -124,7 +124,7 @@ int cam_context_handle_crm_link(struct cam_context *ctx,
 			ctx->dev_hdl, ctx->state);
 		rc = -EPROTO;
 	}
-	mutex_unlock(&ctx->ctx_mutex);
+	mutex_unlock(&ctx->req_mgr_mutex);
 
 	return rc;
 }
@@ -144,7 +144,7 @@ int cam_context_handle_crm_unlink(struct cam_context *ctx,
 		return -EINVAL;
 	}
 
-	mutex_lock(&ctx->ctx_mutex);
+	mutex_lock(&ctx->req_mgr_mutex);
 	if (ctx->state_machine[ctx->state].crm_ops.unlink) {
 		rc = ctx->state_machine[ctx->state].crm_ops.unlink(
 			ctx, unlink);
@@ -153,7 +153,7 @@ int cam_context_handle_crm_unlink(struct cam_context *ctx,
 			ctx->dev_hdl, ctx->dev_name, ctx->state);
 		rc = -EPROTO;
 	}
-	mutex_unlock(&ctx->ctx_mutex);
+	mutex_unlock(&ctx->req_mgr_mutex);
 
 	return rc;
 }
@@ -173,7 +173,7 @@ int cam_context_handle_crm_apply_req(struct cam_context *ctx,
 		return -EINVAL;
 	}
 
-	mutex_lock(&ctx->ctx_mutex);
+	mutex_lock(&ctx->req_mgr_mutex);
 	if (ctx->state_machine[ctx->state].crm_ops.apply_req) {
 		rc = ctx->state_machine[ctx->state].crm_ops.apply_req(ctx,
 			apply);
@@ -182,7 +182,7 @@ int cam_context_handle_crm_apply_req(struct cam_context *ctx,
 			ctx->dev_hdl, ctx->state);
 		rc = -EPROTO;
 	}
-	mutex_unlock(&ctx->ctx_mutex);
+	mutex_unlock(&ctx->req_mgr_mutex);
 
 	return rc;
 }
@@ -197,7 +197,7 @@ int cam_context_handle_crm_flush_req(struct cam_context *ctx,
 		return -EINVAL;
 	}
 
-	mutex_lock(&ctx->ctx_mutex);
+	mutex_lock(&ctx->req_mgr_mutex);
 	if (ctx->state_machine[ctx->state].crm_ops.flush_req) {
 		rc = ctx->state_machine[ctx->state].crm_ops.flush_req(ctx,
 			flush);
@@ -206,7 +206,7 @@ int cam_context_handle_crm_flush_req(struct cam_context *ctx,
 			ctx->dev_hdl, ctx->state);
 		rc = -EPROTO;
 	}
-	mutex_unlock(&ctx->ctx_mutex);
+	mutex_unlock(&ctx->req_mgr_mutex);
 
 	return rc;
 }
@@ -221,7 +221,7 @@ int cam_context_handle_crm_process_evt(struct cam_context *ctx,
 		return -EINVAL;
 	}
 
-	mutex_lock(&ctx->ctx_mutex);
+	mutex_lock(&ctx->req_mgr_mutex);
 	if (ctx->state_machine[ctx->state].crm_ops.process_evt) {
 		rc = ctx->state_machine[ctx->state].crm_ops.process_evt(ctx,
 			process_evt);
@@ -230,7 +230,7 @@ int cam_context_handle_crm_process_evt(struct cam_context *ctx,
 		CAM_DBG(CAM_CORE, "No crm process evt in dev %d, state %d",
 			ctx->dev_hdl, ctx->state);
 	}
-	mutex_unlock(&ctx->ctx_mutex);
+	mutex_unlock(&ctx->req_mgr_mutex);
 
 	return rc;
 }
@@ -244,7 +244,7 @@ int cam_context_handle_crm_dump_req(struct cam_context *ctx,
 		CAM_ERR(CAM_CORE, "Context is not ready");
 		return -EINVAL;
 	}
-	mutex_lock(&ctx->ctx_mutex);
+	mutex_lock(&ctx->req_mgr_mutex);
 	if (ctx->state_machine[ctx->state].crm_ops.dump_req) {
 		rc = ctx->state_machine[ctx->state].crm_ops.dump_req(ctx,
 			dump);
@@ -252,7 +252,7 @@ int cam_context_handle_crm_dump_req(struct cam_context *ctx,
 		CAM_ERR(CAM_CORE, "No crm dump req in dev %d, state %d",
 			ctx->dev_hdl, ctx->state);
 	}
-	mutex_unlock(&ctx->ctx_mutex);
+	mutex_unlock(&ctx->req_mgr_mutex);
 
 	return rc;
 }
@@ -576,6 +576,7 @@ int cam_context_init(struct cam_context *ctx,
 	INIT_LIST_HEAD(&ctx->list);
 	mutex_init(&ctx->ctx_mutex);
 	mutex_init(&ctx->sync_mutex);
+	mutex_init(&ctx->req_mgr_mutex);
 	spin_lock_init(&ctx->lock);
 
 	strlcpy(ctx->dev_name, dev_name, CAM_CTX_DEV_NAME_MAX_LENGTH);

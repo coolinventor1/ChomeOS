@@ -37,14 +37,4 @@ int cam_bps_process_cmd(void *device_priv, uint32_t cmd_type,
 
 irqreturn_t cam_bps_irq(int irq_num, void *data);
 
-/**
- * @brief : API to register BPS hw to platform framework.
- * @return struct platform_device pointer on success, or ERR_PTR() on error.
- */
-int cam_bps_init_module(void);
-
-/**
- * @brief : API to remove BPS Hw from platform framework.
- */
-void cam_bps_exit_module(void);
 #endif /* CAM_BPS_CORE_H */

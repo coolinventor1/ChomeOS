@@ -16,6 +16,24 @@
       "message": "is everything added here used? I\u0027ve been told not to add definitions that are not used when upstreaming the HDMI patches.",
       "revId": "315ef77428e2c0edd8363b5f1eaf3d4ed17c27d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72dda21_b593f881",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi_regs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2021-11-09T12:43:35Z",
+      "side": 1,
+      "message": "Sure, The unused define can be removed",
+      "parentUuid": "73e88402_fea6891e",
+      "revId": "315ef77428e2c0edd8363b5f1eaf3d4ed17c27d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

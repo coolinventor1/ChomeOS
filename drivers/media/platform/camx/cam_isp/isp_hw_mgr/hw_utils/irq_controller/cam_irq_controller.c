@@ -747,7 +747,7 @@ irqreturn_t cam_irq_controller_handle_irq(int irq_num, void *priv)
 
 	CAM_DBG(CAM_IRQ_CTRL, "locking controller %pK name %s lock %pK",
 		controller, controller->name, &controller->lock);
-	spin_lock(&controller->lock);
+	spin_lock_irq(&controller->lock);
 	for (i = 0; i < controller->num_registers; i++) {
 		irq_register = &controller->irq_register_arr[i];
 		controller->irq_status_arr[i] = cam_io_r_mb(
@@ -784,7 +784,7 @@ irqreturn_t cam_irq_controller_handle_irq(int irq_num, void *priv)
 				&controller->th_list_head[i]);
 		}
 	}
-	spin_unlock(&controller->lock);
+	spin_unlock_irq(&controller->lock);
 	CAM_DBG(CAM_IRQ_CTRL, "unlocked controller %pK name %s lock %pK",
 		controller, controller->name, &controller->lock);
 

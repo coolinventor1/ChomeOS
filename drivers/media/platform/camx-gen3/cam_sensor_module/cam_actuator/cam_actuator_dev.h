@@ -117,14 +117,4 @@ struct cam_actuator_ctrl_t {
 	uint32_t last_flush_req;
 };
 
-/**
- * @brief : API to register Actuator hw to platform framework.
- * @return struct platform_device pointer on success, or ERR_PTR() on error.
- */
-int cam_actuator_driver_init(void);
-
-/**
- * @brief : API to remove Actuator Hw from platform framework.
- */
-void cam_actuator_driver_exit(void);
 #endif /* _CAM_ACTUATOR_DEV_H_ */

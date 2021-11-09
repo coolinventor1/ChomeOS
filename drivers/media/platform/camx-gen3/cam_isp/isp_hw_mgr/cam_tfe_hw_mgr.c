@@ -22,7 +22,6 @@
 #include "cam_cpas_api.h"
 #include "cam_mem_mgr_api.h"
 #include "cam_common_util.h"
-#include "cam_compat.h"
 #include "cam_req_mgr_debug.h"
 #include "cam_trace.h"
 
@@ -2825,11 +2824,6 @@ static int cam_tfe_mgr_config_hw(void *hw_mgr_priv,
 					cfg->request_id, rc,
 					ctx->ctx_index);
 				cam_req_mgr_debug_delay_detect();
-				trace_cam_delay_detect("CDM",
-					"CDM workqueue delay detected",
-					cfg->request_id, ctx->ctx_index,
-					CAM_DEFAULT_VALUE,
-					CAM_DEFAULT_VALUE, rc);
 				continue;
 			}
 
@@ -2839,11 +2833,6 @@ static int cam_tfe_mgr_config_hw(void *hw_mgr_priv,
 				ctx->ctx_index);
 
 			cam_req_mgr_debug_delay_detect();
-			trace_cam_delay_detect("ISP",
-				"config done completion timeout",
-				cfg->request_id, ctx->ctx_index,
-				CAM_DEFAULT_VALUE, CAM_DEFAULT_VALUE,
-				rc);
 
 			if (rc == 0)
 				rc = -ETIMEDOUT;

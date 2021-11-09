@@ -9,7 +9,6 @@
 #include "cam_top_tpg103.h"
 #include "cam_top_tpg_core.h"
 #include "cam_top_tpg_dev.h"
-#include "camera_main.h"
 
 static const struct of_device_id cam_top_tpg_dt_match[] = {
 	{
@@ -29,7 +28,7 @@ static const struct of_device_id cam_top_tpg_dt_match[] = {
 
 MODULE_DEVICE_TABLE(of, cam_top_tpg_dt_match);
 
-struct platform_driver cam_top_tpg_driver = {
+static struct platform_driver cam_top_tpg_driver = {
 	.probe = cam_top_tpg_probe,
 	.remove = cam_top_tpg_remove,
 	.driver = {
@@ -39,15 +38,7 @@ struct platform_driver cam_top_tpg_driver = {
 	},
 };
 
-int cam_top_tpg_init_module(void)
-{
-	return platform_driver_register(&cam_top_tpg_driver);
-}
-
-void cam_top_tpg_exit_module(void)
-{
-	platform_driver_unregister(&cam_top_tpg_driver);
-}
+module_platform_driver(cam_top_tpg_driver);
 
 MODULE_DESCRIPTION("CAM TOP TPG driver");
 MODULE_LICENSE("GPL v2");

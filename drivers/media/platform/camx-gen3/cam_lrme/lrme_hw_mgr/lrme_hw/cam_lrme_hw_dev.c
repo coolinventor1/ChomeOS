@@ -82,8 +82,7 @@ static void cam_req_mgr_process_workq_cam_lrme_hw_worker(struct work_struct *w)
 	cam_req_mgr_process_workq(w);
 }
 
-static int cam_lrme_hw_dev_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_lrme_hw_dev_probe(struct platform_device *pdev)
 {
 	struct cam_hw_info *lrme_hw;
 	struct cam_hw_intf lrme_hw_intf;
@@ -91,7 +90,6 @@ static int cam_lrme_hw_dev_component_bind(struct device *dev,
 	const struct of_device_id *match_dev = NULL;
 	struct cam_lrme_hw_info *hw_info;
 	int rc, i;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	lrme_hw = kzalloc(sizeof(struct cam_hw_info), GFP_KERNEL);
 	if (!lrme_hw) {
@@ -246,18 +244,16 @@ free_memory:
 	return rc;
 }
 
-static void cam_lrme_hw_dev_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_lrme_hw_dev_remove(struct platform_device *pdev)
 {
 	int rc = 0;
 	struct cam_hw_info *lrme_hw;
 	struct cam_lrme_core *lrme_core;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	lrme_hw = platform_get_drvdata(pdev);
 	if (!lrme_hw) {
 		CAM_ERR(CAM_LRME, "Invalid lrme_hw from fd_hw_intf");
-		return;
+		return -ENODEV;
 	}
 
 	lrme_core = (struct cam_lrme_core *)lrme_hw->core_info;
@@ -282,29 +278,8 @@ deinit_platform_res:
 
 	mutex_destroy(&lrme_hw->hw_mutex);
 	kfree(lrme_hw);
-}
-
-static const struct component_ops cam_lrme_hw_dev_component_ops = {
-	.bind = cam_lrme_hw_dev_component_bind,
-	.unbind = cam_lrme_hw_dev_component_unbind,
-};
-
-static int cam_lrme_hw_dev_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_LRME, "Adding LRME HW component");
-	rc = component_add(&pdev->dev, &cam_lrme_hw_dev_component_ops);
-	if (rc)
-		CAM_ERR(CAM_LRME, "failed to add component rc: %d", rc);
 
 	return rc;
-}
-
-static int cam_lrme_hw_dev_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_lrme_hw_dev_component_ops);
-	return 0;
 }
 
 static const struct of_device_id cam_lrme_hw_dt_match[] = {
@@ -328,15 +303,7 @@ static struct platform_driver cam_lrme_hw_driver = {
 	},
 };
 
-int cam_lrme_hw_init_module(void)
-{
-	return platform_driver_register(&cam_lrme_hw_driver);
-}
-
-void cam_lrme_hw_exit_module(void)
-{
-	platform_driver_unregister(&cam_lrme_hw_driver);
-}
+module_platform_driver(cam_lrme_hw_driver);
 
 MODULE_DESCRIPTION("CAM LRME HW driver");
 MODULE_LICENSE("GPL v2");

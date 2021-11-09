@@ -224,7 +224,7 @@ struct cam_ife_hw_event_recovery_data {
 /**
  * cam_ife_hw_mgr_init()
  *
- * @brief:              Initialize the IFE hardware manger. This is the
+ * @brief:              Initialize the IFE hardware manager. This is the
  *                      etnry functinon for the IFE HW manager.
  *
  * @hw_mgr_intf:        IFE hardware manager object returned

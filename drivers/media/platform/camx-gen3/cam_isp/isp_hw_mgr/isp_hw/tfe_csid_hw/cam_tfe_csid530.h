@@ -220,7 +220,4 @@ static struct cam_tfe_csid_reg_offset cam_tfe_csid_530_reg_offset = {
 		},
 };
 
-int cam_tfe_csid530_init_module(void);
-void cam_tfe_csid530_exit_module(void);
-
 #endif /*_CAM_TFE_CSID_530_H_ */

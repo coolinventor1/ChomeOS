@@ -412,7 +412,7 @@ struct cam_csid_evt_payload {
  * @device_enabled            Device enabled will set once CSID powered on and
  *                            initial configuration are done.
  * @lock_state                csid spin lock
- * @fatal_err_detected        flag to indicate fatal errror is reported
+ * @fatal_err_detected        flag to indicate fatal error is reported
  * @event_cb:                 Callback function to hw mgr in case of hw events
  * @event_cb_priv:            Context data
  * @ppi_hw_intf               interface to ppi hardware

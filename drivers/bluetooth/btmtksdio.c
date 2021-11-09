@@ -906,7 +906,7 @@ static int btmtksdio_setup(struct hci_dev *hdev)
 			bt_dev_err(hdev, "Failed to do audio setting(%d)", err);
 			return err;
 		}
-		//set_bit(HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED, &hdev->quirks);
+		set_bit(HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED, &hdev->quirks);
 
 		break;
 	case 0x7663:

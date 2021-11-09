@@ -100,18 +100,6 @@ void cam_res_mgr_gpio_free_arry(struct device *dev,
  */
 int cam_res_mgr_gpio_set_value(unsigned int gpio, int value);
 
-
-/**
- * @brief : API to register RES_MGR to platform framework.
- * @return struct platform_device pointer on success, or ERR_PTR() on error.
- */
-int cam_res_mgr_init(void);
-
-/**
- * @brief : API to remove RES_MGR from platform framework.
- */
-void cam_res_mgr_exit(void);
-
 /**
  * @brief : API to get gpio idx from shared gpio list.
  * @return idx for Success and error if gpio not found or invalid.

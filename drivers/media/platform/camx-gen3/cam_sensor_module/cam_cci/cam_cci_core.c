@@ -862,15 +862,15 @@ static int32_t cam_cci_data_queue(struct cci_device *cci_dev,
 					case CAMERA_SENSOR_I2C_TYPE_DWORD:
 						data[i++] = (i2c_cmd->reg_data &
 							0xFF000000) >> 24;
-						/* fallthrough */
+						fallthrough;
 					case CAMERA_SENSOR_I2C_TYPE_3B:
 						data[i++] = (i2c_cmd->reg_data &
 							0x00FF0000) >> 16;
-						/* fallthrough */
+						fallthrough;
 					case CAMERA_SENSOR_I2C_TYPE_WORD:
 						data[i++] = (i2c_cmd->reg_data &
 							0x0000FF00) >> 8;
-						/* fallthrough */
+						fallthrough;
 					case CAMERA_SENSOR_I2C_TYPE_BYTE:
 						data[i++] = i2c_cmd->reg_data &
 							0x000000FF;
@@ -1197,7 +1197,7 @@ static int32_t cam_cci_burst_read(struct v4l2_subdev *sd,
 					CCI_I2C_M0_READ_BUF_LEVEL_ADDR +
 					master * 0x100);
 				CAM_ERR(CAM_CCI,
-					"wait timeout for RD_DONE irq for cci: %d, master: %d, rc = %d FIFO buf_lvl:0x%x, rc: %d",
+					"wait timeout for RD_DONE irq for cci: %d, master: %d, FIFO buf_lvl:0x%x, rc: %d",
 					cci_dev->soc_info.index, master,
 					val, rc);
 				cam_cci_dump_registers(cci_dev,
@@ -1714,11 +1714,11 @@ static int32_t cam_cci_read_bytes(struct v4l2_subdev *sd,
 		else
 			read_cfg->num_byte = read_bytes;
 
-		if (read_cfg->num_byte >= CCI_READ_MAX) {
+		if (read_cfg->num_byte >= CCI_READ_MAX)
 			rc = cam_cci_burst_read(sd, c_ctrl);
-		} else {
+		else
 			rc = cam_cci_read(sd, c_ctrl);
-		}
+
 		if (rc) {
 			CAM_ERR(CAM_CCI, "Failed to read rc:%d", rc);
 			goto ERROR;
@@ -1803,8 +1803,9 @@ static int32_t cam_cci_write(struct v4l2_subdev *sd,
 
 	cci_master_info = &cci_dev->cci_master_info[master];
 
-	switch (c_ctrl->cmd) {
 	CAM_DBG(CAM_CCI, "ctrl_cmd = %d", c_ctrl->cmd);
+
+	switch (c_ctrl->cmd) {
 	case MSM_CCI_I2C_WRITE_SYNC_BLOCK:
 		mutex_lock(&cci_master_info->mutex_q[SYNC_QUEUE]);
 		rc = cam_cci_i2c_write(sd, c_ctrl,

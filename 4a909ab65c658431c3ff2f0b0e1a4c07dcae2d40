@@ -16,6 +16,24 @@
       "message": "im guessing upstream may want another function due to the level of indent, but I will accept since this is a temp patch",
       "revId": "4a909ab65c658431c3ff2f0b0e1a4c07dcae2d40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b76662_83f61642",
+        "filename": "sound/soc/intel/avs/ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2021-11-09T13:32:17Z",
+      "side": 1,
+      "message": "This result of one of my \u0027experiments\u0027: how to support ADSP recovery flow in Linux ALSA. It works wonderfully so far. Exception are compress paths i.e. lack of ability to navigate between them and send commands in similar fashion as for PCM streams.\n\nThe entire function could be converted into ALSA/ASoC API rather than being avs-specific, true.",
+      "parentUuid": "401fe283_0a937b4b",
+      "revId": "4a909ab65c658431c3ff2f0b0e1a4c07dcae2d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

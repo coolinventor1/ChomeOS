@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "abbe18f6_c3031305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-11-09T22:34:13Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "825796a7e3f5f186542d47b3da0a3ebe10667ef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0c9099bf_2a720166",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 10

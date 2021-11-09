@@ -26,7 +26,7 @@ static int cam_cci_init_master(struct cci_device *cci_dev,
 	}
 
 	cci_dev->master_active_slave[master]++;
-	if (!cci_dev->cci_master_info[master].is_initilized) {
+	if (!cci_dev->cci_master_info[master].is_initialized) {
 		/* Re-initialize the completion */
 		reinit_completion(
 		&cci_dev->cci_master_info[master].reset_complete);
@@ -75,7 +75,7 @@ static int cam_cci_init_master(struct cci_device *cci_dev,
 				.max_queue_size);
 
 		cci_dev->cci_master_info[master].status = 0;
-		cci_dev->cci_master_info[master].is_initilized = true;
+		cci_dev->cci_master_info[master].is_initialized = true;
 		cci_dev->is_burst_read[master] = false;
 	}
 
@@ -221,7 +221,7 @@ static void cam_cci_init_cci_params(struct cci_device *new_cci_dev)
 	for (i = 0; i < MASTER_MAX; i++) {
 		new_cci_dev->cci_master_info[i].status = 0;
 		new_cci_dev->cci_master_info[i].freq_ref_cnt = 0;
-		new_cci_dev->cci_master_info[i].is_initilized = false;
+		new_cci_dev->cci_master_info[i].is_initialized = false;
 		mutex_init(&new_cci_dev->cci_master_info[i].mutex);
 		sema_init(&new_cci_dev->cci_master_info[i].master_sem, 1);
 		spin_lock_init(&new_cci_dev->cci_master_info[i].freq_cnt_lock);
@@ -412,7 +412,7 @@ int cam_cci_soc_release(struct cci_device *cci_dev,
 	}
 
 	if (!(--cci_dev->master_active_slave[master])) {
-		cci_dev->cci_master_info[master].is_initilized = false;
+		cci_dev->cci_master_info[master].is_initialized = false;
 		CAM_DBG(CAM_CCI,
 			"All submodules are released for master: %d", master);
 	}

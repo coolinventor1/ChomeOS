@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2997e891_6358ca2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-09T16:06:00Z",
+      "side": 1,
+      "message": "No need to add a new .dts. Just add a new sku id in the -rev1+ dts.",
+      "revId": "315a193eb6dd5485d5e6ce83ec24f9c32f59d770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a77e6bc4_c497e32a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland-rev1-boe.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-09T16:06:00Z",
+      "side": 1,
+      "message": "Change this line to:\n\n```\n\t/* Uses ID 768 on rev1 and 1024 on rev2+ */\n\tcompatible \u003d \"google,mrbland-sku1024\", \"google,mrbland-sku768\", \"qcom,sc7180\";\n```",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 53
+      },
+      "revId": "315a193eb6dd5485d5e6ce83ec24f9c32f59d770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

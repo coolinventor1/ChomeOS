@@ -16,6 +16,29 @@
       "message": "Hi Alain, based on the discussion on crrev.com/c/3093950 I this we can submit this CL upstream. I only edited the commit message and a single line of comment.\n\nPTAL, thanks.",
       "revId": "21a15e918c2c45eed524ea568e43a28d0494d80b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf01023_b70a3c1c",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 5426,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-11-09T16:02:35Z",
+      "side": 1,
+      "message": "Should this instead looking for any adv-\u003eenabled\u003d\u003dtrue before clearing the flag?",
+      "range": {
+        "startLine": 5424,
+        "startChar": 0,
+        "endLine": 5426,
+        "endChar": 40
+      },
+      "revId": "21a15e918c2c45eed524ea568e43a28d0494d80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -7,7 +7,6 @@
 #include "cam_req_mgr_dev.h"
 #include "cam_cci_soc.h"
 #include "cam_cci_core.h"
-//#include "camera_main.h"
 
 #define CCI_MAX_DELAY 1000000
 
@@ -446,14 +445,23 @@ end:
 	return rc;
 }
 
-static int cam_cci_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_cci_platform_probe(struct platform_device *pdev)
 {
 	struct cam_cpas_register_params cpas_parms;
 	struct cci_device *new_cci_dev;
 	struct cam_hw_soc_info *soc_info = NULL;
+	struct device_node *cpas_intf;
+	struct platform_device *cpas_pdev;
 	int rc = 0;
-	struct platform_device *pdev = to_platform_device(dev);
+
+	/* Check, that the CDM interface is available */
+	cpas_intf = of_parse_phandle(pdev->dev.of_node, "cpas_intf", 0);
+	cpas_pdev = of_find_device_by_node(cpas_intf);
+	if (!cpas_pdev || !cpas_pdev->dev.driver) {
+		CAM_DBG(CAM_CCI, "Probe deferred, until CPAS become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&cpas_pdev->dev);
 
 	new_cci_dev = devm_kzalloc(&pdev->dev, sizeof(struct cci_device),
 		GFP_KERNEL);
@@ -537,11 +545,9 @@ cci_no_resource:
 	return rc;
 }
 
-static void cam_cci_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_cci_device_remove(struct platform_device *pdev)
 {
 	int rc = 0;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	struct v4l2_subdev *subdev = platform_get_drvdata(pdev);
 	struct cci_device *cci_dev =
@@ -555,34 +561,7 @@ static void cam_cci_component_unbind(struct device *dev,
 		CAM_ERR(CAM_CCI, "Fail with cam_unregister_subdev. rc:%d", rc);
 
 	devm_kfree(&pdev->dev, cci_dev);
-}
 
-#if 0
-const static struct component_ops cam_cci_component_ops = {
-	.bind = cam_cci_component_bind,
-	.unbind = cam_cci_component_unbind,
-};
-#endif
-
-static int cam_cci_platform_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-#if 0
-	CAM_DBG(CAM_CCI, "Adding CCI component");
-	rc = component_add(&pdev->dev, &cam_cci_component_ops);
-	if (rc)
-		CAM_ERR(CAM_CCI, "failed to add component rc: %d", rc);
-#endif
-
-	return rc;
-}
-
-static int cam_cci_device_remove(struct platform_device *pdev)
-{
-#if 0
-	component_del(&pdev->dev, &cam_cci_component_ops);
-#endif
 	return 0;
 }
 
@@ -593,7 +572,7 @@ static const struct of_device_id cam_cci_dt_match[] = {
 
 MODULE_DEVICE_TABLE(of, cam_cci_dt_match);
 
-struct platform_driver cci_driver = {
+static struct platform_driver cci_driver = {
 	.probe = cam_cci_platform_probe,
 	.remove = cam_cci_device_remove,
 	.driver = {
@@ -604,15 +583,7 @@ struct platform_driver cci_driver = {
 	},
 };
 
-int cam_cci_init_module(void)
-{
-	return platform_driver_register(&cci_driver);
-}
-
-void cam_cci_exit_module(void)
-{
-	platform_driver_unregister(&cci_driver);
-}
+module_platform_driver(cci_driver);
 
 MODULE_DESCRIPTION("MSM CCI driver");
 MODULE_LICENSE("GPL v2");

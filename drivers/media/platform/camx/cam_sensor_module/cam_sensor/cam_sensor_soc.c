@@ -282,6 +282,7 @@ int32_t cam_sensor_parse_dt(struct cam_sensor_ctrl_t *s_ctrl)
 
 	/* Initialize mutex */
 	mutex_init(&(s_ctrl->cam_sensor_mutex));
+	mutex_init(&(s_ctrl->link_mutex));
 
 	/* Initialize default parameters */
 	for (i = 0; i < soc_info->num_clk; i++) {

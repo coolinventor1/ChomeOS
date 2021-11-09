@@ -375,9 +375,9 @@ static int cam_ife_match_vc_dt_pair(int32_t *vc, uint32_t *dt,
 		return -EINVAL;
 	}
 
-	if ((camera_hw_version != CAM_CPAS_TITAN_480_V100) ||
-		(camera_hw_version != CAM_CPAS_TITAN_580_V100) ||
-		(camera_hw_version != CAM_CPAS_TITAN_570_V200))
+	if ((camera_hw_version != CAM_CPAS_TITAN_480_V100) &&
+	    (camera_hw_version != CAM_CPAS_TITAN_580_V100) &&
+	    (camera_hw_version != CAM_CPAS_TITAN_570_V200))
 		num_valid_vc_dt = 1;
 
 	switch (num_valid_vc_dt) {
@@ -385,6 +385,7 @@ static int cam_ife_match_vc_dt_pair(int32_t *vc, uint32_t *dt,
 		if (vc[1] != cid_data->vc1 ||
 			dt[1] != cid_data->dt1)
 			return -EINVAL;
+		fallthrough;
 	case 1:
 		if (vc[0] != cid_data->vc ||
 			dt[0] != cid_data->dt)
@@ -1174,14 +1175,14 @@ int cam_ife_csid_path_reserve(struct cam_ife_csid_hw *csid_hw,
 	/* CSID  CSI2 v2.0 supports 31 vc */
 	if (reserve->sync_mode >= CAM_ISP_HW_SYNC_MAX) {
 		CAM_ERR(CAM_ISP, "CSID: %d Sync Mode: %d",
-			reserve->sync_mode);
+			csid_hw->hw_intf->hw_idx, reserve->sync_mode);
 		return -EINVAL;
 	}
 
 	for (i = 0; i < reserve->in_port->num_valid_vc_dt; i++) {
 		if (reserve->in_port->dt[i] > 0x3f ||
 			reserve->in_port->vc[i] > 0x1f) {
-			CAM_ERR(CAM_ISP, "CSID:%d Invalid vc:%d dt %d",
+			CAM_ERR(CAM_ISP, "CSID:%d Invalid vc:%n dt %n",
 				csid_hw->hw_intf->hw_idx,
 				reserve->in_port->vc, reserve->in_port->dt);
 			rc = -EINVAL;
@@ -1475,7 +1476,7 @@ static int cam_ife_csid_enable_hw(struct cam_ife_csid_hw  *csid_hw)
 	rc = cam_soc_util_get_clk_level(soc_info, csid_hw->clk_rate,
 		soc_info->src_clk_idx, &clk_lvl);
 	if (rc) {
-		CAM_ERR(CAM_ISP, "Failed to get clk level for rate %d",
+		CAM_ERR(CAM_ISP, "Failed to get clk level for rate %lld",
 			csid_hw->clk_rate);
 		goto err;
 	}
@@ -3858,7 +3859,7 @@ static int cam_ife_csid_reset_regs(
 				rem_jiffies);
 			goto end;
 		}
-		CAM_ERR(CAM_ISP, "CSID:%d csid_reset %s fail rc = %d",
+		CAM_ERR(CAM_ISP, "CSID:%d csid_reset %s fail rj %ld",
 			csid_hw->hw_intf->hw_idx, reset_hw ? "hw" : "sw",
 			rem_jiffies);
 		rc = -ETIMEDOUT;
@@ -5100,7 +5101,7 @@ irqreturn_t cam_ife_csid_irq(int irq_num, void *data)
 			csi2_reg->csid_csi2_rx_captured_long_pkt_0_addr);
 
 			CAM_ERR_RATE_LIMIT(CAM_ISP,
-				"CSID:%d MMAPPED_VC_DT: VC:%d DT:%d mapped to more than 1 csid paths",
+				"CSID:%d MMAPPED_VC_DT:%d VC:%d DT:%d mapped to more than 1 csid paths",
 				csid_hw->hw_intf->hw_idx, (val >> 22),
 				((val >> 16) & 0x3F), (val & 0xFFFF));
 		}

@@ -59,10 +59,10 @@ struct cam_vfe_mux_camif_ver3_data {
 	uint32_t                           is_dual;
 	bool                               is_fe_enabled;
 	bool                               is_offline;
-	struct timeval                     sof_ts;
-	struct timeval                     epoch_ts;
-	struct timeval                     eof_ts;
-	struct timeval                     error_ts;
+	struct __kernel_old_timeval                     sof_ts;
+	struct __kernel_old_timeval                     epoch_ts;
+	struct __kernel_old_timeval                     eof_ts;
+	struct __kernel_old_timeval                     error_ts;
 };
 
 static int cam_vfe_camif_ver3_get_evt_payload(
@@ -818,7 +818,7 @@ int cam_vfe_camif_ver3_dump_timestamps(
 		(struct cam_vfe_mux_camif_ver3_data *)rsrc_node->res_priv;
 
 	CAM_INFO(CAM_ISP,
-		"CAMIF ERROR time %lld:%lld SOF %lld:%lld EPOCH %lld:%lld EOF %lld:%lld",
+		"CAMIF ERROR time %ld:%ld SOF %ld:%ld EPOCH %ld:%ld EOF %ld:%ld",
 		camif_priv->error_ts.tv_sec,
 		camif_priv->error_ts.tv_usec,
 		camif_priv->sof_ts.tv_sec,
@@ -1375,9 +1375,6 @@ static int cam_vfe_camif_ver3_handle_irq_top_half(uint32_t evt_id,
 
 	if (th_payload->evt_status_arr[CAM_IFE_IRQ_CAMIF_REG_STATUS1]
 			& camif_priv->reg_data->sof_irq_mask) {
-		trace_cam_log_event("SOF", "TOP_HALF",
-		th_payload->evt_status_arr[CAM_IFE_IRQ_CAMIF_REG_STATUS1],
-		camif_node->hw_intf->hw_idx);
 
 		switch (soc_private->cpas_version) {
 		case CAM_CPAS_TITAN_570_V200:
@@ -1393,16 +1390,10 @@ static int cam_vfe_camif_ver3_handle_irq_top_half(uint32_t evt_id,
 
 	if (th_payload->evt_status_arr[CAM_IFE_IRQ_CAMIF_REG_STATUS1]
 			& camif_priv->reg_data->epoch0_irq_mask) {
-		trace_cam_log_event("EPOCH0", "TOP_HALF",
-		th_payload->evt_status_arr[CAM_IFE_IRQ_CAMIF_REG_STATUS1],
-		camif_node->hw_intf->hw_idx);
 	}
 
 	if (th_payload->evt_status_arr[CAM_IFE_IRQ_CAMIF_REG_STATUS1]
 			& camif_priv->reg_data->eof_irq_mask) {
-		trace_cam_log_event("EOF", "TOP_HALF",
-		th_payload->evt_status_arr[CAM_IFE_IRQ_CAMIF_REG_STATUS1],
-		camif_node->hw_intf->hw_idx);
 	}
 
 	CAM_DBG(CAM_ISP, "Exit");
@@ -1518,7 +1509,7 @@ static int cam_vfe_camif_ver3_handle_irq_bottom_half(void *handler_priv,
 		CAM_ERR(CAM_ISP, "VFE:%d Overflow", evt_info.hw_idx);
 
 		CAM_INFO(CAM_ISP,
-			"SOF %lld:%lld EPOCH %lld:%lld EOF %lld:%lld",
+			"SOF %ld:%ld EPOCH %ld:%ld EOF %ld:%ld",
 			camif_priv->sof_ts.tv_sec,
 			camif_priv->sof_ts.tv_usec,
 			camif_priv->epoch_ts.tv_sec,
@@ -1527,7 +1518,7 @@ static int cam_vfe_camif_ver3_handle_irq_bottom_half(void *handler_priv,
 			camif_priv->eof_ts.tv_usec);
 		ktime_get_boottime_ts64(&ts);
 		CAM_INFO(CAM_ISP,
-			"current monotonic time stamp seconds %lld:%lld",
+			"current monotonic time stamp seconds %lld:%ld",
 			ts.tv_sec, ts.tv_nsec/1000);
 
 		ret = CAM_VFE_IRQ_STATUS_OVERFLOW;
@@ -1559,7 +1550,7 @@ static int cam_vfe_camif_ver3_handle_irq_bottom_half(void *handler_priv,
 		CAM_ERR(CAM_ISP, "VFE:%d Violation", evt_info.hw_idx);
 
 		CAM_INFO(CAM_ISP,
-			"SOF %lld:%lld EPOCH %lld:%lld EOF %lld:%lld",
+			"SOF %ld:%ld EPOCH %ld:%ld EOF %ld:%ld",
 			camif_priv->sof_ts.tv_sec,
 			camif_priv->sof_ts.tv_usec,
 			camif_priv->epoch_ts.tv_sec,
@@ -1568,7 +1559,7 @@ static int cam_vfe_camif_ver3_handle_irq_bottom_half(void *handler_priv,
 			camif_priv->eof_ts.tv_usec);
 		ktime_get_boottime_ts64(&ts);
 		CAM_INFO(CAM_ISP,
-			"current monotonic time stamp seconds %lld:%lld",
+			"current monotonic time stamp seconds %lld:%ld",
 			ts.tv_sec, ts.tv_nsec/1000);
 
 		ret = CAM_VFE_IRQ_STATUS_VIOLATION;

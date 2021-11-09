@@ -28,15 +28,7 @@ static struct platform_driver cam_tfe_driver = {
 	},
 };
 
-int cam_tfe_init_module(void)
-{
-	return platform_driver_register(&cam_tfe_driver);
-}
-
-void cam_tfe_exit_module(void)
-{
-	platform_driver_unregister(&cam_tfe_driver);
-}
+module_platform_driver(cam_tfe_driver);
 
 MODULE_DESCRIPTION("CAM TFE driver");
 MODULE_LICENSE("GPL v2");

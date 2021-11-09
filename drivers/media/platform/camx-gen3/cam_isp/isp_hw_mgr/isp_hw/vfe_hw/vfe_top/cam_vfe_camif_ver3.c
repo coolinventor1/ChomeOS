@@ -59,10 +59,10 @@ struct cam_vfe_mux_camif_ver3_data {
 	uint32_t                           is_dual;
 	bool                               is_fe_enabled;
 	bool                               is_offline;
-	struct timeval                     sof_ts;
-	struct timeval                     epoch_ts;
-	struct timeval                     eof_ts;
-	struct timeval                     error_ts;
+	struct __kernel_old_timeval                     sof_ts;
+	struct __kernel_old_timeval                     epoch_ts;
+	struct __kernel_old_timeval                     eof_ts;
+	struct __kernel_old_timeval                     error_ts;
 };
 
 static int cam_vfe_camif_ver3_get_evt_payload(
@@ -1375,9 +1375,6 @@ static int cam_vfe_camif_ver3_handle_irq_top_half(uint32_t evt_id,
 
 	if (th_payload->evt_status_arr[CAM_IFE_IRQ_CAMIF_REG_STATUS1]
 			& camif_priv->reg_data->sof_irq_mask) {
-		trace_cam_log_event("SOF", "TOP_HALF",
-		th_payload->evt_status_arr[CAM_IFE_IRQ_CAMIF_REG_STATUS1],
-		camif_node->hw_intf->hw_idx);
 
 		switch (soc_private->cpas_version) {
 		case CAM_CPAS_TITAN_570_V200:
@@ -1393,16 +1390,10 @@ static int cam_vfe_camif_ver3_handle_irq_top_half(uint32_t evt_id,
 
 	if (th_payload->evt_status_arr[CAM_IFE_IRQ_CAMIF_REG_STATUS1]
 			& camif_priv->reg_data->epoch0_irq_mask) {
-		trace_cam_log_event("EPOCH0", "TOP_HALF",
-		th_payload->evt_status_arr[CAM_IFE_IRQ_CAMIF_REG_STATUS1],
-		camif_node->hw_intf->hw_idx);
 	}
 
 	if (th_payload->evt_status_arr[CAM_IFE_IRQ_CAMIF_REG_STATUS1]
 			& camif_priv->reg_data->eof_irq_mask) {
-		trace_cam_log_event("EOF", "TOP_HALF",
-		th_payload->evt_status_arr[CAM_IFE_IRQ_CAMIF_REG_STATUS1],
-		camif_node->hw_intf->hw_idx);
 	}
 
 	CAM_DBG(CAM_ISP, "Exit");

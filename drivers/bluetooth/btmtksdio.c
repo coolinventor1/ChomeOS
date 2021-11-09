@@ -801,6 +801,72 @@ static int btsdio_mtk_reg_read(struct hci_dev *hdev, u32 reg, u32 *val)
 	return err;
 }
 
+static int btsdio_mtk_reg_write(struct hci_dev *hdev, u32 reg, u32 *val)
+{
+	struct btmtk_hci_wmt_params wmt_params;
+	u8 cmd[15] = {0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00,
+		      0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF};
+	int err, status;
+
+	memcpy(&cmd[3], &reg, sizeof(reg));
+	memcpy(&cmd[7], val, sizeof(*val));
+	wmt_params.op = BTMTK_WMT_REGISTER;
+	wmt_params.flag = 1;
+	wmt_params.dlen = 15;
+	wmt_params.data = &cmd;
+	wmt_params.status = &status;
+
+	err = mtk_hci_wmt_sync(hdev, &wmt_params);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to write reg(%d)", err);
+		return err;
+	}
+
+	*val = status;
+
+	return err;
+}
+
+static int btsdio_mtk_audio_setting(struct hci_dev *hdev)
+{
+	int err = 0;
+	u32 hw_variant;
+	u8 cmd[4] = {0x49, 0x00, 0x80, 0x00};
+	struct sk_buff *skb;
+
+	skb =  __hci_cmd_sync(hdev, 0xfc72, 4, cmd, HCI_CMD_TIMEOUT);
+	if (IS_ERR(skb))
+		return PTR_ERR(skb);
+
+	err = btsdio_mtk_reg_read(hdev, 0x70005050, &hw_variant);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to get register value (%d)", err);
+		return err;
+	}
+
+	hw_variant |= 0x11000000;
+	err = btsdio_mtk_reg_write(hdev, 0x70005050, &hw_variant);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to get register value (%d)", err);
+		return err;
+	}
+
+	err = btsdio_mtk_reg_read(hdev, 0x70005054, &hw_variant);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to get register value (%d)", err);
+		return err;
+	}
+
+	hw_variant |= 0x00000101;
+	err = btsdio_mtk_reg_write(hdev, 0x70005054, &hw_variant);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to get register value (%d)", err);
+		return err;
+	}
+
+	return err;
+}
+
 static int btmtksdio_setup(struct hci_dev *hdev)
 {
 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
@@ -833,6 +899,15 @@ static int btmtksdio_setup(struct hci_dev *hdev)
 		err = mt79xx_setup(hdev, fwname);
 		if (err < 0)
 			return err;
+
+		/* Audio setting */
+		err = btsdio_mtk_audio_setting(hdev);
+		if (err < 0) {
+			bt_dev_err(hdev, "Failed to do audio setting(%d)", err);
+			return err;
+		}
+		//set_bit(HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED, &hdev->quirks);
+
 		break;
 	case 0x7663:
 	case 0x7668:

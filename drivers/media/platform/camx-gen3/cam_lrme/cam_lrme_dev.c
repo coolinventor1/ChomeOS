@@ -122,14 +122,23 @@ static const struct v4l2_subdev_internal_ops cam_lrme_subdev_internal_ops = {
 	.close = cam_lrme_dev_close,
 };
 
-static int cam_lrme_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_lrme_dev_probe(struct platform_device *pdev)
 {
 	int rc;
 	int i;
 	struct cam_hw_mgr_intf hw_mgr_intf;
 	struct cam_node *node;
-	struct platform_device *pdev = to_platform_device(dev);
+	struct device_node *cpas_intf;
+	struct platform_device *cpas_pdev;
+
+	/* Check, that the CPAS interface is available */
+	cpas_intf = of_parse_phandle(pdev->dev.of_node, "cpas_intf", 0);
+	cpas_pdev = of_find_device_by_node(cpas_intf);
+	if (!cpas_pdev || !cpas_pdev->dev.driver) {
+		CAM_DBG(CAM_LRME, "Probe deferred, until CDM become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&cpas_pdev->dev);
 
 	g_lrme_dev = kzalloc(sizeof(struct cam_lrme_dev), GFP_KERNEL);
 	if (!g_lrme_dev) {
@@ -149,10 +158,17 @@ static int cam_lrme_component_bind(struct device *dev,
 	}
 	node = (struct cam_node *)g_lrme_dev->sd.token;
 
+       /* Probe child nodes, before the call of "cam_lrme_hw_mgr_init" */
+	rc = devm_of_platform_populate(&pdev->dev);
+	if (rc) {
+		CAM_ERR(CAM_ISP, "Cannot initialize child nodes");
+		goto unregister;
+	}
+
 	rc = cam_lrme_hw_mgr_init(&hw_mgr_intf, cam_lrme_dev_buf_done_cb);
 	if (rc) {
 		CAM_ERR(CAM_LRME, "Can not initialized LRME HW manager");
-		goto unregister;
+		goto err_depopulate;
 	}
 
 	for (i = 0; i < CAM_CTX_MAX; i++) {
@@ -181,6 +197,8 @@ deinit_ctx:
 		if (cam_lrme_context_deinit(&g_lrme_dev->lrme_ctx[i]))
 			CAM_ERR(CAM_LRME, "LRME context %d deinit failed", i);
 	}
+err_depopulate:
+	devm_of_platform_depopulate(&pdev->dev);
 unregister:
 	if (cam_subdev_remove(&g_lrme_dev->sd))
 		CAM_ERR(CAM_LRME, "Failed in subdev remove");
@@ -190,8 +208,7 @@ free_mem:
 	return rc;
 }
 
-static void cam_lrme_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_lrme_dev_remove(struct platform_device *pdev)
 {
 	int i;
 	int rc = 0;
@@ -213,29 +230,8 @@ static void cam_lrme_component_unbind(struct device *dev,
 	mutex_destroy(&g_lrme_dev->lock);
 	kfree(g_lrme_dev);
 	g_lrme_dev = NULL;
-}
-
-static const struct component_ops cam_lrme_component_ops = {
-	.bind = cam_lrme_component_bind,
-	.unbind = cam_lrme_component_unbind,
-};
-
-static int cam_lrme_dev_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_LRME, "Adding LRME component");
-	rc = component_add(&pdev->dev, &cam_lrme_component_ops);
-	if (rc)
-		CAM_ERR(CAM_LRME, "failed to add component rc: %d", rc);
 
 	return rc;
-}
-
-static int cam_lrme_dev_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_lrme_component_ops);
-	return 0;
 }
 
 static const struct of_device_id cam_lrme_dt_match[] = {
@@ -256,15 +252,7 @@ static struct platform_driver cam_lrme_driver = {
 	},
 };
 
-int cam_lrme_dev_init_module(void)
-{
-	return platform_driver_register(&cam_lrme_driver);
-}
-
-void cam_lrme_dev_exit_module(void)
-{
-	platform_driver_unregister(&cam_lrme_driver);
-}
+module_platform_driver(cam_lrme_driver);
 
 MODULE_DESCRIPTION("MSM LRME driver");
 MODULE_LICENSE("GPL v2");

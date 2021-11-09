@@ -37,15 +37,7 @@ static struct platform_driver cam_tfe_csid530_driver = {
 	},
 };
 
-int cam_tfe_csid530_init_module(void)
-{
-	return platform_driver_register(&cam_tfe_csid530_driver);
-}
-
-void cam_tfe_csid530_exit_module(void)
-{
-	platform_driver_unregister(&cam_tfe_csid530_driver);
-}
+module_platform_driver(cam_tfe_csid530_driver);
 
 MODULE_DESCRIPTION("CAM TFE_CSID530 driver");
 MODULE_LICENSE("GPL v2");

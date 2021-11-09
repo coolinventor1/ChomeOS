@@ -15,8 +15,7 @@ static struct cam_isp_hw_intf_data  cam_tfe_hw_list[CAM_TFE_HW_NUM_MAX];
 
 static char tfe_dev_name[8];
 
-static int cam_tfe_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+int cam_tfe_probe(struct platform_device *pdev)
 {
 	struct cam_hw_info                *tfe_hw = NULL;
 	struct cam_hw_intf                *tfe_hw_intf = NULL;
@@ -142,14 +141,12 @@ end:
 	return rc;
 }
 
-static void cam_tfe_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+int cam_tfe_remove(struct platform_device *pdev)
 {
 	struct cam_hw_info		  *tfe_hw = NULL;
 	struct cam_hw_intf		  *tfe_hw_intf = NULL;
 	struct cam_tfe_hw_core_info	  *core_info = NULL;
 	int				   rc = 0;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	tfe_hw_intf = platform_get_drvdata(pdev);
 	if (!tfe_hw_intf) {
@@ -193,29 +190,8 @@ deinit_soc:
 
 free_tfe_hw_intf:
 	kfree(tfe_hw_intf);
-}
-
-static const struct component_ops cam_tfe_component_ops = {
-	.bind = cam_tfe_component_bind,
-	.unbind = cam_tfe_component_unbind,
-};
-
-int cam_tfe_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_ISP, "Adding TFE component");
-	rc = component_add(&pdev->dev, &cam_tfe_component_ops);
-	if (rc)
-		CAM_ERR(CAM_ISP, "failed to add component rc: %d", rc);
 
 	return rc;
-}
-
-int cam_tfe_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_tfe_component_ops);
-	return 0;
 }
 
 int cam_tfe_hw_init(struct cam_isp_hw_intf_data **tfe_hw_intf,

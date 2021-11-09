@@ -408,13 +408,34 @@ static int cam_flash_init_subdev(struct cam_flash_ctrl *fctrl)
 	return rc;
 }
 
-static int cam_flash_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_flash_platform_remove(struct platform_device *pdev)
+{
+	struct cam_flash_ctrl *fctrl;
+
+	fctrl = platform_get_drvdata(pdev);
+	if (!fctrl) {
+		CAM_ERR(CAM_FLASH, "Flash device is NULL");
+		return -ENODEV;
+	}
+
+	mutex_lock(&fctrl->flash_mutex);
+	cam_flash_shutdown(fctrl);
+	mutex_unlock(&fctrl->flash_mutex);
+	cam_unregister_subdev(&(fctrl->v4l2_dev_str));
+	cam_flash_put_source_node_data(fctrl);
+	platform_set_drvdata(pdev, NULL);
+	v4l2_set_subdevdata(&fctrl->v4l2_dev_str.sd, NULL);
+	kfree(fctrl);
+	CAM_INFO(CAM_FLASH, "Flash Sensor component unbind");
+
+	return 0;
+}
+
+static int32_t cam_flash_platform_probe(struct platform_device *pdev)
 {
 	int32_t rc = 0, i = 0;
 	struct cam_flash_ctrl *fctrl = NULL;
 	struct device_node *of_parent = NULL;
-	struct platform_device *pdev = to_platform_device(dev);
 	struct cam_hw_soc_info *soc_info = NULL;
 
 	CAM_DBG(CAM_FLASH, "Binding flash component");
@@ -546,52 +567,6 @@ free_resource:
 	fctrl->soc_info.soc_private = NULL;
 	kfree(fctrl);
 	fctrl = NULL;
-	return rc;
-}
-
-static void cam_flash_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
-{
-	struct cam_flash_ctrl *fctrl;
-	struct platform_device *pdev = to_platform_device(dev);
-
-	fctrl = platform_get_drvdata(pdev);
-	if (!fctrl) {
-		CAM_ERR(CAM_FLASH, "Flash device is NULL");
-		return;
-	}
-
-	mutex_lock(&fctrl->flash_mutex);
-	cam_flash_shutdown(fctrl);
-	mutex_unlock(&fctrl->flash_mutex);
-	cam_unregister_subdev(&(fctrl->v4l2_dev_str));
-	cam_flash_put_source_node_data(fctrl);
-	platform_set_drvdata(pdev, NULL);
-	v4l2_set_subdevdata(&fctrl->v4l2_dev_str.sd, NULL);
-	kfree(fctrl);
-	CAM_INFO(CAM_FLASH, "Flash Sensor component unbind");
-}
-
-static const struct component_ops cam_flash_component_ops = {
-	.bind = cam_flash_component_bind,
-	.unbind = cam_flash_component_unbind,
-};
-
-static int cam_flash_platform_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_flash_component_ops);
-	return 0;
-}
-
-static int32_t cam_flash_platform_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_FLASH, "Adding Flash Sensor component");
-	rc = component_add(&pdev->dev, &cam_flash_component_ops);
-	if (rc)
-		CAM_ERR(CAM_FLASH, "failed to add component rc: %d", rc);
-
 	return rc;
 }
 
@@ -763,6 +738,9 @@ static void cam_flash_exit_module(void)
 	platform_driver_unregister(&cam_flash_platform_driver);
 	i2c_del_driver(&cam_flash_i2c_driver);
 }
+
+module_init(cam_flash_init_module);
+module_exit(cam_flash_exit_module);
 
 MODULE_DESCRIPTION("CAM FLASH");
 MODULE_LICENSE("GPL v2");

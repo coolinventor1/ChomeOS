@@ -113,15 +113,4 @@ struct cam_sensor_ctrl_t {
 	uint16_t pipeline_delay;
 };
 
-/**
- * @brief : API to register SENSOR hw to platform framework.
- * @return struct platform_device pointer on success, or ERR_PTR() on error.
- */
-int cam_sensor_driver_init(void);
-
-/**
- * @brief : API to remove SENSOR Hw from platform framework.
- */
-void cam_sensor_driver_exit(void);
-
 #endif /* _CAM_SENSOR_DEV_H_ */

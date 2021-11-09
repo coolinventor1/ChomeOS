@@ -1406,7 +1406,6 @@ int32_t cam_sensor_apply_request(struct cam_req_mgr_apply_request *apply)
 
 	CAM_DBG(CAM_REQ, " Sensor[%d] update req id: %lld",
 		s_ctrl->soc_info.index, apply->request_id);
-	trace_cam_apply_req("Sensor", apply->request_id);
 	mutex_lock(&(s_ctrl->cam_sensor_mutex));
 	rc = cam_sensor_apply_settings(s_ctrl, apply->request_id,
 		opcode);
@@ -1433,7 +1432,6 @@ int32_t cam_sensor_notify_frame_skip(struct cam_req_mgr_apply_request *apply)
 
 	CAM_DBG(CAM_REQ, " Sensor[%d] handle frame skip for req id: %lld",
 		s_ctrl->soc_info.index, apply->request_id);
-	trace_cam_notify_frame_skip("Sensor", apply->request_id);
 	mutex_lock(&(s_ctrl->cam_sensor_mutex));
 	rc = cam_sensor_apply_settings(s_ctrl, apply->request_id,
 		opcode);

@@ -885,11 +885,9 @@ static int cam_res_mgr_parse_dt(struct device *dev)
 	return 0;
 }
 
-static int cam_res_mgr_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_res_mgr_probe(struct platform_device *pdev)
 {
 	int rc = 0;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	cam_res = kzalloc(sizeof(*cam_res), GFP_KERNEL);
 	if (!cam_res) {
@@ -925,8 +923,7 @@ static int cam_res_mgr_component_bind(struct device *dev,
 	return 0;
 }
 
-static void cam_res_mgr_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_res_mgr_remove(struct platform_device *pdev)
 {
 	if (cam_res) {
 		cam_res_mgr_free_res();
@@ -938,28 +935,7 @@ static void cam_res_mgr_component_unbind(struct device *dev,
 	}
 
 	CAM_DBG(CAM_RES, "Component unbound successfully");
-}
 
-static const struct component_ops cam_res_mgr_component_ops = {
-	.bind = cam_res_mgr_component_bind,
-	.unbind = cam_res_mgr_component_unbind,
-};
-
-static int cam_res_mgr_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_RES, "Adding Res mgr component");
-	rc = component_add(&pdev->dev, &cam_res_mgr_component_ops);
-	if (rc)
-		CAM_ERR(CAM_RES, "failed to add component rc: %d", rc);
-
-	return rc;
-}
-
-static int cam_res_mgr_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_res_mgr_component_ops);
 	return 0;
 }
 
@@ -980,15 +956,7 @@ static struct platform_driver cam_res_mgr_driver = {
 	},
 };
 
-int cam_res_mgr_init(void)
-{
-	return platform_driver_register(&cam_res_mgr_driver);
-}
-
-void cam_res_mgr_exit(void)
-{
-	platform_driver_unregister(&cam_res_mgr_driver);
-}
+module_platform_driver(cam_res_mgr_driver);
 
 MODULE_DESCRIPTION("Camera resource manager driver");
 MODULE_LICENSE("GPL v2");

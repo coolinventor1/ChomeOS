@@ -10,3 +10,7 @@ menuconfig SPECTRA_CAMERA_GEN3
 	  Qualcomm Technologies, Inc. Spectra camera and video capture.
 	  Enabling this adds support for the camera driver stack including sensor,
 	  IFE and postprocessing drivers.
+
+if SPECTRA_CAMERA_GEN3
+source "drivers/media/platform/camx-gen3/cam_icp/Kconfig"
+endif

@@ -1,0 +1,9 @@
+ccflags-y += -I$(srctree)/drivers/media/platform/camx-gen3/cam_utils
+ccflags-y += -I$(srctree)/drivers/media/platform/camx-gen3/cam_req_mgr
+ccflags-y += -I$(srctree)/drivers/media/platform/camx-gen3/cam_core
+ccflags-y += -I$(srctree)/drivers/media/platform/camx-gen3/cam_icp
+ccflags-y += -I$(srctree)/drivers/media/platform/camx-gen3/cam_icp/icp_hw/include
+ccflags-y += -I$(srctree)/drivers/media/platform/camx-gen3/cam_icp/icp_hw/icp_hw_mgr
+ccflags-y += -I$(srctree)/drivers/media/platform/camx-gen3/cam_cpas/include
+
+obj-$(CONFIG_SPECTRA_CAMERA_GEN3) += icp_hw_mgr/ a5_hw/ ipe_hw/ bps_hw/

@@ -1,0 +1,6 @@
+config QTI_LRME_GEN3
+	bool "Qualcomm LRME driver"
+	default n
+	help
+	  Say Y here to enable selecting module
+	  Support for the LRME engine

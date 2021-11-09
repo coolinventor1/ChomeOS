@@ -17,7 +17,6 @@
 #include "cam_icp_hw_mgr_intf.h"
 #include "cam_cpas_api.h"
 #include "cam_debug_util.h"
-#include "camera_main.h"
 
 struct a5_soc_info cam_a5_soc_info;
 EXPORT_SYMBOL(cam_a5_soc_info);
@@ -101,8 +100,7 @@ int cam_a5_register_cpas(struct cam_hw_soc_info *soc_info,
 	return rc;
 }
 
-static int cam_a5_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_a5_probe(struct platform_device *pdev)
 {
 	int rc = 0;
 	struct cam_hw_info *a5_dev = NULL;
@@ -110,7 +108,6 @@ static int cam_a5_component_bind(struct device *dev,
 	const struct of_device_id *match_dev = NULL;
 	struct cam_a5_device_core_info *core_info = NULL;
 	struct cam_a5_device_hw_info *hw_info = NULL;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	a5_dev_intf = kzalloc(sizeof(struct cam_hw_intf), GFP_KERNEL);
 	if (!a5_dev_intf)
@@ -198,13 +195,11 @@ a5_dev_alloc_failure:
 
 }
 
-static void cam_a5_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_a5_remove(struct platform_device *pdev)
 {
 	struct cam_hw_info *a5_dev = NULL;
 	struct cam_hw_intf *a5_dev_intf = NULL;
 	struct cam_a5_device_core_info *core_info = NULL;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	a5_dev_intf = platform_get_drvdata(pdev);
 	a5_dev = a5_dev_intf->hw_priv;
@@ -216,28 +211,7 @@ static void cam_a5_component_unbind(struct device *dev,
 	a5_dev->core_info = NULL;
 	kfree(a5_dev);
 	kfree(a5_dev_intf);
-}
 
-const static struct component_ops cam_a5_component_ops = {
-	.bind = cam_a5_component_bind,
-	.unbind = cam_a5_component_unbind,
-};
-
-int cam_a5_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_ICP, "Adding A5 component");
-	rc = component_add(&pdev->dev, &cam_a5_component_ops);
-	if (rc)
-		CAM_ERR(CAM_ICP, "failed to add component rc: %d", rc);
-
-	return rc;
-}
-
-static int cam_a5_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_a5_component_ops);
 	return 0;
 }
 
@@ -250,7 +224,7 @@ static const struct of_device_id cam_a5_dt_match[] = {
 };
 MODULE_DEVICE_TABLE(of, cam_a5_dt_match);
 
-struct platform_driver cam_a5_driver = {
+static struct platform_driver cam_a5_driver = {
 	.probe = cam_a5_probe,
 	.remove = cam_a5_remove,
 	.driver = {
@@ -261,15 +235,7 @@ struct platform_driver cam_a5_driver = {
 	},
 };
 
-int cam_a5_init_module(void)
-{
-	return platform_driver_register(&cam_a5_driver);
-}
-
-void cam_a5_exit_module(void)
-{
-	platform_driver_unregister(&cam_a5_driver);
-}
+module_platform_driver(cam_a5_driver);
 
 MODULE_DESCRIPTION("CAM A5 driver");
 MODULE_LICENSE("GPL v2");

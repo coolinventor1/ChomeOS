@@ -1,0 +1,35 @@
+config QTI_SENSORS_GEN3
+	bool "Qualcomm sensor drivers"
+	default n
+	help
+	  Say Y here to enable selecting module
+	  Support for the Sensors and Actuator etc
+
+if QTI_SENSORS_GEN3
+	source "drivers/media/platform/camx-gen3/cam_sensor_module/cam_eeprom/Kconfig"
+	source "drivers/media/platform/camx-gen3/cam_sensor_module/cam_actuator/Kconfig"
+	source "drivers/media/platform/camx-gen3/cam_sensor_module/cam_flash/Kconfig"
+	source "drivers/media/platform/camx-gen3/cam_sensor_module/cam_ois/Kconfig"
+	source "drivers/media/platform/camx-gen3/cam_sensor_module/cam_sensor_io/Kconfig"
+
+	config QTI_CCI_GEN3
+		bool "Qualcomm CCI driver"
+		default n
+		help
+		  Say Y here to enable selecting module
+		  Support for the synchronous QUP based I2C interface
+
+	config QTI_I2C_GEN3
+		bool "Qualcomm I2C driver"
+		default n
+		help
+		  Say Y here to enable selecting module
+		  Support for the synchronous GENI based I2C interface
+
+	config QTI_SPI_GEN3
+		bool "Qualcomm SPI_GENI driver"
+		default n
+		help
+		  Say Y here to enable selecting module
+		  Support for the GENI based Serial Peripheral Interface
+endif

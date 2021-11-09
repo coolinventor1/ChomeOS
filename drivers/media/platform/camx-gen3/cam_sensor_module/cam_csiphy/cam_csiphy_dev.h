@@ -300,14 +300,4 @@ struct csiphy_device {
 	bool                           enable_irq_dump;
 };
 
-/**
- * @brief : API to register CSIPHY hw to platform framework.
- * @return struct platform_device pointer on success, or ERR_PTR() on error.
- */
-int32_t cam_csiphy_init_module(void);
-
-/**
- * @brief : API to remove CSIPHY Hw from platform framework.
- */
-void cam_csiphy_exit_module(void);
 #endif /* _CAM_CSIPHY_DEV_H_ */

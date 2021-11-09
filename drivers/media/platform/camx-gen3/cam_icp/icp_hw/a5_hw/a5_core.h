@@ -85,14 +85,4 @@ void cam_a5_irq_raise(void *priv);
 void cam_a5_irq_enable(void *priv);
 void __iomem *cam_a5_iface_addr(void *priv);
 
-/**
- * @brief : API to register a5 hw to platform framework.
- * @return struct platform_device pointer on success, or ERR_PTR() on error.
- */
-int cam_a5_init_module(void);
-
-/**
- * @brief : API to remove a5 hw from platform framework.
- */
-void cam_a5_exit_module(void);
 #endif /* CAM_A5_CORE_H */

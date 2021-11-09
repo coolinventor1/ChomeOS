@@ -86,18 +86,10 @@ static int cam_icp_subdev_open(struct v4l2_subdev *sd,
 		goto end;
 	}
 
-
-	rc = cam_mem_mgr_init();
-	if (rc) {
-		CAM_ERR(CAM_CRM, "mem mgr init failed");
-		goto end;
-	}
-
 	hw_mgr_intf = &node->hw_mgr_intf;
 	rc = hw_mgr_intf->hw_open(hw_mgr_intf->hw_mgr_priv, NULL);
 	if (rc < 0) {
 		CAM_ERR(CAM_ICP, "FW download failed");
-		cam_mem_mgr_deinit();
 		goto end;
 	}
 	g_icp_dev.open_cnt++;
@@ -138,7 +130,6 @@ int cam_icp_subdev_close_internal(struct v4l2_subdev *sd,
 		goto end;
 	}
 
-	cam_mem_mgr_deinit();
 end:
 	mutex_unlock(&g_icp_dev.icp_lock);
 	return rc;
@@ -162,19 +153,28 @@ static const struct v4l2_subdev_internal_ops cam_icp_subdev_internal_ops = {
 	.close = cam_icp_subdev_close,
 };
 
-static int cam_icp_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_icp_probe(struct platform_device *pdev)
 {
 	int rc = 0, i = 0;
 	struct cam_node *node;
 	struct cam_hw_mgr_intf *hw_mgr_intf;
 	int iommu_hdl = -1;
-	struct platform_device *pdev = to_platform_device(dev);
+	struct device_node *cpas_intf;
+	struct platform_device *cpas_pdev;
 
 	if (!pdev) {
 		CAM_ERR(CAM_ICP, "pdev is NULL");
 		return -EINVAL;
 	}
+
+	/* Check, that the CPAS interface is available */
+	cpas_intf = of_parse_phandle(pdev->dev.of_node, "cpas_intf", 0);
+	cpas_pdev = of_find_device_by_node(cpas_intf);
+	if (!cpas_pdev || !cpas_pdev->dev.driver) {
+		CAM_DBG(CAM_ICP, "Probe deferred, until CDM Intf become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&cpas_pdev->dev);
 
 	g_icp_dev.sd.pdev = pdev;
 	g_icp_dev.sd.internal_ops = &cam_icp_subdev_internal_ops;
@@ -188,11 +188,18 @@ static int cam_icp_component_bind(struct device *dev,
 
 	node = (struct cam_node *) g_icp_dev.sd.token;
 
+	/* Probe child nodes, before the call of "cam_icp_hw_mgr_init" */
+	rc = devm_of_platform_populate(&pdev->dev);
+	if (rc) {
+		CAM_ERR(CAM_ISP, "Cannot initialize child nodes");
+		goto hw_alloc_fail;
+	}
+
 	hw_mgr_intf = kzalloc(sizeof(*hw_mgr_intf), GFP_KERNEL);
 	if (!hw_mgr_intf) {
 		rc = -ENOMEM;
 		CAM_ERR(CAM_ICP, "Memory allocation fail");
-		goto hw_alloc_fail;
+		goto err_depopulate;
 	}
 
 	rc = cam_icp_hw_mgr_init(pdev->dev.of_node, (uint64_t *)hw_mgr_intf,
@@ -234,28 +241,28 @@ ctx_fail:
 		cam_icp_context_deinit(&g_icp_dev.ctx_icp[i]);
 hw_init_fail:
 	kfree(hw_mgr_intf);
+err_depopulate:
+	devm_of_platform_depopulate(&pdev->dev);
 hw_alloc_fail:
 	cam_subdev_remove(&g_icp_dev.sd);
 probe_fail:
 	return rc;
 }
 
-static void cam_icp_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_icp_remove(struct platform_device *pdev)
 {
 	int i;
 	struct v4l2_subdev *sd;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	if (!pdev) {
 		CAM_ERR(CAM_ICP, "pdev is NULL");
-		return;
+		return -ENODEV;
 	}
 
 	sd = platform_get_drvdata(pdev);
 	if (!sd) {
 		CAM_ERR(CAM_ICP, "V4l2 subdev is NULL");
-		return;
+		return -ENODEV;
 	}
 
 	for (i = 0; i < CAM_ICP_CTX_MAX; i++)
@@ -265,28 +272,7 @@ static void cam_icp_component_unbind(struct device *dev,
 	cam_node_deinit(g_icp_dev.node);
 	cam_subdev_remove(&g_icp_dev.sd);
 	mutex_destroy(&g_icp_dev.icp_lock);
-}
 
-static const struct component_ops cam_icp_component_ops = {
-	.bind = cam_icp_component_bind,
-	.unbind = cam_icp_component_unbind,
-};
-
-static int cam_icp_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_ICP, "Adding ICP component");
-	rc = component_add(&pdev->dev, &cam_icp_component_ops);
-	if (rc)
-		CAM_ERR(CAM_ICP, "failed to add component rc: %d", rc);
-
-	return rc;
-}
-
-static int cam_icp_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_icp_component_ops);
 	return 0;
 }
 
@@ -301,15 +287,7 @@ static struct platform_driver cam_icp_driver = {
 	},
 };
 
-int cam_icp_init_module(void)
-{
-	return platform_driver_register(&cam_icp_driver);
-}
-
-void cam_icp_exit_module(void)
-{
-	platform_driver_unregister(&cam_icp_driver);
-}
+module_platform_driver(cam_icp_driver);
 
 MODULE_DESCRIPTION("MSM ICP driver");
 MODULE_LICENSE("GPL v2");

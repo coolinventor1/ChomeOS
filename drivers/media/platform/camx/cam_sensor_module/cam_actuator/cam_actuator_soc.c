@@ -32,6 +32,7 @@ int32_t cam_actuator_parse_dt(struct cam_actuator_ctrl_t *a_ctrl,
 
 	/* Initialize mutex */
 	mutex_init(&(a_ctrl->actuator_mutex));
+	mutex_init(&(a_ctrl->link_mutex));
 
 	rc = cam_soc_util_get_dt_properties(soc_info);
 	if (rc < 0) {

@@ -32,7 +32,5 @@ int cam_tfe_probe(struct platform_device *pdev);
  */
 int cam_tfe_remove(struct platform_device *pdev);
 
-int cam_tfe_init_module(void);
-void cam_tfe_exit_module(void);
 
 #endif /* _CAM_TFE_DEV_H_ */

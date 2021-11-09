@@ -71,7 +71,7 @@ static const struct of_device_id cam_vfe_dt_match[] = {
 };
 MODULE_DEVICE_TABLE(of, cam_vfe_dt_match);
 
-struct platform_driver cam_vfe_driver = {
+static struct platform_driver cam_vfe_driver = {
 	.probe = cam_vfe_probe,
 	.remove = cam_vfe_remove,
 	.driver = {
@@ -82,16 +82,7 @@ struct platform_driver cam_vfe_driver = {
 	},
 };
 
-int cam_vfe_init_module(void)
-{
-	return platform_driver_register(&cam_vfe_driver);
-}
-
-
-void cam_vfe_exit_module(void)
-{
-	platform_driver_unregister(&cam_vfe_driver);
-}
+module_platform_driver(cam_vfe_driver);
 
 MODULE_DESCRIPTION("CAM VFE driver");
 MODULE_LICENSE("GPL v2");

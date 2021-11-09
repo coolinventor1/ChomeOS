@@ -642,6 +642,13 @@ int cam_hfi_resume(struct hfi_mem_info *hfi_mem)
 		hfi_mem->io_mem.iova, hfi_mem->io_mem.len,
 		hfi_mem->io_mem2.iova, hfi_mem->io_mem2.len);
 
+	CAM_INFO(CAM_HFI, "qtbl: 0x%x sfr: 0x%x, shmem: 0x%x, len: 0x%llx",
+		hfi_mem->qtbl.iova, hfi_mem->sfr_buf.iova,
+		hfi_mem->shmem.iova, hfi_mem->shmem.len);
+	CAM_INFO(CAM_HFI, "sec: 0x%x len: 0x%llx, qdss: 0x%x, len: 0x%llx",
+		hfi_mem->sec_heap.iova, hfi_mem->sec_heap.len,
+		hfi_mem->qdss.iova, hfi_mem->qdss.len);
+
 	return rc;
 }
 
@@ -838,6 +845,13 @@ int cam_hfi_init(struct hfi_mem_info *hfi_mem, const struct hfi_ops *hfi_ops,
 	CAM_INFO(CAM_HFI, "Init IO1 : [0x%x 0x%llx] IO2 [0x%x 0x%llx]",
 		hfi_mem->io_mem.iova, hfi_mem->io_mem.len,
 		hfi_mem->io_mem2.iova, hfi_mem->io_mem2.len);
+	CAM_INFO(CAM_HFI, "qtbl: 0x%x sfr: 0x%x, shmem: 0x%x, len: 0x%llx",
+		hfi_mem->qtbl.iova, hfi_mem->sfr_buf.iova,
+		hfi_mem->shmem.iova, hfi_mem->shmem.len);
+	CAM_INFO(CAM_HFI, "sec: 0x%x len: 0x%llx, qdss: 0x%x, len: 0x%llx",
+		hfi_mem->sec_heap.iova, hfi_mem->sec_heap.len,
+		hfi_mem->qdss.iova, hfi_mem->qdss.len);
+
 
 	fw_version = cam_io_r(icp_base + HFI_REG_FW_VERSION);
 
@@ -902,7 +916,7 @@ void cam_hfi_deinit(void)
 	g_hfi->cmd_q_state = false;
 	g_hfi->msg_q_state = false;
 
-	kzfree(g_hfi);
+	kfree_sensitive(g_hfi);
 	g_hfi = NULL;
 
 err:

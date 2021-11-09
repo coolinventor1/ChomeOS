@@ -1909,16 +1909,16 @@ static int cam_icp_hw_mgr_create_debugfs_entry(void)
 	/* Store parent inode for cleanup in caller */
 	icp_hw_mgr.dentry = dbgfileptr;
 
-	dbgfileptr = debugfs_create_bool("icp_pc", 0644, icp_hw_mgr.dentry,
+	debugfs_create_bool("icp_pc", 0644, icp_hw_mgr.dentry,
 		&icp_hw_mgr.icp_pc_flag);
 
-	dbgfileptr = debugfs_create_bool("ipe_bps_pc", 0644, icp_hw_mgr.dentry,
+	debugfs_create_bool("ipe_bps_pc", 0644, icp_hw_mgr.dentry,
 		&icp_hw_mgr.ipe_bps_pc_flag);
 
 	dbgfileptr = debugfs_create_file("icp_debug_clk", 0644,
 		icp_hw_mgr.dentry, NULL, &cam_icp_debug_default_clk);
 
-	dbgfileptr = debugfs_create_bool("icp_jtag_debug", 0644,
+	debugfs_create_bool("icp_jtag_debug", 0644,
 		icp_hw_mgr.dentry, &icp_hw_mgr.icp_jtag_debug);
 
 	dbgfileptr = debugfs_create_file("icp_debug_type", 0644,
@@ -1930,7 +1930,7 @@ static int cam_icp_hw_mgr_create_debugfs_entry(void)
 	dbgfileptr = debugfs_create_file("icp_fw_dump_lvl", 0644,
 		icp_hw_mgr.dentry, NULL, &cam_icp_debug_fw_dump);
 
-	dbgfileptr = debugfs_create_bool("disable_ubwc_comp", 0644,
+	debugfs_create_bool("disable_ubwc_comp", 0644,
 		icp_hw_mgr.dentry, &icp_hw_mgr.disable_ubwc_comp);
 
 	if (IS_ERR(dbgfileptr)) {
@@ -2523,7 +2523,6 @@ static void cam_icp_mgr_process_dbg_buf(unsigned int debug_lvl)
 			dbg_buf = (char *)&dbg_msg->msg_data;
 			timestamp = ((((uint64_t)(dbg_msg->timestamp_hi) << 32)
 				| dbg_msg->timestamp_lo) >> 16);
-			trace_cam_icp_fw_dbg(dbg_buf, timestamp/2);
 			if (!debug_lvl)
 				CAM_INFO(CAM_ICP, "FW_DBG:%s", dbg_buf);
 		}
@@ -2698,56 +2697,14 @@ static int32_t cam_icp_hw_mgr_cb(uint32_t irq_status, void *data)
 
 static void cam_icp_free_hfi_mem(void)
 {
-	int rc;
-
 	cam_smmu_dealloc_firmware(icp_hw_mgr.iommu_hdl);
-	rc = cam_mem_mgr_free_memory_region(&icp_hw_mgr.hfi_mem.sec_heap);
-	if (rc)
-		CAM_ERR(CAM_ICP, "failed to unreserve sec heap");
-
+	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.sec_heap);
 	cam_smmu_dealloc_qdss(icp_hw_mgr.iommu_hdl);
 	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.qtbl);
 	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.cmd_q);
 	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.msg_q);
 	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.dbg_q);
 	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.sfr_buf);
-}
-
-static int cam_icp_alloc_secheap_mem(struct cam_mem_mgr_memory_desc *secheap)
-{
-	int rc;
-	struct cam_mem_mgr_request_desc alloc;
-	struct cam_mem_mgr_memory_desc out;
-	struct cam_smmu_region_info secheap_info;
-
-	memset(&alloc, 0, sizeof(alloc));
-	memset(&out, 0, sizeof(out));
-
-	rc = cam_smmu_get_region_info(icp_hw_mgr.iommu_hdl,
-		CAM_SMMU_REGION_SECHEAP,
-		&secheap_info);
-	if (rc) {
-		CAM_ERR(CAM_ICP, "Unable to get secheap memory info");
-		return rc;
-	}
-
-	alloc.size = secheap_info.iova_len;
-	alloc.align = 0;
-	alloc.flags = 0;
-	alloc.smmu_hdl = icp_hw_mgr.iommu_hdl;
-	rc = cam_mem_mgr_reserve_memory_region(&alloc,
-		CAM_SMMU_REGION_SECHEAP,
-		&out);
-	if (rc) {
-		CAM_ERR(CAM_ICP, "Unable to reserve secheap memory");
-		return rc;
-	}
-
-	*secheap = out;
-	CAM_DBG(CAM_ICP, "kva: %llX, iova: %x, hdl: %x, len: %lld",
-		out.kva, out.iova, out.mem_handle, out.len);
-
-	return rc;
 }
 
 static int cam_icp_alloc_sfr_mem(struct cam_mem_mgr_memory_desc *sfr)
@@ -2845,21 +2802,18 @@ static int cam_icp_allocate_qdss_mem(void)
 static int cam_icp_get_io_mem_info(void)
 {
 	int rc;
-	size_t len, discard_iova_len;
-	dma_addr_t iova, discard_iova_start;
+	size_t len;
+	dma_addr_t iova;
 
 	rc = cam_smmu_get_io_region_info(icp_hw_mgr.iommu_hdl,
-		&iova, &len, &discard_iova_start, &discard_iova_len);
+		&iova, &len);
 	if (rc)
 		return rc;
 
 	icp_hw_mgr.hfi_mem.io_mem.iova_len = len;
 	icp_hw_mgr.hfi_mem.io_mem.iova_start = iova;
-	icp_hw_mgr.hfi_mem.io_mem.discard_iova_start = discard_iova_start;
-	icp_hw_mgr.hfi_mem.io_mem.discard_iova_len = discard_iova_len;
 
-	CAM_DBG(CAM_ICP, "iova: %llx, len: %zu discard iova %llx len %llx",
-		iova, len, discard_iova_start, discard_iova_len);
+	CAM_DBG(CAM_ICP, "iova: %llx, len: %zu", iova, len);
 
 	return rc;
 }
@@ -2918,7 +2872,7 @@ static int cam_icp_allocate_hfi_mem(void)
 		goto sfr_buf_alloc_failed;
 	}
 
-	rc = cam_icp_alloc_secheap_mem(&icp_hw_mgr.hfi_mem.sec_heap);
+	rc = cam_icp_alloc_shared_mem(&icp_hw_mgr.hfi_mem.sec_heap);
 	if (rc) {
 		CAM_ERR(CAM_ICP, "Unable to allocate sec heap memory");
 		goto sec_heap_alloc_failed;
@@ -2932,7 +2886,7 @@ static int cam_icp_allocate_hfi_mem(void)
 
 	return rc;
 get_io_mem_failed:
-	cam_mem_mgr_free_memory_region(&icp_hw_mgr.hfi_mem.sec_heap);
+	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.sec_heap);
 sec_heap_alloc_failed:
 	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.sfr_buf);
 sfr_buf_alloc_failed:
@@ -4793,9 +4747,7 @@ static void cam_icp_mgr_print_io_bufs(struct cam_packet *packet,
 				io_cfg[i].format,
 				io_cfg[i].direction);
 
-			mmu_hdl = cam_mem_is_secure_buf(
-				io_cfg[i].mem_handle[j]) ? sec_mmu_hdl :
-				iommu_hdl;
+			mmu_hdl = iommu_hdl;
 			rc = cam_mem_get_io_buf(io_cfg[i].mem_handle[j],
 				mmu_hdl, &iova_addr, &src_buf_size);
 			if (rc < 0) {
@@ -4924,6 +4876,11 @@ static int cam_icp_mgr_prepare_hw_update(void *hw_mgr_priv,
 
 	CAM_DBG(CAM_REQ, "req id = %lld for ctx = %u",
 		packet->header.request_id, ctx_data->ctx_id);
+
+	CAM_INFO(CAM_REQ, "req id = %lld before patching", packet->header.request_id);
+	cam_packet_dump_patch_info(packet, icp_hw_mgr.iommu_hdl,
+		icp_hw_mgr.iommu_sec_hdl);
+
 	/* Update Buffer Address from handles and patch information */
 	rc = cam_packet_util_process_patches(packet, hw_mgr->iommu_hdl,
 		hw_mgr->iommu_sec_hdl);
@@ -4931,6 +4888,10 @@ static int cam_icp_mgr_prepare_hw_update(void *hw_mgr_priv,
 		mutex_unlock(&ctx_data->ctx_mutex);
 		return rc;
 	}
+
+	CAM_INFO(CAM_REQ, "req id = %lld after patching", packet->header.request_id);
+		cam_packet_dump_patch_info(packet, icp_hw_mgr.iommu_hdl,
+		icp_hw_mgr.iommu_sec_hdl);
 
 	rc = cam_icp_mgr_update_hfi_frame_process(ctx_data, packet,
 		prepare_args, &idx);
@@ -6123,6 +6084,7 @@ int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 	int i, rc = 0;
 	struct cam_hw_mgr_intf *hw_mgr_intf;
 	struct cam_cpas_query_cap query;
+	struct tm_kmem_cache *tm_cache;
 	uint32_t cam_caps, camera_hw_version;
 
 	hw_mgr_intf = (struct cam_hw_mgr_intf *)hw_mgr_hdl;
@@ -6131,6 +6093,10 @@ int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 			of_node, hw_mgr_intf);
 		return -EINVAL;
 	}
+
+	/* Log an error and continue initialization */
+	if (crm_timer_cache_create(&tm_cache))
+		CAM_WARN(CAM_ICP, "Cannot create timer cache!");
 
 	hw_mgr_intf->hw_mgr_priv = &icp_hw_mgr;
 	hw_mgr_intf->hw_get_caps = cam_icp_mgr_get_hw_caps;
@@ -6194,10 +6160,10 @@ int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 		goto icp_get_hdl_failed;
 	}
 
-	rc = cam_smmu_get_handle("cam-secure", &icp_hw_mgr.iommu_sec_hdl);
+	rc = cam_smmu_ops(icp_hw_mgr.iommu_hdl, CAM_SMMU_ATTACH);
 	if (rc) {
-		CAM_ERR(CAM_ICP, "get secure mmu handle failed: %d", rc);
-		goto secure_hdl_failed;
+		CAM_ERR(CAM_ICP, "icp attach failed: %d", rc);
+		goto icp_attach_failed;
 	}
 
 	rc = cam_icp_mgr_create_wq();
@@ -6213,9 +6179,8 @@ int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 	return rc;
 
 icp_wq_create_failed:
-	cam_smmu_destroy_handle(icp_hw_mgr.iommu_sec_hdl);
-	icp_hw_mgr.iommu_sec_hdl = -1;
-secure_hdl_failed:
+	cam_smmu_ops(icp_hw_mgr.iommu_hdl, CAM_SMMU_DETACH);
+icp_attach_failed:
 	cam_smmu_destroy_handle(icp_hw_mgr.iommu_hdl);
 	icp_hw_mgr.iommu_hdl = -1;
 icp_get_hdl_failed:

@@ -359,6 +359,7 @@ static int __maybe_unused ps8640_resume(struct device *dev)
 		return ret;
 	}
 
+	usleep_range(4000, 4500);
 	gpiod_set_value(ps_bridge->gpio_powerdown, 0);
 	gpiod_set_value(ps_bridge->gpio_reset, 1);
 	usleep_range(2000, 2500);
@@ -643,7 +644,6 @@ static int ps8640_probe(struct i2c_client *client)
 	 */
 	pm_runtime_set_autosuspend_delay(dev, 500);
 	pm_runtime_use_autosuspend(dev);
-	pm_suspend_ignore_children(dev, true);
 	ret = devm_add_action_or_reset(dev, ps8640_runtime_disable, dev);
 	if (ret)
 		return ret;

@@ -69,6 +69,24 @@
       "parentUuid": "cacc79c0_97de3b99",
       "revId": "ef8b68bc2b03d787302eeb4677a52b94554f0d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30bbfdae_f618a7fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1515687
+      },
+      "writtenOn": "2021-11-10T11:38:28Z",
+      "side": 1,
+      "message": "We may be wrong here, so I\u0027d be glad for more information why do you think that UART0 is a part of chameleon, not the AA1 module.\n\nAFAIU right now, I second Paweł here - UART0 controller is available from Mercury AA1 module, and this DTS file has \"_mercury_aa1.dts\" suffix.\n\nIt\u0027s not for PE1 board or any other one, it\u0027s for the chip which is able to use it (somehow).\n\nSince both UARTs could be mapped to outside world via both HPS I/O and FPGA (we do the second option, but it\u0027s up to Quartus designer to control it), I think that it\u0027s tightly connected to the AA1, not the board on which the AA1 is placed. \n\n\nTo add more, I totally agree that the i2s/framebuffer parts are Chameleon-specific devices (not presented on the AA1, but implemented by FPGA developers specifically on this FPGA). Regarding other devices, like controllers presented on the AA1 in general,  those guys shall be described in AA1 DTS.",
+      "parentUuid": "e43904b8_655aa8ce",
+      "revId": "ef8b68bc2b03d787302eeb4677a52b94554f0d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

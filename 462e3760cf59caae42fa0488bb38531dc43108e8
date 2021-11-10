@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89455408_2ec59258",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1516957
+      },
+      "writtenOn": "2021-11-10T15:56:12Z",
+      "side": 1,
+      "message": "How is 50ms determined? Is it a fixed function of the hardware, or was the delay added to avoid some issue?",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 32
+      },
+      "revId": "462e3760cf59caae42fa0488bb38531dc43108e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

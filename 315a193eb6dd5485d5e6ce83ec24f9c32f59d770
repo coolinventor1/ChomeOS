@@ -39,6 +39,30 @@
       },
       "revId": "315a193eb6dd5485d5e6ce83ec24f9c32f59d770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4237f65_02a4d8f6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland-rev1-boe.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1451914
+      },
+      "writtenOn": "2021-11-10T01:48:09Z",
+      "side": 1,
+      "message": "Done. Please help review again, thanks.",
+      "parentUuid": "a77e6bc4_c497e32a",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 53
+      },
+      "revId": "315a193eb6dd5485d5e6ce83ec24f9c32f59d770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

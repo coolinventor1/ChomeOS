@@ -51,6 +51,24 @@
       "parentUuid": "5ce3b104_d7848c72",
       "revId": "ef8b68bc2b03d787302eeb4677a52b94554f0d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e43904b8_655aa8ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-11-10T11:24:13Z",
+      "side": 1,
+      "message": "From what i know, both UARTs are available from Mercyry AA1. I don\u0027t think this is a chameleon specific change, as opposed to e.g. i2s.",
+      "parentUuid": "cacc79c0_97de3b99",
+      "revId": "ef8b68bc2b03d787302eeb4677a52b94554f0d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

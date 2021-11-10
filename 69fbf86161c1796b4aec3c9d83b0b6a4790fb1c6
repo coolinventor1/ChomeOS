@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfceb31b_38d32301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-11-10T07:16:20Z",
+      "side": 1,
+      "message": "I\u0027m upstreaming this CL but no response still from maintainers.\nhttps://lore.kernel.org/netdev/20211103133225.v2.2.I4e34d9e5fdd7515aa15d0ee2ef94d57dcb48a927@changeid/t/\n\nDo we want to submit this first or do we want to wait?",
+      "revId": "69fbf86161c1796b4aec3c9d83b0b6a4790fb1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

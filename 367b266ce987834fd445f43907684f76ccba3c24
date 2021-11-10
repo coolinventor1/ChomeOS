@@ -16,6 +16,23 @@
       "message": "chromeos-kernel-5_10-5.10.78-r1085: ERROR: modpost: \"__aeabi_ldivmod\" [drivers/thermal/mediatek/soc_temp_lvts.ko] undefined!",
       "revId": "367b266ce987834fd445f43907684f76ccba3c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db158f38_2d225e24",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-11-10T04:04:27Z",
+      "side": 1,
+      "message": "Use \"do_div()\" from include/asm-generic/div64.h for 64-bit divisions. Otherwise it will fail to link on 32-bit ARM.",
+      "revId": "367b266ce987834fd445f43907684f76ccba3c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

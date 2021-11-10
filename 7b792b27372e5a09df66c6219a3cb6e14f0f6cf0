@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a625c4_c57e13b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-11-10T09:24:44Z",
+      "side": 1,
+      "message": "Thanks for the review 👍\nBtw I added a missing check on the 2nd patch and reuploaded.",
+      "revId": "7b792b27372e5a09df66c6219a3cb6e14f0f6cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

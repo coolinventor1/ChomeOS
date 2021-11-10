@@ -626,21 +626,38 @@ static void qcom_geni_serial_start_tx(struct uart_port *uport)
 {
 	u32 irq_en;
 	u32 status;
+	unsigned int geni_ios;
+	static unsigned int ios_log_limit;
+
 
 	status = readl(uport->membase + SE_GENI_STATUS);
 	if (status & M_GENI_CMD_ACTIVE)
-		return;
+		goto check_flow_ctrl;
+
+	if (!qcom_geni_serial_tx_empty(uport))
+		goto check_flow_ctrl;
+
 	if (tx_done && !uart_console(uport))
 		log_tx_transfer(uport);
 
-	if (!qcom_geni_serial_tx_empty(uport))
-		return;
 
 	irq_en = readl(uport->membase +	SE_GENI_M_IRQ_EN);
 	irq_en |= M_TX_FIFO_WATERMARK_EN | M_CMD_DONE_EN;
 
 	writel(DEF_TX_WM, uport->membase + SE_GENI_TX_WATERMARK_REG);
 	writel(irq_en, uport->membase +	SE_GENI_M_IRQ_EN);
+	return;
+
+check_flow_ctrl:
+	geni_ios = readl(uport->membase + SE_GENI_IOS);
+	/* Log IOS to check SOC RFR(UART CTS) status */
+	if (!uart_console(uport)) {
+		if (++ios_log_limit % 5 == 0) {
+			ios_log_limit = 0;
+			trace_serial_info(__func__, "ios:", readl(uport->membase + SE_GENI_IOS));
+		}
+	}
+
 }
 
 static void qcom_geni_serial_stop_tx(struct uart_port *uport)
@@ -1160,7 +1177,15 @@ out_restart_rx:
 
 static unsigned int qcom_geni_serial_tx_empty(struct uart_port *uport)
 {
-	return !readl(uport->membase + SE_GENI_TX_FIFO_STATUS);
+	unsigned int tx_fifo_status;
+	unsigned int is_tx_empty = 1;
+
+	tx_fifo_status = readl(uport->membase + SE_GENI_TX_FIFO_STATUS);
+
+	if (tx_fifo_status)
+		is_tx_empty = 0;
+
+	return is_tx_empty;
 }
 
 #ifdef CONFIG_SERIAL_QCOM_GENI_CONSOLE

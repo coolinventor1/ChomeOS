@@ -16,6 +16,24 @@
       "message": "I\u0027m upstreaming this CL but no response still from maintainers.\nhttps://lore.kernel.org/netdev/20211103133225.v2.2.I4e34d9e5fdd7515aa15d0ee2ef94d57dcb48a927@changeid/t/\n\nDo we want to submit this first or do we want to wait?",
       "revId": "69fbf86161c1796b4aec3c9d83b0b6a4790fb1c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da2ee83_383f8d9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-11-10T14:43:27Z",
+      "side": 1,
+      "message": "oh, I didn\u0027t know you already posted this upstream.  I did make a small modification in this CL.  Perhaps you could send a V2 upstream?\n\nI\u0027m not in any rush with this, I\u0027m happy to wait until yours lands before landing this.",
+      "parentUuid": "cfceb31b_38d32301",
+      "revId": "69fbf86161c1796b4aec3c9d83b0b6a4790fb1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

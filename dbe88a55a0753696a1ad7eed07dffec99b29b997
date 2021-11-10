@@ -46,6 +46,30 @@
       },
       "revId": "dbe88a55a0753696a1ad7eed07dffec99b29b997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66beccd_fadddc9a",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-10T14:56:04Z",
+      "side": 1,
+      "message": "\u003e Hi,Philip,can you help me upstream V6 version?\n\nThere shouldn\u0027t be a reason why you couldn\u0027t post this atop Philip\u0027s patches, but if Philip wants to re-spin with this he can too.",
+      "parentUuid": "db2c6c33_9ae6f879",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 26
+      },
+      "revId": "dbe88a55a0753696a1ad7eed07dffec99b29b997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

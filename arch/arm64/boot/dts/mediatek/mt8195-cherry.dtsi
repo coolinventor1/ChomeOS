@@ -341,10 +341,6 @@
 	regulator-always-on;
 };
 
-&mt6359_vaud18_ldo_reg {
-	regulator-always-on;
-};
-
 &mt6359_vrf12_ldo_reg {
 	regulator-always-on;
 };

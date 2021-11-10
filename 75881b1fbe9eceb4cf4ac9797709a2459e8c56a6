@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b1a09b3_aa0c34d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-10T10:40:34Z",
+      "side": 1,
+      "message": "I am quite not sure about the \"volatile\"s....",
+      "revId": "75881b1fbe9eceb4cf4ac9797709a2459e8c56a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -3786,6 +3786,24 @@
 		};
 	};
 
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		adsp_mem_reserved: adsp_mem_region {
+			compatible = "mediatek,adsp-reserved-memory";
+			no-map;
+			reg = <0 0x60000000 0 0x1000000>;
+		};
+
+		adsp_dma_mem_reserved: adsp_dma_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x61000000 0 0x0100000>;
+			no-map;
+		};
+	};
+
 	adsp: adsp@10803000 {
 		compatible = "mediatek,mt8195-audio_dsp";
 		reg = <0 0x10803000 0 0x1000>,
@@ -3814,7 +3832,7 @@
 
 		sound {
 			mediatek,dptx-codec = <&dp_tx>;
-			mediatek,hdmi-codec = <&hdmi0>;
+			model = "m8195_r1019_5682s";
 			mediatek,platform = <&afe>;
 		};
 	};

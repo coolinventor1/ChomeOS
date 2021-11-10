@@ -70,6 +70,30 @@
       },
       "revId": "dbe88a55a0753696a1ad7eed07dffec99b29b997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690823f2_1056ab1e",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2021-11-10T16:48:21Z",
+      "side": 1,
+      "message": "Cong, can you post the patch upstream by yourself?\nAlso, what is the \"new spec\"? Is it backed up by any documents from Parade?",
+      "parentUuid": "f66beccd_fadddc9a",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 26
+      },
+      "revId": "dbe88a55a0753696a1ad7eed07dffec99b29b997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

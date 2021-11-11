@@ -118,6 +118,30 @@
       },
       "revId": "dbe88a55a0753696a1ad7eed07dffec99b29b997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e6cb41_3dd359ec",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-11T00:51:55Z",
+      "side": 1,
+      "message": "I would just post a new patch and say it\u0027s based atop Philip\u0027s v5. Actually, you could do two patches. One for the extra usleep and one for the longer autosuspend delay.\n\nNOTE: if you don\u0027t answer the questions about correctness vs. optimization of the longer autosuspend delay before posting then it will delay the patch landing anyway. You will need to explain exactly why the 500 ms didn\u0027t work for you and what the problem was. I don\u0027t think I\u0027ve seen anything really explaining that yet.",
+      "parentUuid": "a8f2d16e_39c75f31",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 26
+      },
+      "revId": "dbe88a55a0753696a1ad7eed07dffec99b29b997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

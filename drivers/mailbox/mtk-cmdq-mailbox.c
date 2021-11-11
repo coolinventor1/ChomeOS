@@ -101,6 +101,8 @@ struct gce_plat {
 	u32 gce_num;
 };
 
+static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout);
+
 u8 cmdq_get_shift_pa(struct mbox_chan *chan)
 {
 	struct cmdq *cmdq = container_of(chan->mbox, struct cmdq, mbox);
@@ -331,20 +333,17 @@ static int cmdq_suspend(struct device *dev)
 	struct cmdq *cmdq = dev_get_drvdata(dev);
 	struct cmdq_thread *thread;
 	int i;
-	bool task_running = false;
 
 	cmdq->suspended = true;
 
 	for (i = 0; i < cmdq->thread_nr; i++) {
 		thread = &cmdq->thread[i];
 		if (!list_empty(&thread->task_busy_list)) {
-			task_running = true;
-			break;
+			/* try to finish all task in this thread */
+			cmdq_mbox_flush(thread->chan, 2000);
+			dev_warn(dev, "thread[%d] exist running task(s) in suspend\n", i);
 		}
 	}
-
-	if (task_running)
-		dev_warn(dev, "exist running task(s) in suspend\n");
 
 	clk_bulk_unprepare(cmdq->gce_num, cmdq->clocks);
 

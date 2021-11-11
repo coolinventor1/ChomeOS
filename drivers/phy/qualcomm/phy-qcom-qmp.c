@@ -4027,6 +4027,8 @@ static int qcom_qmp_phy_com_init(struct qmp_phy *qphy)
 		}
 	}
 
+	clk_bulk_disable_unprepare(cfg->num_clks, qmp->clks);
+
 	ret = clk_bulk_prepare_enable(cfg->num_clks, qmp->clks);
 	if (ret) {
 		dev_err(qmp->dev, "failed to enable clks, err=%d\n", ret);
@@ -4111,9 +4113,6 @@ static int qcom_qmp_phy_com_exit(struct qmp_phy *qphy)
 		reset_control_assert(qmp->resets[i]);
 
 	clk_bulk_disable_unprepare(cfg->num_clks, qmp->clks);
-
-	if(cfg->type == PHY_TYPE_PCIE)
-		clk_bulk_disable_unprepare(cfg->num_clks, qmp->clks);
 
 	regulator_bulk_disable(cfg->num_vregs, qmp->vregs);
 

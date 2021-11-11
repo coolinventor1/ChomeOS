@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b11d84ab_568941fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-11-11T15:52:02Z",
+      "side": 1,
+      "message": "I suppose we\u0027ll also want this in M97.",
+      "revId": "bf3607274ce0782cda14eee92e9e07f5cb0c61fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

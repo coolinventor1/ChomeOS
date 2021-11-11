@@ -806,10 +806,13 @@ static void clk_core_unprepare(struct clk_core *core)
 
 	if (!core)
 		return;
-
+#if 0
 	if (WARN(core->prepare_count == 0,
 	    "%s already unprepared\n", core->name))
 		return;
+#endif 
+	if (core->prepare_count == 0)
+	    return;
 
 	if (WARN(core->prepare_count == 1 && core->flags & CLK_IS_CRITICAL,
 	    "Unpreparing critical %s\n", core->name))
@@ -948,8 +951,11 @@ static void clk_core_disable(struct clk_core *core)
 
 	if (!core)
 		return;
-
+#if 0
 	if (WARN(core->enable_count == 0, "%s already disabled\n", core->name))
+		return;
+#endif 
+	if (core->enable_count == 0)
 		return;
 
 	if (WARN(core->enable_count == 1 && core->flags & CLK_IS_CRITICAL,

@@ -177,6 +177,8 @@ struct drm_i915_private *mock_gem_device(void)
 
 	spin_lock_init(&i915->gpu_error.lock);
 
+	spin_lock_init(&i915->gpu_error.lock);
+
 	i915_gem_init__mm(i915);
 	intel_gt_init_early(to_gt(i915), i915);
 	__intel_gt_init_early(to_gt(i915), i915);

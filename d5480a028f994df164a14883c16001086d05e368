@@ -16,6 +16,24 @@
       "message": "We don\u0027t use the altmode driver. Is this patch being picked it\u0027s part of the stack?",
       "revId": "d5480a028f994df164a14883c16001086d05e368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "030868de_12f770c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-11-11T18:31:47Z",
+      "side": 1,
+      "message": "Yes. Also I thought it sounded relevant to our use case. But not harm done if not relevant.",
+      "parentUuid": "dc358aca_ccaec3a4",
+      "revId": "d5480a028f994df164a14883c16001086d05e368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -471,23 +471,6 @@ struct intel_connector {
 	struct work_struct modeset_retry_work;
 
 	struct intel_hdcp hdcp;
-
-	/* Optional "privacy-screen" property for the connector panel */
-	struct drm_property *privacy_screen_property;
-};
-
-/**
- * enum intel_privacy_screen_status - privacy_screen status
- *
- * This enum is used to track and control the state of the integrated privacy
- * screen present on some display panels, via the "privacy-screen" property.
- *
- * @PRIVACY_SCREEN_DISABLED: The privacy-screen on the panel is disabled
- * @PRIVACY_SCREEN_ENABLED:  The privacy-screen on the panel is enabled
- **/
-enum intel_privacy_screen_status {
-	PRIVACY_SCREEN_DISABLED = 0,
-	PRIVACY_SCREEN_ENABLED = 1,
 };
 
 struct intel_digital_connector_state {
@@ -495,7 +478,6 @@ struct intel_digital_connector_state {
 
 	enum hdmi_force_audio force_audio;
 	int broadcast_rgb;
-	enum intel_privacy_screen_status privacy_screen_status;
 };
 
 #define to_intel_digital_connector_state(x) container_of(x, struct intel_digital_connector_state, base)
@@ -1979,7 +1961,7 @@ int intel_ddc_get_modes(struct drm_connector *c, struct i2c_adapter *adapter);
 void intel_attach_force_audio_property(struct drm_connector *connector);
 void intel_attach_broadcast_rgb_property(struct drm_connector *connector);
 void intel_attach_aspect_ratio_property(struct drm_connector *connector);
-void intel_attach_privacy_screen_property(struct drm_connector *connector);
+
 
 /* intel_overlay.c */
 void intel_setup_overlay(struct drm_i915_private *dev_priv);

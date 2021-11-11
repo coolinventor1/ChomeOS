@@ -5381,6 +5381,12 @@
 
 			trips {
 				gpuss0_alert0: trip-point0 {
+					temperature = <90000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				gpuss0_alert1: trip-point1 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
@@ -5395,7 +5401,7 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&gpuss0_alert0>;
+					trip = <&gpuss0_alert1>;
 					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 				};
 			};
@@ -5409,6 +5415,12 @@
 
 			trips {
 				gpuss1_alert0: trip-point0 {
+					temperature = <90000>;
+					hysteresis = <2000>;
+					type = "passive";
+				};
+
+				gpuss1_alert1: trip-point1 {
 					temperature = <95000>;
 					hysteresis = <2000>;
 					type = "passive";
@@ -5423,7 +5435,7 @@
 
 			cooling-maps {
 				map0 {
-					trip = <&gpuss1_alert0>;
+					trip = <&gpuss1_alert1>;
 					cooling-device = <&gpu THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
 				};
 			};

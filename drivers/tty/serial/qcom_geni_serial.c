@@ -1023,6 +1023,23 @@ static int qcom_geni_serial_startup(struct uart_port *uport)
 		if (ret)
 			return ret;
 	}
+	if (!uart_console(uport)) {
+		if (!qcom_geni_serial_tx_empty(uport)) {
+			trace_serial_info(__func__, "Cancel sequence", 0);
+			geni_se_cancel_m_cmd(&port->se);
+			if (!qcom_geni_serial_poll_bit(uport, SE_GENI_M_IRQ_STATUS,
+						M_CMD_CANCEL_EN, true)) {
+				trace_serial_info(__func__, "Cancel failed", 0);
+			}
+			writel(M_CMD_CANCEL_EN, uport->membase + SE_GENI_M_IRQ_CLEAR);
+			trace_serial_info(__func__, "Abort sequence", 0);
+			geni_se_abort_m_cmd(&port->se);
+			qcom_geni_serial_poll_bit(uport, SE_GENI_M_IRQ_STATUS,
+					M_CMD_ABORT_EN, true);
+			writel(M_CMD_ABORT_EN, uport->membase + SE_GENI_M_IRQ_CLEAR);
+			writel(FORCE_DEFAULT, uport->membase + GENI_FORCE_DEFAULT_REG);
+		}
+	}
 	enable_irq(uport->irq);
 
 	if (!uart_console(uport))

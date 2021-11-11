@@ -33,6 +33,24 @@
       "message": "Use \"do_div()\" from include/asm-generic/div64.h for 64-bit divisions. Otherwise it will fail to link on 32-bit ARM.",
       "revId": "367b266ce987834fd445f43907684f76ccba3c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f04397_a7a17f15",
+        "filename": "drivers/thermal/mediatek/soc_temp_lvts.c",
+        "patchSetId": 101
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1514387
+      },
+      "writtenOn": "2021-11-11T05:59:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db158f38_2d225e24",
+      "revId": "367b266ce987834fd445f43907684f76ccba3c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

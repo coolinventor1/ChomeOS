@@ -109,6 +109,15 @@ u8 cmdq_get_shift_pa(struct mbox_chan *chan)
 }
 EXPORT_SYMBOL(cmdq_get_shift_pa);
 
+static void cmdq_init(struct cmdq *cmdq)
+{
+	int i;
+
+	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
+	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
+		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
+}
+
 static void cmdq_clk_enable(struct cmdq *cmdq)
 {
 	unsigned long flags;
@@ -116,6 +125,7 @@ static void cmdq_clk_enable(struct cmdq *cmdq)
 	spin_lock_irqsave(&cmdq->lock, flags);
 
 	WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
+	cmdq_init(cmdq);
 
 	spin_unlock_irqrestore(&cmdq->lock, flags);
 }
@@ -154,17 +164,6 @@ static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 static void cmdq_thread_resume(struct cmdq_thread *thread)
 {
 	writel(CMDQ_THR_RESUME, thread->base + CMDQ_THR_SUSPEND_TASK);
-}
-
-static void cmdq_init(struct cmdq *cmdq)
-{
-	int i;
-
-	if (cmdq->control_by_sw)
-		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
-	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
-	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
-		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
 }
 
 static int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread)

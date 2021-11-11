@@ -1240,15 +1240,6 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 
 	card->dev = &pdev->dev;
 
-	ret = snd_soc_of_parse_card_name(card, "model");
-	if (ret) {
-		dev_err(&pdev->dev, "%s new card name parsing error %d\n",
-			__func__, ret);
-		return ret;
-	}
-
-	is5682s = (strstr(card->name, "_5682s") != NULL);
-
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
 	mach = pdev->dev.platform_data;
 	machine_node = mach->pdata;
@@ -1262,6 +1253,33 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 		dev_dbg(&pdev->dev, "Property 'platform' missing or invalid\n");
 		return -EINVAL;
 	}
+
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
+	ret = of_property_read_string_index(machine_node, "model",
+					    0, &card->name);
+	/*
+	 * EINVAL means the property does not exist. This is fine providing
+	 * card->name was previously set, which is checked later in
+	 * snd_soc_register_card.
+	 */
+	if (ret < 0 && ret != -EINVAL) {
+		dev_err(card->dev,
+			"ASoC: Property 'model' could not be read: %d\n",	ret);
+		return ret;
+	}
+
+	if (strstr(card->name, "_5682s"))
+		is5682s = 1;
+#else
+	ret = snd_soc_of_parse_card_name(card, "model");
+	if (ret) {
+		dev_err(card->dev,
+			"ASoC: Property 'model' could not be read: %d\n",	ret);
+		return ret;
+	}
+
+	is5682s = (strstr(card->name, "_5682s") != NULL);
+#endif
 
 	for_each_card_prelinks(card, i, dai_link) {
 		if (!dai_link->platforms->name)

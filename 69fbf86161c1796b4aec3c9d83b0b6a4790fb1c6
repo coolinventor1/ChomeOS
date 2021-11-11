@@ -34,6 +34,24 @@
       "parentUuid": "cfceb31b_38d32301",
       "revId": "69fbf86161c1796b4aec3c9d83b0b6a4790fb1c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f89f90e_94481834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-11-11T04:46:27Z",
+      "side": 1,
+      "message": "Upstream said they are waiting to merge something before they accept any new patches.\nSure, I\u0027ll submit the modification as a new patch version.",
+      "parentUuid": "1da2ee83_383f8d9e",
+      "revId": "69fbf86161c1796b4aec3c9d83b0b6a4790fb1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -84,6 +84,10 @@ struct geni_se {
 	unsigned int num_clk_levels;
 	unsigned long *clk_perf_tbl;
 	struct geni_icc_path icc_paths[3];
+	struct opp_table *opp_table;
+	bool has_opp_table;
+	struct pinctrl *geni_pinctrl;
+	struct pinctrl_state *geni_gpio_shutdown;
 };
 
 /* Common SE registers */

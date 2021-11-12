@@ -9,6 +9,7 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/of_device.h>
+#include <linux/pinctrl/consumer.h>
 #include <linux/pm_opp.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
@@ -33,6 +34,8 @@
 #define SE_UART_TX_PARITY_CFG		0x2a4
 #define SE_UART_RX_PARITY_CFG		0x2a8
 #define SE_UART_MANUAL_RFR		0x2ac
+
+#define PINCTRL_SHUTDOWN	"shutdown"
 
 /* SE_UART_TRANS_CFG */
 #define UART_TX_PAR_EN		BIT(0)
@@ -960,7 +963,17 @@ static void get_tx_fifo_size(struct qcom_geni_serial_port *port)
 
 static void qcom_geni_serial_shutdown(struct uart_port *uport)
 {
+	struct qcom_geni_serial_port *port = to_dev_port(uport, uport);
+	int ret;
+
 	disable_irq(uport->irq);
+
+	if (!IS_ERR_OR_NULL(port->se.geni_gpio_shutdown)) {
+		trace_serial_info(__func__, "Vote for shutdown pinctrl state", 0);
+		ret = pinctrl_select_state(port->se.geni_pinctrl, port->se.geni_gpio_shutdown);
+		if (ret)
+			trace_serial_info(__func__, "Error for shutdown pinctrl state", 0);
+	}
 
 	if (!uart_console(uport))
 		trace_serial_info(__func__, "ret", 0);
@@ -1387,6 +1400,7 @@ static void qcom_geni_serial_pm(struct uart_port *uport,
 		unsigned int new_state, unsigned int old_state)
 {
 	struct qcom_geni_serial_port *port = to_dev_port(uport, uport);
+	int ret;
 
 	/* If we've never been called, treat it as off */
 	if (old_state == UART_PM_STATE_UNDEFINED)
@@ -1399,6 +1413,14 @@ static void qcom_geni_serial_pm(struct uart_port *uport,
 			old_state == UART_PM_STATE_ON) {
 		geni_se_resources_off(&port->se);
 		geni_icc_disable(&port->se);
+		if (!IS_ERR_OR_NULL(port->se.geni_gpio_shutdown)) {
+			trace_serial_info(__func__, "Vote for shutdown pinctrl state", 0);
+			ret = pinctrl_select_state(port->se.geni_pinctrl,
+						   port->se.geni_gpio_shutdown);
+			if (ret)
+				trace_serial_info(__func__, "Error for shutdown pinctrl state", 0);
+		}
+
 	}
 }
 
@@ -1577,8 +1599,19 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
 		}
 	}
 
-	if (!uart_console(uport))
-		trace_serial_info(__func__, "ret:", ret);
+	if (!uart_console(uport)) {
+		port->se.geni_pinctrl = devm_pinctrl_get(&pdev->dev);
+		if (IS_ERR_OR_NULL(port->se.geni_pinctrl)) {
+			dev_err(uport->dev, "No pinctrl config specified!\n");
+			return PTR_ERR(port->se.geni_pinctrl);
+		};
+		port->se.geni_gpio_shutdown =
+			pinctrl_lookup_state(port->se.geni_pinctrl, PINCTRL_SHUTDOWN);
+		if (IS_ERR_OR_NULL(port->se.geni_gpio_shutdown)) {
+			dev_err(uport->dev, "No shutdown config specified!\n");
+			return PTR_ERR(port->se.geni_gpio_shutdown);
+		}
+	}
 
 	return 0;
 }

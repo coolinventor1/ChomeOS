@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17b122d_62f84bb9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1271401
+      },
+      "writtenOn": "2021-11-12T11:46:45Z",
+      "side": 1,
+      "message": "https://lore.kernel.org/linux-arm-msm/CAE-0n52rCpAHndio63yYeN7wnNO\u003du4c8iL9tpm-rA0reHLLOtA@mail.gmail.com/T/#t",
+      "revId": "5d76b1996af6ab8588cc613afaa2c20b2f2f7985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

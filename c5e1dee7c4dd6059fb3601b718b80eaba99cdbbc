@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4792f19_e4a449a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-11-12T01:40:15Z",
+      "side": 1,
+      "message": "This is a legit fix, but doesn\u0027t affect CrOS fleet as none were using impacted chips (e.g. RTL8723)",
+      "revId": "c5e1dee7c4dd6059fb3601b718b80eaba99cdbbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c026e50_e0cb8281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2021-11-12T11:13:15Z",
+      "side": 1,
+      "message": "Patchset 11: add spi driver",
+      "revId": "fa6e3b25b198b43b928ddc693cfb71d1e0895002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

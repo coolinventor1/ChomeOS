@@ -16,6 +16,24 @@
       "message": "Hi Guenter, thank you for this fixup. Can you let us know how to detect this in the future so our Intel partners can check before a submission?",
       "revId": "2b04c7c6eb017a0960c90675ceeef42b49256dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d284e5d4_fcaa6e00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-11-12T18:21:07Z",
+      "side": 1,
+      "message": "They would have to run a comprehensive build test with W\u003d1 to make sure that their code does not introduce new problems.\nOddly enough it is _Intel\u0027s_ build test system that reported the problem. So really all they would have to do is to make sure that their code passes their own tests, for example by setting up an integration branch which is tested by 0-day.",
+      "parentUuid": "4fcf4e9f_50498ead",
+      "revId": "2b04c7c6eb017a0960c90675ceeef42b49256dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1938,7 +1938,7 @@
 			phy-names = "pciephy";
 
 			pinctrl-names = "default";
-			pinctrl-0 = <&pcie1_clkreq_n>;
+			pinctrl-0 = <&pcie1_default_state>;
 
 			iommus = <&apps_smmu 0x1c80 0x1>;
 
@@ -3646,11 +3646,12 @@
 			gpio-ranges = <&tlmm 0 0 175>;
 			wakeup-parent = <&pdc>;
 
-			pcie1_clkreq_n: pcie1-clkreq-n {
-				pins = "gpio79";
-				function = "pcie1_clkreqn";
-				drive-strength = <2>;
-				bias-pull-up;
+			pcie1_default_state: pcie1-default-state {
+				clkreq {
+					pins = "gpio79";
+					function = "pcie1_clkreqn";
+					bias-pull-up;
+				};
 			};
 
 			amp_en: amp-en {

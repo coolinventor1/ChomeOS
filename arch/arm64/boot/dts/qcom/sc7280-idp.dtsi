@@ -540,8 +540,10 @@
 	/delete-property/interrupts;
 	interrupts-extended = <&intc GIC_SPI 608 IRQ_TYPE_LEVEL_HIGH>,
 				<&tlmm 31 IRQ_TYPE_EDGE_FALLING>;
-	pinctrl-names = "default", "sleep";
+	pinctrl-names = "default", "sleep", "shutdown";
 	pinctrl-1 = <&qup_uart7_sleep_cts>, <&qup_uart7_sleep_rts>, <&qup_uart7_sleep_tx>, <&qup_uart7_sleep_rx>;
+	pinctrl-2 = <&qup_uart7_shutdown_cts>, <&qup_uart7_shutdown_rtsrx>, <&qup_uart7_shutdown_tx>;
+
 
 	bluetooth: wcn6750-bt {
 		compatible = "qcom,wcn6750-bt";
@@ -683,6 +685,24 @@
 		 * garbage data when the TX pin of the Bluetooth module
 		 * is floating which may cause spurious wakeups.
 		 */
+		bias-pull-up;
+	};
+
+	qup_uart7_shutdown_cts: qup-uart7-shutdown-cts {
+		pins = "gpio28";
+		function = "gpio";
+		bias-disable;
+	};
+
+	qup_uart7_shutdown_rtsrx: qup-uart7-shutdown-rtsrx {
+		pins = "gpio29", "gpio31";
+		function = "gpio";
+		bias-pull-down;
+	};
+
+	qup_uart7_shutdown_tx: qup-uart7-shutdown-tx {
+		pins = "gpio30";
+		function = "gpio";
 		bias-pull-up;
 	};
 

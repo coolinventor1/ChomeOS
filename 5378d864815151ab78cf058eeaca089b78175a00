@@ -33,6 +33,23 @@
       "message": "Ilja, I\u0027m still debugging the build failure on arm64-generic. I can\u0027t reproduce it locally. So I plan to upload some \"debug\" CLs for throwing at the CQ.",
       "revId": "5378d864815151ab78cf058eeaca089b78175a00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2555ee96_1e2c0793",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2021-11-13T01:04:27Z",
+      "side": 1,
+      "message": "A build error in the CQ has been blocking this CL. Strangely, the build error happens not when building for kukui or jacuzzi, but when building board\u003darm64-generic.\n\nThe fix is https://chrome-internal-review.googlesource.com/c/chromeos/vendor/mali-ddk/+/4253164 . After that CL lands, then I\u0027ll squash the change into this CL, request CR+2, and send it to the CQ again.",
+      "revId": "5378d864815151ab78cf058eeaca089b78175a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

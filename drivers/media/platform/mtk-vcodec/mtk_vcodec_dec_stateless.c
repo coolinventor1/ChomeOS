@@ -113,12 +113,12 @@ static const struct mtk_stateless_control mtk_stateless_controls[] = {
 static struct mtk_video_fmt mtk_video_formats[5];
 static struct mtk_codec_framesizes mtk_vdec_framesizes[3];
 
-struct mtk_video_fmt default_out_format;
-struct mtk_video_fmt default_cap_format;
+static struct mtk_video_fmt default_out_format;
+static struct mtk_video_fmt default_cap_format;
 static unsigned int num_formats = 0;
 static unsigned int num_framesizes = 0;
 
-struct v4l2_frmsize_stepwise stepwise_fhd =	{
+static struct v4l2_frmsize_stepwise stepwise_fhd = {
 	.min_width = MTK_VDEC_MIN_W,
 	.max_width = MTK_VDEC_MAX_W,
 	.step_width = 16,

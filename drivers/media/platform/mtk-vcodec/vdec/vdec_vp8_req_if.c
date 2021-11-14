@@ -389,8 +389,7 @@ static int vdec_vp8_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 
 		err = vpu_dec_end(vpu);
 		if (err) {
-			mtk_vcodec_debug(inst, "error while calling vpu_dec_end: %d",
-				inst->ctx->decoded_frame_cnt, err);
+			mtk_vcodec_debug(inst, "error while calling vpu_dec_end: %d", err);
 			goto error;
 		}
 	}

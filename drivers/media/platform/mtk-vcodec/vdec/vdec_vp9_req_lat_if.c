@@ -1984,7 +1984,7 @@ static int vdec_vp9_slice_lat_decode(void *h_vdec,
 		return -EBUSY;
 	}
 
-	mtk_vcodec_debug(instance, "lat dma 1 0x%lx 0x%lx\n",
+	mtk_vcodec_debug(instance, "lat dma 1 0x%llx 0x%llx\n",
 		pfc->vsi.trans.dma_addr, pfc->vsi.trans.dma_addr_end);
 
 	vdec_msg_queue_update_ube_wptr(&ctx->msg_queue,
@@ -2054,7 +2054,7 @@ static int vdec_vp9_slice_core_decode(
 	}
 
 	pfc->vsi.trans.dma_addr_end += ctx->msg_queue.wdma_addr.dma_addr;
-	mtk_vcodec_debug(instance, "core dma_addr_end 0x%lx\n",
+	mtk_vcodec_debug(instance, "core dma_addr_end 0x%llx\n",
 		pfc->vsi.trans.dma_addr_end);
 	vdec_msg_queue_update_ube_rptr(&ctx->msg_queue,
 		pfc->vsi.trans.dma_addr_end);

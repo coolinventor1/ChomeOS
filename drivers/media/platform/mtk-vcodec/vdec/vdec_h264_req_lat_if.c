@@ -225,7 +225,7 @@ static int vdec_h264_slice_alloc_mv_buf(struct vdec_h264_slice_inst *inst,
 	unsigned int buf_sz = mtk_vdec_h264_get_mv_buf_size(
 		pic->buf_w, pic->buf_h);
 
-	mtk_v4l2_debug(3, "size = 0x%lx", buf_sz);
+	mtk_v4l2_debug(3, "size = 0x%x", buf_sz);
 	for (i = 0; i < H264_MAX_MV_NUM; i++) {
 		mem = &inst->mv_buf[i];
 		if (mem->va)
@@ -335,7 +335,7 @@ static int vdec_h264_slice_init(struct mtk_vcodec_ctx *ctx)
 	inst->realloc_mv_buf = true;
 	inst->ctx->msg_queue.init_done = false;
 
-	mtk_vcodec_debug(inst, "lat struct size = %d,%d,%d,%d vsi: %d\n",
+	mtk_vcodec_debug(inst, "lat struct size = %ld,%ld,%ld,%ld vsi: %d\n",
 		sizeof(struct mtk_h264_sps_param),
 		sizeof(struct mtk_h264_pps_param),
 		sizeof(struct vdec_h264_slice_lat_dec_param),
@@ -394,7 +394,7 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 	else
 		c_fb_dma = fb ? (u64)fb->base_c.dma_addr : 0;
 
-	mtk_vcodec_debug(inst, "[h264-core] y/c addr = 0x%x 0x%x", y_fb_dma,
+	mtk_vcodec_debug(inst, "[h264-core] y/c addr = 0x%llx 0x%llx", y_fb_dma,
 		c_fb_dma);
 
 	inst->vsi_core->dec.y_fb_dma = y_fb_dma;

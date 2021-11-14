@@ -303,7 +303,7 @@ static int vdec_vp8_slice_init(struct mtk_vcodec_ctx *ctx)
 	if (err)
 		goto error_deinit;
 
-	mtk_vcodec_debug(inst, "vp8 struct size = %d vsi: %d\n",
+	mtk_vcodec_debug(inst, "vp8 struct size = %ld vsi: %ld\n",
 		sizeof(struct v4l2_ctrl_vp8_frame),
 		sizeof(struct vdec_vp8_slice_vsi));
 	mtk_vcodec_debug(inst, "vp8:%p, codec_type = 0x%x vsi: 0x%p",
@@ -354,7 +354,7 @@ static int vdec_vp8_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	inst->vsi->dec.cur_y_fb_dma = y_fb_dma;
 	inst->vsi->dec.cur_c_fb_dma = c_fb_dma;
 
-	mtk_vcodec_debug(inst, "frame[%d] bs(%d 0x%lx) y/c(0x%llx 0x%llx)",
+	mtk_vcodec_debug(inst, "frame[%d] bs(%ld 0x%lx) y/c(0x%llx 0x%llx)",
 		inst->ctx->decoded_frame_cnt,
 		bs->size, (unsigned long)bs->dma_addr,
 		y_fb_dma, c_fb_dma);

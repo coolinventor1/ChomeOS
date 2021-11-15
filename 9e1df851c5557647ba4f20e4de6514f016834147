@@ -16,6 +16,24 @@
       "message": "remove empty line in the end",
       "revId": "9e1df851c5557647ba4f20e4de6514f016834147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f2124a_1ef7a2e4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-pico.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1248957
+      },
+      "writtenOn": "2021-11-15T09:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d94cf342_f3d6b13a",
+      "revId": "9e1df851c5557647ba4f20e4de6514f016834147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c134c781_b0bdc904",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-11-15T10:08:19Z",
+      "side": 1,
+      "message": "Asurada is also affected by the Fixes: patch",
+      "revId": "7cb8d614352f18cf7cce3374ce226e91e666b4c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -142,6 +142,30 @@
       },
       "revId": "dbe88a55a0753696a1ad7eed07dffec99b29b997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa23df68_a0fca4e9",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-11-15T03:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78e6cb41_3dd359ec",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 26
+      },
+      "revId": "dbe88a55a0753696a1ad7eed07dffec99b29b997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

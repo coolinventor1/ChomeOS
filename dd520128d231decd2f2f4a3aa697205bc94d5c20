@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f6c9f4_4a804985",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-11-15T03:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d007cade_7f4fa201",
+      "range": {
+        "startLine": 639,
+        "startChar": 55,
+        "endLine": 639,
+        "endChar": 60
+      },
+      "revId": "dd520128d231decd2f2f4a3aa697205bc94d5c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7b19bfa_2a87116a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-10T14:56:04Z",
       "side": 1,
       "message": "It was still never explained to me if the problem that this is fixing was a true issue or not. It\u0027s nice to avoid an extra power cycle of things during boot, but it would be important to know if the extra power cycle was somehow wrong (causing hardware damage / violating timing specs) or just inefficient.\n\nTo be safe, I\u0027d just round up to a full 1000.",
+      "range": {
+        "startLine": 645,
+        "startChar": 1,
+        "endLine": 645,
+        "endChar": 44
+      },
+      "revId": "dd520128d231decd2f2f4a3aa697205bc94d5c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a326b0_fd02ca78",
+        "filename": "drivers/gpu/drm/bridge/parade-ps8640.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-11-15T03:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7b19bfa_2a87116a",
       "range": {
         "startLine": 645,
         "startChar": 1,

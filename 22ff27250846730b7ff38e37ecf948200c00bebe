@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "103b5b66_231a003b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2021-11-15T10:24:21Z",
+      "side": 1,
+      "message": "1. add usb node and wdt node \n\n2. add hack for mmsys",
+      "revId": "22ff27250846730b7ff38e37ecf948200c00bebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

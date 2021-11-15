@@ -11,6 +11,25 @@
 	model = "MediaTek MT8186 evaluation board";
 	compatible = "mediatek,mt8186-evb", "mediatek,mt8186", "google,corsola";
 
+	usb_p0_vbus: regulator@0 {
+		compatible = "regulator-fixed";
+		regulator-name = "vbus0";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		enable-active-high;
+		regulator-always-on;
+		gpio = <&pio 91 GPIO_ACTIVE_HIGH>;
+	};
+
+	usb_p1_vbus: regulator@1 {
+		compatible = "regulator-fixed";
+		regulator-name = "vbus1";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		enable-active-high;
+		regulator-always-on;
+		gpio = <&pio 94 GPIO_ACTIVE_HIGH>;
+	};
 	chosen {
 		stdout-path = "serial0:921600n8";
 	};
@@ -236,3 +255,12 @@
 	};
 };
 
+&xhci {
+	vbus-supply = <&usb_p0_vbus>;
+	status = "okay";
+};
+
+&xhci1 {
+	vbus-supply = <&usb_p1_vbus>;
+	status = "okay";
+};

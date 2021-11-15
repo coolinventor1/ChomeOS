@@ -316,13 +316,13 @@
 			};
 		};
 	};
-#if 0
+
 	watchdog: watchdog@10007000 {
 		compatible = "mediatek,mt8186-wdt",
 				"mediatek,mt6589-wdt";
 		reg = <0 0x10007000 0 0x1000>;
 	};
-#endif
+
 	apmixedsys: syscon@1000c000 {
 		compatible = "mediatek,mt8186-apmixedsys", "syscon";
 		reg = <0 0x1000c000 0 0x1000>;

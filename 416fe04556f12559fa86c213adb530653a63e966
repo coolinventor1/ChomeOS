@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fadf22dc_843dadd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1163154
+      },
+      "writtenOn": "2021-11-15T18:03:27Z",
+      "side": 1,
+      "message": "This revision is identical to the last revision plus:\nCL:*4253164: kernel: Fix build for board\u003darm64-generic",
+      "revId": "416fe04556f12559fa86c213adb530653a63e966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

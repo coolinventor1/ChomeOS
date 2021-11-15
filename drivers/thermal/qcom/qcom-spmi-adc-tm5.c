@@ -710,7 +710,7 @@ static int adc_tm5_init(struct adc_tm5_chip *chip)
 		}
 	}
 
-	if (chip-->data->gen == ADC_TM5_GEN2) {
+	if (chip->data->gen == ADC_TM5_GEN2) {
 		mutex_init(&chip->adc_mutex_lock);
 		return ret;
 	}

@@ -121,7 +121,7 @@ static void mdp_m2m_worker(struct work_struct *work)
 	mdp_set_dst_config(&param.outputs[0], frame, &dst_vb->vb2_buf);
 
 	dst_vb->vb2_buf.timestamp = src_vb->vb2_buf.timestamp;
-	param.timestamp = src_vb->vb2_buf.timestamp;
+	//param.timestamp = src_vb->vb2_buf.timestamp;
 
 	ret = mdp_vpu_process(&ctx->vpu, &param);
 	if (ret) {

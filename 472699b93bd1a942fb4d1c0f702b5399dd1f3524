@@ -16,6 +16,24 @@
       "message": "Do we still need this Pawel?",
       "revId": "472699b93bd1a942fb4d1c0f702b5399dd1f3524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6509ad49_afc35858",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-11-15T15:30:20Z",
+      "side": 1,
+      "message": "This patch was in the enclustra\u0027s 4.20 repository. We tried to contact the authors about it, but no luck. I think it\u0027s safer to just apply it and not worry about problems with DMA cache coherency.",
+      "parentUuid": "bb870309_d3340e4a",
+      "revId": "472699b93bd1a942fb4d1c0f702b5399dd1f3524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

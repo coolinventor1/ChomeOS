@@ -205,7 +205,7 @@ ap_h1_spi: &spi14 {};
 	backlight: backlight {
 		compatible = "pwm-backlight";
 
-		pwms = <&pm8350c_pwm 0 65535>;
+		pwms = <&pm8350c_pwm 3 65535>;
 		power-supply = <&vph_vdd_wled>;
 
 		pinctrl-names = "default";

@@ -123,6 +123,24 @@
       "parentUuid": "30bbfdae_f618a7fa",
       "revId": "ef8b68bc2b03d787302eeb4677a52b94554f0d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50cbb8a_4e123cf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-16T18:06:37Z",
+      "side": 1,
+      "message": "\u003e We may be wrong here, so I\u0027d be glad for more information why do you think that UART0 is a part of chameleon, not the AA1 module.\n\nFair enough. That would be a good reason to keep it in the aa1 dts.",
+      "parentUuid": "4ccb027a_b8bd487c",
+      "revId": "ef8b68bc2b03d787302eeb4677a52b94554f0d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

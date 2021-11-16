@@ -16,6 +16,40 @@
       "message": "Alexandru, any comments on this one? Would it be fine for you to resolve this thread?",
       "revId": "693a151d2436c3eba2e77355fc2839ccc2b464bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f73425c_d6c31801",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-16T18:06:37Z",
+      "side": 1,
+      "message": "Still not sure how I feel. This can go 2 ways:\n\n* a chameleon specific thing, which will change the chameleon.dts (https://b.corp.google.com/issues/205333187) and then it\u0027s fine to be CHROMIUM: for now.\n* an aa1 module dts change, and at that point it should be sent upstream not CHROMIUM:\n\nSounds like we want to go with the latter, so let\u0027s do that!",
+      "revId": "693a151d2436c3eba2e77355fc2839ccc2b464bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a1287e_a5bba09c",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-16T18:06:37Z",
+      "side": 1,
+      "message": "Please add another alias: serial0\u003d\u0026uart0;",
+      "revId": "693a151d2436c3eba2e77355fc2839ccc2b464bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

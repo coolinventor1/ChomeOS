@@ -223,6 +223,18 @@ ap_h1_spi: &spi14 {};
 	};
 };
 
+&dsi_phy {
+        status = "okay";
+};
+
+&edp_phy {
+        status = "disabled";
+};
+
+&msm_edp {
+        status = "disabled";
+};
+
 &msm_dp {
        status = "okay";
        pinctrl-names = "default";

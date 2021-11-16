@@ -18,6 +18,7 @@ properties:
   compatible:
     enum:
       - qcom,sc8180x-dp-phy
+      - qcom,sc7280-edp-phy
       - qcom,sc8180x-edp-phy
 
   reg:

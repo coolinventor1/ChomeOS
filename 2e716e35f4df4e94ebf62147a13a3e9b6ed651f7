@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26064048_db5793cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2021-11-16T19:23:45Z",
+      "side": 1,
+      "message": "Duplicate cherry pick of earlier in chain.",
+      "revId": "2e716e35f4df4e94ebf62147a13a3e9b6ed651f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f83235a_7d27c7a8",
+        "filename": "sound/soc/qcom/sc7180.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2021-11-16T12:35:03Z",
+      "side": 1,
+      "message": "We made the following changes with reference to this link,but the DMIC still cannot record.\n\nReference: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3160241\n \n-#define DEFAULT_MCLK_RATE              19200000\n+#define DEFAULT_MCLK_RATE              48000000\n #define RT5682_PLL1_FREQ (48000 * 512)",
+      "parentUuid": "98390b4b_99ea0417",
+      "range": {
+        "startLine": 152,
+        "startChar": 7,
+        "endLine": 152,
+        "endChar": 24
+      },
+      "revId": "53396d90337e501f3217c90b30a10dafe8645f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76954b2e_1438cda2",
         "filename": "sound/soc/qcom/sc7180.c",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-16T06:57:52Z",
       "side": 1,
       "message": "We should read the model in the DTS by `snd_soc_of_parse_card_name(card, \"model\");`, and only apply the RT5682S configurations on device with RT5682S codecs.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 28
+      },
+      "revId": "53396d90337e501f3217c90b30a10dafe8645f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87bdca59_e18e6cab",
+        "filename": "sound/soc/qcom/sc7180.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2021-11-16T12:35:03Z",
+      "side": 1,
+      "message": "Okay, when the function is normal, we will consider compatibility again",
+      "parentUuid": "76954b2e_1438cda2",
       "range": {
         "startLine": 151,
         "startChar": 0,

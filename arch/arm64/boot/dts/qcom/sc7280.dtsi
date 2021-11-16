@@ -2963,9 +2963,9 @@
                                  <&gcc GCC_WPSS_AHB_CLK>,
                                  <&gcc GCC_WPSS_RSCP_CLK>,
                                  <&rpmhcc RPMH_CXO_CLK>;
-                        clock-names = "gcc_wpss_ahb_bdg_mst_clk",
-                                      "gcc_wpss_ahb_clk",
-                                      "gcc_wpss_rscp_clk",
+                        clock-names = "ahb_bdg",
+                                      "ahb",
+                                      "rscp",
                                       "xo";
 
                         power-domains = <&rpmhpd SC7280_CX>,

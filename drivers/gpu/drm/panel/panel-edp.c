@@ -840,7 +840,6 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 
 	if (!panel->base.backlight && panel->aux) {
 		pm_runtime_get_sync(dev);
-		err = drm_panel_dp_aux_backlight(&panel->base, panel->aux);
 		pm_runtime_mark_last_busy(dev);
 		pm_runtime_put_autosuspend(dev);
 		if (err)

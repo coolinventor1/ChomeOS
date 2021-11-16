@@ -336,6 +336,9 @@ extern int hantro_debug;
 				 __func__, __LINE__, ##args);	\
 	} while (0)
 
+#define vpu_debug_enter() vpu_debug(5, "enter\n")
+#define vpu_debug_leave() vpu_debug(5, "leave\n")
+
 #define vpu_err(fmt, args...)					\
 	pr_err("%s:%d: " fmt, __func__, __LINE__, ##args)
 

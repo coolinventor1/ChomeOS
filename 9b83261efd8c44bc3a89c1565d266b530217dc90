@@ -94,6 +94,30 @@
       },
       "revId": "9b83261efd8c44bc3a89c1565d266b530217dc90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec8cde5_05d1332b",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1136699
+      },
+      "writtenOn": "2021-11-16T21:14:30Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "7ba8cd84_f37bc87d",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 28
+      },
+      "revId": "9b83261efd8c44bc3a89c1565d266b530217dc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

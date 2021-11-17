@@ -31,7 +31,7 @@
 static struct snd_soc_acpi_mach sof_mt8195_mach = {
 	.drv_name = "mt8195_mt6359_rt1019_rt5682",
 	.sof_tplg_filename = "sof-mt8195-mt6359-rt1019-rt5682.tplg",
-}
+};
 
 static int mt8195_get_mailbox_offset(struct snd_sof_dev *sdev)
 {
@@ -489,12 +489,13 @@ static struct snd_soc_acpi_mach *mt8195_machine_select(struct snd_sof_dev *sdev)
 	sof_pdata->tplg_filename = mach->sof_tplg_filename;
 	sof_pdata->machine = mach;
 
-	/* get machine node and save it to mach->pdata */
-	mach->pdata = of_get_child_by_name(sdev->dev->of_node, "sound");
+	mach->pdata = sdev->dev->of_node;
 	if (!mach->pdata)
-		dev_warn(sdev->dev, "get child machine node \"sound\" failed\n");
+		dev_warn(sdev->dev, "get of node failed\n");
 
 	return mach;
+}
+
 static void mt8195_ipc_msg_data(struct snd_sof_dev *sdev,
 				struct snd_pcm_substream *substream,
 				void *p, size_t sz)

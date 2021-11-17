@@ -16,6 +16,24 @@
       "message": "The added functions were added in a separate patch which should be cherry-picked first",
       "revId": "b1a85515f81a6eb7713a2430ee759f03e5e74a16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55f4aea_78072218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2021-11-17T00:02:24Z",
+      "side": 1,
+      "message": "Done! Its now an UPSTREAM patch instead of a BACKPORT",
+      "parentUuid": "e0feeffa_6ac4a798",
+      "revId": "b1a85515f81a6eb7713a2430ee759f03e5e74a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

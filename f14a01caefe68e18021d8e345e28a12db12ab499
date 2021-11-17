@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3441b01_4a982f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 148
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-17T07:36:35Z",
+      "side": 1,
+      "message": "Does it has other BUG ID?",
+      "revId": "f14a01caefe68e18021d8e345e28a12db12ab499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

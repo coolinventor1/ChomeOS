@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af75802d_4fbb7f66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1136699
+      },
+      "writtenOn": "2021-11-17T20:59:24Z",
+      "side": 1,
+      "message": "Per local testing LGTM % review results in crosbolt/dashboard after submission\nKey metric to verify:\nAppLoadingPerf.[vm] total_score, file_squashfs_score\nAuthPerf.unmanaged[_vm]\n",
+      "revId": "4ee513e2b6b5593f5dd54ed8cb50fa24e8b5b027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

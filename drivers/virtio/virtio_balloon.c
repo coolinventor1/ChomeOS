@@ -133,6 +133,21 @@ static const struct virtio_device_id id_table[] = {
 	{ 0 },
 };
 
+static char *adjust_pages = "";
+module_param(adjust_pages, charp, 0);
+MODULE_PARM_DESC(adjust_pages, "Whether or not pages in the balloon should be removed from the managed page count");
+
+static bool should_adjust_pages(struct virtio_balloon *vb)
+{
+	if (!strcmp(adjust_pages, "always"))
+		return true;
+	else if (!strcmp(adjust_pages, "never"))
+		return false;
+
+	return !virtio_has_feature(vb->vdev,
+				   VIRTIO_BALLOON_F_DEFLATE_ON_OOM);
+}
+
 static u32 page_to_balloon_pfn(struct page *page)
 {
 	unsigned long pfn = page_to_pfn(page);
@@ -243,8 +258,7 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 
 		set_page_pfns(vb, vb->pfns + vb->num_pfns, page);
 		vb->num_pages += VIRTIO_BALLOON_PAGES_PER_PAGE;
-		if (!virtio_has_feature(vb->vdev,
-					VIRTIO_BALLOON_F_DEFLATE_ON_OOM))
+		if (should_adjust_pages(vb))
 			adjust_managed_page_count(page, -1);
 		vb->num_pfns += VIRTIO_BALLOON_PAGES_PER_PAGE;
 	}
@@ -264,8 +278,7 @@ static void release_pages_balloon(struct virtio_balloon *vb,
 	struct page *page, *next;
 
 	list_for_each_entry_safe(page, next, pages, lru) {
-		if (!virtio_has_feature(vb->vdev,
-					VIRTIO_BALLOON_F_DEFLATE_ON_OOM))
+		if (should_adjust_pages(vb))
 			adjust_managed_page_count(page, 1);
 		list_del(&page->lru);
 		put_page(page); /* balloon reference */
@@ -324,10 +337,26 @@ static unsigned int update_balloon_stats(struct virtio_balloon *vb)
 	struct sysinfo i;
 	unsigned int idx = 0;
 	long available;
+	unsigned long totalram_pages;
 	unsigned long caches;
 
+
 	all_vm_events(events);
+
+	mutex_lock(&vb->balloon_lock);
+
 	si_meminfo(&i);
+	totalram_pages = i.totalram;
+
+	// If DEFLATE_ON_OOM isn't set, then the device doesn't consider pages
+	// held by the balloon as part of the VM's total memory. If we're not
+	// adjusting managed page count already, then account for that here.
+	if (!virtio_has_feature(vb->vdev,
+				VIRTIO_BALLOON_F_DEFLATE_ON_OOM) &&
+	    !should_adjust_pages(vb))
+		totalram_pages -= vb->num_pages / VIRTIO_BALLOON_PAGES_PER_PAGE;
+
+	mutex_unlock(&vb->balloon_lock);
 
 	available = si_mem_available();
 	caches = global_node_page_state(NR_FILE_PAGES);
@@ -349,7 +378,7 @@ static unsigned int update_balloon_stats(struct virtio_balloon *vb)
 	update_stat(vb, idx++, VIRTIO_BALLOON_S_MEMFREE,
 				pages_to_bytes(i.freeram));
 	update_stat(vb, idx++, VIRTIO_BALLOON_S_MEMTOT,
-				pages_to_bytes(i.totalram));
+				pages_to_bytes(totalram_pages));
 	update_stat(vb, idx++, VIRTIO_BALLOON_S_AVAIL,
 				pages_to_bytes(available));
 	update_stat(vb, idx++, VIRTIO_BALLOON_S_CACHES,
@@ -775,7 +804,7 @@ static int virtballoon_migratepage(struct balloon_dev_info *vb_dev_info,
 	  * managed page count when inflating, we have to fixup the count of
 	  * both involved zones.
 	  */
-	if (!virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_DEFLATE_ON_OOM) &&
+	if (should_adjust_pages(vb) &&
 	    page_zone(page) != page_zone(newpage)) {
 		adjust_managed_page_count(page, 1);
 		adjust_managed_page_count(newpage, -1);

@@ -1219,11 +1219,13 @@ mt7921_vif_connect_iter(void *priv, u8 *mac,
 	struct mt7921_vif *mvif = (struct mt7921_vif *)vif->drv_priv;
 	struct mt7921_dev *dev = mvif->phy->dev;
 
+	dev_info(dev->mt76.dev, "[Debug] %s start", __func__); //NOTE, debug
 	if (vif->type == NL80211_IFTYPE_STATION)
 		ieee80211_disconnect(vif, true);
 
 	mt76_connac_mcu_uni_add_dev(&dev->mphy, vif, &mvif->sta.wcid, true);
 	mt7921_mcu_set_tx(dev, vif);
+	dev_info(dev->mt76.dev, "[Debug] %s done", __func__); //NOTE, debug
 }
 
 /* system error recovery */
@@ -1278,6 +1280,7 @@ void mt7921_reset(struct mt76_dev *mdev)
 	if (dev->hw_full_reset)
 		return;
 
+	dev_info(dev->mt76.dev, "[Debug] %s", __func__); //NOTE, debug
 	queue_work(dev->mt76.wq, &dev->reset_work);
 }
 

@@ -1672,7 +1672,7 @@ match:
 				continue;
 			}
 
-			if (component->dev->of_node)
+			if (component->dev->of_node && !dai_link->platforms->name)
 				dai_link->platforms->of_node = component->dev->of_node;
 			else
 				dai_link->platforms->name = component->name;

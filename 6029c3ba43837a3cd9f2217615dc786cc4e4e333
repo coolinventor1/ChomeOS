@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1a9f13_1109a082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1508922
+      },
+      "writtenOn": "2021-11-17T02:17:48Z",
+      "side": 1,
+      "message": "add dsi \u0026 mipi_tx \u0026 pwm to support",
+      "revId": "6029c3ba43837a3cd9f2217615dc786cc4e4e333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

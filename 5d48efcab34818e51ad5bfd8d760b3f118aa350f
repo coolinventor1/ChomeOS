@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14d7fed1_b36240ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-17T16:54:16Z",
+      "side": 1,
+      "message": "If that\u0027s a place that regularly gets merged into Linus\u0027s tree it counts as a FROMGIT.",
+      "parentUuid": "19accf25_3da9f6bd",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5d48efcab34818e51ad5bfd8d760b3f118aa350f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b15cb3d7_d2531e47",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3

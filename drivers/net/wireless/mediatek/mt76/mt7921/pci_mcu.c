@@ -26,6 +26,9 @@ mt7921_mcu_send_message(struct mt76_dev *mdev, struct sk_buff *skb,
 	enum mt76_mcuq_id txq = MT_MCUQ_WM;
 	int ret;
 
+	if (dev->fw_assert) //NOTE, debug
+		dev_info(mdev->dev, "[Debug] fw assert, can't send CMD %08x\n", cmd);
+
 	ret = mt7921_mcu_fill_message(mdev, skb, cmd, seq);
 	if (ret)
 		return ret;

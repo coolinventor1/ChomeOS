@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed015a1f_f5029628",
+        "filename": "sound/soc/qcom/sc7180.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-11-17T07:31:48Z",
+      "side": 1,
+      "message": "Should be able to use the same clock freq as VD.",
+      "parentUuid": "9f83235a_7d27c7a8",
+      "range": {
+        "startLine": 152,
+        "startChar": 7,
+        "endLine": 152,
+        "endChar": 24
+      },
+      "revId": "53396d90337e501f3217c90b30a10dafe8645f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76954b2e_1438cda2",

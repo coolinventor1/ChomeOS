@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0341316_3e7c83bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-17T07:40:05Z",
+      "side": 1,
+      "message": "Squash into \"CHROMIUM: media: mtk-vcodec: Add vp8 slice api driver for mt8192\"?",
+      "revId": "e6dfba9ae1ea62fe4bd311ead4e56f642147efcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

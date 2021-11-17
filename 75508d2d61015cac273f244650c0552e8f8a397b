@@ -22,6 +22,30 @@
       },
       "revId": "75508d2d61015cac273f244650c0552e8f8a397b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ecf8928_78d82e2f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2021-11-17T08:03:09Z",
+      "side": 1,
+      "message": "I\u0027m afraid that it\u0027s not workable. Take line 99 at below as example, the format is mtk_vcodec_debug(vpu, ...), and mtk_vcodec_err has the same format. However,  the problem is that \"vpu\" is NULL in this case.\n\nMaybe use \"mtk_v4l2_err\"?\n\ndrivers/media/platform/mtk-vcodec/mtk_vcodec_util.h\n 32 #define mtk_v4l2_err(fmt, args...)                \\\n 33         pr_err(\"[MTK_V4L2][ERROR] %s:%d: \" fmt \"\\n\", __func__, __LINE__, \\\n 34                ##args)\n 35\n 36 #define mtk_vcodec_err(h, fmt, args...)                                 \\\n 37         pr_err(\"[MTK_VCODEC][ERROR][%d]: %s() \" fmt \"\\n\",               \\\n 38                ((struct mtk_vcodec_ctx *)h-\u003ectx)-\u003eid, __func__, ##args)\n 39",
+      "parentUuid": "a35427ac_7dfddba6",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 9
+      },
+      "revId": "75508d2d61015cac273f244650c0552e8f8a397b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

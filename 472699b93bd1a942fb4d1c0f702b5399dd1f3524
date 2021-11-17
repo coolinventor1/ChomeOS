@@ -34,6 +34,24 @@
       "parentUuid": "bb870309_d3340e4a",
       "revId": "472699b93bd1a942fb4d1c0f702b5399dd1f3524",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31225537_efffd070",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-11-17T10:47:50Z",
+      "side": 1,
+      "message": "I\u0027ve just realised that it\u0027s actually taken from altera opensource tree. See my other comment for details.",
+      "parentUuid": "6509ad49_afc35858",
+      "revId": "472699b93bd1a942fb4d1c0f702b5399dd1f3524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

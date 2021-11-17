@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19accf25_3da9f6bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-11-17T10:47:50Z",
+      "side": 1,
+      "message": "Oops, wrong link. Here\u0027s the altera-opensource one:\nhttps://github.com/altera-opensource/linux-socfpga/commit/7e6414e55ab5b62e9016f2b7b78e86ef65ff26af",
+      "parentUuid": "840e46f3_b743c29b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5d48efcab34818e51ad5bfd8d760b3f118aa350f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b15cb3d7_d2531e47",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3

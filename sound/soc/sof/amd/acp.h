@@ -207,19 +207,4 @@ extern const struct snd_sof_dsp_ops sof_renoir_ops;
 
 /* Machine configuration */
 int snd_amd_acp_find_config(struct pci_dev *pci);
-
-/* Trace */
-int acp_sof_trace_init(struct snd_sof_dev *sdev, u32 *stream_tag);
-int acp_sof_trace_release(struct snd_sof_dev *sdev);
-
-struct sof_amd_acp_desc {
-	unsigned int host_bridge_id;
-};
-
-static inline const struct sof_amd_acp_desc *get_chip_info(struct snd_sof_pdata *pdata)
-{
-	const struct sof_dev_desc *desc = pdata->desc;
-
-	return desc->chip_info;
-}
 #endif

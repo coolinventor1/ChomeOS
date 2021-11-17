@@ -382,6 +382,7 @@ void ath11k_pci_ext_irq_enable(struct ath11k_base *ab)
 	for (i = 0; i < ATH11K_EXT_IRQ_GRP_NUM_MAX; i++) {
 		struct ath11k_ext_irq_grp *irq_grp = &ab->ext_irq_grp[i];
 
+		dev_set_threaded(&irq_grp->napi_ndev, true);
 		napi_enable(&irq_grp->napi);
 		ath11k_pci_ext_grp_enable(irq_grp);
 	}

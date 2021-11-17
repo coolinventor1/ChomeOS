@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "840e46f3_b743c29b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-11-17T10:43:14Z",
+      "side": 1,
+      "message": "This patch is from the altera-opensource tree, but it hasn\u0027t been upstreamed:\nhttps://github.com/enclustra-bsp/altera-linux/commit/adf04caf13bfccd17de05c9738cd1850ee7e1443\nI asked Dinh (socfpga maintainer and commiter of this patch) about why that is, and whether it\u0027s upstreamable or not.",
+      "parentUuid": "9ba23351_c28523e0",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "5d48efcab34818e51ad5bfd8d760b3f118aa350f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b15cb3d7_d2531e47",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -54,6 +78,24 @@
       "writtenOn": "2021-11-16T17:27:32Z",
       "side": 1,
       "message": "What is this patch supposed to do for us again?",
+      "revId": "5d48efcab34818e51ad5bfd8d760b3f118aa350f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f5093e_d8ccdfbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524102
+      },
+      "writtenOn": "2021-11-17T10:43:14Z",
+      "side": 1,
+      "message": "The PL330 reads in some fw/ucode at startup, and on Arria 10, there seems to be some nuance about what kind of memory it wants this data to reside in when it reads it.",
+      "parentUuid": "c3f49458_fb590998",
       "revId": "5d48efcab34818e51ad5bfd8d760b3f118aa350f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

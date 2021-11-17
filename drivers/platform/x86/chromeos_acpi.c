@@ -36,6 +36,8 @@
 #include <linux/nvram.h>
 #include <linux/platform_device.h>
 #include <linux/acpi.h>
+#include <drm/drm_privacy_screen_driver.h>
+#include <drm/drm_privacy_screen_machine.h>
 
 #include "../chrome/chromeos.h"
 
@@ -69,6 +71,9 @@ struct chromeos_acpi_if {
 	/* vbnv is an address range in nvram, exported by newer firmware */
 	struct chromeos_acpi_datum	nv_base;
 	struct chromeos_acpi_datum	nv_size;
+
+	struct drm_privacy_screen_lookup priv_scrn_lookup;
+	acpi_handle			priv_scrn_handle;
 };
 
 #define MY_LOGPREFIX "chromeos_acpi: "
@@ -91,7 +96,12 @@ MODULE_DEVICE_TABLE(acpi, chromeos_device_ids);
 static int chromeos_device_add(struct acpi_device *device);
 static int chromeos_device_remove(struct acpi_device *device);
 
-static struct chromeos_acpi_if chromeos_acpi_if_data;
+static struct chromeos_acpi_if chromeos_acpi_if_data = {
+	.priv_scrn_lookup = {
+		.provider = "privacy_screen-chromeos_acpi",
+	},
+};
+
 static struct acpi_driver chromeos_acpi_driver = {
 	.name = "ChromeOS Device",
 	.class = "ChromeOS",
@@ -109,6 +119,16 @@ static struct acpi_driver chromeos_acpi_driver = {
 static char *default_methods[] = {
 	"CHSW", "HWID", "BINF", "GPIO", "CHNV", "FWID", "FRID", MLST_METHOD
 };
+
+#define PRIV_SCRN_DSM_REVID		1
+#define PRIV_SCRN_DSM_FN_GET_STATUS	1
+#define PRIV_SCRN_DSM_FN_ENABLE		2
+#define PRIV_SCRN_DSM_FN_DISABLE	3
+
+static const guid_t chromeos_priv_scrn_dsm_guid =
+		    GUID_INIT(0xc7033113, 0x8720, 0x4ceb,
+			      0x90, 0x90, 0x9d, 0x52, 0xb3, 0xe5, 0x2d, 0x73);
+
 
 /*
  * Representation of a single sys fs attribute. In addition to the standard
@@ -734,6 +754,100 @@ static int chromeos_process_mlst(struct acpi_device *device)
 	return 0;
 }
 
+static void
+chromeos_priv_scrn_get_hw_state(struct drm_privacy_screen *priv_scrn)
+{
+	union acpi_object *obj;
+	acpi_handle priv_scrn_handle = chromeos_acpi_if_data.priv_scrn_handle;
+
+	obj = acpi_evaluate_dsm(priv_scrn_handle, &chromeos_priv_scrn_dsm_guid,
+				PRIV_SCRN_DSM_REVID,
+				PRIV_SCRN_DSM_FN_GET_STATUS, NULL);
+	if (!obj) {
+		acpi_handle_err(priv_scrn_handle,
+				"_DSM failed to get privacy-screen state\n");
+		return;
+	}
+
+	if (obj->type != ACPI_TYPE_INTEGER)
+		acpi_handle_err(priv_scrn_handle,
+				"Bad _DSM to get privacy-screen state\n");
+	else if (obj->integer.value == 1)
+		priv_scrn->hw_state = priv_scrn->sw_state = PRIVACY_SCREEN_ENABLED;
+	else
+		priv_scrn->hw_state = priv_scrn->sw_state = PRIVACY_SCREEN_DISABLED;
+
+	ACPI_FREE(obj);
+}
+
+static int
+chromeos_priv_scrn_set_sw_state(struct drm_privacy_screen *priv_scrn,
+				enum drm_privacy_screen_status state)
+{
+	union acpi_object *obj = NULL;
+	acpi_handle priv_scrn_handle = chromeos_acpi_if_data.priv_scrn_handle;
+
+	if (state != PRIVACY_SCREEN_DISABLED &&
+	    state != PRIVACY_SCREEN_ENABLED) {
+		pr_err("Bad attempt to set privacy-screen status\n");
+		return -ENODEV;
+	}
+
+	if (state == PRIVACY_SCREEN_DISABLED)
+		obj = acpi_evaluate_dsm(priv_scrn_handle, &chromeos_priv_scrn_dsm_guid,
+					PRIV_SCRN_DSM_REVID,
+					PRIV_SCRN_DSM_FN_DISABLE, NULL);
+	else if (state == PRIVACY_SCREEN_ENABLED)
+		obj = acpi_evaluate_dsm(priv_scrn_handle, &chromeos_priv_scrn_dsm_guid,
+					PRIV_SCRN_DSM_REVID,
+					PRIV_SCRN_DSM_FN_ENABLE, NULL);
+
+	if (!obj) {
+		acpi_handle_warn(priv_scrn_handle,
+				 "_DSM failed to set privacy-screen state\n");
+		return -EIO;
+	}
+
+	priv_scrn->hw_state = priv_scrn->sw_state = state;
+
+	ACPI_FREE(obj);
+	return 0;
+}
+
+static const struct drm_privacy_screen_ops chromeos_priv_scrn_ops = {
+	.get_hw_state = chromeos_priv_scrn_get_hw_state,
+	.set_sw_state = chromeos_priv_scrn_set_sw_state,
+};
+
+static void chromeos_priv_scrn_init(void)
+{
+	struct acpi_device *adev;
+	acpi_handle priv_scrn_handle;
+
+	/* Check for privacy-screen presence */
+	adev = acpi_dev_get_first_match_dev("GOOG0010", NULL, -1);
+	priv_scrn_handle = acpi_device_handle(adev);
+	if (!priv_scrn_handle)
+		goto fail;
+
+	chromeos_acpi_if_data.priv_scrn_handle = priv_scrn_handle;
+
+	if (IS_ERR(drm_privacy_screen_register(&chromeos_acpi.p_dev->dev,
+					       &chromeos_priv_scrn_ops))) {
+		dev_err(&chromeos_acpi.p_dev->dev,
+			"Error registering privacy-screen\n");
+		goto fail;
+	}
+
+	drm_privacy_screen_lookup_add(&chromeos_acpi_if_data.priv_scrn_lookup);
+	acpi_handle_info(priv_scrn_handle,
+			 "%s: ACPI privacy-screen is setup\n", __func__);
+	return;
+fail:
+	chromeos_acpi_if_data.priv_scrn_handle = NULL;
+	acpi_dev_put(adev);
+}
+
 static int chromeos_device_add(struct acpi_device *device)
 {
 	int i;
@@ -785,6 +899,10 @@ static int __init chromeos_acpi_init(void)
 		chromeos_acpi.p_dev = NULL;
 		return ret;
 	}
+
+	/* Lookup and setup privacy-screen if present */
+	chromeos_priv_scrn_init();
+
 	printk(MY_INFO "installed%s\n",
 	       chromeos_on_legacy_firmware() ? " (legacy mode)" : "");
 

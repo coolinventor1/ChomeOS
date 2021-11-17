@@ -70,6 +70,30 @@
       },
       "revId": "75508d2d61015cac273f244650c0552e8f8a397b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cb0997_7d78450c",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 61
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2021-11-17T09:44:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb5bc7bc_40c30200",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 9
+      },
+      "revId": "75508d2d61015cac273f244650c0552e8f8a397b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

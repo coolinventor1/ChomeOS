@@ -1136,8 +1136,9 @@ static void mt7921_flush(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 {
 	struct mt7921_dev *dev = mt7921_hw_dev(hw);
 
-	wait_event_timeout(dev->mt76.tx_wait, !mt76_has_tx_pending(&dev->mphy),
-			   HZ / 2);
+	if (!wait_event_timeout(dev->mt76.tx_wait, !mt76_has_tx_pending(&dev->mphy),
+			   HZ / 2))
+		dev_info(dev->mt76.dev, "[Debug] still has tx pending\n"); //NOTE, debug
 }
 
 static int mt7921_set_sar_specs(struct ieee80211_hw *hw,

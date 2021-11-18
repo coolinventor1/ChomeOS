@@ -421,7 +421,6 @@ void tpm2_shutdown(struct tpm_chip *chip, u16 shutdown_type)
 {
 	struct tpm_buf buf;
 	int rc;
-
 	rc = tpm_buf_init(&buf, TPM2_ST_NO_SESSIONS, TPM2_CC_SHUTDOWN);
 	if (rc)
 		return;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90652209_7385f33d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-11-18T06:13:53Z",
+      "side": 1,
+      "message": "Stephane, Sean: Can you, or someone familiar with kernel graphics, review this CL? Grunt uprev is currently blocked on this kernel crash and it\u0027s currently unclear when we can get an upstream fix.",
+      "revId": "d4fbf6556e23a41b3413fea60a86d6dbf71e0645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

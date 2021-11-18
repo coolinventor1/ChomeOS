@@ -34,6 +34,24 @@
       "parentUuid": "7e3f43e5_6db51cb6",
       "revId": "a9bb81403125793413c5c7058c2f87af1bbdfe40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afe2bd9_2604d067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-11-18T16:47:11Z",
+      "side": 1,
+      "message": "I think we really need to backport the fix for this patch. \n\nThis patch introduces a new macro, IS_XEHPSDV_GT_STEP():\n```\n+ #define IS_XEHPSDV_GT_STEP(p, since, until) \\\n+ \t(IS_XEHPSDV(p) \u0026\u0026 IS_GT_STEP(__i915, since, until))\n```\n\nThe macro references __i915 without requiring it as a parameter. This means any callsites who do not have __i915 in scope will fail to build. Further, if there are any callsites with __i915 in scope, but a different structure than what is expected will cause runtime failures.\n\nSeems like the fix patch will cherry-pick cleanly.",
+      "parentUuid": "7e097740_0d83b08a",
+      "revId": "a9bb81403125793413c5c7058c2f87af1bbdfe40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

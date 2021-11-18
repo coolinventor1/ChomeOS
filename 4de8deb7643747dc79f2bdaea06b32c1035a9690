@@ -16,6 +16,24 @@
       "message": "We need to apply upstream commit 120e6d06dd34 (\"soc/tegra: pmc: Fix imbalanced clock disabling in error code path\") to the merge branch (on top of v5.4.160) to avoid the compile failure.\n",
       "revId": "4de8deb7643747dc79f2bdaea06b32c1035a9690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bef8e02_9c6bd21b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-11-18T02:43:19Z",
+      "side": 1,
+      "message": "done. The commit should be 19221e308302.",
+      "parentUuid": "0d5a9696_699f382f",
+      "revId": "4de8deb7643747dc79f2bdaea06b32c1035a9690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

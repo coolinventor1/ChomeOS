@@ -39,6 +39,30 @@
       },
       "revId": "d4fbf6556e23a41b3413fea60a86d6dbf71e0645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2b89e8_17384117",
+        "filename": "drivers/gpu/drm/evdi/evdi_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-11-18T23:57:42Z",
+      "side": 1,
+      "message": "Added locking.\n\nI wasn\u0027t too sure about this. Looking at other drivers, only vgem implements locking of pin/unpin. However, looking over this driver and the code paths this is called from, I believe locking is needed for correctness here.",
+      "parentUuid": "50fd713b_7af8b4c4",
+      "range": {
+        "startLine": 237,
+        "startChar": 1,
+        "endLine": 241,
+        "endChar": 2
+      },
+      "revId": "d4fbf6556e23a41b3413fea60a86d6dbf71e0645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

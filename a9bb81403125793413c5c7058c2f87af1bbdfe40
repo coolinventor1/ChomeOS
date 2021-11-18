@@ -16,6 +16,24 @@
       "message": "So do we not need e43c5261a654f (\"drm/i915/xehpsdv: Correct parameters for IS_XEHPSDV_GT_STEP()\")?",
       "revId": "a9bb81403125793413c5c7058c2f87af1bbdfe40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e097740_0d83b08a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2021-11-18T04:39:43Z",
+      "side": 1,
+      "message": "In my opinion, I don\u0027t think we need e43c5261a654.  This patch is not dependent on it and is only relevant for dGPU. The only diff is the below line, \n- +\tSTEP_A1,",
+      "parentUuid": "7e3f43e5_6db51cb6",
+      "revId": "a9bb81403125793413c5c7058c2f87af1bbdfe40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

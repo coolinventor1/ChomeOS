@@ -16,6 +16,23 @@
       "message": "Please provide some comments for why it is a BACKPORT.",
       "revId": "ede28a524936f519b755ce6a1407ec356d651fc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c676611_70e39f51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 58
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-11-18T09:08:12Z",
+      "side": 1,
+      "message": "This is a part of [1]. the original patch has already been merged in this branch.\nthis patch only add more strict checking. thus,\n\n[1] https://patchwork.kernel.org/project/linux-mediatek/patch/20211112105509.12010-6-yong.wu@mediatek.com/",
+      "revId": "ede28a524936f519b755ce6a1407ec356d651fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -843,10 +843,35 @@ static int __init mtk_pci_init(void)
 }
 module_init(mtk_pci_init);
 
+static int mtk_always_match(struct device *dev, const void *data)
+{
+	return 1;
+}
+
 static void __exit mtk_pci_cleanup(void)
 {
+	struct device *dev;
+	int remove_flag=0;
+
+	dev = driver_find_device(&mtk_pci_driver.driver,NULL,NULL,mtk_always_match);
+	if(dev != NULL)  /*dev pointer maybe modified by bus, so judge it first*/
+	{
+		pr_info("unregister MTK PCIe driver while device is still exist.\n");
+		put_device(dev);
+		remove_flag=1;
+	}
+	else
+		pr_info("unregister MTK PCIe driver with no device exist.\n");
+
+	pci_lock_rescan_remove();
 	pci_unregister_driver(&mtk_pci_driver);
+	pci_unlock_rescan_remove();
 	mtk_rescan_deinit();
+	if (remove_flag) 
+	{
+		pr_info("start remove MTK PCI device\n");
+		pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
+	}
 }
 module_exit(mtk_pci_cleanup);
 

@@ -95,6 +95,14 @@ static int aq_pci_probe_get_hw_by_id(struct pci_dev *pdev,
 	if (i == ARRAY_SIZE(hw_atl_boards))
 		return -EINVAL;
 
+	/* b/190008710
+	 * ChromeOS security team ran fuzz testing against B0 version
+	 * of the HW and not any other versions. If other versions need
+	 * to be supported by ChromeOS, they need to go through fuzz testing.
+	 */
+	if (*ops != hw_atl_ops_b0)
+		return -EINVAL;
+
 	return 0;
 }
 
@@ -378,4 +386,3 @@ void aq_pci_func_unregister_driver(void)
 {
 	pci_unregister_driver(&aq_pci_ops);
 }
-

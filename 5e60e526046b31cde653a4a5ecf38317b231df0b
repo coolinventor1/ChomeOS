@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b327fb_335ca9b5",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9527,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-11-19T19:48:02Z",
+      "side": 1,
+      "message": "Assuming the remote device use both extended adv PDU and extended scan response PDU(although we use passive scan, let\u0027s still consider this in case someone switch it to active), the data length limit of both of their ad data is 251 bytes (see LE Set Extended Advertising Data command and LE Set Extended Scan Response Data command). Assume there is no overlapping data, the adv report event can contain up to 502 bytes. According to the following format, an Advertisement Monitor Device Found Event can occupy up to 518 bytes. In other words, |buf| need to hold at least 518 bytes. \n\n2 + 6 + 1 + 1 + 4 + 2 + 502 \u003d 518\n\n\tEvent Parameters:\tMonitor_Handle (2 Octets)\n\t\t\t\tAddress (6 Octets)\n\t\t\t\tAddress_Type (1 Octet)\n\t\t\t\tRSSI (1 Octet)\n\t\t\t\tFlags (4 Octets)\n\t\t\t\tAD_Data_Length (2 Octets)\n\t\t\t\tAD_Data (0-65535 Octets)",
+      "range": {
+        "startLine": 9527,
+        "startChar": 10,
+        "endLine": 9527,
+        "endChar": 13
+      },
+      "revId": "5e60e526046b31cde653a4a5ecf38317b231df0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c0b5083_8de9fbb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-19T20:58:39Z",
+      "side": 1,
+      "message": "nit: Conflicts",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 9
+      },
+      "revId": "ae0c3b5657960f76b29d3a83f7f130096fbad792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ed2e51_6b9cea35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-19T20:58:39Z",
+      "side": 1,
+      "message": "would it be helpful to backport this kind of thing first? or is that too hard and/or disruptive?\n\nit\u0027s nice when we\u0027re taking CHROMIUM hacks (e.g., the parent CL) for them to be based as close to upstream as possible, to avoid deferring any rebase work (if we continue to carry them). chromeos-5.15 is almost ready...",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "ae0c3b5657960f76b29d3a83f7f130096fbad792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abb28e5_2075902e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-19T20:58:39Z",
+      "side": 1,
+      "message": "CR+2, because it looks right to me. (Perpetual caveat: I\u0027m still learning drivers/.../media)\n\nBut see my other optional comments. Also, could be nice to wait a bit for upstream feedback before landing FROMLIST stuff.",
+      "revId": "ae0c3b5657960f76b29d3a83f7f130096fbad792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

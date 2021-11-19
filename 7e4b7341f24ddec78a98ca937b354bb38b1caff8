@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c931817_1d378152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-11-19T01:59:40Z",
+      "side": 1,
+      "message": "Conflicts:\narch/x86/kernel/Makefile: fc25889a66175  conflicts with the CHROMIUM patch ba22664c32c4f. Keep both.\ndrivers/soundwire/debugfs.c: 4438a7457063e conflicts with the same already-applied UPSTREAM patch 2d8063d5f2f07. Apply the latest patch from v5.10.80.\nsound/soc/codecs/cs42l42.c: cb0fdd9aae01 in v5.10.80 conflicts with the same already-applied UPSTREAM patch 0c769d948d6f2.  ",
+      "revId": "7e4b7341f24ddec78a98ca937b354bb38b1caff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

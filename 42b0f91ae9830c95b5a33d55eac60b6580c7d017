@@ -46,6 +46,30 @@
       },
       "revId": "42b0f91ae9830c95b5a33d55eac60b6580c7d017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d94ca3_d7b1c9b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1413548
+      },
+      "writtenOn": "2021-11-19T11:49:00Z",
+      "side": 1,
+      "message": "How about: sound/soc/google/ location for the driver?",
+      "parentUuid": "e4b29991_5dc36a0e",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "42b0f91ae9830c95b5a33d55eac60b6580c7d017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

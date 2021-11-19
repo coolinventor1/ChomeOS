@@ -2263,14 +2263,9 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 		drm_bridge_chain_post_disable(bridge);
 
 	mutex_lock(&mtk_dp->edid_lock);
-	if (mtk_dp->edid)
-		kfree(mtk_dp->edid);
-
-	if (!new_edid) {
-		mutex_unlock(&mtk_dp->edid_lock);
+	kfree(mtk_dp->edid);
+	if (!new_edid)
 		return NULL;
-	}
-	dev_info(mtk_dp->dev, "[jitao test]%s line %d\n", __func__, __LINE__);
 
 	mtk_dp->edid = drm_edid_duplicate(new_edid);
 	mutex_unlock(&mtk_dp->edid_lock);
@@ -2703,7 +2698,6 @@ static int mtk_dp_probe(struct platform_device *pdev)
 	}
 
 	mutex_init(&mtk_dp->dp_lock);
-	mutex_init(&mtk_dp->edid_lock);
 
 	platform_set_drvdata(pdev, mtk_dp);
 

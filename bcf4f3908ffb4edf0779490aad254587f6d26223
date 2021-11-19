@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a468feac_f16b7f56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-19T20:58:41Z",
+      "side": 1,
+      "message": "it\u0027s nice when you have a programmatic link to the prior work. For Gerrit, reusing the Change-Id works, if it\u0027s substantially the same work. (Doing that now will create a new CL.)\n\nIs there a particular CL from 4.4 that this corresponds to? I guess this, but split across two files now?\nhttps://chromium-review.googlesource.com/1510919",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 52
+      },
+      "revId": "bcf4f3908ffb4edf0779490aad254587f6d26223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2cd4df6_558955b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-19T20:58:41Z",
+      "side": 1,
+      "message": "see the other CL comments too",
+      "revId": "bcf4f3908ffb4edf0779490aad254587f6d26223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a15d51_81276f6c",
+        "filename": "drivers/staging/media/hantro/hantro_h1_jpeg_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-19T20:58:41Z",
+      "side": 1,
+      "message": "to be clear: this is only used for rk3288, right?",
+      "revId": "bcf4f3908ffb4edf0779490aad254587f6d26223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

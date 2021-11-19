@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1dc2af_0095dea3",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_chameleonv3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1413548
+      },
+      "writtenOn": "2021-11-19T10:33:24Z",
+      "side": 1,
+      "message": "While creating the new DT, it would be good to add:\n\n\tmodel \u003d \"Google Chameleon V3\";\n\tcompatible \u003d \"altr,socfpga-arria10-chameleonv3\", \"altr,socfpga-arria10\", \"altr,socfpga\";\n\t\nOtherwise LGTM.",
+      "revId": "2b5ca4fa2ccb31a422a5eecf69d9a3eecf939d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

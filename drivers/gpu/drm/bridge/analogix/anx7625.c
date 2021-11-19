@@ -1021,7 +1021,6 @@ static int sp_tx_edid_read(struct anx7625_data *ctx,
 	int count, blocks_num;
 	u8 pblock_buf[MAX_DPCD_BUFFER_SIZE];
 	u8 i, j;
-	u8 g_edid_break = 0;
 	int ret;
 	struct device *dev = &ctx->client->dev;
 
@@ -1037,74 +1036,64 @@ static int sp_tx_edid_read(struct anx7625_data *ctx,
 		return -EIO;
 	}
 
+	/* The maximum blocks_num is 3, means 4*128 bytes */
 	blocks_num = sp_tx_get_edid_block(ctx);
 	if (blocks_num < 0)
 		return blocks_num;
 
-	count = 0;
-
-	do {
-		switch (count) {
-		case 0:
-		case 1:
+	for (count = 0; count <= blocks_num; count++) {
+		/*
+		 * If EDID has 4 blocks, read first 2 blocks use
+		 * interface edid_read(), the latest blocks use
+		 * segments_edid_read()
+		 */
+		if (count < 2) {
 			for (i = 0; i < 8; i++) {
+				/*
+				 * The 1st 128(count = 0) bytes offset start from 0,
+				 * the 2nd 128(count = 1) bytes offset start from 128.
+				 */
 				offset = (i + count * 8) * MAX_DPCD_BUFFER_SIZE;
-				g_edid_break = edid_read(ctx, offset,
-							 pblock_buf);
-
-				if (g_edid_break < 0)
+				ret = edid_read(ctx, offset, pblock_buf);
+				if (ret < 0)
 					break;
 
 				memcpy(&pedid_blocks_buf[offset],
 				       pblock_buf,
 				       MAX_DPCD_BUFFER_SIZE);
 			}
-
-			break;
-		case 2:
-			offset = 0x00;
+		} else {
+			/*
+			 * The 3rd 128(count = 2) bytes offset start from 0,
+			 * The 4th 128(count = 3) bytes offset start from 128.
+			 */
+			offset = (count - 2) * 0x80;
 
 			for (j = 0; j < 8; j++) {
 				edid_pos = (j + count * 8) *
 					MAX_DPCD_BUFFER_SIZE;
 
-				if (g_edid_break == 1)
+				ret = segments_edid_read(ctx, count / 2,
+							 pblock_buf, offset);
+				if (ret < 0)
 					break;
 
-				segments_edid_read(ctx, count / 2,
-						   pblock_buf, offset);
 				memcpy(&pedid_blocks_buf[edid_pos],
 				       pblock_buf,
 				       MAX_DPCD_BUFFER_SIZE);
 				offset = offset + 0x10;
 			}
 
-			break;
-		case 3:
-			offset = 0x80;
-
-			for (j = 0; j < 8; j++) {
-				edid_pos = (j + count * 8) *
-					MAX_DPCD_BUFFER_SIZE;
-				if (g_edid_break == 1)
-					break;
-
-				segments_edid_read(ctx, count / 2,
-						   pblock_buf, offset);
-				memcpy(&pedid_blocks_buf[edid_pos],
-				       pblock_buf,
-				       MAX_DPCD_BUFFER_SIZE);
-				offset = offset + 0x10;
-			}
-
-			break;
-		default:
-			break;
 		}
 
-		count++;
+		if (ret < 0)
+			break;
+	}
 
-	} while (blocks_num >= count);
+	if (ret < 0) {
+		DRM_DEV_ERROR(dev, "WARNING! edid read fail!\n");
+		return ret;
+	}
 
 	/* Check edid data */
 	if (!drm_edid_is_valid((struct edid *)pedid_blocks_buf)) {

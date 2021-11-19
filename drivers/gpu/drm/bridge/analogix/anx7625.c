@@ -1021,7 +1021,6 @@ static int sp_tx_edid_read(struct anx7625_data *ctx,
 	int count, blocks_num;
 	u8 pblock_buf[MAX_DPCD_BUFFER_SIZE];
 	u8 i, j;
-	u8 g_edid_break = 0;
 	int ret;
 	struct device *dev = &ctx->client->dev;
 
@@ -1049,11 +1048,11 @@ static int sp_tx_edid_read(struct anx7625_data *ctx,
 		case 1:
 			for (i = 0; i < 8; i++) {
 				offset = (i + count * 8) * MAX_DPCD_BUFFER_SIZE;
-				g_edid_break = edid_read(ctx, offset,
+				ret = edid_read(ctx, offset,
 							 pblock_buf);
 
-				if (g_edid_break < 0)
-					break;
+				if (ret < 0)
+					return ret;
 
 				memcpy(&pedid_blocks_buf[offset],
 				       pblock_buf,
@@ -1067,9 +1066,6 @@ static int sp_tx_edid_read(struct anx7625_data *ctx,
 			for (j = 0; j < 8; j++) {
 				edid_pos = (j + count * 8) *
 					MAX_DPCD_BUFFER_SIZE;
-
-				if (g_edid_break == 1)
-					break;
 
 				segments_edid_read(ctx, count / 2,
 						   pblock_buf, offset);
@@ -1086,8 +1082,6 @@ static int sp_tx_edid_read(struct anx7625_data *ctx,
 			for (j = 0; j < 8; j++) {
 				edid_pos = (j + count * 8) *
 					MAX_DPCD_BUFFER_SIZE;
-				if (g_edid_break == 1)
-					break;
 
 				segments_edid_read(ctx, count / 2,
 						   pblock_buf, offset);

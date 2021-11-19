@@ -2659,7 +2659,6 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 	}
 
 	mtk_dp->enabled = true;
-	mtk_dp_update_plugged_status(mtk_dp);
 }
 
 static enum drm_mode_status

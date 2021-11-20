@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7846616_e1587c35",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 145
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-11-20T15:21:17Z",
+      "side": 1,
+      "message": "[   81.944581] Unable to handle kernel paging request at virtual address fffffff067802618\n[   81.944604] Mem abort info:\n[   81.944609]   ESR \u003d 0x96000045\n[   81.944616]   EC \u003d 0x25: DABT (current EL), IL \u003d 32 bits\n[   81.944621]   SET \u003d 0, FnV \u003d 0\n[   81.944625]   EA \u003d 0, S1PTW \u003d 0\n[   81.944629] Data abort info:\n[   81.944634]   ISV \u003d 0, ISS \u003d 0x00000045\n[   81.944639]   CM \u003d 0, WnR \u003d 1\n[   81.944646] swapper pgtable: 4k pages, 39-bit VAs, pgdp\u003d0000000040fe1000\n[   81.944651] [fffffff067802618] pgd\u003d0000000000000000, p4d\u003d0000000000000000, pud\u003d0000000000000000\n[   81.944667] Internal error: Oops: 96000045 [#1] PREEMPT SMP\n[   81.944674] Modules linked in: veth rfcomm 8021q algif_hash algif_skcipher af_alg xt_cgroup uinput xt_MASQUERADE cros_ec_rpmsg mtk_dip mtk_fd mtk_jpeg mtk_vcodec_dec mtk_cam_isp mtk_vcodec_enc mtk_mdp3 v4l2_h264 videobuf2_dma_contig v4l2_mem2mem videobuf2_memops mtk_vcodec_common mtk_seninf videobuf2_v4l2 mtk_vpu videobuf2_common hci_uart btqca btrtl bluetooth ecdh_generic ecc ov5695 dw9768 ov02a10 v4l2_fwnode mtk_scp mtk_rpmsg rpmsg_core mtk_scp_ipi mt8183_cci_devfreq ip6table_nat fuse iio_trig_sysfs cros_ec_sensors_sync cros_ec_sensors cros_ec_sensors_core industrialio_triggered_buffer kfifo_buf cros_ec_sensorhub ath10k_sdio ath10k_core ath lzo_rle lzo_compress mac80211 zram cfg80211 hid_google_hammer joydev\n[   81.944831] CPU: 0 PID: 4242 Comm: chrome Tainted: G        W         5.10.80 #590 c61e0a96cdd74b7c2de4c46bb6a14fffba724ad3\n[   81.944837] Hardware name: MediaTek kodama sku32 board (DT)\n[   81.944846] pstate: 00400005 (nzcv daif +PAN -UAO -TCO BTYPE\u003d--)\n[   81.944862] pc : mtk_init_vdec_params+0xd4/0x354 [mtk_vcodec_dec]\n[   81.944871] lr : mtk_init_vdec_params+0x28/0x354 [mtk_vcodec_dec]\n[   81.944876] sp : ffffffc01388b9f0\n[   81.944881] x29: ffffffc01388b9f0 x28: 0000000000000038 \n[   81.944890] x27: 0000000000000243 x26: ffffff82db808010 \n[   81.944899] x25: ffffff8202409880 x24: ffffff82f6ea90b0 \n[   81.944907] x23: 0000000000000000 x22: ffffff8213d8d800 \n[   81.944916] x21: ffffff82db808020 x20: ffffff82db808000 \n[   81.944924] x19: ffffff82db808000 x18: 00000000ffff1030 \n[   81.944932] x17: 0000000000000002 x16: 000000000000009c \n[   81.944941] x15: ffffffeb2a90fff0 x14: 0000000000000038 \n[   81.944949] x13: 0000080000000040 x12: 0000001000000440 \n[   81.944958] x11: 0000000034363253 x10: ffffffeab192a474 \n[   81.944966] x9 : fffffff067802618 x8 : 0000004000000010 \n[   81.944975] x7 : 0000000000000000 x6 : ffffff8213d8db9c \n[   81.944983] x5 : ffffff8213d8d800 x4 : ffff0a00ffffff05 \n[   81.944991] x3 : ffff103000001005 x2 : 00000000894d3bc1 \n[   81.945000] x1 : 000000000000000a x0 : ffffff8213d8dbe8 \n[   81.945008] Call trace:\n[   81.945021]  mtk_init_vdec_params+0xd4/0x354 [mtk_vcodec_dec cc942d76b81822fcb9333362905c65c1b847f8e0]\n[   81.945031]  mtk_vcodec_dec_set_default_params+0x30/0x144 [mtk_vcodec_dec cc942d76b81822fcb9333362905c65c1b847f8e0]\n[   81.945041]  fops_vcodec_open+0x17c/0x278 [mtk_vcodec_dec cc942d76b81822fcb9333362905c65c1b847f8e0]\n[   81.945053]  v4l2_open+0xa8/0x104\n[   81.945062]  chrdev_open+0xc0/0x1ac\n[   81.945069]  do_dentry_open+0x230/0x378\n[   81.945075]  vfs_open+0x3c/0x48\n[   81.945083]  path_openat+0x934/0xa70\n[   81.945090]  do_filp_open+0x98/0x118\n[   81.945096]  do_sys_openat2+0x90/0x220\n[   81.945101]  do_sys_open+0x64/0x8c\n[   81.945108]  __arm64_compat_sys_openat+0x2c/0x38\n[   81.945117]  el0_svc_common+0xf0/0x1d8\n[   81.945123]  do_el0_svc_compat+0x28/0x54\n[   81.945132]  el0_svc_compat+0x10/0x1c\n[   81.945138]  el0_sync_compat_handler+0xa8/0xcc\n[   81.945145]  el0_sync_compat+0x188/0x1c0\n[   81.945156] Code: b900090c f900010b a940b1a8 f94001ad (b900012b) \n[   81.945163] ---[ end trace 3c20e1fe3f18836e ]---",
+      "range": {
+        "startLine": 418,
+        "startChar": 12,
+        "endLine": 418,
+        "endChar": 32
+      },
+      "revId": "40a86f3654fb1297b638fc17ec92d9a0f6a462d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

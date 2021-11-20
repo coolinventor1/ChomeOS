@@ -55,6 +55,7 @@ struct sx_common_ops {
  *
  * @mask_enable_chan:	Mask over the channels bits in the enable channel
  *			register.
+ * @stat_offset:	Offset to check phase status.
  * @irq_msk_offset:	Offset to enable interrupt in the IRQ mask
  *			register.
  *
@@ -75,6 +76,7 @@ struct sx_common_chip_info {
 	unsigned int reg_reset;
 
 	unsigned int mask_enable_chan;
+	unsigned int stat_offset;
 	unsigned int irq_msk_offset;
 	unsigned int num_channels;
 	int num_default_regs;

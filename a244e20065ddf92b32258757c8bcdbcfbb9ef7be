@@ -16,6 +16,24 @@
       "message": "I suspect this may be a problem in the release; this test is persistenly passing.",
       "revId": "a244e20065ddf92b32258757c8bcdbcfbb9ef7be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3095f9c_589c6806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-11-21T01:19:51Z",
+      "side": 1,
+      "message": "Yes, it seems to be persistently failing at platform.PerfettoSystemTracing in tast test. Will look into that, thanks.",
+      "parentUuid": "0e405d3c_4c57f6a1",
+      "revId": "a244e20065ddf92b32258757c8bcdbcfbb9ef7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a2337f4_1e96c480",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-11-21T01:55:54Z",
+      "side": 1,
+      "message": "This is for a TAST test failure verification. Will abandon the CL after the verification is done.",
+      "revId": "44450281a78fe81531f06c0ca1c3c61faf3fdb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

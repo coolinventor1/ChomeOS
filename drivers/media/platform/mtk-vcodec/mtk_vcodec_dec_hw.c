@@ -42,8 +42,6 @@ static int mtk_vdec_comp_bind(struct device *dev, struct device *master,
 
 	comp_dev->reg_base[VDEC_COMP_SYS] =
 		master_dev->reg_base[VDEC_COMP_SYS];
-	set_bit(comp_dev->comp_idx, master_dev->hardware_bitmap);
-
 	return 0;
 }
 
@@ -158,6 +156,7 @@ static int mtk_vdec_comp_probe(struct platform_device *pdev)
 	ret = mtk_vdec_comp_init_irq(dev);
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to register irq handler.\n");
+		goto err;
 	}
 
 	platform_set_drvdata(pdev, dev);
@@ -180,12 +179,6 @@ static const struct of_device_id mtk_vdec_comp_ids[] = {
 	},
 	{
 		.compatible = "mediatek,mtk-vcodec-core",
-	},
-	{
-		.compatible = "mediatek,mtk-vcodec-lat-soc",
-	},
-	{
-		.compatible = "mediatek,mtk-vcodec-core1",
 	},
 	{},
 };

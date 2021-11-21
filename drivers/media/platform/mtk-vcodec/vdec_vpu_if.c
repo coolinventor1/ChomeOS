@@ -91,11 +91,6 @@ static void vpu_dec_ipi_handler(void *data, unsigned int len, void *priv)
 	struct vdec_vpu_inst *vpu = (struct vdec_vpu_inst *)
 					(unsigned long)msg->ap_inst_addr;
 
-	if (!vpu) {
-		mtk_v4l2_err("NULL ap_inst_addr");
-		return;
-	}
-
 	mtk_vcodec_debug(vpu, "+ id=%X", msg->msg_id);
 
 	vpu->failure = msg->status;
@@ -137,7 +132,7 @@ static int vcodec_vpu_send_msg(struct vdec_vpu_inst *vpu, void *msg, int len)
 	vpu->failure = 0;
 	vpu->signaled = 0;
 
-	if (VDEC_LAT_ARCH(vpu->ctx->dev->vdec_pdata->hw_arch)) {
+	if (vpu->ctx->dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE) {
 		if (msgid == AP_IPIMSG_DEC_CORE ||
 			msgid == AP_IPIMSG_DEC_CORE_END)
 			id = vpu->core_id;
@@ -195,7 +190,7 @@ int vpu_dec_init(struct vdec_vpu_inst *vpu)
 		return err;
 	}
 
-	if (VDEC_LAT_ARCH(vpu->ctx->dev->vdec_pdata->hw_arch)) {
+	if (vpu->ctx->dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE) {
 		err = mtk_vcodec_fw_ipi_register(vpu->ctx->dev->fw_handler,
 					 vpu->core_id, vpu->handler,
 					 "vdec", NULL);

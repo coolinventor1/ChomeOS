@@ -109,10 +109,8 @@ enum mtk_fmt_type {
  */
 enum mtk_vdec_hw_id {
 	MTK_VDEC_CORE,
-	MTK_VDEC_CORE1,
 	MTK_VDEC_LAT0,
 	MTK_VDEC_LAT1,
-	MTK_VDEC_LAT_SOC,
 	MTK_VDEC_HW_MAX,
 };
 
@@ -361,19 +359,6 @@ enum mtk_chip {
 enum mtk_vdec_hw_arch {
 	MTK_VDEC_PURE_SINGLE_CORE,
 	MTK_VDEC_LAT_SINGLE_CORE,
-	MTK_VDEC_LAT_DUAL_CORE,
-};
-
-/**
- * struct mtk_vdec_format_types - Structure used to get supported
- *		  format types according to decoder capability
- */
-enum mtk_vdec_format_types {
-	MTK_VDEC_FORMAT_MM21 = 0x20,
-	MTK_VDEC_FORMAT_MT21C = 0x40,
-	MTK_VDEC_FORMAT_H264_SLICE = 0x100,
-	MTK_VDEC_FORMAT_VP8_FRAME = 0x200,
-	MTK_VDEC_FORMAT_VP9_FRAME = 0x400,
 };
 
 /**
@@ -382,8 +367,7 @@ enum mtk_vdec_format_types {
  * @ctrls_setup: init vcodec dec ctrls
  * @worker: worker to start a decode job
  * @flush_decoder: function that flushes the decoder
- * @get_cap_buffer: get capture buffer from capture queue
- * @cap_to_disp: put capture buffer to disp list
+ *
  * @vdec_vb2_ops: struct vb2_ops
  *
  * @vdec_formats: supported video decoder formats
@@ -405,18 +389,16 @@ struct mtk_vcodec_dec_pdata {
 	int (*ctrls_setup)(struct mtk_vcodec_ctx *ctx);
 	void (*worker)(struct work_struct *work);
 	int (*flush_decoder)(struct mtk_vcodec_ctx *ctx);
-	struct vdec_fb *(*get_cap_buffer)(struct mtk_vcodec_ctx *ctx);
-	void (*cap_to_disp)(struct mtk_vcodec_ctx *ctx, struct vdec_fb *fb, int error);
 
 	struct vb2_ops *vdec_vb2_ops;
 
 	const struct mtk_video_fmt *vdec_formats;
-	const int *num_formats;
+	const int num_formats;
 	const struct mtk_video_fmt *default_out_fmt;
 	const struct mtk_video_fmt *default_cap_fmt;
 
 	const struct mtk_codec_framesizes *vdec_framesizes;
-	const int *num_framesizes;
+	const int num_framesizes;
 
 	enum mtk_vdec_hw_arch hw_arch;
 	bool uses_stateless_api;
@@ -497,8 +479,6 @@ struct mtk_vcodec_enc_pdata {
  * core_queue: List of V4L2 lat_buf
  * core_lock: spin lock to protect the struct usage
  * num_core: number of buffers ready to be processed
- *
- * @hardware_bitmap: used to record hardware is exist
  */
 struct mtk_vcodec_dev {
 	struct v4l2_device v4l2_dev;
@@ -547,7 +527,6 @@ struct mtk_vcodec_dev {
 	struct list_head core_queue;
 	spinlock_t core_lock;
 	int num_core;
-	DECLARE_BITMAP(hardware_bitmap, MTK_VDEC_HW_MAX);
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)

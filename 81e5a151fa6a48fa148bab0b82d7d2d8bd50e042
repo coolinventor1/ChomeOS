@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e66633c_3cad9fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-11-22T07:00:02Z",
+      "side": 1,
+      "message": "ANX will send a refactor patch (approximately looks like https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3292650/2) later. This can fix the warning first.",
+      "revId": "81e5a151fa6a48fa148bab0b82d7d2d8bd50e042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

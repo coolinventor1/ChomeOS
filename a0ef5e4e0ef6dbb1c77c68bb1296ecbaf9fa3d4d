@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3a42b3_6b4be0bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 31
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-22T04:10:55Z",
+      "side": 1,
+      "message": "You need to justify in commit message why do you need to extend the timeout.",
+      "revId": "a0ef5e4e0ef6dbb1c77c68bb1296ecbaf9fa3d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520c4eb9_d9e7cf3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-22T04:10:55Z",
+      "side": 1,
+      "message": "Need to send to upstream.",
+      "revId": "a0ef5e4e0ef6dbb1c77c68bb1296ecbaf9fa3d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

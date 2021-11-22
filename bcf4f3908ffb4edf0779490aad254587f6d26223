@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "924595a8_60899243",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-11-22T03:46:05Z",
+      "side": 1,
+      "message": "Right. That\u0027s the CL alright.\n\nI suppose I _could_ create a new CL, but then we\u0027d lose the review comments.",
+      "parentUuid": "a468feac_f16b7f56",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 52
+      },
+      "revId": "bcf4f3908ffb4edf0779490aad254587f6d26223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e2cd4df6_558955b9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,24 @@
       "writtenOn": "2021-11-19T20:58:41Z",
       "side": 1,
       "message": "to be clear: this is only used for rk3288, right?",
+      "revId": "bcf4f3908ffb4edf0779490aad254587f6d26223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b20fd4_3d3a2435",
+        "filename": "drivers/staging/media/hantro/hantro_h1_jpeg_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-11-22T03:46:05Z",
+      "side": 1,
+      "message": "Correct. I know it\u0027s not used, but keeping them synced seemed less confusing.",
+      "parentUuid": "37a15d51_81276f6c",
       "revId": "bcf4f3908ffb4edf0779490aad254587f6d26223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

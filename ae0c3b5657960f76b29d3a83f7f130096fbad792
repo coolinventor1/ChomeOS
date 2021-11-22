@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "26844735_00a98e05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-11-22T03:52:10Z",
+      "side": 1,
+      "message": "Seems doable (without having tried it.) We\u0027ll get some minor conflicts due to `45040f675041 media: hantro: IMX8M: add variant for G2/HEVC codec` (which I don\u0027t think we should pull in.)",
+      "parentUuid": "54ed2e51_6b9cea35",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "ae0c3b5657960f76b29d3a83f7f130096fbad792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2abb28e5_2075902e",

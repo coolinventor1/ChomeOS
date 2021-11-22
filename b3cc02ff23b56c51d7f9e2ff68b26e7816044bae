@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e674a714_3eff52d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-11-22T03:21:35Z",
+      "side": 1,
+      "message": "The code modification looks fine to me.\nPlease help to :\n* Submit 2 upstream patches to broonie/for-next. One patch for the dts changes and one patch for the machine driver changes.\n* Pick the 2 patches back to chromium with FROMGIT tag after the 2 patches got accepted.\n\n[How do I send a patch upstream?]\nhttps://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#how-do-i-send-a-patch-upstream\n\n[broonie/for-next]\n```\ngit remote add broonie  https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git\ngit fetch broonie\ngit checkout -b \u003cbranch_name\u003e broonie/for-next\n```\n\n[FROMGIT]\nhttps://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#fromgit\n\nThanks.\n  ",
+      "revId": "b3cc02ff23b56c51d7f9e2ff68b26e7816044bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

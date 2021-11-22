@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da7394a_914350fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-11-22T03:21:22Z",
+      "side": 1,
+      "message": "Conflict: drivers/pci/quirks.c\nA conflict between a CHROMIUM patch 4dba7f0674054 and the 5bf5f464831c2 from v5.10.81. Keep both. ",
+      "revId": "821885156bca3e915092253a7ce9923f555089f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

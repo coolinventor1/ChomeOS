@@ -16,6 +16,24 @@
       "message": "I tested this CL with https://review.coreboot.org/c/coreboot/+/59401, and could confirm symlink to connector created within sysfs",
       "revId": "fc538b7965266e72b7d5495a8c528210858a850b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6586779d_a06f7bd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-11-22T23:21:40Z",
+      "side": 1,
+      "message": "That\u0027s great, Won.\n\nJust for posterity, what does the symlink directory structure look like in an example? \n\nWhere is the symlink file, what is its name, and what is its contents?",
+      "parentUuid": "33f31422_9cb3ed10",
+      "revId": "fc538b7965266e72b7d5495a8c528210858a850b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

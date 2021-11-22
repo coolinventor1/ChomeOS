@@ -86,6 +86,24 @@
       "message": "CR+2, because it looks right to me. (Perpetual caveat: I\u0027m still learning drivers/.../media)\n\nBut see my other optional comments. Also, could be nice to wait a bit for upstream feedback before landing FROMLIST stuff.",
       "revId": "ae0c3b5657960f76b29d3a83f7f130096fbad792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee86fb3_b0ae604c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-11-22T03:53:56Z",
+      "side": 1,
+      "message": "\u003e wait a bit for upstream feedback\n\nThat\u0027s the plan. Nicolas from Collabora already gave it a test (and said there are other issues with this driver (facepalm)).",
+      "parentUuid": "2abb28e5_2075902e",
+      "revId": "ae0c3b5657960f76b29d3a83f7f130096fbad792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

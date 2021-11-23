@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1cf5079_6799aea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 58
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-23T14:25:22Z",
+      "side": 1,
+      "message": "chromeos-kernel-5_10-5.10.81-r1155: \u001b[1m/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.81-r1155/work/chromeos-kernel-5_10-5.10.81/drivers/soc/mediatek/mtk-mmsys.c:226:7: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mISO C90 forbids mixing declarations and code [-Werror,-Wdeclaration-after-statement]\u001b[0m\nchromeos-kernel-5_10-5.10.81-r1155:                 u32 tmp \u003d readl(mmsys-\u003eregs + offset);\nchromeos-kernel-5_10-5.10.81-r1155: \u001b[0;1;32m                    ^",
+      "revId": "b5dfe0329bbfb71a8dabca9232fe303fda9576c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

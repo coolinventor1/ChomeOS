@@ -150,7 +150,6 @@ static int rpmsg_eptdev_open(struct inode *inode, struct file *filp)
 
 	mutex_lock(&eptdev->ept_lock);
 	if (!eptdev->rpdev) {
-		dev_err(dev, "No rpmsg dev for channel %s\n", eptdev->chinfo.name);
 		put_device(dev);
 		mutex_unlock(&eptdev->ept_lock);
 		return -ENETRESET;

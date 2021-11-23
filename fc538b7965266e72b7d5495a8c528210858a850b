@@ -52,6 +52,24 @@
       "parentUuid": "6586779d_a06f7bd8",
       "revId": "fc538b7965266e72b7d5495a8c528210858a850b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82de3cd_75f5642b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-11-23T04:07:54Z",
+      "side": 1,
+      "message": "Thanks Won. This is great progress 😊\nThe next step would be to try and repro the issue which Stephen Rothwell had reported upstream with CL: 3213460.\n\nThere are more details on that CL (and if you search the linux-usb lore lists), but essentially, that CL introduced a circular module dependency (between usb-core andd typec). We need to:\n- repro the error locally\n- make the modifications in the CL\n- re-upload it to the upstream list\n\nThe CL author (Heikki@Intel) mentioned that it was on his plate, but he might not be able to get to it for a while, so we could upload it if possible.",
+      "parentUuid": "dd7c90fd_be9cb7e2",
+      "revId": "fc538b7965266e72b7d5495a8c528210858a850b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

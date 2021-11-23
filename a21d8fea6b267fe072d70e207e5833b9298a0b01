@@ -34,6 +34,24 @@
       "parentUuid": "f6370e35_885d7e13",
       "revId": "a21d8fea6b267fe072d70e207e5833b9298a0b01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f3e26f4_2f1e5de4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2021-11-23T06:28:31Z",
+      "side": 1,
+      "message": "Won and Prashant:\n\nCan you file a bug to track the work of investigating the depmod error, and ultimately to reland this patch upstream?",
+      "parentUuid": "ee62df2a_c3dee6d1",
+      "revId": "a21d8fea6b267fe072d70e207e5833b9298a0b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

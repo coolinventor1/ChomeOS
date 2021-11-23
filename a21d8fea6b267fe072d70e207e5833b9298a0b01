@@ -16,6 +16,24 @@
       "message": "This one got reverted upstream, so there might be some work to get it relanded...",
       "revId": "a21d8fea6b267fe072d70e207e5833b9298a0b01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee62df2a_c3dee6d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-11-23T04:11:51Z",
+      "side": 1,
+      "message": "Some more details: https://lore.kernel.org/linux-usb/YWkxR03lLRPlXTqy@kuha.fi.intel.com/\n\nWe may need to resend this upstream after resolving the depmod error if we want this in sooner).",
+      "parentUuid": "f6370e35_885d7e13",
+      "revId": "a21d8fea6b267fe072d70e207e5833b9298a0b01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

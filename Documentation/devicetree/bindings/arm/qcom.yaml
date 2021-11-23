@@ -166,6 +166,8 @@ properties:
       - items:
           - enum:
               - qcom,sc7280-idp
+              - qcom,sc7280-crd
+              - google,hoglin-rev0
               - google,senor
           - const: qcom,sc7280
 

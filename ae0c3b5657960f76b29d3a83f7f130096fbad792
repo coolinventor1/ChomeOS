@@ -73,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "219cf5f7_042cd963",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-11-23T07:06:13Z",
+      "side": 1,
+      "message": "I ended up pulling in 20 extra commits, but mostly applies cleanly though. Do you think it\u0027s worth pushing all of them in?\n\nUPSTREAM: media: hantro: add support for Rockchip RK3036\nUPSTREAM: media: hantro: add support for Rockchip RK3066\nUPSTREAM: media: hantro: merge Rockchip platform drivers\nBACKPORT: media: hantro: reorder variants\nUPSTREAM: media: hantro: change hantro_codec_ops run prototype to return errors\nBACKPORT: media: uapi: move MPEG-2 stateless controls out of staging\nUPSTREAM: media: uapi: Move the MPEG-2 stateless control type out of staging\nBACKPORT: media: uapi: mpeg2: Remove V4L2_CID_MPEG_VIDEO_MPEG2_SLICE_PARAMS\nUPSTREAM: media: hantro/cedrus: Remove unneeded slice size and slice offset\nUPSTREAM: media: uapi: mpeg2: Move reference buffer fields\nUPSTREAM: media: uapi: mpeg2: Split sequence and picture parameters\nUPSTREAM: media: uapi: mpeg2: Cleanup flags\nUPSTREAM: media: uapi: mpeg2: rework quantisation matrices semantics\nBACKPORT: media: uapi: mpeg2: Rename \"quantization\" to \"quantisation\"\nUPSTREAM: media: staging: media: hantro: Align line break to the open parenthesis in file hantro_mpeg2.c\nUPSTREAM: media: staging: media: hantro: Align line break to the open parenthesis in file hantro_hw.h\nUPSTREAM: media: hantro: introduce hantro_g1.c for common API\nUPSTREAM: media: hantro: imx: remove unused include\nUPSTREAM: media: hantro: use G1_REG_INTERRUPT directly for the mpeg2\nUPSTREAM: media: hantro: fix kernel-doc warnings and style\nUPSTREAM: media: staging: media: hantro: fix kernel-doc formatting\nUPSTREAM: media: cedrus: Remove checking for required controls",
+      "parentUuid": "26844735_00a98e05",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "ae0c3b5657960f76b29d3a83f7f130096fbad792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2abb28e5_2075902e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

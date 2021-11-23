@@ -34,6 +34,24 @@
       "parentUuid": "33f31422_9cb3ed10",
       "revId": "fc538b7965266e72b7d5495a8c528210858a850b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7c90fd_be9cb7e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525977
+      },
+      "writtenOn": "2021-11-23T00:16:11Z",
+      "side": 1,
+      "message": "Within sysfs, a symlink \"connector\" is created within usbX-portY directory. For example, something like this: /sys/bus/usb/devices/3-0:1.0/usb3-port1/connector. Same symlink has been available at /sys/class/typec/port0. (Screenshot: https://screenshot.googleplex.com/A2Tv2Y5xsQePsvN) Its content contains another symlink back to usbX-portY directory and typec/portZ directory (along with other contents like roles).",
+      "parentUuid": "6586779d_a06f7bd8",
+      "revId": "fc538b7965266e72b7d5495a8c528210858a850b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

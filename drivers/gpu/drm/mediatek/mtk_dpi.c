@@ -15,6 +15,7 @@
 #include <linux/pinctrl/consumer.h>
 #include <linux/platform_device.h>
 #include <linux/types.h>
+#include <linux/ktime.h>
 
 #include <video/videomode.h>
 
@@ -794,6 +795,48 @@ void mtk_dpi_stop(struct device *dev)
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);
 
 	mtk_dpi_power_off(dpi);
+}
+
+bool mtk_dpi_get_scanout_position(struct device *dev,
+			    bool in_vblank_irq, int *vpos, int *hpos,
+			    ktime_t *stime, ktime_t *etime,
+			    const struct drm_display_mode *mode)
+{
+	struct mtk_dpi *dpi = dev_get_drvdata(dev);
+	bool ret = false;
+
+	/*
+	 *Target location for timestamp taken immediately before
+	 *scanout position query. Can be NULL to skip timestamp.
+	 */
+	*stime = ktime_get();
+
+	if (dpi->conf->is_dpintf) {
+		int line_count = 0;
+
+		/* get bit[17:0] in 0x40*/
+		line_count = (readl(dpi->regs + 0x40) & 0x3ffff);
+
+		/*
+		 * Returns vpos as a positive number while in active scanout area.
+		 * Returns vpos as a negative number inside vblank, counting the number
+		 * of scanlines to go until end of vblank, e.g., -1 means "one scanline
+		 * until start of active scanout / end of vblank."
+		 */
+		*vpos = (in_vblank_irq) ? (line_count - mode->hsync_start) : line_count;
+		*hpos = 0; //keep 0, no this information;
+		ret = true;
+	} else {
+		dev_err(dev, "Not support get_scanout_position.\n");
+	}
+
+	/*
+	 *Target location for timestamp taken immediately after
+	 *scanout position query. Can be NULL to skip timestamp.
+	 */
+	*etime = ktime_get();
+
+	return ret;
 }
 
 static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)

@@ -93,6 +93,57 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49373117_5190edee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-24T22:09:25Z",
+      "side": 1,
+      "message": "b/194403910#comment20 gave a clear indication of what to do, model a platform driver for your I2S bus, add a machine drivers as well to link it with various codec backends. What is seen here is nothing of the sort, there is no platform driver, there is no usage of a machine driver or a stub codec driver. This CL completely ignores that direction. Further more this CL writes a snd driver into the snd_soc layer. This will not be accepted upstream as is. A proper ASoC driver would give your system more modularity in terms of linking components, which is something that should be of value given this is for an FPGA system where things can be copy/pasted everywhere. As a result, scaling this block will be much harder with this implementation as there is no separation of concerns here. ",
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19adcc4c_137db625",
+        "filename": "sound/soc/intel/arria10/chv3-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-24T22:09:25Z",
+      "side": 1,
+      "message": "use devm",
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ac6181_a3846143",
+        "filename": "sound/soc/intel/arria10/chv3-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-24T22:09:25Z",
+      "side": 1,
+      "message": "this needs to go, no one uses this print api, use dev_*",
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c1af4ad_72ad7553",
@@ -112,6 +163,57 @@
         "endLine": 173,
         "endChar": 33
       },
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07935a9_42a2db79",
+        "filename": "sound/soc/intel/arria10/chv3-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-24T22:09:25Z",
+      "side": 1,
+      "message": "this function is quite concerning, there are 2 copy user implementations in all of ASoC, so I expect a good reason for this.",
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44be91bb_8bd3e523",
+        "filename": "sound/soc/intel/arria10/chv3-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-24T22:09:25Z",
+      "side": 1,
+      "message": "why is this driver in asoc but you are not calling ASoC APIs.",
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52325fd_3965610b",
+        "filename": "sound/soc/intel/arria10/chv3.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-24T22:09:25Z",
+      "side": 1,
+      "message": "these should be static inlines in a header file",
       "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

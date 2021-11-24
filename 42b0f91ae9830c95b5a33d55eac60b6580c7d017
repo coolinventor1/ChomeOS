@@ -70,6 +70,30 @@
       },
       "revId": "42b0f91ae9830c95b5a33d55eac60b6580c7d017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3e2521_2be73cfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-24T00:57:02Z",
+      "side": 1,
+      "message": "Yeah, that sounds like a cool place if they\u0027ll let us.",
+      "parentUuid": "a2d94ca3_d7b1c9b6",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "42b0f91ae9830c95b5a33d55eac60b6580c7d017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

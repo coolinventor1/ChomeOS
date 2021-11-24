@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a6adf9_99453516",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-24T00:57:02Z",
+      "side": 1,
+      "message": "Is a resampling happening for this example? 44100 doesn\u0027t match what you have hardcoded in the driver.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "224ea1e0_85fbdd26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-24T00:57:02Z",
+      "side": 1,
+      "message": "Any plans for upstreaming?",
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1af4ad_72ad7553",
+        "filename": "sound/soc/intel/arria10/chv3-pcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-24T00:57:02Z",
+      "side": 1,
+      "message": "You should be using this to get the sample rate from userspace, not just hardcode it.",
+      "range": {
+        "startLine": 173,
+        "startChar": 16,
+        "endLine": 173,
+        "endChar": 33
+      },
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86870409_115d19da",
+        "filename": "sound/soc/intel/arria10/chv3.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-24T00:57:02Z",
+      "side": 1,
+      "message": "Please don\u0027t hardcode this.\n\nIf you want to hardcode it for testing purposes please do so in your arecord userspace invocation.\n\nSee https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3259766/3/sound/soc/intel/arria10/chv3-pcm.c#173 where to dynamically get this from.\n\nAnd https://buganizer.corp.google.com/issues/204307312 for more philosophy over this. Regardless of what it says in the bug, hardcoding is certainly the wrong way to go at it (unless we intentionally designed/configured the ITE to always give us 48000 no matter what).",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

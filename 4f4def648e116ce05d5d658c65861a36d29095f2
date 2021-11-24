@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "182d5a79_ef35bf9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-11-24T04:18:36Z",
+      "side": 1,
+      "message": "Thanks! Looks good to me. Does it mean we can use it to record the audio samples from the HDMI port? Is it possible for Chameleon to generate customized EDID file?",
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c1af4ad_72ad7553",
         "filename": "sound/soc/intel/arria10/chv3-pcm.c",
         "patchSetId": 3

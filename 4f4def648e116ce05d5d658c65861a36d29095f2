@@ -60,6 +60,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65a88270_369167b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-24T07:09:22Z",
+      "side": 1,
+      "message": "\u003e Thanks! Looks good to me.\n\nOk, so we can go ahead and send this upstream as is (assuming we fix the hardcoded sample rate)? What about driver location (see that discussion)?\n\n\u003e Does it mean we can use it to record the audio samples from the HDMI port?\n\nWe can use this patch, sure (see TEST\u003d line for instructions), but I wouldn\u0027t order a device yet unless you want to bring it up and compile the kernels for it.\n\n\u003e Is it possible for Chameleon to generate customized EDID file?\n\nNot yet",
+      "parentUuid": "182d5a79_ef35bf9b",
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af24a2ae_8ecb43e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-11-24T07:09:22Z",
+      "side": 1,
+      "message": "There\u0027s still some things I would like to have fixed here.",
+      "revId": "4f4def648e116ce05d5d658c65861a36d29095f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c1af4ad_72ad7553",
         "filename": "sound/soc/intel/arria10/chv3-pcm.c",
         "patchSetId": 3

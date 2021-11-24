@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0faa9140_9cf6b006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-11-24T23:29:46Z",
+      "side": 1,
+      "message": "LGTM with a nit",
+      "revId": "eb0f6ba52733748de93e60229ccccb8db356a2ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7cde8b_3cfb7e32",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2074,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-11-24T23:29:46Z",
+      "side": 1,
+      "message": "nit: \u003e 80 chars",
+      "range": {
+        "startLine": 2074,
+        "startChar": 0,
+        "endLine": 2074,
+        "endChar": 74
+      },
+      "revId": "eb0f6ba52733748de93e60229ccccb8db356a2ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

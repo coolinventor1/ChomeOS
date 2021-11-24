@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb364b6d_a302defb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-24T15:54:01Z",
+      "side": 1,
+      "message": "Guenter, did you make W\u003d1 to ensure the fix?\n\nI am asking the question because I would like to fix this kind of warnings by ourselves but I am not sure how to use emerge to turn on W\u003d1.",
+      "revId": "90438e115d1c784f15ab9636fd571843c42c2227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

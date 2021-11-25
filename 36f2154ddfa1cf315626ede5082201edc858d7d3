@@ -16,6 +16,24 @@
       "message": "Hi Ajit, this fix may be risky since it affects other boards which uses this amp. Could you figure out better workaround?",
       "revId": "36f2154ddfa1cf315626ede5082201edc858d7d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "699ac621_fa089458",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500840
+      },
+      "writtenOn": "2021-11-25T08:16:11Z",
+      "side": 1,
+      "message": "As per our understanding this shouldn\u0027t cause any problem on other boards but original patch commit description mentioned a pop noise only on rk3399-gru-kevin boards.\n\nWe have even tested on zork and nipperkin board with maxim amps and didn\u0027t observe any such pop noise. We will definitely look for better upstream solution but i believe we can take it as a CHROMIUM patch for now. Let us know if you think otherwise.",
+      "parentUuid": "990c5bc3_86d94820",
+      "revId": "36f2154ddfa1cf315626ede5082201edc858d7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

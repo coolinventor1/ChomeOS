@@ -16,6 +16,40 @@
       "message": "CHROMIUM before upstreaming it. Thanks.",
       "revId": "70f67c4a7acfe68995ee55b013bffeef8476352b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd452c3_087154e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-11-25T11:03:47Z",
+      "side": 1,
+      "message": "LGTM with one concern.",
+      "revId": "70f67c4a7acfe68995ee55b013bffeef8476352b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65996a04_23b99d03",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5173,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-11-25T11:03:47Z",
+      "side": 1,
+      "message": "can hdev-\u003eis_quality_report_evt be NULL? Do we need a safeguard?",
+      "revId": "70f67c4a7acfe68995ee55b013bffeef8476352b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

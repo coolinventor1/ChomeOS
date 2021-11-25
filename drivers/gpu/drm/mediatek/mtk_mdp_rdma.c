@@ -313,4 +313,3 @@ struct platform_driver mtk_mdp_rdma_driver = {
 		.of_match_table = mtk_mdp_rdma_driver_dt_match,
 	},
 };
-module_platform_driver(mtk_mdp_rdma_driver);

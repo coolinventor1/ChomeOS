@@ -384,4 +384,3 @@ struct platform_driver mtk_ethdr_driver = {
 		.of_match_table = mtk_ethdr_driver_dt_match,
 	},
 };
-module_platform_driver(mtk_ethdr_driver);

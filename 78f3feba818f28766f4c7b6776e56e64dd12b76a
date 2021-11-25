@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa544636_6673810c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 155
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-11-25T07:01:17Z",
+      "side": 1,
+      "message": "I guess most of them should be in \"CHROMIUM: arm64: dts: mt8195: add remote wakeup config\"?",
+      "revId": "78f3feba818f28766f4c7b6776e56e64dd12b76a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

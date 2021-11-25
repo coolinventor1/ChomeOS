@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95853b5_d1900a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-11-25T10:44:45Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "eb0f6ba52733748de93e60229ccccb8db356a2ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae7cde8b_3cfb7e32",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-11-24T23:29:46Z",
       "side": 1,
       "message": "nit: \u003e 80 chars",
+      "range": {
+        "startLine": 2074,
+        "startChar": 0,
+        "endLine": 2074,
+        "endChar": 74
+      },
+      "revId": "eb0f6ba52733748de93e60229ccccb8db356a2ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f5e4d7_dc658104",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2074,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-11-25T10:44:45Z",
+      "side": 1,
+      "message": "Yes, astute observation.\nHowever there are also some other examples with logging where we let it flows over 80 chars because splitting the log into two lines makes it harder to grep.\n\nHowever, for this instance I cut down \"stopping\" from the log instead.",
+      "parentUuid": "ae7cde8b_3cfb7e32",
       "range": {
         "startLine": 2074,
         "startChar": 0,

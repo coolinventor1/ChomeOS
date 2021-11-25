@@ -12,7 +12,7 @@
 
 / {
 	model = "Google Quackingstick (rev0)";
-	compatible = "google,quackingstick-rev0-sku1537", "qcom,sc7180";
+	compatible = "google,quackingstick-rev0-sku1537", "google,quackingstick-rev0-sku1536",  "qcom,sc7180";
 };
 
 &panel {

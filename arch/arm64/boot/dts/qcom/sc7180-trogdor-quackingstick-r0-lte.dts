@@ -3,7 +3,7 @@
  * Google Quackingstick board device tree source
  *
  * Copyright 2021 Google LLC.
-  
+ *
  * SKU: 0x600 => 1536
  *  - bits 11..8: Panel ID: 0x6 (AUO)
  */

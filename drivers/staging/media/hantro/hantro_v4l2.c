@@ -561,7 +561,7 @@ static int vidioc_g_selection(struct file *file, void *priv,
 		sel->r.height = ctx->src_fmt.height;
 		break;
 	case V4L2_SEL_TGT_CROP:
-		sel->r = ctx->vp8_enc.src_crop;
+		sel->r = ctx->src_crop;
 		break;
 	default:
 		return -EINVAL;
@@ -606,8 +606,8 @@ static int vidioc_s_selection(struct file *file, void *priv,
 	/* We support widths aligned to 4 pixels and arbitrary heights. */
 	rect->width = round_up(rect->width, 4);
 
-	ctx->vp8_enc.src_crop.width = rect->width;
-	ctx->vp8_enc.src_crop.height = rect->height;
+	ctx->src_crop.width = rect->width;
+	ctx->src_crop.height = rect->height;
 
 	return 0;
 }

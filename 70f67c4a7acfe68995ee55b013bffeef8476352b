@@ -50,6 +50,24 @@
       "message": "can hdev-\u003eis_quality_report_evt be NULL? Do we need a safeguard?",
       "revId": "70f67c4a7acfe68995ee55b013bffeef8476352b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ba511c_8db790ae",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5173,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-11-25T11:43:29Z",
+      "side": 1,
+      "message": "Good catch! Many thanks! I will fix it and test with an older Intel model not supporting Intel telemetry event.",
+      "parentUuid": "65996a04_23b99d03",
+      "revId": "70f67c4a7acfe68995ee55b013bffeef8476352b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

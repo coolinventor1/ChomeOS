@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffedfb0d_89a46edc",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-quackingstick-r0-lte.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2021-11-26T00:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1326cd2b_1418feb8",
+      "revId": "214edb977f687057aa6efa46e4be97ba9d7fc30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "289611fc_9f65999f",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-25T12:25:32Z",
       "side": 1,
       "message": "I suppose we may need to change this version either.",
+      "revId": "214edb977f687057aa6efa46e4be97ba9d7fc30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "196ef781_33d908d3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-quackingstick-r0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2021-11-26T00:40:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "289611fc_9f65999f",
       "revId": "214edb977f687057aa6efa46e4be97ba9d7fc30b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

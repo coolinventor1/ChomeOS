@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Google Pazquel board device tree source
+ *
+ * Copyright 2021 Google LLC.
+ */
+
+/dts-v1/;
+
+#include "sc7180.dtsi"
+#include "sc7180-trogdor-parade-ps8640.dtsi"
+#include "sc7180-trogdor-pazquel-lte.dtsi"
+
+/ {
+	model = "Google Pazquel with LTE + Parade ";
+	compatible = "google,pazquel-rev2-sku0",
+		"google,pazquel-rev4-sku0",
+		"qcom,sc7180";
+};

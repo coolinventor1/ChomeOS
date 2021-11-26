@@ -48,6 +48,10 @@ MODULE_LICENSE("GPL");
 
 #include "hid-ids.h"
 
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+#include "hid-haptic.h"
+#endif
+
 /* quirks to control the device */
 #define MT_QUIRK_NOT_SEEN_MEANS_UP	BIT(0)
 #define MT_QUIRK_SLOT_IS_CONTACTID	BIT(1)
@@ -158,11 +162,17 @@ struct mt_report_data {
 struct mt_device {
 	struct mt_class mtclass;	/* our mt device class */
 	struct timer_list release_timer;	/* to release sticky fingers */
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	struct hid_haptic_device haptic;	/* haptic related configuration */
+#endif
 	struct hid_device *hdev;	/* hid_device we're attached to */
 	unsigned long mt_io_flags;	/* mt flags (MT_IO_FLAGS_*) */
 	__u8 inputmode_value;	/* InputMode HID feature value */
 	__u8 maxcontacts;
 	bool is_buttonpad;	/* is this device a button pad? */
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	bool is_haptic_touchpad;	/* is this device a haptic touchpad? */
+#endif
 	bool serial_maybe;	/* need to check for serial protocol */
 
 	struct list_head applications;
@@ -450,6 +460,10 @@ static void mt_feature_mapping(struct hid_device *hdev,
 			hid_get_feature(hdev, field->report);
 		break;
 	}
+
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	hid_haptic_feature_mapping(hdev, &td->haptic, field, usage);
+#endif
 }
 
 static void set_abs(struct input_dev *input, unsigned int code,
@@ -779,6 +793,11 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 		case HID_DG_TIPPRESSURE:
 			set_abs(hi->input, ABS_MT_PRESSURE, field,
 				cls->sn_pressure);
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+			td->is_haptic_touchpad =
+				hid_haptic_check_pressure_unit(&td->haptic,
+							       hi, field);
+#endif
 			MT_STORE_FIELD(p);
 			return 1;
 		case HID_DG_SCANTIME:
@@ -892,8 +911,22 @@ static void mt_release_pending_palms(struct mt_device *td,
 static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
 			  struct input_dev *input)
 {
-	if (app->quirks & MT_QUIRK_WIN8_PTP_BUTTONS)
-		input_event(input, EV_KEY, BTN_LEFT, app->left_button_state);
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	if (td->is_haptic_touchpad)
+		hid_haptic_handle_press_release(&td->haptic);
+#endif
+
+	if (app->quirks & MT_QUIRK_WIN8_PTP_BUTTONS) {
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+		if (!(td->is_haptic_touchpad &&
+		    hid_haptic_handle_input(&td->haptic))) {
+#endif
+			input_event(input, EV_KEY, BTN_LEFT,
+				    app->left_button_state);
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+		}
+#endif
+	}
 
 	input_mt_sync_frame(input);
 	input_event(input, EV_MSC, MSC_TIMESTAMP, app->timestamp);
@@ -903,6 +936,10 @@ static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
 
 	app->num_received = 0;
 	app->left_button_state = 0;
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	if (td->is_haptic_touchpad)
+		hid_haptic_pressure_reset(&td->haptic);
+#endif
 
 	if (test_bit(MT_IO_FLAGS_ACTIVE_SLOTS, &td->mt_io_flags))
 		set_bit(MT_IO_FLAGS_PENDING_SLOTS, &td->mt_io_flags);
@@ -1051,6 +1088,11 @@ static int mt_process_slot(struct mt_device *td, struct input_dev *input,
 			major = major >> 1;
 			minor = minor >> 1;
 		}
+
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+		if (td->is_haptic_touchpad)
+			hid_haptic_pressure_increase(&td->haptic, *slot->p);
+#endif
 
 		input_event(input, EV_ABS, ABS_MT_POSITION_X, *slot->x);
 		input_event(input, EV_ABS, ABS_MT_POSITION_Y, *slot->y);
@@ -1261,6 +1303,9 @@ static int mt_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 	struct mt_device *td = hid_get_drvdata(hdev);
 	struct mt_application *application;
 	struct mt_report_data *rdata;
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	int ret;
+#endif
 
 	rdata = mt_find_report_data(td, field->report);
 	if (!rdata) {
@@ -1322,6 +1367,13 @@ static int mt_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 	 */
 	if (field->physical == HID_DG_STYLUS)
 		hi->application = HID_DG_STYLUS;
+
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	ret = hid_haptic_input_mapping(hdev, &td->haptic, hi, field, usage, bit,
+				       max);
+	if (ret != 0)
+		return ret;
+#endif
 
 	/* let hid-core decide for the others */
 	return 0;
@@ -1509,6 +1561,9 @@ static void mt_post_parse(struct mt_device *td, struct mt_application *app)
 static int mt_input_configured(struct hid_device *hdev, struct hid_input *hi)
 {
 	struct mt_device *td = hid_get_drvdata(hdev);
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	struct hid_haptic_device *haptic = &td->haptic;
+#endif
 	char *name;
 	const char *suffix = NULL;
 	struct mt_report_data *rdata;
@@ -1572,6 +1627,16 @@ static int mt_input_configured(struct hid_device *hdev, struct hid_input *hi)
 			hi->input->name = name;
 		}
 	}
+
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	if (td->is_haptic_touchpad && (td->mtclass.name == MT_CLS_WIN_8 ||
+	    td->mtclass.name == MT_CLS_WIN_8_FORCE_MULTI_INPUT)) {
+		if (hid_haptic_input_configured(hdev, &td->haptic, hi) == 0)
+			td->is_haptic_touchpad = false;
+	} else {
+		td->is_haptic_touchpad = false;
+	}
+#endif
 
 	return 0;
 }
@@ -1715,26 +1780,53 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
 
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	if (td->is_haptic_touchpad)
+		hid_haptic_init(hdev, &td->haptic);
+#endif
 	return 0;
 }
 
 #ifdef CONFIG_PM
 static int mt_suspend(struct hid_device *hdev, pm_message_t state)
 {
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct hid_haptic_device *haptic = &td->haptic;
+#endif
+
 	/* High latency is desirable for power savings during S3/S0ix */
 	mt_set_modes(hdev, HID_LATENCY_HIGH, true, true);
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	if (td->is_haptic_touchpad)
+		hid_haptic_resume(hdev, haptic);
+#endif
 	return 0;
 }
 
 static int mt_reset_resume(struct hid_device *hdev)
 {
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct hid_haptic_device *haptic = &td->haptic;
+#endif
+
 	mt_release_contacts(hdev);
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	if (td->is_haptic_touchpad)
+		hid_haptic_resume(hdev, haptic);
+#endif
 	return 0;
 }
 
 static int mt_resume(struct hid_device *hdev)
 {
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct hid_haptic_device *haptic = &td->haptic;
+#endif
+
 	/* Some Elan legacy devices require SET_IDLE to be set on resume.
 	 * It should be safe to send it to other devices too.
 	 * Tested on 3M, Stantum, Cypress, Zytronic, eGalax, and Elan panels. */
@@ -1742,6 +1834,10 @@ static int mt_resume(struct hid_device *hdev)
 	hid_hw_idle(hdev, 0, 0, HID_REQ_SET_IDLE);
 
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+#ifdef CONFIG_MULTITOUCH_HAPTIC
+	if (td->is_haptic_touchpad)
+		hid_haptic_suspend(hdev, haptic);
+#endif
 
 	return 0;
 }

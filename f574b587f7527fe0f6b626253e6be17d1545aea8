@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed21d929_a6d22000",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-11-26T14:50:29Z",
+      "side": 1,
+      "message": "Conflict: drivers/gpu/drm/udl/udl_connector.c\nCaused by \"72674201a7ba drm/udl: fix control-message timeout\" in v4.14.256\nSolution: Merge the change into chromeos-4.14.",
+      "revId": "f574b587f7527fe0f6b626253e6be17d1545aea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

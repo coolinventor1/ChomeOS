@@ -349,9 +349,6 @@ static bool mtk_drm_find_mmsys_comp(struct mtk_drm_private *private, int comp_id
 	const struct mtk_mmsys_driver_data *drv_data = private->data;
 	int i;
 
-	if (drv_data->mmsys_dev_num == 1)
-		return true;
-
 	if (drv_data->main_path)
 		for (i = 0; i < drv_data->main_len; i++)
 			if (drv_data->main_path[i] == comp_id)

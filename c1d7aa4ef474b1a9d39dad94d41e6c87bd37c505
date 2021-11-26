@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ec02cc_4754b3af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-11-26T14:25:35Z",
+      "side": 1,
+      "message": "Conflict: sound/soc/mediatek/mt8195/mt8195-mt6359-rt1019-rt5682.c\nCaused by \"867cfea6ae55 ASoC: mediatek: mt8195: Add missing of_node_put()\" in v5.15.5 and the following commits in chromeos-5.15:\nf7530d192bbf UPSTREAM: ASoC: mediatek: mt8195: move of_node_put to remove function\ncc42559383dd UPSTREAM: ASoC: mediatek: mt8195: add missing of_node_put in probe\n6bd9e2bf1270 UPSTREAM: ASoC: mediatek: mt8195: Add missing of_node_put()\n\nSolution: keep the chromeos-5.15 version.\n",
+      "revId": "c1d7aa4ef474b1a9d39dad94d41e6c87bd37c505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

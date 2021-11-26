@@ -34,6 +34,24 @@
       "parentUuid": "990c5bc3_86d94820",
       "revId": "36f2154ddfa1cf315626ede5082201edc858d7d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b62736_76090459",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2021-11-26T09:33:06Z",
+      "side": 1,
+      "message": "According to the statement, it will cause the regression on other boards(at least kevin). Therefore, it\u0027s CL is not acceptable.\n\nI think using different PCM devices should be a feasible solution (use different topology) since CRAS can avoid using them together.",
+      "parentUuid": "699ac621_fa089458",
+      "revId": "36f2154ddfa1cf315626ede5082201edc858d7d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

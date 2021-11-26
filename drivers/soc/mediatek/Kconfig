@@ -91,7 +91,7 @@ config MTK_SOCINFO
 	  The MediaTek SoC Information (mtk-socinfo) driver provides
 	  information about the SoC to the userspace including the
 	  manufacturer name, marketing name and soc name.
-source "drivers/soc/mediatek/dfd/Kconfig"
+#source "drivers/soc/mediatek/dfd/Kconfig"
 
 source "drivers/soc/mediatek/systracker/Kconfig"
 endmenu

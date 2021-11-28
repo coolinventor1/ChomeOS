@@ -67,6 +67,17 @@ ap_ts_pen_1v8: &i2c4 {
 	qcom,ath10k-calibration-variant = "GO_KINGOFTOWN";
 };
 
+&alc5682 {
+	compatible = "realtek,rt5682s";
+	realtek,dmic1-clk-pin = <2>;
+	realtek,dmic-clk-rate-hz = <2048000>;
+};
+
+&sound {
+	compatible = "google,sc7180-trogdor";
+	model = "sc7180-rt5682s-max98357a-1mic";
+};
+
 /* PINCTRL - board-specific pinctrl */
 
 &tlmm {

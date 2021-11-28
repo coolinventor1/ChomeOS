@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19854504_e6774629",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-11-28T22:23:34Z",
+      "side": 1,
+      "message": "Looks like we\u0027ll need to revert the fortify_source patch, similar to other branches.\n",
+      "revId": "007e79bf630de02ce0c835509b9707a6df7b441e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

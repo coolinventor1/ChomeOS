@@ -15,3 +15,14 @@
 	model = "Google Kingoftown (rev1+)";
 	compatible = "google,kingoftown", "qcom,sc7180";
 };
+
+&alc5682 {
+	compatible = "realtek,rt5682s";
+	realtek,dmic1-clk-pin = <2>;
+	realtek,dmic-clk-rate-hz = <2048000>;
+};
+
+&sound {
+	compatible = "google,sc7180-trogdor";
+	model = "sc7180-rt5682s-max98357a-1mic";
+};

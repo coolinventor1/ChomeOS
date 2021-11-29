@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "733e7d75_12dea2ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-11-29T17:40:05Z",
+      "side": 1,
+      "message": "Hi All. Gentle ping. Can some one please review this. Thanks.",
+      "revId": "04b281c5938836a6af3328ce6605a27ff0c5a0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

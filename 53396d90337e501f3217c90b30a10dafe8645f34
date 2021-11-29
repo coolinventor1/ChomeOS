@@ -141,6 +141,30 @@
       },
       "revId": "53396d90337e501f3217c90b30a10dafe8645f34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c768b7a_236ddc5a",
+        "filename": "sound/soc/qcom/sc7180.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2021-11-29T03:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87bdca59_e18e6cab",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 28
+      },
+      "revId": "53396d90337e501f3217c90b30a10dafe8645f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

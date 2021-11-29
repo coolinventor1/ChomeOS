@@ -16,6 +16,63 @@
       "message": "Ready for review again Lloyd",
       "revId": "45ce75859dba89d95f6e237afa6c85807ca36b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8f4cdb_f45271b9",
+        "filename": "drivers/dma-buf/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1127931
+      },
+      "writtenOn": "2021-11-29T23:25:37Z",
+      "side": 1,
+      "message": "But since SW_SYNC \"depends on DEBUG_FS\", you can\u0027t turn of DEBUG_FS.",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "45ce75859dba89d95f6e237afa6c85807ca36b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e4daf8_5d5a38d3",
+        "filename": "drivers/dma-buf/sw_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1127931
+      },
+      "writtenOn": "2021-11-29T23:25:37Z",
+      "side": 1,
+      "message": "Missing: You\u0027ll still need to register the /dev/sw_sync device (\"misc_register(\u0026sw_sync_dev);\" in the earlier patchset, plus supporting code).\n\nWithout it, the user code can\u0027t open /dev/sw_sync.",
+      "revId": "45ce75859dba89d95f6e237afa6c85807ca36b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad091b9f_1ade22db",
+        "filename": "drivers/dma-buf/sync_debug.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1127931
+      },
+      "writtenOn": "2021-11-29T23:25:37Z",
+      "side": 1,
+      "message": "You might instead want to check \"#ifdef CONFIG_USE_DEBUG_FS\", and to remove the conditional checks in sw_sync.c before the calls to code here, make those functions be always defined, but do nothing if not CONFIG_USE_DEBUG_FS.\n\n  void sync_timeline_debug_add() {\n  #ifdef CONFIG_USE_DEBUG_FS\n    // impl\n  #endif\n  }",
+      "revId": "45ce75859dba89d95f6e237afa6c85807ca36b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "969ca5c4_19135892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-11-29T22:53:47Z",
+      "side": 1,
+      "message": "reverting these patches seems to \u0027fix\u0027 the issue reliably on Homestar, let\u0027s land them while we figure out more",
+      "revId": "5f5fe38a584e4f3c5f031a5b77ac6556d798f08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

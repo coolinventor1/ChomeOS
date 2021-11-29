@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64bdd61f_8ba5049f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-11-29T18:27:45Z",
+      "side": 1,
+      "message": "still CR-1 as your cherrypicked line should not contain maintainer tree information if you are using the UPSTREAM tag. It should just be \n(cherry picked from commit $SHA)",
+      "revId": "3dead5889e80d970f260c0de469e82e2247190fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

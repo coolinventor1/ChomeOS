@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85133871_0b436875",
+        "filename": "drivers/dma-buf/sync_debug.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1504533
+      },
+      "writtenOn": "2021-11-29T20:35:16Z",
+      "side": 0,
+      "message": "This entire file and its c file are removed because most of it is only used to display debug data about the sw_sync system through the debugfs file, but the system is no longer using debugfs to relay this information so we should remove it.",
+      "revId": "77cc7d3a8ff43e95614c9a24cd3e11f6bcdb4d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

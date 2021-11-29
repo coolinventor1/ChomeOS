@@ -62,7 +62,7 @@ struct sync_pt {
 	struct rb_node node;
 };
 
-extern const struct file_operations sw_sync_debugfs_fops;
+extern const struct file_operations sw_sync_fops;
 
 void sync_timeline_debug_add(struct sync_timeline *obj);
 void sync_timeline_debug_remove(struct sync_timeline *obj);

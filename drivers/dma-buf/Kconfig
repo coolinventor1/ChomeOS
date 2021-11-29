@@ -30,6 +30,15 @@ config SW_SYNC
 	  WARNING: improper use of this can result in deadlocking kernel
 	  drivers from userspace. Intended for test and debug only.
 
+config SW_SYNC_USE_DEV
+	bool "Use Linux device to implement Sync File Validation Framework"
+	default n
+	depends on SW_SYNC
+	help
+	  Turning this configuration on will cause the Sync File Validation
+	  Framework to use a Linux device under /dev/sw_sync to be used as the
+	  interface in order to use the sw_sync system.
+
 config UDMABUF
 	bool "userspace dmabuf misc driver"
 	default n

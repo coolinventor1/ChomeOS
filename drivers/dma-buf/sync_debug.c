@@ -6,8 +6,10 @@
  */
 
 #include <linux/debugfs.h>
+#include <linux/miscdevice.h>
 #include "sync_debug.h"
 
+#ifndef CONFIG_SW_SYNC_USE_DEV
 static struct dentry *dbgfs;
 
 static LIST_HEAD(sync_timeline_list_head);
@@ -183,8 +185,23 @@ static __init int sync_debugfs_init(void)
 	debugfs_create_file_unsafe("info", 0444, dbgfs, NULL,
 				   &sync_info_debugfs_fops);
 	debugfs_create_file_unsafe("sw_sync", 0644, dbgfs, NULL,
-				   &sw_sync_debugfs_fops);
+				   &sw_sync_fops);
 
 	return 0;
 }
 late_initcall(sync_debugfs_init);
+
+#else // ifndef CONFIG_SW_SYNC_USE_DEV
+
+static struct miscdevice sw_sync_dev = {
+	.minor = MISC_DYNAMIC_MINOR,
+	.name  = "sw_sync",
+	.fops  = &sw_sync_fops,
+};
+
+static __init int sw_sync_dev_init(void)
+{
+	return misc_register(&sw_sync_dev);
+}
+device_initcall(sw_sync_dev_init);
+#endif // ifndef CONFIG_SW_SYNC_USE_DEV

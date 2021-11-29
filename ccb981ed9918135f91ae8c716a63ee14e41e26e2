@@ -16,6 +16,47 @@
       "message": "WDYT Lloyd? Also which version should I also be changing for arcvm?",
       "revId": "ccb981ed9918135f91ae8c716a63ee14e41e26e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef88c9aa_44b9fad9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127931
+      },
+      "writtenOn": "2021-11-29T20:58:31Z",
+      "side": 1,
+      "message": "Per the comment on http://b/167292357#comment69, we would want to modify the 5.10 kernel used in arcvm first.",
+      "parentUuid": "b564d395_92fd07f6",
+      "revId": "ccb981ed9918135f91ae8c716a63ee14e41e26e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aef01ca_8bec53cb",
+        "filename": "drivers/dma-buf/sw_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1127931
+      },
+      "writtenOn": "2021-11-29T20:58:31Z",
+      "side": 1,
+      "message": "We should be able to have this more or less defined at the same time as the sw_sync_debugfs_fops. But we also want it to be conditional on a new configuration flag only defined for ARCVM (where we want to otherwise turn off debugfs access, just not by deleting the code).\n\nThe Android libsync code is otherwise already written in a way that it can use the modern debugfs path, or the legacy /dev/sw_sync path. It also seems to be written in a way that it automatically adjusts its behavior based on whether the raw file descriptor it is given seems to support the legacy IOCTL or modern IOCTL operations.\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/core/libsync/sync.c;l\u003d109;drc\u003d82d377b585677442ed7732ada55e3e93857d083b\n\nThis should mean that despite a legacy /dev/sw_sync path being used to access the driver, it should work with the newer code assuming it functions the same. That is, the sw_sync_fops can just be a copy (or just reuse) sw_sync_debug_fops. All that I think we need the small bit of registration data+code to expose the same driver at the legacy path.\n\nIt may be ok to do what you\u0027ve done here, and have the changes live here in sw_sync.c. But I expect there are more config changes needed elsewhere to support being able to have sw_sync.c be used in ARCVM when debugfs is disabled. I would expect that disabling debugfs will also disable sw_sync (but I haven\u0027t looked to be sure). It\u0027s why I was mentioning adding a new CONFIG_DEV_SW_SYNC or similar configuration option.",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 37
+      },
+      "revId": "ccb981ed9918135f91ae8c716a63ee14e41e26e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

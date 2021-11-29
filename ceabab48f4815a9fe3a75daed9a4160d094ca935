@@ -33,6 +33,24 @@
       "message": "LGTM. Nice catch. Can you please merge this fix to kernels 4.4, 4.14, 4.19 and 5.4 too?",
       "revId": "ceabab48f4815a9fe3a75daed9a4160d094ca935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7dfd73_979b125b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-11-29T16:44:36Z",
+      "side": 1,
+      "message": "Thank you for reviewing the patch.\nIf the patch get merged, I can cherry-pick the solution to kernels 4.4, 4.14, 4.19 and 5.4.",
+      "parentUuid": "5caea2c6_340102eb",
+      "revId": "ceabab48f4815a9fe3a75daed9a4160d094ca935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

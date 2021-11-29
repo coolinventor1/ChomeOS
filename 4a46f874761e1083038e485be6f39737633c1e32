@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee793d0_7b842cad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-11-29T06:42:25Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/gpu/drm/udl/udl_connector.c - merge the following change in v4.4.293 to chromeos-4.4\n17bda637550f drm/udl: fix control-message timeout\n\ndrivers/android/binder.c - apply the following changes in v4.4.293 to chromeos-4.4\n31cbf806d22e binder: use cred instead of task for selinux checks\n120ffcd83596 binder: use euid from cred instead of using task\n ",
+      "revId": "4a46f874761e1083038e485be6f39737633c1e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

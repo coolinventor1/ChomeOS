@@ -16,6 +16,24 @@
       "message": "Is it a hack?  Send the fix to upstream?",
       "revId": "f288110c7491e68d2b632a86cd3946a5049aae39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef46e51e_5c006e2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426690
+      },
+      "writtenOn": "2021-11-29T06:17:15Z",
+      "side": 1,
+      "message": "Yes, it\u0027s kind of hack (add some patches and logs to get more info).\nWe won\u0027t upstream this CL. We will create new CL if there\u0027s related fix.",
+      "parentUuid": "b09b3281_d9c6582c",
+      "revId": "f288110c7491e68d2b632a86cd3946a5049aae39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

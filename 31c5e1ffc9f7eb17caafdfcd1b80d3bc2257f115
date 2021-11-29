@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f99bd20_be1134e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2021-11-29T19:38:39Z",
+      "side": 1,
+      "message": "Diff lines up well with upstream changes despite backport label.",
+      "revId": "31c5e1ffc9f7eb17caafdfcd1b80d3bc2257f115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

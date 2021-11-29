@@ -97,6 +97,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aca13e16_8d504917",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-29T23:54:36Z",
+      "side": 1,
+      "message": "hmm, not sure. I\u0027ll defer to video-team folks or your judgment. I\u0027m OK with not backporting all that.\n\nSince chromeos-5.15 is out now: maybe a compromise is to cherry-pick/port this stuff to chromeos-5.15 and land it there too.",
+      "parentUuid": "219cf5f7_042cd963",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "ae0c3b5657960f76b29d3a83f7f130096fbad792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2abb28e5_2075902e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

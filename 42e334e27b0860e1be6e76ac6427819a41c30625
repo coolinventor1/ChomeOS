@@ -16,6 +16,24 @@
       "message": "I can\u0027t judge if the patch makes sense.  But would it send to upstream mailing list?",
       "revId": "42e334e27b0860e1be6e76ac6427819a41c30625",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef41b413_9eb6583b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 119
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2021-11-29T05:22:08Z",
+      "side": 1,
+      "message": "No, it won\u0027t be sent to upstream.\nThis patch should be replaced to the temp solution(CL:3289398).\nI\u0027m still finding the root cause with HW designer.",
+      "parentUuid": "c74d503c_9a23d9b7",
+      "revId": "42e334e27b0860e1be6e76ac6427819a41c30625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

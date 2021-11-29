@@ -201,7 +201,7 @@
 #endif
 	};
 
-	qcom,cam-cpas@ac40000 {
+	cpas: qcom,cam-cpas@ac40000 {
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
@@ -711,7 +711,10 @@
 			};
 		};
 
-		cpas: qcom,cam-cdm-intf {
+		qcom,cam-cdm-intf {
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges;
 			compatible = "qcom,cam-cdm-intf";
 			cell-index = <0>;
 			label = "cam-cdm-intf";
@@ -720,26 +723,26 @@
 				"jpegdma",
 				"jpegenc",
 				"lrmecdm";
-		};
 
-		qcom,cpas-cdm0@ac48000 {
-			cell-index = <0>;
-			compatible = "qcom,cam170-cpas-cdm0";
-			label = "cpas-cdm";
-			reg = <0 0xac48000 0 0x1000>;
-			reg-names = "cpas-cdm";
-			reg-cam-base = <0x48000>;
-			interrupts = <GIC_SPI 461 IRQ_TYPE_EDGE_RISING>;
-			interrupt-names = "cpas-cdm";
-			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
-			clock-names = "cam_cc_cpas_slow_ahb_clk",
-				"cam_cc_cpas_ahb_clk";
-			clocks = <&camcc CAM_CC_SLOW_AHB_CLK_SRC>,
-				<&camcc CAM_CC_CPAS_AHB_CLK>;
-			clock-rates = <0 0>;
-			clock-cntl-level = "svs";
-			cdm-client-names = "ife0", "ife1", "ife2",
-					   "ife3", "ife4", "dualife";
+			qcom,cpas-cdm0@ac48000 {
+				cell-index = <0>;
+				compatible = "qcom,cam170-cpas-cdm0";
+				label = "cpas-cdm";
+				reg = <0 0xac48000 0 0x1000>;
+				reg-names = "cpas-cdm";
+				reg-cam-base = <0x48000>;
+				interrupts = <GIC_SPI 461 IRQ_TYPE_EDGE_RISING>;
+				interrupt-names = "cpas-cdm";
+				power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+				clock-names = "cam_cc_cpas_slow_ahb_clk",
+					"cam_cc_cpas_ahb_clk";
+				clocks = <&camcc CAM_CC_SLOW_AHB_CLK_SRC>,
+					<&camcc CAM_CC_CPAS_AHB_CLK>;
+				clock-rates = <0 0>;
+				clock-cntl-level = "svs";
+				cdm-client-names = "ife0", "ife1", "ife2",
+						   "ife3", "ife4", "dualife";
+			};
 		};
 	};
 

@@ -620,6 +620,12 @@ static int cam_cdm_intf_probe(struct platform_device *pdev)
 {
 	int i, rc;
 
+	if (!pdev->dev.parent)
+		return -EPROBE_DEFER;
+
+	if (!dev_get_drvdata(pdev->dev.parent))
+		return -EPROBE_DEFER;
+
 	rc = cam_cdm_intf_mgr_soc_get_dt_properties(pdev, &cdm_mgr);
 	if (rc) {
 		CAM_ERR(CAM_CDM, "Failed to get dt properties");
@@ -650,11 +656,19 @@ static int cam_cdm_intf_probe(struct platform_device *pdev)
 			cdm_mgr.nodes[i].refcount = 0;
 		}
 		mutex_unlock(&cam_cdm_mgr_lock);
+
+		CAM_ERR(CAM_CDM, "CDM intf probe failed: %d", rc);
+
+		return rc;
 	}
 
 	CAM_DBG(CAM_CDM, "CDM Intf probed successfully");
 
-	return rc;
+	rc = devm_of_platform_populate(&pdev->dev);
+	if (rc)
+		CAM_ERR(CAM_CDM, "devm_of_platform_populate failed: %d", rc);
+
+	return 0;
 }
 
 static int cam_cdm_intf_remove(struct platform_device *pdev)

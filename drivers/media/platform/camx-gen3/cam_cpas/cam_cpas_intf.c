@@ -900,12 +900,17 @@ static int cam_cpas_dev_probe(struct platform_device *pdev)
 		goto error_hw_remove;
 
 	g_cpas_intf->probe_done = true;
+
 	CAM_DBG(CAM_CPAS,
 		"CPAS probed successfully %d, %d.%d.%d, %d.%d.%d, 0x%x",
 		hw_caps->camera_family, hw_caps->camera_version.major,
 		hw_caps->camera_version.minor, hw_caps->camera_version.incr,
 		hw_caps->cpas_version.major, hw_caps->cpas_version.minor,
 		hw_caps->cpas_version.incr, hw_caps->camera_capability);
+
+	rc = devm_of_platform_populate(&pdev->dev);
+	if (rc)
+		CAM_ERR(CAM_CPAS, "devm_of_platform_populate failed: %d", rc);
 
 	return 0;
 

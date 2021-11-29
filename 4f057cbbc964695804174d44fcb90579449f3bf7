@@ -16,6 +16,24 @@
       "message": "My quick look at this shows a lot of code being deleted, which tells me this isn\u0027t what we want.\n\nI don\u0027t think we want to remove the \u003cdebugfs\u003e/sync/sw_sync -- there might be some build configuration that requires it at that path. We don\u0027t want to change the existing kernel interfaces.\n\nWe only want to be able to access sw_sync as /dev/sw_sync, while ALSO disabling debugfs generally (including \u003cdebugfs\u003e/sync/sw_sync) for ARCVM.\n",
       "revId": "4f057cbbc964695804174d44fcb90579449f3bf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb21cca_e86a8818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1504533
+      },
+      "writtenOn": "2021-11-29T22:35:15Z",
+      "side": 1,
+      "message": "See the below comment, which states that I am using a config macro to conditionally include debugfs vs device code now.",
+      "parentUuid": "60fc1c60_4cae33b1",
+      "revId": "4f057cbbc964695804174d44fcb90579449f3bf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

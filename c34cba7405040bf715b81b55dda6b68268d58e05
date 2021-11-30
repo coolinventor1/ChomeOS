@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e8ba41_3401fe7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386300
+      },
+      "writtenOn": "2021-11-30T10:27:13Z",
+      "side": 1,
+      "message": "Please take this patch to fix the issue \nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/thermal/intel/int340x_thermal?h\u003dv5.16-rc3\u0026id\u003d994a04a20b03128838ec0250a0e266aab24d23f1 ",
+      "revId": "c34cba7405040bf715b81b55dda6b68268d58e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

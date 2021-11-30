@@ -16,6 +16,24 @@
       "message": "LGTM.  Needs to land in main first.",
       "revId": "19cf3c0f75087fca15f727832b1f6d2a1e6a04ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93347682_33a69209",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2021-11-30T02:52:32Z",
+      "side": 1,
+      "message": "main branch merged. Please also approve with factory branch too, thanks.",
+      "parentUuid": "40450f63_b542da1b",
+      "revId": "19cf3c0f75087fca15f727832b1f6d2a1e6a04ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "(funny enough, Dennis\u0027s \"DO NOT USE\" message is too long to actually fit in the current Gerrit UI, so I can\u0027t read it)",
       "revId": "64cae7554837a1d09e95ae659bc946e059e0f3f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c28468_d1023341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000303
+      },
+      "writtenOn": "2021-11-30T22:45:43Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "64cae7554837a1d09e95ae659bc946e059e0f3f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

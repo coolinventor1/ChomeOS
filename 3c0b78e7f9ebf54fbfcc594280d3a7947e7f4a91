@@ -50,6 +50,24 @@
       "message": "In this case we can bypass seanbot since its concern\n\n\u003e The following issue was found with your patch:\n\u003e \n\u003e This change has a BACKPORT prefix, however it does not differ from its upstream\n\u003e source. The BACKPORT prefix should be primarily used for patches which were\n\u003e altered during the cherry-pick (due to conflicts or downstream inconsistencies).\n\u003e \n\u003e Consider changing your subject prefix to FROMGIT to better reflect the\n\u003e contents of this patch.\n\nis innocuous: the FROMGIT is already in the title.",
       "revId": "3c0b78e7f9ebf54fbfcc594280d3a7947e7f4a91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f77745_3107681d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2021-11-30T02:07:03Z",
+      "side": 1,
+      "message": "Yes, I asked this question to Collabora in our chat. FROMGIT: is correct, but it seems to suggest removing BACKPORT.",
+      "parentUuid": "45adb214_b5c31844",
+      "revId": "3c0b78e7f9ebf54fbfcc594280d3a7947e7f4a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,464 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c5bb3b_5679e442",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "reordered",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 19
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360e903e_32cd5dfb",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Seems to have been dropped from the final v5.15. Heads up to hsinyi@chromium.org and bibby.hsieh@mediatek.com",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 17
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6891ef52_57eea81f",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "I guess we didn\u0027t pull \u003chttps://crrev.com/c/2164068\u003e forward. FYI to yhchuang@realtek.com, briannorris@chromium.org, tehuang@realtek.com",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 34
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b92647_f9108c39",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Mediatek ISP seems to have been dropped. ribalda@chromium.org tfiga@chromium.org hsinyi@chromium.org bibby.hsieh@mediatek.com",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 33
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ced3a78_b3fdc51a",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Doesn\u0027t vanish for me. Please double-check.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 31
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef64a941_607c074d",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Doesn\u0027t vanish for me. Please double-check.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd00bee9_ad4065dd",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Moved.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e5e66e_361514d7",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "See chromeos/config/arm64/chromiumos-arm64.flavour.config",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1476a84d_0a5c8249",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Doesn\u0027t vanish for me. Please double-check.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d44d525_4d4a4926",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "See chromeos/config/arm64/chromiumos-arm64.flavour.config",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1953b1e4_fa799abc",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "See chromeos/config/arm64/chromiumos-arm64.flavour.config",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 33
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a70f12_2e6d14cf",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "See chromeos/config/arm64/chromiumos-arm64.flavour.config",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6cbf366_fe6fddc5",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "I guess this is the default now? Ah yes, as of commit d5dd3b44488b (\"kfence: default to dynamic branch instead of static keys mode\"). LGTM.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64eb6334_36cc1517",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Doesn\u0027t seem like this should have gone away. Ah, I see. It depends on not-clang! That\u0027s odd...\n\nOK, filed b/208441596. Not your problem, so OK with this.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 23
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6bbd15_3bd26bf6",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Already discussed.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203b81ab_600746cc",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Looks like we didn\u0027t pull \u003chttps://crrev.com/c/3203377\u003e in. jkardatzke@google.com juston.li@intel.com FYI",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfbfda5e_b9f6a9c8",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Discussed elsewhere.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 34
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911c5067_a4bfdd0b",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Reorder.",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 38
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247bd31f_bd521598",
+        "filename": "chromeos/config/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Discussed elsewhere.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 34
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1093ca62_07e60bf2",
+        "filename": "chromeos/config/x86_64/chromiumos-x86_64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 0,
+      "message": "Discussed elsewhere.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

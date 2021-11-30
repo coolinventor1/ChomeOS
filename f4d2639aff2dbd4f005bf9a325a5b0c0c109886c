@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138906fd_d73b032d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 1,
+      "message": "Several of the changes don\u0027t show up for me. Please re-do with a clean tree. Hence, -1.\n\nWhenever I normalize I also like to look at what moved and why since it\u0027s often a sign of a problem. +a whole bunch of people that might care that their config is getting disabled because their driver didn\u0027t see to get pulled forward to 5.15. It\u0027s fine to land the normalization and those people can be in charge of pulling forward the driver (if they need it) and re-enabling.",
+      "revId": "f4d2639aff2dbd4f005bf9a325a5b0c0c109886c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f56ad0_bf7556f8",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 1,
+      "message": "reordered",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "f4d2639aff2dbd4f005bf9a325a5b0c0c109886c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fe79b0_2e73a270",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 1,
+      "message": "It\u0027s a bad sign that these \"bubbled down\" to the individual configs. It means one of the flavours is unable to enable them which is broken. ...or it could be that some config does something weird and selects them? Let\u0027s see... Looks like mediatek which didn\u0027t get this bubbled down. Why?\n\nHrm. When I normalize I _don\u0027t_ get this change. Please re-do your normalization without any local patches / changes.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "f4d2639aff2dbd4f005bf9a325a5b0c0c109886c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1010f0e_1bda5166",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 1,
+      "message": "Moved.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "f4d2639aff2dbd4f005bf9a325a5b0c0c109886c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67792fa4_95b48577",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 1,
+      "message": "See chromeos/config/arm64/chromiumos-arm64.flavour.config",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "f4d2639aff2dbd4f005bf9a325a5b0c0c109886c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8bb881c_2329d190",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 1,
+      "message": "See chromeos/config/arm64/chromiumos-arm64.flavour.config",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "f4d2639aff2dbd4f005bf9a325a5b0c0c109886c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0389eb5_a6d9f02e",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:37:29Z",
+      "side": 1,
+      "message": "Reorder.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "f4d2639aff2dbd4f005bf9a325a5b0c0c109886c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

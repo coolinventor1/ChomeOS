@@ -14,7 +14,7 @@
 
 /**
  * @brief : API to register Custom submodule to platform framework.
- * @return struct platform_device pointer on on success, or ERR_PTR() on error.
+ * @return struct platform_device pointer on success, or ERR_PTR() on error.
  */
 int cam_custom_hw_sub_module_init(void);
 

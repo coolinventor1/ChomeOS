@@ -60,8 +60,6 @@ int cam_context_buf_done_from_hw(struct cam_context *ctx,
 	req = list_first_entry(&ctx->active_req_list,
 		struct cam_ctx_request, list);
 
-	trace_cam_buf_done("UTILS", ctx, req);
-
 	if (done->request_id != req->request_id) {
 		CAM_ERR(CAM_CTXT,
 			"[%s][%d] mismatch: done req[%lld], active req[%lld]",
@@ -1185,7 +1183,7 @@ int32_t cam_context_dump_dev_to_hw(struct cam_context *ctx,
 		 */
 		if (dump_args.offset > cmd->offset) {
 			cam_context_dump_context(ctx, &dump_args);
-			CAM_INFO(CAM_CTXT, "[%s] ctx: %d Filled Length %u",
+			CAM_INFO(CAM_CTXT, "[%s] ctx: %d Filled Length %lu",
 				 ctx->dev_name, ctx->ctx_id,
 				 dump_args.offset - cmd->offset);
 			cmd->offset  = dump_args.offset;

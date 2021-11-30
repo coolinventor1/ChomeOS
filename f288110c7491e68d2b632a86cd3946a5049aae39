@@ -52,6 +52,24 @@
       "parentUuid": "ef46e51e_5c006e2f",
       "revId": "f288110c7491e68d2b632a86cd3946a5049aae39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c958098_daae0668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426690
+      },
+      "writtenOn": "2021-11-30T07:04:51Z",
+      "side": 1,
+      "message": "We will drop this CL. It\u0027s not the necessary patches (just for debug) for Cherry.",
+      "parentUuid": "0f2afb8a_0b2798ea",
+      "revId": "f288110c7491e68d2b632a86cd3946a5049aae39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

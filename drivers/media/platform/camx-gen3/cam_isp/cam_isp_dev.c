@@ -198,6 +198,13 @@ static int cam_isp_dev_probe(struct platform_device *pdev)
 	}
 	node = (struct cam_node *) g_isp_dev.sd.token;
 
+	/* Probe child nodes, before the call of "cam_icp_hw_mgr_init" */
+	rc = devm_of_platform_populate(&pdev->dev);
+	if (rc) {
+		CAM_ERR(CAM_ISP, "Cannot initialize child nodes");
+		goto unregister;
+	}
+
 	memset(&hw_mgr_intf, 0, sizeof(hw_mgr_intf));
 	g_isp_dev.ctx = kcalloc(g_isp_dev.max_context,
 		sizeof(struct cam_context),
@@ -205,7 +212,7 @@ static int cam_isp_dev_probe(struct platform_device *pdev)
 	if (!g_isp_dev.ctx) {
 		CAM_ERR(CAM_ISP,
 			"Mem Allocation failed for ISP base context");
-		goto unregister;
+		goto err_depopulate;
 	}
 
 	g_isp_dev.ctx_isp = kcalloc(g_isp_dev.max_context,
@@ -216,13 +223,13 @@ static int cam_isp_dev_probe(struct platform_device *pdev)
 			"Mem Allocation failed for Isp private context");
 		kfree(g_isp_dev.ctx);
 		g_isp_dev.ctx = NULL;
-		goto unregister;
+		goto err_depopulate;
 	}
 
 	rc = cam_isp_hw_mgr_init(compat_str, &hw_mgr_intf, &iommu_hdl);
 	if (rc != 0) {
 		CAM_ERR(CAM_ISP, "Can not initialized ISP HW manager!");
-		goto kfree;
+		goto err_depopulate;
 	}
 
 	for (i = 0; i < g_isp_dev.max_context; i++) {
@@ -234,7 +241,7 @@ static int cam_isp_dev_probe(struct platform_device *pdev)
 			g_isp_dev.isp_device_type);
 		if (rc) {
 			CAM_ERR(CAM_ISP, "ISP context init failed!");
-			goto kfree;
+			goto err_depopulate;
 		}
 	}
 
@@ -243,7 +250,7 @@ static int cam_isp_dev_probe(struct platform_device *pdev)
 
 	if (rc) {
 		CAM_ERR(CAM_ISP, "ISP node init failed!");
-		goto kfree;
+		goto err_depopulate;
 	}
 
 	cam_smmu_set_client_page_fault_handler(iommu_hdl,
@@ -255,15 +262,17 @@ static int cam_isp_dev_probe(struct platform_device *pdev)
 
 	return 0;
 
-kfree:
+err_depopulate:
+	devm_of_platform_depopulate(&pdev->dev);
+
+unregister:
+	rc = cam_subdev_remove(&g_isp_dev.sd);
+err:
 	kfree(g_isp_dev.ctx);
 	g_isp_dev.ctx = NULL;
 	kfree(g_isp_dev.ctx_isp);
 	g_isp_dev.ctx_isp = NULL;
 
-unregister:
-	rc = cam_subdev_remove(&g_isp_dev.sd);
-err:
 	return rc;
 }
 

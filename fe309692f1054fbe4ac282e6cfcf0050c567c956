@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85066b8_1ccc5473",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T00:11:20Z",
+      "side": 1,
+      "message": "Ah, looks like this maintainer sends patches to the next level via email, not via pull request. ...so the git hash won\u0027t be stable till it gets to Greg\u0027s tree. We can re-pick it in a few days.",
+      "revId": "fe309692f1054fbe4ac282e6cfcf0050c567c956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

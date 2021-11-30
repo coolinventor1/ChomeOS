@@ -70,6 +70,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead7162e_02606fbe",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-30T17:55:41Z",
+      "side": 0,
+      "message": "that\u0027s intentional, as the underlying code went upstream without a CONFIG_*. see: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3290320",
+      "parentUuid": "6891ef52_57eea81f",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 34
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69b92647_f9108c39",

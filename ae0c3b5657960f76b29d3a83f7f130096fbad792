@@ -121,6 +121,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "de9aaf4e_7bd99c4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-11-30T04:18:34Z",
+      "side": 1,
+      "message": "After doing the RK3399 video encoding stuff, I\u0027m leaning towards not backporting all the extra stuff. There\u0027s going to be more needless conflicts for things that aren\u0027t going upstream, and also make the code diverge more from where they were cherry-picked from.\n\n\u003e Since chromeos-5.15 is out now: maybe a compromise is to cherry-pick/port this stuff to chromeos-5.15 and land it there too.\n\nSure, but will it get any testing?\nIt should apply cleanly. All the extra commits I listed are in v5.14.",
+      "parentUuid": "aca13e16_8d504917",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "ae0c3b5657960f76b29d3a83f7f130096fbad792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2abb28e5_2075902e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

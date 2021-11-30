@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c72c09bc_0c3944d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-11-30T07:25:45Z",
+      "side": 1,
+      "message": "A side note: this patch doesn\u0027t seem to fix anything important, and does not appear to be in any sort of conflicts with later changes.",
+      "revId": "5ce63e983c139a6f30e46378e2c4c29d65fcc2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

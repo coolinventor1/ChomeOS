@@ -129,7 +129,7 @@ struct cam_custom_hw_mgr {
 /**
  * cam_custom_hw_mgr_init()
  *
- * @brief:              Initialize the Custom hardware manger. This is the
+ * @brief:              Initialize the Custom hardware manager. This is the
  *                      etnry functinon for the Cust HW manager.
  *
  * @of_node:            Device node

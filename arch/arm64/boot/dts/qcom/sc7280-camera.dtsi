@@ -840,9 +840,9 @@
 			reg-cam-base = <0xb3000>;
 			interrupt-names = "csid0";
 			interrupts = <GIC_SPI 464 IRQ_TYPE_EDGE_RISING>;
-			regulator-names = "camss", "ife0";
 			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
 					<&camcc CAM_CC_IFE_0_GDSC>;
+			power-domain-names = "titan_top", "ife0";
 			clock-names =
 				"ife_csid_clk_src",
 				"ife_csid_clk",
@@ -875,9 +875,9 @@
 			reg-cam-base = <0xba000>;
 			interrupt-names = "csid1";
 			interrupts = <GIC_SPI 466 IRQ_TYPE_EDGE_RISING>;
-			regulator-names = "camss", "ife1";
 			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
 					<&camcc CAM_CC_IFE_1_GDSC>;
+			power-domain-names = "titan_top", "ife1";
 			clock-names =
 				"ife_csid_clk_src",
 				"ife_csid_clk",
@@ -910,9 +910,9 @@
 			reg-cam-base = <0xc1000>;
 			interrupt-names = "csid2";
 			interrupts = <GIC_SPI 640 IRQ_TYPE_EDGE_RISING>;
-			regulator-names = "camss", "ife2";
 			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
 					<&camcc CAM_CC_IFE_2_GDSC>;
+			power-domain-names = "titan_top", "ife2";
 			clock-names =
 				"ife_csid_clk_src",
 				"ife_csid_clk",
@@ -1007,9 +1007,9 @@
 			reg-cam-base = <0xaf000>;
 			interrupt-names = "ife0";
 			interrupts = <GIC_SPI 465 IRQ_TYPE_EDGE_RISING>;
-			regulator-names = "camss", "ife0";
 			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
 					<&camcc CAM_CC_IFE_0_GDSC>;
+			power-domain-names = "titan_top", "ife0";
 			clock-names =
 				"ife_clk_src",
 				"ife_clk",
@@ -1040,9 +1040,9 @@
 			reg-cam-base = <0xb6000>;
 			interrupt-names = "ife1";
 			interrupts = <GIC_SPI 467 IRQ_TYPE_EDGE_RISING>;
-			regulator-names = "camss", "ife1";
 			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
 					<&camcc CAM_CC_IFE_1_GDSC>;
+			power-domain-names = "titan_top", "ife1";
 			clock-names =
 				"ife_clk_src",
 				"ife_clk",
@@ -1075,6 +1075,7 @@
 			interrupts = <GIC_SPI 641 IRQ_TYPE_EDGE_RISING>;
 			power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>,
 					<&camcc CAM_CC_IFE_2_GDSC>;
+			power-domain-names = "titan_top", "ife2";
 			clock-names =
 				"ife_clk_src",
 				"ife_clk",

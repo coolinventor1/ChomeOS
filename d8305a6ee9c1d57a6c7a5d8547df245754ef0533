@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "d8305a6ee9c1d57a6c7a5d8547df245754ef0533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3ae71b_2e0487fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T22:32:41Z",
+      "side": 1,
+      "message": "I had some small nits upstream. Please fix/repost, then we can land.",
+      "revId": "d8305a6ee9c1d57a6c7a5d8547df245754ef0533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -68,6 +68,24 @@
       "parentUuid": "45adb214_b5c31844",
       "revId": "3c0b78e7f9ebf54fbfcc594280d3a7947e7f4a91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2452a3_5adf86c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-11-30T02:24:44Z",
+      "side": 1,
+      "message": "Whether I need to fix it then submit patch again?",
+      "parentUuid": "92f77745_3107681d",
+      "revId": "3c0b78e7f9ebf54fbfcc594280d3a7947e7f4a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

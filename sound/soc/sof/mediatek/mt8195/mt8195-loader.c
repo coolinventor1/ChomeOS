@@ -1,73 +1,56 @@
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
 //
-// Copyright 2021 Mediatek
+// Copyright (c) 2021 Mediatek Corporation. All rights reserved.
 //
 // Author: YC Hung <yc.hung@mediatek.com>
 //
 // Hardware interface for mt8195 DSP code loader
 
-#include <linux/firmware.h>
-#include <linux/of_platform.h>
-#include <linux/of_address.h>
-#include <linux/of_irq.h>
-#include <linux/pm_domain.h>
-#include <linux/delay.h>
-
-#include <linux/module.h>
 #include <sound/sof.h>
-#include <sound/sof/xtensa.h>
 #include "mt8195.h"
+#include "../../ops.h"
 
-void hifixdsp_boot_sequence(u32 boot_addr)
+void sof_hifixdsp_boot_sequence(struct snd_sof_dev *sdev, u32 boot_addr)
 {
-	u32 val;
-
 	/* ADSP bootup base */
-	writel(boot_addr, DSP_ALTRESETVEC);
+	snd_sof_dsp_write(sdev, DSP_REG_BAR, DSP_ALTRESETVEC, boot_addr);
 
 	/* pull high RunStall (set bit3 to 1) */
-	val = readl(DSP_RESET_SW);
-	val |= (0x1 << RUNSTALL);
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
+				ADSP_RUNSTALL, ADSP_RUNSTALL);
 
 	/* pull high StatVectorSel to use AltResetVec (set bit4 to 1) */
-	val = readl(DSP_RESET_SW);
-	val |= (0x1 << STATVECTOR_SEL);
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
+				DSP_RESET_SW, DSP_RESET_SW);
 
-	/* toggle  Dreset & BReset */
+	/* toggle  DReset & BReset */
 	/* pull high DReset & BReset */
-	val = readl(DSP_RESET_SW);
-	val |= (0x1 << BRESET_SW) | (0x1 << DRESET_SW);
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
+				ADSP_BRESET_SW | ADSP_DRESET_SW,
+				ADSP_BRESET_SW | ADSP_DRESET_SW);
 
 	/* pull low DReset & BReset */
-	val = readl(DSP_RESET_SW);
-	val &= ~((u32)((0x1 << BRESET_SW) | (0x1 << DRESET_SW)));
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
+				ADSP_BRESET_SW | ADSP_DRESET_SW,
+				0);
 
 	/* Enable PDebug */
-	val = readl(DSP_PDEBUGBUS0);
-	val |= (0x1 << PDEBUG_ENABLE);
-	writel(val, DSP_PDEBUGBUS0);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_PDEBUGBUS0,
+				PDEBUG_ENABLE,
+				PDEBUG_ENABLE);
 
 	/* release RunStall (set bit3 to 0) */
-	val = readl(DSP_RESET_SW);
-	val &= ~((u32)(0x1 << RUNSTALL));
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
+				ADSP_RUNSTALL, 0);
 }
 
-void hifixdsp_shutdown(void)
+void sof_hifixdsp_shutdown(struct snd_sof_dev *sdev)
 {
-	u32 val;
-
 	/* Clear to 0 firstly */
-	val = 0x0;
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_write(sdev, DSP_REG_BAR, DSP_RESET_SW, 0x0);
 
 	/* RUN_STALL pull high again to reset */
-	val = readl(DSP_RESET_SW);
-	val |= (0x1 << RUNSTALL);
-	writel(val, DSP_RESET_SW);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, DSP_RESET_SW,
+				ADSP_RUNSTALL, ADSP_RUNSTALL);
 }
 

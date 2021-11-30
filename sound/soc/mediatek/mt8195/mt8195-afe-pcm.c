@@ -3188,10 +3188,6 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 		goto err_pm_put;
 	}
 
-#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
-	mt8195_afe_enable_main_clock(afe);
-#endif
-
 	/* register component */
 	ret = devm_snd_soc_register_component(dev, &mt8195_afe_component,
 					      NULL, 0);

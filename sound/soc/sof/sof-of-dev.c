@@ -11,11 +11,11 @@
 #include <sound/sof.h>
 
 #include "ops.h"
+#include "mediatek/mediatek-ops.h"
 
 extern struct snd_sof_dsp_ops sof_imx8_ops;
 extern struct snd_sof_dsp_ops sof_imx8x_ops;
 extern struct snd_sof_dsp_ops sof_imx8m_ops;
-extern struct snd_sof_dsp_ops sof_mt8195_ops;
 
 /* platform specific devices */
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_IMX8)
@@ -46,10 +46,10 @@ static struct sof_dev_desc sof_of_imx8mp_desc = {
 };
 #endif
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
-static struct sof_dev_desc sof_of_mt8195_desc = {
+static const struct sof_dev_desc sof_of_mt8195_desc = {
 	.no_ignore_machine = true,
-	.default_fw_path = "mt8195/sof",
-	.default_tplg_path = "mt8195/sof-tplg",
+	.default_fw_path = "mediatek/sof",
+	.default_tplg_path = "mediatek/sof-tplg",
 	.default_fw_filename = "sof-mt8195.ri",
 	.nocodec_tplg_filename = "sof-mt8195-nocodec.tplg",
 	.ops = &sof_mt8195_ops,
@@ -66,14 +66,12 @@ static const struct dev_pm_ops sof_of_pm = {
 
 static void sof_of_probe_complete(struct device *dev)
 {
-	/* allow runtime_pm */
-	pm_runtime_set_autosuspend_delay(dev, SND_SOF_SUSPEND_DELAY_MS);
-	pm_runtime_use_autosuspend(dev);
-	pm_runtime_set_active(dev);
-	pm_runtime_enable(dev);
-
-	pm_runtime_mark_last_busy(dev);
-	pm_runtime_put_autosuspend(dev);
+    /* allow runtime_pm */
+    pm_runtime_set_autosuspend_delay(dev, SND_SOF_SUSPEND_DELAY_MS);
+    pm_runtime_use_autosuspend(dev);
+    pm_runtime_mark_last_busy(dev);
+    pm_runtime_set_active(dev);
+    pm_runtime_enable(dev);
 }
 
 static int sof_of_probe(struct platform_device *pdev)

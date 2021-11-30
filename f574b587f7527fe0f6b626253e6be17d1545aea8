@@ -50,6 +50,23 @@
       "message": "Still infra failures, try again.",
       "revId": "f574b587f7527fe0f6b626253e6be17d1545aea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "396189bc_1b0484fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-11-30T06:48:28Z",
+      "side": 1,
+      "message": "Please switch to cr+2 in the next round, to make sure that the infra failures are counted as retries and don\u0027t fall under the radar.",
+      "revId": "f574b587f7527fe0f6b626253e6be17d1545aea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

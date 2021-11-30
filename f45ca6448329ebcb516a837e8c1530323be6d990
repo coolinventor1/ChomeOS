@@ -347,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "426b65e6_2fea2c25",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T18:18:19Z",
+      "side": 0,
+      "message": "Actually, you should manually remove this change since it looks like https://crrev.com/c/3308918 is already ready to land.",
+      "parentUuid": "64eb6334_36cc1517",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 23
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2b6bbd15_3bd26bf6",

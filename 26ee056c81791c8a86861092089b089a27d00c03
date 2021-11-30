@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ac4567_806bb4bf",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3645,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-11-30T23:02:24Z",
+      "side": 0,
+      "message": "This isn\u0027t the right place to fix this since this is timing out on a disconnect suspend bit.",
+      "revId": "26ee056c81791c8a86861092089b089a27d00c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

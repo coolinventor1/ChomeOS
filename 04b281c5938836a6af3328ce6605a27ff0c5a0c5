@@ -58,6 +58,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f99c7b2_29cd6ca3",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-11-30T21:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3039c387_25e93746",
+      "revId": "04b281c5938836a6af3328ce6605a27ff0c5a0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ce2e7b5_b247d439",
@@ -71,6 +89,30 @@
       "writtenOn": "2021-11-30T20:51:57Z",
       "side": 1,
       "message": "nit: \\n",
+      "range": {
+        "startLine": 760,
+        "startChar": 50,
+        "endLine": 760,
+        "endChar": 51
+      },
+      "revId": "04b281c5938836a6af3328ce6605a27ff0c5a0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8f50ce_0c31d4ed",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-11-30T21:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ce2e7b5_b247d439",
       "range": {
         "startLine": 760,
         "startChar": 50,
@@ -104,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4e63b7_06f0954d",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-11-30T21:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88825758_73522a2b",
+      "range": {
+        "startLine": 776,
+        "startChar": 10,
+        "endLine": 776,
+        "endChar": 28
+      },
+      "revId": "04b281c5938836a6af3328ce6605a27ff0c5a0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18111eb6_c169ece6",
@@ -117,6 +183,30 @@
       "writtenOn": "2021-11-30T20:51:57Z",
       "side": 1,
       "message": "nit: \\n",
+      "range": {
+        "startLine": 791,
+        "startChar": 50,
+        "endLine": 791,
+        "endChar": 51
+      },
+      "revId": "04b281c5938836a6af3328ce6605a27ff0c5a0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e047fd_219d2b28",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-11-30T21:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18111eb6_c169ece6",
       "range": {
         "startLine": 791,
         "startChar": 50,
@@ -150,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d17ef92_efc2b713",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-11-30T21:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c194bfc6_74392bba",
+      "range": {
+        "startLine": 799,
+        "startChar": 1,
+        "endLine": 799,
+        "endChar": 5
+      },
+      "revId": "04b281c5938836a6af3328ce6605a27ff0c5a0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3f22050_d1803937",
@@ -163,6 +277,24 @@
       "writtenOn": "2021-11-30T20:51:57Z",
       "side": 1,
       "message": "is hw_state always equal sw_state? I mean that in the general sense, not for this line",
+      "revId": "04b281c5938836a6af3328ce6605a27ff0c5a0c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc1e6d1_39ebd9b1",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-11-30T21:12:50Z",
+      "side": 1,
+      "message": "There can be systems where there may be an external slider hardware switch that may supercede / override the privacy-screen hw_status from sw_status. Ofcourse, we (chromeos) don\u0027t have such a switch. So for us, it is always equal.",
+      "parentUuid": "b3f22050_d1803937",
       "revId": "04b281c5938836a6af3328ce6605a27ff0c5a0c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

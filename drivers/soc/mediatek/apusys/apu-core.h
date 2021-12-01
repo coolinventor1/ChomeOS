@@ -15,4 +15,6 @@ int mdw_init(struct apusys_core_info *info);
 void mdw_exit(void);
 int apu_rproc_init(struct apusys_core_info *info);
 void apu_rproc_exit(void);
+int apu_mailbox_init(struct apusys_core_info *info);
+void apu_mailbox_exit(void);
 #endif

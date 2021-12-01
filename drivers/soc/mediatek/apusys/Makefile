@@ -10,7 +10,6 @@ apu-$(CONFIG_MTK_APU_DEBUG) += apu-pwr-dbg.o
 
 apu-objs += apu-rproc.o
 apu-objs += apu-ipi.o
-apu-objs += apu-mbox.o
 apu-objs += mtk-apu-mailbox.o
 apu-objs += mt81xx-plat.o
 apu-$(CONFIG_DEBUG_FS) += apu-sw-logger.o

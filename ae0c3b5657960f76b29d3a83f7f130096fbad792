@@ -169,6 +169,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1334dee8_4d64f77b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-01T18:13:40Z",
+      "side": 1,
+      "message": "Testing: well, *you* can do the initial test :)\n\nAnd once the 5.10 uprev is complete, we\u0027re likely to move -kernelnext to be a continuous-rebase kernel, where we\u0027ll test whatever you cherry-picked to 5.15+.\n\nIOW, we should at least make sure all our non-upstream stuff is in the latest, if we want to maintain chip support long-ish term. If we\u0027re just rebasing once and then throwing it all away...then I guess it doesn\u0027t matter.\n\nFor this particular patch, maybe it\u0027s fine to wait it out if it\u0027s a good upstream candidate.",
+      "parentUuid": "9c714ed0_5ee27fbd",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "ae0c3b5657960f76b29d3a83f7f130096fbad792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2abb28e5_2075902e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

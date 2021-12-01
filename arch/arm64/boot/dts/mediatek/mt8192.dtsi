@@ -2007,10 +2007,9 @@
 			mediatek,apusys-power = <&apusys_power>;
 			power-domains = <&apuspm 0>;
 			iommus = <&iommu_apu IOMMU_PORT_APU_DATA>;
-			interrupts = <GIC_SPI 393 IRQ_TYPE_LEVEL_HIGH 0>,
-				     <GIC_SPI 404 IRQ_TYPE_LEVEL_HIGH 0>;
-			interrupt-names = "apu_wdt",
-					  "mbox0_irq";
+			interrupts = <GIC_SPI 393 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupt-names = "apu_wdt";
+
 			mboxes = <&apu_mailbox 0>;
 
 			apu_ctrl {

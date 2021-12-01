@@ -16,7 +16,7 @@ die() {
 
 usage() {
 	cat <<-EOF
-	Usage: ${0##*/} [options] <oldconfig|olddefconfig|editconfig|genconfig>
+	Usage: ${0##*/} [options] <oldconfig|olddefconfig|editconfig>
 
 	Options:
 	  -f filter   Only attempt to edit configs which match filter.
@@ -142,11 +142,6 @@ build_one() {
 
 		make -j O="${O}" ARCH=${kernarch} "$@" savedefconfig
 		mv "${O}/defconfig" "${archconfdir}/${config}"
-		if [[ "${keep}" == "1" ]]; then
-			mv "${O}"/.config "CONFIGS/${arch}-${config}"
-			cp "${archconfdir}/${config}" \
-				"CONFIGS/${arch}-${config}.def"
-		fi
 	done
 
 	echo "Running splitconfig for ${arch}"
@@ -206,7 +201,6 @@ main() {
 	case ${mode} in
 	oldconfig|olddefconfig)  ;; # All is good
 	editconfig) ;; # All is good
-	genconfig)  ;; # All is good
 	*) usage "invalid/missing mode: ${mode}" ;;
 	esac
 
@@ -222,13 +216,6 @@ main() {
 
 	export tmpdir=$(mktemp -d)
 	trap cleanup EXIT
-
-	local keep=0
-	if [[ "${mode}" == "genconfig" ]]; then
-		keep=1
-		mode="olddefconfig"
-		mkdir -p CONFIGS
-	fi
 
 	mkdir -p build
 

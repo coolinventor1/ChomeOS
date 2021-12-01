@@ -2389,8 +2389,6 @@ static int cam_smmu_probe(struct platform_device *pdev)
 	int rc = 0;
 	struct device *dev = &pdev->dev;
 
-	pr_info("%s @@@@ driver probed successfully\n", KBUILD_MODNAME);
-
 	if (of_device_is_compatible(dev->of_node, "qcom,msm-cam-smmu")) {
 		rc = cam_alloc_smmu_context_banks(dev);
 		if (rc < 0) {
@@ -2435,8 +2433,6 @@ static int cam_smmu_probe(struct platform_device *pdev)
 		mutex_init(&iommu_cb_set.payload_list_lock);
 		INIT_LIST_HEAD(&iommu_cb_set.payload_list);
 	}
-
-	pr_info("%s @@@@ driver probed successfully: %d\n", KBUILD_MODNAME, rc);
 
 	return rc;
 }

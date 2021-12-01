@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05140eb_21f0ea58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-01T18:20:14Z",
+      "side": 1,
+      "message": "Hi,\n\ncould you please review the change set?\n\nThe implementation is based on following documents:\nhttps://docs.google.com/document/d/1ymePQIE3oCZstxkaZnOhoMHL_mxRDqK_1ji2TcZxl8E/edit?usp\u003dsharing\nhttps://www.spinics.net/lists/linux-input/msg61091.html\nhttps://www.usb.org/sites/default/files/hutrr63b_-_haptics_page_redline_0.pdf\n\nThe changes should be upstreamed, this is an internal review before sending a request for an external one.\n\nRegards,\nAngela",
+      "revId": "824053cb53b79fcb4d4eed7ad77f01086542ac9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

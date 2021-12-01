@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42bf8d2_f7fe479f",
+        "filename": "sound/soc/sof/sof-pci-dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1289009
+      },
+      "writtenOn": "2021-12-01T02:32:12Z",
+      "side": 1,
+      "message": "This topology will be used for factory test only.",
+      "revId": "dac3ca0d3c6012e15673e73ffd938044f72b3bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

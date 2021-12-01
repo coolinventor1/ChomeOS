@@ -16,6 +16,24 @@
       "message": "Can you re-upload with Change-id I7c7246d4dee240894df878a443d845b928a035d9 so that it matches the 5.10 version? This also isn\u0027t tagged properly with UPSTREAM.",
       "revId": "af7c7853854645767e337a35b790ea6325190455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795fe862_57769cf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525052
+      },
+      "writtenOn": "2021-12-01T13:02:20Z",
+      "side": 1,
+      "message": "I raised a different CL after resolving the conflicts and addressing the comments\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3310565\ncould you pls review that.",
+      "parentUuid": "a280aefb_d715301a",
+      "revId": "af7c7853854645767e337a35b790ea6325190455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

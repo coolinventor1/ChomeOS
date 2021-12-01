@@ -16,6 +16,24 @@
       "message": "This topology will be used for factory test only.",
       "revId": "dac3ca0d3c6012e15673e73ffd938044f72b3bee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a1d71a_da39ead9",
+        "filename": "sound/soc/sof/sof-pci-dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2021-12-01T22:31:03Z",
+      "side": 1,
+      "message": "\u003e This topology will be used for factory test only.\n\nBecause only 4 audio input device can be used to verifying 4 speaker component separately by cras\u0027s tool, that is why I need to use this \"sof-adl-max98360a-rt5682-4ch.tplg\" in felwinter of bray branch branch, and ONLY use it on factory branch.",
+      "parentUuid": "a42bf8d2_f7fe479f",
+      "revId": "dac3ca0d3c6012e15673e73ffd938044f72b3bee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

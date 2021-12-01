@@ -158,10 +158,17 @@ static int cam_lrme_dev_probe(struct platform_device *pdev)
 	}
 	node = (struct cam_node *)g_lrme_dev->sd.token;
 
+       /* Probe child nodes, before the call of "cam_lrme_hw_mgr_init" */
+	rc = devm_of_platform_populate(&pdev->dev);
+	if (rc) {
+		CAM_ERR(CAM_ISP, "Cannot initialize child nodes");
+		goto unregister;
+	}
+
 	rc = cam_lrme_hw_mgr_init(&hw_mgr_intf, cam_lrme_dev_buf_done_cb);
 	if (rc) {
 		CAM_ERR(CAM_LRME, "Can not initialized LRME HW manager");
-		goto unregister;
+		goto err_depopulate;
 	}
 
 	for (i = 0; i < CAM_CTX_MAX; i++) {
@@ -190,6 +197,8 @@ deinit_ctx:
 		if (cam_lrme_context_deinit(&g_lrme_dev->lrme_ctx[i]))
 			CAM_ERR(CAM_LRME, "LRME context %d deinit failed", i);
 	}
+err_depopulate:
+	devm_of_platform_depopulate(&pdev->dev);
 unregister:
 	if (cam_subdev_remove(&g_lrme_dev->sd))
 		CAM_ERR(CAM_LRME, "Failed in subdev remove");

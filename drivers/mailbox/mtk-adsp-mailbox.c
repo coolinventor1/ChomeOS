@@ -46,6 +46,7 @@ static irqreturn_t mtk_adsp_mbox_irq(int irq, void *data)
 static irqreturn_t mtk_adsp_mbox_isr(int irq, void *data)
 {
 	struct mbox_chan *chan = data;
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 
 	mbox_chan_received_data(chan, NULL);
 
@@ -145,18 +146,25 @@ static int mtk_adsp_mbox_probe(struct platform_device *pdev)
 		return ret;
 
 	platform_set_drvdata(pdev, priv);
-
 	return devm_mbox_controller_register(dev, &priv->mbox);
 }
 
+static const struct mtk_adsp_mbox_cfg mt8186_adsp_mbox_cfg = {
+        .set_in         = 0x00,
+        .set_out        = 0x04,
+        .clr_in         = 0x08,
+        .clr_out        = 0x0C,
+};
+
 static const struct mtk_adsp_mbox_cfg mt8195_adsp_mbox_cfg = {
-	.set_in		= 0x00,
-	.set_out	= 0x1c,
-	.clr_in		= 0x04,
-	.clr_out	= 0x20,
+        .set_in         = 0x00,
+        .set_out        = 0x1c,
+        .clr_in         = 0x04,
+        .clr_out        = 0x20,
 };
 
 static const struct of_device_id mtk_adsp_mbox_of_match[] = {
+	{ .compatible = "mediatek,mt8186-adsp-mbox", .data = &mt8186_adsp_mbox_cfg },
 	{ .compatible = "mediatek,mt8195-adsp-mbox", .data = &mt8195_adsp_mbox_cfg },
 	{},
 };

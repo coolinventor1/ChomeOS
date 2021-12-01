@@ -3,6 +3,7 @@
 #ifndef __MEDIATEK_OPS_H__
 #define __MEDIATEK_OPS_H__
 
+extern const struct snd_sof_dsp_ops sof_mt8186_ops;
 extern const struct snd_sof_dsp_ops sof_mt8195_ops;
 
 #endif

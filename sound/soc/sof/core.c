@@ -139,6 +139,7 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 {
 	struct snd_sof_pdata *plat_data = sdev->pdata;
 	int ret;
+	void __iomem *va_reg;
 
 	/* probe the DSP hardware */
 	ret = snd_sof_probe(sdev);
@@ -146,20 +147,23 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 		dev_err(sdev->dev, "error: failed to probe DSP %d\n", ret);
 		return ret;
 	}
-
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 	sdev->fw_state = SOF_FW_BOOT_PREPARE;
+	va_reg = devm_ioremap(sdev->dev, 0x1068013C,0x40);
 
+	/* TO-DO: hack */
 	/* check machine info */
-	ret = sof_machine_check(sdev);
+	// ret = sof_machine_check(sdev);
 	if (ret < 0) {
 		dev_err(sdev->dev, "error: failed to get machine info %d\n",
 			ret);
 		goto dsp_err;
 	}
-
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
+	/* TO-DO: hack */
 	/* set up platform component driver */
-	snd_sof_new_platform_drv(sdev);
-
+	//snd_sof_new_platform_drv(sdev);
+	printk("[%s][%d] Allen PC : 0x%x \n",__FUNCTION__,__LINE__,readl(va_reg));
 	/* register any debug/trace capabilities */
 	ret = snd_sof_dbg_init(sdev);
 	if (ret < 0) {
@@ -172,7 +176,7 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 			ret);
 		goto dbg_err;
 	}
-
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 	/* init the IPC */
 	sdev->ipc = snd_sof_ipc_init(sdev);
 	if (!sdev->ipc) {
@@ -180,7 +184,7 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 		dev_err(sdev->dev, "error: failed to init DSP IPC %d\n", ret);
 		goto ipc_err;
 	}
-
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 	/* load the firmware */
 	ret = snd_sof_load_firmware(sdev);
 	if (ret < 0) {
@@ -188,9 +192,10 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 			ret);
 		goto fw_load_err;
 	}
+		printk("[%s][%d] Allen PC : 0x%x \n",__FUNCTION__,__LINE__,readl(va_reg));
 
 	sdev->fw_state = SOF_FW_BOOT_IN_PROGRESS;
-
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 	/*
 	 * Boot the firmware. The FW boot status will be modified
 	 * in snd_sof_run_firmware() depending on the outcome.
@@ -201,42 +206,44 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 			ret);
 		goto fw_run_err;
 	}
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
+	// if (IS_ENABLED(CONFIG_SND_SOC_SOF_DEBUG_ENABLE_FIRMWARE_TRACE) ||
+	//     (sof_core_debug & SOF_DBG_ENABLE_TRACE)) {
+	// 	sdev->dtrace_is_supported = true;
 
-	if (IS_ENABLED(CONFIG_SND_SOC_SOF_DEBUG_ENABLE_FIRMWARE_TRACE) ||
-	    (sof_core_debug & SOF_DBG_ENABLE_TRACE)) {
-		sdev->dtrace_is_supported = true;
-
-		/* init DMA trace */
-		ret = snd_sof_init_trace(sdev);
-		if (ret < 0) {
-			/* non fatal */
-			dev_warn(sdev->dev,
-				 "warning: failed to initialize trace %d\n",
-				 ret);
-		}
-	} else {
-		dev_dbg(sdev->dev, "SOF firmware trace disabled\n");
-	}
-
+	// 	/* init DMA trace */
+	// 	ret = snd_sof_init_trace(sdev);
+	// 	if (ret < 0) {
+	// 		/* non fatal */
+	// 		dev_warn(sdev->dev,
+	// 			 "warning: failed to initialize trace %d\n",
+	// 			 ret);
+	// 	}
+	// } else {
+	// 	dev_dbg(sdev->dev, "SOF firmware trace disabled\n");
+	// }
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 	/* hereafter all FW boot flows are for PM reasons */
 	sdev->first_boot = false;
+	printk("[%s][%d] Allen PC : 0x%x \n",__FUNCTION__,__LINE__,readl(va_reg));
 
 	/* now register audio DSP platform driver and dai */
-	ret = devm_snd_soc_register_component(sdev->dev, &sdev->plat_drv,
-					      sof_ops(sdev)->drv,
-					      sof_ops(sdev)->num_drv);
-	if (ret < 0) {
-		dev_err(sdev->dev,
-			"error: failed to register DSP DAI driver %d\n", ret);
-		goto fw_trace_err;
-	}
+	// ret = devm_snd_soc_register_component(sdev->dev, &sdev->plat_drv,
+	// 				      sof_ops(sdev)->drv,
+	// 				      sof_ops(sdev)->num_drv);
+	// if (ret < 0) {
+	// 	dev_err(sdev->dev,
+	// 		"error: failed to register DSP DAI driver %d\n", ret);
+	// 	goto fw_trace_err;
+	// }
 
-	ret = snd_sof_machine_register(sdev, plat_data);
-	if (ret < 0) {
-		dev_err(sdev->dev,
-			"error: failed to register machine driver %d\n", ret);
-		goto fw_trace_err;
-	}
+	// ret = snd_sof_machine_register(sdev, plat_data);
+	// if (ret < 0) {
+	// 	dev_err(sdev->dev,
+	// 		"error: failed to register machine driver %d\n", ret);
+	// 	goto fw_trace_err;
+	// }
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 
 	/*
 	 * Some platforms in SOF, ex: BYT, may not have their platform PM
@@ -250,11 +257,14 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 		plat_data->sof_probe_complete(sdev->dev);
 
 	sdev->probe_completed = true;
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
+
+	printk("[%s][%d] Allen PC : 0x%x \n",__FUNCTION__,__LINE__,readl(va_reg));
 
 	return 0;
 
-fw_trace_err:
-	snd_sof_free_trace(sdev);
+//fw_trace_err:
+//	snd_sof_free_trace(sdev);
 fw_run_err:
 	snd_sof_fw_unload(sdev);
 fw_load_err:

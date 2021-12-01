@@ -257,6 +257,8 @@ static inline void snd_sof_ipc_dump(struct snd_sof_dev *sdev)
 static inline void snd_sof_dsp_write(struct snd_sof_dev *sdev, u32 bar,
 				     u32 offset, u32 value)
 {
+
+	printk("[%s][%d] Allen [%d] 0x%x + 0x%x  \n",__FUNCTION__,__LINE__,bar,sdev->bar[bar], offset);
 	if (sof_ops(sdev)->write) {
 		sof_ops(sdev)->write(sdev, sdev->bar[bar] + offset, value);
 		return;

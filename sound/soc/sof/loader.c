@@ -577,6 +577,8 @@ int snd_sof_parse_module_memcpy(struct snd_sof_dev *sdev,
 		case SOF_FW_BLK_TYPE_SRAM:
 			offset = block->offset;
 			bar = snd_sof_dsp_get_bar_index(sdev, block->type);
+			printk("[%s][%d] Allen  bar  0x%x \n",__FUNCTION__,__LINE__,bar);
+
 			if (bar < 0) {
 				dev_err(sdev->dev,
 					"error: no BAR mapping for block type 0x%x\n",
@@ -853,25 +855,27 @@ int snd_sof_run_firmware(struct snd_sof_dev *sdev)
 	ret = wait_event_timeout(sdev->boot_wait,
 				 sdev->fw_state > SOF_FW_BOOT_IN_PROGRESS,
 				 msecs_to_jiffies(sdev->boot_timeout));
+	/* TO DO*/
 	if (ret == 0) {
 		dev_err(sdev->dev, "error: firmware boot failure\n");
 		snd_sof_dsp_dbg_dump(sdev, SOF_DBG_DUMP_REGS | SOF_DBG_DUMP_MBOX |
 			SOF_DBG_DUMP_TEXT | SOF_DBG_DUMP_PCI | SOF_DBG_DUMP_FORCE_ERR_LEVEL);
 		sdev->fw_state = SOF_FW_BOOT_FAILED;
-		return -EIO;
+		//return -EIO;
 	}
 
-	if (sdev->fw_state == SOF_FW_BOOT_COMPLETE)
-		dev_dbg(sdev->dev, "firmware boot complete\n");
-	else
-		return -EIO; /* FW boots but fw_ready op failed */
+	// if (sdev->fw_state == SOF_FW_BOOT_COMPLETE)
+	// 	dev_dbg(sdev->dev, "firmware boot complete\n");
+	// else
+	// 	return -EIO; /* FW boots but fw_ready op failed */
 
 	/* perform post fw run operations */
 	ret = snd_sof_dsp_post_fw_run(sdev);
 	if (ret < 0) {
 		dev_err(sdev->dev, "error: failed post fw run op\n");
-		return ret;
+		//return ret;
 	}
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 
 	return 0;
 }

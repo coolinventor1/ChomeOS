@@ -45,6 +45,15 @@ static struct sof_dev_desc sof_of_imx8mp_desc = {
 	.ops = &sof_imx8m_ops,
 };
 #endif
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8186)
+static const struct sof_dev_desc sof_of_mt8186_desc = {
+	.default_fw_path = "mediatek/sof",
+	.default_tplg_path = "mediatek/sof-tplg",
+	.default_fw_filename = "sof-mt8186.ri",
+	//.nocodec_tplg_filename = "sof-mt8186-nocodec.tplg",
+	.ops = &sof_mt8186_ops,
+};
+#endif
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
 static const struct sof_dev_desc sof_of_mt8195_desc = {
 	.default_fw_path = "mediatek/sof",
@@ -128,6 +137,9 @@ static const struct of_device_id sof_of_ids[] = {
 #endif
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_IMX8M)
 	{ .compatible = "fsl,imx8mp-dsp", .data = &sof_of_imx8mp_desc},
+#endif
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8186)
+	{ .compatible = "mediatek,mt8186-dsp", .data = &sof_of_mt8186_desc},
 #endif
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
 	{ .compatible = "mediatek,mt8195-dsp", .data = &sof_of_mt8195_desc},

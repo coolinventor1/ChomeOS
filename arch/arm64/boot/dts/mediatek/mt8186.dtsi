@@ -204,15 +204,30 @@
 		device_type = "memory";
 		reg = <0 0x40000000 0 0x3e605000>;
 	};
+
+        reserved_memory: reserved-memory {
+                #address-cells = <2>;
+                #size-cells = <2>;
+                ranges;
+
+                adsp_mem_reserved: adsp_mem_region {
+                        compatible = "mediatek,adsp-reserved-memory";
+                        no-map;
+                        reg = <0 0x60000000 0 0x500000>;
+                };
+
+                adsp_dma_mem_reserved: adsp_dma_mem_region {
+                        compatible = "shared-dma-pool";
+                        reg = <0 0x60500000 0 0x500000>;
+                        no-map;
+                };
+        };
+
 	psci {
 		compatible      = "arm,psci-1.0";
 		method          = "smc";
 	};
-	reserved_memory: reserved-memory {
-		#address-cells = <2>;
-		#size-cells = <2>;
-		ranges;
-	};
+
 	gic: interrupt-controller {
 		compatible = "arm,gic-v3";
 		#interrupt-cells = <3>;
@@ -1087,7 +1102,7 @@
 		reg = <0 0x1c000000 0 0x1000>;
 		#clock-cells = <1>;
 	};
-	
+
 	larb20: smi@1c00f000 {
 		compatible = "mediatek,mt8186-smi-larb";
 		reg = <0 0x1c00f000 0 0x1000>;
@@ -1107,6 +1122,39 @@
 		clock-names = "apb", "smi";
 		power-domains = <&spm MT8186_POWER_DOMAIN_IPE>;
 	};
+
+    adsp: adsp@10680000 {
+            compatible = "mediatek,mt8186-dsp";
+            reg = <0 0x10680000 0 0x2000>,
+                  <0 0x10800000 0 0x100000>;
+            reg-names = "cfg", "sram";
+            interrupts = <GIC_SPI 359 IRQ_TYPE_LEVEL_HIGH>;
+            interrupt-names = "wdt";
+            clocks = <&topckgen CLK_TOP_AUDIODSP>,
+                     <&topckgen CLK_TOP_ADSP_BUS>;
+            clock-names = "audiodsp_sel",
+                     "adsp_bus_sel";
+            memory-region = <&adsp_dma_mem_reserved>,
+                                    <&adsp_mem_reserved>;
+            power-domains = <&spm MT8186_POWER_DOMAIN_ADSP_TOP>;
+            mbox-names = "mbox0", "mbox1";
+            mboxes = <&adsp_mailbox0>, <&adsp_mailbox1>;
+    };
+
+    adsp_mailbox0: mailbox@0x10686000 {
+            compatible = "mediatek,mt8186-adsp-mbox";
+            #mbox-cells = <0>;
+            reg = <0 0x10686100 0 0x1000>;
+            interrupts = <GIC_SPI 361 IRQ_TYPE_LEVEL_HIGH>;
+    };
+
+    adsp_mailbox1: mailbox@0x10687000 {
+            compatible = "mediatek,mt8186-adsp-mbox";
+            #mbox-cells = <0>;
+            reg = <0 0x10687100 0 0x1000>;
+            interrupts = <GIC_SPI 362 IRQ_TYPE_LEVEL_HIGH>;
+    };
+
 	bring-up {
 		compatible = "mediatek,clk-bring-up";
 		clocks = <&infracfg_ao CLK_INFRA_AO_UART0>,

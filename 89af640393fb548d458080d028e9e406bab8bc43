@@ -22,6 +22,30 @@
       },
       "revId": "89af640393fb548d458080d028e9e406bab8bc43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeb1c0aa_da240f47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2021-12-01T02:51:37Z",
+      "side": 1,
+      "message": "Test extend desktop on external monitor ok.\nOn the test DUT, I can see the extended desktop on external monitor, and able to select different resolutions from list of 1440x576, 1440x480, 1280x720, ... 640x480.",
+      "parentUuid": "db0a1e0e_87755af8",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "89af640393fb548d458080d028e9e406bab8bc43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

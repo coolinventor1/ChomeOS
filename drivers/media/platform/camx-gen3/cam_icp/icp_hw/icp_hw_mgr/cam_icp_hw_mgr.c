@@ -2844,21 +2844,18 @@ static int cam_icp_allocate_qdss_mem(void)
 static int cam_icp_get_io_mem_info(void)
 {
 	int rc;
-	size_t len, discard_iova_len;
-	dma_addr_t iova, discard_iova_start;
+	size_t len;
+	dma_addr_t iova;
 
 	rc = cam_smmu_get_io_region_info(icp_hw_mgr.iommu_hdl,
-		&iova, &len, &discard_iova_start, &discard_iova_len);
+		&iova, &len);
 	if (rc)
 		return rc;
 
 	icp_hw_mgr.hfi_mem.io_mem.iova_len = len;
 	icp_hw_mgr.hfi_mem.io_mem.iova_start = iova;
-	icp_hw_mgr.hfi_mem.io_mem.discard_iova_start = discard_iova_start;
-	icp_hw_mgr.hfi_mem.io_mem.discard_iova_len = discard_iova_len;
 
-	CAM_DBG(CAM_ICP, "iova: %llx, len: %zu discard iova %llx len %llx",
-		iova, len, discard_iova_start, discard_iova_len);
+	CAM_DBG(CAM_ICP, "iova: %llx, len: %zu", iova, len);
 
 	return rc;
 }
@@ -4792,9 +4789,7 @@ static void cam_icp_mgr_print_io_bufs(struct cam_packet *packet,
 				io_cfg[i].format,
 				io_cfg[i].direction);
 
-			mmu_hdl = cam_mem_is_secure_buf(
-				io_cfg[i].mem_handle[j]) ? sec_mmu_hdl :
-				iommu_hdl;
+			mmu_hdl = iommu_hdl;
 			rc = cam_mem_get_io_buf(io_cfg[i].mem_handle[j],
 				mmu_hdl, &iova_addr, &src_buf_size);
 			if (rc < 0) {
@@ -6193,12 +6188,6 @@ int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 		goto icp_get_hdl_failed;
 	}
 
-	rc = cam_smmu_get_handle("cam-secure", &icp_hw_mgr.iommu_sec_hdl);
-	if (rc) {
-		CAM_ERR(CAM_ICP, "get secure mmu handle failed: %d", rc);
-		goto secure_hdl_failed;
-	}
-
 	rc = cam_icp_mgr_create_wq();
 	if (rc) {
 		CAM_ERR(CAM_ICP, "cam_icp_mgr_create_wq fail: rc=%d", rc);
@@ -6212,9 +6201,6 @@ int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 	return rc;
 
 icp_wq_create_failed:
-	cam_smmu_destroy_handle(icp_hw_mgr.iommu_sec_hdl);
-	icp_hw_mgr.iommu_sec_hdl = -1;
-secure_hdl_failed:
 	cam_smmu_destroy_handle(icp_hw_mgr.iommu_hdl);
 	icp_hw_mgr.iommu_hdl = -1;
 icp_get_hdl_failed:

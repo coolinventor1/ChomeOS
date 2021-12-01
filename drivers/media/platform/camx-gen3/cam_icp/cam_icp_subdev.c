@@ -197,11 +197,18 @@ static int cam_icp_probe(struct platform_device *pdev)
 
 	node = (struct cam_node *) g_icp_dev.sd.token;
 
+	/* Probe child nodes, before the call of "cam_icp_hw_mgr_init" */
+	rc = devm_of_platform_populate(&pdev->dev);
+	if (rc) {
+		CAM_ERR(CAM_ISP, "Cannot initialize child nodes");
+		goto hw_alloc_fail;
+	}
+
 	hw_mgr_intf = kzalloc(sizeof(*hw_mgr_intf), GFP_KERNEL);
 	if (!hw_mgr_intf) {
 		rc = -ENOMEM;
 		CAM_ERR(CAM_ICP, "Memory allocation fail");
-		goto hw_alloc_fail;
+		goto err_depopulate;
 	}
 
 	rc = cam_icp_hw_mgr_init(pdev->dev.of_node, (uint64_t *)hw_mgr_intf,
@@ -243,6 +250,8 @@ ctx_fail:
 		cam_icp_context_deinit(&g_icp_dev.ctx_icp[i]);
 hw_init_fail:
 	kfree(hw_mgr_intf);
+err_depopulate:
+	devm_of_platform_depopulate(&pdev->dev);
 hw_alloc_fail:
 	cam_subdev_remove(&g_icp_dev.sd);
 probe_fail:

@@ -149,11 +149,18 @@ static int cam_jpeg_dev_probe(struct platform_device *pdev)
 	}
 	node = (struct cam_node *)g_jpeg_dev.sd.token;
 
+       /* Probe child nodes, before the call of "cam_jpeg_hw_mgr_init" */
+       rc = devm_of_platform_populate(&pdev->dev);
+       if (rc) {
+               CAM_ERR(CAM_ISP, "Cannot initialize child nodes");
+               goto unregister;
+       }
+
 	rc = cam_jpeg_hw_mgr_init(pdev->dev.of_node,
 		(uint64_t *)&hw_mgr_intf, &iommu_hdl);
 	if (rc) {
 		CAM_ERR(CAM_JPEG, "Can not initialize JPEG HWmanager %d", rc);
-		goto unregister;
+		goto err_depopulate;
 	}
 
 	for (i = 0; i < CAM_JPEG_CTX_MAX; i++) {
@@ -188,6 +195,8 @@ ctx_init_fail:
 	for (--i; i >= 0; i--)
 		if (cam_jpeg_context_deinit(&g_jpeg_dev.ctx_jpeg[i]))
 			CAM_ERR(CAM_JPEG, "deinit fail %d %d", i, rc);
+err_depopulate:
+       devm_of_platform_depopulate(&pdev->dev);
 unregister:
 	if (cam_subdev_remove(&g_jpeg_dev.sd))
 		CAM_ERR(CAM_JPEG, "remove fail %d", rc);

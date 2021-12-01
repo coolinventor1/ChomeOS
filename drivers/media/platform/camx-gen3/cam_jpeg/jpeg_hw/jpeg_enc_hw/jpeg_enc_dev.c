@@ -64,7 +64,7 @@ static int cam_jpeg_enc_remove(struct platform_device *pdev)
 	struct cam_hw_info *jpeg_enc_dev = NULL;
 	struct cam_hw_intf *jpeg_enc_dev_intf = NULL;
 	struct cam_jpeg_enc_device_core_info *core_info = NULL;
-	int rc;
+	int rc = -ENODEV;
 
 	jpeg_enc_dev_intf = platform_get_drvdata(pdev);
 	if (!jpeg_enc_dev_intf) {

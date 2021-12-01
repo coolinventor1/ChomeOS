@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50fd1801_35734404",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-01T03:52:13Z",
+      "side": 0,
+      "message": "MTK isp related configs can be dropped in 5.15 as this is needed for kukui uprev currently. We\u0027ll add back if needed in the future.",
+      "parentUuid": "360e903e_32cd5dfb",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 17
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6891ef52_57eea81f",
@@ -117,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bfe5598_b24853bc",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-01T03:52:13Z",
+      "side": 0,
+      "message": "Same reason for mtk isp",
+      "parentUuid": "69b92647_f9108c39",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 33
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ced3a78_b3fdc51a",
@@ -130,6 +178,30 @@
       "writtenOn": "2021-11-30T17:37:29Z",
       "side": 0,
       "message": "Doesn\u0027t vanish for me. Please double-check.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 31
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9cdbcb5_cb4b74a5",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-01T03:52:13Z",
+      "side": 0,
+      "message": "Driver is ported to 5.15. But it\u0027s ok if this is removed as this is also only used for mt8183 uprev. But given that the TEST\u003d said this is tested on jacuzzi, I think we can keep this?",
+      "parentUuid": "9ced3a78_b3fdc51a",
       "range": {
         "startLine": 6,
         "startChar": 0,

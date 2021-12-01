@@ -66,6 +66,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "08ab4d7b_fba563b6",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-12-01T14:00:21Z",
+      "side": 1,
+      "message": "I did the following steps:\n\n1. Ran a `repo sync` in the entire CrOS tree to ensure I have latest sources without any local modifications.\n\n2. Made sure I\u0027m running the latest cros/chromeos-5.15 branch, currently at commit eaec5aec85 (\"FROMGIT: drm/msm/a6xx: Allocate enough space for GMU registers\") without any local changes.\n\n3. Run git clean -fd and make mrproper just to make sure everything is clean.\n\n4. Ran the normalization and many of these issues got fixed.\n\nThanks! I\u0027ve updated the review.",
+      "parentUuid": "05fe79b0_2e73a270",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "f4d2639aff2dbd4f005bf9a325a5b0c0c109886c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a1010f0e_1bda5166",
         "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
         "patchSetId": 1

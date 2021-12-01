@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "215ec914_0fc47335",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-12-01T14:00:21Z",
+      "side": 0,
+      "message": "Thanks for confirming.",
+      "parentUuid": "50fd1801_35734404",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 17
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6891ef52_57eea81f",
@@ -212,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93701a7_45713f7d",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-12-01T14:00:21Z",
+      "side": 0,
+      "message": "Yes we can keep it. After rebasing to latest HEAD this doesn\u0027t vanish anymore, so nothing to do here.",
+      "parentUuid": "e9cdbcb5_cb4b74a5",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 31
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef64a941_607c074d",
@@ -225,6 +273,30 @@
       "writtenOn": "2021-11-30T17:37:29Z",
       "side": 0,
       "message": "Doesn\u0027t vanish for me. Please double-check.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6fc4d6c_d2187327",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-12-01T14:00:21Z",
+      "side": 0,
+      "message": "Went away after `repo sync`ing to the latest cros branch HEAD.",
+      "parentUuid": "ef64a941_607c074d",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -445,6 +517,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "049ebb30_d1602ec8",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-12-01T14:00:21Z",
+      "side": 0,
+      "message": "Thanks, that change landed and I rebased on top of it so this got fixed without requiring intervention on my part.",
+      "parentUuid": "426b65e6_2fea2c25",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 23
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2b6bbd15_3bd26bf6",
         "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
         "patchSetId": 1
@@ -479,6 +575,30 @@
       "writtenOn": "2021-11-30T17:37:29Z",
       "side": 0,
       "message": "Looks like we didn\u0027t pull \u003chttps://crrev.com/c/3203377\u003e in. jkardatzke@google.com juston.li@intel.com FYI",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "f45ca6448329ebcb516a837e8c1530323be6d990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c87c677a_b8c220bf",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1474527
+      },
+      "writtenOn": "2021-12-01T14:00:21Z",
+      "side": 0,
+      "message": "I\u0027m guessing it\u0027s ok to drop this then until (if) it lands again? Please re-open ifyou need me to take any action on this. Thanks!",
+      "parentUuid": "203b81ab_600746cc",
       "range": {
         "startLine": 40,
         "startChar": 0,

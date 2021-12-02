@@ -568,8 +568,9 @@ static phys_addr_t mtk_iommu_iova_to_phys(struct iommu_domain *domain,
 
 static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
 {
+	unsigned int flag = DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS;
 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
-	struct mtk_iommu_data *data;
+	struct mtk_iommu_data *data, *curdata;
 	struct device_link *link;
 	struct device *larbdev;
 	unsigned int larbid;
@@ -583,10 +584,21 @@ static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
 		/* Link the consumer device with the smi-larb device(supplier)*/
 		larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
 		larbdev = data->larb_imu[larbid].dev;
-		link = device_link_add(dev, larbdev,
-				DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
+		link = device_link_add(dev, larbdev, flag);
 		if (!link)
 			dev_err(dev, "Unable to link %s\n", dev_name(larbdev));
+	}
+
+	if (data->plat_data->is_apu) {
+		/*
+		 * The APU IOMMU HWs must work together. The consumer device
+		 * must connect with all the apu iommu HWs at the same time.
+		 */
+		for_each_m4u(curdata, data->plat_data->hw_list) {			
+			link = device_link_add(dev, curdata->dev, flag);
+			if (!link)
+				dev_err(dev, "Unable to link %s\n", dev_name(curdata->dev));
+		}
 	}
 	return &data->iommu;
 }
@@ -607,6 +619,11 @@ static void mtk_iommu_release_device(struct device *dev)
 		larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
 		larbdev = data->larb_imu[larbid].dev;
 		device_link_remove(dev, larbdev);
+	}
+
+	if (data->plat_data->is_apu) {
+		for_each_m4u(data, data->plat_data->hw_list)
+			device_link_remove(dev, data->dev);
 	}
 
 	iommu_fwspec_free(dev);
@@ -869,35 +886,8 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 			return PTR_ERR(data->bclk);
 	}
 
-	if (data->plat_data->is_apu) {
-		struct device_node *apupower_node;
-		struct platform_device *apudev;
-		struct device_link *link;
-
-		apupower_node = of_find_compatible_node(
-					NULL, NULL, "mediatek,apusys-power");
-		if (!apupower_node) {
-			dev_warn(dev, "Can't find apu power node!\n");
-			return -EINVAL;
-		}
-
-		if (!of_device_is_available(apupower_node)) {
-			of_node_put(apupower_node);
-			goto skip_smi;
-		}
-
-		apudev = of_find_device_by_node(apupower_node);
-		if (!apudev) {
-			of_node_put(apupower_node);
-			return -EPROBE_DEFER;
-		}
-		link = device_link_add(&apudev->dev, dev, DL_FLAG_PM_RUNTIME);
-		if (!link)
-			dev_err(dev, "Unable link %s.\n", apudev->name);
-
-		of_node_put(apupower_node);
+	if (data->plat_data->is_apu)
 		goto skip_smi;
-	}
 
 	larb_nr = of_count_phandle_with_args(dev->of_node,
 					     "mediatek,larbs", NULL);

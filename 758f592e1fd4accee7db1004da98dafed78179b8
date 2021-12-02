@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c3d6d83_3e3b5e17",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-02T18:59:39Z",
+      "side": 1,
+      "message": "\u003e Can PID reuse really get you? I guess it depends if bash collects the child process early, or leaves it a zombie until you call wait. Probably the former, in which case you\u0027re right could get you.\n\nI\u0027m pretty sure the process really dies; but I think there may be some shell specifics about retaining stuff for some time:\n\nhttps://pubs.opengroup.org/onlinepubs/9699919799/utilities/wait.html#tag_20_153_16\n\n\"The shell is allowed to discard the status of any process if it determines that the application cannot get the process ID for that process from the shell. It is also required to remember only {CHILD_MAX} number of processes in this way. Since the only way to get the process ID from the shell is by using the \u0027!\u0027 shell parameter, the shell is allowed to discard the status of an asynchronous list if \"$!\" was not referenced before another asynchronous list was started. (This means that the shell only has to keep the status of the last asynchronous list started if the application did not reference \"$!\". If the implementation of the shell is smart enough to determine that a reference to \"$!\" was not saved anywhere that the application can retrieve it later, it can use this information to trim the list of saved information. Note also that a successful call to wait with no operands discards the exit status of all asynchronous lists.)\"\n\nI\u0027m not really sure how that interacts with PID reuse. But I\u0027m not sure I want to wade into that space.\n\n\u003e Yeah maybe lifting the compiler check into its own function and then doing those checks in the foreground would be easiest. \n\nI\u0027ve put up a version that doesn\u0027t rearrange the function so much, but just shifts the parallelism around. It might actually be a bit simpler overall too. It still has the gotchas for any future addition of exit/die, but I left a comment for that...\n\n\u003e On the wackier side, you could also switch to using set -e (which would have the side benefit of catching errors other than die) and leave a \"success cookie\" in a file at the very end that you check for at collection time. But it\u0027s a little hokey, I don\u0027t know if it would pass the coolness test around these parts.\n\nEek, \u0027set -e\u0027 is usually the start of great pain and even more shell gotchas. I believe it doesn\u0027t necessarily work like you\u0027d expect across subshells either. Folks have already run into this in build_packages scripts...",
+      "parentUuid": "ccf32014_00753a31",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 47
+      },
+      "revId": "758f592e1fd4accee7db1004da98dafed78179b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e565fcd7_ceb6ce63",
         "filename": "chromeos/scripts/kernelconfig",
         "patchSetId": 3

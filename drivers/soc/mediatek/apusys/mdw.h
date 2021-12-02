@@ -17,7 +17,6 @@
 #include <linux/slab.h>
 #include <linux/types.h>
 
-#include "apu-core.h"
 #include "apu-device.h"
 #include "mdw-ioctl.h"
 

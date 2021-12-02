@@ -14,11 +14,13 @@ apu-objs += apu-ipi.o
 obj-$(CONFIG_MTK_APU) += mtk_apu_logger.o
 mtk_apu_logger-objs += apu-sw-logger.o
 
-apu-objs += mdw-drv.o
-apu-objs += mdw-ioctl.o
-apu-objs += mdw-mem.o
-apu-objs += mdw-cmd.o
-apu-objs += mdw-rv.o
-apu-objs += mdw-rv-cmd.o
-apu-objs += mdw-rv-dev.o
-apu-$(CONFIG_DEBUG_FS) += mdw-sysfs.o
+obj-$(CONFIG_MTK_APU) += mtk_apu_mdw.o
+mtk_apu_mdw-objs += mdw-drv.o
+mtk_apu_mdw-objs += mdw-ioctl.o
+mtk_apu_mdw-objs += mdw-mem.o
+mtk_apu_mdw-objs += mdw-cmd.o
+mtk_apu_mdw-objs += mdw-rv.o
+mtk_apu_mdw-objs += mdw-rv-cmd.o
+mtk_apu_mdw-objs += mdw-rv-dev.o
+mtk_apu_mdw-$(CONFIG_DEBUG_FS) += mdw-sysfs.o
+

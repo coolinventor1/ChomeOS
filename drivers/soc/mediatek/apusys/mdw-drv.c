@@ -10,7 +10,6 @@
 #include <linux/slab.h>
 #include <linux/types.h>
 
-#include "apu-core.h"
 #include "mdw.h"
 #include "mdw-mem.h"
 
@@ -183,6 +182,7 @@ static const struct of_device_id mdw_rpmsg_of_match[] = {
 	{ .compatible = "mediatek,apu-mdw-rpmsg", },
 	{ },
 };
+MODULE_DEVICE_TABLE(of, mdw_rpmsg_of_match);
 
 static struct rpmsg_driver mdw_rpmsg_driver = {
 	.drv	= {
@@ -194,10 +194,18 @@ static struct rpmsg_driver mdw_rpmsg_driver = {
 	.remove = mdw_rpmsg_remove,
 };
 
-int mdw_init(struct apusys_core_info *info)
+static struct platform_driver mdw_driver = {
+	.driver = {
+		.name = "mtk-mdw",
+		.of_match_table = of_match_ptr(mdw_rpmsg_of_match),
+	},
+};
+
+static int __init mdw_init(void)
 {
 	int ret = 0;
 
+	platform_driver_register(&mdw_driver);
 	ret = register_rpmsg_driver(&mdw_rpmsg_driver);
 	if (ret)
 		pr_err("Failed to register apu mdw rpmsg driver\n");
@@ -205,7 +213,14 @@ int mdw_init(struct apusys_core_info *info)
 	return ret;
 }
 
-void mdw_exit(void)
+static void __exit mdw_exit(void)
 {
 	unregister_rpmsg_driver(&mdw_rpmsg_driver);
+	platform_driver_unregister(&mdw_driver);
 }
+
+module_init(mdw_init);
+module_exit(mdw_exit);
+MODULE_DESCRIPTION("APU Middlewre Driver");
+MODULE_LICENSE("GPL v2");
+

@@ -14,4 +14,5 @@ obj-$(CONFIG_SPECTRA_CAMERA_GEN3) += cam_mem_mgr.o \
 				cam_req_mgr_dev.o \
 				cam_req_mgr_timer.o \
 				cam_req_mgr_util.o \
-				cam_req_mgr_workq.o
+				cam_req_mgr_workq.o \
+				cam_buf_mgr.o

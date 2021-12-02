@@ -13,7 +13,6 @@
 #include "apu.h"
 #include "apu-config.h"
 
-
 struct apu_mbox_hdr {
 	unsigned int id;
 	unsigned int len;
@@ -138,10 +137,10 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 	hdr.len = len;
 	hdr.csum = calculate_csum(data, len);
 	hdr.serial_no = tx_serial_no++;
-	/*
+
 	pr_info("%s: id=0x%08x, len=0x%08x, csum=0x%08x, serial_no=0x%08x\n",
 		__func__, hdr.id, hdr.len, hdr.csum, hdr.serial_no);
-	*/
+
 	ret = mbox_send_message(apu->ch, &hdr);
 	if (ret < 0) {
 		dev_err(apu->dev, "%s: failed to send msg, ret=%d\n", __func__,

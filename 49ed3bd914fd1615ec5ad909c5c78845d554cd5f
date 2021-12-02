@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc41593_f01c281f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492926
+      },
+      "writtenOn": "2021-12-02T23:16:28Z",
+      "side": 1,
+      "message": "`CONFIG_CRYPTO_MICHAEL_MIC` is a requirement for `CONFIG_ATH11K` according to `make menuconfig` (I couldn\u0027t find the appropriate Kconfig for ath11k)",
+      "revId": "49ed3bd914fd1615ec5ad909c5c78845d554cd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

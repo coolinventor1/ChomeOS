@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62b5e22_72322388",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-02T19:00:47Z",
+      "side": 1,
+      "message": "marking resolved, since I\u0027ve hack-fixed this problem",
+      "parentUuid": "3c3d6d83_3e3b5e17",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 47
+      },
+      "revId": "758f592e1fd4accee7db1004da98dafed78179b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e565fcd7_ceb6ce63",

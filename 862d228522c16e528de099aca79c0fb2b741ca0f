@@ -46,6 +46,30 @@
       },
       "revId": "862d228522c16e528de099aca79c0fb2b741ca0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b439ad4b_94325e56",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-02T12:32:18Z",
+      "side": 1,
+      "message": "Yes.  I think udelay(0) is still fine.",
+      "parentUuid": "9f6f5608_5bd70957",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 28
+      },
+      "revId": "862d228522c16e528de099aca79c0fb2b741ca0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

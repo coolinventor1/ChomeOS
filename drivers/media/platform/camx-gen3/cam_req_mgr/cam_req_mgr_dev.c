@@ -4,12 +4,9 @@
  */
 
 #include <linux/module.h>
+#include <linux/poll.h>
 #include <linux/slab.h>
-#include <linux/slab_def.h>
 #include <linux/platform_device.h>
-#include <linux/highmem.h>
-#include <linux/types.h>
-
 #include <media/v4l2-fh.h>
 #include <media/v4l2-device.h>
 #include <media/v4l2-event.h>
@@ -17,7 +14,6 @@
 #include <media/cam_req_mgr.h>
 #include <media/cam_defs.h>
 #include <linux/list_sort.h>
-
 #include "cam_req_mgr_dev.h"
 #include "cam_req_mgr_util.h"
 #include "cam_req_mgr_core.h"
@@ -25,17 +21,15 @@
 #include "cam_mem_mgr.h"
 #include "cam_debug_util.h"
 #include "cam_common_util.h"
-#include "cam_compat.h"
-#include "cam_cpas_hw.h"
+#include "cam_buf_mgr.h"
+#if defined(CONFIG_ARCH_SM6150)
+#include <linux/slub_def.h>
+#endif
 
 #define CAM_REQ_MGR_EVENT_MAX 30
 
 static struct cam_req_mgr_device g_dev;
-struct kmem_cache *g_cam_req_mgr_timer_cachep;
 static struct list_head cam_req_mgr_ordered_sd_list;
-
-static struct device_attribute camera_debug_sysfs_attr =
-	__ATTR(debug_node, 0600, NULL, cam_debug_sysfs_node_store);
 
 static int cam_media_device_setup(struct device *dev)
 {
@@ -68,8 +62,8 @@ mdev_fail:
 
 static void cam_media_device_cleanup(void)
 {
+	media_entity_cleanup(&g_dev.video->entity);
 	media_device_unregister(g_dev.v4l2_dev->mdev);
-	media_device_cleanup(g_dev.v4l2_dev->mdev);
 	kfree(g_dev.v4l2_dev->mdev);
 	g_dev.v4l2_dev->mdev = NULL;
 }
@@ -123,38 +117,25 @@ static int cam_req_mgr_open(struct file *filep)
 	spin_unlock_bh(&g_dev.cam_eventq_lock);
 
 	g_dev.open_cnt++;
-	g_dev.read_active_dev_id_hdls = 0;
-	rc = cam_mem_mgr_init();
-	if (rc) {
-		g_dev.open_cnt--;
-		CAM_ERR(CAM_CRM, "mem mgr init failed");
-		goto mem_mgr_init_fail;
-	}
 
-	mutex_unlock(&g_dev.cam_lock);
-	return rc;
-
-mem_mgr_init_fail:
-	v4l2_fh_release(filep);
 end:
 	mutex_unlock(&g_dev.cam_lock);
 	return rc;
 }
 
-static unsigned int cam_req_mgr_poll(struct file *f,
+static __poll_t cam_req_mgr_poll(struct file *f,
 	struct poll_table_struct *pll_table)
 {
-	int rc = 0;
 	struct v4l2_fh *eventq = f->private_data;
 
 	if (!eventq)
-		return -EINVAL;
+		return EPOLLERR | EPOLLNVAL;
 
 	poll_wait(f, &eventq->wait, pll_table);
 	if (v4l2_event_pending(eventq))
-		rc = POLLPRI;
+		return EPOLLPRI;
 
-	return rc;
+	return 0;
 }
 
 static int cam_req_mgr_close(struct file *filep)
@@ -164,9 +145,6 @@ static int cam_req_mgr_close(struct file *filep)
 	struct v4l2_fh *vfh = filep->private_data;
 	struct v4l2_subdev_fh *subdev_fh = to_v4l2_subdev_fh(vfh);
 
-	CAM_WARN(CAM_CRM,
-		"release invoked associated userspace process has died, open_cnt: %d",
-		g_dev.open_cnt);
 	mutex_lock(&g_dev.cam_lock);
 
 	if (g_dev.open_cnt <= 0) {
@@ -176,6 +154,7 @@ static int cam_req_mgr_close(struct file *filep)
 
 	cam_req_mgr_handle_core_shutdown();
 	g_dev.shutdown_state = true;
+
 
 	list_for_each_entry(csd, &cam_req_mgr_ordered_sd_list, list) {
 		sd = &csd->sd;
@@ -199,7 +178,7 @@ static int cam_req_mgr_close(struct file *filep)
 	spin_unlock_bh(&g_dev.cam_eventq_lock);
 
 	cam_req_mgr_util_free_hdls();
-	cam_mem_mgr_deinit();
+	cam_mem_mgr_close();
 	mutex_unlock(&g_dev.cam_lock);
 
 	return 0;
@@ -502,24 +481,6 @@ static long cam_private_ioctl(struct file *file, void *fh,
 		rc = cam_mem_mgr_release(&cmd);
 		}
 		break;
-	case CAM_REQ_MGR_CACHE_OPS: {
-		struct cam_mem_cache_ops_cmd cmd;
-
-		if (k_ioctl->size != sizeof(cmd))
-			return -EINVAL;
-
-		if (copy_from_user(&cmd,
-			u64_to_user_ptr(k_ioctl->handle),
-			sizeof(struct cam_mem_cache_ops_cmd))) {
-			rc = -EFAULT;
-			break;
-		}
-
-		rc = cam_mem_mgr_cache_ops(&cmd);
-		if (rc)
-			rc = -EINVAL;
-		}
-		break;
 	case CAM_REQ_MGR_LINK_CONTROL: {
 		struct cam_req_mgr_link_control cmd;
 
@@ -538,6 +499,7 @@ static long cam_private_ioctl(struct file *file, void *fh,
 			rc = -EINVAL;
 		}
 		break;
+
 	case CAM_REQ_MGR_REQUEST_DUMP: {
 		struct cam_dump_req_cmd cmd;
 
@@ -550,6 +512,7 @@ static long cam_private_ioctl(struct file *file, void *fh,
 			rc = -EFAULT;
 			break;
 		}
+
 		rc = cam_req_mgr_dump_request(&cmd);
 		if (rc) {
 			CAM_ERR(CAM_CORE, "dump fail for dev %d req %llu rc %d",
@@ -562,6 +525,7 @@ static long cam_private_ioctl(struct file *file, void *fh,
 			rc = -EFAULT;
 		}
 		break;
+
 	default:
 		return -ENOIOCTLCMD;
 	}
@@ -589,13 +553,13 @@ static int cam_video_device_setup(void)
 
 	strlcpy(g_dev.video->name, "cam-req-mgr",
 		sizeof(g_dev.video->name));
-	g_dev.video->release = video_device_release_empty;
+	g_dev.video->release = video_device_release;
 	g_dev.video->fops = &g_cam_fops;
 	g_dev.video->ioctl_ops = &g_cam_ioctl_ops;
 	g_dev.video->minor = -1;
 	g_dev.video->vfl_type = VFL_TYPE_VIDEO;
-	g_dev.video->device_caps |= V4L2_CAP_VIDEO_CAPTURE;
-	rc = video_register_device(g_dev.video, VFL_TYPE_VIDEO, -1);
+	g_dev.video->device_caps = V4L2_CAP_DEVICE_CAPS;
+	rc = video_register_device(g_dev.video, g_dev.video->vfl_type, -1);
 	if (rc) {
 		CAM_ERR(CAM_CRM,
 			"video device registration failure rc = %d, name = %s, device_caps = %d",
@@ -642,9 +606,8 @@ int cam_req_mgr_notify_message(struct cam_req_mgr_message *msg,
 }
 EXPORT_SYMBOL(cam_req_mgr_notify_message);
 
-void cam_video_device_cleanup(void)
+static void cam_video_device_cleanup(void)
 {
-	media_entity_cleanup(&g_dev.video->entity);
 	video_unregister_device(g_dev.video);
 	video_device_release(g_dev.video);
 	g_dev.video = NULL;
@@ -666,7 +629,6 @@ void cam_subdev_notify_message(u32 subdev_type,
 	}
 }
 EXPORT_SYMBOL(cam_subdev_notify_message);
-
 
 static int cam_req_mgr_ordered_list_cmp(void *priv,
 	const struct list_head *head_1, const struct list_head *head_2)
@@ -714,25 +676,23 @@ EXPORT_SYMBOL(cam_req_mgr_is_shutdown);
 
 int cam_register_subdev(struct cam_subdev *csd)
 {
+	struct cam_req_mgr_device *crm_ctx = &g_dev;
 	struct v4l2_subdev *sd;
 	int rc;
-
-	if (!g_dev.state) {
-		CAM_DBG(CAM_CRM, "camera root device not ready yet");
-		return -EPROBE_DEFER;
-	}
 
 	if (!csd || !csd->name) {
 		CAM_ERR(CAM_CRM, "invalid arguments");
 		return -EINVAL;
 	}
 
-	mutex_lock(&g_dev.dev_lock);
+	CAM_DBG(CAM_CRM, "register subdev %s", csd->name);
+
+	mutex_lock(&crm_ctx->dev_lock);
 
 	sd = &csd->sd;
 	v4l2_subdev_init(sd, csd->ops);
 	sd->internal_ops = csd->internal_ops;
-	snprintf(sd->name, V4L2_SUBDEV_NAME_SIZE, "%s", csd->name);
+	snprintf(sd->name, ARRAY_SIZE(sd->name), csd->name);
 	v4l2_set_subdevdata(sd, csd->token);
 
 	sd->flags = csd->sd_flags;
@@ -744,47 +704,57 @@ int cam_register_subdev(struct cam_subdev *csd)
 	list_sort(NULL, &cam_req_mgr_ordered_sd_list,
 		cam_req_mgr_ordered_list_cmp);
 
-	rc = v4l2_device_register_subdev(g_dev.v4l2_dev, sd);
+	rc = v4l2_device_register_subdev(crm_ctx->v4l2_dev, sd);
 	if (rc) {
-		CAM_ERR(CAM_CRM, "register subdev failed");
+		CAM_ERR(CAM_CRM, "register subdev failed for %s", sd->name);
 		goto reg_fail;
 	}
 
-	rc = v4l2_device_register_subdev_nodes(g_dev.v4l2_dev);
+	rc = v4l2_device_register_subdev_nodes(crm_ctx->v4l2_dev);
 	if (rc) {
-		CAM_ERR(CAM_CRM, "Failed to register subdev node: %s, rc: %d",
-			sd->name, rc);
+		v4l2_device_unregister_subdev(sd);
+		CAM_ERR(CAM_CRM, "register subdev node failed: '%s'", sd->name);
 		goto reg_fail;
 	}
 
-	if (sd->flags & V4L2_SUBDEV_FL_HAS_DEVNODE) {
+	list_for_each_entry(sd, &crm_ctx->v4l2_dev->subdevs, list) {
+		if (!(sd->flags & V4L2_SUBDEV_FL_HAS_DEVNODE))
+			continue;
 		sd->entity.name = video_device_node_name(sd->devnode);
-		CAM_DBG(CAM_CRM, "created node :%s", sd->entity.name);
 	}
-
-	g_dev.count++;
 
 reg_fail:
-	mutex_unlock(&g_dev.dev_lock);
+	mutex_unlock(&crm_ctx->dev_lock);
 	return rc;
 }
 EXPORT_SYMBOL(cam_register_subdev);
 
 int cam_unregister_subdev(struct cam_subdev *csd)
 {
-	if (!g_dev.state) {
-		CAM_ERR(CAM_CRM, "camera root device not ready yet");
-		return -ENODEV;
-	}
+	struct cam_req_mgr_device *crm_ctx = &g_dev;
 
-	mutex_lock(&g_dev.dev_lock);
+	mutex_lock(&crm_ctx->dev_lock);
 	v4l2_device_unregister_subdev(&csd->sd);
-	g_dev.count--;
-	mutex_unlock(&g_dev.dev_lock);
+	mutex_unlock(&crm_ctx->dev_lock);
 
 	return 0;
 }
 EXPORT_SYMBOL(cam_unregister_subdev);
+
+static int cam_req_mgr_remove(struct platform_device *pdev)
+{
+	cam_req_mgr_core_device_deinit();
+	cam_req_mgr_util_deinit();
+	cam_media_device_cleanup();
+	cam_video_device_cleanup();
+	cam_v4l2_device_cleanup();
+	cam_mem_mgr_exit(pdev);
+	mutex_destroy(&g_dev.dev_lock);
+	g_dev.state = false;
+	g_dev.subdev_nodes_created = false;
+
+	return 0;
+}
 
 static int cam_req_mgr_probe(struct platform_device *pdev)
 {
@@ -792,8 +762,6 @@ static int cam_req_mgr_probe(struct platform_device *pdev)
 
 	struct device_node *smmu_intf, *sync_intf;
 	struct platform_device *smmu_pdev, *sync_pdev;
-
-	CAM_DBG(CAM_CRM, "Probe called");
 
 	/* Check, that the SYNC interface is available */
 	sync_intf = of_parse_phandle(pdev->dev.of_node, "sync_intf", 0);
@@ -813,9 +781,18 @@ static int cam_req_mgr_probe(struct platform_device *pdev)
 	}
 	put_device(&smmu_pdev->dev);
 
+	platform_set_drvdata(pdev, &g_dev);
+
+	g_dev.read_active_dev_id_hdls = 0;
+	rc = cam_mem_mgr_init(pdev);
+	if (rc) {
+		CAM_ERR(CAM_CRM, "Cannot initialize camera memory manager");
+		return rc;
+	}
+
 	rc = cam_v4l2_device_setup(&pdev->dev);
 	if (rc)
-		return rc;
+		goto err_mem_mgr_exit;
 
 	rc = cam_media_device_setup(&pdev->dev);
 	if (rc)
@@ -829,6 +806,7 @@ static int cam_req_mgr_probe(struct platform_device *pdev)
 	g_dev.shutdown_state = false;
 	mutex_init(&g_dev.cam_lock);
 	spin_lock_init(&g_dev.cam_eventq_lock);
+	g_dev.subdev_nodes_created = false;
 	mutex_init(&g_dev.dev_lock);
 
 	rc = cam_req_mgr_util_init();
@@ -846,32 +824,12 @@ static int cam_req_mgr_probe(struct platform_device *pdev)
 	g_dev.state = true;
 	INIT_LIST_HEAD(&cam_req_mgr_ordered_sd_list);
 
-	if (g_cam_req_mgr_timer_cachep == NULL) {
-		g_cam_req_mgr_timer_cachep = kmem_cache_create("crm_timer",
-			sizeof(struct cam_req_mgr_timer), 64,
-			SLAB_CONSISTENCY_CHECKS | SLAB_RED_ZONE |
-			SLAB_POISON | SLAB_STORE_USER, NULL);
-		if (!g_cam_req_mgr_timer_cachep)
-			CAM_ERR(CAM_CRM,
-				"Failed to create kmem_cache for crm_timer");
-		else
-			CAM_DBG(CAM_CRM, "Name : %s",
-				g_cam_req_mgr_timer_cachep->name);
-	}
-
-	rc = sysfs_create_file(&pdev->dev.kobj, &camera_debug_sysfs_attr.attr);
-	if (rc < 0) {
-		CAM_ERR(CAM_CPAS,
-			"Failed to create debug attribute, rc=%d\n", rc);
-		goto sysfs_fail;
-	}
+	CAM_INFO(CAM_CRM, "Probed successfully");
 
 	return rc;
 
-sysfs_fail:
-	sysfs_remove_file(&pdev->dev.kobj, &camera_debug_sysfs_attr.attr);
-req_mgr_device_deinit:
-	cam_req_mgr_core_device_deinit();
+err_mem_mgr_exit:
+	cam_mem_mgr_exit(pdev);
 req_mgr_core_fail:
 	cam_req_mgr_util_deinit();
 req_mgr_util_fail:
@@ -885,21 +843,6 @@ media_setup_fail:
 	g_dev.state = false;
 
 	return rc;
-}
-
-static int cam_req_mgr_remove(struct platform_device *pdev)
-{
-	/* Now proceed with unbinding master */
-	sysfs_remove_file(&pdev->dev.kobj, &camera_debug_sysfs_attr.attr);
-	cam_req_mgr_core_device_deinit();
-	cam_req_mgr_util_deinit();
-	cam_media_device_cleanup();
-	cam_video_device_cleanup();
-	cam_v4l2_device_cleanup();
-	mutex_destroy(&g_dev.dev_lock);
-	g_dev.state = false;
-
-	return 0;
 }
 
 static const struct of_device_id cam_req_mgr_dt_match[] = {
@@ -918,7 +861,6 @@ static struct platform_driver cam_req_mgr_driver = {
 		.suppress_bind_attrs = true,
 	},
 };
-
 module_platform_driver(cam_req_mgr_driver);
 
 MODULE_DESCRIPTION("Camera Request Manager");

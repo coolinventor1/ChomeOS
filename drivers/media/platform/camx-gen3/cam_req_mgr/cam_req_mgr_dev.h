@@ -6,13 +6,12 @@
 #ifndef _CAM_REQ_MGR_DEV_H_
 #define _CAM_REQ_MGR_DEV_H_
 
-#include "media/cam_req_mgr.h"
 /**
  * struct cam_req_mgr_device - a camera request manager device
  *
  * @video: pointer to struct video device.
  * @v4l2_dev: pointer to struct v4l2 device.
- * @count: number of subdevices registered.
+ * @subdev_nodes_created: flag to check the created state.
  * @dev_lock: lock for the subdevice count.
  * @state: state of the root device.
  * @open_cnt: open count of subdev
@@ -26,7 +25,7 @@
 struct cam_req_mgr_device {
 	struct video_device *video;
 	struct v4l2_device *v4l2_dev;
-	int count;
+	bool subdev_nodes_created;
 	struct mutex dev_lock;
 	bool state;
 	int32_t open_cnt;

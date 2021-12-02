@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9851a034_9ac11ce5",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-02T12:28:01Z",
+      "side": 1,
+      "message": "How about add an if(cmdq-\u003efetch_delay)? Probably also fine if not adding this.",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 28
+      },
+      "revId": "862d228522c16e528de099aca79c0fb2b741ca0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

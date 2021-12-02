@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "848dd639_6e35f872",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-02T22:29:29Z",
+      "side": 1,
+      "message": "Sean-bot didn\u0027t notice since I guess the patch isn\u0027t in linux-next yet (?), but technically I guess this should have a Cq-Depend on the fix?\n\nCq-Depend: chromium:3311174",
+      "revId": "5c1a95f2ef122cfb95913fd01e11182d2c90470d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9dcaad7e_d8f107be",

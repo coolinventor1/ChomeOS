@@ -2011,7 +2011,6 @@
 			reg-names = "apu_mbox",
 				    "md32_sysctrl",
 				    "apu_wdt";
-			mediatek,apusys-power = <&apusys_power>;
 			power-domains = <&apuspm 0>;
 			iommus = <&iommu_apu IOMMU_PORT_APU_DATA>;
 			interrupts = <GIC_SPI 393 IRQ_TYPE_LEVEL_HIGH 0>;

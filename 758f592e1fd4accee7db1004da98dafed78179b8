@@ -16,6 +16,52 @@
       "message": "I\u0027m not a massive expert at all this, but it seems reasonable to me and certainly useful!",
       "revId": "758f592e1fd4accee7db1004da98dafed78179b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0618ba98_d8051604",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-12-02T16:35:22Z",
+      "side": 1,
+      "message": "Does the script still return 1 when these cases are hit?",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 47
+      },
+      "revId": "758f592e1fd4accee7db1004da98dafed78179b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e565fcd7_ceb6ce63",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-12-02T16:35:22Z",
+      "side": 1,
+      "message": "I\u0027m wondering if you need a wait || die here based on the comment above.",
+      "range": {
+        "startLine": 258,
+        "startChar": 1,
+        "endLine": 258,
+        "endChar": 5
+      },
+      "revId": "758f592e1fd4accee7db1004da98dafed78179b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

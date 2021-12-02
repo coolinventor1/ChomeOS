@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c49809_02830ea3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-02T03:22:18Z",
+      "side": 1,
+      "message": "Please use a more formal title. If we\u0027re not sure whether this patch can fix the issue, we can merge as CHROMIUM first. But in the end this should be upstreamed.\n\neg. CHROMIUM: drm/mediatek: protect vblank_cb and vblank_cb_data by using spin_lock.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "8b72393b32808382a791665c1fcaec61e78be779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684be650_7b8112da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-02T03:22:18Z",
+      "side": 1,
+      "message": "and",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "8b72393b32808382a791665c1fcaec61e78be779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

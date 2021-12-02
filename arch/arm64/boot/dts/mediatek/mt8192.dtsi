@@ -1996,6 +1996,13 @@
 			#mbox-cells = <1>;
 		};
 
+		apusys_sw_logger@0x19000040 {
+			compatible = "mediatek,apu-sw-logger";
+			reg = <0 0x19000040 0 0x10>;
+			reg-names = "apu_slog";
+			iommus = <&iommu_apu IOMMU_PORT_APU_DATA>;
+		};
+
 		apusys_rv@19001000 {
 			compatible = "mediatek,mt8192-apusys-rv";
 			reg = <0 0x19000000 0 0x1000>,

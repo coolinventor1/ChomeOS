@@ -217,6 +217,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0f179cca_d2ab71ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-12-02T05:06:26Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "8c0b5083_8de9fbb7",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 9
+      },
+      "revId": "ae0c3b5657960f76b29d3a83f7f130096fbad792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2abb28e5_2075902e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

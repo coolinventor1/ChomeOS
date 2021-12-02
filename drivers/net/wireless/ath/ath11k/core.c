@@ -92,6 +92,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.wow_over_smp2p = false,
 		.m3_addr = ATH11K_QMI_IPQ8074_M3_DUMP_ADDRESS,
 		.is_qdss_support = false,
+		.supports_regdb = false,
 	},
 	{
 		.hw_rev = ATH11K_HW_IPQ6018_HW10,
@@ -146,6 +147,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.wow_over_smp2p = false,
 		.m3_addr = ATH11K_QMI_IPQ6018_M3_DUMP_ADDRESS,
 		.is_qdss_support = false,
+		.supports_regdb = false,
 	},
 	{
 		.name = "qca6390 hw2.0",
@@ -198,6 +200,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.hal_params = &ath11k_hw_hal_params_qca6390,
 		.wow_over_smp2p = false,
 		.is_qdss_support = false,
+		.supports_regdb = true,
 	},
 	{
 		.name = "qcn9074 hw1.0",
@@ -250,6 +253,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.hal_params = &ath11k_hw_hal_params_ipq8074,
 		.wow_over_smp2p = false,
 		.is_qdss_support = true,
+		.supports_regdb = false,
 	},
 	{
 		.name = "wcn6855 hw2.0",
@@ -303,6 +307,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.check_dynamic_smps = true,
 		.wow_over_smp2p = false,
 		.is_qdss_support = false,
+		.supports_regdb = true,
 	},
 	{
 		.name = "wcn6750 hw1.0",
@@ -355,6 +360,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.hal_params = &ath11k_hw_hal_params_qca6390,
 		.wow_over_smp2p = true,
 		.is_qdss_support = true,
+		.supports_regdb = true,
 	},
 };
 
@@ -717,10 +723,12 @@ err:
 	return ret;
 }
 
-static int ath11k_core_fetch_board_data_api_1(struct ath11k_base *ab,
-					      struct ath11k_board_data *bd)
+int ath11k_core_fetch_board_data_api_1(struct ath11k_base *ab,
+				       struct ath11k_board_data *bd,
+				       const char *name)
 {
-	bd->fw = ath11k_core_firmware_request(ab, ATH11K_DEFAULT_BOARD_FILE);
+	bd->fw = ath11k_core_firmware_request(ab, name);
+
 	if (IS_ERR(bd->fw))
 		return PTR_ERR(bd->fw);
 
@@ -748,7 +756,7 @@ int ath11k_core_fetch_bdf(struct ath11k_base *ab, struct ath11k_board_data *bd)
 		goto success;
 
 	ab->bd_api = 1;
-	ret = ath11k_core_fetch_board_data_api_1(ab, bd);
+	ret = ath11k_core_fetch_board_data_api_1(ab, bd, ATH11K_DEFAULT_BOARD_FILE);
 	if (ret) {
 		ath11k_err(ab, "failed to fetch board-2.bin or board.bin from %s\n",
 			   ab->hw_params.fw.dir);

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58697707_d0d74a1c",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-02T20:14:57Z",
+      "side": 1,
+      "message": "urg, I forgot that I didn\u0027t want to push \u0027menuconfig\u0027 to the background. this breaks the \u0027editconfig\u0027 option :(\n\nI\u0027ll have to do another more invasive refactor I guess. Let me sit on this one and revisit once I\u0027ve rethought some life choices.",
+      "range": {
+        "startLine": 174,
+        "startChar": 3,
+        "endLine": 174,
+        "endChar": 4
+      },
+      "revId": "daf3bf72c128ff3fc068928dcda2811db34b35d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccf32014_00753a31",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-12-02T18:43:32Z",
+      "side": 1,
+      "message": "Gah, I didn\u0027t know wait had such useless semantics.\n\nCan PID reuse really get you? I guess it depends if bash collects the child process early, or leaves it a zombie until you call wait. Probably the former, in which case you\u0027re right could get you.\n\nYeah maybe lifting the compiler check into its own function and then doing those checks in the foreground would be easiest. \n\nOn the wackier side, you could also switch to using set -e (which would have the side benefit of catching errors other than die) and leave a \"success cookie\" in a file at the very end that you check for at collection time. But it\u0027s a little hokey, I don\u0027t know if it would pass the coolness test around these parts.",
+      "parentUuid": "58e9f894_0f3086a6",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 47
+      },
+      "revId": "758f592e1fd4accee7db1004da98dafed78179b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e565fcd7_ceb6ce63",
         "filename": "chromeos/scripts/kernelconfig",
         "patchSetId": 3

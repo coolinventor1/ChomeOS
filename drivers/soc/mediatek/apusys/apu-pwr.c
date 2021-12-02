@@ -16,7 +16,6 @@
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 
-#include "apu-core.h"
 #include "apu-pwr.h"
 
 static const char *mt8192_apu_clks[CLK_NUM] = {
@@ -584,16 +583,18 @@ static struct platform_driver apu_power_driver = {
 	},
 };
 
-int apu_power_drv_init(struct apusys_core_info *info)
+static int __init apu_power_drv_init(void)
 {
-	dbg_root = info->dbg_root;
+	dbg_root = NULL;
 	return platform_driver_register(&apu_power_driver);
 }
 
-void apu_power_drv_exit(void)
+static void __exit apu_power_drv_exit(void)
 {
 	platform_driver_unregister(&apu_power_driver);
 }
 
+module_init(apu_power_drv_init);
+module_exit(apu_power_drv_exit);
 MODULE_LICENSE("GPL v2");
 MODULE_DESCRIPTION("apu power driver");

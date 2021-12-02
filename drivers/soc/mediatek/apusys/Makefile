@@ -10,7 +10,9 @@ mtk_apu_pwr-$(CONFIG_MTK_APU_DEBUG) += apu-pwr-dbg.o
 
 apu-objs += apu-rproc.o
 apu-objs += apu-ipi.o
-apu-$(CONFIG_DEBUG_FS) += apu-sw-logger.o
+
+obj-$(CONFIG_MTK_APU) += mtk_apu_logger.o
+mtk_apu_logger-objs += apu-sw-logger.o
 
 apu-objs += mdw-drv.o
 apu-objs += mdw-ioctl.o

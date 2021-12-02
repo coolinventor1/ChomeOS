@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58e9f894_0f3086a6",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-02T18:24:23Z",
+      "side": 1,
+      "message": "Ahhh, good catch, it doesn\u0027t. I knew there were good reasons to avoid being too smart in shell scripts...\n\nAnd your suggestion below doesn\u0027t work. IIUC, there really isn\u0027t a good way to do this right at all. I *could* be more meticulous about saving job/process IDs of background processes, and loop over them with \u0027wait $ID || ...\u0027, but PID reuse can still bite me there.\n\nI also looked into trapping SIGCHLD, but I believe that can\u0027t reliably get me the exit code either (despite plenty of stackoverflow/etc claims that it can...).\n\nShell really is a terrible \"language\" :(\n\nUnless you have more brilliant ideas than I do, I suspect the way forward would be either to push these \u0027die\u0027 cases into foreground portions of this script, or else to rewrite everything in a real language.",
+      "parentUuid": "0618ba98_d8051604",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 47
+      },
+      "revId": "758f592e1fd4accee7db1004da98dafed78179b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e565fcd7_ceb6ce63",
         "filename": "chromeos/scripts/kernelconfig",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-02T16:35:22Z",
       "side": 1,
       "message": "I\u0027m wondering if you need a wait || die here based on the comment above.",
+      "range": {
+        "startLine": 258,
+        "startChar": 1,
+        "endLine": 258,
+        "endChar": 5
+      },
+      "revId": "758f592e1fd4accee7db1004da98dafed78179b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37268c7d_77872731",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-02T18:24:23Z",
+      "side": 1,
+      "message": "doesn\u0027t help. \u0027wait\u0027 without arguments will always return 0. and with argument(s), it only gives the status of the last ID listed, so that\u0027s not automatically helpful either.",
+      "parentUuid": "e565fcd7_ceb6ce63",
       "range": {
         "startLine": 258,
         "startChar": 1,

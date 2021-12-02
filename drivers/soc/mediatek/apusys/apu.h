@@ -18,52 +18,41 @@
 
 /* md32_sysctrl register definition */
 #define MD32_SYS_CTRL	0x0
-#define MD32_MON_PC		0x838
-#define MD32_MON_LR		0x83c
-#define MD32_MON_SP		0x840
-#define MD32_STATUS		0x844
+#define MD32_MON_PC	0x838
+#define MD32_MON_LR	0x83c
+#define MD32_MON_SP	0x840
+#define MD32_STATUS	0x844
 
 /*wdt register */
 #define WDT_INT		0x0
 #define WDT_CTRL0	0x4
 #define WDT_EN		BIT(31)
 
-/* apu_mbox spare regiter */
-#define MBOX0_SPARE0 0x40
-#define MBOX0_SPARE1 0x44
-#define MBOX0_SPARE2 0x48
-#define MBOX0_SPARE3 0x4C
-#define MBOX6_SPARE0 0x640
-#define MBOX6_SPARE1 0x644
-#define MBOX6_SPARE2 0x648
-#define MBOX6_SPARE3 0x64C
-
-#define HOST_CONFIG_ADDR MBOX0_SPARE2
-
-#define LOG_W_PTR (MBOX0_SPARE0)
-#define LOG_R_PTR (MBOX0_SPARE1)
-#define LOG_OV_FLG (MBOX0_SPARE3)
+/* apu_mbox spare register: mbox 0..6, spare 0..3 */
+#define REG_MBOX_SPARE(mbox, reg)	\
+	((0x40 + (0x100 * (mbox))) + ((reg) * 0x4))
 
 /* rv setup  */
+#define HOST_CONFIG_ADDR	REG_MBOX_SPARE(0, 2)
 #define F_PRELOAD_FIRMWARE	BIT(0)
 #define F_AUTO_BOOT		BIT(1)
 
-#define TCM_SIZE (128UL * 1024UL)
-#define CODE_BUF_SIZE (1024UL * 1024UL)
-#define DRAM_DUMP_SIZE (CODE_BUF_SIZE - TCM_SIZE)
-#define REG_SIZE (4UL * 151UL)
-#define TBUF_SIZE (4UL * 32UL)
-#define CACHE_DUMP_SIZE (37UL * 1024UL)
-#define DRAM_OFFSET (0x00000UL)
-#define DRAM_DUMP_OFFSET (TCM_SIZE)
-#define TCM_OFFSET (0x1d700000UL)
-#define CODE_BUF_DA (DRAM_OFFSET)
+#define TCM_SIZE		(SZ_128 * SZ_1K)
+#define CODE_BUF_SIZE		SZ_1M
+#define DRAM_DUMP_SIZE		(CODE_BUF_SIZE - TCM_SIZE)
+#define REG_SIZE		(4UL * 151UL)
+#define TBUF_SIZE		(4UL * 32UL)
+#define CACHE_DUMP_SIZE		(37UL * SZ_1K)
+#define DRAM_OFFSET		(0x0UL)
+#define DRAM_DUMP_OFFSET	(TCM_SIZE)
+#define TCM_OFFSET		(0x1d700000UL)
+#define CODE_BUF_DA		(DRAM_OFFSET)
 
 /* ipi */
-#define APU_FW_VER_LEN	       32
-#define APU_SHARE_BUFFER_SIZE  256
+#define APU_FW_VER_LEN		32
+#define APU_SHARE_BUFFER_SIZE	SZ_256
 
-#define IPI_LOCKED			1
+#define IPI_LOCKED		1
 #define IPI_UNLOCKED		0
 
 #define IPI_HOST_INITIATE	0
@@ -132,7 +121,7 @@ struct apu_run {
 };
 
 struct apu_ipi_desc {
-	struct mutex lock; /*ipi hanlder mutex */
+	struct mutex lock; /*ipi handler mutex */
 	ipi_handler_t handler;
 	void *priv;
 	/*
@@ -144,16 +133,6 @@ struct apu_ipi_desc {
 
 struct mtk_share_obj {
 	u8 share_buf[APU_SHARE_BUFFER_SIZE];
-};
-
-struct sw_logger_seq_data {
-	u32 w_ptr;
-	u32 r_ptr;
-	u32 overflow_flg;
-	int i;
-	int is_finished;
-	char *data;
-	bool startl_first;
 };
 
 struct mtk_apu {
@@ -208,18 +187,10 @@ struct mtk_apu {
 
 	struct mtk_apu_platdata	*platdata;
 
-	/* link power deive */
-	struct device *power_dev;
+	/* power status */
 	bool boot_done;
 	struct work_struct pwr_work;
-
-	/* logger and debug */
-	struct dentry *dbg_root;
-	dma_addr_t handle;
-	char *sw_log_buf;
-	spinlock_t sw_logger_spinlock; /* logger status update lock */
-	struct sw_logger_seq_data pseqdata_lock;
-	struct sw_logger_seq_data *pseqdata;
+	bool top_genpd;
 };
 
 struct apu_coredump {
@@ -245,16 +216,11 @@ void apu_ipi_unlock(struct mtk_apu *apu);
 void apu_deepidle_power_on_aputop(struct mtk_apu *apu);
 
 #if IS_ENABLED(CONFIG_DEBUG_FS)
-int sw_logger_config_init(struct mtk_apu *apu);
-void sw_logger_config_remove(struct mtk_apu *apu);
-int apu_sw_logger_init(struct mtk_apu *apu);
-void apu_sw_logger_remove(struct mtk_apu *apu);
+int sw_logger_config_init(struct config_v1 *conf);
+void sw_logger_config_remove(void);
 #else
-static inline int sw_logger_config_init(struct mtk_apu *apu) { return 0; }
-static inline void sw_logger_config_remove(struct mtk_apu *apu) { }
-static inline int apu_sw_logger_init(struct mtk_apu *apu) { return 0; }
-static inline void apu_sw_logger_remove(struct mtk_apu *apu) { }
+static inline int sw_logger_config_init(struct config_v1 *conf) { return 0; }
+static inline void sw_logger_config_remove(void) { }
 #endif
 
-extern const struct mtk_apu_platdata mt8192_platdata;
 #endif /* APU_H */

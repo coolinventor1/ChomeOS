@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1d64c3_f6903854",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-02T22:26:53Z",
+      "side": 1,
+      "message": "Looks like a singleton upstream and makes sense just to match what\u0027s there. https://lore.kernel.org/linux-media/dc520c2d-a314-fc58-35f9-07564401b4a9@infradead.org/T/",
+      "revId": "6893b250b500511923f733fc53f3d689bb258529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

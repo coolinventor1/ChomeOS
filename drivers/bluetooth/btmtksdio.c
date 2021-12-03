@@ -481,7 +481,7 @@ static void btmtksdio_txrx_work(struct work_struct *work)
 		sdio_writel(bdev->func, int_status, MTK_REG_CHISR, NULL);
 
 		if (int_status & FW_OWN_BACK_INT)
-			bt_dev_dbg(bdev->hdev, "Get fw own back");
+			bt_dev_info(bdev->hdev, "Get fw own back which mean driver own, lol");
 
 		if (int_status & TX_EMPTY)
 			set_bit(BTMTKSDIO_HW_TX_READY, &bdev->tx_state);
@@ -550,6 +550,7 @@ static int btmtksdio_open(struct hci_dev *hdev)
 		bt_dev_err(bdev->hdev, "Cannot get ownership from device");
 		goto err_disable_func;
 	}
+	bt_dev_info(bdev->hdev, "Set driver own successfully");
 
 	/* Disable interrupt & mask out all interrupt sources */
 	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, &err);
@@ -639,6 +640,7 @@ static int btmtksdio_close(struct hci_dev *hdev)
 				 !(status & C_COM_DRV_OWN), 2000, 1000000);
 	if (err < 0)
 		bt_dev_err(bdev->hdev, "Cannot return ownership to device");
+	bt_dev_info(bdev->hdev, "Set fw own successfully");
 
 	sdio_disable_func(bdev->func);
 
@@ -831,6 +833,7 @@ static int btmtksdio_setup(struct hci_dev *hdev)
 	char fwname[64];
 	int err, dev_id;
 	u32 fw_version = 0;
+	u32 status;
 
 	calltime = ktime_get();
 	set_bit(BTMTKSDIO_HW_TX_READY, &bdev->tx_state);
@@ -855,6 +858,35 @@ static int btmtksdio_setup(struct hci_dev *hdev)
 		err = mt79xx_setup(hdev, fwname);
 		if (err < 0)
 			return err;
+		bt_dev_info(bdev->hdev, "dl done");
+
+		sdio_claim_host(bdev->func);
+		/* Return ownership to the device */
+		sdio_writel(bdev->func, C_FW_OWN_REQ_SET, MTK_REG_CHLPCR, NULL);
+
+		err = readx_poll_timeout(btmtksdio_drv_own_query, bdev, status,
+					 !(status & C_COM_DRV_OWN), 2000, 1000000);
+		if (err < 0)
+			bt_dev_err(bdev->hdev, "Cannot return ownership to device");
+		bt_dev_info(bdev->hdev, "Set fw own successfully");
+
+		/* Get ownership from the device */
+		sdio_writel(bdev->func, C_FW_OWN_REQ_CLR, MTK_REG_CHLPCR, &err);
+		if (err < 0) {
+			sdio_release_host(bdev->func);
+			return err;
+		}
+
+		err = readx_poll_timeout(btmtksdio_drv_own_query, bdev, status,
+					 status & C_COM_DRV_OWN, 2000, 1000000);
+		if (err < 0) {
+			bt_dev_err(bdev->hdev, "Cannot get ownership from device");
+			sdio_release_host(bdev->func);
+			return err;
+		}
+		bt_dev_info(bdev->hdev, "Set driver own successfully");
+		sdio_release_host(bdev->func);
+
 		break;
 	case 0x7663:
 	case 0x7668:

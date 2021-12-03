@@ -6,10 +6,6 @@ mtk_apu_pwr-objs += apu-pwr.o
 mtk_apu_pwr-objs += apu-pwr-ipi.o
 mtk_apu_pwr-$(CONFIG_MTK_APU_DEBUG) += apu-pwr-dbg.o
 
-obj-$(CONFIG_MTK_APU) += apu.o
-apu-objs += apu-rproc.o
-apu-objs += apu-ipi.o
-
 obj-$(CONFIG_MTK_APU) += mtk_apu_logger.o
 mtk_apu_logger-objs += apu-sw-logger.o
 

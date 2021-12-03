@@ -5,12 +5,11 @@
 
 #ifndef APU_H
 #define APU_H
-#include <linux/platform_device.h>
+
 #include <linux/spinlock.h>
+#include <linux/remoteproc/mtk-apu-config.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
 #include <linux/mailbox_client.h>
-
-#include "apu-config.h"
 
 /* setup the SMC command ops */
 #define MTK_SIP_APU_START_MCU	0x00

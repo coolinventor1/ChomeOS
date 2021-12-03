@@ -8,10 +8,9 @@
 #include <linux/irq.h>
 #include <linux/lockdep.h>
 #include <linux/mailbox_client.h>
+#include <linux/remoteproc/mtk-apu.h>
+#include <linux/remoteproc/mtk-apu-config.h>
 #include <linux/time64.h>
-
-#include "apu.h"
-#include "apu-config.h"
 
 struct apu_mbox_hdr {
 	unsigned int id;

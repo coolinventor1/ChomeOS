@@ -32,6 +32,17 @@ config MTK_SCP
 	  the remote processor framework.
 
 	  It's safe to say N here.
+	  
+config MTK_APU_RPROC
+	tristate "Mediatek APU remoteproc support"
+	depends on ARCH_MEDIATEK || COMPILE_TEST
+	select MAILBOX
+	select MTK_SCP
+	help
+	  Say y here to support MediatekMediatek AI Processing Unit Subsystem
+	  via the remote processor framework.
+
+	  It's safe to say N here. 
 
 config OMAP_REMOTEPROC
 	tristate "OMAP remoteproc support"

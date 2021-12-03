@@ -17,13 +17,12 @@
 #include <linux/of_platform.h>
 #include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
+#include <linux/remoteproc/mtk-apu.h>
+#include <linux/remoteproc/mtk-apu-config.h>
 #include <linux/sched/clock.h>
 #include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <linux/time64.h>
 #include <linux/workqueue.h>
-
-#include "apu.h"
-#include "apu-config.h"
 
 /* cmd */
 enum {

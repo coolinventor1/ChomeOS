@@ -48,16 +48,6 @@ static const char *mt8192_apu_clks[CLK_NUM] = {
 	[CLK_APMIXED_NPUPLL] = "clk_apmixed_npupll_rate",
 };
 
-#define MT8195_VVPU_DOMAIN_DEFAULT_FREQ (DVFS_FREQ_00_273000_F)
-#define MT8195_VMDLA_DOMAIN_DEFAULT_FREQ (DVFS_FREQ_00_312000_F)
-#define MT8195_VCONN_DOMAIN_DEFAULT_FREQ (DVFS_FREQ_00_208000_F)
-static const char *mt8195_apu_clks[MT8195_CLK_NUM] = {
-	[MT8195_CLK_PLL_APUPLL] = "clk_apupll_apupll",
-	[MT8195_CLK_PLL_NPUPLL] = "clk_apupll_npupll",
-	[MT8195_CLK_PLL_APUPLL1] = "clk_apupll_apupll1",
-	[MT8195_CLK_PLL_APUPLL2] = "clk_apupll_apupll2",
-};
-
 static struct dentry *dbg_root;
 
 static void apu_power_reg_init(struct device *dev)
@@ -378,57 +368,13 @@ static int mt8192_apu_set_clk_freq(struct device *dev,
 	return ret;
 }
 
-static int mt8195_apu_clock_init(struct device *dev)
-{
-	struct apu_power *apupwr = dev_get_drvdata(dev);
-	int i = 0;
-	int ret;
-
-	apupwr->clk = devm_kcalloc(dev, MT8195_CLK_NUM,
-				   sizeof(*apupwr->clk), GFP_KERNEL);
-	if (!apupwr->clk)
-		return -ENOMEM;
-
-	for (i = 0; i < MT8195_CLK_NUM; i++) {
-		apupwr->clk[i] = devm_clk_get(dev, mt8195_apu_clks[i]);
-		if (IS_ERR(apupwr->clk[i])) {
-			apupwr->clk[i] = NULL;
-			ret = PTR_ERR(apupwr->clk[i]);
-			dev_warn(dev, "%s devm_clk_get %s fail, ret %ld\n",
-				 __func__,
-				 mt8195_apu_clks[i],
-				 ret);
-			return ret;
-		}
-	}
-
-	clk_prepare_enable(apupwr->clk[MT8195_CLK_PLL_APUPLL1]);
-	clk_prepare_enable(apupwr->clk[MT8195_CLK_PLL_APUPLL2]);
-	clk_prepare_enable(apupwr->clk[MT8195_CLK_PLL_NPUPLL]);
-	clk_prepare_enable(apupwr->clk[MT8195_CLK_PLL_APUPLL]);
-
-	/* Deault ACC will raise APU_ DIV_2 */
-	clk_set_rate(apupwr->clk[MT8195_CLK_PLL_APUPLL1],
-		     (MT8195_VCONN_DOMAIN_DEFAULT_FREQ * 2) * 1000);
-	clk_set_rate(apupwr->clk[MT8195_CLK_PLL_APUPLL2],
-		     (MT8195_VCONN_DOMAIN_DEFAULT_FREQ * 2) * 1000);
-	clk_set_rate(apupwr->clk[MT8195_CLK_PLL_NPUPLL],
-		     (MT8195_VVPU_DOMAIN_DEFAULT_FREQ  * 2) * 1000);
-	clk_set_rate(apupwr->clk[MT8195_CLK_PLL_APUPLL],
-		     (MT8195_VMDLA_DOMAIN_DEFAULT_FREQ * 2) * 1000);
-
-	clk_disable_unprepare(apupwr->clk[MT8195_CLK_PLL_APUPLL]);
-	clk_disable_unprepare(apupwr->clk[MT8195_CLK_PLL_NPUPLL]);
-	clk_disable_unprepare(apupwr->clk[MT8195_CLK_PLL_APUPLL2]);
-	clk_disable_unprepare(apupwr->clk[MT8195_CLK_PLL_APUPLL1]);
-
-	return 0;
-}
-
 static int apu_clock_init(struct device *dev)
 {
 	struct apu_power *apupwr = dev_get_drvdata(dev);
 	int ret = 0;
+
+	if (!apupwr->plat_data->ops)
+		return ret;
 
 	if (apupwr->plat_data->ops->clock_init)
 		ret = apupwr->plat_data->ops->clock_init(dev);
@@ -441,6 +387,9 @@ int apu_enable_dev_clksrc(struct device *dev, enum DVFS_USER user)
 	struct apu_power *apupwr = dev_get_drvdata(dev);
 	int ret = 0;
 
+	if (!apupwr->plat_data->ops)
+		return ret;
+
 	if (apupwr->plat_data->ops->enable_dev_clksrc)
 		ret = apupwr->plat_data->ops->enable_dev_clksrc(dev, user);
 
@@ -450,6 +399,9 @@ int apu_enable_dev_clksrc(struct device *dev, enum DVFS_USER user)
 void apu_disable_dev_clksrc(struct device *dev, enum DVFS_USER user)
 {
 	struct apu_power *apupwr = dev_get_drvdata(dev);
+
+	if (!apupwr->plat_data->ops)
+		return;
 
 	if (apupwr->plat_data->ops->disable_dev_clksrc)
 		apupwr->plat_data->ops->disable_dev_clksrc(dev, user);
@@ -461,6 +413,9 @@ int apu_set_clk_freq(struct device *dev,
 {
 	struct apu_power *apupwr = dev_get_drvdata(dev);
 	int ret = 0;
+
+	if (!apupwr->plat_data->ops)
+		return ret;
 
 	if (apupwr->plat_data->ops->set_clk_freq)
 		ret = apupwr->plat_data->ops->set_clk_freq(dev,
@@ -642,18 +597,9 @@ static const struct apupwr_plat_reg mt8195_pwr_reg = {
 	.opp_mask = 0xF,
 };
 
-static struct apupwr_plat_ops mt8195_pwr_ops = {
-	.clock_init = mt8195_apu_clock_init,
-	.enable_dev_clksrc = NULL,
-	.disable_dev_clksrc = NULL,
-	.set_clk_freq = NULL,
-	.set_vcore = NULL,
-};
-
 static struct apupwr_plat_data mt8195_apu_power_data = {
 	.dvfs_user = MDLA1,
 	.plat_regs = &mt8195_pwr_reg,
-	.ops = &mt8195_pwr_ops,
 };
 
 static const struct of_device_id apu_power_of_match[] = {

@@ -16,6 +16,7 @@ config MTK_APU
 	select REGMAP
 	select MAILBOX
 	select MTK_APU_MBOX
+	select MTK_APU_RPROC
 	select MTK_SCP
 	help
 	  Say yes here to add support for the APU tinysys. The tinsys is

@@ -3,11 +3,12 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
+#include <linux/module.h>
+#include <linux/platform_device.h>
 #include <linux/proc_fs.h>
+#include <linux/remoteproc/mtk-apu.h>
 #include <linux/seq_file.h>
 #include <linux/slab.h>
-
-#include "apu.h"
 
 struct apusys_rv_seq_data {
 	size_t len;
@@ -119,9 +120,15 @@ int apu_procfs_init(struct platform_device *pdev)
 out:
 	return ret;
 }
+EXPORT_SYMBOL(apu_procfs_init);
 
 void apu_procfs_remove(struct platform_device *pdev)
 {
 	remove_proc_entry("apusys_rv_coredump", procfs_root);
 	remove_proc_entry("apusys_rv", NULL);
 }
+EXPORT_SYMBOL(apu_procfs_remove);
+
+MODULE_LICENSE("GPL v2");
+MODULE_DESCRIPTION("MediaTek APU coredump driver");
+

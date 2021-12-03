@@ -10,13 +10,12 @@
 #include <linux/module.h>
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
+#include <linux/remoteproc/mtk-apu-config.h>
 #include <linux/sched/signal.h>
 #include <linux/seq_file.h>
 #include <linux/slab.h>
 #include <linux/spinlock.h>
 #include <linux/timer.h>
-
-#include "apu-config.h"
 
 #define APUSYS_LOGGER_DIR "apu_logger"
 

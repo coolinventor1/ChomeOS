@@ -5,9 +5,10 @@
 
 #include <linux/delay.h>
 #include <linux/dma-mapping.h>
+#include <linux/module.h>
+#include <linux/platform_device.h>
+#include <linux/remoteproc/mtk-apu.h>
 #include <linux/workqueue.h>
-
-#include "apu.h"
 
 #define TBUF_DBG_SEL (0x84)
 #define TBUF_DBG_DAT3 (0x94)
@@ -272,6 +273,7 @@ int apu_coredump_init(struct mtk_apu *apu)
 
 	return ret;
 }
+EXPORT_SYMBOL(apu_coredump_init);
 
 void apu_coredump_remove(struct mtk_apu *apu)
 {
@@ -279,3 +281,8 @@ void apu_coredump_remove(struct mtk_apu *apu)
 	dma_free_coherent(apu->dev, COREDUMP_SIZE, apu->coredump_buf,
 			  apu->coredump_da);
 }
+EXPORT_SYMBOL(apu_coredump_remove);
+
+MODULE_LICENSE("GPL v2");
+MODULE_DESCRIPTION("MediaTek APU excption dump driver");
+

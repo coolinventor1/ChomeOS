@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e77c54_297bb6a2",
+        "filename": "chromeos/config/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-03T01:23:16Z",
+      "side": 0,
+      "message": "This was just turned on in \u003chttps://crrev.com/c/2831556\u003e. As far as I can tell, though, this symbol doesn\u0027t exist in our source and hasn\u0027t ever.\n\nPresumably folks ran their normalization against a sandbox?\n\nI\u0027m tempted to say that we should just land this and turn it off again because people shouldn\u0027t be landing the config changes until the driver is in place (because otherwise people will normalize and clobber it), but tzungbi@chromium.org can comment. Presumably the other similar mediatek stuff is the same.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "d8c3fe4eb96a8f4f4a50e1adaef0c709caa630a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f94d4bc_d6243a22",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-03T01:23:16Z",
+      "side": 0,
+      "message": "This was recently touched in \u003chttps://crrev.com/c/3286649\u003e. mani@chromium.org and talumbau@google.com for heads up that the CL was apparently not normalized.\n\nIt looks like this is set OK, though, so it must be the SCHEDUTIL was the default anyway? Ah, here ya go.\n\n```\ndefault CPU_FREQ_DEFAULT_GOV_SCHEDUTIL if X86_INTEL_PSTATE \u0026\u0026 SMP\n```",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "d8c3fe4eb96a8f4f4a50e1adaef0c709caa630a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

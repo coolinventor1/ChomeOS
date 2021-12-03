@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8571d06b_c03227c5",
+        "filename": "drivers/hid/hid-haptic.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2021-12-03T20:53:15Z",
+      "side": 1,
+      "message": "Could you add a comment explaining what these units represent?",
+      "revId": "d40f2e3a053e1166b6264acd489cc604203cc30f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

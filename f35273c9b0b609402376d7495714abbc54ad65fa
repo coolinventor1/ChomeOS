@@ -16,6 +16,23 @@
       "message": "Did you intend to list the bugID twice in the commit msg?",
       "revId": "f35273c9b0b609402376d7495714abbc54ad65fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d08d5235_97058684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-12-06T20:35:10Z",
+      "side": 1,
+      "message": "tast-local-tests-cros-0.0.2-r8598: FAIL\ntast-local-tests-cros-0.0.2-r8598:  * ERROR: chromeos-base/tast-local-tests-cros-0.0.2-r8598::chromiumos failed (test phase):\ntast-local-tests-cros-0.0.2-r8598:  *   (no error message)",
+      "revId": "f35273c9b0b609402376d7495714abbc54ad65fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

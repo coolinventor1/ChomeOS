@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "423b0998_ffc689b6",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-06T19:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5de5211d_f4a11cf3",
+      "range": {
+        "startLine": 827,
+        "startChar": 8,
+        "endLine": 827,
+        "endChar": 36
+      },
+      "revId": "7a4818cee883b0dd950a7fe2130ac8dfac8e301c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a3c292d_ca80027f",

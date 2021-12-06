@@ -16,6 +16,7 @@
 #include <linux/syscore_ops.h>
 #include <linux/pm.h>
 
+#include <asm/cpu_device_id.h>
 #include <asm/cpufeature.h>
 #include <asm/msr.h>
 
@@ -72,6 +73,11 @@ static int intel_epb_save(void)
 	return 0;
 }
 
+static const struct x86_cpu_id intel_epb_forced[] = {
+	X86_MATCH_INTEL_FAM6_MODEL(ALDERLAKE_L, 7),
+	{}
+};
+
 static void intel_epb_restore(void)
 {
 	u64 val = this_cpu_read(saved_epb);
@@ -90,8 +96,15 @@ static void intel_epb_restore(void)
 		 */
 		val = epb & EPB_MASK;
 		if (val == ENERGY_PERF_BIAS_PERFORMANCE) {
-			val = ENERGY_PERF_BIAS_NORMAL;
-			pr_warn_once("ENERGY_PERF_BIAS: Set to 'normal', was 'performance'\n");
+			const struct x86_cpu_id *id = x86_match_cpu(intel_epb_forced);
+
+			if (id) {
+				val = id->driver_data;
+				pr_warn_once("ENERGY_PERF_BIAS: Set to %d, was 'performance'\n", val);
+			} else {
+				val = ENERGY_PERF_BIAS_NORMAL;
+				pr_warn_once("ENERGY_PERF_BIAS: Set to 'normal', was 'performance'\n");
+			}
 		}
 	}
 	wrmsrl(MSR_IA32_ENERGY_PERF_BIAS, (epb & ~EPB_MASK) | val);

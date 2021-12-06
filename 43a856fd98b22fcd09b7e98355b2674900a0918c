@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a61e7a_fddd57d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 224
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-06T09:56:58Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:3269458, chrome-internal:4301751",
+      "revId": "43a856fd98b22fcd09b7e98355b2674900a0918c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

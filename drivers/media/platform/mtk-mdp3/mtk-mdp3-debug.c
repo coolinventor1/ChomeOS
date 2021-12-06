@@ -59,7 +59,7 @@ static struct mdp_debug_context g_mdp_debug;
 #define MDP_WROT0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_WROT0_VA
 #define MDP_WDMA_BASE		g_mdp_debug.mdp_mod_base_va.MDP_WDMA_VA
 
-#define MDP_REG_GET32(addr)	(readl((void *)addr) & 0xffffffff)
+#define MDP_REG_GET32(addr)	(readl((void __iomem*)addr) & 0xffffffff)
 #define MDP_REG_SET32(addr, val)	writel(val, addr)
 
 static const char *mdp_get_rsz_state(const uint32_t state);
@@ -78,7 +78,7 @@ static void __iomem *mdp_alloc_reference_VA_by_name(const char *ref_name)
 	node = of_parse_phandle(dev->of_node, ref_name, 0);
 	if (!node) {
 		mdp_err("DEV: cannot parse node name:%s\n", ref_name);
-		return 0;
+		return NULL;
 	}
 
 	VA = of_iomap(node, 0);

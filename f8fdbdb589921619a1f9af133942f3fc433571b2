@@ -33,6 +33,24 @@
       "message": "Unless there is something truly urgent then I\u0027m going to assume that we\u0027ll wait for something to land upstream before picking it into our tree FROMGIT. It looks like there\u0027s a healthy discussion already going on the lists.\n",
       "revId": "f8fdbdb589921619a1f9af133942f3fc433571b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd0dff7_65b4a0fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-12-06T19:13:27Z",
+      "side": 1,
+      "message": "Actually I\u0027d rather pick it up sooner than later. There are questions about what crypto/compress API to use, but that is implementation detail and does not really affect functionality, and we need to deal with the rootfs size now.",
+      "parentUuid": "b05c367c_ca18933f",
+      "revId": "f8fdbdb589921619a1f9af133942f3fc433571b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

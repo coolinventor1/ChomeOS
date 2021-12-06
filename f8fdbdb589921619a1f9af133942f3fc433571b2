@@ -16,6 +16,23 @@
       "message": "What is the BACKPORT for ? Except for the mess with the attached file (which git tries to apply as well), the kernel patch itself applies cleanly to chromeos-5.10 for me.\n",
       "revId": "f8fdbdb589921619a1f9af133942f3fc433571b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05c367c_ca18933f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-06T19:10:44Z",
+      "side": 1,
+      "message": "Unless there is something truly urgent then I\u0027m going to assume that we\u0027ll wait for something to land upstream before picking it into our tree FROMGIT. It looks like there\u0027s a healthy discussion already going on the lists.\n",
+      "revId": "f8fdbdb589921619a1f9af133942f3fc433571b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

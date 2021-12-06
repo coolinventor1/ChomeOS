@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc86d66_763e2a9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-06T19:30:52Z",
+      "side": 1,
+      "message": "yeah, I\u0027m partway through that",
+      "parentUuid": "ade5666e_e2aaa588",
+      "revId": "daf3bf72c128ff3fc068928dcda2811db34b35d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58697707_d0d74a1c",

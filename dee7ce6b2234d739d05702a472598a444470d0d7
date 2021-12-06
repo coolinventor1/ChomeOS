@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30b0519_bf0b3bf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-06T19:52:06Z",
+      "side": 1,
+      "message": "Hi Stephane, I have taken care of you comments, except the one about removing the privacy-screen on shutdown. I could do something like below, but I felt it isn\u0027t really requiredjust like chromeos ACPI device in this file. Can you please take another look and let me know what you think? Thanks!\n\n+static chromeos_priv_scrn_exit(void)\n+{\n+       \n+       drm_privacy_screen_lookup_remove(\u0026priv_scrn_lookup);\n+       drm_privacy_screen_unregister(priv_scrn);\n+       acpi_dev_put(priv_scrn_adev);\n+}\n+__exitcall(chromeos_priv_scrn_exit);",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e036b339_e98e365e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 225
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-06T16:09:07Z",
+      "side": 1,
+      "message": "Let\u0027s remove this and merge the 1st part first.",
+      "revId": "41efd85ce24b649ae5a89e87ef234c5061983327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Please also upstream this patch",
       "revId": "37bdfe39a6423dca9ce819640d65c8a1653688ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c5ee76_7dcc8cf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-12-06T07:47:38Z",
+      "side": 1,
+      "message": "As I know, there is no issue on upstream kernel because the issue caused by the change(3267702) https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3267702.\n-\u003e [3267702] CHROMIUM: Bluetooth: Unblock suspend once monitors are removed",
+      "parentUuid": "3c46e6ba_e069dde4",
+      "revId": "37bdfe39a6423dca9ce819640d65c8a1653688ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

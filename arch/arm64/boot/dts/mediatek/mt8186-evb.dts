@@ -61,6 +61,18 @@
 		regulator-always-on;
 		gpio = <&pio 94 GPIO_ACTIVE_HIGH>;
 	};
+
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		scp_mem_reserved: scp_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x50000000 0 0x2900000>;
+			no-map;
+		};
+	};
 };
 
 &disp_dsi {
@@ -375,6 +387,13 @@
 			input-enable;
 		};
 	};
+
+	scp_pins: scp {
+		pins_scp_uart {
+			pinmux = <PINMUX_GPIO34__FUNC_TP_URXD2_AO>,
+				 <PINMUX_GPIO35__FUNC_TP_UTXD2_AO>;
+		};
+	};
 };
 
 &i2c0 {
@@ -551,3 +570,13 @@
 	status = "okay";
 };
 
+&scp {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&scp_pins>;
+
+	cros_ec {
+		compatible = "google,cros-ec-rpmsg";
+		mtk,rpmsg-name = "cros-ec-rpmsg";
+	};
+};

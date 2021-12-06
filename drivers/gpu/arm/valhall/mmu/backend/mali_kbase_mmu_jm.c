@@ -20,7 +20,7 @@
  *
  */
 
-/**
+/*
  * Base kernel MMU management specific for Job Manager GPU.
  */
 
@@ -98,7 +98,7 @@ void kbase_gpu_report_bus_fault_and_kill(struct kbase_context *kctx,
 				 KBASE_MMU_FAULT_TYPE_BUS_UNEXPECTED);
 }
 
-/**
+/*
  * The caller must ensure it's retained the ctx to prevent it from being
  * scheduled out whilst it's being worked on.
  */

@@ -29,7 +29,7 @@
 #include "mali_kbase_config_platform.h"
 
 
-/**
+/*
  * Autosuspend delay
  *
  * The delay time (in milliseconds) to be used for autosuspend

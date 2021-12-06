@@ -20,7 +20,7 @@
  *
  */
 
-/**
+/*
  * Base kernel memory APIs
  */
 #include <linux/dma-buf.h>
@@ -340,7 +340,7 @@ static struct kbase_va_region *kbase_region_tracker_find_region_meeting_reqs(
 	return NULL;
 }
 
-/**
+/*
  * @brief Remove a region object from the global list.
  *
  * The region reg is removed, possibly by merging with other free and
@@ -643,7 +643,7 @@ exit:
 	return err;
 }
 
-/**
+/*
  * @brief Initialize the internal region tracker data structure.
  */
 static void kbase_region_tracker_ds_init(struct kbase_context *kctx,
@@ -1058,7 +1058,7 @@ void kbase_mem_term(struct kbase_device *kbdev)
 }
 KBASE_EXPORT_TEST_API(kbase_mem_term);
 
-/**
+/*
  * @brief Allocate a free region object.
  *
  * The allocated object is not part of any list yet, and is flagged as
@@ -1131,7 +1131,7 @@ static struct kbase_context *kbase_reg_flags_to_kctx(
 	return kctx;
 }
 
-/**
+/*
  * @brief Free a region object.
  *
  * The described region must be freed of any mapping.
@@ -1727,7 +1727,7 @@ int kbase_mem_free_region(struct kbase_context *kctx, struct kbase_va_region *re
 
 KBASE_EXPORT_TEST_API(kbase_mem_free_region);
 
-/**
+/*
  * @brief Free the region from the GPU and unregister it.
  *
  * This function implements the free operation on a memory segment.
@@ -2808,7 +2808,7 @@ int kbase_check_alloc_sizes(struct kbase_context *kctx, unsigned long flags,
 #undef KBASE_MSG_PRE
 }
 
-/**
+/*
  * @brief Acquire the per-context region list lock
  */
 void kbase_gpu_vm_lock(struct kbase_context *kctx)
@@ -2819,7 +2819,7 @@ void kbase_gpu_vm_lock(struct kbase_context *kctx)
 
 KBASE_EXPORT_TEST_API(kbase_gpu_vm_lock);
 
-/**
+/*
  * @brief Release the per-context region list lock
  */
 void kbase_gpu_vm_unlock(struct kbase_context *kctx)

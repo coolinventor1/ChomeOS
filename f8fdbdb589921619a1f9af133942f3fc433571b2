@@ -69,6 +69,24 @@
       "parentUuid": "be49f63a_6d4a3c7b",
       "revId": "f8fdbdb589921619a1f9af133942f3fc433571b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f114ce1_c89d01e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-06T19:17:03Z",
+      "side": 1,
+      "message": "I guess the question is: how long do we think it\u0027ll be before we have a V2 upstream that we can pick. Usually if we already know that there are fixes requested upstream we get those resolved before landing in our tree even if there might be more fixes later...\n\nGiven that upstream hasn\u0027t been silent about the patch, I\u0027d sorta hope we could get a reviewed-by from at least Kees before landing in our tree?",
+      "parentUuid": "dcd0dff7_65b4a0fa",
+      "revId": "f8fdbdb589921619a1f9af133942f3fc433571b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

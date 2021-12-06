@@ -50,6 +50,24 @@
       "message": "LGTM. Could you kindly send this to the linux-kernel mailing list?",
       "revId": "d0abbea5d6e913375f8c1cece12b996d9e1d61da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "909b18f4_6a7c062f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-12-06T18:35:57Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t see this earlier.\n\nSending this to the Linux kernel mailing list should be sufficient (linux-kernel@vger.kernel.org)\n\nYou can create your patch on top of the following upstream kernel branch which is used for platform/chrome: https://git.kernel.org/pub/scm/linux/kernel/git/chrome-platform/linux.git/log/?h\u003dfor-kernelci\n\nPlease LMK if you\u0027d like any suggestion about the `git send-email` incantation.",
+      "parentUuid": "bebac8bf_e57ab27c",
+      "revId": "d0abbea5d6e913375f8c1cece12b996d9e1d61da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

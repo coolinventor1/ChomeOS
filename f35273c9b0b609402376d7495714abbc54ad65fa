@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "121e5f29_1bd882b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2021-12-06T16:53:06Z",
+      "side": 1,
+      "message": "Did you intend to list the bugID twice in the commit msg?",
+      "revId": "f35273c9b0b609402376d7495714abbc54ad65fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

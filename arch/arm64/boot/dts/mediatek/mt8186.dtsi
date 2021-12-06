@@ -1261,6 +1261,17 @@
 		clock-names = "apb", "smi";
 		power-domains = <&spm MT8186_POWER_DOMAIN_IPE>;
 	};
+
+	scp: scp@10500000 {
+		compatible = "mediatek,mt8186-scp";
+		reg = <0 0x10500000 0 0x40000>,
+			<0 0x105c0000 0 0x19080>;
+		reg-names = "sram", "cfg";
+		interrupts = <GIC_SPI 205 IRQ_TYPE_LEVEL_HIGH>;
+		memory-region = <&scp_mem_reserved>;
+		status = "okay";
+	};
+
 	bring-up {
 		compatible = "mediatek,clk-bring-up";
 		clocks = <&infracfg_ao CLK_INFRA_AO_UART0>,

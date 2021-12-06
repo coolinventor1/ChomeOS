@@ -87,6 +87,24 @@
       "parentUuid": "dcd0dff7_65b4a0fa",
       "revId": "f8fdbdb589921619a1f9af133942f3fc433571b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ce646c_8f2060d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-12-06T19:21:09Z",
+      "side": 1,
+      "message": "We need to get response from Herbert on the crypto API extensions, and then see when Kees\u0027 patches to crypto get rebased and merged. But even then I have reservations as nothing in crypto allows for \"streaming\" operations that I\u0027d like to have, and I definitely do not have cycles to work on enhancing crypto...",
+      "parentUuid": "7f114ce1_c89d01e2",
+      "revId": "f8fdbdb589921619a1f9af133942f3fc433571b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

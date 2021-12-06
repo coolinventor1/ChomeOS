@@ -105,6 +105,24 @@
       "parentUuid": "7f114ce1_c89d01e2",
       "revId": "f8fdbdb589921619a1f9af133942f3fc433571b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9867a2_4ae99996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-06T19:31:17Z",
+      "side": 1,
+      "message": "Re-reading it another time, it sounds as if Kees is actually OK w/ having your own copy of this stuff in the short term and this could be transitioned over later. Is that right? Maybe a v2 could address the other concerns and he\u0027d be willing to give it a Reviewed-by?\n\nI just always worry about patches stagnating in our tree. Obviously we need to be able to move quickly, but I don\u0027t want to dig our debt deeper if there\u0027s another way...",
+      "parentUuid": "a6ce646c_8f2060d9",
+      "revId": "f8fdbdb589921619a1f9af133942f3fc433571b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

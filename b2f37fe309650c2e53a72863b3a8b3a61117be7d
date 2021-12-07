@@ -22,6 +22,69 @@
       },
       "revId": "b2f37fe309650c2e53a72863b3a8b3a61117be7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab02905b_e9525c32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T02:49:50Z",
+      "side": 1,
+      "message": "otherwise, I think this LGTM",
+      "revId": "b2f37fe309650c2e53a72863b3a8b3a61117be7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562baa55_be6793f2",
+        "filename": "drivers/staging/media/hantro/rk3399_vpu_hw_h264_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T02:49:50Z",
+      "side": 1,
+      "message": "feels like there should be a 64-bit equivalent of cpu_to_be32_array(), but I can\u0027t find one",
+      "range": {
+        "startLine": 722,
+        "startChar": 12,
+        "endLine": 722,
+        "endChar": 30
+      },
+      "revId": "b2f37fe309650c2e53a72863b3a8b3a61117be7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a68b6b_be2102e2",
+        "filename": "drivers/staging/media/hantro/rk3399_vpu_hw_h264_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T02:49:50Z",
+      "side": 1,
+      "message": "clamp() from \u003clinux/minmax.h\u003e?",
+      "range": {
+        "startLine": 730,
+        "startChar": 8,
+        "endLine": 730,
+        "endChar": 13
+      },
+      "revId": "b2f37fe309650c2e53a72863b3a8b3a61117be7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

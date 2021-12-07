@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8f5839_a3903b8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-12-07T05:29:31Z",
+      "side": 1,
+      "message": "This is to avoid video playback breakage as the crosvm video device is soon going to advertise support for guest memory buffers. PTAL!",
+      "revId": "9a1d66ff2d63175106f39267162194f30459bded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

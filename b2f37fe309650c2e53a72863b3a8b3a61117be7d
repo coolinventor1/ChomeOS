@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e00a869f_190a0969",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T17:58:16Z",
+      "side": 1,
+      "message": "I\u0027m not going to go try to question the exact barriers in use, but just go with the doc:\n\nhttps://www.kernel.org/doc/Documentation/memory-barriers.txt\n\nThat\u0027s actually pretty explicit about writel(), readl(), and writel_relaxed(). I think you\u0027re good because of the readl()-back, and the intra-iomem-space ordering guarantees.",
+      "parentUuid": "05b5da86_f9cfd5eb",
+      "range": {
+        "startLine": 28,
+        "startChar": 30,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "b2f37fe309650c2e53a72863b3a8b3a61117be7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ab02905b_e9525c32",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -173,6 +197,30 @@
       "side": 1,
       "message": "Ah, looks like it is only used once. In that case I\u0027ll just replace it.",
       "parentUuid": "6a0403ec_877c3ab6",
+      "range": {
+        "startLine": 730,
+        "startChar": 8,
+        "endLine": 730,
+        "endChar": 13
+      },
+      "revId": "b2f37fe309650c2e53a72863b3a8b3a61117be7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21400cbc_92b05b94",
+        "filename": "drivers/staging/media/hantro/rk3399_vpu_hw_h264_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T17:58:16Z",
+      "side": 1,
+      "message": "Replace sounds better to me. But either way, CR+2.",
+      "parentUuid": "1e6c0088_238ae535",
       "range": {
         "startLine": 730,
         "startChar": 8,

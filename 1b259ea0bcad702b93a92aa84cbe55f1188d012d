@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0172f02_2393717c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2021-12-07T00:28:49Z",
+      "side": 1,
+      "message": "FYI, a similar error reason (bit 6) has been identified in b/208181614 and has been reverted. \n\nPlease retest on 14384.0.0 or newer. Change was on the series here: crrev.com/c/3312548",
+      "revId": "1b259ea0bcad702b93a92aa84cbe55f1188d012d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

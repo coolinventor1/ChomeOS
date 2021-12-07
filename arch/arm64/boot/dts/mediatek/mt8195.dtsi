@@ -570,7 +570,6 @@
 
 		mmc0: mmc@11230000 {
 			compatible = "mediatek,mt8195-mmc",
-				     "mediatek,mt8192-mmc",
 				     "mediatek,mt8183-mmc";
 			reg = <0 0x11230000 0 0x10000>,
 			      <0 0x11f50000 0 0x1000>;
@@ -584,7 +583,6 @@
 
 		mmc1: mmc@11240000 {
 			compatible = "mediatek,mt8195-mmc",
-				     "mediatek,mt8192-mmc",
 				     "mediatek,mt8183-mmc";
 			reg = <0 0x11240000 0 0x1000>,
 			      <0 0x11c70000 0 0x1000>;
@@ -600,7 +598,7 @@
 
 		mmc2: mmc@11250000 {
 			compatible = "mediatek,mt8195-mmc",
-				     "mediatek,mt8192-mmc";
+				     "mediatek,mt8183-mmc";
 			reg = <0 0x11250000 0 0x1000>,
 			      <0 0x11e60000 0 0x1000>;
 			interrupts = <GIC_SPI 136 IRQ_TYPE_LEVEL_HIGH 0>;

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5d4e03_fbddbd03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T02:37:41Z",
+      "side": 1,
+      "message": "what\u0027s the justification for that? there\u0027s a lot of relaxed writes in here, so I\u0027d think we need *some* barrier. but maybe that\u0027s accounted for somewhere?",
+      "range": {
+        "startLine": 28,
+        "startChar": 30,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "b2f37fe309650c2e53a72863b3a8b3a61117be7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

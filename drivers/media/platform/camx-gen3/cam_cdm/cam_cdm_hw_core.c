@@ -2216,6 +2216,12 @@ static int cam_hw_cdm_probe(struct platform_device *pdev)
 
 	cdm_core->iommu_hdl.secure = -1;
 
+	rc = cam_smmu_ops(cdm_core->iommu_hdl.non_secure, CAM_SMMU_ATTACH);
+	if (rc < 0) {
+		CAM_ERR(CAM_CDM, "Attach iommu non secure handle failed");
+		goto destroy_non_secure_hdl;
+	}
+
 	for (i = 0; i < CAM_CDM_BL_FIFO_MAX; i++) {
 		INIT_LIST_HEAD(&cdm_core->bl_fifo[i].bl_request_list);
 

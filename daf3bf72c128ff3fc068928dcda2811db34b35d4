@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "843c07ef_3e769150",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T00:31:38Z",
+      "side": 1,
+      "message": "new CL is here: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3319556\n\nI\u0027ll add reviewers when I\u0027ve given it a bit more mileage locally, but feel free to look.",
+      "parentUuid": "9bc86d66_763e2a9b",
+      "revId": "daf3bf72c128ff3fc068928dcda2811db34b35d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58697707_d0d74a1c",

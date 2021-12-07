@@ -274,7 +274,13 @@ err_skb_pull:
 
 static u32 btmtksdio_drv_own_query(struct btmtksdio_dev *bdev)
 {
-	return sdio_readl(bdev->func, MTK_REG_CHLPCR, NULL);
+	u32 temp;
+
+	sdio_claim_host(bdev->func);
+	temp = sdio_readl(bdev->func, MTK_REG_CHLPCR, NULL);
+	sdio_release_host(bdev->func);
+
+	return temp;
 }
 
 static int btmtksdio_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
@@ -1129,9 +1135,14 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 	sdio_writel(bdev->func, C_FW_OWN_REQ_SET, MTK_REG_CHLPCR, &err);
 	if (err < 0)
 		goto out;
+	sdio_release_host(bdev->func);
 
 	err = readx_poll_timeout(btmtksdio_drv_own_query, bdev, status,
 				 !(status & C_COM_DRV_OWN), 2000, 1000000);
+
+	bt_dev_info(bdev->hdev, "status (%d) return ownership to device", err);
+
+	return err;
 out:
 	bt_dev_info(bdev->hdev, "status (%d) return ownership to device", err);
 
@@ -1159,9 +1170,14 @@ static int btmtksdio_runtime_resume(struct device *dev)
 	sdio_writel(bdev->func, C_FW_OWN_REQ_CLR, MTK_REG_CHLPCR, &err);
 	if (err < 0)
 		goto out;
+	sdio_release_host(bdev->func);
 
 	err = readx_poll_timeout(btmtksdio_drv_own_query, bdev, status,
 				 status & C_COM_DRV_OWN, 2000, 1000000);
+
+	bt_dev_info(bdev->hdev, "status (%d) get ownership from device", err);
+
+	return err;
 out:
 	bt_dev_info(bdev->hdev, "status (%d) get ownership from device", err);
 

@@ -207,6 +207,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d302617e_df977092",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T21:10:19Z",
+      "side": 1,
+      "message": "Copy pasting my earlier response, I can add this to unregister the device, but I feel it wouldn\u0027t really serve any purpose (since we never unregister a chromeos_acpi device for e.g.):\n\n+static chromeos_priv_scrn_exit(void)\n+{\n+       \n+       drm_privacy_screen_lookup_remove(\u0026priv_scrn_lookup);\n+       drm_privacy_screen_unregister(priv_scrn);\n+       acpi_dev_put(priv_scrn_adev);\n+}\n+__exitcall(chromeos_priv_scrn_exit);\n\n(I\u0027m marking this comment resolved for now, but please feel free to open if you feel strongly about this and would really like it).",
+      "parentUuid": "3dc365cc_3a1434dd",
+      "range": {
+        "startLine": 832,
+        "startChar": 12,
+        "endLine": 832,
+        "endChar": 39
+      },
+      "revId": "7a4818cee883b0dd950a7fe2130ac8dfac8e301c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baf0229b_b84e12a1",
@@ -244,6 +268,30 @@
       "side": 1,
       "message": "Yes, same as above. If we have to remove the device, then I will have to lookup_remove() also.",
       "parentUuid": "baf0229b_b84e12a1",
+      "range": {
+        "startLine": 839,
+        "startChar": 1,
+        "endLine": 839,
+        "endChar": 30
+      },
+      "revId": "7a4818cee883b0dd950a7fe2130ac8dfac8e301c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55fff48b_51837afe",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T21:10:19Z",
+      "side": 1,
+      "message": "(Same as above)",
+      "parentUuid": "fd3ca9fd_80596855",
       "range": {
         "startLine": 839,
         "startChar": 1,

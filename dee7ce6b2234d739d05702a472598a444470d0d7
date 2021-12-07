@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f450453f_72e0b6d1",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T21:10:19Z",
+      "side": 1,
+      "message": "1. I think the reason thinkpad sets the privacy screen at resume time is because on thinkpads, the state can change during suspend (I think there is some sort of switch on thinkpad that controls it). For us, there is no way for the privacy-screen status to change during suspend, so we don\u0027t have to do it.\n\n2\u003e Yes, agree. I thought about the same (and also it would be easier to upstream as a standalone ACPI driver in that case). However, the problem is that the ACPI drivers are probed/bound to their devices at a time which is LATER than the time the drm-connectors are initialized. So if we want to do it as a standalone ACPI driver, we would need to add a static entry in the drm code (upstream example: https://cgit.freedesktop.org/drm-tip/commit/?id\u003dbefe5404a00b3b1547c944738df4a9229909bdc9) whose sole purpose is (in conjunction with the commit before it) to ensure the DRM probe returns EPROBE_DEFER until the thinkpad platform code intializes the privacy-screen. I confirmed and clarified this upstream here: https://www.spinics.net/lists/platform-driver-x86/msg29309.html\n\nI don\u0027t think we\u0027d want to defer probe the drm because that would mean visibly slower boot, and that is the reason we can\u0027t really do that.",
+      "parentUuid": "ede40f06_635e45d5",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cae10e2d_a97fe632",
         "filename": "drivers/platform/x86/chromeos_acpi.c",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2021-12-07T19:55:33Z",
       "side": 1,
       "message": "nit: for namespace consistency, use chromeos_ prefix.",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de49ae8d_f1a58b8c",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T21:10:19Z",
+      "side": 1,
+      "message": "Ack, will do.",
+      "parentUuid": "cae10e2d_a97fe632",
       "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b79ca5b_bc0a3046",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T21:10:19Z",
+      "side": 1,
+      "message": "Ack, will do.",
+      "parentUuid": "ade2b4f3_d5d1844f",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6109f7bb_2fff66ac",
         "filename": "drivers/platform/x86/chromeos_acpi.c",
         "patchSetId": 3
@@ -82,6 +136,24 @@
       "writtenOn": "2021-12-07T19:55:33Z",
       "side": 1,
       "message": "no need to test for priv_scrn, we would already have panic\u0027ed in drm_privacy_screen_set_sw_state() in drivers/gpu/drm/drm_privacy_screen.c.\n\nThe ops-\u003e functions can only be called after drm_privacy_screen_register(), and at that time, priv_scrn_handle is already set, so we can remove this test as well.",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1674f172_b5ef57b7",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T21:10:19Z",
+      "side": 1,
+      "message": "Ack, will do.",
+      "parentUuid": "6109f7bb_2fff66ac",
       "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +177,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d7b9d49_a96ed6f7",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T21:10:19Z",
+      "side": 1,
+      "message": "Ack, will do.",
+      "parentUuid": "b7c2ee55_3674751a",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf94549d_08783e3b",
         "filename": "drivers/platform/x86/chromeos_acpi.c",
         "patchSetId": 3
@@ -116,6 +206,24 @@
       "writtenOn": "2021-12-07T19:55:33Z",
       "side": 1,
       "message": "Why is PRIVACY_SCREEN_ENABLED|DISABLED_LOCKED, not acceptable?",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674c0864_3fae8379",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T21:10:19Z",
+      "side": 1,
+      "message": "Those states can never be set by software. Those values represent that the system has a slider switch using which the the state has been locked by the user (and cannot be changed by the drm code now).",
+      "parentUuid": "cf94549d_08783e3b",
       "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +247,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "527da8d4_ec4b6770",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T21:10:19Z",
+      "side": 1,
+      "message": "Please note this really isn\u0027t a device that we are touching or initializing or reading / writing any registers or memory to. At init time, the mere presence of \"GOOG0010\" in the ACPI namespace is only used to imply, that this chromebook \"supports\" a privacy screen and thus lets us registers the functions that can be used to enable the privacy screen later on (when DRM initializes, which is much later). GOOG0010 provides a set of ACPI functions that can be used to enable / disable later on (by toggling a simple GPIO pin). Please let me know if this doesn\u0027t address your concern, I\u0027d be happy to change if you have any suggestions on what should I instead be doing.",
+      "parentUuid": "71f975ef_730dfb5c",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d63966f3_53a89395",
         "filename": "drivers/platform/x86/chromeos_acpi.c",
         "patchSetId": 3
@@ -156,6 +282,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5402602f_380c3319",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T21:10:19Z",
+      "side": 1,
+      "message": "Ack, will do once I submit.",
+      "parentUuid": "d63966f3_53a89395",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b06a406_1b4e4eea",
         "filename": "drivers/platform/x86/chromeos_acpi.c",
         "patchSetId": 3
@@ -167,6 +311,24 @@
       "writtenOn": "2021-12-07T19:55:33Z",
       "side": 1,
       "message": "The privacy screen being a device, shouldn\u0027t we define an acpi device table and probe function, like:\n```\nstatic const struct acpi_device_id chromeos_privacy_screen_acpi_device_ids[] \u003d { \n  { \"GOOG0010\", 0 },\n  { }\n};\nMODULE_DEVICE_TABLE(acpi, chromeos_privacy_screen_acpi_device_ids);\n\nstatic struct acpi_driver pvpanic_driver \u003d { \n  .name \u003d   \"chromeos_privacy_screen\",\n  .class \u003d  \"???\",\n  .ids \u003d    chromeos_privacy_screen_acpi_device_ids,\n  .ops \u003d    {\n        .add \u003d    ..._add,\n        .remove \u003d ..._remove,\n      },\n  .owner \u003d  THIS_MODULE,\n};\n\n...\nret \u003d acpi_bus_register_driver(\u0026chromeos_privacy_screen_driver);\n...\n\n```",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2d98fc_5e849a7f",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T21:10:19Z",
+      "side": 1,
+      "message": "(I think I answered this above, so copy pasting it from above):\n\nYes, I thought about the same (and also it would be easier to upstream as a standalone ACPI driver in that case). However, the problem is that the ACPI drivers are probed/bound to their devices at a time which is LATER than the time the drm-connectors are initialized. So if we want to do it as a standalone ACPI driver, we would need to add a static entry in the drm code (upstream example: https://cgit.freedesktop.org/drm-tip/commit/?id\u003dbefe5404a00b3b1547c944738df4a9229909bdc9) \n\nbut\n\nEVEN THEN it will also have the disadvantage that the DRM probe code shall be deferred UNTIL the platform code intializes the privacy-screen. I clarified this upstream here: https://www.spinics.net/lists/platform-driver-x86/msg29309.html\n\nI don\u0027t think we\u0027d want to defer probe the drm because that would mean visibly slower boot.",
+      "parentUuid": "9b06a406_1b4e4eea",
       "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

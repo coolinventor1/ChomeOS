@@ -65,6 +65,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "872a9fb7_0cbb01d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T00:48:36Z",
+      "side": 1,
+      "message": "(oops, I had an unsubmitted comment)",
+      "revId": "bcf4f3908ffb4edf0779490aad254587f6d26223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37a15d51_81276f6c",
@@ -96,6 +113,24 @@
       "side": 1,
       "message": "Correct. I know it\u0027s not used, but keeping them synced seemed less confusing.",
       "parentUuid": "37a15d51_81276f6c",
+      "revId": "bcf4f3908ffb4edf0779490aad254587f6d26223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0265ff2_204c3433",
+        "filename": "drivers/staging/media/hantro/hantro_h1_jpeg_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-07T00:48:36Z",
+      "side": 1,
+      "message": "yep, I was just trying to clarify my own understanding. *resolved*",
+      "parentUuid": "59b20fd4_3d3a2435",
       "revId": "bcf4f3908ffb4edf0779490aad254587f6d26223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

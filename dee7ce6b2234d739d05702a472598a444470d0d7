@@ -16,6 +16,159 @@
       "message": "Hi Stephane, I have taken care of you comments, except the one about removing the privacy-screen on shutdown. I could do something like below, but I felt it isn\u0027t really requiredjust like chromeos ACPI device in this file. Can you please take another look and let me know what you think? Thanks!\n\n+static chromeos_priv_scrn_exit(void)\n+{\n+       \n+       drm_privacy_screen_lookup_remove(\u0026priv_scrn_lookup);\n+       drm_privacy_screen_unregister(priv_scrn);\n+       acpi_dev_put(priv_scrn_adev);\n+}\n+__exitcall(chromeos_priv_scrn_exit);",
       "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede40f06_635e45d5",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-07T19:55:33Z",
+      "side": 1,
+      "message": "1. In the thinkpad code, we set the privacy screen status at resume. Does it need to be done here as well?\n2. Controlling the privacy screen (device GOOOG0010) is a standalone driver. \nIt will be easier to usptream if it was in its own file.",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae10e2d_a97fe632",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-07T19:55:33Z",
+      "side": 1,
+      "message": "nit: for namespace consistency, use chromeos_ prefix.",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade2b4f3_d5d1844f",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-07T19:55:33Z",
+      "side": 1,
+      "message": "Can these static be part of an existing structure, like chromeos_acpi_if_data? This driver has very few static variables.",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6109f7bb_2fff66ac",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-07T19:55:33Z",
+      "side": 1,
+      "message": "no need to test for priv_scrn, we would already have panic\u0027ed in drm_privacy_screen_set_sw_state() in drivers/gpu/drm/drm_privacy_screen.c.\n\nThe ops-\u003e functions can only be called after drm_privacy_screen_register(), and at that time, priv_scrn_handle is already set, so we can remove this test as well.",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c2ee55_3674751a",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-07T19:55:33Z",
+      "side": 1,
+      "message": "See line 758.",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf94549d_08783e3b",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-07T19:55:33Z",
+      "side": 1,
+      "message": "Why is PRIVACY_SCREEN_ENABLED|DISABLED_LOCKED, not acceptable?",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f975ef_730dfb5c",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-07T19:55:33Z",
+      "side": 1,
+      "message": "I have a concern of doing the device initalization at module load time: what if the underlying device is not ready yet?",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63966f3_53a89395",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-07T19:55:33Z",
+      "side": 1,
+      "message": "Update https://docs.google.com/spreadsheets/d/1Re4iI0VsGly2XK_4vgVqcQORLBe2UK7NnnVonOzaTCU/edit#gid\u003d0 with code location when submmited.",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b06a406_1b4e4eea",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-07T19:55:33Z",
+      "side": 1,
+      "message": "The privacy screen being a device, shouldn\u0027t we define an acpi device table and probe function, like:\n```\nstatic const struct acpi_device_id chromeos_privacy_screen_acpi_device_ids[] \u003d { \n  { \"GOOG0010\", 0 },\n  { }\n};\nMODULE_DEVICE_TABLE(acpi, chromeos_privacy_screen_acpi_device_ids);\n\nstatic struct acpi_driver pvpanic_driver \u003d { \n  .name \u003d   \"chromeos_privacy_screen\",\n  .class \u003d  \"???\",\n  .ids \u003d    chromeos_privacy_screen_acpi_device_ids,\n  .ops \u003d    {\n        .add \u003d    ..._add,\n        .remove \u003d ..._remove,\n      },\n  .owner \u003d  THIS_MODULE,\n};\n\n...\nret \u003d acpi_bus_register_driver(\u0026chromeos_privacy_screen_driver);\n...\n\n```",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

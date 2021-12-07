@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf0f04b_313f8e04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T23:16:43Z",
+      "side": 1,
+      "message": "Hi Gwendal, I took care of your comments. Can you PTAL? Thanks!",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ede40f06_635e45d5",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "1. I think the reason thinkpad sets the privacy screen at resume time is because on thinkpads, the state can change during suspend (I think there is some sort of switch on thinkpad that controls it). For us, there is no way for the privacy-screen status to change during suspend, so we don\u0027t have to do it.\n\n2\u003e Yes, agree. I thought about the same (and also it would be easier to upstream as a standalone ACPI driver in that case). However, the problem is that the ACPI drivers are probed/bound to their devices at a time which is LATER than the time the drm-connectors are initialized. So if we want to do it as a standalone ACPI driver, we would need to add a static entry in the drm code (upstream example: https://cgit.freedesktop.org/drm-tip/commit/?id\u003dbefe5404a00b3b1547c944738df4a9229909bdc9) whose sole purpose is (in conjunction with the commit before it) to ensure the DRM probe returns EPROBE_DEFER until the thinkpad platform code intializes the privacy-screen. I confirmed and clarified this upstream here: https://www.spinics.net/lists/platform-driver-x86/msg29309.html\n\nI don\u0027t think we\u0027d want to defer probe the drm because that would mean visibly slower boot, and that is the reason we can\u0027t really do that.",
       "parentUuid": "ede40f06_635e45d5",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f527c747_ea898ab4",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T23:16:43Z",
+      "side": 1,
+      "message": "Resolving as per the discussion in chat.",
+      "parentUuid": "f450453f_72e0b6d1",
       "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7ce7da_5905598c",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T23:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de49ae8d_f1a58b8c",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ade2b4f3_d5d1844f",
@@ -119,6 +172,24 @@
       "side": 1,
       "message": "Ack, will do.",
       "parentUuid": "ade2b4f3_d5d1844f",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d632e90_2dc78d93",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T23:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b79ca5b_bc0a3046",
       "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -158,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e53ae2_5901099e",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T23:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1674f172_b5ef57b7",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7c2ee55_3674751a",
@@ -189,6 +278,24 @@
       "side": 1,
       "message": "Ack, will do.",
       "parentUuid": "b7c2ee55_3674751a",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54bbb481_4077f1f6",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T23:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d7b9d49_a96ed6f7",
       "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -228,6 +335,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "143eddc6_1b644f97",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T23:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "674c0864_3fae8379",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71f975ef_730dfb5c",
@@ -259,6 +384,24 @@
       "side": 1,
       "message": "Please note this really isn\u0027t a device that we are touching or initializing or reading / writing any registers or memory to. At init time, the mere presence of \"GOOG0010\" in the ACPI namespace is only used to imply, that this chromebook \"supports\" a privacy screen and thus lets us registers the functions that can be used to enable the privacy screen later on (when DRM initializes, which is much later). GOOG0010 provides a set of ACPI functions that can be used to enable / disable later on (by toggling a simple GPIO pin). Please let me know if this doesn\u0027t address your concern, I\u0027d be happy to change if you have any suggestions on what should I instead be doing.",
       "parentUuid": "71f975ef_730dfb5c",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c31983_6195ed5f",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T23:16:43Z",
+      "side": 1,
+      "message": "Resolving as discussed over chat.",
+      "parentUuid": "527da8d4_ec4b6770",
       "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -329,6 +472,24 @@
       "side": 1,
       "message": "(I think I answered this above, so copy pasting it from above):\n\nYes, I thought about the same (and also it would be easier to upstream as a standalone ACPI driver in that case). However, the problem is that the ACPI drivers are probed/bound to their devices at a time which is LATER than the time the drm-connectors are initialized. So if we want to do it as a standalone ACPI driver, we would need to add a static entry in the drm code (upstream example: https://cgit.freedesktop.org/drm-tip/commit/?id\u003dbefe5404a00b3b1547c944738df4a9229909bdc9) \n\nbut\n\nEVEN THEN it will also have the disadvantage that the DRM probe code shall be deferred UNTIL the platform code intializes the privacy-screen. I clarified this upstream here: https://www.spinics.net/lists/platform-driver-x86/msg29309.html\n\nI don\u0027t think we\u0027d want to defer probe the drm because that would mean visibly slower boot.",
       "parentUuid": "9b06a406_1b4e4eea",
+      "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c879c19_5d40b8ad",
+        "filename": "drivers/platform/x86/chromeos_acpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-07T23:16:43Z",
+      "side": 1,
+      "message": "resolving, as discussed over chat",
+      "parentUuid": "5d2d98fc_5e849a7f",
       "revId": "dee7ce6b2234d739d05702a472598a444470d0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

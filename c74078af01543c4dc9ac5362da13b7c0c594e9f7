@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7163dff5_f159f093",
+        "filename": "drivers/dma/pci-coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-12-07T03:54:36Z",
+      "side": 1,
+      "message": "nit: Just inline this",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "c74078af01543c4dc9ac5362da13b7c0c594e9f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6460dbf5_d0b67bea",
+        "filename": "drivers/dma/pci-coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-12-07T03:54:36Z",
+      "side": 1,
+      "message": "Instead of having this static singleton, can the device be passed as an argument to the coiommu_dev_ops functions? I think you can modify coiommu_setup_dev_ops to make that work. I think that sort of pattern is more consistent with how the kernel typically works.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "c74078af01543c4dc9ac5362da13b7c0c594e9f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

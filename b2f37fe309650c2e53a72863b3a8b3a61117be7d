@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b5da86_f9cfd5eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-12-07T10:39:31Z",
+      "side": 1,
+      "message": "Same as the other CL, this is what\u0027s done in the hantro_h1_jpeg_enc.c:hantro_h1_jpeg_enc_run(), due to writel() then having an implicit wmb().\n\nWith commit 22ec71615d82 (\"arm64: io: Relax implicit barriers in default I/O accessors\") that has changed though. The implicit wmb() (implemented as DSB) was changed to \"DMB OSHST\".\n\nI need to revisit some talks on the subject, and maybe email Will Deacon...",
+      "parentUuid": "cf1f707f_dd388e92",
+      "range": {
+        "startLine": 28,
+        "startChar": 30,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "b2f37fe309650c2e53a72863b3a8b3a61117be7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ab02905b_e9525c32",
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "This was fork-lifted over from 4.4. I can stack on an additional CL to replace this that\u0027s preferred.",
       "parentUuid": "42a68b6b_be2102e2",
+      "range": {
+        "startLine": 730,
+        "startChar": 8,
+        "endLine": 730,
+        "endChar": 13
+      },
+      "revId": "b2f37fe309650c2e53a72863b3a8b3a61117be7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6c0088_238ae535",
+        "filename": "drivers/staging/media/hantro/rk3399_vpu_hw_h264_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-12-07T10:39:31Z",
+      "side": 1,
+      "message": "Ah, looks like it is only used once. In that case I\u0027ll just replace it.",
+      "parentUuid": "6a0403ec_877c3ab6",
       "range": {
         "startLine": 730,
         "startChar": 8,

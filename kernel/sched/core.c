@@ -3528,14 +3528,6 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
 #endif
 #ifdef CONFIG_SCHED_CORE
 	RB_CLEAR_NODE(&p->core_node);
-
-	/*
-	 * If task is using prctl(2) for tagging, do the prctl(2)-style tagging
-	 * for the child as well.
-	 */
-	if (current->core_cookie)
-		task_set_core_sched(1, p, (clone_flags & CLONE_THREAD) ?
-						current->core_cookie : 0);
 #endif
 	return 0;
 }
@@ -8170,80 +8162,6 @@ void __cant_sleep(const char *file, int line, int preempt_offset)
 	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
 }
 EXPORT_SYMBOL_GPL(__cant_sleep);
-#endif
-
-#ifdef CONFIG_SCHED_CORE
-
-/* Ensure that all siblings have rescheduled once */
-static int task_set_core_sched_stopper(void *data)
-{
-	struct task_struct *p = (struct task_struct *)data;
-
-	if (sched_core_enqueued(p)) {
-		sched_core_dequeue(task_rq(p), p);
-		if (!p->core_cookie)
-			return 0;
-	}
-
-	if (sched_core_enabled(task_rq(p)) &&
-			p->core_cookie && task_on_rq_queued(p))
-		sched_core_enqueue(task_rq(p), p);
-
-	return 0;
-}
-
-int task_set_core_sched(int set, struct task_struct *tsk,
-			unsigned long cookie)
-{
-	if (!tsk)
-		tsk = current;
-
-	if (set != 0 && set != 1)
-		return -ERANGE;
-
-	if (!static_branch_likely(&sched_smt_present))
-		return -EINVAL;
-
-	if (!sched_feat(CORE_PRCTL))
-		return -ENOSYS;
-
-	if (set == 0 && !capable(CAP_SYS_ADMIN))
-		return -EPERM;
-
-	/*
-	 * If cookie was set previously, return -EBUSY if either of the
-	 * following are true:
-	 * 1. Task was previously tagged by CGroup method.
-	 * 2. Task or its parent were tagged by prctl().
-	 *
-	 * Note that, if CGroup tagging is done after prctl(), then that would
-	 * override the cookie. However, if prctl() is done after task was
-	 * added to tagged CGroup, then the prctl() returns -EBUSY.
-	 */
-	if (!!tsk->core_cookie == set) {
-		if ((tsk->core_cookie == (unsigned long)tsk)
-#ifdef CONFIG_CGROUP_SCHED
-		    || tsk->core_cookie == (unsigned long)tsk->sched_task_group
-#endif
-		    ) {
-			return -EBUSY;
-		}
-	}
-
-	if (set)
-		sched_core_get();
-
-	if (cookie)
-		tsk->core_cookie = cookie;
-	else
-		tsk->core_cookie = set ? (unsigned long)tsk : 0;
-
-	stop_machine(task_set_core_sched_stopper, (void *)tsk, NULL);
-
-	if (!set)
-		sched_core_put();
-	return 0;
-}
 #endif
 
 #ifdef CONFIG_MAGIC_SYSRQ

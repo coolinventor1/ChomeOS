@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49b8557_2dbffe77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-12-08T03:35:47Z",
+      "side": 1,
+      "message": "We looked carefully with stevensd@ but couldn\u0027t figure out why these ops were introduced, and why one would want a driver to set its own dma_map_ops in the first place...\n\nOn ARCVM x86, the ops are not set so this CL is a no-op.\nOn ARCVM ARM, the ops were set and this caused the device to fail. Removing the ops fixes decoding.\nOn upstream Linux, the ops were set and were working with buffers in guest pages, but removing them works just as well.\n\nSo I don\u0027t think there is any reason to keep this code. If we have issues with DMA on secure VMs we can always revisit, taking the virtio-gpu driver as an example.",
+      "revId": "b7310a0947e0b38e96bc3ac34fc0fae172c4c118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

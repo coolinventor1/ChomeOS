@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0
+/dts-v1/;
+
+#include "socfpga_arria10_mercury_aa1.dts"
+
+/ {
+	model = "Google Chameleon V3";
+	compatible = "altr,socfpga-arria10-chameleonv3", "altr,socfpga-arria10", "altr,socfpga";
+
+	soc {
+		video@c0050000 {
+			compatible = "google,fb-chameleonv3";
+			reg = <0xc0050000 0x1010>;
+			interrupts = <0 19 IRQ_TYPE_LEVEL_HIGH>;
+		};
+	};
+};

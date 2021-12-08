@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e405cc_f6262c27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2021-12-08T19:43:53Z",
+      "side": 1,
+      "message": "Merge notes:\n\ndrivers/usb/core/quirks.c\n\nstatic const struct usb_device_id usb_quirk_list[] \u003d {\n        ...\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n        /* Google - Plankton */\n        { USB_DEVICE(0x18d1, 0x501e), .driver_info \u003d USB_QUIRK_NO_LPM },\n\n||||||| 24e6b4723c20\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n        /* Lenovo Powered USB-C Travel Hub (4X90S92381, RTL8153 GigE) */\n        { USB_DEVICE(0x17ef, 0x721e), .driver_info \u003d USB_QUIRK_NO_LPM },\n\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.19.220\n\n        \nADd upstream to ours.\n",
+      "revId": "8fc1933c202250823b6340ff2f4e1ee73ef0bbee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

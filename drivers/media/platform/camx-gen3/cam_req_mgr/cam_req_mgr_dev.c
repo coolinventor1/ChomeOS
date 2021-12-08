@@ -176,9 +176,10 @@ static int cam_req_mgr_close(struct file *filep)
 	spin_lock_bh(&g_dev.cam_eventq_lock);
 	g_dev.cam_eventq = NULL;
 	spin_unlock_bh(&g_dev.cam_eventq_lock);
-
+#if !defined(CONFIG_SC_CAMCC_7280)
 	cam_req_mgr_util_free_hdls();
 	cam_mem_mgr_close();
+#endif
 	mutex_unlock(&g_dev.cam_lock);
 
 	return 0;

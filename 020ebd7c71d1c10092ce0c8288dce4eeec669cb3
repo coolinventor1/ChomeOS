@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e392e28_2623d374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2021-12-08T19:44:13Z",
+      "side": 1,
+      "message": "Merge notes:\n\nvers/hid/wacom_wac.c:\n\nwacom_wac_finger_pre_report():\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n        wacom_wac-\u003eis_invalid_bt_frame \u003d false;\n\n||||||| 66722c42ec91\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n        hid_data-\u003econfidence \u003d true;\n\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.14.257\n\n\nAdd upstream to ours.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n\ndrivers/hid/wacom_wac.h\n\nstruct hid_data {\n...\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n        bool barrelswitch;\n        bool barrelswitch2;\n||||||| 66722c42ec91\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n        bool confidence;\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.14.257\n\n\nadd upstream to ours.\n",
+      "revId": "020ebd7c71d1c10092ce0c8288dce4eeec669cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

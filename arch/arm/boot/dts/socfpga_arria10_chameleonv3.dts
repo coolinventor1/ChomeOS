@@ -7,6 +7,15 @@
 	model = "Google Chameleon V3";
 	compatible = "altr,socfpga-arria10-chameleonv3", "altr,socfpga-arria10", "altr,socfpga";
 
+	soc {
+		video@c0040000 {
+			compatible = "google,vid-chameleonv3";
+			reg = <0xc0040000 0x20000>;
+			interrupts = <0 19 IRQ_TYPE_LEVEL_HIGH>;
+		};
+	};
+
+
 	sound@c0060000 {
 		compatible = "google,snd_chameleonv3";
 		reg = <0xc0060000 0x100>;

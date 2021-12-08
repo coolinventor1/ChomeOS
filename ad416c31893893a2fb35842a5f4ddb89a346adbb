@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1da2adc_6dfed3de",
+        "filename": "drivers/net/wireless/realtek/rtw89/cam.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1364815
+      },
+      "writtenOn": "2021-12-08T05:31:36Z",
+      "side": 0,
+      "message": "\u003e The cause is that we store \u0027sta\u0027 and use it somewhere.\n\nThis is the place where we use the pointer \u0027sta\u0027.\nThe pointer is maintained by mac80211, so it is possible to use-after-free.\nAn alternative solution is to set rtwvif-\u003emgd.ap\u003dNULL when disassociation, but I want\nclear and simple solution, so remove field \u0027rtwvif-\u003emgd.ap\u0027 from struct.",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 675,
+        "endChar": 2
+      },
+      "revId": "ad416c31893893a2fb35842a5f4ddb89a346adbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

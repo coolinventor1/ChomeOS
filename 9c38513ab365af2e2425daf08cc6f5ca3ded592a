@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1683cda6_38b14bfd",
+        "filename": "drivers/dma/pci-coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2021-12-08T06:26:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0da0a205_3f9b4fe2",
+      "range": {
+        "startLine": 169,
+        "startChar": 51,
+        "endLine": 171,
+        "endChar": 27
+      },
+      "revId": "9c38513ab365af2e2425daf08cc6f5ca3ded592a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4042c6de_9282efd8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd63759_98b17bb8",
+        "filename": "kernel/dma/coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2021-12-08T06:26:07Z",
+      "side": 1,
+      "message": "Ack\n\nMAX_PHYSMEM_BITS might be larger than the actual supported by the platform. On my platform, the level is changed from 3 to 4. But it should be fine.",
+      "parentUuid": "4042c6de_9282efd8",
+      "range": {
+        "startLine": 436,
+        "startChar": 13,
+        "endLine": 436,
+        "endChar": 40
+      },
+      "revId": "9c38513ab365af2e2425daf08cc6f5ca3ded592a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f46c5a0e_825d1ecd",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-12-07T04:28:44Z",
       "side": 1,
       "message": "nit: incorrect indentation",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 442,
+        "endChar": 38
+      },
+      "revId": "9c38513ab365af2e2425daf08cc6f5ca3ded592a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8cc69d0_a36b1dbe",
+        "filename": "kernel/dma/coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2021-12-08T06:26:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f46c5a0e_825d1ecd",
       "range": {
         "startLine": 442,
         "startChar": 0,

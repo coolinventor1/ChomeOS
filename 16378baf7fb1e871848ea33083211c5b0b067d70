@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33b3dd77_5cb7f5bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1364815
+      },
+      "writtenOn": "2021-12-08T05:32:52Z",
+      "side": 1,
+      "message": "Please see my comment of \ndrivers/net/wireless/realtek/rtw89/cam.c\n#675",
+      "parentUuid": "81c94965_ab0b97bd",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "16378baf7fb1e871848ea33083211c5b0b067d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6be0b548_7eaaf4a8",

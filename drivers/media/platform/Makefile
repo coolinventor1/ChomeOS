@@ -13,6 +13,7 @@ obj-y += atmel/
 obj-y += cadence/
 obj-y += camx/
 obj-y += chips-media/
+obj-y += chv3/
 obj-y += intel/
 obj-y += marvell/
 obj-y += mediatek/

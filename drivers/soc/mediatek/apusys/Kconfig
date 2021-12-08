@@ -11,4 +11,27 @@ config MTK_APU_PM
 	  APU power domain shall be enabled before accessing the
 	  internal sub modules.
 
+config MTK_APU
+	tristate "MediaTek APUSYS Support"
+	select REGMAP
+	select MAILBOX
+	select MTK_APU_MBOX
+	select MTK_APU_RPROC
+	select MTK_SCP
+	help
+	  Say yes here to add support for the APU tinysys and enable
+	  sub modules include apu power and middleware.
+	  The tinysys firmware is loaded and booted from Kernel side through
+	  rproc framework. The related sub modules in application processor
+	  use IPI to communicate with APU tinysys.
+
+config MTK_APU_DEBUG
+	tristate "MediaTek APUSYS debug functions"
+	depends on MTK_APU
+	help
+	  Say yes here to enable debug features in APU.
+	  The debug configuration will enable kernel driver debug and register a
+	  logger for retrieving debug logs from remote processor.
+	  Disable it if you don't need them.
+
 endif # MTK_APUSYS

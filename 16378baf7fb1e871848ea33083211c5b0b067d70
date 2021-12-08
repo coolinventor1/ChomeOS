@@ -16,6 +16,24 @@
       "message": "Why is sta-\u003eaddr different from addr_cam-\u003etma? Where does it become out of sync?",
       "revId": "16378baf7fb1e871848ea33083211c5b0b067d70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509d2e1f_2d4ab882",
+        "filename": "drivers/net/wireless/realtek/rtw89/cam.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1364815
+      },
+      "writtenOn": "2021-12-08T04:37:54Z",
+      "side": 1,
+      "message": "addr_cam-\u003etma is duplicate of rtwvif-\u003ebssid in station mode, so I decide to remove it.\n\n\u0027tma\u0027 is target MAC address. For STA mode, sta-\u003eaddr and addr_cam-\u003etma (rtwvif-\u003ebssid) are equal.\n\nConsidering AP mode we will support recently, \u0027tma\u0027 will be peer\u0027s address (sta-\u003eaddr) clearly.\nThat\u0027s why I let the code becomes more common.",
+      "parentUuid": "6be0b548_7eaaf4a8",
+      "revId": "16378baf7fb1e871848ea33083211c5b0b067d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

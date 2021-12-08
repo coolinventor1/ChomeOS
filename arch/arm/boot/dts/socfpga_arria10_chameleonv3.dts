@@ -10,7 +10,7 @@
 	soc {
 		video@c0040000 {
 			compatible = "google,vid-chameleonv3";
-			reg = <0xc0040000 0x20000>;
+			reg = <0xc0050000 0x1010>;
 			interrupts = <0 19 IRQ_TYPE_LEVEL_HIGH>;
 		};
 	};

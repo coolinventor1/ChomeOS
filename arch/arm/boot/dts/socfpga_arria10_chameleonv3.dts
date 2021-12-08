@@ -15,6 +15,15 @@
 		i2c0 = &i2c0;
 		i2c1 = &i2c1;
 	};
+
+	soc {
+		video@c0060500 {
+			compatible = "google,chv3-fb";
+			reg = <0xc0060500 0x100>,
+			      <0xc0060f20 0x10>;
+			interrupts = <0 19 IRQ_TYPE_LEVEL_HIGH>;
+		};
+	};
 };
 
 &gmac0 {

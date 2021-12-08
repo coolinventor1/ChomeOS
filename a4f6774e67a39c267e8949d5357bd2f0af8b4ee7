@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46f45dc_48a1222c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-12-08T17:29:35Z",
+      "side": 1,
+      "message": "Note: this is a duplicate of crrev/c/3323109. Since the change is independent of the series, I will submit crrev/c/3323109.",
+      "revId": "a4f6774e67a39c267e8949d5357bd2f0af8b4ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

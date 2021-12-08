@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcdca16d_c2c9571c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-12-08T22:11:54Z",
+      "side": 1,
+      "message": "Looks like this patch got dropped due to the file being renamed.",
+      "revId": "f12fc10f15c2e3734bb3676a0839a0cf6a18d03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

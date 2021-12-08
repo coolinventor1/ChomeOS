@@ -2705,8 +2705,6 @@ static void cam_icp_free_hfi_mem(void)
 	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.msg_q);
 	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.dbg_q);
 	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.sfr_buf);
-
-	memset(&icp_hw_mgr.hfi_mem, 0, sizeof(icp_hw_mgr.hfi_mem));
 }
 
 static int cam_icp_alloc_sfr_mem(struct cam_mem_mgr_memory_desc *sfr)
@@ -3008,6 +3006,20 @@ static int cam_icp_mgr_hw_close_u(void *hw_priv, void *hw_close_args)
 	return rc;
 }
 
+static int cam_icp_mgr_hw_close_k(void *hw_priv, void *hw_close_args)
+{
+	struct cam_icp_hw_mgr *hw_mgr = hw_priv;
+
+	CAM_DBG(CAM_ICP, "KMD calls close");
+	if (!hw_mgr) {
+		CAM_ERR(CAM_ICP, "Null hw mgr");
+		return 0;
+	}
+
+	return cam_icp_mgr_hw_close(hw_mgr, NULL);
+
+}
+
 static int cam_icp_mgr_proc_resume(struct cam_icp_hw_mgr *hw_mgr)
 {
 	struct cam_hw_intf *icp_dev_intf = hw_mgr->icp_dev_intf;
@@ -3039,7 +3051,7 @@ static int __power_collapse(struct cam_icp_hw_mgr *hw_mgr)
 
 	if (!hw_mgr->icp_pc_flag || atomic_read(&hw_mgr->recovery)) {
 		cam_icp_mgr_proc_suspend(hw_mgr);
-		rc = cam_icp_mgr_hw_close_u(hw_mgr, NULL);
+		rc = cam_icp_mgr_hw_close_k(hw_mgr, NULL);
 	} else {
 		CAM_DBG(CAM_PERF, "Sending PC prep ICP PC enabled");
 		rc = cam_icp_mgr_send_pc_prep(hw_mgr);
@@ -3568,7 +3580,7 @@ static int cam_icp_mgr_hfi_init(struct cam_icp_hw_mgr *hw_mgr)
 {
 	struct cam_hw_intf *icp_dev_intf = NULL;
 	struct cam_hw_info *icp_dev = NULL;
-	struct hfi_mem_info hfi_mem = {0};
+	struct hfi_mem_info hfi_mem;
 	const struct hfi_ops *hfi_ops;
 
 	icp_dev_intf = hw_mgr->icp_dev_intf;
@@ -3688,6 +3700,18 @@ static int cam_icp_mgr_hw_open_u(void *hw_mgr_priv, void *download_fw_args)
 	return rc;
 }
 
+static int cam_icp_mgr_hw_open_k(void *hw_mgr_priv, void *download_fw_args)
+{
+	struct cam_icp_hw_mgr *hw_mgr = hw_mgr_priv;
+
+	if (!hw_mgr) {
+		CAM_ERR(CAM_ICP, "Null hw mgr");
+		return 0;
+	}
+
+	return cam_icp_mgr_hw_open(hw_mgr, download_fw_args);
+}
+
 static int cam_icp_mgr_icp_resume(struct cam_icp_hw_mgr *hw_mgr)
 {
 	int rc = 0;
@@ -3703,7 +3727,7 @@ static int cam_icp_mgr_icp_resume(struct cam_icp_hw_mgr *hw_mgr)
 
 	if (hw_mgr->fw_download  == false) {
 		CAM_DBG(CAM_ICP, "Downloading FW");
-		rc = cam_icp_mgr_hw_open_u(hw_mgr, &downloadFromResume);
+		rc = cam_icp_mgr_hw_open_k(hw_mgr, &downloadFromResume);
 		CAM_DBG(CAM_ICP, "FW Download Done Exit");
 		return rc;
 	}
@@ -3751,8 +3775,6 @@ static int cam_icp_mgr_hw_open(void *hw_mgr_priv, void *download_fw_args)
 		CAM_ERR(CAM_ICP, "ICP device interface is invalid");
 		return -EINVAL;
 	}
-
-	memset(&icp_hw_mgr.hfi_mem, 0, sizeof(icp_hw_mgr.hfi_mem));
 
 	rc = cam_icp_allocate_hfi_mem();
 	if (rc)
@@ -6062,9 +6084,6 @@ int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 		return -EINVAL;
 	}
 
-	mutex_init(&icp_hw_mgr.hw_mgr_mutex);
-	mutex_lock(&icp_hw_mgr.hw_mgr_mutex);
-
 	hw_mgr_intf->hw_mgr_priv = &icp_hw_mgr;
 	hw_mgr_intf->hw_get_caps = cam_icp_mgr_get_hw_caps;
 	hw_mgr_intf->hw_acquire = cam_icp_mgr_acquire_hw;
@@ -6080,6 +6099,7 @@ int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 	hw_mgr_intf->hw_dump = cam_icp_mgr_hw_dump;
 
 	icp_hw_mgr.secure_mode = CAM_SECURE_MODE_NON_SECURE;
+	mutex_init(&icp_hw_mgr.hw_mgr_mutex);
 	spin_lock_init(&icp_hw_mgr.hw_mgr_lock);
 
 	for (i = 0; i < CAM_ICP_CTX_MAX; i++)
@@ -6142,8 +6162,6 @@ int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 		*iommu_hdl = icp_hw_mgr.iommu_hdl;
 
 	init_completion(&icp_hw_mgr.icp_complete);
-
-	mutex_unlock(&icp_hw_mgr.hw_mgr_mutex);
 	return rc;
 
 icp_wq_create_failed:
@@ -6156,11 +6174,9 @@ icp_get_hdl_failed:
 	kfree(icp_hw_mgr.devices[CAM_ICP_DEV_IPE]);
 	kfree(icp_hw_mgr.devices[CAM_ICP_DEV_A5]);
 destroy_mutex:
+	mutex_destroy(&icp_hw_mgr.hw_mgr_mutex);
 	for (i = 0; i < CAM_ICP_CTX_MAX; i++)
 		mutex_destroy(&icp_hw_mgr.ctx_data[i].ctx_mutex);
-
-	mutex_unlock(&icp_hw_mgr.hw_mgr_mutex);
-	mutex_destroy(&icp_hw_mgr.hw_mgr_mutex);
 
 	return rc;
 }
@@ -6169,17 +6185,13 @@ void cam_icp_hw_mgr_deinit(void)
 {
 	int i = 0;
 
-	mutex_lock(&icp_hw_mgr.hw_mgr_mutex);
-
 	debugfs_remove_recursive(icp_hw_mgr.dentry);
 	icp_hw_mgr.dentry = NULL;
 	cam_icp_mgr_destroy_wq();
 	kfree(icp_hw_mgr.devices[CAM_ICP_DEV_BPS]);
 	kfree(icp_hw_mgr.devices[CAM_ICP_DEV_IPE]);
 	kfree(icp_hw_mgr.devices[CAM_ICP_DEV_A5]);
+	mutex_destroy(&icp_hw_mgr.hw_mgr_mutex);
 	for (i = 0; i < CAM_ICP_CTX_MAX; i++)
 		mutex_destroy(&icp_hw_mgr.ctx_data[i].ctx_mutex);
-
-	mutex_unlock(&icp_hw_mgr.hw_mgr_mutex);
-	mutex_destroy(&icp_hw_mgr.hw_mgr_mutex);
 }

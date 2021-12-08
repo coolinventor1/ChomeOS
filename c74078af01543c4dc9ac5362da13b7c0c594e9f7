@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a177ac76_f2704e7a",
+        "filename": "drivers/dma/pci-coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2021-12-08T05:18:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7163dff5_f159f093",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "c74078af01543c4dc9ac5362da13b7c0c594e9f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6460dbf5_d0b67bea",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-07T03:54:36Z",
       "side": 1,
       "message": "Instead of having this static singleton, can the device be passed as an argument to the coiommu_dev_ops functions? I think you can modify coiommu_setup_dev_ops to make that work. I think that sort of pattern is more consistent with how the kernel typically works.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "c74078af01543c4dc9ac5362da13b7c0c594e9f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16bf309_1e146bef",
+        "filename": "drivers/dma/pci-coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2021-12-08T05:18:40Z",
+      "side": 1,
+      "message": "In this case, the callbacks of coiommu_dev_ops (currently they are execute_request and execute_requests) will need one more parameter \"void*dev\", and this void*dev will be converted to struct coiommu_dev * in pci-coiommu.c driver as the struct coiommu_dev is defined in the pci-coiommu.c (The reason to put it here because the elements are not needed by the coiommu dma framework code (kernel/dma/coiommu.c)).\n\nIs this understanding correct?",
+      "parentUuid": "6460dbf5_d0b67bea",
       "range": {
         "startLine": 35,
         "startChar": 0,

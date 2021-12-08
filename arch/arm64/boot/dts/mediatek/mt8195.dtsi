@@ -3110,22 +3110,16 @@
 			compatible = "mediatek,mt8195-iommu-apu";
 			reg = <0 0x19010000 0 0x1000>;
 			interrupts = <GIC_SPI 426 IRQ_TYPE_LEVEL_HIGH 0>;
-			clocks = <&clk26m>;
-			clock-names = "bclk";
 			#iommu-cells = <1>;
-			/* power-domains = <&apuspm MT8195_POWER_DOMAIN_APUSYS_TOP>; */
-			status = "disabled";
+			power-domains = <&apuspm 0>;
 		};
 
 		iommu_apu1: iommu@19015000 {
 			compatible = "mediatek,mt8195-iommu-apu";
 			reg = <0 0x19015000 0 0x1000>;
 			interrupts = <GIC_SPI 431 IRQ_TYPE_LEVEL_HIGH 0>;
-			clocks = <&clk26m>;
-			clock-names = "bclk";
 			#iommu-cells = <1>;
-			/* power-domains = <&apuspm MT8195_POWER_DOMAIN_APUSYS_TOP>; */
-			status = "disabled";
+			power-domains = <&apuspm 0>;
 		};
 
 		apu_conn: syscon@19020000 {

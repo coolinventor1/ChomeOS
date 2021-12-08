@@ -16,6 +16,24 @@
       "message": "Hi Chiran and Eliot, we will need to first resolve the formatting errors caught by Sean Paul Bot. It looks like they are mostly regarding the missing (am from XXX) requirements for FROMLIST patches.\n\nAlso, do we have clear documentation somewhere that shows the delta between this FROMLIST patch (V3?) vs the one we are replacing? I think this contains the fix for reset capabilities? What else?",
       "revId": "b6cdf80dfbaa158695bd5b676992a8ddcf86da80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e733c91_51e15cdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-12-08T01:17:39Z",
+      "side": 1,
+      "message": "Please see an example (am from XXX) tag from one of the previous FROMLIST patches: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3238314",
+      "parentUuid": "0edc1b78_04f16380",
+      "revId": "b6cdf80dfbaa158695bd5b676992a8ddcf86da80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

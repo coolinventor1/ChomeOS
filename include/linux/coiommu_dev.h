@@ -10,8 +10,8 @@ struct pin_pages_info {
 };
 
 struct coiommu_dev_ops {
-	int (*execute_request)(unsigned long pfn, unsigned short bdf);
-	int (*execute_requests)(struct pin_pages_info *pin_info);
+	int (*execute_request)(void *dev, unsigned long pfn, unsigned short bdf);
+	int (*execute_requests)(void *dev, struct pin_pages_info *pin_info);
 };
 
 #endif /* __LINUX_COIOMMU_DEV_H */

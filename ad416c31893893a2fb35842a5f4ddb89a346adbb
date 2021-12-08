@@ -22,6 +22,30 @@
       },
       "revId": "ad416c31893893a2fb35842a5f4ddb89a346adbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e4bb74_e8ef4ac9",
+        "filename": "drivers/net/wireless/realtek/rtw89/cam.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-12-08T21:39:39Z",
+      "side": 0,
+      "message": "Ah okay, so the issue was that rtwvif-\u003emgd.ap hadn\u0027t been updated yet to reflect the new AP after association, so we weren\u0027t sending an ACK to the right place?",
+      "parentUuid": "d1da2adc_6dfed3de",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 675,
+        "endChar": 2
+      },
+      "revId": "ad416c31893893a2fb35842a5f4ddb89a346adbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

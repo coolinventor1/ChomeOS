@@ -93,6 +93,30 @@
       },
       "revId": "c74078af01543c4dc9ac5362da13b7c0c594e9f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb379cb_efc65af1",
+        "filename": "drivers/dma/pci-coiommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2021-12-08T07:57:27Z",
+      "side": 1,
+      "message": "Correct. Although you can also forward-declare the struct coiommu_dev in the header and then define it in pci-coiommu.c. That will let pointers be used outside of pci-coiommu.c as long as nothing tries to deference them. One example of this is \"struct iommu_dma_cookie\" which is forward-declared in iommu.h, but the struct is only defined in dma-iommu.c.",
+      "parentUuid": "d16bf309_1e146bef",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "c74078af01543c4dc9ac5362da13b7c0c594e9f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

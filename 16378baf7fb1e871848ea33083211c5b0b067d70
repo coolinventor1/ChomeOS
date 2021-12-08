@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c94965_ab0b97bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-12-08T04:49:51Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand what this means. Do you mind elaborating?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "16378baf7fb1e871848ea33083211c5b0b067d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6be0b548_7eaaf4a8",
@@ -32,6 +55,24 @@
       "side": 1,
       "message": "addr_cam-\u003etma is duplicate of rtwvif-\u003ebssid in station mode, so I decide to remove it.\n\n\u0027tma\u0027 is target MAC address. For STA mode, sta-\u003eaddr and addr_cam-\u003etma (rtwvif-\u003ebssid) are equal.\n\nConsidering AP mode we will support recently, \u0027tma\u0027 will be peer\u0027s address (sta-\u003eaddr) clearly.\nThat\u0027s why I let the code becomes more common.",
       "parentUuid": "6be0b548_7eaaf4a8",
+      "revId": "16378baf7fb1e871848ea33083211c5b0b067d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be673dd6_0229d534",
+        "filename": "drivers/net/wireless/realtek/rtw89/cam.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-12-08T04:49:51Z",
+      "side": 1,
+      "message": "Ah okay got it.",
+      "parentUuid": "509d2e1f_2d4ab882",
       "revId": "16378baf7fb1e871848ea33083211c5b0b067d70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

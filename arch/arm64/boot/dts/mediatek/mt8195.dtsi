@@ -2891,7 +2891,8 @@
 
 		vcodec_dec: vcodec_dec@18000000 {
 			compatible = "mediatek,mt8195-vcodec-dec";
-			reg = <0 0x18000000 0 0x1000>;		/* VDEC_SYS */
+			reg = <0 0x18000000 0 0x1000>,		/* VDEC_SYS */
+			    <0 0x18004000 0 0x1000>;		/* VDEC_RACING_CTRL */
 			mediatek,scp = <&scp>;
 			iommus = <&iommu_vdo M4U_PORT_L21_VDEC_MC_EXT>;
 			#address-cells = <2>;

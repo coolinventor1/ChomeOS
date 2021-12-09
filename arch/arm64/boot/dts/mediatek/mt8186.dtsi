@@ -1076,6 +1076,7 @@
 		clocks = <&mmsys CLK_MM_DISP_RDMA0>;
 		mediatek,gce-client-reg = <&gce SUBSYS_1401XXXX 0xf000 0x1000>;
 		iommus = <&iommu_mm IOMMU_PORT_L1_DISP_RDMA1>;
+		status = "disabled";
 	};
 
 	disp_dsi: dsi0@14013000 {

@@ -45,6 +45,17 @@ static bool __init detect_thinkpad_privacy_screen(void)
 
 	return (output & 0x10000) ? true : false;
 }
+#elif IS_ENABLED(CONFIG_CHROMEOS_PRIVACY_SCREEN)
+
+static bool __init detect_chromeos_privacy_screen(void)
+{
+	if (acpi_dev_present("GOOG0010", NULL, -1)) {
+		pr_info("%s: Privacy screen detected! will defer probe until 'privacy-screen-GOOG0010:00' is registered\n", __func__);
+		return true;
+	}
+
+	return false;
+}
 #endif
 
 static const struct arch_init_data arch_init_data[] __initconst = {
@@ -56,6 +67,15 @@ static const struct arch_init_data arch_init_data[] __initconst = {
 			.provider = "privacy_screen-thinkpad_acpi",
 		},
 		.detect = detect_thinkpad_privacy_screen,
+	},
+#elif IS_ENABLED(CONFIG_CHROMEOS_PRIVACY_SCREEN)
+	{
+		.lookup = {
+			.dev_id = NULL,
+			.con_id = NULL,
+			.provider = "privacy_screen-GOOG0010:00",
+		},
+		.detect = detect_chromeos_privacy_screen,
 	},
 #endif
 };

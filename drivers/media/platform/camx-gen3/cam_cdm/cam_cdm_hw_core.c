@@ -2121,12 +2121,6 @@ static int cam_hw_cdm_probe(struct platform_device *pdev)
 	struct cam_axi_vote axi_vote = {0};
 	char cdm_name[128], work_q_name[128];
 
-	if (!pdev->dev.parent)
-		return -EPROBE_DEFER;
-
-	if (!dev_get_drvdata(pdev->dev.parent))
-		return -EPROBE_DEFER;
-
 	cdm_hw_intf = kzalloc(sizeof(struct cam_hw_intf), GFP_KERNEL);
 	if (!cdm_hw_intf)
 		return -ENOMEM;

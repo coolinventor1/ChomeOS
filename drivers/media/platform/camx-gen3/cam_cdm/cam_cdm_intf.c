@@ -620,12 +620,6 @@ static int cam_cdm_intf_probe(struct platform_device *pdev)
 {
 	int i, rc;
 
-	if (!pdev->dev.parent)
-		return -EPROBE_DEFER;
-
-	if (!dev_get_drvdata(pdev->dev.parent))
-		return -EPROBE_DEFER;
-
 	rc = cam_cdm_intf_mgr_soc_get_dt_properties(pdev, &cdm_mgr);
 	if (rc) {
 		CAM_ERR(CAM_CDM, "Failed to get dt properties");

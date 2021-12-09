@@ -670,6 +670,7 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc,
 	u32 bus_flags;
 	int err;
 
+printk("%s %d\n", __FUNCTION__, __LINE__);
 	panel = devm_kzalloc(dev, sizeof(*panel), GFP_KERNEL);
 	if (!panel)
 		return -ENOMEM;
@@ -685,11 +686,11 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc,
 		if (err)
 			return err;
 	}
-
+printk("%s %d\n", __FUNCTION__, __LINE__);
 	panel->supply = devm_regulator_get(dev, "power");
 	if (IS_ERR(panel->supply))
 		return PTR_ERR(panel->supply);
-
+printk("%s %d\n", __FUNCTION__, __LINE__);
 	panel->enable_gpio = devm_gpiod_get_optional(dev, "enable",
 						     GPIOD_OUT_LOW);
 	if (IS_ERR(panel->enable_gpio)) {
@@ -698,7 +699,7 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc,
 			dev_err(dev, "failed to request GPIO: %d\n", err);
 		return err;
 	}
-
+printk("%s %d\n", __FUNCTION__, __LINE__);
 	err = of_drm_get_panel_orientation(dev->of_node, &panel->orientation);
 	if (err) {
 		dev_err(dev, "%pOF: failed to get orientation %d\n", dev->of_node, err);
@@ -707,6 +708,7 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc,
 
 	ddc = of_parse_phandle(dev->of_node, "ddc-i2c-bus", 0);
 	if (ddc) {
+		printk("%s %d\n", __FUNCTION__, __LINE__);
 		panel->ddc = of_find_i2c_adapter_by_node(ddc);
 		of_node_put(ddc);
 
@@ -793,7 +795,7 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc,
 	pm_runtime_use_autosuspend(dev);
 
 	drm_panel_init(&panel->base, dev, &panel_simple_funcs, connector_type);
-
+printk("%s %d\n", __FUNCTION__, __LINE__);
 	err = drm_panel_of_backlight(&panel->base);
 	if (err)
 		goto disable_pm_runtime;
@@ -806,9 +808,9 @@ static int panel_simple_probe(struct device *dev, const struct panel_desc *desc,
 		if (err)
 			goto disable_pm_runtime;
 	}
-
+printk("%s %d\n", __FUNCTION__, __LINE__);
 	drm_panel_add(&panel->base);
-
+printk("%s %d\n", __FUNCTION__, __LINE__);
 	return 0;
 
 disable_pm_runtime:
@@ -2669,6 +2671,31 @@ static const struct panel_desc innolux_n116bge = {
 	.size = {
 		.width = 256,
 		.height = 144,
+	},
+	.bus_format = MEDIA_BUS_FMT_RGB666_1X18,
+	.connector_type = DRM_MODE_CONNECTOR_eDP,
+};
+
+static const struct display_timing innolux_n140hca_eac_timing = {
+	.pixelclock = { 72600000, 76420000, 80240000 }, //TODO
+	.hactive = { 1920, 1920, 1920 },
+	.hfront_porch = { 80, 80, 80 },
+	.hback_porch = { 190, 190, 190 },
+	.hsync_len = { 60, 60, 60 },
+	.vactive = { 1080, 1080, 1080 },
+	.vfront_porch = { 6, 6, 6 },
+	.vback_porch = { 38, 38, 38 },
+	.vsync_len = { 8, 8, 8 },
+	.flags = DISPLAY_FLAGS_VSYNC_LOW | DISPLAY_FLAGS_HSYNC_LOW,
+};
+
+static const struct panel_desc innolux_n140hca_eac = {
+	.timings = &innolux_n140hca_eac_timing,
+	.num_timings = 1,
+	.bpc = 6,
+	.size = {
+		.width = 309,
+		.height = 174,
 	},
 	.bus_format = MEDIA_BUS_FMT_RGB666_1X18,
 	.connector_type = DRM_MODE_CONNECTOR_eDP,
@@ -4678,6 +4705,9 @@ static const struct of_device_id platform_of_match[] = {
 	}, {
 		.compatible = "innolux,n116bge",
 		.data = &innolux_n116bge,
+	}, {
+		.compatible = "innolux,n140hca-eac",
+		.data = &innolux_n140hca_eac,
 	}, {
 		.compatible = "innolux,n125hce-gn1",
 		.data = &innolux_n125hce_gn1,

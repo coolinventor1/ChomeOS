@@ -461,7 +461,7 @@ static int pwm_backlight_probe(struct platform_device *pdev)
 	struct pwm_state state;
 	unsigned int i;
 	int ret;
-
+printk("%s %d\n", __FUNCTION__, __LINE__);
 	if (!data) {
 		ret = pwm_backlight_parse_dt(&pdev->dev, &defdata);
 		if (ret < 0) {
@@ -620,7 +620,7 @@ static int pwm_backlight_probe(struct platform_device *pdev)
 	bl->props.brightness = data->dft_brightness;
 	bl->props.power = pwm_backlight_initial_power_state(pb);
 	backlight_update_status(bl);
-
+printk("%s %d\n", __FUNCTION__, __LINE__);
 	platform_set_drvdata(pdev, bl);
 	return 0;
 

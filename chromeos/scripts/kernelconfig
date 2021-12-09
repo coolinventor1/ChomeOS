@@ -16,6 +16,7 @@ http://dev.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configura
 """
 
 import argparse
+import difflib
 import fnmatch
 import glob
 import logging
@@ -27,7 +28,7 @@ import sys
 import tempfile
 from typing import Dict, List
 
-MODES = ['oldconfig', 'olddefconfig', 'editconfig', 'genconfig']
+MODES = ['oldconfig', 'olddefconfig', 'editconfig', 'genconfig', 'checkconfig']
 ARCHES = ['x86_64', 'armel', 'arm64']
 TOOLCHAIN_PREFIXES = {
     'x86_64': 'x86_64-cros-linux-gnu',
@@ -147,9 +148,47 @@ def is_editconfig_interactive(arch_flavour: str, prompt: bool,
 
 def make_cmd(builddir: str, arch: str, target: str) -> List[str]:
     make_args = make_toolchain_args(arch)
-    kernelarch = 'arm' if arch == 'armel' else arch
-    return (['make', '-j', 'O=' + builddir, 'ARCH=' + kernelarch] + make_args +
-            [target, 'savedefconfig'])
+    pairs = {}
+    pairs['ARCH'] = 'arm' if arch == 'armel' else arch
+    pairs['O'] = builddir
+
+    # Propagate a few environment variables as make args.
+    for key in ('HOSTCC', 'HOSTCXX'):
+        val = os.getenv(key)
+        if val:
+            pairs[key] = val
+
+    for k, v in pairs.items():
+        make_args += [k + '=' + v]
+
+    return ['make', '-j'] + make_args + [target, 'savedefconfig']
+
+
+def checkconfig(srcdir: str, outdir: str) -> int:
+    error = 0
+    for src_config in glob.glob(srcdir + '/chromeos/config/**/*.config',
+                                recursive=True):
+        relative = os.path.relpath(src_config, srcdir)
+        out_config = os.path.join(outdir, relative)
+        logging.debug('Compare %s to %s', src_config, out_config)
+        before = open(src_config, 'r').readlines()
+        after = open(out_config, 'r').readlines()
+
+        if before == after:
+            continue
+
+        error = 1
+        diff = difflib.context_diff(before, after, fromfile='a/' + relative,
+                                    tofile='b/' + relative)
+        sys.stdout.writelines(diff)
+        logging.error('checkconfig failed for config %s', relative)
+
+    if error:
+        logging.error('Consider running `%s olddefconfig` to normalize',
+                      sys.argv[0])
+    else:
+        logging.info('All good!')
+    return error
 
 
 def doit(args, tmpdir: str) -> int:
@@ -166,6 +205,9 @@ def doit(args, tmpdir: str) -> int:
 
     if not in_chroot() and not args.force:
         enter_chroot()
+
+    # Most commands write back to source directory.
+    outdir = srcdir
 
     save_configs = args.mode == 'genconfig'
 
@@ -194,6 +236,9 @@ def doit(args, tmpdir: str) -> int:
                                                         not args.yes,
                                                         args.filter)
                 mode = 'menuconfig' if interactive else 'olddefconfig'
+            elif args.mode == 'checkconfig':
+                mode = 'olddefconfig'
+                outdir = tmpdir
             else:
                 if args.mode == 'oldconfig':
                     # 'oldconfig' may run into interactive prompts.
@@ -224,8 +269,6 @@ def doit(args, tmpdir: str) -> int:
         os.makedirs(keep_dir, exist_ok=True)
 
     logging.info('Generating splitconfigs')
-    # All commands write to source directory for now.
-    outdir = srcdir
     for arch in ARCHES:
         dest = os.path.join(tmpdir, arch)
         os.makedirs(dest)
@@ -241,6 +284,7 @@ def doit(args, tmpdir: str) -> int:
                 shutil.copy(os.path.join(builddir, 'defconfig'),
                             os.path.join(keep_dir, arch + '-' +
                                          flavour + '.def'))
+        os.makedirs(outdir + '/chromeos/config/' + arch, exist_ok=True)
         # Find per-arch common items; flavour-unique options can be written out
         # immediately.
         for config, contents in splitconfig(dest).items():
@@ -261,6 +305,9 @@ def doit(args, tmpdir: str) -> int:
             arch = config[:-len('.config')]
             open(outdir + '/chromeos/config/' + arch + '/common.config',
                  'w').write(contents)
+
+    if args.mode == 'checkconfig':
+        return checkconfig(srcdir, outdir)
 
     return 0
 

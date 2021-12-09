@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd84c0bb_af983100",
+        "filename": "drivers/gpu/drm/panfrost/panfrost_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-09T19:11:24Z",
+      "side": 1,
+      "message": "You probably need one per since this is used to match data. So, like this for example:\n\n .compatible \u003d \"mediatek,mt8183-mali-CHROMIUM\"\n\nI seem to remember there being a max string size. Probably doesn\u0027t hurt to keep it under 32 chars...",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 657,
+        "endChar": 82
+      },
+      "revId": "59b97cab1c47ce6ec3fd900e1ffb923cdd934458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

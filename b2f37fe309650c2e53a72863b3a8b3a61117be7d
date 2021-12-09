@@ -252,6 +252,30 @@
       },
       "revId": "b2f37fe309650c2e53a72863b3a8b3a61117be7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4482ff_7056f939",
+        "filename": "drivers/staging/media/hantro/rk3399_vpu_hw_h264_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-12-09T03:21:05Z",
+      "side": 1,
+      "message": "That\u0027s right. In theory the wmb() offer stronger guarantees than writel(), but hardware generally doesn\u0027t require prior registers actually hit the hardware, unless register paging is done. In Hantro hardware\u0027s case, I think the only place that would be required would be the initial write in this function, where the encoder mode (JPEG, VP8, H.264) is selected. Everything else only needs to be properly ordered, which the I/O accessors guarantee. So in practice I think the standard writel() is enough. This matches how the decoder (even though technically it\u0027s a different IP) and most other drivers are written.",
+      "parentUuid": "4500e0ad_f9635c79",
+      "range": {
+        "startLine": 1145,
+        "startChar": 0,
+        "endLine": 1146,
+        "endChar": 39
+      },
+      "revId": "b2f37fe309650c2e53a72863b3a8b3a61117be7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0652a1e_fe515694",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-09T16:17:37Z",
+      "side": 1,
+      "message": "These are officially part of the reference design, right? ...and all trogdor-descended devices that use MIPI cameras need them? I\u0027d tend to go with the \"status\u003ddisabled\" here and \"status\u003dokay\" in devices that use MIPI cameras.",
+      "parentUuid": "a950d480_d6ad7de5",
+      "revId": "55b37f1a96791560559a6b0cde868d0c5eb93d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe3d10f7_f56189c2",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 1

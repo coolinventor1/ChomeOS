@@ -1087,6 +1087,8 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	int irq_num;
 	int ret;
 
+	DRM_DEBUG_DRIVER("+");
+
 	dsi = devm_kzalloc(dev, sizeof(*dsi), GFP_KERNEL);
 	if (!dsi)
 		return -ENOMEM;
@@ -1108,6 +1110,8 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 
 		if (ret != -EPROBE_DEFER)
 			dev_err(dev, "Failed to get engine clock: %d\n", ret);
+
+		dev_err(dev, "Failed to get engine clock: %d\n", ret);
 		goto err_unregister_host;
 	}
 
@@ -1117,6 +1121,8 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 
 		if (ret != -EPROBE_DEFER)
 			dev_err(dev, "Failed to get digital clock: %d\n", ret);
+
+		dev_err(dev, "Failed to get digital clock: %d\n", ret);
 		goto err_unregister_host;
 	}
 
@@ -1177,6 +1183,8 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "failed to add component: %d\n", ret);
 		goto err_unregister_host;
 	}
+
+	DRM_DEBUG_DRIVER("-");
 
 	return 0;
 

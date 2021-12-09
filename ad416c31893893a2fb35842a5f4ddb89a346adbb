@@ -46,6 +46,30 @@
       },
       "revId": "ad416c31893893a2fb35842a5f4ddb89a346adbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74be2a41_f2d4a9bc",
+        "filename": "drivers/net/wireless/realtek/rtw89/cam.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1364815
+      },
+      "writtenOn": "2021-12-09T00:12:56Z",
+      "side": 0,
+      "message": "\u003e  rtwvif-\u003emgd.ap hadn\u0027t been updated yet to reflect the new AP\n\nThis part is correct.\n\nBut the moment is during association, it can\u0027t send an ACK to associate response.\nBefore we receive association response from AP, mac_id should be the one of vif, because \u0027sta\u0027 isn\u0027t established.",
+      "parentUuid": "47e4bb74_e8ef4ac9",
+      "range": {
+        "startLine": 668,
+        "startChar": 0,
+        "endLine": 675,
+        "endChar": 2
+      },
+      "revId": "ad416c31893893a2fb35842a5f4ddb89a346adbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

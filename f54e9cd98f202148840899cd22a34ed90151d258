@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ea0a4c_bf3a7de6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2021-12-09T16:33:37Z",
+      "side": 1,
+      "message": "Merge notes:\ndrivers/cpufreq/cpufreq.c\n\ncpufreq_add_dev()\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n        if (policy) {\n                /* Create sysfs link on CPU registration */\n                add_cpu_dev_symlink(policy, cpu);\n||||||| 57899c4e26bf\n        if (policy)\n                add_cpu_dev_symlink(policy, cpu);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n        if (policy)\n                add_cpu_dev_symlink(policy, cpu, dev);\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.4.164\n\n\nUptream adds third param, and would not have conflicted if not for our comment so\nnot keeping our comment to align with upstream.\n\n\n\n\n\n\n\n\n\n\ndrivers/usb/core/quirks.c\n\nstruct usb_device_id usb_quirk_list[]\n...\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n        /* Google - Plankton */\n        { USB_DEVICE(0x18d1, 0x501e), .driver_info \u003d USB_QUIRK_NO_LPM },\n\n||||||| 57899c4e26bf\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n        /* Lenovo Powered USB-C Travel Hub (4X90S92381, RTL8153 GigE) */\n        { USB_DEVICE(0x17ef, 0x721e), .driver_info \u003d USB_QUIRK_NO_LPM },\n\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.4.164\n\n\nAdd ours to upstream. Keep sorted.\n\n",
+      "revId": "f54e9cd98f202148840899cd22a34ed90151d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

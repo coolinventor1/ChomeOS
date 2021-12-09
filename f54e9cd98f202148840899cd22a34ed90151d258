@@ -33,6 +33,23 @@
       "message": "HOld off, might be a mistake in the merge.",
       "revId": "f54e9cd98f202148840899cd22a34ed90151d258",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9948e7_ce44eee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2021-12-09T16:36:08Z",
+      "side": 1,
+      "message": "mismerge.",
+      "revId": "f54e9cd98f202148840899cd22a34ed90151d258",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

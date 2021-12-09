@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d410c878_058ddf00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-09T21:37:49Z",
+      "side": 1,
+      "message": "with luck, we\u0027ll get to drop this someday...\n\nhttps://b.corp.google.com/issues/178544995",
+      "revId": "900c1986c1850e74e6ec9674524ad509d80e77da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

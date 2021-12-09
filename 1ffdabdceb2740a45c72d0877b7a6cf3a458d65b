@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877da49e_8974e0be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2021-12-09T22:08:10Z",
+      "side": 1,
+      "message": "Hi Mark,\n\nSince M98 is branching today, we need to merge this particular fix in chromium tree to avoid any suspend/resume regressions on M98 branch. So, I\u0027m CQ\u0027ing this and cherry-picking it on all other required kernels.",
+      "revId": "1ffdabdceb2740a45c72d0877b7a6cf3a458d65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

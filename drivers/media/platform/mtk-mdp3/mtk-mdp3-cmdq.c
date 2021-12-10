@@ -859,7 +859,9 @@ static void mdp_auto_release_work(struct work_struct *work)
 	kfree(cb_param);
 
 	if (finalize) {
+pr_info("[ROY][ROY] %s:+++ count=%d\n",__func__, atomic_read(&mdp->job_count));
 		atomic_dec(&mdp->job_count);
+pr_info("[ROY][ROY] %s:--- count=%d\n",__func__, atomic_read(&mdp->job_count));
 		wake_up(&mdp->callback_wq);
 	}
 }
@@ -919,7 +921,9 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 		kfree(cb_param->comps);
 		kfree(cb_param);
 
+pr_info("[ROY][ROY] %s:+++ count=%d\n",__func__, atomic_read(&mdp->job_count));
 		atomic_dec(&mdp->job_count);
+pr_info("[ROY][ROY] %s:--- count=%d\n",__func__, atomic_read(&mdp->job_count));
 		wake_up(&mdp->callback_wq);
 	}
 }
@@ -939,11 +943,15 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	if (atomic_read(&mdp->suspended))
 		return -ECANCELED;
 
+pr_info("[ROY][ROY] %s:+++ count=%d\n",__func__, atomic_read(&mdp->job_count));
 	atomic_inc(&mdp->job_count);
+pr_info("[ROY][ROY] %s:--- count=%d\n",__func__, atomic_read(&mdp->job_count));
 	mbox_flush(mdp->cmdq_clt->chan, MDP_CMDQ_TIMEOUT);
 	cmd.pkt = mdp_cmdq_pkt_get(mdp->cmdq_clt);
 	if (IS_ERR(cmd.pkt)) {
+pr_info("[ROY][ROY] %s:+++ count=%d\n",__func__, atomic_read(&mdp->job_count));
 		atomic_dec(&mdp->job_count);
+pr_info("[ROY][ROY] %s:--- count=%d\n",__func__, atomic_read(&mdp->job_count));
 		wake_up(&mdp->callback_wq);
 		return PTR_ERR(cmd.pkt);
 	}
@@ -959,7 +967,9 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		mbox_flush(mdp->cmdq_d_clt->chan, MDP_CMDQ_TIMEOUT);
 		cmd_d.pkt = mdp_cmdq_pkt_get(mdp->cmdq_d_clt);
 		if (IS_ERR(cmd_d.pkt)) {
+pr_info("[ROY][ROY] %s:+++ count=%d\n",__func__, atomic_read(&mdp->job_count));
 			atomic_dec(&mdp->job_count);
+pr_info("[ROY][ROY] %s:--- count=%d\n",__func__, atomic_read(&mdp->job_count));
 			wake_up(&mdp->callback_wq);
 			return PTR_ERR(cmd_d.pkt);
 		}
@@ -1141,7 +1151,9 @@ err_destroy_pkt:
 		cmdq_pkt_destroy(cmd_d.pkt);
 		atomic_inc(&mdp->cmdq_count);
 	}
+pr_info("[ROY][ROY] %s:+++ count=%d\n",__func__, atomic_read(&mdp->job_count));
 	atomic_dec(&mdp->job_count);
+pr_info("[ROY][ROY] %s:--- count=%d\n",__func__, atomic_read(&mdp->job_count));
 	atomic_dec(&mdp->cmdq_count);
 	wake_up(&mdp->callback_wq);
 	kfree(comps);

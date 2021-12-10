@@ -1147,8 +1147,13 @@ void mdp_video_device_release(struct video_device *vdev)
 
 	mdp_vpu_shared_mem_free(&mdp->vpu);
 	v4l2_m2m_release(mdp->m2m_dev);
+
+pr_info("[ROY][ROY] %s:free\n",__FUNCTION__);
 	kfree(mdp);
 }
+
+struct mdp_dev *temp[4] = {0};
+static u32 temp_idx =0;
 
 static int mdp_probe(struct platform_device *pdev)
 {
@@ -1159,14 +1164,46 @@ static int mdp_probe(struct platform_device *pdev)
 	u32 event_ofst;
 	int ret, i, mutex_id, id = 0;
 
-	mdp = kzalloc(sizeof(*mdp), GFP_KERNEL);
+	mdp = kzalloc(sizeof(*mdp), GFP_ATOMIC);
 	if (!mdp) {
 		ret = -ENOMEM;
+pr_info("[ROY][probe] %s:ERROR!!!!!!!!!!!!!!\n",__func__);
 		goto err_return;
 	}
 
+	temp[temp_idx] = kzalloc(sizeof(*mdp), GFP_ATOMIC);
+	if (!temp[temp_idx]) {
+		ret = -ENOMEM;
+pr_info("[ROY][probe] %s:ERROR!!!!!!!!!!!!!!\n",__func__);
+		goto err_return;
+	}
+
+	memcpy(temp[temp_idx], mdp, sizeof(*mdp));
+	temp_idx+=1;
+
+pr_info("[ROY][sus] %d: temp: %llx, %llx, %llx, %llx\n",__LINE__, temp[0], temp[1], temp[2], temp[3]);
+
+/*
+pr_info("[ROY][probe] %d: dev %llx, name: %s, mdp: %llx\n",
+	__LINE__, dev, dev_name(dev), mdp_ma);
+
+	mdp_ma = kzalloc(sizeof(*mdp_ma), GFP_KERNEL);
+	if (!mdp_ma) {
+		ret = -ENOMEM;
+pr_info("[ROY][probe] %s:ERROR!!!!!!!!!!!!!!\n",__func__);
+		goto err_return;
+	}
+
+pr_info("[ROY][probe][kzalloc_dup] %d:probe dev %llx, name: %s, mdp: %llx\n",
+	__LINE__, dev, dev_name(dev), mdp_ma);
+*/
 	mdp->pdev = pdev;
 	mdp->mdp_data = of_device_get_match_data(&pdev->dev);
+
+pr_info("[ROY][probe][kzalloc] %d: dev %llx, mdp: %llx, %d\n",__LINE__, (u64)dev, (u64)mdp, temp_idx);
+
+pr_info("[ROY][probe] %s:probe name:%s, count=%lld\n",__func__, dev_name(dev), atomic_read(&mdp->job_count));
+
 
 	dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34));
 
@@ -1373,6 +1410,7 @@ static int mdp_remove(struct platform_device *pdev)
 	v4l2_device_unregister(&mdp->v4l2_dev);
 
 	dev_dbg(&pdev->dev, "%s driver unloaded\n", pdev->name);
+pr_info("[ROY][ROY] %s\n",__FUNCTION__);
 	return 0;
 }
 
@@ -1383,10 +1421,19 @@ static int __maybe_unused mdp_suspend(struct device *dev)
 
 	atomic_set(&mdp->suspended, 1);
 
+pr_info("[ROY][sus] %d: dev %llx, mdp: %llx\n",__LINE__, (u64)dev, (u64)mdp);
+pr_info("[ROY][sus] %d: temp: %llx, %llx, %llx, %llx\n",__LINE__, temp[0], temp[1], temp[2], temp[3]);
+pr_info("[ROY][sus] %s:probe name:%s, count=%lld\n",__func__, dev_name(dev), atomic_read(&mdp->job_count));
+pr_info("[ROY][sus] %d: temp: %lld, %lld, %lld, %lld\n",__LINE__,
+	atomic_read(&temp[0]->job_count),
+	atomic_read(&temp[1]->job_count),
+	atomic_read(&temp[2]->job_count),
+	atomic_read(&temp[3]->job_count));
+
 	if (atomic_read(&mdp->job_count)) {
 		ret = wait_event_timeout(mdp->callback_wq,
 					 !atomic_read(&mdp->job_count),
-					 2 * HZ);
+					 ((HZ)/16));
 		if (ret == 0) {
 			dev_err(dev,
 				"%s:flushed cmdq task incomplete, count=%d\n",

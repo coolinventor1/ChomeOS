@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c70adc_0a95ec62",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-10T19:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc7ea07e_72baa92d",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63b565dd_a640dcfd",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-12-10T18:20:07Z",
       "side": 1,
       "message": "Remove lines 6-18.",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0193a11f_91a01b74",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-10T19:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63b565dd_a640dcfd",
       "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b93fee_30fdb3c2",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-10T19:31:44Z",
+      "side": 1,
+      "message": "Done, I pruned the list to remove unnecessary headers.",
+      "parentUuid": "b99b041a_036d5804",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f41feb8_6f9742aa",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-12-10T18:20:07Z",
       "side": 1,
       "message": "Not needed.",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f2b7dc_928d5a9c",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-10T19:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f41feb8_6f9742aa",
       "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f64c079_adb18a08",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-10T19:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875d704f_e70613ef",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a35902_20ae45fb",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-12-10T18:20:07Z",
       "side": 1,
       "message": "return PTR_ERR(drm_priv_scrn)",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d021c7_abd869db",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-10T19:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02a35902_20ae45fb",
       "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad0f611_18030351",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-10T19:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8371a4e2_d1f80e5b",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be8b95b6_354d3c29",
@@ -150,6 +276,24 @@
       "writtenOn": "2021-12-10T18:20:07Z",
       "side": 1,
       "message": "Add email address.",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6325f46c_03da23f5",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-10T19:31:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be8b95b6_354d3c29",
       "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -39,6 +39,10 @@
 #define CMDQ_THR_INSTN_TIMEOUT_CYCLES	0x50
 
 #define GCE_GCTL_VALUE			0x48
+#define GCE_DDREN_REQ			BIT(0)	// 1: control by sw, 0: control by hw
+#define GCE_APSRC_REQ			BIT(1)	// 1: control by sw, 0: control by hw
+#define GCE_BUSCLK_REQ			BIT(2)	// 1: control by sw, 0: control by hw
+#define GCE_GCTL_SW_REQ			(GCE_DDREN_REQ | GCE_APSRC_REQ | GCE_BUSCLK_REQ)
 
 #define CMDQ_THR_ACTIVE_SLOT_CYCLES	0x3200
 #define CMDQ_THR_ENABLED		0x1
@@ -90,6 +94,7 @@ struct cmdq {
 	bool			suspended;
 	u8			shift_pa;
 	bool			control_by_sw;
+	bool			clear_spm_req;
 	u32			gce_num;
 	u32			fetch_delay;
 };
@@ -98,6 +103,7 @@ struct gce_plat {
 	u32 thread_nr;
 	u8 shift;
 	bool control_by_sw;
+	bool clear_spm_req;
 	u32 gce_num;
 	u32 fetch_delay; /* us */
 };
@@ -140,11 +146,11 @@ static void cmdq_init(struct cmdq *cmdq)
 	int i;
 
 	WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
-	if (cmdq->control_by_sw)
-		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
 	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
 	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
 		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
+	if (cmdq->control_by_sw || cmdq->clear_spm_req)
+		writel(GCE_GCTL_SW_REQ, cmdq->base + GCE_GCTL_VALUE);
 	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 }
 
@@ -283,6 +289,8 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 
 	if (list_empty(&thread->task_busy_list)) {
 		cmdq_thread_disable(cmdq, thread);
+		if (cmdq->clear_spm_req)
+			writel(GCE_GCTL_SW_REQ, cmdq->base + GCE_GCTL_VALUE);
 		clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 	}
 }
@@ -456,6 +464,8 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 	}
 
 	cmdq_thread_disable(cmdq, thread);
+	if (cmdq->clear_spm_req)
+		writel(GCE_GCTL_SW_REQ, cmdq->base + GCE_GCTL_VALUE);
 	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 
 done:
@@ -502,6 +512,8 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 
 	cmdq_thread_resume(thread);
 	cmdq_thread_disable(cmdq, thread);
+	if (cmdq->clear_spm_req)
+		writel(GCE_GCTL_SW_REQ, cmdq->base + GCE_GCTL_VALUE);
 	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 
 out:
@@ -581,6 +593,7 @@ static int cmdq_probe(struct platform_device *pdev)
 	cmdq->thread_nr = plat_data->thread_nr;
 	cmdq->shift_pa = plat_data->shift;
 	cmdq->control_by_sw = plat_data->control_by_sw;
+	cmdq->clear_spm_req = plat_data->clear_spm_req;
 	cmdq->gce_num = plat_data->gce_num;
 	cmdq->fetch_delay = plat_data->fetch_delay;
 	cmdq->irq_mask = GENMASK(cmdq->thread_nr - 1, 0);
@@ -665,6 +678,7 @@ static const struct gce_plat gce_plat_v2 = {
 	.thread_nr = 16,
 	.shift = 0,
 	.control_by_sw = false,
+	.clear_spm_req = false,
 	.gce_num = 1,
 	.fetch_delay = 0
 };
@@ -673,6 +687,7 @@ static const struct gce_plat gce_plat_v3 = {
 	.thread_nr = 24,
 	.shift = 0,
 	.control_by_sw = false,
+	.clear_spm_req = false,
 	.gce_num = 1,
 	.fetch_delay = 0
 };
@@ -681,6 +696,7 @@ static const struct gce_plat gce_plat_v4 = {
 	.thread_nr = 24,
 	.shift = 3,
 	.control_by_sw = false,
+	.clear_spm_req = false,
 	.gce_num = 1,
 	.fetch_delay = 0
 };
@@ -689,6 +705,7 @@ static const struct gce_plat gce_plat_v5 = {
 	.thread_nr = 24,
 	.shift = 3,
 	.control_by_sw = true,
+	.clear_spm_req = false,
 	.gce_num = 2,
 	.fetch_delay = 0
 };
@@ -697,6 +714,7 @@ static const struct gce_plat gce_plat_v6 = {
 	.thread_nr = 24,
 	.shift = 3,
 	.control_by_sw = false,
+	.clear_spm_req = true,
 	.gce_num = 2,
 	.fetch_delay = 3
 };

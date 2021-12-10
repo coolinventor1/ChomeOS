@@ -16,6 +16,24 @@
       "message": "We should probably not mark this as auto-submit since the fw binary isn\u0027t in place yet",
       "revId": "7a811a3d427ea655766959cded3e83b5b9666fad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2a0050_ae6df414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2021-12-10T00:08:30Z",
+      "side": 1,
+      "message": "okay.",
+      "parentUuid": "21a62b28_beedd332",
+      "revId": "7a811a3d427ea655766959cded3e83b5b9666fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

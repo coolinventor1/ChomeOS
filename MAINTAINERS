@@ -17091,6 +17091,13 @@ L:	linux-i2c@vger.kernel.org
 S:	Maintained
 F:	drivers/i2c/busses/i2c-designware-*
 F:	include/linux/platform_data/i2c-designware.h
+X:	drivers/i2c/busses/i2c-designware-amdpsp.c
+
+SYNOPSYS DESIGNWARE I2C DRIVER WITH AMD PSP SEMAPHORE
+M:	Jan Dabros <jsd@semihalf.com>
+L:	linux-i2c@vger.kernel.org
+S:	Maintained
+F:	drivers/i2c/busses/i2c-designware-amdpsp.c
 
 SYNOPSYS DESIGNWARE MMC/SD/SDIO DRIVER
 M:	Jaehoon Chung <jh80.chung@samsung.com>

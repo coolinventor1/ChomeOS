@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d8b592_074cfe53",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-12-10T01:10:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0652a1e_fe515694",
+      "revId": "55b37f1a96791560559a6b0cde868d0c5eb93d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe3d10f7_f56189c2",

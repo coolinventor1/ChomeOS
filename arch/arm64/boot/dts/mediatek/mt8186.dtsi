@@ -1128,6 +1128,8 @@
             reg = <0 0x10680000 0 0x2000>,
                   <0 0x10800000 0 0x100000>;
             reg-names = "cfg", "sram";
+            pinctrl-names = "default";
+			pinctrl-0 = <&adsp_pins_default>;
             interrupts = <GIC_SPI 359 IRQ_TYPE_LEVEL_HIGH>;
             interrupt-names = "wdt";
             clocks = <&topckgen CLK_TOP_AUDIODSP>,

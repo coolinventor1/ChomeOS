@@ -270,6 +270,19 @@
 			input-enable;
 		};
 	};
+
+	adsp_pins_default: adspdefault {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO34__FUNC_ADSP_UART_RX>,
+					<PINMUX_GPIO35__FUNC_ADSP_UART_TX>,
+					<PINMUX_GPIO119__FUNC_ADSP_JTAG_TMS>,
+					<PINMUX_GPIO120__FUNC_ADSP_JTAG_TCK>,
+					<PINMUX_GPIO121__FUNC_ADSP_JTAG_TDI>,
+					<PINMUX_GPIO122__FUNC_ADSP_JTAG_TDO>,
+					<PINMUX_GPIO123__FUNC_ADSP_JTAG_TRSTN>;
+		};
+	};
+
 };
 
 &i2c0 {

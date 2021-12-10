@@ -27,9 +27,9 @@ void sof_hifixdsp_boot_sequence(struct snd_sof_dev *sdev, u32 boot_addr)
 	 			DSP_MBOX0_IRQ_MASK | DSP_MBOX1_IRQ_MASK, DSP_MBOX0_IRQ_MASK | DSP_MBOX1_IRQ_MASK);
 
 	/* ADSP bootup base */
-	writel(boot_addr, sec_cfg_reg + ADSP_HIFI5_ALTVEC_C0);
+	writel(boot_addr, sec_cfg_reg + ADSP_HIFI5_ALTVEC_C0); // 0x1068b004 -> boot_addr
 	val = readl(sec_cfg_reg + ADSP_HIFI5_ALTVEC_C0);
-	writel(0x3, sec_cfg_reg + ADSP_ALTVECSEL);
+	writel(0x3, sec_cfg_reg + ADSP_ALTVECSEL); // 0x1068b00C -> 0x3
 
 	/* JTAG   */
 	//writel(0x272, sec_cfg_reg);
@@ -50,12 +50,12 @@ void sof_hifixdsp_boot_sequence(struct snd_sof_dev *sdev, u32 boot_addr)
 				0);
 
 	/* set RUNSTALL (bit31) to 0) */
-	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, ADSP_HIFI_IO_CONFIG,
-	 			RUNSTALL, 0);
+	// snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, ADSP_HIFI_IO_CONFIG,
+	//  			RUNSTALL, 0);
 
 	// /* TraceMemReady  */
-	// snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, ADSP_HIFI_IO_CONFIG,
-	//  			TRACEMEMREADY, TRACEMEMREADY);
+	snd_sof_dsp_update_bits(sdev, DSP_REG_BAR, ADSP_HIFI_IO_CONFIG,
+	 			TRACEMEMREADY, TRACEMEMREADY);
 
 	// /* ADSP bootup base */
 	// snd_sof_dsp_write(sdev, DSP_REG_BAR, DSP_ALTRESETVEC, boot_addr);

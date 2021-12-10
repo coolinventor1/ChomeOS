@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4188f846_3b2d1733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-12-10T21:10:21Z",
+      "side": 1,
+      "message": "`kernelconfig -F olddefconfig` also modified chromeos/config/x86_64/chromeos-intel-pineview.flavour.config with unrelated change. I discarded it.\nI guess that should be fixed in a separate CL.",
+      "revId": "561dd2ae6feeca30f9d2a8a90ada92d64550e26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

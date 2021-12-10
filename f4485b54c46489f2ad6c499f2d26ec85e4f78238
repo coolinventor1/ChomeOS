@@ -16,6 +16,24 @@
       "message": "The conflict in xhci-ring.c is quite nasty enough, and we wouldn\u0027t want to take this patch. Can you please cherry-pick additional upstream patches in this file so that this can be a clean cherry-pick?",
       "revId": "f4485b54c46489f2ad6c499f2d26ec85e4f78238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf5ddb18_c8bd74b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2021-12-10T21:28:40Z",
+      "side": 1,
+      "message": "I agree. Let me dig around in the maintainers tree for depedencies.\nThanks",
+      "parentUuid": "5188b852_c9f80e27",
+      "revId": "f4485b54c46489f2ad6c499f2d26ec85e4f78238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

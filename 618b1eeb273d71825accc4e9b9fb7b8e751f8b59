@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17d7b52_d8cc5274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-10T18:20:07Z",
+      "side": 1,
+      "message": "nits.",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7ea07e_72baa92d",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-10T18:20:07Z",
+      "side": 1,
+      "message": "License missing: // SPDX-License-Identifier: GPL-2.0",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b565dd_a640dcfd",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-10T18:20:07Z",
+      "side": 1,
+      "message": "Remove lines 6-18.",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99b041a_036d5804",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-10T18:20:07Z",
+      "side": 1,
+      "message": "iwyu tells me this is not needed: [not call to platfrom_...]\nuse \u003clinux/device.h\u003e instead.\n\niwyu full output, take with a grain of salt. I would still add \"drm/drm_connector.h\".\n\ndrivers/platform/chrome/chromeos_priv_scrn.c should add these lines:\n#include \u003cstddef.h\u003e                         // for NULL\n#include \"acpi/acpi_bus.h\"                  // for acpi_evaluate_dsm, acpi_d...\n#include \"acpi/actypes.h\"                   // for ACPI_FREE, acpi_handle\n#include \"asm-generic/errno-base.h\"         // for EIO, EINVAL, ENODEV\n#include \"drm/drm_connector.h\"              // for PRIVACY_SCREEN_DISABLED\n#include \"linux/dev_printk.h\"               // for dev_err, dev_info\n#include \"linux/device.h\"                   // for dev_name, device\n#include \"linux/err.h\"                      // for IS_ERR\n#include \"linux/export.h\"                   // for THIS_MODULE\n#include \"linux/mod_devicetable.h\"          // for acpi_device_id\n#include \"linux/uuid.h\"                     // for GUID_INIT, guid_t\n\ndrivers/platform/chrome/chromeos_priv_scrn.c should remove these lines:\n- #include \u003cdrm/drm_privacy_screen_machine.h\u003e  // lines 26-26\n- #include \u003clinux/kernel.h\u003e  // lines 21-21\n- #include \u003clinux/platform_device.h\u003e  // lines 23-23\n\nThe full include-list for drivers/platform/chrome/chromeos_priv_scrn.c:\n#include \u003cdrm/drm_privacy_screen_driver.h\u003e  // for drm_privacy_screen, drm_p...\n#include \u003clinux/acpi.h\u003e                     // for acpi_device_handle\n#include \u003clinux/module.h\u003e                   // for MODULE_AUTHOR, MODULE_DES...\n#include \u003cstddef.h\u003e                         // for NULL\n#include \"acpi/acpi_bus.h\"                  // for acpi_evaluate_dsm, acpi_d...\n#include \"acpi/actypes.h\"                   // for ACPI_FREE, acpi_handle\n#include \"asm-generic/errno-base.h\"         // for EIO, EINVAL, ENODEV\n#include \"drm/drm_connector.h\"              // for PRIVACY_SCREEN_DISABLED\n#include \"linux/dev_printk.h\"               // for dev_err, dev_info\n#include \"linux/device.h\"                   // for dev_name, device\n#include \"linux/err.h\"                      // for IS_ERR\n#include \"linux/export.h\"                   // for THIS_MODULE\n#include \"linux/mod_devicetable.h\"          // for acpi_device_id\n#include \"linux/uuid.h\"                     // for GUID_INIT, guid_t",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f41feb8_6f9742aa",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-10T18:20:07Z",
+      "side": 1,
+      "message": "Not needed.",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875d704f_e70613ef",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-10T18:20:07Z",
+      "side": 1,
+      "message": "Document where these defines come from.",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a35902_20ae45fb",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-10T18:20:07Z",
+      "side": 1,
+      "message": "return PTR_ERR(drm_priv_scrn)",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8371a4e2_d1f80e5b",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-10T18:20:07Z",
+      "side": 1,
+      "message": "alignment.",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8b95b6_354d3c29",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-10T18:20:07Z",
+      "side": 1,
+      "message": "Add email address.",
+      "revId": "618b1eeb273d71825accc4e9b9fb7b8e751f8b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

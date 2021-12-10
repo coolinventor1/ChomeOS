@@ -676,8 +676,9 @@ static const struct gce_plat gce_plat_v5 = {
 static const struct gce_plat gce_plat_v6 = {
 	.thread_nr = 24,
 	.shift = 3,
-	.control_by_sw = false,
-	.gce_num = 2
+	.control_by_sw = true,
+	.gce_num = 2,
+	.fetch_delay = 3
 };
 
 static const struct of_device_id cmdq_of_ids[] = {

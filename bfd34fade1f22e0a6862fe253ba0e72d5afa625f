@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb95b63_8c9bdec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-10T17:12:23Z",
+      "side": 1,
+      "message": "A few unrelated changes squashed in here, but that\u0027s probably fine. A few other comments, though.",
+      "revId": "bfd34fade1f22e0a6862fe253ba0e72d5afa625f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c163e120_827aa572",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-10T17:12:23Z",
+      "side": 1,
+      "message": "How about `rerun_self_in_chroot` or something like that. That would make it more obvious (to me) that the function doesn\u0027t return.",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "bfd34fade1f22e0a6862fe253ba0e72d5afa625f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a64a916_d307428a",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-10T17:12:23Z",
+      "side": 1,
+      "message": "Just for paranoia, can you add a \"--\" argument here? That make it certain that sys.argv[1:] won\u0027t be interpreted as arguments to cros_sdk.",
+      "range": {
+        "startLine": 95,
+        "startChar": 45,
+        "endLine": 95,
+        "endChar": 46
+      },
+      "revId": "bfd34fade1f22e0a6862fe253ba0e72d5afa625f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7281ae_34b4c6e7",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-10T17:12:23Z",
+      "side": 1,
+      "message": "It always returns 0, though and all your errors are Exceptions so I wouldn\u0027t expect it to ever return an error code. Maybe just leave doit() as returning nothing and always return 0 at the end of main() ?",
+      "range": {
+        "startLine": 296,
+        "startChar": 15,
+        "endLine": 296,
+        "endChar": 19
+      },
+      "revId": "bfd34fade1f22e0a6862fe253ba0e72d5afa625f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

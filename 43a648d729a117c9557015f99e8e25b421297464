@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d97f835_1c75ec2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2021-12-10T02:51:34Z",
+      "side": 1,
+      "message": "Do you mean hantro_end_prepare_run()? or Perhaps vepu_write()\n(as opposed to vepu_write_relaxed()? I don\u0027t see a direct call\nto writel() from rk3399_vpu_h264_enc_run().",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "43a648d729a117c9557015f99e8e25b421297464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e12c89e_eb9e7d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2021-12-10T02:51:34Z",
+      "side": 1,
+      "message": "Again, not a full review given that this is a forward\nport :- )",
+      "revId": "43a648d729a117c9557015f99e8e25b421297464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e80bd02_0e1e263a",
+        "filename": "drivers/staging/media/hantro/rk3399_vpu_hw_h264_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2021-12-10T02:51:34Z",
+      "side": 1,
+      "message": "nit: Not your fault, but all around this code there\u0027s a lot of \nhardcoded dimensions that should be calculated via sizeof(), at\nleast. :(",
+      "range": {
+        "startLine": 740,
+        "startChar": 20,
+        "endLine": 740,
+        "endChar": 22
+      },
+      "revId": "43a648d729a117c9557015f99e8e25b421297464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "163e1fde_93572734",
+        "filename": "drivers/staging/media/hantro/rk3399_vpu_hw_h264_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2021-12-10T02:51:34Z",
+      "side": 1,
+      "message": "nit: these guys don\u0027t seem to be used.",
+      "range": {
+        "startLine": 1059,
+        "startChar": 55,
+        "endLine": 1063,
+        "endChar": 22
+      },
+      "revId": "43a648d729a117c9557015f99e8e25b421297464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

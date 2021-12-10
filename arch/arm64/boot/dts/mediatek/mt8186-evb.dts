@@ -19,18 +19,13 @@
 		compatible = "innolux,n140hca-eac";
 		power-supply = <&pp3300_panel>;
 		backlight = <&backlight_lcd0>;
+		ddc-i2c-bus = <&i2c0>;
+
+		no-hpd;
 
 		port {
 			panel_in: endpoint {
 				remote-endpoint = <&anx7625_out>;
-			};
-		};
-
-		ports {
-			port {
-				dsi_out: endpoint {
-					remote-endpoint = <&panel_in>;
-				};
 			};
 		};
 	};
@@ -188,7 +183,7 @@
 			};
 		};
 	};
-
+*/
 	ports {
 		port {
 			dsi_out: endpoint {
@@ -196,7 +191,7 @@
 			};
 		};
 	};
-	*/
+
 };
 
 &disp_pwm {

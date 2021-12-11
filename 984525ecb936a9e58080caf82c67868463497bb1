@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe0c6c7f_21ed29c2",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-12-11T08:57:37Z",
+      "side": 1,
+      "message": "But in which SoC, of_count_phandle_with_args return 0? \n\nI think this is impossible.\n\nNormally we should not add the impossible checking,  right?",
+      "parentUuid": "9efa8590_68c81add",
+      "range": {
+        "startLine": 916,
+        "startChar": 0,
+        "endLine": 917,
+        "endChar": 17
+      },
+      "revId": "984525ecb936a9e58080caf82c67868463497bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fce07061_fb6623ac",
         "filename": "drivers/iommu/mtk_iommu.c",
         "patchSetId": 1

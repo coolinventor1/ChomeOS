@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7283d5d6_e3cc40ef",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-12-11T03:19:25Z",
+      "side": 1,
+      "message": "mediatek,larbs is impossible a bool..",
+      "range": {
+        "startLine": 916,
+        "startChar": 0,
+        "endLine": 917,
+        "endChar": 17
+      },
+      "revId": "984525ecb936a9e58080caf82c67868463497bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce07061_fb6623ac",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-12-11T03:19:25Z",
+      "side": 1,
+      "message": "Reasonable.",
+      "revId": "984525ecb936a9e58080caf82c67868463497bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

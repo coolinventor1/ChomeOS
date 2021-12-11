@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "605931a8_fae9ba6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-12-11T06:50:55Z",
+      "side": 1,
+      "message": "The change fixes one part of PerfETM test. But there is one more problem.\n/proc/kcore is enabled, V+1.",
+      "revId": "5124ef3601b553feca4742ed8149fe4ba0ec6114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

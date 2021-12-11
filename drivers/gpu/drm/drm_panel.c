@@ -126,9 +126,11 @@ EXPORT_SYMBOL(drm_panel_prepare);
  */
 int drm_panel_prepare_power(struct drm_panel *panel)
 {
-	if (panel && panel->funcs && panel->funcs->prepare_power)
+	if (panel && panel->funcs && panel->funcs->prepare_power) {
+		DRM_INFO("funcs->prepare_power is not NULL");
 		return panel->funcs->prepare_power(panel);
-
+	}
+	DRM_INFO("funcs->prepare_power is NULL");
 	return panel ? -ENOSYS : -EINVAL;
 }
 EXPORT_SYMBOL(drm_panel_prepare_power);

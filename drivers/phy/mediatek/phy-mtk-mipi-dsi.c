@@ -4,6 +4,7 @@
  */
 
 #include "phy-mtk-mipi-dsi.h"
+#include <drm/drm_print.h>
 
 inline struct mtk_mipi_tx *mtk_mipi_tx_from_clk_hw(struct clk_hw *hw)
 {
@@ -59,13 +60,15 @@ static int mtk_mipi_tx_power_on(struct phy *phy)
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
 	int ret;
 
+	printk("%s mipi_tx->pll=%s phy->dev.kobj.name=%s", __FUNCTION__, __clk_get_name(mipi_tx->pll), phy->dev.kobj.name);
 	/* Power up core and enable PLL */
 	ret = clk_prepare_enable(mipi_tx->pll);
 	if (ret < 0)
 		return ret;
-
+	printk("%s after clk_prepare_enable()", __FUNCTION__);
 	/* Enable DSI Lane LDO outputs, disable pad tie low */
 	mipi_tx->driver_data->mipi_tx_enable_signal(phy);
+	printk("%s return", __FUNCTION__);
 	return 0;
 }
 
@@ -140,7 +143,7 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 	struct phy *phy;
 	struct phy_provider *phy_provider;
 	int ret;
-
+	DRM_DEBUG_DRIVER("+");
 	mipi_tx = devm_kzalloc(dev, sizeof(*mipi_tx), GFP_KERNEL);
 	if (!mipi_tx)
 		return -ENOMEM;
@@ -192,6 +195,7 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 	}
 
 	phy = devm_phy_create(dev, NULL, &mtk_mipi_tx_ops);
+	printk("rex, dev_name(phy->dev)=%s", dev_name(phy->dev));
 	if (IS_ERR(phy)) {
 		ret = PTR_ERR(phy);
 		dev_err(dev, "Failed to create MIPI D-PHY: %d\n", ret);
@@ -206,7 +210,7 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 	mipi_tx->dev = dev;
 
 	mtk_mipi_tx_get_calibration_datal(mipi_tx);
-
+	DRM_DEBUG_DRIVER("-");
 	return of_clk_add_provider(dev->of_node, of_clk_src_simple_get,
 				   mipi_tx->pll);
 }

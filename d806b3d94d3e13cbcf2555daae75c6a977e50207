@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a33d5e_289aac5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-11T10:18:15Z",
+      "side": 1,
+      "message": "Let\u0027s wait few days if there are some comment in the mailing list.",
+      "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -46,7 +46,7 @@
 		compatible = "regulator-fixed";
 		regulator-name = "pp1800_mipibrdg";
 		pinctrl-names = "default";
-		pinctrl-0 = <&pp1800_lcd_en>;
+		pinctrl-0 = <&pp1800_mipibrdg_en>;
 
 		enable-active-high;
 		regulator-boot-on;
@@ -68,11 +68,11 @@
 		gpio = <&pio 153 GPIO_ACTIVE_HIGH>;
 	};
 
-	vddio_mipibrdg: vddio-mipibrdg {
+	pp3300_mipibrdg: pp3300-mipibrdg {
 		compatible = "regulator-fixed";
-		regulator-name = "vddio_mipibrdg";
+		regulator-name = "pp3300_mipibrdg";
 		pinctrl-names = "default";
-		pinctrl-0 = <&vddio_mipibrdg_en>;
+		pinctrl-0 = <&pp3300_mipibrdg_en>;
 
 		enable-active-high;
 		regulator-boot-on;
@@ -282,7 +282,7 @@
 			bias-pull-up;
 		};
 	};
-/*
+
 	ppvarp_lcd_en: ppvarp-lcd-en {
 		pins1 {
 			pinmux = <PINMUX_GPIO52__FUNC_GPIO52>;
@@ -303,7 +303,7 @@
 			output-high;
 		};
 	};
-*/
+
 	panel_pins_default: panel_pins_default {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO98__FUNC_GPIO98>,
@@ -510,14 +510,14 @@
 		};
 	};
 
-	pp1800_lcd_en: pp1800-lcd-en {
+	pp1800_mipibrdg_en: pp1800-mipibrdg-en {
 		pins1 {
 			pinmux = <PINMUX_GPIO30__FUNC_GPIO30>;
 			output-low;
 		};
 	};
 
-	vddio_mipibrdg_en: vddio-mipibrdg-en {
+	pp3300_mipibrdg_en: pp3300-mipibrdg-en {
 		pins1 {
 			pinmux = <PINMUX_GPIO31__FUNC_GPIO31>;
 			output-low;

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed10715_e7bb0f88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-12-11T01:09:21Z",
+      "side": 1,
+      "message": ":Thumbs up:\nLet me add it on top, so we have all kcore CLs linked in one bug.",
+      "parentUuid": "fd7ea8f7_1b7a531e",
+      "revId": "561dd2ae6feeca30f9d2a8a90ada92d64550e26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4188f846_3b2d1733",

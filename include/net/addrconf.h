@@ -441,9 +441,6 @@ static void ifa_put_log(struct inet6_ifaddr *ifp, struct net_device *dev)
 			__builtin_return_address(2),
 			__builtin_return_address(1),
 			__builtin_return_address(0));
-		pr_err("%s(%d) ifp:%p ref_cnt:%d\n",
-			__func__, __LINE__, ifp, refcount_read(&ifp->refcnt));
-		dump_stack();
 		ifa_put_log1_iter++;
 		if (ifa_put_log1_iter > 999)
 			ifa_put_log1_iter = 0;
@@ -469,9 +466,6 @@ static void ifa_hold_log(struct inet6_ifaddr *ifp, struct net_device *dev)
 			__builtin_return_address(2),
 			__builtin_return_address(1),
 			__builtin_return_address(0));
-		pr_err("%s(%d) ifp:%p ref_cnt:%d\n",
-			__func__, __LINE__, ifp, refcount_read(&ifp->refcnt));
-		dump_stack();
 		ifa_hold_log1_iter++;
 		if (ifa_hold_log1_iter > 999)
 			ifa_hold_log1_iter = 0;

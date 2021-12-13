@@ -1384,7 +1384,6 @@
 		src-clock-name = "cci_0_clk_src";
 		clock-cntl-level = "lowsvs";
 		clock-rates = <37500000 0>;
-/* TODO ???
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cci0_active &cci1_active>;
 		pinctrl-1 = <&cci0_suspend &cci1_suspend>;
@@ -1392,7 +1391,6 @@
 			<&tlmm 70 0>,
 			<&tlmm 71 0>,
 			<&tlmm 72 0>;
-*/
 		gpio-req-tbl-num = <0 1 2 3>;
 		gpio-req-tbl-flags = <1 1 1 1>;
 		gpio-req-tbl-label = "CCI_I2C_DATA0",
@@ -1477,7 +1475,6 @@
 		src-clock-name = "cci_1_clk_src";
 		clock-cntl-level = "lowsvs";
 		clock-rates = <37500000 0>;
-/* TODO ???
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cci2_active &cci3_active>;
 		pinctrl-1 = <&cci2_suspend &cci3_suspend>;
@@ -1485,7 +1482,6 @@
 			<&tlmm 74 0>,
 			<&tlmm 75 0>,
 			<&tlmm 76 0>;
-*/
 		gpio-req-tbl-num = <0 1 2 3>;
 		gpio-req-tbl-flags = <1 1 1 1>;
 		gpio-req-tbl-label = "CCI_I2C_DATA2",
@@ -1548,5 +1544,9 @@
 			hw-tsp = <3>;
 			cci-clk-src = <37500000>;
 		};
+	};
+
+	qcom,cam-res-mgr {
+		compatible = "qcom,cam-res-mgr";
 	};
 };

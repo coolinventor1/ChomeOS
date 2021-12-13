@@ -34,6 +34,24 @@
       "parentUuid": "1d36e1a4_a35bf2bc",
       "revId": "a99d3cf93dd203aa157d96c5bcb3be6e43a00b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa921d1_57ecbfa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-13T07:07:56Z",
+      "side": 1,
+      "message": "It\u0027s okay. I\u0027ll fix that in 5.10 as now all mt8183 are in 5.10.",
+      "parentUuid": "9e770e74_21e2df64",
+      "revId": "a99d3cf93dd203aa157d96c5bcb3be6e43a00b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

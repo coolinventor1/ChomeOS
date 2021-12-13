@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "027d4643_e9240ce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522597
+      },
+      "writtenOn": "2021-12-13T12:44:16Z",
+      "side": 1,
+      "message": "Please review the final version of the fix for tpm warning. Tested on volteer and caroline.",
+      "revId": "6f17708e62fbc1c3c5d21203f25a1a8c5ef5b834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

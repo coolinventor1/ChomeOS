@@ -34,6 +34,24 @@
       "parentUuid": "db4d0979_057beff8",
       "revId": "cc4c78b62ddb66a48971894648a3b26ecf0c4342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f759fb_f1f93647",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-12-13T15:44:08Z",
+      "side": 1,
+      "message": "ideally yea, not sure if you can do it from the command line",
+      "parentUuid": "7d6c83a1_0042cb0c",
+      "revId": "cc4c78b62ddb66a48971894648a3b26ecf0c4342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

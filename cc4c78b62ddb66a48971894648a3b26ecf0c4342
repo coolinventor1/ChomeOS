@@ -16,6 +16,24 @@
       "message": "@Lukasz, can you abandon this chain since it merged?",
       "revId": "cc4c78b62ddb66a48971894648a3b26ecf0c4342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6c83a1_0042cb0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2021-12-13T15:28:05Z",
+      "side": 1,
+      "message": "yes, sure - shall I do it also to all remaining CLs ?",
+      "parentUuid": "db4d0979_057beff8",
+      "revId": "cc4c78b62ddb66a48971894648a3b26ecf0c4342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

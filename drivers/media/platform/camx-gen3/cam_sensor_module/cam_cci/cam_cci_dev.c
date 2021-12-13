@@ -536,7 +536,12 @@ static int cam_cci_platform_probe(struct platform_device *pdev)
 		rc = 0;
 	}
 	CAM_DBG(CAM_CCI, "Component bound successfully");
-	return rc;
+
+	rc = devm_of_platform_populate(&pdev->dev);
+	if (rc)
+		CAM_ERR(CAM_CCI, "devm_of_platform_populate failed: %d", rc);
+
+	return 0;
 
 cci_unregister_subdev:
 	cam_unregister_subdev(&(new_cci_dev->v4l2_dev_str));

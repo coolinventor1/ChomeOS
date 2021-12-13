@@ -34,6 +34,24 @@
       "parentUuid": "70519c76_0728f9c2",
       "revId": "fe78d920bd43a9ee564d54d1a6a262d7ef913aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2787acd5_7e60a1a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2021-12-13T16:57:55Z",
+      "side": 1,
+      "message": "For UPSTREAM patches that have been backported, we just go with a \"BACKPORT:\" prefix. \"BACKPORT: UPSTREAM:\" is redundant.\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/ef7bc5358b9064f9cae085524694bfdaae8d1823/kernel_development.md#upstream_backport_fromlist_and-you",
+      "parentUuid": "fdc60530_cb5aef9f",
+      "revId": "fe78d920bd43a9ee564d54d1a6a262d7ef913aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

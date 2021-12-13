@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70519c76_0728f9c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2021-12-13T07:51:00Z",
+      "side": 1,
+      "message": "Pls append approp tag after BACKPORT: \u003cUPSTREAM/FROMGIT\u003e\n\nAlso need reason for backport and conflicting files.\n\nCan refer CL:2131825 \u0027s commit message.\n",
+      "revId": "fe78d920bd43a9ee564d54d1a6a262d7ef913aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

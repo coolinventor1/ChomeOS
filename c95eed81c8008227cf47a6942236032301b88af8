@@ -16,6 +16,23 @@
       "message": "The patch is already in https://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git/commit/?h\u003dwatchdog-next\u0026id\u003d59a29872ed5c746bba5898ed8e77c3e33d3aa9b6.\n\nIt usually takes some time to become UPSTREAM (e.g. v5.17).\n\nNote: watchdog subsystem doesn\u0027t have a public git, thus no FROMGIT.",
       "revId": "c95eed81c8008227cf47a6942236032301b88af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12d16a1_be0fa37a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-13T04:52:55Z",
+      "side": 1,
+      "message": "From my perspective, the patch is green light to merge.",
+      "revId": "c95eed81c8008227cf47a6942236032301b88af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

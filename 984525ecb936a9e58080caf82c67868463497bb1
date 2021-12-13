@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8caefa92_0dbddccc",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2021-12-13T01:40:40Z",
+      "side": 1,
+      "message": "OK.\n\nCould you help send a v2 which initialise larbnode to NULL?\n(and reword the commit message, something contain the information: this is avoid the bad devicetree even though it is impossible from the dtbinding).\n\nthen of_parse_phandle will return -22 if larbnode is NULL(line 947).\nthis looks simpler.",
+      "parentUuid": "41e72fea_7bb446df",
+      "range": {
+        "startLine": 916,
+        "startChar": 0,
+        "endLine": 917,
+        "endChar": 17
+      },
+      "revId": "984525ecb936a9e58080caf82c67868463497bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fce07061_fb6623ac",
         "filename": "drivers/iommu/mtk_iommu.c",
         "patchSetId": 1

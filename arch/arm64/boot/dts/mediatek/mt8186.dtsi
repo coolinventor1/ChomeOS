@@ -699,7 +699,7 @@
 			<&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 		clock-names = "main", "dma";
 		clock-div = <1>;
-		clock-frequency = <400000>;
+		clock-frequency = <100000>;
 
 		anx_bridge: anx7625@58 {
 			compatible = "analogix,anx7625";

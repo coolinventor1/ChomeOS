@@ -19,9 +19,9 @@
 		compatible = "innolux,n140hca-eac";
 		power-supply = <&pp3300_panel>;
 		backlight = <&backlight_lcd0>;
-		ddc-i2c-bus = <&i2c0>;
+		/*ddc-i2c-bus = <&i2c0>;
 
-		no-hpd;
+		no-hpd;*/
 
 		port {
 			panel_in: endpoint {
@@ -94,8 +94,8 @@
 	bl_pp5000: regulator2 {
 		compatible = "regulator-fixed";
 		regulator-name = "bl_pp5000";
-		regulator-min-microvolt = <1800000>;
-		regulator-max-microvolt = <1800000>;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
 		regulator-always-on;
 		regulator-boot-on;
 	};
@@ -187,7 +187,7 @@
 	ports {
 		port {
 			dsi_out: endpoint {
-				remote-endpoint = <&panel_in>;
+				remote-endpoint = <&anx7625_in>;
 			};
 		};
 	};
@@ -315,7 +315,7 @@
 
 	pwm0_gpio_def_cfg: pwm0default {
 		pins_cmd_dat {
-			pinmux = <PINMUX_GPIO97__FUNC_DISP_PWM>;
+			pinmux = <PINMUX_GPIO97__FUNC_GPIO97>;
 			output-high;
 		};
 	};

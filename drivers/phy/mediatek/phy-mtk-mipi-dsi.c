@@ -195,7 +195,7 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 	}
 
 	phy = devm_phy_create(dev, NULL, &mtk_mipi_tx_ops);
-	printk("rex, dev_name(phy->dev)=%s", dev_name(phy->dev));
+	printk("rex, dev_name(phy->dev)=%s", dev_name( &(phy->dev)));
 	if (IS_ERR(phy)) {
 		ret = PTR_ERR(phy);
 		dev_err(dev, "Failed to create MIPI D-PHY: %d\n", ret);

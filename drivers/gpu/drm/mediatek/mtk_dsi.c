@@ -612,6 +612,7 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	int ret;
 	u32 bit_per_pixel;
 
+	DRM_DEBUG_DRIVER("+");
 	if (++dsi->refcount != 1)
 		return 0;
 
@@ -636,7 +637,7 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 
 	dsi->data_rate = DIV_ROUND_UP_ULL(dsi->vm.pixelclock * bit_per_pixel,
 					  dsi->lanes);
-dump_stack();
+
 	if (dsi->panel && drm_panel_prepare_power(dsi->panel))
 		DRM_INFO("can't prepare power the panel\n");
 
@@ -687,6 +688,7 @@ dump_stack();
 			goto err_disable_digital_clk;
 		}
 	}
+	DRM_DEBUG_DRIVER("-");
 
 	return 0;
 err_disable_digital_clk:
@@ -1142,7 +1144,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	}
 
 	dsi->phy = devm_phy_get(dev, "dphy");
-	printk("rex, dev_name(phy->dev)=%s", dev_name(phy->dev));
+	printk("rex, dev_name(phy->dev)=%s", dev_name(& (dsi->phy->dev)));
 	if (IS_ERR(dsi->phy)) {
 		ret = PTR_ERR(dsi->phy);
 		dev_err(dev, "Failed to get MIPI-DPHY: %d\n", ret);

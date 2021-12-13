@@ -170,6 +170,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fadb48de_56663685",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-12-13T15:29:37Z",
+      "side": 1,
+      "message": "Couple of comments:\n- This should be discussed as response to my upstream patch, not here. I can and will not send a v2 of an upstream patch without related discussion on an upstream mailing list.\n- We could fix the problem by initializing larbnode to NULL, but that would require an explanation in the code (we would need to explain why it is set to NULL because otherwise future developers won\u0027t know and might end up wasting time trying to understand the code), and thus isn\u0027t just a one-liner either.\n- Any argument about \"unnecessary\" error checks of devicetree nodes (or \"impossible\" error conditions) _really_ needs to be made upstream, because it would not only apply to this devicetree node but to all of them.\n- There may be more problems in the code. See line 926: If there is no available larb node, or if the last larb node is unavailable, larbnode will end up pointing to the last _unavailable_ larb node, not to the last available larb node. So either this code may require more work or more detailed comments if \"from the last larb\" includes unavailable larb nodes. Again, that should be discussed as response to my upstream patch.\n- Any references to unavailable larb nodes are released, so even if unavailable larb nodes can be used for finding smi_subcomm_node, that is not really safe.\n\nAll that means, again, that this needs to be discussed as response to my upstream patch, not here.",
+      "parentUuid": "dcd4ac87_a6899c13",
+      "range": {
+        "startLine": 916,
+        "startChar": 0,
+        "endLine": 917,
+        "endChar": 17
+      },
+      "revId": "984525ecb936a9e58080caf82c67868463497bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fce07061_fb6623ac",
         "filename": "drivers/iommu/mtk_iommu.c",
         "patchSetId": 1

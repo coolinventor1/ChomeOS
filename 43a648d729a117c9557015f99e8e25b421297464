@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "43eb9bdc_9b5c8580",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-12-13T08:30:18Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "689fbc21_fed327ba",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "43a648d729a117c9557015f99e8e25b421297464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2e12c89e_eb9e7d97",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -112,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "061e5bc3_3cf3d6e8",
+        "filename": "drivers/staging/media/hantro/rk3399_vpu_hw_h264_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-12-13T08:30:18Z",
+      "side": 1,
+      "message": "Right, so 52 is the number of quantization parameters specified in the spec (excluding 10-bit and 4:4:4), and 460 is the number of context variables for CABAC. Not sure why the CABAC_TABLE_SIZE macro uses 464 though. Will note the oddity in a comment and in the commit log.",
+      "parentUuid": "36739c41_c2a33843",
+      "range": {
+        "startLine": 740,
+        "startChar": 20,
+        "endLine": 740,
+        "endChar": 22
+      },
+      "revId": "43a648d729a117c9557015f99e8e25b421297464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "163e1fde_93572734",
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "They might have been left over if the H.264 encoder was based on the VP8 one. I\u0027ll remove them.",
       "parentUuid": "163e1fde_93572734",
+      "range": {
+        "startLine": 1059,
+        "startChar": 55,
+        "endLine": 1063,
+        "endChar": 22
+      },
+      "revId": "43a648d729a117c9557015f99e8e25b421297464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056d9b81_a8f049fd",
+        "filename": "drivers/staging/media/hantro/rk3399_vpu_hw_h264_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-12-13T08:30:18Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "6576191d_e95b5537",
       "range": {
         "startLine": 1059,
         "startChar": 55,

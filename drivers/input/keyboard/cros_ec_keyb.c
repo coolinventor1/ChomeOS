@@ -214,7 +214,7 @@ static void cros_ec_keyb_process(struct cros_ec_keyb *ckdev,
 /**
  * cros_ec_keyb_bs_event - Report a given button switch event
  */
-void cros_ec_keyb_bs_event(struct cros_ec_keyb *ckdev,
+static void cros_ec_keyb_bs_event(struct cros_ec_keyb *ckdev,
 			   const struct cros_ec_bs_map *map,
 			   u32 mask)
 {
@@ -226,7 +226,7 @@ void cros_ec_keyb_bs_event(struct cros_ec_keyb *ckdev,
 /**
  * cros_ec_keyb_bs_set - Set capability for a given button switch
  */
-void cros_ec_keyb_bs_set(struct cros_ec_keyb *ckdev,
+static void cros_ec_keyb_bs_set(struct cros_ec_keyb *ckdev,
 			 const struct cros_ec_bs_map *map,
 			 u32 mask)
 {

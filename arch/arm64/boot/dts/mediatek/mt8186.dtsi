@@ -1243,6 +1243,17 @@
 		#iommu-cells = <1>;
 	};
 
+	disp_dpi: dpi@14018000 {
+			compatible = "mediatek,mt8186-dpi";
+			reg = <0 0x14018000 0 0x1000>;
+			interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_LOW>;
+			power-domains = <&spm MT8186_POWER_DOMAIN_DISP>;
+			clocks = <&mmsys CLK_MM_DPI_IF>,
+				 <&mmsys CLK_MM_DPI_MM>,
+				 <&apmixedsys CLK_APMIXED_TVDPLL>;
+			clock-names = "pixel", "engine", "pll";
+	};
+
 	wpesys: clock-controller@14020000 {
 		compatible = "mediatek,mt8186-wpesys";
 		reg = <0 0x14020000 0 0x1000>;

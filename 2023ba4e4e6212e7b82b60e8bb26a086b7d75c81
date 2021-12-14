@@ -16,6 +16,24 @@
       "message": "it confused me that *you* were sending all the \"Done\" comments. I\u0027ve been having some trouble with Gerrit where it is either really slow in the UI, or really slow to send emails or both...\n...anyway, here\u0027s the comments I wrote yesterday but didn\u0027t submit :(",
       "revId": "2023ba4e4e6212e7b82b60e8bb26a086b7d75c81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89215ef_244c337b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-14T21:15:34Z",
+      "side": 1,
+      "message": "\u003e it confused me that *you* were sending all the \"Done\" comments. I\u0027ve been having some trouble with Gerrit where it is either really slow in the UI, or really slow to send emails or both...\n\nLOL. I got notified about the CL after this one (because you resolved comments), but not this one. I still noticed it anyway, though. ...and I figured I\u0027d resolve the stuff for you since I noticed you fixed them.\n\n...and plus, I just like confusing people.\n\nDone. ;-)",
+      "parentUuid": "b8da849d_be553fc5",
+      "revId": "2023ba4e4e6212e7b82b60e8bb26a086b7d75c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -699,6 +699,40 @@
 			<&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 		clock-names = "main", "dma";
 		clock-div = <1>;
+		clock-frequency = <400000>;
+
+		anx_bridge: anx7625@58 {
+			compatible = "analogix,anx7625";
+			reg = <0x58>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&anx7625_pins>;
+			panel_flags = <1>;
+			enable-gpios = <&pio 96 0>;
+			reset-gpios = <&pio 98 0>;
+			vdd10-supply = <&pp1200_mipibrdg>;
+			vdd18-supply = <&pp1800_mipibrdg>;
+			vdd33-supply = <&pp3300_mipibrdg>;
+
+			#address-cells = <1>;
+			#size-cells = <0>;
+			port@0 {
+				reg = <0>;
+
+				anx7625_in: endpoint {
+					remote-endpoint = <&dsi_out>;
+					bus-type = <5>;
+					data-lanes = <0 1 2 3>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+
+				anx7625_out: endpoint {
+					remote-endpoint = <&panel_in>;
+				};
+			};
+		};
 	};
 
 	i2c1: i2c1@11008000 {

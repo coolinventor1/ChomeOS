@@ -16,6 +16,24 @@
       "message": "Please work on merge approval process, thanks.",
       "revId": "0d614dc047598dc88aaf596844196028f6018044",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a597a971_a0d1db9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512989
+      },
+      "writtenOn": "2021-12-14T01:52:22Z",
+      "side": 1,
+      "message": "According to  https://partnerissuetracker.corp.google.com/issues/202341707#comment15, CL should go to R97+. Abandon this CL.",
+      "parentUuid": "7e5ec4db_47ff5e5d",
+      "revId": "0d614dc047598dc88aaf596844196028f6018044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

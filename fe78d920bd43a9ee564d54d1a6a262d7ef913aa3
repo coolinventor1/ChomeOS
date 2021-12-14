@@ -70,6 +70,24 @@
       "parentUuid": "2787acd5_7e60a1a1",
       "revId": "fe78d920bd43a9ee564d54d1a6a262d7ef913aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35898d7e_c6182895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2021-12-14T18:20:52Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve been inconsistent with this in the past. Best to follow the documentation :)",
+      "parentUuid": "a73f7ed0_ca6077d2",
+      "revId": "fe78d920bd43a9ee564d54d1a6a262d7ef913aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

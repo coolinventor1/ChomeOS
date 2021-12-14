@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d831de_d340bb5e",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn20/dcn20_resource.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2907,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2021-12-14T18:20:52Z",
+      "side": 0,
+      "message": "Looks like this is the only change from the upstream diff?\n\nIf you restore this blank line, will you be able to restore the \"UPSTREAM:\" tag?",
+      "range": {
+        "startLine": 2907,
+        "startChar": 0,
+        "endLine": 2907,
+        "endChar": 0
+      },
+      "revId": "e148ac0484f7474a7fc3cb838753a3e669d0f7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

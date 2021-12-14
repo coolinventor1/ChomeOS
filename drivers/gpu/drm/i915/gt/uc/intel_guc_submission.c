@@ -1656,10 +1656,10 @@ static int steal_guc_id(struct intel_guc *guc, struct intel_context *ce)
 				      struct intel_context,
 				      guc_id.link);
 
-		GEM_BUG_ON(atomic_read(&cn->guc_id.ref));
-		GEM_BUG_ON(context_guc_id_invalid(cn));
-		GEM_BUG_ON(intel_context_is_child(cn));
-		GEM_BUG_ON(intel_context_is_parent(cn));
+		GEM_BUG_ON(atomic_read(&ce->guc_id_ref));
+		GEM_BUG_ON(context_guc_id_invalid(ce));
+		list_del_init(&cn->guc_id.link);
+		ce->guc_id.id = cn->guc_id.id;
 
 		spin_lock(&cn->guc_state.lock);
 		clr_context_registered(cn);

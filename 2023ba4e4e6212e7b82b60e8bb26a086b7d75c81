@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8da849d_be553fc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-12-14T18:14:15Z",
+      "side": 1,
+      "message": "it confused me that *you* were sending all the \"Done\" comments. I\u0027ve been having some trouble with Gerrit where it is either really slow in the UI, or really slow to send emails or both...\n...anyway, here\u0027s the comments I wrote yesterday but didn\u0027t submit :(",
+      "revId": "2023ba4e4e6212e7b82b60e8bb26a086b7d75c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26999b8_2497e929",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-14T15:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c163e120_827aa572",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "bfd34fade1f22e0a6862fe253ba0e72d5afa625f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a64a916_d307428a",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82bbcc4d_ac24c6b7",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-14T15:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a64a916_d307428a",
+      "range": {
+        "startLine": 95,
+        "startChar": 45,
+        "endLine": 95,
+        "endChar": 46
+      },
+      "revId": "bfd34fade1f22e0a6862fe253ba0e72d5afa625f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad7281ae_34b4c6e7",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-12-10T17:12:23Z",
       "side": 1,
       "message": "It always returns 0, though and all your errors are Exceptions so I wouldn\u0027t expect it to ever return an error code. Maybe just leave doit() as returning nothing and always return 0 at the end of main() ?",
+      "range": {
+        "startLine": 296,
+        "startChar": 15,
+        "endLine": 296,
+        "endChar": 19
+      },
+      "revId": "bfd34fade1f22e0a6862fe253ba0e72d5afa625f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd88eb9_95634b39",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-14T15:41:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad7281ae_34b4c6e7",
       "range": {
         "startLine": 296,
         "startChar": 15,

@@ -16,6 +16,24 @@
       "message": "Let\u0027s wait few days if there are some comment in the mailing list.",
       "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e209df_c48f6be6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-14T20:36:18Z",
+      "side": 1,
+      "message": "Didn\u0027t hear back anything yet. I will submit this now as OEM/ODM have been asking for this, and will address any review comments I receive upstream",
+      "parentUuid": "81a33d5e_289aac5f",
+      "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

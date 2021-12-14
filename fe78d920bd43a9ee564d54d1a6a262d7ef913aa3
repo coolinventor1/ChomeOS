@@ -52,6 +52,24 @@
       "parentUuid": "fdc60530_cb5aef9f",
       "revId": "fe78d920bd43a9ee564d54d1a6a262d7ef913aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73f7ed0_ca6077d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2021-12-14T03:43:20Z",
+      "side": 1,
+      "message": "Had not referred to the link earlier, my comments were based on my prior encounters :-) (CL:2131825)",
+      "parentUuid": "2787acd5_7e60a1a1",
+      "revId": "fe78d920bd43a9ee564d54d1a6a262d7ef913aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

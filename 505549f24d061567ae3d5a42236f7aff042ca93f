@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88953131_19256c27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-12-14T22:54:20Z",
+      "side": 1,
+      "message": "Alternatively, maybe drop \"CHROMIUM: input: Add walker for buttons/switches map\"? I fail to see it\u0027s benefit...",
+      "revId": "505549f24d061567ae3d5a42236f7aff042ca93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

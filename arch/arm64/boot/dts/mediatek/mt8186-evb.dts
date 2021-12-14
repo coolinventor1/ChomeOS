@@ -75,6 +75,18 @@
 	};
 };
 
+&disp_dpi {
+	pinctrl-names = "sleep", "default";
+	pinctrl-0 = <&dpi_pin_default>;
+	pinctrl-1 = <&dpi_pin_func>;
+	status = "okay";
+	port {
+		dpi_out: endpoint {
+			remote-endpoint = <&it6505_in>;
+		};
+	};
+};
+
 &disp_dsi {
 	status = "okay";
 	#address-cells = <1>;
@@ -135,6 +147,51 @@
 };
 
 &pio {
+	dpi_pin_default: dpi_pin_default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO103__FUNC_GPIO103>,
+				<PINMUX_GPIO104__FUNC_GPIO104>,
+				<PINMUX_GPIO105__FUNC_GPIO105>,
+				<PINMUX_GPIO106__FUNC_GPIO106>,
+				<PINMUX_GPIO107__FUNC_GPIO107>,
+				<PINMUX_GPIO108__FUNC_GPIO108>,
+				<PINMUX_GPIO109__FUNC_GPIO109>,
+				<PINMUX_GPIO110__FUNC_GPIO110>,
+				<PINMUX_GPIO111__FUNC_GPIO111>,
+				<PINMUX_GPIO112__FUNC_GPIO112>,
+				<PINMUX_GPIO113__FUNC_GPIO113>,
+				<PINMUX_GPIO114__FUNC_GPIO114>,
+				<PINMUX_GPIO101__FUNC_GPIO101>,
+				<PINMUX_GPIO100__FUNC_GPIO100>,
+				<PINMUX_GPIO102__FUNC_GPIO102>,
+				<PINMUX_GPIO99__FUNC_GPIO99>;
+				drive-strength = <MTK_DRIVE_6mA>;
+				output-low;
+		};
+	};
+
+	dpi_pin_func: dpi_pin_func {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO103__FUNC_DBPI_D0>,
+				<PINMUX_GPIO104__FUNC_DBPI_D1>,
+				<PINMUX_GPIO105__FUNC_DBPI_D2>,
+				<PINMUX_GPIO106__FUNC_DBPI_D3>,
+				<PINMUX_GPIO107__FUNC_DBPI_D4>,
+				<PINMUX_GPIO108__FUNC_DBPI_D5>,
+				<PINMUX_GPIO109__FUNC_DBPI_D6>,
+				<PINMUX_GPIO110__FUNC_DBPI_D7>,
+				<PINMUX_GPIO111__FUNC_DBPI_D8>,
+				<PINMUX_GPIO112__FUNC_DBPI_D9>,
+				<PINMUX_GPIO113__FUNC_DBPI_D10>,
+				<PINMUX_GPIO114__FUNC_DBPI_D11>,
+				<PINMUX_GPIO101__FUNC_DBPI_HSYNC>,
+				<PINMUX_GPIO100__FUNC_DBPI_VSYNC>,
+				<PINMUX_GPIO102__FUNC_DBPI_DE>,
+				<PINMUX_GPIO99__FUNC_DBPI_CK>;
+				drive-strength = <MTK_DRIVE_6mA>;
+		};
+	};
+
 	mmc0_pins_default: mmc0default {
 		pins_clk {
 			pinmux = <PINMUX_GPIO68__FUNC_MSDC0_CLK>;

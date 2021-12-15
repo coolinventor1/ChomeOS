@@ -15,31 +15,76 @@
 		stdout-path = "serial0:921600n8";
 	};
 
-	ppvarn_lcd: ppvarn-lcd {
-		compatible = "regulator-fixed";
-		regulator-name = "ppvarn_lcd";
-		pinctrl-name = "default";
-		pinctrl-0 = <&ppvarn_lcd_en>;
-		enable-active-high;
-		gpio = <&pio 53 GPIO_ACTIVE_HIGH>;
+	panel: panel {
+		compatible = "innolux,n140hca-eac";
+		power-supply = <&pp3300_panel>;
+		backlight = <&backlight_lcd0>;
+
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&anx7625_out>;
+			};
+		};
 	};
 
-	ppvarp_lcd: ppvarp-lcd {
+	pp1200_mipibrdg: pp1200-mipibrdg {
 		compatible = "regulator-fixed";
-		regulator-name = "ppvarp_lcd";
-		pinctrl-name = "default";
-		pinctrl-0 = <&ppvarn_lcd_en>;
+		regulator-name = "pp1200_mipibrdg";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pp1200_mipibrdg_en>;
+
 		enable-active-high;
-		gpio = <&pio 52 GPIO_ACTIVE_HIGH>;
+		regulator-boot-on;
+
+		gpio = <&pio 29 GPIO_ACTIVE_HIGH>;
 	};
 
-	pp1800_lcd: pp1800-lcd {
+	pp1800_mipibrdg: pp1800-mipibrdg {
 		compatible = "regulator-fixed";
-		regulator-name = "pp1800_lcd";
-		pinctrl-name = "default";
-		pinctrl-0 = <&pp1800_lcd_en>;
+		regulator-name = "pp1800_mipibrdg";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pp1800_mipibrdg_en>;
+
 		enable-active-high;
-		gpio = <&pio 54 GPIO_ACTIVE_HIGH>;
+		regulator-boot-on;
+
+		gpio = <&pio 30 GPIO_ACTIVE_HIGH>;
+	};
+
+	pp3300_panel: pp3300-panel {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_panel";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pp3300_panel_pins>;
+
+		enable-active-high;
+		regulator-boot-on;
+
+		gpio = <&pio 153 GPIO_ACTIVE_HIGH>;
+	};
+
+	pp3300_mipibrdg: pp3300-mipibrdg {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_mipibrdg";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pp3300_mipibrdg_en>;
+
+		enable-active-high;
+		regulator-boot-on;
+
+		gpio = <&pio 31 GPIO_ACTIVE_HIGH>;
+	};
+
+	backlight_lcd0: backlight_lcd0 {
+		compatible = "pwm-backlight";
+		pwms = <&disp_pwm 0 500000>;
+		enable-gpios = <&pio 152 0>;
+		brightness-levels = <0 1023>;
+		num-interpolated-steps = <1023>;
+		default-brightness-level = <576>;
+		status = "okay";
 	};
 
 	usb_p0_vbus: regulator@0 {
@@ -79,28 +124,11 @@
 	status = "okay";
 	#address-cells = <1>;
 	#size-cells = <0>;
-	panel0 {
-		compatible = "boe,tv101wum-nl6";
-		reg = <0>;
-		enable-gpios = <&pio 98 0>;
-		leden-gpios = <&pio 49 0>;
-		avdd-supply = <&ppvarn_lcd>;
-		avee-supply = <&ppvarp_lcd>;
-		pp1800-supply = <&pp1800_lcd>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&panel_pins_default>;
-		status = "okay";
-		port {
-			panel_in: endpoint {
-				remote-endpoint = <&dsi_out>;
-			};
-		};
-	};
 
 	ports {
 		port {
 			dsi_out: endpoint {
-				remote-endpoint = <&panel_in>;
+				remote-endpoint = <&anx7625_in>;
 			};
 		};
 	};
@@ -213,31 +241,10 @@
 		};
 	};
 
-	ppvarp_lcd_en: ppvarp-lcd-en {
-		pins1 {
-			pinmux = <PINMUX_GPIO52__FUNC_GPIO52>;
-			output-high;
-		};
-	};
-
-	ppvarn_lcd_en: ppvarn-lcd-en {
-		pins1 {
-			pinmux = <PINMUX_GPIO53__FUNC_GPIO53>;
-			output-high;
-		};
-	};
-
-	pp1800_lcd_en: pp1800-lcd-en {
-		pins1 {
-			pinmux = <PINMUX_GPIO54__FUNC_GPIO54>;
-			output-high;
-		};
-	};
-
 	panel_pins_default: panel_pins_default {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO98__FUNC_GPIO98>,
-				<PINMUX_GPIO49__FUNC_GPIO49>;
+				<PINMUX_GPIO96__FUNC_GPIO96>;
 			slew-rate = <1>;
 			output-high;
 		};
@@ -410,6 +417,47 @@
 		pins_scp_uart {
 			pinmux = <PINMUX_GPIO34__FUNC_TP_URXD2_AO>,
 				 <PINMUX_GPIO35__FUNC_TP_UTXD2_AO>;
+		};
+	};
+
+	anx7625_pins: anx7625-pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO96__FUNC_GPIO96>,
+				 <PINMUX_GPIO98__FUNC_GPIO98>;
+			output-low;
+		};
+		pins2 {
+			pinmux = <PINMUX_GPIO4__FUNC_GPIO4>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
+	pp1200_mipibrdg_en: pp1200-mipibrdg-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO29__FUNC_GPIO29>;
+			output-low;
+		};
+	};
+
+	pp3300_panel_pins: pp3300-panel-pins {
+		panel_3v3_enable: panel-3v3-enable {
+			pinmux = <PINMUX_GPIO153__FUNC_GPIO153>;
+			output-low;
+		};
+	};
+
+	pp1800_mipibrdg_en: pp1800-mipibrdg-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO30__FUNC_GPIO30>;
+			output-low;
+		};
+	};
+
+	pp3300_mipibrdg_en: pp3300-mipibrdg-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO31__FUNC_GPIO31>;
+			output-low;
 		};
 	};
 };

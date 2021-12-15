@@ -803,6 +803,7 @@ struct hid_ll_driver i2c_hid_ll_driver = {
 	.raw_request = i2c_hid_raw_request,
 };
 EXPORT_SYMBOL_GPL(i2c_hid_ll_driver);
+<<<<<<< HEAD   (ecc7bf CHROMIUM: LSM: add symlink check to LSM configuration)
 
 static int i2c_hid_hw_power_on(struct i2c_hid *ihid)
 {
@@ -831,6 +832,8 @@ static int i2c_hid_hw_power_off(struct i2c_hid *ihid)
 
 	return regulator_disable(ihid->supply);
 }
+=======
+>>>>>>> BRANCH (87ae08 Linux 4.4.295)
 
 static int i2c_hid_init_irq(struct i2c_client *client)
 {

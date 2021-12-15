@@ -16,6 +16,23 @@
       "message": "the same CL as: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3337741/2, this one based-on TOT",
       "revId": "b40a1bf0c77a21c2ae3af26d9e8c9f4806da82cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ce5ee7_5c543d44",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1353551
+      },
+      "writtenOn": "2021-12-15T08:35:34Z",
+      "side": 1,
+      "message": "Added hsinyi@ since this is related to b/207055969",
+      "revId": "b40a1bf0c77a21c2ae3af26d9e8c9f4806da82cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

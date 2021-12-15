@@ -118,6 +118,30 @@
       },
       "revId": "e148ac0484f7474a7fc3cb838753a3e669d0f7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91672b15_624fd264",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn20/dcn20_resource.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2907,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2021-12-15T17:12:11Z",
+      "side": 0,
+      "message": "From what I can tell, the conflicts are due to changes in context, but the actual changes are unmodified with upstream. Hence seanbot also agrees that there are no changes from the upstream source, despite the patch needing manual resolution when applying.",
+      "parentUuid": "33665923_4e7f4919",
+      "range": {
+        "startLine": 2907,
+        "startChar": 0,
+        "endLine": 2907,
+        "endChar": 0
+      },
+      "revId": "e148ac0484f7474a7fc3cb838753a3e669d0f7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

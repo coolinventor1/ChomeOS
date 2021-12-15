@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9299c9dc_7f32cd61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-15T02:07:15Z",
+      "side": 1,
+      "message": "Add another BUG:\nBUG\u003db:205938965",
+      "revId": "5ba5f2c9547951e065b08ba038fa319425f0ca81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

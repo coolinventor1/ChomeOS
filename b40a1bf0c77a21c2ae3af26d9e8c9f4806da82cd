@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5b8df70f_72c1b7f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-12-15T09:47:25Z",
+      "side": 1,
+      "message": "This is commit 0bae5687bc68 (\"drm/bridge: anx7625: Fix edid_read break case in sp_tx_edid_read()\") upstream.\n\nPlease simply backport that commit using fromupstream.py .",
+      "revId": "b40a1bf0c77a21c2ae3af26d9e8c9f4806da82cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "42ce5ee7_5c543d44",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1

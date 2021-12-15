@@ -16,6 +16,23 @@
       "message": "Seems pretty reasonable to me. Any other opinions?\n",
       "revId": "3bc6e72a77f2385c8fa393ed4447d5ceb17247ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4160d545_a9d9e346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-12-15T03:48:43Z",
+      "side": 1,
+      "message": "No objection. Let\u0027s just CQ+2 these CLs.",
+      "revId": "3bc6e72a77f2385c8fa393ed4447d5ceb17247ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f63b30_bd4abba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-12-15T07:09:27Z",
+      "side": 1,
+      "message": "Conflicts:\n1. drivers/android/binder.c\n    A conflict between \"012a74119641 binder: use wake_up_pollfree()\" in v4.4.295 and \"9045775127a8 BACKPORT: ANDROID: UPSTREAM: ANDROID: binder: remove waitqueue when thread exits.\" in chromeos-4.4 branch.\n    Solution: keep both.\n\n2. drivers/hid/i2c-hid/i2c-hid.c\n    A conflict between \"f3d66a74a8b9 HID: introduce hid_is_using_ll_driver\" in v4.4.295 and \"921e1c4944dd CHROMIUM: hid: i2c-hid: add reset gpio property\" in chromeos-4.4.\n    Solution: keep both.\n    \n3. drivers/hid/wacom_sys.c\n   A conflict between \"203226dcfd74 HID: wacom: fix problems when device is not a valid USB device\" in v4.4.295 and a series of UPSTREAM patches in chromeos-4.4.\n   Solution: manually port the change of 203226dcfd74 into chromeos-4.4.\n   \n4. include/linux/hid.h\n   A conflict between \"6a0bc60a84cb HID: add hid_is_usb() function to make it simpler for USB detection\" in v4.4.295 and \"b8a5a15477f7 UPSTREAM: HID: introduce hid_is_using_ll_driver\"\n   Solution: keep both.",
+      "revId": "7ee885e2ab688c81d33a5f3c2b61dbeb2262bf28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

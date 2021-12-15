@@ -437,9 +437,9 @@ static int xhci_plat_remove(struct platform_device *dev)
 static void xhci_dwc3_suspend_quirk(struct usb_hcd *hcd, struct device *dev)
 {
 	if (usb_wakeup_enabled_descendants(hcd->self.root_hub))
-		device_set_wakeup_capable(dev, true);
+		device_set_wakeup_enable(dev, true);
 	else
-		device_set_wakeup_capable(dev, false);
+		device_set_wakeup_enable(dev, false);
 }
 
 static int __maybe_unused xhci_plat_suspend(struct device *dev)

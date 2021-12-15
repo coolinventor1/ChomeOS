@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa03615_79cc8f06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2021-12-15T09:41:45Z",
+      "side": 1,
+      "message": "Its either BACKPORT or UPSTREAM not together.\nUPSTREAM if patch applies cleanly\nBACKPORT if any non-patch changes are required.",
+      "revId": "5bfb75a294fd7b16cfd75cd615c9eb94a7bbfe1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

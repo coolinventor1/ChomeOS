@@ -94,6 +94,30 @@
       },
       "revId": "e148ac0484f7474a7fc3cb838753a3e669d0f7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33665923_4e7f4919",
+        "filename": "drivers/gpu/drm/amd/display/dc/dcn20/dcn20_resource.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2907,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2021-12-15T09:41:45Z",
+      "side": 0,
+      "message": "Drew,\n\nIts not just the blank line, clearly there are some more dependencies.\n\nJasber,\n\nHave you checked if \"f00889dc7157 drm/amd/display: Allow PState switch in VBLANK one display VACTIVE\" from upstream cleanly applies, if it does then you can rebase current patch on top of it, to avoid any deltas from original patch.\n\nHowever if you need to bring in more patches to apply \"f00889dc7157 drm/amd/display: Allow PState switch in VBLANK one display VACTIVE\" cleanly on chrome kernel, then you need to inform this as reason for resolving \"Conflicts\" and have tag as BACKPORT only applied on the current patch\u0027s commit message.\nAlso me\n\nThanks,",
+      "parentUuid": "bcb165ea_20a990c0",
+      "range": {
+        "startLine": 2907,
+        "startChar": 0,
+        "endLine": 2907,
+        "endChar": 0
+      },
+      "revId": "e148ac0484f7474a7fc3cb838753a3e669d0f7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

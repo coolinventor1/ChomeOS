@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4593afe5_966fa4a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-12-15T01:26:16Z",
+      "side": 1,
+      "message": "Alright. I guess it\u0027s too much work to pick those over to make picks clean?",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "28604d67af5fa5e3c1b5b759c576be28a0b1e317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d4cc10_0f0d4687",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-12-15T01:26:16Z",
+      "side": 1,
+      "message": "This bug has been open a long time. Why can\u0027t we close it?",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "28604d67af5fa5e3c1b5b759c576be28a0b1e317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

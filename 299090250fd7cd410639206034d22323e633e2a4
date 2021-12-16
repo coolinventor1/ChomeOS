@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7067579_fc4c489d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-16T06:57:57Z",
+      "side": 1,
+      "message": "Please move to board dts. eg. mt8186-evb.dts\n\n\u0026i2c0 {\n   anx_bridge {...};\n};",
+      "range": {
+        "startLine": 704,
+        "startChar": 2,
+        "endLine": 735,
+        "endChar": 4
+      },
+      "revId": "299090250fd7cd410639206034d22323e633e2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

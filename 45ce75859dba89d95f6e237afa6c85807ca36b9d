@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8184b75a_62ea326c",
+        "filename": "drivers/dma-buf/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1504533
+      },
+      "writtenOn": "2021-12-16T02:06:49Z",
+      "side": 1,
+      "message": "I have left the Kconfig file for the dma-buf driver in tact now. I just made my own driver under staging to add in the option to use a device for the sw_sync logic.",
+      "parentUuid": "0d8f4cdb_f45271b9",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "45ce75859dba89d95f6e237afa6c85807ca36b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5e4daf8_5d5a38d3",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "147f82d8_215e5303",
+        "filename": "drivers/dma-buf/sw_sync.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1504533
+      },
+      "writtenOn": "2021-12-16T02:06:49Z",
+      "side": 1,
+      "message": "This logic is under the new driver dir now. The old dma-buf driver is left the same",
+      "parentUuid": "f5e4daf8_5d5a38d3",
+      "revId": "45ce75859dba89d95f6e237afa6c85807ca36b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad091b9f_1ade22db",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-11-29T23:25:37Z",
       "side": 1,
       "message": "You might instead want to check \"#ifdef CONFIG_USE_DEBUG_FS\", and to remove the conditional checks in sw_sync.c before the calls to code here, make those functions be always defined, but do nothing if not CONFIG_USE_DEBUG_FS.\n\n  void sync_timeline_debug_add() {\n  #ifdef CONFIG_USE_DEBUG_FS\n    // impl\n  #endif\n  }",
+      "revId": "45ce75859dba89d95f6e237afa6c85807ca36b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7041e1_666113ff",
+        "filename": "drivers/dma-buf/sync_debug.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1504533
+      },
+      "writtenOn": "2021-12-16T02:06:49Z",
+      "side": 1,
+      "message": "I have decided to make the new driver separate so that there is no ifdefs needed in the code to make this change happen.",
+      "parentUuid": "ad091b9f_1ade22db",
       "revId": "45ce75859dba89d95f6e237afa6c85807ca36b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

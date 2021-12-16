@@ -16,6 +16,92 @@
       "message": "The CQ dry runs will fail until ag/16483171 lands.",
       "revId": "93d56727baa0307998dfcdb6681d6a0ba49a4d94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0884b4d1_92656867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108729
+      },
+      "writtenOn": "2021-12-16T19:24:51Z",
+      "side": 1,
+      "message": "I\u0027ve verified that the differences between:\n\n* drivers/staging/dev-sw-sync/sw_sync.c and drivers/dma-buf/sw_sync.c\n* drivers/staging/dev-sw-sync/sync_timeline.h and drivers/dma-buf/sync_debug.h\n* drivers/staging/dev-sw-sync/sync_trace.h and drivers/dma-buf/sync_trace.h \n\n... are all trivial.",
+      "revId": "93d56727baa0307998dfcdb6681d6a0ba49a4d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8485f37e_e182a320",
+        "filename": "drivers/staging/dev-sw-sync/sw_sync.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1108729
+      },
+      "writtenOn": "2021-12-16T19:24:51Z",
+      "side": 1,
+      "message": "I was concerned that .compat_ioctl was not set to compat_ptr_ioctl, but then I read the description of it:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/fs/ioctl.c;l\u003d762\n\nI don\u0027t think we have to worry about arch/s390, so I think we\u0027re ok.",
+      "range": {
+        "startLine": 419,
+        "startChar": 19,
+        "endLine": 419,
+        "endChar": 32
+      },
+      "revId": "93d56727baa0307998dfcdb6681d6a0ba49a4d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7057c8_ef842696",
+        "filename": "drivers/staging/dev-sw-sync/sync_trace.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1108729
+      },
+      "writtenOn": "2021-12-16T19:24:51Z",
+      "side": 1,
+      "message": "Nit: Extra space here.",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 4
+      },
+      "revId": "93d56727baa0307998dfcdb6681d6a0ba49a4d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a4adbba_12dda4a8",
+        "filename": "drivers/staging/dev-sw-sync/sync_trace.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1108729
+      },
+      "writtenOn": "2021-12-16T19:24:51Z",
+      "side": 1,
+      "message": "Nit: Use tabs instead of spaces here and in prev line.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "93d56727baa0307998dfcdb6681d6a0ba49a4d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

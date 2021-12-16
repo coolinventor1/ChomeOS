@@ -52,6 +52,24 @@
       "parentUuid": "ed6c4632_c7771c1c",
       "revId": "ea3170e9e7e3687d4404b99d63fa8d8b7b8e170b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710f1d6d_ed1be6a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161409
+      },
+      "writtenOn": "2021-12-16T11:01:29Z",
+      "side": 1,
+      "message": "Hi Curtis,\nPlease check the backports I revised in the rt5682s_register_dai_clks function.\nIn kernel v4.19, there is no structure clk_parent_data and the \u0027parent_data\u0027 in \u0027struct clk_init_data\u0027.\nThe error messages show below when building the kernel.\n/mnt/host/source/src/third_party/kernel/v4.19/sound/soc/codecs/rt5682s.c:2731:19: error: variable has incomplete type \u0027struct clk_parent_data\u0027\n                                parent_data \u003d (struct clk_parent_data){\n                                              ^~~~~~~~~~~~~~~~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v4.19/sound/soc/codecs/rt5682s.c:2734:10: error: no member named \u0027parent_data\u0027 in \u0027struct clk_init_data\u0027\n                                init.parent_data \u003d \u0026parent_data;\n                                ~~~~ ^\n\nHowever, the patch \u0027750dc2f622192 ASoC: rt5682s: Fix crash due to out of scope stack vars\u0027 can\u0027t apply to the old version and this backports.\nPlease check the patch below.\nhttps://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/commit/sound/soc/codecs/rt5682s.c?id\u003d750dc2f622192c08664a15413bc9746d9cbc4361\nThat\u0027s why I didn\u0027t cherry-pick this patch.",
+      "parentUuid": "e59fe863_9607e2db",
+      "revId": "ea3170e9e7e3687d4404b99d63fa8d8b7b8e170b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

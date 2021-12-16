@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7892fc4_d8c66bef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T09:31:45Z",
+      "side": 1,
+      "message": "Could it provide some explanation for why?",
+      "revId": "bc0dc422bf32ab9b728a5c25e3e2d301f47a1398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

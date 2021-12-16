@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4028dea_a53ef543",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2021-12-16T12:13:08Z",
+      "side": 1,
+      "message": "TEST CURRENT SOF FW + \n\n-#define DRAM_AUDIO_SHARED_SIZE 0x80000\n+#define DRAM_AUDIO_SHARED_SIZE 0x280000\n\nCONFIG_COMP_IIR\u003dy",
+      "revId": "2aeff32899868c159a04bf963adf26ca8e1bfd05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

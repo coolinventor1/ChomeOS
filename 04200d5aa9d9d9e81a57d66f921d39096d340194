@@ -16,6 +16,24 @@
       "message": "It needs merge approval in the bug.",
       "revId": "04200d5aa9d9d9e81a57d66f921d39096d340194",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294cf040_8e8b9ea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2021-12-16T07:20:31Z",
+      "side": 1,
+      "message": "Yes, we are doing a merge request, but now the code has been merged, what do we need to do?",
+      "parentUuid": "ee55ff67_38a9f385",
+      "revId": "04200d5aa9d9d9e81a57d66f921d39096d340194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

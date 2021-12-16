@@ -31,6 +31,8 @@
 #include <linux/compiler.h>
 #include <linux/moduleparam.h>
 #include <linux/wakeup_reason.h>
+#include <uapi/linux/kvm_para.h>
+#include <asm/kvm_para.h>
 
 #include "power.h"
 
@@ -427,6 +429,10 @@ static int suspend_enter(suspend_state_t state, bool *wakeup)
 		goto Platform_wake;
 
 	if (state == PM_SUSPEND_TO_IDLE) {
+		/* Notify hypervisor */
+		if (static_cpu_has(X86_FEATURE_HYPERVISOR))
+			kvm_hypercall1(KVM_HC_SYSTEM_SUSPEND, state);
+
 		s2idle_loop();
 		goto Platform_wake;
 	}

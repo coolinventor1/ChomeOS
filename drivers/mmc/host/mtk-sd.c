@@ -1478,6 +1478,39 @@ static int msdc_card_busy(struct mmc_host *mmc)
 	return !(status & BIT(16));
 }
 
+static void msdc_dump_register(struct msdc_host *host)
+{
+	int i = 0;
+
+	while(i <= 0x100) {
+		dev_err(host->dev, "reg[ %x]: %08x\n", i, readl(host->base + i));
+		i += 0x4;
+	}
+	dev_err(host->dev, "reg[120]: %08x\n", readl(host->base + 0x120));
+	dev_err(host->dev, "reg[124]: %08x\n", readl(host->base + 0x124));
+	dev_err(host->dev, "reg[128]: %08x\n", readl(host->base + 0x128));
+	dev_err(host->dev, "reg[204]: %08x\n", readl(host->base + 0x204));
+	dev_err(host->dev, "reg[208]: %08x\n", readl(host->base + 0x208));
+	dev_err(host->dev, "reg[20c]: %08x\n", readl(host->base + 0x20c));
+	dev_err(host->dev, "reg[21c]: %08x\n", readl(host->base + 0x21c));
+	dev_err(host->dev, "reg[220]: %08x\n", readl(host->base + 0x220));
+	dev_err(host->dev, "reg[224]: %08x\n", readl(host->base + 0x224));
+	dev_err(host->dev, "reg[228]: %08x\n", readl(host->base + 0x228));
+
+	i = 0;
+	while(i <= 0x30) {
+		dev_err(host->dev, "top reg[ %x]: %08x\n", i, readl(host->top_base + i));
+		i += 0x4;
+	}
+
+	for(i = 0; i < 0x46; i++) {
+		writel(i, host->base + 0xa0);
+		dev_err(host->dev, "SEL[ %x] = 0x%x \tOUT[ %x] = 0x%x\n",
+			0xa0, i, 0xa4, readl(host->base + 0xa4));
+	}
+	writel(0, host->base + 0xa0);
+}
+
 static void msdc_request_timeout(struct work_struct *work)
 {
 	struct msdc_host *host = container_of(work, struct msdc_host,
@@ -1485,6 +1518,7 @@ static void msdc_request_timeout(struct work_struct *work)
 
 	/* simulate HW timeout status */
 	dev_err(host->dev, "%s: aborting cmd/data/mrq\n", __func__);
+	msdc_dump_register(host);
 	if (host->mrq) {
 		dev_err(host->dev, "%s: aborting mrq=%p cmd=%d\n", __func__,
 				host->mrq, host->mrq->cmd->opcode);

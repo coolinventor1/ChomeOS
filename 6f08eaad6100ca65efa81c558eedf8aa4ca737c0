@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b78dcdc_0432623a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 145
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-16T09:07:59Z",
+      "side": 1,
+      "message": "The patch needs to break down to smaller pieces if they fix issues.",
+      "revId": "6f08eaad6100ca65efa81c558eedf8aa4ca737c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

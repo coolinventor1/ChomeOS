@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a26ae99_4926b82f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1504533
+      },
+      "writtenOn": "2021-12-16T19:02:40Z",
+      "side": 1,
+      "message": "The CQ dry runs will fail until ag/16483171 lands.",
+      "revId": "93d56727baa0307998dfcdb6681d6a0ba49a4d94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

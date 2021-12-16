@@ -67,6 +67,24 @@
       "message": "Lets remove this, since it normally wouldn\u0027t be on.\n(Otherwise it would be \"CONFIG_SW_SYNC is not set\" like line 492)",
       "revId": "20c820d483fa84265e3927d86bb1b967d5daddde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2de797f_1fcef3d0",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1504533
+      },
+      "writtenOn": "2021-12-16T19:02:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f29d0c4f_9034d46d",
+      "revId": "20c820d483fa84265e3927d86bb1b967d5daddde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

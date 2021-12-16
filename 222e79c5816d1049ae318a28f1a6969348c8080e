@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0550d41e_9ce7347c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-16T12:49:43Z",
+      "side": 1,
+      "message": "since we need to cherry pick this back to M98, can you also add b/209718064 to BUG? thanks.",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 4
+      },
+      "revId": "222e79c5816d1049ae318a28f1a6969348c8080e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d98fcd94_8b7bea67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-16T12:49:43Z",
+      "side": 1,
+      "message": "CtsCamera, CtsMediaStressTestCases",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "222e79c5816d1049ae318a28f1a6969348c8080e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

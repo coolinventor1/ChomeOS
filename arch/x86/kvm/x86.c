@@ -8292,6 +8292,9 @@ int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 		kvm_sched_yield(vcpu->kvm, a0);
 		ret = 0;
 		break;
+	case KVM_HC_SYSTEM_SUSPEND:
+		ret = 0;
+		break;
 	default:
 		ret = -KVM_ENOSYS;
 		break;

@@ -31,6 +31,7 @@
 #include <linux/compiler.h>
 #include <linux/moduleparam.h>
 #include <linux/wakeup_reason.h>
+#include <uapi/linux/kvm_para.h>
 
 #include "power.h"
 
@@ -102,6 +103,13 @@ static void s2idle_enter(void)
 
 	/* Push all the CPUs into the idle loop. */
 	wake_up_all_idle_cpus();
+
+#if defined(CONFIG_X86)
+	/* Notify hypervisor */
+	if (static_cpu_has(X86_FEATURE_HYPERVISOR))
+		kvm_hypercall1(KVM_HC_SYSTEM_SUSPEND, PM_SUSPEND_TO_IDLE);
+#endif
+
 	/* Make the current CPU wait so it can enter the idle loop too. */
 	swait_event_exclusive(s2idle_wait_head,
 		    s2idle_state == S2IDLE_STATE_WAKE);

@@ -768,6 +768,7 @@ acpi_os_physical_table_override(struct acpi_table_header *existing_table,
 #ifdef CONFIG_ACPI_CUSTOM_DSDT
 static void *amlcode __attribute__ ((weakref("AmlCode")));
 static void *dsdt_amlcode __attribute__ ((weakref("dsdt_aml_code")));
+static void *ssdt_amlcode __attribute__ ((weakref("ssdt_aml_code")));
 #endif
 
 acpi_status acpi_os_table_override(struct acpi_table_header *existing_table,
@@ -783,6 +784,10 @@ acpi_status acpi_os_table_override(struct acpi_table_header *existing_table,
 		*new_table = (struct acpi_table_header *)&amlcode;
 		if (!(*new_table))
 			*new_table = (struct acpi_table_header *)&dsdt_amlcode;
+	}
+
+	if (!strncmp(existing_table->signature, "SSDT", 4)) {
+		*new_table = (struct acpi_table_header *)&ssdt_amlcode;
 	}
 #endif
 	if (*new_table != NULL)

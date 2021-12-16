@@ -34,6 +34,24 @@
       "parentUuid": "fdb7c1c8_d6f2f201",
       "revId": "ea3170e9e7e3687d4404b99d63fa8d8b7b8e170b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59fe863_9607e2db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-12-16T10:19:24Z",
+      "side": 1,
+      "message": "Hi Shuming,\n\nYou just need to cherrypick the commits referenced and re upload the series. The commits in this case are referenced by the sean paul bot. This CL it mentions\n\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n !! NOTE: This patch has been referenced in the Fixes: tag of another commit. If\n !!       you haven\u0027t already, consider backporting the following patch[es]:\n !!  750dc2f622192 ASoC: rt5682s: Fix crash due to out of scope stack vars\n !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n \n Please add that commit and check your other commits as well for feedback like this",
+      "parentUuid": "ed6c4632_c7771c1c",
+      "revId": "ea3170e9e7e3687d4404b99d63fa8d8b7b8e170b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

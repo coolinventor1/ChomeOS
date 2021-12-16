@@ -288,9 +288,56 @@
 
 /* ADDITIONS TO NODES DEFINED IN PARENT DEVICE TREE FILES */
 
+/* Not all Qcards have eDP stuffed; boards set status = "okay" */
+&edp_phy {
+	/*
+	 * TODO:
+	 * - These are not the names that the driver is looking for.
+	 *   It's looking for "vdda-phy-supply" and "vdda-pll-supply".
+	 * - The PHY dt bindings don't mention these supplies, which is a bug.
+	 * - It's likely an error that the regulators are going to both the
+	 *   PHY and the eDP. Probably goes to only one???
+	 */
+	vdda-1p2-supply = <&vdd_a_edp_0_1p2>;
+	vdda-0p9-supply = <&vdd_a_edp_0_0p9>;
+};
+
 &ipa {
 	status = "okay";
 	modem-init;
+};
+
+/* Not all Qcards have eDP stuffed; boards set status = "okay" */
+&msm_edp {
+	pinctrl-names = "default";		/* TODO: belongs in sc7280.dtsi */
+	pinctrl-0 = <&edp_hot_plug_det>;	/* TODO: belongs in sc7280.dtsi */
+
+	/*
+	 * TODO:
+	 * - The dt bindings don't mention these supplies, which is a bug.
+	 * - It's likely an error that the regulators are going to both the
+	 *   PHY and the eDP. Probably goes to only one???
+	 */
+	vdda-1p2-supply = <&vdd_a_edp_0_1p2>;
+	vdda-0p9-supply = <&vdd_a_edp_0_0p9>;
+
+	/*
+	 * TODO: belongs in sc7280.dtsi
+	 */
+	ports {
+		port@1 {
+			reg = <1>;
+			edp_out: endpoint {
+				/* remote-endpoint filled in by board */
+			};
+		};
+	};
+};
+
+&pm8350c_pwm {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pmic_edp_bl_pwm>;
 };
 
 /* For nvme; boards set status = "okay" */
@@ -382,11 +429,27 @@ mos_bt_uart: &uart7 {
 };
 
 /*
+ * TODO: belongs in sc7280.dtsi
+ *
+ * Hacking it here just to avoid conflicts with the sandbox.
+ */
+&tlmm {
+	edp_hot_plug_det: edp-hot-plug-det {
+		pins = "gpio60";
+		function = "edp_hot";
+	};
+};
+
+/*
  * PINCTRL - ADDITIONS TO NODES IN PARENT DEVICE TREE FILES
  *
  * NOTE: In general if pins leave the Qcard then the pinctrl goes in the
  * baseboard or board device tree, not here.
  */
+
+&edp_hot_plug_det {
+	bias-pull-down;
+};
 
 /*
  * For ts_i2c

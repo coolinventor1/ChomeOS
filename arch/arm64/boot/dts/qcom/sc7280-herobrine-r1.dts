@@ -98,8 +98,6 @@
 		vin-supply = <&pp3300_z1>;
 	};
 
-	ts_avdd:
-	vreg_edp_3p3:
 	pp3300_left_in_mlb: pp3300-left-in-mlb {
 		compatible = "regulator-fixed";
 		regulator-name = "pp3300_left_in_mlb";
@@ -605,12 +603,13 @@
 	};
 };
 
-/* BOARD-LOCAL NAMES FOR REGULATORS PROVIDED BY QCARD */
-
-/*
+/* BOARD-LOCAL NAMES FOR REGULATORS THAT CONNECT TO QCARD
+ *
  * Names are only listed here if regulators go somewhere other than a
  * testpoint.
  */
+
+/* From Qcard to our board */
 
 pp1256_s8b: &vreg_s8b_1p256 {};
 
@@ -640,6 +639,13 @@ pp1800_l12c: &vreg_l12c_1p8 {};
 pp3300_lcm:  &vreg_l13c_3p0 {};
 pp3300_mipi: &vreg_l13c_3p0 {};
 pp3300_l13c: &vreg_l13c_3p0 {};
+
+/* From our board to Qcard */
+
+vreg_edp_bl: &ppvar_sys {};
+
+ts_avdd:      &pp3300_left_in_mlb {};
+vreg_edp_3p3: &pp3300_left_in_mlb {};
 
 /* ADDITIONS TO NODES DEFINED IN sc7180.dtsi */
 
@@ -719,7 +725,7 @@ ap_i2c_tpm: &i2c14 {
 &pcie1_phy {
 	status = "okay";
 
-	vdda-phy-supply = <&vreg_l10c_0p8>;
+	vdda-phy-supply = <&vreg_l10c_0p88>;
 	vdda-pll-supply = <&vreg_l6b_1p2>;
 };
 
@@ -1126,11 +1132,11 @@ mos_bt_uart: &uart7 {
 			  "",
 			  "",
 			  "",
-			  "EC_BL_EN",
-			  "EC_BL_PWM",
+			  "PMIC_EDP_BL_EN",
+			  "PMIC_EDP_BL_PWM",
 			  "";
 
-	ap_bl_en: ap-bl-en {
+	pmic_edp_bl_en: pmic-edp-bl-en {
 		pins = "gpio7";
 		function = "normal";
 		qcom,drive-strength = <PMIC_GPIO_STRENGTH_LOW>;
@@ -1138,6 +1144,15 @@ mos_bt_uart: &uart7 {
 
 		/* Force backlight to be disabled to match state at boot. */
 		output-low;
+	};
+
+	pmic_edp_bl_pwm: pmic-edp-bl-pwm {
+		pins = "gpio8";
+		function = "func1";
+		qcom,drive-strength = <PMIC_GPIO_STRENGTH_LOW>;
+		bias-disable;
+		output-low;
+		power-source = <0>;
 	};
 };
 

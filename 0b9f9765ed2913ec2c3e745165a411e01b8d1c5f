@@ -16,6 +16,23 @@
       "message": "drallion is not an arm CPU, so the failure is unrelated to this CL.\n",
       "revId": "0b9f9765ed2913ec2c3e745165a411e01b8d1c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7106737_f4b68017",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-12-16T20:57:40Z",
+      "side": 1,
+      "message": "still fails for frallion which doesn\u0027t run on an arm CPU",
+      "revId": "0b9f9765ed2913ec2c3e745165a411e01b8d1c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

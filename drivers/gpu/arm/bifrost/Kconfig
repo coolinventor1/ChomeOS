@@ -21,11 +21,10 @@
 menuconfig MALI_BIFROST
 	tristate "Mali Bifrost series support"
 	depends on ARM64 && ARM64_PAGE_SHIFT=12
-	depends on THERMAL || THERMAL=n
+	depends on THERMAL
 	select GPU_TRACEPOINTS if ANDROID
 	select DMA_SHARED_BUFFER
 	select PM_DEVFREQ
-	select DEVFREQ_THERMAL
 	depends on !MALI_MIDGARD && MALI_MIDGARD!=m
 	default n
 	help

@@ -16,6 +16,24 @@
       "message": "This message does not make sense. acpi_bus_scan() has already happened by this time, so if GOOG0010 device has not been enumerated it will not appear later either. Note that acpi_dev_present() does not give any guarantees regarding having a driver bound to the device.",
       "revId": "a8702f79833c3dad3b7670c5c6957ac7ad9bbe81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914f3dd9_3fec6f42",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-17T18:54:51Z",
+      "side": 1,
+      "message": "Correct. Note that however, this message is to indicate that the i915_drm_probe() shall defer its probe until the ACPI driver for privacy screen is actually bound to the device. https://hansdegoede.livejournal.com/25948.html",
+      "parentUuid": "8f87ca44_09f1c737",
+      "revId": "a8702f79833c3dad3b7670c5c6957ac7ad9bbe81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45905808_dda834b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2021-12-17T17:10:33Z",
+      "side": 1,
+      "message": "on guybrush the EC is connected to a dedicated GPIO for wakeups right?  I notice that chrome 5.10 kernel is missing https://github.com/torvalds/linux/commit/7b167c4cb48ee3912f0068b9ea5ea4eacc1a5e36 so if not this might end up problematic.",
+      "revId": "5913687240113fd43f7caf532660b58e7d74430f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14fc8e6a_84fc984c",
         "filename": "drivers/platform/chrome/cros_ec.c",
         "patchSetId": 1

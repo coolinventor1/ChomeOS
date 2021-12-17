@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cc9994b_b8866d44",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-17T00:25:53Z",
+      "side": 1,
+      "message": "Oh, so it is \"n\" by default?",
+      "parentUuid": "5a01f392_1420e2a8",
+      "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28895fa0_c45c969e",
         "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
         "patchSetId": 3
@@ -83,6 +101,24 @@
       "writtenOn": "2021-12-17T00:22:28Z",
       "side": 1,
       "message": "Do we still need to set owner explicitly?",
+      "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4bb468_da8efec3",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-17T00:25:53Z",
+      "side": 1,
+      "message": "I dunno. Copied this boilet plate from elsewhere. I can remove it if you think we don\u0027t need it. Let me know.",
+      "parentUuid": "7e237765_dc924bb6",
       "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

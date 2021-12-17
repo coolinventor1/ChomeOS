@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29ca670_90416f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-17T01:35:24Z",
+      "side": 1,
+      "message": "Hi Dmitry, thanks for the review and I shall take care of your comments. I intend wait for some more upstream comments, before incorporating your comments and sending out a new version upstream. Meanwhile, I intend to try and land this in our tree as-is. Please let me know if you\u0027d not be OK with that and instead would want me to iterate a version upstream first. Thanks",
+      "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a01f392_1420e2a8",
@@ -119,6 +136,24 @@
       "side": 1,
       "message": "I dunno. Copied this boilet plate from elsewhere. I can remove it if you think we don\u0027t need it. Let me know.",
       "parentUuid": "7e237765_dc924bb6",
+      "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "990b5a75_d75332f4",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-17T01:35:24Z",
+      "side": 1,
+      "message": "*boiler plate :-)",
+      "parentUuid": "9f4bb468_da8efec3",
       "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

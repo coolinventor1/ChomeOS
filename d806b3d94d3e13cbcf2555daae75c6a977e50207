@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b457879_ec41361b",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-17T20:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc9994b_b8866d44",
+      "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28895fa0_c45c969e",
@@ -101,6 +119,24 @@
       "writtenOn": "2021-12-17T00:22:28Z",
       "side": 1,
       "message": "Extra space at the beginning of message?",
+      "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "550d1bee_23d022c4",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-17T20:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28895fa0_c45c969e",
       "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +190,24 @@
       "side": 1,
       "message": "*boiler plate :-)",
       "parentUuid": "9f4bb468_da8efec3",
+      "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "254db5ff_36d3eab3",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-17T20:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "990b5a75_d75332f4",
       "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

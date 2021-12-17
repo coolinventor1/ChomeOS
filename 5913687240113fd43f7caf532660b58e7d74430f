@@ -33,6 +33,23 @@
       "message": "is there actually any non-ACPI systems that would take `cros_ec`?",
       "revId": "5913687240113fd43f7caf532660b58e7d74430f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa2c978_2e73d950",
+        "filename": "include/linux/platform_data/cros_ec_proto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2021-12-17T19:00:11Z",
+      "side": 1,
+      "message": "You should remove this parameter as well here if you\u0027re dropping from the struct",
+      "revId": "5913687240113fd43f7caf532660b58e7d74430f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

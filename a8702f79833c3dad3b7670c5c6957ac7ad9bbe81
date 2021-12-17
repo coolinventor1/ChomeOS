@@ -34,6 +34,24 @@
       "parentUuid": "8f87ca44_09f1c737",
       "revId": "a8702f79833c3dad3b7670c5c6957ac7ad9bbe81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1836aafd_ac96a367",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-17T18:56:36Z",
+      "side": 1,
+      "message": "Perhaps I could modify the message to something like \"Waiting for chromeos privacy-screen driver to be loaded\" to make it clearer. Its hard to stay within the 80 characters though.",
+      "parentUuid": "914f3dd9_3fec6f42",
+      "revId": "a8702f79833c3dad3b7670c5c6957ac7ad9bbe81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

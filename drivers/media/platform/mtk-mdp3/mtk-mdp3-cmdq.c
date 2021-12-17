@@ -13,6 +13,7 @@
 #include "mtk-mdp3-debug.h"
 
 #define MDP_PATH_MAX_COMPS  IMG_MAX_COMPONENTS
+#define MDP_CMDQ_TIMEOUT    2000
 
 struct mdp_path {
 	struct mdp_dev		*mdp_dev;
@@ -51,6 +52,8 @@ struct mdp_path_subfrm {
 	u32	num_sof2s;
 };
 
+static struct mdp_cmdq_pkt_pool cmdq_pool[MDP_DUAL_PIPE] = {0};
+
 static bool is_output_disable(const struct img_compparam *param, u32 count)
 {
 	return (count < param->num_subfrms) ?
@@ -81,6 +84,78 @@ int mdp_get_event_idx(struct mdp_dev *mdp, enum mdp_comp_event event)
 	}
 
 	return -ENODEV;
+}
+
+int mdp_cmdq_pkt_create(struct mdp_dev *mdp)
+{
+	int i, j;
+	int pipe_num = (mdp->mdp_data->mdp_cfg->support_dual_pipe ? 2 : 1);
+
+	for (i = 0; i < pipe_num; i++) {
+		if (mdp->cmdq_clt[i]) {
+			cmdq_pool[i].clt = mdp->cmdq_clt[i];
+
+			for (j = 0; j < MDP_CMDQ_PKT_SIZE; j++)
+				if (!cmdq_pool[i].pkt[j])
+					cmdq_pool[i].pkt[j] =
+						cmdq_pkt_create(mdp->cmdq_clt[i],
+								SZ_16K);
+		}
+	}
+
+	return 0;
+}
+
+void mdp_cmdq_pkt_destroy(void)
+{
+	int i, j;
+
+	for (i = 0; i < MDP_DUAL_PIPE; i++) {
+		if (cmdq_pool[i].clt) {
+			for (j = 0; j < MDP_CMDQ_PKT_SIZE; j++) {
+				if (cmdq_pool[i].pkt[j]) {
+					cmdq_pkt_destroy(cmdq_pool[i].pkt[j]);
+					cmdq_pool[i].pkt[j] = NULL;
+				}
+			}
+		}
+	}
+}
+
+static struct cmdq_pkt *mdp_cmdq_pkt_get(struct cmdq_client *client)
+{
+	int i, j;
+
+	for (i = 0; i < MDP_DUAL_PIPE; i++) {
+		if (cmdq_pool[i].clt == client) {
+			for (j = 0; j < MDP_CMDQ_PKT_SIZE; j++) {
+				if (!cmdq_pool[i].occupied[j]) {
+					cmdq_pool[i].pkt[j]->cmd_buf_size = 0;
+					cmdq_pool[i].occupied[j] = true;
+					return cmdq_pool[i].pkt[j];
+				}
+			}
+		}
+	}
+
+	return ERR_PTR(-ENOMEM);
+}
+
+static void mdp_cmdq_pkt_free(struct cmdq_pkt *pkt)
+{
+	int i, j;
+
+	for (i = 0; i < MDP_DUAL_PIPE; i++) {
+		for (j = 0; j < MDP_CMDQ_PKT_SIZE; j++) {
+			if (cmdq_pool[i].pkt[j] == pkt) {
+				cmdq_pool[i].occupied[j] = false;
+				goto free_done;
+			}
+		}
+	}
+
+free_done:
+	return;
 }
 
 static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
@@ -804,7 +879,7 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 		cb_param->user_cmdq_cb(user_cb_data);
 	}
 
-	cmdq_pkt_destroy(cb_param->pkt);
+	mdp_cmdq_pkt_free(cb_param->pkt);
 	INIT_WORK(&cb_param->auto_release_work, mdp_auto_release_work);
 	if (!queue_work(mdp->clock_wq, &cb_param->auto_release_work)) {
 		dev_err(dev, "%s:queue_work fail!\n", __func__);
@@ -843,7 +918,8 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	atomic_inc(&mdp->job_count);
 
 	for (i = 0; i < get_pipe_num(scenario); i++) {
-		cmd[i].pkt = cmdq_pkt_create(mdp->cmdq_clt[i], SZ_16K);
+		mbox_flush(mdp->cmdq_clt[i]->chan, MDP_CMDQ_TIMEOUT);
+		cmd[i].pkt = mdp_cmdq_pkt_get(mdp->cmdq_clt[i]);
 		if (IS_ERR(cmd[i].pkt)) {
 			atomic_dec(&mdp->job_count);
 			wake_up(&mdp->callback_wq);

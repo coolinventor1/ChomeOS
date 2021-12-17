@@ -52,6 +52,24 @@
       "parentUuid": "914f3dd9_3fec6f42",
       "revId": "a8702f79833c3dad3b7670c5c6957ac7ad9bbe81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53cac42_8895d542",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-17T20:48:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1836aafd_ac96a367",
+      "revId": "a8702f79833c3dad3b7670c5c6957ac7ad9bbe81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

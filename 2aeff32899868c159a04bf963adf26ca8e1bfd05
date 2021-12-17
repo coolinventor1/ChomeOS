@@ -16,6 +16,24 @@
       "message": "TEST CURRENT SOF FW + \n\n-#define DRAM_AUDIO_SHARED_SIZE 0x80000\n+#define DRAM_AUDIO_SHARED_SIZE 0x280000\n\nCONFIG_COMP_IIR\u003dy",
       "revId": "2aeff32899868c159a04bf963adf26ca8e1bfd05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0a5af0_e0bad92a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-12-17T00:29:29Z",
+      "side": 1,
+      "message": "CONFIG_COMP_IIR is set as \u0027y\u0027 for test only, you can remove it on DSP FW and modify topology file. thanks",
+      "parentUuid": "b4028dea_a53ef543",
+      "revId": "2aeff32899868c159a04bf963adf26ca8e1bfd05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

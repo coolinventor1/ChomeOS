@@ -34,6 +34,57 @@
       "parentUuid": "81a33d5e_289aac5f",
       "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a01f392_1420e2a8",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-12-17T00:22:28Z",
+      "side": 1,
+      "message": "No need to explicitly have \"default n\".",
+      "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28895fa0_c45c969e",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-12-17T00:22:28Z",
+      "side": 1,
+      "message": "Extra space at the beginning of message?",
+      "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e237765_dc924bb6",
+        "filename": "drivers/platform/chrome/chromeos_priv_scrn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-12-17T00:22:28Z",
+      "side": 1,
+      "message": "Do we still need to set owner explicitly?",
+      "revId": "d806b3d94d3e13cbcf2555daae75c6a977e50207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

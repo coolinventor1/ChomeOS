@@ -829,7 +829,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	struct mtk_dpi *dpi;
 	struct resource *mem;
 	int ret;
-
+	printk("mtk_dpi_probe +");
 	dpi = devm_kzalloc(dev, sizeof(*dpi), GFP_KERNEL);
 	if (!dpi)
 		return -ENOMEM;
@@ -918,7 +918,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 		return ret;
 	}
-
+	printk("mtk_dpi_probe -");
 	return 0;
 }
 
@@ -940,6 +940,9 @@ static const struct of_device_id mtk_dpi_of_ids[] = {
 	  .data = &mt8173_conf,
 	},
 	{ .compatible = "mediatek,mt8183-dpi",
+	  .data = &mt8183_conf,
+	},
+	{ .compatible = "mediatek,mt8186-dpi",
 	  .data = &mt8183_conf,
 	},
 	{ .compatible = "mediatek,mt8192-dpi",

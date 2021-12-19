@@ -1964,7 +1964,7 @@ static struct proc_dir_entry *proc_mtd;
 static int __init init_mtd(void)
 {
 	int ret;
-
+	printk(KERN_INFO "Hello from drivers/mtd/mtdcore.c");
 	ret = class_register(&mtd_class);
 	if (ret)
 		goto err_reg;

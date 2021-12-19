@@ -4992,7 +4992,7 @@ int spi_nor_scan(struct spi_nor *nor, const char *name,
 	struct spi_nor_flash_parameter *params = &nor->params;
 	int ret;
 	int i;
-
+	printk(KERN_INFO "Hello world from spi_nor_scan in mtd/spi-nor/spi-nor.c");
 	ret = spi_nor_check(nor);
 	if (ret)
 		return ret;

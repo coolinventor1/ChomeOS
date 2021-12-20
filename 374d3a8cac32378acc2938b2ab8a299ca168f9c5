@@ -1,0 +1,543 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc65b71b_47441819",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Won\u0027t it break mt8183?",
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e64c0ade_78f5c7c3",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "0x1110 -\u003e 0x1130,  Won\u0027t it break mt8183?",
+      "range": {
+        "startLine": 225,
+        "startChar": 22,
+        "endLine": 225,
+        "endChar": 28
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e9c89e_f1a72d31",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "It should avoid the changes if they are irrelevant to the patch.",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 34
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8c5b7e_2369877d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "What is MM_REG_WRITE vs. MM_REG_WRITE_MASK?\n\nWon\u0027t it break mt8183?",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 18
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab36ab34_648ec5d1",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "It should avoid changes if they are irrelevant to the patch.",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 2
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed0e499_590719ac",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Avoid changes if they are irrelevant to the patch.",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 2
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f4ce91_9d680fc0",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "What about RDMA0_FRAME_DONE to align other macro names?",
+      "range": {
+        "startLine": 349,
+        "startChar": 46,
+        "endLine": 349,
+        "endChar": 56
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370af672_9e7d25c8",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Does it have \"meaningful\" macros for 0, 1, 2, 3 for the cases?",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 8
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32d729e3_30c3cc40",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Is it possible to use dev_err()?",
+      "range": {
+        "startLine": 361,
+        "startChar": 2,
+        "endLine": 361,
+        "endChar": 8
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e05ef2c_3a8301c4",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "What is MM_REG_WRITE vs. MM_REG_WRITE_MASK?\n\nWon\u0027t it break mt8183?",
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1397a35_fe2709e7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "It is weird to introduce NULL-implementation function without reasons.",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 1
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ea9ca9a_a2f386fe",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Remove them if unused.",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 32
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2648385b_90183624",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Remove them if unused.",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 32
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521e63e9_15d11f1e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Remove them if unused.",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 32
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108b7830_3bf2abe5",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Remove.",
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb672002_7f5328da",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Is the change necessary?",
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf4e793_f796b804",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Remove them if unused.",
+      "range": {
+        "startLine": 719,
+        "startChar": 0,
+        "endLine": 720,
+        "endChar": 32
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bee4f820_10edb00c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 867,
+        "startChar": 0,
+        "endLine": 868,
+        "endChar": 32
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "925fd33e_d966ed25",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 1079,
+        "startChar": 0,
+        "endLine": 1080,
+        "endChar": 32
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ed9d97_00b7b75e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "It doesn\u0027t need to be initialized.",
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e660b1_1dceba6d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Is the change necessary?",
+      "range": {
+        "startLine": 1170,
+        "startChar": 0,
+        "endLine": 1176,
+        "endChar": 0
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbcaa25e_d954ff37",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "For debug.  Is the change necessary?",
+      "range": {
+        "startLine": 1205,
+        "startChar": 0,
+        "endLine": 1207,
+        "endChar": 0
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ea564a_1af8d08e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "What about rename to WROT0_FRAME_DONE to align to other macros?",
+      "range": {
+        "startLine": 1226,
+        "startChar": 46,
+        "endLine": 1226,
+        "endChar": 56
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "978e81db_64398d16",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Does it have meaningful macros for 0, 1, 2, 3 for the cases?",
+      "range": {
+        "startLine": 1224,
+        "startChar": 0,
+        "endLine": 1236,
+        "endChar": 8
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9e73aa_bff48aa3",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T02:49:24Z",
+      "side": 1,
+      "message": "Is it possible to use dev_err()?",
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

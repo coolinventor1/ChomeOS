@@ -241,6 +241,8 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 {
 	struct mdp_path_subfrm subfrm;
 	const struct img_config *config = path->config;
+	const struct img_mmsys_ctrl *ctrl = &config->ctrls[count];
+	const struct img_mux *set;
 	struct device *mmsys_dev = path->mdp_dev->mdp_mmsys;
 	struct mdp_comp_ctx *ctx;
 	int index, ret;
@@ -254,6 +256,14 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 		mtk_mmsys_mdp_connect(mmsys_dev, cmd,
 				      path->comps[index].comp->id,
 				      path->comps[index + 1].comp->id);
+	for (index = 0; index < ctrl->num_sets; index++) {
+		set = &ctrl->sets[index];
+		mmsys_dev = path->mdp_dev->mdp_mmsys;
+
+		mtk_mmsys_write_reg_by_cmdq(mmsys_dev, cmd,
+					    set->reg, set->value, 0xFFFFFFFF);
+	}
+
 	/* Config sub-frame information */
 	for (index = (config->num_components - 1); index >= 0; index--) {
 		ctx = &path->comps[index];
@@ -288,6 +298,14 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 		mtk_mmsys_mdp_disconnect(mmsys_dev, cmd,
 					 path->comps[index].comp->id,
 					 path->comps[index + 1].comp->id);
+	for (index = 0; index < ctrl->num_sets; index++) {
+		set = &ctrl->sets[index];
+		mmsys_dev = path->mdp_dev->mdp_mmsys;
+
+		mtk_mmsys_write_reg_by_cmdq(mmsys_dev, cmd,
+					    set->reg, 0, 0xFFFFFFFF);
+	}
+
 	return 0;
 }
 

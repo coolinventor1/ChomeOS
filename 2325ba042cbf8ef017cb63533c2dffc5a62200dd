@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05005c30_b2150e9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-12-20T07:54:11Z",
+      "side": 1,
+      "message": "Verified on TOT that sound_card_init can read the mixer controls at boot time. ",
+      "revId": "2325ba042cbf8ef017cb63533c2dffc5a62200dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

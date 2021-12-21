@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "261b3747_cc2c8e87",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "That is a typo while porting 8183, so we make the correction",
+      "parentUuid": "dc65b71b_47441819",
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e64c0ade_78f5c7c3",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9779b6b6_67add6e5",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "it can be compatible to 8183",
+      "parentUuid": "e64c0ade_78f5c7c3",
+      "range": {
+        "startLine": 225,
+        "startChar": 22,
+        "endLine": 225,
+        "endChar": 28
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6e9c89e_f1a72d31",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2021-12-20T02:49:24Z",
       "side": 1,
       "message": "It should avoid the changes if they are irrelevant to the patch.",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 34
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a12a890_b8854638",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6e9c89e_f1a72d31",
       "range": {
         "startLine": 228,
         "startChar": 0,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4594ac78_891c7917",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "there is a clock setting at bit 4 in 95\nRDMA clock will be affected if use MM_REG_WRITE directly",
+      "parentUuid": "8a8c5b7e_2369877d",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 18
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab36ab34_648ec5d1",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
         "patchSetId": 1
@@ -100,6 +190,30 @@
       "writtenOn": "2021-12-20T02:49:24Z",
       "side": 1,
       "message": "It should avoid changes if they are irrelevant to the patch.",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 2
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c67b185_24d1b071",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab36ab34_648ec5d1",
       "range": {
         "startLine": 307,
         "startChar": 0,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ebffc6_2f259d21",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ed0e499_590719ac",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 2
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0f4ce91_9d680fc0",
@@ -146,6 +284,30 @@
       "writtenOn": "2021-12-20T02:49:24Z",
       "side": 1,
       "message": "What about RDMA0_FRAME_DONE to align other macro names?",
+      "range": {
+        "startLine": 349,
+        "startChar": 46,
+        "endLine": 349,
+        "endChar": 56
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c7286f_815da271",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0f4ce91_9d680fc0",
       "range": {
         "startLine": 349,
         "startChar": 46,
@@ -179,6 +341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd73d5d0_26441ee5",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "370af672_9e7d25c8",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 8
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32d729e3_30c3cc40",
@@ -192,6 +378,30 @@
       "writtenOn": "2021-12-20T02:49:24Z",
       "side": 1,
       "message": "Is it possible to use dev_err()?",
+      "range": {
+        "startLine": 361,
+        "startChar": 2,
+        "endLine": 361,
+        "endChar": 8
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4824733b_a54583f8",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32d729e3_30c3cc40",
       "range": {
         "startLine": 361,
         "startChar": 2,
@@ -219,6 +429,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a09ca2c_f82d5e92",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e05ef2c_3a8301c4",
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1397a35_fe2709e7",
@@ -232,6 +460,30 @@
       "writtenOn": "2021-12-20T02:49:24Z",
       "side": 1,
       "message": "It is weird to introduce NULL-implementation function without reasons.",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 1
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6180c599_0d8793ff",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1397a35_fe2709e7",
       "range": {
         "startLine": 381,
         "startChar": 0,
@@ -265,6 +517,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0930cac3_5802f74d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ea9ca9a_a2f386fe",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 32
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2648385b_90183624",
@@ -278,6 +554,30 @@
       "writtenOn": "2021-12-20T02:49:24Z",
       "side": 1,
       "message": "Remove them if unused.",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 32
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcd4a9f_8d99b387",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2648385b_90183624",
       "range": {
         "startLine": 434,
         "startChar": 0,
@@ -311,6 +611,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1140ec_4f49b151",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "521e63e9_15d11f1e",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 32
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "108b7830_3bf2abe5",
@@ -324,6 +648,24 @@
       "writtenOn": "2021-12-20T02:49:24Z",
       "side": 1,
       "message": "Remove.",
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b778dcfa_fa6b78b3",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "108b7830_3bf2abe5",
       "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -345,6 +687,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c775a8_23502998",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb672002_7f5328da",
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bf4e793_f796b804",
@@ -358,6 +718,30 @@
       "writtenOn": "2021-12-20T02:49:24Z",
       "side": 1,
       "message": "Remove them if unused.",
+      "range": {
+        "startLine": 719,
+        "startChar": 0,
+        "endLine": 720,
+        "endChar": 32
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff4d4be_3c4830f7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bf4e793_f796b804",
       "range": {
         "startLine": 719,
         "startChar": 0,
@@ -391,6 +775,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95af795c_095cbb43",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bee4f820_10edb00c",
+      "range": {
+        "startLine": 867,
+        "startChar": 0,
+        "endLine": 868,
+        "endChar": 32
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "925fd33e_d966ed25",
@@ -404,6 +812,30 @@
       "writtenOn": "2021-12-20T02:49:24Z",
       "side": 1,
       "message": "Remove.",
+      "range": {
+        "startLine": 1079,
+        "startChar": 0,
+        "endLine": 1080,
+        "endChar": 32
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac558fb_7326d87c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "925fd33e_d966ed25",
       "range": {
         "startLine": 1079,
         "startChar": 0,
@@ -431,6 +863,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aacdccae_23651094",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ed9d97_00b7b75e",
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8e660b1_1dceba6d",
@@ -444,6 +894,30 @@
       "writtenOn": "2021-12-20T02:49:24Z",
       "side": 1,
       "message": "Is the change necessary?",
+      "range": {
+        "startLine": 1170,
+        "startChar": 0,
+        "endLine": 1176,
+        "endChar": 0
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e63772_80dbd5a7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e660b1_1dceba6d",
       "range": {
         "startLine": 1170,
         "startChar": 0,
@@ -477,6 +951,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e20cc03_774b433b",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbcaa25e_d954ff37",
+      "range": {
+        "startLine": 1205,
+        "startChar": 0,
+        "endLine": 1207,
+        "endChar": 0
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0ea564a_1af8d08e",
@@ -490,6 +988,30 @@
       "writtenOn": "2021-12-20T02:49:24Z",
       "side": 1,
       "message": "What about rename to WROT0_FRAME_DONE to align to other macros?",
+      "range": {
+        "startLine": 1226,
+        "startChar": 46,
+        "endLine": 1226,
+        "endChar": 56
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f68fbbe_779734b6",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0ea564a_1af8d08e",
       "range": {
         "startLine": 1226,
         "startChar": 46,
@@ -523,6 +1045,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94808d9c_1c393bd2",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "978e81db_64398d16",
+      "range": {
+        "startLine": 1224,
+        "startChar": 0,
+        "endLine": 1236,
+        "endChar": 8
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c9e73aa_bff48aa3",
@@ -536,6 +1082,24 @@
       "writtenOn": "2021-12-20T02:49:24Z",
       "side": 1,
       "message": "Is it possible to use dev_err()?",
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af25fcdd_c90a91aa",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c9e73aa_bff48aa3",
       "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

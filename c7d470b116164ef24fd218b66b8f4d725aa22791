@@ -52,6 +52,24 @@
       "parentUuid": "3179bb62_306cc070",
       "revId": "c7d470b116164ef24fd218b66b8f4d725aa22791",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb27e21_4fc97c7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-12-21T06:34:09Z",
+      "side": 1,
+      "message": "I will upload v2 today first to\n1. fix kernel backport\n2. reorder (B) and (C)\n-------------------------------\nThen, let\u0027s wait for Kalle\u0027s review.",
+      "parentUuid": "d0b2f3f1_b3c4ca25",
+      "revId": "c7d470b116164ef24fd218b66b8f4d725aa22791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

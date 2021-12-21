@@ -70,6 +70,24 @@
       "parentUuid": "d7c60c12_f641e7f4",
       "revId": "6204aeeba94a7be631c6a4eeb593217e6662c83f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b06622e_6f968af1",
+        "filename": "include/uapi/linux/nl80211.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4943,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-12-21T09:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c72b6cc_5c3b04d7",
+      "revId": "6204aeeba94a7be631c6a4eeb593217e6662c83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -312,6 +312,11 @@
         };
 };
 
+&apusys_power {
+        vvpu-supply = <&mt6359_vproc1_buck_reg>;
+        vmdla-supply = <&mt6359_vproc2_buck_reg>;
+};
+
 &disp_dpi1 {
 	port {
 		dpi1_out: endpoint@0 {

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d56a6e42_7fcfba95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2021-12-21T18:25:31Z",
+      "side": 1,
+      "message": "nit: I\u0027m sure there is a better simple test than just building the kernel, like confirming that the sensors is probed.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "6bebcab08ca0cb910a62133ad43fe5cab48c0680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

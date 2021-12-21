@@ -162,9 +162,11 @@
 	pinctrl-0 = <&dpi_pin_default>;
 	pinctrl-1 = <&dpi_pin_func>;
 	status = "okay";
-	port {
-		dpi_out: endpoint {
-			remote-endpoint = <&anx7625bh_in>;
+	ports {
+		port {
+			dpi_out: endpoint {
+				remote-endpoint = <&anx7625bh_in>;
+			};
 		};
 	};
 };
@@ -564,7 +566,7 @@
 			output-low;
 		};
 		pins2 {
-			pinmux = <PINMUX_GPIO4__FUNC_GPIO4>;
+			pinmux = <PINMUX_GPIO5__FUNC_GPIO5>;
 			input-enable;
 			bias-pull-up;
 		};

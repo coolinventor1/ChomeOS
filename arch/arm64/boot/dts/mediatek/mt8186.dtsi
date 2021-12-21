@@ -781,11 +781,15 @@
 
 			#address-cells = <1>;
 			#size-cells = <0>;
-			port {
-				reg = <0>;
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
 
-				anx7625bh_in: endpoint {
-					remote-endpoint = <&dpi_out>;
+				port@0 {
+					reg = <0>;
+					anx7625bh_in: endpoint {
+						remote-endpoint = <&dpi_out>;
+					};
 				};
 			};
 		};
@@ -1303,11 +1307,11 @@
 	disp_dpi: dpi@14018000 {
 		compatible = "mediatek,mt8186-dpi";
 		reg = <0 0x14018000 0 0x1000>;
-		interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_LOW>;
+		interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH>;
 		power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
 		clocks = <&mmsys CLK_MM_DISP_DPI>,
 			 <&apmixedsys CLK_APMIXED_TVDPLL>;
-		clock-names = "pixel", "engine", "pll";
+		clock-names = "pixel", "pll";
 	};
 
 	wpesys: clock-controller@14020000 {

@@ -194,6 +194,14 @@ ap_ts_pen_1v8: &i2c13 {
 	};
 };
 
+&sound {
+	audio-routing =
+		"VA DMIC0", "MIC BIAS1",
+		"VA DMIC1", "MIC BIAS1",
+		"VA DMIC2", "MIC BIAS3",
+		"VA DMIC3", "MIC BIAS3";
+};
+
 &tlmm {
 	pinctrl-names = "default" , "sleep";
 	pinctrl-0 = <&ap_suspend_default>, <&wlan_msl_io>;

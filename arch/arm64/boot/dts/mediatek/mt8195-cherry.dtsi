@@ -305,6 +305,13 @@
 	status = "okay";
 };
 
+&apuspm {
+        vsram-supply = <&mt6359_vsram_md_ldo_reg>;
+        apu_top: power-domain@0 {
+                domain-supply = <&mt6359_vproc1_buck_reg>;
+        };
+};
+
 &disp_dpi1 {
 	port {
 		dpi1_out: endpoint@0 {

@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t the revert go before patch?",
       "revId": "c7d470b116164ef24fd218b66b8f4d725aa22791",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3179bb62_306cc070",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-12-21T03:54:12Z",
+      "side": 1,
+      "message": "(A) replace RADAR flag with NO_IR for dfs channel\n(B) add ieee80211_ops::hw_scan\n(C) revert of (A)\n--------------------------------------------------\nSince (A) and (B) can coexist in driver\u0027s point of view, I think (C) can be after (B).\nBut, I can reorder them.",
+      "parentUuid": "d0beb2be_c564b0b7",
+      "revId": "c7d470b116164ef24fd218b66b8f4d725aa22791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

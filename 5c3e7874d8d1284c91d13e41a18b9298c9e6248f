@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a8f10c_f165469d",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-12-21T06:06:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d33f4313_5c26709f",
+      "range": {
+        "startLine": 690,
+        "startChar": 12,
+        "endLine": 690,
+        "endChar": 25
+      },
+      "revId": "5c3e7874d8d1284c91d13e41a18b9298c9e6248f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baa0d14a_d13ee623",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-21T03:51:02Z",
       "side": 1,
       "message": "The symbol hasn\u0027t defined yet.",
+      "range": {
+        "startLine": 696,
+        "startChar": 13,
+        "endLine": 696,
+        "endChar": 26
+      },
+      "revId": "5c3e7874d8d1284c91d13e41a18b9298c9e6248f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf600d3_bc95c917",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2021-12-21T06:06:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "baa0d14a_d13ee623",
       "range": {
         "startLine": 696,
         "startChar": 13,

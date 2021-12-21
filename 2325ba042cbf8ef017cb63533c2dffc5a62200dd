@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "44389148_a7a35692",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2021-12-21T23:21:32Z",
+      "side": 1,
+      "message": "Patch from mark\u0027s tree as is gives build errors on 5.4, because this patch has dependency on other patches. Dependency is huge, so wanted to pick limited change(s) on to 5.4 kernel. So, I put it as CHROMIUM.",
+      "parentUuid": "349f5f07_8a880593",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "2325ba042cbf8ef017cb63533c2dffc5a62200dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "05005c30_b2150e9a",

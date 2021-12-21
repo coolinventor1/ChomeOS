@@ -34,6 +34,24 @@
       "parentUuid": "d0beb2be_c564b0b7",
       "revId": "c7d470b116164ef24fd218b66b8f4d725aa22791",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b2f3f1_b3c4ca25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-12-21T05:19:16Z",
+      "side": 1,
+      "message": "Thanks - it makes more sense to me to first undo the temporary fix before applying the permanent one, but maybe I\u0027m just being pedantic. Let\u0027s wait for Kalle\u0027s review before submitting",
+      "parentUuid": "3179bb62_306cc070",
+      "revId": "c7d470b116164ef24fd218b66b8f4d725aa22791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

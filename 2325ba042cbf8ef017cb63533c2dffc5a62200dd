@@ -16,6 +16,23 @@
       "message": "Verified on TOT that sound_card_init can read the mixer controls at boot time. ",
       "revId": "2325ba042cbf8ef017cb63533c2dffc5a62200dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a444ff29_bc33c4b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2021-12-21T05:14:57Z",
+      "side": 1,
+      "message": "Thank you Judi. Marking +1 verify based on your results and mine.\n\n@Curtis,\nCan you please help in merging this ? Thank you.",
+      "revId": "2325ba042cbf8ef017cb63533c2dffc5a62200dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

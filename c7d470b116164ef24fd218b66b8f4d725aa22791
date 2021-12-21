@@ -70,6 +70,24 @@
       "parentUuid": "d0b2f3f1_b3c4ca25",
       "revId": "c7d470b116164ef24fd218b66b8f4d725aa22791",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5945f0_4625aa3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-12-21T09:25:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eb27e21_4fc97c7a",
+      "revId": "c7d470b116164ef24fd218b66b8f4d725aa22791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

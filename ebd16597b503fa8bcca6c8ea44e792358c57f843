@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db7e7e7_e5bd1bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-12-21T09:49:52Z",
+      "side": 1,
+      "message": "backport mt8195 upstream patch v1\nhttps://patchwork.kernel.org/project/linux-mediatek/list/?series\u003d593845\nhttps://patchwork.kernel.org/project/linux-mediatek/list/?series\u003d593841\nhttps://patchwork.kernel.org/project/linux-mediatek/list/?series\u003d593825\nhttps://patchwork.kernel.org/project/linux-mediatek/patch/20211210171243.30212-1-flora.fu@mediatek.com/\nhttps://patchwork.kernel.org/project/linux-mediatek/list/?series\u003d568939\n",
+      "revId": "ebd16597b503fa8bcca6c8ea44e792358c57f843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

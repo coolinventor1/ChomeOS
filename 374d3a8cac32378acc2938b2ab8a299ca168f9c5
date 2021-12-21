@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dab3ca19_5defdac0",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:51:32Z",
+      "side": 1,
+      "message": "no 83 won\u0027t be affected by using MM_REG_WRITE_MASK",
+      "parentUuid": "e2602f65_a691f46a",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 18
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab36ab34_648ec5d1",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
         "patchSetId": 1

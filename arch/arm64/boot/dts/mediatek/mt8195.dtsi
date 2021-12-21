@@ -3116,10 +3116,12 @@
 			compatible = "mediatek,mt8195-apusys-rv", "simple-mfd";
 			reg = <0 0x19000000 0 0x1000>,
 			      <0 0x19001000 0 0x1000>,
-			      <0 0x19002000 0 0x10>;
+			      <0 0x19002000 0 0x10>,
+			      <0 0x1df00000 0 0x20000>;
 			reg-names = "apu_mbox",
 				    "md32_sysctrl",
-				    "apu_wdt";
+				    "apu_wdt",
+				    "md32_tcm";
 			power-domains = <&apuspm 0>;
 			iommus = <&iommu_apu0 IOMMU_PORT_APU_DATA>;
 			interrupts = <GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>;

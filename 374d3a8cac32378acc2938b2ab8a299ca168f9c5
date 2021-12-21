@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b836091_5302aa1a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-21T02:46:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9779b6b6_67add6e5",
+      "range": {
+        "startLine": 225,
+        "startChar": 22,
+        "endLine": 225,
+        "endChar": 28
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6e9c89e_f1a72d31",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "there is a clock setting at bit 4 in 95\nRDMA clock will be affected if use MM_REG_WRITE directly",
       "parentUuid": "8a8c5b7e_2369877d",
+      "range": {
+        "startLine": 289,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 18
+      },
+      "revId": "374d3a8cac32378acc2938b2ab8a299ca168f9c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2602f65_a691f46a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-21T02:46:29Z",
+      "side": 1,
+      "message": "I guess I was asking: this is common code, won\u0027t it break mt8183 if using MM_REG_WRITE_MASK?",
+      "parentUuid": "4594ac78_891c7917",
       "range": {
         "startLine": 289,
         "startChar": 1,

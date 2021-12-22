@@ -1,0 +1,10 @@
+config CAMX_UTILS
+	tristate
+	select CAMX_CRM
+	select CAMX_TRACE
+
+config CAMX_DEBUG_UTIL
+	tristate
+
+config CAMX_TRACE
+	tristate

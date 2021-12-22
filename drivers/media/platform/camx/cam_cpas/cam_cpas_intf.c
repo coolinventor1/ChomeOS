@@ -68,7 +68,7 @@ int cam_cpas_get_cpas_hw_version(uint32_t *hw_version)
 
 	return 0;
 }
-
+EXPORT_SYMBOL(cam_cpas_get_cpas_hw_version);
 
 int cam_cpas_get_hw_info(uint32_t *camera_family,
 	struct cam_hw_version *camera_version,
@@ -618,5 +618,6 @@ static void __exit cam_cpas_dev_exit_module(void)
 
 module_init(cam_cpas_dev_init_module);
 module_exit(cam_cpas_dev_exit_module);
+MODULE_DEVICE_TABLE(of, cam_cpas_dt_match);
 MODULE_DESCRIPTION("MSM CPAS driver");
 MODULE_LICENSE("GPL v2");

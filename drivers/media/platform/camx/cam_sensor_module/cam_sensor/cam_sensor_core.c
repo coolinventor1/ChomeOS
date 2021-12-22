@@ -16,6 +16,7 @@
 #include "cam_sensor_core.h"
 #include "cam_sensor_util.h"
 #include "cam_soc_util.h"
+#define CREATE_TRACE_POINTS
 #include "cam_trace.h"
 #include "cam_common_util.h"
 #include "cam_packet_util.h"

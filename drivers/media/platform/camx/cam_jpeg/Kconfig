@@ -1,7 +1,10 @@
-config QTI_JPEG
-	bool "Qualcomm JPEG driver"
+config CAMX_JPEG
+	tristate "Qualcomm JPEG driver"
 	default n
-	depends on (QTI_CAMERA_SYNC && QTI_CAMERA_SMMU && QTI_CAMERA_CRM)
+	select CAMX_UTILS
+	select CAMX_CDM
+	select CAMX_CORE
+	select CAMX_CPAS
 	help
 	  Say Y here to enable selecting module
 	  Support for the JPEG engine

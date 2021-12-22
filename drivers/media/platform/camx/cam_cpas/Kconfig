@@ -1,9 +1,12 @@
-config QTI_CPAS
-	bool "Qualcomm CPAS driver"
-	default y
-	depends on (QTI_CAMERA_SYNC && QTI_CAMERA_SMMU && QTI_CAMERA_CRM)
+config CAMX_CPAS
+	tristate "Qualcomm CPAS driver"
+	default n
+	select CAMX_UTILS
 	depends on QCOM_CLK_RPMH
 	depends on INTERCONNECT_QCOM_SC7180
 	help
 	  Say Y here to enable selecting module
 	  Support for CDMx engines SW interface
+#select CAMX_SYNC
+#select CAMX_SMMU
+#select CAMX_CRM

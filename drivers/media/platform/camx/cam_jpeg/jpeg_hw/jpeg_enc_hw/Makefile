@@ -7,4 +7,5 @@ ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_jpeg/jpeg_hw/include
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_jpeg/jpeg_hw/
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw
 
-obj-$(CONFIG_SPECTRA_CAMERA) += jpeg_enc_dev.o jpeg_enc_core.o jpeg_enc_soc.o
+camx_jpeg_enc-objs += jpeg_enc_dev.o jpeg_enc_core.o jpeg_enc_soc.o
+obj-$(CONFIG_CAMX_JPEG) += camx_jpeg_enc.o

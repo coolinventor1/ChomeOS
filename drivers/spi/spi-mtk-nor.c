@@ -18,6 +18,9 @@
 #include <linux/spi/spi.h>
 #include <linux/spi/spi-mem.h>
 #include <linux/string.h>
+#include <linux/of_reserved_mem.h>
+#include <asm/barrier.h>
+
 
 #define DRIVER_NAME "mtk-spi-nor"
 
@@ -52,6 +55,7 @@
 #define MTK_NOR_WR_CUSTOM_OP_EN		BIT(4)
 #define MTK_NOR_WR_BUF_EN		BIT(0)
 
+#define MTK_NOR_FL_STATUS		0x70
 #define MTK_NOR_REG_PP_DATA		0x98
 
 #define MTK_NOR_REG_IRQ_STAT		0xa8
@@ -337,6 +341,17 @@ static void mtk_nor_setup_bus(struct mtk_nor *sp, const struct spi_mem_op *op)
 	mtk_nor_rmw(sp, MTK_NOR_REG_BUSCFG, reg, MTK_NOR_BUS_MODE_MASK);
 }
 
+static void dump_register(struct mtk_nor *sp)
+{
+	pr_err("flash start addr = 0x%x\n", readl(sp->base + MTK_NOR_REG_DMA_FADR));
+	pr_err("DRAM start_addr = 0x%x\n", readl(sp->base + MTK_NOR_REG_DMA_DADR));
+	pr_err("DRAM end_addr = 0x%x\n", readl(sp->base + MTK_NOR_REG_DMA_END_DADR));
+	pr_err("DRAM high start_addr = 0x%x\n", readl(sp->base + MTK_NOR_REG_DMA_DADR_HB));
+	pr_err("DRAM high end_addr = 0x%x\n", readl(sp->base + MTK_NOR_REG_DMA_END_DADR_HB));
+	pr_err("DRAM ctl value = 0x%x\n", readl(sp->base + MTK_NOR_REG_DMA_CTL));
+	pr_err("flash bus mode = 0x%x\n", readl(sp->base + MTK_NOR_REG_BUSCFG));
+}
+
 static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 			    dma_addr_t dma_addr)
 {
@@ -349,16 +364,19 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 	writel(dma_addr + length, sp->base + MTK_NOR_REG_DMA_END_DADR);
 
 	if (sp->high_dma) {
-		writel(upper_32_bits(dma_addr),
-		       sp->base + MTK_NOR_REG_DMA_DADR_HB);
-		writel(upper_32_bits(dma_addr + length),
-		       sp->base + MTK_NOR_REG_DMA_END_DADR_HB);
+		pr_err("bayi test normal here, set HB memory, value: %d\n", upper_32_bits(dma_addr));
+		writel(dma_addr, sp->base + MTK_NOR_REG_DMA_DADR);
+		writel(upper_32_bits(dma_addr), sp->base + MTK_NOR_REG_DMA_DADR_HB);
+		writel(dma_addr + length, sp->base + MTK_NOR_REG_DMA_END_DADR);
+		writel(upper_32_bits(dma_addr + length), sp->base + MTK_NOR_REG_DMA_END_DADR_HB);
 	}
 
 	if (sp->has_irq) {
 		reinit_completion(&sp->op_done);
 		mtk_nor_rmw(sp, MTK_NOR_REG_IRQ_EN, MTK_NOR_IRQ_DMA, 0);
 	}
+
+	dump_register(sp);
 
 	mtk_nor_rmw(sp, MTK_NOR_REG_DMA_CTL, MTK_NOR_DMA_START, 0);
 
@@ -376,6 +394,8 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 
 	if (ret < 0)
 		dev_err(sp->dev, "dma read timeout.\n");
+	else
+		dev_err(sp->dev, "bayi test 02, dma read success.\n");
 
 	return ret;
 }
@@ -398,10 +418,73 @@ static int mtk_nor_read_bounce(struct mtk_nor *sp, const struct spi_mem_op *op)
 	return ret;
 }
 
+#if 1
+static int dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
+					    dma_addr_t dma_addr)
+{
+	int ret = 0;
+	ulong delay;
+	u32 reg;
+//	u32 idx;
+	u32 tmp_val = readl(sp->base + MTK_NOR_REG_DMA_CTL);
+
+	/* reset DMA */
+	writel(0x2 | tmp_val, sp->base + MTK_NOR_REG_DMA_CTL);
+	udelay(30);
+	writel(tmp_val, sp->base + MTK_NOR_REG_DMA_CTL);
+
+	writel(from, sp->base + MTK_NOR_REG_DMA_FADR);
+	writel(dma_addr, sp->base + MTK_NOR_REG_DMA_DADR);
+	writel(dma_addr + length, sp->base + MTK_NOR_REG_DMA_END_DADR);
+
+	if (sp->high_dma) {
+		pr_err("bayi test , SET HB memory 05\n");
+		writel(upper_32_bits(dma_addr), sp->base + MTK_NOR_REG_DMA_DADR_HB);
+		writel(upper_32_bits(dma_addr + length), sp->base + MTK_NOR_REG_DMA_END_DADR_HB);
+		//writel(upper_32_bits(dma_addr), sp->base + MTK_NOR_REG_DMA_DADR_HB);
+		//writel(upper_32_bits(dma_addr + length), sp->base + MTK_NOR_REG_DMA_END_DADR_HB);
+	}
+//	tmp_val = readl(sp->base + MTK_NOR_REG_CFG1);
+//	writel(0x80 | tmp_val, sp->base + MTK_NOR_REG_CFG1);
+//	udelay(1);
+//	tmp_val = readl(sp->base + MTK_NOR_REG_CFG1);
+//	pr_err("bayi test , get MTK_NOR_REG_CFG1 value:%x\n", tmp_val);
+
+	//tmp_val = readl(sp->base + MTK_NOR_FL_STATUS);
+	//pr_err("bayi test , get MTK_NOR_FL_STATUS value:%x\n", tmp_val);
+
+	dump_register(sp);
+	pr_err("Wait DMA trigger\n");
+
+	/* Trigger DMA read */
+	mtk_nor_rmw(sp, MTK_NOR_REG_DMA_CTL, MTK_NOR_DMA_START, 0);
+//	for (idx = 0; idx < 0xfffffff; idx++) {
+//		pr_err("FL_STATUS:%x\n", readl(sp->base + MTK_NOR_FL_STATUS));
+//	}
+	delay = CLK_TO_US(sp, (length + 5) * BITS_PER_BYTE);
+
+	//dump_register(sp);
+
+	ret = readl_poll_timeout(sp->base + MTK_NOR_REG_DMA_CTL, reg, !(reg & MTK_NOR_DMA_START), delay / 3, (delay + 1) * 100);
+        if (ret < 0)
+		dev_err(sp->dev, "dma read timeout.\n");
+	else
+		dev_err(sp->dev, "bayi test 001, ok\n");
+
+	dump_register(sp);
+	/* Stop DMA read */
+	writel(0x2 | tmp_val, sp->base + MTK_NOR_REG_DMA_CTL);
+	udelay(30);
+	writel(tmp_val, sp->base + MTK_NOR_REG_DMA_CTL);
+	return ret;
+}
+#endif
+
 static int mtk_nor_read_dma(struct mtk_nor *sp, const struct spi_mem_op *op)
 {
 	int ret;
 	dma_addr_t dma_addr;
+	u8 *buffer_test, idx;
 
 	if (need_bounce(sp, op))
 		return mtk_nor_read_bounce(sp, op);
@@ -411,6 +494,51 @@ static int mtk_nor_read_dma(struct mtk_nor *sp, const struct spi_mem_op *op)
 
 	if (dma_mapping_error(sp->dev, dma_addr))
 		return -EINVAL;
+
+#if 0
+	buffer_test = ioremap(0x120000000, 0x2000);
+	if (buffer_test == NULL) {
+		pr_err("ioremap fail\n");
+		ret = -1;
+	}
+
+	for (idx = 0; idx < 20; ++idx)
+		buffer_test[idx] = idx;
+
+	for (idx = 0; idx < 20; ++idx) {
+		pr_err("%d\t", buffer_test[idx]);
+	}
+	iounmap(buffer_test);
+#endif
+	if (op->data.nbytes == 0x10000) {
+		writel(0xFF, sp->base + 0xA8);
+		writel(0x80, sp->base + 0xAC);
+
+		sp->high_dma = 1;
+#if 1
+		ret = dma_exec(sp, 0, 0x10000, 0x130000000);
+		if (ret) {
+			pr_err("interrupt status = 0x%x\t", readl(sp->base + 0xA8));
+			pr_err("36-bit dma access 0x130000000 fail\n");
+			return ret;
+		} else {
+			pr_err("interrupt status = 0x%x\t", readl(sp->base + 0xA8));
+			pr_err("36-bit dma access 0x130000000 success\n");
+		}
+#endif
+		buffer_test = ioremap(0x130000000, 0x2000);
+		if (buffer_test == NULL) {
+			pr_err("ioremap fail\n");
+			ret = -1;
+		}
+
+		for (idx = 0; idx < 20; ++idx) {
+			pr_err("%c\t", buffer_test[idx]);
+		}
+
+		sp->high_dma = 0;
+		writel(0x80, sp->base + 0xA8);
+	}
 
 	ret = mtk_nor_dma_exec(sp, op->addr.val, op->data.nbytes, dma_addr);
 
@@ -744,8 +872,8 @@ static const struct spi_controller_mem_ops mtk_nor_mem_ops = {
 };
 
 static const struct of_device_id mtk_nor_match[] = {
-	{ .compatible = "mediatek,mt8192-nor", .data = (void *)36 },
-	{ .compatible = "mediatek,mt8173-nor", .data = (void *)32 },
+	{ .compatible = "mediatek,mt8195-nor", .data = (void *)36 },
+	/* { .compatible = "mediatek,mt8173-nor", .data = (void *)32 }, */
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, mtk_nor_match);
@@ -779,6 +907,14 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	if (dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(dma_bits))) {
 		dev_err(&pdev->dev, "failed to set dma mask(%lu)\n", dma_bits);
 		return -EINVAL;
+	} else {
+		dev_err(&pdev->dev, "success to set dma mask(%lu)\n", dma_bits);
+	}
+
+	ret = of_reserved_mem_device_init(&pdev->dev);
+	if (ret) {
+		pr_err("memory reserved fail\n");
+		return ret;
 	}
 
 	ctlr = devm_spi_alloc_master(&pdev->dev, sizeof(*sp));
@@ -839,7 +975,8 @@ static int mtk_nor_probe(struct platform_device *pdev)
 			dev_warn(sp->dev, "failed to request IRQ.");
 		} else {
 			init_completion(&sp->op_done);
-			sp->has_irq = true;
+			/* sp->has_irq = true; */
+			sp->has_irq = false;
 		}
 	}
 

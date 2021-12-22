@@ -80,6 +80,12 @@
 			reg = <0 0x60000000 0 0x1100000>;
 			no-map;
 		};
+
+		flash_mem_reserved: flash_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0x1 0x30000000 0x0 0x600000>;
+			no-map;
+		};
 	};
 
 	rt1019p: rt1019p {
@@ -586,6 +592,7 @@
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&nor_pins_default>;
+	memory-region = <&flash_mem_reserved>;
 
 	flash@0 {
 		compatible = "jedec,spi-nor";

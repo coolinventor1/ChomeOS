@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a81f9f_c1ea88b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-12-22T01:43:09Z",
+      "side": 1,
+      "message": "Hi Sathya,\n\nNo, backport means that the patch has been changed, the bot is expecting this. The bot is missing the information to tell it to check marks tree, right now it is only checking linus\u0027. Please read the full comment from the Sean Paul bot. CHROMIUM is strictly for CLs that have no upstream history. Also please review https://chromium.googlesource.com/chromiumos/docs/+/refs/heads/stabilize-12441.B/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you",
+      "tag": "mailMessageId\u003d\u003cCAOReqxj\u003d9eyNm-cgJ7wow08RUcxsiYRP-XFBEgV2dqwBODz1cA@mail.gmail.com\u003e",
+      "revId": "00523bd050f4954b5dcfdab3a2afb24c26706f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -222,5 +222,6 @@ static void __exit cam_isp_dev_exit_module(void)
 
 module_init(cam_isp_dev_init_module);
 module_exit(cam_isp_dev_exit_module);
+MODULE_DEVICE_TABLE(of, cam_isp_dt_match);
 MODULE_DESCRIPTION("MSM ISP driver");
 MODULE_LICENSE("GPL v2");

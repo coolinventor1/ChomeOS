@@ -1,4 +1,4 @@
-obj-$(CONFIG_QTI_SENSORS) += \
+obj-y += \
 	cam_actuator/ \
 	cam_cci/ \
 	cam_csiphy/ \

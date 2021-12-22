@@ -1,7 +1,10 @@
-config QTI_LRME
-	bool "Qualcomm LRME driver"
+config CAMX_LRME
+	tristate "Qualcomm LRME driver"
 	default n
-	depends on (QTI_CAMERA_SYNC && QTI_CAMERA_SMMU && QTI_CAMERA_CRM)
+	select CAMX_UTILS
+	select CAMX_DEBUG_UTIL
+	select CAMX_CORE
+	select CAMX_LRME_HW_MGR
 	help
 	  Say Y here to enable selecting module
 	  Support for the LRME engine

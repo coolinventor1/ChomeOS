@@ -636,6 +636,7 @@ void cam_cdm_util_dump_cmd_buf(
 		}
 	} while (buf_now <= cmd_buf_end);
 }
+EXPORT_SYMBOL(cam_cdm_util_dump_cmd_buf);
 
 static long cam_cdm_util_dump_reg_cont_cmd_v2(
 	uint32_t *cmd_buf_addr,
@@ -783,3 +784,4 @@ void cam_cdm_util_dump_cmd_bufs_v2(
 	} while (buf_now <= dump_info->src_end);
 
 }
+EXPORT_SYMBOL(cam_cdm_util_dump_cmd_bufs_v2);

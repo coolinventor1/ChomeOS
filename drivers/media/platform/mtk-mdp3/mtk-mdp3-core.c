@@ -45,7 +45,7 @@ static const struct mdp_platform_config mt8195_plat_cfg = {
 	.tdshp_dyn_contrast_version     = 2,
 	.mdp_version_8195               = true,
 	.mdp_version_6885               = true,
-	.support_dual_pipe              = true,
+	.support_dual_pipe              = false,
 	.gce_event_offset               = 0,
 };
 

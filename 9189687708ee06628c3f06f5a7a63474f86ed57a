@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b850117_f5a6d79f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-12-22T23:44:50Z",
+      "side": 1,
+      "message": "What exactly does this mean? How is throughput affected?",
+      "range": {
+        "startLine": 13,
+        "startChar": 26,
+        "endLine": 15,
+        "endChar": 66
+      },
+      "revId": "9189687708ee06628c3f06f5a7a63474f86ed57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0db0c6_c40617cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-12-22T23:44:50Z",
+      "side": 1,
+      "message": "Can you post some logs that indicate that the scan times are actually better now?",
+      "revId": "9189687708ee06628c3f06f5a7a63474f86ed57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d67cd7_a4f5aa76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-12-22T23:44:50Z",
+      "side": 1,
+      "message": "Can you also run wifi_perf to make sure that we don\u0027t see throughput drops?",
+      "revId": "9189687708ee06628c3f06f5a7a63474f86ed57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a074edb_55c32d12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-12-22T23:44:50Z",
+      "side": 1,
+      "message": "Sorry, I realized I had a few concerns before I let this go.",
+      "revId": "9189687708ee06628c3f06f5a7a63474f86ed57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

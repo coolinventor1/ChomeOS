@@ -67,6 +67,7 @@ bool cam_cdm_set_cam_hw_version(
 	}
 	return false;
 }
+EXPORT_SYMBOL(cam_cdm_set_cam_hw_version);
 
 bool cam_cdm_cpas_cb(uint32_t client_handle, void *userdata,
 	struct cam_cpas_irq_data *irq_data)
@@ -78,6 +79,7 @@ bool cam_cdm_cpas_cb(uint32_t client_handle, void *userdata,
 
 	return false;
 }
+EXPORT_SYMBOL(cam_cdm_cpas_cb);
 
 const
 struct cam_cdm_utils_ops *cam_cdm_get_ops(u32 ver,
@@ -115,6 +117,7 @@ struct cam_cdm_utils_ops *cam_cdm_get_ops(u32 ver,
 
 	return NULL;
 }
+EXPORT_SYMBOL(cam_cdm_get_ops);
 
 struct cam_cdm_bl_cb_request_entry *cam_cdm_find_request_by_bl_tag(
 	uint32_t tag, struct list_head *bl_list)
@@ -146,6 +149,7 @@ int cam_cdm_get_caps(void *hw_priv,
 
 	return -EINVAL;
 }
+EXPORT_SYMBOL(cam_cdm_get_caps);
 
 static int cam_cdm_find_free_client_slot(struct cam_cdm *hw)
 {
@@ -230,6 +234,7 @@ void cam_cdm_notify_clients(struct cam_hw_info *cdm_hw,
 		}
 	}
 }
+EXPORT_SYMBOL(cam_cdm_notify_clients);
 
 int cam_cdm_stream_ops_internal(void *hw_priv,
 	void *start_args, bool operation)
@@ -387,6 +392,7 @@ int cam_cdm_stream_start(void *hw_priv,
 	return rc;
 
 }
+EXPORT_SYMBOL(cam_cdm_stream_start);
 
 int cam_cdm_stream_stop(void *hw_priv,
 	void *start_args, uint32_t size)
@@ -400,6 +406,7 @@ int cam_cdm_stream_stop(void *hw_priv,
 	return rc;
 
 }
+EXPORT_SYMBOL(cam_cdm_stream_stop);
 
 int cam_cdm_process_cmd(void *hw_priv,
 	uint32_t cmd, void *cmd_args, uint32_t arg_size)
@@ -581,3 +588,4 @@ int cam_cdm_process_cmd(void *hw_priv,
 	}
 	return rc;
 }
+EXPORT_SYMBOL(cam_cdm_process_cmd);

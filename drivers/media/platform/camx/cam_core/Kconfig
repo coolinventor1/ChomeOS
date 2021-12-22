@@ -1,0 +1,5 @@
+config CAMX_CORE
+	select CAMX_SYNC
+	select CAMX_CRM
+	select CAMX_TRACE
+	tristate

@@ -1,6 +1,9 @@
-config QTI_EEPROM
-	bool "Camera EEPROM driver"
-	default y
+config CAMX_EEPROM
+	tristate "Camera EEPROM driver"
+	default n
+	select CAMX_SENSOR_IO
+	select CAMX_SENSOR_UTIL
+	select CAMX_CCI
 	help
 	  Say Y here to enable selecting module
 	  Support for the Camera eeprom driver

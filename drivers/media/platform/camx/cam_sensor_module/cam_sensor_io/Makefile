@@ -8,14 +8,5 @@ ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_req_mgr
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_smmu/
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_core/
 
-obj-$(CONFIG_QTI_SENSORS) += \
-	cam_sensor_io.o
-
-obj-$(CONFIG_QTI_CCI) += \
-	cam_sensor_qup_i2c.o
-
-obj-$(CONFIG_QTI_I2C) += \
-	cam_sensor_cci_i2c.o
-
-obj-$(CONFIG_QTI_SPI) += \
-	cam_sensor_spi.o
+camx_sensor_io-objs := cam_sensor_io.o cam_sensor_qup_i2c.o cam_sensor_cci_i2c.o cam_sensor_spi.o
+obj-$(CONFIG_CAMX_SENSOR_IO) += camx_sensor_io.o

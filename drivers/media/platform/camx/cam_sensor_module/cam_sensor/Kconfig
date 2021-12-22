@@ -1,0 +1,6 @@
+config CAMX_SENSOR
+	tristate "CAMX sensor"
+	select CAMX_SENSOR_IO
+	select CAMX_SENSOR_UTIL
+	select CAMX_CCI
+	default n

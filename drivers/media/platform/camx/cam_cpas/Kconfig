@@ -1,7 +1,8 @@
-config QTI_CPAS
-	bool "Qualcomm CPAS driver"
-	default y
-	depends on (QTI_CAMERA_SYNC && QTI_CAMERA_SMMU && QTI_CAMERA_CRM)
+config CAMX_CPAS
+	tristate "Qualcomm CPAS driver"
+	default n
+	select CAMX_UTILS
+	select CAMX_DEBUG_UTIL
 	depends on QCOM_CLK_RPMH
 	depends on INTERCONNECT_QCOM_SC7180
 	help

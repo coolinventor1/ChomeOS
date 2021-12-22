@@ -108,6 +108,7 @@ free_hw_intf:
 err:
 	return rc;
 }
+EXPORT_SYMBOL(cam_csid_ppi_probe);
 
 int cam_csid_ppi_remove(struct platform_device *pdev)
 {
@@ -129,6 +130,7 @@ int cam_csid_ppi_remove(struct platform_device *pdev)
 	kfree(ppi_hw_intf);
 	return 0;
 }
+EXPORT_SYMBOL(cam_csid_ppi_remove);
 
 int cam_csid_ppi_hw_init(struct cam_hw_intf **csid_ppi_hw,
 	uint32_t hw_idx)
@@ -145,4 +147,3 @@ int cam_csid_ppi_hw_init(struct cam_hw_intf **csid_ppi_hw,
 	return rc;
 }
 EXPORT_SYMBOL(cam_csid_ppi_hw_init);
-

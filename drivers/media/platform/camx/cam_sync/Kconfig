@@ -1,6 +1,7 @@
-config QTI_CAMERA_SYNC
-bool "Qualcomm camera SYNC driver"
-	default y
+config CAMX_SYNC
+tristate "Qualcomm camera SYNC driver"
+	select CAMX_UTILS
+	default n
 	help
 	  Say Y here to enable selecting module
 	  Support for camera drivers synchronization

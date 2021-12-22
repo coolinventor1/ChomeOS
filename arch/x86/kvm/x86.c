@@ -254,6 +254,8 @@ static struct kmem_cache *x86_fpu_cache;
 
 static struct kmem_cache *x86_emulator_cache;
 
+static struct eventfd_ctx *pm_notify_ctx;
+
 /*
  * When called, it means the previous get/set msr reached an invalid msr.
  * Return true if we want to ignore/silent this failed msr access.
@@ -3964,6 +3966,14 @@ long kvm_arch_dev_ioctl(struct file *filp,
 	}
 	case KVM_GET_MSRS:
 		r = msr_io(NULL, argp, do_get_msr_feature, 1);
+		break;
+	case KVM_PM_EVENTFD:
+		pm_notify_ctx = eventfd_ctx_fdget(arg);
+		if (IS_ERR(pm_notify_ctx)) {
+			r = PTR_ERR(pm_notify_ctx);
+			goto out;
+		}
+		r = 0;
 		break;
 	default:
 		r = -EINVAL;
@@ -8290,6 +8300,9 @@ int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 		ret = 0;
 		break;
 	case KVM_HC_SYSTEM_SUSPEND:
+		if (!static_cpu_has(X86_FEATURE_HYPERVISOR) &&
+			(pm_notify_ctx) && (a0 > PM_SUSPEND_ON))
+			eventfd_signal(pm_notify_ctx, a0);
 		ret = 0;
 		break;
 	default:

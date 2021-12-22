@@ -70,6 +70,24 @@
       "parentUuid": "e59fe863_9607e2db",
       "revId": "ea3170e9e7e3687d4404b99d63fa8d8b7b8e170b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "457c1853_71fa78ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-12-22T22:23:56Z",
+      "side": 1,
+      "message": "Sorry for the delay, yes upon further review I agree that patch is out of scope for this kernel. Thanks",
+      "parentUuid": "710f1d6d_ed1be6a8",
+      "revId": "ea3170e9e7e3687d4404b99d63fa8d8b7b8e170b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

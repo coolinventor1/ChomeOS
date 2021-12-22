@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91af50ed_695b6937",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474597
+      },
+      "writtenOn": "2021-12-22T20:49:30Z",
+      "side": 1,
+      "message": "Currently verifying by running `bb add -cl crrev.com/c/3310439 -cl crrev.com/c/513590/24 -cl crrev.com/c/3351560 chromeos/cq/cq-orchestrator`\n\nThe progress of these jobs should be compared to https://ci.chromium.org/ui/p/chromeos/builders/cq/grunt-cq/b8829056848301211985/overview\n\nIf the kernel is installed without Wbitwise-instead-of-logical warnings then this CL was successfull. ",
+      "revId": "ca422b0ca005a762bdd151413629d466d808780d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

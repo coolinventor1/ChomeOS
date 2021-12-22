@@ -2373,7 +2373,7 @@ static int mtk_dp_dt_parse_pdata(struct mtk_dp *mtk_dp,
 	mtk_dp->dp_tx_clk = devm_clk_get(dev, "faxi");
 	if (IS_ERR(mtk_dp->dp_tx_clk)) {
 		ret = PTR_ERR(mtk_dp->dp_tx_clk);
-		dev_err(dev, "Failed to get dptx clock: %d\n", ret);
+		dev_info(dev, "Failed to get dptx clock: %d\n", ret);
 		mtk_dp->dp_tx_clk = NULL;
 	}
 

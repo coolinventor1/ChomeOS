@@ -261,5 +261,6 @@ static void __exit cam_lrme_dev_exit_module(void)
 
 module_init(cam_lrme_dev_init_module);
 module_exit(cam_lrme_dev_exit_module);
+MODULE_DEVICE_TABLE(of, cam_lrme_dt_match);
 MODULE_DESCRIPTION("MSM LRME driver");
 MODULE_LICENSE("GPL v2");

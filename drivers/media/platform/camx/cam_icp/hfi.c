@@ -310,6 +310,7 @@ int hfi_cmd_ubwc_config(uint32_t *ubwc_cfg)
 
 	return 0;
 }
+EXPORT_SYMBOL(hfi_cmd_ubwc_config);
 
 int hfi_enable_ipe_bps_pc(bool enable, uint32_t core_info)
 {
@@ -483,7 +484,7 @@ void hfi_send_system_cmd(uint32_t type, uint64_t data, uint32_t size)
 		break;
 	}
 }
-
+EXPORT_SYMBOL(hfi_send_system_cmd);
 
 int hfi_get_hw_caps(void *query_buf)
 {

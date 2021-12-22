@@ -1,0 +1,6 @@
+config CAMX_CSIPHY
+	tristate "Camera CSIPHY"
+	default n
+	select CAMX_UTILS
+	select CAMX_DEBUG_UTIL
+	select CAMX_CPAS

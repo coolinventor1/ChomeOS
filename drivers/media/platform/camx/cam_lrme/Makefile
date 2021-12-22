@@ -9,5 +9,6 @@ ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_lrme/lrme_hw_mgr/
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_lrme/lrme_hw_mgr/lrme_hw
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_cpas/include/
 
-obj-$(CONFIG_SPECTRA_CAMERA) += lrme_hw_mgr/
-obj-$(CONFIG_SPECTRA_CAMERA) += cam_lrme_dev.o cam_lrme_context.o
+obj-y += lrme_hw_mgr/
+camx_lrme-objs := cam_lrme_dev.o cam_lrme_context.o
+obj-$(CONFIG_CAMX_LRME) += camx_lrme.o

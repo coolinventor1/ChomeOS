@@ -214,6 +214,7 @@ int32_t cam_create_device_hdl(struct cam_create_dev_hdl *hdl_data)
 	CAM_DBG(CAM_CRM, "%s: handle = %x", __func__, handle);
 	return handle;
 }
+EXPORT_SYMBOL(cam_create_device_hdl);
 
 int32_t cam_create_link_hdl(struct cam_create_dev_hdl *hdl_data)
 {
@@ -294,6 +295,7 @@ device_priv_fail:
 	spin_unlock_bh(&hdl_tbl_lock);
 	return NULL;
 }
+EXPORT_SYMBOL(cam_get_device_priv);
 
 void *cam_get_device_priv(int32_t dev_hdl)
 {
@@ -419,6 +421,7 @@ int cam_destroy_device_hdl(int32_t dev_hdl)
 	CAM_DBG(CAM_CRM, "%s: handle = %x", __func__, dev_hdl);
 	return cam_destroy_hdl(dev_hdl, HDL_TYPE_DEV);
 }
+EXPORT_SYMBOL(cam_destroy_device_hdl);
 
 int cam_destroy_link_hdl(int32_t dev_hdl)
 {

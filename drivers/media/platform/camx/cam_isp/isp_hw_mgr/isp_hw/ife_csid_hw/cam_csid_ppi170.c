@@ -55,5 +55,6 @@ static void __exit cam_csid_ppi170_exit_module(void)
 }
 
 module_init(cam_csid_ppi170_init_module);
+module_exit(cam_csid_ppi170_exit_module);
 MODULE_DESCRIPTION("CAM CSID_PPI170 driver");
 MODULE_LICENSE("GPL v2");

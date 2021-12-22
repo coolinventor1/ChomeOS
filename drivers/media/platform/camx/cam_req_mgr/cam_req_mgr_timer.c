@@ -28,6 +28,7 @@ void crm_timer_reset(struct cam_req_mgr_timer *crm_timer)
 	mod_timer(&crm_timer->sys_timer,
 		(jiffies + msecs_to_jiffies(crm_timer->expires)));
 }
+EXPORT_SYMBOL(crm_timer_reset);
 
 static void crm_timer_callback(struct timer_list *timer_data)
 {
@@ -88,6 +89,7 @@ int crm_timer_init(struct cam_req_mgr_timer **timer, int32_t expires,
 
 	return 0;
 }
+EXPORT_SYMBOL(crm_timer_init);
 
 void crm_timer_exit(struct cam_req_mgr_timer **timer)
 {
@@ -120,6 +122,7 @@ void crm_timer_exit(struct cam_req_mgr_timer **timer)
 	kmem_cache_free(mem_cachep, crm_timerp);
 	*timer = NULL;
 }
+EXPORT_SYMBOL(crm_timer_exit);
 
 int crm_timer_cache_create(struct tm_kmem_cache **tm_cache)
 {
@@ -160,6 +163,7 @@ int crm_timer_cache_create(struct tm_kmem_cache **tm_cache)
 
 	return 0;
 }
+EXPORT_SYMBOL(crm_timer_cache_create);
 
 void crm_timer_cache_destroy(void)
 {
@@ -181,3 +185,4 @@ void crm_timer_cache_destroy(void)
 end_destroy:
 	mutex_unlock(&tm_mutex);
 }
+EXPORT_SYMBOL(crm_timer_cache_destroy);

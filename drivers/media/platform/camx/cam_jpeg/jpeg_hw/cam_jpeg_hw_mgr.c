@@ -1650,6 +1650,7 @@ int cam_jpeg_get_iommu_hd(void)
 {
 	return g_jpeg_hw_mgr.iommu_hdl;
 }
+EXPORT_SYMBOL(cam_jpeg_get_iommu_hd);
 
 int cam_jpeg_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 	int *iommu_hdl)

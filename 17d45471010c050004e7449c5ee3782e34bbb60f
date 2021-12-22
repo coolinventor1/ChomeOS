@@ -16,6 +16,24 @@
       "message": "Note: to avoid the deferral you are observing you can stop using module_acpi_driver and instead define chromeos_privacy_screen_driver_init() and chromeos_privacy_screen_driver() functions and mark chromeos_privacy_screen_driver_init as subsys_initcall.\n\nSee for example drivers/video/backlight/aat2870_bl.c that wants to register itself before \"normal\" modules.",
       "revId": "17d45471010c050004e7449c5ee3782e34bbb60f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abca6ad9_25158b1d",
+        "filename": "drivers/platform/chrome/chromeos_privacy_screen.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-12-22T02:29:22Z",
+      "side": 1,
+      "message": "Ack. That is sort of what I had in the original version of this patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3289984but based on Gwendal\u0027s comments I changed it into the ACPI driver. I think lets go with what I have for now, Lets wait to see if it really turns out to be an issue. If it does, we now know what to do. \n\nQuestion: Do you know who is supposed to pick up this patch upstream (Who maintains drivers/platfroms/chrome)?",
+      "parentUuid": "5f61b352_7d7af2dc",
+      "revId": "17d45471010c050004e7449c5ee3782e34bbb60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

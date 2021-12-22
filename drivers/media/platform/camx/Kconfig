@@ -17,6 +17,9 @@ menuconfig SPECTRA_CAMERA
 
 if SPECTRA_CAMERA
 
+source "drivers/media/platform/camx/cam_core/Kconfig"
+source "drivers/media/platform/camx/cam_cdm/Kconfig"
+source "drivers/media/platform/camx/cam_utils/Kconfig"
 source "drivers/media/platform/camx/cam_sync/Kconfig"
 source "drivers/media/platform/camx/cam_smmu/Kconfig"
 source "drivers/media/platform/camx/cam_req_mgr/Kconfig"

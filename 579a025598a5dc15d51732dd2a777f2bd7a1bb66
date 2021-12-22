@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2514b2_f999471e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346692
+      },
+      "writtenOn": "2021-12-22T11:53:38Z",
+      "side": 1,
+      "message": "Merge approved in https://b.corp.google.com/issues/203921663#comment29",
+      "revId": "579a025598a5dc15d51732dd2a777f2bd7a1bb66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

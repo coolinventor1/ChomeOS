@@ -8293,6 +8293,10 @@ int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 		ret = 0;
 		break;
 	case KVM_HC_SYSTEM_SUSPEND:
+		if (a0 >= PM_SUSPEND_MIN && a0 < PM_SUSPEND_MAX) {
+			vcpu->arch.requested_suspend_state = a0;
+			kvm_make_request(KVM_REQ_HV_SUSPEND, vcpu);
+		}
 		ret = 0;
 		break;
 	default:
@@ -9111,6 +9115,15 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 		if (kvm_check_request(KVM_REQ_HV_EXIT, vcpu)) {
 			vcpu->run->exit_reason = KVM_EXIT_HYPERV;
 			vcpu->run->hyperv = vcpu->arch.hyperv.exit;
+			r = 0;
+			goto out;
+		}
+		if (kvm_check_request(KVM_REQ_HV_SUSPEND, vcpu)) {
+			vcpu->run->exit_reason = KVM_EXIT_SYSTEM_EVENT;
+			vcpu->run->system_event.type =
+				KVM_SYSTEM_EVENT_SUSPEND;
+			vcpu->run->system_event.flags =
+				vcpu->arch.requested_suspend_state;
 			r = 0;
 			goto out;
 		}

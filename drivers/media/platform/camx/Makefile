@@ -15,3 +15,4 @@ obj-$(CONFIG_QTI_ICP_A5) += cam_icp/
 obj-$(CONFIG_QTI_JPEG) += cam_jpeg/
 obj-$(CONFIG_QTI_LRME) += cam_lrme/
 obj-$(CONFIG_QTI_SENSORS) += cam_sensor_module/
+obj-$(CONFIG_SPECTRA_CAMERA) += camx_exports.o

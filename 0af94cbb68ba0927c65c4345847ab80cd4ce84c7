@@ -16,6 +16,23 @@
       "message": "Approved for M98, https://partnerissuetracker.corp.google.com/issues/204737150#comment18",
       "revId": "0af94cbb68ba0927c65c4345847ab80cd4ce84c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793da907_391d299d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2021-12-22T07:05:59Z",
+      "side": 1,
+      "message": "Approval at https://b.corp.google.com/issues/204737150#comment18",
+      "revId": "0af94cbb68ba0927c65c4345847ab80cd4ce84c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

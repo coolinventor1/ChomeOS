@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bece1a9b_2de6e58c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498576
+      },
+      "writtenOn": "2021-12-22T08:36:36Z",
+      "side": 1,
+      "message": "Update based on patchset25, only used for local build test, do not submit",
+      "revId": "2fb6bce0af74d0f7469fad1e3c407f3c37668a91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

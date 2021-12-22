@@ -11,6 +11,7 @@
  * GNU General Public License for more details.
  */
 
+#include <linux/module.h>
 #include <linux/string.h>
 #include <linux/types.h>
 #include <linux/slab.h>
@@ -34,6 +35,7 @@ int cam_common_util_get_string_index(const char **strings,
 
 	return -EINVAL;
 }
+EXPORT_SYMBOL(cam_common_util_get_string_index);
 
 uint32_t cam_common_util_remove_duplicate_arr(int32_t *arr, uint32_t num)
 {
@@ -56,9 +58,13 @@ uint32_t cam_common_util_remove_duplicate_arr(int32_t *arr, uint32_t num)
 
 	return wr_idx;
 }
+EXPORT_SYMBOL(cam_common_util_remove_duplicate_arr);
 
 ktime_t cam_common_util_get_curr_timestamp(void)
 {
 	return ktime_get_boottime();
 }
+EXPORT_SYMBOL(cam_common_util_get_curr_timestamp);
 
+MODULE_DESCRIPTION("Camera utilities driver");
+MODULE_LICENSE("GPL v2");

@@ -8,4 +8,5 @@ ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_icp/icp_hw/a5_hw
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_icp/fw_inc
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_cpas/include
 
-obj-$(CONFIG_SPECTRA_CAMERA) += a5_dev.o a5_core.o a5_soc.o
+camx_a5-objs := a5_dev.o a5_core.o a5_soc.o
+obj-$(CONFIG_CAMX_ICP) += camx_a5.o

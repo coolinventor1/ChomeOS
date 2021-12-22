@@ -1,0 +1,4 @@
+config CAMX_SENSOR_UTIL
+	select CAMX_UTILS
+	select CAMX_RES_MGR
+	tristate

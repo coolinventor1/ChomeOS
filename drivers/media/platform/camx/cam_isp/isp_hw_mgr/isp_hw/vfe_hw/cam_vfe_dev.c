@@ -134,6 +134,7 @@ free_vfe_hw_intf:
 end:
 	return rc;
 }
+EXPORT_SYMBOL(cam_vfe_probe);
 
 int cam_vfe_remove(struct platform_device *pdev)
 {
@@ -189,6 +190,7 @@ free_vfe_hw_intf:
 
 	return rc;
 }
+EXPORT_SYMBOL(cam_vfe_remove);
 
 int cam_vfe_hw_init(struct cam_hw_intf **vfe_hw, uint32_t hw_idx)
 {

@@ -1,0 +1,4 @@
+config CAMX_CCI
+	tristate
+	select CAMX_UTILS
+	select CAMX_CPAS

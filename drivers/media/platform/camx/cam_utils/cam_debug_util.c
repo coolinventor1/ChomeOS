@@ -109,6 +109,7 @@ const char *cam_get_module_name(unsigned int module_id)
 
 	return name;
 }
+EXPORT_SYMBOL(cam_get_module_name);
 
 void cam_debug_log(unsigned int module_id, const char *func, const int line,
 	const char *fmt, ...)
@@ -126,3 +127,7 @@ void cam_debug_log(unsigned int module_id, const char *func, const int line,
 		va_end(args);
 	}
 }
+EXPORT_SYMBOL(cam_debug_log);
+
+MODULE_DESCRIPTION("Camera debug util driver");
+MODULE_LICENSE("GPL v2");

@@ -420,6 +420,7 @@ void cam_smmu_set_client_page_fault_handler(int handle,
 	}
 	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 }
+EXPORT_SYMBOL(cam_smmu_set_client_page_fault_handler);
 
 void cam_smmu_unset_client_page_fault_handler(int handle, void *token)
 {
@@ -461,6 +462,7 @@ void cam_smmu_unset_client_page_fault_handler(int handle, void *token)
 			handle, iommu_cb_set.cb_info[idx].name);
 	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 }
+EXPORT_SYMBOL(cam_smmu_unset_client_page_fault_handler);
 
 static int cam_smmu_iommu_fault_handler(struct iommu_domain *domain,
 	struct device *dev, unsigned long iova,
@@ -1134,6 +1136,7 @@ int cam_smmu_get_io_region_info(int32_t smmu_hdl,
 
 	return 0;
 }
+EXPORT_SYMBOL(cam_smmu_get_io_region_info);
 
 int cam_smmu_get_region_info(int32_t smmu_hdl,
 	enum cam_smmu_region_id region_id,
@@ -1448,6 +1451,7 @@ int cam_smmu_map_ext_buff(struct sg_table *table, int handle,
 
 	return 0;
 }
+EXPORT_SYMBOL(cam_smmu_map_ext_buff);
 
 int cam_smmu_unmap_ext_buff(int handle,  dma_addr_t iova, size_t length,
 			    enum cam_smmu_region_id region_id)
@@ -1469,6 +1473,7 @@ int cam_smmu_unmap_ext_buff(int handle,  dma_addr_t iova, size_t length,
 
 	return 0;
 }
+EXPORT_SYMBOL(cam_smmu_unmap_ext_buff);
 
 static int cam_smmu_map_buffer_and_add_to_list(int idx, int dma_fd,
 	 enum dma_data_direction dma_dir, dma_addr_t *paddr_ptr,
@@ -2497,5 +2502,6 @@ static void __exit cam_smmu_exit_module(void)
 
 module_init(cam_smmu_init_module);
 module_exit(cam_smmu_exit_module);
+MODULE_DEVICE_TABLE(of, msm_cam_smmu_dt_match);
 MODULE_DESCRIPTION("MSM Camera SMMU driver");
 MODULE_LICENSE("GPL v2");

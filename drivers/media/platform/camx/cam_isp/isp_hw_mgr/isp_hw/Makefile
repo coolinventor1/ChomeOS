@@ -1,2 +1,2 @@
-obj-$(CONFIG_SPECTRA_CAMERA) += ife_csid_hw/
-obj-$(CONFIG_SPECTRA_CAMERA) += vfe_hw/
+obj-y += ife_csid_hw/
+obj-y += vfe_hw/

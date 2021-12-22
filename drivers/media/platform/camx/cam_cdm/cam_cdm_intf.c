@@ -429,6 +429,7 @@ int cam_cdm_intf_register_hw_cdm(struct cam_hw_intf *hw,
 
 	return rc;
 }
+EXPORT_SYMBOL(cam_cdm_intf_register_hw_cdm);
 
 int cam_cdm_intf_deregister_hw_cdm(struct cam_hw_intf *hw,
 	struct cam_cdm_private_dt_data *data, enum cam_cdm_type type,
@@ -578,5 +579,6 @@ static void __exit cam_cdm_intf_exit_module(void)
 
 module_init(cam_cdm_intf_init_module);
 module_exit(cam_cdm_intf_exit_module);
+MODULE_DEVICE_TABLE(of, msm_cam_cdm_intf_dt_match);
 MODULE_DESCRIPTION("MSM Camera CDM Intf driver");
 MODULE_LICENSE("GPL v2");

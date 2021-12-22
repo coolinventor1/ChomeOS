@@ -185,6 +185,7 @@ platform_enable_failed:
 
 	return rc;
 }
+EXPORT_SYMBOL(cam_cci_init);
 
 void cam_cci_soc_remove(struct platform_device *pdev,
 	struct cci_device *cci_dev)
@@ -417,3 +418,4 @@ int cam_cci_soc_release(struct cci_device *cci_dev)
 
 	return rc;
 }
+EXPORT_SYMBOL(cam_cci_soc_release);

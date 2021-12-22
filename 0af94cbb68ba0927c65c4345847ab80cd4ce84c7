@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be67fc01_0cf51466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2021-12-22T02:33:10Z",
+      "side": 1,
+      "message": "Approved for M98, https://partnerissuetracker.corp.google.com/issues/204737150#comment18",
+      "revId": "0af94cbb68ba0927c65c4345847ab80cd4ce84c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

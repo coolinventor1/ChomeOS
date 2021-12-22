@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f61b352_7d7af2dc",
+        "filename": "drivers/platform/chrome/chromeos_privacy_screen.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-12-22T02:14:39Z",
+      "side": 1,
+      "message": "Note: to avoid the deferral you are observing you can stop using module_acpi_driver and instead define chromeos_privacy_screen_driver_init() and chromeos_privacy_screen_driver() functions and mark chromeos_privacy_screen_driver_init as subsys_initcall.\n\nSee for example drivers/video/backlight/aat2870_bl.c that wants to register itself before \"normal\" modules.",
+      "revId": "17d45471010c050004e7449c5ee3782e34bbb60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

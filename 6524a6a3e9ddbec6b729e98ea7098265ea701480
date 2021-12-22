@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "666f36eb_03c6f824",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2021-12-22T02:33:42Z",
+      "side": 1,
+      "message": "Merge approved for M97. https://partnerissuetracker.corp.google.com/issues/204737150#comment19",
+      "revId": "6524a6a3e9ddbec6b729e98ea7098265ea701480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

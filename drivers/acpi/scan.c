@@ -15,8 +15,13 @@
 #include <linux/nls.h>
 #include <linux/dma-mapping.h>
 #include <linux/platform_data/x86/apple.h>
+<<<<<<< HEAD   (6ac8a6 CHROMIUM: Merge 'v5.4.278' into chromeos-5.4)
 
 #include <asm/pgtable.h>
+=======
+#include <linux/pgtable.h>
+#include <linux/crc32.h>
+>>>>>>> CHANGE (017284 BACKPORT: FROMGIT: acpi: Store CRC-32 hash of the _PLD in st)
 
 #include "internal.h"
 
@@ -645,6 +650,18 @@ static int acpi_device_set_name(struct acpi_device *device,
 	dev_set_name(&device->dev, "%s:%02x", acpi_device_bus_id->bus_id, result);
 	return 0;
 }
+static void acpi_store_pld_crc(struct acpi_device *adev)
+{
+	struct acpi_pld_info *pld;
+	acpi_status status;
+
+	status = acpi_get_physical_device_location(adev->handle, &pld);
+	if (ACPI_FAILURE(status))
+		return;
+
+	adev->pld_crc = crc32(~0, pld, sizeof(*pld));
+	ACPI_FREE(pld);
+}
 
 int acpi_device_add(struct acpi_device *device,
 		    void (*release)(struct device *))
@@ -715,6 +732,9 @@ int acpi_device_add(struct acpi_device *device,
 
 	if (device->wakeup.flags.valid)
 		list_add_tail(&device->wakeup_list, &acpi_wakeup_device_list);
+
+	acpi_store_pld_crc(device);
+
 	mutex_unlock(&acpi_device_lock);
 
 	if (device->parent)

@@ -1173,6 +1173,35 @@ static const struct panel_desc boe_nv110wtm_n61 = {
 	},
 };
 
+static const struct drm_display_mode boe_nv116whm_n45_modes = {
+	.clock = 70200,
+	.hdisplay = 1366,
+	.hsync_start = 1366 + 38,
+	.hsync_end = 1366 + 38 + 22,
+	.htotal = 1366 + 38 + 22 + 40,
+	.vdisplay = 768,
+	.vsync_start = 768 + 4,
+	.vsync_end = 768 + 4 + 4,
+	.vtotal = 768 + 4 + 4 + 22,
+	.vrefresh = 60,
+	.flags = DISPLAY_FLAGS_VSYNC_LOW | DISPLAY_FLAGS_HSYNC_LOW,
+};
+
+static const struct panel_desc boe_nv116whm_n45 = {
+	.modes = &boe_nv116whm_n45_modes,
+	.num_modes = 1,
+	.bpc = 6,
+	.size = {
+		.width = 256,
+		.height = 144,
+	},
+	.delay = {
+		.prepare_to_enable = 50,
+		.hpd_absent = 150,
+		.unprepare = 500,
+	},
+};
+
 /* Also used for boe_nv133fhm_n62 */
 static const struct drm_display_mode boe_nv133fhm_n61_modes = {
 	.clock = 147840,
@@ -1396,6 +1425,32 @@ static const struct drm_display_mode kingdisplay_kd116n21_30nv_a010_mode = {
 
 static const struct panel_desc kingdisplay_kd116n21_30nv_a010 = {
 	.modes = &kingdisplay_kd116n21_30nv_a010_mode,
+	.num_modes = 1,
+	.bpc = 6,
+	.size = {
+		.width = 256,
+		.height = 144,
+	},
+	.delay = {
+		.hpd_absent = 200,
+	},
+};
+
+static const struct drm_display_mode kingdisplay_kd116n29_30nk_c007_mode = {
+	.clock = 72900,
+	.hdisplay = 1366,
+	.hsync_start = 1366 + 40,
+	.hsync_end = 1366 + 40 + 32,
+	.htotal = 1366 + 40 + 32 + 62,
+	.vdisplay = 768,
+	.vsync_start = 768 + 5,
+	.vsync_end = 768 + 5 + 5,
+	.vtotal = 768 + 5 + 5 + 32,
+	.flags = DRM_MODE_FLAG_NVSYNC | DRM_MODE_FLAG_NHSYNC,
+};
+
+static const struct panel_desc kingdisplay_kd116n29_30nk_c007 = {
+	.modes = &kingdisplay_kd116n29_30nk_c007_mode,
 	.num_modes = 1,
 	.bpc = 6,
 	.size = {
@@ -1657,6 +1712,32 @@ static const struct panel_desc starry_kr122ea0sra = {
 	},
 };
 
+static const struct drm_display_mode starry_2081116HHD028001_51D_mode = {
+	.clock = 81000,
+	.hdisplay = 1366,
+	.hsync_start = 1366 + 40,
+	.hsync_end = 1366 + 40 + 32,
+	.htotal = 1366 + 40 + 32 + 62,
+	.vdisplay = 768,
+	.vsync_start = 768 + 5,
+	.vsync_end = 768 + 5 + 5,
+	.vtotal = 768 + 5 + 5 + 122,
+	.flags = DRM_MODE_FLAG_NVSYNC | DRM_MODE_FLAG_NHSYNC,
+};
+
+static const struct panel_desc starry_2081116HHD028001_51D = {
+	.modes = &starry_2081116HHD028001_51D_mode,
+	.num_modes = 1,
+	.bpc = 6,
+	.size = {
+		.width = 256,
+		.height = 144,
+	},
+	.delay = {
+	.hpd_absent = 200,
+	},
+};
+
 static const struct of_device_id platform_of_match[] = {
 	{
 		/* Must be first */
@@ -1689,6 +1770,9 @@ static const struct of_device_id platform_of_match[] = {
 		.compatible = "boe,nv110wtm-n61",
 		.data = &boe_nv110wtm_n61,
 	}, {
+		.compatible = "boe,boe_nv116whm-n45",
+		.data = &boe_nv116whm_n45,
+	}, {
 		.compatible = "boe,nv133fhm-n61",
 		.data = &boe_nv133fhm_n61,
 	}, {
@@ -1715,6 +1799,9 @@ static const struct of_device_id platform_of_match[] = {
 	}, {
 		.compatible = "kingdisplay,kd116n21-30nv-a010",
 		.data = &kingdisplay_kd116n21_30nv_a010,
+	}, {
+		.compatible = "kingdisplay,kd116n29-30nk-c007",
+		.data = &kingdisplay_kd116n29_30nk_c007,
 	}, {
 		.compatible = "lg,lp079qx1-sp0v",
 		.data = &lg_lp079qx1_sp0v,
@@ -1745,6 +1832,9 @@ static const struct of_device_id platform_of_match[] = {
 	}, {
 		.compatible = "starry,kr122ea0sra",
 		.data = &starry_kr122ea0sra,
+	}, {
+		.compatible = "starry,2081116HHD028001-51D",
+		.data = &starry_2081116HHD028001_51D,
 	}, {
 		/* sentinel */
 	}
@@ -1792,10 +1882,14 @@ static const struct edp_panel_entry edp_panels[] = {
 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x07d1, &boe_nv133fhm_n61.delay, "NV133FHM-N61"),
 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x082d, &boe_nv133fhm_n61.delay, "NV133FHM-N62"),
 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x098d, &boe_nv110wtm_n61.delay, "NV110WTM-N61"),
+	EDP_PANEL_ENTRY('B', 'O', 'E', 0x0a5d, &boe_nv116whm_n45.delay, "NV116WHM-N45"),
 
 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x114c, &innolux_n116bca_ea1.delay, "N116BCA-EA1"),
 
 	EDP_PANEL_ENTRY('K', 'D', 'B', 0x0624, &kingdisplay_kd116n21_30nv_a010.delay, "116N21-30NV-A010"),
+	EDP_PANEL_ENTRY('K', 'D', 'B', 0x1120, &kingdisplay_kd116n29_30nk_c007.delay, "116N29-30NK-C007"),
+
+	EDP_PANEL_ENTRY('S', 'T', 'A', 0x0100, &starry_2081116HHD028001_51D.delay, "2081116HHD028001-51D"),
 
 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x154c, &delay_200_500_p2e100, "LQ116M1JW10"),
 

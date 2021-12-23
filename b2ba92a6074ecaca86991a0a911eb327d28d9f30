@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e246dbb9_c2681506",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-23T03:33:20Z",
+      "side": 1,
+      "message": "Use:\n\"See https://crrev.com/c/3346762.\"",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "b2ba92a6074ecaca86991a0a911eb327d28d9f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1246,7 +1246,7 @@
 			     "mediatek,mt8183-disp-rdma";
 		reg = <0 0x1401f000 0 0x1000>;
 		interrupts = <GIC_SPI 308 IRQ_TYPE_LEVEL_HIGH>;
-		clocks = <&mmsys CLK_MM_DISP_RDMA0>;
+		clocks = <&mmsys CLK_MM_DISP_RDMA1>;
 		mediatek,gce-client-reg = <&gce SUBSYS_1401XXXX 0xf000 0x1000>;
 		iommus = <&iommu_mm IOMMU_PORT_L1_DISP_RDMA1>;
 	};

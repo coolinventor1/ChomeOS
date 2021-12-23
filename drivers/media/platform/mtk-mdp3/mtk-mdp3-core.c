@@ -1373,32 +1373,11 @@ static int mdp_remove(struct platform_device *pdev)
 
 static int __maybe_unused mdp_suspend(struct device *dev)
 {
-	struct mdp_dev *mdp = dev_get_drvdata(dev);
-	int ret;
-
-	atomic_set(&mdp->suspended, 1);
-
-	if (atomic_read(&mdp->job_count)) {
-		ret = wait_event_timeout(mdp->callback_wq,
-					 !atomic_read(&mdp->job_count),
-					 2 * HZ);
-		if (ret == 0) {
-			dev_err(dev,
-				"%s:flushed cmdq task incomplete, count=%d\n",
-				__func__, atomic_read(&mdp->job_count));
-			return -EBUSY;
-		}
-	}
-
 	return 0;
 }
 
 static int __maybe_unused mdp_resume(struct device *dev)
 {
-	struct mdp_dev *mdp = dev_get_drvdata(dev);
-
-	atomic_set(&mdp->suspended, 0);
-
 	return 0;
 }
 

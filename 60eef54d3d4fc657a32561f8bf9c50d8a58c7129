@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef02af7_c8e11c21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-12-23T06:06:42Z",
+      "side": 1,
+      "message": "Changed CONFIG_PRINTK_CALLER\u003dn to pass tast.arc.VMPstoreDump. (I\u0027m also creating a tast-test CL to fix the pattern checked in the test, but for a short term solution.)",
+      "revId": "60eef54d3d4fc657a32561f8bf9c50d8a58c7129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22127d8b_24fedbd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-12-23T01:37:37Z",
+      "side": 1,
+      "message": "Conflict:\n  arch/arm/Kconfig.debug: caused by the v4.19.222 patch \"b182bc713942 ARM: 8800/1: use choice for kernel unwinders\",which is already in chromeos-v4.19 branch (5884a0c4dfee), and the UPSTREAM patches (84dd61f2898b, ff05e813773e) applied to chromeos branch.\n  resolution: Since the change of b182bc713942 in stable release is the same as that in chromeos branch, keep using the HEAD version, do nothing.\n",
+      "revId": "198477fcb515950cffeaf3e527da53662cdb96cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

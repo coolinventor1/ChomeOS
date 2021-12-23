@@ -105,6 +105,23 @@
       "message": "Please mark V+1 once validation is complete",
       "revId": "ea3170e9e7e3687d4404b99d63fa8d8b7b8e170b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec56a71b_e2c6cc53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-12-23T18:11:42Z",
+      "side": 1,
+      "message": "waiting on V+1 before submission",
+      "revId": "ea3170e9e7e3687d4404b99d63fa8d8b7b8e170b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

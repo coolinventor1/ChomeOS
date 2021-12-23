@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee1ef08_f41c2ad6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-12-23T10:47:58Z",
+      "side": 1,
+      "message": "Hi Rajat,\n\nThanks for uploading the patch. You\u0027re probably familiar with this, but just in case you aren\u0027t: upstream patches generally have a tag (FROMLIST/FROMGIT/UPSTREAM etc) to help trace their origin (https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you has some more details).\n\nCould you kindly re-upload this using the right tags (as well as BUG and TEST lines)? the helper script fromupstream.py in the Chromium OS source can help with this.",
+      "revId": "c5105bfd87d64b6373df5298576078b413df89dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

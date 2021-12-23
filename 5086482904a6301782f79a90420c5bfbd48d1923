@@ -16,6 +16,24 @@
       "message": "Seems this CL cause strongbad factory branch build break.\nfatal error: ^[[0m^[[1m\n      \u0027../codecs/rt5682s.h\u0027 file not found",
       "revId": "5086482904a6301782f79a90420c5bfbd48d1923",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4ec92f_d8a65d62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2021-12-23T11:37:37Z",
+      "side": 1,
+      "message": "Hi Knox Chiou\nSorry, the factory branch still lacks the driver code for rt5682s audio codec.\nWe are trying to cherry-pick this CL.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3354755",
+      "parentUuid": "66668809_db0c902c",
+      "revId": "5086482904a6301782f79a90420c5bfbd48d1923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

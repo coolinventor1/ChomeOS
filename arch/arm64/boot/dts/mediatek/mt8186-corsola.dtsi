@@ -478,6 +478,14 @@
 		};
 	};
 
+	ps8640_pins: ps8640_pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO96__FUNC_GPIO96>,
+				 <PINMUX_GPIO98__FUNC_GPIO98>;
+			output-low;
+		};
+	};
+
 	trackpad_pins: trackpad-pins {
 		trackpad_int {
 			pinmux = <PINMUX_GPIO11__FUNC_GPIO11>;

@@ -772,3 +772,5 @@
 		mtk,rpmsg-name = "cros-ec-rpmsg";
 	};
 };
+
+#include <arm/cros-ec-keyboard.dtsi>

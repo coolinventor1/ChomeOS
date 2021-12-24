@@ -88,7 +88,7 @@
 	};
 
 	/* dp bridge anx7625bh regulators config */
-	pp1200_mipibrdg_dp: pp1200-mipibrdg-dp {
+	/*pp1200_mipibrdg_dp: pp1200-mipibrdg-dp {
 		compatible = "regulator-fixed";
 		regulator-name = "pp1200_mipibrdg_dp";
 		pinctrl-names = "default";
@@ -122,7 +122,7 @@
 		regulator-boot-on;
 
 		gpio = <&pio 38 GPIO_ACTIVE_HIGH>;
-	};
+	};*/
 
 	usb_p0_vbus: regulator@0 {
 		compatible = "regulator-fixed";
@@ -563,7 +563,8 @@
 		pins1 {
 			pinmux = <PINMUX_GPIO176__FUNC_GPIO176>,
 				 <PINMUX_GPIO177__FUNC_GPIO177>;
-			output-low;
+			/*output-low;*/
+			output-high;
 		};
 		pins2 {
 			pinmux = <PINMUX_GPIO5__FUNC_GPIO5>;
@@ -571,7 +572,7 @@
 			bias-pull-up;
 		};
 	};
-
+/*
 	pp1200_mipibrdg_dp_en: pp1200-mipibrdg-dp-en {
 		pins1 {
 			pinmux = <PINMUX_GPIO36__FUNC_GPIO36>;
@@ -591,7 +592,7 @@
 			pinmux = <PINMUX_GPIO38__FUNC_GPIO38>;
 			output-low;
 		};
-	};
+	};*/
 };
 
 &i2c0 {

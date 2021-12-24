@@ -491,11 +491,6 @@
 				 <PINMUX_GPIO98__FUNC_GPIO98>;
 			output-low;
 		};
-		pins2 {
-			pinmux = <PINMUX_GPIO4__FUNC_GPIO4>;
-			input-enable;
-			bias-pull-up;
-		};
 	};
 
 	trackpad_pins: trackpad-pins {

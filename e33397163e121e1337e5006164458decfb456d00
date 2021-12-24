@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2de7b46_c8b34e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2021-12-24T06:36:37Z",
+      "side": 1,
+      "message": "Andy and Arec,\n\nCould you try this patch on Redrix?  If it can help, I will upstream it ASAP.",
+      "revId": "e33397163e121e1337e5006164458decfb456d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -122,6 +122,24 @@
       "message": "waiting on V+1 before submission",
       "revId": "ea3170e9e7e3687d4404b99d63fa8d8b7b8e170b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "548b2a1f_512fad92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161409
+      },
+      "writtenOn": "2021-12-24T02:41:11Z",
+      "side": 1,
+      "message": "Hi Curtis,\nThanks for reviewing. We will wait for Quanta team to verify it.",
+      "parentUuid": "ec56a71b_e2c6cc53",
+      "revId": "ea3170e9e7e3687d4404b99d63fa8d8b7b8e170b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

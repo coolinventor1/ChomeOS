@@ -16,6 +16,24 @@
       "message": "Andy and Arec,\n\nCould you try this patch on Redrix?  If it can help, I will upstream it ASAP.",
       "revId": "e33397163e121e1337e5006164458decfb456d00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c66009_57f38fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474245
+      },
+      "writtenOn": "2021-12-24T08:00:31Z",
+      "side": 1,
+      "message": "Hi BingBu,\n\nThis issue can\u0027t be seen after applying this patch on Redrix device.\n\nThanks,\nBRs,\nArec Kao",
+      "parentUuid": "a2de7b46_c8b34e10",
+      "revId": "e33397163e121e1337e5006164458decfb456d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

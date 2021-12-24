@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7962ff9b_5e14c9a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1440003
+      },
+      "writtenOn": "2021-12-24T05:15:18Z",
+      "side": 1,
+      "message": "The throughput here refers to throughput when scanning.\nThroughput during scan is affected by the time we spend on operating channel, where we send/receive data. The more often we go back to the op channel, the longer each scan takes.\nSince the objective is to reduce scan time, we cut the time on op and thus affects throughput more.\nTo give you a rough idea, when receiving traffic for 1 minute and we perform scan 1 time.\n* sw_scan might spend 10s(on scan) with 60Mbps and other 50 seconds with 100Mbps.\n* hw_scan might spend 5s(on scan) with 20Mbps and other 55 seconds with 100Mbps.",
+      "parentUuid": "3b850117_f5a6d79f",
+      "range": {
+        "startLine": 13,
+        "startChar": 26,
+        "endLine": 15,
+        "endChar": 66
+      },
+      "revId": "9189687708ee06628c3f06f5a7a63474f86ed57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a0db0c6_c40617cd",
@@ -72,6 +96,24 @@
       "side": 1,
       "message": "I will do that.",
       "parentUuid": "81d67cd7_a4f5aa76",
+      "revId": "9189687708ee06628c3f06f5a7a63474f86ed57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ffbd91c_6c502f8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1440003
+      },
+      "writtenOn": "2021-12-24T05:15:18Z",
+      "side": 1,
+      "message": "Please note that the regulation determines channel behavior then affects the time we stay on each channel, so the scan time might vary depending on the connected AP/platform regulation.\nOn octopus with kernel 4.14, connect to an AP then turn on UI to let it scan for a while.\nOutput from command: cat /var/log/net.log | grep \"Scan completed\"\n\n2021-12-24T04:01:34.633304Z DEBUG wpa_supplicant[717]: wlan0: Scan completed in 4.021585 seconds\n2021-12-24T04:01:44.654644Z DEBUG wpa_supplicant[717]: wlan0: Scan completed in 4.036906 seconds\n2021-12-24T04:01:54.646944Z DEBUG wpa_supplicant[717]: wlan0: Scan completed in 4.033812 seconds\n2021-12-24T04:02:04.640494Z DEBUG wpa_supplicant[717]: wlan0: Scan completed in 4.018602 seconds\n2021-12-24T04:02:14.655255Z DEBUG wpa_supplicant[717]: wlan0: Scan completed in 4.038935 seconds\n2021-12-24T04:02:24.656373Z DEBUG wpa_supplicant[717]: wlan0: Scan completed in 4.034449 seconds\n2021-12-24T04:02:34.657684Z DEBUG wpa_supplicant[717]: wlan0: Scan completed in 4.035736 seconds\n2021-12-24T04:02:44.654591Z DEBUG wpa_supplicant[717]: wlan0: Scan completed in 4.036469 seconds\n2021-12-24T04:02:54.612880Z DEBUG wpa_supplicant[717]: wlan0: Scan completed in 3.994483 seconds",
+      "parentUuid": "2a0db0c6_c40617cd",
       "revId": "9189687708ee06628c3f06f5a7a63474f86ed57a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

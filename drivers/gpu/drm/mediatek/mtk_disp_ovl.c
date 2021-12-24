@@ -7,6 +7,7 @@
 
 #include <linux/clk.h>
 #include <linux/component.h>
+#include <drm/drm_print.h>
 #include <linux/module.h>
 #include <linux/of_device.h>
 #include <linux/of_irq.h>
@@ -89,8 +90,10 @@ static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 	/* Clear frame completion interrupt */
 	writel(0x0, priv->regs + DISP_REG_OVL_INTSTA);
 
-	if (!priv->vblank_cb)
+	if (!priv->vblank_cb) {
+		DRM_INFO("vblank already disabled!!\n");
 		return IRQ_NONE;
+	}
 
 	priv->vblank_cb(priv->vblank_cb_data);
 
@@ -103,8 +106,11 @@ void mtk_ovl_enable_vblank(struct device *dev,
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 
+	DRM_INFO("%s\n", __func__);
+
 	ovl->vblank_cb = vblank_cb;
 	ovl->vblank_cb_data = vblank_cb_data;
+
 	writel(0x0, ovl->regs + DISP_REG_OVL_INTSTA);
 	writel_relaxed(OVL_FME_CPL_INT, ovl->regs + DISP_REG_OVL_INTEN);
 }
@@ -113,8 +119,11 @@ void mtk_ovl_disable_vblank(struct device *dev)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 
+	DRM_INFO("%s\n", __func__);
+
 	ovl->vblank_cb = NULL;
 	ovl->vblank_cb_data = NULL;
+
 	writel_relaxed(0x0, ovl->regs + DISP_REG_OVL_INTEN);
 }
 
@@ -122,12 +131,16 @@ int mtk_ovl_clk_enable(struct device *dev)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 
+	DRM_INFO("%s\n", __func__);
+
 	return clk_prepare_enable(ovl->clk);
 }
 
 void mtk_ovl_clk_disable(struct device *dev)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+
+	DRM_INFO("%s\n", __func__);
 
 	clk_disable_unprepare(ovl->clk);
 }

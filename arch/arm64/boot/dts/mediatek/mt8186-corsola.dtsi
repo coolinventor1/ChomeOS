@@ -599,6 +599,14 @@
 		};
 	};
 
+	ps8640_pins: ps8640_pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO96__FUNC_GPIO96>,
+				 <PINMUX_GPIO98__FUNC_GPIO98>;
+			output-low;
+		};
+	};
+
 	pwm0_gpio_def_cfg: pwm0default {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO97__FUNC_DISP_PWM>;

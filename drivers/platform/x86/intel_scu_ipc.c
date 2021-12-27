@@ -233,16 +233,18 @@ static inline u32 ipc_data_readl(struct intel_scu_ipc_dev *scu, u32 offset)
 static inline int busy_loop(struct intel_scu_ipc_dev *scu)
 {
 	unsigned long end = jiffies + IPC_TIMEOUT;
+	u32 status;
 
 	do {
-		u32 status;
-
 		status = ipc_read_status(scu);
 		if (!(status & IPC_STATUS_BUSY))
-			return (status & IPC_STATUS_ERR) ? -EIO : 0;
+			if(!(status & IPC_STATUS_ERR))	return 0;
 
 		usleep_range(50, 100);
 	} while (time_before(jiffies, end));
+
+	if(status & IPC_STATUS_BUSY)	return -EBUSY;
+	if(status & IPC_STATUS_ERR)	return -EIO;
 
 	return -ETIMEDOUT;
 }

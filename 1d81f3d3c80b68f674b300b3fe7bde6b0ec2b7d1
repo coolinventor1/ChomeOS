@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96b5ef2_b3d650d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-12-27T02:22:49Z",
+      "side": 1,
+      "message": "Not sure why we\u0027re having such a hard time with Drallion - looks like an infra issue? I\u0027ll wait a few more days but will just chomp the CL if it doesn\u0027t get better as I don\u0027t see how it could break the CQ.",
+      "revId": "1d81f3d3c80b68f674b300b3fe7bde6b0ec2b7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cbe9775_770cf0f5",
@@ -14,6 +31,29 @@
       "writtenOn": "2021-12-16T05:01:24Z",
       "side": 1,
       "message": "I think you can merge this test into the next if statement, but your call.",
+      "revId": "1d81f3d3c80b68f674b300b3fe7bde6b0ec2b7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce71f553_632d8afc",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-12-27T02:22:49Z",
+      "side": 1,
+      "message": "Just noticed you can remove this test, because the only case where frame can be NULL is if fmt-\u003edesc.num_frames \u003d\u003d 0. In this case the condition above will also be true, so we can also fold it into this statement.",
+      "range": {
+        "startLine": 410,
+        "startChar": 6,
+        "endLine": 410,
+        "endChar": 18
+      },
       "revId": "1d81f3d3c80b68f674b300b3fe7bde6b0ec2b7d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,8 @@
 #include <linux/platform_device.h>
 #include <linux/types.h>
 
+#include <linux/pm_runtime.h>
+
 #include <video/videomode.h>
 
 #include <drm/drm_atomic_helper.h>
@@ -418,25 +420,35 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 {
 	int ret;
 
-	printk("mtk_dpi_power_on +");
+	printk("mtk_dpi_power_on +, dpi is %d", dpi !=NULL);
 	if (++dpi->refcount != 1)
 		return 0;
+	ret = pm_runtime_get_sync(dpi->dev);
+	if (ret < 0)
+		printk("Failed to enable power domain: %d\n", ret);
 
+	printk("%s %d\n", __FUNCTION__, __LINE__);
 	ret = clk_prepare_enable(dpi->engine_clk);
 	if (ret) {
 		dev_err(dpi->dev, "Failed to enable engine clock: %d\n", ret);
 		goto err_refcount;
 	}
+	printk("%s %d\n", __FUNCTION__, __LINE__);
 
 	ret = clk_prepare_enable(dpi->pixel_clk);
 	if (ret) {
 		dev_err(dpi->dev, "Failed to enable pixel clock: %d\n", ret);
 		goto err_pixel;
 	}
+	printk("%s %d\n", __FUNCTION__, __LINE__);
 
 	if (dpi->pinctrl && dpi->pins_dpi)
 		pinctrl_select_state(dpi->pinctrl, dpi->pins_dpi);
-
+	//printk("%s %d\n", __FUNCTION__, __LINE__);
+	//pr_info("DPI_INTEN 0x%x\n", readl(dpi->regs + DPI_INTEN));
+	//pr_info("DPI_INTSTA 0x%x\n", readl(dpi->regs + DPI_INTSTA));
+	printk("%s %d\n", __FUNCTION__, __LINE__);
+	//return 0;
 	mtk_dpi_enable(dpi);
 	printk("mtk_dpi_power_on -");
 	return 0;
@@ -485,6 +497,8 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 
 	dev_info(dpi->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
 		pll_rate, vm.pixelclock);
+
+	//return 0;
 
 	limit.c_bottom = 0x0010;
 	limit.c_top = 0x0FE0;
@@ -657,10 +671,11 @@ static void mtk_dpi_bridge_disable(struct drm_bridge *bridge)
 static void mtk_dpi_bridge_enable(struct drm_bridge *bridge)
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
-	printk("mtk_dpi_bridge_enable +");
+	printk("mtk_dpi_bridge_enable 1");
 	mtk_dpi_power_on(dpi);
+	printk("mtk_dpi_bridge_enable 2");
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
-	printk("mtk_dpi_bridge_enable -");
+	printk("mtk_dpi_bridge_enable 3");
 }
 
 static enum drm_mode_status
@@ -911,6 +926,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	}
 
 	dev_info(dev, "Found bridge node: %pOF\n", dpi->next_bridge->of_node);
+
+	pm_runtime_enable(dev);
 
 	platform_set_drvdata(pdev, dpi);
 

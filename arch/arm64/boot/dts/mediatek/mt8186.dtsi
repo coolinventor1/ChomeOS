@@ -1308,11 +1308,11 @@
 	disp_dpi: dpi@1400a000 {
 		compatible = "mediatek,mt8186-dpi";
 		reg = <0 0x1400a000 0 0x1000>;
-		interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_LOW>;
 		power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
 		clocks = <&mmsys CLK_MM_DISP_DPI>,
-			<&mmsys CLK_MM_DISP_DPI>,
-			<&apmixedsys CLK_APMIXED_TVDPLL>;
+			<&topckgen CLK_TOP_DPI>,
+			<&topckgen CLK_TOP_DPI>;
 		clock-names = "pixel", "engine", "pll";
 	};
 

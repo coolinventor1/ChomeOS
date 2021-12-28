@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66db2242_1c6970b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-12-28T05:33:14Z",
+      "side": 1,
+      "message": "This will be merged after ag/16544830 and crrev/c/3358440 to fix the plane number issue once and for all. PTAL!",
+      "revId": "9362802680d3738072d7994eb8037a5826258242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c6bb05_6dbc69d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2021-12-28T11:54:20Z",
+      "side": 1,
+      "message": "I think this is infra issue. Some people in our team are experiencing similar problems.",
+      "parentUuid": "d96b5ef2_b3d650d4",
+      "revId": "1d81f3d3c80b68f674b300b3fe7bde6b0ec2b7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cbe9775_770cf0f5",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01981d4_50c3a956",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2021-12-28T11:54:20Z",
+      "side": 1,
+      "message": "Personally I prefer not to wrap if conditions :)",
+      "parentUuid": "8cbe9775_770cf0f5",
+      "revId": "1d81f3d3c80b68f674b300b3fe7bde6b0ec2b7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce71f553_632d8afc",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-12-27T02:22:49Z",
       "side": 1,
       "message": "Just noticed you can remove this test, because the only case where frame can be NULL is if fmt-\u003edesc.num_frames \u003d\u003d 0. In this case the condition above will also be true, so we can also fold it into this statement.",
+      "range": {
+        "startLine": 410,
+        "startChar": 6,
+        "endLine": 410,
+        "endChar": 18
+      },
+      "revId": "1d81f3d3c80b68f674b300b3fe7bde6b0ec2b7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4e70d9_d24ec143",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2021-12-28T11:54:20Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "ce71f553_632d8afc",
       "range": {
         "startLine": 410,
         "startChar": 6,

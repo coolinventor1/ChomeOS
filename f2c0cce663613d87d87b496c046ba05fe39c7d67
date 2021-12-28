@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0f5072_2ebb7e89",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-12-28T09:43:07Z",
+      "side": 1,
+      "message": "xhci was not changed. Please actually fix it, or remove this from the commit log.",
+      "revId": "f2c0cce663613d87d87b496c046ba05fe39c7d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2917c8_920cc699",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-12-28T09:43:07Z",
+      "side": 1,
+      "message": "Minor issue with the commit log. The rest looks OK.",
+      "revId": "f2c0cce663613d87d87b496c046ba05fe39c7d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

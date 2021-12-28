@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f182e17_dbf5f191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-28T06:55:30Z",
+      "side": 1,
+      "message": "CQ keeps failing, rebase and try again",
+      "revId": "e9ce7e0ae3d1707da1f773fd7f17d11b877d2d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

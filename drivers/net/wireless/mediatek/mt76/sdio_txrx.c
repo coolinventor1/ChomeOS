@@ -232,16 +232,20 @@ static int mt76s_tx_run_queue(struct mt76_dev *dev, struct mt76_queue *q)
 	bool mcu = q == dev->q_mcu[MT_MCUQ_WM];
 	struct mt76_sdio *sdio = &dev->sdio;
 	u8 pad;
+	bool stop = false;
 
 	qid = mcu ? ARRAY_SIZE(sdio->xmit_buf) - 1 : q->qid;
+retry:
 	while (q->first != q->head) {
 		struct mt76_queue_entry *e = &q->entry[q->first];
 		struct sk_buff *iter;
 
 		smp_rmb();
 
-		if (test_bit(MT76_MCU_RESET, &dev->phy.state))
+		if (test_bit(MT76_MCU_RESET, &dev->phy.state)) {
+			stop = true;
 			goto next;
+		}
 
 		if (!test_bit(MT76_STATE_MCU_RUNNING, &dev->phy.state)) {
 			__skb_put_zero(e->skb, 4);
@@ -250,6 +254,7 @@ static int mt76s_tx_run_queue(struct mt76_dev *dev, struct mt76_queue *q)
 			if (err)
 				return err;
 
+			stop = true;
 			goto next;
 		}
 
@@ -258,8 +263,10 @@ static int mt76s_tx_run_queue(struct mt76_dev *dev, struct mt76_queue *q)
 			break;
 
 		if (mt76s_tx_pick_quota(sdio, mcu, e->buf_sz, &pse_sz,
-					&ple_sz))
+					&ple_sz)) {
+			stop = true;
 			break;
+		}
 
 		memcpy(sdio->xmit_buf[qid] + len, e->skb->data,
 		       skb_headlen(e->skb));
@@ -292,6 +299,13 @@ next:
 
 	mt76_worker_schedule(&sdio->status_worker);
 
+	if (!mcu && q->first != q->head && !stop) {
+	    len = 0;
+	    nframes = 0;
+	    pse_sz = 0;
+	    ple_sz = 0;
+	    goto retry;
+	}
 	return nframes;
 }
 

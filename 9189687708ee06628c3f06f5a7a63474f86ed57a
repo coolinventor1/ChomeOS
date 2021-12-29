@@ -198,6 +198,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3eb42ee4_fbe60a86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-12-29T03:37:45Z",
+      "side": 1,
+      "message": "Done.\nUpdated in bug tracker.",
+      "parentUuid": "2663fb59_6d7c0fcd",
+      "revId": "9189687708ee06628c3f06f5a7a63474f86ed57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3a074edb_55c32d12",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

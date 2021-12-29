@@ -234,6 +234,7 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 	}
 
 	if (sof_debug_check_flag(SOF_DBG_ENABLE_TRACE)) {
+		dev_warn(sdev->dev, "[TH] init DMA trace\n");
 		sdev->dtrace_is_supported = true;
 
 		/* init DMA trace */
@@ -251,24 +252,22 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 	/* hereafter all FW boot flows are for PM reasons */
 	sdev->first_boot = false;
 
-    /* TO-DO: hack */
 	/* now register audio DSP platform driver and dai */
-	// ret = devm_snd_soc_register_component(sdev->dev, &sdev->plat_drv,
-	// 				      sof_ops(sdev)->drv,
-	// 				      sof_ops(sdev)->num_drv);
-	// if (ret < 0) {
-	// 	dev_err(sdev->dev,
-	// 		"error: failed to register DSP DAI driver %d\n", ret);
-	// 	goto fw_trace_err;
-	// }
+	ret = devm_snd_soc_register_component(sdev->dev, &sdev->plat_drv,
+					      sof_ops(sdev)->drv,
+					      sof_ops(sdev)->num_drv);
+	if (ret < 0) {
+		dev_err(sdev->dev,
+			"error: failed to register DSP DAI driver %d\n", ret);
+		goto fw_trace_err;
+	}
 
-    /* TO-DO: hack */
-	// ret = snd_sof_machine_register(sdev, plat_data);
-	// if (ret < 0) {
-	// 	dev_err(sdev->dev,
-	// 		"error: failed to register machine driver %d\n", ret);
-	// 	goto fw_trace_err;
-	// }
+	ret = snd_sof_machine_register(sdev, plat_data);
+	if (ret < 0) {
+		dev_err(sdev->dev,
+			"error: failed to register machine driver %d\n", ret);
+		goto fw_trace_err;
+	}
 
 	/*
 	 * Some platforms in SOF, ex: BYT, may not have their platform PM
@@ -285,8 +284,8 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 
 	return 0;
 
-//fw_trace_err:
-//	snd_sof_free_trace(sdev);
+fw_trace_err:
+	snd_sof_free_trace(sdev);
 fw_run_err:
 	snd_sof_fw_unload(sdev);
 fw_load_err:

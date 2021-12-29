@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb129d70_b4caab17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2021-12-29T05:13:35Z",
+      "side": 1,
+      "message": "Should this be upstream?\n\nhttps://github.com/torvalds/linux/commit/fd979ec12eebcfb718f2c7c28b336d891d439f85",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "9b743c01331383ce91b96f12d58f79f5320a4a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d4b2ee_b903d951",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2021-12-29T05:13:35Z",
+      "side": 1,
+      "message": "chromeos",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "9b743c01331383ce91b96f12d58f79f5320a4a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -496,6 +496,7 @@ struct mt76_usb {
 #define MT76S_XMIT_BUF_SZ	(0x20000)
 #define MT76S_NUM_TX_ENTRIES	256
 #define MT76S_NUM_RX_ENTRIES	512
+#define MT76S_TX_MAX_LOOP 	16
 struct mt76_sdio {
 	struct mt76_worker txrx_worker;
 	struct mt76_worker status_worker;

@@ -293,7 +293,7 @@ static bool mtk_nor_supports_op(struct spi_mem *mem,
 		return false;
 
 	if ((op->addr.nbytes == 3) || (op->addr.nbytes == 4)) {
-		switch(op->data.dir) {
+		switch (op->data.dir) {
 		case SPI_MEM_DATA_IN:
 			if (mtk_nor_match_read(op))
 				return true;
@@ -722,7 +722,6 @@ static void mtk_nor_init(struct mtk_nor *sp)
 		    MTK_NOR_DISABLE_WREN | MTK_NOR_DISABLE_SR_POLL, 0);
 }
 
-#ifdef USING_IRQ
 static irqreturn_t mtk_nor_irq_handler(int irq, void *data)
 {
 	struct mtk_nor *sp = data;
@@ -743,7 +742,6 @@ static irqreturn_t mtk_nor_irq_handler(int irq, void *data)
 
 	return IRQ_HANDLED;
 }
-#endif
 
 static size_t mtk_max_msg_size(struct spi_device *spi)
 {
@@ -770,12 +768,9 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	struct mtk_nor *sp;
 	void __iomem *base;
 	struct clk *spi_clk, *ctlr_clk, *axi_clk;
-	int ret;
+	int ret, irq;
 	unsigned long dma_bits;
 	bool need_adjust_sf_cnt;
-#ifdef USING_IRQ
-	int irq;
-#endif
 
 	base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(base))
@@ -851,7 +846,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	sp->spi_freq = clk_get_rate(sp->spi_clk);
 
 	mtk_nor_init(sp);
-#ifdef USING_IRQ
+
 	irq = platform_get_irq_optional(pdev, 0);
 
 	if (irq < 0) {
@@ -866,7 +861,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 			sp->has_irq = true;
 		}
 	}
-#endif
+
 	pm_runtime_set_autosuspend_delay(&pdev->dev, -1);
 	pm_runtime_use_autosuspend(&pdev->dev);
 	pm_runtime_set_active(&pdev->dev);

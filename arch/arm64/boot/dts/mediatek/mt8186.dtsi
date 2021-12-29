@@ -661,7 +661,7 @@
 	};
 
 	nor_flash: spi@11000000 {
-		compatible = "mediatek,mt8169-nor";
+		compatible = "mediatek,mt8192-nor";
 		reg = <0 0x11000000 0 0x1000>;
 		clocks = <&topckgen CLK_TOP_SPINOR>,
 			 <&infracfg_ao CLK_INFRA_AO_SPINOR>,

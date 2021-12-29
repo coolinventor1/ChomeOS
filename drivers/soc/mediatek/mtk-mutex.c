@@ -798,6 +798,10 @@ static int mtk_mutex_probe(struct platform_device *pdev)
 		mtx->mutex[i].id = i;
 
 	mtx->data = of_device_get_match_data(dev);
+	if (!mtx->data) {
+		dev_err(dev, "Couldn't get match driver data\n");
+		return -ENODATA;
+	}
 
 	if (!mtx->data->no_clk) {
 		mtx->clk = devm_clk_get(dev, NULL);

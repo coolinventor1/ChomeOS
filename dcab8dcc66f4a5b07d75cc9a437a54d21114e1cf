@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t this be changing the compatible string and a bunch of other properties to be for the sx9324 device instead of the sx9310? We should probably put another node in the trogdor.dtsi file for the sx9324 and then have boards pick the one they want to use.",
       "revId": "dcab8dcc66f4a5b07d75cc9a437a54d21114e1cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e67e782_65a9c4b3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-quackingstick-r0-lte.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2021-12-29T08:21:25Z",
+      "side": 1,
+      "message": "sure, sx9324 will implement next phase, so currently add this for sx9310.\nand we still do some experiment for sx9324 b:205906623 but not work util now.",
+      "parentUuid": "97661dc0_e2cd3220",
+      "revId": "dcab8dcc66f4a5b07d75cc9a437a54d21114e1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

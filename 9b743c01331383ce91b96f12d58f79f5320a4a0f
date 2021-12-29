@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "300962ee_e545b0ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-12-29T06:16:13Z",
+      "side": 1,
+      "message": "Yes, it is upstream, should I modify as UPSTREAM directly?",
+      "parentUuid": "eb129d70_b4caab17",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "9b743c01331383ce91b96f12d58f79f5320a4a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8d4b2ee_b903d951",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4

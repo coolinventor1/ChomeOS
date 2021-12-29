@@ -8,20 +8,6 @@
 #include "mt8186-corsola-audio-max98357a.dtsi"
 #include "mt8186-corsola-audio-da7219.dtsi"
 
-/ {
-	panel: panel {
-		compatible = "innolux,n140hca-eac";
-		power-supply = <&pp3300_disp_x>;
-		backlight = <&backlight_lcd0>;
-
-		port {
-			panel_in: endpoint {
-				remote-endpoint = <&anx7625_out>;
-			};
-		};
-	};
-};
-
 &disp_dsi {
 	ports {
 		port {
@@ -81,6 +67,20 @@
 
 			anx7625_out: endpoint {
 				remote-endpoint = <&panel_in>;
+			};
+		};
+
+		aux-bus {
+			panel: panel {
+				compatible = "innolux,n140hca-eac";
+				power-supply = <&pp3300_disp_x>;
+				backlight = <&backlight_lcd0>;
+
+				port {
+					panel_in: endpoint {
+						remote-endpoint = <&anx7625_out>;
+					};
+				};
 			};
 		};
 	};

@@ -150,6 +150,8 @@ EXPORT_SYMBOL(snd_sof_dsp_update_bits_forced);
  */
 void snd_sof_dsp_panic(struct snd_sof_dev *sdev, u32 offset, bool non_recoverable)
 {
+	dev_err(sdev->dev, "error : DSP panic! %x\n", offset);
+
 	/*
 	 * if DSP is not ready and the dsp_oops_offset is not yet set, use the
 	 * offset from the panic message.

@@ -369,6 +369,10 @@ struct anx7625_i2c_client {
 	struct i2c_client *tcpc_client;
 };
 
+struct anx7625_regmap {
+	struct regmap *tx_p0_map;
+};
+
 struct anx7625_data {
 	struct anx7625_platform_data pdata;
 	int hpd_status;
@@ -377,6 +381,7 @@ struct anx7625_data {
 	struct mutex lock;
 	struct i2c_client *client;
 	struct anx7625_i2c_client i2c;
+	struct anx7625_regmap map;
 	struct i2c_client *last_client;
 	struct s_edid_data slimport_edid_p;
 	struct work_struct work;
@@ -387,6 +392,7 @@ struct anx7625_data {
 	struct drm_bridge bridge;
 	u8 bridge_attached;
 	struct mipi_dsi_device *dsi;
+	struct drm_dp_aux aux;
 };
 
 #endif  /* __ANX7625_H__ */

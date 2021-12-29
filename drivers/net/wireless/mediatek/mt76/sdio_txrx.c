@@ -305,19 +305,27 @@ void mt76s_txrx_worker(struct mt76_sdio *sdio)
 {
 	struct mt76_dev *dev = container_of(sdio, struct mt76_dev, sdio);
 	int i, nframes, ret;
+	u32 tx_loop, tx_pkts;
 
 	do {
 		nframes = 0;
+		tx_loop = 0;
 
 		/* tx */
-		for (i = 0; i <= MT_TXQ_PSD; i++) {
-			ret = mt76s_tx_run_queue(dev, dev->phy.q_tx[i]);
+		do {
+			tx_pkts = 0;
+			for (i = 0; i <= MT_TXQ_PSD; i++) {
+				ret = mt76s_tx_run_queue(dev, dev->phy.q_tx[i]);
+				if (ret > 0)
+					tx_pkts += ret;
+			}
+
+			ret = mt76s_tx_run_queue(dev, dev->q_mcu[MT_MCUQ_WM]);
 			if (ret > 0)
-				nframes += ret;
-		}
-		ret = mt76s_tx_run_queue(dev, dev->q_mcu[MT_MCUQ_WM]);
-		if (ret > 0)
-			nframes += ret;
+				tx_pkts += ret;
+
+			nframes += tx_pkts;
+		} while (tx_loop++ < MT76S_TX_MAX_LOOP && tx_pkts);
 
 		/* rx */
 		ret = mt76s_rx_handler(dev);

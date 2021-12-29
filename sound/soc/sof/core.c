@@ -198,43 +198,47 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 		goto fw_run_err;
 	}
 
-	/* TO-DO: hack */
-	// if (IS_ENABLED(CONFIG_SND_SOC_SOF_DEBUG_ENABLE_FIRMWARE_TRACE) ||
-	//     (sof_core_debug & SOF_DBG_ENABLE_TRACE)) {
-	// 	sdev->dtrace_is_supported = true;
+	dev_warn(sdev->dev, "[TH] init trace %d %d\n",
+			IS_ENABLED(CONFIG_SND_SOC_SOF_DEBUG_ENABLE_FIRMWARE_TRACE),
+			(sof_core_debug & SOF_DBG_ENABLE_TRACE));
 
-	// 	/* init DMA trace */
-	// 	ret = snd_sof_init_trace(sdev);
-	// 	if (ret < 0) {
-	// 		/* non fatal */
-	// 		dev_warn(sdev->dev,
-	// 			 "warning: failed to initialize trace %d\n",
-	// 			 ret);
-	// 	}
-	// } else {
-	// 	dev_dbg(sdev->dev, "SOF firmware trace disabled\n");
-	// }
+	if (IS_ENABLED(CONFIG_SND_SOC_SOF_DEBUG_ENABLE_FIRMWARE_TRACE) ||
+	    (sof_core_debug & SOF_DBG_ENABLE_TRACE)) {
+
+		dev_warn(sdev->dev, "[TH] init DMA trace\n");
+
+		sdev->dtrace_is_supported = true;
+
+		/* init DMA trace */
+		ret = snd_sof_init_trace(sdev);
+		if (ret < 0) {
+			/* non fatal */
+			dev_warn(sdev->dev,
+				 "warning: failed to initialize trace %d\n",
+				 ret);
+		}
+	} else {
+		dev_dbg(sdev->dev, "SOF firmware trace disabled\n");
+	}
 	/* hereafter all FW boot flows are for PM reasons */
 	sdev->first_boot = false;
 
-    /* TO-DO: hack */
 	/* now register audio DSP platform driver and dai */
-	// ret = devm_snd_soc_register_component(sdev->dev, &sdev->plat_drv,
-	// 				      sof_ops(sdev)->drv,
-	// 				      sof_ops(sdev)->num_drv);
-	// if (ret < 0) {
-	// 	dev_err(sdev->dev,
-	// 		"error: failed to register DSP DAI driver %d\n", ret);
-	// 	goto fw_trace_err;
-	// }
+	ret = devm_snd_soc_register_component(sdev->dev, &sdev->plat_drv,
+					      sof_ops(sdev)->drv,
+					      sof_ops(sdev)->num_drv);
+	if (ret < 0) {
+		dev_err(sdev->dev,
+			"error: failed to register DSP DAI driver %d\n", ret);
+		goto fw_trace_err;
+	}
 
-    /* TO-DO: hack */
-	// ret = snd_sof_machine_register(sdev, plat_data);
-	// if (ret < 0) {
-	// 	dev_err(sdev->dev,
-	// 		"error: failed to register machine driver %d\n", ret);
-	// 	goto fw_trace_err;
-	// }
+	ret = snd_sof_machine_register(sdev, plat_data);
+	if (ret < 0) {
+		dev_err(sdev->dev,
+			"error: failed to register machine driver %d\n", ret);
+		goto fw_trace_err;
+	}
 
 	/*
 	 * Some platforms in SOF, ex: BYT, may not have their platform PM
@@ -251,8 +255,8 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 
 	return 0;
 
-//fw_trace_err:
-//	snd_sof_free_trace(sdev);
+fw_trace_err:
+	snd_sof_free_trace(sdev);
 fw_run_err:
 	snd_sof_fw_unload(sdev);
 fw_load_err:

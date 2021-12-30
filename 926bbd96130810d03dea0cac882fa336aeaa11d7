@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5027ad_52f632b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2021-12-30T06:16:44Z",
+      "side": 1,
+      "message": "Revert:\n  Reverted f29fe79e02fc \"Input: atmel_mxt_ts - fix double free in mxt_read_info_block\" in v4.19.223 before merge.\n    drivers/input/touchscreen/atmel_mxt_ts.c has been diverged to a\n    different version since \"f6d9d55fb0b6 CHROMIUM: Input: atmel_mxt_ts -\n    Copy driver from 4.4\" in chromeos-4.19 branch, the commit\n    f29fe79e02fc can\u0027t be applied into the current chromeos-4.19.  \n\nConflicts:\n  block/bfq-iosched.c\n  block/bfq-iosched.h\n  block/bfq-wf2q.c\n        \n  The following v4.19.223 commits, which are already in chromeos-4.19, conflict \n  with other FROMGIT/UPSTREAM/FROMLIST commits in chromeos-4.19 under block/ -\n  57f93eaff49d block, bfq: fix use after free in bfq_bfqq_expire\n  99ada24490c3 block, bfq: fix queue removal from weights tree\n  7d0efcc69c75 block, bfq: fix decrement of num_active_groups\n  e867d620470a block, bfq: fix asymmetric scenarios detection\n  e4cd53c650be block, bfq: improve asymmetric scenarios detection\n\nSolution:\nKeep the HEAD versions.\n\n",
+      "revId": "926bbd96130810d03dea0cac882fa336aeaa11d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

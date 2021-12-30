@@ -103,7 +103,8 @@ struct mtk_nor {
 	dma_addr_t buffer_dma;
 	struct clk *spi_clk;
 	struct clk *ctlr_clk;
-	struct clk *axi_clk;
+	struct clk *axi_high_clk;
+	struct clk *axi_low_clk;
 	unsigned int spi_freq;
 	bool wbuf_en;
 	bool has_irq;
@@ -684,7 +685,8 @@ static void mtk_nor_disable_clk(struct mtk_nor *sp)
 {
 	clk_disable_unprepare(sp->spi_clk);
 	clk_disable_unprepare(sp->ctlr_clk);
-	clk_disable_unprepare(sp->axi_clk);
+	clk_disable_unprepare(sp->axi_high_clk);
+	clk_disable_unprepare(sp->axi_low_clk);
 }
 
 static int mtk_nor_enable_clk(struct mtk_nor *sp)
@@ -701,10 +703,18 @@ static int mtk_nor_enable_clk(struct mtk_nor *sp)
 		return ret;
 	}
 
-	ret = clk_prepare_enable(sp->axi_clk);
+	ret = clk_prepare_enable(sp->axi_high_clk);
 	if (ret) {
 		clk_disable_unprepare(sp->spi_clk);
 		clk_disable_unprepare(sp->ctlr_clk);
+		return ret;
+	}
+
+	ret = clk_prepare_enable(sp->axi_low_clk);
+	if (ret) {
+		clk_disable_unprepare(sp->spi_clk);
+		clk_disable_unprepare(sp->ctlr_clk);
+		clk_disable_unprepare(sp->axi_high_clk);
 		return ret;
 	}
 
@@ -757,7 +767,6 @@ static const struct spi_controller_mem_ops mtk_nor_mem_ops = {
 static const struct of_device_id mtk_nor_match[] = {
 	{ .compatible = "mediatek,mt8192-nor", .data = (void *)36 },
 	{ .compatible = "mediatek,mt8173-nor", .data = (void *)32 },
-	{ .compatible = "mediatek,mt8169-nor", .data = (void *)32 },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, mtk_nor_match);
@@ -767,7 +776,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	struct spi_controller *ctlr;
 	struct mtk_nor *sp;
 	void __iomem *base;
-	struct clk *spi_clk, *ctlr_clk, *axi_clk;
+	struct clk *spi_clk, *ctlr_clk, *axi_high_clk, *axi_low_clk;
 	int ret, irq;
 	unsigned long dma_bits;
 	bool need_adjust_sf_cnt;
@@ -784,9 +793,13 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	if (IS_ERR(ctlr_clk))
 		return PTR_ERR(ctlr_clk);
 
-	axi_clk = devm_clk_get_optional(&pdev->dev, "axi");
-	if (IS_ERR(axi_clk))
-		return PTR_ERR(axi_clk);
+	axi_high_clk = devm_clk_get_optional(&pdev->dev, "axi_high");
+	if (IS_ERR(axi_high_clk))
+		return PTR_ERR(axi_high_clk);
+
+	axi_low_clk = devm_clk_get_optional(&pdev->dev, "axi_low");
+	if (IS_ERR(axi_low_clk))
+		return PTR_ERR(axi_low_clk);
 
 	dma_bits = (unsigned long)of_device_get_match_data(&pdev->dev);
 	if (dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(dma_bits))) {
@@ -825,7 +838,8 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	sp->dev = &pdev->dev;
 	sp->spi_clk = spi_clk;
 	sp->ctlr_clk = ctlr_clk;
-	sp->axi_clk = axi_clk;
+	sp->axi_high_clk = axi_high_clk;
+	sp->axi_low_clk = axi_low_clk;
 	sp->high_dma = (dma_bits > 32);
 	sp->need_adjust_sf_cnt = need_adjust_sf_cnt;
 	sp->buffer = dmam_alloc_coherent(&pdev->dev,

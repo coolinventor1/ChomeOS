@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8799795b_5bd0e4f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-12-30T03:56:51Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#cq-depend",
+      "parentUuid": "65dade3d_7e55e8b6",
+      "revId": "ee2acbb9c4018409b8d29ef02a4315a041ebc78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "be173fd4_05cfc0bd",

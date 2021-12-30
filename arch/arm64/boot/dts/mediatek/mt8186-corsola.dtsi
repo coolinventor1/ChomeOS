@@ -188,8 +188,9 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&wifi_pins_pwrseq>;
 
+		post-power-on-delay-ms = <50>;
 		/* Toggle WLAN_MODULE_RST_L to reset the chip */
-		reset-gpios = <&pio 54 0>;
+		reset-gpios = <&pio 54 1>;
 	};
 };
 
@@ -657,7 +658,6 @@
 	wifi_pins_pwrseq: wifipwrseq {
 		pins_wifi_enable {
 			pinmux = <PINMUX_GPIO54__FUNC_GPIO54>;
-			input-enable;
 		};
 	};
 
@@ -1131,7 +1131,7 @@
 
 		i2c_tunnel: i2c-tunnel {
 			compatible = "google,cros-ec-i2c-tunnel";
-			google,remote-bus = <1>;
+			google,remote-bus = <5>;
 			#address-cells = <1>;
 			#size-cells = <0>;
 		};

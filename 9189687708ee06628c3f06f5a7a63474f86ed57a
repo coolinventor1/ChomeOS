@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7bb31ee_d4018337",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1440003
+      },
+      "writtenOn": "2021-12-30T02:51:14Z",
+      "side": 1,
+      "message": "This number is from what I\u0027ve observed.",
+      "parentUuid": "c05ff1f3_11558800",
+      "range": {
+        "startLine": 13,
+        "startChar": 26,
+        "endLine": 15,
+        "endChar": 66
+      },
+      "revId": "9189687708ee06628c3f06f5a7a63474f86ed57a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a0db0c6_c40617cd",

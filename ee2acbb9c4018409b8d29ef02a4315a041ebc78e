@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "65dade3d_7e55e8b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2021-12-30T03:06:48Z",
+      "side": 1,
+      "message": "May I know the format of Cq-Depend line?\nThen, I can add it.",
+      "parentUuid": "3abccb71_f3929f7c",
+      "revId": "ee2acbb9c4018409b8d29ef02a4315a041ebc78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "be173fd4_05cfc0bd",

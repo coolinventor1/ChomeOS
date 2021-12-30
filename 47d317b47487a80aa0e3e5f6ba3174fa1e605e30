@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4170a300_8a79c329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-12-30T16:28:44Z",
+      "side": 1,
+      "message": "Something in the vdso changes seems to cause the failure. This may need manual tests and resolution.\n",
+      "revId": "47d317b47487a80aa0e3e5f6ba3174fa1e605e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

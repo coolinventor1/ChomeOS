@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abccb71_f3929f7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-12-30T01:58:30Z",
+      "side": 1,
+      "message": "Does this need a Cq-Depend on the firmware change?",
+      "revId": "ee2acbb9c4018409b8d29ef02a4315a041ebc78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be173fd4_05cfc0bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2021-12-30T01:58:30Z",
+      "side": 1,
+      "message": "thanks, lgtm with one comment.",
+      "revId": "ee2acbb9c4018409b8d29ef02a4315a041ebc78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

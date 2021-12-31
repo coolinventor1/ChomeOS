@@ -510,6 +510,7 @@ static bool acpi_get_driver_gpio_data(struct acpi_device *adev,
 		return false;
 
 	for (gm = adev->driver_gpios; gm->name; gm++)
+		pr_err("%s: [%s] vs [%s]\n", __func__, name, gm->name);
 		if (!strcmp(name, gm->name) && gm->data && index < gm->size) {
 			const struct acpi_gpio_params *par = gm->data + index;
 

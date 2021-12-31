@@ -383,6 +383,12 @@ config HID_HOLTEK
 	  - SHARKOON DarkGlider Gaming mouse
 	  - LEETGION Hellion Gaming Mouse
 
+config HID_HPS
+	tristate "Google HPS HID device"
+	depends on HID
+	help
+	Support for Google HPS device.
+
 config HOLTEK_FF
 	bool "Holtek On Line Grip force feedback support"
 	depends on HID_HOLTEK

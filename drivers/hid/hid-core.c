@@ -41,7 +41,7 @@
 
 #define DRIVER_DESC "HID core driver"
 
-int hid_debug = 0;
+int hid_debug = 1;
 module_param_named(debug, hid_debug, int, 0600);
 MODULE_PARM_DESC(debug, "toggle HID debugging messages");
 EXPORT_SYMBOL_GPL(hid_debug);
@@ -958,7 +958,7 @@ static int hid_scan_report(struct hid_device *hid)
  * Allocate the device report as read by the bus driver. This function should
  * only be called from parse() in ll drivers.
  */
-int hid_parse_report(struct hid_device *hid, __u8 *start, unsigned size)
+int hid_parse_report(struct hid_device *hid, const __u8 *start, unsigned size)
 {
 	hid->dev_rdesc = kmemdup(start, size, GFP_KERNEL);
 	if (!hid->dev_rdesc)
@@ -1878,6 +1878,8 @@ EXPORT_SYMBOL_GPL(hid_input_report);
 bool hid_match_one_id(const struct hid_device *hdev,
 		      const struct hid_device_id *id)
 {
+	// pr_err("hid_match_one_id: bus %d, group %d, vendor %d, product %d, version %d\n",
+		//hdev->bus, hdev->group, hdev->vendor, hdev->product, hdev->version);
 	return (id->bus == HID_BUS_ANY || id->bus == hdev->bus) &&
 		(id->group == HID_GROUP_ANY || id->group == hdev->group) &&
 		(id->vendor == HID_ANY_ID || id->vendor == hdev->vendor) &&
@@ -2213,6 +2215,8 @@ const struct hid_device_id *hid_match_device(struct hid_device *hdev,
 					     struct hid_driver *hdrv)
 {
 	struct hid_dynid *dynid;
+	pr_err("hid_match_device: bus %d, group %d, vendor %d, product %d, version %d\n",
+		hdev->bus, hdev->group, hdev->vendor, hdev->product, hdev->version);
 
 	spin_lock(&hdrv->dyn_lock);
 	list_for_each_entry(dynid, &hdrv->dyn_list, list) {
@@ -2264,6 +2268,8 @@ static int hid_device_probe(struct device *dev)
 	struct hid_device *hdev = to_hid_device(dev);
 	const struct hid_device_id *id;
 	int ret = 0;
+
+	pr_err("hid_device_probe: %s\n", dev->init_name);
 
 	if (down_interruptible(&hdev->driver_input_lock)) {
 		ret = -EINTR;
@@ -2531,6 +2537,9 @@ static int __hid_bus_reprobe_drivers(struct device *dev, void *data)
 	struct hid_driver *hdrv = data;
 	struct hid_device *hdev = to_hid_device(dev);
 
+	pr_err("hid_bus_reprobe_drivers: bus %d, group %d, vendor %d, product %d, version %d\n",
+		hdev->bus, hdev->group, hdev->vendor, hdev->product, hdev->version);
+
 	if (hdev->driver == hdrv &&
 	    !hdrv->match(hdev, hid_ignore_special_drivers) &&
 	    !test_and_set_bit(ffs(HID_STAT_REPROBED), &hdev->status))
@@ -2542,6 +2551,7 @@ static int __hid_bus_reprobe_drivers(struct device *dev, void *data)
 static int __hid_bus_driver_added(struct device_driver *drv, void *data)
 {
 	struct hid_driver *hdrv = to_hid_driver(drv);
+	pr_err("hid_bus_driver_added: %s, %s, %p\n", drv->name, drv->mod_name, hdrv->match);
 
 	if (hdrv->match) {
 		bus_for_each_dev(&hid_bus_type, NULL, hdrv,
@@ -2560,6 +2570,7 @@ int __hid_register_driver(struct hid_driver *hdrv, struct module *owner,
 		const char *mod_name)
 {
 	int ret;
+	pr_err("hid_register_driver: %s\n", mod_name);
 
 	hdrv->driver.name = hdrv->name;
 	hdrv->driver.bus = &hid_bus_type;

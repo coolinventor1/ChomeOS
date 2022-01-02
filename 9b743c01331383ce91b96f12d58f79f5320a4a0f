@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bac4118b_6686f662",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2022-01-02T23:46:31Z",
+      "side": 1,
+      "message": "Yes, please also update the commit message body, thanks!",
+      "parentUuid": "300962ee_e545b0ad",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "9b743c01331383ce91b96f12d58f79f5320a4a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8d4b2ee_b903d951",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4

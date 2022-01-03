@@ -440,6 +440,11 @@ enum pwrap_regs {
 	/* MT8516 only regs */
 	PWRAP_OP_TYPE,
 	PWRAP_MSB_FIRST,
+
+	/* MT8195 only regs */
+	PWRAP_INF_BUSY_STA,
+	PWRAP_OTHER_BUSY_STA_0,
+	PWRAP_OTHER_BUSY_STA_1,
 };
 
 static int mt2701_regs[] = {
@@ -963,6 +968,9 @@ static int mt8183_regs[] = {
 
 static int mt8195_regs[] = {
 	[PWRAP_INIT_DONE2] =		0x0,
+	[PWRAP_INF_BUSY_STA] =		0x18,
+	[PWRAP_OTHER_BUSY_STA_0] =	0x1C,
+	[PWRAP_OTHER_BUSY_STA_1] =	0x20,
 	[PWRAP_STAUPD_CTRL] =		0x4C,
 	[PWRAP_TIMER_EN] =		0x3E4,
 	[PWRAP_INT_EN] =		0x420,
@@ -1189,16 +1197,29 @@ static bool pwrap_is_fsm_idle_and_sync_idle(struct pmic_wrapper *wrp)
 		(val & PWRAP_STATE_SYNC_IDLE0);
 }
 
+extern u64 mtk_timer_get_cnt(u8 timer);
 static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 		bool (*fp)(struct pmic_wrapper *))
 {
 	unsigned long timeout;
+	unsigned long j1=0, j2=0;
+	unsigned long count=0;
+	u64 v1=0, v2=0;
 
-	timeout = jiffies + usecs_to_jiffies(10000);
+	v1 = mtk_timer_get_cnt(6);
+	j1 = jiffies;
+	timeout = jiffies + usecs_to_jiffies(5000);
 
 	do {
-		if (time_after(jiffies, timeout))
+		++count;
+		if (time_after(jiffies, timeout)) {
+			v2 = mtk_timer_get_cnt(6);
+			j2 = jiffies;
+			dev_info(wrp->dev, \
+				"v1=0x%x, v2=0x%x, timeout=%ld, j1=%ld, j2=%ld, count=%ld \n", \
+				v1, v2, timeout, j1, j2, count);
 			return fp(wrp) ? 0 : -ETIMEDOUT;
+		}
 		if (fp(wrp))
 			return 0;
 	} while (1);

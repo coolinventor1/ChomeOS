@@ -12,6 +12,9 @@
 #include <linux/platform_device.h>
 #include <linux/regmap.h>
 #include <linux/reset.h>
+#include <linux/spinlock.h>
+
+static DEFINE_SPINLOCK(pwrap_lock);
 
 #define PWRAP_MT8135_BRIDGE_IORD_ARB_EN		0x4
 #define PWRAP_MT8135_BRIDGE_WACS3_EN		0x10
@@ -1208,10 +1211,14 @@ static int pwrap_read16(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 {
 	int ret;
 	u32 val;
+	unsigned long flags;
+
+	spin_lock_irqsave(&pwrap_lock, flags);
 
 	ret = pwrap_wait_for_state(wrp, pwrap_is_fsm_idle);
 	if (ret) {
 		pwrap_leave_fsm_vldclr(wrp);
+		spin_unlock_irqrestore(&pwrap_lock, flags);
 		return ret;
 	}
 
@@ -1222,8 +1229,10 @@ static int pwrap_read16(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 	pwrap_writel(wrp, val, PWRAP_WACS2_CMD);
 
 	ret = pwrap_wait_for_state(wrp, pwrap_is_fsm_vldclr);
-	if (ret)
+	if (ret) {
+		spin_unlock_irqrestore(&pwrap_lock, flags);
 		return ret;
+	}
 
 	if (HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB))
 		val = pwrap_readl(wrp, PWRAP_SWINF_2_RDATA_31_0);
@@ -1233,6 +1242,7 @@ static int pwrap_read16(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 
 	pwrap_writel(wrp, 1, PWRAP_WACS2_VLDCLR);
 
+	spin_unlock_irqrestore(&pwrap_lock, flags);
 	return 0;
 }
 
@@ -1272,10 +1282,14 @@ static int pwrap_read(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 static int pwrap_write16(struct pmic_wrapper *wrp, u32 adr, u32 wdata)
 {
 	int ret;
+	unsigned long flags;
+
+	spin_lock_irqsave(&pwrap_lock, flags);
 
 	ret = pwrap_wait_for_state(wrp, pwrap_is_fsm_idle);
 	if (ret) {
 		pwrap_leave_fsm_vldclr(wrp);
+		spin_unlock_irqrestore(&pwrap_lock, flags);
 		return ret;
 	}
 
@@ -1287,6 +1301,7 @@ static int pwrap_write16(struct pmic_wrapper *wrp, u32 adr, u32 wdata)
 			     PWRAP_WACS2_CMD);
 	}
 
+	spin_unlock_irqrestore(&pwrap_lock, flags);
 	return 0;
 }
 

@@ -1154,11 +1154,15 @@ static u32 pwrap_get_fsm_state(struct pmic_wrapper *wrp)
 
 static bool pwrap_is_fsm_idle(struct pmic_wrapper *wrp)
 {
+	dev_info(wrp->dev, "pwrap_is_fsm_idle\n");
+
 	return pwrap_get_fsm_state(wrp) == PWRAP_WACS_FSM_IDLE;
 }
 
 static bool pwrap_is_fsm_vldclr(struct pmic_wrapper *wrp)
 {
+	dev_info(wrp->dev, "pwrap_is_fsm_vldclr\n");
+
 	return pwrap_get_fsm_state(wrp) == PWRAP_WACS_FSM_WFVLDCLR;
 }
 
@@ -1178,12 +1182,16 @@ static inline void pwrap_leave_fsm_vldclr(struct pmic_wrapper *wrp)
 
 static bool pwrap_is_sync_idle(struct pmic_wrapper *wrp)
 {
+	dev_info(wrp->dev, "pwrap_is_sync_idle\n");
+
 	return pwrap_readl(wrp, PWRAP_WACS2_RDATA) & PWRAP_STATE_SYNC_IDLE0;
 }
 
 static bool pwrap_is_fsm_idle_and_sync_idle(struct pmic_wrapper *wrp)
 {
 	u32 val = pwrap_readl(wrp, PWRAP_WACS2_RDATA);
+
+	dev_info(wrp->dev, "pwrap_is_fsm_idle_and_sync_idle\n");
 
 	return (PWRAP_GET_WACS_FSM(val) == PWRAP_WACS_FSM_IDLE) &&
 		(val & PWRAP_STATE_SYNC_IDLE0);
@@ -1197,8 +1205,15 @@ static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 	timeout = jiffies + usecs_to_jiffies(10000);
 
 	do {
-		if (time_after(jiffies, timeout))
+		if (time_after(jiffies, timeout)) {
+			while(pwrap_get_fsm_state(wrp) == PWRAP_WACS_FSM_WFVLDCLR) {
+				pwrap_writel(wrp, 1, PWRAP_WACS2_VLDCLR);
+				dev_info(wrp->dev, "PWRAP_WACS2_RDATA 0x%x\n",
+					pwrap_readl(wrp, PWRAP_WACS2_RDATA));
+			}
+			dump_stack();
 			return fp(wrp) ? 0 : -ETIMEDOUT;
+		}
 		if (fp(wrp))
 			return 0;
 	} while (1);
@@ -1209,6 +1224,7 @@ static int pwrap_read16(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 	int ret;
 	u32 val;
 
+	dev_info(wrp->dev, "pwrap_read16-1\n");
 	ret = pwrap_wait_for_state(wrp, pwrap_is_fsm_idle);
 	if (ret) {
 		pwrap_leave_fsm_vldclr(wrp);
@@ -1221,6 +1237,7 @@ static int pwrap_read16(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 		val = (adr >> 1) << 16;
 	pwrap_writel(wrp, val, PWRAP_WACS2_CMD);
 
+	dev_info(wrp->dev, "pwrap_read16-2\n");
 	ret = pwrap_wait_for_state(wrp, pwrap_is_fsm_vldclr);
 	if (ret)
 		return ret;
@@ -1273,6 +1290,7 @@ static int pwrap_write16(struct pmic_wrapper *wrp, u32 adr, u32 wdata)
 {
 	int ret;
 
+	dev_info(wrp->dev, "pwrap_write16-1\n");
 	ret = pwrap_wait_for_state(wrp, pwrap_is_fsm_idle);
 	if (ret) {
 		pwrap_leave_fsm_vldclr(wrp);

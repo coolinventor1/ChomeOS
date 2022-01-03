@@ -91,16 +91,19 @@ static inline struct mtk_crtc_state *to_mtk_crtc_state(struct drm_crtc_state *s)
 static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct drm_crtc *crtc = &mtk_crtc->base;
-	unsigned long flags;
 
 	if (!crtc->dev)
 		DRM_WARN("crtc 0x%px already free!!!! %s %d\n", crtc, __func__, __LINE__);
 
-	spin_lock_irqsave(&crtc->dev->event_lock, flags);
-	drm_crtc_send_vblank_event(crtc, mtk_crtc->event);
+	spin_lock_irq(&crtc->dev->event_lock);
+	dev_info(crtc->dev->dev, "%s, %d: crtc[%d] mtk_crtc->event=%p, event_lock=%p \n",
+		__func__, __LINE__, drm_crtc_index(&mtk_crtc->base), mtk_crtc->event, &crtc->dev->event_lock);
+
+	if (mtk_crtc->event)
+		drm_crtc_send_vblank_event(crtc, mtk_crtc->event);
 	drm_crtc_vblank_put(crtc);
 	mtk_crtc->event = NULL;
-	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
+	spin_unlock_irq(&crtc->dev->event_lock);
 }
 
 static void mtk_drm_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)

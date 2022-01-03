@@ -401,6 +401,7 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 	size_t len;
 	uintptr_t kvaddr = 0;
 	size_t klen;
+	enum cam_smmu_region_id region_dump;
 
 	if (!cmd) {
 		CAM_ERR(CAM_MEM, " Invalid argument");
@@ -447,6 +448,8 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 		if (cmd->flags & CAM_MEM_FLAG_PROTECTED_MODE)
 			region = CAM_SMMU_REGION_SECHEAP;
 
+		region_dump = region;
+
 		rc = cam_mem_util_map_hw_va(cmd->flags,
 			cmd->mmu_hdls,
 			cmd->num_hdl,
@@ -492,10 +495,15 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 	cmd->out.fd = tbl.bufq[idx].fd;
 	cmd->out.vaddr = 0;
 
-	CAM_DBG(CAM_MEM,
-		"fd=%d, flags=0x%x, num_hdl=%d, idx=%d, buf handle=%x, len=%zu",
-		cmd->out.fd, cmd->flags, cmd->num_hdl, idx, cmd->out.buf_handle,
-		tbl.bufq[idx].len);
+	if (icp_cb_flag) {
+		CAM_INFO(CAM_MEM,
+			"fd=%d, flags=0x%x, num_hdl=%d, idx=%d, buf handle=%x, len=%zu",
+			cmd->out.fd, cmd->flags, cmd->num_hdl, idx, cmd->out.buf_handle,
+			tbl.bufq[idx].len);
+		CAM_ERR(CAM_MEM,
+			"kmdvaddr: %pK, vaddr: %pK, dma_buf: %pK, region=%d",
+			kvaddr, hw_vaddr, dmabuf, region_dump);
+	}
 
 	return rc;
 

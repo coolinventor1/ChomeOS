@@ -115,7 +115,7 @@ void cam_packet_dump_patch_info(struct cam_packet *packet,
  *                      Negative: Failure
  */
 int cam_packet_util_process_patches(struct cam_packet *packet,
-	int32_t iommu_hdl, int32_t sec_mmu_hdl);
+	int32_t iommu_hdl, int32_t sec_mmu_hdl, bool flag);
 
 /**
  * cam_packet_util_process_generic_cmd_buffer()

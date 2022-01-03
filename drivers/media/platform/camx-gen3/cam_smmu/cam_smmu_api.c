@@ -54,6 +54,7 @@ struct firmware_alloc_info {
 };
 
 static struct firmware_alloc_info icp_fw;
+int icp_cb_flag;
 
 struct cam_smmu_work_payload {
 	int idx;
@@ -1725,6 +1726,12 @@ int cam_smmu_map_user_iova(int handle, int dma_fd, enum dma_data_direction dir,
 			"mapping or add list fail, idx=%d, fd=%d, region=%d, rc=%d",
 			idx, dma_fd, region_id, rc);
 
+	CAM_INFO(CAM_SMMU, "cb name: %s", iommu_cb_set.cb_info[idx].name[0]);
+	if (!strcmp(iommu_cb_set.cb_info[idx].name[0], "icp")) {
+		icp_cb_flag = 1;
+		CAM_INFO(CAM_SMMU, "cb name: %s", iommu_cb_set.cb_info[idx].name[0]);
+	} else
+		icp_cb_flag = 0;
 get_addr_end:
 	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 	return rc;

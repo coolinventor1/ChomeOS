@@ -276,7 +276,7 @@ static int cam_packet_util_get_patch_iova(
 }
 
 int cam_packet_util_process_patches(struct cam_packet *packet,
-	int32_t iommu_hdl, int32_t sec_mmu_hdl)
+	int32_t iommu_hdl, int32_t sec_mmu_hdl, bool flag)
 {
 	struct cam_patch_desc *patch_desc = NULL;
 	dma_addr_t iova_addr;
@@ -352,10 +352,24 @@ int cam_packet_util_process_patches(struct cam_packet *packet,
 
 		*dst_cpu_addr = temp;
 
+		if (flag)
+			CAM_INFO(CAM_UTIL,
+				"addr dst %pK src %pK src+offset %llx, offset 0x%x",
+				dst_cpu_addr, src_buf_iova_addr,
+				*((uint64_t *)dst_cpu_addr), patch_desc[i].src_offset);
+
 		CAM_DBG(CAM_UTIL,
 			"patch is done for dst %pK with src %pK value %llx",
 			dst_cpu_addr, src_buf_iova_addr,
 			*((uint64_t *)dst_cpu_addr));
+
+		CAM_DBG(CAM_UTIL,
+			"i = %d patch info = %x %x %x %x dst_bfsz: %x",
+			i, patch_desc[i].dst_buf_hdl,
+			patch_desc[i].dst_offset,
+			patch_desc[i].src_buf_hdl,
+			patch_desc[i].src_offset,
+			(uint32_t)dst_buf_len);
 	}
 
 	return rc;

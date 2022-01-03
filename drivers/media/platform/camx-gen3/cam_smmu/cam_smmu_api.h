@@ -438,4 +438,5 @@ void cam_smmu_reset_cb_page_fault_cnt(void);
 int cam_smmu_need_force_alloc_cached(bool *force_alloc_cached);
 
 
+extern int icp_cb_flag;
 #endif /* _CAM_SMMU_API_H_ */

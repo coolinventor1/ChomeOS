@@ -12,6 +12,9 @@
 #include <linux/platform_device.h>
 #include <linux/regmap.h>
 #include <linux/reset.h>
+#include <linux/spinlock.h>
+
+static DEFINE_SPINLOCK(pwrap_lock);
 
 #define PWRAP_MT8135_BRIDGE_IORD_ARB_EN		0x4
 #define PWRAP_MT8135_BRIDGE_WACS3_EN		0x10
@@ -1193,14 +1196,21 @@ static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 		bool (*fp)(struct pmic_wrapper *))
 {
 	unsigned long timeout;
+	unsigned long flags;
 
-	timeout = jiffies + usecs_to_jiffies(10000);
+	spin_lock_irqsave(&pwrap_lock, flags);
+	
+	timeout = jiffies + usecs_to_jiffies(500);
 
 	do {
-		if (time_after(jiffies, timeout))
-			return fp(wrp) ? 0 : -ETIMEDOUT;
-		if (fp(wrp))
+		if (fp(wrp)) {
+			spin_unlock_irqrestore(&pwrap_lock, flags);
 			return 0;
+		}
+		if (time_after(jiffies, timeout)) {
+			spin_unlock_irqrestore(&pwrap_lock, flags);
+			return fp(wrp) ? 0 : -ETIMEDOUT;
+		}
 	} while (1);
 }
 

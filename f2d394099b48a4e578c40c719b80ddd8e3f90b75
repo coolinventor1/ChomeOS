@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a7dc301_7f6d27ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-01-03T00:41:45Z",
+      "side": 1,
+      "message": "Revert 1d1c25233a29 \"arm64: vdso32: require...\" and try again. ",
+      "revId": "f2d394099b48a4e578c40c719b80ddd8e3f90b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

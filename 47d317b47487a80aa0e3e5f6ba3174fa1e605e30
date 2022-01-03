@@ -33,6 +33,24 @@
       "message": "Maybe we should just revert \"arm64: vdso32: require CROSS_COMPILE_COMPAT for gcc+bfd\" before the merge. I have no idea what it is doing, but it seems problematic for us and doesn\u0027t do anything useful.",
       "revId": "47d317b47487a80aa0e3e5f6ba3174fa1e605e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5e733b_58804635",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-01-03T00:41:45Z",
+      "side": 1,
+      "message": "I suspected the same thing here. Thanks.",
+      "parentUuid": "41443eb7_6f8ec08f",
+      "revId": "47d317b47487a80aa0e3e5f6ba3174fa1e605e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

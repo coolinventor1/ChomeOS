@@ -13,6 +13,7 @@
 #include "sof-audio.h"
 #include "ipc3-ops.h"
 #include "ops.h"
+#include <sound/sof/ipc-mtk.h>
 
 typedef void (*ipc3_rx_callback)(struct snd_sof_dev *sdev, void *msg_buf);
 
@@ -904,6 +905,23 @@ static void ipc3_trace_message(struct snd_sof_dev *sdev, void *msg_buf)
 	}
 }
 
+static void ipc3_test_message(struct snd_sof_dev *sdev, void *msg_buf)
+{
+	struct sof_ipc_cmd_hdr *hdr = msg_buf;
+	u32 msg_type = hdr->cmd & SOF_CMD_TYPE_MASK;
+	struct sof_ipc_test test;
+
+	switch (msg_type) {
+	case SOF_IPC_TEST_IPC_FLOOD:
+		snd_sof_ipc_msg_data(sdev, NULL, &test, sizeof(test));
+		dev_info(sdev->dev, "SOF_IPC_TEST_IPC_FLOOD count:%x\n", test.count);
+		break;
+	default:
+		dev_err(sdev->dev, "unhandled trace message %#x\n", msg_type);
+		break;
+	}
+}
+
 /* DSP firmware has sent host a message  */
 static void sof_ipc3_rx_msg(struct snd_sof_dev *sdev)
 {
@@ -959,6 +977,9 @@ static void sof_ipc3_rx_msg(struct snd_sof_dev *sdev)
 		break;
 	case SOF_IPC_GLB_TRACE_MSG:
 		rx_callback = ipc3_trace_message;
+		break;
+	case SOF_IPC_GLB_TEST_MSG:
+		rx_callback = ipc3_test_message;
 		break;
 	default:
 		dev_err(sdev->dev, "%s: Unknown DSP message: 0x%x\n", __func__, cmd);

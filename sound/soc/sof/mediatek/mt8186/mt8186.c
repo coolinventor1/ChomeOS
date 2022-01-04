@@ -26,6 +26,7 @@
 #include "../adsp_helper.h"
 #include "mt8186.h"
 #include "mt8186-clk.h"
+#include <sound/sof/ipc-mtk.h>
 
 static int mt8186_get_mailbox_offset(struct snd_sof_dev *sdev)
 {
@@ -309,6 +310,28 @@ static int mt8186_run(struct snd_sof_dev *sdev)
 	return 0;
 }
 
+static void ipi_test(struct device *dev)
+{
+	struct snd_sof_dev *sdev = dev_get_drvdata(dev);
+	struct sof_ipi_test_msg msg;
+	struct sof_ipc_reply reply;
+	int ret;
+	int i;
+
+	for (i = 0; i < 5; i++) {
+		msg.hdr.size = sizeof(msg);
+		msg.hdr.cmd = SOF_IPC_GLB_TEST_MSG | SOF_IPC_TEST_IPC_FLOOD;
+		msg.count = i;
+
+		ret = sof_ipc_tx_message(sdev->ipc, &msg, msg.hdr.size,
+				&reply, sizeof(reply));
+
+		pr_err("%s ret %d", __func__, ret);
+
+		msleep(1000);
+	}
+}
+
 static int mt8186_dsp_probe(struct snd_sof_dev *sdev)
 {
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
@@ -322,6 +345,7 @@ static int mt8186_dsp_probe(struct snd_sof_dev *sdev)
 	sdev->pdata->hw_pdata = priv;
 	priv->dev = sdev->dev;
 	priv->sdev = sdev;
+	sdev->pdata->sof_probe_complete = ipi_test;
 
 	priv->adsp = devm_kzalloc(&pdev->dev, sizeof(struct mtk_adsp_chip_info), GFP_KERNEL);
 	if (!priv->adsp)

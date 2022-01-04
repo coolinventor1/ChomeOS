@@ -103,7 +103,8 @@ struct mtk_nor {
 	dma_addr_t buffer_dma;
 	struct clk *spi_clk;
 	struct clk *ctlr_clk;
-	struct clk *axi_clk;
+	struct clk *axi_high_clk;
+	struct clk *axi_low_clk;
 	unsigned int spi_freq;
 	bool wbuf_en;
 	bool has_irq;
@@ -355,6 +356,9 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 		writel(upper_32_bits(dma_addr + length),
 		       sp->base + MTK_NOR_REG_DMA_END_DADR_HB);
 	}
+
+	writel(dma_addr, sp->base + MTK_NOR_REG_DMA_DADR);
+	writel(dma_addr + length, sp->base + MTK_NOR_REG_DMA_END_DADR);
 
 	if (sp->has_irq) {
 		reinit_completion(&sp->op_done);
@@ -684,7 +688,8 @@ static void mtk_nor_disable_clk(struct mtk_nor *sp)
 {
 	clk_disable_unprepare(sp->spi_clk);
 	clk_disable_unprepare(sp->ctlr_clk);
-	clk_disable_unprepare(sp->axi_clk);
+	clk_disable_unprepare(sp->axi_high_clk);
+	clk_disable_unprepare(sp->axi_low_clk);
 }
 
 static int mtk_nor_enable_clk(struct mtk_nor *sp)
@@ -701,10 +706,18 @@ static int mtk_nor_enable_clk(struct mtk_nor *sp)
 		return ret;
 	}
 
-	ret = clk_prepare_enable(sp->axi_clk);
+	ret = clk_prepare_enable(sp->axi_high_clk);
 	if (ret) {
 		clk_disable_unprepare(sp->spi_clk);
 		clk_disable_unprepare(sp->ctlr_clk);
+		return ret;
+	}
+
+	ret = clk_prepare_enable(sp->axi_low_clk);
+	if (ret) {
+		clk_disable_unprepare(sp->spi_clk);
+		clk_disable_unprepare(sp->ctlr_clk);
+		clk_disable_unprepare(sp->axi_high_clk);
 		return ret;
 	}
 
@@ -722,7 +735,6 @@ static void mtk_nor_init(struct mtk_nor *sp)
 		    MTK_NOR_DISABLE_WREN | MTK_NOR_DISABLE_SR_POLL, 0);
 }
 
-#ifdef USING_IRQ
 static irqreturn_t mtk_nor_irq_handler(int irq, void *data)
 {
 	struct mtk_nor *sp = data;
@@ -743,7 +755,6 @@ static irqreturn_t mtk_nor_irq_handler(int irq, void *data)
 
 	return IRQ_HANDLED;
 }
-#endif
 
 static size_t mtk_max_msg_size(struct spi_device *spi)
 {
@@ -759,7 +770,6 @@ static const struct spi_controller_mem_ops mtk_nor_mem_ops = {
 static const struct of_device_id mtk_nor_match[] = {
 	{ .compatible = "mediatek,mt8192-nor", .data = (void *)36 },
 	{ .compatible = "mediatek,mt8173-nor", .data = (void *)32 },
-	{ .compatible = "mediatek,mt8169-nor", .data = (void *)32 },
 	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, mtk_nor_match);
@@ -769,13 +779,10 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	struct spi_controller *ctlr;
 	struct mtk_nor *sp;
 	void __iomem *base;
-	struct clk *spi_clk, *ctlr_clk, *axi_clk;
-	int ret;
+	struct clk *spi_clk, *ctlr_clk, *axi_high_clk, *axi_low_clk;
+	int ret, irq;
 	unsigned long dma_bits;
 	bool need_adjust_sf_cnt;
-#ifdef USING_IRQ
-	int irq;
-#endif
 
 	base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(base))
@@ -789,9 +796,13 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	if (IS_ERR(ctlr_clk))
 		return PTR_ERR(ctlr_clk);
 
-	axi_clk = devm_clk_get_optional(&pdev->dev, "axi");
-	if (IS_ERR(axi_clk))
-		return PTR_ERR(axi_clk);
+	axi_high_clk = devm_clk_get_optional(&pdev->dev, "axi_high");
+	if (IS_ERR(axi_high_clk))
+		return PTR_ERR(axi_high_clk);
+
+	axi_low_clk = devm_clk_get_optional(&pdev->dev, "axi_low");
+	if (IS_ERR(axi_low_clk))
+		return PTR_ERR(axi_low_clk);
 
 	dma_bits = (unsigned long)of_device_get_match_data(&pdev->dev);
 	if (dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(dma_bits))) {
@@ -830,7 +841,8 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	sp->dev = &pdev->dev;
 	sp->spi_clk = spi_clk;
 	sp->ctlr_clk = ctlr_clk;
-	sp->axi_clk = axi_clk;
+	sp->axi_high_clk = axi_high_clk;
+	sp->axi_low_clk = axi_low_clk;
 	sp->high_dma = (dma_bits > 32);
 	sp->need_adjust_sf_cnt = need_adjust_sf_cnt;
 	sp->buffer = dmam_alloc_coherent(&pdev->dev,
@@ -851,7 +863,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	sp->spi_freq = clk_get_rate(sp->spi_clk);
 
 	mtk_nor_init(sp);
-#ifdef USING_IRQ
+
 	irq = platform_get_irq_optional(pdev, 0);
 
 	if (irq < 0) {
@@ -866,7 +878,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 			sp->has_irq = true;
 		}
 	}
-#endif
+
 	pm_runtime_set_autosuspend_delay(&pdev->dev, -1);
 	pm_runtime_use_autosuspend(&pdev->dev);
 	pm_runtime_set_active(&pdev->dev);

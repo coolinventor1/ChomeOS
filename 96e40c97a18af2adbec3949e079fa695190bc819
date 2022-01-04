@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a1ef54c_67c02305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-04T18:47:32Z",
+      "side": 1,
+      "message": "Seems fine to me. mrbland still needs to be sent upstream, so CHROMIUM seems right.",
+      "revId": "96e40c97a18af2adbec3949e079fa695190bc819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63e2481_48aa09b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2022-01-04T00:26:49Z",
+      "side": 1,
+      "message": "Hi Dinesh, can you please mark this patch (and any similarly stale CLs) as \"Abandoned\" via the top left UI button? This way it will not clutter anybody\u0027s inbox.\n\nAnother good example is the V3.5 series that was never merged (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3140429 and all CLs in the chain).\n\nThanks!",
+      "revId": "5cc4d0a4b23c0b361788fcc06e8fa327f4cc78a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

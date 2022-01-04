@@ -26,6 +26,7 @@
 #include "../mediatek-ops.h"
 #include "mt8186.h"
 #include "mt8186-clk.h"
+#include <sound/sof/ipc-mtk.h>
 
 static int mt8186_get_mailbox_offset(struct snd_sof_dev *sdev)
 {
@@ -489,6 +490,29 @@ static int mt8186_ipc_pcm_params(struct snd_sof_dev *sdev,
 	return 0;
 }
 
+static int ipi_test(struct snd_sof_dev *sdev)
+{
+	struct sof_ipi_test_msg msg;
+	struct sof_ipc_reply reply;
+	int ret;
+	int i;
+
+	for (i = 0; i < 5; i++) {
+		msg.hdr.size = sizeof(msg);
+		msg.hdr.cmd = SOF_IPC_GLB_TEST_MSG | SOF_IPC_TEST_IPC_FLOOD;
+		msg.count = i;
+
+		ret = sof_ipc_tx_message(sdev->ipc, msg.hdr.cmd, &msg, msg.hdr.size,
+				&reply, sizeof(reply));
+
+		pr_err("%s ret %d", __func__, ret);
+
+		msleep(1000);
+	}
+
+	return 0;
+}
+
 /* mt8186 ops */
 const struct snd_sof_dsp_ops sof_mt8186_ops = {
 	/* probe and remove */
@@ -524,6 +548,8 @@ const struct snd_sof_dsp_ops sof_mt8186_ops = {
 	.load_module	= snd_sof_parse_module_memcpy,
 	/* firmware loading */
 	.load_firmware	= snd_sof_load_firmware_memcpy,
+
+	.post_fw_run	= ipi_test,
 
 	/* Firmware ops */
 	.arch_ops = &sof_xtensa_arch_ops,

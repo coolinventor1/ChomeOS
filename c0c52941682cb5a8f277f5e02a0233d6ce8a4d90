@@ -16,6 +16,24 @@
       "message": "QQ: Do we need this in other kernel branch?",
       "revId": "c0c52941682cb5a8f277f5e02a0233d6ce8a4d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d93f01_de5ba566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2022-01-04T03:06:42Z",
+      "side": 1,
+      "message": "BT offload is only available for ADL-based product right now, so v5.10 should be fine, what do you think @Sathya?",
+      "parentUuid": "fd2182f2_e1facb0c",
+      "revId": "c0c52941682cb5a8f277f5e02a0233d6ce8a4d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

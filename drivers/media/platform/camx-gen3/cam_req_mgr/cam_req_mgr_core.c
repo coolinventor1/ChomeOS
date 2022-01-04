@@ -4565,6 +4565,7 @@ end:
 
 int cam_req_mgr_core_device_init(void)
 {
+	struct tm_kmem_cache *tm_cache;
 	int i;
 	CAM_DBG(CAM_CRM, "Enter g_crm_core_dev %pK", g_crm_core_dev);
 
@@ -4572,6 +4573,11 @@ int cam_req_mgr_core_device_init(void)
 		CAM_WARN(CAM_CRM, "core device is already initialized");
 		return 0;
 	}
+
+	/* Log an error and continue initialization */
+	if (crm_timer_cache_create(&tm_cache))
+		CAM_WARN(CAM_CRM, "Cannot create timer cache!");
+
 	g_crm_core_dev = kzalloc(sizeof(*g_crm_core_dev),
 		GFP_KERNEL);
 	if (!g_crm_core_dev)

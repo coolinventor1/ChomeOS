@@ -447,6 +447,8 @@ struct vdec_vp9_slice_instance {
 	struct vdec_vp9_slice_frame_ctx frame_ctx[4];
 	unsigned char dirty[4];
 
+	struct vdec_vp9_slice_vsi local_vsi;
+
 	/* MicroP vsi */
 	union {
 		struct vdec_vp9_slice_init_vsi *init_vsi;
@@ -1565,15 +1567,11 @@ static int vdec_vp9_slice_update_prob(
 static int vdec_vp9_slice_update_lat(
 	struct vdec_vp9_slice_instance *instance,
 	struct vdec_lat_buf *lat_buf,
-	struct vdec_vp9_slice_pfc *pfc)
+	struct vdec_vp9_slice_vsi *vsi)
 {
-	struct vdec_vp9_slice_vsi *vsi;
-
-	vsi = &pfc->vsi;
-	memcpy(&pfc->state[0], &vsi->state, sizeof(vsi->state));
-
 	mtk_vcodec_debug(instance,
-		"Frame %u LAT CRC 0x%08x\n", pfc->seq, vsi->state.crc[0]);
+		"Frame %u LAT CRC 0x%08x\n", instance->seq-1, vsi->state.crc[0]);
+
 
 	/* buffer full, need to re-decode */
 	if (vsi->state.full) {
@@ -1790,7 +1788,6 @@ static int vdec_vp9_slice_init(struct mtk_vcodec_ctx *ctx)
 	ret = vdec_vp9_slice_init_default_frame_ctx(instance);
 	if (ret)
 		goto error_default_frame_ctx;
-
 	ctx->drv_handle = instance;
 
 	return 0;
@@ -1950,7 +1947,12 @@ static int vdec_vp9_slice_lat_decode(void *h_vdec,
 			"Failed to dec VP9 ret %d\n", ret);
 		return ret;
 	}
-
+   if (VDEC_IS_INNER_RACING(instance->ctx->dev->dec_capability)) {
+		vdec_vp9_slice_vsi_from_remote(vsi, instance->vsi, 0);
+		memcpy(&instance->local_vsi, vsi, sizeof(*vsi));
+		vdec_msg_queue_buf_to_core(ctx->dev, lat_buf);
+		vsi = &instance->local_vsi;
+	}
 	if (instance->irq) {
 		ret = mtk_vcodec_wait_for_comp_done_ctx(ctx,
 			MTK_INST_IRQ_RECEIVED,
@@ -1965,33 +1967,41 @@ static int vdec_vp9_slice_lat_decode(void *h_vdec,
 	}
 
 	vdec_vp9_slice_vsi_from_remote(vsi, instance->vsi, 0);
-	ret = vdec_vp9_slice_update_lat(instance, lat_buf, pfc);
+	ret = vdec_vp9_slice_update_lat(instance, lat_buf, vsi);
 
-	/* LAT trans full, re-decode */
-	if (ret == -EAGAIN) {
-		mtk_vcodec_err(instance, "VP9 trans full\n");
-		vdec_msg_queue_buf_to_lat(lat_buf);
-		return 0;
+    if (!(VDEC_IS_INNER_RACING(instance->ctx->dev->dec_capability))) {
+		/* LAT trans full, re-decode */
+		if (ret == -EAGAIN) {
+			mtk_vcodec_err(instance, "VP9 trans full\n");
+			vdec_msg_queue_buf_to_lat(lat_buf);
+			return 0;
+		}
+
+		/*
+		 * LAT trans full, no more UBE
+		 * decode timeout
+		 */
+		if (ret == -ENOMEM || vsi->state.timeout) {
+			mtk_vcodec_err(instance,
+				"VP9 insufficient buffer or timeout\n");
+			vdec_msg_queue_buf_to_lat(lat_buf);
+			return -EBUSY;
+		}
 	}
 
-	/*
-	 * LAT trans full, no more UBE
-	 * decode timeout
-	 */
-	if (ret == -ENOMEM || vsi->state.timeout) {
-		mtk_vcodec_err(instance,
-			"VP9 insufficient buffer or timeout\n");
-		vdec_msg_queue_buf_to_lat(lat_buf);
-		return -EBUSY;
+    vsi->trans.dma_addr_end += ctx->msg_queue.wdma_addr.dma_addr;
+
+	if (!(VDEC_IS_INNER_RACING(instance->ctx->dev->dec_capability))) {
+		vdec_msg_queue_update_ube_wptr(&ctx->msg_queue,
+			vsi->trans.dma_addr_end);
+		vdec_msg_queue_buf_to_core(ctx->dev, lat_buf);
+	} else {
+		vdec_msg_queue_update_ube_wptr(&ctx->msg_queue,
+			vsi->trans.dma_addr_end);
 	}
-
-	mtk_vcodec_debug(instance, "lat dma 1 0x%pad 0x%pad\n",
-		&pfc->vsi.trans.dma_addr, &pfc->vsi.trans.dma_addr_end);
-
-	vdec_msg_queue_update_ube_wptr(&ctx->msg_queue,
-		vsi->trans.dma_addr_end  + ctx->msg_queue.wdma_addr.dma_addr);
-	vdec_msg_queue_buf_to_core(ctx->dev, lat_buf);
-
+	mtk_vcodec_debug(instance,
+		"<lat decode> vsi->trans.dma_addr_end(0x%lx), ctx->msg_queue.wdma_addr.dma_addr(0x%lx)\n",
+		vsi->trans.dma_addr_end, ctx->msg_queue.wdma_addr.dma_addr);
 	return 0;
 }
 
@@ -2054,11 +2064,17 @@ static int vdec_vp9_slice_core_decode(
 		goto err;
 	}
 
-	pfc->vsi.trans.dma_addr_end += ctx->msg_queue.wdma_addr.dma_addr;
+	// pfc->vsi.trans.dma_addr_end += ctx->msg_queue.wdma_addr.dma_addr;
 	mtk_vcodec_debug(instance, "core dma_addr_end 0x%pad\n",
 		&pfc->vsi.trans.dma_addr_end);
-	vdec_msg_queue_update_ube_rptr(&ctx->msg_queue,
-		pfc->vsi.trans.dma_addr_end);
+	
+	if (VDEC_IS_INNER_RACING(instance->ctx->dev->dec_capability)) {
+		vdec_msg_queue_update_ube_rptr(&ctx->msg_queue,
+			pfc->vsi.trans.dma_addr);
+	} else {
+		vdec_msg_queue_update_ube_rptr(&ctx->msg_queue,
+			pfc->vsi.trans.dma_addr_end);
+	}
 	ctx->dev->vdec_pdata->cap_to_disp(ctx, fb, 0);
 
 	return 0;
@@ -2067,7 +2083,7 @@ err:
 	if (ctx) {
 		/* always update read pointer */
 		vdec_msg_queue_update_ube_rptr(&ctx->msg_queue,
-			pfc->vsi.trans.dma_addr_end);
+			pfc->vsi.trans.dma_addr);
 
 		if (fb)
 			ctx->dev->vdec_pdata->cap_to_disp(ctx, fb, 1);

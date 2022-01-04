@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405b2996_a3edbd5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-01-04T19:38:55Z",
+      "side": 1,
+      "message": "Have you run `./chromeos/scripts/kernelconfig olddefconfig` with this addition?\n\nCould you kindly add a short description of how the commands used to arrive at the config (something like crrev.com/c/3322172 but there are other examples too)",
+      "revId": "73f77466045021cbb25f5fa948e9e91822e60abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

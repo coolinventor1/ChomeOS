@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21fb1a03_53e10f43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-04T23:12:09Z",
+      "side": 1,
+      "message": "Looks fine, but this should probably come _after_ CL:3354530, not before it.",
+      "revId": "f2cb89bddd569dba4c4ca80edbe0b21c19b118f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

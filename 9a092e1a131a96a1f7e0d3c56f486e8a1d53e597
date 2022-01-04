@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d462cf1d_2cb53637",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-01-04T10:04:37Z",
+      "side": 1,
+      "message": "FYI, \"BACKPORT: UPSTREAM:\" can be simplified by just \"BACKPORT:\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "9a092e1a131a96a1f7e0d3c56f486e8a1d53e597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca62ac1_d2adc695",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-01-04T10:04:37Z",
+      "side": 1,
+      "message": "The correct conflict resolution would be to put this inside if(HCI_USER_CHANNEL).\nSee https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id\u003d385315decf65902768a0062b4e594f59f013025e\n\nLikewise below.",
+      "revId": "9a092e1a131a96a1f7e0d3c56f486e8a1d53e597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -2812,8 +2812,13 @@ static int cam_icp_get_io_mem_info(void)
 
 	icp_hw_mgr.hfi_mem.io_mem.iova_len = len;
 	icp_hw_mgr.hfi_mem.io_mem.iova_start = iova;
+	icp_hw_mgr.hfi_mem.io_mem.discard_iova_start = 0;
+	icp_hw_mgr.hfi_mem.io_mem.discard_iova_len = 0;
 
-	CAM_DBG(CAM_ICP, "iova: %llx, len: %zu", iova, len);
+	CAM_INFO(CAM_ICP, "iova: %llx, len: %zu discard iova %llx len %llx",
+		iova, len,
+		icp_hw_mgr.hfi_mem.io_mem.discard_iova_start,
+		icp_hw_mgr.hfi_mem.io_mem.discard_iova_len);
 
 	return rc;
 }
@@ -3153,7 +3158,7 @@ static int cam_icp_mgr_hfi_resume(struct cam_icp_hw_mgr *hw_mgr)
 		hfi_mem.io_mem2.len = 0x0;
 	}
 
-	CAM_DBG(CAM_ICP,
+	CAM_INFO(CAM_ICP,
 		"IO region1 IOVA = %X length = %lld, IO region2 IOVA = %X length = %lld",
 		hfi_mem.io_mem.iova,
 		hfi_mem.io_mem.len,

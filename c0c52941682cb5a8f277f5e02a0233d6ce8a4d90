@@ -52,6 +52,24 @@
       "parentUuid": "31d93f01_de5ba566",
       "revId": "c0c52941682cb5a8f277f5e02a0233d6ce8a4d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65a78e7_4c086ad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-01-04T05:18:28Z",
+      "side": 1,
+      "message": "These CL\u0027s are very generic, i would suggest to add them in all the Chrome kernels.\nBased on the Platform/Board Configuration Offload feature shall be enabled.",
+      "parentUuid": "31844c13_8fe2ac1c",
+      "revId": "c0c52941682cb5a8f277f5e02a0233d6ce8a4d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

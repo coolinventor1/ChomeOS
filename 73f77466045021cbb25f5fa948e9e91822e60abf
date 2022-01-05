@@ -34,6 +34,24 @@
       "parentUuid": "405b2996_a3edbd5d",
       "revId": "73f77466045021cbb25f5fa948e9e91822e60abf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79632d53_fb222704",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-01-05T04:26:11Z",
+      "side": 1,
+      "message": "\u003e Yes, i have ran the `./chromeos/scripts/kernelconfig olddefconfig` but there were two problems:\n\u003e \n\u003e 1. without adding this patch, the command would change some kernel options. I\u0027m unsure if that is expected.\n\nNot expected, but could have happened because someone submitted a CONFIG change without running the kernelconfig command. Perhaps have an additional patch before this one, which just normalizes the configs by running kernelconfig olddefconfig without making any new modifications.\n\n\u003e 2. if i added `CONFIG_CEC_CROS_EC\u003dm`, it would be removed when executing the command. \n\nHmm, can you check whether it was added to a base config instead?\n\n\u003e After checking, i think we need to add CONFIG_MEDIA_CEC_SUPPORT\u003dy but it should be enabled by USE\u003dcec, https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/chromiumos-overlay/eclass/cros-kernel2.eclass;l\u003d294\n\u003e Maybe we can put the `CONFIG_CEC_CROS_EC\u003dm` to the cros-kernel2.eclass when USE\u003dcec?\n\nI\u0027m not sure why that happened. From [1], `config CEC_CROS_EC` should only depend on `CROS_EC`:\n\n config CEC_CROS_EC\n\ttristate \"ChromeOS EC CEC driver\"\n\tdepends on CROS_EC\n\tselect CEC_CORE\n\tselect CEC_NOTIFIER\n\tselect CROS_EC_PROTO\n\thelp\n\t  If you say yes here you will get support for the\n\t  ChromeOS Embedded Controller\u0027s CEC.\n\t  The CEC bus is present in the HDMI connector and enables communication\n\t  between compatible devices.\n\t  \n[1]: https://github.com/torvalds/linux/blob/master/drivers/media/cec/platform/Kconfig",
+      "parentUuid": "907b4060_1113dff6",
+      "revId": "73f77466045021cbb25f5fa948e9e91822e60abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

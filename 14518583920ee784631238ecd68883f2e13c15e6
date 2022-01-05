@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b38a07_c54b373a",
+        "filename": "include/linux/coiommu_dev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-01-05T23:58:11Z",
+      "side": 1,
+      "message": "Does forward declaring \"struct coiommu_dev\" here not work? That should allow you to replace the \"void *dev\" with \"struct coiommu_dev *dev\". You can leave the definition of the struct where it is, but having the forward declaration here should let headers use pointers to the struct.",
+      "revId": "14518583920ee784631238ecd68883f2e13c15e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

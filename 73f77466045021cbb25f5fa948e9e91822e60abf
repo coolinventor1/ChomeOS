@@ -52,6 +52,24 @@
       "parentUuid": "907b4060_1113dff6",
       "revId": "73f77466045021cbb25f5fa948e9e91822e60abf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "837bf55b_fa8b7519",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2022-01-05T04:29:41Z",
+      "side": 1,
+      "message": "I think it should be caused by the upper layer control in the Kconfig [2]\n\nif MEDIA_CEC_SUPPORT\nsource \"drivers/media/cec/i2c/Kconfig\"\nsource \"drivers/media/cec/platform/Kconfig\"\nsource \"drivers/media/cec/usb/Kconfig\"\nendif\n\n[2]: https://github.com/torvalds/linux/blob/master/drivers/media/cec/Kconfig#L39",
+      "parentUuid": "79632d53_fb222704",
+      "revId": "73f77466045021cbb25f5fa948e9e91822e60abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

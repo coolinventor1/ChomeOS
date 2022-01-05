@@ -34,6 +34,24 @@
       "parentUuid": "dd8f8bbb_7afad140",
       "revId": "97c71d1e20a0cf178ffda727c251e6464ff07c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb31565_5c09ee1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-01-05T21:03:09Z",
+      "side": 1,
+      "message": "I was not knowing that herobrine has moved to 5.15 kernel. Monkey Island is on 5.10 . I added Kevin assuming that herobrine is on 5.10 and these patches will effect herobrine.\nSo looks like we have only Monkey Island using 5.10 ath11k.",
+      "parentUuid": "9c59ced1_6e223c4e",
+      "revId": "97c71d1e20a0cf178ffda727c251e6464ff07c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8f8bbb_7afad140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-01-05T17:39:35Z",
+      "side": 1,
+      "message": "Ccing Kevin for this kernel patch chain for ath11k 5.10 driver.",
+      "revId": "97c71d1e20a0cf178ffda727c251e6464ff07c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

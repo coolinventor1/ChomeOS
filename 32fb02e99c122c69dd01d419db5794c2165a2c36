@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fbdf100_6cc9ae3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-05T01:33:29Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure what the official outcome on APP0 requirements was. Call me a bystander, but this looks OK.",
+      "revId": "32fb02e99c122c69dd01d419db5794c2165a2c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -35,6 +35,10 @@
 	};
 };
 
+&disp_dpi {
+       status = "disabled";
+};
+
 &i2c2 {
 	clock-frequency = <400000>;
 

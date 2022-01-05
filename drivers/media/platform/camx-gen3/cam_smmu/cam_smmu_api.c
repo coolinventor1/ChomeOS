@@ -265,7 +265,7 @@ static void cam_smmu_page_fault_work(struct work_struct *work)
 			iommu_cb_set.cb_info[idx].handler[j](&pf_info);
 		}
 	}
-	// TODO 
+	// TODO
 //	cam_smmu_dump_cb_info(idx);
 	kfree(payload);
 }
@@ -1726,10 +1726,10 @@ int cam_smmu_map_user_iova(int handle, int dma_fd, enum dma_data_direction dir,
 			"mapping or add list fail, idx=%d, fd=%d, region=%d, rc=%d",
 			idx, dma_fd, region_id, rc);
 
-	CAM_INFO(CAM_SMMU, "cb name: %s", iommu_cb_set.cb_info[idx].name[0]);
-	if (!strcmp(iommu_cb_set.cb_info[idx].name[0], "icp")) {
+	CAM_INFO(CAM_SMMU, "cb name: %s", iommu_cb_set.cb_info[idx].name);
+	if (!strcmp(iommu_cb_set.cb_info[idx].name, "icp")) {
 		icp_cb_flag = 1;
-		CAM_INFO(CAM_SMMU, "cb name: %s", iommu_cb_set.cb_info[idx].name[0]);
+		CAM_INFO(CAM_SMMU, "cb name: %s", iommu_cb_set.cb_info[idx].name);
 	} else
 		icp_cb_flag = 0;
 get_addr_end:

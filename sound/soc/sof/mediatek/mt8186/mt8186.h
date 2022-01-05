@@ -96,7 +96,7 @@ struct snd_sof_dev;
 	(SIZE_SHARED_DRAM_DL + SIZE_SHARED_DRAM_UL)
 
 #define SRAM_PHYS_BASE_FROM_DSP_VIEW	0x4E100000 /* MT8186 DSP view */
-#define DRAM_PHYS_BASE_FROM_DSP_VIEW	0x50000000 /* MT8186 DSP view */
+#define DRAM_PHYS_BASE_FROM_DSP_VIEW	0x60000000 /* MT8186 DSP view */
 
 /*remap dram between AP and DSP view, 4KB aligned*/
 #define DRAM_REMAP_SHIFT	12

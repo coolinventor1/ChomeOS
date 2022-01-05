@@ -33,6 +33,10 @@
 	};
 };
 
+&disp_dpi {
+       status = "disabled";
+};
+
 &i2c2 {
 	touchpad@15 {
 		compatible = "elan,ekth3000";

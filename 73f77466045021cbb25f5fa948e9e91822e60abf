@@ -16,6 +16,24 @@
       "message": "Have you run `./chromeos/scripts/kernelconfig olddefconfig` with this addition?\n\nCould you kindly add a short description of how the commands used to arrive at the config (something like crrev.com/c/3322172 but there are other examples too)",
       "revId": "73f77466045021cbb25f5fa948e9e91822e60abf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907b4060_1113dff6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2022-01-05T04:15:14Z",
+      "side": 1,
+      "message": "Yes, i have ran the `./chromeos/scripts/kernelconfig olddefconfig` but there were two problems:\n\n1. without adding this patch, the command would change some kernel options. I\u0027m unsure if that is expected.\n2. if i added `CONFIG_CEC_CROS_EC\u003dm`, it would be removed when executing the command. After checking, i think we need to add CONFIG_MEDIA_CEC_SUPPORT\u003dy but it should be enabled by USE\u003dcec, https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/chromiumos-overlay/eclass/cros-kernel2.eclass;l\u003d294\nMaybe we can put the `CONFIG_CEC_CROS_EC\u003dm` to the cros-kernel2.eclass when USE\u003dcec?",
+      "parentUuid": "405b2996_a3edbd5d",
+      "revId": "73f77466045021cbb25f5fa948e9e91822e60abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

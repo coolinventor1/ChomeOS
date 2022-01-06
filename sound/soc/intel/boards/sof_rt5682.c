@@ -51,6 +51,8 @@
 #define SOF_MAX98373_SPEAKER_AMP_PRESENT	BIT(16)
 #define SOF_MAX98360A_SPEAKER_AMP_PRESENT	BIT(17)
 #define SOF_RT5682S_HEADPHONE_CODEC_PRESENT	BIT(18)
+#define SOF_RT5682S_MCLK_24P576MHZ		BIT(19)
+
 
 /* Default: MCLK on, MCLK 19.2M, SSP0  */
 static unsigned long sof_rt5682_quirk = SOF_RT5682_MCLK_EN |
@@ -272,6 +274,10 @@ static int sof_rt5682_hw_params(struct snd_pcm_substream *substream,
 			if (pll_in != 24000000)
 				dev_warn(rtd->dev, "configure wrong mclk in tplg, please use 24MHz.\n");
 			pll_in = 24000000;
+		} else if (pll_in == 24576000) {
+			dev_err(rtd->dev, "pll_in: tplg loads mclk is 24.576MHz.\n");
+			/* no further PLL configuration when MCLK is 24.576MHz. */
+			sof_rt5682_quirk |= SOF_RT5682S_MCLK_24P576MHZ;
 		} else if (pll_in == 0) {
 			/* use default mclk if not specified correct in topology */
 			pll_in = 19200000;
@@ -297,11 +303,17 @@ static int sof_rt5682_hw_params(struct snd_pcm_substream *substream,
 
 	pll_out = params_rate(params) * 512;
 
-	/* Configure pll for codec */
-	ret = snd_soc_dai_set_pll(codec_dai, pll_id, pll_source, pll_in,
-				  pll_out);
-	if (ret < 0)
-		dev_err(rtd->dev, "snd_soc_dai_set_pll err = %d\n", ret);
+
+	if (!(sof_rt5682_quirk & SOF_RT5682S_MCLK_24P576MHZ)) {
+		/* Configure pll for codec */
+		ret = snd_soc_dai_set_pll(codec_dai, pll_id, pll_source, pll_in,
+					  pll_out);
+		if (ret < 0)
+			dev_err(rtd->dev, "snd_soc_dai_set_pll err = %d\n", ret);
+	} else {
+		dev_err(rtd->dev, "mclk configure 24.576MHz, skip PLL settings.\n");
+
+	}
 
 	/* Configure sysclk for codec */
 	ret = snd_soc_dai_set_sysclk(codec_dai, clk_id,

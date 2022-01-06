@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393d0cec_64dea17b",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-01-06T08:55:53Z",
+      "side": 1,
+      "message": "mt8186_pdata looks the same with mt8195_pdata/mt8192_pdata/mt8183_pdata.\nCould you please help to check whether they can use the same pdata.",
+      "range": {
+        "startLine": 447,
+        "startChar": 41,
+        "endLine": 447,
+        "endChar": 54
+      },
+      "revId": "69c1000c2989ef6da63bacb15e8d3c2cb15b11cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

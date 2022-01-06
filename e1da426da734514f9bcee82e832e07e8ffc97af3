@@ -33,6 +33,42 @@
       "message": "Please also pick the following patches:\nCHROMIUM: ARM: dts: rockchip: Disable 200 MHz opp for DDRFreq\nCHROMIUM: rockchip: rk3399: bump DMC opp voltages\nCHROMIUM: arm64: dts: rockchip: Update dmc volts and idle states",
       "revId": "e1da426da734514f9bcee82e832e07e8ffc97af3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38b03e4_88821f23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-06T23:27:22Z",
+      "side": 1,
+      "message": "Will do. Can you check my other comment too?",
+      "parentUuid": "7b06d29d_64b618f5",
+      "revId": "e1da426da734514f9bcee82e832e07e8ffc97af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3005b8_12f6889f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-06T23:27:22Z",
+      "side": 1,
+      "message": "\u003e in reviewing this to consider resending the final version upstream again, I noticed that this differs from what we do downstream -- particularly, we ignore most of these settings:\n\u003e \n\u003e https://chromium-review.googlesource.com/389271\n\u003e \n\u003e It looks like that never went upstream.\n\nThat CL also added some of the properties needed for this:\n1aa67a5cd08c CHROMIUM: arm64: dts: rockchip: Update dmc volts and idle states\n\nSo I think I\u0027ll need to port at least part of that CL. I\u0027ll probably do the whole thing and submit it FROMLIST, unless Derek has some other thoughts here.",
+      "parentUuid": "9bd6b629_9d67257c",
+      "revId": "e1da426da734514f9bcee82e832e07e8ffc97af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

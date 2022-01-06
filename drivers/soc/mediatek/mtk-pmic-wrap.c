@@ -2191,7 +2191,7 @@ MODULE_DEVICE_TABLE(of, of_pwrap_match_tbl);
 static int pwrap_probe(struct platform_device *pdev)
 {
 	int ret, irq;
-	u32 rdata;
+	u32 mask_done;
 	struct pmic_wrapper *wrp;
 	struct device_node *np = pdev->dev.of_node;
 	const struct of_device_id *of_slave_id = NULL;
@@ -2286,16 +2286,14 @@ static int pwrap_probe(struct platform_device *pdev)
 		}
 	}
 
-	if (!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB))
-		rdata = pwrap_readl(wrp, PWRAP_WACS2_RDATA) &
-				    PWRAP_STATE_INIT_DONE0;
-	else if (!HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB_V2))
-		rdata = pwrap_readl(wrp, PWRAP_WACS2_RDATA) &
-				    PWRAP_STATE_INIT_DONE0_V2;
+	if (HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB))
+		mask_done = PWRAP_STATE_INIT_DONE1;
+	else if (HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB_V2))
+		mask_done = PWRAP_STATE_INIT_DONE0_V2;
 	else
-		rdata = pwrap_readl(wrp, PWRAP_WACS2_RDATA) &
-				    PWRAP_STATE_INIT_DONE1;
-	if (!rdata) {
+		mask_done = PWRAP_STATE_INIT_DONE0;
+
+	if (!(pwrap_readl(wrp, PWRAP_WACS2_RDATA) & mask_done)) {
 		dev_dbg(wrp->dev, "initialization isn't finished\n");
 		ret = -ENODEV;
 		goto err_out2;

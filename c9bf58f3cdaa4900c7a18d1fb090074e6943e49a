@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27eefab_a43a845a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-01-06T18:30:11Z",
+      "side": 1,
+      "message": "drop this line",
+      "revId": "c9bf58f3cdaa4900c7a18d1fb090074e6943e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8db0d14_92da7ded",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-01-06T18:30:11Z",
+      "side": 1,
+      "message": "why are we dropping the return value here?",
+      "revId": "c9bf58f3cdaa4900c7a18d1fb090074e6943e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

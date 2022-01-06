@@ -33,6 +33,24 @@
       "message": "I don\u0027t know the conventions here, but does it deserve some kind of comment, to say why we\u0027re making this a no-op? Or, do we really *have* to support the \"set\" variant, if we can\u0027t do anything with it?",
       "revId": "1f7301dcafa7c9f8b6fd4eb6a4f3d3fbe9484181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a909b81_5db82f98",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-01-06T09:56:28Z",
+      "side": 1,
+      "message": "I think we can mark the control as read only and get rid of the set variant. Don\u0027t know why I missed this. Even so, it still deserves a comment, which I will add to the control def below.",
+      "parentUuid": "a91afbce_b4cadc4c",
+      "revId": "1f7301dcafa7c9f8b6fd4eb6a4f3d3fbe9484181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

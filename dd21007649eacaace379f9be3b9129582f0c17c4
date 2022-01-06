@@ -22,6 +22,30 @@
       },
       "revId": "dd21007649eacaace379f9be3b9129582f0c17c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0b1d7b_bcdf29a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-06T16:03:07Z",
+      "side": 1,
+      "message": "\u003e It should be `BACKPORT: UPSTREAM:`\n\nThat\u0027s not actually true. Largely for historical reasons, \"BACKPORT\" alone implies \"BACKPORT: UPSTREAM\".",
+      "parentUuid": "33b9f353_438d0bbe",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "dd21007649eacaace379f9be3b9129582f0c17c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

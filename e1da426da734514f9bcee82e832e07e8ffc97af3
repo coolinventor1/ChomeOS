@@ -16,6 +16,23 @@
       "message": "in reviewing this to consider resending the final version upstream again, I noticed that this differs from what we do downstream -- particularly, we ignore most of these settings:\n\nhttps://chromium-review.googlesource.com/389271\n\nIt looks like that never went upstream.\n\nI guess my question is, is this a problem? Are we ending up with less accurate timings, etc., if we use this DT setup?\n\nA related reason why I\u0027m wondering: the upstream docs seem to be wrong. They claim that things like rockchip,dram_dll_dis_freq are in MHz, when our values are clearly in Hz. Judging by the way we used it downstream, they were probably in Hz in reality. So I\u0027d probably want to go fix the docs if we\u0027re really going to use this.",
       "revId": "e1da426da734514f9bcee82e832e07e8ffc97af3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b06d29d_64b618f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-01-06T22:00:51Z",
+      "side": 1,
+      "message": "Please also pick the following patches:\nCHROMIUM: ARM: dts: rockchip: Disable 200 MHz opp for DDRFreq\nCHROMIUM: rockchip: rk3399: bump DMC opp voltages\nCHROMIUM: arm64: dts: rockchip: Update dmc volts and idle states",
+      "revId": "e1da426da734514f9bcee82e832e07e8ffc97af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

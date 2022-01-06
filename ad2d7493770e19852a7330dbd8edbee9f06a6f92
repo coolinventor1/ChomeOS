@@ -16,6 +16,29 @@
       "message": "this patch is breaking the CQ",
       "revId": "ad2d7493770e19852a7330dbd8edbee9f06a6f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f4289f_88c20684",
+        "filename": "sound/soc/sof/intel/pci-tng.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-01-06T20:43:35Z",
+      "side": 1,
+      "message": "this is missing in this file, im guessing a patch is missed to include a header",
+      "range": {
+        "startLine": 168,
+        "startChar": 28,
+        "endLine": 168,
+        "endChar": 65
+      },
+      "revId": "ad2d7493770e19852a7330dbd8edbee9f06a6f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

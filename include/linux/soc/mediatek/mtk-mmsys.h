@@ -131,21 +131,21 @@ enum mtk_mdp_comp_id {
 	MDP_COMP_PAD1,            /* 54 */
 	MDP_COMP_PAD2,            /* 55 */
 	MDP_COMP_PAD3,            /* 56 */
-	MDP_COMP_TCC0,            /* 56 */
-	MDP_COMP_TCC1,            /* 57 */
-	MDP_COMP_WROT0,           /* 58 */
-	MDP_COMP_WROT1,           /* 59 */
-	MDP_COMP_WROT2,           /* 60 */
-	MDP_COMP_WROT3,           /* 61 */
-	MDP_COMP_WDMA,            /* 62 */
-	MDP_COMP_MERGE2,          /* 63 */
-	MDP_COMP_MERGE3,          /* 64 */
-	MDP_COMP_PATH0_SOUT,      /* 65 */
-	MDP_COMP_PATH1_SOUT,      /* 66 */
-	MDP_COMP_VDO0DL0,         /* 67 */
-	MDP_COMP_VDO1DL0,         /* 68 */
-	MDP_COMP_VDO0DL1,         /* 69 */
-	MDP_COMP_VDO1DL1,         /* 70 */
+	MDP_COMP_TCC0,            /* 57 */
+	MDP_COMP_TCC1,            /* 58 */
+	MDP_COMP_WROT0,           /* 59 */
+	MDP_COMP_WROT1,           /* 60 */
+	MDP_COMP_WROT2,           /* 61 */
+	MDP_COMP_WROT3,           /* 62 */
+	MDP_COMP_WDMA,            /* 63 */
+	MDP_COMP_MERGE2,          /* 64 */
+	MDP_COMP_MERGE3,          /* 65 */
+	MDP_COMP_PATH0_SOUT,      /* 66 */
+	MDP_COMP_PATH1_SOUT,      /* 67 */
+	MDP_COMP_VDO0DL0,         /* 68 */
+	MDP_COMP_VDO1DL0,         /* 69 */
+	MDP_COMP_VDO0DL1,         /* 70 */
+	MDP_COMP_VDO1DL1,         /* 71 */
 
 	MDP_MAX_COMP_COUNT	/* ALWAYS keep at the end */
 };

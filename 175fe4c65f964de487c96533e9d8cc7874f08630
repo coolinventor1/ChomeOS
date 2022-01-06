@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0378be_2d94dbfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-01-06T01:38:36Z",
+      "side": 1,
+      "message": "Conflict: drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c\n\"b8553330a077 drm/amdgpu: add support for IP discovery gc_info table v2\" in v5.10.90 conflicts with UPSTREAM commits 3dcdc2e785085, 4fb938bc03d08 with different features in chromeos-5.10. Keep all the changes.",
+      "revId": "175fe4c65f964de487c96533e9d8cc7874f08630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

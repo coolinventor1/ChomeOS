@@ -93,12 +93,11 @@
 		panel_flags = <1>;
 		interrupt-parent = <&pio>;
 		interrupts = <8 IRQ_TYPE_LEVEL_LOW>;
-		/*
 		enable-gpios = <&pio 176 0>;
 		reset-gpios = <&pio 177 0>;
 		vdd10-supply = <&pp1200_mipibrdg_dp>;
 		vdd18-supply = <&pp1800_mipibrdg_dp>;
-		vdd33-supply = <&pp3300_mipibrdg_dp>;*/
+		vdd33-supply = <&pp3300_mipibrdg_dp>;
 
 		#address-cells = <1>;
 		#size-cells = <0>;
@@ -181,8 +180,7 @@
 		pins1 {
 			pinmux = <PINMUX_GPIO176__FUNC_GPIO176>,
 				 <PINMUX_GPIO177__FUNC_GPIO177>;
-			/*output-low;*/
-			output-high;
+			output-low;
 		};
 		pins2 {
 			pinmux = <PINMUX_GPIO8__FUNC_GPIO8>;
@@ -196,27 +194,6 @@
 			bias-disable;
 		};
 	};
-/*
-	pp1200_mipibrdg_dp_en: pp1200-mipibrdg-dp-en {
-		pins1 {
-			pinmux = <PINMUX_GPIO36__FUNC_GPIO36>;
-			output-low;
-		};
-	};
-
-	pp1800_mipibrdg_dp_en: pp1800-mipibrdg-dp-en {
-		pins1 {
-			pinmux = <PINMUX_GPIO39__FUNC_GPIO39>;
-			output-low;
-		};
-	};
-
-	pp3300_mipibrdg_dp_en: pp3300-mipibrdg-dp-en {
-		pins1 {
-			pinmux = <PINMUX_GPIO38__FUNC_GPIO38>;
-			output-low;
-		};
-	};*/
 };
 
 &sound {

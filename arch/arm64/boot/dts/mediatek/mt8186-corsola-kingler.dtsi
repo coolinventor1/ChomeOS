@@ -91,6 +91,8 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&anx7625bh_pins>;
 		panel_flags = <1>;
+		interrupt-parent = <&pio>;
+		interrupts = <8 IRQ_TYPE_LEVEL_LOW>;
 		/*
 		enable-gpios = <&pio 176 0>;
 		reset-gpios = <&pio 177 0>;
@@ -186,6 +188,12 @@
 			pinmux = <PINMUX_GPIO8__FUNC_GPIO8>;
 			input-enable;
 			bias-pull-up;
+		};
+
+		/* Note: We don't seem to do anything with that pin? */
+		hpd {
+			pinmux = <PINMUX_GPIO10__FUNC_GPIO10>;
+			bias-disable;
 		};
 	};
 /*

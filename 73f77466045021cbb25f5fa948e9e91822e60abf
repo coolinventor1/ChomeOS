@@ -88,6 +88,24 @@
       "parentUuid": "837bf55b_fa8b7519",
       "revId": "73f77466045021cbb25f5fa948e9e91822e60abf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0265c8a_f69dd40b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2022-01-06T04:37:22Z",
+      "side": 1,
+      "message": "\u003e I see; is building with USE\u003dcec not sufficient then?\nNo, it is insufficient because we need CONFIG_CEC_CROS_EC\u003dm to install the module. \nhttps://github.com/torvalds/linux/blob/master/drivers/media/cec/platform/cros-ec/Makefile#L2\nThe USE\u003dcec only adds CONFIG_CEC_CORE\u003dy and CONFIG_MEDIA_CEC_SUPPORT\u003dy\n\u003e \n\u003e Either that, or:\n\u003e - Normalizing the configs, then\n\u003e - Adding CONFIG_CEC_CROS_EC\u003dm and then normalizing the configs again,\n\u003e \n\u003e should yield a build with the right .config. I\u0027m unable to access my workstation, otherwise I could try it out myself.\n\u003e \n\u003e \u003e Maybe we can put the `CONFIG_CEC_CROS_EC\u003dm` to the cros-kernel2.eclass when USE\u003dcec?\n\u003e \n\u003e I\u0027m not familiar with the CEC driver, so can\u0027t provide a guidance here. It sounds OK to me; the only possible concern I can see being raised with what you suggest is possibly the increase in system image size (due to the additional module) on systems that don\u0027t require the module.\nyeah, adding the CONFIG_CEC_CROS_EC\u003dm should just increase the image size and only when adding USE\u003dcec. let me submit another patch for this.",
+      "parentUuid": "055e961b_82ae3985",
+      "revId": "73f77466045021cbb25f5fa948e9e91822e60abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

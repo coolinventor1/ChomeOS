@@ -16,6 +16,24 @@
       "message": "What is the root cause?  Could the message to explain why the change?\n\nIt looks like both lock contention in between process context and interrupt context.\n\nDeadlock:\n1. The lock is acquired by process context.\n2. Interrupt happens.\n3. Interrupt context cannot acquire the lock.\n\nCould it use threaded IRQ handler to fix?",
       "revId": "f516dac1ca6035cebd9789e036d0f534f273c73f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597c26ec_da4322f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-01-06T08:30:15Z",
+      "side": 1,
+      "message": "https://www.kernel.org/doc/htmldocs/kernel-api/API-request-threaded-irq.html",
+      "parentUuid": "57583768_a1b2a7ec",
+      "revId": "f516dac1ca6035cebd9789e036d0f534f273c73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

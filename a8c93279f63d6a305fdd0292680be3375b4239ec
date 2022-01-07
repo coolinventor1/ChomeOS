@@ -39,6 +39,30 @@
       },
       "revId": "a8c93279f63d6a305fdd0292680be3375b4239ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4fb36d_f0c13b1a",
+        "filename": "drivers/staging/dev-sw-sync/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1504533
+      },
+      "writtenOn": "2022-01-07T05:11:50Z",
+      "side": 1,
+      "message": "I will solve this in a followup CL so that this change can hopefully pass through the CQ if I submit soon.",
+      "parentUuid": "b2cb4fa2_cc4f3bdc",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "a8c93279f63d6a305fdd0292680be3375b4239ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

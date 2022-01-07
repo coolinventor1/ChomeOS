@@ -270,12 +270,18 @@
 };
 
 &i2c1 {
+	clock-frequency = <400000>;
+	i2c-scl-internal-delay-ns = <8000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c1_pins>;
+	#address-cells = <1>;
+	#size-cells = <0>;
 	status = "okay";
 };
 
 &i2c2 {
+	clock-frequency = <400000>;
+	i2c-scl-internal-delay-ns = <10000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c2_pins>;
 	#address-cells = <1>;
@@ -646,7 +652,9 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO128__FUNC_SDA0>,
 				 <PINMUX_GPIO127__FUNC_SCL0>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			bias-disable;
+			mediatek,drive-strength-adv =<0>;
+			drive-strength = <MTK_DRIVE_4mA>;
 			input-enable;
 		};
 	};
@@ -655,7 +663,9 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO130__FUNC_SDA1>,
 				 <PINMUX_GPIO129__FUNC_SCL1>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			bias-disable;
+			mediatek,drive-strength-adv =<0>;
+			drive-strength = <MTK_DRIVE_4mA>;
 			input-enable;
 		};
 	};
@@ -664,7 +674,9 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO132__FUNC_SDA2>,
 				 <PINMUX_GPIO131__FUNC_SCL2>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			bias-disable;
+			mediatek,drive-strength-adv =<0>;
+			drive-strength = <MTK_DRIVE_4mA>;
 			input-enable;
 		};
 	};
@@ -673,7 +685,9 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO134__FUNC_SDA3>,
 				 <PINMUX_GPIO133__FUNC_SCL3>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			bias-disable;
+			mediatek,drive-strength-adv =<0>;
+			drive-strength = <MTK_DRIVE_4mA>;
 			input-enable;
 		};
 	};
@@ -682,7 +696,9 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO136__FUNC_SDA4>,
 				 <PINMUX_GPIO135__FUNC_SCL4>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			bias-disable;
+			mediatek,drive-strength-adv =<0>;
+			drive-strength = <MTK_DRIVE_4mA>;
 			input-enable;
 		};
 	};
@@ -691,7 +707,9 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO138__FUNC_SDA5>,
 				 <PINMUX_GPIO137__FUNC_SCL5>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			bias-disable;
+			mediatek,drive-strength-adv =<0>;
+			drive-strength = <MTK_DRIVE_4mA>;
 			input-enable;
 		};
 	};
@@ -701,6 +719,8 @@
 			pinmux = <PINMUX_GPIO140__FUNC_SDA6>,
 				 <PINMUX_GPIO139__FUNC_SCL6>;
 			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			mediatek,drive-strength-adv =<0>;
+			drive-strength = <MTK_DRIVE_4mA>;
 			input-enable;
 		};
 	};
@@ -709,7 +729,9 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO142__FUNC_SDA7>,
 				 <PINMUX_GPIO141__FUNC_SCL7>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			bias-disable;
+			mediatek,drive-strength-adv =<0>;
+			drive-strength = <MTK_DRIVE_4mA>;
 			input-enable;
 		};
 	};
@@ -718,7 +740,9 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO144__FUNC_SDA8>,
 				 <PINMUX_GPIO143__FUNC_SCL8>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			bias-disable;
+			mediatek,drive-strength-adv =<0>;
+			drive-strength = <MTK_DRIVE_4mA>;
 			input-enable;
 		};
 	};
@@ -728,6 +752,8 @@
 			pinmux = <PINMUX_GPIO146__FUNC_SDA9>,
 				 <PINMUX_GPIO145__FUNC_SCL9>;
 			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			mediatek,drive-strength-adv =<0>;
+			drive-strength = <MTK_DRIVE_4mA>;
 			input-enable;
 		};
 	};
@@ -942,6 +968,24 @@
 				 <PINMUX_GPIO55__FUNC_SPI5_MI>;
 			bias-disable;
 			input-enable;
+		};
+	};
+
+	touchscreen_pins: touchscreen-pins {
+		pin_irq {
+			pinmux = <PINMUX_GPIO12__FUNC_GPIO12>;
+			input-enable;
+			bias-pull-up;
+		};
+
+		touch_pin_reset: pin_reset {
+			pinmux = <PINMUX_GPIO60__FUNC_GPIO60>;
+			output-high;
+		};
+
+		touch_pin_report_sw: pin_report_sw {
+			pinmux = <PINMUX_GPIO37__FUNC_GPIO37>;
+			output-low;
 		};
 	};
 

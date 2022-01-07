@@ -901,6 +901,22 @@
 		};
 	};
 
+	touchscreen_pins: touchscreen-pins {
+		pin_irq {
+			pinmux = <PINMUX_GPIO12__FUNC_GPIO12>;
+			input-enable;
+			bias-pull-up;
+		};
+		touch_pin_reset: pin_reset {
+			pinmux = <PINMUX_GPIO60__FUNC_GPIO60>;
+			output-high;
+		};
+		touch_pin_report_sw: pin_report_sw {
+			pinmux = <PINMUX_GPIO37__FUNC_GPIO37>;
+			output-low;
+		};
+	};
+
 	pp1200_mipibrdg_en: pp1200-mipibrdg-en {
 		pins1 {
 			pinmux = <PINMUX_GPIO29__FUNC_GPIO29>;
@@ -956,6 +972,8 @@
 &i2c1 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c1_pins>;
+	#address-cells = <1>;
+	#size-cells = <0>;
 	status = "okay";
 };
 

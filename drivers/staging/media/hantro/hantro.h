@@ -236,7 +236,6 @@ struct hantro_dev {
  * @codec_ops:		Set of operations related to codec mode.
  * @postproc:		Post-processing context.
  * @h264_enc:		H.264-encoding context.
- * @jpeg_enc:		JPEG-encoding context.
  * @mpeg2_dec:		MPEG-2-decoding context.
  * @vp8_dec:		VP8-decoding context.
  * @vp8_enc:		VP8-encoding context.
@@ -265,7 +264,6 @@ struct hantro_ctx {
 	union {
 		struct hantro_h264_dec_hw_ctx h264_dec;
 		struct hantro_h264_enc_hw_ctx h264_enc;
-		struct hantro_jpeg_enc_hw_ctx jpeg_enc;
 		struct hantro_mpeg2_dec_hw_ctx mpeg2_dec;
 		struct hantro_vp8_dec_hw_ctx vp8_dec;
 		struct hantro_vp8_enc_hw_ctx vp8_enc;

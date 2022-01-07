@@ -917,6 +917,14 @@
 		};
 	};
 
+	sar_sensor_pins: sar-sensor-pins {
+		pin_irq {
+			pinmux = <PINMUX_GPIO5__FUNC_GPIO5>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
 	pp1200_mipibrdg_en: pp1200-mipibrdg-en {
 		pins1 {
 			pinmux = <PINMUX_GPIO29__FUNC_GPIO29>;
@@ -994,6 +1002,8 @@
 &i2c4 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c4_pins>;
+	#address-cells = <1>;
+	#size-cells = <0>;
 	status = "okay";
 };
 

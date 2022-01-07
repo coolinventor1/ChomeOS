@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2cb4fa2_cc4f3bdc",
+        "filename": "drivers/staging/dev-sw-sync/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2022-01-07T04:53:21Z",
+      "side": 1,
+      "message": "I guess this can\u0027t be compiled with CONFIG_SW_SYNC at same time?\nIf that\u0027s the case, just changing this to:\n \ndepends on SYNC_FILE \u0026\u0026 !CONFIG_SW_SYNC",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "a8c93279f63d6a305fdd0292680be3375b4239ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

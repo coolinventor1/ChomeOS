@@ -22,6 +22,12 @@
 #include "pm8350c.dtsi"
 #include "pmk8350.dtsi"
 
+/ {
+	model = "Google Herobrine (rev0)";
+	compatible = "google,herobrine-rev0",
+		     "qcom,sc7280";
+};
+
 /*
  * Reserved memory changes
  *
@@ -677,6 +683,41 @@ ap_ts_pen: &i2c13 {
 	};
 };
 
+/*
+&pcie1 {
+	status = "okay";
+	perst-gpio = <&tlmm 2 GPIO_ACTIVE_LOW>;
+
+	vddpe-3v3-supply = <&pp3300_ssd>;
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&ssd_rst_l>, <&pe_wake_odl>;
+};
+
+&pcie1_phy {
+	status = "okay";
+
+	vdda-phy-supply = <&vreg_l10c_0p88>;
+	vdda-pll-supply = <&vreg_l6b_1p2>;
+};
+*/
+
+&pcie1 {
+        status = "okay";
+	perst-gpio = <&tlmm 2 GPIO_ACTIVE_LOW>;
+
+        vdda-supply = <&vdda_pcie1_core>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&ssd_rst_l>, <&pe_wake_odl>;
+};
+
+&pcie1_phy {
+        status = "okay";
+
+        vdda-phy-supply = <&vdda_pcie1_core>;
+        vdda-pll-supply = <&vdda_pcie1_1p2>;
+};
+
 &pm7325_gpios {
 	status = "disabled"; /* No GPIOs are connected */
 };
@@ -1314,6 +1355,15 @@ ap_ec_spi: &spi8 {
 		bias-disable;
 	};
 
+	pe_wake_odl: pe-wake-odl {
+		pins = "gpio3";
+		function = "gpio";
+		drive-strength = <2>;
+
+		/* Has external pull */
+		bias-disable;
+	};
+
 	qup_spi8_cs_gpio_init_high: qup-spi8-cs-gpio-init-high {
 		pins = "gpio35";
 		output-high;
@@ -1370,6 +1420,14 @@ ap_ec_spi: &spi8 {
 		 * to prevent BT SoC from receiving garbage during sleep.
 		 */
 		bias-pull-up;
+	};
+
+	ssd_rst_l: ssd-rst-l {
+		pins = "gpio2";
+		function = "gpio";
+		drive-strength = <16>;	/* TODO: really? */
+		output-low;
+		bias-disable;
 	};
 
 	tp_int_odl: tp-int-odl {

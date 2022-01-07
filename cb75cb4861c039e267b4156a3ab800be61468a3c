@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3800488_e0561b3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2022-01-07T08:10:56Z",
+      "side": 1,
+      "message": "Due to the build error, I have rebased all the CLs.\nCould you help CQ +2?",
+      "revId": "cb75cb4861c039e267b4156a3ab800be61468a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

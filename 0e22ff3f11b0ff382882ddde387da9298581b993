@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d2968f_8578b108",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-01-07T19:57:41Z",
+      "side": 1,
+      "message": "I see that you are reverting part of 5255660b208 and then applying it back again a little ahead in this patchset, and both of these are BACKPORTS as a result. Instead, can you please cleanly REVERT 5255660b208 in 1 CL, and then adding your changes in the order (including a reland of 5255660b208)? All within this CL stack so that we can land them together. The revert CL should depend on the reland CL.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 61
+      },
+      "revId": "0e22ff3f11b0ff382882ddde387da9298581b993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

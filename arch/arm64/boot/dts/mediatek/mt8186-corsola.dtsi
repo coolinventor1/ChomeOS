@@ -270,12 +270,16 @@
 };
 
 &i2c1 {
+	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c1_pins>;
+	#address-cells = <1>;
+	#size-cells = <0>;
 	status = "okay";
 };
 
 &i2c2 {
+	clock-frequency = <400000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c2_pins>;
 	#address-cells = <1>;
@@ -942,6 +946,24 @@
 				 <PINMUX_GPIO55__FUNC_SPI5_MI>;
 			bias-disable;
 			input-enable;
+		};
+	};
+
+	touchscreen_pins: touchscreen-pins {
+		pin_irq {
+			pinmux = <PINMUX_GPIO12__FUNC_GPIO12>;
+			input-enable;
+			bias-pull-up;
+		};
+
+		touch_pin_reset: pin_reset {
+			pinmux = <PINMUX_GPIO60__FUNC_GPIO60>;
+			output-high;
+		};
+
+		touch_pin_report_sw: pin_report_sw {
+			pinmux = <PINMUX_GPIO37__FUNC_GPIO37>;
+			output-low;
 		};
 	};
 

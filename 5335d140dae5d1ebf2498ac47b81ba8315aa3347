@@ -16,6 +16,24 @@
       "message": "Upstream has requested changes to your commit message. Are you going to spin it?",
       "revId": "5335d140dae5d1ebf2498ac47b81ba8315aa3347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb61a80_8c74da09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2022-01-07T10:43:10Z",
+      "side": 1,
+      "message": "Hi Douglas,please help to review.",
+      "parentUuid": "2f3f39f2_ccb84fac",
+      "revId": "5335d140dae5d1ebf2498ac47b81ba8315aa3347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

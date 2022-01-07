@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98637cc_f50a0df4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 13
+      },
+      "lineNbr": 3840,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-01-07T16:19:06Z",
+      "side": 1,
+      "message": "remove useless interrupt, not sure why it is added back https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3283398/6..13/arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+      "range": {
+        "startLine": 3839,
+        "startChar": 0,
+        "endLine": 3840,
+        "endChar": 26
+      },
+      "revId": "2e9d76ad8ef669c06dbf0e6db2851994dcf6a123",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

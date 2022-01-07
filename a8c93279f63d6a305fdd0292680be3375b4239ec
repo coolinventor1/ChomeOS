@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ecc88d_1852327a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2022-01-07T05:01:48Z",
+      "side": 1,
+      "message": "could you please tag this patch with BACKPORT UPSTREAM CHROMIUM etc?\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/refs/heads/stabilize-12441.B/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you",
+      "revId": "a8c93279f63d6a305fdd0292680be3375b4239ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2cb4fa2_cc4f3bdc",

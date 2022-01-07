@@ -54,6 +54,24 @@
 	};
 };
 
+&i2c4 {
+        clock-frequency = <400000>;
+
+	ap_sar_sensor: proximity@28 {
+		compatible = "semtech,sx9324";
+		reg = <0x28>;
+		#io-channel-cells = <1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&sar_sensor_pins>;
+
+		interrupt-parent = <&pio>;
+		interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
+
+		vdd-supply = <&mt6358_vio18_reg>;
+		svdd-supply = <&mt6358_vio18_reg>;
+	};
+};
+
 &i2c0 {
 	clock-frequency = <400000>;
 

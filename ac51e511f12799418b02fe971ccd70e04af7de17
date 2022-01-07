@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5e4705_07a97d26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2022-01-07T05:34:47Z",
+      "side": 1,
+      "message": "something was lost during 5..7",
+      "revId": "ac51e511f12799418b02fe971ccd70e04af7de17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "205859b6_6eda34e3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2022-01-07T05:34:47Z",
+      "side": 1,
+      "message": "reg \u003d \u003c0 0x60D80000 0 0x0100000\u003e;",
+      "range": {
+        "startLine": 145,
+        "startChar": 3,
+        "endLine": 145,
+        "endChar": 36
+      },
+      "revId": "ac51e511f12799418b02fe971ccd70e04af7de17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1dd2f56_d850df87",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 3666,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2022-01-07T05:34:47Z",
+      "side": 1,
+      "message": "reg \u003d \u003c0 0x60E80000 0 0x0280000\u003e;",
+      "range": {
+        "startLine": 3666,
+        "startChar": 3,
+        "endLine": 3666,
+        "endChar": 36
+      },
+      "revId": "ac51e511f12799418b02fe971ccd70e04af7de17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

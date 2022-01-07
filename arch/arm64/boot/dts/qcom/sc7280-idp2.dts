@@ -23,10 +23,231 @@
 	};
 };
 
+&bluetooth {
+	vddio-supply = <&vreg_l18b_1p8>;
+};
+
+&dsi0 {
+        panel@0 {
+                vdda-supply = <&vreg_l12c_1p8>;
+                vdispp-supply = <&disp_bias>;
+                vdispn-supply = <&disp_bias>;
+
+                backlight = <&backlight>;
+        };
+};
+
+&dsi_phy {
+        status = "okay";
+};
+
+&edp_phy {
+        status = "disabled";
+};
+
+&msm_dp {
+       status = "okay";
+       pinctrl-names = "default";
+       pinctrl-0 = <&dp_hot_plug_det>;
+       data-lanes = <0 1>;
+       vdda-1p2-supply = <&vreg_l6b_1p2>;
+       vdda-0p9-supply = <&vreg_l1b_0p8>;
+};
+
+&msm_edp {
+        status = "disabled";
+};
+
 &nvme_pwren {
 	pins = "gpio51";
 };
 
 &nvme_3v3_regulator {
 	gpio = <&tlmm 51 GPIO_ACTIVE_HIGH>;
+};
+
+&pm8350c_pwm {
+	status = "okay";
+};
+
+&pmk8350_rtc {
+        status = "disabled";
+};
+
+&tlmm {
+	pinctrl-names = "default" , "sleep";
+	pinctrl-0 = <&ap_suspend_default>, <&wlan_msl_io>;
+	pinctrl-1 = <&ap_suspend_sleep>;
+
+	wlan_msl_io: wlan-msl-io {
+		pins ="gpio171";
+		function = "gpio";
+		bias-bus-hold;
+	};
+
+	ap_suspend_default: ap-suspend-default {
+		pins = "gpio32";
+		function = "gpio";
+		bias-pull-down;
+		input-enable;
+	};
+
+	ap_suspend_sleep: ap-suspend-sleep {
+		pins = "gpio32";
+		function = "gpio";
+		bias-pull-up;
+		output-high;
+	};
+	
+	disp_bias_drv_default: disp-bias-drv-default {
+		pinmux {
+			pins = "gpio81";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio81";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
+};
+
+&pm8350c_gpios {
+	wled_pwm_default: wled-pwm-default {
+		pinconf {
+			pins = "gpio8";
+			function = "func1";
+			output-low;
+			bias-disable;
+			power-source = <0>;
+			qcom,drive-strength = <3>;
+		};
+	};
+};
+
+/ {
+	vph_vdd_wled: vph-vdd-wled-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "vph_vdd_wled";
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	disp_bias: disp-bias-regulator {
+		compatible = "regulator-fixed";
+		regulator-name = "disp_bias";
+
+		regulator-min-microvolt = <5500000>;
+		regulator-max-microvolt = <5500000>;
+
+		gpio = <&tlmm 81 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&disp_bias_drv_default>;
+	};
+
+	backlight: backlight {
+		compatible = "pwm-backlight";
+
+		pwms = <&pm8350c_pwm 3 65535>;
+		power-supply = <&vph_vdd_wled>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&wled_pwm_default>;
+	};
+};
+
+&sound {
+	compatible = "google,sc7280-herobrine";
+	model = "sc7280-wcd938x-max98360a-1mic";
+	status = "okay";
+	audio-routing =
+		"IN1_HPHL", "HPHL_OUT",
+		"IN2_HPHR", "HPHR_OUT",
+		"AMIC1", "MIC BIAS1",
+		"AMIC2", "MIC BIAS2",
+		"VA DMIC0", "MIC BIAS3",
+		"VA DMIC1", "MIC BIAS3",
+		"VA DMIC2", "MIC BIAS1",
+		"VA DMIC3", "MIC BIAS1",
+		"TX SWR_ADC0", "ADC1_OUTPUT",
+		"TX SWR_ADC1", "ADC2_OUTPUT",
+		"TX SWR_ADC2", "ADC3_OUTPUT",
+		"TX SWR_DMIC0", "DMIC1_OUTPUT",
+		"TX SWR_DMIC1", "DMIC2_OUTPUT",
+		"TX SWR_DMIC2", "DMIC3_OUTPUT",
+		"TX SWR_DMIC3", "DMIC4_OUTPUT",
+		"TX SWR_DMIC4", "DMIC5_OUTPUT",
+		"TX SWR_DMIC5", "DMIC6_OUTPUT",
+		"TX SWR_DMIC6", "DMIC7_OUTPUT",
+		"TX SWR_DMIC7", "DMIC8_OUTPUT";
+
+		qcom,msm-mbhc-hphl-swh = <1>;
+		qcom,msm-mbhc-gnd-swh = <1>;
+
+	#address-cells = <1>;
+	#size-cells = <0>;
+	#sound-dai-cells = <0>;
+
+	dai-link@6 {
+		link-name = "WCD Playback";
+		reg = <LPASS_CDC_DMA_RX0>;
+		cpu {
+			sound-dai = <&lpass_cpu LPASS_CDC_DMA_RX0>;
+		};
+
+		codec {
+			sound-dai = <&wcd938x 0>, <&swr0 0>, <&rxmacro 0>;
+		};
+	};
+
+	dai-link@19 {
+		link-name = "WCD Capture";
+		reg = <LPASS_CDC_DMA_TX3>;
+		cpu {
+			sound-dai = <&lpass_cpu LPASS_CDC_DMA_TX3>;
+		};
+
+		codec {
+			sound-dai = <&wcd938x 1>, <&swr1 0>, <&txmacro 0>;
+		};
+	};
+
+	dai-link@1 {
+		link-name = "Secondary MI2S Playback";
+		reg = <MI2S_SECONDARY>;
+		cpu {
+			sound-dai = <&lpass_cpu MI2S_SECONDARY>;
+		};
+
+		codec {
+			sound-dai = <&max98360a>;
+		};
+	};
+
+	dai-link@5 {
+		link-name = "DP Playback";
+		reg = <LPASS_DP_RX>;
+		cpu {
+			sound-dai = <&lpass_cpu LPASS_DP_RX>;
+		};
+
+		codec {
+				sound-dai = <&msm_dp>;
+		};
+	};
+
+	dai-link@25 {
+		link-name = "DMIC Capture";
+		reg = <LPASS_CDC_DMA_VA_TX0>;
+		cpu {
+			sound-dai = <&lpass_cpu LPASS_CDC_DMA_VA_TX0>;
+		};
+
+		codec {
+			sound-dai = <&vamacro 0>;
+		};
+	};
 };

@@ -995,6 +995,14 @@
 		};
 	};
 
+	sar_sensor_pins: sar-sensor-pins {
+		pin_irq {
+			pinmux = <PINMUX_GPIO5__FUNC_GPIO5>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
 	touchscreen_pins: touchscreen-pins {
 		pin_irq {
 			pinmux = <PINMUX_GPIO12__FUNC_GPIO12>;

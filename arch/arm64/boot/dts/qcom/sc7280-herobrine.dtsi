@@ -425,7 +425,20 @@ vreg_edp_bl: &ppvar_sys {};
 ts_avdd:      &pp3300_left_in_mlb {};
 vreg_edp_3p3: &pp3300_left_in_mlb {};
 
+/* HACK ON REGULATORS FOR BRINGUP! REMOVE THIS! */
+
+&vreg_l8c_1p8 {
+	regulator-boot-on;
+	regulator-always-on;
+};
+
 /* ADDITIONS TO NODES DEFINED IN PARENT DEVICE TREE FILES */
+
+/* TODO: move to board dts files? Not everyone has SAR */
+ap_sar_i2c: &i2c1 {
+	status = "okay";
+	clock-frequency = <400000>;
+};
 
 hp_i2c: &i2c2 {
 	status = "okay";
@@ -746,6 +759,13 @@ ap_ec_spi: &spi10 {
 	/* Has external pull */
 	bias-disable;
 	drive-strength = <2>;
+};
+
+/* For ap_sar_i2c */
+&qup_i2c1_data_clk {
+	drive-strength = <2>;
+	/* Has external pull */
+	bias-disable;
 };
 
 /* For hp_i2c */

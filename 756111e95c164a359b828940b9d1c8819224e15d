@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a19e5dd_d9f25ad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-01-08T02:41:52Z",
+      "side": 1,
+      "message": "This commit is a source of regression b/212279838\nWIP fix https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3373028 that we plan to upstream",
+      "revId": "756111e95c164a359b828940b9d1c8819224e15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

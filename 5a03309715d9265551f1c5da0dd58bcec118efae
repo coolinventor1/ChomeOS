@@ -33,6 +33,23 @@
       "message": "There are also a few other features missing from the v4.4 code, such as boosting the frequency (based on CPU frequency I believe?) and delaying down throttling. Both of these had meaningful impacts on performance.",
       "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c32fbd9a_416a8cc0",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-01-08T04:56:11Z",
+      "side": 1,
+      "message": "This probably does the wrong thing for nonblock. This could result in display output glitches. I\u0027m not sure, but it could also result in incorrect dmcfreq behavior. If needs_dmcfreq_block is not set until the commit work is finished, this could result in dmcfreq running when it shouldn\u0027t, such as when you\u0027re using an external monitor in docked mode that has a too short vblank time.",
+      "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

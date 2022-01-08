@@ -122,6 +122,24 @@
       "parentUuid": "92aee47a_c264438c",
       "revId": "97c71d1e20a0cf178ffda727c251e6464ff07c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e656075a_18ca30d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-01-08T01:21:32Z",
+      "side": 1,
+      "message": "Thanks Brian for having a second look. Ath11k driver is being developed actively and this helps me to create a baseline to cleanly pick FROMGIT patches.",
+      "parentUuid": "96467487_221356e1",
+      "revId": "97c71d1e20a0cf178ffda727c251e6464ff07c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

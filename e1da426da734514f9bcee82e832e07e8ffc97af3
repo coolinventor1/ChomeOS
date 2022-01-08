@@ -69,6 +69,24 @@
       "parentUuid": "9bd6b629_9d67257c",
       "revId": "e1da426da734514f9bcee82e832e07e8ffc97af3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad7be6b_2c864498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-01-08T02:05:21Z",
+      "side": 1,
+      "message": "I believe that CL is effectively covered via the new rk3399-gru-chromebook.dtsi file, provided that kevin, bob, etc all inherit from it (scarlet is covered separately, as you see). I don\u0027t think that change is needed with the current settings.\n\nThe only things I can see missing in the settings are the pre-PVT workarounds for hardware issues (not needed for PVT or MP machines). I think these are fine to drop.",
+      "parentUuid": "8e3005b8_12f6889f",
+      "revId": "e1da426da734514f9bcee82e832e07e8ffc97af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

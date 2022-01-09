@@ -12,54 +12,48 @@
 		stdout-path = "serial0:921600n8";
 	};
 
-	pp1200_mipibrdg: pp1200-mipibrdg {
+	pp1000_edpbrdg: pp1000-edpbrdg-regulator {
 		compatible = "regulator-fixed";
-		regulator-name = "pp1200_mipibrdg";
+		regulator-name = "pp1000_edpbrdg";
 		pinctrl-names = "default";
-		pinctrl-0 = <&pp1200_mipibrdg_en>;
-
+		pinctrl-0 = <&en_pp1000_edpbrdg>;
 		enable-active-high;
 		regulator-boot-on;
-
 		gpio = <&pio 29 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&mt6358_vs2_reg>;
 	};
 
-	pp1800_mipibrdg: pp1800-mipibrdg {
+	pp1800_edpbrdg_dx: pp1800-edpbrdg-dx-regulator {
 		compatible = "regulator-fixed";
-		regulator-name = "pp1800_mipibrdg";
+		regulator-name = "pp1800_edpbrdg_dx";
 		pinctrl-names = "default";
-		pinctrl-0 = <&pp1800_mipibrdg_en>;
-
+		pinctrl-0 = <&en_pp1800_edpbrdg>;
 		enable-active-high;
 		regulator-boot-on;
-
 		gpio = <&pio 30 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&mt6358_vio18_reg>;
 	};
 
-	pp3300_panel: pp3300-panel {
+	pp3300_disp_x: pp3300-disp-x-regulator {
 		compatible = "regulator-fixed";
-		regulator-name = "pp3300_panel";
-		regulator-min-microvolt = <3300000>;
-		regulator-max-microvolt = <3300000>;
+		regulator-name = "pp3300_disp_x";
 		pinctrl-names = "default";
-		pinctrl-0 = <&pp3300_panel_pins>;
-
+		pinctrl-0 = <&edp_panel_fixed_pins>;
 		enable-active-high;
 		regulator-boot-on;
-
 		gpio = <&pio 153 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&pp3300_z2>;
 	};
 
-	pp3300_mipibrdg: pp3300-mipibrdg {
+	pp3300_edp_dx: pp3300-edp-dx-regulator {
 		compatible = "regulator-fixed";
-		regulator-name = "pp3300_mipibrdg";
+		regulator-name = "pp3300_edp_dx";
 		pinctrl-names = "default";
-		pinctrl-0 = <&pp3300_mipibrdg_en>;
-
+		pinctrl-0 = <&en_pp3300_edpbrdg>;
 		enable-active-high;
 		regulator-boot-on;
-
 		gpio = <&pio 31 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&pp3300_z2>;
 	};
 
 	backlight_lcd0: backlight_lcd0 {
@@ -917,28 +911,28 @@
 		};
 	};
 
-	pp1200_mipibrdg_en: pp1200-mipibrdg-en {
+	en_pp1000_edpbrdg: en-pp1000-edpbrdg {
 		pins1 {
 			pinmux = <PINMUX_GPIO29__FUNC_GPIO29>;
 			output-low;
 		};
 	};
 
-	pp3300_panel_pins: pp3300-panel-pins {
-		panel_3v3_enable: panel-3v3-enable {
+	edp_panel_fixed_pins: edp-panel-fixed-pins {
+		pins1 {
 			pinmux = <PINMUX_GPIO153__FUNC_GPIO153>;
 			output-low;
 		};
 	};
 
-	pp1800_mipibrdg_en: pp1800-mipibrdg-en {
+	en_pp1800_edpbrdg: en-pp1800-edpbrdg {
 		pins1 {
 			pinmux = <PINMUX_GPIO30__FUNC_GPIO30>;
 			output-low;
 		};
 	};
 
-	pp3300_mipibrdg_en: pp3300-mipibrdg-en {
+	en_pp3300_edpbrdg: en-pp3300-edpbrdg {
 		pins1 {
 			pinmux = <PINMUX_GPIO31__FUNC_GPIO31>;
 			output-low;

@@ -11,7 +11,7 @@
 / {
 	panel: panel {
 		compatible = "innolux,n140hca-eac";
-		power-supply = <&pp3300_panel>;
+		power-supply = <&pp3300_disp_x>;
 		backlight = <&backlight_lcd0>;
 
 		port {
@@ -58,11 +58,11 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&anx7625_pins>;
 		panel_flags = <1>;
-		enable-gpios = <&pio 96 0>;
-		reset-gpios = <&pio 98 0>;
-		vdd10-supply = <&pp1200_mipibrdg>;
-		vdd18-supply = <&pp1800_mipibrdg>;
-		vdd33-supply = <&pp3300_mipibrdg>;
+		enable-gpios = <&pio 96 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 98 GPIO_ACTIVE_HIGH>;
+		vdd10-supply = <&pp1000_edpbrdg>;
+		vdd18-supply = <&pp1800_edpbrdg_dx>;
+		vdd33-supply = <&pp3300_edp_dx>;
 
 		#address-cells = <1>;
 		#size-cells = <0>;

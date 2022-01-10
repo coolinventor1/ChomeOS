@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b05381_2c7a7ca3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-01-10T23:55:04Z",
+      "side": 1,
+      "message": "Is this a real dependency? This is not allowing this CL to be posted to the queue as the other one is not ready yet",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "bf9d97cdec5449ffc6969e052002b27033a2ff6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

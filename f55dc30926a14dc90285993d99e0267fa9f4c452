@@ -34,6 +34,23 @@
       "parentUuid": "e7dd6a7e_d1f497a6",
       "revId": "f55dc30926a14dc90285993d99e0267fa9f4c452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63125dd1_0cef638c",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2022-01-10T10:53:06Z",
+      "side": 1,
+      "message": "can you move this change to a function something like amdgpu_device_need_reset()",
+      "revId": "f55dc30926a14dc90285993d99e0267fa9f4c452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

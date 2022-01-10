@@ -71,6 +71,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "050a10f7_1cc8e541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-01-10T23:12:45Z",
+      "side": 1,
+      "message": "Yes, the down throttle is part of the original dfi enabling patch as well, \"CHROMIUM: rk3399: Add new dmcfreq governor\"",
+      "parentUuid": "c613f5ba_bd74511d",
+      "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd3baf59_0158032f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-01-10T23:12:45Z",
+      "side": 1,
+      "message": "The dfi gives us an interrupt when ddr utilization passes up/down thresholds.",
+      "parentUuid": "4818126e_df4031aa",
+      "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c32fbd9a_416a8cc0",
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Yeah, I wasn\u0027t sure with all this generic helper refactoring whether we get control of the sequence the way we want to. But to look at the specific scenario you mention:\n\n\u003e If needs_dmcfreq_block is not set until the commit work is finished, this could result in dmcfreq running when it shouldn\u0027t, such as when you\u0027re using an external monitor in docked mode that has a too short vblank time.\n\nI believe the premise is not true: the atomic_check() functions (including vop_crtc_atomic_check()) run first, before any real commit work (like the current function) happens. So needs_dmcfreq_block should always be set properly.\n\n\u003e This probably does the wrong thing for nonblock.\n\nI\u0027m not sure what exactly you mean here.\n\nIt\u0027s still definitely possible I got something wrong in here, so any further comments or scenarios I should test (I\u0027ll go test some external monitor scenarios, at a minimum) are welcome.",
       "parentUuid": "c32fbd9a_416a8cc0",
+      "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e9f599_8831b107",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-01-10T23:12:45Z",
+      "side": 1,
+      "message": "I believe the worst that can happen is a momentary glitch on the display (usually garbage pixels on the top several rows), so this isn\u0027t a huge deal. Still, if you want to avoid this for the case where you go from blocking dmcfreq to unblocking it, you need to unblock dmcfreq after you have everything properly transitioned. Note that we separately avoid this issue when you have two monitors, so this is just for when your monitor changes its vblank time from under the minimum time threshold to over the same threshold. I imagine this case is very rare (or even never seen), so we\u0027re likely fine not addressing it.",
+      "parentUuid": "c54931b7_e395a876",
       "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

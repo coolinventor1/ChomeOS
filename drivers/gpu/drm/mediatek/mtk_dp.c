@@ -2483,20 +2483,23 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 			size_t to_access =
 				min_t(size_t, DP_AUX_MAX_PAYLOAD_BYTES,
 				      msg->size - accessed_bytes);
-			retry = 3;
+			retry = 5000;
 			while (retry--) {
 				ret = mtk_dp_aux_do_transfer(
 					mtk_dp, is_read, request,
 					msg->address + accessed_bytes,
 					msg->buffer + accessed_bytes,
 					to_access);
-				if (ret == 0)
+				if (ret == 0) {
+					dev_info(mtk_dp->dev, "retry ok retry = %d\n", retry);
 					break;
+				}
+
 				udelay(50);
 			}
-			if (!retry && ret) {
+			if ((retry < 0) && ret) {
 				drm_info(mtk_dp->drm_dev,
-					 "Failed to do AUX transfer: %d\n",
+					 "Failed to do AUX transfer: retry %d, ret %d\n", retry,
 					 ret);
 				break;
 			}

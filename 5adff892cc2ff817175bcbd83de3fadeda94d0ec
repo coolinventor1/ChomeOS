@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b642fc2a_9ff0d965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-10T16:09:03Z",
+      "side": 1,
+      "message": "Kernel bot yelled about your printf format string. That should be fixed since otherwise the same yell will eventually get reported through bots that run on our tree and Guenter will need a fixup.\n\nAs per my response upstream, I\u0027m also not sure why we couldn\u0027t use the existing variant string. I thought that\u0027s what we ended up saying we were going to do?",
+      "revId": "5adff892cc2ff817175bcbd83de3fadeda94d0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

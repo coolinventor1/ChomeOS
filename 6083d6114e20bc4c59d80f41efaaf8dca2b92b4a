@@ -33,6 +33,23 @@
       "message": "Created b/213582881 to track upstreaming.",
       "revId": "6083d6114e20bc4c59d80f41efaaf8dca2b92b4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efceb5e1_e638753f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2022-01-10T10:16:10Z",
+      "side": 1,
+      "message": "Hi Douglas，\n\nplease help to trigger CQ +2 again.",
+      "revId": "6083d6114e20bc4c59d80f41efaaf8dca2b92b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

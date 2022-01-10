@@ -1164,6 +1164,14 @@ static void acpi_gpe_event_work_fn(struct work_struct *work)
 
 	acpi_handle_debug(gpe_device, "Generating %d event\n", gew->gpe_number);
 
+	/* Volteer uses GPE 0x70 as a wakeup event while Brya uses GPE 0x51.
+	 * Delay generation of those GPE events since host needs to finish
+	 * resuming, so the crosvm acpi netlink listener could catch and handle
+	 * those events.
+	 */
+	if (gew->gpe_number == 0x70 || gew->gpe_number == 0x51)
+		msleep(3500);
+
 	acpi_bus_generate_netlink_event( "gpe", "GPE", 0x90, gew->gpe_number);
 	kfree(gew);
 }

@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5ec396_93646605",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-10T07:37:29Z",
+      "side": 1,
+      "message": "typo.",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "c133321e8b1ef34a68e0688567c21f8aefd81de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad7bf9c_3dd5c9ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-10T07:37:29Z",
+      "side": 1,
+      "message": "Adding more debug logs for",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "c133321e8b1ef34a68e0688567c21f8aefd81de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0653407_5dc24ca2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-10T07:37:29Z",
+      "side": 1,
+      "message": "BUG\u003db:208555861\nTEST\u003demerge",
+      "revId": "c133321e8b1ef34a68e0688567c21f8aefd81de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eac5f8d_fa5c13ed",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-10T07:37:29Z",
+      "side": 1,
+      "message": "don\u0027t add this blank line. Same for below",
+      "revId": "c133321e8b1ef34a68e0688567c21f8aefd81de4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

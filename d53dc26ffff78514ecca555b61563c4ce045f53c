@@ -16,6 +16,52 @@
       "message": "Is 8186 different from 8183? Or can we re-use the 8183 compatible?",
       "revId": "d53dc26ffff78514ecca555b61563c4ce045f53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7494ee_304f9caa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-10T13:57:32Z",
+      "side": 1,
+      "message": "Is this a hack?",
+      "range": {
+        "startLine": 389,
+        "startChar": 22,
+        "endLine": 389,
+        "endChar": 46
+      },
+      "revId": "d53dc26ffff78514ecca555b61563c4ce045f53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793f53d4_bcae0927",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-10T13:57:32Z",
+      "side": 1,
+      "message": "Is this a bug fix? Does this tested on old platform?",
+      "range": {
+        "startLine": 479,
+        "startChar": 20,
+        "endLine": 479,
+        "endChar": 27
+      },
+      "revId": "d53dc26ffff78514ecca555b61563c4ce045f53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

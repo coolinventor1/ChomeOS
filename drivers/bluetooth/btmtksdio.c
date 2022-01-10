@@ -18,6 +18,8 @@
 #include <linux/module.h>
 #include <linux/pm_runtime.h>
 #include <linux/skbuff.h>
+#include <linux/of_device.h>
+#include <linux/gpio/consumer.h>
 
 #include <linux/mmc/host.h>
 #include <linux/mmc/sdio_ids.h>
@@ -32,31 +34,30 @@
 #define VERSION "0.1"
 
 #define MTKBTSDIO_AUTOSUSPEND_DELAY	1000
+#define MTKBTSDIO_RESET_PIN_SET_LOW_TIME 100
+#define MTKBTSDIO_BT_RESET_WAIT_MS	100
+#define MTKBTSDIO_BT_RESET_NUM_TRIES	20
 
 static bool enable_autosuspend = true;
 
 struct btmtksdio_data {
 	const char *fwname;
-	u16 chipid;
-	bool lp_mbox_supported;
+	u16 chipid;	
 };
 
 static const struct btmtksdio_data mt7663_data = {
 	.fwname = FIRMWARE_MT7663,
 	.chipid = 0x7663,
-	.lp_mbox_supported = false,
 };
 
 static const struct btmtksdio_data mt7668_data = {
 	.fwname = FIRMWARE_MT7668,
 	.chipid = 0x7668,
-	.lp_mbox_supported = false,
 };
 
 static const struct btmtksdio_data mt7921_data = {
 	.fwname = FIRMWARE_MT7961,
 	.chipid = 0x7921,
-	.lp_mbox_supported = true,
 };
 
 static const struct sdio_device_id btmtksdio_table[] = {
@@ -69,6 +70,12 @@ static const struct sdio_device_id btmtksdio_table[] = {
 	{ }	/* Terminating entry */
 };
 MODULE_DEVICE_TABLE(sdio, btmtksdio_table);
+
+static const struct of_device_id btmtksdio_match_table[] = {
+	{ .compatible = "mediatek,bluetooth" },
+	{ }
+};
+MODULE_DEVICE_TABLE(of, btmtksdio_match_table);
 
 #define MTK_REG_CHLPCR		0x4	/* W1S */
 #define C_INT_EN_SET		BIT(0)
@@ -91,16 +98,11 @@ MODULE_DEVICE_TABLE(sdio, btmtksdio_table);
 #define RX_DONE_INT		BIT(1)
 #define TX_EMPTY		BIT(2)
 #define TX_FIFO_OVERFLOW	BIT(8)
-#define FW_MAILBOX_INT		BIT(15)
-#define INT_MASK		GENMASK(15, 0)
+#define FIRMWARE_INT		BIT(15)
 #define RX_PKT_LEN		GENMASK(31, 16)
 
-#define MTK_REG_CSICR		0xc0
-#define CSICR_CLR_MBOX_ACK BIT(0)
-#define MTK_REG_PH2DSM0R	0xc4
+#define MTK_REG_PH2DSM0R	0x00C4
 #define PH2DSM0R_DRIVER_OWN	BIT(0)
-#define MTK_REG_PD2HRM0R	0xdc
-#define PD2HRM0R_DRV_OWN	BIT(0)
 
 #define MTK_REG_CTDR		0x18
 
@@ -108,12 +110,15 @@ MODULE_DEVICE_TABLE(sdio, btmtksdio_table);
 
 #define MTK_REG_CRPLR		0x24
 
+#define MTK_REG_DLSTATUS	0x7C053C10
+#define BT_DL_STATE_SHFT	BIT(1)
+
 #define MTK_SDIO_BLOCK_SIZE	256
 
 #define BTMTKSDIO_TX_WAIT_VND_EVT	1
 #define BTMTKSDIO_HW_TX_READY		2
 #define BTMTKSDIO_FUNC_ENABLED		3
-#define BTMTKSDIO_PATCH_ENABLED		4
+#define BTMTKSDIO_HW_RESET_ACTIVE	4
 
 struct mtkbtsdio_hdr {
 	__le16	len;
@@ -133,6 +138,8 @@ struct btmtksdio_dev {
 	struct sk_buff *evt_skb;
 
 	const struct btmtksdio_data *data;
+
+	struct gpio_desc *reset_gpio;
 };
 
 static int mtk_hci_wmt_sync(struct hci_dev *hdev,
@@ -270,8 +277,11 @@ static int btmtksdio_tx_packet(struct btmtksdio_dev *bdev,
 	sdio_hdr->bt_type = hci_skb_pkt_type(skb);
 
 	clear_bit(BTMTKSDIO_HW_TX_READY, &bdev->tx_state);
+	sdio_claim_host(bdev->func);
 	err = sdio_writesb(bdev->func, MTK_REG_CTDR, skb->data,
 			   round_up(skb->len, MTK_SDIO_BLOCK_SIZE));
+	sdio_release_host(bdev->func);
+
 	if (err < 0)
 		goto err_skb_pull;
 
@@ -292,32 +302,13 @@ static u32 btmtksdio_drv_own_query(struct btmtksdio_dev *bdev)
 	return sdio_readl(bdev->func, MTK_REG_CHLPCR, NULL);
 }
 
-static u32 btmtksdio_drv_own_query_79xx(struct btmtksdio_dev *bdev)
-{
-	return sdio_readl(bdev->func, MTK_REG_PD2HRM0R, NULL);
-}
-
 static int btmtksdio_fw_pmctrl(struct btmtksdio_dev *bdev)
 {
 	u32 status;
-	int err;
+	int err = 0;
 
 	sdio_claim_host(bdev->func);
 
-	if (bdev->data->lp_mbox_supported &&
-	    test_bit(BTMTKSDIO_PATCH_ENABLED, &bdev->tx_state)) {
-		sdio_writel(bdev->func, CSICR_CLR_MBOX_ACK, MTK_REG_CSICR,
-			    &err);
-		err = readx_poll_timeout(btmtksdio_drv_own_query_79xx, bdev,
-					 status, !(status & PD2HRM0R_DRV_OWN),
-					 2000, 1000000);
-		if (err < 0) {
-			bt_dev_err(bdev->hdev, "mailbox ACK not cleared");
-			goto out;
-		}
-	}
-
-	/* Return ownership to the device */
 	sdio_writel(bdev->func, C_FW_OWN_REQ_SET, MTK_REG_CHLPCR, &err);
 	if (err < 0)
 		goto out;
@@ -328,20 +319,16 @@ static int btmtksdio_fw_pmctrl(struct btmtksdio_dev *bdev)
 out:
 	sdio_release_host(bdev->func);
 
-	if (err < 0)
-		bt_dev_err(bdev->hdev, "Cannot return ownership to device");
-
 	return err;
 }
 
 static int btmtksdio_drv_pmctrl(struct btmtksdio_dev *bdev)
 {
 	u32 status;
-	int err;
+	int err = 0;
 
 	sdio_claim_host(bdev->func);
 
-	/* Get ownership from the device */
 	sdio_writel(bdev->func, C_FW_OWN_REQ_CLR, MTK_REG_CHLPCR, &err);
 	if (err < 0)
 		goto out;
@@ -349,17 +336,8 @@ static int btmtksdio_drv_pmctrl(struct btmtksdio_dev *bdev)
 	err = readx_poll_timeout(btmtksdio_drv_own_query, bdev, status,
 				 status & C_COM_DRV_OWN, 2000, 1000000);
 
-	if (!err && bdev->data->lp_mbox_supported &&
-	    test_bit(BTMTKSDIO_PATCH_ENABLED, &bdev->tx_state))
-		err = readx_poll_timeout(btmtksdio_drv_own_query_79xx, bdev,
-					 status, status & PD2HRM0R_DRV_OWN,
-					 2000, 1000000);
-
 out:
 	sdio_release_host(bdev->func);
-
-	if (err < 0)
-		bt_dev_err(bdev->hdev, "Cannot get ownership from device");
 
 	return err;
 }
@@ -457,7 +435,10 @@ static int btmtksdio_rx_packet(struct btmtksdio_dev *bdev, u16 rx_size)
 
 	skb_put(skb, rx_size);
 
+	sdio_claim_host(bdev->func);
 	err = sdio_readsb(bdev->func, skb->data, MTK_REG_CRDR, rx_size);
+	sdio_release_host(bdev->func);
+
 	if (err < 0)
 		goto err_kfree_skb;
 
@@ -547,13 +528,14 @@ static void btmtksdio_txrx_work(struct work_struct *work)
 	pm_runtime_get_sync(bdev->dev);
 
 	sdio_claim_host(bdev->func);
-
 	/* Disable interrupt */
 	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, 0);
+	sdio_release_host(bdev->func);
 
 	txrx_timeout = jiffies + 5 * HZ;
 
 	do {
+		sdio_claim_host(bdev->func);
 		int_status = sdio_readl(bdev->func, MTK_REG_CHISR, NULL);
 
 		/* Ack an interrupt as soon as possible before any operation on
@@ -566,12 +548,17 @@ static void btmtksdio_txrx_work(struct work_struct *work)
 		 * FIFO.
 		 */
 		sdio_writel(bdev->func, int_status, MTK_REG_CHISR, NULL);
-		int_status &= INT_MASK;
+		sdio_release_host(bdev->func);
 
-		if ((int_status & FW_MAILBOX_INT) &&
-		    bdev->data->chipid == 0x7921) {
-			sdio_writel(bdev->func, PH2DSM0R_DRIVER_OWN,
-				    MTK_REG_PH2DSM0R, 0);
+		if (int_status & FIRMWARE_INT) {
+			if (bdev->data->chipid == 0x7921) {
+				sdio_claim_host(bdev->func);
+				sdio_writel(bdev->func, PH2DSM0R_DRIVER_OWN,
+					    MTK_REG_PH2DSM0R, 0);
+				sdio_release_host(bdev->func);
+			} else {
+				bt_dev_dbg(bdev->hdev, "Get fw int");
+			}
 		}
 
 		if (int_status & FW_OWN_BACK_INT)
@@ -595,16 +582,19 @@ static void btmtksdio_txrx_work(struct work_struct *work)
 		}
 
 		if (int_status & RX_DONE_INT) {
+			sdio_claim_host(bdev->func);
 			rx_size = sdio_readl(bdev->func, MTK_REG_CRPLR, NULL);
+			sdio_release_host(bdev->func);
 			rx_size = (rx_size & RX_PKT_LEN) >> 16;
 			if (btmtksdio_rx_packet(bdev, rx_size) < 0)
 				bdev->hdev->stat.err_rx++;
 		}
-	} while (int_status || time_is_before_jiffies(txrx_timeout));
+	} while (int_status || skb_peek(&bdev->txq) ||
+		 time_is_before_jiffies(txrx_timeout));
 
+	sdio_claim_host(bdev->func);
 	/* Enable interrupt */
 	sdio_writel(bdev->func, C_INT_EN_SET, MTK_REG_CHLPCR, 0);
-
 	sdio_release_host(bdev->func);
 
 	pm_runtime_mark_last_busy(bdev->dev);
@@ -624,7 +614,7 @@ static void btmtksdio_interrupt(struct sdio_func *func)
 static int btmtksdio_open(struct hci_dev *hdev)
 {
 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
-	u32 val;
+	u32 status, val;
 	int err;
 
 	sdio_claim_host(bdev->func);
@@ -635,9 +625,17 @@ static int btmtksdio_open(struct hci_dev *hdev)
 
 	set_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state);
 
-	err = btmtksdio_drv_pmctrl(bdev);
+	/* Get ownership from the device */
+	sdio_writel(bdev->func, C_FW_OWN_REQ_CLR, MTK_REG_CHLPCR, &err);
 	if (err < 0)
 		goto err_disable_func;
+
+	err = readx_poll_timeout(btmtksdio_drv_own_query, bdev, status,
+				 status & C_COM_DRV_OWN, 2000, 1000000);
+	if (err < 0) {
+		bt_dev_err(bdev->hdev, "Cannot get ownership from device");
+		goto err_disable_func;
+	}
 
 	/* Disable interrupt & mask out all interrupt sources */
 	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, &err);
@@ -708,6 +706,8 @@ err_release_host:
 static int btmtksdio_close(struct hci_dev *hdev)
 {
 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
+	u32 status;
+	int err;
 
 	sdio_claim_host(bdev->func);
 
@@ -718,7 +718,13 @@ static int btmtksdio_close(struct hci_dev *hdev)
 
 	cancel_work_sync(&bdev->txrx_work);
 
-	btmtksdio_fw_pmctrl(bdev);
+	/* Return ownership to the device */
+	sdio_writel(bdev->func, C_FW_OWN_REQ_SET, MTK_REG_CHLPCR, NULL);
+
+	err = readx_poll_timeout(btmtksdio_drv_own_query, bdev, status,
+				 !(status & C_COM_DRV_OWN), 2000, 1000000);
+	if (err < 0)
+		bt_dev_err(bdev->hdev, "Cannot return ownership to device");
 
 	clear_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state);
 	sdio_disable_func(bdev->func);
@@ -763,7 +769,6 @@ static int btmtksdio_func_query(struct hci_dev *hdev)
 
 static int mt76xx_setup(struct hci_dev *hdev, const char *fwname)
 {
-	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
 	struct btmtk_hci_wmt_params wmt_params;
 	struct btmtk_tci_sleep tci_sleep;
 	struct sk_buff *skb;
@@ -824,8 +829,6 @@ ignore_setup_fw:
 		return err;
 	}
 
-	set_bit(BTMTKSDIO_PATCH_ENABLED, &bdev->tx_state);
-
 ignore_func_on:
 	/* Apply the low power environment setup */
 	tci_sleep.mode = 0x5;
@@ -848,7 +851,6 @@ ignore_func_on:
 
 static int mt79xx_setup(struct hci_dev *hdev, const char *fwname)
 {
-	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
 	struct btmtk_hci_wmt_params wmt_params;
 	u8 param = 0x1;
 	int err;
@@ -873,12 +875,11 @@ static int mt79xx_setup(struct hci_dev *hdev, const char *fwname)
 	}
 
 	hci_set_msft_opcode(hdev, 0xFD30);
-	set_bit(BTMTKSDIO_PATCH_ENABLED, &bdev->tx_state);
 
 	return err;
 }
 
-static int btmtksdio_mtk_reg_read(struct hci_dev *hdev, u32 reg, u32 *val)
+static int btsdio_mtk_reg_read(struct hci_dev *hdev, u32 reg, u32 *val)
 {
 	struct btmtk_hci_wmt_params wmt_params;
 	struct reg_read_cmd reg_read = {
@@ -897,7 +898,7 @@ static int btmtksdio_mtk_reg_read(struct hci_dev *hdev, u32 reg, u32 *val)
 
 	err = mtk_hci_wmt_sync(hdev, &wmt_params);
 	if (err < 0) {
-		bt_dev_err(hdev, "Failed to read reg (%d)", err);
+		bt_dev_err(hdev, "Failed to read reg(%d)", err);
 		return err;
 	}
 
@@ -906,10 +907,10 @@ static int btmtksdio_mtk_reg_read(struct hci_dev *hdev, u32 reg, u32 *val)
 	return err;
 }
 
-static int btmtksdio_mtk_reg_write(struct hci_dev *hdev, u32 reg, u32 val, u32 mask)
+static int btsdio_mtk_reg_write(struct hci_dev *hdev, u32 reg, u32 val, u32 mask)
 {
 	struct btmtk_hci_wmt_params wmt_params;
-	const struct reg_write_cmd reg_write = {
+	struct reg_write_cmd reg_write = {
 		.type = 1,
 		.num = 1,
 		.addr = cpu_to_le32(reg),
@@ -926,44 +927,73 @@ static int btmtksdio_mtk_reg_write(struct hci_dev *hdev, u32 reg, u32 val, u32 m
 
 	err = mtk_hci_wmt_sync(hdev, &wmt_params);
 	if (err < 0)
-		bt_dev_err(hdev, "Failed to write reg (%d)", err);
+		bt_dev_err(hdev, "Failed to write reg(%d)", err);
 
 	return err;
 }
 
-static int btmtksdio_sco_setting(struct hci_dev *hdev)
+static int btsdio_mtk_sco_setting(struct hci_dev *hdev)
 {
-	const struct btmtk_sco sco_setting = {
+	struct btmtk_sco sco_setting = {
 		.clock_config = 0x49,
 		.channel_format_config = 0x80,
 	};
 	struct sk_buff *skb;
+
+	/* Enable SCO over i2s/pcm for Mediatek Chipset */
+	skb =  __hci_cmd_sync(hdev, 0xfc72, sizeof(sco_setting),
+			      &sco_setting, HCI_CMD_TIMEOUT);
+	if (IS_ERR(skb)) {		
+		bt_dev_err(hdev, "Failed to send 0xfc72 (%d)", PTR_ERR(skb));
+		return PTR_ERR(skb);
+	}
+
+	return 0;
+}
+
+static int btsdio_mtk_pinmux_setting(struct hci_dev *hdev)
+{
 	u32 val;
 	int err;
 
-	/* Enable SCO over I2S/PCM for MediaTek chipset */
-	skb =  __hci_cmd_sync(hdev, 0xfc72, sizeof(sco_setting),
-			      &sco_setting, HCI_CMD_TIMEOUT);
-	if (IS_ERR(skb))
-		return PTR_ERR(skb);
-
-	kfree_skb(skb);
-
-	err = btmtksdio_mtk_reg_read(hdev, MT7921_PINMUX_0, &val);
-	if (err < 0)
+	err = btsdio_mtk_reg_read(hdev, MT7921_PINMUX_0, &val);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to read register MT7921_PINMUX_0 (%d)", err);
 		return err;
+	}
 
 	val |= 0x11000000;
-	err = btmtksdio_mtk_reg_write(hdev, MT7921_PINMUX_0, val, ~0);
-	if (err < 0)
+	err = btsdio_mtk_reg_write(hdev, MT7921_PINMUX_0, val, ~0);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to write register MT7921_PINMUX_0 (%d)", err);
 		return err;
+	}
 
-	err = btmtksdio_mtk_reg_read(hdev, MT7921_PINMUX_1, &val);
-	if (err < 0)
+	err = btsdio_mtk_reg_read(hdev, MT7921_PINMUX_1, &val);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to read register MT7921_PINMUX_1 (%d)", err);
 		return err;
+	}
 
-	val |= 0x00000101;
-	return btmtksdio_mtk_reg_write(hdev, MT7921_PINMUX_1, val, ~0);
+	val |= 0x00000121;
+	err = btsdio_mtk_reg_write(hdev, MT7921_PINMUX_1, val, ~0);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to write register MT7921_PINMUX_1 (%d)", err);
+		return err;
+	}
+
+	err = btsdio_mtk_reg_read(hdev, 0x70002610, &val);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to read register 0x70002610 (%d)", err);
+		return err;
+	}
+
+	val |= 0x00000080;
+	err = btsdio_mtk_reg_write(hdev, 0x70002610, val, ~0);
+	if (err < 0)
+		bt_dev_err(hdev, "Failed to write register 0x70002610 (%d)", err);
+
+	return err;
 }
 
 static int btmtksdio_setup(struct hci_dev *hdev)
@@ -980,13 +1010,13 @@ static int btmtksdio_setup(struct hci_dev *hdev)
 
 	switch (bdev->data->chipid) {
 	case 0x7921:
-		err = btmtksdio_mtk_reg_read(hdev, 0x70010200, &dev_id);
+		err = btsdio_mtk_reg_read(hdev, 0x70010200, &dev_id);
 		if (err < 0) {
 			bt_dev_err(hdev, "Failed to get device id (%d)", err);
 			return err;
 		}
 
-		err = btmtksdio_mtk_reg_read(hdev, 0x80021004, &fw_version);
+		err = btsdio_mtk_reg_read(hdev, 0x80021004, &fw_version);
 		if (err < 0) {
 			bt_dev_err(hdev, "Failed to get fw version (%d)", err);
 			return err;
@@ -999,18 +1029,17 @@ static int btmtksdio_setup(struct hci_dev *hdev)
 		if (err < 0)
 			return err;
 
-		err = btmtksdio_fw_pmctrl(bdev);
-		if (err < 0)
-			return err;
-
-		err = btmtksdio_drv_pmctrl(bdev);
-		if (err < 0)
-			return err;
-
-		/* Enable SCO over I2S/PCM */
-		err = btmtksdio_sco_setting(hdev);
+		/* Enable sco over i2s/pcm */
+		err = btsdio_mtk_sco_setting(hdev);
 		if (err < 0) {
-			bt_dev_err(hdev, "Failed to enable SCO setting (%d)", err);
+			bt_dev_err(hdev, "Failed to enable sco setting (%d)", err);
+			return err;
+		}
+
+		/* Set pinmux for i2s/pcm and reset gpio*/
+		err = btsdio_mtk_pinmux_setting(hdev);
+		if (err < 0) {
+			bt_dev_err(hdev, "Failed to set pinmux (%d)", err);
 			return err;
 		}
 
@@ -1110,27 +1139,182 @@ static int btmtksdio_send_frame(struct hci_dev *hdev, struct sk_buff *skb)
 	return 0;
 }
 
-static bool btmtksdio_sdio_wakeup(struct hci_dev *hdev)
+static void btmtksdio_cmd_timeout(struct hci_dev *hdev)
+{
+	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
+	u32 status, val;
+	int err, retry = 0;
+
+	bt_dev_err(hdev, "command timeout, send hw error and reset.");	
+
+	clear_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state);
+
+	/* It's MediaTek specific bluetooth reset mechanism */
+	if (test_and_set_bit(BTMTKSDIO_HW_RESET_ACTIVE, &bdev->tx_state)) {
+		bt_dev_err(hdev, "last reset failed? Not resetting again");
+		return;
+	}
+
+	sdio_claim_host(bdev->func);
+	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, NULL);
+	sdio_release_host(bdev->func);
+	skb_queue_purge(&bdev->txq);
+
+	sdio_claim_host(bdev->func);
+	val = sdio_readl(bdev->func, MTK_REG_CHCR, &err);
+	sdio_release_host(bdev->func);
+	bt_dev_dbg(hdev, "read CHCR 0x%08X", val);
+
+	/* Trigger reset pin */
+	bt_dev_info(hdev, "Initiating reset mechanism via GPIO");
+	if (bdev->reset_gpio) {
+		gpiod_set_value(bdev->reset_gpio, 1);
+		mdelay(MTKBTSDIO_BT_RESET_WAIT_MS);		
+		gpiod_set_value(bdev->reset_gpio, 0);
+	} else {
+		bt_dev_err(hdev, "No GPIO setting.");
+		return;		
+	}
+
+	/* Poll the register until reset is completed */
+	do {
+		sdio_claim_host(bdev->func);
+		val = sdio_readl(bdev->func, MTK_REG_CHCR, &err);
+		sdio_release_host(bdev->func);
+		bt_dev_dbg(hdev, "read CHCR 0x%08X, retry = %d", val, retry);
+		if (val & (0x1 << 8))
+			break;
+		retry++;
+		msleep(MTKBTSDIO_BT_RESET_WAIT_MS);
+	} while (retry < MTKBTSDIO_BT_RESET_NUM_TRIES);
+
+	sdio_claim_host(bdev->func);
+
+	sdio_release_irq(bdev->func);
+	cancel_work_sync(&bdev->txrx_work);
+	clear_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state);
+	sdio_disable_func(bdev->func);
+
+	sdio_enable_func(bdev->func);
+	set_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state);
+
+	/* Get ownership from the device */
+	sdio_writel(bdev->func, C_FW_OWN_REQ_CLR, MTK_REG_CHLPCR, &err);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to write register (%d)", err);
+		return;
+	}
+
+	err = readx_poll_timeout(btmtksdio_drv_own_query, bdev, status,
+				 status & C_COM_DRV_OWN, 2000, 1000000);
+	if (err < 0) {
+		bt_dev_err(bdev->hdev, "Cannot get ownership from device");
+		return;
+	}
+
+	/* Disable interrupt & mask out all interrupt sources */
+	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, &err);
+	if (err < 0)
+		return;
+
+	sdio_writel(bdev->func, 0, MTK_REG_CHIER, &err);
+	if (err < 0)
+		return;
+
+	err = sdio_claim_irq(bdev->func, btmtksdio_interrupt);
+	if (err < 0)
+		return;
+
+	err = sdio_set_block_size(bdev->func, MTK_SDIO_BLOCK_SIZE);
+	if (err < 0)
+		return;
+
+	/* SDIO CMD 5 allows the SDIO device back to idle state an
+	 * synchronous interrupt is supported in SDIO 4-bit mode
+	 */
+	val = sdio_readl(bdev->func, MTK_REG_CSDIOCSR, &err);
+	if (err < 0)
+		return;
+
+	val |= SDIO_INT_CTL;
+	sdio_writel(bdev->func, val, MTK_REG_CSDIOCSR, &err);
+	if (err < 0)
+		return;
+
+	/* Explitly set write-1-clear method */
+	val = sdio_readl(bdev->func, MTK_REG_CHCR, &err);
+	if (err < 0)
+		return;
+
+	val |= C_INT_CLR_CTRL;
+	sdio_writel(bdev->func, val, MTK_REG_CHCR, &err);
+	if (err < 0)
+		return;
+
+	/* Setup interrupt sources */
+	sdio_writel(bdev->func, RX_DONE_INT | TX_EMPTY | TX_FIFO_OVERFLOW,
+		    MTK_REG_CHIER, &err);
+	if (err < 0)
+		return;
+
+	/* Enable interrupt */
+	sdio_writel(bdev->func, C_INT_EN_SET, MTK_REG_CHLPCR, &err);
+	if (err < 0)
+		return;
+	sdio_release_host(bdev->func);
+
+	set_bit(BTMTKSDIO_HW_TX_READY, &bdev->tx_state);
+
+	err = btsdio_mtk_reg_read(hdev, MTK_REG_DLSTATUS, &val);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to read register (%d)", err);
+		return;
+	}
+
+	val &= (~BT_DL_STATE_SHFT);
+	err = btsdio_mtk_reg_write(hdev, MTK_REG_DLSTATUS, val, ~0);
+	if (err < 0) {
+		bt_dev_err(hdev, "Failed to write register (%d)", err);
+		return;
+	}
+
+	sdio_claim_host(bdev->func);
+	sdio_writel(bdev->func, C_FW_OWN_REQ_SET, MTK_REG_CHLPCR, NULL);
+	msleep(20);
+	sdio_writel(bdev->func, C_FW_OWN_REQ_CLR, MTK_REG_CHLPCR, NULL);
+	sdio_release_host(bdev->func);
+
+	bt_dev_info(hdev, "Reset done.");
+
+	clear_bit(BTMTKSDIO_HW_RESET_ACTIVE, &bdev->tx_state);
+
+	hci_reset_dev(hdev);
+}
+
+static void btmtksdio_hw_error(struct hci_dev *hdev, u8 code)
+{
+	bt_dev_err(hdev, "Hardware error 0x%2.2x", code);
+}
+
+static bool btmtk_sdio_wakeup(struct hci_dev *hdev)
 {
 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
 	bool may_wakeup = device_may_wakeup(bdev->dev);
-	const struct btmtk_wakeon bt_awake = {
+	struct btmtk_wakeon bt_awake = {
 		.mode = 0x1,
 		.gpo = 0,
 		.active_high = 0x1,
 		.enable_delay = cpu_to_le16(0xc80),
-		.wakeup_delay = cpu_to_le16(0x20),
+		.wakeup_delay = cpu_to_le16(0x20)
 	};
+	struct sk_buff *skb;
 
-	if (may_wakeup && bdev->data->chipid == 0x7921) {
-		struct sk_buff *skb;
-
+	if (may_wakeup &&
+	    bdev->data->chipid == 0x7921) {
 		skb =  __hci_cmd_sync(hdev, 0xfc27, sizeof(bt_awake),
 				      &bt_awake, HCI_CMD_TIMEOUT);
 		if (IS_ERR(skb))
 			may_wakeup = false;
-
-		kfree_skb(skb);
 	}
 
 	return !may_wakeup;
@@ -1141,7 +1325,8 @@ static int btmtksdio_probe(struct sdio_func *func,
 {
 	struct btmtksdio_dev *bdev;
 	struct hci_dev *hdev;
-	int err;
+	int err = 0;
+	struct gpio_desc *reset_gpio;
 
 	bdev = devm_kzalloc(&func->dev, sizeof(*bdev), GFP_KERNEL);
 	if (!bdev)
@@ -1175,8 +1360,10 @@ static int btmtksdio_probe(struct sdio_func *func,
 	hdev->setup    = btmtksdio_setup;
 	hdev->shutdown = btmtksdio_shutdown;
 	hdev->send     = btmtksdio_send_frame;
-	hdev->prevent_wake = btmtksdio_sdio_wakeup;
+	hdev->cmd_timeout = btmtksdio_cmd_timeout;
+	hdev->hw_error = btmtksdio_hw_error;
 	hdev->set_bdaddr = btmtk_set_bdaddr;
+	hdev->prevent_wake = btmtk_sdio_wakeup;
 
 	SET_HCIDEV_DEV(hdev, &func->dev);
 
@@ -1213,8 +1400,35 @@ static int btmtksdio_probe(struct sdio_func *func,
 
 	err = device_init_wakeup(bdev->dev, true);
 	if (err)
-		bt_dev_err(hdev, "failed to initialize device wakeup");
+		bt_dev_err(hdev, "%s: failed to init_wakeup", __func__);
 
+	if (!bdev->dev->of_node) {
+		bdev->dev->of_node = of_find_compatible_node(NULL, NULL, "mediatek,bluetooth");
+		if (!bdev->dev->of_node) {
+			bt_dev_info(hdev, "Cannot find reset GPIO");
+			return err;
+		}
+	} else if (!of_match_device(btmtksdio_match_table, bdev->dev)) {	
+		bt_dev_info(hdev, "Cannot find reset GPIO");
+		return err;
+	}
+
+	reset_gpio = devm_gpiod_get(bdev->dev, "reset", GPIOD_OUT_LOW);
+	if (IS_ERR(reset_gpio)) {
+		err = PTR_ERR(reset_gpio);
+		bt_dev_err(hdev, "%s: failed to get GPIO reset", __func__);
+		goto out_free_dev;
+	} else if (reset_gpio)
+		bdev->reset_gpio = reset_gpio;
+
+	gpiod_direction_output(bdev->reset_gpio, 0);
+
+	return err;
+
+out_free_dev:
+	if (reset_gpio)
+		gpiod_put(reset_gpio);	
+	hci_free_dev(hdev);
 	return err;
 }
 
@@ -1233,6 +1447,8 @@ static void btmtksdio_remove(struct sdio_func *func)
 
 	sdio_set_drvdata(func, NULL);
 	hci_unregister_dev(hdev);
+	if (bdev->reset_gpio)
+		devm_gpiod_put(bdev->dev, bdev->reset_gpio);
 	hci_free_dev(hdev);
 }
 
@@ -1251,10 +1467,12 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 		return 0;
 
 	sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
-
 	err = btmtksdio_fw_pmctrl(bdev);
+	if (err < 0)
+		goto out;
 
-	bt_dev_dbg(bdev->hdev, "status (%d) return ownership to device", err);
+out:
+	bt_dev_info(bdev->hdev, "status (%d) return ownership to device", err);
 
 	return err;
 }
@@ -1273,8 +1491,11 @@ static int btmtksdio_runtime_resume(struct device *dev)
 		return 0;
 
 	err = btmtksdio_drv_pmctrl(bdev);
+	if (err < 0)
+		goto out;
 
-	bt_dev_dbg(bdev->hdev, "status (%d) get ownership from device", err);
+out:
+	bt_dev_info(bdev->hdev, "status (%d) get ownership from device", err);
 
 	return err;
 }

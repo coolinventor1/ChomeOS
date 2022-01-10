@@ -16,6 +16,24 @@
       "message": "Hi Shirish, this is the patch for CHROMIUM. Could you spare time for review. Thanks.",
       "revId": "f55dc30926a14dc90285993d99e0267fa9f4c452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bface535_2766ec3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2022-01-10T10:51:17Z",
+      "side": 1,
+      "message": "Can you get this reviewed in amd-gfx mailing list first?",
+      "parentUuid": "e7dd6a7e_d1f497a6",
+      "revId": "f55dc30926a14dc90285993d99e0267fa9f4c452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

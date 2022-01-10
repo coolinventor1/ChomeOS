@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2692c9_e855002e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-01-10T05:16:15Z",
+      "side": 1,
+      "message": "One way to test would be to configure a block / filesystem above and run blktests/ xfstest",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ca6df2_bb4f06f4",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-01-10T05:16:15Z",
+      "side": 1,
+      "message": "update:\n// SPDX-License-Identifier: GPL-2.0\n/*\n * Copyright 2021 Google LLC.\n */",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1caea639_d41bc5b2",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-01-10T05:16:15Z",
+      "side": 1,
+      "message": "why elwin?",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c801d711_821ac40f",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-01-10T05:16:15Z",
+      "side": 1,
+      "message": "Set the bitmap granularity per page? Most access will be page aligned, reducing the amount of needed memory by 8.",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c8cb6e_76834a0c",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-01-10T05:16:15Z",
+      "side": 1,
+      "message": "u8 may be better as you are dealing with hardware engine.",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f52832_9f1ed7ff",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-01-10T05:16:15Z",
+      "side": 1,
+      "message": "Any alignment requirement?",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

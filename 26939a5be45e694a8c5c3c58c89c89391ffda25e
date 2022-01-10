@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425007d8_6b7a962b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-01-10T09:23:49Z",
+      "side": 1,
+      "message": "Hi Sujith, please fix the errors from Sean Paul, thanks!",
+      "revId": "26939a5be45e694a8c5c3c58c89c89391ffda25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

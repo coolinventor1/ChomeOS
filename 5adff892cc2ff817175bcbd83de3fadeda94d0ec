@@ -16,6 +16,24 @@
       "message": "Kernel bot yelled about your printf format string. That should be fixed since otherwise the same yell will eventually get reported through bots that run on our tree and Guenter will need a fixup.\n\nAs per my response upstream, I\u0027m also not sure why we couldn\u0027t use the existing variant string. I thought that\u0027s what we ended up saying we were going to do?",
       "revId": "5adff892cc2ff817175bcbd83de3fadeda94d0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7200dde6_e0df55b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-01-10T23:53:32Z",
+      "side": 1,
+      "message": "Fixed the kernel bot error and pushed a v2 and also replied on your comment upstream. To use the existing variant string to fallback and pick any BDF with variant name, we need to maintain some kind of flag that keeeps track of first board name with matching variant. This seemed more invasive to me during implementation and less likely to be considered for upstream, so I thought of having a default board name in device tree itself.",
+      "parentUuid": "b642fc2a_9ff0d965",
+      "revId": "5adff892cc2ff817175bcbd83de3fadeda94d0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

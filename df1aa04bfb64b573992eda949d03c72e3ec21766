@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32b21c1_c8da5ef4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-10T09:39:29Z",
+      "side": 1,
+      "message": "This is declared in 8186-corsola.dtsi, so remove this line here and add\n \u0026scp {\n     ....\n     memory-region \u003d \u003c\u0026scp_mem_reserved\u003e;\n };\n \n in corsola.dtsi.",
+      "range": {
+        "startLine": 1271,
+        "startChar": 2,
+        "endLine": 1271,
+        "endChar": 38
+      },
+      "revId": "df1aa04bfb64b573992eda949d03c72e3ec21766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

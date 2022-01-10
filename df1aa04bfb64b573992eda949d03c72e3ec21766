@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f574460_14195efb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-01-10T11:52:49Z",
+      "side": 1,
+      "message": "Because there is no mt8186-corsola.dtsi in this moment.\n\nI think it\u0027s too early that integrate the order or conflict for dts. \n\nIs it ok I push another commit to fix this problem ?",
+      "revId": "df1aa04bfb64b573992eda949d03c72e3ec21766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d32b21c1_c8da5ef4",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
         "patchSetId": 11

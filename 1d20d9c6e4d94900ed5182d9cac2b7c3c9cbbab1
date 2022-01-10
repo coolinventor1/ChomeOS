@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf33659_400f3982",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2022-01-10T07:42:26Z",
+      "side": 1,
+      "message": "Should this CL also associate with http://b/208922349 ?",
+      "revId": "1d20d9c6e4d94900ed5182d9cac2b7c3c9cbbab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

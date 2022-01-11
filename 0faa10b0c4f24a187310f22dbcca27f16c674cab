@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb80d81e_97a9da3d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T00:27:52Z",
+      "side": 1,
+      "message": "Maybe something here too?",
+      "range": {
+        "startLine": 690,
+        "startChar": 23,
+        "endLine": 690,
+        "endChar": 24
+      },
+      "revId": "0faa10b0c4f24a187310f22dbcca27f16c674cab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

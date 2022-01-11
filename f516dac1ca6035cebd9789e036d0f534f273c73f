@@ -34,6 +34,24 @@
       "parentUuid": "57583768_a1b2a7ec",
       "revId": "f516dac1ca6035cebd9789e036d0f534f273c73f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa01e7eb_4a2c43ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2022-01-11T06:56:49Z",
+      "side": 1,
+      "message": "I\u0027ve tried the threaded IRQ handler, but it won\u0027t fix the issue.\n\nThe call stack dump when WDT or hard lock happened every time:\nqueue_spin_lock_slowpath(qspinlock * lock, u32 val)\ndo_raw_spin_lock(raw_spinlock_t * lock)\n_raw_spin_lock_irqsave(raw_spinlock_t  * lock)\nmtk_ethdr_disable_vblank(device * dev)\nmtk_ovl_adaptor_disable_vblank(drm_crtc * crtc)\nmtk_drm_crtc_disable_vblank(drm_crtc * crtc)\ndrm_vblank_disable_and_save(drm_device * dev, usigned int pipe)\nvblank_disable_fn(timer_list * t)\ncall_timer_fn(timer_list * timer, function * fn, unsigned long long baseclk)\nexpire_timers(timer_base * base, hlist_head * head)\n__run_timers(timer_base * base)\nrun_timer_softirq(softirq_action * h)\n__do_softirq()\n__irq_exit_rcu()\n\nIt seems that mtk_ethdr_disable_vblank cannot acquire the lock in some cases.\n\nSince the caller of mtk_ethdr_disable_vblank and mtk_ethdr_enable_vblank\nhave already using spin_lock protection, we don\u0027t need to add the spin_lock protection twice.",
+      "parentUuid": "597c26ec_da4322f6",
+      "revId": "f516dac1ca6035cebd9789e036d0f534f273c73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

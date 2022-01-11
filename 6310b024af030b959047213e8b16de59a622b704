@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64554117_bcd28d65",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T00:36:33Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 101,
+        "startChar": 43,
+        "endLine": 101,
+        "endChar": 47
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1436bc9_cfd3692d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T00:36:33Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 102,
+        "startChar": 43,
+        "endLine": 102,
+        "endChar": 47
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192fab7d_04a807c9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T00:36:33Z",
+      "side": 1,
+      "message": "This still seems weird to me but it\u0027s what we had before...",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 3
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3edf4e1d_2b31a251",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T00:36:33Z",
+      "side": 1,
+      "message": "Need to remove",
+      "range": {
+        "startLine": 537,
+        "startChar": 20,
+        "endLine": 537,
+        "endChar": 25
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c65ac2df_03461cb4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T00:36:33Z",
+      "side": 1,
+      "message": "Need to remove",
+      "range": {
+        "startLine": 543,
+        "startChar": 20,
+        "endLine": 543,
+        "endChar": 25
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

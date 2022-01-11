@@ -16,6 +16,24 @@
       "message": "This commit is a source of regression b/212279838\nWIP fix https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3373028 that we plan to upstream",
       "revId": "756111e95c164a359b828940b9d1c8819224e15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6037e793_a645926a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-01-11T10:42:22Z",
+      "side": 1,
+      "message": "We probably won\u0027t need to upstream the fix.\nI added some comment on the bug, PTAL thanks!",
+      "parentUuid": "2a19e5dd_d9f25ad0",
+      "revId": "756111e95c164a359b828940b9d1c8819224e15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

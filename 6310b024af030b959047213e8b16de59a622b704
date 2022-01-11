@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cc6fd67_21df63ac",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-herobrine-r1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-01-11T01:49:26Z",
+      "side": 1,
+      "message": "drop duplicate actual",
+      "range": {
+        "startLine": 26,
+        "startChar": 36,
+        "endLine": 26,
+        "endChar": 42
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf88c61_34025513",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-01-11T01:49:26Z",
+      "side": 1,
+      "message": "Should this move to chrome? Given that the firmware and EC decide that it must be disabled and controlled from EC.",
+      "range": {
+        "startLine": 370,
+        "startChar": 1,
+        "endLine": 370,
+        "endChar": 12
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64554117_bcd28d65",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
         "patchSetId": 2
@@ -65,6 +111,29 @@
         "startChar": 0,
         "endLine": 307,
         "endChar": 3
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa865fcc_91152526",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-01-11T01:49:26Z",
+      "side": 1,
+      "message": "bluetooth",
+      "range": {
+        "startLine": 337,
+        "startChar": 12,
+        "endLine": 337,
+        "endChar": 22
       },
       "revId": "6310b024af030b959047213e8b16de59a622b704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

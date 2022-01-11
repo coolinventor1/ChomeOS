@@ -190,7 +190,10 @@ struct mtk_vcodec_clk {
  */
 struct mtk_vcodec_pm {
 	struct mtk_vcodec_clk	vdec_clk;
+	struct device	*larbvdec;
+
 	struct mtk_vcodec_clk	venc_clk;
+	struct device	*larbvenc;
 	struct device	*dev;
 	struct mtk_vcodec_dev	*mtkdev;
 };
@@ -309,7 +312,6 @@ enum mtk_chip {
 	MTK_MT8183,
 	MTK_MT8192,
 	MTK_MT8195,
-	MTK_MT8186,
 };
 
 /**

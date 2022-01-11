@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89a00cf_4667d5b8",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1509718
+      },
+      "writtenOn": "2022-01-11T03:19:05Z",
+      "side": 1,
+      "message": "Can we use \"mediatek,mt8183-dpi\" compatible in dts? it seems mt8186 is the same as mt8183.",
+      "revId": "299dfbbed42ae6ee558a9efa2c76efe9d059f413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

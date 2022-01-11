@@ -67,6 +67,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ed42af6_c7194701",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1509718
+      },
+      "writtenOn": "2022-01-11T03:19:05Z",
+      "side": 1,
+      "message": "If other platform don\u0027t have 0x14000400 this hardware address or this address have other usage, maybe it will cause address exception or other side effect.",
+      "revId": "d53dc26ffff78514ecca555b61563c4ce045f53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "793f53d4_bcae0927",
         "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
         "patchSetId": 4
@@ -102,6 +119,30 @@
       "side": 1,
       "message": "This is to fix a bug in the display of the screen, looking for other places to modify",
       "parentUuid": "793f53d4_bcae0927",
+      "range": {
+        "startLine": 479,
+        "startChar": 20,
+        "endLine": 479,
+        "endChar": 27
+      },
+      "revId": "d53dc26ffff78514ecca555b61563c4ce045f53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e641d8_d9812cb0",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1509718
+      },
+      "writtenOn": "2022-01-11T03:19:05Z",
+      "side": 1,
+      "message": "since it is a bug fix, I think it is better to upload this modification in another CL.",
+      "parentUuid": "2e2a7de6_de09a21d",
       "range": {
         "startLine": 479,
         "startChar": 20,

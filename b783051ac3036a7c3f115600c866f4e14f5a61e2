@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d10562_2a3b5498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-01-11T13:36:02Z",
+      "side": 1,
+      "message": "Since most issues blocking SOF have been fixed, I think it\u0027s time to switch to use SOF.",
+      "revId": "b783051ac3036a7c3f115600c866f4e14f5a61e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

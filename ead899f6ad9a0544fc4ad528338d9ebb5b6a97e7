@@ -34,6 +34,24 @@
       "parentUuid": "e5c5a785_c645db62",
       "revId": "ead899f6ad9a0544fc4ad528338d9ebb5b6a97e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae71626_bef668a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-11T18:14:10Z",
+      "side": 1,
+      "message": "Yeah, the ones I removed don\u0027t exist at all. A normalization change doesn\u0027t actually _do_ anything -- it just reflects reality (that the config doesn\u0027t exist). Think of it as a sanity check on your work, so you can review if you made typos or something :) I guess to that end, I could have added you as a reviewer.\n\nHere\u0027s the data (since I already ran this):\n\n## these are the CONFIG_*\u0027s you added/tweaked:\n$ git show bdd2340af3f07bc590183bbe5377b7cc66a848c8 | grep \u0027^\\+CONFIG\u0027 | sed -E \u0027s:^\\+CONFIG_(.*)\u003d.$:\\1:\u0027\nSND_SOC_INTEL_AVS\nSND_SOC_INTEL_AVS_MACH_DA7219\nSND_SOC_INTEL_AVS_MACH_DMIC\nSND_SOC_INTEL_AVS_MACH_HDAUDIO\nSND_SOC_INTEL_AVS_MACH_MAX98357A\nSND_SOC_INTEL_AVS_MACH_NAU8825\nSND_SOC_INTEL_AVS_MACH_PROBE\nSND_SOC_INTEL_AVS_MACH_RT274\nSND_SOC_INTEL_AVS_MACH_RT286\nSND_SOC_INTEL_AVS_MACH_RT298\nSND_SOC_INTEL_AVS_MACH_RT5682\nSND_SOC_INTEL_AVS_MACH_SSM4567\nSND_SOC_INTEL_AVS_MACH_SSP_TEST\nSND_SOC_INTEL_AVS_MACH_TDF8532\nSND_SOC_INTEL_SKYLAKE\n\n\n## And here are the ones that actually exist:\n$ for i in $(git show bdd2340af3f07bc590183bbe5377b7cc66a848c8 | grep \u0027^\\+CONFIG\u0027 | sed -E \u0027s:^\\+CONFIG_(.*)\u003d.$:\\1:\u0027); do git grep -q \"\\\u003c$i\\\u003e\" \u0026\u0026 echo $i; done\nSND_SOC_INTEL_AVS\nSND_SOC_INTEL_AVS_MACH_DA7219\nSND_SOC_INTEL_AVS_MACH_DMIC\nSND_SOC_INTEL_AVS_MACH_HDAUDIO\nSND_SOC_INTEL_AVS_MACH_MAX98357A\nSND_SOC_INTEL_SKYLAKE",
+      "parentUuid": "85dbb9c1_17e816f8",
+      "revId": "ead899f6ad9a0544fc4ad528338d9ebb5b6a97e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

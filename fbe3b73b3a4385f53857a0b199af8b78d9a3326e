@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad821e6_36bee735",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-11T04:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f47e2a87_bdccd619",
+      "range": {
+        "startLine": 9,
+        "startChar": 44,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "fbe3b73b3a4385f53857a0b199af8b78d9a3326e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10d760ea_c387733e",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-10T11:00:43Z",
       "side": 1,
       "message": "You\u0027d probably want to make these configurable from user space so folks can tune their crypto strength / storage overhead trade-off. (Assuming the intention is to send this upstream)",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "fbe3b73b3a4385f53857a0b199af8b78d9a3326e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78be5fa8_b00d77e4",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-11T04:35:55Z",
+      "side": 1,
+      "message": "There is a very low chance for it to get upstreamed - this is a very specialized solution which is not going to be generally useful. I would prefer to get runtime with it our side to see if we ourselves are happy with the solution before trying upstreaming (and there probably would need to be much more changes for it to get in). The exact purpose of having this thing implemented as a separate module, rather than extension of dm-crypt, is to make sure that non-upstreamed maintenance is not a major issue.",
+      "parentUuid": "10d760ea_c387733e",
       "range": {
         "startLine": 38,
         "startChar": 0,

@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92421f50_72183bae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-11T04:35:55Z",
+      "side": 1,
+      "message": "I did the following testing, but will try your suggestion too!\n\ndmsetup create test --table \"0 $(blockdev --getsz /dev/nvme0n1) elwin /dev/nvme0n1 0\"\ndd if\u003d/dev/urandom of\u003d/tmp/v1 bs\u003d4k count\u003d1\ndd if\u003d/tmp/v1 of\u003d/dev/mapper/test bs\u003d4k count\u003d1 oflag\u003ddirect\ndd if\u003d/dev/mapper/test of\u003d/tmp/v2 bs\u003d4k count\u003d1\ndiff /tmp/v1 /tmp/v2\n\ndd if\u003d/dev/zero of\u003d/dev/mapper/test bs\u003d1M count\u003d8192 oflag\u003ddirect\ndd if\u003d/dev/mapper/test of\u003d/dev/null bs\u003d1M count\u003d8192 iflag\u003ddirect",
+      "parentUuid": "0b2692c9_e855002e",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78ca6df2_bb4f06f4",
         "filename": "drivers/md/dm-elwin.c",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-10T05:16:15Z",
       "side": 1,
       "message": "update:\n// SPDX-License-Identifier: GPL-2.0\n/*\n * Copyright 2021 Google LLC.\n */",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faca855f_c6fb87d1",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-11T04:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78ca6df2_bb4f06f4",
       "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfba782f_e20af3af",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-11T04:35:55Z",
+      "side": 1,
+      "message": "Ephemeral Light Weight INtegrity. :)",
+      "parentUuid": "1caea639_d41bc5b2",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c801d711_821ac40f",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-01-10T05:16:15Z",
       "side": 1,
       "message": "Set the bitmap granularity per page? Most access will be page aligned, reducing the amount of needed memory by 8.",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3476c28_0186041f",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-11T04:35:55Z",
+      "side": 1,
+      "message": "per logical sector, which is 4k in this case, corrected comment :)",
+      "parentUuid": "c801d711_821ac40f",
       "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffead61_6012e6c4",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-11T04:35:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63c8cb6e_76834a0c",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1f52832_9f1ed7ff",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-01-10T05:16:15Z",
       "side": 1,
       "message": "Any alignment requirement?",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc788dd6_25cc891b",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-11T04:35:55Z",
+      "side": 1,
+      "message": "The interface accepts unaligned, as I tested, and 16 byte alignment (in 16/16 scheme) vs 4 byte alignment (in current 12/12 scheme) didn\u0027t seem to have any noticable performance difference",
+      "parentUuid": "d1f52832_9f1ed7ff",
       "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

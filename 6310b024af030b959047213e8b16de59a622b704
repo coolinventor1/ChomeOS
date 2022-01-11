@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4364480_87659979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "first pass through the first half of the DT file",
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cc6fd67_21df63ac",
@@ -26,6 +43,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d93213bb_e20ba7ff",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 3,
+        "startChar": 30,
+        "endLine": 3,
+        "endChar": 35
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f60e829_4dbaed45",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "nit: should this be after \u0027pp3300-z1-regulator\u0027 for alpha-numerical order?",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 31
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dcea0f8_8d0536e5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 29
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37fee398_752ba7a4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "nit: should the regulator nodes be sorted alpha-numerically (except for top level nodes)?",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 37
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c15750_2e1dbb87",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "\u0027pp3300-fp-regulator\u0027 already references the \u0027en_fp_rails\u0027 pinconfig, should this be commented?",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 29
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acf88c61_34025513",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 2
@@ -42,6 +174,52 @@
         "startChar": 1,
         "endLine": 370,
         "endChar": 12
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af861e44_77f7ec8b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "is this actually needed (here and elsewhere)?\n\nqcom,tlmm-common.yaml:\n  drive-strength:\n    enum: [2, 4, 6, 8, 10, 12, 14, 16]\n    default: 2",
+      "range": {
+        "startLine": 563,
+        "startChar": 1,
+        "endLine": 563,
+        "endChar": 22
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b075d0_e9061b34",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "besides the comment above that the default value is 2: does it make sense to specify the drive strength for an input signal?",
+      "range": {
+        "startLine": 601,
+        "startChar": 1,
+        "endLine": 601,
+        "endChar": 22
       },
       "revId": "6310b024af030b959047213e8b16de59a622b704",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -95,6 +273,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56bddb10_c3c60640",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "should this have the \u0027wcd9385\u0027 suffix like \u0027vdd_px_wcd9385\u0027?",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 10
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccce1629_756d7404",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "That may change for wifi-only qcards, right?",
+      "range": {
+        "startLine": 292,
+        "startChar": 1,
+        "endLine": 292,
+        "endChar": 17
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380dd7b8_1be13264",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "pmk8350-die-temp?",
+      "range": {
+        "startLine": 297,
+        "startChar": 1,
+        "endLine": 297,
+        "endChar": 17
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4fd6e5_8d6866c2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "pmr735-die-temp?",
+      "range": {
+        "startLine": 303,
+        "startChar": 1,
+        "endLine": 303,
+        "endChar": 17
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "192fab7d_04a807c9",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
         "patchSetId": 2
@@ -118,6 +388,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8cff9fc_33244d2f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "Yeah, it also isn\u0027t really clear how things work together here. IIRC I did some testing when reviewing the patches for the IDP and pmr735a_die_temp looked reasonable.",
+      "parentUuid": "192fab7d_04a807c9",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 3
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd457a4d_5ad0f253",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "Just \u0027bt_uart\u0027? The QC code name for the BT chip seems to be \u0027Moselle\u0027, we don\u0027t really care about that, so I\u0027d suggest to remove the prefix, except for signal names in the schematic.",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 11
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa865fcc_91152526",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
         "patchSetId": 2
@@ -133,6 +450,29 @@
         "startLine": 337,
         "startChar": 12,
         "endLine": 337,
+        "endChar": 22
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c169072_bea32a13",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-11T19:17:43Z",
+      "side": 1,
+      "message": "Is this needed (here and elsewhere)? My understanding is that 2 is the default (see comment in sc7280-herobrine.dtsi).",
+      "range": {
+        "startLine": 388,
+        "startChar": 1,
+        "endLine": 388,
         "endChar": 22
       },
       "revId": "6310b024af030b959047213e8b16de59a622b704",

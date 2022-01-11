@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c5a785_c645db62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2022-01-11T15:59:55Z",
+      "side": 1,
+      "message": "This one removes a change that enables AVS driver:\nAuthor: Lukasz Majczak \u003clmajczak@google.com\u003e\nDate:   Wed Sep 22 10:25:05 2021 +0200\n\n    CHROMIUM: ASoC: Intel: avs: Enable kernel configs\n    \n    BUG\u003db:189576468\n    TEST\u003dnone\n    \n    Signed-off-by: Lukasz Majczak \u003clmajczak@google.com\u003e\n\nI know I didn\u0027t normalize config after that merge, so what is the right way re-land this change ?",
+      "revId": "ead899f6ad9a0544fc4ad528338d9ebb5b6a97e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

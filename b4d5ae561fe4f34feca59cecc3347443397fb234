@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "231d62a8_41c8d791",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2022-01-11T08:49:37Z",
+      "side": 1,
+      "message": "Should these be a part of the per-device elwin_config struct (eg. we\u0027re creating more than one elwin device in a single boot)?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "799911e6_b0f8ed53",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2022-01-11T08:49:37Z",
+      "side": 1,
+      "message": "Is there a way to split up dipatch/wait so that we can prepare and dispatch all decrypt/encrypt requests and then wait on all requests at the end (similar to a pattern I\u0027ve seen in crypto/tcrypt.c;l\u003d162)? At first glance, I think that might be a bit faster.",
+      "range": {
+        "startLine": 452,
+        "startChar": 6,
+        "endLine": 452,
+        "endChar": 41
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4817c26_f3b64492",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2022-01-11T08:49:37Z",
+      "side": 1,
+      "message": "Should we log I/O errors as well?",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 14
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22050b3_273d5244",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2022-01-11T08:49:37Z",
+      "side": 1,
+      "message": "If the mempool alloc above fails and we set __GFP_DIRECT_RECLAIM above, this will attempt to unlock a mutex that has not have been locked before, right?",
+      "range": {
+        "startLine": 585,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 48
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c112f96b_83f067b7",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2022-01-11T08:49:37Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 836,
+        "startChar": 59,
+        "endLine": 836,
+        "endChar": 65
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

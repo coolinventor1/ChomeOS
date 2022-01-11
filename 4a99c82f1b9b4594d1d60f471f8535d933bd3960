@@ -178,6 +178,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "327c9cce_b6c6b767",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2022-01-11T08:49:37Z",
+      "side": 1,
+      "message": "you can refactor out this path to the end of the function as;\n return 0;\n\n handle_err:\n   elwin_dtr(ti);\n   return r;\n   \nand call goto everywhere.",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 331,
+        "endChar": 17
+      },
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1f52832_9f1ed7ff",
         "filename": "drivers/md/dm-elwin.c",
         "patchSetId": 4

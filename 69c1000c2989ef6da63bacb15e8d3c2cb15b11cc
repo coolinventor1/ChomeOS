@@ -70,6 +70,30 @@
       },
       "revId": "69c1000c2989ef6da63bacb15e8d3c2cb15b11cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e203d5d_86a380ec",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-01-11T07:58:28Z",
+      "side": 1,
+      "message": "From the definition, can\u0027t find the difference except chip name. Whether it\u0027s possible to use architecture to separate.",
+      "parentUuid": "2e882499_be73764c",
+      "range": {
+        "startLine": 447,
+        "startChar": 41,
+        "endLine": 447,
+        "endChar": 54
+      },
+      "revId": "69c1000c2989ef6da63bacb15e8d3c2cb15b11cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

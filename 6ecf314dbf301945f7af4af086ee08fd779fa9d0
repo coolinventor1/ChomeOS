@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f820dd_067bcbbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-01-11T04:45:32Z",
+      "side": 1,
+      "message": "typo: compliance",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "6ecf314dbf301945f7af4af086ee08fd779fa9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff9e5d6_e70bb42b",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-01-11T04:45:32Z",
+      "side": 1,
+      "message": "Let\u0027s merge line 773 here, i.e.\n\nstruct virtio_video_device *vvd \u003d to_virtio_vd(stream-\u003evideo_dev);",
+      "range": {
+        "startLine": 764,
+        "startChar": 1,
+        "endLine": 764,
+        "endChar": 32
+      },
+      "revId": "6ecf314dbf301945f7af4af086ee08fd779fa9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c1015a_b7bb268d",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-01-11T04:45:32Z",
+      "side": 1,
+      "message": "nit: would call it previous_min_buffers as stream_info-\u003emin_buffers will contain the updated number of buffers.",
+      "range": {
+        "startLine": 765,
+        "startChar": 10,
+        "endLine": 765,
+        "endChar": 21
+      },
+      "revId": "6ecf314dbf301945f7af4af086ee08fd779fa9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa7c66a9_f203a726",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-01-11T04:45:32Z",
+      "side": 1,
+      "message": "Is it bad if we report change of input buffer number for decoder, or change of output buffers for encoder? That would allow us to remove the is_encoder check, and we can probably rely on the host to behave properly here.",
+      "revId": "6ecf314dbf301945f7af4af086ee08fd779fa9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

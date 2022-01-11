@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ff9c72_8ecc4d72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-01-11T17:34:17Z",
+      "side": 1,
+      "message": "As discussed, the upstream review may take longer time than we can wait, so in the interim  we can continue with from list and replace with finalized version from upstream when the review is completed. Here is the ticket tracking this upstream b/214042341",
+      "revId": "d392fb43d1fa0dacff4aafb3d92e95f685428820",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a62ac57_7e1561dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T01:07:24Z",
+      "side": 1,
+      "message": "Should be %zu. I also replied to you via email that I\u0027m not convinced that Rob Herring will be OK w/ this. If we have to land it in Chrome OS short term we can as long as we\u0027re willing to keep working with upstream until they\u0027re happy.",
+      "revId": "371de6463292ec998d9989db54365bb31732d550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14d82b2_53d68ee9",
+        "filename": "drivers/net/wireless/ath/ath10k/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T01:07:24Z",
+      "side": 1,
+      "message": "%zu",
+      "range": {
+        "startLine": 1096,
+        "startChar": 93,
+        "endLine": 1096,
+        "endChar": 95
+      },
+      "revId": "371de6463292ec998d9989db54365bb31732d550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -81,6 +81,7 @@ struct sx_common_chip_info {
 
 	unsigned int mask_enable_chan;
 	unsigned int stat_offset;
+	unsigned int useful_chan_index;
 	unsigned int irq_msk_offset;
 	unsigned int num_channels;
 	int num_default_regs;

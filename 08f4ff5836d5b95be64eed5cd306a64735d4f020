@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffcbbc5d_f6618f9f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-idp.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T00:14:06Z",
+      "side": 0,
+      "message": "Note: in the sandbox Qualcomm has a \"firmware-name\" here and that causes a conflict. That\u0027s pretty easy to resolve...",
+      "revId": "08f4ff5836d5b95be64eed5cd306a64735d4f020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

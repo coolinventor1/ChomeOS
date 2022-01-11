@@ -302,6 +302,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74ace166_c707ef28",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-01-11T23:55:25Z",
+      "side": 1,
+      "message": "There\u0027s two supplies, one is for the sensor and one for the fpmcu. We don\u0027t really care about the 1.8V supply for the sensor because nothing is using it in DT. We tied the two supplies together though because we want one signal to \"enable the fingerprint power\". If we decide to power the fpmcu from 1.8V we\u0027ll want to use this 1.8 supply but that is unlikely and we can add it if that happens.",
+      "parentUuid": "69ed86a6_709ce45f",
+      "range": {
+        "startLine": 231,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 29
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acf88c61_34025513",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
         "patchSetId": 2
@@ -831,6 +855,30 @@
       "side": 1,
       "message": "For all the other busses I\u0027ve been trying to match the schematic name for the bus label. Stephen: care to tiebreak?",
       "parentUuid": "bd457a4d_5ad0f253",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 11
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a66f49_54305af3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-01-11T23:55:25Z",
+      "side": 1,
+      "message": "If it matches schematic then we should go with that.",
+      "parentUuid": "c427072a_33e4ad1e",
       "range": {
         "startLine": 328,
         "startChar": 0,

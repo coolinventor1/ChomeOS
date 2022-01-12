@@ -23,7 +23,7 @@ static const struct mdp_platform_config mt8195_plat_cfg = {
 	.mdp_version_8195               = true,
 	.mdp_version_6885               = true,
 	.support_dual_pipe              = true,
-	.support_multi_larb				= true,
+	.support_multi_larb		= true,
 	.gce_event_offset               = 0,
 };
 
@@ -101,254 +101,317 @@ enum mt8195_mdp_comp_id {
 static const struct mdp_comp_data mt8195_mdp_comp_data[MDP_MAX_COMP_COUNT] = {
 	[MDP_COMP_WPEI] = {
 		{MDP_COMP_TYPE_WPEI, 0, MT8195_MDP_COMP_WPEI},
+		{0, 0, 0},
 		{0, BIT(13), 0}
 	},
 	[MDP_COMP_WPEO] = {
 		{MDP_COMP_TYPE_EXTO, 2, MT8195_MDP_COMP_WPEO},
+		{0, 0, 0},
 		{0, 0, 0}
 	},
 	[MDP_COMP_WPEI2] = {
 		{MDP_COMP_TYPE_WPEI, 1, MT8195_MDP_COMP_WPEI2},
+		{0, 0, 0},
 		{0, BIT(14), 0}
 	},
 	[MDP_COMP_WPEO2] = {
 		{MDP_COMP_TYPE_EXTO, 3, MT8195_MDP_COMP_WPEO2},
+		{0, 0, 0},
 		{0, 0, 0}
 	},
 	[MDP_COMP_CAMIN] = {
 		{MDP_COMP_TYPE_DL_PATH1, 0, MT8195_MDP_COMP_CAMIN},
+		{3, 3, 0},
 		{0, 0, 0}
 	},
 	[MDP_COMP_CAMIN2] = {
 		{MDP_COMP_TYPE_DL_PATH2, 1, MT8195_MDP_COMP_CAMIN2},
+		{3, 6, 0},
 		{0, 0, 0}
 	},
 	[MDP_COMP_SPLIT] = {
 		{MDP_COMP_TYPE_SPLIT, 0, MT8195_MDP_COMP_SPLIT},
-		{1, 0, BIT(2)}
+		{7, 0, 0},
+		{1, BIT(2), 0}
 	},
 	[MDP_COMP_SPLIT2] = {
 		{MDP_COMP_TYPE_SPLIT, 1, MT8195_MDP_COMP_SPLIT2},
+		{7, 0, 0},
 		{1, BIT(2), 0}
 	},
 	[MDP_COMP_RDMA0] = {
 		{MDP_COMP_TYPE_RDMA, 0, MT8195_MDP_COMP_RDMA0},
+		{3, 0, 0},
 		{0, BIT(0), 0}
 	},
 	[MDP_COMP_RDMA1] = {
 		{MDP_COMP_TYPE_RDMA, 1, MT8195_MDP_COMP_RDMA1},
+		{3, 0, 0},
 		{1, BIT(4), 0}
 	},
 	[MDP_COMP_RDMA2] = {
 		{MDP_COMP_TYPE_RDMA, 2, MT8195_MDP_COMP_RDMA2},
+		{3, 0, 0},
 		{1, BIT(5), 0}
 	},
 	[MDP_COMP_RDMA3] = {
 		{MDP_COMP_TYPE_RDMA, 3, MT8195_MDP_COMP_RDMA3},
+		{3, 0, 0},
 		{1, BIT(6), 0}
 	},
 	[MDP_COMP_STITCH] = {
 		{MDP_COMP_TYPE_STITCH, 0, MT8195_MDP_COMP_STITCH},
+		{1, 0, 0},
 		{0, BIT(2), 0}
 	},
 	[MDP_COMP_FG0] = {
 		{MDP_COMP_TYPE_FG, 0, MT8195_MDP_COMP_FG0},
+		{1, 0, 0},
 		{0, BIT(1), 0}
 	},
 	[MDP_COMP_FG1] = {
 		{MDP_COMP_TYPE_FG, 1, MT8195_MDP_COMP_FG1},
+		{1, 0, 0},
 		{1, BIT(7), 0}
 	},
 	[MDP_COMP_FG2] = {
 		{MDP_COMP_TYPE_FG, 2, MT8195_MDP_COMP_FG2},
+		{1, 0, 0},
 		{1, BIT(8), 0}
 	},
 	[MDP_COMP_FG3] = {
 		{MDP_COMP_TYPE_FG, 3, MT8195_MDP_COMP_FG3},
+		{1, 0, 0},
 		{1, BIT(9), 0}
 	},
 	[MDP_COMP_HDR0] = {
 		{MDP_COMP_TYPE_HDR, 0, MT8195_MDP_COMP_HDR0},
+		{1, 0, 0},
 		{0, BIT(3), 0}
 	},
 	[MDP_COMP_HDR1] = {
 		{MDP_COMP_TYPE_HDR, 1, MT8195_MDP_COMP_HDR1},
+		{1, 0, 0},
 		{1, BIT(10), 0}
 	},
 	[MDP_COMP_HDR2] = {
 		{MDP_COMP_TYPE_HDR, 2, MT8195_MDP_COMP_HDR2},
+		{1, 0, 0},
 		{1, BIT(11), 0}
 	},
 	[MDP_COMP_HDR3] = {
 		{MDP_COMP_TYPE_HDR, 3, MT8195_MDP_COMP_HDR3},
+		{1, 0, 0},
 		{1, BIT(12), 0}
 	},
 	[MDP_COMP_AAL0] = {
 		{MDP_COMP_TYPE_AAL, 0, MT8195_MDP_COMP_AAL0},
+		{1, 0, 0},
 		{0, BIT(4), 0}
 	},
 	[MDP_COMP_AAL1] = {
 		{MDP_COMP_TYPE_AAL, 1, MT8195_MDP_COMP_AAL1},
+		{1, 0, 0},
 		{1, BIT(13), 0}
 	},
 	[MDP_COMP_AAL2] = {
 		{MDP_COMP_TYPE_AAL, 2, MT8195_MDP_COMP_AAL2},
+		{1, 0, 0},
 		{1, BIT(14), 0}
 	},
 	[MDP_COMP_AAL3] = {
 		{MDP_COMP_TYPE_AAL, 3, MT8195_MDP_COMP_AAL3},
+		{1, 0, 0},
 		{1, BIT(15), 0}
 	},
 	[MDP_COMP_RSZ0] = {
 		{MDP_COMP_TYPE_RSZ, 0, MT8195_MDP_COMP_RSZ0},
+		{1, 0, 0},
 		{0, BIT(5), 0}
 	},
 	[MDP_COMP_RSZ1] = {
 		{MDP_COMP_TYPE_RSZ, 1, MT8195_MDP_COMP_RSZ1},
+		{1, 0, 0},
 		{1, BIT(16), 0}
 	},
 	[MDP_COMP_RSZ2] = {
 		{MDP_COMP_TYPE_RSZ, 2, MT8195_MDP_COMP_RSZ2},
+		{2, 0, 0},
 		{1, BIT(17) | BIT(22), 0}
 	},
 	[MDP_COMP_RSZ3] = {
 		{MDP_COMP_TYPE_RSZ, 3, MT8195_MDP_COMP_RSZ3},
+		{2, 0, 0},
 		{1, BIT(18) | BIT(23), 0}
 	},
 	[MDP_COMP_TDSHP0] = {
 		{MDP_COMP_TYPE_TDSHP, 0, MT8195_MDP_COMP_TDSHP0},
+		{1, 0, 0},
 		{0, BIT(6), 0}
 	},
 	[MDP_COMP_TDSHP1] = {
 		{MDP_COMP_TYPE_TDSHP, 1, MT8195_MDP_COMP_TDSHP1},
+		{1, 0, 0},
 		{1, BIT(19), 0}
 	},
 	[MDP_COMP_TDSHP2] = {
 		{MDP_COMP_TYPE_TDSHP, 2, MT8195_MDP_COMP_TDSHP2},
+		{1, 0, 0},
 		{1, BIT(20), 0}
 	},
 	[MDP_COMP_TDSHP3] = {
 		{MDP_COMP_TYPE_TDSHP, 3, MT8195_MDP_COMP_TDSHP3},
+		{1, 0, 0},
 		{1, BIT(21), 0}
 	},
 	[MDP_COMP_COLOR0] = {
 		{MDP_COMP_TYPE_COLOR, 0, MT8195_MDP_COMP_COLOR0},
+		{1, 0, 0},
 		{0, BIT(7), 0}
 	},
 	[MDP_COMP_COLOR1] = {
 		{MDP_COMP_TYPE_COLOR, 1, MT8195_MDP_COMP_COLOR1},
+		{1, 0, 0},
 		{1, BIT(24), 0}
 	},
 	[MDP_COMP_COLOR2] = {
 		{MDP_COMP_TYPE_COLOR, 2, MT8195_MDP_COMP_COLOR2},
+		{1, 0, 0},
 		{1, BIT(25), 0}
 	},
 	[MDP_COMP_COLOR3] = {
 		{MDP_COMP_TYPE_COLOR, 3, MT8195_MDP_COMP_COLOR3},
+		{1, 0, 0},
 		{1, BIT(26), 0}
 	},
 	[MDP_COMP_OVL0] = {
 		{MDP_COMP_TYPE_OVL, 0, MT8195_MDP_COMP_OVL0},
+		{1, 0, 0},
 		{0, BIT(8), 0}
 	},
 	[MDP_COMP_OVL1] = {
 		{MDP_COMP_TYPE_OVL, 1, MT8195_MDP_COMP_OVL1},
+		{1, 0, 0},
 		{1, BIT(27), 0}
 	},
 	[MDP_COMP_PAD0] = {
 		{MDP_COMP_TYPE_PAD, 0, MT8195_MDP_COMP_PAD0},
+		{1, 0, 0},
 		{0, BIT(9), 0}
 	},
 	[MDP_COMP_PAD1] = {
 		{MDP_COMP_TYPE_PAD, 1, MT8195_MDP_COMP_PAD1},
+		{1, 0, 0},
 		{1, BIT(28), 0}
 	},
 	[MDP_COMP_PAD2] = {
 		{MDP_COMP_TYPE_PAD, 2, MT8195_MDP_COMP_PAD2},
+		{1, 0, 0},
 		{1, BIT(29), 0}
 	},
 	[MDP_COMP_PAD3] = {
 		{MDP_COMP_TYPE_PAD, 3, MT8195_MDP_COMP_PAD3},
+		{1, 0, 0},
 		{1, BIT(30), 0}
 	},
 	[MDP_COMP_TCC0] = {
 		{MDP_COMP_TYPE_TCC, 0, MT8195_MDP_COMP_TCC0},
+		{1, 0, 0},
 		{0, BIT(10), 0}
 	},
 	[MDP_COMP_TCC1] = {
 		{MDP_COMP_TYPE_TCC, 1, MT8195_MDP_COMP_TCC1},
+		{1, 0, 0},
 		{1, BIT(3), 0}
 	},
 	[MDP_COMP_WROT0] = {
 		{MDP_COMP_TYPE_WROT, 0, MT8195_MDP_COMP_WROT0},
+		{1, 0, 0},
 		{0, BIT(11), 0}
 	},
 	[MDP_COMP_WROT1] = {
 		{MDP_COMP_TYPE_WROT, 1, MT8195_MDP_COMP_WROT1},
+		{1, 0, 0},
 		{1, BIT(31), 0}
 	},
 	[MDP_COMP_WROT2] = {
 		{MDP_COMP_TYPE_WROT, 2, MT8195_MDP_COMP_WROT2},
+		{1, 0, 0},
 		{1, 0, BIT(0)}
 	},
 	[MDP_COMP_WROT3] = {
 		{MDP_COMP_TYPE_WROT, 3, MT8195_MDP_COMP_WROT3},
+		{1, 0, 0},
 		{1, 0, BIT(1)}
 	},
 	[MDP_COMP_MERGE2] = {
 		{MDP_COMP_TYPE_MERGE, 2, MT8195_MDP_COMP_MERGE2},
+		{1, 0, 0},
 		{1, 0, 0}
 	},
 	[MDP_COMP_MERGE3] = {
 		{MDP_COMP_TYPE_MERGE, 3, MT8195_MDP_COMP_MERGE2},
+		{1, 0, 0},
 		{1, 0, 0}
 	},
 	[MDP_COMP_PQ0_SOUT] = {
 		{MDP_COMP_TYPE_DUMMY, 0, MT8195_MDP_COMP_PQ0_SOUT},
+		{0, 0, 0},
 		{0, 0, 0}
 	},
 	[MDP_COMP_PQ1_SOUT] = {
 		{MDP_COMP_TYPE_DUMMY, 1, MT8195_MDP_COMP_PQ1_SOUT},
+		{0, 0, 0},
 		{1, 0, 0}
 	},
 	[MDP_COMP_TO_WARP0MOUT] = {
 		{MDP_COMP_TYPE_DUMMY, 2, MT8195_MDP_COMP_TO_WARP0MOUT},
+		{0, 0, 0},
 		{0, 0, 0}
 	},
 	[MDP_COMP_TO_WARP1MOUT] = {
 		{MDP_COMP_TYPE_DUMMY, 3, MT8195_MDP_COMP_TO_WARP1MOUT},
+		{0, 0, 0},
 		{0, 0, 0}
 	},
 	[MDP_COMP_TO_SVPP2MOUT] = {
 		{MDP_COMP_TYPE_DUMMY, 4, MT8195_MDP_COMP_TO_SVPP2MOUT},
+		{0, 0, 0},
 		{1, 0, 0}
 	},
 	[MDP_COMP_TO_SVPP3MOUT] = {
 		{MDP_COMP_TYPE_DUMMY, 5, MT8195_MDP_COMP_TO_SVPP3MOUT},
+		{0, 0, 0},
 		{1, 0, 0}
 	},
 	[MDP_COMP_VPP0_SOUT] = {
 		{MDP_COMP_TYPE_PATH1, 0, MT8195_MDP_COMP_VPP0_SOUT},
+		{4, 9, 0},
 		{0, BIT(15), BIT(2)}
 	},
 	[MDP_COMP_VPP1_SOUT] = {
 		{MDP_COMP_TYPE_PATH2, 1, MT8195_MDP_COMP_VPP1_SOUT},
+		{2, 13, 0},
 		{1, BIT(16), BIT(3)}
 	},
 	[MDP_COMP_VDO0DL0] = {
 		{MDP_COMP_TYPE_DL_PATH3, 0, MT8195_MDP_COMP_VDO0DL0},
+		{1, 15, 0},
 		{1, 0, BIT(4)}
 	},
 	[MDP_COMP_VDO1DL0] = {
 		{MDP_COMP_TYPE_DL_PATH4, 0, MT8195_MDP_COMP_VDO1DL0},
+		{1, 17, 0},
 		{1, 0, BIT(6)}
 	},
 	[MDP_COMP_VDO0DL1] = {
 		{MDP_COMP_TYPE_DL_PATH5, 0, MT8195_MDP_COMP_VDO0DL1},
+		{1, 18, 0},
 		{1, 0, BIT(5)}
 	},
 	[MDP_COMP_VDO1DL1] = {
 		{MDP_COMP_TYPE_DL_PATH6, 0, MT8195_MDP_COMP_VDO1DL1},
+		{1, 16, 0},
 		{1, 0, BIT(7)}
 	},
 };

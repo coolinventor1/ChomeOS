@@ -39,6 +39,30 @@
       },
       "revId": "ad2d7493770e19852a7330dbd8edbee9f06a6f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d662b8_4cb97dea",
+        "filename": "sound/soc/sof/intel/pci-tng.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2022-01-12T02:27:54Z",
+      "side": 1,
+      "message": "https://crrev.com/c/3377464",
+      "parentUuid": "34f4289f_88c20684",
+      "range": {
+        "startLine": 168,
+        "startChar": 28,
+        "endLine": 168,
+        "endChar": 65
+      },
+      "revId": "ad2d7493770e19852a7330dbd8edbee9f06a6f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

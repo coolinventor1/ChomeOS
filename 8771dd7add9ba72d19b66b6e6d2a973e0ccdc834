@@ -16,6 +16,24 @@
       "message": "There is no commit \"CHROMIUM: Bluetooth: Fix skb handling for MGMT_EV_DEVICE_FOUND\" in this branch, meaning there is no reference to the problematic commit at all. This is even more confusing than the previous commit message. No, this path does not fix \"CHROMIUM: Bluetooth: Fix skb handling for MGMT_EV_DEVICE_FOUND\" because that commit does not exist and thus can not be fixed. I said \"description of fixed patch\". Maybe \"description _from_ fixed patch\" would have been clearer, but it is definitely not \"description of fix\".",
       "revId": "8771dd7add9ba72d19b66b6e6d2a973e0ccdc834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b399c83_93efd59d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-01-12T19:14:58Z",
+      "side": 1,
+      "message": "Sorry for waste cycles. Using fixed patch description now.\nIgnore ancestor which is WIP for upstream.",
+      "parentUuid": "498f0c91_698453fc",
+      "revId": "8771dd7add9ba72d19b66b6e6d2a973e0ccdc834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "I believe we could fix this allocation. Or is it (going to be) fixed in another commit?\nIt seems to me that we need space for (*ev) as well.\nDoes mgmt_hdr somehow contain mgmt_ev_device_found?",
       "revId": "2e57da2ce4f7ed4b6edc6a6ffa0389ee8229a75a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0596563d_6a83da18",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 9805,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-01-12T17:32:42Z",
+      "side": 1,
+      "message": "This is the thing I want to fix in upstream. Than pull in as FROMLIST. It does not gate our release though.",
+      "parentUuid": "8999fd01_1ee392fa",
+      "revId": "2e57da2ce4f7ed4b6edc6a6ffa0389ee8229a75a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

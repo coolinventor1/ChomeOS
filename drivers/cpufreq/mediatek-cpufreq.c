@@ -43,6 +43,7 @@ struct mtk_cpufreq_drv {
 	int opp_cpu;
 	unsigned long opp_freq;
 	struct mtk_cpufreq_platform_data *soc_data;
+	bool is_ccifreq_bounded;
 };
 
 struct mtk_cpufreq_platform_data {
@@ -51,6 +52,7 @@ struct mtk_cpufreq_platform_data {
 	int proc_max_volt;
 	int sram_min_volt;
 	int sram_max_volt;
+	bool is_ccifreq_support;
 	bool need_voltage_tracking;
 };
 
@@ -209,6 +211,50 @@ static int mtk_cpufreq_set_voltage(struct mtk_cpufreq_drv *drv, int vproc)
 	return ret;
 }
 
+static bool is_ccifreq_ready(struct mtk_cpufreq_drv *drv, const char *node_name)
+{
+	struct platform_device *pdev_sup;
+	struct device_node *np;
+	struct device_link *sup_link;
+
+	if (drv->is_ccifreq_bounded)
+		return true;
+
+	if (!node_name) {
+		pr_err("cpu%d: node name cannot be null\n", drv->opp_cpu);
+		return false;
+	}
+
+	np = of_find_node_by_name(NULL, node_name);
+	if (!np) {
+		pr_err("cpu%d: cannot find %s node\n", drv->opp_cpu, node_name);
+		return false;
+	}
+
+	pdev_sup = of_find_device_by_node(np);
+	if (!pdev_sup) {
+		of_node_put(np);
+		pr_err("cpu%d: cannot find pdev by %s\n", drv->opp_cpu, node_name);
+		return false;
+	}
+
+	of_node_put(np);
+
+	sup_link = device_link_add(drv->cpu_dev, &pdev_sup->dev,
+				   DL_FLAG_AUTOREMOVE_CONSUMER);
+	if (!sup_link) {
+		pr_err("cpu%d: sup_link is NULL\n", drv->opp_cpu);
+		return false;
+	}
+
+	if (sup_link->supplier->links.status != DL_DEV_DRIVER_BOUND)
+		return false;
+
+	drv->is_ccifreq_bounded = true;
+
+	return true;
+}
+
 static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 				  unsigned int index)
 {
@@ -220,6 +266,16 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 	struct dev_pm_opp *opp;
 	long freq_hz, old_freq_hz;
 	int vproc, old_vproc, inter_vproc, target_vproc, ret;
+
+	/*
+	 * To prevent this scenario:
+	 * 1. cpufreq sets armpll/vproc with (500Mhz/600mV)
+	 * 2. cci devfreq not ready and its ccipll needs more than 600mV.
+	 * So, this will cause high freq low voltage issue on cci side
+	 * (system random hung).
+	 */
+	if (drv->soc_data->is_ccifreq_support && !is_ccifreq_ready(drv, "cci"))
+		return 0;
 
 	inter_vproc = drv->inter_volt;
 	freq_hz = freq_table[index].frequency * 1000;
@@ -365,7 +421,7 @@ static int mtk_cpufreq_drv_init(struct mtk_cpufreq_drv *drv, int cpu)
 {
 	struct device *cpu_dev = get_cpu_device(cpu);
 	struct dev_pm_opp *opp;
-	unsigned long rate;
+	unsigned long rate, opp_volt;
 	int ret;
 
 	if (!cpu_dev) {
@@ -375,6 +431,7 @@ static int mtk_cpufreq_drv_init(struct mtk_cpufreq_drv *drv, int cpu)
 
 	drv->opp_cpu = cpu;
 	drv->cpu_dev = cpu_dev;
+	drv->is_ccifreq_bounded = false;
 	mutex_init(&drv->lock);
 
 	drv->cpu_clk = clk_get(cpu_dev, "cpu");
@@ -463,6 +520,29 @@ static int mtk_cpufreq_drv_init(struct mtk_cpufreq_drv *drv, int cpu)
 	drv->inter_volt = dev_pm_opp_get_voltage(opp);
 	dev_pm_opp_put(opp);
 
+	/*
+	 * To prevent this scenario:
+	 * 1. cci devfreq sets ccipll/vproc with (500MHz/600mV)
+	 * 2. cpufreq didn't request the vproc before so we'll encounter the
+	 * high freq low voltage issue on cpufreq side (system random hung).
+	 */
+	rate = U32_MAX;
+	opp = dev_pm_opp_find_freq_floor(drv->cpu_dev, &rate);
+	if (IS_ERR(opp)) {
+		ret = PTR_ERR(opp);
+		dev_err(cpu_dev, "cpu%d: failed to get opp\n", drv->opp_cpu);
+		goto out_free_opp_table;
+	}
+
+	opp_volt = dev_pm_opp_get_voltage(opp);
+	dev_pm_opp_put(opp);
+	ret = mtk_cpufreq_set_voltage(drv, opp_volt);
+	if (ret) {
+		dev_err(cpu_dev, "cpu%d: failed to scale to highest voltage %lu in proc_reg\n",
+			drv->opp_cpu, opp_volt);
+		goto out_free_opp_table;
+	}
+
 	drv->opp_nb.notifier_call = mtk_cpufreq_opp_notifier;
 	ret = dev_pm_opp_register_notifier(cpu_dev, &drv->opp_nb);
 	if (ret) {
@@ -472,9 +552,6 @@ static int mtk_cpufreq_drv_init(struct mtk_cpufreq_drv *drv, int cpu)
 	}
 
 	return 0;
-
-//out_unregister_pm_opp_notifier:
-//	dev_pm_opp_unregister_notifier(cpu_dev, &drv->opp_nb);
 
 out_free_opp_table:
 	dev_pm_opp_of_cpumask_remove_table(&drv->cpus);
@@ -631,6 +708,7 @@ static const struct mtk_cpufreq_platform_data mtk_platform_data = {
 	.proc_max_volt = 1150000,
 	.sram_min_volt = 0,
 	.sram_max_volt = 0,
+	.is_ccifreq_support = false,
 	.need_voltage_tracking = false,
 };
 
@@ -640,6 +718,7 @@ static const struct mtk_cpufreq_platform_data mt8183_platform_data = {
 	.proc_max_volt = 1150000,
 	.sram_min_volt = 0,
 	.sram_max_volt = 0,
+	.is_ccifreq_support = true,
 	.need_voltage_tracking = false,
 };
 
@@ -649,6 +728,7 @@ static const struct mtk_cpufreq_platform_data mt8186_platform_data = {
 	.proc_max_volt = 1118750,
 	.sram_min_volt = 850000,
 	.sram_max_volt = 1118750,
+	.is_ccifreq_support = true,
 	.need_voltage_tracking = true,
 };
 

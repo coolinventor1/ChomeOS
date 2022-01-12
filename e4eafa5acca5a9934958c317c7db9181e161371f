@@ -34,6 +34,24 @@
       "parentUuid": "8f7ae3f2_49c160f4",
       "revId": "e4eafa5acca5a9934958c317c7db9181e161371f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9591cbd7_1cf6cb41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-01-12T18:00:06Z",
+      "side": 1,
+      "message": "Thanks for the background. A couple comments:\n\n1. If this patch is never going to be applied upstream, let\u0027s tag it as CHROMIUM. FROMLIST is intended to track patches that are/have been posted to a list and reviewed upstream and are expected to be applied upstream.\n\n2. My understanding is that we intend to bring guc/huc to the 5.10 kernel moving forward. Let\u0027s discuss on the bug whether we need to apply this downstream patch or if we can wait for GUC/HUC.",
+      "parentUuid": "82490594_17f4d79d",
+      "revId": "e4eafa5acca5a9934958c317c7db9181e161371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

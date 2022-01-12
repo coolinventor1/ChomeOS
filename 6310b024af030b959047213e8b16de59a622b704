@@ -606,6 +606,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a230c10_ee7f6055",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-12T00:30:52Z",
+      "side": 1,
+      "message": "If the number of conflicts of conflicts is really small (which seems to be the case) I think we can go with the current policy of removing the labels and only add them when needed.",
+      "parentUuid": "719b8b52_0bacc2bb",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 10
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccce1629_756d7404",
@@ -879,6 +903,30 @@
       "side": 1,
       "message": "If it matches schematic then we should go with that.",
       "parentUuid": "c427072a_33e4ad1e",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 11
+      },
+      "revId": "6310b024af030b959047213e8b16de59a622b704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef097ca1_f8000636",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-qcard.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-01-12T00:30:52Z",
+      "side": 1,
+      "message": "ok with me",
+      "parentUuid": "20a66f49_54305af3",
       "range": {
         "startLine": 328,
         "startChar": 0,

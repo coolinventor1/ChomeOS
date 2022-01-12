@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87a06a0d_d6a45435",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-12T10:43:43Z",
+      "side": 1,
+      "message": "Please confirm with jitao if this is SoC specific. If yes, then add a flag into data path.",
+      "parentUuid": "90b4dfaf_ee53aa05",
+      "range": {
+        "startLine": 389,
+        "startChar": 22,
+        "endLine": 389,
+        "endChar": 46
+      },
+      "revId": "d53dc26ffff78514ecca555b61563c4ce045f53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ed42af6_c7194701",
         "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
         "patchSetId": 4

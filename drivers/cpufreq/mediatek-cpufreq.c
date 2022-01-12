@@ -31,6 +31,7 @@ struct mtk_cpufreq_platform_data;
 struct mtk_cpufreq_drv {
 	struct cpumask cpus;
 	struct device *cpu_dev;
+	struct device *cci_dev;
 	struct regulator *proc_reg;
 	struct regulator *sram_reg;
 	struct clk *cpu_clk;
@@ -44,6 +45,7 @@ struct mtk_cpufreq_drv {
 	int opp_cpu;
 	unsigned long opp_freq;
 	const struct mtk_cpufreq_platform_data *soc_data;
+	bool is_ccifreq_bounded;
 };
 
 struct mtk_cpufreq_platform_data {
@@ -52,6 +54,7 @@ struct mtk_cpufreq_platform_data {
 	int proc_max_volt;
 	int sram_min_volt;
 	int sram_max_volt;
+	bool is_ccifreq_support;
 	bool need_voltage_tracking;
 };
 
@@ -174,6 +177,29 @@ static int mtk_cpufreq_set_voltage(struct mtk_cpufreq_drv *drv, int voltage)
 	return ret;
 }
 
+static bool is_ccifreq_ready(struct mtk_cpufreq_drv *drv)
+{
+	struct device_link *sup_link;
+
+	if (drv->is_ccifreq_bounded)
+		return true;
+
+	sup_link = device_link_add(drv->cpu_dev, drv->cci_dev,
+				   DL_FLAG_AUTOREMOVE_CONSUMER);
+	if (!sup_link) {
+		dev_err(drv->cpu_dev, "cpu%d: sup_link is NULL\n",
+			drv->opp_cpu);
+		return false;
+	}
+
+	if (sup_link->supplier->links.status != DL_DEV_DRIVER_BOUND)
+		return false;
+
+	drv->is_ccifreq_bounded = true;
+
+	return true;
+}
+
 static int mtk_cpufreq_target_index(struct cpufreq_policy *policy,
 				    unsigned int index)
 {
@@ -185,6 +211,9 @@ static int mtk_cpufreq_target_index(struct cpufreq_policy *policy,
 	struct dev_pm_opp *opp;
 	unsigned long freq;
 	int voltage, old_voltage, inter_voltage, target_voltage, ret;
+
+	if (drv->soc_data->is_ccifreq_support && !is_ccifreq_ready(drv))
+		return 0;
 
 	inter_voltage = drv->inter_voltage;
 
@@ -325,6 +354,23 @@ static int mtk_cpufreq_opp_notifier(struct notifier_block *nb,
 	return notifier_from_errno(ret);
 }
 
+static struct device *of_get_cci(struct device *cpu_dev)
+{
+	struct device_node *np;
+	struct platform_device *pdev;
+
+	np = of_parse_phandle(cpu_dev->of_node, "cci", 0);
+	if (IS_ERR(np))
+		return NULL;
+
+	pdev = of_find_device_by_node(np);
+	of_node_put(np);
+	if (IS_ERR(pdev))
+		return NULL;
+
+	return &pdev->dev;
+}
+
 static int mtk_cpufreq_drv_init(struct mtk_cpufreq_drv *drv, int cpu)
 {
 	struct device *cpu_dev = get_cpu_device(cpu);
@@ -339,7 +385,18 @@ static int mtk_cpufreq_drv_init(struct mtk_cpufreq_drv *drv, int cpu)
 
 	drv->opp_cpu = cpu;
 	drv->cpu_dev = cpu_dev;
+	drv->is_ccifreq_bounded = false;
 	mutex_init(&drv->lock);
+
+	if (drv->soc_data->is_ccifreq_support) {
+		drv->cci_dev = of_get_cci(drv->cpu_dev);
+		if (IS_ERR_OR_NULL(drv->cci_dev)) {
+			ret = PTR_ERR(drv->cci_dev);
+			dev_err(cpu_dev, "cpu%d: failed to get cci device\n",
+				cpu);
+			goto out_free_resources;
+		}
+	}
 
 	drv->cpu_clk = clk_get(cpu_dev, "cpu");
 	if (IS_ERR(drv->cpu_clk)) {
@@ -604,7 +661,28 @@ static const struct mtk_cpufreq_platform_data mtk_platform_data = {
 	.proc_max_volt = 1150000,
 	.sram_min_volt = 0,
 	.sram_max_volt = 0,
+	.is_ccifreq_support = false,
 	.need_voltage_tracking = false,
+};
+
+static const struct mtk_cpufreq_platform_data mt8183_platform_data = {
+	.min_volt_shift = 0,
+	.max_volt_shift = 0,
+	.proc_max_volt = 1150000,
+	.sram_min_volt = 0,
+	.sram_max_volt = 0,
+	.is_ccifreq_support = true,
+	.need_voltage_tracking = false,
+};
+
+static const struct mtk_cpufreq_platform_data mt8186_platform_data = {
+	.min_volt_shift = 100000,
+	.max_volt_shift = 250000,
+	.proc_max_volt = 1118750,
+	.sram_min_volt = 850000,
+	.sram_max_volt = 1118750,
+	.is_ccifreq_support = true,
+	.need_voltage_tracking = true,
 };
 
 /* List of machines supported by this driver */
@@ -615,7 +693,8 @@ static const struct of_device_id mtk_cpufreq_machines[] __initconst = {
 	{ .compatible = "mediatek,mt7623", .data = &mtk_platform_data },
 	{ .compatible = "mediatek,mt8167", .data = &mtk_platform_data },
 	{ .compatible = "mediatek,mt8173", .data = &mtk_platform_data },
-	{ .compatible = "mediatek,mt8183", .data = &mtk_platform_data },
+	{ .compatible = "mediatek,mt8183", .data = &mt8183_platform_data },
+	{ .compatible = "mediatek,mt8186", .data = &mt8186_platform_data },
 	{ .compatible = "mediatek,mt8365", .data = &mtk_platform_data },
 	{ .compatible = "mediatek,mt8516", .data = &mtk_platform_data },
 	{ }

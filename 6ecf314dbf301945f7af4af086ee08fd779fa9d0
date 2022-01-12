@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b2dfb1_bc7ffd63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-01-12T13:18:03Z",
+      "side": 1,
+      "message": "Thanks you!",
+      "parentUuid": "68f820dd_067bcbbd",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 27
+      },
+      "revId": "6ecf314dbf301945f7af4af086ee08fd779fa9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ff9e5d6_e70bb42b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-11T04:45:32Z",
       "side": 1,
       "message": "Let\u0027s merge line 773 here, i.e.\n\nstruct virtio_video_device *vvd \u003d to_virtio_vd(stream-\u003evideo_dev);",
+      "range": {
+        "startLine": 764,
+        "startChar": 1,
+        "endLine": 764,
+        "endChar": 32
+      },
+      "revId": "6ecf314dbf301945f7af4af086ee08fd779fa9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "224e32e0_d8b61281",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-01-12T13:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff9e5d6_e70bb42b",
       "range": {
         "startLine": 764,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b6eb79_90c907b7",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-01-12T13:18:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0c1015a_b7bb268d",
+      "range": {
+        "startLine": 765,
+        "startChar": 10,
+        "endLine": 765,
+        "endChar": 21
+      },
+      "revId": "6ecf314dbf301945f7af4af086ee08fd779fa9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa7c66a9_f203a726",
@@ -83,6 +155,24 @@
       "writtenOn": "2022-01-11T04:45:32Z",
       "side": 1,
       "message": "Is it bad if we report change of input buffer number for decoder, or change of output buffers for encoder? That would allow us to remove the is_encoder check, and we can probably rely on the host to behave properly here.",
+      "revId": "6ecf314dbf301945f7af4af086ee08fd779fa9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31898bfb_59830fde",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-01-12T13:18:03Z",
+      "side": 1,
+      "message": "I don\u0027t think it would be a problem. But currently encoder supports only V4L2_CID_MIN_BUFFERS_FOR_OUTPUT user control and decoder supports only \nV4L2_CID_MIN_BUFFERS_FOR_CAPTURE. This would lead to events being queued for both CIDs, and only one being available in VIDIOC_G_CTRL for reading.\n\nAlthough it is easy to implement and after adding them, it doesn\u0027t seem to change v4l2-compliance result, since it is jest checking if V4L2_CID_MIN_BUFFERS_FOR_OUTPUT is implemented for encoder, I didn\u0027t find any driver that would support both of them.",
+      "parentUuid": "fa7c66a9_f203a726",
       "revId": "6ecf314dbf301945f7af4af086ee08fd779fa9d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

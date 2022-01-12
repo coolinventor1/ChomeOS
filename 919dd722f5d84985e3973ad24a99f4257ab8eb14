@@ -34,6 +34,24 @@
       "parentUuid": "a81cfd5a_f9c508ef",
       "revId": "919dd722f5d84985e3973ad24a99f4257ab8eb14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "921693dd_75124fef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-01-12T17:08:36Z",
+      "side": 1,
+      "message": "Technically, you should do it on the first one so that all following patches implicitly also depend on it.",
+      "parentUuid": "d347844f_b1a86479",
+      "revId": "919dd722f5d84985e3973ad24a99f4257ab8eb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -7,7 +7,8 @@
 #include "kvm_cache_regs.h"
 #include "kvm_emulate.h"
 
-#define KVM_DEFAULT_PLE_GAP		128
+// Disabling pause loop exiting as it is causing performance overheads
+#define KVM_DEFAULT_PLE_GAP		0
 #define KVM_VMX_DEFAULT_PLE_WINDOW	4096
 #define KVM_DEFAULT_PLE_WINDOW_GROW	2
 #define KVM_DEFAULT_PLE_WINDOW_SHRINK	0

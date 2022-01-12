@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "580615e9_9ee6f7d7",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-12T00:25:37Z",
+      "side": 1,
+      "message": "Can you comment on the choice of size here? I\u0027m guessing this came from copying dm-crypt, which uses this same value, though almost everybody else uses BIO_POOL_SIZE (2). Do you know why 64 was the right choice for dm-crypt, and also this?",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f4c8f4_b1d2a64b",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-12T00:25:37Z",
+      "side": 1,
+      "message": "As discussed in the bug, this can go down to 8 if the AAD is just the sector number.\n\nActually, given your LBAs are page sized, you could reduce this down to a uint32, which would still give you a theoretical maximum of 16TB, plenty for our usecase.",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "231d62a8_41c8d791",
         "filename": "drivers/md/dm-elwin.c",
         "patchSetId": 6
@@ -19,6 +65,122 @@
         "startChar": 0,
         "endLine": 43,
         "endChar": 53
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc02b35_dd21aa99",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-12T00:25:37Z",
+      "side": 1,
+      "message": "A comment explaining the purpose of this variable would also be helpful.",
+      "parentUuid": "231d62a8_41c8d791",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5de1a2_ff3aada0",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-12T00:25:37Z",
+      "side": 1,
+      "message": "The spin map would be great to get rid of if possible. Atomic operations are expensive, which will be made worse by false sharing (ie doing atomic operations on different variables within a cache line (often 64 bytes) usually ends up having the same performance as if they were contending for a single variable). This makes doing the operation for each sector in a range less than ideal, as we\u0027re effectively locking and unlocking the same spinlock over and over for any given range of 2MB (8bits * 64bytes/cacheline * 4096 page_size).\n\nIf my \"these functions are unused\" comments are correct, it looks like this is only really used in elwin_lock_range_or_queue(). I wonder if it would be better to just use a global mutex and a non-atomic bitmap. Then you really do contend over the same lock, but sweep all sectors in a request at once. I notice there are already a couple of mutexes around, I wonder if its possible to restructure things in a way to do both things at once under the same mutex.",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4303ecb_e44e9296",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-12T00:25:37Z",
+      "side": 1,
+      "message": "If elwin_spin and elwin_spin_map_lock_range are unused, this also ends up being unused. Please check the unlock path too, I didn\u0027t search that one.",
+      "range": {
+        "startLine": 89,
+        "startChar": 12,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f67fb3_9505eb70",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-12T00:25:37Z",
+      "side": 1,
+      "message": "If elwin_spin is unused, this also would end up being unused.",
+      "range": {
+        "startLine": 112,
+        "startChar": 12,
+        "endLine": 112,
+        "endChar": 37
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffad8572_f6b4b8e7",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-12T00:25:37Z",
+      "side": 1,
+      "message": "auth_tag would be a better name.",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 12
       },
       "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -95,6 +257,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1ece2e2_4e74f119",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-12T00:25:37Z",
+      "side": 1,
+      "message": "This function appears to be unused.",
+      "range": {
+        "startLine": 635,
+        "startChar": 12,
+        "endLine": 635,
+        "endChar": 23
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c112f96b_83f067b7",
         "filename": "drivers/md/dm-elwin.c",
         "patchSetId": 6
@@ -111,6 +296,29 @@
         "startChar": 59,
         "endLine": 836,
         "endChar": 65
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bd7df4_9bd397b5",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-12T00:25:37Z",
+      "side": 1,
+      "message": "This can be deleted, globals are already initialized to 0.",
+      "range": {
+        "startLine": 864,
+        "startChar": 1,
+        "endLine": 864,
+        "endChar": 21
       },
       "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

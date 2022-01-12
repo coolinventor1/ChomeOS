@@ -3048,6 +3048,7 @@ out:
 }
 
 static const struct file_operations fuse_file_operations = {
+	.hint_name = "fuse_file_operations",
 	.llseek		= fuse_file_llseek,
 	.read_iter	= fuse_file_read_iter,
 	.write_iter	= fuse_file_write_iter,

@@ -21,6 +21,8 @@
 #include <linux/mount.h>
 #include <linux/fs.h>
 #include "internal.h"
+#include <linux/module.h>
+#include <linux/kallsyms.h>
 
 #include <linux/uaccess.h>
 #include <asm/unistd.h>
@@ -33,6 +35,36 @@ const struct file_operations generic_ro_fops = {
 };
 
 EXPORT_SYMBOL(generic_ro_fops);
+
+//---------------------------------------------------------------------------------------------------------//
+#define ARC_TRACE_READ 1
+#define ARC_TRACE_WRITE 2
+
+
+unsigned long __get_safe_adress(struct file *file) {
+	if (!file)
+		return 0;
+	return (unsigned long)file->f_op;
+}
+
+//static int cnt_dmp = 0;
+
+uint64_t __get_rdtsc(void);
+void __add_stat(struct file* file,
+				unsigned int type,
+				int bytes,
+				uint64_t ticks);
+
+ssize_t __add_fs_stat(struct file *file, unsigned int type, ssize_t bytes, uint64_t ticks) {
+	if (bytes <= 0)
+		return bytes;
+	__add_stat(file, type, (int)bytes, ticks);
+	return bytes;
+}
+
+#define TRACE_START() uint64_t start = __get_rdtsc();
+#define TRACE_END(file, count, op) __add_fs_stat(file, op, count, __get_rdtsc() - start);
+//---------------------------------------------------------------------------------------------------------//
 
 static inline bool unsigned_offsets(struct file *file)
 {
@@ -432,6 +464,7 @@ EXPORT_SYMBOL(kernel_read);
 ssize_t vfs_read(struct file *file, char __user *buf, size_t count, loff_t *pos)
 {
 	ssize_t ret;
+	TRACE_START()
 
 	if (!(file->f_mode & FMODE_READ))
 		return -EBADF;
@@ -451,7 +484,7 @@ ssize_t vfs_read(struct file *file, char __user *buf, size_t count, loff_t *pos)
 		}
 		inc_syscr(current);
 	}
-
+	TRACE_END(file, ret, ARC_TRACE_READ)
 	return ret;
 }
 
@@ -530,6 +563,7 @@ EXPORT_SYMBOL(kernel_write);
 ssize_t vfs_write(struct file *file, const char __user *buf, size_t count, loff_t *pos)
 {
 	ssize_t ret;
+	TRACE_START();
 
 	if (!(file->f_mode & FMODE_WRITE))
 		return -EBADF;
@@ -552,6 +586,7 @@ ssize_t vfs_write(struct file *file, const char __user *buf, size_t count, loff_
 		file_end_write(file);
 	}
 
+	TRACE_END(file, ret, ARC_TRACE_WRITE)
 	return ret;
 }
 
@@ -666,6 +701,7 @@ static ssize_t do_iter_readv_writev(struct file *filp, struct iov_iter *iter,
 {
 	struct kiocb kiocb;
 	ssize_t ret;
+	TRACE_START()
 
 	init_sync_kiocb(&kiocb, filp);
 	ret = kiocb_set_rw_flags(&kiocb, flags);
@@ -674,9 +710,9 @@ static ssize_t do_iter_readv_writev(struct file *filp, struct iov_iter *iter,
 	kiocb.ki_pos = *ppos;
 
 	if (type == READ)
-		ret = call_read_iter(filp, &kiocb, iter);
+		ret = TRACE_END(filp, call_read_iter(filp, &kiocb, iter), ARC_TRACE_READ)
 	else
-		ret = call_write_iter(filp, &kiocb, iter);
+		ret = TRACE_END(filp, call_write_iter(filp, &kiocb, iter), ARC_TRACE_WRITE)
 	BUG_ON(ret == -EIOCBQUEUED);
 	*ppos = kiocb.ki_pos;
 	return ret;
@@ -694,13 +730,13 @@ static ssize_t do_loop_readv_writev(struct file *filp, struct iov_iter *iter,
 	while (iov_iter_count(iter)) {
 		struct iovec iovec = iov_iter_iovec(iter);
 		ssize_t nr;
-
+		TRACE_START()
 		if (type == READ) {
-			nr = filp->f_op->read(filp, iovec.iov_base,
-					      iovec.iov_len, ppos);
+			nr = TRACE_END(filp, filp->f_op->read(filp, iovec.iov_base,
+					      iovec.iov_len, ppos), ARC_TRACE_READ)
 		} else {
-			nr = filp->f_op->write(filp, iovec.iov_base,
-					       iovec.iov_len, ppos);
+			nr = TRACE_END(filp, filp->f_op->write(filp, iovec.iov_base,
+					       iovec.iov_len, ppos), ARC_TRACE_WRITE)
 		}
 
 		if (nr < 0) {
@@ -985,7 +1021,6 @@ ssize_t vfs_readv(struct file *file, const struct iovec __user *vec,
 		ret = do_iter_read(file, &iter, pos, flags);
 		kfree(iov);
 	}
-
 	return ret;
 }
 
@@ -1904,6 +1939,7 @@ int do_clone_file_range(struct file *file_in, loff_t pos_in,
 
 	return ret;
 }
+
 EXPORT_SYMBOL(do_clone_file_range);
 
 int vfs_clone_file_range(struct file *file_in, loff_t pos_in,

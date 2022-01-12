@@ -1232,6 +1232,13 @@ static int fault_in_kernel_space(unsigned long address)
 	return address >= TASK_SIZE_MAX;
 }
 
+uint64_t __get_rdtsc(void);
+void __add_stat(struct file* file,
+				unsigned int type,
+				int bytes,
+				uint64_t ticks);
+#define ARC_TRACE_PG_FAULT 3
+
 static inline bool smap_violation(int error_code, struct pt_regs *regs)
 {
 	if (!IS_ENABLED(CONFIG_X86_SMAP))
@@ -1438,9 +1445,13 @@ good_area:
 	 * Thus we have to be careful about not touching vma after handling the
 	 * fault, so we read the pkey beforehand.
 	 */
+	{ uint64_t start = __get_rdtsc();
+
 	pkey = vma_pkey(vma);
 	fault = handle_mm_fault(vma, address, flags);
 	major |= fault & VM_FAULT_MAJOR;
+
+	__add_stat(vma->vm_file, ARC_TRACE_PG_FAULT, 4096 /* page_size */, __get_rdtsc() - start);}
 
 	/*
 	 * If we need to retry the mmap_sem has already been released,

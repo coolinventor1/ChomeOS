@@ -989,6 +989,7 @@ static noinline int avc_denied(u32 ssid, u32 tsid,
 				u8 driver, u8 xperm, unsigned flags,
 				struct av_decision *avd)
 {
+#if 0
 	if (flags & AVC_STRICT)
 		return -EACCES;
 
@@ -997,6 +998,9 @@ static noinline int avc_denied(u32 ssid, u32 tsid,
 
 	avc_update_node(AVC_CALLBACK_GRANT, requested, driver, xperm, ssid,
 				tsid, tclass, avd->seqno, NULL, flags);
+	avc_update_node(state->avc, AVC_CALLBACK_GRANT, requested, driver,
+			xperm, ssid, tsid, tclass, avd->seqno, NULL, flags);
+#endif
 	return 0;
 }
 

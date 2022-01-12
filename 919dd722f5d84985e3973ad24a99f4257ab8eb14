@@ -16,6 +16,24 @@
       "message": "Can you add Cq-Depend on https://chromium-review.googlesource.com/c/chromiumos/third_party/linux-firmware/+/3261295 where appropriate?",
       "revId": "919dd722f5d84985e3973ad24a99f4257ab8eb14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d347844f_b1a86479",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-01-12T07:54:45Z",
+      "side": 1,
+      "message": "If strictly, I think coex parts are appropriate. (I added it on the last one.)\nOut of curiosity, should I consider if this patchset will be split?\nI mean, do I have to add Cq-Depend on all these coex patches, not just the last one?",
+      "parentUuid": "a81cfd5a_f9c508ef",
+      "revId": "919dd722f5d84985e3973ad24a99f4257ab8eb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

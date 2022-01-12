@@ -1539,7 +1539,6 @@
 			<0 0x105c0000 0 0x19080>;
 		reg-names = "sram", "cfg";
 		interrupts = <GIC_SPI 205 IRQ_TYPE_LEVEL_HIGH>;
-		memory-region = <&scp_mem_reserved>;
 		status = "okay";
 	};
 

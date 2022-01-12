@@ -1198,7 +1198,29 @@ static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 
 	do {
 		if (time_after(jiffies, timeout))
+		{	
+			
+			if( PWRAP_WACS_FSM_WFVLDCLR == pwrap_get_fsm_state(wrp) 
+				&& (void *)fp == (void *)pwrap_is_fsm_idle)
+			{	
+				timeout = jiffies + usecs_to_jiffies(100000);
+				do {
+					pwrap_leave_fsm_vldclr(wrp);
+					if ( PWRAP_WACS_FSM_IDLE == pwrap_get_fsm_state(wrp))
+					{
+						dev_info(wrp->dev, "Try clear FSM successfully !");
+						break;
+					}
+					else if (time_after(jiffies, timeout))
+					{	
+						dev_info(wrp->dev, "Can not clear the FSM State",
+							pwrap_get_fsm_state(wrp));
+						return -ETIMEDOUT;
+					}
+				}while (1);
+			}
 			return fp(wrp) ? 0 : -ETIMEDOUT;
+		}
 		if (fp(wrp))
 			return 0;
 	} while (1);

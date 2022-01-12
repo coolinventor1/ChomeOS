@@ -10,16 +10,13 @@
 #include <linux/cpumask.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/pm_opp.h>
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include <linux/thermal.h>
-
-#define MIN_VOLT_SHIFT		(100000)
-#define MAX_VOLT_SHIFT		(200000)
-#define MAX_VOLT_LIMIT		(1150000)
-#define VOLT_TOL		(10000)
+#include <linux/minmax.h>
 
 /*
  * The struct mtk_cpu_dvfs_info holds necessary information for doing CPU DVFS
@@ -47,6 +44,11 @@ struct mtk_cpu_dvfs_info {
 	struct notifier_block opp_nb;
 	int opp_cpu;
 	unsigned long opp_freq;
+	int min_volt_shift;
+	int max_volt_shift;
+	int proc_max_volt;
+	int sram_min_volt;
+	int sram_max_volt;
 };
 
 static LIST_HEAD(dvfs_info_list);
@@ -69,128 +71,112 @@ static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 	struct regulator *proc_reg = info->proc_reg;
 	struct regulator *sram_reg = info->sram_reg;
 	int old_vproc, old_vsram, new_vsram, vsram, vproc, ret;
+	unsigned int count = 0;
 
 	old_vproc = regulator_get_voltage(proc_reg);
 	if (old_vproc < 0) {
 		pr_err("%s: invalid Vproc value: %d\n", __func__, old_vproc);
 		return old_vproc;
 	}
-	/* Vsram should not exceed the maximum allowed voltage of SoC. */
-	new_vsram = min(new_vproc + MIN_VOLT_SHIFT, MAX_VOLT_LIMIT);
 
-	if (old_vproc < new_vproc) {
-		/*
-		 * When scaling up voltages, Vsram and Vproc scale up step
-		 * by step. At each step, set Vsram to (Vproc + 200mV) first,
-		 * then set Vproc to (Vsram - 100mV).
-		 * Keep doing it until Vsram and Vproc hit target voltages.
-		 */
-		do {
-			old_vsram = regulator_get_voltage(sram_reg);
-			if (old_vsram < 0) {
-				pr_err("%s: invalid Vsram value: %d\n",
-				       __func__, old_vsram);
-				return old_vsram;
-			}
-			old_vproc = regulator_get_voltage(proc_reg);
-			if (old_vproc < 0) {
-				pr_err("%s: invalid Vproc value: %d\n",
-				       __func__, old_vproc);
-				return old_vproc;
-			}
+	old_vsram = regulator_get_voltage(sram_reg);
+	if (old_vsram < 0) {
+		pr_err("%s: invalid Vsram value: %d\n", __func__, old_vsram);
+		return old_vsram;
+	}
 
-			vsram = min(new_vsram, old_vproc + MAX_VOLT_SHIFT);
+	/* Vsram should not exceed the max/min allowed voltage of SoC. */
+	new_vsram = clamp(new_vproc + info->min_volt_shift,
+			  info->sram_min_volt, info->sram_max_volt);
 
-			if (vsram + VOLT_TOL >= MAX_VOLT_LIMIT) {
-				vsram = MAX_VOLT_LIMIT;
+	do {
+		count++;
 
-				/*
-				 * If the target Vsram hits the maximum voltage,
-				 * try to set the exact voltage value first.
-				 */
-				ret = regulator_set_voltage(sram_reg, vsram,
-							    vsram);
-				if (ret)
-					ret = regulator_set_voltage(sram_reg,
-							vsram - VOLT_TOL,
-							vsram);
+		if (old_vproc <= new_vproc) {
+			/*
+			 * When scaling up voltages, Vsram and Vproc scale up
+			 * step by step. At each step, set Vsram to
+			 * (Vproc + 200mV), then set Vproc to
+			 * (Vsram - 100mV). Keep doing it until Vsram and Vproc
+			 * hit target voltages.
+			 */
 
-				vproc = new_vproc;
-			} else {
-				ret = regulator_set_voltage(sram_reg, vsram,
-							    vsram + VOLT_TOL);
+			vsram = clamp(old_vproc + info->max_volt_shift,
+				      info->sram_min_volt, new_vsram);
+			ret = regulator_set_voltage(sram_reg, vsram,
+						    info->sram_max_volt);
 
-				vproc = vsram - MIN_VOLT_SHIFT;
-			}
 			if (ret)
 				return ret;
 
+			if (vsram == info->sram_max_volt ||
+			    new_vsram == info->sram_min_volt)
+				vproc = new_vproc;
+			else
+				vproc = vsram - info->min_volt_shift;
+
 			ret = regulator_set_voltage(proc_reg, vproc,
-						    vproc + VOLT_TOL);
+						    info->proc_max_volt);
 			if (ret) {
 				regulator_set_voltage(sram_reg, old_vsram,
-						      old_vsram);
+						      info->sram_max_volt);
 				return ret;
 			}
-		} while (vproc < new_vproc || vsram < new_vsram);
-	} else if (old_vproc > new_vproc) {
-		/*
-		 * When scaling down voltages, Vsram and Vproc scale down step
-		 * by step. At each step, set Vproc to (Vsram - 200mV) first,
-		 * then set Vproc to (Vproc + 100mV).
-		 * Keep doing it until Vsram and Vproc hit target voltages.
-		 */
-		do {
-			old_vproc = regulator_get_voltage(proc_reg);
-			if (old_vproc < 0) {
-				pr_err("%s: invalid Vproc value: %d\n",
-				       __func__, old_vproc);
-				return old_vproc;
-			}
-			old_vsram = regulator_get_voltage(sram_reg);
-			if (old_vsram < 0) {
-				pr_err("%s: invalid Vsram value: %d\n",
-				       __func__, old_vsram);
-				return old_vsram;
-			}
+		} else if (old_vproc > new_vproc) {
+			/*
+			 * When scaling down voltages, Vsram and Vproc scale
+			 * down step by step. At each step, set
+			 * Vproc to (Vsram - 200mV) first,
+			 * then set Vsram to (Vproc + 100mV).
+			 * Keep doing it until Vsram and Vproc hit target
+			 * voltages.
+			 */
 
-			vproc = max(new_vproc, old_vsram - MAX_VOLT_SHIFT);
+			vproc = max(new_vproc, old_vsram - info->max_volt_shift);
 			ret = regulator_set_voltage(proc_reg, vproc,
-						    vproc + VOLT_TOL);
+						    info->proc_max_volt);
 			if (ret)
 				return ret;
 
 			if (vproc == new_vproc)
 				vsram = new_vsram;
 			else
-				vsram = max(new_vsram, vproc + MIN_VOLT_SHIFT);
+				vsram = max(new_vsram, vproc + info->min_volt_shift);
 
-			if (vsram + VOLT_TOL >= MAX_VOLT_LIMIT) {
-				vsram = MAX_VOLT_LIMIT;
-
-				/*
-				 * If the target Vsram hits the maximum voltage,
-				 * try to set the exact voltage value first.
-				 */
-				ret = regulator_set_voltage(sram_reg, vsram,
-							    vsram);
-				if (ret)
-					ret = regulator_set_voltage(sram_reg,
-							vsram - VOLT_TOL,
-							vsram);
-			} else {
-				ret = regulator_set_voltage(sram_reg, vsram,
-							    vsram + VOLT_TOL);
-			}
-
+			ret = regulator_set_voltage(sram_reg, vsram,
+						    info->sram_max_volt);
 			if (ret) {
 				regulator_set_voltage(proc_reg, old_vproc,
-						      old_vproc);
+						      info->proc_max_volt);
 				return ret;
 			}
-		} while (vproc > new_vproc + VOLT_TOL ||
-			 vsram > new_vsram + VOLT_TOL);
-	}
+		}
+
+		/*
+		 * Set the next voltage start. For the heads-up, we cannot set
+		 * it from regulator vproc/vsram because CPU/CCI DVFS shares
+		 * the same vproc/vsram and regulator framework only set the
+		 * highest minimun voltage.
+		 * E.g: devices(A/B) share the same buck (Vproc)
+		 * device(A) sets Vproc = 600mV
+		 * device(B) sets Vproc = 1000mV
+		 * Even though A device can set Vproc 600mV via regulator
+		 * framework successfully, regulator still shows Vproc with
+		 * 1000mV instead of 600mV because the highest minimun voltage
+		 * is 1000mV, Therefore, if you set the next voltage start from
+		 * regulator, you won't meet the target voltage and cause an
+		 * inifinite loop here.
+		 */
+		old_vproc = vproc;
+		old_vsram = vsram;
+
+		if (count >= 20 || vproc > vsram) {
+			pr_err("cpufreq%d: new(%d, %d), cur(%d, %d), %u\n",
+			       info->opp_cpu, new_vproc, new_vsram, vproc,
+			       vsram, count);
+			BUG_ON(1);
+		}
+	} while (vproc != new_vproc || vsram != new_vsram);
 
 	return 0;
 }
@@ -203,9 +189,10 @@ static int mtk_cpufreq_set_voltage(struct mtk_cpu_dvfs_info *info, int vproc)
 		ret = mtk_cpufreq_voltage_tracking(info, vproc);
 	else
 		ret = regulator_set_voltage(info->proc_reg, vproc,
-					    MAX_VOLT_LIMIT);
+					    info->proc_max_volt);
 	if (!ret)
 		info->old_vproc = vproc;
+
 	return ret;
 }
 
@@ -240,16 +227,18 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 		       policy->cpu, freq_hz);
 		return PTR_ERR(opp);
 	}
+
 	vproc = dev_pm_opp_get_voltage(opp);
 	dev_pm_opp_put(opp);
 
 	mutex_lock(&info->lock);
+
 	/*
 	 * If the new voltage or the intermediate voltage is higher than the
 	 * current voltage, scale up voltage first.
 	 */
 	target_vproc = (inter_vproc > vproc) ? inter_vproc : vproc;
-	if (old_vproc < target_vproc) {
+	if (old_vproc <= target_vproc) {
 		ret = mtk_cpufreq_set_voltage(info, target_vproc);
 		if (ret) {
 			pr_err("cpu%d: failed to scale up voltage!\n",
@@ -368,6 +357,39 @@ static int mtk_cpufreq_opp_notifier(struct notifier_block *nb,
 	return notifier_from_errno(ret);
 }
 
+static int mtk_cpufreq_set_highest_voltage(struct mtk_cpu_dvfs_info *info)
+{
+	struct dev_pm_opp *opp;
+	unsigned long rate = U32_MAX, opp_volt;
+	int cur_vproc, ret;
+
+	cur_vproc = regulator_get_voltage(info->proc_reg);
+	if (cur_vproc < 0) {
+		pr_err("cpu%d cannot get vproc, ret = %d\n", info->opp_cpu, cur_vproc);
+		return cur_vproc;
+	}
+
+	opp = dev_pm_opp_find_freq_floor(info->cpu_dev, &rate);
+	if (IS_ERR(opp)) {
+		pr_err("cpu%d failed to get opp, ret = %ld\n",
+		       info->opp_cpu, PTR_ERR(opp));
+		return PTR_ERR(opp);
+	}
+
+	opp_volt = dev_pm_opp_get_voltage(opp);
+	ret = mtk_cpufreq_set_voltage(info, opp_volt);
+	if (ret) {
+		pr_err("cpu%d failed to opp_volt = %lu in proc_reg\n",
+		       info->opp_cpu, opp_volt);
+		dev_pm_opp_put(opp);
+		return ret;
+	}
+
+	dev_pm_opp_put(opp);
+
+	return ret;
+}
+
 static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 {
 	struct device *cpu_dev;
@@ -415,12 +437,13 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 			pr_warn("proc regulator for cpu%d not ready, retry.\n",
 				cpu);
 		else
-			pr_err("failed to get proc regulator for cpu%d\n",
-			       cpu);
+			pr_err("failed to get proc regulator for cpu%d, %ld\n",
+			       cpu, PTR_ERR(proc_reg));
 
 		ret = PTR_ERR(proc_reg);
 		goto out_free_resources;
 	}
+
 	ret = regulator_enable(proc_reg);
 	if (ret) {
 		pr_warn("enable vproc for cpu%d fail\n", cpu);
@@ -428,20 +451,27 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 	}
 
 	/* Both presence and absence of sram regulator are valid cases. */
-	sram_reg = regulator_get_exclusive(cpu_dev, "sram");
+	sram_reg = regulator_get_optional(cpu_dev, "sram");
+	if (!IS_ERR(sram_reg)) {
+		ret = regulator_enable(sram_reg);
+		if (ret) {
+			pr_warn("enable vsram for cpu%d fail\n", cpu);
+			goto out_disable_regulator_vproc;
+		}
+	}
 
 	/* Get OPP-sharing information from "operating-points-v2" bindings */
 	ret = dev_pm_opp_of_get_sharing_cpus(cpu_dev, &info->cpus);
 	if (ret) {
 		pr_err("failed to get OPP-sharing information for cpu%d\n",
 		       cpu);
-		goto out_free_resources;
+		goto out_disable_regulator_vsram;
 	}
 
 	ret = dev_pm_opp_of_cpumask_add_table(&info->cpus);
 	if (ret) {
 		pr_warn("no OPP table for cpu%d\n", cpu);
-		goto out_free_resources;
+		goto out_disable_regulator_vsram;
 	}
 
 	ret = clk_prepare_enable(cpu_clk);
@@ -460,6 +490,7 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 		ret = PTR_ERR(opp);
 		goto out_disable_inter_clock;
 	}
+
 	info->intermediate_voltage = dev_pm_opp_get_voltage(opp);
 	dev_pm_opp_put(opp);
 
@@ -478,6 +509,11 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 	info->cpu_clk = cpu_clk;
 	info->inter_clk = inter_clk;
 	info->opp_freq = clk_get_rate(cpu_clk);
+	info->min_volt_shift = 100000;
+	info->max_volt_shift = 250000;
+	info->proc_max_volt = 1118750;
+	info->sram_min_volt = 850000;
+	info->sram_max_volt = 1118750;
 
 	/*
 	 * If SRAM regulator is present, software "voltage tracking" is needed
@@ -485,7 +521,23 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 	 */
 	info->need_voltage_tracking = !IS_ERR(sram_reg);
 
+	/*
+	 * To prevent this scenario:
+	 * 1. cci devfreq sets ccipll/vproc with (500MHz/600mV)
+	 * 2. cpufreq didn't request the vproc before so we'll encounter the
+	 * high freq low voltage issue on cpufreq side (system random hung).
+	 */
+	ret = mtk_cpufreq_set_highest_voltage(info);
+	if (ret) {
+		pr_err("cpu%d fails to set opp highest voltage, ret = %d\n",
+		       cpu, ret);
+		goto out_unregister_pm_opp_notifier;
+	}
+
 	return 0;
+
+out_unregister_pm_opp_notifier:
+	dev_pm_opp_unregister_notifier(cpu_dev, &info->opp_nb);
 
 out_disable_inter_clock:
 	clk_disable_unprepare(inter_clk);
@@ -495,6 +547,12 @@ out_disable_mux_clock:
 
 out_free_opp_table:
 	dev_pm_opp_of_cpumask_remove_table(&info->cpus);
+
+out_disable_regulator_vsram:
+	regulator_disable(info->sram_reg);
+
+out_disable_regulator_vproc:
+	regulator_disable(info->proc_reg);
 
 out_free_resources:
 	if (!IS_ERR(proc_reg))
@@ -515,8 +573,10 @@ static void mtk_cpu_dvfs_info_release(struct mtk_cpu_dvfs_info *info)
 		regulator_disable(info->proc_reg);
 		regulator_put(info->proc_reg);
 	}
-	if (!IS_ERR(info->sram_reg))
+	if (!IS_ERR(info->sram_reg)) {
+		regulator_disable(info->sram_reg);
 		regulator_put(info->sram_reg);
+	}
 	if (!IS_ERR(info->cpu_clk)) {
 		clk_disable_unprepare(info->cpu_clk);
 		clk_put(info->cpu_clk);
@@ -642,6 +702,7 @@ static const struct of_device_id mtk_cpufreq_machines[] __initconst = {
 	{ .compatible = "mediatek,mt8173", },
 	{ .compatible = "mediatek,mt8176", },
 	{ .compatible = "mediatek,mt8183", },
+	{ .compatible = "mediatek,mt8186", },
 	{ .compatible = "mediatek,mt8365", },
 	{ .compatible = "mediatek,mt8516", },
 

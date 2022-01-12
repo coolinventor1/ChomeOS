@@ -69,6 +69,24 @@
       "message": "As discussed on another bug:\n\n1. Please change this to CHROMIUM, since this patch won\u0027t be applied upstream. I think it\u0027s still useful to include links to the patch on patchwork.\n2. Please file a bug to track reverting this patch once the guc/huc uprev lands, and mark it blocked by issue 208721150",
       "revId": "e4eafa5acca5a9934958c317c7db9181e161371f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52757de_180636d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-01-12T21:45:19Z",
+      "side": 1,
+      "message": "Sure. Below is the revert bug\nhttps://partnerissuetracker.corp.google.com/issues/214267861",
+      "parentUuid": "62a0fcee_d02a3e05",
+      "revId": "e4eafa5acca5a9934958c317c7db9181e161371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

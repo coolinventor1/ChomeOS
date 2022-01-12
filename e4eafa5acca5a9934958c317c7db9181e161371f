@@ -16,6 +16,24 @@
       "message": "Looks like these have been reviewed since November. Any idea why they haven\u0027t been applied upstream yet?",
       "revId": "e4eafa5acca5a9934958c317c7db9181e161371f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82490594_17f4d79d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-01-12T02:58:20Z",
+      "side": 1,
+      "message": "The graphics team would prefer to uprev GUC/HUC rather than push this bug fix upstream. however, this patch is critical for chrome PV milestone as it helps save power.",
+      "parentUuid": "8f7ae3f2_49c160f4",
+      "revId": "e4eafa5acca5a9934958c317c7db9181e161371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

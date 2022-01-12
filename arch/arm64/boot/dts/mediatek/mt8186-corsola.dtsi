@@ -1247,6 +1247,7 @@
 };
 
 &scp {
+	memory-region = <&scp_mem_reserved>;
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&scp_pins>;

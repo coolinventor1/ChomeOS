@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344c4d72_1d4bed5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-01-13T06:01:47Z",
+      "side": 1,
+      "message": "abandon this patch, new patch is picked into tot.",
+      "revId": "ae933f3b7ac90bcf2800a23ec7d98b5b4274e44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

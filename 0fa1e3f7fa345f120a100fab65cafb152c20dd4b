@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d4cb5d_18523ef9",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-13T17:15:59Z",
+      "side": 1,
+      "message": "How does it work that auth_tag is also sent in as part of the input? What\u0027s the algorithm doing with that on input?",
+      "range": {
+        "startLine": 440,
+        "startChar": 17,
+        "endLine": 440,
+        "endChar": 22
+      },
+      "revId": "0fa1e3f7fa345f120a100fab65cafb152c20dd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb91578_b1c096cf",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-13T17:15:59Z",
+      "side": 1,
+      "message": "This spot, right?",
+      "range": {
+        "startLine": 449,
+        "startChar": 26,
+        "endLine": 449,
+        "endChar": 65
+      },
+      "revId": "0fa1e3f7fa345f120a100fab65cafb152c20dd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

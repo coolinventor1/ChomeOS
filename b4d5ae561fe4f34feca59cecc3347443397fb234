@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfb616c_a582b7c5",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-13T17:15:59Z",
+      "side": 1,
+      "message": "Oops yeah, I put this comment on the wrong thing. The comment still applies, but I guess the relevant spot is in elwin_convert_sector_aead().",
+      "parentUuid": "520ce3d9_0935087e",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "231d62a8_41c8d791",
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "But isn\u0027t mutex also atomic under the hood, but a more complex and expensive one than this kind of locking? In general I just want to avoid lots of complexity for handling a case of multiple IOs to the same block at the same time, which is not supposed to be happening in the first place. Let me know if you have better ideas how to achieve this.",
       "parentUuid": "ce5de1a2_ff3aada0",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1a0eff_b1118b4b",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-13T17:15:59Z",
+      "side": 1,
+      "message": "Yes, for I/O to a single sector, a global mutex would be a bit heavier. For I/O requests that contain several sectors, it becomes less clear, because the spin map is doing that bang-bang-bang atomic action for each sector, versus the mutex which you\u0027d only acquire once for the whole range. The original comment was hypothesizing that you might spot an easy way to move the manipulation of this bitmap underneath a mutex you\u0027re already requiring (like the bio_alloc_lock, though looking now it doesn\u0027t look like a great candidate because the code paths aren\u0027t completely overlapping).\n\nIt\u0027s fine with me if you want to leave this as is for now, we\u0027ll just want to keep an eye out to make sure performance issues don\u0027t show up here due false sharing.",
+      "parentUuid": "5b754acf_9a6949ea",
       "range": {
         "startLine": 56,
         "startChar": 7,
@@ -542,6 +590,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0492fde1_d8049963",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-13T17:15:59Z",
+      "side": 1,
+      "message": "Sigh is search failing me in Gerrit? I still don\u0027t see it. The next function calls elwin_spin_map_try_lock_range(), but when I search for instances of the non-try variant \"elwin_spin(\", I get only one hit.",
+      "parentUuid": "5bcf97fa_6ba1cfc6",
+      "range": {
+        "startLine": 635,
+        "startChar": 12,
+        "endLine": 635,
+        "endChar": 23
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c112f96b_83f067b7",
@@ -626,6 +698,30 @@
       "side": 1,
       "message": "I would not want to depend on compiler behaviour, unless you are particular 😊",
       "parentUuid": "b4bd7df4_9bd397b5",
+      "range": {
+        "startLine": 864,
+        "startChar": 1,
+        "endLine": 864,
+        "endChar": 21
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e45cd2_27113431",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-01-13T17:15:59Z",
+      "side": 1,
+      "message": "It\u0027s a requirement of the C language that uninitialized global variables are filled with zeroes. I\u0027m not super particular, but if we ever posted this upstream we\u0027d be asked to remove it.",
+      "parentUuid": "6e21aa67_225eb3a1",
       "range": {
         "startLine": 864,
         "startChar": 1,

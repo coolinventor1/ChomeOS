@@ -16,6 +16,24 @@
       "message": "Looks like several of these changes are UPSTREAM now.",
       "revId": "373901b85678253d188face21feff7bd410d303a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b77b30d_64243c21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-01-13T06:35:18Z",
+      "side": 1,
+      "message": "I updated entire patchset to UPSTREAM.",
+      "parentUuid": "40a4c946_8ce3fab6",
+      "revId": "373901b85678253d188face21feff7bd410d303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

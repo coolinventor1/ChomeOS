@@ -197,6 +197,7 @@ struct ath11k_hw_params {
 	bool threaded_napi;
 	const struct ath11k_hw_tcl_wbm_ring_map *tcl_wbm_map;
 	bool smp2p_wow_exit;
+	bool support_off_channel_tx;
 };
 
 struct ath11k_hw_ops {

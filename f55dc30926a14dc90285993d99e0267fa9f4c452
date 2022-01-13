@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e85588_f3db50c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-01-13T04:22:47Z",
+      "side": 1,
+      "message": "Thank Mario. Prike also suggests this. However, Zork runs with kernel v5.4, which does not include the member: at all. Moreover, different behavior/condition is observed between Ubuntu and Chromebook. So, decide to submit this CHROMIUM only patch and target ASICs are PCO, Dali, and PLK ONLY.",
+      "parentUuid": "2be81d44_ceed0b7f",
+      "revId": "f55dc30926a14dc90285993d99e0267fa9f4c452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63125dd1_0cef638c",

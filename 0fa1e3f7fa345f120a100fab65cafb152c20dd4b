@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c812ea0e_690d3e48",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-13T23:13:35Z",
+      "side": 1,
+      "message": "auth tag is ignored in input for encryption and in output for decryption. It is just a convenient way to avoid adding five million ifs and conditionals for setting up the buffers.",
+      "parentUuid": "f4d4cb5d_18523ef9",
+      "range": {
+        "startLine": 440,
+        "startChar": 17,
+        "endLine": 440,
+        "endChar": 22
+      },
+      "revId": "0fa1e3f7fa345f120a100fab65cafb152c20dd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb91578_b1c096cf",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-13T17:15:59Z",
       "side": 1,
       "message": "This spot, right?",
+      "range": {
+        "startLine": 449,
+        "startChar": 26,
+        "endLine": 449,
+        "endChar": 65
+      },
+      "revId": "0fa1e3f7fa345f120a100fab65cafb152c20dd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c988b569_e138a72b",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-13T23:13:35Z",
+      "side": 1,
+      "message": "see above - AAD is not persisted and thus doesn\u0027t consume space, so while it may be unnecessary, it def doesn\u0027t hurt in any noticable way.",
+      "parentUuid": "efb91578_b1c096cf",
       "range": {
         "startLine": 449,
         "startChar": 26,

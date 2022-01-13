@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "981933f3_5b260d12",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-13T23:13:35Z",
+      "side": 1,
+      "message": "IV has to be 12 bytes, tag too, and those are the only things we store. What we put as AAD for conversion is not additionally persisted.",
+      "parentUuid": "fcfb616c_a582b7c5",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "231d62a8_41c8d791",
@@ -251,6 +275,30 @@
       "side": 1,
       "message": "Yes, for I/O to a single sector, a global mutex would be a bit heavier. For I/O requests that contain several sectors, it becomes less clear, because the spin map is doing that bang-bang-bang atomic action for each sector, versus the mutex which you\u0027d only acquire once for the whole range. The original comment was hypothesizing that you might spot an easy way to move the manipulation of this bitmap underneath a mutex you\u0027re already requiring (like the bio_alloc_lock, though looking now it doesn\u0027t look like a great candidate because the code paths aren\u0027t completely overlapping).\n\nIt\u0027s fine with me if you want to leave this as is for now, we\u0027ll just want to keep an eye out to make sure performance issues don\u0027t show up here due false sharing.",
       "parentUuid": "5b754acf_9a6949ea",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd52a25_5e63659a",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-13T23:13:35Z",
+      "side": 1,
+      "message": "So, the drama with one single mutex is to keep track of what has been unlocked and what can proceed. With this implementation the request just spins until it can get all the bits locked (which is inefficient, but as I mentioned in the comment, should not happen in swap use case anyway). If we need to be smarter, than there will be extra code to handle completion, that then goes through request queue, see which ones were blocked etc. etc. \n\nI totally agree that it might need to be improved, but let us measure it 😊",
+      "parentUuid": "0f1a0eff_b1118b4b",
       "range": {
         "startLine": 56,
         "startChar": 7,
@@ -614,6 +662,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95da0c3_741af608",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-13T23:13:35Z",
+      "side": 1,
+      "message": "cuz I don\u0027t invoke it directly, but as a work queue item INIT_WORK(\u0026io-\u003ework, elwin_spin);",
+      "parentUuid": "0492fde1_d8049963",
+      "range": {
+        "startLine": 635,
+        "startChar": 12,
+        "endLine": 635,
+        "endChar": 23
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c112f96b_83f067b7",
@@ -722,6 +794,30 @@
       "side": 1,
       "message": "It\u0027s a requirement of the C language that uninitialized global variables are filled with zeroes. I\u0027m not super particular, but if we ever posted this upstream we\u0027d be asked to remove it.",
       "parentUuid": "6e21aa67_225eb3a1",
+      "range": {
+        "startLine": 864,
+        "startChar": 1,
+        "endLine": 864,
+        "endChar": 21
+      },
+      "revId": "b4d5ae561fe4f34feca59cecc3347443397fb234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b947cc_baa0ccbe",
+        "filename": "drivers/md/dm-elwin.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-13T23:13:35Z",
+      "side": 1,
+      "message": "i will keep it open and will close once I change this.",
+      "parentUuid": "79e45cd2_27113431",
       "range": {
         "startLine": 864,
         "startChar": 1,

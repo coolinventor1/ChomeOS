@@ -532,9 +532,11 @@ static void apu_deepidle_exit(struct mtk_apu *apu)
 void apu_deepidle_power_on_aputop(struct mtk_apu *apu)
 {
 	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
+	struct timespec64 sync_ts;
 
 	if (pm_runtime_suspended(apu->dev)) {
-		apu->conf_buf->time_offset = sched_clock();
+		ktime_get_ts64(&sync_ts);
+		apu->conf_buf->time_offset = sync_ts.tv_sec * NSEC_PER_SEC + sync_ts.tv_nsec;
 		hw_ops->power_on(apu);
 
 	#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
@@ -547,8 +549,10 @@ static void apu_timesync_work_func(struct work_struct *work)
 {
 	struct mtk_apu *apu = container_of(work, struct mtk_apu, timesync_work);
 	int ret;
+	struct timespec64 sync_ts;
 
-	apu->timesync_stamp = sched_clock();
+	ktime_get_ts64(&sync_ts);
+	apu->timesync_stamp = sync_ts.tv_sec * NSEC_PER_SEC + sync_ts.tv_nsec;
 	ret = apu_ipi_send(apu, APU_IPI_TIMESYNC, &apu->timesync_stamp,
 			   sizeof(u64), 0);
 	if (ret) {
@@ -686,6 +690,7 @@ static int apu_config_setup(struct mtk_apu *apu)
 	struct device *dev = apu->dev;
 	unsigned long flags;
 	int ret;
+	struct timespec64 sync_ts;
 
 	apu->conf_buf = dma_alloc_coherent(apu->dev, CONFIG_SIZE,
 					   &apu->conf_da, GFP_KERNEL);
@@ -701,7 +706,8 @@ static int apu_config_setup(struct mtk_apu *apu)
 	iowrite32((u32)apu->conf_da, apu->apu_mbox + HOST_CONFIG_ADDR);
 	spin_unlock_irqrestore(&apu->reg_lock, flags);
 
-	apu->conf_buf->time_offset = sched_clock();
+	ktime_get_ts64(&sync_ts);
+	apu->conf_buf->time_offset = sync_ts.tv_sec * NSEC_PER_SEC + sync_ts.tv_nsec;
 	ret = apu_ipi_config_init(apu);
 	if (ret) {
 		dev_info(dev, "apu ipi config init failed\n");

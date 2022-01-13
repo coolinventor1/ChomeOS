@@ -16,6 +16,24 @@
       "message": "Removes spin_lock protection in ethdr vblank function to fix a deadlock issue (see b/213113735#comment17).",
       "revId": "913479de4eb383c8f6aa1e466e0cd7867a4d5fcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ced72cc_1f40ccf0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2022-01-13T02:14:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dc804e4_78812801",
+      "revId": "913479de4eb383c8f6aa1e466e0cd7867a4d5fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

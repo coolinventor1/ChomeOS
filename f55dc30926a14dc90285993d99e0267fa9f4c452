@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5323bd44_61f840a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-01-13T08:36:50Z",
+      "side": 1,
+      "message": "Should this need go to amd-gfx for review, bcz it can be applied on chromium - zork only.\nDifferent solution is required for Linux - Ubuntu.",
+      "parentUuid": "bface535_2766ec3b",
+      "revId": "f55dc30926a14dc90285993d99e0267fa9f4c452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63125dd1_0cef638c",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "writtenOn": "2022-01-10T10:53:06Z",
       "side": 1,
       "message": "can you move this change to a function something like amdgpu_device_need_reset()",
+      "revId": "f55dc30926a14dc90285993d99e0267fa9f4c452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04e24df_49448523",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3195,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-01-13T08:36:50Z",
+      "side": 1,
+      "message": "studying this.",
+      "parentUuid": "63125dd1_0cef638c",
       "revId": "f55dc30926a14dc90285993d99e0267fa9f4c452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -175,6 +175,24 @@
       "parentUuid": "fa7c66a9_f203a726",
       "revId": "6ecf314dbf301945f7af4af086ee08fd779fa9d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f6727c_7902864e",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-01-13T06:51:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "31898bfb_59830fde",
+      "revId": "6ecf314dbf301945f7af4af086ee08fd779fa9d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

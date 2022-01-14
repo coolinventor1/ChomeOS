@@ -173,6 +173,7 @@ config SND_SOC_MT8186_MT6366_DA7219_MAX98357
 	select SND_SOC_DA7219
 	select SND_SOC_BT_SCO
 	select SND_SOC_DMIC
+	select SND_SOC_HDMI_CODEC
 	help
 	  This adds ASoC driver for Mediatek MT8186 boards
 	  with the MT6366 DA7219 MAX98357A codecs.
@@ -188,6 +189,7 @@ config SND_SOC_MT8186_MT6366_RT1019_RT5682
 	select SND_SOC_RT5682S
 	select SND_SOC_BT_SCO
 	select SND_SOC_DMIC
+	select SND_SOC_HDMI_CODEC
 	help
 	  This adds ASoC driver for Mediatek MT8186 boards
 	  with the MT6366 RT1019 RT5682 codecs.

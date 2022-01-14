@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "086aa8d4_cb1df7e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-01-14T01:25:54Z",
+      "side": 1,
+      "message": "Lukasz@ Could you please help review this change for reset?",
+      "revId": "a1063c7c7c061e930f6203713324a708bd07df03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

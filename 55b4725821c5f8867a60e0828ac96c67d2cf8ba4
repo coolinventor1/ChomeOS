@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac3f680_2c2138c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-14T21:04:11Z",
+      "side": 1,
+      "message": "I think this breaks scarlet: https://lore.kernel.org/linux-rockchip/CA+ASDXMO3sPta-vhMCqAPRFFkNa-nmY+wK6PXJaSUEXBHETG+A@mail.gmail.com/\n\nkernel 4.4 actually has the same problem (conflicting pinctrl), but it seems like the kernel handles conflicts a little differently there",
+      "revId": "55b4725821c5f8867a60e0828ac96c67d2cf8ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

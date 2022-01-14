@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b92b96b_7131de54",
+        "filename": "drivers/staging/dev-sw-sync/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1127931
+      },
+      "writtenOn": "2022-01-14T01:53:24Z",
+      "side": 1,
+      "message": "We should update or delete this warning.",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "d0199e38f590b4f397f33d68d9d29ec8bc687a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

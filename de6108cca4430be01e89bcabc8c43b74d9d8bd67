@@ -16,6 +16,24 @@
       "message": "Waiting for further comments per b/207077408#comment41.",
       "revId": "de6108cca4430be01e89bcabc8c43b74d9d8bd67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9405fb_3733588b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-01-14T03:51:06Z",
+      "side": 1,
+      "message": "Forgot to update, this has been verified by MTK, they don\u0027t see the issue anymore with that for now.",
+      "parentUuid": "a4f85e07_a9ca0fb0",
+      "revId": "de6108cca4430be01e89bcabc8c43b74d9d8bd67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

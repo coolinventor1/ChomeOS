@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "133e23ea_bba3211b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-14T19:06:34Z",
+      "side": 1,
+      "message": "3 patches merged together, best described by:\n\n```\ngit log --oneline 0bbed88af55e^1..0bbed88af55e; git show 0bbed88af55e\n```\n\nThis is a code cleanup for IPA and will help make later patches easier to pick.",
+      "revId": "9ca65a8a35eae62a90db1b6fad800666d638e64c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

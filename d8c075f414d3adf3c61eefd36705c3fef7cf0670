@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885b21eb_76037aff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-01-14T21:36:26Z",
+      "side": 1,
+      "message": "Can\u0027t +2 as gerrit thinks it would be a self-approval...",
+      "revId": "d8c075f414d3adf3c61eefd36705c3fef7cf0670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

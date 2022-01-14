@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e379488b_d30f7c2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2022-01-14T06:16:45Z",
+      "side": 1,
+      "message": "Inherit CR+2 from PS9",
+      "revId": "b2d4e7f8419b79b9eedc45ceee89e191aaf891c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

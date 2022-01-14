@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec5e84c_74424d2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-01-14T15:07:54Z",
+      "side": 1,
+      "message": "Please add the reason why we need this patch, which is: we cannot trap on any register while entering s2idle state which would avoid creating special case for guest kernel.",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49fd95ae_8a30acc9",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-01-14T15:07:54Z",
+      "side": 1,
+      "message": "Can we move this hypercall execution right before s2idle_enter() -\u003e swait_event_exclusive() ? This way we would be sure guest is really going to suspend. Otherwise, I see lots of \u0027if\u0027 conditions upon which guest may not decide to enter suspend (time slot between hypercall and final decision) but still requesting hypervisor to suspend.",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98747599_68119964",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-01-14T15:07:54Z",
+      "side": 1,
+      "message": "Can we move this hypercall execution right before s2idle_enter() -\u003e swait_event_exclusive() ? This way we would be sure guest is really going to suspend. Otherwise, I see lots of \u0027if\u0027 conditions upon which guest may not decide to enter suspend (time slot between hypercall and final decision) but still requesting hypervisor to suspend.",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

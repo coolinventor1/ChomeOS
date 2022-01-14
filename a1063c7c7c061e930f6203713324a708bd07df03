@@ -16,6 +16,29 @@
       "message": "Lukasz@ Could you please help review this change for reset?",
       "revId": "a1063c7c7c061e930f6203713324a708bd07df03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88cb4a2_371a0e6f",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2022-01-14T08:29:24Z",
+      "side": 1,
+      "message": "As I know, we should not toggle btmtksdio_close and btmtksdio_close into cmd_timeout.",
+      "range": {
+        "startLine": 1200,
+        "startChar": 0,
+        "endLine": 1201,
+        "endChar": 22
+      },
+      "revId": "a1063c7c7c061e930f6203713324a708bd07df03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

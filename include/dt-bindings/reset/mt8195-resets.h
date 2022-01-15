@@ -26,6 +26,7 @@
 
 #define MT8195_TOPRGU_SW_RST_NUM               16
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 /* VDOSYS1 */
 #define MT8195_VDOSYS1_SW0_RST_B_MERGE0_DL_ASYNC          25
 #define MT8195_VDOSYS1_SW0_RST_B_MERGE1_DL_ASYNC          26
@@ -38,4 +39,6 @@
 #define MT8195_VDOSYS1_SW1_RST_B_HDR_GFX_FE1_DL_ASYNC     54
 #define MT8195_VDOSYS1_SW1_RST_B_HDR_VDO_BE_DL_ASYNC      55
 
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 #endif  /* _DT_BINDINGS_RESET_CONTROLLER_MT8195 */

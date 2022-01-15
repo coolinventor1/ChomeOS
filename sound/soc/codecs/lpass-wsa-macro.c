@@ -2445,6 +2445,10 @@ static int wsa_macro_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id wsa_macro_dt_match[] = {
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+	{.compatible = "qcom,sc7280-lpass-wsa-macro"},
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	{.compatible = "qcom,sm8250-lpass-wsa-macro"},
 	{}
 };

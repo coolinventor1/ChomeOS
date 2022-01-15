@@ -25,6 +25,7 @@ static int mock_phys_object(void *arg)
 		goto out;
 	}
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	if (!i915_gem_object_has_struct_page(obj)) {
 		err = -EINVAL;
 		pr_err("shmem has no struct page\n");
@@ -32,6 +33,16 @@ static int mock_phys_object(void *arg)
 	}
 
 	i915_gem_object_lock(obj, NULL);
+=======
+	i915_gem_object_lock(obj, NULL);
+	if (!i915_gem_object_has_struct_page(obj)) {
+		i915_gem_object_unlock(obj);
+		err = -EINVAL;
+		pr_err("shmem has no struct page\n");
+		goto out_obj;
+	}
+
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	err = i915_gem_object_attach_phys(obj, PAGE_SIZE);
 	i915_gem_object_unlock(obj);
 	if (err) {

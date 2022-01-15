@@ -140,7 +140,11 @@ static int __init xen_mm_init(void)
 	struct gnttab_cache_flush cflush;
 	int rc;
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	if (!xen_initial_domain())
+=======
+	if (!xen_swiotlb_detect())
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 		return 0;
 
 	rc = xen_swiotlb_init();

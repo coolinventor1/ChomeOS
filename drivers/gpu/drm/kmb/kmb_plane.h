@@ -35,6 +35,7 @@
 #define POSSIBLE_CRTCS 1
 #define to_kmb_plane(x) container_of(x, struct kmb_plane, base_plane)
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 enum layer_id {
 	LAYER_0,
 	LAYER_1,
@@ -44,6 +45,18 @@ enum layer_id {
 };
 
 #define KMB_MAX_PLANES 1
+=======
+#define POSSIBLE_CRTCS		1
+#define KMB_MAX_PLANES		2
+
+enum layer_id {
+	LAYER_0,
+	LAYER_1,
+	LAYER_2,
+	LAYER_3,
+	/* KMB_MAX_PLANES */
+};
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 enum sub_plane_id {
 	Y_PLANE,

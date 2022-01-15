@@ -79,6 +79,7 @@
 		reg = <0x58>;
 		pagesize = <32>;
 		vcc-supply = <&mt6358_vcama2_reg>;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	};
 
 	sensor_main: sensor_main@10 {
@@ -123,6 +124,8 @@
 
 		vin-supply = <&mt6358_vcamio_reg>;
 		vdd-supply = <&mt6358_vcama2_reg>;
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	};
 };
 
@@ -138,6 +141,7 @@
 		reg = <0x50>;
 		pagesize = <32>;
 		vcc-supply = <&mt6358_vcn18_reg>;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	};
 
 	sensor_sub: sensor_sub@3d {
@@ -173,6 +177,8 @@
 				remote-endpoint = <&seninf_port1_endpoint>;
 			};
 		};
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	};
 };
 
@@ -429,6 +435,7 @@
 &sound {
 	compatible = "mediatek,mt8183_mt6358_ts3a227_max98357";
 };
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 
 &seninf {
 	status = "okay";
@@ -475,3 +482,5 @@
 		output-low;
 	};
 };
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

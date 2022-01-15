@@ -21,7 +21,7 @@
  */
 
 	.macro ldrb1 reg, ptr, val
-	uao_user_alternative 9998f, ldrb, ldtrb, \reg, \ptr, \val
+	user_ldst 9998f, ldtrb, \reg, \ptr, \val
 	.endm
 
 	.macro strb1 reg, ptr, val
@@ -29,7 +29,11 @@
 	.endm
 
 	.macro ldrh1 reg, ptr, val
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	uao_user_alternative 9997f, ldrh, ldtrh, \reg, \ptr, \val
+=======
+	user_ldst 9997f, ldtrh, \reg, \ptr, \val
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	.endm
 
 	.macro strh1 reg, ptr, val
@@ -37,7 +41,11 @@
 	.endm
 
 	.macro ldr1 reg, ptr, val
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	uao_user_alternative 9997f, ldr, ldtr, \reg, \ptr, \val
+=======
+	user_ldst 9997f, ldtr, \reg, \ptr, \val
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	.endm
 
 	.macro str1 reg, ptr, val
@@ -45,7 +53,11 @@
 	.endm
 
 	.macro ldp1 reg1, reg2, ptr, val
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	uao_ldp 9997f, \reg1, \reg2, \ptr, \val
+=======
+	user_ldp 9997f, \reg1, \reg2, \ptr, \val
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	.endm
 
 	.macro stp1 reg1, reg2, ptr, val
@@ -60,11 +72,13 @@ SYM_FUNC_START(__arch_copy_from_user)
 #include "copy_template.S"
 	mov	x0, #0				// Nothing to copy
 	ret
-SYM_FUNC_END(__arch_copy_from_user)
-EXPORT_SYMBOL(__arch_copy_from_user)
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	.section .fixup,"ax"
 	.align	2
+=======
+	// Exception fixups
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 9997:	cmp	dst, dstin
 	b.ne	9998f
 	// Before being absolutely sure we couldn't copy anything, try harder
@@ -72,4 +86,5 @@ USER(9998f, ldtrb tmp1w, [srcin])
 	strb	tmp1w, [dst], #1
 9998:	sub	x0, end, dst			// bytes not copied
 	ret
-	.previous
+SYM_FUNC_END(__arch_copy_from_user)
+EXPORT_SYMBOL(__arch_copy_from_user)

@@ -12,7 +12,13 @@ of the two interfaces they are used.
 
 .. _v4l2-selection-targets-table:
 
-.. tabularcolumns:: |p{6.0cm}|p{1.4cm}|p{7.4cm}|p{1.2cm}|p{1.4cm}|
+.. raw:: latex
+
+   \small
+
+.. tabularcolumns:: |p{6.2cm}|p{1.4cm}|p{7.3cm}|p{1.2cm}|p{0.8cm}|
+
+.. cssclass:: longtable
 
 .. flat-table:: Selection target definitions
     :header-rows:  1
@@ -69,6 +75,7 @@ of the two interfaces they are used.
 	modified by hardware.
       - Yes
       - No
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
     * - ``V4L2_SEL_TGT_ROI``
       - 0x0200
       - Current Region of Interest rectangle and auto-controls value.
@@ -93,3 +100,9 @@ of the two interfaces they are used.
 	should be within minimum-maximum range.
       - Yes
       - No
+=======
+
+.. raw:: latex
+
+   \normalsize
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

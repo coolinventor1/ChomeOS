@@ -150,7 +150,11 @@ void __static_call_update(struct static_call_key *key, void *tramp, void *func)
 
 	for (site_mod = &first; site_mod; site_mod = site_mod->next) {
 		bool init = system_state < SYSTEM_RUNNING;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 		struct module __maybe_unused *mod = site_mod->mod;
+=======
+		struct module *mod = site_mod->mod;
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 		if (!site_mod->sites) {
 			/*
@@ -498,6 +502,11 @@ int __init static_call_init(void)
 	return 0;
 }
 early_initcall(static_call_init);
+
+long __static_call_return0(void)
+{
+	return 0;
+}
 
 #ifdef CONFIG_STATIC_CALL_SELFTEST
 

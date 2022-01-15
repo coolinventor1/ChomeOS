@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Hantro VPU codec driver
@@ -254,3 +255,5 @@ const struct hantro_variant rk3288_vpu_variant = {
 	.clk_names = rk3288_clk_names,
 	.num_clocks = ARRAY_SIZE(rk3288_clk_names)
 };
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

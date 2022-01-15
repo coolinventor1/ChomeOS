@@ -295,6 +295,7 @@
 		};
 	};
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	smb: bus@40000000 {
 		compatible = "simple-bus";
 
@@ -353,6 +354,8 @@
 				<0 0 42 &gic 0 42 4>;
 	};
 
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	site2: hsb@e0000000 {
 		compatible = "simple-bus";
 		#address-cells = <1>;

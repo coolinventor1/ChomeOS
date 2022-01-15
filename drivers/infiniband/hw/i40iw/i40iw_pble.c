@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 /*******************************************************************************
 *
 * Copyright (c) 2015-2016 Intel Corporation.  All rights reserved.
@@ -608,3 +609,5 @@ void i40iw_free_pble(struct i40iw_hmc_pble_rsrc *pble_rsrc,
 			      (palloc->level1.cnt << 3));
 	pble_rsrc->stats_alloc_freed++;
 }
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

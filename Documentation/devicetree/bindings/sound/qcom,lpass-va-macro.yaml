@@ -11,7 +11,13 @@ maintainers:
 
 properties:
   compatible:
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
     const: qcom,sm8250-lpass-va-macro
+=======
+    enum:
+      - qcom,sc7280-lpass-va-macro
+      - qcom,sm8250-lpass-va-macro
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
   reg:
     maxItems: 1

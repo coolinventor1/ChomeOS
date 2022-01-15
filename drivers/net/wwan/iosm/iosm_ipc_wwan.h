@@ -42,6 +42,7 @@ int ipc_wwan_receive(struct iosm_wwan *ipc_wwan, struct sk_buff *skb_arg,
  *
  */
 void ipc_wwan_tx_flowctrl(struct iosm_wwan *ipc_wwan, int id, bool on);
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 
 /**
  * ipc_wwan_is_tx_stopped - Checks if Tx stopped for a Interface id.
@@ -52,4 +53,6 @@ void ipc_wwan_tx_flowctrl(struct iosm_wwan *ipc_wwan, int id, bool on);
  */
 bool ipc_wwan_is_tx_stopped(struct iosm_wwan *ipc_wwan, int id);
 
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 #endif

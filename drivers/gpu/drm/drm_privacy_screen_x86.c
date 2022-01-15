@@ -47,6 +47,7 @@ static bool __init detect_thinkpad_privacy_screen(void)
 }
 #endif
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 #if IS_ENABLED(CONFIG_CHROMEOS_PRIVACY_SCREEN)
 static bool __init detect_chromeos_privacy_screen(void)
 {
@@ -73,6 +74,17 @@ static const struct arch_init_data arch_init_data[] __initconst = {
 			.provider = "privacy_screen-GOOG0010:00",
 		},
 		.detect = detect_chromeos_privacy_screen,
+=======
+static const struct arch_init_data arch_init_data[] __initconst = {
+#if IS_ENABLED(CONFIG_THINKPAD_ACPI)
+	{
+		.lookup = {
+			.dev_id = NULL,
+			.con_id = NULL,
+			.provider = "privacy_screen-thinkpad_acpi",
+		},
+		.detect = detect_thinkpad_privacy_screen,
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	},
 #endif
 };

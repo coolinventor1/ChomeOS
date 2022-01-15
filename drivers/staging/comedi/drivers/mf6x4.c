@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-2.0+
 /*
  *  comedi/drivers/mf6x4.c
@@ -309,3 +310,5 @@ module_comedi_pci_driver(mf6x4_driver, mf6x4_pci_driver);
 MODULE_AUTHOR("Rostislav Lisovy <lisovy@gmail.com>");
 MODULE_DESCRIPTION("Comedi MF634 and MF624 DAQ cards driver");
 MODULE_LICENSE("GPL");
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

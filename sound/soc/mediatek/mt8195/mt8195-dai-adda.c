@@ -788,9 +788,17 @@ static int init_adda_priv_data(struct mtk_base_afe *afe)
 {
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	struct mtk_dai_adda_priv *adda_priv;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	int adda_dai_list[] = { MT8195_AFE_IO_DL_SRC,
 				MT8195_AFE_IO_UL_SRC1,
 				MT8195_AFE_IO_UL_SRC2};
+=======
+	static const int adda_dai_list[] = {
+		MT8195_AFE_IO_DL_SRC,
+		MT8195_AFE_IO_UL_SRC1,
+		MT8195_AFE_IO_UL_SRC2
+	};
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	int i;
 
 	for (i = 0; i < ARRAY_SIZE(adda_dai_list); i++) {

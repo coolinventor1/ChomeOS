@@ -5,6 +5,7 @@
 
 #include <linux/dmi.h>
 
+#include "i915_drv.h"
 #include "intel_display_types.h"
 #include "intel_quirks.h"
 
@@ -53,6 +54,7 @@ static void quirk_increase_ddi_disabled_time(struct drm_i915_private *i915)
 	drm_info(&i915->drm, "Applying Increase DDI Disabled quirk\n");
 }
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 /*
  * Some eDP backlight hardware uses the most-significant bits of the brightness
  * register, so brightness values must be shifted first.
@@ -63,6 +65,8 @@ static void quirk_shift_edp_backlight_brightness(struct drm_i915_private *i915)
 	DRM_INFO("Applying shift eDP backlight brightness quirk\n");
 }
 
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 static void quirk_no_pps_backlight_power_hook(struct drm_i915_private *i915)
 {
 	i915->quirks |= QUIRK_NO_PPS_BACKLIGHT_POWER_HOOK;

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 /* SPDX-License-Identifier: GPL-2.0-only */
 /*
  * Copyright (C) 2012 Red Hat, Inc.  All rights reserved.
@@ -213,3 +214,5 @@ static inline int vfio_pci_info_zdev_add_caps(struct vfio_pci_device *vdev,
 #endif
 
 #endif /* VFIO_PCI_PRIVATE_H */
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

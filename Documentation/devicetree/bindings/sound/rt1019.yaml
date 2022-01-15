@@ -26,6 +26,11 @@ additionalProperties: false
 examples:
   - |
     i2c {
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+        #address-cells = <1>;
+        #size-cells = <0>;
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
         rt1019: codec@28 {
             compatible = "realtek,rt1019";
             reg = <0x28>;

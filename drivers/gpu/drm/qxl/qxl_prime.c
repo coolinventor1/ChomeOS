@@ -72,10 +72,13 @@ void qxl_gem_prime_vunmap(struct drm_gem_object *obj,
 	struct qxl_bo *bo = gem_to_qxl_bo(obj);
 
 	qxl_bo_vunmap(bo);
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 }
 
 int qxl_gem_prime_mmap(struct drm_gem_object *obj,
 		       struct vm_area_struct *area)
 {
 	return -ENOSYS;
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 }

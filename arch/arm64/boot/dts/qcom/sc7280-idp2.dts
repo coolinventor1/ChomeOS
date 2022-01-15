@@ -8,6 +8,10 @@
 /dts-v1/;
 
 #include "sc7280-idp.dtsi"
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+#include "sc7280-idp-ec-h1.dtsi"
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 / {
 	model = "Qualcomm Technologies, Inc. sc7280 IDP SKU2 platform";

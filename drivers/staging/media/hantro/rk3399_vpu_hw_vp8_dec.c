@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Rockchip VPU codec vp8 decode driver
@@ -597,3 +598,5 @@ void rk3399_vpu_vp8_dec_run(struct hantro_ctx *ctx)
 
 	hantro_reg_write(vpu, &vp8_dec_start_dec, 1);
 }
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

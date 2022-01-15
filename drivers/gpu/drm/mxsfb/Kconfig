@@ -10,7 +10,11 @@ config DRM_MXSFB
 	depends on COMMON_CLK
 	select DRM_MXS
 	select DRM_KMS_HELPER
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	select DRM_KMS_CMA_HELPER
+=======
+	select DRM_GEM_CMA_HELPER
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	select DRM_PANEL
 	select DRM_PANEL_BRIDGE
 	help

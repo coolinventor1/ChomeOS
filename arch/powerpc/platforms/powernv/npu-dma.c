@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-2.0-only
 /*
  * This file implements the DMA operations for NVLink devices. The NPU
@@ -703,3 +704,5 @@ int pnv_npu2_unmap_lpar_dev(struct pci_dev *gpdev)
 	return ret;
 }
 EXPORT_SYMBOL_GPL(pnv_npu2_unmap_lpar_dev);
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

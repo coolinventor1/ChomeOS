@@ -76,10 +76,14 @@ static int __init rng_init (void)
 	random_fd = err;
 	err = um_request_irq(RANDOM_IRQ, random_fd, IRQ_READ, random_interrupt,
 			     0, "random", NULL);
-	if (err)
+	if (err < 0)
 		goto err_out_cleanup_hw;
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	sigio_broken(random_fd, 1);
+=======
+	sigio_broken(random_fd);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	hwrng.name = RNG_MODULE_NAME;
 	hwrng.read = rng_dev_read;
 	hwrng.quality = 1024;

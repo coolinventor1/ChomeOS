@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-2.0 OR Linux-OpenIB
 /* Copyright (c) 2019 Mellanox Technologies. */
 
@@ -342,3 +343,5 @@ void mlx5_lag_mp_cleanup(struct mlx5_lag *ldev)
 	mp->fib_nb.notifier_call = NULL;
 	mp->mfi = NULL;
 }
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

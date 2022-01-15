@@ -85,8 +85,14 @@ static void bt_host_release(struct device *dev)
 	struct hci_dev *hdev = to_hci_dev(dev);
 
 	if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 		hci_cleanup_dev(hdev);
 	kfree(hdev);
+=======
+		hci_release_dev(hdev);
+	else
+		kfree(hdev);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	module_put(THIS_MODULE);
 }
 

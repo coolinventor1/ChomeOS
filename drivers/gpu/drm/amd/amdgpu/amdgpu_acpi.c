@@ -854,8 +854,13 @@ int amdgpu_acpi_init(struct amdgpu_device *adev)
 		if (amdgpu_device_has_dc_support(adev)) {
 #if defined(CONFIG_DRM_AMD_DC)
 			struct amdgpu_display_manager *dm = &adev->dm;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 			if (dm->backlight_dev)
 				atif->bd = dm->backlight_dev;
+=======
+			if (dm->backlight_dev[0])
+				atif->bd = dm->backlight_dev[0];
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 #endif
 		} else {
 			struct drm_encoder *tmp;

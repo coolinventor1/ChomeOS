@@ -485,7 +485,11 @@ static int sun8i_codec_get_lrck_div_order(unsigned int slots,
 
 static unsigned int sun8i_codec_get_sysclk_rate(unsigned int sample_rate)
 {
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	return sample_rate % 4000 ? 22579200 : 24576000;
+=======
+	return (sample_rate % 4000) ? 22579200 : 24576000;
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 }
 
 static int sun8i_codec_hw_params(struct snd_pcm_substream *substream,

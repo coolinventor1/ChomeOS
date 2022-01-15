@@ -62,7 +62,11 @@ static int update_qpd_v9(struct device_queue_manager *dqm,
 				SH_MEM_ALIGNMENT_MODE_UNALIGNED <<
 					SH_MEM_CONFIG__ALIGNMENT_MODE__SHIFT;
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 		if (dqm->dev->device_info->asic_family == CHIP_ALDEBARAN) {
+=======
+		if (KFD_GC_VERSION(dqm->dev) == IP_VERSION(9, 4, 2)) {
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 			/* Aldebaran can safely support different XNACK modes
 			 * per process
 			 */

@@ -49,7 +49,11 @@ static int wait_for_submit(struct intel_engine_cs *engine,
 			   unsigned long timeout)
 {
 	/* Ignore our own attempts to suppress excess tasklets */
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	tasklet_hi_schedule(&engine->execlists.tasklet);
+=======
+	tasklet_hi_schedule(&engine->sched_engine->tasklet);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 	timeout += jiffies;
 	do {
@@ -1613,12 +1617,20 @@ static void garbage_reset(struct intel_engine_cs *engine,
 
 	local_bh_disable();
 	if (!test_and_set_bit(bit, lock)) {
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 		tasklet_disable(&engine->execlists.tasklet);
+=======
+		tasklet_disable(&engine->sched_engine->tasklet);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 		if (!rq->fence.error)
 			__intel_engine_reset_bh(engine, NULL);
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 		tasklet_enable(&engine->execlists.tasklet);
+=======
+		tasklet_enable(&engine->sched_engine->tasklet);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 		clear_and_wake_up_bit(bit, lock);
 	}
 	local_bh_enable();
@@ -1847,5 +1859,5 @@ int intel_lrc_live_selftests(struct drm_i915_private *i915)
 	if (!HAS_LOGICAL_RING_CONTEXTS(i915))
 		return 0;
 
-	return intel_gt_live_subtests(tests, &i915->gt);
+	return intel_gt_live_subtests(tests, to_gt(i915));
 }

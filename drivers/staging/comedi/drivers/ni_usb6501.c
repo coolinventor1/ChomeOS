@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-2.0+
 /*
  * comedi/drivers/ni_usb6501.c
@@ -610,3 +611,5 @@ module_comedi_usb_driver(ni6501_driver, ni6501_usb_driver);
 MODULE_AUTHOR("Luca Ellero");
 MODULE_DESCRIPTION("Comedi driver for National Instruments USB-6501");
 MODULE_LICENSE("GPL");
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

@@ -54,6 +54,7 @@
 #define R_PU_100K				100000
 #define RATIO_MAX_ADC7				BIT(14)
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 #define DIE_TEMP_ADC7_SCALE_1			-60000
 #define DIE_TEMP_ADC7_SCALE_2			20000
 #define DIE_TEMP_ADC7_SCALE_FACTOR		1000
@@ -70,6 +71,8 @@ struct vadc_map_pt {
 	s32 y;
 };
 
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 /*
  * VADC_CALIB_ABSOLUTE: uses the 625mV and 1.25V as reference channels.
  * VADC_CALIB_RATIOMETRIC: uses the reference voltage (1.8V) and GND for

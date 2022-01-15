@@ -102,8 +102,11 @@ enum {
 	TAM_ARB_OP_MODE_FORCE_SU = 5,
 };
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 enum {
 	MURU_SET_ARB_OP_MODE = 14,
 };
 
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 #endif

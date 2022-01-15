@@ -21,8 +21,13 @@ struct i915_pxp_component_ops {
 	 */
 	struct module *owner;
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	int (*send)(struct device *dev, const void *message, size_t size, u8 vtag);
 	int (*recv)(struct device *dev, void *buffer, size_t size, u8 vtag);
+=======
+	int (*send)(struct device *dev, const void *message, size_t size);
+	int (*recv)(struct device *dev, void *buffer, size_t size);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 };
 
 /**

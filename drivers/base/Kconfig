@@ -63,6 +63,7 @@ config DEVTMPFS_MOUNT
 	  on the rootfs is completely empty.
 
 config DEVTMPFS_SAFE
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	bool "Automount devtmpfs with nosuid/noexec"
 	depends on DEVTMPFS_MOUNT
 	default y
@@ -70,6 +71,17 @@ config DEVTMPFS_SAFE
 	  This instructs the kernel to automount devtmpfs with the
 	  MS_NOEXEC and MS_NOSUID mount flags, which can prevent
 	  certain kinds of code-execution attack on embedded platforms.
+=======
+	bool "Use nosuid,noexec mount options on devtmpfs"
+	depends on DEVTMPFS
+	help
+	  This instructs the kernel to include the MS_NOEXEC and MS_NOSUID mount
+	  flags when mounting devtmpfs.
+
+	  Notice: If enabled, things like /dev/mem cannot be mmapped
+	  with the PROT_EXEC flag. This can break, for example, non-KMS
+	  video drivers.
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 config STANDALONE
 	bool "Select only drivers that don't need compile-time external firmware"
@@ -170,7 +182,7 @@ config HMEM_REPORTING
 	default n
 	depends on NUMA
 	help
-	  Enable reporting for heterogenous memory access attributes under
+	  Enable reporting for heterogeneous memory access attributes under
 	  their non-uniform memory nodes.
 
 source "drivers/base/test/Kconfig"
@@ -221,5 +233,11 @@ config GENERIC_ARCH_TOPOLOGY
 	  CPU capacity information from DT, usage of such information for
 	  appropriate scaling, sysfs interface for reading capacity values at
 	  runtime.
+
+config GENERIC_ARCH_NUMA
+	bool
+	help
+	  Enable support for generic NUMA implementation. Currently, RISC-V
+	  and ARM64 use it.
 
 endmenu

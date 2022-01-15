@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Driver for the Intel P-Unit Mailbox IPC mechanism
@@ -339,3 +340,5 @@ MODULE_LICENSE("GPL v2");
 /* Some modules are dependent on this, so init earlier */
 fs_initcall(intel_punit_ipc_init);
 module_exit(intel_punit_ipc_exit);
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

@@ -88,6 +88,7 @@ struct mtk_mmsys_routes {
 	u32 val;
 };
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 struct mtk_mmsys_config {
 	enum mtk_mmsys_config_type config;
 	u32 id;
@@ -109,6 +110,12 @@ struct mtk_mmsys_driver_data {
 	const unsigned int mdp_num_mmsys_configs;
 	bool vppsys;
 	bool has_gce_client_reg;
+=======
+struct mtk_mmsys_driver_data {
+	const char *clk_driver;
+	const struct mtk_mmsys_routes *routes;
+	const unsigned int num_routes;
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 };
 
 /*

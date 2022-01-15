@@ -39,6 +39,7 @@ enum E_IN84 {
 
 
 struct us428_ctls {
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	unsigned char   fader[9];
 	unsigned char 	transport;
 	unsigned char 	modifier;
@@ -48,6 +49,17 @@ struct us428_ctls {
 	unsigned char   unknown;
 	unsigned char   wswitch;	     
 	unsigned char   wheel[5];
+=======
+	unsigned char	fader[9];
+	unsigned char	transport;
+	unsigned char	modifier;
+	unsigned char	filters_elect;
+	unsigned char	select;
+	unsigned char	mute;
+	unsigned char	unknown;
+	unsigned char	wswitch;
+	unsigned char	wheel[5];
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 };
 
 struct us428_set_byte {
@@ -89,3 +101,5 @@ struct us428ctls_sharedmem {
 	struct us428_p4out	p4out[N_US428_P4OUT_BUFS];
 	int			p4out_last, p4out_sent;
 };
+
+#define US428_SHAREDMEM_PAGES	PAGE_ALIGN(sizeof(struct us428ctls_sharedmem))

@@ -143,6 +143,15 @@ static inline bool udp_unexpected_gso(struct sock *sk, struct sk_buff *skb)
 		return true;
 
 	return false;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+}
+
+static inline void udp_allow_gso(struct sock *sk)
+{
+	udp_sk(sk)->accept_udp_l4 = 1;
+	udp_sk(sk)->accept_udp_fraglist = 1;
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 }
 
 #define udp_portaddr_for_each_entry(__sk, list) \

@@ -1321,6 +1321,10 @@ static inline struct drm_crtc *drm_crtc_find(struct drm_device *dev,
  */
 #define drm_for_each_crtc_reverse(crtc, dev) \
 	list_for_each_entry_reverse(crtc, &(dev)->mode_config.crtc_list, head)
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 int drm_crtc_create_scaling_filter_property(struct drm_crtc *crtc,
 					    unsigned int supported_filters);
 

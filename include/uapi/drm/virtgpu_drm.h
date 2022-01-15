@@ -112,6 +112,7 @@ struct drm_virtgpu_resource_info {
 	__u32 res_handle;
 	__u32 size;
 	__u32 blob_mem;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 };
 
 /* CHROMIUM */
@@ -140,6 +141,8 @@ struct drm_virtgpu_resource_info_cros {
 	__u32 num_planes;
 	__u32 offsets[4];
 	__u64 format_modifier;
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 };
 
 struct drm_virtgpu_3d_box {
@@ -224,6 +227,16 @@ struct drm_virtgpu_context_init {
 	__u64 ctx_set_params;
 };
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+/*
+ * Event code that's given when VIRTGPU_CONTEXT_PARAM_POLL_RINGS_MASK is in
+ * effect.  The event size is sizeof(drm_event), since there is no additional
+ * payload.
+ */
+#define VIRTGPU_EVENT_FENCE_SIGNALED 0x90000000
+
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 #define DRM_IOCTL_VIRTGPU_MAP \
 	DRM_IOWR(DRM_COMMAND_BASE + DRM_VIRTGPU_MAP, struct drm_virtgpu_map)
 

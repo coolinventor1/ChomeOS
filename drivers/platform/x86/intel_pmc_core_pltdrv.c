@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-2.0
 
 /*
@@ -78,3 +79,5 @@ static void __exit pmc_core_platform_exit(void)
 module_init(pmc_core_platform_init);
 module_exit(pmc_core_platform_exit);
 MODULE_LICENSE("GPL v2");
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

@@ -6,6 +6,7 @@
 /dts-v1/;
 #include "mt8183-kukui-jacuzzi.dtsi"
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 &cpu_thermal {
         sustainable-power = <4500>; /* milliwatts */
 };
@@ -32,3 +33,24 @@
 &i2c2 {
 	i2c-scl-internal-delay-ns = <21500>;
 };
+=======
+&mt6358codec {
+	mediatek,dmic-mode = <1>; /* one-wire */
+};
+
+&i2c2 {
+	trackpad@2c {
+		compatible = "hid-over-i2c";
+		reg = <0x2c>;
+		hid-descr-addr = <0x20>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&trackpad_pins>;
+
+		interrupts-extended = <&pio 7 IRQ_TYPE_LEVEL_LOW>;
+
+		wakeup-source;
+	};
+};
+
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

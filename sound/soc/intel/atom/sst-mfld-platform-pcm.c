@@ -127,7 +127,11 @@ static void sst_fill_alloc_params(struct snd_pcm_substream *substream,
 	snd_pcm_uframes_t period_size;
 	ssize_t periodbytes;
 	ssize_t buffer_bytes = snd_pcm_lib_buffer_bytes(substream);
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	u32 buffer_addr = virt_to_phys(substream->runtime->dma_area);
+=======
+	u32 buffer_addr = substream->runtime->dma_addr;
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 	channels = substream->runtime->channels;
 	period_size = substream->runtime->period_size;

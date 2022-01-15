@@ -44,7 +44,11 @@ Optional properties:
 - realtek,dmic-delay-ms : Set the delay time (ms) for the requirement of
   the particular DMIC.
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 - realtek,dmic-clk-driving-high : Set the high drving of the DMIC clock out.
+=======
+- realtek,dmic-clk-driving-high : Set the high driving of the DMIC clock out.
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 Pins on the device (for linking into audio routes) for RT5682:
 

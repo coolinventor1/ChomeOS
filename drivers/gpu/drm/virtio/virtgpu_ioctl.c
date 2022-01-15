@@ -54,7 +54,11 @@ static int virtio_gpu_fence_event_create(struct drm_device *dev,
 	if (!e)
 		return -ENOMEM;
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	e->event.type = VIRTGPU_EVENT_FENCE_SIGNALED_INTERNAL;
+=======
+	e->event.type = VIRTGPU_EVENT_FENCE_SIGNALED;
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	e->event.length = sizeof(e->event);
 
 	ret = drm_event_reserve_init(dev, file, &e->base, &e->event);
@@ -388,6 +392,7 @@ static int virtio_gpu_resource_info_cros_ioctl(struct drm_device *dev,
 
 	ri->size = qobj->base.base.size;
 	ri->res_handle = qobj->hw_res_handle;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 
 	if (type == VIRTGPU_RESOURCE_INFO_TYPE_DEFAULT) {
 		ri->blob_mem = qobj->blob_mem;
@@ -421,6 +426,11 @@ static int virtio_gpu_resource_info_cros_ioctl(struct drm_device *dev,
 	ri->format_modifier = qobj->format_modifier;
 
 out:
+=======
+	if (qobj->host3d_blob || qobj->guest_blob)
+		ri->blob_mem = qobj->blob_mem;
+
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	drm_gem_object_put(gobj);
 	return ret;
 }

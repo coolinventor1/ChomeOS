@@ -62,6 +62,7 @@ objects not relevant from the example point of view have been omitted.
 .. code-block:: text
 
 	Device (CAM0)
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
         {
 		Name (_HID, "SONY319A")
 		Name (_UID, Zero)
@@ -75,4 +76,19 @@ objects not relevant from the example point of view have been omitted.
 		{
 			Return (0x4)
                 }
+=======
+	{
+		Name (_HID, "SONY319A")
+		Name (_UID, Zero)
+		Name (_CRS, ResourceTemplate ()
+		{
+			I2cSerialBus(0x0020, ControllerInitiated, 0x00061A80,
+				     AddressingMode7Bit, "\\_SB.PCI0.I2C0",
+				     0x00, ResourceConsumer)
+		})
+		Method (_DSC, 0, NotSerialized)
+		{
+			Return (0x4)
+		}
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	}

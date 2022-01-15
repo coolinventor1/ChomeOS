@@ -2,7 +2,11 @@
 
 config DRM_GUD
 	tristate "GUD USB Display"
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	depends on DRM && USB
+=======
+	depends on DRM && USB && MMU
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	select LZ4_COMPRESS
 	select DRM_KMS_HELPER
 	select DRM_GEM_SHMEM_HELPER

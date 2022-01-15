@@ -4,6 +4,7 @@
  */
 
 /dts-v1/;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 #include "mt8183-kukui-icarus.dtsi"
 #include "mt8183-kukui-audio-ts3a227e-max98357a.dtsi"
 
@@ -15,6 +16,21 @@
 &i2c2 {
 	i2c-scl-internal-delay-ns = <25000>;
 
+=======
+#include "mt8183-kukui-jacuzzi.dtsi"
+#include "mt8183-kukui-audio-ts3a227e-max98357a.dtsi"
+
+/ {
+	model = "Google cozmo board";
+	compatible = "google,cozmo", "mediatek,mt8183";
+};
+
+&i2c_tunnel {
+	google,remote-bus = <0>;
+};
+
+&i2c2 {
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	trackpad@2c {
 		compatible = "hid-over-i2c";
 		reg = <0x2c>;

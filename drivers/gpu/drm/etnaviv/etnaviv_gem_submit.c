@@ -189,13 +189,21 @@ static int submit_fence_sync(struct etnaviv_gem_submit *submit)
 			continue;
 
 		if (bo->flags & ETNA_SUBMIT_BO_WRITE) {
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 			ret = dma_resv_get_fences(robj, &bo->excl,
+=======
+			ret = dma_resv_get_fences(robj, NULL,
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 						  &bo->nr_shared,
 						  &bo->shared);
 			if (ret)
 				return ret;
 		} else {
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 			bo->excl = dma_resv_get_excl_unlocked(robj);
+=======
+			bo->excl = dma_fence_get(dma_resv_excl_fence(robj));
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 		}
 
 	}
@@ -466,6 +474,12 @@ int etnaviv_ioctl_gem_submit(struct drm_device *dev, void *data,
 	if ((args->flags & ETNA_SUBMIT_SOFTPIN) &&
 	    priv->mmu_global->version != ETNAVIV_IOMMU_V2) {
 		DRM_ERROR("softpin requested on incompatible MMU\n");
+		return -EINVAL;
+	}
+
+	if (args->stream_size > SZ_64K || args->nr_relocs > SZ_64K ||
+	    args->nr_bos > SZ_64K || args->nr_pmrs > 128) {
+		DRM_ERROR("submit arguments out of size limits\n");
 		return -EINVAL;
 	}
 

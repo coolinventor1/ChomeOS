@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-2.0+
 /*
  *  Intel HID event & 5 button array driver
@@ -600,3 +601,5 @@ static void __exit intel_hid_exit(void)
 	platform_driver_unregister(&intel_hid_pl_driver);
 }
 module_exit(intel_hid_exit);
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

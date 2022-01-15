@@ -12,6 +12,7 @@
 #define RT1019_DEVICE_ID_VAL2			0x6731
 
 #define RT1019_RESET				0x0000
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 #define RT1019_PAD_DRV_1			0x0002
 #define RT1019_PAD_DRV_2			0x0003
 #define RT1019_PAD_PULL_1			0x0005
@@ -197,6 +198,31 @@
 #define RT1019_CUR_CTRL_11			0x0f0a
 #define RT1019_CUR_CTRL_12			0x0f0b
 #define RT1019_CUR_CTRL_13			0x0f0c
+=======
+#define RT1019_IDS_CTRL				0x0011
+#define RT1019_ASEL_CTRL			0x0013
+#define RT1019_PWR_STRP_2			0x0019
+#define RT1019_BEEP_TONE			0x001b
+#define RT1019_VER_ID				0x005c
+#define RT1019_VEND_ID_1			0x005e
+#define RT1019_VEND_ID_2			0x005f
+#define RT1019_DEV_ID_1				0x0061
+#define RT1019_DEV_ID_2				0x0062
+#define RT1019_SDB_CTRL				0x0066
+#define RT1019_CLK_TREE_1			0x0100
+#define RT1019_CLK_TREE_2			0x0101
+#define RT1019_CLK_TREE_3			0x0102
+#define RT1019_PLL_1				0x0311
+#define RT1019_PLL_2				0x0312
+#define RT1019_PLL_3				0x0313
+#define RT1019_TDM_1				0x0400
+#define RT1019_TDM_2				0x0401
+#define RT1019_TDM_3				0x0402
+#define RT1019_DMIX_MONO_1			0x0504
+#define RT1019_DMIX_MONO_2			0x0505
+#define RT1019_BEEP_1				0x0b00
+#define RT1019_BEEP_2				0x0b01
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 /* 0x0019 Power On Strap Control-2 */
 #define RT1019_AUTO_BITS_SEL_MASK		(0x1 << 5)

@@ -17,6 +17,11 @@ properties:
   compatible:
     enum:
       - qcom,sc7180-dp
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+      - qcom,sc7280-dp
+      - qcom,sc7280-edp
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
       - qcom,sc8180x-dp
       - qcom,sc8180x-edp
 

@@ -111,7 +111,11 @@ static unsigned int mtk_cpufreq_hw_fast_switch(struct cpufreq_policy *policy,
 	struct mtk_cpufreq_data *data = policy->driver_data;
 	unsigned int index;
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	index = cpufreq_table_find_index_dl(policy, target_freq);
+=======
+	index = cpufreq_table_find_index_dl(policy, target_freq, false);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 	writel_relaxed(index, data->reg_bases[REG_FREQ_PERF_STATE]);
 

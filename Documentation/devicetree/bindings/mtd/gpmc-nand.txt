@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 Device tree bindings for GPMC connected NANDs
 
 GPMC connected NAND (found on OMAP boards) are represented as child nodes of
@@ -145,3 +146,5 @@ on various other factors also like;
 		Number of ECC bytes per page = (2 + (2048 / 512) * 26) = 106 B
 		which can be accommodated in the OOB/Spare area of this device
 		(OOBSIZE=128). So this device can use BCH16 ecc-scheme.
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

@@ -21,10 +21,20 @@ properties:
     pattern: "^hdmi-phy@[0-9a-f]+$"
 
   compatible:
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
     enum:
       - mediatek,mt2701-hdmi-phy
       - mediatek,mt7623-hdmi-phy
       - mediatek,mt8173-hdmi-phy
+=======
+    oneOf:
+      - items:
+          - enum:
+              - mediatek,mt7623-hdmi-phy
+          - const: mediatek,mt2701-hdmi-phy
+      - const: mediatek,mt2701-hdmi-phy
+      - const: mediatek,mt8173-hdmi-phy
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
   reg:
     maxItems: 1

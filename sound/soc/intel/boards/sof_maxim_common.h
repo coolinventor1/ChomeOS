@@ -25,6 +25,7 @@ void max_98373_set_codec_conf(struct snd_soc_card *card);
 int max_98373_trigger(struct snd_pcm_substream *substream, int cmd);
 
 /*
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
  * Maxim MAX98390
  */
 #define MAX_98390_CODEC_DAI     "max98390-aif1"
@@ -41,6 +42,8 @@ void max_98390_set_codec_conf(struct snd_soc_card *card, int ch);
 int max_98390_spk_codec_init(struct snd_soc_pcm_runtime *rtd);
 
 /*
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
  * Maxim MAX98357A/MAX98360A
  */
 #define MAX_98357A_CODEC_DAI	"HiFi"

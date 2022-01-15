@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-2.0-only
 /*
  * Intel Wireless WiMAX Connection 2400m
@@ -194,3 +195,5 @@ out:
 	d_fnend(3, dev, "(i2400m %p rfss %p [hw %u sw %u]) = void\n",
 		i2400m, rfss, hw, sw);
 }
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

@@ -38,6 +38,7 @@ config DEFXX
 	  To compile this driver as a module, choose M here: the module
 	  will be called defxx.  If unsure, say N.
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 config DEFXX_MMIO
 	bool
 	prompt "Use MMIO instead of IOP" if PCI || EISA
@@ -57,6 +58,8 @@ config DEFXX_MMIO
 
 	  If unsure, say N.
 
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 config SKFP
 	tristate "SysKonnect FDDI PCI support"
 	depends on FDDI && PCI

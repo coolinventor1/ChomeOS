@@ -5,7 +5,11 @@
  * Copyright 2020 Google LLC.
  */
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 #include "sc7180-trogdor-lazor-limozeen-nots.dts"
+=======
+#include "sc7180-trogdor-lazor-limozeen-nots-r5.dts"
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 / {
 	model = "Google Lazor Limozeen without Touchscreen (rev4)";

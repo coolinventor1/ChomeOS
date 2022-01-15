@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Copyright (C) 2018 ROHM Semiconductors */
 
@@ -387,3 +388,5 @@ static inline void bd70528_wdt_unlock(struct rohm_regmap_dev *data)
 #endif /* CONFIG_BD70528_WATCHDOG */
 
 #endif /* __LINUX_MFD_BD70528_H__ */
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

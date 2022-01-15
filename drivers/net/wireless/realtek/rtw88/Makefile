@@ -15,7 +15,11 @@ rtw88_core-y += main.o \
 	   ps.o \
 	   sec.o \
 	   bf.o \
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	   vndcmd.o \
+=======
+	   sar.o \
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	   regd.o
 
 rtw88_core-$(CONFIG_PM) += wow.o

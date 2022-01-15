@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 What:		/sys/bus/thunderbolt/devices/<xdomain>/rx_speed
 Date:		Feb 2021
 KernelVersion:	5.11
@@ -26,6 +27,8 @@ Contact:	Isaac Hazan <isaac.hazan@intel.com>
 Description:	This attribute reports number of TX lanes the XDomain
 		is using simultaneously through its upstream port.
 
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 What:		/sys/bus/thunderbolt/devices/.../domainX/boot_acl
 Date:		Jun 2018
 KernelVersion:	4.17
@@ -260,7 +263,11 @@ Description:	When new NVM image is written to the non-active NVM
 What:		/sys/bus/thunderbolt/devices/.../nvm_authenticate_on_disconnect
 Date:		Oct 2020
 KernelVersion:	v5.9
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 Contact:	Mario Limonciello <mario.limonciello@dell.com>
+=======
+Contact:	Mario Limonciello <mario.limonciello@outlook.com>
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 Description:	For supported devices, automatically authenticate the new Thunderbolt
 		image when the device is disconnected from the host system.
 

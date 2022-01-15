@@ -36,10 +36,16 @@
 
 #include "ivsrcid/dcn/irqsrcs_dcn_1_0.h"
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 enum dc_irq_source to_dal_irq_source_dcn31(
 		struct irq_service *irq_service,
 		uint32_t src_id,
 		uint32_t ext_id)
+=======
+static enum dc_irq_source to_dal_irq_source_dcn31(struct irq_service *irq_service,
+						  uint32_t src_id,
+						  uint32_t ext_id)
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 {
 	switch (src_id) {
 	case DCN_1_0__SRCID__DC_D1_OTG_VSTARTUP:

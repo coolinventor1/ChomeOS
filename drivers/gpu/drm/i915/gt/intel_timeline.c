@@ -135,6 +135,10 @@ static void intel_timeline_fini(struct rcu_head *rcu)
 	 * the syncmap on fini.
 	 */
 	i915_syncmap_free(&timeline->sync);
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	kfree(timeline);
 }
 

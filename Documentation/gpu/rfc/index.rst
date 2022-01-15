@@ -19,3 +19,10 @@ host such documentation:
 .. toctree::
 
     i915_gem_lmem.rst
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+
+.. toctree::
+
+    i915_scheduler.rst
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

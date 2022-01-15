@@ -92,6 +92,7 @@ static int cz_init(struct snd_soc_pcm_runtime *rtd)
 	return 0;
 }
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 static const unsigned int channels[] = {
 	DUAL_CHANNEL,
 };
@@ -130,6 +131,9 @@ static int cz_fe_startup(struct snd_pcm_substream *substream)
 }
 
 static struct snd_soc_ops cz_aif1_play_ops = {
+=======
+static const struct snd_soc_ops cz_aif1_ops = {
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	.hw_params = cz_aif1_hw_params,
 };
 

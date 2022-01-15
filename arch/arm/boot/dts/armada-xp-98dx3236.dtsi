@@ -264,6 +264,11 @@
 &i2c0 {
 	compatible = "marvell,mv78230-i2c", "marvell,mv64xxx-i2c";
 	reg = <0x11000 0x100>;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c0_pins>;
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 };
 
 &mpic {
@@ -318,6 +323,11 @@
 		marvell,pins = "mpp0", "mpp1",
 			       "mpp2", "mpp3";
 		marvell,function = "spi0";
+	};
+
+	i2c0_pins: i2c-pins-0 {
+		marvell,pins = "mpp14", "mpp15";
+		marvell,function = "i2c0";
 	};
 };
 

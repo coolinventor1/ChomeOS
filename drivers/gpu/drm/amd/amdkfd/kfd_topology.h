@@ -25,10 +25,12 @@
 
 #include <linux/types.h>
 #include <linux/list.h>
+#include <linux/kfd_sysfs.h>
 #include "kfd_crat.h"
 
 #define KFD_TOPOLOGY_PUBLIC_NAME_SIZE 32
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 #define HSA_CAP_HOT_PLUGGABLE			0x00000001
 #define HSA_CAP_ATS_PRESENT			0x00000002
 #define HSA_CAP_SHARED_WITH_GRAPHICS		0x00000004
@@ -57,6 +59,8 @@
 #define HSA_CAP_FLAGS_COHERENTHOSTACCESS	0x10000000
 #define HSA_CAP_RESERVED			0xe00f8000
 
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 struct kfd_node_properties {
 	uint64_t hive_id;
 	uint32_t cpu_cores_count;
@@ -78,6 +82,7 @@ struct kfd_node_properties {
 	uint32_t simd_per_cu;
 	uint32_t max_slots_scratch_cu;
 	uint32_t engine_id;
+	uint32_t gfx_target_version;
 	uint32_t vendor_id;
 	uint32_t device_id;
 	uint32_t location_id;
@@ -92,6 +97,7 @@ struct kfd_node_properties {
 	char name[KFD_TOPOLOGY_PUBLIC_NAME_SIZE];
 };
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 #define HSA_MEM_HEAP_TYPE_SYSTEM	0
 #define HSA_MEM_HEAP_TYPE_FB_PUBLIC	1
 #define HSA_MEM_HEAP_TYPE_FB_PRIVATE	2
@@ -103,6 +109,8 @@ struct kfd_node_properties {
 #define HSA_MEM_FLAGS_NON_VOLATILE		0x00000002
 #define HSA_MEM_FLAGS_RESERVED			0xfffffffc
 
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 struct kfd_mem_properties {
 	struct list_head	list;
 	uint32_t		heap_type;
@@ -114,12 +122,6 @@ struct kfd_mem_properties {
 	struct kobject		*kobj;
 	struct attribute	attr;
 };
-
-#define HSA_CACHE_TYPE_DATA		0x00000001
-#define HSA_CACHE_TYPE_INSTRUCTION	0x00000002
-#define HSA_CACHE_TYPE_CPU		0x00000004
-#define HSA_CACHE_TYPE_HSACU		0x00000008
-#define HSA_CACHE_TYPE_RESERVED		0xfffffff0
 
 struct kfd_cache_properties {
 	struct list_head	list;

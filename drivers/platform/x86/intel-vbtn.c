@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-2.0+
 /*
  *  Intel Virtual Button driver for Windows 8.1+
@@ -379,3 +380,5 @@ static void __exit intel_vbtn_exit(void)
 	platform_driver_unregister(&intel_vbtn_pl_driver);
 }
 module_exit(intel_vbtn_exit);
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

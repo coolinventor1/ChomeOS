@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 /* SPDX-License-Identifier: GPL-2.0 */
 
 /* Copyright (c) 2012-2018, The Linux Foundation. All rights reserved.
@@ -62,3 +63,5 @@ bool ipa_clock_get_additional(struct ipa *ipa);
 void ipa_clock_put(struct ipa *ipa);
 
 #endif /* _IPA_CLOCK_H_ */
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

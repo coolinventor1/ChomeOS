@@ -47,6 +47,7 @@ unsigned long
 svm_migrate_addr_to_pfn(struct amdgpu_device *adev, unsigned long addr);
 
 int svm_migrate_init(struct amdgpu_device *adev);
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 void svm_migrate_fini(struct amdgpu_device *adev);
 
 #else
@@ -58,6 +59,14 @@ static inline int svm_migrate_init(struct amdgpu_device *adev)
 static inline void svm_migrate_fini(struct amdgpu_device *adev)
 {
 	/* empty */
+=======
+
+#else
+
+static inline int svm_migrate_init(struct amdgpu_device *adev)
+{
+	return 0;
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 }
 
 #endif /* IS_ENABLED(CONFIG_HSA_AMD_SVM) */

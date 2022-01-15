@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 *** Reserved memory regions ***
 
 Reserved memory is specified as a node under the /reserved-memory node.
@@ -169,3 +170,6 @@ one for restricted dma pool (named restricted_dma_reserved@0x50000000, 64MiB).
 		/* ... */
 	};
 };
+=======
+This file has been moved to reserved-memory.yaml.
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

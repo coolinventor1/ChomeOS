@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 /* SPDX-License-Identifier: GPL-2.0-only */
 /*
  * Copy from user space to user space
@@ -75,3 +76,5 @@ USER(9998f, sttrb tmp1w, [dst])
 9998:	sub	x0, end, dst			// bytes not copied
 	ret
 	.previous
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

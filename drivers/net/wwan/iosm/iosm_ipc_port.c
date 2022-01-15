@@ -27,7 +27,11 @@ static void ipc_port_ctrl_stop(struct wwan_port *port)
 {
 	struct iosm_cdev *ipc_port = wwan_port_get_drvdata(port);
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	ipc_imem_sys_cdev_close(ipc_port);
+=======
+	ipc_imem_sys_port_close(ipc_port->ipc_imem, ipc_port->channel);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 }
 
 /* transfer control data to modem */

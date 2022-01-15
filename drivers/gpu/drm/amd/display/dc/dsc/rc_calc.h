@@ -27,6 +27,7 @@
 #ifndef __RC_CALC_H__
 #define __RC_CALC_H__
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 
 #define QP_SET_SIZE 15
 
@@ -76,9 +77,15 @@ struct qp_entry {
 };
 
 typedef struct qp_entry qp_table[];
+=======
+#include "dml/dsc/rc_calc_fpu.h"
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 void calc_rc_params(struct rc_params *rc, const struct drm_dsc_config *pps);
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 u32 calc_dsc_bytes_per_pixel(const struct drm_dsc_config *pps);
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 #endif
 

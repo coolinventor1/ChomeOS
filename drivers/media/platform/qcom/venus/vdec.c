@@ -772,7 +772,12 @@ static int vdec_output_conf(struct venus_inst *inst)
 			return -EINVAL;
 
 		if (inst->dpb_fmt) {
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 			ret = venus_helper_get_bufreq(inst, HFI_BUFFER_OUTPUT2, &bufreq);
+=======
+			ret = venus_helper_get_bufreq(inst, HFI_BUFFER_OUTPUT2,
+						      &bufreq);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 			if (ret)
 				return ret;
 
@@ -1033,7 +1038,10 @@ reconfigure:
 	inst->streamon_cap = 1;
 	inst->sequence_cap = 0;
 	inst->reconfig = false;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	inst->next_buf_last = false;
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	inst->drain_active = false;
 
 	return 0;
@@ -1165,7 +1173,11 @@ static int vdec_stop_capture(struct venus_inst *inst)
 	case VENUS_DEC_STATE_DRAIN:
 		inst->codec_state = VENUS_DEC_STATE_STOPPED;
 		inst->drain_active = false;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 		/* fallthrough */
+=======
+		fallthrough;
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	case VENUS_DEC_STATE_SEEK:
 		vdec_cancel_dst_buffers(inst);
 		break;
@@ -1455,6 +1467,10 @@ static void vdec_event_change(struct venus_inst *inst,
 		inst->codec_state = VENUS_DEC_STATE_CAPTURE_SETUP;
 		break;
 	case VENUS_DEC_STATE_DECODING:
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+	case VENUS_DEC_STATE_DRAIN:
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 		inst->codec_state = VENUS_DEC_STATE_DRC;
 		break;
 	default:
@@ -1468,15 +1484,26 @@ static void vdec_event_change(struct venus_inst *inst,
 	 */
 
 	if (inst->codec_state == VENUS_DEC_STATE_DRC) {
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 		struct vb2_v4l2_buffer *last;
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 		int ret;
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 		last = v4l2_m2m_last_dst_buf(inst->m2m_ctx);
 		if (last) {
 			ret = hfi_session_flush(inst, HFI_FLUSH_OUTPUT, false);
 			if (ret)
 				dev_dbg(dev, VDBGH "flush output error %d\n", ret);
 		}
+=======
+		inst->next_buf_last = true;
+
+		ret = hfi_session_flush(inst, HFI_FLUSH_OUTPUT, false);
+		if (ret)
+			dev_dbg(dev, VDBGH "flush output error %d\n", ret);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	}
 
 	inst->next_buf_last = true;

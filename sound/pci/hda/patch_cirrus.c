@@ -9,7 +9,10 @@
 #include <linux/slab.h>
 #include <linux/module.h>
 #include <sound/core.h>
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 #include <linux/mutex.h>
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 #include <linux/pci.h>
 #include <sound/tlv.h>
 #include <sound/hda_codec.h>
@@ -1239,6 +1242,7 @@ static int patch_cs4213(struct hda_codec *codec)
 	return err;
 }
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 /* Cirrus Logic CS8409 HDA bridge with
  * companion codec CS42L42
  */
@@ -2296,6 +2300,8 @@ static int patch_cs8409(struct hda_codec *codec)
 	return 0;
 }
 
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 /*
  * patch entries
  */

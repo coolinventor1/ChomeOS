@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 /*
  * Copyright 2014 Advanced Micro Devices, Inc.
  *
@@ -778,3 +779,5 @@ const struct amdgpu_ip_block_version dce_virtual_ip_block =
 	.rev = 0,
 	.funcs = &dce_virtual_ip_funcs,
 };
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

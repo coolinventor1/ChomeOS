@@ -64,7 +64,11 @@ int amdgpu_gart_map(struct amdgpu_device *adev, uint64_t offset,
 		    int pages, dma_addr_t *dma_addr, uint64_t flags,
 		    void *dst);
 int amdgpu_gart_bind(struct amdgpu_device *adev, uint64_t offset,
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 		     int pages, struct page **pagelist,
 		     dma_addr_t *dma_addr, uint64_t flags);
+=======
+		     int pages, dma_addr_t *dma_addr, uint64_t flags);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 void amdgpu_gart_invalidate_tlb(struct amdgpu_device *adev);
 #endif

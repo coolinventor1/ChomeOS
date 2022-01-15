@@ -291,7 +291,11 @@ vga_pw_show(struct device *dev, struct device_attribute *attr, char *buf)
 	if (rc)
 		return rc;
 
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	return sprintf(buf, "%u\n", reg & 1);
+=======
+	return sprintf(buf, "%u\n", reg);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 }
 static DEVICE_ATTR_RO(vga_pw);
 

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-2.0
 /*
  *  Copyright (C) 2013 John Crispin <blogic@openwrt.org>
@@ -397,3 +398,5 @@ int __init rt2880_pinmux_init(void)
 }
 
 core_initcall_sync(rt2880_pinmux_init);
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

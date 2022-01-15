@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 /*
  * Copyright (c) 2016, Mellanox Technologies. All rights reserved.
  *
@@ -810,3 +811,5 @@ free:
 	return ret;
 }
 EXPORT_SYMBOL(mlx5_lag_query_cong_counters);
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

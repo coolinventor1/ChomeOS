@@ -25,6 +25,10 @@ config SND_SOC_INTEL_CATPT
 	select DW_DMAC_CORE
 	select SND_SOC_ACPI_INTEL_MATCH
 	select WANT_DEV_COREDUMP
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+	select SND_INTEL_DSP_CONFIG
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	help
 	  Enable support for Intel(R) Haswell and Broadwell platforms
 	  with I2S codec present. This is a recommended option.

@@ -1219,8 +1219,11 @@ static int venc_start_streaming(struct vb2_queue *q, unsigned int count)
 	ret = venus_helper_vb2_start_streaming(inst);
 	if (ret)
 		goto error;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 
 	inst->enc_state = VENUS_ENC_STATE_ENCODING;
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 	mutex_unlock(&inst->lock);
 
@@ -1241,6 +1244,7 @@ error:
 static void venc_vb2_buf_queue(struct vb2_buffer *vb)
 {
 	struct venus_inst *inst = vb2_get_drv_priv(vb->vb2_queue);
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
 
 	venc_pm_get_put(inst);
@@ -1256,6 +1260,12 @@ static void venc_vb2_buf_queue(struct vb2_buffer *vb)
 		return;
 	}
 
+=======
+
+	venc_pm_get_put(inst);
+
+	mutex_lock(&inst->lock);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	venus_helper_vb2_buf_queue(vb);
 	mutex_unlock(&inst->lock);
 }
@@ -1403,9 +1413,12 @@ static int venc_open(struct file *file)
 	inst->clk_data.core_id = VIDC_CORE_ID_DEFAULT;
 	inst->core_acquired = false;
 	inst->nonblock = file->f_flags & O_NONBLOCK;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 
 	if (inst->enc_state == VENUS_ENC_STATE_DEINIT)
 		inst->enc_state = VENUS_ENC_STATE_INIT;
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 	venus_helper_init_instance(inst);
 
@@ -1468,7 +1481,11 @@ static int venc_close(struct file *file)
 	mutex_destroy(&inst->lock);
 	v4l2_fh_del(&inst->fh);
 	v4l2_fh_exit(&inst->fh);
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	inst->enc_state = VENUS_ENC_STATE_DEINIT;
+=======
+
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	venc_pm_put(inst, false);
 
 	kfree(inst);

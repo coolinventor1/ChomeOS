@@ -11,6 +11,7 @@ struct device;
 struct mtk_mutex;
 
 struct mtk_mutex *mtk_mutex_get(struct device *dev);
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 struct mtk_mutex *mtk_mutex_mdp_get(struct device *dev,
 				    enum mtk_mdp_pipe_id id);
 int mtk_mutex_prepare(struct mtk_mutex *mutex);
@@ -24,6 +25,13 @@ void mtk_mutex_enable_by_cmdq(struct mtk_mutex *mutex,
 void mtk_mutex_disable(struct mtk_mutex *mutex);
 void mtk_mutex_disable_by_cmdq(struct mtk_mutex *mutex,
 			       struct mmsys_cmdq_cmd *cmd);
+=======
+int mtk_mutex_prepare(struct mtk_mutex *mutex);
+void mtk_mutex_add_comp(struct mtk_mutex *mutex,
+			enum mtk_ddp_comp_id id);
+void mtk_mutex_enable(struct mtk_mutex *mutex);
+void mtk_mutex_disable(struct mtk_mutex *mutex);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 void mtk_mutex_remove_comp(struct mtk_mutex *mutex,
 			   enum mtk_ddp_comp_id id);
 void mtk_mutex_unprepare(struct mtk_mutex *mutex);

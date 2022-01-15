@@ -19,6 +19,7 @@ struct a6xx_gpu {
 	uint64_t sqe_iova;
 
 	struct msm_ringbuffer *cur_ring;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 
 	/**
 	 * cur_ctx_seqno:
@@ -29,6 +30,8 @@ struct a6xx_gpu {
 	 * and a new one created with the same address.
 	 */
 	int cur_ctx_seqno;
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 	struct a6xx_gmu gmu;
 

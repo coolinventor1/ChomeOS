@@ -9,6 +9,7 @@
 #include <linux/types.h>
 
 struct work_struct;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 struct intel_pxp;
 struct drm_file;
 
@@ -32,6 +33,8 @@ int intel_pxp_sm_ioctl_query_pxp_tag(struct intel_pxp *pxp,
 void intel_pxp_file_close(struct intel_pxp *pxp, struct drm_file *drmfile);
 
 bool intel_pxp_session_is_in_play(struct intel_pxp *pxp, u32 id);
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 
 void intel_pxp_session_work(struct work_struct *work);
 

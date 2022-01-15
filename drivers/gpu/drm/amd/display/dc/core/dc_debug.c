@@ -422,6 +422,11 @@ char *dc_status_to_str(enum dc_status status)
 		return "The operation is not supported.";
 	case DC_UNSUPPORTED_VALUE:
 		return "The value specified is not supported.";
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
+=======
+	case DC_NO_LINK_ENC_RESOURCE:
+		return "No link encoder resource";
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	case DC_ERROR_UNEXPECTED:
 		return "Unexpected error";
 	}

@@ -95,7 +95,11 @@ static int armada_drm_bind(struct device *dev)
 	}
 
 	/* Remove early framebuffers */
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	ret = drm_aperture_remove_framebuffers(false, "armada-drm-fb");
+=======
+	ret = drm_aperture_remove_framebuffers(false, &armada_drm_driver);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	if (ret) {
 		dev_err(dev, "[" DRM_NAME ":%s] can't kick out simple-fb: %d\n",
 			__func__, ret);
@@ -129,8 +133,6 @@ static int armada_drm_bind(struct device *dev)
 	ret = drm_vblank_init(&priv->drm, priv->drm.mode_config.num_crtc);
 	if (ret)
 		goto err_comp;
-
-	priv->drm.irq_enabled = true;
 
 	drm_mode_config_reset(&priv->drm);
 

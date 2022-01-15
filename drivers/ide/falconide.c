@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 /*
  *  Atari Falcon IDE Driver
  *
@@ -197,3 +198,5 @@ MODULE_AUTHOR("Geert Uytterhoeven");
 MODULE_DESCRIPTION("low-level driver for Atari Falcon IDE");
 MODULE_LICENSE("GPL");
 MODULE_ALIAS("platform:atari-falcon-ide");
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

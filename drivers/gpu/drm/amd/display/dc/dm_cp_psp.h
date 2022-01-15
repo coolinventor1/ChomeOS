@@ -35,8 +35,16 @@ struct cp_psp_stream_config {
 	uint8_t link_enc_idx;
 	uint8_t stream_enc_idx;
 	uint8_t phy_idx;
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 	uint8_t assr_enabled;
 	uint8_t mst_enabled;
+=======
+	uint8_t dio_output_idx;
+	uint8_t dio_output_type;
+	uint8_t assr_enabled;
+	uint8_t mst_enabled;
+	uint8_t dp2_enabled;
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	void *dm_stream_ctx;
 	bool dpms_off;
 };

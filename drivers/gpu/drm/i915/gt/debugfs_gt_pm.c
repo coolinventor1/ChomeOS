@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: MIT
 
 /*
@@ -628,3 +629,5 @@ void debugfs_gt_pm_register(struct intel_gt *gt, struct dentry *root)
 
 	intel_gt_debugfs_register_files(root, files, ARRAY_SIZE(files), gt);
 }
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

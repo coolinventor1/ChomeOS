@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 // SPDX-License-Identifier: GPL-1.0+
 /* r3964 linediscipline for linux
  *
@@ -1282,3 +1283,5 @@ static void r3964_receive_buf(struct tty_struct *tty, const unsigned char *cp,
 
 MODULE_LICENSE("GPL");
 MODULE_ALIAS_LDISC(N_R3964);
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

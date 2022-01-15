@@ -13,6 +13,7 @@
 	model = "Google CoachZ (rev3+)";
 	compatible = "google,coachz", "qcom,sc7180";
 };
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 
 &tlmm {
 	gpio-line-names = "HUB_RST_L",
@@ -139,3 +140,5 @@
 			  "DP_HOT_PLUG_DET",
 			  "EC_IN_RW_ODL";
 };
+=======
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)

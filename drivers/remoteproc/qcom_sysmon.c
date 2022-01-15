@@ -547,11 +547,19 @@ static void sysmon_stop(struct rproc_subdev *subdev, bool crashed)
 		return;
 
 	if (sysmon->ssctl_version)
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 		acked = ssctl_request_shutdown(sysmon);
+=======
+		sysmon->shutdown_acked = ssctl_request_shutdown(sysmon);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 	else if (sysmon->ept)
+<<<<<<< HEAD   (ac9f0f UPSTREAM: ath11k: add support for WCN6855 hw2.1)
 		acked = sysmon_request_shutdown(sysmon);
 
 	sysmon->shutdown_acked = acked;
+=======
+		sysmon->shutdown_acked = sysmon_request_shutdown(sysmon);
+>>>>>>> BRANCH (feb7a4 Merge tag 'irq-msi-2022-01-13' of git://git.kernel.org/pub/s)
 }
 
 static void sysmon_unprepare(struct rproc_subdev *subdev)

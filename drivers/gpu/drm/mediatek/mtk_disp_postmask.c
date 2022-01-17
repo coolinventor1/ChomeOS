@@ -3,8 +3,6 @@
  * Copyright (c) 2021 MediaTek Inc.
  */
 
-#include <drm/drm_print.h>
-
 #include <linux/clk.h>
 #include <linux/component.h>
 #include <linux/module.h>
@@ -80,8 +78,6 @@ void mtk_postmask_stop(struct device *dev)
 static int mtk_disp_postmask_bind(struct device *dev, struct device *master,
 				  void *data)
 {
-	DRM_DEBUG_DRIVER("+");
-
 	return 0;
 }
 
@@ -101,8 +97,6 @@ static int mtk_disp_postmask_probe(struct platform_device *pdev)
 	struct mtk_disp_postmask *priv;
 	struct resource *res;
 	int ret;
-
-	DRM_DEBUG_DRIVER("+");
 
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
@@ -133,8 +127,6 @@ static int mtk_disp_postmask_probe(struct platform_device *pdev)
 	ret = component_add(dev, &mtk_disp_postmask_component_ops);
 	if (ret)
 		dev_err(dev, "Failed to add component: %d\n", ret);
-
-	DRM_DEBUG_DRIVER("-");
 
 	return ret;
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7a76f3_63c72103",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-01-17T07:52:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a27eefab_a43a845a",
+      "revId": "c9bf58f3cdaa4900c7a18d1fb090074e6943e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8db0d14_92da7ded",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "yes, I think it should be check return value here like suspend function. I will provide another patch for it.",
       "parentUuid": "d8db0d14_92da7ded",
+      "revId": "c9bf58f3cdaa4900c7a18d1fb090074e6943e49a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4acb435_55782a3d",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-01-17T07:52:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cec9c8bf_7d3f24ef",
       "revId": "c9bf58f3cdaa4900c7a18d1fb090074e6943e49a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

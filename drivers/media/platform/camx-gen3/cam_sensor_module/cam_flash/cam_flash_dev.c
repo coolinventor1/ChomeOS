@@ -583,9 +583,8 @@ static int32_t cam_flash_i2c_driver_probe(struct i2c_client *client,
 		return -EINVAL;
 	}
 
-	if (id == NULL) {
+	if (id == NULL)
 		CAM_DBG(CAM_FLASH, "device id is Null");
-	}
 
 	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C)) {
 		CAM_ERR(CAM_FLASH, "%s :: i2c_check_functionality failed",

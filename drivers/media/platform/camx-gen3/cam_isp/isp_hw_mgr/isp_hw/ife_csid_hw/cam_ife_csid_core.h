@@ -613,7 +613,7 @@ struct cam_csid_evt_payload {
  * @first_sof_ts              first bootime stamp at the start
  * @prev_qtimer_ts            stores csid timestamp
  * @epd_supported             Flag is set if sensor supports EPD
- * @fatal_err_detected        flag to indicate fatal errror is reported
+ * @fatal_err_detected        flag to indicate fatal error is reported
  * @event_cb                  Callback to hw manager if CSID event reported
  */
 struct cam_ife_csid_hw {

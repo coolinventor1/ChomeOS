@@ -723,6 +723,7 @@ int32_t cam_csiphy_config_dev(struct csiphy_device *csiphy_dev,
 	struct csiphy_reg_t *csiphy_common_reg = NULL;
 	struct csiphy_reg_t (*reg_array)[MAX_SETTINGS_PER_LANE];
 	bool         is_3phase = false;
+
 	csiphybase = csiphy_dev->soc_info.reg_map[0].mem_base;
 
 	CAM_DBG(CAM_CSIPHY, "ENTER");
@@ -1435,7 +1436,7 @@ int32_t cam_csiphy_core_cfg(void *phy_dev,
 				}
 				clk_rate = cam_soc_util_get_clk_rate_applied(
 					&csiphy_dev->soc_info, i, false, clk_vote_level);
-				if(clk_rate > 0) {
+				if (clk_rate > 0) {
 					cam_subdev_notify_message(CAM_TFE_DEVICE_TYPE,
 						CAM_SUBDEV_MESSAGE_CLOCK_UPDATE,
 						clk_rate);

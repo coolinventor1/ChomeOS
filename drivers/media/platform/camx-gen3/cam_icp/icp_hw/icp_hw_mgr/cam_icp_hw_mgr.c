@@ -1902,7 +1902,7 @@ static int cam_icp_hw_mgr_create_debugfs_entry(void)
 
 	dbgfileptr = debugfs_create_dir("camera_icp", NULL);
 	if (!dbgfileptr) {
-		CAM_ERR(CAM_ICP,"DebugFS could not create directory!");
+		CAM_ERR(CAM_ICP, "DebugFS could not create directory!");
 		rc = -ENOENT;
 		goto end;
 	}

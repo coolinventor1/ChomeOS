@@ -136,7 +136,7 @@ struct cam_cci_master_info {
 	struct semaphore master_sem;
 	spinlock_t freq_cnt_lock;
 	uint16_t freq_ref_cnt;
-	bool is_initilized;
+	bool is_initialized;
 };
 
 struct cam_cci_clk_params_t {

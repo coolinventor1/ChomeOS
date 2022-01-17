@@ -200,7 +200,7 @@ static int cam_soc_util_create_clk_lvl_debugfs(struct cam_hw_soc_info *soc_info)
 
 	dbgfileptr = debugfs_create_dir(debugfs_dir_name, NULL);
 	if (!dbgfileptr) {
-		CAM_ERR(CAM_UTIL,"DebugFS could not create directory!");
+		CAM_ERR(CAM_UTIL, "DebugFS could not create directory!");
 		rc = -ENOENT;
 		goto end;
 	}
@@ -326,15 +326,14 @@ unsigned long cam_soc_util_get_clk_rate_applied(
 	if (is_src) {
 		clk = soc_info->clk[index];
 		clk_rate = clk_get_rate(clk);
-	}
-	else {
+	} else {
 		rc = cam_soc_util_get_clk_level_to_apply(soc_info, clk_level,
 			&apply_level);
 		if (rc)
 			return rc;
-		if(soc_info->clk_rate[apply_level][index] > 0) {
-				clk = soc_info->clk[index];
-				clk_rate = clk_get_rate(clk);
+		if (soc_info->clk_rate[apply_level][index] > 0) {
+			clk = soc_info->clk[index];
+			clk_rate = clk_get_rate(clk);
 		}
 	}
 	return clk_rate;

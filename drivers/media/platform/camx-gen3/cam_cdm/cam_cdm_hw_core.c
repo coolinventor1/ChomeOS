@@ -741,7 +741,7 @@ int cam_hw_cdm_submit_gen_irq(
 
 	if (cam_hw_cdm_commit_bl_write(cdm_hw, fifo_idx)) {
 		CAM_ERR(CAM_CDM,
-			"Cannot commit the genirq BL with tag tag=%d",
+			"Cannot commit the genirq BL with tag=%d",
 			core->bl_fifo[fifo_idx].bl_tag);
 		list_del_init(&node->entry);
 		kfree(node);
@@ -791,7 +791,7 @@ int cam_hw_cdm_submit_debug_gen_irq(
 	}
 	if (cam_hw_cdm_commit_bl_write(cdm_hw, fifo_idx)) {
 		CAM_ERR(CAM_CDM,
-			"Cannot commit the dbggenirq BL with tag tag=0x%x",
+			"Cannot commit the dbggenirq BL with tag=0x%x",
 			core->bl_fifo[fifo_idx].bl_tag);
 		rc = -EIO;
 		goto end;
@@ -1173,8 +1173,7 @@ static void cam_hw_cdm_reset_cleanup(
 						CAM_CDM_CB_STATUS_HW_FLUSH :
 						status,
 						(void *)node);
-				}
-				else
+				} else
 					cam_cdm_notify_clients(cdm_hw,
 						CAM_CDM_CB_STATUS_HW_RESET_DONE,
 						(void *)node);
@@ -1443,9 +1442,8 @@ irqreturn_t cam_hw_cdm_irq(int irq_num, void *data)
 		}
 	}
 	for (i = 0; i < cdm_core->offsets->reg_data->num_bl_fifo_irq; i++) {
-		if (!(BIT(i) & irq_context_summary)) {
+		if (!(BIT(i) & irq_context_summary))
 			continue;
-		}
 		if (cam_cdm_read_hw_reg(cdm_hw,
 			cdm_core->offsets->irq_reg[i]->irq_status,
 			&irq_status[i])) {

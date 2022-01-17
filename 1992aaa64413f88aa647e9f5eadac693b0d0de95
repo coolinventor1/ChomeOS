@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b8dafec_e9195082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-01-17T09:36:44Z",
+      "side": 1,
+      "message": "the upstream patch did not change drivers/net/wireless/iwl7000/hdrs/mac80211-bp.h.\nso you should not change this file here.",
+      "revId": "1992aaa64413f88aa647e9f5eadac693b0d0de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

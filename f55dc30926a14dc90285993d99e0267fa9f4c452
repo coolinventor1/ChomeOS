@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2318563a_fd056372",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2022-01-17T17:36:55Z",
+      "side": 1,
+      "message": "Isn\u0027t the Ubuntu solution the one that I linked: https://github.com/torvalds/linux/commit/6dc8265f9803ccb7e5da804e01601f0c14f270e0 but won\u0027t apply on 5.4?",
+      "parentUuid": "c6a1d0ae_b8a030f2",
+      "revId": "f55dc30926a14dc90285993d99e0267fa9f4c452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63125dd1_0cef638c",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
         "patchSetId": 1

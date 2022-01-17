@@ -1713,7 +1713,11 @@ ec_parse_io_ports(struct acpi_resource *resource, void *context)
 }
 
 static const struct acpi_device_id ec_device_ids[] = {
+#ifdef CONFIG_HYPERVISOR_GUEST
 	{"PNP0C09", 0},
+#else
+	{"PNP0C09x", 0},
+#endif
 	{ACPI_ECDT_HID, 0},
 	{"", 0},
 };

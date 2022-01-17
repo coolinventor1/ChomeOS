@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e04fecc_911b2774",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2022-01-17T07:24:29Z",
+      "side": 1,
+      "message": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 66
+      },
+      "revId": "2001c98194dd4f9ac68cbcb03c068d2d7ce951be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

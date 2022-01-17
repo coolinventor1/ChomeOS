@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6a1d0ae_b8a030f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2022-01-17T11:54:25Z",
+      "side": 1,
+      "message": "No, not for applying on chromium.\nAm pretty sure we cannot have customized patches for critical issues, I mean you need to upstream this solution along with one for Ubuntu.\nCan you share the link here for solution that works on Ubuntu and why that wont work for chrome?",
+      "parentUuid": "5323bd44_61f840a8",
+      "revId": "f55dc30926a14dc90285993d99e0267fa9f4c452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63125dd1_0cef638c",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
         "patchSetId": 1

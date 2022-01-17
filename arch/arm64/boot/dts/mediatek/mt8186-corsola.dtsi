@@ -1241,6 +1241,11 @@
 	mmc-pwrseq = <&wifi_pwrseq>;
 };
 
+&mt6358_vemc_reg {
+	/* eMMC max voltage set to 3.0V */
+	regulator-max-microvolt = <3000000>;
+};
+
 &mt6358_vmc_reg {
 	/* SDIO IO power fixed to 1.8V */
 	regulator-max-microvolt = <1800000>;

@@ -35,6 +35,11 @@
 	};
 };
 
+&mt6358_vcn33_bt_reg {
+        /* ps8640 3.3V power supply */
+        regulator-max-microvolt = <3300000>;
+};
+
 &i2c1 {
 	clock-frequency = <400000>;
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19336b3d_5e7da1bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-01-17T11:37:52Z",
+      "side": 1,
+      "message": "For us this patch effectively just silences crosvm error logs.",
+      "revId": "826f836a1669393142118dbf39e924c3292fcb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

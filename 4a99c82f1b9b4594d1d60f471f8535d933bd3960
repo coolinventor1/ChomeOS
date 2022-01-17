@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f56a172_2b2ae58e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-17T03:31:53Z",
+      "side": 1,
+      "message": "So, I ran a few more tests. Firstly, I ran blktests, they are a bit weird for most of them are not run on the dm device, secondly I needed to disable discards and pre-fill the device with zaeros for them to work correct, cuz reading uninitialized content correctly fails integrity check 😊 After that whatever tests it wanted to run worked, except for one with BLKRPART, which I also suspect is a device mapper artifact.\n\nThen I also ran the following, to really stress out read-write in the concurrent situation to verify my single io sector access logic (no AEAD errors)\n\nfio --name\u003drandom-writers --ioengine\u003dlibaio --iodepth\u003d4 --rw\u003drandwrite --bs\u003d4k --direct\u003d1 --size\u003d4k --numjobs\u003d4 --time_based\u003d1 --runtime\u003d30  --filename\u003d/dev/mapper/test\u0026\nfio --name\u003drandom-eder --ioengine\u003dlibaio --iodepth\u003d4 --rw\u003drandread --bs\u003d4k --direct\u003d1 --size\u003d4k --numjobs\u003d4 --time_based\u003d1 --runtime\u003d30 --filename\u003d/dev/mapper/test\u0026\n\nand then the following, to see just overall correctness \nfio --name\u003drandom-writers --ioengine\u003dlibaio --iodepth\u003d4 --rw\u003drandwrite --bs\u003d4k --direct\u003d1 --size\u003d4g --numjobs\u003d4 --time_based\u003d1 --runtime\u003d30  --filename\u003d/dev/mapper/test\u0026\nfio --name\u003drandom-eder --ioengine\u003dlibaio --iodepth\u003d4 --rw\u003drandread --bs\u003d4k --direct\u003d1 --size\u003d4g --numjobs\u003d4 --time_based\u003d1 --runtime\u003d30 --filename\u003d/dev/mapper/test\u0026\n\nI ran both of the above multiple times, and on one of the runs I actually got one integrity error, which suggests there probably is a subtle concurrency bug in the code (though I am almost certain it is somewhat concurrent sector access specific and thus should not be major for swap), but I was not able to reproduce it  😞 , so if you can spot something wrong, I would appreciate it. Though, it might also be random failure, cuz my DUT went crazy on the very next reboot with crash looping on some weird things interminently 😊",
+      "parentUuid": "92421f50_72183bae",
+      "revId": "4a99c82f1b9b4594d1d60f471f8535d933bd3960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78ca6df2_bb4f06f4",

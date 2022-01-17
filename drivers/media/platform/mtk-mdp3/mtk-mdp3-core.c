@@ -17,6 +17,7 @@
 #include "mtk-mdp3-debug.h"
 
 #include "mt8183_mdp.h"
+#include "mt8195_mdp.h"
 /* MDP debug log level (0-3). 3 shows all the logs. */
 int mtk_mdp_debug;
 EXPORT_SYMBOL(mtk_mdp_debug);
@@ -33,6 +34,19 @@ static const struct mtk_mdp_driver_data mt8183_mdp_driver_data = {
 	.pipe_info_len = ARRAY_SIZE(mt8183_pipe_info),
 	.format = mt8183_formats,
 	.format_len = ARRAY_SIZE(mt8183_formats),
+};
+
+static const struct mtk_mdp_driver_data mt8195_mdp_driver_data = {
+	.mdp_cfg = &mt8195_plat_cfg,
+	.mdp_mutex_table_idx = mt8195_mutex_idx,
+	.event = mt8195_mdp_event,
+	.event_len = ARRAY_SIZE(mt8195_mdp_event),
+	.comp_data = mt8195_mdp_comp_data,
+	.comp_data_len = ARRAY_SIZE(mt8195_mdp_comp_data),
+	.pipe_info = mt8195_pipe_info,
+	.pipe_info_len = ARRAY_SIZE(mt8195_pipe_info),
+	.format = mt8195_formats,
+	.format_len = ARRAY_SIZE(mt8195_formats),
 };
 
 static const struct of_device_id mdp_of_ids[] = {

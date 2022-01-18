@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3049da2e_239eb50b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2022-01-18T20:56:00Z",
+      "side": 1,
+      "message": "This was due to the merge strategy used when creating the merge. The default was the \u0027recursive\u0027 strategy which created these artifacts as the wrong parent was chosen. Switching to the \u0027subtree\u0027 strategy made these changes go away in future core drops.",
+      "parentUuid": "59b7ab19_ac934136",
+      "revId": "aa669a4321593e04dd945f8ef572349741b9ea6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b68e5dd_870bc57d",

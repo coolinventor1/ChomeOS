@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d6260e_0e424348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-01-18T23:18:00Z",
+      "side": 1,
+      "message": "The commit this is fixing goes back to chromeos-v4.14 as it got picked up in a stable merge. I\u0027d rather have stable tree pick it up in those kernels.",
+      "revId": "82d9c805d4d187fb2362b0287f5b29bfcaebe330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

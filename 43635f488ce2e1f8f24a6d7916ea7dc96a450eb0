@@ -52,6 +52,24 @@
       "parentUuid": "3d7053d8_af60a13b",
       "revId": "43635f488ce2e1f8f24a6d7916ea7dc96a450eb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b7be08_6dbc113d",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3970,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-01-18T18:41:32Z",
+      "side": 1,
+      "message": "Good question, let me try answer this question in sirenia patch context:\nhttps://chromium-review.googlesource.com/c/chromiumos/platform2/+/3354010",
+      "parentUuid": "3a6b1bce_36feba8c",
+      "revId": "43635f488ce2e1f8f24a6d7916ea7dc96a450eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

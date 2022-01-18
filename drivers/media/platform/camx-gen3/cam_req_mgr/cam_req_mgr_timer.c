@@ -8,7 +8,7 @@
 
 #define CRM_TIMER_CACHE_NAME "crm_timer"
 
-static struct tm_kmem_cache *g_tm_cachep = NULL;
+static struct tm_kmem_cache *g_tm_cachep;
 static DEFINE_MUTEX(tm_mutex); /* protects timer cache */
 
 void crm_timer_reset(struct cam_req_mgr_timer *crm_timer)

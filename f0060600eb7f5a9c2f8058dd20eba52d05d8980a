@@ -16,6 +16,24 @@
       "message": "This change omits a large number of aesni changes that were made since v5.10, which is presumably the reason for the \"BACKPORT\". Are we reasonably sure that existing functionality in v5.10 still works, or would it be better to apply all aesni related changes since v5.10 to avoid the BACKPORT ?\n",
       "revId": "f0060600eb7f5a9c2f8058dd20eba52d05d8980a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56092b0_ffca1fea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2022-01-18T20:33:58Z",
+      "side": 1,
+      "message": "Most of the changes are bug fixes/refactors (tcrypt tests the functional use cases). I agree with you though that it might be better to pull in the patches (for easier maintenance, either now or when we get the final upstream version merged in), added to the current patch series. With these, there are only context based changes in non-aes files now.",
+      "parentUuid": "fbc8b1b8_5a7e0455",
+      "revId": "f0060600eb7f5a9c2f8058dd20eba52d05d8980a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -265,17 +265,16 @@ static void cam_smmu_page_fault_work(struct work_struct *work)
 			iommu_cb_set.cb_info[idx].handler[j](&pf_info);
 		}
 	}
-	// TODO
 //	cam_smmu_dump_cb_info(idx);
 	kfree(payload);
 }
 
 void cam_smmu_reset_cb_page_fault_cnt(void)
 {
-       int idx;
+	int idx;
 
-       for (idx = 0; idx < iommu_cb_set.cb_num; idx++)
-               iommu_cb_set.cb_info[idx].pf_count = 0;
+	for (idx = 0; idx < iommu_cb_set.cb_num; idx++)
+		iommu_cb_set.cb_info[idx].pf_count = 0;
 
 }
 
@@ -883,14 +882,16 @@ int cam_smmu_alloc_firmware(int32_t smmu_hdl,
 			goto free_pages;
 	}
 
-	icp_fw.fw_kva = vmap(icp_fw.pages, icp_fw.num_pages, VM_MAP, pgprot_writecombine(PAGE_KERNEL));
+	icp_fw.fw_kva = vmap(icp_fw.pages, icp_fw.num_pages, VM_MAP,
+						pgprot_writecombine(PAGE_KERNEL));
 	if (!icp_fw.fw_kva) {
 		CAM_ERR(CAM_SMMU, "FW memory alloc failed");
 		rc = -ENOMEM;
 		goto free_pages;
 	}
 
-	rc = sg_alloc_table_from_pages(&sgt, icp_fw.pages, icp_fw.num_pages, 0, firmware_len, GFP_KERNEL);
+	rc = sg_alloc_table_from_pages(&sgt, icp_fw.pages, icp_fw.num_pages, 0,
+			firmware_len, GFP_KERNEL);
 	if (rc)
 		goto vunmap;
 
@@ -908,7 +909,8 @@ int cam_smmu_alloc_firmware(int32_t smmu_hdl,
 	dma_unmap_sg_attrs(icp_fw.fw_dev, sgt.sgl, sgt.orig_nents, DMA_BIDIRECTIONAL, 0);
 
 	domain = iommu_cb_set.cb_info[idx].domain;
-	rc = iommu_map_sg(domain, firmware_start, sgt.sgl, sgt.orig_nents, IOMMU_READ | IOMMU_WRITE | IOMMU_PRIV);
+	rc = iommu_map_sg(domain, firmware_start, sgt.sgl, sgt.orig_nents,
+			IOMMU_READ | IOMMU_WRITE | IOMMU_PRIV);
 	sg_free_table(&sgt);
 
 	if (rc < firmware_len) {

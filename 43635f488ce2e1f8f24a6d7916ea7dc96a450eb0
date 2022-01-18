@@ -16,6 +16,24 @@
       "message": "IIUC, this global \u0027pm_notify_ctx\u0027 eventfd and KVM_HC_SYSTEM_SUSPEND mean that we can get suspend notification from all possible VMs so it is possible that e.g. crostini (non-ChromeOS VM) may suspend which is forbidden. IMO we should allow to add `pm_notify_ctx` eventfd per one VM and enable ChromeOS VM only from Trichechus.",
       "revId": "43635f488ce2e1f8f24a6d7916ea7dc96a450eb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7053d8_af60a13b",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3970,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-01-18T06:56:46Z",
+      "side": 1,
+      "message": "Yes, I think you are right. Thank you!",
+      "parentUuid": "f6d8ba4a_506e5f6f",
+      "revId": "43635f488ce2e1f8f24a6d7916ea7dc96a450eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

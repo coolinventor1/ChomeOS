@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "757cab2f_9dbbc688",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-01-18T18:04:31Z",
+      "side": 1,
+      "message": "1. The solution for Ubuntu is the link as Mario shared:\nhttps://github.com/torvalds/linux/commit/6dc8265f9803ccb7e5da804e01601f0c14f270e0\n\n2. Why not apply on chrome:\n   Reason 1: Ubuntu solution has the check: \"if (!adev-\u003ein_s0ix)\", but in kernel 5.4, no \"in_s0ix\" in struct amdgpu_device\n   Reason 2: Hang issue is confirmed to reproduce with PCO, Dali, and PLK. So, should not affect Grunt.\n\n3. However, since Grunt runs with Kernel 4.14, maybe it is ok to ignore Reason 2. And backport Ubuntu patch with adding \"in_s0ix\" in struct amdgpu_device.\n\nIf 3. is accepted, will start working on BACKPORT patch.",
+      "parentUuid": "2318563a_fd056372",
+      "revId": "f55dc30926a14dc90285993d99e0267fa9f4c452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63125dd1_0cef638c",
         "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_device.c",
         "patchSetId": 1

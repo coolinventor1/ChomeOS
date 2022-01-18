@@ -86,6 +86,24 @@
       "parentUuid": "98747599_68119964",
       "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d44d082_02144c62",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-01-18T06:58:19Z",
+      "side": 1,
+      "message": "Yes, thank you!",
+      "parentUuid": "49fd95ae_8a30acc9",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbebea8f_c01d4c4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2022-01-18T20:30:07Z",
+      "side": 1,
+      "message": "trying again. Failed virtual keyboard tast test. Looks like a flake to me. \n\n2022-01-17T21:48:19.243903Z [21:48:18.580] Creating virtual keyboard device \"Tast virtual keyboard 3561.6\"\n2022-01-17T21:48:24.255267Z [21:48:23.593] Using virtual keyboard device /dev/input/event4\n2022-01-17T21:48:24.261290Z [21:48:23.596] Starting subtest disallowed_for_force_installed_extensions\n2022-01-17T21:48:24.309963Z [21:48:23.647] Resetting Chrome\u0027s state\n2022-01-17T21:48:25.335189Z [21:48:24.672] Starting subtest disallowed_for_force_installed_extensions/Ctrl+Shift+C\n2022-01-17T21:48:35.545697Z [21:48:34.857] Starting subtest disallowed_for_force_installed_extensions/Ctrl+Shift+I\n2022-01-17T21:48:45.456935Z [21:48:44.792] Starting subtest disallowed_for_force_installed_extensions/F12\n2022-01-17T21:48:55.945671Z [21:48:55.283] Starting subtest disallowed_for_force_installed_extensions/Ctrl+Shift+J\n2022-01-17T21:49:08.817315Z [21:49:08.138] Error at developer_tools_availability.go:142: disallowed_for_force_installed_extensions/Ctrl+Shift+J: Failed to wait for page nodes: context deadline exceeded; last error follows: Uncaught (in promise): \"failed to find node with properties: {name: /^User Action$/, role: columnHeader}\"",
+      "revId": "257aa48f8608d349c952f11dd9bc5869d28bb52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

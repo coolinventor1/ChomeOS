@@ -34,6 +34,24 @@
       "parentUuid": "f6d8ba4a_506e5f6f",
       "revId": "43635f488ce2e1f8f24a6d7916ea7dc96a450eb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6b1bce_36feba8c",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3970,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-01-18T07:19:21Z",
+      "side": 1,
+      "message": "I haven\u0027t worked on sibling VMx, how can we differentiate ChromeOS from other VMs from Trichechus?",
+      "parentUuid": "3d7053d8_af60a13b",
+      "revId": "43635f488ce2e1f8f24a6d7916ea7dc96a450eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

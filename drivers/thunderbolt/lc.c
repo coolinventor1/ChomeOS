@@ -407,10 +407,11 @@ int tb_lc_set_sleep(struct tb_switch *sw)
 			return ret;
 
 		ctrl |= TB_LC_SX_CTRL_SLP;
-		ret = tb_sw_write(sw, &ctrl, TB_CFG_SWITCH,
-				  offset + TB_LC_SX_CTRL, 1);
-		if (ret)
-			return ret;
+		// Hack to workaround TBT DMA engine resume when TBT device connected
+		//ret = tb_sw_write(sw, &ctrl, TB_CFG_SWITCH,
+		//		  offset + TB_LC_SX_CTRL, 1);
+		//if (ret)
+		//	return ret;
 	}
 
 	return 0;

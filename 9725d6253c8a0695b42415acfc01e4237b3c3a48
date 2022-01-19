@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed298993_56f09e44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 101
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2022-01-19T03:15:21Z",
+      "side": 1,
+      "message": "rebase to 76c710a63e7726f3b36f9f870b8656516ede6459\ngit rebase --onto  76c710a63e77 7fd7be5eec16",
+      "revId": "9725d6253c8a0695b42415acfc01e4237b3c3a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

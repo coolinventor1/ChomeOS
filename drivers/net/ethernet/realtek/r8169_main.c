@@ -2217,6 +2217,27 @@ static void rtl_wol_suspend_quirk(struct rtl8169_private *tp)
 	}
 }
 
+/* Versions rtl8125 support aspm l1 mask */
+static bool rtl_chip_supports_aspm_l1_mask(struct rtl8169_private *tp)
+{
+	switch (tp->mac_version) {
+	case RTL_GIGA_MAC_VER_60 ... RTL_GIGA_MAC_VER_63:
+		return true;
+	default:
+		return false;
+	}
+}
+
+static void rtl_hw_aspm_l1_mask_enable(struct rtl8169_private *tp, bool enable)
+{
+	if (rtl_chip_supports_aspm_l1_mask(tp)) {
+		if (enable)
+			r8168_mac_ocp_modify(tp, 0xc0ac, 0x0080, 0x1f00);
+		else
+			r8168_mac_ocp_modify(tp, 0xc0ac, 0x1f80, 0x0000);
+	}
+}
+
 static void rtl_pll_power_down(struct rtl8169_private *tp)
 {
 	if (tp->dash_type != RTL_DASH_NONE)
@@ -2227,6 +2248,7 @@ static void rtl_pll_power_down(struct rtl8169_private *tp)
 		rtl_ephy_write(tp, 0x19, 0xff64);
 
 	if (device_may_wakeup(tp_to_dev(tp))) {
+		rtl_hw_aspm_l1_mask_enable(tp, false);
 		phy_speed_down(tp->phydev, false);
 		rtl_wol_suspend_quirk(tp);
 		return;
@@ -2696,6 +2718,16 @@ static void rtl_hw_aspm_clkreq_enable(struct rtl8169_private *tp, bool enable)
 	}
 
 	udelay(10);
+}
+
+static void rtl_hw_aspm_l12_enable(struct rtl8169_private *tp, bool enable)
+{
+	/* Don't enable L1.2 in the chip if OS can't control ASPM */
+	r8168_mac_ocp_modify(tp, 0xe094, 0xff00, 0);
+	if (enable && tp->aspm_manageable)
+		r8168_mac_ocp_modify(tp, 0xe092, 0x00ff, BIT(2));
+	else
+		r8168_mac_ocp_modify(tp, 0xe092, 0x00ff, 0);
 }
 
 static void rtl_set_fifo_size(struct rtl8169_private *tp, u16 rx_stat,
@@ -3561,9 +3593,11 @@ static void rtl_hw_start_8125_common(struct rtl8169_private *tp)
 	r8168_mac_ocp_write(tp, 0xc140, 0xffff);
 	r8168_mac_ocp_write(tp, 0xc142, 0xffff);
 
+	/*
 	r8168_mac_ocp_modify(tp, 0xd3e2, 0x0fff, 0x03a9);
 	r8168_mac_ocp_modify(tp, 0xd3e4, 0x00ff, 0x0000);
 	r8168_mac_ocp_modify(tp, 0xe860, 0x0000, 0x0080);
+	*/
 
 	/* disable new tx descriptor format */
 	r8168_mac_ocp_modify(tp, 0xeb58, 0x0001, 0x0000);
@@ -3581,15 +3615,14 @@ static void rtl_hw_start_8125_common(struct rtl8169_private *tp)
 	r8168_mac_ocp_modify(tp, 0xc0b4, 0x0000, 0x000c);
 	r8168_mac_ocp_modify(tp, 0xeb6a, 0x00ff, 0x0033);
 	r8168_mac_ocp_modify(tp, 0xeb50, 0x03e0, 0x0040);
-	r8168_mac_ocp_modify(tp, 0xe056, 0x00f0, 0x0030);
+	r8168_mac_ocp_modify(tp, 0xe056, 0x00f0, 0x0000);
 	r8168_mac_ocp_modify(tp, 0xe040, 0x1000, 0x0000);
 	r8168_mac_ocp_modify(tp, 0xea1c, 0x0003, 0x0001);
 	r8168_mac_ocp_modify(tp, 0xe0c0, 0x4f0f, 0x4403);
-	r8168_mac_ocp_modify(tp, 0xe052, 0x0080, 0x0068);
-	r8168_mac_ocp_modify(tp, 0xc0ac, 0x0080, 0x1f00);
-	r8168_mac_ocp_modify(tp, 0xd430, 0x0fff, 0x047f);
+	r8168_mac_ocp_modify(tp, 0xe052, 0x0088, 0x0060);
+	r8168_mac_ocp_modify(tp, 0xd430, 0x0fff, 0x045f);
 
-	r8168_mac_ocp_modify(tp, 0xea1c, 0x0004, 0x0000);
+	r8168_mac_ocp_modify(tp, 0xea1c, 0x0006, 0x0001);
 	r8168_mac_ocp_modify(tp, 0xeb54, 0x0000, 0x0001);
 	udelay(1);
 	r8168_mac_ocp_modify(tp, 0xeb54, 0x0001, 0x0000);
@@ -3603,6 +3636,8 @@ static void rtl_hw_start_8125_common(struct rtl8169_private *tp)
 		rtl8125b_config_eee_mac(tp);
 	else
 		rtl8125a_config_eee_mac(tp);
+
+	rtl_hw_aspm_l1_mask_enable(tp, true);
 
 	RTL_W32(tp, MISC, RTL_R32(tp, MISC) & ~RXDV_GATED_EN);
 	udelay(10);
@@ -3679,12 +3714,16 @@ static void rtl_hw_start_8125a_2(struct rtl8169_private *tp)
 static void rtl_hw_start_8125b(struct rtl8169_private *tp)
 {
 	static const struct ephy_info e_info_8125b[] = {
-		{ 0x0b, 0xffff, 0xa908 },
-		{ 0x1e, 0xffff, 0x20eb },
-		{ 0x4b, 0xffff, 0xa908 },
-		{ 0x5e, 0xffff, 0x20eb },
-		{ 0x22, 0x0030, 0x0020 },
-		{ 0x62, 0x0030, 0x0020 },
+		{ 0x0B, 0xffff, 0xa908 },
+		{ 0x1E, 0xffff, 0x20eb },
+		{ 0x22, 0xffff, 0x0023 },
+		{ 0x02, 0xffff, 0x60c2 },
+		{ 0x29, 0xffff, 0xff00 },
+		{ 0x4B, 0xffff, 0xa908 },
+		{ 0x5E, 0xffff, 0x28eb },
+		{ 0x62, 0xffff, 0x0023 },
+		{ 0x42, 0xffff, 0x60c2 },
+		{ 0x69, 0xffff, 0xff00 },
 	};
 
 	rtl_set_def_aspm_entry_latency(tp);
@@ -3693,6 +3732,7 @@ static void rtl_hw_start_8125b(struct rtl8169_private *tp)
 	rtl_ephy_init(tp, e_info_8125b);
 	rtl_hw_start_8125_common(tp);
 
+	rtl_hw_aspm_l12_enable(tp, true);
 	rtl_hw_aspm_clkreq_enable(tp, true);
 }
 
@@ -5306,6 +5346,17 @@ done:
 	rtl_rar_set(tp, mac_addr);
 }
 
+static bool rtl_aspm_enabled(struct rtl8169_private *tp)
+{
+	switch (tp->mac_version) {
+	case RTL_GIGA_MAC_VER_45 ... RTL_GIGA_MAC_VER_48:
+	case RTL_GIGA_MAC_VER_60 ... RTL_GIGA_MAC_VER_63:
+		return (r8168_mac_ocp_read(tp, 0xc0b2) & 7) ? true : false;
+	default:
+		return false;
+	}
+}
+
 static int rtl_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
 {
 	struct rtl8169_private *tp;
@@ -5374,16 +5425,18 @@ static int rtl_init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
 
 	tp->mac_version = chipset;
 
-	/* Disable ASPM L1 as that cause random device stop working
+	/* Disable ASPM completely as that cause random device stop working
 	 * problems as well as full system hangs for some PCIe devices users.
-	 * Chips from RTL8168h partially have issues with L1.2, but seem
-	 * to work fine with L1 and L1.1.
 	 */
-	if (tp->mac_version >= RTL_GIGA_MAC_VER_45)
-		rc = pci_disable_link_state(pdev, PCIE_LINK_STATE_L1_2);
-	else
-		rc = pci_disable_link_state(pdev, PCIE_LINK_STATE_L1);
-	tp->aspm_manageable = !rc;
+	if (!rtl_aspm_enabled(tp))
+	{
+		rc = pci_disable_link_state(pdev, PCIE_LINK_STATE_L0S |
+						  PCIE_LINK_STATE_L1);
+		tp->aspm_manageable = !rc;
+	}
+	else {
+		tp->aspm_manageable = pcie_aspm_enabled(pdev);
+	}
 
 	tp->dash_type = rtl_check_dash(tp);
 

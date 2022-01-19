@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7584f7c1_5455eaf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-01-19T17:30:30Z",
+      "side": 1,
+      "message": "We can probably merge this CL with https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3400638\n\nIf the parameter are correct, it will allow proximity detection.",
+      "revId": "03d8f9f8eb04508298f2e84fadceba710e12429e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -180,18 +180,18 @@ static const u32 mt6351_regs[] = {
 };
 
 static const u32 mt6357_regs[] = {
-	[PWRAP_DEW_DIO_EN] =            0x040A,
-	[PWRAP_DEW_READ_TEST] =         0x040C,
-	[PWRAP_DEW_WRITE_TEST] =        0x040E,
-	[PWRAP_DEW_CRC_EN] =            0x0412,
-	[PWRAP_DEW_CRC_VAL] =           0x0414,
-	[PWRAP_DEW_CIPHER_KEY_SEL] =    0x0418,
-	[PWRAP_DEW_CIPHER_IV_SEL] =     0x041A,
-	[PWRAP_DEW_CIPHER_EN] =         0x041C,
-	[PWRAP_DEW_CIPHER_RDY] =        0x041E,
-	[PWRAP_DEW_CIPHER_MODE] =       0x0420,
-	[PWRAP_DEW_CIPHER_SWRST] =      0x0422,
-	[PWRAP_DEW_RDDMY_NO] =          0x0424,
+	[PWRAP_DEW_DIO_EN] =			0x040A,
+	[PWRAP_DEW_READ_TEST] =		 0x040C,
+	[PWRAP_DEW_WRITE_TEST] =		0x040E,
+	[PWRAP_DEW_CRC_EN] =			0x0412,
+	[PWRAP_DEW_CRC_VAL] =		   0x0414,
+	[PWRAP_DEW_CIPHER_KEY_SEL] =	0x0418,
+	[PWRAP_DEW_CIPHER_IV_SEL] =	 0x041A,
+	[PWRAP_DEW_CIPHER_EN] =		 0x041C,
+	[PWRAP_DEW_CIPHER_RDY] =		0x041E,
+	[PWRAP_DEW_CIPHER_MODE] =	   0x0420,
+	[PWRAP_DEW_CIPHER_SWRST] =	  0x0422,
+	[PWRAP_DEW_RDDMY_NO] =		  0x0424,
 };
 
 static const u32 mt6358_regs[] = {
@@ -1198,7 +1198,40 @@ static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 
 	do {
 		if (time_after(jiffies, timeout))
+		{	
+			u32 val;
+			val = pwrap_get_fsm_state(wrp);
+			
+			if(val == PWRAP_WACS_FSM_WFVLDCLR 
+				&& (void *) fp == (void *)pwrap_is_fsm_idle)
+			{	
+				timeout = jiffies + usecs_to_jiffies(10000);
+				do {
+					pwrap_leave_fsm_vldclr(wrp);
+					if ( PWRAP_WACS_FSM_IDLE == pwrap_get_fsm_state(wrp))
+					{
+						dev_info(wrp->dev, "Try clear FSM successfully !");
+						break;
+					}
+					else if (time_after(jiffies, timeout))
+					{	
+						dev_info(wrp->dev, "Can not clear the FSM State", pwrap_get_fsm_state(wrp));
+						return -ETIMEDOUT;
+					}
+				}while (1);
+				dev_info(wrp->dev, "FSM wait for idle, current FSM:%d", val);
+
+			}
+			else if ((void *) fp == (void *)pwrap_is_fsm_vldclr)
+			{
+				dev_info(wrp->dev, "FSM wait for vldclr, current FSM:%d", val);
+			}
+			else
+			{
+				dev_info(wrp->dev, "current FSM:%d", val);				
+			}
 			return fp(wrp) ? 0 : -ETIMEDOUT;
+		}
 		if (fp(wrp))
 			return 0;
 	} while (1);
@@ -1249,7 +1282,7 @@ static int pwrap_read32(struct pmic_wrapper *wrp, u32 adr, u32 *rdata)
 		}
 
 		pwrap_writel(wrp, ((msb << 30) | (adr << 16)),
-			     PWRAP_WACS2_CMD);
+				 PWRAP_WACS2_CMD);
 
 		ret = pwrap_wait_for_state(wrp, pwrap_is_fsm_vldclr);
 		if (ret)
@@ -1284,7 +1317,7 @@ static int pwrap_write16(struct pmic_wrapper *wrp, u32 adr, u32 wdata)
 		pwrap_writel(wrp, BIT(29) | adr, PWRAP_WACS2_CMD);
 	} else {
 		pwrap_writel(wrp, BIT(31) | ((adr >> 1) << 16) | wdata,
-			     PWRAP_WACS2_CMD);
+				 PWRAP_WACS2_CMD);
 	}
 
 	return 0;
@@ -1302,8 +1335,8 @@ static int pwrap_write32(struct pmic_wrapper *wrp, u32 adr, u32 wdata)
 		}
 
 		pwrap_writel(wrp, (1 << 31) | (msb << 30) | (adr << 16) |
-			     ((wdata >> (msb * 16)) & 0xffff),
-			     PWRAP_WACS2_CMD);
+				 ((wdata >> (msb * 16)) & 0xffff),
+				 PWRAP_WACS2_CMD);
 
 		/*
 		 * The pwrap_read operation is the requirement of hardware used
@@ -1439,8 +1472,8 @@ static int pwrap_init_dual_io(struct pmic_wrapper *wrp)
  * phase during data transactions on the pwrap bus.
  */
 static void pwrap_init_chip_select_ext(struct pmic_wrapper *wrp, u8 hext_write,
-				       u8 hext_read, u8 lext_start,
-				       u8 lext_end)
+					   u8 hext_read, u8 lext_start,
+					   u8 lext_end)
 {
 	/*
 	 * After finishing a write and read transaction, extends CS high time
@@ -1487,7 +1520,7 @@ static int pwrap_mt2701_init_reg_clock(struct pmic_wrapper *wrp)
 	case PMIC_MT6323:
 		pwrap_writel(wrp, 0x8, PWRAP_RDDMY);
 		pwrap_write(wrp, wrp->slave->dew_regs[PWRAP_DEW_RDDMY_NO],
-			    0x8);
+				0x8);
 		pwrap_init_chip_select_ext(wrp, 5, 0, 2, 2);
 		break;
 	default:
@@ -1556,15 +1589,15 @@ static int pwrap_init_cipher(struct pmic_wrapper *wrp)
 	switch (wrp->slave->type) {
 	case PMIC_MT6397:
 		pwrap_write(wrp, wrp->slave->dew_regs[PWRAP_DEW_CIPHER_LOAD],
-			    0x1);
+				0x1);
 		pwrap_write(wrp, wrp->slave->dew_regs[PWRAP_DEW_CIPHER_START],
-			    0x1);
+				0x1);
 		break;
 	case PMIC_MT6323:
 	case PMIC_MT6351:
 	case PMIC_MT6357:
 		pwrap_write(wrp, wrp->slave->dew_regs[PWRAP_DEW_CIPHER_EN],
-			    0x1);
+				0x1);
 		break;
 	default:
 		break;
@@ -1598,9 +1631,9 @@ static int pwrap_init_cipher(struct pmic_wrapper *wrp)
 	/* Write Test */
 	if (pwrap_write(wrp, wrp->slave->dew_regs[PWRAP_DEW_WRITE_TEST],
 			PWRAP_DEW_WRITE_TEST_VAL) ||
-	    pwrap_read(wrp, wrp->slave->dew_regs[PWRAP_DEW_WRITE_TEST],
-		       &rdata) ||
-	    (rdata != PWRAP_DEW_WRITE_TEST_VAL)) {
+		pwrap_read(wrp, wrp->slave->dew_regs[PWRAP_DEW_WRITE_TEST],
+			   &rdata) ||
+		(rdata != PWRAP_DEW_WRITE_TEST_VAL)) {
 		dev_err(wrp->dev, "rdata=0x%04X\n", rdata);
 		return -EFAULT;
 	}
@@ -1625,9 +1658,9 @@ static int pwrap_init_security(struct pmic_wrapper *wrp)
 	pwrap_writel(wrp, 0x1, PWRAP_CRC_EN);
 	pwrap_writel(wrp, 0x0, PWRAP_SIG_MODE);
 	pwrap_writel(wrp, wrp->slave->dew_regs[PWRAP_DEW_CRC_VAL],
-		     PWRAP_SIG_ADR);
+			 PWRAP_SIG_ADR);
 	pwrap_writel(wrp,
-		     wrp->master->arb_en_all, PWRAP_HIPRIO_ARB_EN);
+			 wrp->master->arb_en_all, PWRAP_HIPRIO_ARB_EN);
 
 	return 0;
 }
@@ -1648,7 +1681,7 @@ static int pwrap_mt8135_init_soc_specific(struct pmic_wrapper *wrp)
 	/* enable PMIC event out and sources */
 	if (pwrap_write(wrp, wrp->slave->dew_regs[PWRAP_DEW_EVENT_OUT_EN],
 			0x1) ||
-	    pwrap_write(wrp, wrp->slave->dew_regs[PWRAP_DEW_EVENT_SRC_EN],
+		pwrap_write(wrp, wrp->slave->dew_regs[PWRAP_DEW_EVENT_SRC_EN],
 			0xffff)) {
 		dev_err(wrp->dev, "enable dewrap fail\n");
 		return -EFAULT;
@@ -1662,7 +1695,7 @@ static int pwrap_mt8173_init_soc_specific(struct pmic_wrapper *wrp)
 	/* PMIC_DEWRAP enables */
 	if (pwrap_write(wrp, wrp->slave->dew_regs[PWRAP_DEW_EVENT_OUT_EN],
 			0x1) ||
-	    pwrap_write(wrp, wrp->slave->dew_regs[PWRAP_DEW_EVENT_SRC_EN],
+		pwrap_write(wrp, wrp->slave->dew_regs[PWRAP_DEW_EVENT_SRC_EN],
 			0xffff)) {
 		dev_err(wrp->dev, "enable dewrap fail\n");
 		return -EFAULT;
@@ -2245,8 +2278,8 @@ static int pwrap_probe(struct platform_device *pdev)
 
 	irq = platform_get_irq(pdev, 0);
 	ret = devm_request_irq(wrp->dev, irq, pwrap_interrupt,
-			       IRQF_TRIGGER_HIGH,
-			       "mt-pmic-pwrap", wrp);
+				   IRQF_TRIGGER_HIGH,
+				   "mt-pmic-pwrap", wrp);
 	if (ret)
 		goto err_out2;
 

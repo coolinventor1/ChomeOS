@@ -1571,7 +1571,7 @@ static int cam_jpeg_init_devices(struct device_node *of_node,
 		if (!child_dev_intf) {
 			CAM_ERR(CAM_JPEG, "no child device");
 			of_node_put(child_node);
-			rc = -ENODEV;
+			rc = -EPROBE_DEFER;
 			goto compat_hw_name_failed;
 		}
 		CAM_DBG(CAM_JPEG, "child_intf %pK type %d id %d",

@@ -5243,6 +5243,13 @@ static int cam_icp_mgr_init_devs(struct device_node *of_node)
 		icp_hw_mgr.ipe1_dev_intf =
 			icp_hw_mgr.devices[CAM_ICP_DEV_IPE][1];
 
+	if (!icp_hw_mgr.a5_dev_intf || !icp_hw_mgr.bps_dev_intf ||
+	    !icp_hw_mgr.ipe0_dev_intf ||
+	    (icp_hw_mgr.ipe1_enable && !icp_hw_mgr.ipe1_dev_intf)) {
+		rc = -EPROBE_DEFER;
+		goto compat_hw_name_failed;
+	}
+
 	CAM_DBG(CAM_ICP, "A5 intf:0x%pK, BPS intf:0x%pK, IPE0 intf:0x%pK",
 		icp_hw_mgr.a5_dev_intf, icp_hw_mgr.bps_dev_intf,
 		icp_hw_mgr.ipe0_dev_intf);

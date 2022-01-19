@@ -6310,7 +6310,7 @@ int cam_ife_hw_mgr_init(struct cam_hw_mgr_intf *hw_mgr_intf, int *iommu_hdl)
 	}
 	if (j == 0) {
 		CAM_ERR(CAM_ISP, "no valid IFE HW");
-		return -EINVAL;
+		return -EPROBE_DEFER;
 	}
 
 	/* fill csid hw intf information */
@@ -6321,7 +6321,7 @@ int cam_ife_hw_mgr_init(struct cam_hw_mgr_intf *hw_mgr_intf, int *iommu_hdl)
 	}
 	if (!j) {
 		CAM_ERR(CAM_ISP, "no valid IFE CSID HW");
-		return -EINVAL;
+		return -EPROBE_DEFER;
 	}
 
 	cam_ife_hw_mgr_sort_dev_with_caps(&g_ife_hw_mgr);

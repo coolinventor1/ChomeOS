@@ -16,6 +16,24 @@
       "message": "We can probably merge this CL with https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3400638\n\nIf the parameter are correct, it will allow proximity detection.",
       "revId": "03d8f9f8eb04508298f2e84fadceba710e12429e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "313d4116_7d8d1a0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-01-19T18:38:24Z",
+      "side": 1,
+      "message": "Sounds OK to me. We need the proximity sensor properties to be set appropriately for quackingstick vs. pazquel though. Gwendal, can you squash CL:3400638 into here so that all the CLs are in one relation chain?",
+      "parentUuid": "7584f7c1_5455eaf6",
+      "revId": "03d8f9f8eb04508298f2e84fadceba710e12429e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

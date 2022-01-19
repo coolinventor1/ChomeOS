@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312ff9c6_e443551a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-01-19T07:33:01Z",
+      "side": 1,
+      "message": "What are you exactly trying to protect with this mutex? It is only used in this function and the memory is protecting is also used by other functions.\n\nThanks!",
+      "revId": "17c09f4c873eab44c901d3160769341f9a7c43cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

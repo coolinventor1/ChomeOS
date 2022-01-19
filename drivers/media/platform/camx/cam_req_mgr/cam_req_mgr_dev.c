@@ -583,6 +583,11 @@ int cam_register_subdev(struct cam_subdev *csd)
 
 	CAM_DBG(CAM_CRM, "register subdev %s", csd->name);
 
+	if (!crm_ctx->v4l2_dev) {
+		CAM_ERR(CAM_CRM, "Not initialized yet, deferring");
+		return -EPROBE_DEFER;
+	}
+
 	mutex_lock(&crm_ctx->dev_lock);
 
 	sd = &csd->sd;

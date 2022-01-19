@@ -17,6 +17,7 @@
 };
 
 &ap_sar_sensor {
+	compatible = "semtech,sx9324";
 	status = "okay";
 };
 

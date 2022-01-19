@@ -16,6 +16,24 @@
       "message": "You don\u0027t need to change this, just mentioning for your future convenience: \"zgrep BROADCOM /proc/config.gz\"",
       "revId": "b4a61ebf37a09667208c2d30a291323fed09be01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c887bd9_e5e14188",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2022-01-19T15:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df09a4fd_4683895a",
+      "revId": "b4a61ebf37a09667208c2d30a291323fed09be01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

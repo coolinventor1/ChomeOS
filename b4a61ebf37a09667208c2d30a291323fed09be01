@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df09a4fd_4683895a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-01-19T15:12:02Z",
+      "side": 1,
+      "message": "You don\u0027t need to change this, just mentioning for your future convenience: \"zgrep BROADCOM /proc/config.gz\"",
+      "revId": "b4a61ebf37a09667208c2d30a291323fed09be01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d47a046_84ddafbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-01-19T19:01:15Z",
+      "side": 1,
+      "message": "No, we should not wait for 5.15. If we are concerned with the redrix schedule, please pick up the upstream patch as is, create a separate \"CHROMIUM: HACK: ...\" patch for the rename, merge both and then adjust other software (I see powerd referencing \"PCHG0\", what else?) and revert the \"CHROMOUM: HACK: \" patch.",
+      "parentUuid": "55455519_bf2eb905",
+      "revId": "475f1565a5da58fdb942242d97f4fbe56da743bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a84aec4d_64d628e5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

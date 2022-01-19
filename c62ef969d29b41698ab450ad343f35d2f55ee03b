@@ -33,6 +33,42 @@
       "message": "Please follow up with upstream to make sure the issue gets fixed there too.",
       "revId": "c62ef969d29b41698ab450ad343f35d2f55ee03b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7b2ea7_d0346d29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-01-19T23:42:07Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "aef835c0_dd4704d5",
+      "revId": "c62ef969d29b41698ab450ad343f35d2f55ee03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e51bd35_cc0af3c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-01-19T23:42:07Z",
+      "side": 1,
+      "message": "This specifically breaks Kukui/Jacuzzi only. Once we get past the current release-blocker, we\u0027ll figure out why this is breaking and get a fix merged upstream.",
+      "parentUuid": "b0f311fc_042ddca6",
+      "revId": "c62ef969d29b41698ab450ad343f35d2f55ee03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -66,6 +66,7 @@ struct vpu_driver {
 	unsigned int bin_size;
 	unsigned int bin_head_ofs;
 	unsigned int bin_preload_ofs;
+	unsigned int core_num;
 
 	/* power work queue */
 	struct workqueue_struct *wq;

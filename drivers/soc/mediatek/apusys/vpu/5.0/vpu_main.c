@@ -22,19 +22,16 @@
 #include "vpu_debug.h"
 #include "vpu_loadimage.h"
 
-#if 1
-/* Reserve the original solution in case the later fails
- * on real system.
- */
-#define VPU_NUM_MAX 2
-#define VPU_DTS_NODE "mediatek,mt8195-vpu_core"
+struct vpu_platform_data {
+	int core_num;
+};
 
+#define VPU_NUM_MAX 3
 struct vpu_probe_info probe_info[VPU_NUM_MAX];
 
 int vpu_set_init_info(struct device *apu_dev, struct config_v1 *conf_buf)
 {
 	int i;
-	char node[32] = {0};
 	struct vpu_probe_info *p;
 	struct platform_device *pdev;
 	struct device *dev;
@@ -52,15 +49,12 @@ int vpu_set_init_info(struct device *apu_dev, struct config_v1 *conf_buf)
 	info = (struct vpu_init_info *)
 		get_apu_config_user_ptr(conf_buf, VPU_INIT_INFO);
 
-	for (i = 0; i < VPU_NUM_MAX; i++) {
+	for (i = 0; i < vpu_drv->core_num; i++) {
 		p = &probe_info[i];
 
 		if (!p->np) {
-			snprintf(node, sizeof(node), VPU_DTS_NODE"%d", i);
-			p->np = of_find_compatible_node(NULL, NULL, node);
-
-			if (!p->np)
-				break;
+			vpu_cmd_debug("probe_info %d invalid\n", i);
+			return -EPROBE_DEFER;
 		}
 
 		if (p->bound)
@@ -96,7 +90,7 @@ int vpu_set_init_info(struct device *apu_dev, struct config_v1 *conf_buf)
 
 	info->vpu_num = i;
 
-	if (!info->cfg_addr) {
+	if (!info->cfg_addr && info->vpu_num) {
 		misc = (void *)vpu_drv->iova_cfg.m.va;
 		memset(misc, 0, sizeof(*misc));
 		misc->ulog_lv = 0x3;
@@ -107,136 +101,6 @@ int vpu_set_init_info(struct device *apu_dev, struct config_v1 *conf_buf)
 	}
 	return 0;
 }
-#else
-int vpu_set_init_info(struct mtk_apu *apu)
-{
-	struct device_node *np;
-	struct platform_device *pdev;
-	struct device *dev;
-	struct vpu_init_info *info;
-	struct vpu_device *vd;
-	uint32_t vpu_num = 0;
-	bool ret;
-
-	if (!apu) {
-		vpu_cmd_debug("invalid argument: apu\n");
-		return -EINVAL;
-	}
-	if (!(apu->conf_buf)) {
-		vpu_cmd_debug("invalid argument: apu->conf_buf\n");
-		return -EINVAL;
-	}
-
-	info = &(apu->conf_buf->st_vpu_init_info);
-	memset((void *)info, 0, sizeof(struct vpu_init_info));
-
-	np = of_find_compatible_node(NULL, NULL, "mediatek,vpu_core0");
-	if (!np)
-		return 0;
-
-	np = of_find_compatible_node(NULL, NULL, "mediatek,vpu_core1");
-	if (!np)
-		vpu_num = 1;
-	else {
-		np = of_find_compatible_node(NULL, NULL, "mediatek,vpu_core2");
-		vpu_cmd_debug("[VPU]5\n");
-		if (!np)
-			vpu_num = 2;
-		else
-			vpu_num = 3;
-	}
-
-	np = of_find_compatible_node(NULL, NULL, "mediatek,vpu_core0");
-	pdev = of_find_device_by_node(np);
-	if (!pdev) {
-		vpu_cmd_debug("vpu pdev0 failed\n");
-		return -EINVAL;
-	}
-	dev = &(pdev->dev);
-	device_lock(dev);
-	ret = device_is_bound(dev);
-	device_unlock(dev);
-	if (true != ret)
-		return -EPROBE_DEFER;
-
-	if (vpu_num > 1) {
-		np = of_find_compatible_node(NULL, NULL, "mediatek,vpu_core1");
-		pdev = of_find_device_by_node(np);
-		if (!pdev) {
-			vpu_cmd_debug("vpu pdev1 failed\n");
-			return -EINVAL;
-		}
-		dev = &(pdev->dev);
-		device_lock(dev);
-		ret = device_is_bound(dev);
-		device_unlock(dev);
-		if (true != ret)
-			return -EPROBE_DEFER;
-	}
-
-	if (vpu_num > 2) {
-		np = of_find_compatible_node(NULL, NULL, "mediatek,vpu_core2");
-		pdev = of_find_device_by_node(np);
-		if (!pdev) {
-			vpu_cmd_debug("vpu pdev2 failed\n");
-			return -EINVAL;
-		}
-		dev = &(pdev->dev);
-		device_lock(dev);
-		ret = device_is_bound(dev);
-		device_unlock(dev);
-		if (true != ret)
-			return -EPROBE_DEFER;
-	}
-
-	info->vpu_num = vpu_num;
-
-	np = of_find_compatible_node(NULL, NULL, "mediatek,vpu_core0");
-	pdev = of_find_device_by_node(np);
-	vd = (struct vpu_device *)platform_get_drvdata(pdev);
-	info->algo_info_ptr[0] = vd->iova_algo_info.m.pa;
-	info->algo_info_ptr[1] = vd->iova_preload_info.m.pa;
-	info->rst_vec[0]       = vd->iova_reset.addr;
-	info->dmem_addr[0]     = vd->dmem.res->start;
-	info->imem_addr[0]     = vd->imem.res->start;
-	info->iram_addr[0]     = vd->iova_iram.addr;
-	info->cmd_addr[0]      = vd->iova_cmd.m.pa;
-	info->log_addr[0]      = vd->iova_work.m.pa + VPU_LOG_OFFSET;
-	info->log_size[0]      = vd->iova_work.m.length;
-
-	if (vpu_num > 1) {
-		np = of_find_compatible_node(NULL, NULL, "mediatek,vpu_core1");
-		pdev = of_find_device_by_node(np);
-		vd = (struct vpu_device *)platform_get_drvdata(pdev);
-		info->algo_info_ptr[2] = vd->iova_algo_info.m.pa;
-		info->algo_info_ptr[3] = vd->iova_preload_info.m.pa;
-		info->rst_vec[1]   = vd->iova_reset.addr;
-		info->dmem_addr[1] = vd->dmem.res->start;
-		info->imem_addr[1] = vd->imem.res->start;
-		info->iram_addr[1] = vd->iova_iram.addr;
-		info->cmd_addr[1]  = vd->iova_cmd.m.pa;
-		info->log_addr[1]  = vd->iova_work.m.pa + VPU_LOG_OFFSET;
-		info->log_size[1]  = vd->iova_work.m.length;
-	}
-
-	if (vpu_num > 2) {
-		np = of_find_compatible_node(NULL, NULL, "mediatek,vpu_core2");
-		pdev = of_find_device_by_node(np);
-		vd = (struct vpu_device *)platform_get_drvdata(pdev);
-		info->algo_info_ptr[4] = vd->iova_algo_info.m.pa;
-		info->algo_info_ptr[5] = vd->iova_preload_info.m.pa;
-		info->rst_vec[2]   = vd->iova_reset.addr;
-		info->dmem_addr[2] = vd->dmem.res->start;
-		info->imem_addr[2] = vd->imem.res->start;
-		info->iram_addr[2] = vd->iova_iram.addr;
-		info->cmd_addr[2]  = vd->iova_cmd.m.pa;
-		info->log_addr[2]  = vd->iova_work.m.pa + VPU_LOG_OFFSET;
-		info->log_size[2]  = vd->iova_work.m.length;
-	}
-
-	return 0;
-}
-#endif
 EXPORT_SYMBOL(vpu_set_init_info);
 
 int vpu_init_info_remove(void)
@@ -298,9 +162,8 @@ void vpu_drv_get(void)
 	kref_get(&vpu_drv->ref);
 }
 
-static int vpu_init_bin(void)
+static int vpu_init_bin(struct device_node *node)
 {
-	struct device_node *node;
 	uint32_t phy_addr;
 	uint32_t phy_size;
 	uint32_t bin_head_ofs;
@@ -310,15 +173,11 @@ static int vpu_init_bin(void)
 	if (vpu_drv && vpu_drv->bin_va)
 		return 0;
 
-	node = of_find_compatible_node(NULL, NULL, VPU_DTS_NODE"0");
-	probe_info[0].np = node;
-
 	if (of_property_read_u32(node, "bin-phy-addr", &phy_addr) ||
 		of_property_read_u32(node, "bin-size", &phy_size) ||
 		of_property_read_u32(node, "img-head", &bin_head_ofs) ||
 		of_property_read_u32(node, "pre-bin", &bin_preload_ofs)) {
 		pr_info("%s: unable to get vpu firmware.\n", __func__);
-		//return -ENODEV;
 		vpu_drv->vpu_load_image = true;
 		return 0;
 	}
@@ -375,8 +234,6 @@ static int vpu_shared_get(struct platform_device *pdev,
 	kref_init(&vpu_drv->iova_ref);
 
 	if (!vpu_drv->mva_algo) {
-		/*if (vpu_iova_dts(pdev, "algo", &vpu_drv->iova_algo))
-			goto error;*/
 		iova = vpu_iova_alloc(pdev, &vpu_drv->iova_algo);
 		if (!iova)
 			goto error;
@@ -465,7 +322,6 @@ static int vpu_init_dev_mem(struct platform_device *pdev,
 	if (vpu_iova_dts(pdev, "reset-vector", &vd->iova_reset) ||
 		vpu_iova_dts(pdev, "main-prog", &vd->iova_main) ||
 		vpu_iova_dts(pdev, "kernel-lib", &vd->iova_kernel) ||
-		//vpu_iova_dts(pdev, "iram-data", &vd->iova_iram) ||
 		vpu_iova_dts(pdev, "work-buf", &vd->iova_work)) {
 		goto error;
 	}
@@ -534,12 +390,6 @@ static int vpu_probe(struct platform_device *pdev)
 	vd->pd.dev_type = (VPU0 + vd->id);
 	vd->pd.dev_core = vd->id;
 
-#if 0
-	ret = apu_power_device_register(vd->pd.dev_type, pdev);
-	if (ret)
-		dev_info(&pdev->dev, "vpu%d apu_power_device_register: %d\n",
-							vd->pd.dev_type, ret);
-#endif
 	snprintf(vd->name, sizeof(vd->name), "vpu%d", vd->id);
 
 	if (list_empty(&vpu_drv->devs) && vd->id != 0) {
@@ -549,6 +399,31 @@ static int vpu_probe(struct platform_device *pdev)
 			goto out;
 		}
 	}
+
+	if (vd->id >= 0 && vd->id < VPU_NUM_MAX)
+		probe_info[vd->id].np = pdev->dev.of_node;
+
+	if (vd->id == 0) {
+		struct vpu_platform_data *data;
+
+		data = (struct vpu_platform_data *)of_device_get_match_data(vd->dev);
+		if (!data) {
+			pr_info("%s: of_device_get_match_data fail\n", __func__);
+			ret = -EINVAL;
+			goto out;
+		}
+		vpu_drv->core_num = data->core_num;
+
+		ret = vpu_init_bin(pdev->dev.of_node);
+		if (ret) {
+			pr_info("%s: init vpu_core0 %d\n", __func__, ret);
+			goto out;
+		}
+		vpu_init_debug();
+	}
+
+	vpu_cmd_debug("check core_num %d\n", vpu_drv->core_num);
+
 	if (vpu_drv->vpu_load_image) {
 		ret = vpu_lk(vd, pdev);
 		if (ret){
@@ -612,9 +487,6 @@ static int vpu_remove(struct platform_device *pdev)
 {
 	struct vpu_device *vd = platform_get_drvdata(pdev);
 
-#if 0
-	apu_power_device_unregister(vd->pd.dev_type, pdev);
-#endif
 	vpu_exit_dev_debug(pdev, vd);
 	vpu_exit_dev_algo(pdev, vd);
 	vpu_exit_dev_mem(pdev, vd);
@@ -624,10 +496,14 @@ static int vpu_remove(struct platform_device *pdev)
 	return 0;
 }
 
+struct vpu_platform_data vpu_plat_mt8195 = {
+	.core_num = 2,
+};
+
 static const struct of_device_id vpu_of_ids[] = {
-	{.compatible = VPU_DTS_NODE"0",},
-	{.compatible = VPU_DTS_NODE"1",},
-	{}
+	{.compatible = "mediatek,mt8195-vpu_core0", .data = &vpu_plat_mt8195},
+	{.compatible = "mediatek,mt8195-vpu_core1", .data = &vpu_plat_mt8195},
+	{},
 };
 
 static struct platform_driver vpu_plat_drv = {
@@ -651,12 +527,6 @@ static int __init vpu_init(void)
 
 	kref_init(&vpu_drv->ref);
 
-	ret = vpu_init_bin();
-	if (ret)
-		goto error_out;
-
-	vpu_init_debug();
-
 	INIT_LIST_HEAD(&vpu_drv->devs);
 	mutex_init(&vpu_drv->lock);
 
@@ -666,11 +536,6 @@ static int __init vpu_init(void)
 
 	ret = platform_driver_register(&vpu_plat_drv);
 
-	return ret;
-
-error_out:
-	kfree(vpu_drv);
-	vpu_drv = NULL;
 	return ret;
 }
 

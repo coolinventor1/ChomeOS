@@ -46,12 +46,27 @@ static const struct mtk_mdp_driver_data mt8195_mdp_driver_data = {
 	.config_table = mt8195_mdp_mmsys_config_table,
 };
 
+static const struct mtk_mdp_driver_data mt8186_mdp_driver_data = {
+	.mdp_cfg = &mt8186_plat_cfg,
+	.event = mt8186_mdp_event,
+	.event_len = ARRAY_SIZE(mt8186_mdp_event),
+	.comp_data = mt8186_mdp_comp_data,
+	.pipe_info = mt8186_pipe_info,
+	.pipe_info_len = ARRAY_SIZE(mt8186_pipe_info),
+	.format = mt8186_formats,
+	.format_len = ARRAY_SIZE(mt8186_formats),
+	.config_table = mt8186_mdp_mmsys_config_table,
+};
+
 static const struct of_device_id mdp_of_ids[] = {
 	{ .compatible = "mediatek,mt8183-mdp3",
 	  .data = &mt8183_mdp_driver_data,
 	},
 	{ .compatible = "mediatek,mt8195-mdp3",
 	  .data = &mt8195_mdp_driver_data,
+	},
+	{ .compatible = "mediatek,mt8186-mdp3",
+	  .data = &mt8186_mdp_driver_data,
 	},
 	{},
 };
@@ -322,6 +337,7 @@ static int mdp_probe(struct platform_device *pdev)
 #endif
 
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+	dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34));
 
 	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
 	if (ret) {

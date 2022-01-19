@@ -45,6 +45,7 @@ enum mdp_comp_type {
 	MDP_COMP_TYPE_WPEI,
 
 	MDP_COMP_TYPE_RDMA,
+	MDP_COMP_TYPE_AAL,
 	MDP_COMP_TYPE_RSZ,
 	MDP_COMP_TYPE_WROT,
 	MDP_COMP_TYPE_WDMA,
@@ -62,8 +63,9 @@ enum mdp_comp_type {
 	MDP_COMP_TYPE_DRE,
 	MDP_COMP_TYPE_CCORR,
 	MDP_COMP_TYPE_HDR,
-	MDP_COMP_TYPE_AAL,
+
 	MDP_COMP_TYPE_TCC,
+	MDP_COMP_TYPE_MDPOT,
 
 	MDP_COMP_TYPE_EXTO,	/* External path */
 	MDP_COMP_TYPE_DL_PATH1, /* Direct-link path1 */
@@ -77,6 +79,39 @@ enum mdp_comp_type {
 	MDP_COMP_TYPE_COUNT	/* ALWAYS keep at the end */
 };
 
+enum mdp_comp_id {
+	MDP_COMP_NONE = -1,	/* Invalid engine */
+
+	/* ISP */
+	MDP_COMP_WPEI = 0,
+	MDP_COMP_WPEO,			/* 1 */
+	MDP_COMP_WPEI2,			/* 2 */
+	MDP_COMP_WPEO2,			/* 3 */
+	MDP_COMP_ISP_IMGI,		/* 4 */
+	MDP_COMP_ISP_IMG2O,		/* 5 */
+
+	/* MDP */
+	MDP_COMP_CAMIN,		/* 6 */
+	MDP_COMP_CAMIN2,	/* 7 */
+	MDP_COMP_WPEIN,		/* 8 */
+	MDP_COMP_RDMA0,		/* 9 */
+	MDP_COMP_HDR0,		/* 10 */
+	MDP_COMP_AAL0,		/* 11 */
+	MDP_COMP_RSZ0,		/* 12 */
+	MDP_COMP_RSZ1,		/* 13 */
+	MDP_COMP_TDSHP0,	/* 14 */
+	MDP_COMP_COLOR0,    /* 15 */
+	MDP_COMP_MDPOT0,    /* 16 */
+	MDP_COMP_WROT0,		/* 17 */
+	MDP_COMP_WROT1,		/* 18 */
+
+	/* Dummy Engine */
+    MDP_COMP_RSZ2,
+    MDP_COMP_WDMA,
+
+	MDP_MAX_COMP_COUNT	/* ALWAYS keep at the end */
+};
+
 enum mdp_comp_event {
 	RDMA0_SOF,
 	RDMA0_DONE,
@@ -85,6 +120,7 @@ enum mdp_comp_event {
 	TDSHP0_SOF,
 	WROT0_SOF,
 	WROT0_DONE,
+
 	WDMA0_SOF,
 	WDMA0_DONE,
 	RDMA1_SOF,
@@ -100,6 +136,9 @@ enum mdp_comp_event {
 	WROT2_DONE,
 	WROT3_DONE,
 
+	WROT1_SOF,
+	WROT1_DONE,
+/*
 	ISP_P2_0_DONE,
 	ISP_P2_1_DONE,
 	ISP_P2_2_DONE,
@@ -118,7 +157,7 @@ enum mdp_comp_event {
 
 	WPE_DONE,
 	WPE_B_DONE,
-
+*/
 	MDP_MAX_EVENT_COUNT	/* ALWAYS keep at the end */
 };
 

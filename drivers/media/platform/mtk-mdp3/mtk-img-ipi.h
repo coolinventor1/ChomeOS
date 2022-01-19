@@ -218,15 +218,15 @@ struct mdp_fg_data {
 } __packed;
 
 struct mdp_hdr_subfrm {
-	u32 win_size;
-	u32 src;
-	u32 clip_ofst0;
-	u32 clip_ofst1;
-	u32 hist_ctrl_0;
-	u32 hist_ctrl_1;
-	u32 hdr_top;
-	u32 hist_addr;
-} __packed;
+       u32 win_size;
+       u32 src;
+       u32 clip_ofst0;
+       u32 clip_ofst1;
+       u32 hist_ctrl_0;
+       u32 hist_ctrl_1;
+       u32 hdr_top;
+       u32 hist_addr;
+} __attribute__ ((__packed__));
 
 struct mdp_hdr_data {
 	u32 top;
@@ -235,10 +235,10 @@ struct mdp_hdr_data {
 } __packed;
 
 struct mdp_aal_subfrm {
-	u32 src;
-	u32 clip;
-	u32 clip_ofst;
-} __packed;
+       u32 src;
+       u32 clip;
+       u32 clip_ofst;
+} __attribute__ ((__packed__));
 
 struct mdp_aal_data {
 	u32 cfg_main;
@@ -259,7 +259,7 @@ struct mdp_rsz_subfrm {
 	u32 chroma_h_sub_ofst;
 	u32 rsz_switch;
 	u32 merge_cfg;
-} __packed;
+} __attribute__ ((__packed__));
 
 struct mdp_rsz_data {
 	u32 coeff_step_x;
@@ -390,17 +390,12 @@ struct img_compparam {
 	u32 num_subfrms;
 	union {
 		struct mdp_rdma_data rdma;
-		struct mdp_fg_data fg;
 		struct mdp_hdr_data hdr;
 		struct mdp_aal_data aal;
 		struct mdp_rsz_data rsz;
 		struct mdp_tdshp_data tdshp;
 		struct mdp_color_data color;
-		struct mdp_ovl_data ovl;
-		struct mdp_pad_data pad;
-		struct mdp_tcc_data tcc;
 		struct mdp_wrot_data wrot;
-		struct mdp_wdma_data wdma;
 		struct isp_data isp;
 	};
 } __packed;

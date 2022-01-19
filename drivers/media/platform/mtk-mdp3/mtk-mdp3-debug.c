@@ -29,9 +29,11 @@ struct mdp_module_base_va {
 	void __iomem *MDP_COLOR_VA;
 	void __iomem *MDP_AAL_VA;
 	void __iomem *MDP_CCORR_VA;
+	void __iomem *MDP_HDR_VA;
 	void __iomem *MDP_WROT0_VA;
 	void __iomem *MDP_WDMA_VA;
 	void __iomem *SMI_LARB0_VA;
+	void __iomem *SMI_LARB2_VA;
 };
 
 struct RegDef {
@@ -56,8 +58,10 @@ static struct mdp_debug_context g_mdp_debug;
 #define MDP_COLOR_BASE		g_mdp_debug.mdp_mod_base_va.MDP_COLOR_VA
 #define MDP_AAL_BASE		g_mdp_debug.mdp_mod_base_va.MDP_AAL_VA
 #define MDP_CCORR_BASE		g_mdp_debug.mdp_mod_base_va.MDP_CCORR_VA
+#define MDP_HDR_BASE		g_mdp_debug.mdp_mod_base_va.MDP_HDR_VA
 #define MDP_WROT0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_WROT0_VA
 #define MDP_WDMA_BASE		g_mdp_debug.mdp_mod_base_va.MDP_WDMA_VA
+
 
 #define MDP_REG_GET32(addr)	(readl((void *)addr) & 0xffffffff)
 #define MDP_REG_SET32(addr, val)	writel(val, addr)
@@ -113,15 +117,19 @@ static void mdp_init_module_base_VA(void)
 	mod_base_va->MDP_WDMA_VA = mdp_alloc_reference_VA_by_name("mdp3-wdma0");
 	mod_base_va->MDP_TDSHP_VA = mdp_alloc_reference_VA_by_name("mdp3-tdshp0");
 	mod_base_va->MDP_COLOR_VA = mdp_alloc_reference_VA_by_name("mdp3-color0");
+	mod_base_va->MDP_HDR_VA = mdp_alloc_reference_VA_by_name("mdp3-hdr0");
 	mod_base_va->MDP_AAL_VA = mdp_alloc_reference_VA_by_name("mdp3-aal0");
 	mod_base_va->MDP_CCORR_VA = mdp_alloc_reference_VA_by_name("mdp3-ccorr0");
 	mod_base_va->SMI_LARB0_VA =
 		mdp_alloc_reference_VA_by_name("mediatek,larb");
+	mod_base_va->SMI_LARB2_VA =
+		mdp_alloc_reference_VA_by_name("mediatek,larbs");
 }
 
 static void mdp_deinit_module_base_VA(void)
 {
 	struct mdp_module_base_va *mod_base_va = &(g_mdp_debug.mdp_mod_base_va);
+
 
 	mdp_free_module_base_VA(mod_base_va->MDP_RDMA0_VA);
 	mdp_free_module_base_VA(mod_base_va->MDP_RSZ0_VA);
@@ -132,14 +140,17 @@ static void mdp_deinit_module_base_VA(void)
 	mdp_free_module_base_VA(mod_base_va->MDP_COLOR_VA);
 	mdp_free_module_base_VA(mod_base_va->MDP_AAL_VA);
 	mdp_free_module_base_VA(mod_base_va->MDP_CCORR_VA);
+	mdp_free_module_base_VA(mod_base_va->MDP_HDR_VA);
 	mdp_free_module_base_VA(mod_base_va->SMI_LARB0_VA);
+	mdp_free_module_base_VA(mod_base_va->SMI_LARB2_VA);
+
 	memset(mod_base_va, 0, sizeof(struct mdp_module_base_va));
 }
 
 static void mdp_map_mmsys_VA(void)
 {
 	g_mdp_debug.mdp_mmsys_base_va =
-		mdp_alloc_reference_VA_by_name("mediatek,mmsys");
+		mdp_alloc_reference_VA_by_name("mediatek,mdpsys");
 }
 
 static void mdp_unmap_mmsys_VA(void)
@@ -395,7 +406,7 @@ static const char *mdp_get_rsz_state(const uint32_t state)
 		return "";
 	}
 }
-
+#if 0
 static const char *mdp_get_wdma_state(uint32_t state)
 {
 	switch (state) {
@@ -423,7 +434,7 @@ static const char *mdp_get_wdma_state(uint32_t state)
 		return "";
 	}
 }
-
+#endif
 static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 {
 	uint32_t value[17];
@@ -678,7 +689,7 @@ static void mdp_dump_color_common(void __iomem *base, const char *label)
 	    ("COLOR INTERNAL_IP_WIDTH: 0x%08x, INTERNAL_IP_HEIGHT: 0x%08x\n",
 	     value[11], value[12]);
 }
-
+#if 0
 static void mdp_dump_wdma_common(void __iomem *base, const char *label)
 {
 	uint32_t value[56];
@@ -752,7 +763,7 @@ static void mdp_dump_wdma_common(void __iomem *base, const char *label)
 	mdp_err("WDMA suggest: Need SMI help:%d, Need check WDMA config:%d\n",
 		(grep), ((grep == 0) && (isFIFOFull == 1)));
 }
-
+#endif
 static void mdp_dump_rsz(void __iomem *base, const char *label)
 {
 	uint32_t value[11];
@@ -871,7 +882,7 @@ static void mdp_dump_aal(void __iomem *base, const char *label)
 	mdp_err("AAL_TILE_00: 0x%08x, AAL_TILE_01: 0x%08x\n",
 		value[7], value[8]);
 }
-
+#if 0
 static void mdp_dump_ccorr(void __iomem *base, const char *label)
 {
 	uint32_t value[5];
@@ -895,6 +906,32 @@ static void mdp_dump_ccorr(void __iomem *base, const char *label)
 	mdp_err("CCORR_INPUT_COUNT: 0x%08x, CCORR_OUTPUT_COUNT: 0x%08x\n",
 		value[2], value[3]);
 	mdp_err("CCORR_SIZE: 0x%08x\n",
+		value[4]);
+}
+#endif
+static void mdp_dump_hdr(void __iomem *base, const char *label)
+{
+	uint32_t value[5];
+
+	if (!base) {
+		mdp_err("=============== [MDP] %s Status ===============\n",
+			label);
+		mdp_err("%s:base=0!\n", __func__);
+		return;
+	}
+
+	value[0] = MDP_REG_GET32(base + 0x00C);/* MDP_HDR_INTSTA         */
+	value[1] = MDP_REG_GET32(base + 0x010);/* MDP_HDR_STATUS         */
+	value[2] = MDP_REG_GET32(base + 0x024);/* MDP_HDR_INPUT_COUNT    */
+	value[3] = MDP_REG_GET32(base + 0x028);/* MDP_HDR_OUTPUT_COUNT   */
+	value[4] = MDP_REG_GET32(base + 0x030);/* MDP_HDR_SIZE       */
+	mdp_err("=============== [MDP] %s Status ===============\n",
+		label);
+	mdp_err("HDR_INTSTA: 0x%08x, HDR_STATUS: 0x%08x\n",
+		value[0], value[1]);
+	mdp_err("HDR_INPUT_COUNT: 0x%08x, HDR_OUTPUT_COUNT: 0x%08x\n",
+		value[2], value[3]);
+	mdp_err("HDR_SIZE: 0x%08x\n",
 		value[4]);
 }
 
@@ -940,9 +977,9 @@ int32_t mdp_dump_info(uint64_t comp_flag, int log_level)
 	if (inner_id && (comp_flag & (1LL << inner_id)))
 		mdp_dump_aal(MDP_AAL_BASE, "AAL0");
 
-	inner_id = get_comp_inner_id(mdp, MDP_COMP_CCORR0);
+	inner_id = get_comp_inner_id(mdp, MDP_COMP_HDR0);
 	if (inner_id && (comp_flag & (1LL << inner_id)))
-		mdp_dump_ccorr(MDP_CCORR_BASE, "CCORR0");
+		mdp_dump_hdr(MDP_HDR_BASE, "HDR0");
 
 	inner_id = get_comp_inner_id(mdp, MDP_COMP_RSZ0);
 	if (inner_id && (comp_flag & (1LL << inner_id)))
@@ -963,10 +1000,6 @@ int32_t mdp_dump_info(uint64_t comp_flag, int log_level)
 	inner_id = get_comp_inner_id(mdp, MDP_COMP_WROT0);
 	if (inner_id && (comp_flag & (1LL << inner_id)))
 		mdp_dump_rot_common(MDP_WROT0_BASE, "WROT0");
-
-	inner_id = get_comp_inner_id(mdp, MDP_COMP_WDMA);
-	if (inner_id && (comp_flag & (1LL << inner_id)))
-		mdp_dump_wdma_common(MDP_WDMA_BASE, "WDMA");
 
 	return 0;
 }

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19cbb53_389b8309",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-01-19T05:19:55Z",
+      "side": 1,
+      "message": "Why do we need this? Are we planning to do that upstream as well? Then it should be a separate commit.",
+      "revId": "475f1565a5da58fdb942242d97f4fbe56da743bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84aec4d_64d628e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-01-19T05:19:55Z",
+      "side": 1,
+      "message": "This should have been kept as a separate UPSTREAM commit 8a14ded5a8cb7d4146c12f984b5346bffde9b70f",
+      "revId": "475f1565a5da58fdb942242d97f4fbe56da743bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -203,7 +203,7 @@ static struct gdsc gx_gdsc = {
 		.power_on = gx_gdsc_enable,
 	},
 	.pwrsts = PWRSTS_OFF_ON,
-	.flags = CLAMP_IO,
+	.flags = CLAMP_IO | DEFAULT_TRANSITION_DELAY,
 };
 
 static struct gdsc *gpu_cc_sc7180_gdscs[] = {

@@ -1499,7 +1499,7 @@ static struct gdsc bps_gdsc = {
 		.name = "bps_gdsc",
 	},
 	.pwrsts = PWRSTS_OFF_ON,
-	.flags = HW_CTRL,
+	.flags = HW_CTRL | DEFAULT_TRANSITION_DELAY,
 };
 
 static struct gdsc ife_0_gdsc = {
@@ -1508,6 +1508,7 @@ static struct gdsc ife_0_gdsc = {
 		.name = "ife_0_gdsc",
 	},
 	.pwrsts = PWRSTS_OFF_ON,
+	.flags = DEFAULT_TRANSITION_DELAY,
 };
 
 static struct gdsc ife_1_gdsc = {
@@ -1516,6 +1517,7 @@ static struct gdsc ife_1_gdsc = {
 		.name = "ife_1_gdsc",
 	},
 	.pwrsts = PWRSTS_OFF_ON,
+	.flags = DEFAULT_TRANSITION_DELAY,
 };
 
 static struct gdsc ipe_0_gdsc = {
@@ -1524,7 +1526,7 @@ static struct gdsc ipe_0_gdsc = {
 		.name = "ipe_0_gdsc",
 	},
 	.pwrsts = PWRSTS_OFF_ON,
-	.flags = HW_CTRL,
+	.flags = HW_CTRL | DEFAULT_TRANSITION_DELAY,
 };
 
 static struct gdsc titan_top_gdsc = {
@@ -1533,6 +1535,7 @@ static struct gdsc titan_top_gdsc = {
 		.name = "titan_top_gdsc",
 	},
 	.pwrsts = PWRSTS_OFF_ON,
+	.flags = DEFAULT_TRANSITION_DELAY,
 };
 
 static struct clk_hw *cam_cc_sc7180_hws[] = {

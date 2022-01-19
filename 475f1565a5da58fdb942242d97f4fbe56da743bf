@@ -127,6 +127,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b5aad456_004ff3e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2022-01-19T19:15:09Z",
+      "side": 1,
+      "message": "I found the right one. Created a UPSTREAM patch with a single line change with no modification.",
+      "parentUuid": "7916183c_41e01771",
+      "revId": "475f1565a5da58fdb942242d97f4fbe56da743bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6086e16a_9923a54b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

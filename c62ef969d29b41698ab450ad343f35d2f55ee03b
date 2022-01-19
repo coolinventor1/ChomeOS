@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f311fc_042ddca6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-01-19T23:37:08Z",
+      "side": 1,
+      "message": "Sounds OK to me. We don\u0027t use 5.10 kernel for qcom devices. Were you planning on picking this to 5.15? If it gets reverted upstream then we should revert it on 5.15 and figure out how to fix it properly.",
+      "revId": "c62ef969d29b41698ab450ad343f35d2f55ee03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

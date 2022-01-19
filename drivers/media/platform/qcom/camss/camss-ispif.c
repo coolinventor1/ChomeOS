@@ -349,13 +349,13 @@ static int ispif_set_power(struct v4l2_subdev *sd, int on)
 
 		ret = camss_enable_clocks(ispif->nclocks, ispif->clock, dev);
 		if (ret < 0) {
-			pm_runtime_put_sync(dev);
+			//pm_runtime_put_sync(dev);
 			goto exit;
 		}
 
 		ret = ispif_reset(ispif);
 		if (ret < 0) {
-			pm_runtime_put_sync(dev);
+			//pm_runtime_put_sync(dev);
 			camss_disable_clocks(ispif->nclocks, ispif->clock);
 			goto exit;
 		}
@@ -370,7 +370,7 @@ static int ispif_set_power(struct v4l2_subdev *sd, int on)
 			goto exit;
 		} else if (ispif->power_count == 1) {
 			camss_disable_clocks(ispif->nclocks, ispif->clock);
-			pm_runtime_put_sync(dev);
+			//pm_runtime_put_sync(dev);
 		}
 
 		ispif->power_count--;

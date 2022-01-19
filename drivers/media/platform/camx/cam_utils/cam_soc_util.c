@@ -569,7 +569,7 @@ int cam_soc_util_get_option_clk_by_name(struct cam_hw_soc_info *soc_info,
 EXPORT_SYMBOL(cam_soc_util_get_option_clk_by_name);
 
 int cam_soc_util_clk_enable(struct clk *clk, const char *clk_name,
-	int32_t clk_rate)
+	int32_t clk_rate, struct cam_hw_soc_info *soc_info)
 {
 	int rc = 0;
 
@@ -582,7 +582,13 @@ int cam_soc_util_clk_enable(struct clk *clk, const char *clk_name,
 
 	rc = clk_prepare_enable(clk);
 	if (rc) {
-		CAM_ERR(CAM_UTIL, "enable failed for %s: rc(%d)", clk_name, rc);
+		CAM_ERR(CAM_UTIL, "enable failed for %s: rc(%d), retrying", clk_name, rc);
+		rc = pm_runtime_resume(soc_info->dev);
+		CAM_ERR(CAM_UTIL, "pm_runtime_resume rc(%d)", rc);
+		rc = clk_prepare_enable(clk);
+		if (rc)
+			CAM_ERR(CAM_UTIL, "enable failed for %s: rc(%d) ", clk_name, rc);
+
 		return rc;
 	}
 
@@ -637,7 +643,7 @@ int cam_soc_util_clk_enable_default(struct cam_hw_soc_info *soc_info,
 	for (i = 0; i < soc_info->num_clk; i++) {
 		rc = cam_soc_util_clk_enable(soc_info->clk[i],
 			soc_info->clk_name[i],
-			soc_info->clk_rate[apply_level][i]);
+			soc_info->clk_rate[apply_level][i], soc_info);
 		if (rc)
 			goto clk_disable;
 		if (soc_info->cam_cx_ipeak_enable) {
@@ -1445,7 +1451,7 @@ void cam_soc_util_power_domain_disable_default(
 {
 	if (soc_info->dev) {
 		dev_pm_genpd_set_performance_state(soc_info->dev, 0);
-		pm_runtime_put(soc_info->dev);
+		pm_runtime_put_sync(soc_info->dev);
 	}
 }
 EXPORT_SYMBOL(cam_soc_util_power_domain_disable_default);
@@ -1507,7 +1513,7 @@ int cam_soc_util_power_domain_enable_default(
 		rc = pm_runtime_get_sync(soc_info->dev);
 		if (rc < 0) {
 			CAM_ERR(CAM_UTIL, "pd enable failed");
-			pm_runtime_put(soc_info->dev);
+			pm_runtime_put_sync(soc_info->dev);
 			dev_pm_genpd_set_performance_state(soc_info->dev, 0);
 			return rc;
 		}

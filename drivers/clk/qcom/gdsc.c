@@ -44,7 +44,7 @@
 #define RETAIN_MEM		BIT(14)
 #define RETAIN_PERIPH		BIT(13)
 
-#define TIMEOUT_US		500
+#define TIMEOUT_US		1000
 
 #define domain_to_gdsc(domain) container_of(domain, struct gdsc, pd)
 
@@ -148,6 +148,19 @@ static int gdsc_toggle_logic(struct gdsc *sc, enum gdsc_status status)
 	}
 
 	ret = gdsc_poll_status(sc, status);
+	if (ret) {
+		ret = gdsc_poll_status(sc, status);
+		pr_err("Polled for next time\n");
+	}
+
+	if (!strcmp((&sc->pd)->name, "titan_top_gdsc")) {
+		unsigned int regval, regval1;
+
+		regmap_read(sc->regmap, 0xB134, &regval);
+		regmap_read(sc->regmap, 0xB138, &regval1);
+		pr_err("DEBUG: %s... Titan_top_gdsc 0x%x, Titan_top_cfg_gdsc 0x%x\n", __func__, regval, regval1);
+	}
+
 	WARN(ret, "%s status stuck at 'o%s'", sc->pd.name, status ? "ff" : "n");
 	return ret;
 }
@@ -279,6 +292,7 @@ static int gdsc_disable(struct generic_pm_domain *domain)
 	struct gdsc *sc = domain_to_gdsc(domain);
 	int ret;
 
+	//pr_err("DEBUG: %s.................. \n", __func__);
 	if (sc->pwrsts == PWRSTS_ON)
 		return gdsc_assert_reset(sc);
 
@@ -302,8 +316,8 @@ static int gdsc_disable(struct generic_pm_domain *domain)
 
 	if (sc->pwrsts & PWRSTS_OFF)
 		gdsc_clear_mem_on(sc);
-
 	ret = gdsc_toggle_logic(sc, GDSC_OFF);
+        //pr_err("DEBUG: %s[%d].......... ret %d\n", __func__, __LINE__, ret);
 	if (ret)
 		return ret;
 

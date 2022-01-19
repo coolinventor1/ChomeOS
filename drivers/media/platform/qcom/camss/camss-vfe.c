@@ -1294,7 +1294,7 @@ error_reset:
 	camss_disable_clocks(vfe->nclocks, vfe->clock);
 
 error_clocks:
-	pm_runtime_put_sync(vfe->camss->dev);
+	//pm_runtime_put_sync(vfe->camss->dev);
 
 error_pm_runtime_get:
 	camss_pm_domain_off(vfe->camss, vfe->id);

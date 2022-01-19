@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55455519_bf2eb905",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2022-01-19T18:36:42Z",
+      "side": 1,
+      "message": "We need to make the other SW follow this change. I thought it\u0027s probably batter to do it in v5.15. Filed b:215381232.",
+      "parentUuid": "c19cbb53_389b8309",
+      "revId": "475f1565a5da58fdb942242d97f4fbe56da743bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a84aec4d_64d628e5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-19T05:19:55Z",
       "side": 1,
       "message": "This should have been kept as a separate UPSTREAM commit 8a14ded5a8cb7d4146c12f984b5346bffde9b70f",
+      "revId": "475f1565a5da58fdb942242d97f4fbe56da743bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d68180_0866ddda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2022-01-19T18:36:42Z",
+      "side": 1,
+      "message": "In the upstream, this was included in a \"Merge tag \u0027mfd-next-5.14\u0027 of git://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd\", which has many other changes. If we do BACKPORT the bulk patch, it\u0027s going to be lots of modification (removal) just for the single line we need. So, I put this in this CL.\n\nIf this isn\u0027t suitable, can you suggest what we should do for this single line change?",
+      "parentUuid": "a84aec4d_64d628e5",
       "revId": "475f1565a5da58fdb942242d97f4fbe56da743bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

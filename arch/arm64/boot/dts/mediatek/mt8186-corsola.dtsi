@@ -24,6 +24,17 @@
 		mmc1 = &mmc1;
 		rdma1 = &rdma1;
 		serial0 = &uart0;
+		mdp3_rdma0 = &mdp3_rdma0;
+		mdp3_hdr0 = &mdp3_hdr0;
+		mdp3_aal0 = &mdp3_aal0;
+		mdp3_rsz0 = &mdp3_rsz0;
+		mdp3_rsz1 = &mdp3_rsz1;
+		mdp3_tdshp0 = &mdp3_tdshp0;
+		mdp3_color0 = &mdp3_color0;
+		mdp3_wrot0 = &mdp3_wrot0;
+		mdp3_wrot1 = &mdp3_wrot1;
+		mdp3_mdpot0 = &mdp3_mdpot0;
+		mdp3_mutex0 = &mdp3_mutex0;
 	};
 
 	backlight_lcd0: backlight_lcd0 {

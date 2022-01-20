@@ -2235,6 +2235,7 @@
 			#size-cells = <0>;
 		};
 
+		/* TODO: this isn't part of the SoC so doesn't belong here */
 		max98360a: audio-codec-0 {
 			compatible = "maxim,max98360a";
 			pinctrl-names = "default";
@@ -4082,17 +4083,6 @@
 			#interrupt-cells = <2>;
 			gpio-ranges = <&tlmm 0 0 175>;
 			wakeup-parent = <&pdc>;
-
-			amp_en: amp-en {
-				pinmux {
-					pins = "gpio63";
-					function = "gpio";
-				};
-				pinconf {
-					pins = "gpio63";
-					bias-pull-down;
-				};
-			};
 
 			pcie1_default_state: pcie1-default-state {
 				clkreq {

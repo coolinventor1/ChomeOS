@@ -70,6 +70,24 @@
       "parentUuid": "fa5819d6_7e037dde",
       "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f2d28a_1955ca72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001073
+      },
+      "writtenOn": "2022-01-20T17:18:48Z",
+      "side": 1,
+      "message": "Thanks Steve and Miguel. To summarize, FROMLIST should only be used infrequently, and should only be used in cases where something is about to land upstream, but we need to get it in urgently. \n\nThere\u0027s a recurring problem where we get FROMLIST patches for things that never land upstream. This has created a lot of tech debt and is not sustainable.",
+      "parentUuid": "8c35f80f_fe56e83d",
+      "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

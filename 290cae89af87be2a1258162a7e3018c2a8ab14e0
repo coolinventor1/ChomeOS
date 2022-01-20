@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981e0210_b1393eae",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-chromebook.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-20T19:01:01Z",
+      "side": 1,
+      "message": "I\u0027ve been finding that some of these new settings are causing instability, at least on Kevin (which is why I haven\u0027t refreshed this patchset in a while). I think I\u0027ll hold off on adding these to the dtsi for now.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 49
+      },
+      "revId": "290cae89af87be2a1258162a7e3018c2a8ab14e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

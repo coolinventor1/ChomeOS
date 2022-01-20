@@ -35,6 +35,8 @@ MODULE_ALIAS("devname:plat-irq-forward");
 static LIST_HEAD(level_triggered_irqs);
 static LIST_HEAD(edge_triggered_irqs);
 
+static DEFINE_SPINLOCK(gpe_spinlock);
+static LIST_HEAD(gpes_list);
 
 static int plat_irq_forward_unmask_handler_level(int irq, void *data)
 {
@@ -179,7 +181,8 @@ static int plat_irq_forward_set_edge_trigger(void *data,
 }
 
 
-int platform_set_irqs_ioctl_level_trigger(uint32_t irq_number_host, void *data)
+int platform_set_irqs_ioctl_level_trigger(uint32_t irq_number_host, void *data,
+					  bool no_trigger)
 {
 	struct plat_irq_forward_level_triggered *level_irq = kzalloc(
 		sizeof(struct plat_irq_forward_level_triggered), GFP_KERNEL);
@@ -190,6 +193,9 @@ int platform_set_irqs_ioctl_level_trigger(uint32_t irq_number_host, void *data)
 	level_irq->unmask = NULL;
 	level_irq->is_masked = true;
 	list_add(&(level_irq->list), &level_triggered_irqs);
+
+	if (no_trigger)
+		return 0;
 
 	return plat_irq_forward_set_level_trigger(data, irq_number_host,
 						  level_irq);
@@ -242,10 +248,12 @@ int plat_irq_forward_ioctl(void *device_data, unsigned long arg)
 	if (IS_ERR(data))
 		return PTR_ERR(data);
 
-	switch (hdr.action_flags) {
+	switch (hdr.action_flags & PLAT_IRQ_FORWARD_SET_MASK) {
 	case PLAT_IRQ_FORWARD_SET_LEVEL_TRIGGER_EVENTFD:
 		return platform_set_irqs_ioctl_level_trigger(
-				hdr.irq_number_host, data);
+				hdr.irq_number_host, data,
+				hdr.action_flags &
+					PLAT_IRQ_FORWARD_SET_LEVEL_NO_TRIGGER);
 	case PLAT_IRQ_FORWARD_SET_LEVEL_UNMASK_EVENTFD:
 		return platform_set_irqs_ioctl_level_unmask(
 				hdr.irq_number_host, data);
@@ -260,6 +268,160 @@ int plat_irq_forward_ioctl(void *device_data, unsigned long arg)
 	return 0;
 }
 
+static u32 gpe_forward_handler_level(acpi_handle dev, u32 gpe, void *data)
+{
+	struct gpe_fwd *gf = data;
+	struct plat_irq_forward_level_triggered *l = gf->level;
+	unsigned long flags;
+
+	spin_lock_irqsave(&(l->spinlock), flags);
+	disable_irq_nosync(l->irq_num);
+	l->is_masked = true;
+	spin_unlock_irqrestore(&(l->spinlock), flags);
+
+	eventfd_signal(gf->trigger, 1);
+
+	return ACPI_INTERRUPT_HANDLED;
+}
+
+static struct gpe_fwd *gpe_fwd_find(uint32_t gpe)
+{
+	struct gpe_fwd *cur, *gf = NULL;
+	unsigned long flags;
+
+	spin_lock_irqsave(&gpe_spinlock, flags);
+	list_for_each_entry(cur, &gpes_list, list) {
+		if (cur->gpe == gpe) {
+			gf = cur;
+			break;
+		}
+	}
+	spin_unlock_irqrestore(&gpe_spinlock, flags);
+
+	return gf;
+}
+
+static inline void gpe_fwd_del(uint32_t gpe)
+{
+	struct gpe_fwd *gf, *tmp;
+	unsigned long flags;
+
+	spin_lock_irqsave(&gpe_spinlock, flags);
+	list_for_each_entry_safe(gf, tmp, &gpes_list, list) {
+		if (gf->gpe == gpe) {
+			acpi_disable_gpe(NULL, gf->gpe);
+			acpi_remove_gpe_handler(NULL, gpe,
+						&gpe_forward_handler_level);
+			eventfd_ctx_put(gf->trigger);
+			list_del(&gf->list);
+			kfree(gf);
+			break;
+		}
+	}
+	spin_unlock_irqrestore(&gpe_spinlock, flags);
+}
+
+static int gpe_set_ioctl_trigger(uint32_t gpe, uint32_t sci, void *data)
+{
+	struct plat_irq_forward_level_triggered *cur, *level = NULL;
+	int32_t fd = *(int32_t *)data;
+	struct eventfd_ctx *trigger;
+	struct gpe_fwd *gf;
+	unsigned long flags;
+	acpi_status status;
+	int ret = 0;
+
+	if (fd < 0)
+		return -ENXIO;
+
+	// We must already have a trigger for the SCI before we add a GPE
+	list_for_each_entry(cur, &level_triggered_irqs, list) {
+		if (cur->irq_num == sci) {
+			level = cur;
+			break;
+		}
+	}
+
+	if (level == NULL)
+		return -ENXIO;
+
+	gf = gpe_fwd_find(gpe);
+	if (gf) {
+		return -EEXIST;
+	}
+
+	gf = kzalloc(sizeof(struct gpe_fwd), GFP_KERNEL);
+	if (!gf)
+		return -ENOMEM;
+
+	trigger = eventfd_ctx_fdget(fd);
+	if (IS_ERR(trigger)) {
+		ret = PTR_ERR(trigger);
+		goto free;
+	}
+
+	status = acpi_install_gpe_raw_handler(NULL, gpe,
+					      ACPI_GPE_LEVEL_TRIGGERED,
+					      &gpe_forward_handler_level, gf);
+	if (ACPI_FAILURE(status)) {
+		ret = -EINVAL;
+		goto trigger;
+	}
+
+	status = acpi_enable_gpe(NULL, gpe);
+	if (ACPI_FAILURE(status)) {
+		ret = -EINVAL;
+		goto gpe_handler;
+	}
+
+	gf->gpe = gpe;
+	gf->level = level;
+	gf->trigger = trigger;
+
+	spin_lock_irqsave(&gpe_spinlock, flags);
+	list_add(&gf->list, &gpes_list);
+	spin_unlock_irqrestore(&gpe_spinlock, flags);
+
+	return 0;
+
+gpe_handler:
+	acpi_remove_gpe_handler(NULL, gpe, &gpe_forward_handler_level);
+trigger:
+	eventfd_ctx_put(trigger);
+free:
+	kfree(gf);
+	return ret;
+}
+
+int gpe_forward_ioctl(void *device_data, unsigned long arg)
+{
+	struct gpe_forward_set hdr;
+	unsigned long minsz;
+	u8 *data = NULL;
+
+	minsz = offsetofend(struct gpe_forward_set, count);
+
+	if (copy_from_user(&hdr, (void __user *)arg, minsz))
+		return -EFAULT;
+
+	data = memdup_user((void __user *)(arg + minsz), sizeof(int32_t));
+	if (IS_ERR(data))
+		return PTR_ERR(data);
+
+	switch (hdr.action_flags) {
+	case ACPI_GPE_FORWARD_SET_TRIGGER_EVENTFD:
+		return gpe_set_ioctl_trigger(hdr.gpe_host_nr, hdr.sci_host_nr,
+					     data);
+	case ACPI_GPE_FORWARD_CLEAR_TRIGGER_EVENTFD:
+		gpe_fwd_del(hdr.gpe_host_nr);
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 /**
  * Platform IRQ Forwarding fd, /dev/plat-irq-forward
  */
@@ -271,6 +433,9 @@ static long plat_irq_forward_fops_unl_ioctl(struct file *filep,
 	switch (cmd) {
 	case PLAT_IRQ_FORWARD_SET:
 		ret = (long) plat_irq_forward_ioctl(filep, arg);
+		break;
+	case ACPI_GPE_FORWARD_SET:
+		ret = (long) gpe_forward_ioctl(filep, arg);
 		break;
 	default:
 		ret = -EINVAL;

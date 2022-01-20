@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c878e00_b3f014d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-01-20T19:10:56Z",
+      "side": 1,
+      "message": "Yunfei, given the number of patches here, we feel this should be discussed upstream first. \n\n- Did you already send these patches to mailing list for review for upstreaming purpose?\n- Also, do you have dedicate bug for these patches to track this for upstreaming purpose? As you know, we are maintaining current version and status of patches and thank you for your contribution doing that in previous platforms. \n\n",
+      "revId": "5b13d8285027404e5fb6467508d4fff49b1efbb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

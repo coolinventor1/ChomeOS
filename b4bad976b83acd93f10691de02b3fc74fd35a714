@@ -34,6 +34,24 @@
       "parentUuid": "e0a32ac7_367cbac0",
       "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa5819d6_7e037dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-01-20T01:14:00Z",
+      "side": 1,
+      "message": "Hi Steve,\nFor these patch still in reviewing, not in maintainer\u0027s branch. Change it from FROMLIST to CHROMIUM?",
+      "parentUuid": "42ce445c_fa125633",
+      "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

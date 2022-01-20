@@ -883,12 +883,6 @@
 			};
 		};
 
-		sound: sound {
-		};
-
-		wcd938x: codec {
-		};
-
 		sdhc_1: sdhci@7c4000 {
 			compatible = "qcom,sc7280-sdhci", "qcom,sdhci-msm-v5";
 			status = "disabled";
@@ -4287,31 +4281,6 @@
 				function = "qup07";
 			};
 
-			sec_mi2s_active: sec-mi2s-active {
-					sclk {
-							pins = "gpio106";
-							function = "mi2s1_sck";
-							drive-strength = <16>;
-							bias-disable;
-							output-high;
-					};
-
-					ws {
-							pins = "gpio108";
-							function = "mi2s1_ws";
-							drive-strength = <16>;
-							output-high;
-					};
-
-					data0 {
-							pins = "gpio107";
-							function = "mi2s1_data0";
-							drive-strength = <16>;
-							bias-disable;
-							output-high;
-					};
-			};
-
 			sdc1_on: sdc1-on {
 				clk {
 					pins = "sdc1_clk";
@@ -5714,5 +5683,3 @@
 			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>;
 	};
 };
-
-#include "sc7280-audio.dtsi"

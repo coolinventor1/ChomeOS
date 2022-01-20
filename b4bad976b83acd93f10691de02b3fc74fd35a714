@@ -88,6 +88,24 @@
       "parentUuid": "8c35f80f_fe56e83d",
       "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058e6f39_0fc5cafd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115680
+      },
+      "writtenOn": "2022-01-20T18:15:05Z",
+      "side": 1,
+      "message": "+1 to Steve\u0027s -2. \n\nEvery FROMLIST (or CHROMIUM) CL should be an exception, not the norm.\nIf there\u0027s a concern with the review/landing upstream, we should talk\nabout it separately.",
+      "parentUuid": "20f2d28a_1955ca72",
+      "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

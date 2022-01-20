@@ -33,6 +33,24 @@
       "message": "Hi, could you review this series and the cherry-picks?\nPlease use this script to CR+2.\n ",
       "revId": "9dcebd83bc95e99f340852f0f230202b35e1169c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d451a7_8bba4089",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-01-20T09:13:00Z",
+      "side": 1,
+      "message": "for cl in 3397205 3397206 3397208 3397209 3397210 3398098 3398099 3398326 3398368 3398422 3398423 3398424 3398425 3400565 3400566 3400567 3400568 3401017 3401018 3401019; do echo gerrit label-v $cq 2; done",
+      "parentUuid": "bfa3608c_0a9d9db0",
+      "revId": "9dcebd83bc95e99f340852f0f230202b35e1169c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

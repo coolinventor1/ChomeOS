@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07cd0ac_7271b2aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-01-20T03:15:48Z",
+      "side": 1,
+      "message": "Can we test if this patch won\u0027t cause watchdog issue like https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3312139?",
+      "revId": "499605f283c0f52019813fa0e57e64863163b4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

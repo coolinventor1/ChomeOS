@@ -111,8 +111,6 @@ static void mtk_drm_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 	if (!crtc->dev)
 		DRM_WARN("crtc 0x%px already free!!!! %s %d\n", crtc, __func__, __LINE__);
 
-	drm_crtc_handle_vblank(&mtk_crtc->base);
-
 	spin_lock_irqsave(&crtc->dev->event_lock, flags);
 	if (!mtk_crtc->config_updating && mtk_crtc->pending_needs_vblank) {
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
@@ -333,6 +331,8 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 
 	mtk_crtc->cmdq_vblank_cnt = 0;
 	wake_up(&mtk_crtc->cb_blocking_queue);
+
+	mtk_drm_finish_page_flip(mtk_crtc);
 }
 #endif
 
@@ -641,7 +641,7 @@ static void mtk_crtc_ddp_irq(void *data)
 	if (!priv->data->shadow_register)
 		mtk_crtc_ddp_config(crtc, NULL);
 #endif
-	mtk_drm_finish_page_flip(mtk_crtc);
+	drm_crtc_handle_vblank(&mtk_crtc->base);
 }
 
 static int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)

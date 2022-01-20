@@ -16,6 +16,24 @@
       "message": "stevecho@ PTAL\n\nWhy so many FROMLIST patches? We want FROMGIT or UPSTREAM.\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you",
       "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ce445c_fa125633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-01-20T00:00:00Z",
+      "side": 1,
+      "message": "Yunfei, change looks fine to us. But we would want to avoid FROMLIST as much as possible. We have been running into issues where it was not followed up after FROMLIST changes. There needs to be special justification to land FROMLIST change. \n\nWe had internal discussion again within video/graphics team, I checked that our consensus is has to be -2 for FROMLIST changes. Note that we have the same policy with other vendors for many years.\n\nOther senior members at my team doesn\u0027t allow me to approve FROMLIST changes. My understanding is that this policy is once again checked with our director level as well.\n\nMiguel, feel free to chime in as well regarding our policy.",
+      "parentUuid": "e0a32ac7_367cbac0",
+      "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

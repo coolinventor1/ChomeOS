@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "102e5444_70c7136b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2022-01-20T07:06:04Z",
+      "side": 1,
+      "message": "normal case\n1. mtk_drm_crtc_finish_page_flip handel page flip event and set\nmtk_crtc-\u003eevent to null\n2. set mtk_crtc-\u003epending_needs_vblank to false\n3. mtk_drm_crtc_finish_page_flip will never run if no new atomic commit\n\nng case\n1. run step 1 of normal case\n2. run step 1 again before set mtk_crtc-\u003epending_needs_vblank to false\nthen null pointer access issue happen\n\nmove spin_lock_irqsave out from mtk_drm_crtc_finish_page_flip to\nprotect mtk_drm_crtc_finish_page_flip run again before\npending_needs_vblank set to false.",
+      "parentUuid": "9d93e344_d6e56771",
+      "revId": "499605f283c0f52019813fa0e57e64863163b4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f07cd0ac_7271b2aa",

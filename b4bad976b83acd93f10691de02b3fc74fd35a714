@@ -52,6 +52,24 @@
       "parentUuid": "42ce445c_fa125633",
       "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c35f80f_fe56e83d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-01-20T16:56:33Z",
+      "side": 1,
+      "message": "Hi Yunfei, as Miguel suggested, we recommend FROMGIT and UPSTREAM. \n\nCHROMIUM also has been causing similar issues.\n\nPlease help to follow up with other changes too. \n\nIf you do have urgent need \u0026 business justification for specific change to be FROMLIST or CHROMIUM, please file a bug or send us an email to discuss us in advance. We might be able to approve based on specific case.",
+      "parentUuid": "fa5819d6_7e037dde",
+      "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

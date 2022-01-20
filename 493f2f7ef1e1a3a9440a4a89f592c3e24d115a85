@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c7b08f_38850396",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-20T19:17:37Z",
+      "side": 1,
+      "message": "Sure. No Qualcomm devices are currently targeting 4.14 but it\u0027s fine to take this to make the bot happy.",
+      "revId": "493f2f7ef1e1a3a9440a4a89f592c3e24d115a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

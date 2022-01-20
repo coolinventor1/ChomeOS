@@ -16,6 +16,23 @@
       "message": "This is an exact CP of https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3388582, IDK why seanbot flagged this one.",
       "revId": "9dcebd83bc95e99f340852f0f230202b35e1169c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa3608c_0a9d9db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-01-20T09:12:42Z",
+      "side": 1,
+      "message": "Hi, could you review this series and the cherry-picks?\nPlease use this script to CR+2.\n ",
+      "revId": "9dcebd83bc95e99f340852f0f230202b35e1169c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

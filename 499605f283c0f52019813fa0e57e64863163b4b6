@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b572381_f927cce1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2022-01-20T05:39:48Z",
+      "side": 1,
+      "message": "add more log in next version",
+      "parentUuid": "5799189a_85d92151",
+      "revId": "499605f283c0f52019813fa0e57e64863163b4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f07cd0ac_7271b2aa",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c9c895_6ef3be8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2022-01-20T05:39:48Z",
+      "side": 1,
+      "message": "the original mtk_drm_crtc_finish_page_flip is locate in mtk_drm_crtc_finish_page_flip\nwe just move the spine lock into mtk_drm_finish_page_flip.",
+      "parentUuid": "f07cd0ac_7271b2aa",
+      "revId": "499605f283c0f52019813fa0e57e64863163b4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a329b71_c5bc4126",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-01-20T03:20:06Z",
       "side": 1,
       "message": "unused variable \u0027flags\u0027",
+      "revId": "499605f283c0f52019813fa0e57e64863163b4b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9330cb36_7f8efc61",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2022-01-20T05:39:48Z",
+      "side": 1,
+      "message": "removed in next version",
+      "parentUuid": "1a329b71_c5bc4126",
       "revId": "499605f283c0f52019813fa0e57e64863163b4b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

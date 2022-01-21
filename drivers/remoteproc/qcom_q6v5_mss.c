@@ -1098,7 +1098,7 @@ static int q6v5_mba_load(struct q6v5 *qproc)
 
 	ret = q6v5proc_reset(qproc);
 	if (ret)
-		goto reclaim_mba;
+		goto halt_axi_ports;
 
 	ret = q6v5_rmb_mba_wait(qproc, 0, 5000);
 	if (ret == -ETIMEDOUT) {
@@ -1124,7 +1124,6 @@ halt_axi_ports:
 	q6v5proc_disable_qchannel(qproc, qproc->halt_map, qproc->qaccept_cx);
 	q6v5proc_disable_qchannel(qproc, qproc->halt_map, qproc->qaccept_axi);
 	mba_load_err = true;
-reclaim_mba:
 	xfermemop_ret = q6v5_xfer_mem_ownership(qproc, &qproc->mba_perm, true,
 						false, qproc->mba_phys,
 						qproc->mba_size);
@@ -1981,23 +1980,23 @@ static int q6v5_probe(struct platform_device *pdev)
 	qproc->mba_perm = BIT(QCOM_SCM_VMID_HLOS);
 	qcom_add_glink_subdev(rproc, &qproc->glink_subdev, "mpss");
 	qcom_add_smd_subdev(rproc, &qproc->smd_subdev);
-	qcom_add_ssr_subdev(rproc, &qproc->ssr_subdev, "mpss");
 	qproc->sysmon = qcom_add_sysmon_subdev(rproc, "modem", 0x12);
 	if (IS_ERR(qproc->sysmon)) {
 		ret = PTR_ERR(qproc->sysmon);
 		goto remove_subdevs;
 	}
+	qcom_add_ssr_subdev(rproc, &qproc->ssr_subdev, "mpss");
 
 	ret = rproc_add(rproc);
 	if (ret)
-		goto remove_sysmon_subdev;
+		goto remove_ssr_subdev;
 
 	return 0;
 
-remove_sysmon_subdev:
+remove_ssr_subdev:
+	qcom_remove_ssr_subdev(rproc, &qproc->ssr_subdev);
 	qcom_remove_sysmon_subdev(qproc->sysmon);
 remove_subdevs:
-	qcom_remove_ssr_subdev(rproc, &qproc->ssr_subdev);
 	qcom_remove_smd_subdev(rproc, &qproc->smd_subdev);
 	qcom_remove_glink_subdev(rproc, &qproc->glink_subdev);
 detach_proxy_pds:

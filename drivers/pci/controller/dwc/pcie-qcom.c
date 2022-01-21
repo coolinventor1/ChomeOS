@@ -73,6 +73,9 @@
 
 #define PCIE20_PARF_Q2A_FLUSH			0x1AC
 
+#define PCIE20_PARF_PM_STTS                     0x24
+#define PCIE20_PARF_PM_CTRL			0x20
+
 #define PCIE20_MISC_CONTROL_1_REG		0x8BC
 #define DBI_RO_WR_EN				1
 
@@ -97,10 +100,19 @@
 
 #define DEVICE_TYPE_RC				0x4
 
+#define PCIE20_CAP (0x70)
+#define PCIE20_CAP_LINKCAP (PCIE20_CAP + 0xc)
+
+#define PCIE_CAP_ASPM_L0S (BIT(10))
+#define PCIE_CAP_ASPM_L1 (BIT(11))
+
+#define CORE_CLK_2AUX_CLK_MUX_DIS (BIT(3))
+
 #define QCOM_PCIE_2_1_0_MAX_SUPPLY	3
 #define QCOM_PCIE_2_1_0_MAX_CLOCKS	5
 
 #define QCOM_PCIE_CRC8_POLYNOMIAL (BIT(2) | BIT(1) | BIT(0))
+
 
 struct qcom_pcie_resources_2_1_0 {
 	struct clk_bulk_data clks[QCOM_PCIE_2_1_0_MAX_CLOCKS];
@@ -209,6 +221,8 @@ struct qcom_pcie {
 };
 
 #define to_qcom_pcie(x)		dev_get_drvdata((x)->dev)
+
+static void qcom_pcie_config_aspm(struct qcom_pcie *pcie);
 
 static void qcom_ep_reset_assert(struct qcom_pcie *pcie)
 {
@@ -1256,6 +1270,11 @@ static int qcom_pcie_init_2_7_0(struct qcom_pcie *pcie)
 	val |= BIT(4);
 	writel(val, pcie->parf + PCIE20_PARF_MHI_CLOCK_RESET_CTRL);
 
+	/* Clear PARF PM control bit to enter L1 state */
+	val = readl(pcie->parf + PCIE20_PARF_PM_CTRL);
+	val &= ~BIT(5);
+	writel(val, pcie->parf + PCIE20_PARF_PM_CTRL);
+
 	if (IS_ENABLED(CONFIG_PCI_MSI)) {
 		val = readl(pcie->parf + PCIE20_PARF_AXI_MSTR_WR_ADDR_HALT);
 		val |= BIT(31);
@@ -1406,6 +1425,8 @@ static int qcom_pcie_host_init(struct pcie_port *pp)
 			goto err;
 	}
 
+	qcom_pcie_config_aspm(pcie);
+
 	return 0;
 
 err:
@@ -1525,6 +1546,69 @@ static const struct dw_pcie_ops dw_pcie_ops = {
 	.start_link = qcom_pcie_start_link,
 };
 
+static void qcom_pcie_config_aspm(struct qcom_pcie *pcie)
+{
+	u32 reg, val;
+	struct dw_pcie *pci = pcie->pci;
+	u32 l1ss_cap_id_offset, l1ss_cap_offset;
+
+	/* enable write access to DBI register space */
+	dw_pcie_dbi_ro_wr_en(pci);
+
+	reg = dw_pcie_readl_dbi(pci, PCIE20_CAP_LINKCAP);
+	reg >>= 10;
+
+	if (reg & PCI_EXP_LNKCTL_ASPM_L0S) {
+		val = dw_pcie_readl_dbi(pci, PCIE20_CAP_LINKCAP);
+		val |= PCIE_CAP_ASPM_L0S;
+		dw_pcie_writel_dbi(pci, PCIE20_CAP_LINKCAP, val);
+		dev_err(pci->dev, "ASPM configured for L0s");
+	} else
+		dev_err(pci->dev, "L0s doesnt support");
+
+	if (reg & PCI_EXP_LNKCTL_ASPM_L1) {
+		val = dw_pcie_readl_dbi(pci, PCIE20_CAP_LINKCAP);
+		val |= PCIE_CAP_ASPM_L1;
+		dw_pcie_writel_dbi(pci, PCIE20_CAP_LINKCAP, val);
+		dev_err(pci->dev, "ASPM configured for L1");
+	} else
+		dev_err(pci->dev, "L1 doesnt support");
+
+	l1ss_cap_id_offset = dw_pcie_find_ext_capability(pci, PCI_EXT_CAP_ID_L1SS);
+	if (!l1ss_cap_id_offset) {
+		dev_err(pci->dev,
+			 "PCIe:L1ss capability register not found\n");
+		goto done;
+	}
+
+	l1ss_cap_offset = l1ss_cap_id_offset + PCI_L1SS_CAP;
+
+	dev_err(pci->dev, " Debug logs DBI Register 0x%x\n", l1ss_cap_offset);
+
+	reg = dw_pcie_readl_dbi(pci, l1ss_cap_offset);
+
+	if (!(reg & PCI_L1SS_CAP_PCIPM_L1_2) &&
+		!(reg & PCI_L1SS_CAP_PCIPM_L1_1) &&
+		!(reg & PCI_L1SS_CAP_ASPM_L1_2) &&
+		!(reg & PCI_L1SS_CAP_ASPM_L1_1)) {
+		dev_err(pci->dev, " L1ss not supported\n");
+		goto done;
+	}
+
+	dev_err(pci->dev, " L1ss configured \n");
+	//reg |= (1 << 16) | (9 << 19);
+	dw_pcie_writel_dbi(pci, l1ss_cap_offset, reg);
+
+	/* Enable AUX clk and Core clk async for L1SS */
+	val = readl(pcie->parf + PCIE20_PARF_SYS_CTRL);
+	val &= ~CORE_CLK_2AUX_CLK_MUX_DIS;
+	writel(val, pcie->parf + PCIE20_PARF_SYS_CTRL);
+
+done:
+	/* disable write access to RO register */
+	dw_pcie_dbi_ro_wr_dis(pci);
+}
+
 static int qcom_pcie_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -1615,6 +1699,107 @@ err_pm_runtime_put:
 
 	return ret;
 }
+
+static int qcom_pcie_send_pme_turnoff_msg(struct qcom_pcie *pcie)
+{
+	int ret = 0;
+	u32 val = 0, poll_val = 0;
+	uint64_t l23_rdy_poll_timeout = 100000;
+	struct dw_pcie *pci = pcie->pci;
+	struct device *dev = pci->dev;
+
+	val = readl(pcie->elbi + PCIE20_ELBI_SYS_CTRL);
+	val |= BIT(4);
+	writel(val, pcie->elbi + PCIE20_ELBI_SYS_CTRL);
+
+	ret = readl_poll_timeout((pcie->parf + PCIE20_PARF_PM_STTS), poll_val,
+			(poll_val & BIT(5)), 10000, l23_rdy_poll_timeout);
+	if (!ret)
+		dev_dbg(dev, "PCIe: PM_Enter_L23 is received\n");
+	else
+		dev_err(dev, "PM_Enter_L23 is NOT received.PARF_PM_STTS 0x%x\n",
+			readl_relaxed(pcie->parf + PCIE20_PARF_PM_STTS));
+
+	return ret;
+}
+
+static void qcom_pcie_host_disable(struct qcom_pcie *pcie)
+{
+	struct qcom_pcie_resources_2_7_0 *res = &pcie->res.v2_7_0;
+
+	/*Assert the reset of endpoint */
+	qcom_ep_reset_assert(pcie);
+
+	/* Put PHY into POWER DOWN state */
+	phy_power_off(pcie->phy);
+
+	writel(1, pcie->parf + PCIE20_PARF_PHY_CTRL);
+
+	/* Disable pipe clock */
+	pcie->ops->post_deinit(pcie);
+
+	/* Change GCC_PCIE_1_PIPE_MUXR register to 0x2 for XO as parent */
+	if (pcie->pipe_clk_need_muxing)
+		clk_set_parent(res->pipe_clk_src, res->ref_clk_src);
+
+	/* Disable PCIe clocks and regulators*/
+	pcie->ops->deinit(pcie);
+}
+
+static int __maybe_unused qcom_pcie_pm_suspend_noirq(struct device *dev)
+{
+	int ret = 0;
+	struct qcom_pcie *pcie = dev_get_drvdata(dev);
+	struct dw_pcie *pci = pcie->pci;
+
+	if (!dw_pcie_link_up(pci)) {
+		dev_err(dev, "Power has been turned off already\n");
+		return ret;
+	}
+
+	/* Send PME turnoff msg */
+	ret = qcom_pcie_send_pme_turnoff_msg(pcie);
+	if (ret)
+		return ret;
+
+	/* Power down the PHY, disable clock and regulators */
+	qcom_pcie_host_disable(pcie);
+
+	dev_info(dev, "PM: PCI is suspended\n");
+	return ret;
+}
+
+/* Resume the PCIe link */
+static int __maybe_unused qcom_pcie_pm_resume_noirq(struct device *dev)
+{
+	int ret = 0;
+	struct qcom_pcie *pcie = dev_get_drvdata(dev);
+	struct dw_pcie *pci = pcie->pci;
+	struct pcie_port *pp = &pci->pp;
+
+	dev_info(dev, "PM: Resuming\n");
+
+	/* Initialize PCIe host */
+	ret = qcom_pcie_host_init(pp);
+	if (ret)
+		dev_err(dev, "cannot initialize host\n");
+
+	dw_pcie_iatu_detect(pci);
+	dw_pcie_setup_rc(pp);
+
+	/* Start the PCIe link */
+	qcom_pcie_start_link(pci);
+
+	ret = dw_pcie_wait_for_link(pci);
+	if (ret)
+		dev_err(dev, "Link never came up, Resume failed\n");
+
+	return ret;
+}
+
+static const struct dev_pm_ops qcom_pcie_pm_ops = {
+	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(qcom_pcie_pm_suspend_noirq, qcom_pcie_pm_resume_noirq)
+};
 
 static const struct of_device_id qcom_pcie_match[] = {
 	{ .compatible = "qcom,pcie-apq8084", .data = &apq8084_cfg },

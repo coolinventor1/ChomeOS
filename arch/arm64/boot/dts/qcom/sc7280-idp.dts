@@ -9,6 +9,7 @@
 
 #include <dt-bindings/iio/qcom,spmi-adc7-pmr735a.h>
 #include "sc7280-idp.dtsi"
+#include "pm7325b.dtsi"
 #include "pmr735a.dtsi"
 
 / {
@@ -56,8 +57,22 @@
 	};
 };
 
+&remoteproc_wpss {
+	status = "okay";
+};
+
 &bluetooth {
 	vddio-supply = <&vreg_l19b_1p8>;
+};
+
+&dsi0 {
+       panel@0 {
+               vdda-supply = <&vreg_l8c_1p8>;
+               vdispp-supply = <&lcdb_ldo_vreg>;
+               vdispn-supply = <&lcdb_ncp_vreg>;
+
+               backlight = <&pm7325b_wled>;
+       };
 };
 
 &ipa {
@@ -77,10 +92,47 @@
 	gpio = <&tlmm 19 GPIO_ACTIVE_HIGH>;
 };
 
+&pm7325_gpios {
+        vbus_default: vbus-default {
+                pins = "gpio8";
+                function = "normal";
+                output-high;
+
+                bias-pull-up;
+                power-source = <0>;
+                qcom,drive-strength = <3>;
+        };
+};
+
 &pmk8350_vadc {
 	pmr735a_die_temp {
 		reg = <PMR735A_ADC7_DIE_TEMP>;
 		label = "pmr735a_die_temp";
 		qcom,pre-scaling = <1 1>;
+	};
+};
+
+&usb_2 {
+	status = "okay";
+};
+
+&usb_2_dwc3 {
+	dr_mode = "host";
+};
+
+&usb_2_hsphy {
+	status = "okay";
+
+	vdda-pll-supply = <&vreg_l10c_0p8>;
+	vdda33-supply = <&vreg_l2b_3p0>;
+	vdda18-supply = <&vreg_l1c_1p8>;
+};
+
+/ {
+vbus: vbus {
+	compatible = "regulator-fixed";
+	regulator-name = "vbus_usb";
+	pinctrl-names = "default";
+	pinctrl-0 = <&vbus_default>;
 	};
 };

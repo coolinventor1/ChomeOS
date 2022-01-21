@@ -208,11 +208,11 @@ static int sc7280_lpass_init(struct platform_device *pdev)
 
 	drvdata->num_clks = variant->num_clks;
 
-	drvdata->aon_cc_audio_hm_h = devm_clk_get(dev, "lpass_aon_cc_audio_hm_h_clk");
+	drvdata->aon_cc_audio_hm_h = devm_clk_get(dev, "aon_cc_audio_hm_h");
 	if (IS_ERR(drvdata->aon_cc_audio_hm_h))
 		return PTR_ERR(drvdata->aon_cc_audio_hm_h);
 	drvdata->core_cc_sysnoc_mport_core = devm_clk_get(dev,
-							  "lpass_core_cc_sysnoc_mport_core_clk");
+							  "core_cc_sysnoc_mport_core");
 	if (IS_ERR(drvdata->core_cc_sysnoc_mport_core))
 		return PTR_ERR(drvdata->core_cc_sysnoc_mport_core);
 
@@ -392,15 +392,15 @@ static struct lpass_variant sc7280_data = {
 
 
 	.clk_name			= (const char*[]) {
-							"lpass_aon_cc_audio_hm_h_clk",
-							"lpass_core_cc_sysnoc_mport_core_clk"
+							"aon_cc_audio_hm_h",
+							"core_cc_sysnoc_mport_core"
 						},
 	.num_clks			= 2,
 	.cdc_dma_clk_names		= (const char*[]) {
-							"lpass_audio_cc_codec_mem0_clk",
-							"lpass_audio_cc_codec_mem1_clk",
-							"lpass_audio_cc_codec_mem2_clk",
-							"lpass_aon_cc_va_mem0_clk"
+							"audio_cc_codec_mem0",
+							"audio_cc_codec_mem1",
+							"audio_cc_codec_mem2",
+							"aon_cc_va_mem0"
 							},
 	.cdc_dma_num_clks		= 4,
 	.dai_driver			= sc7280_lpass_cpu_dai_driver,
@@ -410,8 +410,8 @@ static struct lpass_variant sc7280_data = {
 							"null"
 							},
 	.dai_bit_clk_names		= (const char *[]) {
-							"lpass_core_cc_ext_if0_ibit_clk",
-							"lpass_core_cc_ext_if1_ibit_clk"
+							"core_cc_ext_if0_ibit",
+							"core_cc_ext_if1_ibit"
 							},
 	.init				= sc7280_lpass_init,
 	.exit				= sc7280_lpass_exit,

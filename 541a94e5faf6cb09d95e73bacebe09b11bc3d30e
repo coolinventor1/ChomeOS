@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61651ea2_9684e3c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-01-21T06:45:41Z",
+      "side": 1,
+      "message": "This is what I thought as well, this won\u0027t be accepted upstream. Last FW update was for security fixes, probably they are not even planning to optimize/fix this.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "541a94e5faf6cb09d95e73bacebe09b11bc3d30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

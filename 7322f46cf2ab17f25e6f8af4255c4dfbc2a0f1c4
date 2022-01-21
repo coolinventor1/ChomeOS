@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb14e36_daa20d06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2022-01-21T12:52:12Z",
+      "side": 1,
+      "message": "Hi Dmitry, would you mind taking another look now that I\u0027ve reworked this to be a more traditional i2c client driver?\n\nStrictly speaking we\u0027d only need this version of the driver which does power control (i.e., just this patch), but I thought upstreaming might be easier if the driver also lets you, well, actually drive the hardware :) I therefore also wrote a follow-up that adds an ioctl for sending and receiving messages: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3406665",
+      "revId": "7322f46cf2ab17f25e6f8af4255c4dfbc2a0f1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

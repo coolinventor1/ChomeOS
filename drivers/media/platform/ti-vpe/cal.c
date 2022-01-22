@@ -558,7 +558,6 @@ static void cal_media_unregister(struct cal_dev *cal)
  */
 static int cal_media_init(struct cal_dev *cal)
 {
-	struct media_device *mdev = &cal->mdev;
 	int ret;
 
 	mdev->dev = cal->dev;

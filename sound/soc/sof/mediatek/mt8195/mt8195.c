@@ -26,6 +26,7 @@
 #include "../adsp_helper.h"
 #include "../adsp-pcm.h"
 #include "../mediatek-ops.h"
+#include "../mtk-adsp-common.h"
 #include "mt8195.h"
 #include "mt8195-clk.h"
 
@@ -626,6 +627,9 @@ const struct snd_sof_dsp_ops sof_mt8195_ops = {
 
 	/* Firmware ops */
 	.dsp_arch_ops = &sof_xtensa_arch_ops,
+
+	/* Debug information */
+	.dbg_dump = mtk_adsp_dump,
 
 	/* DAI drivers */
 	.drv = mt8195_dai,

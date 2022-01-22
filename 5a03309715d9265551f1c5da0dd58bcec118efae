@@ -107,6 +107,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b4b2ea_2a6adc9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-01-22T02:18:16Z",
+      "side": 1,
+      "message": "Will  https://chromium-review.googlesource.com/431190 and https://chromium-review.googlesource.com/431941 be added to this patch set?",
+      "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c32fbd9a_416a8cc0",
@@ -156,6 +173,24 @@
       "side": 1,
       "message": "I believe the worst that can happen is a momentary glitch on the display (usually garbage pixels on the top several rows), so this isn\u0027t a huge deal. Still, if you want to avoid this for the case where you go from blocking dmcfreq to unblocking it, you need to unblock dmcfreq after you have everything properly transitioned. Note that we separately avoid this issue when you have two monitors, so this is just for when your monitor changes its vblank time from under the minimum time threshold to over the same threshold. I imagine this case is very rare (or even never seen), so we\u0027re likely fine not addressing it.",
       "parentUuid": "c54931b7_e395a876",
+      "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "129f453e_2158fe62",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-01-22T02:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62e9f599_8831b107",
       "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

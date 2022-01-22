@@ -213,6 +213,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82646440_d8151307",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-01-22T02:56:22Z",
+      "side": 1,
+      "message": "I think it has been moved around a bit or been deprecated. I would possibly look into some of the rendering benchmarks in chromium/src/tools/perf/benchmarks/, or just rely on Octane and speedometer.",
+      "parentUuid": "9d38e825_d7d266c0",
+      "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c32fbd9a_416a8cc0",

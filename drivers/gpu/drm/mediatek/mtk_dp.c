@@ -2475,9 +2475,15 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 	}
 
 	if (msg->size == 0) {
-		mtk_dp_aux_do_transfer(mtk_dp, is_read, request,
+		retry = 3;
+		while (retry--) {
+			ret = mtk_dp_aux_do_transfer(mtk_dp, is_read, request,
 				       msg->address + accessed_bytes,
 				       msg->buffer + accessed_bytes, 0);
+			if (ret == 0)
+				break;
+			udelay(50);
+		}
 	} else {
 		while (accessed_bytes < msg->size) {
 			size_t to_access =

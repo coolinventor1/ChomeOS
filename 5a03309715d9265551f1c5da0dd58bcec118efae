@@ -178,6 +178,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf078d6_3ff0ae5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-01-22T02:40:03Z",
+      "side": 1,
+      "message": "I listed some benchmarks in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/431941/4\n\nOctane, and page cycler are useful. Speedometer v2 should also be good.",
+      "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c32fbd9a_416a8cc0",

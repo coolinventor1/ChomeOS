@@ -22,6 +22,30 @@
       },
       "revId": "290cae89af87be2a1258162a7e3018c2a8ab14e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79f1069_38b41fc5",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-chromebook.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-01-22T02:13:07Z",
+      "side": 1,
+      "message": "Are you using a DVT device or something similar? I seem to remember that we added some caps to the board for the memory controller that fixed some instability.\n\nAlso, are you defining sr_mc_gate_idle_ns? We set that to 40960 on all platforms. That value being 0 may lead to extra load on the MC, which could lead to instability.",
+      "parentUuid": "981e0210_b1393eae",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 49
+      },
+      "revId": "290cae89af87be2a1258162a7e3018c2a8ab14e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

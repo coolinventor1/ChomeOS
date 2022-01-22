@@ -46,6 +46,30 @@
       },
       "revId": "290cae89af87be2a1258162a7e3018c2a8ab14e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5555889a_1b6a5245",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-chromebook.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-22T02:32:19Z",
+      "side": 1,
+      "message": "NB: removing the highlighted properties has resolved the instability when pinned at 928 MHz, but in cycle-frequency tests I still am seeing issues.\n\n\u003e Are you using a DVT device or something similar?\n\nNo; everything is PVT (PVT3 I think?).\n\n\u003e Also, are you defining sr_mc_gate_idle_ns? We set that to 40960 on all platforms. That value being 0 may lead to extra load on the MC, which could lead to instability.\n\nI\u0027m not, because that\u0027s a nonexistent property. But sr_mc_gate_idle exists, and it\u0027s set to 3.\n\nI still need to figure out whether I need to port all the cycle-vs-ns stuff I guess.",
+      "parentUuid": "d79f1069_38b41fc5",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 49
+      },
+      "revId": "290cae89af87be2a1258162a7e3018c2a8ab14e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

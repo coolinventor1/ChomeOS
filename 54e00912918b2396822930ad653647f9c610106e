@@ -51,6 +51,23 @@
       "parentUuid": "29a88b5d_160fe9a4",
       "revId": "54e00912918b2396822930ad653647f9c610106e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2dc31e_33a47e90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-24T16:34:32Z",
+      "side": 1,
+      "message": "I\u0027ll +2 this after CL:3403377 lands",
+      "revId": "54e00912918b2396822930ad653647f9c610106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b089465d_27321d34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-01-24T19:42:00Z",
+      "side": 1,
+      "message": "Can you add the appropriate other bugs, e.g. b/213121811, b/214437900, and b/213519434?",
+      "revId": "51560480b3efa15a1fa513ba0f368cc27797ef50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 #include <linux/export.h>
 #include <linux/list.h>
 #include <linux/of_graph.h>
+#include <linux/types.h>
 
 #include <drm/drm_bridge.h>
 #include <drm/drm_crtc.h>
@@ -256,15 +257,19 @@ int drm_of_find_panel_or_bridge(const struct device_node *np,
 		return -ENODEV;
 
 	remote = of_graph_get_remote_node(np, port, endpoint);
-	if (!remote)
+	if (!remote) {
+		pr_notice("[xinlei]: of_graph_get_remote_node error\n");
 		return -ENODEV;
+	}
 
 	if (panel) {
 		*panel = of_drm_find_panel(remote);
 		if (!IS_ERR(*panel))
 			ret = 0;
-		else
+		else {
 			*panel = NULL;
+			pr_notice("[xinlei]: of_drm_find_panel error\n");
+		}
 	}
 
 	/* No panel found yet, check for a bridge next. */
@@ -275,6 +280,7 @@ int drm_of_find_panel_or_bridge(const struct device_node *np,
 				ret = 0;
 		} else {
 			*bridge = NULL;
+			pr_notice("[xinlei]: of_drm_find_bridge error\n");
 		}
 
 	}

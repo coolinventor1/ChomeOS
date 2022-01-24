@@ -2393,18 +2393,21 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	int ret = 0;
 	struct device *dev = &client->dev;
 
+	pr_notice("[xinlei]: anx7625_i2c_probe begin\n");
 	if (!i2c_check_functionality(client->adapter,
 				     I2C_FUNC_SMBUS_I2C_BLOCK)) {
 		DRM_DEV_ERROR(dev, "anx7625's i2c bus doesn't support\n");
+		pr_notice("[xinlei]: i2c_check_functionality error\n");
 		return -ENODEV;
 	}
 
 	platform = devm_kzalloc(dev, sizeof(*platform), GFP_KERNEL);
 	if (!platform) {
 		DRM_DEV_ERROR(dev, "fail to allocate driver data\n");
+		pr_notice("[xinlei]: devm_kzalloc error\n");
 		return -ENOMEM;
 	}
-
+	pr_notice("[xinlei]: anx7625_i2c_probe 1\n");
 	pdata = &platform->pdata;
 
 	platform->client = client;
@@ -2417,12 +2420,13 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 				      pdata->supplies);
 	if (ret) {
 		DRM_DEV_ERROR(dev, "fail to get power supplies: %d\n", ret);
+		pr_notice("[xinlei]: devm_regulator_bulk_get error\n");
 		return ret;
 	}
 	anx7625_init_gpio(platform);
 
 	mutex_init(&platform->lock);
-
+	pr_notice("[xinlei]: anx7625_i2c_probe 2\n");
 	platform->pdata.intp_irq = client->irq;
 	if (platform->pdata.intp_irq) {
 		INIT_WORK(&platform->work, anx7625_work_func);
@@ -2444,7 +2448,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 			goto free_wq;
 		}
 	}
-
+	pr_notice("[xinlei]: anx7625_i2c_probe 3\n");
 	platform->aux.name = "anx7625-aux";
 	platform->aux.dev = dev;
 	platform->aux.transfer = anx7625_aux_transfer;
@@ -2463,7 +2467,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 		DRM_DEV_ERROR(dev, "fail to reserve I2C bus.\n");
 		goto free_wq;
 	}
-
+	pr_notice("[xinlei]: anx7625_i2c_probe 4\n");
 	pm_runtime_enable(dev);
 	pm_runtime_set_autosuspend_delay(dev, 1000);
 	pm_runtime_use_autosuspend(dev);
@@ -2476,7 +2480,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 		anx7625_disable_pd_protocol(platform);
 		pm_runtime_get_sync(dev);
 	}
-
+	pr_notice("[xinlei]: anx7625_i2c_probe 5\n");
 	/* Add work function */
 	if (platform->pdata.intp_irq)
 		queue_work(platform->workqueue, &platform->work);
@@ -2496,7 +2500,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	platform->bridge.type = platform->pdata.panel_bridge ?
 				    DRM_MODE_CONNECTOR_eDP :
 				    DRM_MODE_CONNECTOR_DisplayPort;
-
+	pr_notice("[xinlei]: anx7625_i2c_probe 6\n");
 	drm_bridge_add(&platform->bridge);
 
 	if (!platform->pdata.is_dpi) {
@@ -2506,11 +2510,12 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 			goto unregister_bridge;
 		}
 	}
-
+	pr_notice("[xinlei]: anx7625_i2c_probe 7\n");
 	if (platform->pdata.audio_en)
 		anx7625_register_audio(dev, platform);
 
 	DRM_DEV_DEBUG_DRIVER(dev, "probe done\n");
+	pr_notice("[xinlei]: anx7625_i2c_probe end\n");
 
 	return 0;
 

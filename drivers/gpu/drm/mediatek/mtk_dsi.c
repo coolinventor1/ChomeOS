@@ -12,6 +12,7 @@
 #include <linux/phy/phy.h>
 #include <linux/platform_device.h>
 #include <linux/reset.h>
+#include <linux/types.h>
 
 #include <video/mipi_display.h>
 #include <video/videomode.h>
@@ -791,6 +792,7 @@ static int mtk_dsi_bridge_attach(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 
+	pr_notice("[xinlei]: mtk_dsi_bridge_attach begin\n");
 	/* Attach the panel or bridge to the dsi bridge */
 	return drm_bridge_attach(bridge->encoder, dsi->next_bridge,
 				 &dsi->bridge, flags);
@@ -845,9 +847,11 @@ static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
 {
 	struct mtk_dsi *dsi = host_to_dsi(host);
 
+	pr_notice("[xinlei]: mtk_dsi_host_attach begin\n");
 	dsi->lanes = device->lanes;
 	dsi->format = device->format;
 	dsi->mode_flags = device->mode_flags;
+	pr_notice("[xinlei]: mtk_dsi_host_attach end\n");
 
 	return 0;
 }
@@ -1041,6 +1045,8 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
 	struct drm_device *drm = data;
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
 
+	pr_notice("[xinlei]: mtk_dsi_bind begin\n");
+
 	ret = drm_of_find_panel_or_bridge(dev->of_node, 0, 0,
 					  &dsi->panel, &dsi->next_bridge);
 
@@ -1059,6 +1065,7 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
 	if (ret)
 		return ret;
 
+	pr_notice("[xinlei]: mtk_dsi_bind end\n");
 	return device_reset_optional(dev);
 }
 
@@ -1083,6 +1090,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	int irq_num;
 	int ret;
 
+	pr_notice("[xinlei]: mtk_dsi_probe begin\n");
 	dsi = devm_kzalloc(dev, sizeof(*dsi), GFP_KERNEL);
 	if (!dsi)
 		return -ENOMEM;
@@ -1171,6 +1179,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		goto err_unregister_host;
 	}
 
+	pr_notice("[xinlei]: mtk_dsi_probe end\n");
 	return 0;
 
 err_unregister_host:

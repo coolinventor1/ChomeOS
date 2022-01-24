@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9a4481_73228acf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-01-24T10:38:31Z",
+      "side": 1,
+      "message": "Could you provide more information for the background: e.g. why it needs retry; when the size is 0, ...",
+      "revId": "07e7657e44e60b2c94bbeee09d3fd929dcde6f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fa352f_2f679446",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2443,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-01-24T10:38:31Z",
+      "side": 1,
+      "message": "It looks like, `retry` doesn\u0027t need to be initialized.",
+      "revId": "07e7657e44e60b2c94bbeee09d3fd929dcde6f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e620dd2_2ab21063",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2492,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-01-24T10:38:31Z",
+      "side": 1,
+      "message": "The change doesn\u0027t fit in the commit message.",
+      "revId": "07e7657e44e60b2c94bbeee09d3fd929dcde6f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

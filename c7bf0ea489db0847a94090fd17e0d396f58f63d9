@@ -33,6 +33,24 @@
       "message": "Still need this patch dedicated for chromium (zork).\n\n[Summary]\n    For Zork, the working solution is the current submitted fix.\n\n[Details]\n    1. Upstream fix: 6dc8265f9803ccb7e5da804e01601f0c14f270e0 cannot fix S3 hang on Zork.\n    2. The working solution needs to reset ASIC in amdgpu_device_resume(). However, the upstream patch does asic_reset in amdgpu_pmops_suspend().\n       Applying the upstream patch, issue can still be reproduced in 10 S3 tests. But unable to see with this CL for more than 20 S3 tests.\n\n[ACTION]\n    1. Still need to fix with this CL dedicated to chromium - zork.\n    2. Since this is for chromium only, is it must to submit amd-gfx for review?\n    3. @Shirish, need your review + 1 back.",
       "revId": "c7bf0ea489db0847a94090fd17e0d396f58f63d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6360b9_43f7f9bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2022-01-24T09:26:23Z",
+      "side": 1,
+      "message": "Again, if upstream fix is not enough, you need to upstream this solution for PCO specifically.\n\nCan you check on the bug if Googlers are fine with a chromium only patch, if they are ok with it I can +1.",
+      "parentUuid": "e6e7d08c_2e8e893e",
+      "revId": "c7bf0ea489db0847a94090fd17e0d396f58f63d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

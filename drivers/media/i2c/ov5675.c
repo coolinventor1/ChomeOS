@@ -67,6 +67,17 @@
 #define OV5675_REG_FORMAT1		0x3820
 #define OV5675_REG_FORMAT2		0x373d
 
+/* BLC Control */
+#define OV5675_REG_BLC_CTRL10		0x4010
+#define OV5675_REG_BLC_CTRL11		0x4011
+#define OV5675_REG_BLC_CTRL10_ON	0xf0
+#define OV5675_REG_BLC_CTRL10_OFF	0xb0
+#define OV5675_REG_BLC_CTRL11_ON	0xff
+#define OV5675_REG_BLC_CTRL11_OFF	0xef
+
+#define	OV5675_ANAL_GAIN_1_DOT_5X	192	/* AG = 1.5x */
+#define	OV5675_ANAL_GAIN_2X		256	/* AG = 2.x */
+
 #define to_ov5675(_sd)			container_of(_sd, struct ov5675, sd)
 
 enum {
@@ -665,6 +676,7 @@ static int ov5675_set_ctrl(struct v4l2_ctrl *ctrl)
 	struct i2c_client *client = v4l2_get_subdevdata(&ov5675->sd);
 	s64 exposure_max;
 	int ret = 0;
+	u32 val1, val2;
 
 	/* Propagate change of current control to all related controls */
 	if (ctrl->id == V4L2_CID_VBLANK) {
@@ -683,8 +695,31 @@ static int ov5675_set_ctrl(struct v4l2_ctrl *ctrl)
 
 	switch (ctrl->id) {
 	case V4L2_CID_ANALOGUE_GAIN:
+		val1 = OV5675_REG_BLC_CTRL10_ON;
+		val2 = OV5675_REG_BLC_CTRL11_ON;
+
+		/*
+		 *  Disable BLC when AG in the range of 1.5x ~ 2x
+		 *  to fix black level problem.
+		 */
+		if (ctrl->val >= OV5675_ANAL_GAIN_1_DOT_5X &&
+		    ctrl->val <= OV5675_ANAL_GAIN_2X) {
+			val1 = OV5675_REG_BLC_CTRL10_OFF;
+			val2 = OV5675_REG_BLC_CTRL11_OFF;
+		}
+
 		ret = ov5675_write_reg(ov5675, OV5675_REG_ANALOG_GAIN,
 				       OV5675_REG_VALUE_16BIT, ctrl->val);
+		if (ret)
+			break;
+
+		ret = ov5675_write_reg(ov5675, OV5675_REG_BLC_CTRL10,
+				       OV5675_REG_VALUE_08BIT, val1);
+		if (ret)
+			break;
+
+		ret = ov5675_write_reg(ov5675, OV5675_REG_BLC_CTRL11,
+				       OV5675_REG_VALUE_08BIT, val2);
 		break;
 
 	case V4L2_CID_DIGITAL_GAIN:

@@ -16,6 +16,24 @@
       "message": "We should also cherry-pick this to kernel/v5.15 once it lands so that the configs stay in sync.\n\nDo we want to add this module for ARM as well?",
       "revId": "2184ffd630de624678291a4cd57adffb0f8928c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0f0672_490754b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529254
+      },
+      "writtenOn": "2022-01-24T23:38:23Z",
+      "side": 1,
+      "message": "ARM support is not there yet. It landed in 5.13. I\u0027ll be working on backporting though",
+      "parentUuid": "32bef19b_d1db78a4",
+      "revId": "2184ffd630de624678291a4cd57adffb0f8928c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

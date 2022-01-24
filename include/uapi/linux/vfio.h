@@ -1028,42 +1028,29 @@ union vfio_acpi_object {
 };
 
 /**
- * VFIO_DEVICE_ACPI - _IOWR(VFIO_TYPE, VFIO_BASE + 18,
- *                              struct vfio_device_acpi)
+ * VFIO_DEVICE_ACPI_DSM - _IOWR(VFIO_TYPE, VFIO_BASE + 18,
+ *                              struct vfio_device_acpi_dsm)
  *
- * Perform an ACPI call for the ACPI object handle corresponds to the
+ * Perform an ACPI _DSM call for the ACPI object handle corresponds to the
  * VFIO device. Hypervisor can implement ACPI emulation in which
- * whenever there is an ACPI call for the vfio device then emulated
+ * whenever there is an ACPI _DSM call for the vfio device then emulated
  * ACPI code will tap the request. It will extract all parameters and
  * object pathname and use this IOCTL. It will evaluate the ACPI object
  * in the host and will return the result back to the hypervisor.
  * Hypervisor will then forward the same result back to the guest OS.
  *
- * For passing the list of parameters for ACPI methods, fill the parameters
- * in the 'acpi_objects' array and set the parameter count in 'count'. If
- * this ACPI call is expected to return value, then pass the user-space
- * buffer of sufficient size in 'out_buffer' and set the size of this
- * buffer in 'out_buffer_size'. This buffer will be used for getting
- * the memory for the different objects like string, buffer and package
- * elements. The result will be returned back in 'out_acpi_object' in
- * which all the pointers will be using the buffer passed with 'out_buffer'.
- *
  * Return: 0 on success, -errno on failure.
  */
-struct vfio_device_acpi {
+struct vfio_device_acpi_dsm {
 	__u32 argsz;
-	__u32 count; /* number of objects in acpi_objects[] */
-	__u64 out_buffer_size; /* size of buffer pointed by out_buffer */
-	/* user-space buffer for allocating objects for out_acpi_object */
-	__u8 __user *out_buffer;
-	union vfio_acpi_object out_acpi_object; /* ACPI method result */
-	/* pathname relative to ACPI node. Can be NULL */
-	char __user *pathname;
-	 /* list of parameters to pass to method */
-	union vfio_acpi_object acpi_objects[];
+	__u32 padding;
+	__u32 arg0[4];
+	__u64 arg1;
+	__u64 arg2;
+	__u8 arg3[];
 };
 
-#define VFIO_DEVICE_ACPI		_IO(VFIO_TYPE, VFIO_BASE + 18)
+#define VFIO_DEVICE_ACPI_DSM		_IO(VFIO_TYPE, VFIO_BASE + 18)
 
 /*
  * Provide support for setting a PCI VF Token, which is used as a shared

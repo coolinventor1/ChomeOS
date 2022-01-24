@@ -2393,6 +2393,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	int ret = 0;
 	struct device *dev = &client->dev;
 
+	pr_notice("[xinlei]: anx7625_i2c_probe begin\n");
 	if (!i2c_check_functionality(client->adapter,
 				     I2C_FUNC_SMBUS_I2C_BLOCK)) {
 		DRM_DEV_ERROR(dev, "anx7625's i2c bus doesn't support\n");
@@ -2511,6 +2512,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 		anx7625_register_audio(dev, platform);
 
 	DRM_DEV_DEBUG_DRIVER(dev, "probe done\n");
+	pr_notice("[xinlei]: anx7625_i2c_probe end\n");
 
 	return 0;
 

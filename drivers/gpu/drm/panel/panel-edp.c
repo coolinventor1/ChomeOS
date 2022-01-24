@@ -29,6 +29,7 @@
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
+#include <linux/types.h>
 
 #include <video/display_timing.h>
 #include <video/of_display_timing.h>
@@ -758,6 +759,7 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 	struct device_node *ddc;
 	int err;
 
+	pr_notice("[xinlei]: panel_edp_probe begin\n");
 	panel = devm_kzalloc(dev, sizeof(*panel), GFP_KERNEL);
 	if (!panel)
 		return -ENOMEM;
@@ -770,13 +772,17 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 	panel->no_hpd = of_property_read_bool(dev->of_node, "no-hpd");
 	if (!panel->no_hpd) {
 		err = panel_edp_get_hpd_gpio(dev, panel);
-		if (err)
+		if (err){
+			pr_notice("[xinlei]: panel_edp_get_hpd_gpio error\n");
 			return err;
+		}
 	}
 
 	panel->supply = devm_regulator_get(dev, "power");
-	if (IS_ERR(panel->supply))
+	if (IS_ERR(panel->supply)){
+		pr_notice("[xinlei]: devm_regulator_get error\n");
 		return PTR_ERR(panel->supply);
+	}
 
 	panel->enable_gpio = devm_gpiod_get_optional(dev, "enable",
 						     GPIOD_OUT_LOW);
@@ -786,6 +792,8 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 			dev_err(dev, "failed to request GPIO: %d\n", err);
 		return err;
 	}
+
+	pr_notice("[xinlei]: panel_edp_probe 1\n");
 
 	err = of_drm_get_panel_orientation(dev->of_node, &panel->orientation);
 	if (err) {
@@ -798,11 +806,15 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 		panel->ddc = of_find_i2c_adapter_by_node(ddc);
 		of_node_put(ddc);
 
-		if (!panel->ddc)
+		if (!panel->ddc){
+			pr_notice("[xinlei]: of_find_i2c_adapter_by_node error\n");
 			return -EPROBE_DEFER;
+		}
 	} else if (aux) {
 		panel->ddc = &aux->ddc;
 	}
+
+	pr_notice("[xinlei]: panel_edp_probe 2\n");
 
 	if (!of_get_display_timing(dev->of_node, "panel-timing", &dt))
 		panel_edp_parse_panel_timing_node(dev, panel, &dt);
@@ -815,6 +827,8 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 	if (err)
 		goto err_finished_ddc_init;
 
+	pr_notice("[xinlei]: panel_edp_probe 3\n");
+
 	/*
 	 * We use runtime PM for prepare / unprepare since those power the panel
 	 * on and off and those can be very slow operations. This is important
@@ -824,6 +838,8 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 	pm_runtime_enable(dev);
 	pm_runtime_set_autosuspend_delay(dev, 1000);
 	pm_runtime_use_autosuspend(dev);
+
+	pr_notice("[xinlei]: panel_edp_probe 4\n");
 
 	if (of_device_is_compatible(dev->of_node, "edp-panel")) {
 		err = generic_edp_panel_probe(dev, panel);
@@ -838,16 +854,21 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 		dev_warn(dev, "Expected bpc in {6,8,10} but got: %u\n", desc->bpc);
 	}
 
+	pr_notice("[xinlei]: panel_edp_probe 5\n");
+
 	if (!panel->base.backlight && panel->aux) {
 		pm_runtime_get_sync(dev);
 		err = drm_panel_dp_aux_backlight(&panel->base, panel->aux);
 		pm_runtime_mark_last_busy(dev);
 		pm_runtime_put_autosuspend(dev);
-		if (err)
+		if (err){
+			pr_notice("[xinlei]: drm_panel_dp_aux_backlight error\n");
 			goto err_finished_pm_runtime;
+		}
 	}
 
 	drm_panel_add(&panel->base);
+	pr_notice("[xinlei]: panel_edp_probe end\n");
 
 	return 0;
 

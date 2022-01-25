@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf56e5f5_0901a121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-01-25T18:39:36Z",
+      "side": 1,
+      "message": "Friendly ping. These two CLs are fixups for https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3379048",
+      "revId": "8889c3fd2c9e4a3c5296607c332e72328bd2f0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

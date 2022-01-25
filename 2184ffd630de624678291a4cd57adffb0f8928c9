@@ -34,6 +34,24 @@
       "parentUuid": "32bef19b_d1db78a4",
       "revId": "2184ffd630de624678291a4cd57adffb0f8928c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a35ad48_1df96e51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-01-25T00:00:35Z",
+      "side": 1,
+      "message": "OK, sounds good.\n\nRather than backporting to 5.10, we could instead switch project-termina to use 5.15 now that we have a Chrome OS kernel branch for it. I was planning on looking into this at some point, but you are welcome to work on it if you want. The actual change is a one-liner, but the hard part is actually verifying that no changes got dropped and everything still works.",
+      "parentUuid": "4b0f0672_490754b4",
+      "revId": "2184ffd630de624678291a4cd57adffb0f8928c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

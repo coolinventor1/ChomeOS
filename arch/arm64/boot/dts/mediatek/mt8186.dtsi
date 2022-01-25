@@ -983,6 +983,13 @@
 			};
 		};
 
+		efuse: efuse@11cb0000 {
+			compatible = "mediatek,efuse";
+			reg = <0 0x11cb0000 0 0x1000>;
+			#address-cells = <1>;
+			#size-cells = <1>;
+        	};
+
 		mipi_tx_config: mipi_dphy@11cc0000 {
 			compatible = "mediatek,mt8183-mipi-tx";
 			reg = <0 0x11cc0000 0 0x1000>;

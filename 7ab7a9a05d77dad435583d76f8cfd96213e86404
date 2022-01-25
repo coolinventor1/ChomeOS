@@ -51,6 +51,41 @@
       "parentUuid": "69003172_6d2b6a37",
       "revId": "7ab7a9a05d77dad435583d76f8cfd96213e86404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95afdecd_21d816b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-01-25T20:06:11Z",
+      "side": 1,
+      "message": "Thanks for checking this. Confirmed it\u0027s something in my env that was resolved with a repo sync + ./update_chroot; I no longer get any changes from running \"./chromeos/scripts/kernelconfig olddefconfig\".\n\nHowever, the output of \"aarch64-cros-linux-gnu-clang --version\" didn\u0027t change after the sync: \"Chromium OS 14.0_pre437112_p20211208-r4 clang version 14.0.0 (/var/tmp/portage/sys-devel/llvm-14.0_pre437112_p20211208-r4/work/llvm-14.0_pre437112_p20211208/clang 79d58b4d3017d159bf09a77398c9a116128de193)\". So, not sure what in particular was wrong in my env.",
+      "parentUuid": "4299a7dd_449caae3",
+      "revId": "7ab7a9a05d77dad435583d76f8cfd96213e86404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2d2750_32720ce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-01-25T20:06:11Z",
+      "side": 1,
+      "message": "Thanks for checking. It ",
+      "revId": "7ab7a9a05d77dad435583d76f8cfd96213e86404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

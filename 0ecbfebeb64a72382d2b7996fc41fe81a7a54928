@@ -22,6 +22,30 @@
       },
       "revId": "0ecbfebeb64a72382d2b7996fc41fe81a7a54928",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7b6702_31783766",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2022-01-25T12:35:22Z",
+      "side": 1,
+      "message": "only alias id is not zero need set this.\novl0/rdma0 no need set this in dts and will be get alias id 0 in mtk_ddp_comp_get_id",
+      "parentUuid": "dd9f1c2d_647ef018",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "0ecbfebeb64a72382d2b7996fc41fe81a7a54928",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

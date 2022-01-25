@@ -52,6 +52,24 @@
       "parentUuid": "4b0f0672_490754b4",
       "revId": "2184ffd630de624678291a4cd57adffb0f8928c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db71a3ed_d7699d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529254
+      },
+      "writtenOn": "2022-01-25T00:02:01Z",
+      "side": 1,
+      "message": "We need to backport either way as host needs to support the hypercall",
+      "parentUuid": "2a35ad48_1df96e51",
+      "revId": "2184ffd630de624678291a4cd57adffb0f8928c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88eacb7f_fdf8fc5e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1522255
+      },
+      "writtenOn": "2022-01-25T09:08:13Z",
+      "side": 1,
+      "message": "Will replace it with a MMSYS switch later",
+      "parentUuid": "87a06a0d_d6a45435",
+      "range": {
+        "startLine": 389,
+        "startChar": 22,
+        "endLine": 389,
+        "endChar": 46
+      },
+      "revId": "d53dc26ffff78514ecca555b61563c4ce045f53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ed42af6_c7194701",
         "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
         "patchSetId": 4
@@ -102,6 +126,24 @@
       "writtenOn": "2022-01-11T03:19:05Z",
       "side": 1,
       "message": "If other platform don\u0027t have 0x14000400 this hardware address or this address have other usage, maybe it will cause address exception or other side effect.",
+      "revId": "d53dc26ffff78514ecca555b61563c4ce045f53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b739333_37e68160",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1522255
+      },
+      "writtenOn": "2022-01-25T09:08:13Z",
+      "side": 1,
+      "message": "I will find the DE of other ICs (8183, 8192) to confirm this part. I asked before that this is a register reserved by the IC for DPI.",
+      "parentUuid": "0ed42af6_c7194701",
       "revId": "d53dc26ffff78514ecca555b61563c4ce045f53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

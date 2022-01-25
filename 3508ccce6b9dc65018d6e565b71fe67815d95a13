@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d339f83_7a88e662",
+        "filename": "sound/soc/mediatek/mt8192/mt8192-mt6359-rt1015-rt5682.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-01-25T06:09:29Z",
+      "side": 1,
+      "message": "please refer to below:\n\nSND_SOC_DAILINK_DEFS(i2s3_rt1015,\n\t\t     DAILINK_COMP_ARRAY(COMP_CPU(\"I2S3\")),\n\t\t     DAILINK_COMP_ARRAY(COMP_CODEC(RT1015_DEV0_NAME,\n\t\t\t\t\t\t   RT1015_CODEC_DAI),\n\t\t\t\t\tCOMP_CODEC(RT1015_DEV1_NAME,\n\t\t\t\t\t\t   RT1015_CODEC_DAI)),\n\t\t     DAILINK_COMP_ARRAY(COMP_EMPTY()));\n\nSND_SOC_DAILINK_DEFS(i2s3_rt1015p,\n\t\t     DAILINK_COMP_ARRAY(COMP_CPU(\"I2S3\")),\n\t\t     DAILINK_COMP_ARRAY(COMP_CODEC(\"rt1015p\", \"HiFi\")),\n\t\t     DAILINK_COMP_ARRAY(COMP_EMPTY()));",
+      "revId": "3508ccce6b9dc65018d6e565b71fe67815d95a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220065f2_6ee0d750",
+        "filename": "sound/soc/mediatek/mt8192/mt8192-mt6359-rt1015-rt5682.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-01-25T06:09:29Z",
+      "side": 1,
+      "message": "Should use the specific rt5682s\u0027s codec dai name.",
+      "revId": "3508ccce6b9dc65018d6e565b71fe67815d95a13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

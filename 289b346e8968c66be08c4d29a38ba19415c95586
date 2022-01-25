@@ -34,6 +34,24 @@
       "parentUuid": "081d4231_47766d4c",
       "revId": "289b346e8968c66be08c4d29a38ba19415c95586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54faf8d6_2aaf1e94",
+        "filename": "drivers/gpu/drm/i915/intel_sdvo.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1742,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-01-25T15:41:14Z",
+      "side": 1,
+      "message": "We try to avoid squashing patches and take them from upstream with as little change as possible. So I\u0027d prefer this is split out and applied separately. It\u0027s also good form to add an explanation in the commit message of the downstream changes you\u0027ve made future people (including your reviewer) don\u0027t have to guess.",
+      "parentUuid": "3123d2ea_720e8fe1",
+      "revId": "289b346e8968c66be08c4d29a38ba19415c95586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

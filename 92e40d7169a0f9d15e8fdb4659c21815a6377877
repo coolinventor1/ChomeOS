@@ -16,6 +16,24 @@
       "message": "(I guess this is the last one I didn\u0027t look at)\n\nIt sounds like maybe upstream will be merging all of this sometime in the not too distant future? I can give a CR+2 stamp if you\u0027d like, or else wait for upstream and/or our video team",
       "revId": "92e40d7169a0f9d15e8fdb4659c21815a6377877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0216ab83_bc6efcd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-01-25T04:23:06Z",
+      "side": 1,
+      "message": "AFAIK these have been picked up by Hans for 5.18, Not sure if Mauro merged it yet. I\u0027ll check and refresh these to FROMGIT.",
+      "parentUuid": "76f4e311_3b0c2390",
+      "revId": "92e40d7169a0f9d15e8fdb4659c21815a6377877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

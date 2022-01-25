@@ -16,6 +16,24 @@
       "message": "We need to verify that the sensor triggers events (with iio_event_monitor), when hand is close/far.",
       "revId": "82cf454efd61d00e5638207e0eac372cfc05a3ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096a0c44_b42898ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-01-25T18:48:15Z",
+      "side": 1,
+      "message": "Agreed. This landed on ToT now so we might as well land it on factory and fix it up later if it\u0027s not right.",
+      "parentUuid": "06d1f5a6_07884ddf",
+      "revId": "82cf454efd61d00e5638207e0eac372cfc05a3ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

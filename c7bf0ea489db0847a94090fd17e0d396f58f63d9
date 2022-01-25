@@ -51,6 +51,24 @@
       "parentUuid": "e6e7d08c_2e8e893e",
       "revId": "c7bf0ea489db0847a94090fd17e0d396f58f63d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7ef75d_e2c71db6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-01-25T03:20:51Z",
+      "side": 1,
+      "message": "Agree with Drew\u0027s comment. I am going to check this with author of the upstream fix.",
+      "parentUuid": "2f6360b9_43f7f9bd",
+      "revId": "c7bf0ea489db0847a94090fd17e0d396f58f63d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "I am not sure why these options are being remove from base config. In particular, INIT_STACK is a security flag and should not be moved.",
       "revId": "7ab7a9a05d77dad435583d76f8cfd96213e86404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4299a7dd_449caae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-25T19:09:55Z",
+      "side": 1,
+      "message": "yeah, that\u0027s more evidence that something is up with Nicholas\u0027s toolchain setup:\n\n```\nconfig CC_HAS_AUTO_VAR_INIT_ZERO\n        def_bool $(cc-option,-ftrivial-auto-var-init\u003dzero -enable-trivial-auto-var-init-zero-knowing-it-will-be-removed-from-clang)\n```\n\nNicholas: mind dumping your toolchain info? Like `aarch64-cros-linux-gnu-clang --version`?",
+      "parentUuid": "69003172_6d2b6a37",
+      "revId": "7ab7a9a05d77dad435583d76f8cfd96213e86404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

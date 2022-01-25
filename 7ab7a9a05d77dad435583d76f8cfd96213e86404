@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4c9fb4_a3bd198a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-25T19:05:13Z",
+      "side": 1,
+      "message": "hmm, are you sure about this? that\u0027s not what I get when I run olddefconfig\n\nAnd particularly, things like DEBUG_INFO_DWARF4 _should_ be enabled everywhere right? Or did our toolchain drop dwarf4 for some architectures??\n\nI synced yesterday, so I should be on a recent toolchain",
+      "revId": "7ab7a9a05d77dad435583d76f8cfd96213e86404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+
+*** These modified files were found in JOE when it aborted on Tue Jan 25 17:19:01 2022
+*** JOE was aborted because the terminal closed
+
+*** File '(Unnamed)'
+!
+
+*** File '* Build Log *'
+/bin/sh: 3: Syntax error: ")" unexpected
+
+*** File '(Unnamed)'
+/proj/mtk20889/cros/.repo/projects/src/third_party/kernel/v5.15.git/COMMIT_EDITMSG
+* Build Log *
+
+*** File '* Startup Log *'
+Processing '/etc/joe/editorrc'...
+Processing '/etc/joe/ftyperc'...
+Finished processing /etc/joe/ftyperc
+Finished processing /etc/joe/editorrc
+
+*** These modified files were found in JOE when it aborted on Tue Jan 25 17:20:27 2022
+*** JOE was aborted because the terminal closed
+
+*** File '(Unnamed)'
+/proj/mtk20889/cros/.repo/projects/src/third_party/kernel/v5.15.git/COMMIT_EDITMSG
+
+*** File '/proj/mtk20889/cros/.repo/projects/src/third_party/kernel/v5.15.git/COMMIT_EDITMSG'
+x
+DO-NOT-SUBMIT: MT8186 Corsola ToT - Kernel 5.15
+
+Signed-off-by: Allen-KH Cheng <allen-kh.cheng@mediatek.corp-partner.google.com>
+Change-Id: I552ff489040dda5440afd8e707ace98872d53f13
+
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# Author:    Allen-KH Cheng <allen-kh.cheng@mediatek.corp-partner.google.com>
+# Date:      Thu Nov 18 13:00:37 2021 +0800
+#
+# HEAD detached at FETCH_HEAD
+# Changes to be committed:
+#	modified:   README
+#	modified:   arch/arm64/boot/dts/mediatek/mt8186.dtsi
+#
+# Untracked files:
+#	DEADJOE
+#
+
+*** File '* Startup Log *'
+Processing '/etc/joe/editorrc'...
+Processing '/etc/joe/ftyperc'...
+Finished processing /etc/joe/ftyperc
+Finished processing /etc/joe/editorrc

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4074f1f0_50968936",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kingler.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1522255
+      },
+      "writtenOn": "2022-01-26T10:46:07Z",
+      "side": 1,
+      "message": "hi This seems to have been modified, sorry for not replying to you in time, I will pay attention to it later.\nThanks！",
+      "parentUuid": "c4ba549b_b7893c86",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "ab2133643abbdfdc872d9dfee7abbc11e428b443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c386cb05_14dbbbe2",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-12T10:45:59Z",
       "side": 1,
       "message": "same here.",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 4
+      },
+      "revId": "ab2133643abbdfdc872d9dfee7abbc11e428b443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00840e2_59425b4f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kingler.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1522255
+      },
+      "writtenOn": "2022-01-26T10:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c386cb05_14dbbbe2",
       "range": {
         "startLine": 103,
         "startChar": 1,

@@ -392,7 +392,8 @@ static int mtk_cpufreq_drv_init(struct mtk_cpufreq_drv *drv, int cpu)
 		drv->cci_dev = of_get_cci(drv->cpu_dev);
 		if (IS_ERR(drv->cci_dev)) {
 			ret = PTR_ERR(drv->cci_dev);
-			dev_err(cpu_dev, "cpu%d: failed to get cci device\n", cpu);
+			dev_err(cpu_dev, "cpu%d: failed to get cci device\n",
+				cpu);
 			goto out_free_resources;
 		}
 	}
@@ -417,9 +418,9 @@ static int mtk_cpufreq_drv_init(struct mtk_cpufreq_drv *drv, int cpu)
 		drv->sram_reg = regulator_get_optional(cpu_dev, "sram");
 		if (IS_ERR(drv->sram_reg)) {
 			ret = PTR_ERR(drv->sram_reg);
-			if (ret != -EPROBE_DEFER)
-				dev_err(cpu_dev, "cpu%d: failed to get sram regulator\n",
-					cpu);
+			dev_err_probe(cpu_dev, ret,
+				      "cpu%d: failed to get sram regulator\n",
+				      cpu);
 			goto out_free_resources;
 		}
 

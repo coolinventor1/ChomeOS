@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "656ffa07_e56d3c69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2022-01-26T21:57:44Z",
+      "side": 1,
+      "message": "Running CQ+1 to confirm that the patch [1] did not cause any merge conflict.\n\n[1]: 3411834: CHROMIUM: iwl7000: chromeOS: update and use own ieee80211_data_to_8023_exthdr() | https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3411834",
+      "revId": "5f3ce726024d27a25b5a080814effffdaa92e346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

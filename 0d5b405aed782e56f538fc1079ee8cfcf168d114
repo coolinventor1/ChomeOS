@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4bbad3_94f29377",
+        "filename": "arch/arm64/kernel/vdso32/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-01-26T20:24:38Z",
+      "side": 0,
+      "message": "Yes, and thanks for catching this. Somehow it escaped my diff against ToT.",
+      "parentUuid": "9b1ad36a_65969b86",
+      "revId": "0d5b405aed782e56f538fc1079ee8cfcf168d114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90e7219a_39887062",
@@ -49,6 +67,24 @@
       "side": 0,
       "message": "This looks ok to me. See code around line 1865 for the call to regmap_update_bits(). I\u0027d guess that the code around cirrus,ts-dbnc-rise is specific to our kernel.",
       "parentUuid": "90e7219a_39887062",
+      "revId": "0d5b405aed782e56f538fc1079ee8cfcf168d114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d936444b_45d12817",
+        "filename": "sound/soc/codecs/cs42l42.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-01-26T20:24:38Z",
+      "side": 0,
+      "message": "I found this commit:\ncommit 80e6643393b7c44342d2347281c98db6069ee466                                                                                             \nAuthor: Richard Fitzgerald \u003crf@opensource.cirrus.com\u003e                                                                                       \nDate:   Thu Oct 28 15:09:01 2021 +0100                                                                                                      \n                                                                                                                                            \n    ASoC: cs42l42: Correct configuring of switch inversion from ts-inv  \n\ndiff --git a/sound/soc/codecs/cs42l42.c b/sound/soc/codecs/cs42l42.c\nindex e56d3c9c3975..54c1ede59b8b 100644\n--- a/sound/soc/codecs/cs42l42.c\n+++ b/sound/soc/codecs/cs42l42.c\n@@ -1529,12 +1529,15 @@ static void cs42l42_setup_hs_type_detect(struct cs42l42_private *cs42l42)\n                        (1 \u003c\u003c CS42L42_HS_CLAMP_DISABLE_SHIFT));\n \n        /* Enable the tip sense circuit */\n+       regmap_update_bits(cs42l42-\u003eregmap, CS42L42_TSENSE_CTL,\n+                          CS42L42_TS_INV_MASK, CS42L42_TS_INV_MASK);\n+\n        regmap_update_bits(cs42l42-\u003eregmap, CS42L42_TIPSENSE_CTL,\n                        CS42L42_TIP_SENSE_CTRL_MASK |\n                        CS42L42_TIP_SENSE_INV_MASK |\n                        CS42L42_TIP_SENSE_DEBOUNCE_MASK,\n                        (3 \u003c\u003c CS42L42_TIP_SENSE_CTRL_SHIFT) |\n-                       (0 \u003c\u003c CS42L42_TIP_SENSE_INV_SHIFT) |\n+                       (!cs42l42-\u003ets_inv \u003c\u003c CS42L42_TIP_SENSE_INV_SHIFT) |\n                        (2 \u003c\u003c CS42L42_TIP_SENSE_DEBOUNCE_SHIFT));\n \n        /* Save the initial status of the tip sense */\n@@ -1578,10 +1581,6 @@ static int cs42l42_handle_device_data(struct device *dev,\n                cs42l42-\u003ets_inv \u003d CS42L42_TS_INV_DIS;\n        }\n \n-       regmap_update_bits(cs42l42-\u003eregmap, CS42L42_TSENSE_CTL,\n-                       CS42L42_TS_INV_MASK,\n-                       (cs42l42-\u003ets_inv \u003c\u003c CS42L42_TS_INV_SHIFT));\n-\n        ret \u003d device_property_read_u32(dev, \"cirrus,ts-dbnc-rise\", \u0026val);\n        if (!ret) {\n                switch (val) {",
+      "parentUuid": "acbaf251_bfda2bb3",
       "revId": "0d5b405aed782e56f538fc1079ee8cfcf168d114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

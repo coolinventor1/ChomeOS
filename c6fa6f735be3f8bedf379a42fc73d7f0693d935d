@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8b244c_04df9bb7",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1530109
+      },
+      "writtenOn": "2022-01-26T13:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce3931ed_baa8c65d",
+      "revId": "c6fa6f735be3f8bedf379a42fc73d7f0693d935d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f8848cd_5b73ef41",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-24T16:35:08Z",
       "side": 1,
       "message": "It seems to me there is no handling of a case when reset does not complete successfully ?",
+      "revId": "c6fa6f735be3f8bedf379a42fc73d7f0693d935d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e06bfd_9ea699f3",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1530109
+      },
+      "writtenOn": "2022-01-26T13:46:27Z",
+      "side": 1,
+      "message": "Done with return with error case, and it can be cover by whole chip reset.",
+      "parentUuid": "3f8848cd_5b73ef41",
       "revId": "c6fa6f735be3f8bedf379a42fc73d7f0693d935d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64223293_c9c981ca",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1530109
+      },
+      "writtenOn": "2022-01-26T13:46:27Z",
+      "side": 1,
+      "message": "Yes, it can be cover by IS_ERR() check, original else case removed",
+      "parentUuid": "97fe33be_dd4531c6",
+      "revId": "c6fa6f735be3f8bedf379a42fc73d7f0693d935d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a017212_8e881a08",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1f7ff5_ffa451a4",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1530109
+      },
+      "writtenOn": "2022-01-26T13:46:27Z",
+      "side": 1,
+      "message": "Testing with remove gpiod_direction_output() and work. Done.",
+      "parentUuid": "2a017212_8e881a08",
+      "revId": "c6fa6f735be3f8bedf379a42fc73d7f0693d935d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53ac5607_69333d26",
@@ -82,6 +154,24 @@
       "writtenOn": "2022-01-24T16:35:08Z",
       "side": 1,
       "message": "Reset_gpio was allocated using managed resource function devm_gpiod_get and the purpose of managed resources is to simplify error handling. It means that managed resources will be automatically freed when probe exits with error or when driver detaches. Based on that this line is not needed. The same applies to releasing reset_gpio in devm_gpiod_get()",
+      "revId": "c6fa6f735be3f8bedf379a42fc73d7f0693d935d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b5d07a_c1583eb1",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1530109
+      },
+      "writtenOn": "2022-01-26T13:46:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53ac5607_69333d26",
       "revId": "c6fa6f735be3f8bedf379a42fc73d7f0693d935d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

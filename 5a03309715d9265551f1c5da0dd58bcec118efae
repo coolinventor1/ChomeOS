@@ -233,6 +233,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6432b8e0_1847e1c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-26T18:07:14Z",
+      "side": 1,
+      "message": "BTW, I\u0027m seeing that during stressapptest and the current governor settings, ddr freq rarely changes, actually. It\u0027s very likely I need these patches to actually get the \"Dynamic\" part of DVFS that we really want. (Or maybe there\u0027s some other bug in the governor and measurement logic.)",
+      "parentUuid": "77c14439_1e1f7f14",
+      "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c32fbd9a_416a8cc0",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 6

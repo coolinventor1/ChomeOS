@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01899f1_35bdb661",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2022-01-26T05:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c9a4481_73228acf",
+      "revId": "07e7657e44e60b2c94bbeee09d3fd929dcde6f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05fa352f_2f679446",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2f481c_6527b64c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2443,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2022-01-26T05:33:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05fa352f_2f679446",
+      "revId": "07e7657e44e60b2c94bbeee09d3fd929dcde6f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e620dd2_2ab21063",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-01-24T10:38:31Z",
       "side": 1,
       "message": "The change doesn\u0027t fit in the commit message.",
+      "revId": "07e7657e44e60b2c94bbeee09d3fd929dcde6f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10fa58f1_336be4d9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2492,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2022-01-26T05:33:14Z",
+      "side": 1,
+      "message": "The commit message isn\u0027t clear, I update the commit message.\n\nThe aux should retry whether how many the aux msg size.",
+      "parentUuid": "3e620dd2_2ab21063",
       "revId": "07e7657e44e60b2c94bbeee09d3fd929dcde6f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

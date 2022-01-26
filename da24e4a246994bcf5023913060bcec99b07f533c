@@ -16,6 +16,24 @@
       "message": "It\u0027s worth mentioning that it is specific to s2idle suspend. In case of S3 suspend we can trap on PM1_CNT register.",
       "revId": "da24e4a246994bcf5023913060bcec99b07f533c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e85d0311_e0a4a46f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-01-26T18:47:05Z",
+      "side": 1,
+      "message": "Yes, understood. The commit messages are confusing. I was trying to say that in order for hypervisor to trap s2idle suspend with any existing VM exit, we need to hack the VM exit code so that it can be interpreted as system suspend, which is too hacky.\n\nI can revise the commit message little bit.",
+      "parentUuid": "3ce5091e_e2a8d975",
+      "revId": "da24e4a246994bcf5023913060bcec99b07f533c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

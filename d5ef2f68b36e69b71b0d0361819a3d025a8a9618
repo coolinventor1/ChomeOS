@@ -16,6 +16,24 @@
       "message": "jorgelo@ - not sure who should review this set of CLs; sonnyrao@ is no longer at Google. Any thoughts ?",
       "revId": "d5ef2f68b36e69b71b0d0361819a3d025a8a9618",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d244ad57_0c04400e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2022-01-26T23:14:53Z",
+      "side": 1,
+      "message": "I think we can revert this -- the change is pretty small as-is.",
+      "parentUuid": "d39435ea_be8e843d",
+      "revId": "d5ef2f68b36e69b71b0d0361819a3d025a8a9618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -70,6 +70,30 @@
       },
       "revId": "290cae89af87be2a1258162a7e3018c2a8ab14e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4115c12_4fc898d0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-chromebook.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-26T18:06:52Z",
+      "side": 1,
+      "message": "In some limited tests (2 systems, 10+ hours -- which was enough to show instability previously), I\u0027ve found that setting all the idle_ns properties was enough to get things working reliably.\n\nI suppose rather than taking things piecemeal, I\u0027ll just bring in everything. The existing \"upstream\" driver is really just not that useful as-is.",
+      "parentUuid": "5555889a_1b6a5245",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 49
+      },
+      "revId": "290cae89af87be2a1258162a7e3018c2a8ab14e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

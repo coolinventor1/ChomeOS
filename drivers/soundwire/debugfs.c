@@ -19,7 +19,11 @@ void sdw_bus_debugfs_init(struct sdw_bus *bus)
 		return;
 
 	/* create the debugfs master-N */
+<<<<<<< HEAD   (bca202 CHROMIUM: arm64: dts: mt8183: Remove unuse SAR table in kern)
 	snprintf(name, sizeof(name), "master-%d", bus->id);
+=======
+	snprintf(name, sizeof(name), "master-%d-%d", bus->id, bus->link_id);
+>>>>>>> BRANCH (d3e491 Linux 5.10.90)
 	bus->debugfs = debugfs_create_dir(name, sdw_debugfs_root);
 }
 

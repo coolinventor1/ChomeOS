@@ -855,13 +855,19 @@ bool kgd2kfd_device_init(struct kfd_dev *kfd,
 	kfd_double_confirm_iommu_support(kfd);
 
 	if (kfd_iommu_device_init(kfd)) {
+		kfd->use_iommu_v2 = false;
 		dev_err(kfd_device, "Error initializing iommuv2\n");
 		goto device_iommu_error;
 	}
 
 	kfd_cwsr_init(kfd);
 
+<<<<<<< HEAD   (bca202 CHROMIUM: arm64: dts: mt8183: Remove unuse SAR table in kern)
 	svm_migrate_init((struct amdgpu_device *)kfd->kgd);
+=======
+	if(kgd2kfd_resume_iommu(kfd))
+		goto device_iommu_error;
+>>>>>>> BRANCH (d3e491 Linux 5.10.90)
 
 	if (kfd_resume(kfd))
 		goto kfd_resume_error;
@@ -1008,17 +1014,21 @@ int kgd2kfd_resume(struct kfd_dev *kfd, bool run_pm)
 	return ret;
 }
 
-static int kfd_resume(struct kfd_dev *kfd)
+int kgd2kfd_resume_iommu(struct kfd_dev *kfd)
 {
 	int err = 0;
 
 	err = kfd_iommu_resume(kfd);
-	if (err) {
+	if (err)
 		dev_err(kfd_device,
 			"Failed to resume IOMMU for device %x:%x\n",
 			kfd->pdev->vendor, kfd->pdev->device);
-		return err;
-	}
+	return err;
+}
+
+static int kfd_resume(struct kfd_dev *kfd)
+{
+	int err = 0;
 
 	err = kfd->dqm->ops.start(kfd->dqm);
 	if (err) {

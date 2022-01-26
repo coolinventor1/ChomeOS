@@ -2213,6 +2213,19 @@ static int __init console_setup(char *str)
 	char *s, *options, *brl_options = NULL;
 	int idx;
 
+<<<<<<< HEAD   (bca202 CHROMIUM: arm64: dts: mt8183: Remove unuse SAR table in kern)
+=======
+	/*
+	 * console="" or console=null have been suggested as a way to
+	 * disable console output. Use ttynull that has been created
+	 * for exacly this purpose.
+	 */
+	if (str[0] == 0 || strcmp(str, "null") == 0) {
+		__add_preferred_console("ttynull", 0, NULL, NULL, true);
+		return 1;
+	}
+
+>>>>>>> BRANCH (d3e491 Linux 5.10.90)
 	if (_braille_console_setup(&str, &brl_options))
 		return 1;
 

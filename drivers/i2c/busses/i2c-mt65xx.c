@@ -197,7 +197,7 @@ static const u16 mt_i2c_regs_v2[] = {
 	[OFFSET_CLOCK_DIV] = 0x48,
 	[OFFSET_SOFTRESET] = 0x50,
 	[OFFSET_SCL_MIS_COMP_POINT] = 0x90,
-	[OFFSET_DEBUGSTAT] = 0xe0,
+	[OFFSET_DEBUGSTAT] = 0xe4,
 	[OFFSET_DEBUGCTRL] = 0xe8,
 	[OFFSET_FIFO_STAT] = 0xf4,
 	[OFFSET_FIFO_THRESH] = 0xf8,
@@ -529,11 +529,15 @@ static void mtk_i2c_init_hw(struct mtk_i2c *i2c)
 	else
 		ext_conf_val = I2C_FS_START_CON;
 
+<<<<<<< HEAD   (bca202 CHROMIUM: arm64: dts: mt8183: Remove unuse SAR table in kern)
 	if (i2c->default_timing_adjust) {
 		if (i2c->dev_comp->timing_adjust)
 			mtk_i2c_writew(i2c, I2C_DEFAULT_CLK_DIV - 1,
 				       OFFSET_CLOCK_DIV);
 	} else if (i2c->dev_comp->timing_adjust) {
+=======
+	if (i2c->dev_comp->timing_adjust) {
+>>>>>>> BRANCH (d3e491 Linux 5.10.90)
 		ext_conf_val = i2c->ac_timing.ext;
 		mtk_i2c_writew(i2c, i2c->ac_timing.inter_clk_div,
 			       OFFSET_CLOCK_DIV);

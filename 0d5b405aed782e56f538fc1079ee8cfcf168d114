@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b1ad36a_65969b86",
+        "filename": "arch/arm64/kernel/vdso32/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-26T17:05:27Z",
+      "side": 0,
+      "message": "Are you sure ? Unless I am missing something this creates a mismatch against ToT.",
+      "revId": "0d5b405aed782e56f538fc1079ee8cfcf168d114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90e7219a_39887062",
         "filename": "sound/soc/codecs/cs42l42.c",
         "patchSetId": 1
@@ -14,6 +31,24 @@
       "writtenOn": "2022-01-26T02:53:51Z",
       "side": 0,
       "message": "this doesn\u0027t look right, I cannot find any CL that removes any reference to \"TSENSE_CTL\" in any git log",
+      "revId": "0d5b405aed782e56f538fc1079ee8cfcf168d114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acbaf251_bfda2bb3",
+        "filename": "sound/soc/codecs/cs42l42.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-26T17:05:27Z",
+      "side": 0,
+      "message": "This looks ok to me. See code around line 1865 for the call to regmap_update_bits(). I\u0027d guess that the code around cirrus,ts-dbnc-rise is specific to our kernel.",
+      "parentUuid": "90e7219a_39887062",
       "revId": "0d5b405aed782e56f538fc1079ee8cfcf168d114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

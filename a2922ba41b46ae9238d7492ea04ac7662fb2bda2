@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8305154_13964635",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-01-26T21:30:21Z",
+      "side": 1,
+      "message": "These from list patches have been wrongly added on top of mac80211 changes. Also for the bug id, this should have been added to reset bug. Please keep that mind.\nOnce the bus mhi driver merges, I will merge the mac80211 patches.",
+      "revId": "a2922ba41b46ae9238d7492ea04ac7662fb2bda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

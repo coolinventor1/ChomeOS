@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16511eb_1a8b3c85",
+        "filename": "arch/arm64/kernel/vdso32/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-01-26T20:26:01Z",
+      "side": 0,
+      "message": "\"Yes\", meaning you are right, not that I was sure. Just to be clear.",
+      "parentUuid": "9f4bbad3_94f29377",
+      "revId": "0d5b405aed782e56f538fc1079ee8cfcf168d114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90e7219a_39887062",

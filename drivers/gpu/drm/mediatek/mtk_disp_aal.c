@@ -17,6 +17,8 @@
 
 #define DISP_AAL_EN				0x0000
 #define AAL_EN					BIT(0)
+#define DISP_AAL_CFG				0x0020
+#define AAL_ENGINE_EN				BIT(1)
 #define DISP_AAL_SIZE				0x0030
 
 struct mtk_disp_aal_data {
@@ -48,6 +50,8 @@ static void mtk_aal_config(struct mtk_ddp_comp *comp, unsigned int w,
 static void mtk_aal_start(struct mtk_ddp_comp *comp)
 {
 	writel(AAL_EN, comp->regs + DISP_AAL_EN);
+
+	mtk_ddp_write_mask(NULL, AAL_ENGINE_EN, comp, DISP_AAL_CFG, AAL_ENGINE_EN);
 }
 
 static void mtk_aal_stop(struct mtk_ddp_comp *comp)

@@ -1611,9 +1611,9 @@
 			reg = <0 0x1400a000 0 0x1000>;
 			interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_LOW>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
-			clocks = <&mmsys CLK_MM_DISP_DPI>,
+			clocks = <&topckgen CLK_TOP_DPI>,
 				<&topckgen CLK_TOP_DPI>,
-				<&topckgen CLK_TOP_DPI>;
+				<&mmsys CLK_MM_DISP_DPI>;
 			clock-names = "pixel", "engine", "pll";
 		};
 

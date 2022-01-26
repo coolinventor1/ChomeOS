@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce5091e_e2a8d975",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-01-26T12:16:15Z",
+      "side": 1,
+      "message": "It\u0027s worth mentioning that it is specific to s2idle suspend. In case of S3 suspend we can trap on PM1_CNT register.",
+      "revId": "da24e4a246994bcf5023913060bcec99b07f533c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

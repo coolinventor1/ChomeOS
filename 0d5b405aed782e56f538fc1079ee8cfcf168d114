@@ -141,6 +141,24 @@
       "parentUuid": "d936444b_45d12817",
       "revId": "0d5b405aed782e56f538fc1079ee8cfcf168d114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4fff38_07286bef",
+        "filename": "sound/soc/codecs/cs42l42.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-01-26T21:03:28Z",
+      "side": 0,
+      "message": "interesting, I was using git log -S on both branches for the target file. Not sure why it wasn\u0027t showing up, interesting. My objections can be disregarded.",
+      "parentUuid": "60a1148a_008747f2",
+      "revId": "0d5b405aed782e56f538fc1079ee8cfcf168d114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

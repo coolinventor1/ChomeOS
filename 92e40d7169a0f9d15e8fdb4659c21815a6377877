@@ -52,6 +52,24 @@
       "parentUuid": "0216ab83_bc6efcd7",
       "revId": "92e40d7169a0f9d15e8fdb4659c21815a6377877",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1b92a9_c8b38112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-01-26T01:58:27Z",
+      "side": 1,
+      "message": "It\u0027s in his for-v5.18h branch.\n\nNote that these aren\u0027t terribly important, and as the camera team mentioned, the JPEG encoder isn\u0027t really used by the upper layers of the camera stack. The TAST tests are passing too, so this is just pulling in functional improvements from upstream, and could be de-prioritized.\n\nI do think we can land as-is (assuming this doesn\u0027t cause issues for the FROMLIST/FROMGIT statistics). If you have some spare cycles, could you take a look and CR+2? If you still have other things on your plate, we can punt this till later.",
+      "parentUuid": "3881be70_f4cb4543",
+      "revId": "92e40d7169a0f9d15e8fdb4659c21815a6377877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

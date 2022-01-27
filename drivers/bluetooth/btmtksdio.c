@@ -621,17 +621,14 @@ static void btmtksdio_interrupt(struct sdio_func *func)
 	schedule_work(&bdev->txrx_work);
 }
 
-static int btmtksdio_open(struct hci_dev *hdev)
+static int __btmtksdio_open(struct btmtksdio_dev *bdev)
 {
-	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
 	u32 val;
 	int err;
 
-	sdio_claim_host(bdev->func);
-
 	err = sdio_enable_func(bdev->func);
 	if (err < 0)
-		goto err_release_host;
+		return err;
 
 	set_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state);
 
@@ -689,8 +686,6 @@ static int btmtksdio_open(struct hci_dev *hdev)
 	if (err < 0)
 		goto err_release_irq;
 
-	sdio_release_host(bdev->func);
-
 	return 0;
 
 err_release_irq:
@@ -699,18 +694,25 @@ err_release_irq:
 err_disable_func:
 	sdio_disable_func(bdev->func);
 
-err_release_host:
+	return err;
+}
+
+static int btmtksdio_open(struct hci_dev *hdev)
+{
+	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
+	int err;
+
+	sdio_claim_host(bdev->func);
+
+	err = __btmtksdio_open(bdev);
+
 	sdio_release_host(bdev->func);
 
 	return err;
 }
 
-static int btmtksdio_close(struct hci_dev *hdev)
+static void __btmtksdio_close(struct btmtksdio_dev *bdev)
 {
-	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
-
-	sdio_claim_host(bdev->func);
-
 	/* Disable interrupt */
 	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, NULL);
 
@@ -722,19 +724,32 @@ static int btmtksdio_close(struct hci_dev *hdev)
 
 	clear_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state);
 	sdio_disable_func(bdev->func);
+}
+
+static int btmtksdio_close(struct hci_dev *hdev)
+{
+	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
+
+	sdio_claim_host(bdev->func);
+
+	__btmtksdio_close(bdev);
 
 	sdio_release_host(bdev->func);
 
 	return 0;
 }
 
+static void __btmtksdio_flush(struct btmtksdio_dev *bdev)
+{
+	skb_queue_purge(&bdev->txq);
+	cancel_work_sync(&bdev->txrx_work);
+}
+
 static int btmtksdio_flush(struct hci_dev *hdev)
 {
 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
 
-	skb_queue_purge(&bdev->txq);
-
-	cancel_work_sync(&bdev->txrx_work);
+	__btmtksdio_flush(bdev);
 
 	return 0;
 }

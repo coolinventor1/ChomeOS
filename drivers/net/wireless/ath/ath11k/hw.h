@@ -186,6 +186,7 @@ struct ath11k_hw_params {
 	bool supports_rssi_stats;
 	bool current_cc_support;
 	bool fixed_fw_mem;
+	bool non_wow_suspend;
 };
 
 struct ath11k_hw_ops {

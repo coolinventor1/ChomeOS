@@ -5,6 +5,7 @@
  */
 
 #include "debugfs_gt.h"
+#include "intel_gt_regs.h"
 #include "intel_sseu_debugfs.h"
 #include "i915_drv.h"
 

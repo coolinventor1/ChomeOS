@@ -25,6 +25,7 @@
 #include <asm/iosf_mbi.h>
 
 #include "gt/intel_lrc_reg.h" /* for shadow reg list */
+#include "gt/intel_gt_regs.h"
 
 #include "i915_drv.h"
 #include "i915_trace.h"

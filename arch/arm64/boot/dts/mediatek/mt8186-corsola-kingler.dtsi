@@ -125,6 +125,7 @@
 		vdd10-supply = <&pp1100_dpbrdg>;
 		vdd18-supply = <&pp1800_dpbrdg_dx>;
 		vdd33-supply = <&pp3300_dpbrdg_dx>;
+		analogix,audio-enable;
 		anx,tx-rx-to-two-ports;
 		#address-cells = <1>;
 		#size-cells = <0>;
@@ -256,5 +257,6 @@
 
 &sound {
 	compatible = "mediatek,mt8186_mt6366_da7219_max98357_sound";
+	mediatek,hdmi-codec = <&anx_bridge_dp>;
 	status = "okay";
 };

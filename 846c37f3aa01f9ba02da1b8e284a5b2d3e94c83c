@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556b6e98_d915d683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-27T16:21:18Z",
+      "side": 1,
+      "message": "net/bluetooth/mgmt.c, drivers/bluetooth/btusb.c:\n\nStable release changes were backported, resulting in conflicts because our code includes more upstream patches. Applying/using upstream patches to replace\n\na15a5eabae41 Bluetooth: btusb: Return error code when getting patch status failed\nd41946e82718 Bluetooth: btusb: Handle download_firmware failure cases\n006157d575d1 Bluetooth: MGMT: Use hci_dev_test_and_{set,clear}_flag\n\nfrom the stable release merge to fix the problem.\n\ninclude/linux/hid.h\n\nUpstream changes conflict with commit 6d335d9504d1 (\"CHROMIUM: Restore missing cursor for digitizer devices\") which introduces HID_QUIRK_DEVICE_IS_DIGITIZER. That private bit conflicts with bits introduced upstream. Move it from bit 12 to 14 to fix the overlap and conflict.\n\ndrivers/char/tpm/tpm-chip.c\n\nThe problem fixed with commit 95b7a35d9a96 (\"CHROMIUM: tpm: don\u0027t attempt shutdown twice\") is now fixed upstram with commit c90732a58cd1 (\"tpm: fix potential NULL pointer access in tpm_del_char_device\"). Use the upstream code.\n\ndrivers/media/common/videobuf2/videobuf2-dma-\n\nCommit 26e8cd84d7d2 (\"media: videobuf2: Fix the size printk format\") conflicts with other backports in the same driver. Pick the upstream version of that commit.",
+      "revId": "846c37f3aa01f9ba02da1b8e284a5b2d3e94c83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

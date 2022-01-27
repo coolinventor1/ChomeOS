@@ -7,7 +7,7 @@
 #define __INTEL_DDI_H__
 
 #include "intel_display.h"
-#include "i915_reg.h"
+#include "i915_reg_defs.h"
 
 struct drm_connector_state;
 struct drm_i915_private;

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8831396_54e9a8d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-01-27T01:35:58Z",
+      "side": 1,
+      "message": "please add a CQ-depend on FW CL. You should create a circular dependency on the FW CLs because it is possible some of the changes in driver go along with updated FW.",
+      "revId": "734eb453817b1456f86b36d397fde284ba21ed6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6167d063_0f4aa8d1",

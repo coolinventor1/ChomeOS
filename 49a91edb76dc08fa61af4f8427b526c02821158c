@@ -33,6 +33,24 @@
       "message": "please add a CQ-depend on FW CL. You should create a circular dependency on the FW CLs because it is possible some of the changes in driver go along with updated FW.",
       "revId": "49a91edb76dc08fa61af4f8427b526c02821158c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e486dac6_d6048b30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2022-01-27T02:18:40Z",
+      "side": 1,
+      "message": "Yes, I agree, I removed temporarily to be able to run CQ+1 to confirm that there are no merge conflicts after the last patch.",
+      "parentUuid": "323270c3_0bbe4c45",
+      "revId": "49a91edb76dc08fa61af4f8427b526c02821158c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -188,6 +188,7 @@ struct ath11k_hw_params {
 	bool fixed_fw_mem;
 	bool non_wow_suspend;
 	bool cold_boot_fw_restart;
+	bool threaded_napi;
 };
 
 struct ath11k_hw_ops {

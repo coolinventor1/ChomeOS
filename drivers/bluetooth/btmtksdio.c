@@ -987,7 +987,7 @@ static int btmtksdio_sco_setting(struct hci_dev *hdev)
 	return btmtksdio_mtk_reg_write(hdev, MT7921_PINMUX_1, val, ~0);
 }
 
-static int btmtksdio_reset_setting(struct hci_dev *hdev)
+static int btmtksdio_gpio_reset(struct hci_dev *hdev)
 {
 	int err;
 	u32 val;
@@ -1057,12 +1057,14 @@ static int btmtksdio_setup(struct hci_dev *hdev)
 			return err;
 		}
 
-		/* Enable reset mechanism */
-		err = btmtksdio_reset_setting(hdev);
-		if (err < 0) {
-			bt_dev_err(hdev, "Failed to enable Reset setting (%d)", err);
-			devm_gpiod_put(bdev->dev, bdev->reset);
-			bdev->reset = NULL;
+		/* Enable GPIO reset mechanism */
+		if (bdev->reset) {
+			err = btmtksdio_gpio_reset(hdev);
+			if (err < 0) {
+				bt_dev_err(hdev, "Failed to enable Reset setting (%d)", err);
+				devm_gpiod_put(bdev->dev, bdev->reset);
+				bdev->reset = NULL;
+			}
 		}
 
 		break;

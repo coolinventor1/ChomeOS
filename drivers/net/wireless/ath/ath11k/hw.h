@@ -214,6 +214,7 @@ struct ath11k_hw_params {
 	bool support_off_channel_tx;
 	bool tcl_ring_retry;
 	u32 tx_ring_size;
+	bool smp2p_wow_exit;
 };
 
 struct ath11k_hw_ops {

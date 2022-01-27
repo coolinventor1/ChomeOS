@@ -380,12 +380,8 @@ static int btmtksdio_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
 	struct hci_event_hdr *hdr = (void *)skb->data;
 	int err;
 
-	/* Fix up the vendor event id with 0xff for vendor specific instead
-	 * of 0xe4 so that event send via monitoring socket can be parsed
-	 * properly.
-	 */
 	if (hdr->evt == 0xe4)
-		hdr->evt = HCI_EV_VENDOR;
+		hdr->evt = 0xfe;
 
 	/* When someone waits for the WMT event, the skb is being cloned
 	 * and being processed the events from there then.

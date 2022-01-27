@@ -16,6 +16,23 @@
       "message": "Verified on Snappy.",
       "revId": "b0f476778927b4c1166078b9232a7eb992a13bf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932cff7a_8e259871",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-01-27T13:14:05Z",
+      "side": 1,
+      "message": "This condition is not the best solution.\nIn order to roll out the Coreboot fix we need to make something better.\nI\u0027m thinking that we should revert the old fix and merge two together with this condition fixed as well.",
+      "revId": "b0f476778927b4c1166078b9232a7eb992a13bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

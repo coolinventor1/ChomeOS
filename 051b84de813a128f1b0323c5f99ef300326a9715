@@ -16,6 +16,23 @@
       "message": "abandon this patch, new patch is picked into tot.",
       "revId": "051b84de813a128f1b0323c5f99ef300326a9715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e2aff0_42b03794",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-01-27T08:44:46Z",
+      "side": 1,
+      "message": "upstream patches are merged, please abandon this.",
+      "revId": "051b84de813a128f1b0323c5f99ef300326a9715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

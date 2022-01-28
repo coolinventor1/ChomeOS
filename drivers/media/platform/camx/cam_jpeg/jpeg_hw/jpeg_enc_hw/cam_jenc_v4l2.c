@@ -179,6 +179,8 @@ static void op_jenc_vb2_buf_finish(struct vb2_buffer *vb)
 	if (!jctx)
 		return;
 
+	jenc_hal_dma_buffer_put(jctx, vb);
+
 	dev_dbg(jctx->dev, "Result size:%zd\n", jctx->result_size);
 }
 

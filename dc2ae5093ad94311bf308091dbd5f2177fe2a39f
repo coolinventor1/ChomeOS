@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20e64621_c3171259",
+        "filename": "drivers/media/platform/qcom/venus/pm_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-28T22:34:52Z",
+      "side": 1,
+      "message": "It does now, and the call above was dropped in a follow-up commit. We don\u0027t have that commit, though. so the code is ok as is.",
+      "parentUuid": "7cbc3214_3a382060",
+      "revId": "dc2ae5093ad94311bf308091dbd5f2177fe2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe39da60_cbcf8566",
         "filename": "drivers/media/platform/qcom/venus/pm_helpers.c",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "given how big this was,i should have built locally first. thx for good eye.",
       "parentUuid": "fe39da60_cbcf8566",
+      "revId": "dc2ae5093ad94311bf308091dbd5f2177fe2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb759a6_5ae20502",
+        "filename": "drivers/media/platform/qcom/venus/pm_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-28T22:34:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65fda725_6ae3c3ab",
       "revId": "dc2ae5093ad94311bf308091dbd5f2177fe2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

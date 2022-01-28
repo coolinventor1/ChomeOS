@@ -33,6 +33,24 @@
       "message": "Seems fine. I seem to remember there being some sort of process for keeping track of our patches to the ARM GPU driver to deal with rebases. Do we need to add this to the list? Like, do you need to add this to `src/partner_private/mali-ddk` ?",
       "revId": "20204ca1e38b66fdbf9edfe4169df8b4517faef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ec6e02_9d2bc09e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-28T18:27:18Z",
+      "side": 1,
+      "message": "Good question. I don\u0027t believe that was suggested for any of the previous kernel-5.10 work here, e.g.:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3076794\n\n+dbehr in case he has thoughts\n\n(maybe the thought was that midgard is nearly dead? not sure)",
+      "parentUuid": "9cb0ae9a_27974612",
+      "revId": "20204ca1e38b66fdbf9edfe4169df8b4517faef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

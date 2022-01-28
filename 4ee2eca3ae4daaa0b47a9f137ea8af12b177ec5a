@@ -16,6 +16,23 @@
       "message": "local build issues.... investigating.",
       "revId": "4ee2eca3ae4daaa0b47a9f137ea8af12b177ec5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17802603_885e1a64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-01-28T22:24:19Z",
+      "side": 1,
+      "message": "I still see another issue in my local build (but uploaded what I have anyway):\n  CC [M]  drivers/staging/comedi/proc.o\nIn file included from /usr/local/google/home/mfaltesek/src/kernels/v5.10/arch/x86/include/asm/bug.h:93,\n                 from /usr/local/google/home/mfaltesek/src/kernels/v5.10/include/linux/bug.h:5,\n                 from /usr/local/google/home/mfaltesek/src/kernels/v5.10/include/linux/mmdebug.h:5,\n                 from /usr/local/google/home/mfaltesek/src/kernels/v5.10/include/linux/percpu.h:5,\n                 from /usr/local/google/home/mfaltesek/src/kernels/v5.10/include/linux/radix-tree.h:14,\n                 from /usr/local/google/home/mfaltesek/src/kernels/v5.10/include/linux/idr.h:15,\n                 from /usr/local/google/home/mfaltesek/src/kernels/v5.10/drivers/net/wireless/iwl7000/hdrs/iwl-chrome.h:13,\n                 from \u003ccommand-line\u003e:\n/usr/local/google/home/mfaltesek/src/kernels/v5.10/drivers/net/wireless/iwl7000/mac80211/util.c: In function ‘ieee80211_ie_build_he_oper’:\n/usr/local/google/home/mfaltesek/src/kernels/v5.10/include/asm-generic/bug.h:119:13: error: statement will never be executed [-Werror\u003dswitch-unreachable]\n  119 |         int __ret_warn_on \u003d !!(condition);                              \\\n      |             ^~~~~~~~~~~~~\n/usr/local/google/home/mfaltesek/src/kernels/v5.10/drivers/net/wireless/iwl7000/mac80211/util.c:3295:17: note: in expansion of macro ‘WARN_ON’\n 3295 |                 WARN_ON(1);\n      |                 ^~~~~~~\n  CC [M]  drivers/staging/comedi/drivers/adq12b.o\n\n\ni don\u0027t think that file was touched nor the bug.h. still looking..\n",
+      "revId": "4ee2eca3ae4daaa0b47a9f137ea8af12b177ec5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

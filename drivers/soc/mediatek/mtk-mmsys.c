@@ -77,6 +77,7 @@ static const struct mtk_mmsys_driver_data mt8186_mmsys_driver_data = {
 	.num_routes = ARRAY_SIZE(mmsys_mt8186_routing_table),
 	.config = mmsys_mt8186_config_table,
 	.num_configs = ARRAY_SIZE(mmsys_mt8186_config_table),
+	.sw0_rst_offset = MT8186_MMSYS_SW0_RST_B,
 };
 
 struct mtk_mmsys {

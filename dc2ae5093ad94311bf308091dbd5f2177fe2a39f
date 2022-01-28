@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16d955a_c03bd77e",
+        "filename": "drivers/media/platform/qcom/venus/pm_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-28T21:08:24Z",
+      "side": 1,
+      "message": "Upstream doesn\u0027t have this put call. Are you sure it is needed ?",
+      "revId": "dc2ae5093ad94311bf308091dbd5f2177fe2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe39da60_cbcf8566",
+        "filename": "drivers/media/platform/qcom/venus/pm_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-28T21:08:24Z",
+      "side": 1,
+      "message": "Oops",
+      "revId": "dc2ae5093ad94311bf308091dbd5f2177fe2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

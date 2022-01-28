@@ -11,6 +11,7 @@
 #include <dt-bindings/power/mt8186-power.h>
 #include <dt-bindings/phy/phy.h>
 #include <dt-bindings/reset/ti-syscon.h>
+#include <dt-bindings/reset/mt8186-resets.h>
 
 / {
 	model = "MT8186";
@@ -1528,6 +1529,7 @@
 			compatible = "mediatek,mt8186-mmsys", "syscon";
 			reg = <0 0x14000000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 			mboxes = <&gce 0 CMDQ_THR_PRIO_HIGHEST>,
 				 <&gce 1 CMDQ_THR_PRIO_HIGHEST>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
@@ -1689,6 +1691,7 @@
 				<&mmsys CLK_MM_DSI0_DSI_CK_DOMAIN>,
 				<&mipi_tx_config>;
 			clock-names = "engine", "digital", "hs";
+			resets = <&mmsys MT8186_MMSYS_SW0_RST_B_DISP_DSI0>;
 			phys = <&mipi_tx_config>;
 			phy-names = "dphy";
 			status = "okay";

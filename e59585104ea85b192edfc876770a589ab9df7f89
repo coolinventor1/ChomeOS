@@ -16,6 +16,24 @@
       "message": "New device tree bindings must follow https://github.com/devicetree-org/dt-schema and be in .yaml format.",
       "revId": "e59585104ea85b192edfc876770a589ab9df7f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a4d838_fa00e6c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2022-01-28T10:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78a08d02_323b2570",
+      "revId": "e59585104ea85b192edfc876770a589ab9df7f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3cb783c_5b49ddf9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-01-28T01:42:52Z",
+      "side": 1,
+      "message": "Just trying to learn: can you explain to me how the deadlock happens?",
+      "revId": "bb0c3a18e071efc75e03a3c7ac1ff0110f1ca549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

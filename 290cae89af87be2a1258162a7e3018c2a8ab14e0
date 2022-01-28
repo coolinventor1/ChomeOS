@@ -94,6 +94,30 @@
       },
       "revId": "290cae89af87be2a1258162a7e3018c2a8ab14e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8cdcd4d_66bba517",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-chromebook.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-28T00:51:30Z",
+      "side": 1,
+      "message": "stability is better. resolving.",
+      "parentUuid": "c4115c12_4fc898d0",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 49
+      },
+      "revId": "290cae89af87be2a1258162a7e3018c2a8ab14e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

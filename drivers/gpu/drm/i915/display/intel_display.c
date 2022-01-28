@@ -2640,10 +2640,6 @@ static void hsw_crtc_enable(struct intel_atomic_state *state,
 			intel_de_write(dev_priv, PIPE_MULT(cpu_transcoder),
 				       new_crtc_state->pixel_multiplier - 1);
 
-		if (new_crtc_state->has_pch_encoder)
-			intel_cpu_transcoder_set_m1_n1(crtc, cpu_transcoder,
-						     &new_crtc_state->fdi_m_n);
-
 		hsw_set_frame_start_delay(new_crtc_state);
 	}
 

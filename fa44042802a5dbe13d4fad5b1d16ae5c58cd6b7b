@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72dc79a2_6d13966f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-01-28T20:56:06Z",
+      "side": 1,
+      "message": "this is a port to 5.4 with fixes for a few issues discovered during the port, namely:\n* scatterlist doesn\u0027t support vmalloc memory, so changed to a set of kmalloc buffers\n* aead_request structure is flexible length depending on crypto algo, so changed allocation to account for it (worked in 4.19 due to lack of simd proxy for aead in the version)\n* removed using on-stack buffer for a part of AAD, wasn\u0027t causing issues,but just in case",
+      "revId": "fa44042802a5dbe13d4fad5b1d16ae5c58cd6b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -269,6 +269,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1db7fa47_ad4beb7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-01-28T01:22:51Z",
+      "side": 1,
+      "message": "stressapptest increases memory usage, by a lot, so that\u0027s expected, unless you\u0027re not seeing a high residency at the max frequency. This is why I used the userspace devfreq governor to dynamically change the frequency while running stressapptest.",
+      "parentUuid": "6432b8e0_1847e1c9",
+      "revId": "5a03309715d9265551f1c5da0dd58bcec118efae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c32fbd9a_416a8cc0",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fb.c",
         "patchSetId": 6

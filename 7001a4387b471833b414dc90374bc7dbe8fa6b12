@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb250f9_436c55a4",
+        "filename": "drivers/gpu/drm/i915/gem/i915_gem_object_types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2022-01-28T23:29:45Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to match https://lore.kernel.org/lkml/788eebf8-cec8-e3a1-cbe5-fa494a32dfa8@gmail.com/T/",
+      "revId": "7001a4387b471833b414dc90374bc7dbe8fa6b12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

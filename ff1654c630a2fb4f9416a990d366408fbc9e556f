@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44429bad_13421c2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-28T00:34:22Z",
+      "side": 1,
+      "message": "I forgot, rubber stamper is effectively disabled for this repo",
+      "revId": "ff1654c630a2fb4f9416a990d366408fbc9e556f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

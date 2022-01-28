@@ -117,7 +117,6 @@ snd_pcm_uframes_t mtk_adsp_pcm_pointer(struct snd_sof_dev *sdev,
 	struct sof_ipc_stream_posn posn;
 	struct snd_sof_pcm_stream *stream;
 	snd_pcm_uframes_t pos;
-	int ret;
 
 	spcm = snd_sof_find_spcm_dai(scomp, rtd);
 	if (!spcm) {
@@ -127,11 +126,7 @@ snd_pcm_uframes_t mtk_adsp_pcm_pointer(struct snd_sof_dev *sdev,
 	}
 
 	stream = &spcm->stream[substream->stream];
-	ret = snd_sof_ipc_msg_data(sdev, stream->substream, &posn, sizeof(posn));
-	if (ret < 0) {
-		dev_warn(sdev->dev, "failed to read stream position: %d\n", ret);
-		return 0;
-	}
+	snd_sof_ipc_msg_data(sdev, stream->substream, &posn, sizeof(posn));
 
 	memcpy(&stream->posn, &posn, sizeof(posn));
 	pos = spcm->stream[substream->stream].posn.host_posn;

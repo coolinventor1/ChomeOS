@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a5f65f_7c08c8b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-01-28T00:39:44Z",
+      "side": 1,
+      "message": "Kranthi, are you guys planning on rebasing this series? we\u0027ll need this if we want the fwupd retimer update stuff to land.",
+      "revId": "a5b37c5e0f184f66caa26d1aeb8b4d1e477a2e80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

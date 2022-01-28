@@ -134,6 +134,9 @@ static int op_jenc_vb2_buf_prepare(struct vb2_buffer *vb)
 		else
 			vb2_set_plane_payload(vb, i,
 					      pix_mp->plane_fmt[i].sizeimage);
+
+		jenc_hal_dma_buffer_get(jctx, vb, i,
+					&bufq->mapped[vb->index][i].iova);
 	}
 
 	return rc;
@@ -178,6 +181,8 @@ static void op_jenc_vb2_buf_finish(struct vb2_buffer *vb)
 
 	if (!jctx)
 		return;
+
+	jenc_hal_dma_buffer_put(jctx, vb);
 
 	dev_dbg(jctx->dev, "Result size:%zd\n", jctx->result_size);
 }

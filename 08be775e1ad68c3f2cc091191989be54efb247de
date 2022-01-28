@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccea12bd_4c1c7c83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-01-28T02:02:24Z",
+      "side": 1,
+      "message": "Hmm, we\u0027re also missing this: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/391670/\n\nIt feels like ATF should have implemented the locking, since the registers are not directly touched by the kernel at all...",
+      "revId": "08be775e1ad68c3f2cc091191989be54efb247de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

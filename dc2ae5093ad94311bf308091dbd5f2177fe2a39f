@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cbc3214_3a382060",
+        "filename": "drivers/media/platform/qcom/venus/pm_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-01-28T21:32:06Z",
+      "side": 1,
+      "message": "upstrea doesn\u0027t even have the function core_put_v1(). but it\u0027s pure of some commits our side has cherry picked:\n8bf3b933f9d66 7482a983dea3b",
+      "parentUuid": "b16d955a_c03bd77e",
+      "revId": "dc2ae5093ad94311bf308091dbd5f2177fe2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe39da60_cbcf8566",
         "filename": "drivers/media/platform/qcom/venus/pm_helpers.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-28T21:08:24Z",
       "side": 1,
       "message": "Oops",
+      "revId": "dc2ae5093ad94311bf308091dbd5f2177fe2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fda725_6ae3c3ab",
+        "filename": "drivers/media/platform/qcom/venus/pm_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-01-28T21:32:06Z",
+      "side": 1,
+      "message": "given how big this was,i should have built locally first. thx for good eye.",
+      "parentUuid": "fe39da60_cbcf8566",
       "revId": "dc2ae5093ad94311bf308091dbd5f2177fe2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

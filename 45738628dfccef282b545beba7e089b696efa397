@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae06aa2_0349e0cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-01-28T13:55:50Z",
+      "side": 1,
+      "message": "Nit: s/s2dile/s2idle",
+      "revId": "45738628dfccef282b545beba7e089b696efa397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

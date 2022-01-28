@@ -16,6 +16,24 @@
       "message": "\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/cpufreq/cpufreq.c\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n        if (policy) {\n                /* Create sysfs link on CPU registration */\n                add_cpu_dev_symlink(policy, cpu);\n||||||| 31cdcb6d430f\n        if (policy)\n                add_cpu_dev_symlink(policy, cpu);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n        if (policy)\n                add_cpu_dev_symlink(policy, cpu, dev);\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.4.173\n\nupstream adds a param, so take it. (and drop comment to match upstream).\n\n\n\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/usb/core/quirks.c   V\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n        /* Google - Plankton */\n        { USB_DEVICE(0x18d1, 0x501e), .driver_info \u003d USB_QUIRK_NO_LPM },\n\n||||||| 31cdcb6d430f\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n        /* Lenovo USB-C to Ethernet Adapter RTL8153-04 */\n        { USB_DEVICE(0x17ef, 0x720c), .driver_info \u003d USB_QUIRK_NO_LPM },\n\n        /* Lenovo Powered USB-C Travel Hub (4X90S92381, RTL8153 GigE) */\n        { USB_DEVICE(0x17ef, 0x721e), .driver_info \u003d USB_QUIRK_NO_LPM },\n\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.4.173\n\n\nresolution: keep both upstream and ours.\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nkernel/printk/printk.c\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n||||||| 31cdcb6d430f\n        if (str[0] \u003d\u003d 0)\n                return 1;\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n        /*\n         * console\u003d\"\" or console\u003dnull have been suggested as a way to\n         * disable console output. Use ttynull that has been created\n         * for exacly this purpose.\n         */\n        if (str[0] \u003d\u003d 0 || strcmp(str, \"null\") \u003d\u003d 0) {\n                __add_preferred_console(\"ttynull\", 0, NULL, NULL);\n                return 1;\n        }\n\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.4.173\n\n\nleave both these upstream changes out for now.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nnet/mac80211/agg-tx.c\n\nfrom 5.4.168\nceb30f48d817 mac80211: agg-tx: refactor sending addba\n\n\nfixed up issue in ieee80211_tx_ba_session_handle_start()\nthat was not shown in the conflicts, only observed when\ncomparing with chromeos-5.4. Not sure why that was not even\nshown in the merge conflicts. do you know Guenter? if not comparing could have\nbeen silently dropped.\n",
       "revId": "2823216e82eb55d747891a83b4403ee3ed12f29b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8158171d_30a11e23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-28T00:29:49Z",
+      "side": 1,
+      "message": "No immediate clue, sorry.",
+      "parentUuid": "c7686b8e_0d8f8498",
+      "revId": "2823216e82eb55d747891a83b4403ee3ed12f29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

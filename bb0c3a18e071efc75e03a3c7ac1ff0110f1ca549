@@ -34,6 +34,24 @@
       "parentUuid": "c3cb783c_5b49ddf9",
       "revId": "bb0c3a18e071efc75e03a3c7ac1ff0110f1ca549",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "685389d6_64a6bdbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-01-28T03:14:02Z",
+      "side": 1,
+      "message": "rtw_c2h_work\n  |-rtw_fw_c2h_cmd_handle :: rtwdev-\u003emutex\n    |-rtw_fw_c2h_cmd_handle_ext\n      |-rtw_hw_scan_status_report\n        |-rtw_hw_scan_complete\n          |-rtw_core_scan_complete\n-----------------------------------------------------\nHowever, entering ips also needs to take rtwdev-\u003emutex",
+      "parentUuid": "c3cb783c_5b49ddf9",
+      "revId": "bb0c3a18e071efc75e03a3c7ac1ff0110f1ca549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

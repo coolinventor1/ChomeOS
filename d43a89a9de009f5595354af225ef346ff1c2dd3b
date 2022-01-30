@@ -16,6 +16,23 @@
       "message": "wait is this what we landed in 5.10? We should use the original version of what you pushed to github as this is known to break Intel SDW.",
       "revId": "d43a89a9de009f5595354af225ef346ff1c2dd3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a84bdd_85851bed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-01-30T00:35:12Z",
+      "side": 1,
+      "message": "@curtis, after discussing with Li-Yu , we use CONFIG_SND_SOC_SOF_MTK_TOPLEVEL to avoid break intel SDW, or do you have any suggestion on it? Thanks.",
+      "revId": "d43a89a9de009f5595354af225ef346ff1c2dd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

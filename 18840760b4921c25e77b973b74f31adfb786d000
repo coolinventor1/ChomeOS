@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5c9c3f_819399a0",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-30T22:56:40Z",
+      "side": 1,
+      "message": "I would discourage global\u0027s as much as possible. is this used?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7777b1d9_6a95a5ac",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-30T22:56:40Z",
+      "side": 1,
+      "message": "should all be part of skeleton_drive_priv",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35adff65_c6db447b",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-30T22:56:40Z",
+      "side": 1,
+      "message": "the init of this should be done very early and all global state carried within this \"context\" though the life-time of the driver.\n\nThinking in terms of Haskell, this data is your IOState Monad and it\u0027s life-time is that of the driver.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd496c1_f2ed6e69",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-30T22:56:40Z",
+      "side": 1,
+      "message": "drop newline on line 55 and throughout file as a convention to keep the err path close to the call.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b84f689_4fdd18c7",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-30T22:56:40Z",
+      "side": 1,
+      "message": "print value of err to help with debugging.",
+      "range": {
+        "startLine": 57,
+        "startChar": 50,
+        "endLine": 57,
+        "endChar": 52
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09365081_a2a041e0",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-30T22:56:40Z",
+      "side": 1,
+      "message": "this is probably not doing what you think?\n\npci_select_bars() calls pci_resource_flags() to get the mmio flags.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439ed4bc_41a46208",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-30T22:56:40Z",
+      "side": 1,
+      "message": "pci_enable_device() [line 54 above] does the job of pci_enable_device_mem() it\u0027s just that the latter enables mmio bars while the former does both mm bars and io bars.\n\nTo see how I reached this understanding look at:\nhttps://elixir.bootlin.com/linux/latest/source/drivers/pci/pci.c#L1983\nand notice the flags in line 1985 and 2002.",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f3c94c_1afe4463",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-30T22:56:40Z",
+      "side": 1,
+      "message": "call these after the kzalloc() to avoid messy cleanups just before you assign on line 92.",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 41
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3349eec_7e5c0a87",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-30T22:56:40Z",
+      "side": 1,
+      "message": "this is when a goto is actually good to use.\n\n```\n  [..]\n  ret \u003d -ENOMEM\n  goto _cleanup;\n}\n```",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 29
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c57ec53a_a6aa4226",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-30T22:56:40Z",
+      "side": 1,
+      "message": "```\n_cleanup:\n  pci_release_region(pdev, bar);\n  pci_disable_device(pdev);\n  \n  return ret;\n}\n```",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 11
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

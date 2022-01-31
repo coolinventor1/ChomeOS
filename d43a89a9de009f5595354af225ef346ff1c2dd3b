@@ -33,6 +33,24 @@
       "message": "@curtis, after discussing with Li-Yu , we use CONFIG_SND_SOC_SOF_MTK_TOPLEVEL to avoid break intel SDW, or do you have any suggestion on it? Thanks.",
       "revId": "d43a89a9de009f5595354af225ef346ff1c2dd3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e09c9e_207fd18b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-01-31T20:44:23Z",
+      "side": 1,
+      "message": "ah yea i missed that, yea this should be fine in the interm, thanks for reminding me",
+      "parentUuid": "87a84bdd_85851bed",
+      "revId": "d43a89a9de009f5595354af225ef346ff1c2dd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

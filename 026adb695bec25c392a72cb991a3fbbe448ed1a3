@@ -16,6 +16,23 @@
       "message": "verified retimer nvm update E2E the auto update nvm update is tracked separately at b:211790542 \n\nwe have also done smoke tests for USb4 and TBT3 devices enumeration with the series and results look good.",
       "revId": "026adb695bec25c392a72cb991a3fbbe448ed1a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be27ac2_285be263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2022-01-31T17:22:11Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nPlease let me know the list of pending items to be initiated or recorded to merge this series in 5.4 kernel , This is critical and will enable developers to develop and contribute to the fixes for fwupd tool for the issues we encounter in different platforms. Thank you ! Kranthi,",
+      "revId": "026adb695bec25c392a72cb991a3fbbe448ed1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

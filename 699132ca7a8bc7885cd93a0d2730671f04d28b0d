@@ -16,6 +16,23 @@
       "message": "I guess testing helps. Previously I had just picked from the previous kernel. Now this actually works. ;-)",
       "revId": "699132ca7a8bc7885cd93a0d2730671f04d28b0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80bbc2c_c4f4fd1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-31T16:05:27Z",
+      "side": 1,
+      "message": "Dmitry: can you re-+2?",
+      "revId": "699132ca7a8bc7885cd93a0d2730671f04d28b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

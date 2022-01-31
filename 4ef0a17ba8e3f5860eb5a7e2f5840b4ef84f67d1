@@ -16,6 +16,24 @@
       "message": "Hi Drew,\n\nWe couldn\u0027t cherry-pick this CL on top of the latest 5.15 as on today(synced till hash:2d017ff8e1765e572bf3faed915bc397b559f115).\nWe get below error:\ngit fetch https://chromium.googlesource.com/chromiumos/third_party/kernel refs/changes/93/3414593/1 \u0026\u0026 git cherry-pick FETCH_HEAD\nFrom https://chromium.googlesource.com/chromiumos/third_party/kernel\n * branch                      refs/changes/93/3414593/1 -\u003e FETCH_HEAD\nerror: commit 4ef0a17ba8e3f5860eb5a7e2f5840b4ef84f67d1 is a merge but no -m option was given.\nfatal: cherry-pick failed\n\nKindly check and let us know once this is fixed.",
       "revId": "4ef0a17ba8e3f5860eb5a7e2f5840b4ef84f67d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f85788d_6976751f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-01-31T15:50:00Z",
+      "side": 1,
+      "message": "The error message suggests using the -m option. Were you able to make that work?\n\nAlternatively you can just try checking it out instead of cherry-picking it:\n\n`git fetch https://chromium.googlesource.com/chromiumos/third_party/kernel refs/changes/93/3414593/1 \u0026\u0026 git checkout FETCH_HEAD`",
+      "parentUuid": "4c12cbfa_7191c752",
+      "revId": "4ef0a17ba8e3f5860eb5a7e2f5840b4ef84f67d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

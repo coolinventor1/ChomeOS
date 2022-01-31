@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19e7468_12e65e5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-01-31T15:34:38Z",
+      "side": 1,
+      "message": "Hi Sujith, maybe we can consider to merge those coreboot changes instead of hardcoding the GPIO number in the kernel driver since the GPIO number of EN_SPKR are different on Guybrush and Dewatt.",
+      "revId": "af409bc7224f37bec3b7bd64866e5a04728c3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54c39dcf_83add236",

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21db3b30_7223f3b6",
+        "filename": "drivers/pci/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-31T22:47:19Z",
+      "side": 1,
+      "message": "I let Rachel know not to worry too much about Kconfig stuff and more focus on the PCI subsystem understanding and programming model in the design doc.",
+      "parentUuid": "dfdf9416_874e3f05",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f5c9c3f_819399a0",
@@ -123,6 +147,30 @@
       "writtenOn": "2022-01-31T06:05:37Z",
       "side": 1,
       "message": "Technically, at this line you don\u0027t know yet whether it\u0027s an error or not: you only check the value on the next line. I am used to calling this kind of variable `ret`.\nAnd then you can use the same variable throughout this function, and even in the \"goto cleanup\" pattern which Edward suggested.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45a5329_39643a37",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-31T22:47:19Z",
+      "side": 1,
+      "message": "Yep Anastasia is right to say \u0027ret\u0027 is a usual convention for the result as it need not necessarily be a error.",
+      "parentUuid": "b0b9c4bf_28196b70",
       "range": {
         "startLine": 54,
         "startChar": 2,
@@ -296,6 +344,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92d5f275_f235ac1d",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-31T22:47:19Z",
+      "side": 1,
+      "message": "I think we need a comment here on what we are doing and the reasoning behind it.\n\nGenerally though, as is the case in userspace, the kernel accesses memory through page tables. Therefore when kernel code needs to access memory-mapped I/O devices like this PCI device, it must first set up an appropriate kernel page-table mapping via ioremap().",
+      "parentUuid": "500dfbf6_00e48a0b",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 27
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c57ec53a_a6aa4226",
         "filename": "drivers/pci/skeleton_driver.c",
         "patchSetId": 3
@@ -330,6 +402,30 @@
       "writtenOn": "2022-01-31T06:05:37Z",
       "side": 1,
       "message": "Just checking (probably with Edward again), do we need to care about linux kernel style guide, or we don\u0027t care at this stage?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 18
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0fbb83_04c5c119",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-31T22:47:19Z",
+      "side": 1,
+      "message": "I think it is better to focus on substance than style at this stage.",
+      "parentUuid": "fd58602c_78333cd2",
       "range": {
         "startLine": 123,
         "startChar": 0,

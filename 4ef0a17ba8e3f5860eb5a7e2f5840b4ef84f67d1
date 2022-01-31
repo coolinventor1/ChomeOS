@@ -34,6 +34,23 @@
       "parentUuid": "4c12cbfa_7191c752",
       "revId": "4ef0a17ba8e3f5860eb5a7e2f5840b4ef84f67d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c2808e_b6457f5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516803
+      },
+      "writtenOn": "2022-01-31T16:14:40Z",
+      "side": 1,
+      "message": "Hi Drew,\nWe wanted to try your CL on top of the latest. I tried with -m option but didn\u0027t succeed. Is it possible to share cherry-pick command so that I can verify on the DUT? \ncheckout also wouldn\u0027t be on the latest.\nThis is needed for chausie bring-up and no FSI planned on this kernel.      \n",
+      "revId": "4ef0a17ba8e3f5860eb5a7e2f5840b4ef84f67d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

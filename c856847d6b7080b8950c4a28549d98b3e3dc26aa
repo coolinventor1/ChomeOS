@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0669b5_2d0f7c57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377050
+      },
+      "writtenOn": "2022-01-31T21:17:24Z",
+      "side": 1,
+      "message": "LGTM - good catch!\n",
+      "revId": "c856847d6b7080b8950c4a28549d98b3e3dc26aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

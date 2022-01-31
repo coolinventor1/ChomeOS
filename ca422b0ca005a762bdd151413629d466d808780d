@@ -16,6 +16,23 @@
       "message": "Currently verifying by running `bb add -cl crrev.com/c/3310439 -cl crrev.com/c/513590/24 -cl crrev.com/c/3351560 chromeos/cq/cq-orchestrator`\n\nThe progress of these jobs should be compared to https://ci.chromium.org/ui/p/chromeos/builders/cq/grunt-cq/b8829056848301211985/overview\n\nIf the kernel is installed without Wbitwise-instead-of-logical warnings then this CL was successfull. ",
       "revId": "ca422b0ca005a762bdd151413629d466d808780d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f41b38_d50073ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2022-01-31T20:55:08Z",
+      "side": 1,
+      "message": "I think this warning was already fixed in 5.10.",
+      "revId": "ca422b0ca005a762bdd151413629d466d808780d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

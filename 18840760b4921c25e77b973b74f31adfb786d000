@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4eb295c_cbc013cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1402113
+      },
+      "writtenOn": "2022-01-31T06:05:37Z",
+      "side": 1,
+      "message": "Nice work Rachel, thank you for your work! I will have another look tomorrow.",
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfdf9416_874e3f05",
+        "filename": "drivers/pci/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1402113
+      },
+      "writtenOn": "2022-01-31T06:05:37Z",
+      "side": 1,
+      "message": "Just checking: we are not creating a config option for the driver?\nIn other words, going without config option, is it intentional and for $reasons ?",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f5c9c3f_819399a0",
@@ -65,6 +105,29 @@
         "startChar": 2,
         "endLine": 47,
         "endChar": 40
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b9c4bf_28196b70",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1402113
+      },
+      "writtenOn": "2022-01-31T06:05:37Z",
+      "side": 1,
+      "message": "Technically, at this line you don\u0027t know yet whether it\u0027s an error or not: you only check the value on the next line. I am used to calling this kind of variable `ret`.\nAnd then you can use the same variable throughout this function, and even in the \"goto cleanup\" pattern which Edward suggested.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 5
       },
       "revId": "18840760b4921c25e77b973b74f31adfb786d000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -210,6 +273,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "500dfbf6_00e48a0b",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1402113
+      },
+      "writtenOn": "2022-01-31T06:05:37Z",
+      "side": 1,
+      "message": "Does this need `iounmap` on remove? I am probably asking Edward, not Rachel :)",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 27
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c57ec53a_a6aa4226",
         "filename": "drivers/pci/skeleton_driver.c",
         "patchSetId": 3
@@ -226,6 +312,29 @@
         "startChar": 0,
         "endLine": 103,
         "endChar": 11
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd58602c_78333cd2",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1402113
+      },
+      "writtenOn": "2022-01-31T06:05:37Z",
+      "side": 1,
+      "message": "Just checking (probably with Edward again), do we need to care about linux kernel style guide, or we don\u0027t care at this stage?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 18
       },
       "revId": "18840760b4921c25e77b973b74f31adfb786d000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

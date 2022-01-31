@@ -10,11 +10,32 @@
  */
 void memcpy_fromio(void *to, const volatile void __iomem *from, long count)
 {
-	char *dst = to;
+
+	while (count && (!IS_ALIGNED((unsigned long)from, 8) ||
+			 !IS_ALIGNED((unsigned long)to, 8))) {
+		*(u8 *)to = __raw_readb(from);
+		from++;
+		to++;
+		count--;
+	}
+
+	while (count >= 8) {
+		*(u64 *)to = __raw_readq(from);
+		from += 8;
+		to += 8;
+		count -= 8;
+	}
+
+	while (count) {
+		*(u8 *)to = __raw_readb(from);
+		from++;
+		to++;
+		count--;
+	/*char *dst = to;
 
 	while (count) {
 		count--;
-		*dst++ = readb(from++);
+		*dst++ = readb(from++);*/
 	}
 }
 EXPORT_SYMBOL(memcpy_fromio);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e71c68_6e3859e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2022-01-31T17:18:50Z",
+      "side": 1,
+      "message": "verified retimer nvm update E2E the auto update nvm update is tracked separately at b:211790542 \n\nwe have also done smoke tests for USb4 and TBT3 devices enumeration with the series and results look good.",
+      "revId": "026adb695bec25c392a72cb991a3fbbe448ed1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

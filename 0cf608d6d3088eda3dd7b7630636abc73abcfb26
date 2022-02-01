@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "083d552f_3f5f4c4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-02-01T13:19:39Z",
+      "side": 1,
+      "message": "This is to fix a 0-day error in sh-allmodconfig:\narch/sh/kernel/dma-coherent.c:41:44: error: \u0027struct device\u0027 has no member named \u0027dma_pfn_offset\u0027 (https://groups.google.com/g/cros-kernel-buildreports/c/ge-ApaSY8cQ?hl\u003den).\nThe commit 6b2d29e52d22 (BACKPORT: dma-mapping: introduce DMA range map, supplanting dma_pfn_offset) removed dma_pfn_offset from struct device in include/linux/device.h, but didn\u0027t remove its dependency in dma-coherent.c.",
+      "revId": "0cf608d6d3088eda3dd7b7630636abc73abcfb26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

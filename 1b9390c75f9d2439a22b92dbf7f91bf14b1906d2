@@ -34,6 +34,24 @@
       "parentUuid": "9205b7d8_a8ae7258",
       "revId": "1b9390c75f9d2439a22b92dbf7f91bf14b1906d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff2149b_35d89420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350839
+      },
+      "writtenOn": "2022-02-01T20:22:11Z",
+      "side": 1,
+      "message": "Addressed in crrev.com/i/4518289. Note that lts-cq-orch is running a lot of stuff: https://screenshot.googleplex.com/9FdfLtogeTdgki9. It just marks the irrelevant ones as pointless so they don\u0027t show up in gerrit: https://screenshot.googleplex.com/jvHbq6grhiig2TK",
+      "parentUuid": "e2eb53a4_a446bfa1",
+      "revId": "1b9390c75f9d2439a22b92dbf7f91bf14b1906d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

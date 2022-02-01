@@ -33,6 +33,24 @@
       "message": "Looks like something is missing. After applying the patch, I get the following build error.\n\nkernel/dma/remap.c: In function \u0027dma_atomic_pool_init\u0027:\nkernel/dma/remap.c:146:9: error: implicit declaration of function \u0027pgprot_dmacoherent\u0027 \n\nThere is also:\narch/sh/kernel/kgdb.c: In function \u0027kgdb_arch_handle_exception\u0027:\narch/sh/kernel/kgdb.c:267:6: error: this statement may fall through\n\nbut that seems to be a separate problem.\n",
       "revId": "0cf608d6d3088eda3dd7b7630636abc73abcfb26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8798b0d1_ed202c88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-01T16:10:21Z",
+      "side": 1,
+      "message": "make ARCH\u003dsh allmodconfig reports:\n\nWARNING: unmet direct dependencies detected for DMA_REMAP\n  Depends on [n]: MMU [\u003dn]\n  Selected by [y]:\n  - DMA_DIRECT_REMAP [\u003dy]\n\nSo something is wrong with build dependencies.",
+      "parentUuid": "38b78a14_630b55d9",
+      "revId": "0cf608d6d3088eda3dd7b7630636abc73abcfb26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

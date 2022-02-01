@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a59c8bd_a408ab38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2022-02-01T19:58:07Z",
+      "side": 1,
+      "message": "Since this is unused, it\u0027s probably helpful to abandon this change.",
+      "revId": "dfe698b122367939a0710791dc46ab9acfc706c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

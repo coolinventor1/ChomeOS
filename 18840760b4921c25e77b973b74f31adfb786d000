@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f14d63bf_16dd362e",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529222
+      },
+      "writtenOn": "2022-02-01T01:00:08Z",
+      "side": 1,
+      "message": "It\u0027s used in the init and exit functions. It holds the output of alloc_chrdev_region, which is the allocated major and minor number. Is there a better way to share it between the two functions?",
+      "parentUuid": "6f5c9c3f_819399a0",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7777b1d9_6a95a5ac",
         "filename": "drivers/pci/skeleton_driver.c",
         "patchSetId": 3
@@ -217,6 +241,30 @@
       "writtenOn": "2022-01-30T22:56:40Z",
       "side": 1,
       "message": "print value of err to help with debugging.",
+      "range": {
+        "startLine": 57,
+        "startChar": 50,
+        "endLine": 57,
+        "endChar": 52
+      },
+      "revId": "18840760b4921c25e77b973b74f31adfb786d000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f80626_1db1d353",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529222
+      },
+      "writtenOn": "2022-02-01T01:00:08Z",
+      "side": 1,
+      "message": "Do you mean print the error code? Or is there a way to get more detailed information?",
+      "parentUuid": "6b84f689_4fdd18c7",
       "range": {
         "startLine": 57,
         "startChar": 50,

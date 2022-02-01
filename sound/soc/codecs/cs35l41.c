@@ -844,7 +844,7 @@ static int cs35l41_pcm_hw_params(struct snd_pcm_substream *substream,
 				 struct snd_soc_dai *dai)
 {
 	struct cs35l41_private *cs35l41 = snd_soc_component_get_drvdata(dai->component);
-	int i, slot_width, actv_bits, clk_cfg;
+	int i, slot_width, actv_bits, clk_cfg, bclk;
 
 	clk_cfg = cs35l41_get_clk_config(params_rate(params), cs35l41_fs_rates,
 					 ARRAY_SIZE(cs35l41_fs_rates));
@@ -873,6 +873,16 @@ static int cs35l41_pcm_hw_params(struct snd_pcm_substream *substream,
 	else
 		regmap_update_bits(cs35l41->regmap, CS35L41_SP_TX_WL,
 				   CS35L41_ASP_TX_WL_MASK, actv_bits << CS35L41_ASP_TX_WL_SHIFT);
+
+	bclk = snd_soc_params_to_bclk(params);
+	if (bclk < 128000 || bclk > 24576000)
+		return -EINVAL;
+
+	clk_cfg = cs35l41_get_clk_config(bclk, cs35l41_pll_sysclk, ARRAY_SIZE(cs35l41_pll_sysclk));
+	if (clk_cfg < 0)
+		return -EINVAL;
+	regmap_update_bits(cs35l41->regmap, CS35L41_SP_RATE_CTRL,
+			   CS35L41_ASP_BCLK_FREQ_MASK, clk_cfg);
 
 	return 0;
 }

@@ -29,12 +29,25 @@ static const char * const cs35l41_supplies[CS35L41_NUM_SUPPLIES] = {
 	"VP",
 };
 
-struct cs35l41_pll_sysclk_config {
-	int freq;
-	int clk_cfg;
+struct cs35l41_clk_config {
+	unsigned int rate;
+	int cfg;
 };
 
-static const struct cs35l41_pll_sysclk_config cs35l41_pll_sysclk[] = {
+static int cs35l41_get_clk_config(unsigned int rate, const struct cs35l41_clk_config *array,
+				  unsigned int array_size)
+{
+	unsigned int i;
+
+	for (i = 0; i < array_size; i++) {
+		if (array[i].rate == rate)
+			return array[i].cfg;
+	}
+
+	return -EINVAL;
+}
+
+static const struct cs35l41_clk_config cs35l41_pll_sysclk[] = {
 	{ 32768,	0x00 },
 	{ 8000,		0x01 },
 	{ 11025,	0x02 },
@@ -810,12 +823,7 @@ static int cs35l41_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 				  CS35L41_SCLK_INV_MASK, daifmt);
 }
 
-struct cs35l41_global_fs_config {
-	int rate;
-	int fs_cfg;
-};
-
-static const struct cs35l41_global_fs_config cs35l41_fs_rates[] = {
+static const struct cs35l41_clk_config cs35l41_fs_rates[] = {
 	{ 12000,	0x01 },
 	{ 24000,	0x02 },
 	{ 48000,	0x03 },
@@ -836,29 +844,23 @@ static int cs35l41_pcm_hw_params(struct snd_pcm_substream *substream,
 				 struct snd_soc_dai *dai)
 {
 	struct cs35l41_private *cs35l41 = snd_soc_component_get_drvdata(dai->component);
-	unsigned int rate = params_rate(params);
-	int i, slot_width, actv_bits;
+	int i, slot_width, actv_bits, clk_cfg;
 
-	for (i = 0; i < ARRAY_SIZE(cs35l41_fs_rates); i++) {
-		if (rate == cs35l41_fs_rates[i].rate)
-			break;
-	}
-
-	if (i >= ARRAY_SIZE(cs35l41_fs_rates)) {
+	clk_cfg = cs35l41_get_clk_config(params_rate(params), cs35l41_fs_rates,
+					 ARRAY_SIZE(cs35l41_fs_rates));
+	if (clk_cfg < 0) {
 		dev_err(cs35l41->dev, "Unsupported rate: %u\n", rate);
 		return -EINVAL;
 	}
+
+	regmap_update_bits(cs35l41->regmap, CS35L41_GLOBAL_CLK_CTRL, CS35L41_GLOBAL_FS_MASK,
+			   clk_cfg << CS35L41_GLOBAL_FS_SHIFT);
 
 	actv_bits = params_width(params);
 	if (cs35l41->slot_width)
 		slot_width = cs35l41->slot_width;
 	else
 		slot_width = actv_bits;
-
-	if (i < ARRAY_SIZE(cs35l41_fs_rates))
-		regmap_update_bits(cs35l41->regmap, CS35L41_GLOBAL_CLK_CTRL,
-				   CS35L41_GLOBAL_FS_MASK,
-				   cs35l41_fs_rates[i].fs_cfg << CS35L41_GLOBAL_FS_SHIFT);
 
 	regmap_update_bits(cs35l41->regmap, CS35L41_SP_FORMAT,
 			   CS35L41_ASP_WIDTH_RX_MASK | CS35L41_ASP_WIDTH_TX_MASK,
@@ -886,18 +888,6 @@ static int cs35l41_dai_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mas
 	cs35l41->slot_width = slot_width;
 
 	return 0;
-}
-
-static int cs35l41_get_clk_config(int freq)
-{
-	int i;
-
-	for (i = 0; i < ARRAY_SIZE(cs35l41_pll_sysclk); i++) {
-		if (cs35l41_pll_sysclk[i].freq == freq)
-			return cs35l41_pll_sysclk[i].clk_cfg;
-	}
-
-	return -EINVAL;
 }
 
 static const unsigned int cs35l41_src_rates[] = {
@@ -942,7 +932,8 @@ static int cs35l41_component_set_sysclk(struct snd_soc_component *component,
 		return -EINVAL;
 	}
 
-	extclk_cfg = cs35l41_get_clk_config(freq);
+	extclk_cfg = cs35l41_get_clk_config(freq, cs35l41_pll_sysclk,
+					    ARRAY_SIZE(cs35l41_pll_sysclk));
 
 	if (extclk_cfg < 0) {
 		dev_err(cs35l41->dev, "Invalid CLK Config: %d, freq: %u\n",

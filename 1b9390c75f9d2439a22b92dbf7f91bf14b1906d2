@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9205b7d8_a8ae7258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-01T19:52:39Z",
+      "side": 1,
+      "message": "It\u0027s 5.10.x CL but running 5.15 tests",
+      "revId": "1b9390c75f9d2439a22b92dbf7f91bf14b1906d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

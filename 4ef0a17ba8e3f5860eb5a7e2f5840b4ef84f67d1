@@ -51,6 +51,24 @@
       "message": "Hi Drew,\nWe wanted to try your CL on top of the latest. I tried with -m option but didn\u0027t succeed. Is it possible to share cherry-pick command so that I can verify on the DUT? \ncheckout also wouldn\u0027t be on the latest.\nThis is needed for chausie bring-up and no FSI planned on this kernel.      \n",
       "revId": "4ef0a17ba8e3f5860eb5a7e2f5840b4ef84f67d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc178ef_20c5f5ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-02-01T19:55:09Z",
+      "side": 1,
+      "message": "In the future, please include the exact commands you ran and the error output, here or on the associated bug. This will help me (and others) assist you better.\n\nI modified `git cherry-pick FETCH_HEAD` and changed it to `git cherry-pick -m1 FETCH_HEAD`. This gave me some merge conflicts that were fairly straightforward to resolve.\n\nI\u0027ve uploaded a new patchset that rebased the merge commit, and includes resolutions for those conflicts. Now you should be able to do `git cherry-pick -m1 FETCH_HEAD` without conflict.",
+      "parentUuid": "88c2808e_b6457f5a",
+      "revId": "4ef0a17ba8e3f5860eb5a7e2f5840b4ef84f67d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -302,8 +302,12 @@ struct hid_data {
 	bool inrange_state;
 	bool invert_state;
 	bool tipswitch;
+<<<<<<< HEAD   (6e52ab Revert "BACKPORT: FROMGIT: Bluetooth: Fix Advertisement Moni)
 	bool barrelswitch;
 	bool barrelswitch2;
+=======
+	bool confidence;
+>>>>>>> BRANCH (b86ee2 Linux 4.14.264)
 	int x;
 	int y;
 	int pressure;

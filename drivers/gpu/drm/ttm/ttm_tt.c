@@ -236,12 +236,17 @@ static void ttm_tt_init_fields(struct ttm_tt *ttm,
 	ttm->sg = bo->sg;
 }
 
+<<<<<<< HEAD   (6e52ab Revert "BACKPORT: FROMGIT: Bluetooth: Fix Advertisement Moni)
 int ttm_tt_init(struct ttm_tt *ttm, struct ttm_buffer_object *bo,
 		uint32_t page_flags)
 {
 	ttm_tt_init_fields(ttm, bo, page_flags);
 
 	if (ttm_tt_alloc_page_directory(ttm)) {
+=======
+	ttm_tt_alloc_page_directory(ttm);
+	if (!ttm->pages) {
+>>>>>>> BRANCH (b86ee2 Linux 4.14.264)
 		pr_err("Failed allocating page table\n");
 		return -ENOMEM;
 	}
@@ -264,7 +269,12 @@ int ttm_dma_tt_init(struct ttm_dma_tt *ttm_dma, struct ttm_buffer_object *bo,
 	ttm_tt_init_fields(ttm, bo, page_flags);
 
 	INIT_LIST_HEAD(&ttm_dma->pages_list);
+<<<<<<< HEAD   (6e52ab Revert "BACKPORT: FROMGIT: Bluetooth: Fix Advertisement Moni)
 	if (ttm_dma_tt_alloc_page_directory(ttm_dma)) {
+=======
+	ttm_dma_tt_alloc_page_directory(ttm_dma);
+	if (!ttm->pages) {
+>>>>>>> BRANCH (b86ee2 Linux 4.14.264)
 		pr_err("Failed allocating page table\n");
 		return -ENOMEM;
 	}

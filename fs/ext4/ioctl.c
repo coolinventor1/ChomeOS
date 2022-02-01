@@ -991,9 +991,13 @@ resizefs_out:
 		    sizeof(range)))
 			return -EFAULT;
 
+<<<<<<< HEAD   (6e52ab Revert "BACKPORT: FROMGIT: Bluetooth: Fix Advertisement Moni)
 		range.minlen = max((unsigned int)range.minlen,
 				   q->limits.discard_granularity);
 		ret = ext4_trim_fs(sb, &range, flags);
+=======
+		ret = ext4_trim_fs(sb, &range);
+>>>>>>> BRANCH (b86ee2 Linux 4.14.264)
 		if (ret < 0)
 			return ret;
 

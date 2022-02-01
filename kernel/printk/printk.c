@@ -2092,6 +2092,19 @@ static int __init console_setup(char *str)
 	char *s, *options, *brl_options = NULL;
 	int idx;
 
+<<<<<<< HEAD   (6e52ab Revert "BACKPORT: FROMGIT: Bluetooth: Fix Advertisement Moni)
+=======
+	/*
+	 * console="" or console=null have been suggested as a way to
+	 * disable console output. Use ttynull that has been created
+	 * for exacly this purpose.
+	 */
+	if (str[0] == 0 || strcmp(str, "null") == 0) {
+		__add_preferred_console("ttynull", 0, NULL, NULL);
+		return 1;
+	}
+
+>>>>>>> BRANCH (b86ee2 Linux 4.14.264)
 	if (_braille_console_setup(&str, &brl_options))
 		return 1;
 

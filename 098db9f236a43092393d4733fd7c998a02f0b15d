@@ -34,6 +34,23 @@
       "parentUuid": "8bab2b7e_d710c9ae",
       "revId": "098db9f236a43092393d4733fd7c998a02f0b15d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db6449be_130bee53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516803
+      },
+      "writtenOn": "2022-02-02T07:19:52Z",
+      "side": 1,
+      "message": "Hi Drew,\n\nI could resolve the conflicts. Here is the top few commit hashes snapshot for reference:\n2ffb1a1ab6a2 (HEAD -\u003e chandan_cros) Merge remote-tracking branch \u0027cros/merge/drm-forklift_5-16-v1\u0027 into drm-5.16-uprev\n2d017ff8e176 CHROMIUM: borealis: Add CONFIG_SND_VIRTIO for borealis config.\na1a787e2a0c0 CHROMIUM: Merge \u0027v5.15.18\u0027 into chromeos-5.15\n9c43548a7fb8 (tag: v5.15.18, cros/stable-merge/linux/v5.15.18) Linux 5.15.18\n6066977961fc drm/vmwgfx: Fix stale file descriptors on failed usercopy\n9c82ce593626 arm64/bpf: Remove 128MB limit for BPF JIT programs\n7b6577cf9fe4 drm/amdgpu: Use correct VIEWPORT_DIMENSION for DCN2\n\n\nBuild was successful and upon updating the kernel on the DUT, boot till UI is fine\n```\nlocalhost ~ # uname -a\nLinux localhost 5.15.18 #4 SMP PREEMPT Wed Feb 2 12:36:51 IST 2022 x86_64 AMD Eng Sample: 100-000000413-30_Y AuthenticAMD GNU/Linux\nlocalhost ~ #\n\n```\n\nAlso verified Youtube p/b windowed and full screen. WebGL Aquarium also works as expected.",
+      "revId": "098db9f236a43092393d4733fd7c998a02f0b15d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

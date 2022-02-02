@@ -16,6 +16,24 @@
       "message": "\u003e Patch Set 8:\n\u003e \n\u003e Please link to the correct bug number, and fix the other comments by Seanpaul\u0027s robot, or provide a reason why they shouldn\u0027t be taken care of\n\n@Rajat, I was waiting on test results from Monish before i update the patches",
       "revId": "4a951a63c46dd34cd8d9d34d9eb1c860a3a7081b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f13f2e3_ae450a1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-02-02T19:15:42Z",
+      "side": 1,
+      "message": "Ah. You can flip the V+1 after the testing. But if you can address the other comments, that allows me to go ahead and flip the CR+2.",
+      "parentUuid": "a47a0d39_80c97d97",
+      "revId": "4a951a63c46dd34cd8d9d34d9eb1c860a3a7081b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

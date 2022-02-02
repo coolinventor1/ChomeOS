@@ -823,6 +823,57 @@ static int cs35l41_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 				  CS35L41_SCLK_INV_MASK, daifmt);
 }
 
+static int cs35l41_set_pll(struct cs35l41_private *cs35l41, int src, int freq)
+{
+	unsigned int fs_val;
+	int clk_cfg, i;
+
+	dev_dbg(cs35l41->dev, "Set PLL %d\n", freq);
+
+	switch (src) {
+	case CS35L41_CLKID_SCLK:
+		src = CS35L41_PLLSRC_SCLK;
+		break;
+	case CS35L41_CLKID_LRCLK:
+		src = CS35L41_PLLSRC_LRCLK;
+		break;
+	case CS35L41_CLKID_MCLK:
+		src = CS35L41_PLLSRC_MCLK;
+		break;
+	default:
+		goto error;
+	}
+
+	clk_cfg = cs35l41_get_clk_config(freq, cs35l41_pll_sysclk, ARRAY_SIZE(cs35l41_pll_sysclk));
+	if (clk_cfg < 0)
+		goto error;
+
+	i = cs35l41_get_fs_mon_config_index(freq);
+	if (i < 0)
+		goto error;
+
+	regmap_update_bits(cs35l41->regmap, CS35L41_PLL_CLK_CTRL,
+			   CS35L41_REFCLK_FREQ_MASK | CS35L41_PLL_CLK_SEL_MASK,
+			   (clk_cfg << CS35L41_REFCLK_FREQ_SHIFT) | src);
+
+	if (freq <= 6144000)
+		/* Use the lookup table */
+		fs_val = ((cs35l41_fs_mon[i].fs2 << CS35L41_FS2_WINDOW_SHIFT) &
+			 CS35L41_FS2_WINDOW_MASK) | cs35l41_fs_mon[i].fs1;
+	else
+		/* Use hard-coded values */
+		fs_val = ((0x24 << CS35L41_FS2_WINDOW_SHIFT) & CS35L41_FS2_WINDOW_MASK) | 0x10;
+
+	regmap_write(cs35l41->regmap, CS35L41_TST_FS_MON0, fs_val);
+
+	return 0;
+
+error:
+	dev_err(cs35l41->dev, "Invalid CLK Config Source %d, freq: %u\n", src, freq);
+
+	return -EINVAL;
+}
+
 static const struct cs35l41_clk_config cs35l41_fs_rates[] = {
 	{ 12000,	0x01 },
 	{ 24000,	0x02 },
@@ -844,12 +895,12 @@ static int cs35l41_pcm_hw_params(struct snd_pcm_substream *substream,
 				 struct snd_soc_dai *dai)
 {
 	struct cs35l41_private *cs35l41 = snd_soc_component_get_drvdata(dai->component);
-	int i, slot_width, actv_bits, clk_cfg, bclk;
+	int slot_width, actv_bits, clk_cfg, bclk;
 
 	clk_cfg = cs35l41_get_clk_config(params_rate(params), cs35l41_fs_rates,
 					 ARRAY_SIZE(cs35l41_fs_rates));
 	if (clk_cfg < 0) {
-		dev_err(cs35l41->dev, "Unsupported rate: %u\n", rate);
+		dev_err(cs35l41->dev, "Unsupported rate: %u\n", params_rate(params));
 		return -EINVAL;
 	}
 
@@ -884,7 +935,10 @@ static int cs35l41_pcm_hw_params(struct snd_pcm_substream *substream,
 	regmap_update_bits(cs35l41->regmap, CS35L41_SP_RATE_CTRL,
 			   CS35L41_ASP_BCLK_FREQ_MASK, clk_cfg);
 
-	return 0;
+	if (cs35l41->sysclk_set)
+		return 0;
+
+	return cs35l41_set_pll(cs35l41, 0, bclk);
 }
 
 static int cs35l41_dai_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mask,
@@ -920,76 +974,23 @@ static int cs35l41_pcm_startup(struct snd_pcm_substream *substream,
 	return 0;
 }
 
-static int cs35l41_component_set_sysclk(struct snd_soc_component *component,
-					int clk_id, int source,
+static int cs35l41_component_set_sysclk(struct snd_soc_component *component, int clk_id, int source,
 					unsigned int freq, int dir)
 {
 	struct cs35l41_private *cs35l41 = snd_soc_component_get_drvdata(component);
-	int extclk_cfg, clksrc;
 
-	switch (clk_id) {
-	case CS35L41_CLKID_SCLK:
-		clksrc = CS35L41_PLLSRC_SCLK;
-		break;
-	case CS35L41_CLKID_LRCLK:
-		clksrc = CS35L41_PLLSRC_LRCLK;
-		break;
-	case CS35L41_CLKID_MCLK:
-		clksrc = CS35L41_PLLSRC_MCLK;
-		break;
-	default:
-		dev_err(cs35l41->dev, "Invalid CLK Config\n");
-		return -EINVAL;
-	}
-
-	extclk_cfg = cs35l41_get_clk_config(freq, cs35l41_pll_sysclk,
-					    ARRAY_SIZE(cs35l41_pll_sysclk));
-
-	if (extclk_cfg < 0) {
-		dev_err(cs35l41->dev, "Invalid CLK Config: %d, freq: %u\n",
-			extclk_cfg, freq);
-		return -EINVAL;
-	}
-
-	regmap_update_bits(cs35l41->regmap, CS35L41_PLL_CLK_CTRL,
-			   CS35L41_REFCLK_FREQ_MASK,
-			   extclk_cfg << CS35L41_REFCLK_FREQ_SHIFT);
-	regmap_update_bits(cs35l41->regmap, CS35L41_PLL_CLK_CTRL,
-			   CS35L41_PLL_CLK_SEL_MASK, clksrc);
+	cs35l41->sysclk_set = true;
+	cs35l41_set_pll(cs35l41, clk_id, freq);
 
 	return 0;
 }
 
-static int cs35l41_dai_set_sysclk(struct snd_soc_dai *dai,
-				  int clk_id, unsigned int freq, int dir)
+static int cs35l41_dai_set_sysclk(struct snd_soc_dai *dai, int clk_id, unsigned int freq, int dir)
 {
 	struct cs35l41_private *cs35l41 = snd_soc_component_get_drvdata(dai->component);
-	unsigned int fs1_val;
-	unsigned int fs2_val;
-	unsigned int val;
-	int fsindex;
 
-	fsindex = cs35l41_get_fs_mon_config_index(freq);
-	if (fsindex < 0) {
-		dev_err(cs35l41->dev, "Invalid CLK Config freq: %u\n", freq);
-		return -EINVAL;
-	}
-
-	dev_dbg(cs35l41->dev, "Set DAI sysclk %d\n", freq);
-
-	if (freq <= 6144000) {
-		/* Use the lookup table */
-		fs1_val = cs35l41_fs_mon[fsindex].fs1;
-		fs2_val = cs35l41_fs_mon[fsindex].fs2;
-	} else {
-		/* Use hard-coded values */
-		fs1_val = 0x10;
-		fs2_val = 0x24;
-	}
-
-	val = fs1_val;
-	val |= (fs2_val << CS35L41_FS2_WINDOW_SHIFT) & CS35L41_FS2_WINDOW_MASK;
-	regmap_write(cs35l41->regmap, CS35L41_TST_FS_MON0, val);
+	cs35l41->sysclk_set = true;
+	cs35l41_set_pll(cs35l41, clk_id, freq);
 
 	return 0;
 }

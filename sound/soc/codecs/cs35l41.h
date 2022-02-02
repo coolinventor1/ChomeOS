@@ -52,6 +52,7 @@ struct cs35l41_private {
 	int irq;
 	/* GPIO for /RST */
 	struct gpio_desc *reset_gpio;
+	bool sysclk_set;
 };
 
 int cs35l41_probe(struct cs35l41_private *cs35l41,

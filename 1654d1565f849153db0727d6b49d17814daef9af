@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd9e42e_d5bc6d80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-02-02T00:12:49Z",
+      "side": 1,
+      "message": "LGTM!, since I rebased it, this would need +2 from someone else for CQ.",
+      "revId": "1654d1565f849153db0727d6b49d17814daef9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

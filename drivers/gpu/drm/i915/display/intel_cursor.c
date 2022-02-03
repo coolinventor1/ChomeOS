@@ -157,7 +157,7 @@ static int intel_check_cursor(struct intel_crtc_state *crtc_state,
 	/* Use the unclipped src/dst rectangles, which we program to hw */
 	plane_state->uapi.src = src;
 	plane_state->uapi.dst = dst;
-	if (crtc_state->bigjoiner_slave)
+	if (crtc_state->bigjoiner_pipes)
 		drm_rect_translate(&plane_state->uapi.dst,
 				   -crtc_state->pipe_src_w, 0);
 

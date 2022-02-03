@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c1a09b_4525ec52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2022-02-03T15:39:21Z",
+      "side": 1,
+      "message": "Can you describe your testing? (build, deploy if you have a device with correct kernel version, check evtest output if you have a keyboard with an emoji picker key). I think just building is sufficient if you don\u0027t have the appropriate hardware.\n\nLikewise for your other backports.",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "c0bc09c56e9494299e18c2802961338e110c1161",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

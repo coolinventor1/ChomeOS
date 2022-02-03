@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db78cc2_393fddb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-02-03T11:33:04Z",
+      "side": 1,
+      "message": "Please correct me if I am wrong. In the below snippet, I don\u0027t think it makes sense to explicitly covert HTC_HOST_MAX_CREDIT_COUNT to cpu byte order, since its already an int (and hence already in the cpu order).\n\n633 if (ar-\u003ehw_params.tx_credit_limit)\n634 htc-\u003etotal_transmit_credits \u003d\n\u003e 635 __le16_to_cpu(HTC_HOST_MAX_CREDIT_COUNT);\n636 else\n637 htc-\u003etotal_transmit_credits \u003d\n638 __le16_to_cpu(msg-\u003eready.credit_count);\n639",
+      "revId": "0344bdb376211d7b02c4b9ad85d26d9ce047d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

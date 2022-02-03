@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a06518_f1e50f67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-02-03T01:55:57Z",
+      "side": 1,
+      "message": "Ping. Looks like this was never resolved, the latest build still doesn\u0027t have a working /dev/ttyS0 due to it.",
+      "revId": "693a151d2436c3eba2e77355fc2839ccc2b464bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2a1287e_a5bba09c",

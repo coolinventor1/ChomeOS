@@ -316,6 +316,7 @@ struct sdvo_device_mapping {
 };
 
 struct intel_connector;
+struct intel_dpll_funcs;
 struct intel_encoder;
 struct intel_atomic_state;
 struct intel_cdclk_config;
@@ -325,10 +326,6 @@ struct intel_initial_plane_config;
 struct intel_crtc;
 struct intel_limit;
 struct dpll;
-
-struct intel_dpll_funcs {
-	int (*crtc_compute_clock)(struct intel_crtc_state *crtc_state);
-};
 
 struct drm_i915_display_funcs {
 	void (*get_cdclk)(struct drm_i915_private *dev_priv,

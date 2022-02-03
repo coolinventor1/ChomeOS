@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21bcbfa_7c4899d2",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1331721
+      },
+      "writtenOn": "2022-02-03T16:36:09Z",
+      "side": 0,
+      "message": "Why remove the memory here? It is an integral part of the module",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 3
+      },
+      "revId": "1dfd76c851950c1efb43f8322239fe34d87efa8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -13,6 +13,10 @@
 #include "intel_sideband.h"
 #include "display/intel_snps_phy.h"
 
+struct intel_dpll_funcs {
+	int (*crtc_compute_clock)(struct intel_crtc_state *crtc_state);
+};
+
 struct intel_limit {
 	struct {
 		int min, max;

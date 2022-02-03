@@ -16,6 +16,23 @@
       "message": "Guenter, doesn\u0027t appear to be running on any devices, or am I missing?",
       "revId": "526171f9b8a691da7a8965e41c65738d6953db40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e840e55c_32503626",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-03T16:03:37Z",
+      "side": 1,
+      "message": "also just doing kernel buildtest,g not the kernel CQ that I observe on non-LTS runs.",
+      "revId": "526171f9b8a691da7a8965e41c65738d6953db40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

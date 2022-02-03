@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9e51c3_4edcc6d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-03T14:48:06Z",
+      "side": 1,
+      "message": "It isn\u0027t redundant, it is simply wrong. because it is on a constant.",
+      "revId": "22161c03241a3c076e8f9f8f9407885f80df5455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "240fc3a2_ac0ab20a",

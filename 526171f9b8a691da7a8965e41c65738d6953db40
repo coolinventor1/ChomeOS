@@ -33,6 +33,42 @@
       "message": "also just doing kernel buildtest,g not the kernel CQ that I observe on non-LTS runs.",
       "revId": "526171f9b8a691da7a8965e41c65738d6953db40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a775750_730dacdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-03T16:27:26Z",
+      "side": 1,
+      "message": "You are correct. It only does a couple of build tests and nothing else.",
+      "parentUuid": "8cb5aa3e_d759ace9",
+      "revId": "526171f9b8a691da7a8965e41c65738d6953db40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7530925_53b1a5a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-03T16:27:26Z",
+      "side": 1,
+      "message": "Yes, that is not good either.",
+      "parentUuid": "e840e55c_32503626",
+      "revId": "526171f9b8a691da7a8965e41c65738d6953db40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

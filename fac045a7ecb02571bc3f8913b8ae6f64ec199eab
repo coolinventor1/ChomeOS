@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ab689c_75830148",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-02-03T23:47:12Z",
+      "side": 1,
+      "message": "static struct skeleton_driver_priv* drv_priv \u003d NULL;\n\nPlease note, if you don\u0027t init a pointer it could have any value and so you could deref any memory here. You will observe behavior that is impossible to reason about.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 4
+      },
+      "revId": "fac045a7ecb02571bc3f8913b8ae6f64ec199eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d5eab7_fd9c08a6",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-02-03T23:47:12Z",
+      "side": 1,
+      "message": "drop space.",
+      "range": {
+        "startLine": 121,
+        "startChar": 13,
+        "endLine": 121,
+        "endChar": 14
+      },
+      "revId": "fac045a7ecb02571bc3f8913b8ae6f64ec199eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7a40c9_2812d13a",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-02-03T23:47:12Z",
+      "side": 1,
+      "message": "move this to start of init() so you don\u0027t need to cleanup kzalloc()",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "fac045a7ecb02571bc3f8913b8ae6f64ec199eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e29f5a_1f37c8e3",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-02-03T23:47:12Z",
+      "side": 1,
+      "message": "you need to free drv_priv",
+      "range": {
+        "startLine": 220,
+        "startChar": 19,
+        "endLine": 220,
+        "endChar": 40
+      },
+      "revId": "fac045a7ecb02571bc3f8913b8ae6f64ec199eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

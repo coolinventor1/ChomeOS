@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "825c20af_3e1c6375",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-02-03T17:13:54Z",
+      "side": 1,
+      "message": "LGTM to submit after it comes back from upstream (either as FROMLIST or FROMGIT).",
+      "revId": "be5d3b7fb662c68f11c2d51a1ccfda2a72402f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

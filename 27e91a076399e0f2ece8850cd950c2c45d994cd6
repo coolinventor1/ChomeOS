@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e38b7dc8_6e41a644",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1331721
+      },
+      "writtenOn": "2022-02-03T21:28:15Z",
+      "side": 1,
+      "message": "CHROMIUM",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "27e91a076399e0f2ece8850cd950c2c45d994cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56277af9_3c7d277d",
         "filename": "arch/arm/boot/dts/socfpga_arria10_chameleonv3.dts",
         "patchSetId": 1

@@ -6,6 +6,7 @@
 #include <linux/io.h>
 #include <linux/slab.h>
 #include <linux/module.h>
+#include "cam_trace.h"
 
 #include "cam_debug_util.h"
 
@@ -269,7 +270,41 @@ void cam_debug_log(unsigned int module_id, const char *func, const int line,
 				cam_get_module_name(module_id),
 				func, line, str_buffer);
 		}
+
+		if ((debug_type == 1) || (debug_type == 2)) {
+			char trace_buffer[STR_BUFFER_MAX_LENGTH];
+
+			snprintf(trace_buffer, sizeof(trace_buffer),
+				"%s: %s: %s: %d: %s",
+				cam_get_tag_name(CAM_TYPE_DBG),
+				cam_get_module_name(module_id),
+				func, line, str_buffer);
+			trace_cam_log_debug(trace_buffer);
+		}
 	}
 
 	va_end(args);
+}
+
+void cam_debug_trace(unsigned int tag, unsigned int module_id,
+	const char *func, const int line, const char *fmt, ...)
+{
+	char str_buffer[STR_BUFFER_MAX_LENGTH];
+	va_list args;
+
+	if ((tag == CAM_TYPE_TRACE) || (debug_type == 1) || (debug_type == 2)) {
+		char trace_buffer[STR_BUFFER_MAX_LENGTH];
+
+		va_start(args, fmt);
+
+		vsnprintf(str_buffer, STR_BUFFER_MAX_LENGTH, fmt, args);
+
+		snprintf(trace_buffer, sizeof(trace_buffer),
+			"%s: %s: %s: %d: %s",
+			cam_get_tag_name(tag), cam_get_module_name(module_id),
+			func, line, str_buffer);
+		trace_cam_log_debug(trace_buffer);
+
+		va_end(args);
+	}
 }

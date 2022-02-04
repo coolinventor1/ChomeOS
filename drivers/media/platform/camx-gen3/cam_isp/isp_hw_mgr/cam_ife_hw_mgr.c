@@ -4202,6 +4202,13 @@ static int cam_ife_mgr_pause_hw(struct cam_ife_hw_mgr_ctx *ctx)
 	return cam_ife_mgr_bw_control(ctx, CAM_VFE_BW_CONTROL_EXCLUDE);
 }
 
+static int cam_ife_notify_safe_lut_scm(bool safe_trigger)
+{
+	CAM_WARN(CAM_ISP, "SCM not supported");
+
+	return 0;
+}
+
 /* entry function: stop_hw */
 static int cam_ife_mgr_stop_hw(void *hw_mgr_priv, void *stop_hw_args)
 {

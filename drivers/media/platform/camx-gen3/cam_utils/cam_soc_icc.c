@@ -103,9 +103,12 @@ int cam_soc_bus_client_register(struct platform_device *pdev,
 	bus_client_data->icc_data = icc_get(&pdev->dev,
 		bus_client->common_data->src_id,
 		bus_client->common_data->dst_id);
-	if (IS_ERR_OR_NULL(bus_client_data->icc_data)) {
-		CAM_ERR(CAM_UTIL, "failed in register bus client");
+	if (!bus_client_data->icc_data) {
 		rc = -EINVAL;
+		goto error;
+	} else if (IS_ERR(bus_client_data->icc_data)) {
+		rc = PTR_ERR(bus_client_data->icc_data);
+		CAM_ERR(CAM_UTIL, "failed in register bus client: %d", rc);
 		goto error;
 	}
 

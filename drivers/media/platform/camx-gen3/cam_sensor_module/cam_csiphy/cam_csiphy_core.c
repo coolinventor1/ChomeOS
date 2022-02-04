@@ -915,6 +915,14 @@ int32_t cam_csiphy_config_dev(struct csiphy_device *csiphy_dev,
 	return rc;
 }
 
+static int cam_csiphy_notify_secure_mode(struct csiphy_device *csiphy_dev,
+	bool protect, int32_t offset)
+{
+	CAM_WARN(CAM_CSIPHY, "SCM not supported");
+
+	return 0;
+}
+
 void cam_csiphy_shutdown(struct csiphy_device *csiphy_dev)
 {
 	struct cam_hw_soc_info *soc_info;

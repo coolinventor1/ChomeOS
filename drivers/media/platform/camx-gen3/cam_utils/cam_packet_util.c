@@ -6,9 +6,9 @@
 #include <linux/types.h>
 #include <linux/slab.h>
 
-#include "cam_mem_mgr.h"
-#include "cam_packet_util.h"
+#include "cam_mem_mgr_api.h"
 #include "cam_debug_util.h"
+#include "cam_packet_util.h"
 
 #define CAM_UNIQUE_SRC_HDL_MAX 50
 
@@ -206,7 +206,7 @@ void cam_packet_dump_patch_info(struct cam_packet *packet,
 			patch_desc[i].dst_offset);
 		value = *((uint64_t *)dst_cpu_addr);
 		CAM_INFO(CAM_UTIL,
-			"i = %d src_buf 0x%llx src_hdl 0x%x src_buf_with_offset 0x%llx size 0x%llx dst %p dst_offset %u dst_hdl 0x%x value 0x%llx",
+			"i = %d src_buf 0x%llx src_hdl 0x%x src_buf_with_offset 0x%llx size 0x%zu dst %p dst_offset %u dst_hdl 0x%x value 0x%llx",
 			i, iova_addr, patch_desc[i].src_buf_hdl,
 			(iova_addr + patch_desc[i].src_offset),
 			src_buf_size, dst_cpu_addr,

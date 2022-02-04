@@ -68,6 +68,23 @@
       "message": "Stephane, does the change look good to you?\nThe warning currently blocks the upcoming llvm upgrade.",
       "revId": "e9a1da55d840cc179e72bc85876d00b68f908bae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f7ae66_e5fbe876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2022-02-04T18:00:48Z",
+      "side": 1,
+      "message": "Guenter, can you please take a look?\nThis warning currently blocks the compiler roll which we are planning to do early next week.\n\nThe code where the warning is raised was rewritten in ToT (so there is no warning there), but remains unfixed in 4. stable branches.",
+      "revId": "e9a1da55d840cc179e72bc85876d00b68f908bae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

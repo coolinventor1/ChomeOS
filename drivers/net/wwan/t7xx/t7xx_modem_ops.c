@@ -541,6 +541,7 @@ static void sap_hk_wq(struct work_struct *work)
 	ctl = md->fsm_ctl;
 
 	t7xx_fsm_clr_event(ctl, FSM_EVENT_AP_HS2_EXIT);
+	t7xx_cldma_stop(md->md_ctrl[ID_CLDMA0]);
 	t7xx_cldma_switch_cfg(md->md_ctrl[ID_CLDMA0], HIF_CFG1);
 	t7xx_cldma_start(md->md_ctrl[ID_CLDMA0]);
 	md->core_sap.handshake_ongoing = true;

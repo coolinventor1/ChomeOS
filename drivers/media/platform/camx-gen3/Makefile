@@ -4,4 +4,5 @@ subdir-ccflags-y := \
 
 obj-$(CONFIG_SPECTRA_CAMERA_GEN3) += \
 	cam_utils/ \
-	cam_smmu/
+	cam_smmu/ \
+	cam_sync/

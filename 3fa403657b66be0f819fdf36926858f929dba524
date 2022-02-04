@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a022e59_d374218c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-02-04T04:12:36Z",
+      "side": 1,
+      "message": "Not sure why it shows \"Merge Conflict\", adding \"Cq-Depend\" doesn\u0027t help. I \"repo upload\" from the manaTEE kernel/v5.10 folder and did \"git branch --set-upstream-to m/main\".",
+      "revId": "3fa403657b66be0f819fdf36926858f929dba524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

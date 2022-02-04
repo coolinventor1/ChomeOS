@@ -94,6 +94,7 @@ extern struct port_ops ctl_port_ops;
 extern struct port_ops char_port_ops;
 extern struct port_ops tty_port_ops;
 extern struct tty_dev_ops tty_ops;
+extern struct port_ops devlink_port_ops;
 
 int t7xx_port_proxy_send_skb(struct t7xx_port *port, struct sk_buff *skb);
 void t7xx_port_proxy_set_seq_num(struct t7xx_port *port, struct ccci_header *ccci_h);

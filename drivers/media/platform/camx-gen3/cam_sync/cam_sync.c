@@ -16,7 +16,6 @@
 #include "cam_sync_util.h"
 #include "cam_debug_util.h"
 #include "cam_common_util.h"
-#include "cam_req_mgr_workq.h"
 
 struct sync_device *sync_dev;
 
@@ -1062,14 +1061,8 @@ static int cam_sync_create_debugfs(void)
 	/* Store parent inode for cleanup in caller */
 	sync_dev->dentry = dbgfileptr;
 
-	dbgfileptr = debugfs_create_bool("trigger_cb_without_switch", 0644,
+	debugfs_create_bool("trigger_cb_without_switch", 0644,
 		sync_dev->dentry, &trigger_cb_without_switch);
-	if (IS_ERR(dbgfileptr)) {
-		if (PTR_ERR(dbgfileptr) == -ENODEV)
-			CAM_WARN(CAM_SYNC, "DebugFS not enabled in kernel!");
-		else
-			rc = PTR_ERR(dbgfileptr);
-	}
 end:
 	return rc;
 }
@@ -1145,12 +1138,10 @@ static void cam_sync_configure_synx_obj(struct synx_register_params *object)
 }
 #endif
 
-static int cam_sync_component_bind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_sync_probe(struct platform_device *pdev)
 {
 	int rc;
 	int idx;
-	struct platform_device *pdev = to_platform_device(dev);
 
 	sync_dev = kzalloc(sizeof(*sync_dev), GFP_KERNEL);
 	if (!sync_dev)
@@ -1185,9 +1176,9 @@ static int cam_sync_component_bind(struct device *dev,
 	sync_dev->vdev->ioctl_ops = &g_cam_sync_ioctl_ops;
 	sync_dev->vdev->minor     = -1;
 	sync_dev->vdev->device_caps |= V4L2_CAP_VIDEO_CAPTURE;
-	sync_dev->vdev->vfl_type  = VFL_TYPE_GRABBER;
+	sync_dev->vdev->vfl_type  = VFL_TYPE_VIDEO;
 	rc = video_register_device(sync_dev->vdev,
-		VFL_TYPE_GRABBER, -1);
+		VFL_TYPE_VIDEO, -1);
 	if (rc < 0) {
 		CAM_ERR(CAM_SYNC,
 			"video device registration failure rc = %d, name = %s, device_caps = %d",
@@ -1243,8 +1234,7 @@ vdev_fail:
 	return rc;
 }
 
-static void cam_sync_component_unbind(struct device *dev,
-	struct device *master_dev, void *data)
+static int cam_sync_remove(struct platform_device *pdev)
 {
 	int i;
 
@@ -1263,28 +1253,7 @@ static void cam_sync_component_unbind(struct device *dev,
 
 	kfree(sync_dev);
 	sync_dev = NULL;
-}
 
-static const struct component_ops cam_sync_component_ops = {
-	.bind = cam_sync_component_bind,
-	.unbind = cam_sync_component_unbind,
-};
-
-static int cam_sync_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-
-	CAM_DBG(CAM_SYNC, "Adding Sync component");
-	rc = component_add(&pdev->dev, &cam_sync_component_ops);
-	if (rc)
-		CAM_ERR(CAM_SYNC, "failed to add component rc: %d", rc);
-
-	return rc;
-}
-
-static int cam_sync_remove(struct platform_device *pdev)
-{
-	component_del(&pdev->dev, &cam_sync_component_ops);
 	return 0;
 }
 
@@ -1306,15 +1275,7 @@ static struct platform_driver cam_sync_driver = {
 	},
 };
 
-int cam_sync_init(void)
-{
-	return platform_driver_register(&cam_sync_driver);
-}
-
-void cam_sync_exit(void)
-{
-	platform_driver_unregister(&cam_sync_driver);
-}
+module_platform_driver(cam_sync_driver);
 
 MODULE_DESCRIPTION("Camera sync driver");
 MODULE_LICENSE("GPL v2");

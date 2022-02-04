@@ -15,7 +15,31 @@
 #include <linux/random.h>
 #include <linux/spinlock_types.h>
 #include <linux/mutex.h>
-#include <linux/msm_ion.h>
+
+#define CAM_MEM_MGR_SECURE_BIT_POS              15
+#define CAM_MEM_MGR_HDL_IDX_SIZE                15
+#define CAM_MEM_MGR_HDL_FD_SIZE                 16
+#define CAM_MEM_MGR_HDL_IDX_END_POS             16
+#define CAM_MEM_MGR_HDL_FD_END_POS              32
+
+#define CAM_MEM_MGR_HDL_IDX_MASK      ((1 << CAM_MEM_MGR_HDL_IDX_SIZE) - 1)
+
+#define GET_MEM_HANDLE(idx, fd) \
+	((idx & CAM_MEM_MGR_HDL_IDX_MASK) | \
+	(fd << (CAM_MEM_MGR_HDL_FD_END_POS - CAM_MEM_MGR_HDL_FD_SIZE))) \
+
+#define GET_FD_FROM_HANDLE(hdl) \
+	(hdl >> (CAM_MEM_MGR_HDL_FD_END_POS - CAM_MEM_MGR_HDL_FD_SIZE)) \
+
+#define CAM_MEM_MGR_GET_HDL_IDX(hdl) (hdl & CAM_MEM_MGR_HDL_IDX_MASK)
+
+#define CAM_MEM_MGR_SET_SECURE_HDL(hdl, flag) \
+	((flag) ? (hdl |= (1 << CAM_MEM_MGR_SECURE_BIT_POS)) : \
+	((hdl) &= ~(1 << CAM_MEM_MGR_SECURE_BIT_POS)))
+
+#define CAM_MEM_MGR_IS_SECURE_HDL(hdl) \
+	(((hdl) & \
+	(1<<CAM_MEM_MGR_SECURE_BIT_POS)) >> CAM_MEM_MGR_SECURE_BIT_POS)
 
 /*Enum for possible CAM SMMU operations */
 enum cam_smmu_ops_param {
@@ -84,6 +108,21 @@ struct cam_smmu_region_info {
 };
 
 /**
+ * @brief        : Callback function type that gets called back on cam
+ *                     smmu page fault.
+ *
+ * @param domain   : Iommu domain received in iommu page fault handler
+ * @param dev      : Device received in iommu page fault handler
+ * @param iova     : IOVA where page fault occurred
+ * @param flags    : Flags received in iommu page fault handler
+ * @param token    : Userdata given during callback registration
+ * @param buf_info : Closest mapped buffer info
+ */
+typedef void (*cam_smmu_client_page_fault_handler)(struct iommu_domain *domain,
+	struct device *dev, unsigned long iova, int flags, void *token,
+	uint32_t buf_info);
+
+/**
  * @brief           : Gets an smmu handle
  *
  * @param identifier: Unique identifier to be used by clients which they
@@ -123,12 +162,11 @@ int cam_smmu_ops(int handle, enum cam_smmu_ops_param op);
  *                which specifies the cpu virtual address to map.
  * @len_ptr     : Length of buffer mapped returned by CAM SMMU driver.
  * @region_id   : Memory region identifier
- * @is_internal: Specifies if this buffer is kernel allocated.
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_smmu_map_user_iova(int handle, int ion_fd, bool dis_delayed_unmap,
-	enum cam_smmu_map_dir dir, dma_addr_t *dma_addr, size_t *len_ptr,
-	enum cam_smmu_region_id region_id, bool is_internal);
+int cam_smmu_map_user_iova(int handle, int dma_fd, enum dma_data_direction dir,
+			   dma_addr_t *paddr_ptr, size_t *len_ptr,
+			   enum cam_smmu_region_id region_id);
 
 /**
  * @brief        : Maps kernel space IOVA for calling driver
@@ -145,10 +183,9 @@ int cam_smmu_map_user_iova(int handle, int ion_fd, bool dis_delayed_unmap,
  * @region_id    : Memory region identifier
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_smmu_map_kernel_iova(int handle,
-	struct dma_buf *buf, enum cam_smmu_map_dir dir,
-	dma_addr_t *dma_addr, size_t *len_ptr,
-	enum cam_smmu_region_id region_id);
+int cam_smmu_map_kernel_iova(int handle, struct dma_buf *buf,
+	enum dma_data_direction dir, dma_addr_t *paddr_ptr,
+	size_t *len_ptr, enum cam_smmu_region_id region_id);
 
 /**
  * @brief       : Unmaps user space IOVA for calling driver
@@ -246,6 +283,7 @@ int cam_smmu_find_index_by_handle(int hdl);
  */
 void cam_smmu_set_client_page_fault_handler(int handle,
 	void (*handler_cb)(struct cam_smmu_pf_info  *pf_info), void *token);
+
 
 /**
  * @brief       : Unregisters smmu fault handler for client
@@ -405,14 +443,11 @@ int cam_smmu_dealloc_qdss(int32_t smmu_hdl);
  * @param smmu_hdl: SMMU handle identifying the context bank
  * @param iova: IOVA address of allocated I/O region
  * @param len: Length of allocated I/O memory
- * @param discard_iova_start: Start address of io space to discard
- * @param discard_iova_len: Length of io space to discard
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
 int cam_smmu_get_io_region_info(int32_t smmu_hdl,
-	dma_addr_t *iova, size_t *len,
-	dma_addr_t *discard_iova_start, size_t *discard_iova_len);
+	dma_addr_t *iova, size_t *len);
 
 /**
  * @brief : API to reset the call context bank page fault count
@@ -420,17 +455,6 @@ int cam_smmu_get_io_region_info(int32_t smmu_hdl,
  * @return void.
  */
 void cam_smmu_reset_cb_page_fault_cnt(void);
-
-/**
- * @brief : API to register SMMU hw to platform framework.
- * @return struct platform_device pointer on on success, or ERR_PTR() on error.
- */
-int cam_smmu_init_module(void);
-
-/**
- * @brief : API to remove SMMU Hw from platform framework.
- */
-void cam_smmu_exit_module(void);
 
 /**
  * @brief : API to determine whether to force all allocations to CACHED

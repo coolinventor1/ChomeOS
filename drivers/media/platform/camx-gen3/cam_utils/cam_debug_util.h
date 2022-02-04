@@ -93,6 +93,23 @@ void cam_debug_log(unsigned int module_id, const char *func, const int line,
 	const char *fmt, ...);
 
 /*
+ *  cam_debug_trace()
+ *
+ * @brief     :  Get the Module name from module ID and print
+ *               respective debug logs in ftrace
+ *
+ * @tag       :  Tag indicating whether TRACE, ERR, WARN, INFO, DBG
+ * @module_id :  Respective Module ID which is calling this function
+ * @func      :  Function which is calling to print logs
+ * @line      :  Line number associated with the function which is calling
+ *               to print log
+ * @fmt       :  Formatted string which needs to be print in the log
+ *
+ */
+void cam_debug_trace(unsigned int tag, unsigned int module_id,
+	const char *func, const int line, const char *fmt, ...);
+
+/*
  * cam_get_module_name()
  *
  * @brief     :  Get the module name from module ID
@@ -128,6 +145,8 @@ const char *cam_get_module_name(unsigned int module_id);
 		pr_info("CAM_ERR: %s: %s: %d " fmt "\n",                       \
 			cam_get_module_name(__module), __func__,               \
 			__LINE__, ##args);                                     \
+		cam_debug_trace(CAM_TYPE_ERR, __module, __func__, __LINE__,    \
+			fmt, ##args);                                          \
 	})
 
 /*
@@ -143,6 +162,8 @@ const char *cam_get_module_name(unsigned int module_id);
 		pr_info("CAM_WARN: %s: %s: %d " fmt "\n",                      \
 			cam_get_module_name(__module), __func__,               \
 			__LINE__, ##args);                                     \
+		cam_debug_trace(CAM_TYPE_ERR, __module, __func__, __LINE__,    \
+			fmt, ##args);                                          \
 	})
 
 /*
@@ -158,6 +179,8 @@ const char *cam_get_module_name(unsigned int module_id);
 		pr_info("CAM_INFO: %s: %s: %d " fmt "\n",                      \
 			cam_get_module_name(__module), __func__,               \
 			__LINE__, ##args);                                     \
+		cam_debug_trace(CAM_TYPE_INFO, __module, __func__, __LINE__,   \
+			fmt, ##args);                                          \
 	})
 
 /*
@@ -173,6 +196,8 @@ const char *cam_get_module_name(unsigned int module_id);
 		pr_info_ratelimited("CAM_INFO: %s: %s: %d " fmt "\n",          \
 			cam_get_module_name(__module), __func__,               \
 			__LINE__, ##args);                                     \
+		cam_debug_trace(CAM_TYPE_INFO, __module, __func__, __LINE__,   \
+			fmt, ##args);                                          \
 	})
 
 /*
@@ -195,6 +220,8 @@ const char *cam_get_module_name(unsigned int module_id);
 		pr_info_ratelimited("CAM_ERR: %s: %s: %d " fmt "\n",           \
 			cam_get_module_name(__module), __func__,               \
 			__LINE__, ##args);                                     \
+		cam_debug_trace(CAM_TYPE_INFO, __module, __func__, __LINE__,   \
+			fmt, ##args);                                          \
 	})
 /*
  * CAM_WARN_RATE_LIMIT
@@ -209,6 +236,8 @@ const char *cam_get_module_name(unsigned int module_id);
 		pr_info_ratelimited("CAM_WARN: %s: %s: %d " fmt "\n",          \
 			cam_get_module_name(__module), __func__,               \
 			__LINE__, ##args);                                     \
+		cam_debug_trace(CAM_TYPE_WARN, __module, __func__, __LINE__,   \
+			fmt, ##args);                                          \
 	})
 
 /*
@@ -231,6 +260,8 @@ const char *cam_get_module_name(unsigned int module_id);
 				"CAM_WARN: %s: %s: %d " fmt "\n",              \
 				cam_get_module_name(__module), __func__,       \
 				__LINE__, ##args);                             \
+		cam_debug_trace(CAM_TYPE_WARN, __module, __func__, __LINE__,   \
+			fmt, ##args);                                          \
 	})
 
 /*
@@ -253,6 +284,8 @@ const char *cam_get_module_name(unsigned int module_id);
 				"CAM_INFO: %s: %s: %d " fmt "\n",              \
 				cam_get_module_name(__module), __func__,       \
 				__LINE__, ##args);                             \
+		cam_debug_trace(CAM_TYPE_INFO, __module, __func__, __LINE__,   \
+			fmt, ##args);                                          \
 	})
 
 /*
@@ -275,6 +308,8 @@ const char *cam_get_module_name(unsigned int module_id);
 				"CAM_ERR: %s: %s: %d " fmt "\n",              \
 				cam_get_module_name(__module), __func__,      \
 				__LINE__, ##args);                            \
+		cam_debug_trace(CAM_TYPE_ERR, __module, __func__, __LINE__,   \
+			fmt, ##args);                                         \
 	})
 
 /**

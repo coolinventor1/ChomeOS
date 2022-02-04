@@ -297,7 +297,7 @@ struct cam_req_mgr_notify_stop {
 /**
  * struct cam_req_mgr_device_info
  * @dev_hdl : Input_param : device handle for reference
- * @name    : link link or unlink
+ * @name    : link or unlink
  * @dev_id  : device id info
  * @p_delay : delay between time settings applied and take effect
  * @trigger : Trigger point for the client

@@ -12,6 +12,8 @@ if V4L_PLATFORM_DRIVERS
 
 source "drivers/media/platform/camx/Kconfig"
 
+source "drivers/media/platform/camx-gen3/Kconfig"
+
 source "drivers/media/platform/marvell-ccic/Kconfig"
 
 config VIDEO_VIA_CAMERA

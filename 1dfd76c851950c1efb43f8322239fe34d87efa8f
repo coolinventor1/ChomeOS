@@ -22,6 +22,30 @@
       },
       "revId": "1dfd76c851950c1efb43f8322239fe34d87efa8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff5a98c_001bb571",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_mercury_aa1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2022-02-04T10:53:52Z",
+      "side": 0,
+      "message": "I agree. I\u0027ll add it if we decide to keep this CL.",
+      "parentUuid": "c21bcbfa_7c4899d2",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 3
+      },
+      "revId": "1dfd76c851950c1efb43f8322239fe34d87efa8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

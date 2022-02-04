@@ -34,6 +34,24 @@
       "parentUuid": "919d40f1_bb6722e2",
       "revId": "aca9107c37acfb539d8626183a3e3d1ef29606f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91b3426_752e769d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2022-02-04T10:53:52Z",
+      "side": 1,
+      "message": "If I understand correctly, you want to keep mercury_aa1.dts unchanged, and create chameleonv3.dts which includes mercury_aa1.dts and adds fields and nodes.\n\nThat may be fine for now, but thinking a couple steps ahead, I strongly believe we should move the `status \u003d \"okay\"` nodes, aliases, etc. into chameleonv3.dts, since AA1 can\u0027t function without a baseboard. And, IMHO it would be best to do this right now, or at least as soon as possible.\n\n\u003e We can\u0027t just go making CHROMIUM: changes to this upstream file, it will be a pain to maintain later. What if someone changes it upstream at the same time?\n\nPlease correct me if I\u0027m mistaken - we\u0027re working on top of the v5.14 right now. When we rebase this branch onto v5.16 (or any future kernel), any CHROMIUM patch will potentially require rebase, so I don\u0027t see how changes to this upstream file would be any more painful to maintain than the other files we\u0027re adding (e.g. chameleonv3.dts, which will one way or the other depend on files from upstream).\n\nI believe that your intention would be to upstream most (ideally all) patches, and in ideal world we would do it immediately. However, why can\u0027t have a CHROMIUM patch in our tree (on top of 5.14) and try to upstream such patch in parallel? Once there\u0027ll be a rebase on newer kernel, we\u0027d have simple conflict resolution (on potential review comments) on this particular patch (or just abandon CHROMIUM version of the patch there).\n\nWhat I believe is that we shall not be blocked in making any changes required for platform development (including refactoring of the existing code upstreamed by us) due to potential conflict resolution in future rebase to newer kernel. \n\nWhat I fully understand is your point to not mess with the MVP/FSI schedule, but as we\u0027d follow the way presented above this would not be a case.",
+      "parentUuid": "19fb9041_0dc8d7bd",
+      "revId": "aca9107c37acfb539d8626183a3e3d1ef29606f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

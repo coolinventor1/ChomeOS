@@ -39,6 +39,30 @@
       },
       "revId": "af409bc7224f37bec3b7bd64866e5a04728c3ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d7aa36_ac69d5bc",
+        "filename": "sound/soc/amd/acp/acp-sof-mach.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-02-04T05:16:57Z",
+      "side": 1,
+      "message": "you are right..but anyway the gpio apis take signed integer input",
+      "parentUuid": "54c39dcf_83add236",
+      "range": {
+        "startLine": 40,
+        "startChar": 17,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "af409bc7224f37bec3b7bd64866e5a04728c3ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -11,6 +11,8 @@
 #include <media/cam_req_mgr.h>
 #include "cam_mem_mgr_api.h"
 
+#define CAM_MEM_BUFQ_MAX 2048
+
 /*Enum for possible SMMU operations */
 enum cam_smmu_mapping_client {
 	CAM_SMMU_MAPPING_USER,
@@ -33,8 +35,6 @@ enum cam_smmu_mapping_client {
  * @kmdvaddr:    Kernel virtual address
  * @active:      state of the buffer
  * @is_imported: Flag indicating if buffer is imported from an FD in user space
- * @is_internal: Flag indicating kernel allocated buffer
- * @timestamp:   Timestamp at which this entry in tbl was made
  */
 struct cam_mem_buf_queue {
 	struct dma_buf *dma_buf;
@@ -50,8 +50,6 @@ struct cam_mem_buf_queue {
 	uintptr_t kmdvaddr;
 	bool active;
 	bool is_imported;
-	bool is_internal;
-	struct timespec64 timestamp;
 };
 
 /**
@@ -61,20 +59,12 @@ struct cam_mem_buf_queue {
  * @bitmap: bitmap of the mem mgr utility
  * @bits: max bits of the utility
  * @bufq: array of buffers
- * @dentry: Debugfs entry
- * @alloc_profile_enable: Whether to enable alloc profiling
- * @dbg_buf_idx: debug buffer index to get usecases info
- * @force_cache_allocs: Force all internal buffer allocations with cache
  */
 struct cam_mem_table {
 	struct mutex m_lock;
 	void *bitmap;
 	size_t bits;
 	struct cam_mem_buf_queue bufq[CAM_MEM_BUFQ_MAX];
-	struct dentry *dentry;
-	bool alloc_profile_enable;
-	size_t dbg_buf_idx;
-	bool force_cache_allocs;
 };
 
 /**
@@ -114,17 +104,24 @@ int cam_mem_mgr_map(struct cam_mem_mgr_map_cmd *cmd);
 int cam_mem_mgr_cache_ops(struct cam_mem_cache_ops_cmd *cmd);
 
 /**
+ * @brief: Release resources
+ */
+void cam_mem_mgr_close(void);
+
+/**
  * @brief: Initializes the memory manager
+ * @pdev:   Platform device context
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_mgr_init(void);
+int cam_mem_mgr_init(struct platform_device *pdev);
 
 /**
  * @brief:  Tears down the memory manager
+ * @pdev:   Platform device context
  *
  * @return None
  */
-void cam_mem_mgr_deinit(void);
+void cam_mem_mgr_exit(struct platform_device *pdev);
 
 #endif /* _CAM_MEM_MGR_H_ */

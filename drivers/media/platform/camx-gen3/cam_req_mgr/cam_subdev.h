@@ -124,7 +124,7 @@ int cam_register_subdev(struct cam_subdev *sd);
  *
  * @brief:    This is the common utility function to be called by each camera
  *            subdevice node when it tries to unregister itself from the
- *            camera request manger
+ *            camera request manager
  *
  * @sd:                    Pointer to struct cam_subdev.
  */

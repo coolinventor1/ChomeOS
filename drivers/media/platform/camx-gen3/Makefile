@@ -3,4 +3,5 @@ subdir-ccflags-y := \
 	-I$(srctree)/$(src)/include/uapi
 
 obj-$(CONFIG_SPECTRA_CAMERA_GEN3) += \
-	cam_utils/
+	cam_utils/ \
+	cam_smmu/

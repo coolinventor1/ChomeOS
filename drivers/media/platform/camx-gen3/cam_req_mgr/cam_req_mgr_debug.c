@@ -119,7 +119,7 @@ int cam_req_mgr_debug_register(struct cam_req_mgr_core_device *core_dev)
 
 	dbgfileptr = debugfs_create_dir("cam_req_mgr", NULL);
 	if (!dbgfileptr) {
-		CAM_ERR(CAM_MEM,"DebugFS could not create directory!");
+		CAM_ERR(CAM_MEM, "DebugFS could not create directory!");
 		rc = -ENOENT;
 		goto end;
 	}
@@ -130,9 +130,9 @@ int cam_req_mgr_debug_register(struct cam_req_mgr_core_device *core_dev)
 		core_dev, &session_info);
 	dbgfileptr = debugfs_create_file("bubble_recovery", 0644,
 		debugfs_root, core_dev, &bubble_recovery);
-	dbgfileptr = debugfs_create_bool("recovery_on_apply_fail", 0644,
+	debugfs_create_bool("recovery_on_apply_fail", 0644,
 		debugfs_root, &core_dev->recovery_on_apply_fail);
-	dbgfileptr = debugfs_create_u32("delay_detect_count", 0644,
+	debugfs_create_u32("delay_detect_count", 0644,
 		debugfs_root, &cam_debug_mgr_delay_detect);
 	if (IS_ERR(dbgfileptr)) {
 		if (PTR_ERR(dbgfileptr) == -ENODEV)

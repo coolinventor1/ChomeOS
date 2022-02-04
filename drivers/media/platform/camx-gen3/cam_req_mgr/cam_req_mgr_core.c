@@ -1014,7 +1014,6 @@ static int __cam_req_mgr_send_req(struct cam_req_mgr_core_link *link,
 					break;
 				}
 			}
-			trace_cam_req_mgr_apply_request(link, &apply_req, dev);
 		}
 	}
 	if (rc < 0) {
@@ -1911,13 +1910,6 @@ static int __cam_req_mgr_process_req(struct cam_req_mgr_core_link *link,
 					in_q->slot[in_q->rd_idx].req_id);
 
 				cam_req_mgr_debug_delay_detect();
-				trace_cam_delay_detect("CRM",
-					"Max retry attempts reached",
-					in_q->slot[in_q->rd_idx].req_id,
-					CAM_DEFAULT_VALUE,
-					link->link_hdl,
-					CAM_DEFAULT_VALUE, rc);
-
 				__cam_req_mgr_notify_error_on_link(link, dev);
 				link->retry_cnt = 0;
 			}
@@ -2588,8 +2580,6 @@ static int cam_req_mgr_process_flush_req(void *priv, void *data)
 
 	in_q = link->req.in_q;
 
-	trace_cam_flush_req(link, flush_info);
-
 	mutex_lock(&link->req.lock);
 	if (flush_info->flush_type == CAM_REQ_MGR_FLUSH_TYPE_ALL) {
 		link->last_flush_id = flush_info->req_id;
@@ -2835,8 +2825,6 @@ static int cam_req_mgr_process_add_req(void *priv, void *data)
 	CAM_DBG(CAM_CRM, "idx %d dev_hdl %x req_id %lld pd %d ready_map %x",
 		idx, add_req->dev_hdl, add_req->req_id, tbl->pd,
 		slot->req_ready_map);
-
-	trace_cam_req_mgr_add_req(link, idx, add_req, tbl, device);
 
 	if (slot->req_ready_map == tbl->dev_mask) {
 		CAM_DBG(CAM_REQ,
@@ -3672,7 +3660,6 @@ static int __cam_req_mgr_setup_link_info(struct cam_req_mgr_core_link *link,
 		dev->dev_info.dev_hdl = dev->dev_hdl;
 		rc = dev->ops->get_dev_info(&dev->dev_info);
 
-		trace_cam_req_mgr_connect_device(link, &dev->dev_info);
 		if (link_info->version == VERSION_1)
 			CAM_DBG(CAM_CRM,
 				"%x: connected: %s, id %d, delay %d, trigger %x",
@@ -4625,6 +4612,7 @@ end:
 
 int cam_req_mgr_core_device_init(void)
 {
+	struct tm_kmem_cache *tm_cache;
 	int i;
 
 	CAM_DBG(CAM_CRM, "Enter g_crm_core_dev %pK", g_crm_core_dev);
@@ -4633,6 +4621,11 @@ int cam_req_mgr_core_device_init(void)
 		CAM_WARN(CAM_CRM, "core device is already initialized");
 		return 0;
 	}
+
+	/* Log an error and continue initialization */
+	if (crm_timer_cache_create(&tm_cache))
+		CAM_WARN(CAM_CRM, "Cannot create timer cache!");
+
 	g_crm_core_dev = kzalloc(sizeof(*g_crm_core_dev),
 		GFP_KERNEL);
 	if (!g_crm_core_dev)

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6bb19f_68387792",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-02-04T14:48:52Z",
+      "side": 1,
+      "message": "Please add more information in the commit message, as well as BUG and TEST field.",
+      "revId": "1a3c9174ac348068fd48d8030fff496789e53e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5df2708_9a92a6b6",
+        "filename": "sound/soc/amd/renoir/rn-rt5682-rt1019.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-02-04T14:48:52Z",
+      "side": 1,
+      "message": "We don\u0027t need to check this table on Dewatt.",
+      "range": {
+        "startLine": 648,
+        "startChar": 24,
+        "endLine": 648,
+        "endChar": 38
+      },
+      "revId": "1a3c9174ac348068fd48d8030fff496789e53e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a348d82c_ecbc3b1d",
+        "filename": "sound/soc/amd/renoir/rn-rt5682-rt1019.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-02-04T14:48:52Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "1a3c9174ac348068fd48d8030fff496789e53e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

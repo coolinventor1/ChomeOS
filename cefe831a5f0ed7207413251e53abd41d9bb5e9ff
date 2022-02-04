@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e483a6fa_2551e7a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-02-04T19:57:31Z",
+      "side": 1,
+      "message": "Per b/205745448 the plan is to backport more patches and wait for resolution upstream on the patch.",
+      "revId": "cefe831a5f0ed7207413251e53abd41d9bb5e9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

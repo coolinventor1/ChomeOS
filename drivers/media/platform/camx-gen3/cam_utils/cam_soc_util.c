@@ -8,6 +8,8 @@
 #include <linux/slab.h>
 #include <linux/gpio.h>
 #include <linux/of_gpio.h>
+#include <linux/pm_domain.h>
+#include <linux/pm_runtime.h>
 #include "cam_soc_util.h"
 #include "cam_debug_util.h"
 #include "cam_cx_ipeak.h"
@@ -198,7 +200,7 @@ static int cam_soc_util_create_clk_lvl_debugfs(struct cam_hw_soc_info *soc_info)
 
 	dbgfileptr = debugfs_create_dir(debugfs_dir_name, NULL);
 	if (!dbgfileptr) {
-		CAM_ERR(CAM_UTIL,"DebugFS could not create directory!");
+		CAM_ERR(CAM_UTIL, "DebugFS could not create directory!");
 		rc = -ENOENT;
 		goto end;
 	}
@@ -324,15 +326,14 @@ unsigned long cam_soc_util_get_clk_rate_applied(
 	if (is_src) {
 		clk = soc_info->clk[index];
 		clk_rate = clk_get_rate(clk);
-	}
-	else {
+	} else {
 		rc = cam_soc_util_get_clk_level_to_apply(soc_info, clk_level,
 			&apply_level);
 		if (rc)
 			return rc;
-		if(soc_info->clk_rate[apply_level][index] > 0) {
-				clk = soc_info->clk[index];
-				clk_rate = clk_get_rate(clk);
+		if (soc_info->clk_rate[apply_level][index] > 0) {
+			clk = soc_info->clk[index];
+			clk_rate = clk_get_rate(clk);
 		}
 	}
 	return clk_rate;
@@ -1297,6 +1298,62 @@ static int cam_soc_util_get_dt_regulator_info
 	return rc;
 }
 
+static int cam_soc_util_get_dt_power_domain_info
+	(struct cam_hw_soc_info *soc_info)
+{
+	int rc = 0, count = 0, i = 0;
+	struct device_node *of_node = NULL;
+
+	if (!soc_info || !soc_info->dev) {
+		CAM_ERR(CAM_UTIL, "Invalid parameters");
+		return -EINVAL;
+	}
+
+	of_node = soc_info->dev->of_node;
+
+	soc_info->num_pds = 0;
+	count = of_property_count_strings(of_node, "power-domain-names");
+	if (count != -EINVAL) {
+		if (count <= 0) {
+			CAM_ERR(CAM_UTIL, "no power domains found");
+			count = 0;
+			return -EINVAL;
+		}
+
+		soc_info->num_pds = count;
+
+	} else {
+		CAM_DBG(CAM_UTIL, "No power-domain node found");
+		return 0;
+	}
+
+	for (i = 0; i < soc_info->num_pds; i++) {
+		rc = of_property_read_string_index(of_node,
+			"power-domain-names", i, &soc_info->pds_name[i]);
+		CAM_DBG(CAM_UTIL, "pds_name[%d] = %s",
+			i, soc_info->pds_name[i]);
+		if (rc) {
+			CAM_ERR(CAM_UTIL, "no power domain resource at cnt=%d", i);
+			return -ENODEV;
+		}
+
+		soc_info->pds[i] = genpd_dev_pm_attach_by_id(soc_info->dev, i);
+		if (!soc_info->pds[i])
+			rc = -ENODEV;
+		else
+			rc = IS_ERR(soc_info->pds[i]) ? PTR_ERR(soc_info->pds[i]) : 0;
+		if (rc == -EPROBE_DEFER) {
+			return rc;
+		} else if (rc < 0) {
+			CAM_ERR(CAM_ISP, "Failed to attach power domain %s: %d",
+				soc_info->pds_name[i], rc);
+			return rc;
+		}
+	}
+
+	return rc;
+}
+
 int cam_soc_util_get_dt_properties(struct cam_hw_soc_info *soc_info)
 {
 	struct device_node *of_node = NULL;
@@ -1380,6 +1437,10 @@ int cam_soc_util_get_dt_properties(struct cam_hw_soc_info *soc_info)
 	}
 
 	rc = cam_soc_util_get_dt_regulator_info(soc_info);
+	if (rc)
+		return rc;
+
+	rc = cam_soc_util_get_dt_power_domain_info(soc_info);
 	if (rc)
 		return rc;
 
@@ -1556,6 +1617,20 @@ static void cam_soc_util_regulator_disable_default(
 	}
 }
 
+static void cam_soc_util_power_domain_disable_default(
+	struct cam_hw_soc_info *soc_info)
+{
+	int j = 0;
+	uint32_t num_pds = soc_info->num_pds;
+
+	for (j = num_pds-1; j >= 0; j--) {
+		if (soc_info->pds[j]) {
+			dev_pm_genpd_set_performance_state(soc_info->pds[j], 0);
+			pm_runtime_put(soc_info->pds[j]);
+		}
+	}
+}
+
 static int cam_soc_util_regulator_enable_default(
 	struct cam_hw_soc_info *soc_info)
 {
@@ -1599,6 +1674,37 @@ disable_rgltr:
 		}
 	}
 
+	return rc;
+}
+
+static int cam_soc_util_power_domain_enable_default(
+	struct cam_hw_soc_info *soc_info)
+{
+	int j = 0, rc = 0;
+	uint32_t num_pds = soc_info->num_pds;
+
+	for (j = 0; j < num_pds; j++) {
+		if (soc_info->pds[j]) {
+			dev_pm_genpd_set_performance_state(soc_info->pds[j],
+				INT_MAX);
+			rc = pm_runtime_get_sync(soc_info->pds[j]);
+			if (rc) {
+				CAM_ERR(CAM_UTIL, "%s enable failed",
+					soc_info->pds_name[j]);
+				goto disable_pds;
+			}
+		}
+	}
+
+	return rc;
+
+disable_pds:
+	for (j--; j >= 0; j--) {
+		if (soc_info->pds[j]) {
+			dev_pm_genpd_set_performance_state(soc_info->pds[j], 0);
+			pm_runtime_put(soc_info->pds[j]);
+		}
+	}
 	return rc;
 }
 
@@ -1795,10 +1901,17 @@ int cam_soc_util_enable_platform_resource(struct cam_hw_soc_info *soc_info,
 		return rc;
 	}
 
+	rc = cam_soc_util_power_domain_enable_default(soc_info);
+	if (rc) {
+		CAM_ERR(CAM_UTIL, "Power domains enable failed");
+		goto disable_regulator;
+	}
+
 	if (enable_clocks) {
 		rc = cam_soc_util_clk_enable_default(soc_info, clk_level);
 		if (rc)
-			goto disable_regulator;
+			goto disable_power_domain;
+
 	}
 
 	if (enable_irq) {
@@ -1826,6 +1939,9 @@ disable_clk:
 	if (enable_clocks)
 		cam_soc_util_clk_disable_default(soc_info);
 
+disable_power_domain:
+	cam_soc_util_power_domain_disable_default(soc_info);
+
 disable_regulator:
 	cam_soc_util_regulator_disable_default(soc_info);
 
@@ -1846,6 +1962,8 @@ int cam_soc_util_disable_platform_resource(struct cam_hw_soc_info *soc_info,
 
 	if (disable_clocks)
 		cam_soc_util_clk_disable_default(soc_info);
+
+	cam_soc_util_power_domain_disable_default(soc_info);
 
 	cam_soc_util_regulator_disable_default(soc_info);
 
@@ -1891,7 +2009,7 @@ static int cam_soc_util_dump_cont_reg_range(
 	if (!soc_info || !dump_out_buf || !reg_read || !cmd_buf_end) {
 		CAM_ERR(CAM_UTIL,
 			"Invalid input args soc_info: %pK, dump_out_buffer: %pK reg_read: %pK cmd_buf_end: %pK",
-			soc_info, dump_out_buf, reg_read, cmd_buf_end);
+			soc_info, dump_out_buf, reg_read, (void *)cmd_buf_end);
 		rc = -EINVAL;
 		goto end;
 	}
@@ -1914,8 +2032,8 @@ static int cam_soc_util_dump_cont_reg_range(
 		(reg_read->num_values * 2 * sizeof(uint32_t)))) {
 		CAM_ERR(CAM_UTIL,
 			"Insufficient space in out buffer num_values: [%d] cmd_buf_end: %pK dump_out_buf: %pK",
-			reg_read->num_values, cmd_buf_end,
-			(uintptr_t)dump_out_buf);
+			reg_read->num_values, (void *)cmd_buf_end,
+			dump_out_buf);
 		rc = -EINVAL;
 		goto end;
 	}
@@ -1925,7 +2043,7 @@ static int cam_soc_util_dump_cont_reg_range(
 		if ((reg_read->offset + (i * sizeof(uint32_t))) >
 			(uint32_t)soc_info->reg_map[base_idx].size) {
 			CAM_ERR(CAM_UTIL,
-				"Reg offset out of range, offset: 0x%X reg_map size: 0x%X",
+				"Reg offset out of range, offset: 0x%lX reg_map size: 0x%X",
 				(reg_read->offset + (i * sizeof(uint32_t))),
 				(uint32_t)soc_info->reg_map[base_idx].size);
 			rc = -EINVAL;
@@ -1996,8 +2114,8 @@ static int cam_soc_util_dump_dmi_reg_range(
 		CAM_ERR(CAM_UTIL,
 			"Insufficient space in out buffer num_read_val: [%d] num_write_val: [%d] cmd_buf_end: %pK dump_out_buf: %pK",
 			dmi_read->dmi_data_read.num_values,
-			dmi_read->num_pre_writes, cmd_buf_end,
-			(uintptr_t)dump_out_buf);
+			dmi_read->num_pre_writes, (void *)cmd_buf_end,
+			dump_out_buf);
 		rc = -EINVAL;
 		goto end;
 	}
@@ -2249,7 +2367,7 @@ static int cam_soc_util_dump_cont_reg_range_user_buf(
 		if ((reg_read->offset + (i * sizeof(uint32_t))) >
 			(uint32_t)soc_info->reg_map[base_idx].size) {
 			CAM_ERR(CAM_UTIL,
-				"Reg offset out of range, offset: 0x%X reg_map size: 0x%X",
+				"Reg offset out of range, offset: 0x%lX reg_map size: 0x%X",
 				(reg_read->offset + (i * sizeof(uint32_t))),
 				(uint32_t)soc_info->reg_map[base_idx].size);
 			rc = -EINVAL;
@@ -2424,9 +2542,9 @@ int cam_soc_util_reg_dump_to_cmd_buf(void *ctx,
 		if ((cmd_in_data_end - cmd_buf_start) <= (uintptr_t)
 			reg_input_info->dump_set_offsets[i]) {
 			CAM_ERR(CAM_UTIL,
-				"Invalid dump set offset: [%pK], cmd_buf_start: [%pK] cmd_in_data_end: [%pK]",
-				(uintptr_t)reg_input_info->dump_set_offsets[i],
-				cmd_buf_start, cmd_in_data_end);
+				"Invalid dump set offset: [%x], cmd_buf_start: [%pK] cmd_in_data_end: [%pK]",
+				reg_input_info->dump_set_offsets[i],
+				(void *)cmd_buf_start, (void *)cmd_in_data_end);
 			rc = -EINVAL;
 			goto end;
 		}
@@ -2461,9 +2579,9 @@ int cam_soc_util_reg_dump_to_cmd_buf(void *ctx,
 			(reg_dump_desc->dump_buffer_offset +
 			sizeof(struct cam_reg_dump_out_buffer))) {
 			CAM_ERR(CAM_UTIL,
-				"Invalid out buffer offset: [%pK],  cmd_buf_start: [%pK] cmd_buf_end: [%pK]",
-				(uintptr_t)reg_dump_desc->dump_buffer_offset,
-				cmd_buf_start, cmd_buf_end);
+				"Invalid out buffer offset: [%x],  cmd_buf_start: [%pK] cmd_buf_end: [%pK]",
+				reg_dump_desc->dump_buffer_offset,
+				(void *)cmd_buf_start, (void *)cmd_buf_end);
 			rc = -EINVAL;
 			goto end;
 		}
@@ -2509,7 +2627,7 @@ int cam_soc_util_reg_dump_to_cmd_buf(void *ctx,
 			rc = cam_soc_util_user_reg_dump(reg_dump_desc,
 				soc_dump_args, soc_info, reg_base_idx);
 			CAM_INFO(CAM_UTIL,
-				"%s reg_base_idx %d dumped offset %u",
+				"%s reg_base_idx %d dumped offset %zu",
 				soc_info->dev_name, reg_base_idx,
 				soc_dump_args->offset);
 			goto end;
@@ -2591,10 +2709,28 @@ int cam_soc_util_print_clk_freq(struct cam_hw_soc_info *soc_info)
 		clk_rate = clk_get_rate(soc_info->clk[i]);
 
 		CAM_INFO(CAM_UTIL,
-			"[%s] idx = %d clk name = %s clk_rate=%lld",
+			"[%s] idx = %d clk name = %s clk_rate=%ld",
 			soc_info->dev_name, i, soc_info->clk_name[i],
 			clk_rate);
 	}
 
 	return 0;
+}
+
+int cam_util_of_fdt_get_ddrtype(void)
+{
+	int ret;
+	u32 ddr_type;
+	struct device_node *mem_node;
+
+	mem_node = of_find_node_by_path("/memory");
+	if (!mem_node)
+		return -ENOENT;
+
+	ret = of_property_read_u32(mem_node, "ddr_device_type", &ddr_type);
+	of_node_put(mem_node);
+	if (ret < 0)
+		return -ENOENT;
+
+	return ddr_type;
 }

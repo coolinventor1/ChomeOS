@@ -6,7 +6,6 @@
 #include <linux/io.h>
 #include <linux/slab.h>
 #include <linux/module.h>
-#include "cam_trace.h"
 
 #include "cam_debug_util.h"
 
@@ -19,7 +18,7 @@ module_param(debug_type, uint, 0644);
 
 struct camera_debug_settings cam_debug;
 
-const struct camera_debug_settings *cam_debug_get_settings()
+const struct camera_debug_settings *cam_debug_get_settings(void)
 {
 	return &cam_debug;
 }
@@ -66,28 +65,28 @@ ssize_t cam_debug_sysfs_node_store(struct device *dev,
 	char *value_str = NULL;
 	u64 value;
 
-	CAM_INFO(CAM_UTIL, "Sysfs debug attr name:[%s] buf:[%s] bytes:[%d]",
+	CAM_INFO(CAM_UTIL, "Sysfs debug attr name:[%s] buf:[%s] bytes:[%zu]",
 		attr->attr.name, buf, count);
 	local_buf = kmemdup(buf, (count + sizeof(char)), GFP_KERNEL);
 	local_buf_temp = local_buf;
 	driver = strsep(&local_buf, "#");
 	if (!driver) {
 		CAM_ERR(CAM_UTIL,
-			"Invalid input driver name buf:[%s], count:%d",
+			"Invalid input driver name buf:[%s], count:%zu",
 			buf, count);
 		goto error;
 	}
 
 	setting = strsep(&local_buf, "=");
 	if (!setting) {
-		CAM_ERR(CAM_UTIL, "Invalid input setting buf:[%s], count:%d",
+		CAM_ERR(CAM_UTIL, "Invalid input setting buf:[%s], count:%zu",
 			buf, count);
 		goto error;
 	}
 
 	value_str = strsep(&local_buf, "=");
 	if (!value_str) {
-		CAM_ERR(CAM_UTIL, "Invalid input value buf:[%s], count:%d",
+		CAM_ERR(CAM_UTIL, "Invalid input value buf:[%s], count:%zu",
 			buf, count);
 		goto error;
 	}
@@ -270,41 +269,7 @@ void cam_debug_log(unsigned int module_id, const char *func, const int line,
 				cam_get_module_name(module_id),
 				func, line, str_buffer);
 		}
-
-		if ((debug_type == 1) || (debug_type == 2)) {
-			char trace_buffer[STR_BUFFER_MAX_LENGTH];
-
-			snprintf(trace_buffer, sizeof(trace_buffer),
-				"%s: %s: %s: %d: %s",
-				cam_get_tag_name(CAM_TYPE_DBG),
-				cam_get_module_name(module_id),
-				func, line, str_buffer);
-			trace_cam_log_debug(trace_buffer);
-		}
 	}
 
 	va_end(args);
-}
-
-void cam_debug_trace(unsigned int tag, unsigned int module_id,
-	const char *func, const int line, const char *fmt, ...)
-{
-	char str_buffer[STR_BUFFER_MAX_LENGTH];
-	va_list args;
-
-	if ((tag == CAM_TYPE_TRACE) || (debug_type == 1) || (debug_type == 2)) {
-		char trace_buffer[STR_BUFFER_MAX_LENGTH];
-
-		va_start(args, fmt);
-
-		vsnprintf(str_buffer, STR_BUFFER_MAX_LENGTH, fmt, args);
-
-		snprintf(trace_buffer, sizeof(trace_buffer),
-			"%s: %s: %s: %d: %s",
-			cam_get_tag_name(tag), cam_get_module_name(module_id),
-			func, line, str_buffer);
-		trace_cam_log_debug(trace_buffer);
-
-		va_end(args);
-	}
 }

@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "59ce56f3_e0390c58",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2022-02-04T03:44:54Z",
+      "side": 1,
+      "message": "Ah good catch, this only worked with the previous interface we exported. With this one we just need something that holds the file open, like this:\n\n  python -c \u0027open(\"/dev/hps\", \"w+b\", buffering\u003dFalse); input()\u0027 \u0026\n  \n(Updated the steps.)",
+      "parentUuid": "3e0fdc39_52e991cc",
+      "revId": "cad642b8ebf3570dc878344edb75e936a293f08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5ca85198_9b8c8d4f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11

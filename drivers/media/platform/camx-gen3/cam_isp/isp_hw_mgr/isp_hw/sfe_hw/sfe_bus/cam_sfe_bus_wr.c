@@ -1341,6 +1341,8 @@ static int cam_sfe_bus_handle_sfe_out_done_top_half(
 
 	if (status_0 & BIT(resource_data->comp_grp_type +
 		rsrc_data->common_data->comp_done_shift)) {
+		trace_cam_log_event("bufdone", "bufdone_IRQ",
+			status_0, resource_data->comp_grp_type);
 	}
 
 	return rc;

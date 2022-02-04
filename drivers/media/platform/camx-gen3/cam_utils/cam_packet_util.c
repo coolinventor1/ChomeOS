@@ -6,9 +6,9 @@
 #include <linux/types.h>
 #include <linux/slab.h>
 
-#include "cam_mem_mgr.h"
-#include "cam_packet_util.h"
+#include "cam_mem_mgr_api.h"
 #include "cam_debug_util.h"
+#include "cam_packet_util.h"
 
 #define CAM_UNIQUE_SRC_HDL_MAX 50
 

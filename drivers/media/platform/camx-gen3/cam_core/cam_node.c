@@ -596,6 +596,8 @@ static int __cam_node_crm_apply_req(struct cam_req_mgr_apply_request *apply)
 		return -EINVAL;
 	}
 
+	trace_cam_apply_req("Node", apply->request_id);
+
 	return cam_context_handle_crm_apply_req(ctx, apply);
 }
 
@@ -613,6 +615,8 @@ static int __cam_node_crm_notify_frame_skip(
 			apply->dev_hdl);
 		return -EINVAL;
 	}
+
+	trace_cam_apply_req("Node", apply->request_id);
 
 	return cam_context_handle_crm_notify_frame_skip(ctx, apply);
 }

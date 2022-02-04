@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e0fdc39_52e991cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2022-02-04T02:22:24Z",
+      "side": 1,
+      "message": "why does the cat not exit() super quick and release the file?\nis the file still \u0027opened\u0027 until cat is reaped, and does bash not reap quickly?\n\ncurious",
+      "revId": "cad642b8ebf3570dc878344edb75e936a293f08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca85198_9b8c8d4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377969
+      },
+      "writtenOn": "2022-02-04T02:22:24Z",
+      "side": 1,
+      "message": "CR+1 for hps functionality, leave CR+@ for kernel reviewer.",
+      "revId": "cad642b8ebf3570dc878344edb75e936a293f08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

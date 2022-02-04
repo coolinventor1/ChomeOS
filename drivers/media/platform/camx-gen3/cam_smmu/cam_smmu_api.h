@@ -277,6 +277,7 @@ int cam_smmu_find_index_by_handle(int hdl);
 void cam_smmu_set_client_page_fault_handler(int handle,
 	void (*handler_cb)(struct cam_smmu_pf_info  *pf_info), void *token);
 
+
 /**
  * @brief       : Unregisters smmu fault handler for client
  *

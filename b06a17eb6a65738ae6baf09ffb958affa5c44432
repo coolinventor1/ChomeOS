@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157e9078_ee9fb2df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-02-05T00:20:37Z",
+      "side": 1,
+      "message": "As we discussed offline, you need another patch on top of it to enable the iwl7000 driver. ",
+      "revId": "b06a17eb6a65738ae6baf09ffb958affa5c44432",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

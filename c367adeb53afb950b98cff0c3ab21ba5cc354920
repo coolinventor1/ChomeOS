@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f04da57d_85949a9f",
+        "filename": "drivers/gpu/drm/i915/i915_vma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-05T23:34:21Z",
+      "side": 1,
+      "message": "upstream has the set_bit ahead of the atomic_or. Not sure if that makes a difference ?",
+      "revId": "c367adeb53afb950b98cff0c3ab21ba5cc354920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

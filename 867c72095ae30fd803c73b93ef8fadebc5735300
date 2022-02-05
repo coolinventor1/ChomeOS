@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88c41d5_5df324ba",
+        "filename": "2q",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2022-02-05T03:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3232a173_f1262557",
+      "revId": "867c72095ae30fd803c73b93ef8fadebc5735300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bbe7ca1_1ee981c0",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c3bfe8_94646b77",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2022-02-05T03:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bbe7ca1_1ee981c0",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "867c72095ae30fd803c73b93ef8fadebc5735300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec2f3024_ee64454a",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-02-05T03:17:24Z",
       "side": 1,
       "message": "This space is for ST microelectronics, you should not add here ... but rather in drivers/net/wireless/Kconfig",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "867c72095ae30fd803c73b93ef8fadebc5735300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "529d4b8b_d78c1b50",
+        "filename": "drivers/net/wireless/st/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2022-02-05T03:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec2f3024_ee64454a",
       "range": {
         "startLine": 16,
         "startChar": 20,

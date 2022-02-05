@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3232a173_f1262557",
+        "filename": "2q",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-02-05T03:17:24Z",
+      "side": 1,
+      "message": "Looks like this got added by mistake ?",
+      "revId": "867c72095ae30fd803c73b93ef8fadebc5735300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bbe7ca1_1ee981c0",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-02-05T03:17:24Z",
+      "side": 1,
+      "message": "These are not supposed to be done this way in defconfig. e.g. line 63\n# CONFIG_HOUSE_PS2_TRACKPOINT is not set.\n\nRun kernel ./chromeos/scripts/kernelconfig olddefconfig from kernel root directory, this should auto generate the comments in standard format",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "867c72095ae30fd803c73b93ef8fadebc5735300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2f3024_ee64454a",
+        "filename": "drivers/net/wireless/st/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-02-05T03:17:24Z",
+      "side": 1,
+      "message": "This space is for ST microelectronics, you should not add here ... but rather in drivers/net/wireless/Kconfig",
+      "range": {
+        "startLine": 16,
+        "startChar": 20,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "867c72095ae30fd803c73b93ef8fadebc5735300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

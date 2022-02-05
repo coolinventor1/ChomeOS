@@ -24,6 +24,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a01321_fce1bcd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-02-05T00:26:46Z",
+      "side": 1,
+      "message": "I have uploaded a CL that does this by just inheriting from mercury_aa1 (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3441199), please abandon this CL (though you\u0027re still free to do the cleanup (parent CL) as long as it happens after that one lands and it\u0027s not in the critical chain).",
+      "revId": "27e91a076399e0f2ece8850cd950c2c45d994cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56277af9_3c7d277d",

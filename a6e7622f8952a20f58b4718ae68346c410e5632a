@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65a6636_2729f87e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-07T04:08:06Z",
+      "side": 1,
+      "message": "just return if it\u0027s NULL in previous block.",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "a6e7622f8952a20f58b4718ae68346c410e5632a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

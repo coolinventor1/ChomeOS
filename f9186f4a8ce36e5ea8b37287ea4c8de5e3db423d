@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db661515_7d6f651e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-07T15:39:55Z",
+      "side": 1,
+      "message": "Actually, 0-day reported this one, and Aashish just submitted a FIXUP tagged patch with the same change. Let\u0027s take that one because it makes it easier to associate with the patch introducing the problem.",
+      "revId": "f9186f4a8ce36e5ea8b37287ea4c8de5e3db423d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

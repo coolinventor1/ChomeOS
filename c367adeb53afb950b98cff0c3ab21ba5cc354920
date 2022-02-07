@@ -16,6 +16,24 @@
       "message": "upstream has the set_bit ahead of the atomic_or. Not sure if that makes a difference ?",
       "revId": "c367adeb53afb950b98cff0c3ab21ba5cc354920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3dba70_6fc43e13",
+        "filename": "drivers/gpu/drm/i915/i915_vma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-07T15:48:28Z",
+      "side": 1,
+      "message": "i verified with what we have in chromeos-5.4, which was a backport:\n3568acc5e67819fef6 by  Renato Pereyra \u003crenatopereyra@google.com\u003e, and\nhe did the same as me. (or rather, I verifid/copied him most likely when\ndid the merge)\nIf you think it\u0027s safer, I can ping intel just to make sure this is\nnot going to cause a problem?",
+      "parentUuid": "f04da57d_85949a9f",
+      "revId": "c367adeb53afb950b98cff0c3ab21ba5cc354920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

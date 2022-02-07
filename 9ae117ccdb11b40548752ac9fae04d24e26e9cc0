@@ -104,6 +104,24 @@
       "parentUuid": "49fd95ae_8a30acc9",
       "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f481c98b_816a115d",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-02-07T07:52:47Z",
+      "side": 1,
+      "message": "Now I am thinking we may need to move this back to the original place: right before s2idle_loop(). if a wakeup armed interrupt in L1 can\u0027t wake the system up, for example, if acpi_s2idle_wake() returns false (e.g. trying to wakeup by GPE6E on volteer), it could return from s2idle_enter() but enter it again.\n\nIn this case, kvm_hypercall1() is called one more time which unexpectedly brings the active L0 into s2idle again. This may not be uncommon.\n\nIf the hypercall is before the for(;;) loop, this issue can be avoided.\n\nHowever, you are right that this is a small possibility that after the hypercall, and L0 hasn\u0027t started the suspend flow, L1 s2idle could be aborted, or L1 has entered s2idle, but is waken up, we need a way to abort L0 s2idle. For example, issue another hypercall. But we can consider the detailed solution later?",
+      "parentUuid": "190fcc39_28a797cd",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -86,6 +86,24 @@
       "parentUuid": "2ca480a7_b35f6f5f",
       "revId": "2d386476d3b6303e870bc987a583437179b327b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9052b1_f0cfe4e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2022-02-07T23:11:03Z",
+      "side": 1,
+      "message": "I think Ryan meant that we probably can\u0027t fix this warning in a stable release if the fix is not in ToT and it\u0027s not a critical issue. That was my understanding as well (at least according to https://www.kernel.org/doc/html/v5.17-rc3/process/stable-kernel-rules.html).\nIf you think it\u0027s worth upstreaming we can keep a TODO to upstream it. But currently we need a short-term solution as soon as possible since the warning is blocking the compiler roll in CrOS.",
+      "parentUuid": "2a450156_74c7acf6",
+      "revId": "2d386476d3b6303e870bc987a583437179b327b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

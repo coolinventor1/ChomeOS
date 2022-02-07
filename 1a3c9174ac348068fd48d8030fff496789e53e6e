@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f600cdd8_fa227461",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-02-07T11:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff6bb19f_68387792",
+      "revId": "1a3c9174ac348068fd48d8030fff496789e53e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5df2708_9a92a6b6",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2dfeaca_db7790fb",
+        "filename": "sound/soc/amd/renoir/rn-rt5682-rt1019.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-02-07T11:27:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5df2708_9a92a6b6",
+      "range": {
+        "startLine": 648,
+        "startChar": 24,
+        "endLine": 648,
+        "endChar": 38
+      },
+      "revId": "1a3c9174ac348068fd48d8030fff496789e53e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a348d82c_ecbc3b1d",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-02-04T14:48:52Z",
       "side": 1,
       "message": "ditto",
+      "revId": "1a3c9174ac348068fd48d8030fff496789e53e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4a3c8a_df0085a1",
+        "filename": "sound/soc/amd/renoir/rn-rt5682-rt1019.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-02-07T11:27:02Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "a348d82c_ecbc3b1d",
       "revId": "1a3c9174ac348068fd48d8030fff496789e53e6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

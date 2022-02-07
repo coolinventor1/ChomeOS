@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858b7974_b3ff0a59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-02-07T11:36:13Z",
+      "side": 1,
+      "message": "this patch is covered by CL:3439802, CL:3439803, CL:3439804",
+      "revId": "664f61a334a5c0fd4fc83d7e81bcfec630031982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

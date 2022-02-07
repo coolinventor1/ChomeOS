@@ -50,6 +50,24 @@
       "message": "I agree that the _reported_ bug is harmless. What I don\u0027t understand is why the \"fix\" is not to fix the bug, harmless or not, but its detection mechanism. This means that future _real_ bugs which might otherwise be found with the new compiler version will be ignored. Maybe that is not a concern. However, I think this should be approved by someone in the graphics team.",
       "revId": "2d386476d3b6303e870bc987a583437179b327b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca480a7_b35f6f5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474597
+      },
+      "writtenOn": "2022-02-07T20:20:30Z",
+      "side": 1,
+      "message": "Unfortunatly we can\u0027t simply fix the warning, at least to the best of my knowledge, because it no longer exists in TOT but does exist in 4.4, 4.14, and 4.19 stable. The alternative I believe would be to create and apply a patch for these branches, bu my understanding is that we don\u0027t want to be applying downstream patches for kernel.",
+      "parentUuid": "fe6bf9f0_46918af8",
+      "revId": "2d386476d3b6303e870bc987a583437179b327b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd6e0e1_c90a9a5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-02-07T16:06:20Z",
+      "side": 1,
+      "message": "I\u0027m going to abandon this in favor of merge with base commit\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3440228",
+      "revId": "6283924a4fd693637dfce625283bec1e5099edca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

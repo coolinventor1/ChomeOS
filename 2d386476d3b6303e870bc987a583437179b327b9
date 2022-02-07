@@ -33,6 +33,23 @@
       "message": "Friendly ping groeck@ and marcheu@",
       "revId": "2d386476d3b6303e870bc987a583437179b327b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6bf9f0_46918af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-07T20:10:18Z",
+      "side": 1,
+      "message": "I agree that the _reported_ bug is harmless. What I don\u0027t understand is why the \"fix\" is not to fix the bug, harmless or not, but its detection mechanism. This means that future _real_ bugs which might otherwise be found with the new compiler version will be ignored. Maybe that is not a concern. However, I think this should be approved by someone in the graphics team.",
+      "revId": "2d386476d3b6303e870bc987a583437179b327b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

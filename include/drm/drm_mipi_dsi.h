@@ -149,6 +149,8 @@ struct mipi_dsi_host *of_find_mipi_dsi_host_by_node(struct device_node *node);
 #define MIPI_DSI_MODE_VIDEO_BLLP	BIT(12)
 /* disable EOF BLLP area */
 #define MIPI_DSI_MODE_VIDEO_EOF_BLLP	BIT(13)
+/* transmit data ending at the same time for all lanes within one hsync */
+#define MIPI_DSI_HS_PKT_END_ALIGNED	BIT(14)
 
 enum mipi_dsi_pixel_format {
 	MIPI_DSI_FMT_RGB888,

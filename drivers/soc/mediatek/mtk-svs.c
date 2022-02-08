@@ -267,6 +267,7 @@ static const u32 svs_regs_v2[] = {
  * @tefuse_max: total number of thermal efuse
  * @regs: svs platform registers map
  * @bank_max: total number of svs banks
+ * @fake_efuse: the flag for running svs with fake efuse
  * @efuse: svs efuse data received from NVMEM framework
  * @tefuse: thermal efuse data received from NVMEM framework
  */
@@ -285,6 +286,7 @@ struct svs_platform {
 	size_t tefuse_max;
 	const u32 *regs;
 	u32 bank_max;
+	bool fake_efuse;
 	u32 *efuse;
 	u32 *tefuse;
 };
@@ -2051,6 +2053,21 @@ static bool svs_mt8186_efuse_parsing(struct svs_platform *svsp)
 	struct nvmem_cell *cell;
 	u32 idx, i, golden_temp;
 
+	if (svsp->fake_efuse) {
+		dev_info(svsp->dev, "fake efuse\n");
+	        svsp->efuse[0] = 0x00030002;
+	        svsp->efuse[1] = 0x67122c38;
+	        svsp->efuse[2] = 0x80e92438;
+	        svsp->efuse[3] = 0x47142c0d;
+	        svsp->efuse[4] = 0x62122c3b;
+	        svsp->efuse[5] = 0x67132c3b;
+	        svsp->efuse[6] = 0x3f1a2452;
+	        svsp->efuse[13] = 0x1b031b03;
+	        svsp->efuse[14] = 0x1b031b03;
+	        svsp->efuse[15] = 0x1b031b03;
+	        svsp->efuse[19] = 0x80000005;
+	}
+
 	for (i = 0; i < svsp->efuse_max; i++)
 		if (svsp->efuse[i])
 			dev_info(svsp->dev, "M_HW_RES%d: 0x%08x\n",
@@ -2296,6 +2313,8 @@ static int svs_mt8186_platform_probe(struct svs_platform *svsp)
 	struct svs_bank *svsb;
 	bool is_cpu_big_supported, is_mt6357_supported = true;
 	u32 idx, cpu, gpu;
+
+	svsp->fake_efuse = true;
 
 	svsp->rst = devm_reset_control_get_optional(svsp->dev, "svs_rst");
 	if (IS_ERR(svsp->rst)) {

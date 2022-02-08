@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59de7859_36439c34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-02-08T09:16:32Z",
+      "side": 1,
+      "message": "Since the perfetto CQ test case had been fixed (this tracefs permission change broke perfetto CQ test), the reverts were also rolled back in other branches, do we need to revert in this branch?\n\nd68d6e15ed10 Revert \"tracefs: Have tracefs directories not set OTH permission bits by default",
+      "revId": "4fd41088f8251f3da272780aba420692de778e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

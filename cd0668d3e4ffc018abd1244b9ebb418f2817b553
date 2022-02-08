@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae08d42_b8e298b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-08T00:33:14Z",
+      "side": 1,
+      "message": "This one needs a rubber stamp. Obviously blocked on the driver landing. ;-)",
+      "revId": "cd0668d3e4ffc018abd1244b9ebb418f2817b553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

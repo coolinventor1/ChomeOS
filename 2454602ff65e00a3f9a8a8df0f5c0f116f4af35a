@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69207b0c_2d0b7071",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-08T10:23:34Z",
+      "side": 1,
+      "message": "DDP_COMPONENT_POSTMASK0 is dropped.",
+      "revId": "2454602ff65e00a3f9a8a8df0f5c0f116f4af35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

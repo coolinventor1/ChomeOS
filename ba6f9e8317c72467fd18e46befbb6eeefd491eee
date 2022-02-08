@@ -33,6 +33,41 @@
       "message": "Junichi, is it okay to enable VFIO configs here?",
       "revId": "ba6f9e8317c72467fd18e46befbb6eeefd491eee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9598352e_895244f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2022-02-08T05:31:08Z",
+      "side": 1,
+      "message": "since only the Guest Chrome OS will use this config, and the hypervisor will use its own config.\n\ndo we use the chromiumos flavor config?",
+      "parentUuid": "06b3dd27_e63156f8",
+      "revId": "ba6f9e8317c72467fd18e46befbb6eeefd491eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a16985_aa9af304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2022-02-08T05:31:08Z",
+      "side": 1,
+      "message": "+dtor,\n\nI think this question of where to put the config for CrOS guest came up on other place too.\n\nWe need to either add them to `USE\u003dhypervisor_guest` or somewhere here.\n\nNow that we have this branch this seems like a reasonably well-contained location but considering we will want to move this out where would be the right location?",
+      "revId": "ba6f9e8317c72467fd18e46befbb6eeefd491eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

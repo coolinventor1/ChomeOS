@@ -591,15 +591,12 @@ static int cs35l41_main_amp_event(struct snd_soc_dapm_widget *w,
 						cs35l41_pup_patch,
 						ARRAY_SIZE(cs35l41_pup_patch));
 
-		regmap_update_bits(cs35l41->regmap, CS35L41_PWR_CTRL1,
-				   CS35L41_GLOBAL_EN_MASK,
-				   1 << CS35L41_GLOBAL_EN_SHIFT);
-
-		usleep_range(1000, 1100);
+		cs35l41_global_enable(cs35l41->regmap, cs35l41->bst_type,
+				      cs35l41->gpio1_vspk_switch, 1);
 		break;
 	case SND_SOC_DAPM_POST_PMD:
-		regmap_update_bits(cs35l41->regmap, CS35L41_PWR_CTRL1,
-				   CS35L41_GLOBAL_EN_MASK, 0);
+		cs35l41_global_enable(cs35l41->regmap, cs35l41->bst_type,
+				      cs35l41->gpio1_vspk_switch, 0);
 
 		ret = regmap_read_poll_timeout(cs35l41->regmap, CS35L41_IRQ1_STATUS1,
 					       val, val &  CS35L41_PDN_DONE_MASK,
@@ -997,31 +994,36 @@ static int cs35l41_dai_set_sysclk(struct snd_soc_dai *dai, int clk_id, unsigned 
 
 static int cs35l41_set_pdata(struct cs35l41_private *cs35l41)
 {
-	int ret;
+	int ret = 0;
 
-	/* Set Platform Data */
 	/* Required */
-	if (cs35l41->pdata.bst_ipk &&
-	    cs35l41->pdata.bst_ind && cs35l41->pdata.bst_cap) {
-		ret = cs35l41_boost_config(cs35l41->dev, cs35l41->regmap, cs35l41->pdata.bst_ind,
-					   cs35l41->pdata.bst_cap, cs35l41->pdata.bst_ipk);
-		if (ret) {
-			dev_err(cs35l41->dev, "Error in Boost DT config: %d\n", ret);
-			return ret;
+	switch (cs35l41->bst_type) {
+	case CS35L41_INT_BOOST:
+		if (cs35l41->pdata.bst_ipk && cs35l41->pdata.bst_ind && cs35l41->pdata.bst_cap) {
+			ret = cs35l41_boost_config(cs35l41->dev, cs35l41->regmap,
+						   cs35l41->pdata.bst_ind, cs35l41->pdata.bst_cap,
+						   cs35l41->pdata.bst_ipk);
+			if (ret)
+				dev_err(cs35l41->dev, "Error in Boost DT config: %d\n", ret);
+		} else {
+			dev_err(cs35l41->dev, "Incomplete Boost component DT config\n");
+			ret = -EINVAL;
 		}
-	} else {
-		dev_err(cs35l41->dev, "Incomplete Boost component DT config\n");
-		return -EINVAL;
-	}
+		break;
+	case CS35L41_EXT_BOOST:
+		cs35l41_init_ext_boost(cs35l41->regmap, cs35l41->gpio1_vspk_switch);
+		break;
+	default:
+		ret = -EINVAL;
+		break;
+	};
 
 	/* Optional */
-	if (cs35l41->pdata.dout_hiz <= CS35L41_ASP_DOUT_HIZ_MASK &&
-	    cs35l41->pdata.dout_hiz >= 0)
-		regmap_update_bits(cs35l41->regmap, CS35L41_SP_HIZ_CTRL,
-				   CS35L41_ASP_DOUT_HIZ_MASK,
+	if (cs35l41->pdata.dout_hiz <= CS35L41_ASP_DOUT_HIZ_MASK && cs35l41->pdata.dout_hiz >= 0)
+		regmap_update_bits(cs35l41->regmap, CS35L41_SP_HIZ_CTRL, CS35L41_ASP_DOUT_HIZ_MASK,
 				   cs35l41->pdata.dout_hiz);
 
-	return 0;
+	return ret;
 }
 
 static int cs35l41_irq_gpio_config(struct cs35l41_private *cs35l41)
@@ -1127,6 +1129,10 @@ static int cs35l41_handle_pdata(struct device *dev,
 	unsigned int val;
 	int ret;
 
+	ret = device_property_read_u32(dev, "cirrus,boost-type", &val);
+	if (ret >= 0)
+		cs35l41->bst_type = val;
+
 	ret = device_property_read_u32(dev, "cirrus,boost-peak-milliamp", &val);
 	if (ret >= 0)
 		pdata->bst_ipk = val;
@@ -1152,8 +1158,11 @@ static int cs35l41_handle_pdata(struct device *dev,
 					"cirrus,gpio1-output-enable");
 	ret = device_property_read_u32(dev, "cirrus,gpio1-src-select",
 				       &val);
-	if (ret >= 0)
+	if (ret >= 0) {
+		cs35l41->gpio1_vspk_switch = (val == CS35L41_GPIO1_FUNC_GPIO) &&
+					     irq_gpio1_config->irq_out_en;
 		irq_gpio1_config->irq_src_sel = val | CS35L41_VALID_PDATA;
+	}
 
 	/* GPIO2 Pin Config */
 	irq_gpio2_config->irq_pol_inv = device_property_read_bool(dev,
@@ -1414,6 +1423,7 @@ err_pm:
 
 	wm_adsp2_remove(&cs35l41->dsp);
 err:
+	cs35l41_can_reset(cs35l41->regmap, cs35l41->gpio1_vspk_switch, cs35l41->bst_type);
 	regulator_bulk_disable(CS35L41_NUM_SUPPLIES, cs35l41->supplies);
 	gpiod_set_value_cansleep(cs35l41->reset_gpio, 0);
 
@@ -1428,6 +1438,7 @@ void cs35l41_remove(struct cs35l41_private *cs35l41)
 
 	regmap_write(cs35l41->regmap, CS35L41_IRQ1_MASK1, 0xFFFFFFFF);
 	wm_adsp2_remove(&cs35l41->dsp);
+	cs35l41_can_reset(cs35l41->regmap, cs35l41->gpio1_vspk_switch, cs35l41->bst_type);
 
 	pm_runtime_put_noidle(cs35l41->dev);
 
@@ -1447,6 +1458,7 @@ static int __maybe_unused cs35l41_runtime_suspend(struct device *dev)
 
 	dev_dbg(cs35l41->dev, "Enter hibernate\n");
 
+	cs35l41_can_reset(cs35l41->regmap, cs35l41->gpio1_vspk_switch, cs35l41->bst_type);
 	regmap_write(cs35l41->regmap, CS35L41_WAKESRC_CTL, 0x0088);
 	regmap_write(cs35l41->regmap, CS35L41_WAKESRC_CTL, 0x0188);
 
@@ -1543,6 +1555,8 @@ static int __maybe_unused cs35l41_runtime_resume(struct device *dev)
 		dev_err(cs35l41->dev, "Failed to restore register cache: %d\n", ret);
 		return ret;
 	}
+	if (cs35l41->bst_type == CS35L41_EXT_BOOST)
+		cs35l41_init_ext_boost(cs35l41->regmap, cs35l41->gpio1_vspk_switch);
 
 	return 0;
 }

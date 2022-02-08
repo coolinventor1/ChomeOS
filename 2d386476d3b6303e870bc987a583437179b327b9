@@ -122,6 +122,24 @@
       "parentUuid": "ee9052b1_f0cfe4e8",
       "revId": "2d386476d3b6303e870bc987a583437179b327b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd21d8d7_543f0758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474597
+      },
+      "writtenOn": "2022-02-08T01:10:04Z",
+      "side": 1,
+      "message": "Understood, I think I was just mistaken. I created this CL which I believe should be more inline with Guenter\u0027s recommendation: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3445976",
+      "parentUuid": "7b1cb222_39934667",
+      "revId": "2d386476d3b6303e870bc987a583437179b327b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -104,6 +104,24 @@
       "parentUuid": "2a450156_74c7acf6",
       "revId": "2d386476d3b6303e870bc987a583437179b327b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1cb222_39934667",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-08T00:23:46Z",
+      "side": 1,
+      "message": "I wasn\u0027t asking for upstreaming. I have no idea where \"we probably can\u0027t fix this warning in a stable release if the fix is not in ToT\" comes from, or how/why it would apply here. We are not talking about upstream stable releases, we are talking about ChromeOS kernel branches. Quoting anything from the upstream kernel documentation does not make sense in this context, especially since we already have thousands of non-upstream changes in our kernel branches (including some clang related changes which are neither upstream or in upstream stable releases).\nAnyway, please feel free to do whatever you like; I do not have to agree.",
+      "parentUuid": "ee9052b1_f0cfe4e8",
+      "revId": "2d386476d3b6303e870bc987a583437179b327b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

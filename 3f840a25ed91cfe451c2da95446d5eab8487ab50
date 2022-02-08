@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdcb8fde_c693f277",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-02-08T00:34:25Z",
+      "side": 1,
+      "message": "Do we already expect any change between rev0/1/2/...? \nIf no, I don\u0027t think we need to name the board id (rev id) in compatible string and file name.\n\n(BTW, Dojo board id start from 0.)",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "3f840a25ed91cfe451c2da95446d5eab8487ab50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0be0b49_f01b2d49",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-02-08T00:34:25Z",
+      "side": 1,
+      "message": "please remove these configs if we don\u0027t need them.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "3f840a25ed91cfe451c2da95446d5eab8487ab50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

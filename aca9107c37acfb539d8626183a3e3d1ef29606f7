@@ -52,7 +52,41 @@
       "parentUuid": "19fb9041_0dc8d7bd",
       "revId": "aca9107c37acfb539d8626183a3e3d1ef29606f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93fa5f8_07904954",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-02-08T19:50:15Z",
+      "side": 1,
+      "message": "I don\u0027t mind if you change this file or not in the long run. As long as it doesn\u0027t make upstreaming harder (by having more CLs to deal with squashing, reverting and cherry-picking using fromupstream.py). In that note one of my proposals was to ignore this change for now, reorganizing boards that already have landed upstream is simply not require for the task at hand of getting uart working.\n\n\u003e However, why can\u0027t have a CHROMIUM patch in our tree and try to upstream such patch in parallel\n\nWe can, but any that you add will become more painful in the future. By adding non essential cleanups required ones you\u0027re just increasing the future maintenance that will have to be done.\n\nIn the meantime you\u0027re blocking the other CLs that depend on this and due to that we can\u0027t build a kernel with all the features from one simple git commit that\u0027s been uploaded to gerrit.\n\n\u003e  I strongly believe we should move the  status \u003d \"okay\"  nodes, aliases, etc. into chameleonv3.dts, since AA1 can\u0027t function without a baseboard\n\nsocfpga_arria10_mercury_aa1.dts works perfectly fine on the Mercury+ PE1 module and even on chameleon (assuming you\u0027re ok with no extra fpga things). There\u0027s also a pattern of .dts files including other .dts files already in the kernel, especially in an \"inherits from\" type situation like we have.",
+      "parentUuid": "f91b3426_752e769d",
+      "revId": "aca9107c37acfb539d8626183a3e3d1ef29606f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd7df2e_fdef11b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-02-08T19:50:15Z",
+      "side": 1,
+      "message": "Oops, looks like I forgot to submit this comment on Friday.",
+      "revId": "aca9107c37acfb539d8626183a3e3d1ef29606f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
-  ],
-  "submitRequirementResults": []
+  ]
 }

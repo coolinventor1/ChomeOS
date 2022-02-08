@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc2fcd5_7926bfb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-02-08T10:27:14Z",
+      "side": 1,
+      "message": "Just to make sure, is this and the other mmsys/mdp patches relevant to MT8186? (e.g. so the new MT8186 patches can be applied seamlessly down the line?)\n\nI\u0027m asking this because about half of the patches are for MT8183 only, which is not living on 5.15 kernel though.",
+      "revId": "b7d1caf44d36ab4339c933a16d83b10cd94d4a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

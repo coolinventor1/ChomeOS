@@ -53,6 +53,9 @@ struct cs35l41_private {
 	/* GPIO for /RST */
 	struct gpio_desc *reset_gpio;
 	bool sysclk_set;
+
+	enum cs35l41_boost_type bst_type;
+	bool gpio1_vspk_switch;
 };
 
 int cs35l41_probe(struct cs35l41_private *cs35l41,

@@ -1193,12 +1193,22 @@ static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 		bool (*fp)(struct pmic_wrapper *))
 {
 	unsigned long timeout;
+	unsigned long j1=0, j2=0;
+	u64 v1=0, v2=0;
 
-	timeout = jiffies + usecs_to_jiffies(100000);
+	v1 = mtk_timer_get_cnt(6);
+	j1 = jiffies;
+	timeout = jiffies + usecs_to_jiffies(1000);
 
 	do {
-		if (time_after(jiffies, timeout))
+		if (time_after(jiffies, timeout)) {
+			v2 = mtk_timer_get_cnt(6);
+			j2 = jiffies;
+			dev_info(wrp->dev, \
+				"v1=0x%x, v2=0x%x, timeout=%ld, j1=%ld, j2=%ld \n", \
+				v1, v2, timeout, j1, j2);
 			return fp(wrp) ? 0 : -ETIMEDOUT;
+		}
 		if (fp(wrp))
 			return 0;
 	} while (1);

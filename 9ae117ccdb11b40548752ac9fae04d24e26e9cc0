@@ -122,6 +122,24 @@
       "parentUuid": "190fcc39_28a797cd",
       "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c47261_a02da9c5",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-02-09T11:21:13Z",
+      "side": 1,
+      "message": "The information about which GPE supposed to wake up the ChromeOS VM resides in ChromeOS VM. So if we have case like you described (acpi_s2idle_wake() returns false in L1) we *should* bring the L0 into s2idle again. What do you think?",
+      "parentUuid": "f481c98b_816a115d",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

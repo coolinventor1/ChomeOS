@@ -34,6 +34,24 @@
       "parentUuid": "59de7859_36439c34",
       "revId": "4fd41088f8251f3da272780aba420692de778e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c9ffcf_cb5512bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-02-09T09:34:01Z",
+      "side": 1,
+      "message": "d68d6e15ed10 Revert \"tracefs: Have tracefs directories not set OTH permission bits by default was done on purpose for this merge, as the perfetto tests are still reported flaky.",
+      "parentUuid": "6800997a_c895eeee",
+      "revId": "4fd41088f8251f3da272780aba420692de778e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

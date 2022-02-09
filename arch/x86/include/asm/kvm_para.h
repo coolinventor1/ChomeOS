@@ -112,6 +112,8 @@ static inline void kvm_spinlock_init(void)
 }
 #endif /* CONFIG_PARAVIRT_SPINLOCKS */
 
+bool kvm_arch_single_task_running(void);
+
 #else /* CONFIG_KVM_GUEST */
 #define kvm_async_pf_task_wait_schedule(T) do {} while(0)
 #define kvm_async_pf_task_wake(T) do {} while(0)
@@ -139,6 +141,11 @@ static inline u32 kvm_read_and_reset_apf_flags(void)
 static __always_inline bool kvm_handle_async_pf(struct pt_regs *regs, u32 token)
 {
 	return false;
+}
+
+static inline bool kvm_arch_single_task_running(void)
+{
+	return true;
 }
 #endif
 

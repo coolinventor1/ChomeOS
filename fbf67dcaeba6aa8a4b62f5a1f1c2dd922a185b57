@@ -86,6 +86,23 @@
       "message": "Rajat, we have vfio-pci driver, would this make sense?\n\n\n",
       "revId": "fbf67dcaeba6aa8a4b62f5a1f1c2dd922a185b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37253f3e_f00f0aef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-02-09T02:27:32Z",
+      "side": 1,
+      "message": "Looks good from the pci-drvr allowlist perspective. However, are you planning to add drivers to the PCI allowlist? Adding Aashay for FYI and if he has any security concerns about this. ",
+      "revId": "fbf67dcaeba6aa8a4b62f5a1f1c2dd922a185b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

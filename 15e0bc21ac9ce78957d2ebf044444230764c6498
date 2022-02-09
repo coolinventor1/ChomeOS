@@ -16,6 +16,24 @@
       "message": "SeanBot has the same complaint I have,",
       "revId": "15e0bc21ac9ce78957d2ebf044444230764c6498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "991340c0_f8436bbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-02-09T01:32:09Z",
+      "side": 1,
+      "message": "It was because i accidently used the wrong link: https://patchwork.kernel.org/patch/12726164/)\n\nthe correct link is https://patchwork.kernel.org/patch/12726163/)\n\nThanks for your help with adding the right patchwork link and making seanbot happy :)",
+      "parentUuid": "5405b293_5eef63e6",
+      "revId": "15e0bc21ac9ce78957d2ebf044444230764c6498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -70,6 +70,24 @@
       "parentUuid": "0e84f755_499c406e",
       "revId": "f512a8d055a1eba8e255aa51fac7c6ce1780f04e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e65e80e_416aab5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-02-09T01:12:15Z",
+      "side": 1,
+      "message": "Did you cherry-pick it ontop of chromeos-5.10? i am not seeing the same conflict on latest pull. I just fetched chromium/chromeos-5.10 at 5:11PM on Feb 8th and it applied cleanly",
+      "parentUuid": "c9327008_372a73a4",
+      "revId": "f512a8d055a1eba8e255aa51fac7c6ce1780f04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "519fb022_bf28d7e9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-02-09T01:53:13Z",
+      "side": 1,
+      "message": "I mean we should merge dojo.dtsi and dojo-rev0.dts into dojo.dts if we don\u0027t expect any change between proto/evt/dvt/... boards now.",
+      "parentUuid": "803f058e_297f2e26",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "3f840a25ed91cfe451c2da95446d5eab8487ab50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0be0b49_f01b2d49",

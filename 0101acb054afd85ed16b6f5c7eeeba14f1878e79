@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84aa0342_a420265c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2022-02-09T16:01:47Z",
+      "side": 1,
+      "message": "I\u0027d explicitly prepend this with the HACK: prefix. I think we may want to request QC/MMS to eliminate the need to call those functions in the next driver version.",
+      "revId": "0101acb054afd85ed16b6f5c7eeeba14f1878e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080e2c0e_97378831",
+        "filename": "drivers/media/platform/camx/camx_exports.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2022-02-09T16:01:47Z",
+      "side": 1,
+      "message": "nit: https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#which-copyright-header-should-i-use",
+      "revId": "0101acb054afd85ed16b6f5c7eeeba14f1878e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

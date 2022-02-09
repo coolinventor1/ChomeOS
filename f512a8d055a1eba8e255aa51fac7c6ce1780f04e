@@ -16,6 +16,24 @@
       "message": "I can raise to CR+2 once you update the commit log to make seanbot happy. Also, lets cherry-pick this to 5.15",
       "revId": "f512a8d055a1eba8e255aa51fac7c6ce1780f04e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28aa81c4_ad585136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-02-09T00:42:54Z",
+      "side": 1,
+      "message": "FYI, I tried applying this patch and it gives me the following conflict:\n```\n$ git diff\ndiff --cc drivers/pci/pcie/aer.c\nindex 65dff5f3457a,e4e9d4a3098d..000000000000\n--- a/drivers/pci/pcie/aer.c\n+++ b/drivers/pci/pcie/aer.c\n@@@ -1349,11 -1367,27 +1349,27 @@@ static int aer_probe(struct pcie_devic\n        return 0;\n  }\n  \n+ static int aer_suspend(struct pcie_device *dev)\n+ {\n+       struct aer_rpc *rpc \u003d get_service_data(dev);\n+ \n+       aer_disable_rootport(rpc);\n+       return 0;\n+ }\n+ \n+ static int aer_resume(struct pcie_device *dev)\n+ {\n+       struct aer_rpc *rpc \u003d get_service_data(dev);\n+ \n+       aer_enable_rootport(rpc);\n+       return 0;\n+ }\n+ \n  /**\n - * aer_root_reset - reset Root Port hierarchy, RCEC, or RCiEP\n - * @dev: pointer to Root Port, RCEC, or RCiEP\n + * aer_root_reset - reset link on Root Port\n + * @dev: pointer to Root Port\u0027s pci_dev data structure\n   *\n - * Invoked by Port Bus driver when performing reset.\n + * Invoked by Port Bus driver when performing link reset at Root Port.\n   */\n  static pci_ers_result_t aer_root_reset(struct pci_dev *dev)\n  {\n@@@ -1383,12 -1449,15 +1399,24 @@@\n  }\n  \n  static struct pcie_port_service_driver aerdriver \u003d {\n++\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n +      .name           \u003d \"aer\",\n +      .port_type      \u003d PCI_EXP_TYPE_ROOT_PORT,\n +      .service        \u003d PCIE_PORT_SERVICE_AER,\n +\n +      .probe          \u003d aer_probe,\n +      .remove         \u003d aer_remove,\n++\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n+       .name                   \u003d \"aer\",\n+       .port_type              \u003d PCIE_ANY_PORT,\n+       .service                \u003d PCIE_PORT_SERVICE_AER,\n+       .probe                  \u003d aer_probe,\n+       .suspend                \u003d aer_suspend,\n+       .resume                 \u003d aer_resume,\n+       .runtime_suspend        \u003d aer_suspend,\n+       .runtime_resume         \u003d aer_resume,\n+       .remove                 \u003d aer_remove,\n++\u003e\u003e\u003e\u003e\u003e\u003e\u003e PCI/AER: Disable AER service when link is in L2/L3 ready, L2 and L3 state\n  };\n```",
+      "parentUuid": "98caf1db_0905f8b7",
+      "revId": "f512a8d055a1eba8e255aa51fac7c6ce1780f04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

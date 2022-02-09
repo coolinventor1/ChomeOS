@@ -103,6 +103,24 @@
       "message": "Looks good from the pci-drvr allowlist perspective. However, are you planning to add drivers to the PCI allowlist? Adding Aashay for FYI and if he has any security concerns about this. ",
       "revId": "fbf67dcaeba6aa8a4b62f5a1f1c2dd922a185b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9a1c3d_5ec6601c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-02-09T05:29:12Z",
+      "side": 1,
+      "message": "yes, I plan to add pcieport and vfio-pci drivers into PCI allowlist. But I do this for Manatee hypervisor kernel, it isn\u0027t for ChromeOS kernel, so I won\u0027t add them into PciGuard.",
+      "parentUuid": "37253f3e_f00f0aef",
+      "revId": "fbf67dcaeba6aa8a4b62f5a1f1c2dd922a185b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

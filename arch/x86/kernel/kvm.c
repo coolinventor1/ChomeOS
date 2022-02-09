@@ -891,6 +891,15 @@ static __init int kvm_alloc_cpumask(void)
 }
 arch_initcall(kvm_alloc_cpumask);
 
+bool kvm_arch_single_task_running(void)
+{
+	struct kvm_sched_hints *hints;
+
+	hints = &per_cpu(sched_hints, smp_processor_id());
+	return hints->single_task_running;
+}
+EXPORT_SYMBOL_GPL(kvm_arch_single_task_running);
+
 #ifdef CONFIG_PARAVIRT_SPINLOCKS
 
 /* Kick a cpu by its apicid. Used to wake up a halted vcpu */

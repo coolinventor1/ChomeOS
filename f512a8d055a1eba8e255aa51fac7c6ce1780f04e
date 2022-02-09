@@ -88,6 +88,24 @@
       "parentUuid": "c9327008_372a73a4",
       "revId": "f512a8d055a1eba8e255aa51fac7c6ce1780f04e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1622fa2_375097c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393137
+      },
+      "writtenOn": "2022-02-09T01:13:29Z",
+      "side": 1,
+      "message": "Same for me, when we tested it was applied cleanly.",
+      "parentUuid": "8e65e80e_416aab5b",
+      "revId": "f512a8d055a1eba8e255aa51fac7c6ce1780f04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3528036c_75eab20c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-02-09T07:12:50Z",
+      "side": 1,
+      "message": "This should be FROMLIST not FROM_LIST , can you please fix this, so I can +2, also can you mark +verified.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "1fb2b540339e304fced84dee0dfe4c774cb2927d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

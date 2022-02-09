@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4e078b1_0f301bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-09T01:45:25Z",
+      "side": 1,
+      "message": "\ndrivers/soc/mediatek/mtk-scpsys.c\n\nincoming: \nc1f078b91efd linux@roeck-us.net        2022-02-08  Revert \"ASoC: mediatek: Check for error clk pointer\"\nwhich we alrady reverted, so just take our side on the conflict.\n\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nkernel/power/wakelock.c\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n                if (wl-\u003ews-\u003eactive \u003d\u003d show_active)\n                        str +\u003d scnprintf(str, end - str, \"%s \", wl-\u003ename);\n||||||| f4b1bd6d9c2e\n                if (wl-\u003ews.active \u003d\u003d show_active)\n                        str +\u003d scnprintf(str, end - str, \"%s \", wl-\u003ename);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n                if (wl-\u003ews.active \u003d\u003d show_active)\n                        len +\u003d sysfs_emit_at(buf, len, \"%s \", wl-\u003ename);\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.19.228\n\nJust change our scnprintf -\u003e sysfs_emit_at. conflict arose due to chromeos having a pointer to active when upstream does not.\n",
+      "revId": "778498b462f7c97cbf5b238a3e0924cb3770e84b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

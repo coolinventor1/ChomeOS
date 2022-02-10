@@ -654,10 +654,20 @@ static bool pci_has_legacy_pm_support(struct pci_dev *pci_dev)
 
 /* New power management framework */
 
-static int pci_pm_prepare(struct device *dev)
+static bool __def_l1_pci_pm(struct pci_dev *pdev)
+{
+	return false;
+}
+
+static bool (*l1_pci_pm)(struct pci_dev *pdev) = &__def_l1_pci_pm;
+
+static int __pci_pm_prepare(struct device *dev, bool l1)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
+
+	if (!l1 && l1_pci_pm(pci_dev))
+		return 0;
 
 	if (pm && pm->prepare) {
 		int error = pm->prepare(dev);
@@ -678,9 +688,23 @@ static int pci_pm_prepare(struct device *dev)
 	return 1;
 }
 
-static void pci_pm_complete(struct device *dev)
+static int pci_pm_prepare(struct device *dev)
+{
+	return __pci_pm_prepare(dev, false);
+}
+
+int pci_pm_prepare_l1(struct device *dev)
+{
+	return __pci_pm_prepare(dev, true);
+}
+EXPORT_SYMBOL_GPL(pci_pm_prepare_l1);
+
+static void __pci_pm_complete(struct device *dev, bool l1)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
+
+	if (!l1 && l1_pci_pm(pci_dev))
+		return;
 
 	pci_dev_complete_resume(pci_dev);
 	pm_generic_complete(dev);
@@ -702,6 +726,16 @@ static void pci_pm_complete(struct device *dev)
 	}
 }
 
+static void pci_pm_complete(struct device *dev)
+{
+	__pci_pm_complete(dev, false);
+}
+
+void pci_pm_complete_l1(struct device *dev)
+{
+	__pci_pm_complete(dev, true);
+}
+EXPORT_SYMBOL_GPL(pci_pm_complete_l1);
 #else /* !CONFIG_PM_SLEEP */
 
 #define pci_pm_prepare	NULL
@@ -723,10 +757,13 @@ static void pcie_pme_root_status_cleanup(struct pci_dev *pci_dev)
 		pcie_clear_root_pme_status(pci_dev);
 }
 
-static int pci_pm_suspend(struct device *dev)
+static int __pci_pm_suspend(struct device *dev, bool l1)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
+
+	if (!l1 && l1_pci_pm(pci_dev))
+		return 0;
 
 	pci_dev->skip_bus_pm = false;
 
@@ -779,9 +816,25 @@ static int pci_pm_suspend(struct device *dev)
 	return 0;
 }
 
-static int pci_pm_suspend_late(struct device *dev)
+static int pci_pm_suspend(struct device *dev)
 {
+	return __pci_pm_suspend(dev, false);
+}
+
+int pci_pm_suspend_l1(struct device *dev)
+{
+	return __pci_pm_suspend(dev, true);
+}
+EXPORT_SYMBOL_GPL(pci_pm_suspend_l1);
+
+static int __pci_pm_suspend_late(struct device *dev, bool l1)
+{
+	struct pci_dev *pci_dev = to_pci_dev(dev);
+
 	if (dev_pm_skip_suspend(dev))
+		return 0;
+
+	if (!l1 && l1_pci_pm(pci_dev))
 		return 0;
 
 	pci_fixup_device(pci_fixup_suspend, to_pci_dev(dev));
@@ -789,12 +842,26 @@ static int pci_pm_suspend_late(struct device *dev)
 	return pm_generic_suspend_late(dev);
 }
 
-static int pci_pm_suspend_noirq(struct device *dev)
+static int pci_pm_suspend_late(struct device *dev)
+{
+	return __pci_pm_suspend_late(dev, false);
+}
+
+int pci_pm_suspend_late_l1(struct device *dev)
+{
+	return __pci_pm_suspend_late(dev, true);
+}
+EXPORT_SYMBOL_GPL(pci_pm_suspend_late_l1);
+
+static int __pci_pm_suspend_noirq(struct device *dev, bool l1)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
 
 	if (dev_pm_skip_suspend(dev))
+		return 0;
+
+	if (!l1 && l1_pci_pm(pci_dev))
 		return 0;
 
 	if (pci_has_legacy_pm_support(pci_dev))
@@ -889,7 +956,18 @@ Fixup:
 	return 0;
 }
 
-static int pci_pm_resume_noirq(struct device *dev)
+static int pci_pm_suspend_noirq(struct device *dev)
+{
+	return __pci_pm_suspend_noirq(dev, false);
+}
+
+int pci_pm_suspend_noirq_l1(struct device *dev)
+{
+	return __pci_pm_suspend_noirq(dev, true);
+}
+EXPORT_SYMBOL_GPL(pci_pm_suspend_noirq_l1);
+
+static int __pci_pm_resume_noirq(struct device *dev, bool l1)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
@@ -897,6 +975,9 @@ static int pci_pm_resume_noirq(struct device *dev)
 	bool skip_bus_pm = pci_dev->skip_bus_pm;
 
 	if (dev_pm_skip_resume(dev))
+		return 0;
+
+	if (!l1 && l1_pci_pm(pci_dev))
 		return 0;
 
 	/*
@@ -923,18 +1004,48 @@ static int pci_pm_resume_noirq(struct device *dev)
 	return 0;
 }
 
-static int pci_pm_resume_early(struct device *dev)
+static int pci_pm_resume_noirq(struct device *dev)
 {
+	return __pci_pm_resume_noirq(dev, false);
+}
+
+int pci_pm_resume_noirq_l1(struct device *dev)
+{
+	return __pci_pm_resume_noirq(dev, true);
+}
+EXPORT_SYMBOL_GPL(pci_pm_resume_noirq_l1);
+
+static int __pci_pm_resume_early(struct device *dev, bool l1)
+{
+	struct pci_dev *pci_dev = to_pci_dev(dev);
+
 	if (dev_pm_skip_resume(dev))
+		return 0;
+
+	if (!l1 && l1_pci_pm(pci_dev))
 		return 0;
 
 	return pm_generic_resume_early(dev);
 }
 
-static int pci_pm_resume(struct device *dev)
+static int pci_pm_resume_early(struct device *dev)
+{
+	return __pci_pm_resume_early(dev, false);
+}
+
+int pci_pm_resume_early_l1(struct device *dev)
+{
+	return __pci_pm_resume_early(dev, true);
+}
+EXPORT_SYMBOL_GPL(pci_pm_resume_early_l1);
+
+static int __pci_pm_resume(struct device *dev, bool l1)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
+
+	if (!l1 && l1_pci_pm(pci_dev))
+		return 0;
 
 	/*
 	 * This is necessary for the suspend error path in which resume is
@@ -958,6 +1069,16 @@ static int pci_pm_resume(struct device *dev)
 	return 0;
 }
 
+static int pci_pm_resume(struct device *dev)
+{
+	return __pci_pm_resume(dev, false);
+}
+
+int pci_pm_resume_l1(struct device *dev)
+{
+	return __pci_pm_resume(dev, true);
+}
+EXPORT_SYMBOL_GPL(pci_pm_resume_l1);
 #else /* !CONFIG_SUSPEND */
 
 #define pci_pm_suspend		NULL
@@ -1223,12 +1344,15 @@ static int pci_pm_restore(struct device *dev)
 
 #ifdef CONFIG_PM
 
-static int pci_pm_runtime_suspend(struct device *dev)
+static int __pci_pm_runtime_suspend(struct device *dev, bool l1)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
 	pci_power_t prev = pci_dev->current_state;
 	int error;
+
+	if (!l1 && l1_pci_pm(pci_dev))
+		panic("%s: L0 unexpected\n", __func__);
 
 	/*
 	 * If pci_dev->driver is not set (unbound), we leave the device in D0,
@@ -1278,12 +1402,26 @@ static int pci_pm_runtime_suspend(struct device *dev)
 	return 0;
 }
 
-static int pci_pm_runtime_resume(struct device *dev)
+static int pci_pm_runtime_suspend(struct device *dev)
+{
+	return __pci_pm_runtime_suspend(dev, false);
+}
+
+int pci_pm_runtime_suspend_l1(struct device *dev)
+{
+	return __pci_pm_runtime_suspend(dev, true);
+}
+EXPORT_SYMBOL_GPL(pci_pm_runtime_suspend_l1);
+
+static int __pci_pm_runtime_resume(struct device *dev, bool l1)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
 	pci_power_t prev_state = pci_dev->current_state;
 	int error = 0;
+
+	if (!l1 && l1_pci_pm(pci_dev))
+		panic("%s: L0 unexpected\n", __func__);
 
 	/*
 	 * Restoring config space is necessary even if the device is not bound
@@ -1309,10 +1447,24 @@ static int pci_pm_runtime_resume(struct device *dev)
 	return error;
 }
 
-static int pci_pm_runtime_idle(struct device *dev)
+static int pci_pm_runtime_resume(struct device *dev)
+{
+	return __pci_pm_runtime_resume(dev, false);
+}
+
+int pci_pm_runtime_resume_l1(struct device *dev)
+{
+	return __pci_pm_runtime_resume(dev, true);
+}
+EXPORT_SYMBOL_GPL(pci_pm_runtime_resume_l1);
+
+static int __pci_pm_runtime_idle(struct device *dev, bool l1)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	const struct dev_pm_ops *pm = dev->driver ? dev->driver->pm : NULL;
+
+	if (!l1 && l1_pci_pm(pci_dev))
+		panic("%s: L0 unexpected\n", __func__);
 
 	/*
 	 * If pci_dev->driver is not set (unbound), the device should
@@ -1329,6 +1481,17 @@ static int pci_pm_runtime_idle(struct device *dev)
 
 	return 0;
 }
+
+static int pci_pm_runtime_idle(struct device *dev)
+{
+	return __pci_pm_runtime_idle(dev, false);
+}
+
+int pci_pm_runtime_idle_l1(struct device *dev)
+{
+	return __pci_pm_runtime_idle(dev, true);
+}
+EXPORT_SYMBOL_GPL(pci_pm_runtime_idle_l1);
 
 static const struct dev_pm_ops pci_dev_pm_ops = {
 	.prepare = pci_pm_prepare,

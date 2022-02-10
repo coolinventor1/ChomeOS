@@ -1680,6 +1680,29 @@ pci_release_mem_regions(struct pci_dev *pdev)
 			    pci_select_bars(pdev, IORESOURCE_MEM));
 }
 
+#define L0_PREPARE 0
+#define L0_SUSPEND 1
+#define L0_SUSPEND_LATE 2
+#define L0_SUSPEND_NOIRQ 3
+#define L0_RESUME 4
+#define L0_RESUME_EARLY 5
+#define L0_RESUME_NOIRQ 6
+#define L0_COMPLETE 7
+#define L0_RPM_SUSPEND 8
+#define L0_RPM_RESUME 9
+#define L0_RPM_IDLE 10
+
+int pci_pm_prepare_l1(struct device *dev);
+void pci_pm_complete_l1(struct device *dev);
+int pci_pm_suspend_l1(struct device *dev);
+int pci_pm_suspend_late_l1(struct device *dev);
+int pci_pm_suspend_noirq_l1(struct device *dev);
+int pci_pm_resume_noirq_l1(struct device *dev);
+int pci_pm_resume_early_l1(struct device *dev);
+int pci_pm_resume_l1(struct device *dev);
+int pci_pm_runtime_suspend_l1(struct device *dev);
+int pci_pm_runtime_resume_l1(struct device *dev);
+int pci_pm_runtime_idle_l1(struct device *dev);
 #else /* CONFIG_PCI is not enabled */
 
 static inline void pci_set_flags(int flags) { }

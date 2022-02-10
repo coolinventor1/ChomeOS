@@ -31,7 +31,7 @@
 #define RT5682_PLL_FREQ (48000 * 512)
 #define DUAL_CHANNEL	2
 #define FOUR_CHANNEL	4
-
+#define dummy
 static struct snd_soc_jack pco_jack;
 
 static const unsigned int channels[] = {

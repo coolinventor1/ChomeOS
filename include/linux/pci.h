@@ -1680,6 +1680,8 @@ pci_release_mem_regions(struct pci_dev *pdev)
 			    pci_select_bars(pdev, IORESOURCE_MEM));
 }
 
+void pci_l1_pm(bool enter);
+
 #define L0_PREPARE 0
 #define L0_SUSPEND 1
 #define L0_SUSPEND_LATE 2

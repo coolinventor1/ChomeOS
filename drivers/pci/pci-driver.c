@@ -21,6 +21,7 @@
 #include <linux/acpi.h>
 #include <linux/dma-map-ops.h>
 #include <linux/coiommu.h>
+#include <linux/vfio.h>
 #include "pci.h"
 #include "pcie/portdrv.h"
 
@@ -660,6 +661,33 @@ static bool __def_l1_pci_pm(struct pci_dev *pdev)
 }
 
 static bool (*l1_pci_pm)(struct pci_dev *pdev) = &__def_l1_pci_pm;
+
+void pci_l1_pm(bool enter)
+{
+	static DEFINE_SPINLOCK(l1_pm_lock);
+	static int l1_cnt = 0;
+	bool (*fn)(struct pci_dev *pdev);
+
+	spin_lock(&l1_pm_lock);
+
+	if (enter) {
+		fn = symbol_get(vfio_pci_pm);
+		if (fn) {
+			l1_cnt++;
+			if (l1_pci_pm == &__def_l1_pci_pm)
+				l1_pci_pm = fn;
+		}
+	} else {
+		if (l1_cnt > 0) {
+			if (!--l1_cnt)
+				l1_pci_pm = &__def_l1_pci_pm;
+			symbol_put(vfio_pci_pm);
+		}
+	}
+
+	spin_unlock(&l1_pm_lock);
+}
+EXPORT_SYMBOL_GPL(pci_l1_pm);
 
 static int __pci_pm_prepare(struct device *dev, bool l1)
 {

@@ -692,6 +692,7 @@ static int __init init_pci_cap_basic_perm(struct perm_bits *perm)
 	return 0;
 }
 
+#if 0
 static int vfio_pm_config_write(struct vfio_pci_device *vdev, int pos,
 				int count, struct perm_bits *perm,
 				int offset, __le32 val)
@@ -723,14 +724,13 @@ static int vfio_pm_config_write(struct vfio_pci_device *vdev, int pos,
 
 	return count;
 }
+#endif
 
 /* Permissions for the Power Management capability */
 static int __init init_pci_cap_pm_perm(struct perm_bits *perm)
 {
 	if (alloc_perm_bits(perm, pci_cap_length[PCI_CAP_ID_PM]))
 		return -ENOMEM;
-
-	perm->writefn = vfio_pm_config_write;
 
 	/*
 	 * We always virtualize the next field so we can remove
@@ -743,7 +743,9 @@ static int __init init_pci_cap_pm_perm(struct perm_bits *perm)
 	 * the user change power state, but we trap and initiate the
 	 * change ourselves, so the state bits are read-only.
 	 */
-	p_setd(perm, PCI_PM_CTRL, NO_VIRT, ~PCI_PM_CTRL_STATE_MASK);
+	p_setd(perm, PCI_PM_CTRL, ALL_VIRT,
+	       PCI_PM_CTRL_DATA_SEL_MASK |
+	       PCI_PM_CTRL_PME_ENABLE | PCI_PM_CTRL_STATE_MASK);
 	return 0;
 }
 

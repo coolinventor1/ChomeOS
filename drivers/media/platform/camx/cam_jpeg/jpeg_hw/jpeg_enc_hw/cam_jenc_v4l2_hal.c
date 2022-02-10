@@ -1204,13 +1204,13 @@ static void jenc_hal_apply_dmi_tables(struct jenc_context *jctx)
 	union jenc_dmi_addr addr = { .w32 = 0x00000000 };
 	int i;
 
+	wr_pair[0].off = JENC_DMI_ADDR_REG;
+	wr_pair[0].val = addr.w32;
+	cam_jpeg_enc_write(jctx->jenc->hw_priv, wr_pair, ARRAY_SIZE(wr_pair));
+
 	// DMI upload start sequence
 	wr_pair[0].off = JENC_DMI_CFG_REG;
 	wr_pair[0].val = pcfg.w32;
-	cam_jpeg_enc_write(jctx->jenc->hw_priv, wr_pair, ARRAY_SIZE(wr_pair));
-
-	wr_pair[0].off = JENC_DMI_ADDR_REG;
-	wr_pair[0].val = addr.w32;
 	cam_jpeg_enc_write(jctx->jenc->hw_priv, wr_pair, ARRAY_SIZE(wr_pair));
 
 	// DMI data upload
@@ -1223,8 +1223,8 @@ static void jenc_hal_apply_dmi_tables(struct jenc_context *jctx)
 	}
 
 	// DMI upload end sequence
-	wr_pair[0].off = JENC_DMI_ADDR_REG;
-	wr_pair[0].val = pcfg.w32;
+	wr_pair[0].off = JENC_DMI_CFG_REG;
+	wr_pair[0].val = addr.w32;
 	cam_jpeg_enc_write(jctx->jenc->hw_priv, wr_pair, ARRAY_SIZE(wr_pair));
 }
 

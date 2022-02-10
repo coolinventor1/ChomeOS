@@ -311,6 +311,7 @@ Contact: Daniel Vetter, Noralf Tronnes
 
 Level: Advanced
 
+<<<<<<< HEAD   (be79ac FIXUP: CHROMIUM: media: platform: mtk-mdp3: Add engine setti)
 Garbage collect fbdev scrolling acceleration
 --------------------------------------------
 
@@ -332,6 +333,8 @@ Contact: Daniel Vetter
 
 Level: Intermediate
 
+=======
+>>>>>>> BRANCH (fb063a Linux 5.10.99)
 idr_init_base()
 ---------------
 

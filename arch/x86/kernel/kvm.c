@@ -317,6 +317,17 @@ static void kvm_register_steal_time(void)
 		(unsigned long long) slow_virt_to_phys(st));
 }
 
+static DEFINE_PER_CPU_DECRYPTED(struct kvm_sched_hints, sched_hints) __visible;
+
+static void kvm_register_sched_hints(void)
+{
+	int cpu = smp_processor_id();
+	struct kvm_sched_hints *hints = &per_cpu(sched_hints, cpu);
+
+	wrmsrl(MSR_KVM_SCHED_HINTS,
+	       (slow_virt_to_phys(hints) | KVM_MSR_ENABLED));
+}
+
 static DEFINE_PER_CPU_DECRYPTED(unsigned long, kvm_apic_eoi) = KVM_PV_EOI_DISABLED;
 
 static notrace void kvm_guest_apic_eoi_write(u32 reg, u32 val)
@@ -366,6 +377,8 @@ static void kvm_guest_cpu_init(void)
 
 	if (has_steal_clock)
 		kvm_register_steal_time();
+
+	kvm_register_sched_hints();
 
 #ifdef CONFIG_KVM_PREEMPT_COUNT_REPORTING
 	if (kvm_para_has_feature(KVM_FEATURE_PREEMPT_COUNT)) {

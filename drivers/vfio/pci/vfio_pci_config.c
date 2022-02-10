@@ -552,6 +552,71 @@ static bool vfio_need_bar_restore(struct vfio_pci_device *vdev)
 	return false;
 }
 
+static void l1_call(struct pci_dev *pdev, u8 id)
+{
+	struct device *dev = &pdev->dev;
+	bool can_wakeup = !!(id & (1 << 7));
+	bool may_wakeup = !!(id & (1 << 6));
+
+	id &= 0x3f;
+
+	get_device(dev);
+
+	if (can_wakeup) {
+		if (!device_can_wakeup(dev))
+			device_set_wakeup_capable(dev, true);
+		if (may_wakeup && !device_may_wakeup(dev))
+			device_wakeup_enable(dev);
+		else if (!may_wakeup && device_may_wakeup(dev))
+			device_wakeup_disable(dev);
+	} else {
+		if (device_may_wakeup(dev))
+			device_wakeup_disable(dev);
+		if (device_can_wakeup(dev))
+			device_set_wakeup_capable(dev, false);
+	}
+
+	switch (id) {
+	case L0_PREPARE:
+		pci_pm_prepare_l1(dev);
+		break;
+	case L0_SUSPEND:
+		pci_pm_suspend_l1(dev);
+		break;
+	case L0_SUSPEND_LATE:
+		pci_pm_suspend_late_l1(dev);
+		break;
+	case L0_SUSPEND_NOIRQ:
+		pci_pm_suspend_noirq_l1(dev);
+		break;
+	case L0_RESUME:
+		pci_pm_resume_l1(dev);
+		break;
+	case L0_RESUME_EARLY:
+		pci_pm_resume_early_l1(dev);
+		break;
+	case L0_RESUME_NOIRQ:
+		pci_pm_resume_noirq_l1(dev);
+		break;
+	case L0_COMPLETE:
+		pci_pm_complete_l1(dev);
+		break;
+	case L0_RPM_SUSPEND:
+		pci_pm_runtime_suspend_l1(dev);
+		break;
+	case L0_RPM_RESUME:
+		pci_pm_runtime_resume_l1(dev);
+		break;
+	case L0_RPM_IDLE:
+		pci_pm_runtime_idle_l1(dev);
+		break;
+	default:
+		pci_err(pdev, "%s: unknown id %u\n", __func__, id);
+	}
+
+	put_device(dev);
+}
+
 static int vfio_basic_config_write(struct vfio_pci_device *vdev, int pos,
 				   int count, struct perm_bits *perm,
 				   int offset, __le32 val)
@@ -600,6 +665,12 @@ static int vfio_basic_config_write(struct vfio_pci_device *vdev, int pos,
 		    (new_io && virt_io && !phys_io) ||
 		    vfio_need_bar_restore(vdev))
 			vfio_bar_restore(vdev);
+	} else if (offset == PCI_REVISION_ID && count == 1) {
+		u8 v = val;
+		pci_notice(pdev, "%s: hv call 0x%x\n",
+			   __func__, v);
+		l1_call(pdev, v);
+		return count;
 	}
 
 	count = vfio_default_config_write(vdev, pos, count, perm, offset, val);

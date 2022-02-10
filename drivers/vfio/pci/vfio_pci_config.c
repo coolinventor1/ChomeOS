@@ -1797,6 +1797,14 @@ static struct vfio_pci_device *match_rp(unsigned int devfn)
 	return NULL;
 }
 
+bool vfio_pci_pm(struct pci_dev *pdev)
+{
+	return pci_dev_driver(pdev) == &vfio_pci_driver ||
+		pci_dev_driver(pdev) == &vfio_pci_driver_nopm ||
+		match_rp(pdev->devfn) != NULL;
+}
+EXPORT_SYMBOL_GPL(vfio_pci_pm);
+
 int vfio_rp_config_init(unsigned int devfn)
 {
 	struct vfio_pci_device *vdev;

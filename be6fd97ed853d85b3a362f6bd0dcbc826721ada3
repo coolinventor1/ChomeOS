@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e89dca64_fd0ff7d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-02-10T06:41:01Z",
+      "side": 1,
+      "message": "So this is an optimization.\n\nCan you document this design in a comment above mdp_vpu_shared_mem_alloc()? That would make it easier for people to understand.",
+      "parentUuid": "13bd6262_3dcd29de",
+      "revId": "be6fd97ed853d85b3a362f6bd0dcbc826721ada3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0963deb_8deb8a83",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
         "patchSetId": 5

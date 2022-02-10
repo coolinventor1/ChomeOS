@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc96917f_fa2a7fe0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-02-10T04:04:19Z",
+      "side": 1,
+      "message": "I see. Why is the allocation lazily done in .streamon() though?\n\nGiven that the shared memory buffer is released in mdp_video_device_release(), would it make more sense to allocate the buffer in mdp_m2m_device_register()? That way it would be balanced and symmetric.",
+      "parentUuid": "b54eef79_bfcf6447",
+      "revId": "be6fd97ed853d85b3a362f6bd0dcbc826721ada3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0963deb_8deb8a83",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
         "patchSetId": 5

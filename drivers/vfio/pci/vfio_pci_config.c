@@ -1763,6 +1763,8 @@ int vfio_config_init(struct vfio_pci_device *vdev)
 	if (ret)
 		goto out;
 
+	pci_l1_pm(true);
+
 	return 0;
 
 out:
@@ -1902,6 +1904,8 @@ int vfio_rp_config_init(unsigned int devfn)
 	if (ret)
 		goto out;
 
+	pci_l1_pm(true);
+
 	pci_notice(vdev->pdev, "%s: rp[0x%x] init complete\n",
 		   __func__, devfn);
 	return 0;
@@ -1917,6 +1921,7 @@ EXPORT_SYMBOL_GPL(vfio_rp_config_init);
 
 void vfio_config_free(struct vfio_pci_device *vdev)
 {
+	pci_l1_pm(false);
 	kfree(vdev->vconfig);
 	vdev->vconfig = NULL;
 	kfree(vdev->pci_config_map);

@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5df12e_62ec6d13",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo-rev0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1250954
+      },
+      "writtenOn": "2022-02-10T09:52:53Z",
+      "side": 1,
+      "message": "Hi Chen-Tsung,\nsince right now is just proto phase, there might have new changes in evt/dvt in case, thanks.",
+      "parentUuid": "519fb022_bf28d7e9",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "3f840a25ed91cfe451c2da95446d5eab8487ab50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0be0b49_f01b2d49",

@@ -16,6 +16,23 @@
       "message": "errors may be related to pinning. investigating.",
       "revId": "3d5f8fe7e84273dc6dc0aa08f7503b1a18162a72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1644d744_bfd0da6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-10T19:42:34Z",
+      "side": 1,
+      "message": "Caused by http://b/218889179. Do not try to rebuild or submit until resolved.",
+      "revId": "3d5f8fe7e84273dc6dc0aa08f7503b1a18162a72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

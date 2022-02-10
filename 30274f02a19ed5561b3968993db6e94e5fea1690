@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ec2f1a_ce0b56fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-02-10T00:24:36Z",
+      "side": 1,
+      "message": "Hi Dmitry,\n\nIt looks like I\u0027ve run into problems upstream, and I\u0027m afraid we won\u0027t have any easy fixes to it. \nhttps://lore.kernel.org/lkml/20220202020103.2149130-2-rajatja@google.com/T/\n\nAnother thing I\u0027ve sensed looking at the feedback on both the patches in the patchset, is that probably using the same property name for ACPI and device-tree may not be acceptable. If we have to land locally for M100, I\u0027d like to go with v1 of this patch (ACPI only) so as to carry minimal stuff. WDYT.",
+      "revId": "30274f02a19ed5561b3968993db6e94e5fea1690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

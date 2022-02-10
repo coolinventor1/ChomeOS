@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13bd6262_3dcd29de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2022-02-10T06:33:41Z",
+      "side": 1,
+      "message": "mdp_m2m_device_register() is executed in mdp_probe.\nIf memory allocation is moved to mdp_m2m_device_register(), \nmemory will be occupied if there is no video playback application.",
+      "parentUuid": "bc96917f_fa2a7fe0",
+      "revId": "be6fd97ed853d85b3a362f6bd0dcbc826721ada3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0963deb_8deb8a83",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
         "patchSetId": 5

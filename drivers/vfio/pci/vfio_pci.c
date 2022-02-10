@@ -2514,6 +2514,8 @@ static int __init vfio_pci_init(void)
 {
 	int ret;
 
+	disable_idle_d3 = true;
+
 	/* Allocate shared config space permission data used by all devices */
 	ret = vfio_pci_init_perm_bits();
 	if (ret)

@@ -1773,6 +1773,140 @@ out:
 	return pcibios_err_to_errno(ret);
 }
 
+static struct {
+	const unsigned int devfn;
+	struct vfio_pci_device vrp;
+} vrps[] = {
+	{ .devfn = PCI_DEVFN(0x7, 0x0) },
+	{ .devfn = PCI_DEVFN(0x7, 0x1) },
+	{ .devfn = PCI_DEVFN(0x7, 0x2) },
+	{ .devfn = PCI_DEVFN(0x1c, 0x0) },
+	{ .devfn = PCI_DEVFN(0x1c, 0x7) },
+	{ .devfn = PCI_DEVFN(0x1d, 0x0) },
+};
+
+static struct vfio_pci_device *match_rp(unsigned int devfn)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(vrps); i++) {
+		if (vrps[i].devfn == devfn)
+			return &vrps[i].vrp;
+	}
+
+	return NULL;
+}
+
+int vfio_rp_config_init(unsigned int devfn)
+{
+	struct vfio_pci_device *vdev;
+	struct pci_dev *pdev;
+	u8 *map, *vconfig;
+	int ret;
+
+	vdev = match_rp(devfn);
+	if (!vdev) {
+		pr_err("%s: rp[0x%x] match failure\n",
+			__func__, devfn);
+		return -EINVAL;
+	}
+
+	ret = vfio_rp_init(vdev, devfn);
+	if (ret)
+		return ret;
+
+	pdev = vdev->pdev;
+
+	/*
+	 * Config space, caps and ecaps are all dword aligned, so we could
+	 * use one byte per dword to record the type.  However, there are
+	 * no requiremenst on the length of a capability, so the gap between
+	 * capabilities needs byte granularity.
+	 */
+	map = kmalloc(pdev->cfg_size, GFP_KERNEL);
+	if (!map) {
+		pci_err(pdev, "%s: rp[0x%x] map nomem\n",
+			__func__, devfn);
+		return -ENOMEM;
+	}
+
+	vconfig = kmalloc(pdev->cfg_size, GFP_KERNEL);
+	if (!vconfig) {
+		kfree(map);
+		pci_err(pdev, "%s: rp[0x%x] vcfg nomem\n",
+			__func__, devfn);
+		return -ENOMEM;
+	}
+
+	vdev->pci_config_map = map;
+	vdev->vconfig = vconfig;
+
+	memset(map, PCI_CAP_ID_BASIC, PCI_STD_HEADER_SIZEOF);
+	memset(map + PCI_STD_HEADER_SIZEOF, PCI_CAP_ID_INVALID,
+	       pdev->cfg_size - PCI_STD_HEADER_SIZEOF);
+
+	ret = vfio_fill_vconfig_bytes(vdev, 0, PCI_STD_HEADER_SIZEOF);
+	if (ret) {
+		pci_err(pdev, "%s: rp[0x%x] vfill error %d\n",
+			__func__, devfn, ret);
+		goto out;
+	}
+
+	//vdev->bardirty = true;
+
+	/*
+	 * XXX can we just pci_load_saved_state/pci_restore_state?
+	 * may need to rebuild vconfig after that
+	 */
+
+	/* For restore after reset */
+	vdev->rbar[0] = le32_to_cpu(*(__le32 *)&vconfig[PCI_BASE_ADDRESS_0]);
+	vdev->rbar[1] = le32_to_cpu(*(__le32 *)&vconfig[PCI_BASE_ADDRESS_1]);
+	vdev->rbar[2] = le32_to_cpu(*(__le32 *)&vconfig[PCI_BASE_ADDRESS_2]);
+	vdev->rbar[3] = le32_to_cpu(*(__le32 *)&vconfig[PCI_BASE_ADDRESS_3]);
+	vdev->rbar[4] = le32_to_cpu(*(__le32 *)&vconfig[PCI_BASE_ADDRESS_4]);
+	vdev->rbar[5] = le32_to_cpu(*(__le32 *)&vconfig[PCI_BASE_ADDRESS_5]);
+	vdev->rbar[6] = le32_to_cpu(*(__le32 *)&vconfig[PCI_ROM_ADDRESS]);
+
+	if (pdev->is_virtfn) {
+		panic("rp is_virtfn");
+	}
+	if (pdev->no_command_memory) {
+		/*
+		 * VFs and devices that set pdev->no_command_memory do not
+		 * implement the memory enable bit of the COMMAND register
+		 * therefore we'll not have it set in our initial copy of
+		 * config space after pci_enable_device().  For consistency
+		 * with PFs, set the virtual enable bit here.
+		 */
+		*(__le16 *)&vconfig[PCI_COMMAND] |=
+					cpu_to_le16(PCI_COMMAND_MEMORY);
+	}
+
+	if (!IS_ENABLED(CONFIG_VFIO_PCI_INTX) || vdev->nointx)
+		vconfig[PCI_INTERRUPT_PIN] = 0;
+
+	ret = vfio_cap_init(vdev);
+	if (ret)
+		goto out;
+
+	ret = vfio_ecap_init(vdev);
+	if (ret)
+		goto out;
+
+	pci_notice(vdev->pdev, "%s: rp[0x%x] init complete\n",
+		   __func__, devfn);
+	return 0;
+
+out:
+	kfree(map);
+	vdev->pci_config_map = NULL;
+	kfree(vconfig);
+	vdev->vconfig = NULL;
+	return pcibios_err_to_errno(ret);
+}
+EXPORT_SYMBOL_GPL(vfio_rp_config_init);
+
 void vfio_config_free(struct vfio_pci_device *vdev)
 {
 	kfree(vdev->vconfig);
@@ -1909,3 +2043,18 @@ ssize_t vfio_pci_config_rw(struct vfio_pci_device *vdev, char __user *buf,
 
 	return done;
 }
+
+ssize_t vfio_rp_pci_config_rw(unsigned int devfn, char __user *buf,
+			      size_t count, loff_t *ppos, bool iswrite)
+{
+	struct vfio_pci_device *vdev;
+
+	vdev = match_rp(devfn);
+	if (!vdev)
+		return -EINVAL;
+
+	pci_info(vdev->pdev, "%s: devfn 0x%x, count %lu, pos %lld, isw %u\n",
+		 __func__, devfn, count, *ppos, iswrite);
+	return vfio_pci_config_rw(vdev, buf, count, ppos, iswrite);
+}
+EXPORT_SYMBOL_GPL(vfio_rp_pci_config_rw);

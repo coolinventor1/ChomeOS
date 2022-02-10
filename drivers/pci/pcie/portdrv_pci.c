@@ -124,11 +124,13 @@ static int pcie_portdrv_probe(struct pci_dev *dev,
 		 * config space accesses from userspace (lspci) will not
 		 * cause the port to repeatedly suspend and resume.
 		 */
+#if 0
 		pm_runtime_set_autosuspend_delay(&dev->dev, 100);
 		pm_runtime_use_autosuspend(&dev->dev);
 		pm_runtime_mark_last_busy(&dev->dev);
 		pm_runtime_put_autosuspend(&dev->dev);
 		pm_runtime_allow(&dev->dev);
+#endif
 	}
 
 	return 0;

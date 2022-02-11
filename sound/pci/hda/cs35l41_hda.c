@@ -25,7 +25,6 @@ static const struct reg_sequence cs35l41_hda_config[] = {
 	{ CS35L41_DAC_PCM1_SRC,		0x00000008 }, // DACPCM1_SRC = ASPRX1
 	{ CS35L41_AMP_DIG_VOL_CTRL,	0x00000000 }, // AMP_VOL_PCM  0.0 dB
 	{ CS35L41_AMP_GAIN_CTRL,	0x00000084 }, // AMP_GAIN_PCM 4.5 dB
-	{ CS35L41_PWR_CTRL2,		0x00000001 }, // AMP_EN = 1
 };
 
 static const struct reg_sequence cs35l41_hda_mute[] = {
@@ -34,7 +33,6 @@ static const struct reg_sequence cs35l41_hda_mute[] = {
 };
 
 static const struct reg_sequence cs35l41_hda_start_bst[] = {
-	{ CS35L41_PWR_CTRL2,		0x00000021 }, // BST_EN = 10, AMP_EN = 1
 	{ CS35L41_PWR_CTRL1,		0x00000001, 3000}, // set GLOBAL_EN = 1
 };
 
@@ -235,10 +233,16 @@ static int cs35l41_hda_apply_properties(struct cs35l41_hda *cs35l41,
 					   hw_cfg->bst_ind, hw_cfg->bst_cap, hw_cfg->bst_ipk);
 		if (ret)
 			return ret;
+
+		regmap_write(cs35l41->regmap, CS35L41_PWR_CTRL2,
+			     CS35L41_BST_EN_DEFAULT << CS35L41_BST_EN_SHIFT | CS35L41_AMP_EN_MASK);
 		break;
 	case CS35L41_EXT_BOOST:
 		regmap_multi_reg_write(cs35l41->regmap, cs35l41_reset_to_safe,
 				       ARRAY_SIZE(cs35l41_reset_to_safe));
+
+		regmap_write(cs35l41->regmap, CS35L41_PWR_CTRL2,
+			     CS35L41_BST_DIS_FET_OFF << CS35L41_BST_EN_SHIFT | CS35L41_AMP_EN_MASK);
 		if (cs35l41->gpio1_vspk_switch)
 			cs35l41->reg_seq = &cs35l41_hda_reg_seq_ext_bst;
 		else

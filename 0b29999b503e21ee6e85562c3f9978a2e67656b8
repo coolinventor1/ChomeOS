@@ -16,6 +16,24 @@
       "message": "indeed that commit was already brought back by a stable merge in commit f17dca0ab3f3. in the stable backport, the call to amdgpu_amdkfd_resume_iommu() was properly removed and then added back in commit 55bf61828ab3. so could you double check that the call should in fact be removed?",
       "revId": "0b29999b503e21ee6e85562c3f9978a2e67656b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2709d9_37b69b39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-02-11T20:46:51Z",
+      "side": 1,
+      "message": "TL;DR, I think that everything worked out in the end, but the history is a little weird. Another option might be to drop this patch and https://crrev.com/c/3409521, but it would result in adding a backport for 9cec53c18a3170c7e5673c414da56aeecee94832 instead.\n\nAfter some digging, there were three patches applied through stable merge which also came in through the forklift:\n* 55bf61828ab3 drm/amdgpu: move iommu_resume before ip init/resume (9cec53c18a3170c7e5673c414da56aeecee94832 upstream)\n* f17dca0ab3f3 drm/amdkfd: fix boot failure when iommu is disabled in Picasso. (afd18180c07026f94a80ff024acef5f4159084a4 upstream)\n* 714d9e4574d5 drm/amdgpu: init iommu after amdkfd device init (286826d7d976e7646b09149d9bc2899d74ff962b upstream, though the stable commit is not annotated)\n* f02abeb07797 drm/amdgpu: move iommu_resume before ip init/resume (also 9cec53c18a3170c7e5673c414da56aeecee94832 upstream, but not annotated)\n\n\n- 714d9e4574d5 moved `amdgpu_amdkfd_resume_iommu` from before `hw_init_phase1` to before `fru_get_product_info`\n- f17dca0ab3f3 moved `amdgpu_amdkfd_resume_iommu` from before `fru_get_product_info` to `kgd2kfd_device_init` in kfd_device.c\n- 55bf61828ab3 restored `amdgpu_amdkfd_resume_iommu` call to before `hw_init_phase1`, like at the beginning.\n\nSo along comes the forklift \n- 286826d7d976e7646b09149d9bc2899d74ff962b applies cleanly as https://crrev.com/c/3409521 because amdgpu_amdkfd_resume_iommu is back at its starting place\n- This CL gets backported\n- Upstream 9cec53c18a3170c7e5673c414da56aeecee94832 is skipped because is already applied cleanly, due to f02abeb07797  \n  \nIf I look to upstream 5.15, amdgpu_amdkfd_resume_iommu is called from three places within amdgpu_device.c:\nhttps://elixir.bootlin.com/linux/v5.15.23/source/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c\n\nIn upstream 5.16, it\u0027s called in 2 places:\nhttps://elixir.bootlin.com/linux/v5.16.9/A/ident/amdgpu_amdkfd_resume_iommu\n\nComparing with the merge commit for this forklift, it is called in the same two places as in 5.16 upstream:\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/9e3371704c19fdcf9392c901dfca4d5c4685008c/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c\n\nI haven\u0027t dug further into the git log for 5.15 and 5.16, but it looks like the call to amdgpu_amdkfd_resume_iommu from within `kgd2kfd_device_init` was removed in both branches (and it\u0027s removed in the tree at the merge commit as well).\n\nThere is some weird stuff going on with the \"drm/amdgpu: move iommu_resume before ip init/resume\" commits:\n- Two commits with the same message, but slightly different contents\n- 55bf61828ab3 says it\u0027s from upstream 9cec53c18a3170c7e5673c414da56aeecee94832, but there\u0027s a big diff in the patch\n- f02abeb07797 doesn\u0027t say it came from any upstream commit, but the patch is identical to upstream 9cec53c18a3170c7e5673c414da56aeecee94832",
+      "parentUuid": "b0583d1a_5328380c",
+      "revId": "0b29999b503e21ee6e85562c3f9978a2e67656b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

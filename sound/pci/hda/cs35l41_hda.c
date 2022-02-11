@@ -216,16 +216,31 @@ static const struct component_ops cs35l41_hda_comp_ops = {
 static int cs35l41_hda_apply_properties(struct cs35l41_hda *cs35l41,
 					const struct cs35l41_hda_hw_config *hw_cfg)
 {
-	bool internal_boost = false;
 	int ret;
 
-	if (!hw_cfg) {
-		cs35l41->reg_seq = &cs35l41_hda_reg_seq_no_bst;
-		return 0;
+	switch (cs35l41->bst_type) {
+	case CS35L41_INT_BOOST:
+		if (!hw_cfg || !(hw_cfg->bst_ind && hw_cfg->bst_cap && hw_cfg->bst_ipk))
+			return -EINVAL;
+
+		cs35l41->reg_seq = &cs35l41_hda_reg_seq_int_bst;
+		ret = cs35l41_boost_config(cs35l41->dev, cs35l41->regmap,
+					   hw_cfg->bst_ind, hw_cfg->bst_cap, hw_cfg->bst_ipk);
+		if (ret)
+			return ret;
+		break;
+	case CS35L41_EXT_BOOST:
+		if (cs35l41->gpio1_vspk_switch)
+			cs35l41->reg_seq = &cs35l41_hda_reg_seq_ext_bst;
+		else
+			cs35l41->reg_seq = &cs35l41_hda_reg_seq_no_bst;
+		break;
+	default:
+		break;
 	}
 
-	if (hw_cfg->bst_ind || hw_cfg->bst_cap || hw_cfg->bst_ipk)
-		internal_boost = true;
+	if (!hw_cfg)
+		return 0;
 
 	switch (hw_cfg->gpio1_func) {
 	case CS35L41_NOT_USED:
@@ -253,18 +268,6 @@ static int cs35l41_hda_apply_properties(struct cs35l41_hda *cs35l41,
 	default:
 		dev_err(cs35l41->dev, "Invalid function %d for GPIO2\n", hw_cfg->gpio2_func);
 		return -EINVAL;
-	}
-
-	if (internal_boost) {
-		cs35l41->reg_seq = &cs35l41_hda_reg_seq_int_bst;
-		if (!(hw_cfg->bst_ind && hw_cfg->bst_cap && hw_cfg->bst_ipk))
-			return -EINVAL;
-		ret = cs35l41_boost_config(cs35l41->dev, cs35l41->regmap,
-					   hw_cfg->bst_ind, hw_cfg->bst_cap, hw_cfg->bst_ipk);
-		if (ret)
-			return ret;
-	} else {
-		cs35l41->reg_seq = &cs35l41_hda_reg_seq_ext_bst;
 	}
 
 	return cs35l41_hda_channel_map(cs35l41->dev, 0, NULL, 1, (unsigned int *)&hw_cfg->spk_pos);
@@ -363,6 +366,16 @@ static struct cs35l41_hda_hw_config *cs35l41_hda_read_acpi(struct cs35l41_hda *c
 	if (ret == 0)
 		hw_cfg->bst_cap = values[cs35l41->index];
 
+	if (hw_cfg->bst_ind || hw_cfg->bst_cap || hw_cfg->bst_ipk) {
+		cs35l41->bst_type = CS35L41_INT_BOOST;
+	} else {
+		cs35l41->bst_type = CS35L41_EXT_BOOST;
+		/* VSPK can be controlled either by this GPIO1 pin or
+		 * by the GPIO1 of another CS35L41 device in the system.
+		 */
+		cs35l41->gpio1_vspk_switch = true;
+	}
+
 	put_device(physdev);
 
 	return hw_cfg;
@@ -389,7 +402,8 @@ no_acpi_dsd:
 	/* check I2C address to assign the index */
 	cs35l41->index = id == 0x40 ? 0 : 1;
 	cs35l41->reset_gpio = gpiod_get_index(physdev, NULL, 0, GPIOD_OUT_HIGH);
-	cs35l41->vspk_always_on = true;
+	cs35l41->gpio1_vspk_switch = false;
+	cs35l41->bst_type = CS35L41_EXT_BOOST;
 	put_device(physdev);
 
 	return NULL;
@@ -517,7 +531,7 @@ int cs35l41_hda_probe(struct device *dev, const char *device_name, int id, int i
 
 err:
 	kfree(acpi_hw_cfg);
-	if (!cs35l41->vspk_always_on)
+	if (cs35l41->gpio1_vspk_switch || cs35l41->bst_type == CS35L41_INT_BOOST)
 		gpiod_set_value_cansleep(cs35l41->reset_gpio, 0);
 	gpiod_put(cs35l41->reset_gpio);
 
@@ -531,7 +545,7 @@ void cs35l41_hda_remove(struct device *dev)
 
 	component_del(cs35l41->dev, &cs35l41_hda_comp_ops);
 
-	if (!cs35l41->vspk_always_on)
+	if (cs35l41->gpio1_vspk_switch || cs35l41->bst_type == CS35L41_INT_BOOST)
 		gpiod_set_value_cansleep(cs35l41->reset_gpio, 0);
 	gpiod_put(cs35l41->reset_gpio);
 }

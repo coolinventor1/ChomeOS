@@ -75,6 +75,7 @@ struct acpi_power_resource *to_power_resource(struct acpi_device *device)
 	return container_of(device, struct acpi_power_resource, device);
 }
 
+#if 0
 static struct acpi_power_resource *acpi_power_get_context(acpi_handle handle)
 {
 	struct acpi_device *device;
@@ -111,6 +112,7 @@ static int acpi_power_resources_list_add(acpi_handle handle,
 	list_add_tail(&entry->node, list);
 	return 0;
 }
+#endif
 
 void acpi_power_resources_list_free(struct list_head *list)
 {
@@ -122,6 +124,7 @@ void acpi_power_resources_list_free(struct list_head *list)
 	}
 }
 
+#if 0
 static bool acpi_power_resource_is_dup(union acpi_object *package,
 				       unsigned int start, unsigned int i)
 {
@@ -138,13 +141,15 @@ static bool acpi_power_resource_is_dup(union acpi_object *package,
 
 	return false;
 }
+#endif
 
 int acpi_extract_power_resources(union acpi_object *package, unsigned int start,
 				 struct list_head *list)
 {
-	unsigned int i;
+	//unsigned int i;
 	int err = 0;
 
+#if 0
 	for (i = start; i < package->package.count; i++) {
 		union acpi_object *element = &package->package.elements[i];
 		acpi_handle rhandle;
@@ -173,21 +178,27 @@ int acpi_extract_power_resources(union acpi_object *package, unsigned int start,
 	}
 	if (err)
 		acpi_power_resources_list_free(list);
+#endif
 
 	return err;
 }
 
 static int acpi_power_get_state(acpi_handle handle, int *state)
 {
+#if 0
 	acpi_status status = AE_OK;
 	unsigned long long sta = 0;
 	char node_name[5];
 	struct acpi_buffer buffer = { sizeof(node_name), node_name };
+#endif
 
 
 	if (!handle || !state)
 		return -EINVAL;
 
+#if 1
+	return -ENODEV;
+#else
 	status = acpi_evaluate_integer(handle, "_STA", NULL, &sta);
 	if (ACPI_FAILURE(status))
 		return -ENODEV;
@@ -202,6 +213,7 @@ static int acpi_power_get_state(acpi_handle handle, int *state)
 				*state ? "on" : "off"));
 
 	return 0;
+#endif
 }
 
 static int acpi_power_get_list_state(struct list_head *list, int *state)
@@ -647,6 +659,7 @@ int acpi_power_wakeup_list_init(struct list_head *list, int *system_level_p)
 int acpi_device_sleep_wake(struct acpi_device *dev,
 			   int enable, int sleep_state, int dev_state)
 {
+#if 0
 	union acpi_object in_arg[3];
 	struct acpi_object_list arg_list = { 3, in_arg };
 	acpi_status status = AE_OK;
@@ -684,7 +697,7 @@ int acpi_device_sleep_wake(struct acpi_device *dev,
 		dev->wakeup.flags.valid = 0;
 		return -ENODEV;
 	}
-
+#endif
 	return 0;
 }
 

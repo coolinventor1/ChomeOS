@@ -302,6 +302,9 @@ EXPORT_SYMBOL(acpi_bus_set_power);
 
 int acpi_bus_init_power(struct acpi_device *device)
 {
+#if 1
+	return -EINVAL;
+#else
 	int state;
 	int result;
 
@@ -348,6 +351,7 @@ int acpi_bus_init_power(struct acpi_device *device)
 	}
 	device->power.state = state;
 	return 0;
+#endif
 }
 
 /**

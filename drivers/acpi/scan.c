@@ -953,6 +953,7 @@ static void acpi_bus_get_wakeup_device_flags(struct acpi_device *device)
 		pr_debug("error in _DSW or _PSW evaluation\n");
 }
 
+#if 0
 static void acpi_bus_init_power_state(struct acpi_device *device, int state)
 {
 	struct acpi_device_power_state *ps = &device->power.states[state];
@@ -987,9 +988,11 @@ static void acpi_bus_init_power_state(struct acpi_device *device, int state)
 	ps->power = -1;		/* Unknown - driver assigned */
 	ps->latency = -1;	/* Unknown - driver assigned */
 }
+#endif
 
 static void acpi_bus_get_power_flags(struct acpi_device *device)
 {
+#if 0
 	unsigned long long dsc = ACPI_STATE_D0;
 	u32 i;
 
@@ -1045,6 +1048,7 @@ static void acpi_bus_get_power_flags(struct acpi_device *device)
 
 	if (acpi_bus_init_power(device))
 		device->flags.power_manageable = 0;
+#endif
 }
 
 static void acpi_bus_get_flags(struct acpi_device *device)

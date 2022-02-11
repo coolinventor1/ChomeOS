@@ -104,7 +104,7 @@ static void mt8186_dsp_handle_request(struct mtk_adsp_ipc *ipc)
 
 	/* Check to see if the message is a panic code 0x0dead*** */
 	if ((p & SOF_IPC_PANIC_MAGIC_MASK) == SOF_IPC_PANIC_MAGIC) {
-		snd_sof_dsp_panic(priv->sdev, p);
+		snd_sof_dsp_panic(priv->sdev, p, true);
 	} else {
 		snd_sof_ipc_msgs_rx(priv->sdev);
 		/* tell DSP cmd is done */
@@ -528,7 +528,7 @@ static const struct snd_sof_dsp_ops sof_mt8186_ops = {
 	.load_firmware	= snd_sof_load_firmware_memcpy,
 
 	/* Firmware ops */
-	.arch_ops = &sof_xtensa_arch_ops,
+	.dsp_arch_ops = &sof_xtensa_arch_ops,
 
 	/* PM */
 	.suspend	= mt8186_dsp_suspend,
@@ -542,7 +542,7 @@ static const struct snd_sof_dsp_ops sof_mt8186_ops = {
 			SNDRV_PCM_INFO_NO_PERIOD_WAKEUP,
 };
 
-static const struct sof_dev_desc sof_of_mt8195_desc = {
+static const struct sof_dev_desc sof_of_mt8186_desc = {
 	.default_fw_path = "mediatek/sof",
 	.default_tplg_path = "mediatek/sof-tplg",
 	.default_fw_filename = "sof-mt8186.ri",

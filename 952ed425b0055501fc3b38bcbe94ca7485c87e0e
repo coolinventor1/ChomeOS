@@ -16,6 +16,24 @@
       "message": "This LGTM so I CR+2\u0027d it but I\u0027m curious if there\u0027s a reason we\u0027d prefer to unset it rather than force it to \u003dN?",
       "revId": "952ed425b0055501fc3b38bcbe94ca7485c87e0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c922ebc5_77a00310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-02-11T17:51:47Z",
+      "side": 1,
+      "message": "Yes, that\u0027s how `chromeos/scripts/kernelconfig olddefconfig` likes it. (If you set it to `\u003dn`, it changes it to this form.)",
+      "parentUuid": "21d781c5_bb3c6210",
+      "revId": "952ed425b0055501fc3b38bcbe94ca7485c87e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

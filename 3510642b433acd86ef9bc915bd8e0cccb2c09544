@@ -16,6 +16,24 @@
       "message": "On second look, https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3409445 removes this code. Could you please double check whether it should or should not be there?",
       "revId": "3510642b433acd86ef9bc915bd8e0cccb2c09544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9570d982_96c2309f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-02-11T23:35:40Z",
+      "side": 1,
+      "message": "This block of code is present in upstream 5.16:\n\nhttps://elixir.bootlin.com/linux/v5.16.9/source/drivers/gpu/drm/i915/intel_pm.c#L78\n\nLooks like the commit you referenced is an ancestor of this, so I guess the code was removed in the past and re-added here.",
+      "parentUuid": "a41d70fd_795bca43",
+      "revId": "3510642b433acd86ef9bc915bd8e0cccb2c09544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "I think this adds back the double-free from https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3414393",
       "revId": "65994c27f70a3e8a1a6e8eb40e50d8a077fdd5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ffd27b_c7d6fefd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-02-11T23:46:09Z",
+      "side": 1,
+      "message": "Yes, this patch should have just changed amdgpu_bo_unref -\u003e drm_gem_object_put, and not have added any additional unref/put.",
+      "parentUuid": "cae6540b_7a243a49",
+      "revId": "65994c27f70a3e8a1a6e8eb40e50d8a077fdd5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

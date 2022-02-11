@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82276af3_d97cf468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-02-11T07:26:09Z",
+      "side": 1,
+      "message": "This looks good once the minor comments are fixed.",
+      "revId": "210897180dad1da3c80d5a9254967b25554746c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d60800_dd6be980",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-02-11T07:26:09Z",
+      "side": 1,
+      "message": "... memory is used ...",
+      "revId": "210897180dad1da3c80d5a9254967b25554746c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b1fcb0_5052075f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-02-11T07:26:09Z",
+      "side": 1,
+      "message": "As a recommendation, if the allocated buffer does not need to be accessed by the kernel, you can allocate DMA buffers with DMA_ATTR_NO_KERNEL_MAPPING flag set. This should speed up allocation.\n\nSee https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d5db127a534e1aa381c3ba60f51455863f37ea96b for such an example.",
+      "revId": "210897180dad1da3c80d5a9254967b25554746c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfb4f3e_34e723e7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-02-11T07:26:09Z",
+      "side": 1,
+      "message": "So this memory ...",
+      "revId": "210897180dad1da3c80d5a9254967b25554746c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a60b45_bf16450a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-02-11T07:26:09Z",
+      "side": 1,
+      "message": "\"... allocated in ...\"",
+      "revId": "210897180dad1da3c80d5a9254967b25554746c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af4311bf_124a02e4",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-02-11T07:26:09Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "210897180dad1da3c80d5a9254967b25554746c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

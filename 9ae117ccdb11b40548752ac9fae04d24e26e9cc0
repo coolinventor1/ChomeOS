@@ -176,6 +176,24 @@
       "parentUuid": "cc8dda05_76a4558e",
       "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ca38f4_1e726008",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-02-11T18:36:41Z",
+      "side": 1,
+      "message": "\u003e How about preventing crosvm from calling \"echo freeze \u003e /sys/power/state\" before we inject wakeup GPE/IRQ? Then crosvm would inject SCI again in case GPE70 vSTS \u003d\u003d1.\n\u003e It would make host kernel patch easier to upstream and stay as is now.\n\nIt seems this is complicated.\n- Crosvm needs to know which GPEs are wakeup-capable\n- This corner case could happen in other wakeup-capable interrupts as well, which are not injected from device/src/acpi.rs, which make it complicated. For example, a vSCI for GPE6E followed by an i8042 interrupt.\n- And seems in this approach Crosvm needs to assume kernel some behaviour but it may not may be difficult. For example, \"echo freeze \u003e /sys/power/state\" may not be able to suspend the system; a wakeup IRQ may not be able to wakeup L1, e.g. IRQ59 for Touchpad may or may not be wakeup armed depending on the L1 kernel state.\n\nAdditionally, we need to address two cases, seems this is hard to be addressed by coordinated with user space.\n\n1) During system wakeup, L0 is the first one to wake, we need to make sure that if L1 receives some \"fake\" wakeup (I meant any wakeup capable and armed events, but for whatever reason it\u0027s not able to wakeup L1), it can\u0027t do hypercall again to put L0 back to suspend. We observed the case of GPE6E nad GPE70, but theoretically it may have other cases. It seems we can avoid this by moving the hypercall.\n\n2) During suspend, L1 is the initiator, in case of L1 aborts suspend (after it has requested L0 for suspend) or L1 already suspended but is wakenup (for example, i8042 IRQ) before L0 goes to suspend, we need to make the state between L0/L1 consistent.\n\nProbably this can be resolved by:\n2.1) a0 of KVM_HC_SYSTEM_S2IDLE is 0: do the s2idle request as it is currently.\n2.2) a0 of KVM_HC_SYSTEM_S2IDLE is 1, try to abort s2idle in L0 kernel.\n  2.2.1) cancel potential KVM_REQ_HV_S2IDLE on all vCPUs.\n  2.2.2) call pm_system_cancel_wakeup().\n  2.2.3) if KVM_SYSTEM_EVENT_S2IDLE request has been made, but L0 kernel hasn\u0027t received the write to /sys/power/state, I can think of to set a flag to a global variable to cancel \"next\" s2idle request. This doesn\u0027t sound a perfect solution because it assumes L0 will receive a s2idle request soon, but what happens if it doesn\u0027t? \n \n\u003e What do you mean by \"wakeup armed for L1, but NOT armed for L0\" ?\nFor example, after L1 in s2idle (or at least it passes the DPM suspend stage) but L0 still active, an i8042 interrupt comes in, which is not wakeup armed for L0 (irq_set_irq_wake(off)), so it won\u0027t be able to abort the possible pending s2idle suspend; but when L1 gets it when L0 forwards it to L1, it\u0027s armed (irq_set_irq_wake(on) is called), so it could be able to wake L1 up.",
+      "parentUuid": "463a5a65_7d229010",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

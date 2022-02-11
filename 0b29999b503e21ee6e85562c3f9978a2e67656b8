@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0583d1a_5328380c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-02-11T18:21:30Z",
+      "side": 1,
+      "message": "indeed that commit was already brought back by a stable merge in commit f17dca0ab3f3. in the stable backport, the call to amdgpu_amdkfd_resume_iommu() was properly removed and then added back in commit 55bf61828ab3. so could you double check that the call should in fact be removed?",
+      "revId": "0b29999b503e21ee6e85562c3f9978a2e67656b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

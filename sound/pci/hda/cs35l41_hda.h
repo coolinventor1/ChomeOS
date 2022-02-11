@@ -58,8 +58,10 @@ struct cs35l41_hda {
 	int irq;
 	int index;
 
-	/* Don't put the AMP in reset of VSPK can not be turned off */
-	bool vspk_always_on;
+	enum cs35l41_boost_type bst_type;
+
+	/* Don't put the AMP in reset if VSPK can not be turned off */
+	bool gpio1_vspk_switch;
 };
 
 int cs35l41_hda_probe(struct device *dev, const char *device_name, int id, int irq,

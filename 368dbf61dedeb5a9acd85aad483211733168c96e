@@ -16,6 +16,24 @@
       "message": "So should we just drop https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3414377 and this patch?",
       "revId": "368dbf61dedeb5a9acd85aad483211733168c96e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2473475_1d11c09b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-02-11T23:30:19Z",
+      "side": 1,
+      "message": "It may make sense to drop this patch altogether. Looking at it again, I don\u0027t think it makes sense to switch sprintf-\u003esysfs_emit as a part of this patch anyways.\n\nIt\u0027s worth a rebase to also ensure that dropping these patches doesn\u0027t cause any other conflicts inbetween. It doesn\u0027t look like any sprintf/sysfs_emit calls were added between these.",
+      "parentUuid": "da4bc8b6_8e775f74",
+      "revId": "368dbf61dedeb5a9acd85aad483211733168c96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

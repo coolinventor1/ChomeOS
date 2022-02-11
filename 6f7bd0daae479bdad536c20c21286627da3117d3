@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa084df5_7377c366",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-02-11T17:32:55Z",
+      "side": 0,
+      "message": "The upstream patch did add a double-whitespace line, which seems to be the cause of your divergence from upstream. Not sure it warrants a rebase, but jfyi.",
+      "revId": "6f7bd0daae479bdad536c20c21286627da3117d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

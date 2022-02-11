@@ -158,6 +158,24 @@
       "parentUuid": "d5c47261_a02da9c5",
       "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463a5a65_7d229010",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-02-11T11:46:01Z",
+      "side": 1,
+      "message": "\u003e In my understanding, the idea is if Crosvm is able to receive netlink events and inject vSCIs to L1 kernel, L0 has already received the wakeup-capable GPE (e.g. 0x70), and it has been taken out of s2idle and Crosvm processes are out of L0 refrigerator.\n\u003e \n\u003e If the first vSCI interrupt L1 services is associated with non wakeup-capable GPE (0x6E e.g.), it is not supposed to put L0 back to suspend again, because a GPE70 is already pending. Otherwise it could happen that L0 is going to suspend again but L1 is waking up.\n\nTrue.\n\n\u003e \n\u003e This can be avoided if the hypercall happens before the for (;;) loop.\n\nHow about preventing crosvm from calling \"echo freeze \u003e /sys/power/state\" before we inject wakeup GPE/IRQ? Then crosvm would inject SCI again in case GPE70 vSTS \u003d\u003d1.\n\nIt would make host kernel patch easier to upstream and stay as is now.\n\n\u003e \n\u003e But my concern is this \"L0 s2idle + L1 waking up\" combination still could happen in the following corner cases, no matter the hypercall is issued before or after for (;;): if after L1 issues the hypercall, but before L0 s2idle, L0 receives a wakeup-capable interrupt (which is wakeup armed for L1, but NOT armed for L0), what happens?\n\nWhat do you mean by \"wakeup armed for L1, but NOT armed for L0\" ?\n\n\u003e \n\u003e scenario 1: if in L0 the wakeup irq comes in before L0 s2idle, but at the time L1 pm_wakeup_pending() returns true, L0 hasn\u0027t entered s2dile or in early stage of suspending, L1 might have a chance to abort L0 s2idle. For example, issue another hypercall to set the pm_abort_suspend flag.\n\u003e \n\u003e scenario 2: similar to 1), but at the time L1 is processing the wakeup irq, could it possible that L0 is in s2idle already? It seems to me this won\u0027t happen, because L0 can\u0027t forward virtual interrupts to L1 if Crosvm processes are in L0 refrigerator. \n\u003e \n\u003e Regarding this \"L0 s2idle + L1 waking up\" case, I guess it\u0027s not a showstopper, since this irq tries but it can\u0027t really wake up L1, because L0 is in s2dile and Crosvm processes are not scheduling. It looks like we have missed a wake up event. \n\u003e \n\u003e Probably we may think about the \"L1 aborts L0 from suspending\" implementation later?",
+      "parentUuid": "cc8dda05_76a4558e",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

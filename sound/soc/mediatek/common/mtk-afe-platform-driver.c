@@ -42,6 +42,7 @@ int mtk_afe_combine_sub_dai(struct mtk_base_afe *afe)
 		       sizeof(struct snd_soc_dai_driver));
 		dai_idx += dai->num_dai_drivers;
 	}
+
 	return 0;
 }
 EXPORT_SYMBOL_GPL(mtk_afe_combine_sub_dai);

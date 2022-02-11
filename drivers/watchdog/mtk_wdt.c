@@ -52,6 +52,12 @@
 #define WDT_SWRST		0x14
 #define WDT_SWRST_KEY		0x1209
 
+#define WDT_REG_MODE		0x30
+#define WDT_REG_MODE_KEY	0x33000000
+
+#define WDT_REG_IRQ_EN		0x34
+#define WDT_REG_IRQ_EN_KEY	0x44000000
+
 #define WDT_SWSYSRST		0x18U
 #define WDT_SWSYS_RST_KEY	0x88000000
 
@@ -266,6 +272,15 @@ static int mtk_wdt_start(struct watchdog_device *wdt_dev)
 		reg &= ~WDT_MODE_EXRST_EN;
 	reg |= (WDT_MODE_EN | WDT_MODE_KEY);
 	iowrite32(reg, wdt_base + WDT_MODE);
+
+	reg = ioread32(wdt_base + WDT_REG_MODE);
+	reg |= (0x2 | WDT_REG_MODE_KEY);
+	iowrite32(reg, wdt_base + WDT_REG_MODE);
+
+	reg = ioread32(wdt_base + WDT_REG_IRQ_EN);
+	reg &= ~(0x2);
+	reg |= WDT_REG_IRQ_EN_KEY;
+	iowrite32(reg, wdt_base + WDT_REG_IRQ_EN);
 
 	return 0;
 }

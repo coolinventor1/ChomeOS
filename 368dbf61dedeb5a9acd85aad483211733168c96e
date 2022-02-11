@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4bc8b6_8e775f74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-02-11T18:13:29Z",
+      "side": 1,
+      "message": "So should we just drop https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3414377 and this patch?",
+      "revId": "368dbf61dedeb5a9acd85aad483211733168c96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

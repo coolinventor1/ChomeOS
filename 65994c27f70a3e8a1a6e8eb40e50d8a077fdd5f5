@@ -34,6 +34,24 @@
       "parentUuid": "cae6540b_7a243a49",
       "revId": "65994c27f70a3e8a1a6e8eb40e50d8a077fdd5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0850036_9c228aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-02-12T03:05:57Z",
+      "side": 1,
+      "message": "As it turns out, the double free was re-removed in https://crrev.com/c/3414393.\n\nBut that said, by dropping this patch, I can drop that other one as well.",
+      "parentUuid": "a9ffd27b_c7d6fefd",
+      "revId": "65994c27f70a3e8a1a6e8eb40e50d8a077fdd5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

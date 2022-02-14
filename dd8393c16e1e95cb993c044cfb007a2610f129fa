@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d109f9a0_05aef351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-02-14T18:16:45Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#configuration-changes\n\n\"When a commit involves configuration changes, make sure that any code changes are separated out into a different commit. The configuration commit should contain only changes to files within the chromeos/config directory tree.\"\n\nIt\u0027s OK if the \u0027olddefconfig\u0027 normalization isn\u0027t clean between CLs; just make sure the batch of CLs is normalized (at least, that you didn\u0027t cause any new issues) by the end.",
+      "revId": "dd8393c16e1e95cb993c044cfb007a2610f129fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

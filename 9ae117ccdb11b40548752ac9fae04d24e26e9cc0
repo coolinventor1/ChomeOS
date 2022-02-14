@@ -248,6 +248,24 @@
       "parentUuid": "f199297b_d1913244",
       "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72fbbfee_e12b7ee8",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-02-14T23:34:11Z",
+      "side": 1,
+      "message": "\u003e \u003e We could use KVM_HC_SYSTEM_S2IDLE_PREPARE to forbid such case. Does it meant we need IRQs to go through crosvm and have control on injecting? What do you think?\n\u003e \n\u003e Not sure if there would be some real time penalty if all vIRQs go through Crosvm.\n\nNot all, just the the ones which are wakeup-capable. I assume all such should be connected to IOAPIC pins and split irqchip would fit. But this is sth we can consider in future, if ever needed.\n\n\u003e If we see the issue from a different angle: L0 can\u0027t be in s2idle if L1 is active, it seems it\u0027s easier to handle by adding guest_s2idle_state in L0 kernel:\n\u003e \n\u003e - guest_s2idle_state is initialised as S2IDLE_STATE_NONE. This implies that \"echo freeze \u003e /sys/power/state\" from L0 is ignored.\n\u003e \n\u003e - Do KVM_HC_SYSTEM_S2IDLE_ENTER as it-is, or move it before \"for (;;)\", which I prefer, but functionally, it doesn\u0027t make any difference in this approach.\n\u003e \n\u003e - In addition to sending KVM_SYSTEM_EVENT_S2IDLE to Crosvm, L0 sets guest_s2idle_state to S2IDLE_STATE_ENTER.\n\u003e \n\u003e - When L1 gets out of s2idle loop, it calls KVM_HC_SYSTEM_S2IDLE_EXIT (same hypercall with different a0 argument)\n\u003e \n\u003e - L0 sets guest_s2idle_state to S2IDLE_STATE_NONE, and cancels ongoing s2idle suspend from L0 if any.\n\u003e \n\u003e - In L0 pm_suspend(), it won\u0027t do s2idle suspend if guest_s2idle_state is not S2IDLE_STATE_NONE. This could kill the s2idle request that was pending on Crosvm which can\u0027t be killed by KVM_HC_SYSTEM_S2IDLE_EXIT. \n\u003e \n\u003e - BTW, the guest_s2idle_state reflects the state of CrOS, so we need to append a \"privileged-vm\" option to CrOS kernel so that only CrOS can issue such hypercalls, or Crosvm needs to issue a KVM ioctl to instruct L0 to ignore hypercalls from non-privileged guests.\n\nMakes sense to me. Lets try your proposal.",
+      "parentUuid": "18ee0ff4_aab99492",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

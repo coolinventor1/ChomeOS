@@ -21,6 +21,7 @@
 #include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
 #include <linux/reset.h>
+#include <linux/string.h>
 
 #include "../pci.h"
 
@@ -141,6 +142,7 @@ struct mtk_pcie_port {
 	struct phy *phy;
 	struct clk_bulk_data *clks;
 	int num_clks;
+	bool compliance_test_enable;
 
 	int irq;
 	u32 saved_irq_state;
@@ -726,6 +728,7 @@ static int mtk_pcie_parse_port(struct mtk_pcie_port *port)
 	struct device *dev = port->dev;
 	struct platform_device *pdev = to_platform_device(dev);
 	struct resource *regs;
+	const char *tmp;
 	int ret;
 
 	regs = platform_get_resource_byname(pdev, IORESOURCE_MEM, "pcie-mac");
@@ -771,6 +774,11 @@ static int mtk_pcie_parse_port(struct mtk_pcie_port *port)
 		dev_err(dev, "failed to get clocks\n");
 		return port->num_clks;
 	}
+
+	port->compliance_test_enable = false;
+	if (!of_property_read_string(dev->of_node, "compliance-test", &tmp))
+		if (!strcmp(tmp, "enable"))
+			port->compliance_test_enable = true;
 
 	return 0;
 }
@@ -824,6 +832,9 @@ err_phy_init:
 
 static void mtk_pcie_power_down(struct mtk_pcie_port *port)
 {
+	if (port->compliance_test_enable)
+		return;
+
 	clk_bulk_disable_unprepare(port->num_clks, port->clks);
 
 	pm_runtime_put_sync(port->dev);
@@ -860,6 +871,9 @@ static int mtk_pcie_setup(struct mtk_pcie_port *port)
 	return 0;
 
 err_setup:
+	if (port->compliance_test_enable)
+		return 0;
+
 	mtk_pcie_power_down(port);
 
 	return err;

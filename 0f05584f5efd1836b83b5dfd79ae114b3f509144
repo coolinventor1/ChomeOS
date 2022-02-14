@@ -16,6 +16,24 @@
       "message": "You should also set vpu-\u003econfig and vpu-\u003econfig_addr back to NULL, so that if a failure occurs, subsequent retries see that the buffer was freed, and correctly reallocate a buffer, instead of using a stale pointer. Same for vpu-\u003ework / vpu-\u003ework_addr.\n\nIn mdp_vpu_shared_mem_free(), it is safe to _not_ clear the pointers, since it is only called when the device is removed. But clearing the pointers would make the operations more correct, and less likely to be a source of bugs if the overall design is altered in the future.",
       "revId": "0f05584f5efd1836b83b5dfd79ae114b3f509144",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e4464b0_55deb15a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2022-02-14T07:17:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4fd630_0c15ea18",
+      "revId": "0f05584f5efd1836b83b5dfd79ae114b3f509144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

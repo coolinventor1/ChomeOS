@@ -230,6 +230,24 @@
       "parentUuid": "cd1c4dcf_7e0bf309",
       "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ee0ff4_aab99492",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-02-14T22:51:22Z",
+      "side": 1,
+      "message": "Thank you very much for the discussion. It seems it\u0027s clearer now.\n\n\u003e Actually, this should never happen because GPE6E (not wakeup-capable) will not send netlink event to crosvm. (But this reminds that we need to configure guest IRQ wakeup-capable on host too in order to wake up L0 first).\n\nYes, thank you for the explanation. But no matter how we control the injection of vIRQs, we still need to honor the infinite loop in s2idle_loop() that it might happen that an injected wakeup armed IRQ for whatever reason, can\u0027t wake the guest up and L1 remains in s2idle state.\n\n\u003e I don\u0027t understand this one. Can you please elaborate?\n\nSorry for some typos in that. My idea was it\u0027s very difficult for Crosvm to reliably control vIRQ injection based on the wakeup source knowledge, and with some assumptions of what L1 kernel could do with the injected vIRQs.\n\n\u003e Therefore, the message we emitted from L1 should be clear: kernel is going to suspend. \n\nMy understanding is, we are supposed to request L0 to start a s2idle suspend \"after\" L1 suspends. Since we can\u0027t really do it \"after\" L1 suspends, instead we do it as L1 is approaching s2idle suspend. In another word, we are not requesting s2idle because L1 CPUs are going to be idle. So it seems conceptually we don\u0027t have to issue a second hypercall within s2ilde_loop().\n \n\u003e We could use KVM_HC_SYSTEM_S2IDLE_PREPARE to forbid such case. Does it meant we need IRQs to go through crosvm and have control on injecting? What do you think?\n\nNot sure if there would be some real time penalty if all vIRQs go through Crosvm.\n\n\u003e I would rather prevent from such situation instead of cancelling. We could use KVM_HC_SYSTEM_S2IDLE_PREPARE to forbid such case. Does it meant we need IRQs to go through crosvm and have control on injecting? What do you think?\n\nSorry I don\u0027t really understand the difference between this PREPARE and ENTER hypercall.  \n\nBut I\u0027m thinking about the potential challenges of preventing \"wake up L1 before L0 suspends\" from happening by controlling vIRQ injection:\n\n- if the user puts the system to sleep but he/she changes his idea quickly and tries to abort the suspend by clicking the mouse or hitting the keyboard, it might not be a good user experience if we ignore these wakeup IRQs.\n\n- if the not-forwarded IRQ is level-triggered, not sure if it could complicate the interrupt handling and forwarding.\n\nIf we see the issue from a different angle: L0 can\u0027t be in s2idle if L1 is active, it seems it\u0027s easier to handle by adding guest_s2idle_state in L0 kernel:\n\n- guest_s2idle_state is initialised as S2IDLE_STATE_NONE. This implies that \"echo freeze \u003e /sys/power/state\" from L0 is ignored.\n\n- Do KVM_HC_SYSTEM_S2IDLE_ENTER as it-is, or move it before \"for (;;)\", which I prefer, but functionally, it doesn\u0027t make any difference in this approach.\n\n- In addition to sending KVM_SYSTEM_EVENT_S2IDLE to Crosvm, L0 sets guest_s2idle_state to S2IDLE_STATE_ENTER.\n\n- When L1 gets out of s2idle loop, it calls KVM_HC_SYSTEM_S2IDLE_EXIT (same hypercall with different a0 argument)\n\n- L0 sets guest_s2idle_state to S2IDLE_STATE_NONE, and cancels ongoing s2idle suspend from L0 if any.\n\n- In L0 pm_suspend(), it won\u0027t do s2idle suspend if guest_s2idle_state is not S2IDLE_STATE_NONE. This could kill the s2idle request that was pending on Crosvm which can\u0027t be killed by KVM_HC_SYSTEM_S2IDLE_EXIT. \n\n- BTW, the guest_s2idle_state reflects the state of CrOS, so we need to append a \"privileged-vm\" option to CrOS kernel so that only CrOS can issue such hypercalls, or Crosvm needs to issue a KVM ioctl to instruct L0 to ignore hypercalls from non-privileged guests.",
+      "parentUuid": "f199297b_d1913244",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

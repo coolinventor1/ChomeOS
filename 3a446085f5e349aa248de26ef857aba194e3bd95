@@ -16,6 +16,24 @@
       "message": "Though mediatek platform will only have mt8186 using mali GPU on 5.15 kernel, I wonder if we want to use platform pm callbacks similar to CL:2847956.\n\n",
       "revId": "3a446085f5e349aa248de26ef857aba194e3bd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b71d1ebf_95adc24e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-02-14T09:40:48Z",
+      "side": 1,
+      "message": "Filed b:219427638",
+      "parentUuid": "6d1330b9_ccf1b413",
+      "revId": "3a446085f5e349aa248de26ef857aba194e3bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "please link to a bug:\n\nBUG\u003db:126008328\nTEST\u003demerge-corsola chromeos-kernel-5_15",
       "revId": "98fff92c0223792038432333479bef5cf98bc821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7d68ec_e3912f22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2022-02-14T07:19:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1084ff27_e4698988",
+      "revId": "98fff92c0223792038432333479bef5cf98bc821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

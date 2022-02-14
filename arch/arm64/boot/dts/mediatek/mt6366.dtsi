@@ -12,7 +12,7 @@
 		#interrupt-cells = <2>;
 
 		mt6358codec: mt6358codec {
-			compatible = "mediatek,mt6358-sound";
+			compatible = "mediatek,mt6366-sound";
 			Avdd-supply = <&mt6358_vaud28_reg>;
 		};
 

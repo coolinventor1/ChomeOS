@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac999dd_aa9f7e04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-02-14T07:46:40Z",
+      "side": 1,
+      "message": "This is UPSTREAM: https://github.com/torvalds/linux/commit/1386801acc5b8df63ba36f79810947d95fab84e8",
+      "revId": "4977c13335118c862bf76a5cbfd2e1a3e0986721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,16 @@
 	};
 };
 
+&disp_dpi {
+	ports {
+		port {
+			dpi_out: endpoint {
+				remote-endpoint = <&anx7625_dp_in>;
+			};
+		};
+	};
+};
+
 &i2c0 {
 	clock-frequency = <400000>;
 

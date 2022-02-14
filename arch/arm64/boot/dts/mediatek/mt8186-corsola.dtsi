@@ -1227,3 +1227,4 @@
 };
 
 #include <arm/cros-ec-keyboard.dtsi>
+#include <arm/cros-ec-sbs.dtsi>

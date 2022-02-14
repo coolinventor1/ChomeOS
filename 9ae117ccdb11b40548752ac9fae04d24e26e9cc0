@@ -212,6 +212,24 @@
       "parentUuid": "47ca38f4_1e726008",
       "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f199297b_d1913244",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-02-14T11:03:05Z",
+      "side": 1,
+      "message": "\u003e What if we have three PV hypcalls instead:\n\u003e -\u003e cros_ec_suspend() kvm_hypercall1(KVM_HC_SYSTEM_S2IDLE_PREPARE)\n\u003e -\u003e s2idle_enter() kvm_hypercall1(KVM_HC_SYSTEM_S2IDLE_ENTER) AS-IS-NOW\n\u003e -\u003e cros_ec_resume() kvm_hypercall1(KVM_HC_SYSTEM_S2IDLE_EXIT)\n\nNOTE. Additional hypcalls do not have to be placed in cros_ec_suspend/cros_ec_resume. The main idea is to have it before/after s2idle_loop loop.",
+      "parentUuid": "cd1c4dcf_7e0bf309",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23513217_09a0d0dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2022-02-14T07:07:21Z",
+      "side": 1,
+      "message": "oh. when I update this in gerrit, all the above patches don\u0027t rebase automatically.\nI will update again.",
+      "revId": "a26fab4972ae1d410d3c17dd914ad4424d59efaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

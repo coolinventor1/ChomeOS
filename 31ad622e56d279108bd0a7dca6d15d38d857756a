@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5769acf_67642dbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2022-02-14T14:22:38Z",
+      "side": 1,
+      "message": "LGTM, I will upstream the patch",
+      "revId": "31ad622e56d279108bd0a7dca6d15d38d857756a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

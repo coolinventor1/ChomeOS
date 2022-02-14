@@ -1115,6 +1115,7 @@ static bool btmtksdio_sdio_wakeup(struct hci_dev *hdev)
 {
 	struct btmtksdio_dev *bdev = hci_get_drvdata(hdev);
 	bool may_wakeup = device_may_wakeup(bdev->dev);
+	int err;
 	const struct btmtk_wakeon bt_awake = {
 		.mode = 0x1,
 		.gpo = 0,
@@ -1128,10 +1129,13 @@ static bool btmtksdio_sdio_wakeup(struct hci_dev *hdev)
 
 		skb =  __hci_cmd_sync(hdev, 0xfc27, sizeof(bt_awake),
 				      &bt_awake, HCI_CMD_TIMEOUT);
-		if (IS_ERR(skb))
+		if (IS_ERR(skb)) {
+			err = PTR_ERR(skb);
+			bt_dev_err(hdev, "Failed to send sdio wakeup by eint command (%d)", err);
 			may_wakeup = false;
-
-		kfree_skb(skb);
+		} else {
+			kfree_skb(skb);
+		}
 	}
 
 	return !may_wakeup;

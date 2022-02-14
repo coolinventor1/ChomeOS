@@ -328,6 +328,13 @@
 		};
 	};
 
+	gsc_ap_int_odl: gsc_ap_int_odl {
+		pins1 {
+			pinmux = <PINMUX_GPIO15__FUNC_GPIO15>;
+			input-enable;
+		};
+	};
+
 	i2c0_pins: i2c0{
 		pins_bus {
 			pinmux = <PINMUX_GPIO128__FUNC_SDA0>,
@@ -641,12 +648,16 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&spi_pins_2>;
 	mediatek,pad-select = <0>;
-	status = "disabled";
+	status = "okay";
 
-	spidev2: spi@0 {
-		compatible = "mediatek,spi-mt65xx-test";
+	cr50: cr50@0 {
+		compatible = "google,cr50";
 		reg = <0>;
 		spi-max-frequency = <1000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&gsc_ap_int_odl>;
+		interrupt-parent = <&pio>;
+		interrupts = <15 IRQ_TYPE_EDGE_RISING>;
 	};
 };
 

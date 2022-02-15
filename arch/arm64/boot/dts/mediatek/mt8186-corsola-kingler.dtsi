@@ -122,6 +122,7 @@
 		interrupts = <8 IRQ_TYPE_LEVEL_LOW>;
 		enable-gpios = <&pio 176 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 177 GPIO_ACTIVE_HIGH>;
+		hpd_gpios = <&pio 10 GPIO_ACTIVE_HIGH>;
 		vdd10-supply = <&pp1100_dpbrdg>;
 		vdd18-supply = <&pp1800_dpbrdg_dx>;
 		vdd33-supply = <&pp3300_dpbrdg_dx>;
@@ -235,6 +236,10 @@
 			pinmux = <PINMUX_GPIO8__FUNC_GPIO8>;
 			input-enable;
 			bias-pull-up;
+		};
+		hpd {
+			pinmux = <PINMUX_GPIO10__FUNC_GPIO10>;
+			bias-disable;
 		};
 	};
 };

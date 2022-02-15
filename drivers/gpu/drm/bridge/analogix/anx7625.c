@@ -1126,6 +1126,20 @@ static void anx7625_init_gpio(struct anx7625_data *platform)
 		platform->pdata.gpio_reset = NULL;
 	}
 
+	platform->pdata.gpio_hpd =
+		devm_gpiod_get_optional(dev, "hpd", 0);
+	if (IS_ERR_OR_NULL(platform->pdata.gpio_hpd)) {
+		DRM_DEV_DEBUG_DRIVER(dev, "no hpd gpio found\n");
+		platform->pdata.gpio_hpd = NULL;
+	}
+#if 0
+	platform->pdata.gpio_intr =
+		devm_gpiod_get_optional(dev, "intr", GPIOD_OUT_LOW);
+	if (IS_ERR_OR_NULL(platform->pdata.gpio_intr)) {
+		DRM_DEV_DEBUG_DRIVER(dev, "no intr gpio found\n");
+		platform->pdata.gpio_intr = NULL;
+	}
+#endif
 	if (platform->pdata.gpio_p_on && platform->pdata.gpio_reset) {
 		platform->pdata.low_power_mode = 1;
 		DRM_DEV_DEBUG_DRIVER(dev, "low power mode, pon %d, reset %d.\n",
@@ -1301,6 +1315,7 @@ static void anx7625_work_func(struct work_struct *work)
 						struct anx7625_data, work);
 
 	mutex_lock(&ctx->lock);
+	printk("anx7625_work_func enter\n");
 
 	if (pm_runtime_suspended(&ctx->client->dev))
 		goto unlock;
@@ -1319,6 +1334,10 @@ unlock:
 static irqreturn_t anx7625_intr_hpd_isr(int irq, void *data)
 {
 	struct anx7625_data *ctx = (struct anx7625_data *)data;
+	int hpd = gpiod_get_value(ctx->pdata.gpio_hpd);
+	int intr = 0; //gpiod_get_value(ctx->pdata.gpio_intr);
+
+	printk("rex, anx7625_intr_hpd_isr, hpd=%d intr=%d\n", hpd, intr);
 
 	queue_work(ctx->workqueue, &ctx->work);
 
@@ -1398,13 +1417,13 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 			state->alt->mode == USB_TYPEC_DP_MODE);
 
 	printk("anx7625_usb_mux_set 1: ctx->typec_ports[0/1].has_dp=%d %d\n", ctx->typec_ports[0].has_dp, ctx->typec_ports[1].has_dp);
-
+#if 1
 	if (ctx->typec_ports[0].has_dp == 0)
 		ctx->typec_ports[1].has_dp = 1;
 
 	if (ctx->typec_ports[0].has_dp == 1)
 		ctx->typec_ports[1].has_dp = 0;
-
+#endif
 	new_has_dp = ctx->typec_ports[0].has_dp || ctx->typec_ports[1].has_dp;
 	printk("anx7625_usb_mux_set 2: ctx->typec_ports[0/1].has_dp=%d %d\n", ctx->typec_ports[0].has_dp, ctx->typec_ports[1].has_dp);
 	/* dp on, power on first */

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b781bb5_496819d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2022-02-15T05:47:48Z",
+      "side": 1,
+      "message": "Thanks. Could you file a bug to remove the use of those symbols in gen3 and assign to Gjorgji?",
+      "parentUuid": "056a76ab_f6b5425b",
+      "revId": "0101acb054afd85ed16b6f5c7eeeba14f1878e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "080e2c0e_97378831",

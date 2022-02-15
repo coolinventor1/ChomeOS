@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6840941_7ba386c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-02-15T01:31:42Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi,\n\nWhether this fail will influence the patch to be merged?\n\n-- Automated message --\n\nHi Yunfei Dong,\nThank you for your patch, I had a capital time reading through it! Here is some\nfeedback for you.\n\n------------------\n\nThe following issue was found with your patch:\n\nYour commit message is missing the following required field(s):\n    Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e Want to retry?\n\nIf you suspect the issue(s) found are a result of a bug in this review script",
+      "revId": "db5784acac74b1b29524b730c82c20047bb16d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

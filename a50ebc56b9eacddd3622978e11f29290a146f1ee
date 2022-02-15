@@ -52,7 +52,24 @@
       "parentUuid": "2df4ffd3_eadcbb25",
       "revId": "a50ebc56b9eacddd3622978e11f29290a146f1ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff77ebc_f5c4a907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-02-15T09:19:13Z",
+      "side": 1,
+      "message": "I want to land the irq and the clock changes first, to identify if there is any startup bugs introduced by the modularisation.",
+      "parentUuid": "5e7381fe_b2bee32e",
+      "revId": "a50ebc56b9eacddd3622978e11f29290a146f1ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
-  ],
-  "submitRequirementResults": []
+  ]
 }

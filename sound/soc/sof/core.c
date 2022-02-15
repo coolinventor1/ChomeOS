@@ -176,16 +176,18 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 
 	sof_set_fw_state(sdev, SOF_FW_BOOT_PREPARE);
 
+	/* TO-DO: hack */
 	/* check machine info */
-	ret = sof_machine_check(sdev);
+	// ret = sof_machine_check(sdev);
 	if (ret < 0) {
 		dev_err(sdev->dev, "error: failed to get machine info %d\n",
 			ret);
 		goto dsp_err;
 	}
 
+	/* TO-DO: hack */
 	/* set up platform component driver */
-	snd_sof_new_platform_drv(sdev);
+	//snd_sof_new_platform_drv(sdev);
 
 	/* register any debug/trace capabilities */
 	ret = snd_sof_dbg_init(sdev);
@@ -232,6 +234,7 @@ static int sof_probe_continue(struct snd_sof_dev *sdev)
 	}
 
 	if (sof_debug_check_flag(SOF_DBG_ENABLE_TRACE)) {
+		dev_warn(sdev->dev, "[TH] init DMA trace\n");
 		sdev->dtrace_is_supported = true;
 
 		/* init DMA trace */

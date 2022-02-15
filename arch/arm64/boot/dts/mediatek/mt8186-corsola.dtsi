@@ -1444,6 +1444,10 @@
 	};
 };
 
+&adsp {
+	status = "okay";
+};
+
 &scp {
 	memory-region = <&scp_mem_reserved>;
 	status = "okay";

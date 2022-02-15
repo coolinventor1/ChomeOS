@@ -2134,6 +2134,7 @@
 			power-domains = <&spm MT8186_POWER_DOMAIN_ADSP_TOP>;
 			mbox-names = "mbox0", "mbox1";
 			mboxes = <&adsp_mailbox0>, <&adsp_mailbox1>;
+			status = "disabled";
 		};
 
 		adsp_mailbox0: mailbox@0x10686000 {

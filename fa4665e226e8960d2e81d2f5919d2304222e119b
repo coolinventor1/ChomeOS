@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "966418db_30293b8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2022-02-15T04:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6ee46ef_f301c49a",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "fa4665e226e8960d2e81d2f5919d2304222e119b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cad3f3ba_a13c3a16",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-02-09T17:47:02Z",
       "side": 1,
       "message": "Please add Signed-off-by line with your contact info along with BUG and TEST here and elsewhere in this series. Thanks.",
+      "revId": "fa4665e226e8960d2e81d2f5919d2304222e119b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76fb14ba_1fd32a4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2022-02-15T04:03:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cad3f3ba_a13c3a16",
       "revId": "fa4665e226e8960d2e81d2f5919d2304222e119b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

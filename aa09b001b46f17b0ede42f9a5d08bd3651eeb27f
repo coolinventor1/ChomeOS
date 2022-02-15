@@ -33,6 +33,24 @@
       "message": "why this file? That enables even for AMD platforms (and wastes disk space where it isn\u0027t used). See kernel 5.10, where we only have it enabled for the Intel configs:\n\nhttps://source.chromium.org/chromium/chromiumos/third_party/kernel/+/chromeos-5.10:chromeos/config/x86_64/chromeos-intel-pineview.flavour.config;l\u003d53;drc\u003d1472d9d256d57131a6287ace2d69c22870cb3175",
       "revId": "aa09b001b46f17b0ede42f9a5d08bd3651eeb27f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724509a6_0a4e031a",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-02-15T00:29:00Z",
+      "side": 1,
+      "message": "although, I guess this varies over time, depending on who\u0027s shipping what. See kernel 5.4, where it *did* make it into the common.config:\n\nhttps://source.chromium.org/chromium/chromiumos/third_party/kernel/+/chromeos-5.4:chromeos/config/x86_64/common.config;l\u003d84;drc\u003d1c02ab51320c81001ef26eb084a7d951867811d0",
+      "parentUuid": "855426ec_e08b69d2",
+      "revId": "aa09b001b46f17b0ede42f9a5d08bd3651eeb27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

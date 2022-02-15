@@ -16,6 +16,23 @@
       "message": "Add the hashtag as well ?",
       "revId": "aa09b001b46f17b0ede42f9a5d08bd3651eeb27f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855426ec_e08b69d2",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-02-15T00:27:42Z",
+      "side": 1,
+      "message": "why this file? That enables even for AMD platforms (and wastes disk space where it isn\u0027t used). See kernel 5.10, where we only have it enabled for the Intel configs:\n\nhttps://source.chromium.org/chromium/chromiumos/third_party/kernel/+/chromeos-5.10:chromeos/config/x86_64/chromeos-intel-pineview.flavour.config;l\u003d53;drc\u003d1472d9d256d57131a6287ace2d69c22870cb3175",
+      "revId": "aa09b001b46f17b0ede42f9a5d08bd3651eeb27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

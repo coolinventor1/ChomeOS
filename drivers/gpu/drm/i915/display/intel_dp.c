@@ -4848,6 +4848,44 @@ static void intel_dp_modeset_retry_work_fn(struct work_struct *work)
 	drm_kms_helper_hotplug_event(connector->dev);
 }
 
+/* Copied from drm/drm_edid.c */
+static u32 edid_extract_panel_id(const struct edid *edid)
+{
+	/*
+	 * We represent the ID as a 32-bit number so it can easily be compared
+	 * with "==".
+	 *
+	 * NOTE that we deal with endianness differently for the top half
+	 * of this ID than for the bottom half. The bottom half (the product
+	 * id) gets decoded as little endian by the EDID_PRODUCT_ID because
+	 * that's how everyone seems to interpret it. The top half (the mfg_id)
+	 * gets stored as big endian because that makes
+	 * drm_edid_encode_panel_id() and drm_edid_decode_panel_id() easier
+	 * to write (it's easier to extract the ASCII). It doesn't really
+	 * matter, though, as long as the number here is unique.
+	 */
+	return (u32)edid->mfg_id[0] << 24   |
+	       (u32)edid->mfg_id[1] << 16   |
+	       (u32)EDID_PRODUCT_ID(edid);
+}
+
+
+/*
+ * NOTE: edid_decode: 00 ff ff ff ff ff ff 00 09 e5 76 0a 00 00 00 00
+ *                                            || || \\ //
+ *                                            || ||  \X/
+ *                                            || ||  /X\
+ *                                            || || // \\
+ *                                            09 e5 0a 76
+*/
+static const u32 PSR2_FLICKER_PANEL_LIST[] = {
+	0x09e50a76, /* BOE NE135GXM-N61 */
+	0x26cf34d2, /* IVO X135NV42 */
+	0x06afdd9e, /* AUO B140QAN03.2 */
+	0x06afd291, /* AUO B140UAN02.1 */
+	0x30e406ed, /* LGD LP140WU1-SPB2 */
+};
+
 bool
 intel_dp_init_connector(struct intel_digital_port *dig_port,
 			struct intel_connector *intel_connector)
@@ -4859,7 +4897,7 @@ intel_dp_init_connector(struct intel_digital_port *dig_port,
 	struct drm_i915_private *dev_priv = to_i915(dev);
 	enum port port = intel_encoder->port;
 	enum phy phy = intel_port_to_phy(dev_priv, port);
-	int type;
+	int type, i;
 
 	/* Initialize the work for modeset in case of link train failure */
 	INIT_WORK(&intel_connector->modeset_retry_work,
@@ -4943,6 +4981,14 @@ intel_dp_init_connector(struct intel_digital_port *dig_port,
 		intel_dp_aux_fini(intel_dp);
 		intel_dp_mst_encoder_cleanup(dig_port);
 		goto fail;
+	}
+	/* disable PSR2 on panels that flicker */
+	else if (intel_dp_is_edp(intel_dp) && intel_connector->edid) {
+		for (i = 0; i < ARRAY_SIZE(PSR2_FLICKER_PANEL_LIST); i++) {
+			if (PSR2_FLICKER_PANEL_LIST[i] == edid_extract_panel_id(intel_connector->edid)) {
+				intel_dp->psr.debug = I915_PSR_DEBUG_FORCE_PSR1;
+			}
+		}
 	}
 
 	intel_dp_add_properties(intel_dp, connector);

@@ -34,6 +34,46 @@
       "parentUuid": "6d1330b9_ccf1b413",
       "revId": "3a446085f5e349aa248de26ef857aba194e3bd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccfe0fa1_87205fdd",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-02-15T05:01:47Z",
+      "side": 1,
+      "message": "Do we really need this?  I don\u0027t know in what situation \n\n  kbdev-\u003enum_pm_domains !\u003d ARRAY_SIZE(kbdev-\u003epm_domain_devs)\n\ncould happen. (DT misconfiguration?)\n\nIf this is needed, make it consistent using either `WARN()` or `if () { dev_err() }`",
+      "revId": "3a446085f5e349aa248de26ef857aba194e3bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8033d22_26d740c2",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-02-15T05:01:47Z",
+      "side": 1,
+      "message": "missing err code",
+      "range": {
+        "startLine": 130,
+        "startChar": 44,
+        "endLine": 130,
+        "endChar": 45
+      },
+      "revId": "3a446085f5e349aa248de26ef857aba194e3bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

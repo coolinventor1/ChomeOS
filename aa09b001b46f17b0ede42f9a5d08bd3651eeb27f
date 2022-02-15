@@ -87,6 +87,24 @@
       "parentUuid": "a6b23a57_ae87cf27",
       "revId": "aa09b001b46f17b0ede42f9a5d08bd3651eeb27f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89822d3a_1dc0219d",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2022-02-15T03:20:44Z",
+      "side": 1,
+      "message": "Sorry, I thought I added the change there. Now, it\u0027s done :)",
+      "parentUuid": "d3f24dd5_9b2cab6e",
+      "revId": "aa09b001b46f17b0ede42f9a5d08bd3651eeb27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

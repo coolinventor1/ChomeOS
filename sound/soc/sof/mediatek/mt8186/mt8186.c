@@ -293,6 +293,17 @@ static int adsp_shared_base_ioremap(struct platform_device *pdev, void *data)
 	return 0;
 }
 
+static int mt8186_run(struct snd_sof_dev *sdev)
+{
+	u32 adsp_bootup_addr;
+
+	adsp_bootup_addr = SRAM_PHYS_BASE_FROM_DSP_VIEW;
+	dev_err(sdev->dev, "HIFIxDSP boot from base : 0x%08X\n", adsp_bootup_addr);
+	sof_hifixdsp_boot_sequence(sdev, adsp_bootup_addr);
+
+	return 0;
+}
+
 static int mt8186_dsp_probe(struct snd_sof_dev *sdev)
 {
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
@@ -407,6 +418,9 @@ static int mt8186_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 	int ret;
 
+	/* stall and reset dsp */
+	sof_hifixdsp_shutdown(sdev);
+
 	/* power down adsp sram */
 	ret = adsp_sram_power_on(&pdev->dev, false);
 	if (ret) {
@@ -457,6 +471,9 @@ static const struct snd_sof_dsp_ops sof_mt8186_ops = {
 	.probe		= mt8186_dsp_probe,
 	.remove		= mt8186_dsp_remove,
 
+	/* DSP core boot */
+	.run		= mt8186_run,
+
 	/* Block IO */
 	.block_read	= sof_block_read,
 	.block_write	= sof_block_write,
@@ -478,6 +495,11 @@ static const struct snd_sof_dsp_ops sof_mt8186_ops = {
 
 	/* misc */
 	.get_bar_index	= mt8186_get_bar_index,
+
+	/* module loading */
+	.load_module	= snd_sof_parse_module_memcpy,
+	/* firmware loading */
+	.load_firmware	= snd_sof_load_firmware_memcpy,
 
 	/* Firmware ops */
 	.dsp_arch_ops = &sof_xtensa_arch_ops,

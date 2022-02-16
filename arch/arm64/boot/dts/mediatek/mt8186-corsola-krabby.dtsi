@@ -30,9 +30,54 @@
 };
 
 &cros_ec {
-	usbc_extcon: extcon0 {
-		compatible = "google,extcon-usbc-cros-ec";
-		google,usb-port-id = <0>;
+	typec {
+		compatible = "google,cros-ec-typec";
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		usb_c0: connector@0 {
+			compatible = "usb-c-connector";
+			reg = <0>;
+			label = "left";
+			power-role = "dual";
+			data-role = "host";
+			try-power-role = "source";
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@1 {
+					reg = <1>;
+
+					typec_port0: endpoint {
+						remote-endpoint = <&ite_typec0>;
+					};
+				};
+			};
+		};
+
+		usb_c1: connector@1 {
+			compatible = "usb-c-connector";
+			reg = <1>;
+			label = "right";
+			power-role = "dual";
+			data-role = "host";
+			try-power-role = "source";
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@1 {
+					reg = <1>;
+
+					typec_port1: endpoint {
+						remote-endpoint = <&ite_typec1>;
+					};
+				};
+			};
+		};
 	};
 };
 
@@ -157,7 +202,6 @@
 		pwr18-supply = <&pp1800_dpbrdg_dx>;
 		reset-gpios = <&pio 177 0>;
 		hpd-gpios = <&pio 10 0>;
-		extcon = <&usbc_extcon>;
 		no-laneswap;
 		max-lane-count = <2>;
 		max-dpi-pixel-clock = <150000>;
@@ -165,6 +209,30 @@
 		port {
 			it6505_in: endpoint {
 				remote-endpoint = <&dpi_out>;
+			};
+		};
+
+		ite_mux0 {
+			compatible = "typec-mode-switch";
+			reg = <0>;
+			accessory;
+
+			port {
+				ite_typec0: endpoint {
+					remote-endpoint = <&typec_port0>;
+				};
+			};
+		};
+
+		ite_mux1 {
+			compatible = "typec-mode-switch";
+			reg = <1>;
+			accessory;
+
+			port {
+				ite_typec1: endpoint {
+					remote-endpoint = <&typec_port1>;
+				};
 			};
 		};
 	};

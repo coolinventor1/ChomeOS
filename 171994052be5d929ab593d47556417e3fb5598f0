@@ -34,6 +34,24 @@
       "parentUuid": "724397e0_c7ec04e7",
       "revId": "171994052be5d929ab593d47556417e3fb5598f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b077a4a_d324ac4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1169769
+      },
+      "writtenOn": "2022-02-16T23:22:36Z",
+      "side": 1,
+      "message": "I\u0027d be very happy if these fixed the problem for you, but unfortunately as far as I know they don\u0027t fix any use-after-frees --- if they had I would have backported them.  The race conditions in the commit messages refer to other things, like a mountpoint being unmounted when it shouldn\u0027t be.  If these don\u0027t help, you might want to look at wider potential causes, maybe even outside the filesystem layer, that could be causing memory corruption. (Do you see anything with KASAN enabled?)",
+      "parentUuid": "a5ff8315_cfb3f5b9",
+      "revId": "171994052be5d929ab593d47556417e3fb5598f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

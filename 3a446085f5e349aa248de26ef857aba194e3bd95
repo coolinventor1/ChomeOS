@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead7b6e4_19c02d8b",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2022-02-16T06:58:47Z",
+      "side": 1,
+      "message": "I will provide a fixup for that later. Sorry for that.",
+      "parentUuid": "ef025f45_6d1f7d09",
+      "revId": "3a446085f5e349aa248de26ef857aba194e3bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8033d22_26d740c2",
@@ -132,6 +150,30 @@
       "side": 1,
       "message": "Oh interesting, didn\u0027t know that we can write `e1 ? : e3` and return `e1` when it\u0027s true. I thought only `e1 ? e2 : e3` would work. Never mind then.",
       "parentUuid": "c8bee0e5_bde1a6c6",
+      "range": {
+        "startLine": 130,
+        "startChar": 44,
+        "endLine": 130,
+        "endChar": 45
+      },
+      "revId": "3a446085f5e349aa248de26ef857aba194e3bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81515761_288be4d4",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2022-02-16T06:58:47Z",
+      "side": 1,
+      "message": "I believe it should be fine. Thanks",
+      "parentUuid": "c94a71ff_864fa903",
       "range": {
         "startLine": 130,
         "startChar": 44,

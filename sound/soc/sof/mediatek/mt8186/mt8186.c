@@ -25,6 +25,7 @@
 #include "../../sof-audio.h"
 #include "../adsp_helper.h"
 #include "mt8186.h"
+#include "mt8186-clk.h"
 
 static int mt8186_get_mailbox_offset(struct snd_sof_dev *sdev)
 {
@@ -329,9 +330,22 @@ static int mt8186_dsp_probe(struct snd_sof_dev *sdev)
 
 	sdev->bar[DSP_REG_BAR] = priv->adsp->va_cfgreg;
 
+	ret = mt8186_adsp_init_clock(sdev);
+	if (ret) {
+		dev_err(sdev->dev, "mt8186_adsp_init_clock failed\n");
+		return -EINVAL;
+	}
+
+	ret = adsp_clock_on(sdev);
+	if (ret) {
+		dev_err(sdev->dev, "adsp_clock_on fail!\n");
+		return -EINVAL;
+	}
+
 	ret = adsp_sram_power_on(sdev->dev, true);
 	if (ret) {
 		dev_err(sdev->dev, "adsp_sram_power_on fail!\n");
+		goto exit_clk_disable;
 	}
 
 	ret = adsp_memory_remap_init(&pdev->dev, priv->adsp);
@@ -400,6 +414,8 @@ exit_pdev_unregister:
 	platform_device_unregister(priv->ipc_dev);
 err_adsp_sram_power_off:
 	adsp_sram_power_on(&pdev->dev, false);
+exit_clk_disable:
+	adsp_clock_off(sdev);
 
 	return ret;
 }
@@ -409,6 +425,7 @@ static int mt8186_dsp_remove(struct snd_sof_dev *sdev)
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 
 	adsp_sram_power_on(&pdev->dev, false);
+	adsp_clock_off(sdev);
 
 	return 0;
 }
@@ -428,12 +445,20 @@ static int mt8186_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 		return ret;
 	}
 
-	return 0;
+	/* turn off adsp clock */
+	return adsp_clock_off(sdev);
 }
 
 static int mt8186_dsp_resume(struct snd_sof_dev *sdev)
 {
 	int ret;
+
+	/* turn on adsp clock */
+	ret = adsp_clock_on(sdev);
+	if (ret) {
+		dev_err(sdev->dev, "adsp_clock_on fail!\n");
+		return ret;
+	}
 
 	/* power on adsp sram */
 	ret = adsp_sram_power_on(sdev->dev, true);

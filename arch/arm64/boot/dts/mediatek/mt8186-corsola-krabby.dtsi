@@ -159,6 +159,8 @@
 		hpd-gpios = <&pio 10 0>;
 		extcon = <&usbc_extcon>;
 		no-laneswap;
+		max-lane-count = <2>;
+		max-dpi-pixel-clock = <150000>;
 
 		port {
 			it6505_in: endpoint {

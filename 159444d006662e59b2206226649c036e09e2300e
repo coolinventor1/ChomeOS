@@ -22,6 +22,30 @@
       },
       "revId": "159444d006662e59b2206226649c036e09e2300e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf5d07a_d67b4b81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-02-16T19:02:09Z",
+      "side": 1,
+      "message": "yes, or 1\u003c\u003c16. Given it is a cherry-pick, I am reluctant to change the comment.",
+      "parentUuid": "90b8aad8_a22da500",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "159444d006662e59b2206226649c036e09e2300e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

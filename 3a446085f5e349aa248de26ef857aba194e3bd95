@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef025f45_6d1f7d09",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-02-16T06:34:42Z",
+      "side": 1,
+      "message": "I was thinking that this can be fixed along with the below comment. Let\u0027s ignore this if no fixup is going to be made.",
+      "parentUuid": "ccfe0fa1_87205fdd",
+      "revId": "3a446085f5e349aa248de26ef857aba194e3bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8033d22_26d740c2",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "Why do we need err here?\nerr should be assign to the return value of PTR_ERR except it is NULL.",
       "parentUuid": "e8033d22_26d740c2",
+      "range": {
+        "startLine": 130,
+        "startChar": 44,
+        "endLine": 130,
+        "endChar": 45
+      },
+      "revId": "3a446085f5e349aa248de26ef857aba194e3bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94a71ff_864fa903",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-02-16T06:34:42Z",
+      "side": 1,
+      "message": "Oh interesting, didn\u0027t know that we can write `e1 ? : e3` and return `e1` when it\u0027s true. I thought only `e1 ? e2 : e3` would work. Never mind then.",
+      "parentUuid": "c8bee0e5_bde1a6c6",
       "range": {
         "startLine": 130,
         "startChar": 44,

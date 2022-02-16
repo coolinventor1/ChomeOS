@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fd8b2f_79271b79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-16T16:30:35Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nkernel/sysctl.c\n\nconflict due to patch chromeos previously cherry-picked. But that\nnew version removed a comment, so remove it in chromeos side too.\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nnet/bridge/br_device.c\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n            (eth-\u003eh_proto \u003d\u003d htons(ETH_P_ARP) ||\n             eth-\u003eh_proto \u003d\u003d htons(ETH_P_RARP)) \u0026\u0026\n            br_opt_get(br, BROPT_NEIGH_SUPPRESS_ENABLED)) {\n||||||| 6b09c9f0e648\n            (eth-\u003eh_proto \u003d\u003d htons(ETH_P_ARP) ||\n             eth-\u003eh_proto \u003d\u003d htons(ETH_P_RARP)) \u0026\u0026\n            br-\u003eneigh_suppress_enabled) {\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n            (eth_hdr(skb)-\u003eh_proto \u003d\u003d htons(ETH_P_ARP) ||\n             eth_hdr(skb)-\u003eh_proto \u003d\u003d htons(ETH_P_RARP)) \u0026\u0026\n            br-\u003eneigh_suppress_enabled) {\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v4.19.230\n\nupstream removes eth so need to get the header from skb but chromeos\n3rd logic check is also slightly different, so just accept the two\neth to eth_hd(skb) changes from upstream.\n",
+      "revId": "1cb7f74fc657682f761289f6b9b71ebe3468572c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

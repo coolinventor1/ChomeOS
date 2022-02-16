@@ -33,6 +33,24 @@
       "message": "I expect upstream might want to see the patch extended to actually handle the port annotation as well, but I think we can land this now.\n\nAre there plans on changing the 5G modem quirk to use this properly as well?",
       "revId": "f7715760eb79f7cd3719c624cd472ee13b630889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8436d95e_59ca4cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-02-16T23:49:55Z",
+      "side": 1,
+      "message": "Thanks Dmitry! Yes, We\u0027ll use this for 5G also. I\u0027ll land a revert for the 5G quirk soon after this lands.",
+      "parentUuid": "317a21a3_64dab488",
+      "revId": "f7715760eb79f7cd3719c624cd472ee13b630889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

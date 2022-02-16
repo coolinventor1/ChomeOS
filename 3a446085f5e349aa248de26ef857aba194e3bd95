@@ -74,6 +74,30 @@
       },
       "revId": "3a446085f5e349aa248de26ef857aba194e3bd95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8bee0e5_bde1a6c6",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2022-02-16T06:18:36Z",
+      "side": 1,
+      "message": "Why do we need err here?\nerr should be assign to the return value of PTR_ERR except it is NULL.",
+      "parentUuid": "e8033d22_26d740c2",
+      "range": {
+        "startLine": 130,
+        "startChar": 44,
+        "endLine": 130,
+        "endChar": 45
+      },
+      "revId": "3a446085f5e349aa248de26ef857aba194e3bd95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

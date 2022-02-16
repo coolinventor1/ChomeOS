@@ -914,6 +914,7 @@ static void xhci_dbc_handle_events(struct work_struct *work)
 	mod_delayed_work(system_wq, &dbc->event_work, 1);
 }
 
+<<<<<<< HEAD   (93fd17 UPSTREAM: media: uvcvideo: Refactor power_line_frequency_con)
 static void xhci_do_dbc_exit(struct xhci_hcd *xhci)
 {
 	unsigned long		flags;
@@ -924,6 +925,54 @@ static void xhci_do_dbc_exit(struct xhci_hcd *xhci)
 	spin_unlock_irqrestore(&xhci->lock, flags);
 }
 
+<<<<<<< PATCH SET (257b29 UPSTREAM: xhci: dbc: create and remove dbc structure in dbgt)
+static int xhci_do_dbc_init(struct xhci_hcd *xhci)
+{
+	u32			reg;
+	struct xhci_dbc		*dbc;
+	unsigned long		flags;
+	void __iomem		*base;
+	int			dbc_cap_offs;
+
+	base = &xhci->cap_regs->hc_capbase;
+	dbc_cap_offs = xhci_find_next_ext_cap(base, 0, XHCI_EXT_CAPS_DEBUG);
+	if (!dbc_cap_offs)
+		return -ENODEV;
+
+	dbc = kzalloc(sizeof(*dbc), GFP_KERNEL);
+	if (!dbc)
+		return -ENOMEM;
+
+	dbc->regs = base + dbc_cap_offs;
+
+	/* We will avoid using DbC in xhci driver if it's in use. */
+	reg = readl(&dbc->regs->control);
+	if (reg & DBC_CTRL_DBC_ENABLE) {
+		kfree(dbc);
+		return -EBUSY;
+	}
+
+	spin_lock_irqsave(&xhci->lock, flags);
+	if (xhci->dbc) {
+		spin_unlock_irqrestore(&xhci->lock, flags);
+		kfree(dbc);
+		return -EBUSY;
+	}
+	xhci->dbc = dbc;
+	spin_unlock_irqrestore(&xhci->lock, flags);
+
+	dbc->xhci = xhci;
+	dbc->dev = xhci_to_hcd(xhci)->self.sysdev;
+	INIT_DELAYED_WORK(&dbc->event_work, xhci_dbc_handle_events);
+	spin_lock_init(&dbc->lock);
+
+	return 0;
+}
+
+=======
+>>>>>>> CHANGE (09c98a UPSTREAM: xhci: dbc: create and remove dbc structure in dbgt)
+=======
+>>>>>>> BASE      (277121 UPSTREAM: xhci: dbc: refactor xhci_dbc_init())
 static ssize_t dbc_show(struct device *dev,
 			struct device_attribute *attr,
 			char *buf)
@@ -983,6 +1032,55 @@ static ssize_t dbc_store(struct device *dev,
 
 static DEVICE_ATTR_RW(dbc);
 
+<<<<<<< PATCH SET (257b29 UPSTREAM: xhci: dbc: create and remove dbc structure in dbgt)
+<<<<<<< HEAD   (93fd17 UPSTREAM: media: uvcvideo: Refactor power_line_frequency_con)
+=======
+struct xhci_dbc *
+xhci_alloc_dbc(struct device *dev, void __iomem *base, const struct dbc_driver *driver)
+{
+	struct xhci_dbc		*dbc;
+	int			ret;
+
+	dbc = kzalloc(sizeof(*dbc), GFP_KERNEL);
+	if (!dbc)
+		return NULL;
+
+	dbc->regs = base;
+	dbc->dev = dev;
+	dbc->driver = driver;
+
+	if (readl(&dbc->regs->control) & DBC_CTRL_DBC_ENABLE)
+		return NULL;
+
+	INIT_DELAYED_WORK(&dbc->event_work, xhci_dbc_handle_events);
+	spin_lock_init(&dbc->lock);
+
+	ret = device_create_file(dev, &dev_attr_dbc);
+	if (ret)
+		goto err;
+
+	return dbc;
+err:
+	kfree(dbc);
+	return NULL;
+}
+
+/* undo what xhci_alloc_dbc() did */
+void xhci_dbc_remove(struct xhci_dbc *dbc)
+{
+	if (!dbc)
+		return;
+	/* stop hw, stop wq and call dbc->ops->stop() */
+	xhci_dbc_stop(dbc);
+
+	/* remove sysfs files */
+	device_remove_file(dbc->dev, &dev_attr_dbc);
+
+	kfree(dbc);
+}
+
+>>>>>>> CHANGE (09c98a UPSTREAM: xhci: dbc: create and remove dbc structure in dbgt)
+=======
 struct xhci_dbc *
 xhci_alloc_dbc(struct device *dev, void __iomem *base)
 {
@@ -1026,6 +1124,7 @@ void xhci_dbc_remove(struct xhci_dbc *dbc)
 	kfree(dbc);
 }
 
+>>>>>>> BASE      (277121 UPSTREAM: xhci: dbc: refactor xhci_dbc_init())
 int xhci_dbc_init(struct xhci_hcd *xhci)
 {
 	struct device		*dev;
@@ -1033,6 +1132,16 @@ int xhci_dbc_init(struct xhci_hcd *xhci)
 	int			ret;
 	int			dbc_cap_offs;
 
+<<<<<<< PATCH SET (257b29 UPSTREAM: xhci: dbc: create and remove dbc structure in dbgt)
+<<<<<<< HEAD   (93fd17 UPSTREAM: media: uvcvideo: Refactor power_line_frequency_con)
+	ret = xhci_do_dbc_init(xhci);
+	if (ret)
+		goto init_err3;
+=======
+	/* create all parameters needed resembling a dbc device */
+	dev = xhci_to_hcd(xhci)->self.controller;
+	base = &xhci->cap_regs->hc_capbase;
+=======
 	/* create all parameters needed resembling a dbc device */
 	dev = xhci_to_hcd(xhci)->self.controller;
 	base = &xhci->cap_regs->hc_capbase;
@@ -1048,7 +1157,20 @@ int xhci_dbc_init(struct xhci_hcd *xhci)
 	xhci->dbc = xhci_alloc_dbc(dev, base);
 	if (!xhci->dbc)
 		return -ENOMEM;
+>>>>>>> BASE      (277121 UPSTREAM: xhci: dbc: refactor xhci_dbc_init())
 
+	dbc_cap_offs = xhci_find_next_ext_cap(base, 0, XHCI_EXT_CAPS_DEBUG);
+	if (!dbc_cap_offs)
+		return -ENODEV;
+
+	/* already allocated and in use */
+	if (xhci->dbc)
+		return -EBUSY;
+
+	ret = xhci_dbc_tty_probe(dev, base + dbc_cap_offs, xhci);
+>>>>>>> CHANGE (09c98a UPSTREAM: xhci: dbc: create and remove dbc structure in dbgt)
+
+<<<<<<< HEAD   (93fd17 UPSTREAM: media: uvcvideo: Refactor power_line_frequency_con)
 	ret = xhci_dbc_tty_probe(xhci);
 	if (ret)
 		goto init_err2;
@@ -1057,6 +1179,12 @@ int xhci_dbc_init(struct xhci_hcd *xhci)
 
 init_err2:
 	xhci_do_dbc_exit(xhci);
+<<<<<<< PATCH SET (257b29 UPSTREAM: xhci: dbc: create and remove dbc structure in dbgt)
+init_err3:
+=======
+>>>>>>> CHANGE (09c98a UPSTREAM: xhci: dbc: create and remove dbc structure in dbgt)
+=======
+>>>>>>> BASE      (277121 UPSTREAM: xhci: dbc: refactor xhci_dbc_init())
 	return ret;
 }
 
@@ -1068,10 +1196,21 @@ void xhci_dbc_exit(struct xhci_hcd *xhci)
 		return;
 
 	xhci_dbc_tty_remove(xhci->dbc);
+<<<<<<< PATCH SET (257b29 UPSTREAM: xhci: dbc: create and remove dbc structure in dbgt)
+<<<<<<< HEAD   (93fd17 UPSTREAM: media: uvcvideo: Refactor power_line_frequency_con)
+	xhci_dbc_stop(xhci->dbc);
+	xhci_do_dbc_exit(xhci);
+=======
+	spin_lock_irqsave(&xhci->lock, flags);
+	xhci->dbc = NULL;
+	spin_unlock_irqrestore(&xhci->lock, flags);
+>>>>>>> CHANGE (09c98a UPSTREAM: xhci: dbc: create and remove dbc structure in dbgt)
+=======
 	xhci_dbc_remove(xhci->dbc);
 	spin_lock_irqsave(&xhci->lock, flags);
 	xhci->dbc = NULL;
 	spin_unlock_irqrestore(&xhci->lock, flags);
+>>>>>>> BASE      (277121 UPSTREAM: xhci: dbc: refactor xhci_dbc_init())
 }
 
 #ifdef CONFIG_PM

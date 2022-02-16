@@ -104,6 +104,24 @@
       "parentUuid": "9598352e_895244f2",
       "revId": "ba6f9e8317c72467fd18e46befbb6eeefd491eee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffbcc8ff_66dcd107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2022-02-16T06:03:49Z",
+      "side": 1,
+      "message": "should we for the time being create something like `USE\u003dmanatee_guest` in cros-kernel.eclass?",
+      "parentUuid": "545f59bb_6041d0fa",
+      "revId": "ba6f9e8317c72467fd18e46befbb6eeefd491eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

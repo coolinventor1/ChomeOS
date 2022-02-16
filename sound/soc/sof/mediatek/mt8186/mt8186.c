@@ -25,6 +25,7 @@
 #include "../../sof-audio.h"
 #include "../adsp_helper.h"
 #include "mt8186.h"
+#include "mt8186-clk.h"
 
 static int mt8186_get_mailbox_offset(struct snd_sof_dev *sdev)
 {
@@ -372,6 +373,19 @@ static int mt8186_dsp_probe(struct snd_sof_dev *sdev)
 		return ret;
 	}
 
+	/* enable adsp clock before touching registers */
+	ret = mt8186_adsp_init_clock(sdev);
+	if (ret) {
+		dev_err(sdev->dev, "mt8186_adsp_init_clock failed\n");
+		return -EINVAL;
+	}
+
+	ret = adsp_clock_on(sdev);
+	if (ret) {
+		dev_err(sdev->dev, "adsp_clock_on fail!\n");
+		return -EINVAL;
+	}
+
 	adsp_sram_power_on(sdev);
 
 	priv->ipc_dev = platform_device_register_data(&pdev->dev, "mtk-adsp-ipc",
@@ -399,6 +413,7 @@ exit_pdev_unregister:
 	platform_device_unregister(priv->ipc_dev);
 err_adsp_off:
 	adsp_sram_power_off(sdev);
+	adsp_clock_off(sdev);
 
 	return ret;
 }
@@ -410,6 +425,7 @@ static int mt8186_dsp_remove(struct snd_sof_dev *sdev)
 	platform_device_unregister(priv->ipc_dev);
 	sof_hifixdsp_shutdown(sdev);
 	adsp_sram_power_off(sdev);
+	adsp_clock_off(sdev);
 
 	return 0;
 }

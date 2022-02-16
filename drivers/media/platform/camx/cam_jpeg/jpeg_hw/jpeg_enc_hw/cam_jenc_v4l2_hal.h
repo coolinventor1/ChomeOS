@@ -56,6 +56,8 @@ struct jenc_context {
 	struct v4l2_ctrl_handler ctrl_hdl;
 	struct v4l2_ctrl *quality_ctl;
 	u32 quality;
+	bool dqt_update_req;
+	bool dqt_update_ack;
 	struct v4l2_selection sel;
 	u32 rmap[JENC_S3_MMU_PF_CTL_L1_FILTER_REG];
 	s32 iommu_hdl;

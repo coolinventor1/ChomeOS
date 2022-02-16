@@ -16,6 +16,24 @@
       "message": "hm, is this also reverted upstream?",
       "revId": "c0c05544b7f75c0617b5f821604b23a18fe72fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98f3221_4001b9fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-02-16T23:07:34Z",
+      "side": 1,
+      "message": "The reverted patch comes from the linux-state branch. I reapply the patch later (see https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3435855/4), that patch is aware of the fscrypt helper.",
+      "parentUuid": "90792583_d97e90b9",
+      "revId": "c0c05544b7f75c0617b5f821604b23a18fe72fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

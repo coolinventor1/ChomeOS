@@ -16,6 +16,24 @@
       "message": "Is there a reason why you\u0027re backporting all these changes?",
       "revId": "171994052be5d929ab593d47556417e3fb5598f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ff8315_cfb3f5b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-02-16T23:10:49Z",
+      "side": 1,
+      "message": "We have a race condition - I suspect a use after free - in fs/crypto, that only occurs on 4.14. I want to be sure well-known races are taken care of.",
+      "parentUuid": "724397e0_c7ec04e7",
+      "revId": "171994052be5d929ab593d47556417e3fb5598f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

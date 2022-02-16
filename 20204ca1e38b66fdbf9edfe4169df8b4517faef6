@@ -51,6 +51,24 @@
       "parentUuid": "9cb0ae9a_27974612",
       "revId": "20204ca1e38b66fdbf9edfe4169df8b4517faef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c738c1a_39dcfe77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-02-16T18:11:19Z",
+      "side": 1,
+      "message": "OK...I\u0027ll just do this: https://chrome-internal-review.googlesource.com/c/chromeos/vendor/mali-ddk/+/4554695",
+      "parentUuid": "c2ec6e02_9d2bc09e",
+      "revId": "20204ca1e38b66fdbf9edfe4169df8b4517faef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

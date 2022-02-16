@@ -139,9 +139,12 @@ static void s2idle_loop(void)
 			break;
 		}
 
+<<<<<<< HEAD   (ab26ff FROMGIT: platform/chrome: cros_ec_typec: Update mux flags du)
 		pm_wakeup_clear(false);
 		clear_wakeup_reasons();
 
+=======
+>>>>>>> BRANCH (3969ab Linux 5.10.101)
 		s2idle_enter();
 	}
 

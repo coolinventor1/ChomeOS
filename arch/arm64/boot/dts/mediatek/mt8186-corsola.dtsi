@@ -774,6 +774,13 @@
 		"TP",
 		"TP";
 
+	adsp_pins_default: adspdefault {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO48__FUNC_URXD1>,
+				 <PINMUX_GPIO49__FUNC_UTXD1>;
+		};
+	};
+
 	anx7625_pins: anx7625-pins {
 		pins1 {
 			pinmux = <PINMUX_GPIO96__FUNC_GPIO96>,
@@ -1447,6 +1454,8 @@
 	memory-region = <&adsp_dma_mem_reserved>,
 			<&adsp_mem_reserved>;
 	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&adsp_pins_default>;
 };
 
 &scp {

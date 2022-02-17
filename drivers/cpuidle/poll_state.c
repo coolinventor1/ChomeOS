@@ -10,6 +10,8 @@
 
 #define POLL_IDLE_RELAX_COUNT	200
 
+extern bool kvm_vcpu_pv_need_resched(long cpu);
+
 static int __cpuidle poll_idle(struct cpuidle_device *dev,
 			       struct cpuidle_driver *drv, int index)
 {
@@ -25,6 +27,11 @@ static int __cpuidle poll_idle(struct cpuidle_device *dev,
 		limit = cpuidle_poll_time(drv, dev);
 
 		while (!need_resched()) {
+			if (kvm_vcpu_pv_need_resched(smp_processor_id())) {
+				dev->poll_time_limit = true;
+				break;
+			}
+
 			cpu_relax();
 			if (loop_count++ < POLL_IDLE_RELAX_COUNT)
 				continue;

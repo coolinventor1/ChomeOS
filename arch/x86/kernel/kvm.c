@@ -918,6 +918,13 @@ out:
 	local_irq_restore(flags);
 }
 
+bool kvm_vcpu_pv_need_resched(long cpu)
+{
+	struct kvm_steal_time *src = &per_cpu(steal_time, cpu);
+
+	return src->need_resched;
+}
+
 #ifdef CONFIG_X86_32
 __visible bool __kvm_vcpu_is_preempted(long cpu)
 {

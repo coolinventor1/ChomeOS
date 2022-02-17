@@ -51,6 +51,24 @@
       "parentUuid": "317a21a3_64dab488",
       "revId": "f7715760eb79f7cd3719c624cd472ee13b630889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa34069_746a032f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-02-17T03:53:21Z",
+      "side": 1,
+      "message": "Forgot to mention, this patch handles the port annotation as well as device annotation (Because a PCIe root port *is* also a PCI device), so I think that should not be a problem.\n\nI expect upstream\u0027s major feedback will be:\n\n - Combine this new function with pcie_set_untrusted(). I agree with this, I looked at it and it is non-trivial because of the different times these functions are called.\n \n - Rename the kernel flag to something like \"needs_dma_protection\" etc. I also agree with this, and will do it, in the next iteration of my patch upstream.\n \n - Move this flag out of the pci_dev into struct_device and / or \"move the parsing the property from ACPI / DT\" out of PCI into IOMMU code. I am open to doing that, provided we can get ack from everyone on a path.",
+      "parentUuid": "8436d95e_59ca4cf1",
+      "revId": "f7715760eb79f7cd3719c624cd472ee13b630889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

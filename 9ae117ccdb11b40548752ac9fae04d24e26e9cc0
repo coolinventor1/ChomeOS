@@ -266,6 +266,24 @@
       "parentUuid": "18ee0ff4_aab99492",
       "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37aaf20b_d3add6e6",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-02-17T08:11:59Z",
+      "side": 1,
+      "message": "Besides the code analysis, I could have done more tests earlier. It seems the above issue won\u0027t happen in reality. Surprising to me, kvm_hypercall1(KVM_HC_SYSTEM_S2IDLE) won\u0027t return until L0 suspends and wakes up again:\n\n - in L0 hypercall handler, it sets KVM_REQ_HV_S2IDLE request\n - this request is picked up by next vcpu_enter_guest().\n - other than VMX enter, vcpu_enter_guest() returns to Crosvm so that it can handle the SystemEvent, which writes \"freeze\" to host /sys/power/state and it won\u0027t return before L0 wakes up.\n - Then, Crosvm has a chance to issue next KVM_RUN ioctl and until this point the guest can advance to the instruction after the hypercall.\n\nThis also implies that you are right, the hypercall should be inside s2idle_enter() , otherwise the L1 CPUs may not be in idle loop. So we can just add a simple logic, making sure that in s2idle_loop(), it only issues the hypercall once. Seems this is working pretty well.",
+      "parentUuid": "72fbbfee_e12b7ee8",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

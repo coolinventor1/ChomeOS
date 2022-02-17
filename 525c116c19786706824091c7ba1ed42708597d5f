@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fb66fcc_92e43884",
+        "filename": "drivers/pci/sb600spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-02-17T06:30:45Z",
+      "side": 1,
+      "message": "ETOOMANYCOMMENTS here but, the zeros in the other bits are still needed to mask out the other bits [5:0], just wanted to mention that to avoid confusion.",
+      "parentUuid": "94743579_3da33596",
+      "range": {
+        "startLine": 188,
+        "startChar": 9,
+        "endLine": 188,
+        "endChar": 14
+      },
+      "revId": "525c116c19786706824091c7ba1ed42708597d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53e77615_cd19fa91",
         "filename": "drivers/pci/sb600spi.c",
         "patchSetId": 10

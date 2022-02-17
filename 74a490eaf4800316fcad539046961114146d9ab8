@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdbfe2ce_a81aef6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-02-17T15:27:00Z",
+      "side": 1,
+      "message": "Just FYI, there is no reason to add a parent CL as a dependency. It\u0027s implied. If you wanted them to go in as an atomic unit you would need to add a Cq-Depend on the parent Cl that depends on this CL.",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "74a490eaf4800316fcad539046961114146d9ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

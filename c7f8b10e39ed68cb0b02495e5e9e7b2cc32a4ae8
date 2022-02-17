@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21de561_434bc06d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535509
+      },
+      "writtenOn": "2022-02-17T14:35:21Z",
+      "side": 1,
+      "message": "Re:\n\" - dsp-\u003etoggle_preload \u003d true;\"\nThis would suggest there are missing wm_adsp.c/h patches from the chain, and these should also be backported.  In this case: “ASoC: wm_adsp: Add support for \"toggle\" preloaders”\n\nWithout the above change, hibernation will not work correctly.",
+      "revId": "c7f8b10e39ed68cb0b02495e5e9e7b2cc32a4ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

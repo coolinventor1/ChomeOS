@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa88a12e_5ed29ec7",
+        "filename": "drivers/pci/sb600spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1529222
+      },
+      "writtenOn": "2022-02-17T11:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2508e778_e0b78602",
+      "range": {
+        "startLine": 187,
+        "startChar": 34,
+        "endLine": 187,
+        "endChar": 38
+      },
+      "revId": "525c116c19786706824091c7ba1ed42708597d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d24edfed_796d4e34",
@@ -179,6 +203,30 @@
       "writtenOn": "2022-02-17T06:23:17Z",
       "side": 1,
       "message": "is this GPIO3x ?\n\nas `#define GPIO131 0x83 :\u003d 1000_0011b`\nand suppose `#define GPIO1x 0xAB :\u003d 1010_1011b`. there seems to be a pattern.",
+      "range": {
+        "startLine": 197,
+        "startChar": 34,
+        "endLine": 197,
+        "endChar": 41
+      },
+      "revId": "525c116c19786706824091c7ba1ed42708597d5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a719d8c4_c2b9b6ab",
+        "filename": "drivers/pci/sb600spi.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1529222
+      },
+      "writtenOn": "2022-02-17T11:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e77615_cd19fa91",
       "range": {
         "startLine": 197,
         "startChar": 34,

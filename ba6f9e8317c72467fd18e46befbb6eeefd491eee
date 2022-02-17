@@ -140,6 +140,24 @@
       "parentUuid": "ffbcc8ff_66dcd107",
       "revId": "ba6f9e8317c72467fd18e46befbb6eeefd491eee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6db656e_192b349f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2022-02-17T10:14:41Z",
+      "side": 1,
+      "message": "Thanks. I made the change in pineview config instead.",
+      "parentUuid": "08457281_294d2b1f",
+      "revId": "ba6f9e8317c72467fd18e46befbb6eeefd491eee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

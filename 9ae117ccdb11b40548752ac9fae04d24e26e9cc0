@@ -284,6 +284,24 @@
       "parentUuid": "72fbbfee_e12b7ee8",
       "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d83ce994_591cf8ef",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-02-18T17:36:44Z",
+      "side": 1,
+      "message": "\u003e Besides the code analysis, I could have done more tests earlier. It seems the above issue won\u0027t happen in reality. Surprising to me, kvm_hypercall1(KVM_HC_SYSTEM_S2IDLE) won\u0027t return until L0 suspends and wakes up again:\n\u003e \n\u003e  - in L0 hypercall handler, it sets KVM_REQ_HV_S2IDLE request\n\u003e  - this request is picked up by next vcpu_enter_guest().\n\u003e  - other than VMX enter, vcpu_enter_guest() returns to Crosvm so that it can handle the SystemEvent, which writes \"freeze\" to host /sys/power/state and it won\u0027t return before L0 wakes up.\n\u003e  - Then, Crosvm has a chance to issue next KVM_RUN ioctl and until this point the guest can advance to the instruction after the hypercall.\n\u003e \n\nLooking at s2idle_enter(), all vCPUs are put into the idle loop but only the one (say \"MAIN vCPU\") which executes s2idle_enter() calls KVM_HC_SYSTEM_SUSPEND hypercall. My question is, if we can wake up one of the other vCPU (not the one which writes \"freeze\" to host /sys/power/state in crosvm\")? Is it possible that:\n- L0 is about to write \"freeze\" to host /sys/power/state\"\n- L0 gets wakeup IRQ, forward to KVM\n- KVM injects IRQ for the other vCPU which wakes up L1\nAre we sure any potential wakeup IRQ will not wake up L1 by injecting IRQ to one of the other vCPU? Is there existing mechanism to make sure just \"MAIN vCPU\" will be woke up?",
+      "parentUuid": "37aaf20b_d3add6e6",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

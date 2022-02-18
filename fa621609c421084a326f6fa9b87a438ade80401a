@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b1654c_9578553e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2022-02-18T16:50:12Z",
+      "side": 1,
+      "message": "Please make sure you follow the format that seanpaulbot linked above- https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you\n\n1) The original commit message should be duplicated in full (including Signed-off-by line)\n2) then add the (am from ...) line\n3) then add the Chromeos-specific stuff at the end (BUG\u003d, TEST\u003d, Change-Id:)\n\nSame goes for the other kernel branches, and for the KEY_DASHBOARD CLs.",
+      "revId": "fa621609c421084a326f6fa9b87a438ade80401a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33805440_c74edcbc",
+        "filename": "include/uapi/linux/input-event-codes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2022-02-18T16:50:12Z",
+      "side": 1,
+      "message": "Please put this in numerical order.",
+      "revId": "fa621609c421084a326f6fa9b87a438ade80401a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

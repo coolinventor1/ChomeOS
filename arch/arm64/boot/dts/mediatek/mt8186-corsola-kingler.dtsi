@@ -126,7 +126,8 @@
 		vdd18-supply = <&pp1800_dpbrdg_dx>;
 		vdd33-supply = <&pp3300_dpbrdg_dx>;
 		analogix,audio-enable;
-		anx,tx-rx-to-two-ports;
+		/*anx,tx-rx-to-two-ports;*/
+		cros-ec-phandle = <&cros_ec>;
 		#address-cells = <1>;
 		#size-cells = <0>;
 		ports {

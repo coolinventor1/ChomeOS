@@ -6,7 +6,7 @@
 
 #ifndef __ANX7625_H__
 #define __ANX7625_H__
-
+#include <linux/platform_data/cros_ec_proto.h>
 #define ANX7625_DRV_VERSION "0.1.04"
 
 /* Loading OCM re-trying times */
@@ -391,6 +391,8 @@ struct anx7625_platform_data {
 	u32 low_power_mode;
 	struct device_node *mipi_host_node;
 	bool tx_rx_to_two_ports;
+	struct cros_ec_device *ec;
+	int dp_hdmi; // 0: dp  1: hdmi
 };
 
 struct anx7625_i2c_client {

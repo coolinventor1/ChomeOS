@@ -40,6 +40,9 @@
 #include <sound/hdmi-codec.h>
 #include <video/display_timing.h>
 
+#include <linux/platform_data/cros_ec_commands.h>
+#include <linux/spi/spi.h>
+
 #include "anx7625.h"
 
 /*
@@ -1232,6 +1235,95 @@ static void anx7625_dp_adjust_swing(struct anx7625_data *ctx)
 				  ctx->pdata.lane1_reg_data[i] & 0xFF);
 }
 
+static int anx7625_switch_dp_hdmi(struct anx7625_data *ctx, int is_dp)
+{
+	if (!ctx->pdata.ec) {
+		printk("rex, %s %d ec_dev is null\n", __FUNCTION__, __LINE__);
+		return 0;
+	}
+	printk("rex, %s %d is_dp is %d\n", __FUNCTION__, __LINE__, is_dp);
+	if (is_dp) {
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_0,
+				  SW_SEL1_SSRX_B10_B11 | SW_SEL1_ML0_A10_A11);
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
+				  SW_SEL2_SSTX_A2_A3 | SW_SEL2_ML1_B2_B3);
+	} else {
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_0,
+				  SW_SEL1_SSRX_A10_A11 | SW_SEL1_ML0_B10_B11);
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
+				  SW_SEL2_SSTX_B2_B3 | SW_SEL2_ML1_A2_A3);
+	}
+	return 0;
+}
+
+static int anx7625_query_dp_hdmi_channel(struct anx7625_platform_data *pdata)
+{
+#if 0
+	struct ec_params_hello hello_params = {
+		.in_data = 0xa0b0c0d0,
+	};
+	struct ec_response_hello hello_response;
+	int ret;
+	struct cros_ec_device *ec_dev = pdata->ec;
+
+	if (!ec_dev) {
+		printk("rex, %s %d ec_dev is null\n", __FUNCTION__, __LINE__);
+		return 0;
+	}
+
+	ret = cros_ec_command(ec_dev, 0, EC_CMD_HELLO, &hello_params, sizeof(hello_params),
+			      &hello_response, sizeof(hello_response));
+
+	if (ret < 0) {
+		dev_err(ec_dev->dev,
+			"EC failed to respond to v2 hello: %d\n",
+			ret);
+	} else if (hello_response.out_data != 0xa1b2c3d4) {
+		dev_err(ec_dev->dev,
+			"EC responded to v2 hello with bad result: %u, ret=%d\n",
+			hello_response.out_data, ret);
+		ret = -EBADMSG;
+	}
+	printk("rex, %s %d ret=%d\n", __FUNCTION__, __LINE__, ret);
+
+	return ret;
+#else
+	int ret;
+	struct cros_ec_device *ec_dev = pdata->ec;
+	struct ec_params_get_db_type db_type;
+
+	if (!ec_dev) {
+		printk("rex, %s %d ec_dev is null\n", __FUNCTION__, __LINE__);
+		return 0;
+	}
+
+	ret = cros_ec_command(ec_dev, 0, EC_CMD_GET_DB_TYPE, NULL, 0,
+			      &db_type, sizeof(db_type));
+
+	if (ret < 0) {
+		dev_err(ec_dev->dev,
+			"EC failed to respond to EC_CMD_GET_DB_TYPE: %d\n",
+			ret);
+	}
+	printk("rex, %s %d ret=%d, db_type=%d 0:typecC0  1:hdmi/typeC C1\n", __FUNCTION__, __LINE__, ret, db_type.type);
+
+	if (db_type.type == 0 || db_type.type == 1)
+		pdata->dp_hdmi = db_type.type;
+	return ret;
+#endif
+}
+
+static int anx7625_start_dp_hdmi_switch_work(struct anx7625_data *ctx)
+{
+	struct anx7625_platform_data *pdata = &(ctx->pdata);
+
+	printk("rex, %s %d\n", __FUNCTION__, __LINE__);
+	anx7625_query_dp_hdmi_channel(pdata);
+
+	anx7625_switch_dp_hdmi(ctx, pdata->dp_hdmi);
+	return 0;
+}
+
 static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
 {
 	struct device *dev = &ctx->client->dev;
@@ -1248,6 +1340,8 @@ static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
 		DRM_DEV_DEBUG_DRIVER(dev, " HPD high\n");
 		anx7625_start_dp_work(ctx);
 		anx7625_dp_adjust_swing(ctx);
+		if (ctx->pdata.ec)
+			anx7625_start_dp_hdmi_switch_work(ctx);
 	}
 }
 
@@ -1503,9 +1597,34 @@ static int anx7625_parse_dt(struct device *dev,
 	if (pdata->mipi_lanes > MAX_LANES_SUPPORT || pdata->mipi_lanes <= 0)
 		pdata->mipi_lanes = MAX_LANES_SUPPORT;
 
-	if (pdata->is_dpi)
+	if (pdata->is_dpi) {
+		struct device_node *np_cros_ec;
+		struct spi_device *cros_spi_device = NULL;
+		struct cros_ec_device *ec;
+
 		DRM_DEV_DEBUG_DRIVER(dev, "found MIPI DPI host node.\n");
-	else
+
+		np_cros_ec = of_parse_phandle(np, "cros-ec-phandle", 0);
+		if (!np_cros_ec) {
+			dev_err(dev, "Failed to find cros-ec node in device tree\n");
+			return -ENODEV;
+		}
+
+		cros_spi_device = of_find_spi_device_by_node(np_cros_ec);
+		if (!cros_spi_device) {
+			dev_err(dev, "Failed to find cros spi device\n");
+			return -ENODEV;
+		}
+
+		ec = dev_get_drvdata(& (cros_spi_device->dev));
+		if (!ec) {
+			dev_err(dev, "Failed to get cros spi device drvdata\n");
+			return -ENODEV;
+		}
+
+		pdata->ec = ec;
+		printk("rex, %s %d\n", __FUNCTION__, __LINE__);
+	} else
 		DRM_DEV_DEBUG_DRIVER(dev, "found MIPI DSI host node.\n");
 
 	if (of_property_read_bool(np, "analogix,audio-enable"))

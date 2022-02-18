@@ -6322,5 +6322,12 @@ struct ec_params_usb_pd_mux_ack {
 #define EC_OLD_PARAM_SIZE       EC_HOST_CMD_REGION_SIZE
 
 
+#define EC_CMD_GET_DB_TYPE 0x3E01
+
+struct ec_params_get_db_type {
+       uint8_t type;     /* 0:typecC0  1:hdmi/typeC C1 */
+} __ec_align1;
+
+
 
 #endif  /* __CROS_EC_COMMANDS_H */

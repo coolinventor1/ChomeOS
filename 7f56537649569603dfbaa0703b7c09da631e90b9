@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32daa542_0270b9f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-18T15:29:03Z",
+      "side": 1,
+      "message": "Great find. Let\u0027s go with this fix.  I\u0027ll handle landing this CL because it\u0027s going to need to be coordinated with with another CL that pins the the R96 kernel release. (because of an infra issue that is not yet fixed).",
+      "revId": "7f56537649569603dfbaa0703b7c09da631e90b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

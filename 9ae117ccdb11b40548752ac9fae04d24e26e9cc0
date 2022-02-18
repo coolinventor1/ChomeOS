@@ -302,6 +302,24 @@
       "parentUuid": "37aaf20b_d3add6e6",
       "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa824c52_126e7977",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-02-18T21:01:48Z",
+      "side": 1,
+      "message": "My understanding:\n\n- When the other vCPU gets the wakeup IRQ, it tries to wake L1 up by pm_system_wakeup().\n\n- The main vCPU is in the hypercall instruction, and it\u0027s not aware of this wakeup event until L0 wakes up and this vCPU returns from the hypercall.",
+      "parentUuid": "d83ce994_591cf8ef",
+      "revId": "9ae117ccdb11b40548752ac9fae04d24e26e9cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

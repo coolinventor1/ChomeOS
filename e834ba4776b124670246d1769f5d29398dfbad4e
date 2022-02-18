@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe4ff48c_1fe2b1c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-02-18T14:48:18Z",
+      "side": 1,
+      "message": "I am personally OK with this change if it helps, the tick rate is similar to platforms in the industry such as high-end ARM mobile devices and don\u0027t believe the interactivity benefit is worth the tick rate overhead (I also wanted to change it for the host in the future if possible). One \"drawback\" of doing this is, it may not play with nice values very well in CFS so the change should be thoroughly tested before moving forward. Thanks",
+      "revId": "e834ba4776b124670246d1769f5d29398dfbad4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

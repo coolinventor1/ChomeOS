@@ -22,6 +22,30 @@
       },
       "revId": "09fa636959c71d8dfcb5d4c50a52f29d81ac05d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cfb3438_204cc0e7",
+        "filename": "drivers/pci/sb600spi.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1529222
+      },
+      "writtenOn": "2022-02-18T04:33:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d50c0c61_8f66de66",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 147,
+        "endChar": 18
+      },
+      "revId": "09fa636959c71d8dfcb5d4c50a52f29d81ac05d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

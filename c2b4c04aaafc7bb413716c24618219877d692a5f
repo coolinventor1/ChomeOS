@@ -16,6 +16,23 @@
       "message": "0-day report: https://groups.google.com/g/cros-kernel-buildreports/c/Jll0rnmdURs/m/I1eRmJ-9BQAJ",
       "revId": "c2b4c04aaafc7bb413716c24618219877d692a5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da867947_d35cf4a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-19T00:22:38Z",
+      "side": 1,
+      "message": "cq+2 ... rinse ... repeat",
+      "revId": "c2b4c04aaafc7bb413716c24618219877d692a5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

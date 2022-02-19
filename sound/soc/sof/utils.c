@@ -72,7 +72,7 @@ EXPORT_SYMBOL(sof_mailbox_read);
 /*
  * Memory copy.
  */
-
+#define WRITE_BLK_CHECK
 int sof_block_write(struct snd_sof_dev *sdev, enum snd_sof_fw_blk_type blk_type,
 		    u32 offset, void *src, size_t size)
 {
@@ -82,6 +82,12 @@ int sof_block_write(struct snd_sof_dev *sdev, enum snd_sof_fw_blk_type blk_type,
 	u32 affected_mask;
 	u32 tmp;
 	int m, n;
+#ifdef WRITE_BLK_CHECK
+	int i;
+	bool check_result = true;
+	u32 ori;
+	const u32 *dest_byte = src;
+#endif
 
 	if (bar < 0)
 		return bar;
@@ -93,6 +99,22 @@ int sof_block_write(struct snd_sof_dev *sdev, enum snd_sof_fw_blk_type blk_type,
 
 	/* __iowrite32_copy use 32bit size values so divide by 4 */
 	__iowrite32_copy(dest, src, m);
+
+#ifdef WRITE_BLK_CHECK
+	for( i = 0; i < m ; i++)
+	{
+		tmp = ioread32(dest + i * 4);
+		ori = *dest_byte++;
+		if (tmp != ori) {
+			check_result = false;
+			break;
+		}
+	}
+
+	if (!check_result)
+		printk("YC_TEST : sof_block_write(%d) compare fail!, tmp 0x%x, ori 0x%x"
+				, i ,tmp, ori);
+#endif
 
 	if (n) {
 		affected_mask = (1 << (8 * n)) - 1;

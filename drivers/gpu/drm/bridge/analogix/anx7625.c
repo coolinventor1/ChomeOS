@@ -1606,24 +1606,24 @@ static int anx7625_parse_dt(struct device *dev,
 
 		np_cros_ec = of_parse_phandle(np, "cros-ec-phandle", 0);
 		if (!np_cros_ec) {
-			dev_err(dev, "Failed to find cros-ec node in device tree\n");
-			return -ENODEV;
-		}
+			dev_info(dev, "Failed to find cros-ec node in device tree\n");
+			// "cros-ec-phandle" is a optional property
+		} else {
+			cros_spi_device = of_find_spi_device_by_node(np_cros_ec);
+			if (!cros_spi_device) {
+				dev_err(dev, "Failed to find cros spi device\n");
+				return -ENODEV;
+			}
 
-		cros_spi_device = of_find_spi_device_by_node(np_cros_ec);
-		if (!cros_spi_device) {
-			dev_err(dev, "Failed to find cros spi device\n");
-			return -ENODEV;
-		}
+			ec = dev_get_drvdata(& (cros_spi_device->dev));
+			if (!ec) {
+				dev_err(dev, "Failed to get cros spi device drvdata\n");
+				return -ENODEV;
+			}
 
-		ec = dev_get_drvdata(& (cros_spi_device->dev));
-		if (!ec) {
-			dev_err(dev, "Failed to get cros spi device drvdata\n");
-			return -ENODEV;
+			pdata->ec = ec;
+			printk("rex, %s %d, got cros_ec_device.\n", __FUNCTION__, __LINE__);
 		}
-
-		pdata->ec = ec;
-		printk("rex, %s %d\n", __FUNCTION__, __LINE__);
 	} else
 		DRM_DEV_DEBUG_DRIVER(dev, "found MIPI DSI host node.\n");
 

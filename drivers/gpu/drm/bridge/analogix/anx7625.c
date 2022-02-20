@@ -1242,7 +1242,7 @@ static int anx7625_switch_dp_hdmi(struct anx7625_data *ctx, int is_dp)
 		return 0;
 	}
 	printk("rex, %s %d is_dp is %d\n", __FUNCTION__, __LINE__, is_dp);
-	if (is_dp) {
+	if (!is_dp) {
 		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_0,
 				  SW_SEL1_SSRX_B10_B11 | SW_SEL1_ML0_A10_A11);
 		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
@@ -1393,7 +1393,7 @@ static void anx7625_work_func(struct work_struct *work)
 	int event;
 	struct anx7625_data *ctx = container_of(work,
 						struct anx7625_data, work);
-
+printk("rex, %s %d \n", __FUNCTION__, __LINE__);
 	mutex_lock(&ctx->lock);
 
 	if (pm_runtime_suspended(&ctx->client->dev))
@@ -1413,7 +1413,7 @@ unlock:
 static irqreturn_t anx7625_intr_hpd_isr(int irq, void *data)
 {
 	struct anx7625_data *ctx = (struct anx7625_data *)data;
-
+printk("rex, %s %d \n", __FUNCTION__, __LINE__);
 	queue_work(ctx->workqueue, &ctx->work);
 
 	return IRQ_HANDLED;

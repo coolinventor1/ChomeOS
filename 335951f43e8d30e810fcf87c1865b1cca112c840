@@ -16,6 +16,24 @@
       "message": "Louis,\nBased on Sean\u0027s bot review, there isn\u0027t any API change which is reason for BACKPORT, it seems more of indentation.\n\nCan you confirm? Also can you elaborate in commit message which API name has changed.\n\nThanks.",
       "revId": "335951f43e8d30e810fcf87c1865b1cca112c840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7369a2d_7add6154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-02-21T02:21:34Z",
+      "side": 1,
+      "message": "Original code to calculate max_link_rate by this func: intel_bios_dp_max_link_rate. Latest code changed it by following two interfaces:\n    (1) Hook table: intel_dp-\u003esource_rates[intel_dp-\u003enum_source_rates - 1]\n    (2) func: drm_dp_link_rate_to_bw_code",
+      "parentUuid": "097b5a4e_05c19933",
+      "revId": "335951f43e8d30e810fcf87c1865b1cca112c840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

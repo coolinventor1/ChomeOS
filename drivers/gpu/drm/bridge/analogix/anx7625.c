@@ -1235,11 +1235,11 @@ static void anx7625_dp_adjust_swing(struct anx7625_data *ctx)
 				  ctx->pdata.lane1_reg_data[i] & 0xFF);
 }
 
-static int anx7625_switch_dp_hdmi(struct anx7625_data *ctx, int is_dp)
+static void anx7625_switch_dp_hdmi(struct anx7625_data *ctx, int is_dp)
 {
-	if (!ctx->pdata.ec) {
-		printk("rex, %s %d ec_dev is null\n", __FUNCTION__, __LINE__);
-		return 0;
+	if (!ctx->pdata.use_host_cmd_intf) {
+		printk("rex, %s %d use_host_cmd_intf is false\n", __FUNCTION__, __LINE__);
+		return;
 	}
 	printk("rex, %s %d is_dp is %d\n", __FUNCTION__, __LINE__, is_dp);
 	if (!is_dp) {
@@ -1253,75 +1253,49 @@ static int anx7625_switch_dp_hdmi(struct anx7625_data *ctx, int is_dp)
 		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
 				  SW_SEL2_SSTX_B2_B3 | SW_SEL2_ML1_A2_A3);
 	}
-	return 0;
 }
 
 static int anx7625_query_dp_hdmi_channel(struct anx7625_platform_data *pdata)
 {
-#if 0
-	struct ec_params_hello hello_params = {
-		.in_data = 0xa0b0c0d0,
-	};
-	struct ec_response_hello hello_response;
-	int ret;
-	struct cros_ec_device *ec_dev = pdata->ec;
-
-	if (!ec_dev) {
-		printk("rex, %s %d ec_dev is null\n", __FUNCTION__, __LINE__);
-		return 0;
-	}
-
-	ret = cros_ec_command(ec_dev, 0, EC_CMD_HELLO, &hello_params, sizeof(hello_params),
-			      &hello_response, sizeof(hello_response));
-
-	if (ret < 0) {
-		dev_err(ec_dev->dev,
-			"EC failed to respond to v2 hello: %d\n",
-			ret);
-	} else if (hello_response.out_data != 0xa1b2c3d4) {
-		dev_err(ec_dev->dev,
-			"EC responded to v2 hello with bad result: %u, ret=%d\n",
-			hello_response.out_data, ret);
-		ret = -EBADMSG;
-	}
-	printk("rex, %s %d ret=%d\n", __FUNCTION__, __LINE__, ret);
-
-	return ret;
-#else
 	int ret;
 	struct cros_ec_device *ec_dev = pdata->ec;
 	struct ec_params_get_db_type db_type;
 
-	if (!ec_dev) {
-		printk("rex, %s %d ec_dev is null\n", __FUNCTION__, __LINE__);
-		return 0;
+	if (!pdata->use_host_cmd_intf) {
+		printk("rex, %s %d use_host_cmd_intf is false\n", __FUNCTION__, __LINE__);
+		return -EINVAL;
 	}
 
 	ret = cros_ec_command(ec_dev, 0, EC_CMD_GET_DB_TYPE, NULL, 0,
 			      &db_type, sizeof(db_type));
 
 	if (ret < 0) {
-		dev_err(ec_dev->dev,
-			"EC failed to respond to EC_CMD_GET_DB_TYPE: %d\n",
-			ret);
-	}
-	printk("rex, %s %d ret=%d, db_type=%d 0:typecC0  1:hdmi/typeC C1\n", __FUNCTION__, __LINE__, ret, db_type.type);
-
-	if (db_type.type == 0 || db_type.type == 1)
+		dev_err(ec_dev->dev, "EC failed to respond to EC_CMD_GET_DB_TYPE: %d\n", ret);
+		ret = -EIO;
+	} else if (ret != sizeof(struct ec_params_get_db_type)) {
+		dev_err(ec_dev->dev, "EC respond to EC_CMD_GET_DB_TYPE with wrong size: %d, expected size: %d\n",
+			ret, sizeof(struct ec_params_get_db_type));
+		ret = -EIO;
+	} else if (db_type.type != 0 && db_type.type != 1) {
+		dev_err(ec_dev->dev, "EC respond to EC_CMD_GET_DB_TYPE with wrong value: %d, ret: %d\n",
+			db_type.type, ret);
+		ret = -EINVAL;
+	} else {
 		pdata->dp_hdmi = db_type.type;
+		ret = 0;
+	}
+
+	printk("rex, %s %d ret=%d, db_type=%d 0:typecC0  1:hdmi/typeC C1\n", __FUNCTION__, __LINE__, ret, db_type.type);
 	return ret;
-#endif
 }
 
-static int anx7625_start_dp_hdmi_switch_work(struct anx7625_data *ctx)
+static void anx7625_start_dp_hdmi_switch_work(struct anx7625_data *ctx)
 {
 	struct anx7625_platform_data *pdata = &(ctx->pdata);
 
 	printk("rex, %s %d\n", __FUNCTION__, __LINE__);
-	anx7625_query_dp_hdmi_channel(pdata);
-
-	anx7625_switch_dp_hdmi(ctx, pdata->dp_hdmi);
-	return 0;
+	if (!anx7625_query_dp_hdmi_channel(pdata))
+		anx7625_switch_dp_hdmi(ctx, pdata->dp_hdmi);
 }
 
 static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
@@ -1622,6 +1596,7 @@ static int anx7625_parse_dt(struct device *dev,
 			}
 
 			pdata->ec = ec;
+			pdata->use_host_cmd_intf = 1;
 			printk("rex, %s %d, got cros_ec_device.\n", __FUNCTION__, __LINE__);
 		}
 	} else

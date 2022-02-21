@@ -391,6 +391,7 @@ struct anx7625_platform_data {
 	u32 low_power_mode;
 	struct device_node *mipi_host_node;
 	bool tx_rx_to_two_ports;
+	bool use_host_cmd_intf;
 	struct cros_ec_device *ec;
 	int dp_hdmi; // 0: dp  1: hdmi
 };

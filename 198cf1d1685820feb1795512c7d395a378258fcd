@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc29171_ab68c22a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-02-21T06:13:12Z",
+      "side": 1,
+      "message": "I\u0027m wondering tha do we need to these?\nThe settings in mt8195-cherry.dtsi make more sense to me.\n```\nmt8195-cherry.dtsi:\n        pcie1_pins_default: pcie1default {\n                pins {\n                        pinmux \u003d \u003cPINMUX_GPIO22__FUNC_PERSTN_1\u003e,\n                                 \u003cPINMUX_GPIO23__FUNC_CLKREQN_1\u003e,\n                                 \u003cPINMUX_GPIO24__FUNC_WAKEN_1\u003e;\n                                 bias-pull-up;\n                };\n        };\n```",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

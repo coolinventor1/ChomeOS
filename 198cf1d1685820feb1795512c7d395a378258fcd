@@ -207,6 +207,30 @@
       },
       "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee4950b_3ee0feaf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-02-21T10:28:33Z",
+      "side": 1,
+      "message": "1. Offline discussed with Chen-Yu and Hsin-yi. \nSince cherry reference design support NVME, we DON\u0027T have to move the following configs from cherry.dtsi to dojo.dtsi.\n- pcie0\n- pcie0_pins_default\n- pice1, pcie1_pins_default (pcie\u00271\u0027 actually has nohing to do with NVME, should be a typo.)\n\n2. Jianjun, please confirm the question in Knox\u0027s comment.\nI believe it should be PINMUX_GPIOXX__FUNC_(WAKEN/PERSTN/CLKREQN), otherwise we should update them in cherry.dtsi.\n\n3. For NVME projects, We need to remove gpio19/20/21 from pio_default/low_power_pu_pd_pins/pinmux. I\u0027m OK with overriding them in dojo.dtsi for now. But if we have more and more NVME projects or need to uprev kernel, it might be worth further refinement in the future.",
+      "parentUuid": "0ae76f0b_4a4fe60f",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

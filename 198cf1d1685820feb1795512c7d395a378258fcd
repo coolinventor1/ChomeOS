@@ -111,6 +111,30 @@
       },
       "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66329eaa_cacae44f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-02-21T08:43:50Z",
+      "side": 1,
+      "message": "\u003e The pcie0 is not used in cherry, and it has been changed to GPIO as input mode for power saving,\n\nLink to CL? I don\u0027t see this in ToT. Furthermore, since pcie0 is disabled on cherry, the pinmux setting for pcie0 does not get applied, so changing it will not have any effect.",
+      "parentUuid": "805d0503_deefe867",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

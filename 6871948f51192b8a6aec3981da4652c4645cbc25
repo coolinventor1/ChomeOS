@@ -34,6 +34,24 @@
       "parentUuid": "eb4e43f0_0de4d172",
       "revId": "6871948f51192b8a6aec3981da4652c4645cbc25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59279ed5_c6c89f45",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-02-21T07:44:30Z",
+      "side": 1,
+      "message": "FYI: you can use `make savedefconfig` to generate a canonicalized defconfig.\nc.f. https://docs.google.com/document/d/1PzPNHSf8LKBHQhzyRRnrUUxgdyuZ8b0TWtK7rzzxj_g/edit#bookmark\u003did.hg64vr59fxyh",
+      "parentUuid": "73f61585_79c0def2",
+      "revId": "6871948f51192b8a6aec3981da4652c4645cbc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -359,6 +359,8 @@ static struct snd_sof_dsp_ops sof_mt8186_ops = {
 	/* firmware loading */
 	.load_firmware	= snd_sof_load_firmware_memcpy,
 
+	/* module loading */
+	.load_module	= snd_sof_parse_module_memcpy,
 	/* Firmware ops */
 	.dsp_arch_ops = &sof_xtensa_arch_ops,
 

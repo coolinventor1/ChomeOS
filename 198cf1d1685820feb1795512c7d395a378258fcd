@@ -231,6 +231,30 @@
       },
       "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a86d009_28d5f196",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1451702
+      },
+      "writtenOn": "2022-02-21T11:48:47Z",
+      "side": 1,
+      "message": "Hi Knox, Chen-Tsung,\n\nYes, it should be PINMUX_GPIOXX__FUNC_(WAKEN/PERSTN/CLKREQN).\n\nThanks.",
+      "parentUuid": "9ee4950b_3ee0feaf",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

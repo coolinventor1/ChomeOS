@@ -135,6 +135,30 @@
       },
       "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9714065d_7859a9e6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-02-21T09:09:38Z",
+      "side": 1,
+      "message": "OK. I see what the change is doing. Either drop\n\n```\n\u0026pcie1_pins_default{\n\tpins {\n\t\tpinmux \u003d \u003cPINMUX_GPIO19__FUNC_GPIO19\u003e,\n\t\t\t \u003cPINMUX_GPIO20__FUNC_GPIO20\u003e,\n\t\t\t \u003cPINMUX_GPIO21__FUNC_GPIO21\u003e;\n\t\tbias-pull-up;\n\t};\n};\n```\n\nfrom the CL, or alternatively, move\n```\n        pcie0_pins_default: pcie0default {\n                pins {\n                        pinmux \u003d \u003cPINMUX_GPIO19__FUNC_WAKEN\u003e,\n                                 \u003cPINMUX_GPIO20__FUNC_PERSTN\u003e,\n                                 \u003cPINMUX_GPIO21__FUNC_CLKREQN\u003e;\n                                 bias-pull-up;\n                };\n        };\n```\nand \n```\n\u0026pcie0 {\n        pinctrl-names \u003d \"default\";\n        pinctrl-0 \u003d \u003c\u0026pcie0_pins_default\u003e;\n};\n```\nfrom `mt8195-cherry.dtsi` to `mt8195-dojo.dtsi`, and drop the remaining bits of \u0026pcie0 from `mt8195-cherry.dtsi` and `mt8195-cherry.dts`.\n\nThe latter solution is more \"correct\".",
+      "parentUuid": "66329eaa_cacae44f",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -183,6 +183,30 @@
       },
       "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae76f0b_4a4fe60f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-02-21T09:25:53Z",
+      "side": 1,
+      "message": "Hi Jianjun,\n\nAlthough agree with Chen-Yu\u0027s comment.\n\nJust curious during compare between pcie1(this CL)/pcie0(cherry dts),\n\nif we\u0027d like to override pcie1/0, what kind of content should dts be setup ?\n\n1) PINMUX_GPIOXX__FUNC_(WAKEN/PERSTN/CLKREQN) or \n2) PINMUX_GPIOXX__FUNC_GPIOXX ?\n\nThanks.",
+      "parentUuid": "66329eaa_cacae44f",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

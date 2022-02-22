@@ -107,35 +107,16 @@ struct qc_jfif {
 	u8 sos_dummy[1];
 };
 
-static __maybe_unused struct qc_jfif jfif = {
+static struct qc_jfif jfif = {
 	.soi_marker = { 0xff, 0xd8 },
 
 	.dqt_marker = { 0xff, 0xdb },
 	.dqt_length = { 0, 0x84 },
 
 	.dqt_id1 = { 0 },
-	.dqt_table1 = {
-		0x02, 0x01, 0x01, 0x01, 0x01, 0x01, 0x02, 0x01,
-		0x01, 0x01, 0x02, 0x02, 0x02, 0x02, 0x02, 0x04,
-		0x03, 0x02, 0x02, 0x02, 0x02, 0x05, 0x04, 0x04,
-		0x03, 0x04, 0x06, 0x05, 0x06, 0x06, 0x06, 0x05,
-		0x06, 0x06, 0x06, 0x07, 0x09, 0x08, 0x06, 0x07,
-		0x09, 0x07, 0x06, 0x06, 0x08, 0x0b, 0x08, 0x09,
-		0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x06, 0x08, 0x0b,
-		0x0c, 0x0b, 0x0a, 0x0c, 0x09, 0x0a, 0x0a, 0x0a,
-	},
-
+	.dqt_table1 = {},
 	.dqt_id2 = { 1 },
-	.dqt_table2 = {
-		0x02, 0x02, 0x02, 0x02, 0x02, 0x02, 0x05, 0x03,
-		0x03, 0x05, 0x0a, 0x07, 0x06, 0x07, 0x0a, 0x0a,
-		0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a,
-		0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a,
-		0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a,
-		0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a,
-		0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a,
-		0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a, 0x0a
-	},
+	.dqt_table2 = {},
 
 	.sof0_marker = { 0xff, 0xc0 },
 
@@ -246,6 +227,7 @@ static __maybe_unused struct qc_jfif jfif = {
 	.sos_dummy = { 0 },
 };
 
+/* Luma base quantization table, 50% quality */
 static const u8 dqt_luma_base[] = {
 	16,  11,  10,  16,  24,  40,  51,  61,
 	12,  12,  14,  19,  26,  58,  60,  55,
@@ -257,6 +239,7 @@ static const u8 dqt_luma_base[] = {
 	72,  92,  95,  98, 112, 100, 103,  99
 };
 
+/* Chrome base quantization table, 50% quality */
 static const u8 dqt_chroma_base[] = {
 	17,  18,  24,  47,  99,  99,  99,  99,
 	18,  21,  26,  66,  99,  99,  99,  99,
@@ -266,6 +249,19 @@ static const u8 dqt_chroma_base[] = {
 	99,  99,  99,  99,  99,  99,  99,  99,
 	99,  99,  99,  99,  99,  99,  99,  99,
 	99,  99,  99,  99,  99,  99,  99,  99
+};
+
+/* Lookup table for ZigZag reordering */
+static const u8 zz_lookup_table[] =
+{
+	 0,  1,  5,  6, 14, 15, 27, 28,
+	 2,  4,  7, 13, 16, 26, 29, 42,
+	 3,  8, 12, 17, 25, 30, 41, 43,
+	 9, 11, 18, 24, 31, 40, 44, 53,
+	10, 19, 23, 32, 39, 45, 52, 54,
+	20, 22, 33, 38, 46, 51, 55, 60,
+	21, 34, 37, 47, 50, 56, 59, 61,
+	35, 36, 48, 49, 57, 58, 62, 63
 };
 
 struct jenc_reg_info {
@@ -1202,7 +1198,7 @@ static void jenc_hal_apply_defaults(struct jenc_context *jctx)
 				      JENC_WE_CFG_BURST_LENGTH_MAX_MASK);
 }
 
-static void jenc_hal_dmi_tables_update(struct jenc_context *jctx)
+static u8 jenc_hal_calculate_dqt(struct jenc_context *jctx, const u8 *dqt_table)
 {
 	u64 ratio;
 	u8 calc_val;
@@ -1211,19 +1207,9 @@ static void jenc_hal_dmi_tables_update(struct jenc_context *jctx)
 	ratio = max_t(u64, 1, ratio);
 	do_div(ratio, JENC_QUALITY_MID);
 
-	for (i = 0; i < ARRAY_SIZE(dqt_luma_base); i++) {
-		t_val = DIV64_U64_ROUND_CLOSEST(ratio * dqt_luma_base[i],
-						1LU << JENC_DQT_QFP_SHIFT);
-		t_val = clamp_t(u8, t_val, 1, U8_MAX);
-		jfif.dqt_table1[i] = t_val;
-	}
+	calc_val = DIV64_U64_ROUND_CLOSEST(ratio * *dqt_table, 1LU << JENC_DQT_QFP_SHIFT);
 
-	for (i = 0; i < ARRAY_SIZE(dqt_chroma_base); i++) {
-		t_val = DIV64_U64_ROUND_CLOSEST(ratio * dqt_chroma_base[i],
-						1LU << JENC_DQT_QFP_SHIFT);
-		t_val = clamp_t(u8, t_val, 1, U8_MAX);
-		jfif.dqt_table2[i] = t_val;
-	}
+	return max_t(u8, 1, calc_val);
 }
 
 static void jenc_hal_dmi_tables_apply(struct jenc_context *jctx)
@@ -1231,11 +1217,11 @@ static void jenc_hal_dmi_tables_apply(struct jenc_context *jctx)
 	struct cam_jpeg_rw_pair wr_pair;
 	union jenc_dmi_cfg  pcfg = { .w32 = 0x00000011 };
 	union jenc_dmi_addr addr = { .w32 = 0x00000000 };
-	u32 rval;
-	int i;
+	u8 dqt_val;
+	u32 reg_val;
+	int i, idx;
 
-
-	// DMI upload start sequence
+	/* DMI upload start sequence */
 	wr_pair.off = JENC_DMI_ADDR_REG;
 	wr_pair.val = addr.w32;
 	cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1);
@@ -1244,25 +1230,31 @@ static void jenc_hal_dmi_tables_apply(struct jenc_context *jctx)
 	wr_pair.val = pcfg.w32;
 	cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1);
 
-	// DMI Luma upload
-	for (i = 0; i < ARRAY_SIZE(jfif.dqt_table1); i++) {
+	/* DMI Luma upload */
+	for (i = 0; i < ARRAY_SIZE(dqt_luma_base); i++) {
+		dqt_val = jenc_hal_calculate_dqt(jctx, &dqt_luma_base[i]);
+		idx = zz_lookup_table[i];
+		jfif.dqt_table1[idx] = dqt_val;
+		reg_val = div_u64((u32)U16_MAX + 1, dqt_val);
 		wr_pair.off = JENC_DMI_DATA_REG;
-		rval = div_u64((u32)U16_MAX + 1, jfif.dqt_table1[i]);
-		wr_pair.val = clamp_t(u32, rval, 0, U16_MAX);
+		wr_pair.val = clamp_t(u32, reg_val, 0, U16_MAX);
 		if (cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1))
 			break;
 	}
 
-	// DMI Chroma upload
-	for (i = 0; i < ARRAY_SIZE(jfif.dqt_table2); i++) {
+	/* DMI Chroma upload */
+	for (i = 0; i < ARRAY_SIZE(dqt_chroma_base); i++) {
+		dqt_val = jenc_hal_calculate_dqt(jctx, &dqt_chroma_base[i]);
+		idx = zz_lookup_table[i];
+		jfif.dqt_table2[idx] = dqt_val;
+		reg_val = div_u64((u32)U16_MAX + 1, dqt_val);
 		wr_pair.off = JENC_DMI_DATA_REG;
-		rval = div_u64((u32)U16_MAX + 1, jfif.dqt_table2[i]);
-		wr_pair.val = clamp_t(u32, rval, 0, U16_MAX);
+		wr_pair.val = clamp_t(u32, reg_val, 0, U16_MAX);
 		if (cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1))
 			break;
 	}
 
-	// DMI upload end sequence
+	/* DMI upload end sequence */
 	wr_pair.off = JENC_DMI_CFG_REG;
 	wr_pair.val = addr.w32;
 	cam_jpeg_enc_write(jctx->jenc->hw_priv, &wr_pair, 1);

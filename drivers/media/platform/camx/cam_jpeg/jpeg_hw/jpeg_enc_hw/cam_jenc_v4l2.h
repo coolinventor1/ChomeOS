@@ -23,7 +23,7 @@
 #include "cam_context.h"
 #include "jpeg_enc_dev.h"
 
-#define JENC_QUALITY_MIN	75
+#define JENC_QUALITY_MIN	1
 #define JENC_QUALITY_DEF	98
 #define JENC_QUALITY_MAX	100
 #define JENC_QUALITY_MID	(JENC_QUALITY_MAX / 2)

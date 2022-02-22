@@ -291,6 +291,24 @@
       "parentUuid": "e0e121ad_79c09d42",
       "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561c0498_acedbc9e",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-02-22T14:13:04Z",
+      "side": 1,
+      "message": "I do not exactly mean this\n\nI mean removing quality, and having\n\nquality_requested\nquality_programmed\n\nquality_requested, is what the user wants, and quality_programmed what we have programmed in the registers.\n\nBare in mind that you have to also add a lock. (also with your current approach)",
+      "parentUuid": "d43a1f90_6714e3cf",
+      "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6799325_cefc0d71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1250954
+      },
+      "writtenOn": "2022-02-22T08:45:57Z",
+      "side": 1,
+      "message": "Done, thank you!",
+      "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edc29171_ab68c22a",
@@ -271,6 +288,30 @@
       "side": 1,
       "message": "Thanks Jianjun.\n\nHi Kevin,\n\nGpio19,20,21 had already been set in pcie0 \u0026 remove from lower_power_pd.\n\nIt shall remove below part after the discussion above.\n\n```\n\u0026pcie1_pins_default{\n\tpins {\n\t\tpinmux \u003d \u003cPINMUX_GPIO19__FUNC_GPIO19\u003e,\n\t\t\t \u003cPINMUX_GPIO20__FUNC_GPIO20\u003e,\n\t\t\t \u003cPINMUX_GPIO21__FUNC_GPIO21\u003e;\n\t\tbias-pull-up;\n\t};\n};\n```\n\nPlease vote V after verify, thanks.",
       "parentUuid": "3a86d009_28d5f196",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "198cf1d1685820feb1795512c7d395a378258fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66700556_3d09b468",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1250954
+      },
+      "writtenOn": "2022-02-22T08:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efa69e80_844700cc",
       "range": {
         "startLine": 89,
         "startChar": 0,

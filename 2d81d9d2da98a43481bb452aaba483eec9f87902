@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c32303_a7c5637d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2022-02-22T04:39:11Z",
+      "side": 1,
+      "message": "Sorry, my suggestion result in such weird function. I think you could add mtk_ddp_comp_dma_dev_get() in mtk_drm_ddp_comp.h, and this function would be:\n\nstatic inline struct device *mtk_ddp_comp_layer_nr(struct mtk_ddp_comp *comp)\n{\n\tif (comp-\u003efuncs \u0026\u0026 comp-\u003efuncs-\u003edma_dev_get)\n\t\treturn comp-\u003efuncs-\u003edma_dev_get(comp-\u003edev);\n\n\treturn comp-\u003edev;\n}",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 1
+      },
+      "revId": "2d81d9d2da98a43481bb452aaba483eec9f87902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e078c07d_340f7653",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2022-02-22T04:39:11Z",
+      "side": 1,
+      "message": "This statement is used for mtk_drm_crtc_create()",
+      "range": {
+        "startLine": 436,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 63
+      },
+      "revId": "2d81d9d2da98a43481bb452aaba483eec9f87902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8313d764_84f21b7a",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-02-22T09:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ca6129_71efde55",
+      "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33aa7570_191fec3b",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-19T12:05:12Z",
       "side": 1,
       "message": "ctrl_handler_setup will call set_ctrl with the default value, so I think we can remove these two lines.",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 575,
+        "endChar": 25
+      },
+      "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c9ef54_4ee2059c",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-02-22T09:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33aa7570_191fec3b",
       "range": {
         "startLine": 574,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e639502d_06a2ffdf",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1213,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-02-22T09:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96edb1a9_b04fd939",
+      "range": {
+        "startLine": 1213,
+        "startChar": 47,
+        "endLine": 1213,
+        "endChar": 49
+      },
+      "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3bc7449_a6361bb5",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-02-19T12:05:12Z",
       "side": 1,
       "message": "ratio \u003d max_t(u64, 1, ratio) ?",
+      "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "327a0c5b_52d2d163",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-02-22T09:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3bc7449_a6361bb5",
       "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19fc7814_950ac2f2",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-02-22T09:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b4fa59_c5f8056c",
+      "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ffa1bbb_760e00a7",
@@ -138,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37341b9b_bd379df7",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1387,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-02-22T09:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ffa1bbb_760e00a7",
+      "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0e121ad_79c09d42",
@@ -151,6 +271,24 @@
       "writtenOn": "2022-02-19T12:05:12Z",
       "side": 1,
       "message": "There is a race condition here if a user changes the value while it is being used, and also it is not optimal if the user sets a value and then change it back to its original value before it is used by the driver.\n\nInstead I would have two variables.\n\nquality_requested\nquality_programmed\n\nWhen a value is changed by userspace, we change quality_requsted, and then the internal logic will apply changes when quality_reqeusted !\u003d quality_programmed.",
+      "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43a1f90_6714e3cf",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-02-22T09:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0e121ad_79c09d42",
       "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

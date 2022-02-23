@@ -726,6 +726,7 @@ static int mdp_m2m_release(struct file *file)
 	mutex_lock(&mdp->m2m_lock);
 	v4l2_m2m_ctx_release(ctx->m2m_ctx);
 	if (mdp_m2m_ctx_is_state_set(ctx, MDP_VPU_INIT)) {
+printk("[%s][%d] \n", __FUNCTION__, __LINE__);
 		mdp_vpu_ctx_deinit(&ctx->vpu);
 		mdp_vpu_put_locked(mdp);
 	}

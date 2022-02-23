@@ -76,7 +76,7 @@ static void mdp_vpu_ipi_handle_init_ack(void *data, unsigned int len,
 	struct mdp_ipi_init_msg *msg = (struct mdp_ipi_init_msg *)data;
 	struct mdp_vpu_dev *vpu =
 		(struct mdp_vpu_dev *)(unsigned long)msg->drv_data;
-
+printk("vpu init ack\n");
 	if (!vpu->work_size)
 		vpu->work_size = msg->work_size;
 
@@ -117,9 +117,10 @@ int mdp_vpu_register(struct mdp_dev *mdp)
 	int err;
 	struct mtk_scp *scp = mdp->scp;
 	struct device *dev = &mdp->pdev->dev;
-
+printk("[%s][%d] mdp:0x%lx\n", __FUNCTION__, __LINE__, mdp);
 	err = scp_ipi_register(scp, SCP_IPI_MDP_INIT,
 			       mdp_vpu_ipi_handle_init_ack, NULL);
+printk("err: %d\n", err);
 	if (err) {
 		dev_err(dev, "scp_ipi_register failed %d\n", err);
 		goto err_ipi_init;
@@ -149,6 +150,7 @@ err_ipi_init:
 
 void mdp_vpu_unregister(struct mdp_dev *mdp)
 {
+printk("[%s][%d] mdp:0x%lx\n", __FUNCTION__, __LINE__, mdp);
 	scp_ipi_unregister(mdp->scp, SCP_IPI_MDP_INIT);
 	scp_ipi_unregister(mdp->scp, SCP_IPI_MDP_DEINIT);
 	scp_ipi_unregister(mdp->scp, SCP_IPI_MDP_FRAME);
@@ -195,6 +197,7 @@ int mdp_vpu_dev_init(struct mdp_vpu_dev *vpu, struct mtk_scp *scp,
 	vpu->scp = scp;
 	vpu->lock = lock;
 	vpu->work_size = 0;
+printk("[%s] try 1st send msg\n", __FUNCTION__);
 	err = mdp_vpu_sendmsg(vpu, SCP_IPI_MDP_INIT, &msg, sizeof(msg));
 	if (err)
 		goto err_work_size;
@@ -209,6 +212,7 @@ int mdp_vpu_dev_init(struct mdp_vpu_dev *vpu, struct mtk_scp *scp,
 
 	msg.work_addr = vpu->work_addr;
 	msg.work_size = vpu->work_size;
+printk("[%s] try 2nd send msg\n", __FUNCTION__);
 	err = mdp_vpu_sendmsg(vpu, SCP_IPI_MDP_INIT, &msg, sizeof(msg));
 	if (err)
 		goto err_work_size;

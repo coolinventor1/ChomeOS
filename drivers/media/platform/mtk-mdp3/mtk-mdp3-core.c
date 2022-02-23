@@ -1088,7 +1088,7 @@ EXPORT_SYMBOL_GPL(mdp_get_plat_device);
 int mdp_vpu_get_locked(struct mdp_dev *mdp)
 {
 	int ret = 0;
-
+printk("[%s][%d] vpu_count:%d\n", __FUNCTION__, __LINE__, mdp->vpu_count);
 	if (mdp->vpu_count++ == 0) {
 		ret = rproc_boot(mdp->rproc_handle);
 		if (ret) {
@@ -1096,13 +1096,16 @@ int mdp_vpu_get_locked(struct mdp_dev *mdp)
 				"vpu_load_firmware failed %d\n", ret);
 			goto err_load_vpu;
 		}
+printk("try vpu register\n");
 		ret = mdp_vpu_register(mdp);
+printk("vpu register ret %d\n", ret);
 		if (ret) {
 			dev_err(&mdp->pdev->dev,
 				"mdp_vpu register failed %d\n", ret);
 			goto err_reg_vpu;
 		}
 		ret = mdp_vpu_dev_init(&mdp->vpu, mdp->scp, &mdp->vpu_lock);
+printk("vpu dev init ret %d\n", ret);
 		if (ret) {
 			dev_err(&mdp->pdev->dev,
 				"mdp_vpu device init failed %d\n", ret);
@@ -1112,6 +1115,7 @@ int mdp_vpu_get_locked(struct mdp_dev *mdp)
 	return 0;
 
 err_init_vpu:
+printk("[%s][%d] mdp:0x%lx\n", __FUNCTION__, __LINE__, mdp);
 	mdp_vpu_unregister(mdp);
 err_reg_vpu:
 err_load_vpu:
@@ -1121,8 +1125,10 @@ err_load_vpu:
 
 void mdp_vpu_put_locked(struct mdp_dev *mdp)
 {
+printk("[%s][%d] vpu_count:%d\n", __FUNCTION__, __LINE__, mdp->vpu_count);
 	if (--mdp->vpu_count == 0) {
 		mdp_vpu_dev_deinit(&mdp->vpu);
+printk("[%s][%d] mdp:0x%lx\n", __FUNCTION__, __LINE__, mdp);
 		mdp_vpu_unregister(mdp);
 	}
 }

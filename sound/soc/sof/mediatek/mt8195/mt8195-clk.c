@@ -49,11 +49,18 @@ static int adsp_enable_all_clock(struct snd_sof_dev *sdev)
 	struct adsp_priv *priv = sdev->pdata->hw_pdata;
 	int ret;
 
+	ret = clk_prepare_enable(priv->clk[CLK_TOP_CLK26M]);
+	if (ret) {
+		dev_err(dev, "%s clk_prepare_enable(26m) fail %d\n",
+			__func__, ret);
+		return ret;
+	}
+
 	ret = clk_prepare_enable(priv->clk[CLK_TOP_MAINPLL_D7_D2]);
 	if (ret) {
 		dev_err(dev, "%s clk_prepare_enable(mainpll_d7_d2) fail %d\n",
 			__func__, ret);
-		return ret;
+		goto disable_26m_clk;
 	}
 
 	ret = clk_prepare_enable(priv->clk[CLK_TOP_ADSP]);
@@ -94,6 +101,8 @@ disable_dsp_sel_clk:
 	clk_disable_unprepare(priv->clk[CLK_TOP_ADSP]);
 disable_mainpll_d7_d2_clk:
 	clk_disable_unprepare(priv->clk[CLK_TOP_MAINPLL_D7_D2]);
+disable_26m_clk:
+	clk_disable_unprepare(priv->clk[CLK_TOP_CLK26M]);
 
 	return ret;
 }
@@ -107,6 +116,7 @@ static void adsp_disable_all_clock(struct snd_sof_dev *sdev)
 	clk_disable_unprepare(priv->clk[CLK_TOP_AUDIO_LOCAL_BUS]);
 	clk_disable_unprepare(priv->clk[CLK_TOP_ADSP]);
 	clk_disable_unprepare(priv->clk[CLK_TOP_MAINPLL_D7_D2]);
+	clk_disable_unprepare(priv->clk[CLK_TOP_CLK26M]);
 }
 
 static int adsp_default_clk_init(struct snd_sof_dev *sdev, bool enable)
@@ -132,12 +142,40 @@ static int adsp_default_clk_init(struct snd_sof_dev *sdev, bool enable)
 			return ret;
 		}
 
+		ret = clk_set_parent(priv->clk[CLK_TOP_AUDIO_H],
+				     priv->clk[CLK_TOP_CLK26M]);
+		if (ret) {
+			dev_err(dev, "set audio_h_sel failed %d\n", ret);
+			return ret;
+		}
+
 		ret = adsp_enable_all_clock(sdev);
 		if (ret) {
 			dev_err(dev, "failed to adsp_enable_clock: %d\n", ret);
 			return ret;
 		}
 	} else {
+		dev_info(dev, "adsp_default_clk_init : set back all clock to 26M\n");
+		ret = clk_set_parent(priv->clk[CLK_TOP_ADSP],
+				     priv->clk[CLK_TOP_CLK26M]);
+		if (ret) {
+			dev_err(dev, "failed to set dsp_sel to clk26m: %d\n", ret);
+			return ret;
+		}
+		ret = clk_set_parent(priv->clk[CLK_TOP_AUDIO_LOCAL_BUS],
+				     priv->clk[CLK_TOP_CLK26M]);
+		if (ret) {
+			dev_err(dev, "set audio_local_bus failed %d\n", ret);
+			return ret;
+		}
+
+		ret = clk_set_parent(priv->clk[CLK_TOP_AUDIO_H],
+				     priv->clk[CLK_TOP_CLK26M]);
+		if (ret) {
+			dev_err(dev, "set audio_h_sel failed %d\n", ret);
+			return ret;
+		}
+
 		adsp_disable_all_clock(sdev);
 	}
 

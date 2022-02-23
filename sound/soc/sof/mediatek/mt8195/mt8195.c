@@ -436,11 +436,39 @@ static int mt8195_dsp_remove(struct snd_sof_dev *sdev)
 
 	return 0;
 }
-
+int dsp_suspend_1st_err = 0;
+#define ADSP_PWAIT BIT(16)
 static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 {
 	struct platform_device *pdev = container_of(sdev->dev, struct platform_device, dev);
 	int ret;
+	int reset_sw = 0, sleep_cnt = 0, dbg_pc , adsp_wfi_fail = 0 , sleep_try = 10000;
+	/* stall and reset dsp */
+	reset_sw = snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_RESET_SW);
+	dbg_pc = snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_PDEBUGPC);
+	dev_err(sdev->dev, "YC_TEST mt8195_dsp_suspend 1 reset_sw 0x%x, dbg_pc 0x%x", reset_sw, dbg_pc);
+
+	do {
+			/* wait 2 second to wait dsp enter wait for interrupt*/
+			reset_sw = snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_RESET_SW);
+			dbg_pc = snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_PDEBUGPC);
+			mdelay(1);
+			sleep_cnt++;
+			if (sleep_cnt > sleep_try) {
+					adsp_wfi_fail = 1;
+					if (!dsp_suspend_1st_err)
+					{
+							snd_sof_dsp_write(sdev, DSP_REG_BAR, DSP_GPR1F, 0xdead);
+							snd_sof_dsp_write(sdev, DSP_REG_BAR, DSP_GPR1E, dbg_pc);
+							snd_sof_dsp_write(sdev, DSP_REG_BAR, DSP_GPR1D, reset_sw);
+							dsp_suspend_1st_err++;
+					}
+					break;
+			}
+	} while((reset_sw & ADSP_PWAIT) != ADSP_PWAIT);
+
+	dev_err(sdev->dev, "YC_TEST mt8195_dsp_suspend 2 reset_sw 0x%x, dbg_pc 0x%x, GPR1F 0x%x, pc error 0x%x, sw_reset error 0x%x , sleep max%d try %d", reset_sw, dbg_pc,
+			snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_GPR1F), snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_GPR1E), snd_sof_dsp_read(sdev, DSP_REG_BAR, DSP_GPR1D), sleep_try, sleep_cnt);
 
 	/* stall and reset dsp */
 	sof_hifixdsp_shutdown(sdev);

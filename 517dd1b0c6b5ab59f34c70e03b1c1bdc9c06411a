@@ -309,6 +309,24 @@
       "parentUuid": "d43a1f90_6714e3cf",
       "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2021f798_d88b17d6",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-02-23T15:15:25Z",
+      "side": 1,
+      "message": "I\u0027m sorry, but would you help me to understand your race condition concerns, please!\n\nop_jenc_v4l2_set_ctrls(...)\n{\n## The value can be changed, but will be used only in \"jenc_hal_process_exec\" and only when the flag \"dqt_update_ack\" is true.\n    ...\n\tcase V4L2_CID_JPEG_COMPRESSION_QUALITY:\n\t\tjctx-\u003equality \u003d ctrl-\u003eval;\n\t\tjctx-\u003edqt_update_req \u003d true;\n\t\tbreak;\n    ...\n}\n\njenc_hal_process_exec(...)\n{\n    ...\n## Do only when \"jenc_hal_process_done\" finished.\n\tif (jctx-\u003edqt_update_ack) {\n\t\tjctx-\u003edqt_update_ack \u003d false;\n\t\tif (jctx-\u003edqt_update_req) {\n\t\t\tjctx-\u003edqt_update_req \u003d false;\n\t\t\tjenc_hal_dmi_tables_update(jctx);\n\t\t}\n\t\tjenc_hal_dmi_tables_apply(jctx);\n\t}\n    ...\n}\n\njenc_hal_process_done(...)\n{\n    ...\n    jctx-\u003edqt_update_ack \u003d true;\n    ...\n}",
+      "parentUuid": "561c0498_acedbc9e",
+      "revId": "517dd1b0c6b5ab59f34c70e03b1c1bdc9c06411a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

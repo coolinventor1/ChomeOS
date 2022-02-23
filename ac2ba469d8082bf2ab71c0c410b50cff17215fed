@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14b806e_9ad2419c",
+        "filename": "sound/soc/sof/sof-pci-dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2022-02-23T04:29:08Z",
+      "side": 1,
+      "message": "Is this expected to be 2WAY?",
+      "range": {
+        "startLine": 74,
+        "startChar": 63,
+        "endLine": 74,
+        "endChar": 67
+      },
+      "revId": "ac2ba469d8082bf2ab71c0c410b50cff17215fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf20cfa_0dab30f5",
+        "filename": "sound/soc/sof/sof-pci-dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2022-02-23T04:29:08Z",
+      "side": 1,
+      "message": "Perhaps you could add another entry for the felwinter by adding extra DMI_MATCH(DMI_PRODUCT_NAME, \"Felwinter\") to avoid touching the other project setting. Please make sure it is workable.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 3
+      },
+      "revId": "ac2ba469d8082bf2ab71c0c410b50cff17215fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

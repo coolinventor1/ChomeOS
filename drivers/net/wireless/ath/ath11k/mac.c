@@ -8433,9 +8433,16 @@ static void ath11k_mac_op_sta_statistics(struct ieee80211_hw *hw,
 {
 	struct ath11k_sta *arsta = (struct ath11k_sta *)sta->drv_priv;
 	struct ath11k *ar = arsta->arvif->ar;
+	struct ath11k_vif *arvif = ath11k_vif_to_arvif(vif);
+	struct ath11k_peer *peer;
 	s8 signal;
-	bool db2dbm = test_bit(WMI_TLV_SERVICE_HW_DB2DBM_CONVERSION_SUPPORT,
+	bool sta_valid, db2dbm = test_bit(WMI_TLV_SERVICE_HW_DB2DBM_CONVERSION_SUPPORT,
 			       ar->ab->wmi_ab.svc_map);
+
+	spin_lock_bh(&ar->ab->base_lock);
+	peer = ath11k_peer_find(ar->ab, arvif->vdev_id, sta->addr);
+	sta_valid = (peer && peer->sta);
+	spin_unlock_bh(&ar->ab->base_lock);
 
 	sinfo->rx_duration = arsta->rx_duration;
 	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_RX_DURATION);
@@ -8461,7 +8468,8 @@ static void ath11k_mac_op_sta_statistics(struct ieee80211_hw *hw,
 
 	ath11k_mac_put_chain_rssi(sinfo, arsta, "ppdu", false);
 
-	if (!(sinfo->filled & BIT_ULL(NL80211_STA_INFO_CHAIN_SIGNAL)) &&
+	if (sta_valid &&
+	    !(sinfo->filled & BIT_ULL(NL80211_STA_INFO_CHAIN_SIGNAL)) &&
 	    arsta->arvif->vdev_type == WMI_VDEV_TYPE_STA &&
 	    ar->ab->hw_params.supports_rssi_stats &&
 	    !ath11k_debugfs_get_fw_stats(ar, ar->pdev->pdev_id, 0,
@@ -8470,7 +8478,8 @@ static void ath11k_mac_op_sta_statistics(struct ieee80211_hw *hw,
 	}
 
 	signal = arsta->rssi_comb;
-	if (!signal &&
+	if (sta_valid &&
+	    !signal &&
 	    arsta->arvif->vdev_type == WMI_VDEV_TYPE_STA &&
 	    ar->ab->hw_params.supports_rssi_stats &&
 	    !(ath11k_debugfs_get_fw_stats(ar, ar->pdev->pdev_id, 0,

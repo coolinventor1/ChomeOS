@@ -10,6 +10,10 @@
 int32_t cam_eeprom_driver_cmd(struct cam_eeprom_ctrl_t *e_ctrl, void *arg);
 int32_t cam_eeprom_parse_read_memory_map(struct device_node *of_node,
 	struct cam_eeprom_ctrl_t *e_ctrl);
+
+int cam_eeprom_nvmem_read(struct cam_eeprom_ctrl_t *e_ctrl, unsigned int off,
+                         void *val, size_t count);
+
 /**
  * @e_ctrl: EEPROM ctrl structure
  *

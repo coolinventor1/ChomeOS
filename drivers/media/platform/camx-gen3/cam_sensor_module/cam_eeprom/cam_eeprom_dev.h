@@ -170,6 +170,11 @@ struct eebin_info {
  * @is_multimodule_mode :   To identify multimodule node
  * @wr_settings         :   I2C write settings
  * @eebin_info          :   EEBIN address, size info
+ * @nvmem           :   Nvmem device
+ * @i2c_address     :   eeprom i2c address
+ * @memory_bytes    :   eeprom size
+ * @address_bits    :   address bits
+ * @regulator       :   eeprom power supply
  */
 struct cam_eeprom_ctrl_t {
 	char device_name[CAM_CTX_DEV_NAME_MAX_LENGTH];
@@ -190,6 +195,11 @@ struct cam_eeprom_ctrl_t {
 	uint16_t is_multimodule_mode;
 	struct i2c_settings_array wr_settings;
 	struct eebin_info eebin_info;
+	struct nvmem_device *nvmem;
+	u32 i2c_address;
+	u32 memory_bytes;
+	u32 address_bits;
+	struct regulator *reg;
 };
 
 int32_t cam_eeprom_update_i2c_info(struct cam_eeprom_ctrl_t *e_ctrl,

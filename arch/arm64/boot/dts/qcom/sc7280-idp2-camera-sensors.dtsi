@@ -85,6 +85,10 @@
 		clock-names = "cam_clk";
 		clock-cntl-level = "nominal";
 		clock-rates = <24000000>;
+
+		i2c-address = <0x50>;
+		memory-bytes = <8192>;
+		address-bits = <16>;
 	};
 
 	eeprom_triple_uw: qcom,eeprom0 {

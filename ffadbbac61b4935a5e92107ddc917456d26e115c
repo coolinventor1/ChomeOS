@@ -16,6 +16,23 @@
       "message": "@LiYu, Maybe it is better to separate patches to upstream to github, one for common part and another for mt8195.c?",
       "revId": "ffadbbac61b4935a5e92107ddc917456d26e115c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a397eb69_12d631e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-02-23T08:23:43Z",
+      "side": 1,
+      "message": "https://github.com/thesofproject/linux/pull/3451",
+      "revId": "ffadbbac61b4935a5e92107ddc917456d26e115c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

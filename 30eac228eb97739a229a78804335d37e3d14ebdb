@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t those functions be only used within the JPEG encoder driver?",
       "revId": "30eac228eb97739a229a78804335d37e3d14ebdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "534b42e1_062ce067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530134
+      },
+      "writtenOn": "2022-02-23T07:13:16Z",
+      "side": 1,
+      "message": "Dear Tomasz, two different module will be created in the next code version, these functions export for the other module.\nThanks.",
+      "parentUuid": "40104fcc_c802e94c",
+      "revId": "30eac228eb97739a229a78804335d37e3d14ebdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

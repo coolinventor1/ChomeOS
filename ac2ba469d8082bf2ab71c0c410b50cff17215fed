@@ -45,6 +45,30 @@
       },
       "revId": "ac2ba469d8082bf2ab71c0c410b50cff17215fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a28f98ea_a068b254",
+        "filename": "sound/soc/sof/sof-pci-dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-02-23T06:30:56Z",
+      "side": 1,
+      "message": "Hi Zhuohao,\nYes, you are right. I think it is better to change with checking DMI_PRODUCT_NAME.\nActually, the last one EVT build we had used that, it was workable. \nplease refer https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3308591/1/sound/soc/sof/sof-pci-dev.c#73",
+      "parentUuid": "8bf20cfa_0dab30f5",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 3
+      },
+      "revId": "ac2ba469d8082bf2ab71c0c410b50cff17215fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

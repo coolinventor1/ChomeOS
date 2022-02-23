@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40104fcc_c802e94c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2022-02-23T04:04:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t those functions be only used within the JPEG encoder driver?",
+      "revId": "30eac228eb97739a229a78804335d37e3d14ebdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5de2c1e_f94f558a",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2022-02-23T04:07:06Z",
+      "side": 1,
+      "message": "https://www.kernel.org/doc/html/latest/process/coding-style.html",
+      "revId": "0da2aaf4bb5259c9718ad9cc9d6112a79f577b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a64582_086de191",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2022-02-23T04:07:06Z",
+      "side": 1,
+      "message": "Hmm, do we really need a separate platform_driver and probe for this? Couldn\u0027t it be just conditionally handled from the original driver probe?",
+      "revId": "0da2aaf4bb5259c9718ad9cc9d6112a79f577b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

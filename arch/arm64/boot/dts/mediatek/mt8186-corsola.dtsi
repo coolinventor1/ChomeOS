@@ -966,7 +966,8 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO130__FUNC_SDA1>,
 				 <PINMUX_GPIO129__FUNC_SCL1>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			drive-strength = <MTK_DRIVE_2mA>;
+			bias-disable;
 			input-enable;
 		};
 	};
@@ -975,7 +976,8 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO132__FUNC_SDA2>,
 				 <PINMUX_GPIO131__FUNC_SCL2>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			drive-strength = <MTK_DRIVE_2mA>;
+			bias-disable;
 			input-enable;
 		};
 	};
@@ -984,7 +986,8 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO134__FUNC_SDA3>,
 				 <PINMUX_GPIO133__FUNC_SCL3>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_001>;
+			drive-strength = <MTK_DRIVE_2mA>;
+			bias-disable;
 			input-enable;
 		};
 	};
@@ -1227,6 +1230,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+	i2c-scl-internal-delay-ns = <250>;
 };
 
 &i2c2 {
@@ -1236,6 +1240,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+	i2c-scl-internal-delay-ns = <250>;
 };
 
 &i2c3 {

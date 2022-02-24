@@ -16,6 +16,24 @@
       "message": "Ok from my side.  Send to upstream?",
       "revId": "8ff9610a977d42a6eef086fe3f519f9c6c072b4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61dfff96_d6234a5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-02-24T09:34:30Z",
+      "side": 1,
+      "message": "Yes, thanks for your review.",
+      "parentUuid": "e7eba9df_fb59d963",
+      "revId": "8ff9610a977d42a6eef086fe3f519f9c6c072b4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

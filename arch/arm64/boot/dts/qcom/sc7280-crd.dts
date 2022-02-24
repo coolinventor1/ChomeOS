@@ -137,6 +137,7 @@ ap_ts_pen_1v8: &i2c13 {
 		hid-descr-addr = <0x0000>;
 
 		vdd-supply = <&vreg_l19b_1p8>;
+		vddl-supply = <&edp_3v3_regulator>;
 	};
 };
 

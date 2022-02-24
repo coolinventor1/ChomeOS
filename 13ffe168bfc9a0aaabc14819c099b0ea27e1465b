@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c176255_ea2225e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-24T01:03:43Z",
+      "side": 1,
+      "message": "export ARCH\u003darm64\nexport CROSS_COMPILE\u003daarch64-linux-gnu-\nmake allmodconfig\nmake\n\nIs that a reasonable compiler to use for pre-CQ tests? I think zero-day does not use this.",
+      "revId": "13ffe168bfc9a0aaabc14819c099b0ea27e1465b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

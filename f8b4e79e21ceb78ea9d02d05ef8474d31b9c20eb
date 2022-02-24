@@ -34,6 +34,24 @@
       "parentUuid": "49edf7ed_e24f705e",
       "revId": "f8b4e79e21ceb78ea9d02d05ef8474d31b9c20eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c8e696_a458c46d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-02-24T08:09:10Z",
+      "side": 1,
+      "message": "Sorry, I went by the header in email (which still carries the original \"CHROMIUM: config/pineview: ...\" and did no notice that it was corrected in the latest version of the CL.",
+      "parentUuid": "b26b3798_f0d00e4e",
+      "revId": "f8b4e79e21ceb78ea9d02d05ef8474d31b9c20eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

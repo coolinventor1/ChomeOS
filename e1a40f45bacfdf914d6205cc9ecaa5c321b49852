@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33b8532_6c68b6c9",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-02-24T08:09:10Z",
+      "side": 1,
+      "message": "Does this have to be built-in? Do all AMD devices have privacy screen?\n\nAlso can you please make sure that config is normalized as described in  https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#kconfig-changes",
+      "revId": "e1a40f45bacfdf914d6205cc9ecaa5c321b49852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

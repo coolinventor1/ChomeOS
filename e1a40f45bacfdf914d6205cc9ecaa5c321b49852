@@ -34,6 +34,24 @@
       "parentUuid": "a33b8532_6c68b6c9",
       "revId": "e1a40f45bacfdf914d6205cc9ecaa5c321b49852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95d13e9_6ab929b1",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-02-24T19:17:25Z",
+      "side": 1,
+      "message": "Ah, I remember now. This is really unfortunate, can we open a bug to work on making this optional feature truly optional so that privacy screen modules can be loaded even after DRM initialization?",
+      "parentUuid": "3440185b_c0ad7aed",
+      "revId": "e1a40f45bacfdf914d6205cc9ecaa5c321b49852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

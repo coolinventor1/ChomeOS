@@ -34,6 +34,41 @@
       "parentUuid": "4c176255_ea2225e9",
       "revId": "13ffe168bfc9a0aaabc14819c099b0ea27e1465b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006d5cc5_d3bf4f2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-24T02:11:41Z",
+      "side": 1,
+      "message": "My gcc build is using -Wimplicit-fallthrough\u003d5, which is defined here:\n\nhttps://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wimplicit-fallthrough\n\nas:\n-Wimplicit-fallthrough\u003d5 doesn’t recognize any comments as fallthrough comments, only attributes disable the warning.\n\n\nI\u0027m not using attributes, and just copied what is being done elsewhere in the kernel.\n\nBut I found this:\n\nhttps://www.phoronix.com/scan.php?page\u003dnews_item\u0026px\u003dLinux-5.9-Lot-More-Fallthrough\n\nMentions that linux has a macro:\n\n\"fallthrough;\"\n\nwhich expands to  GCC\u0027s __attribute__((__fallthrough_)).\n\nThen in the makefile I see this, where clang doesn\u0027t use Wimplicit-fallthrough\n\n \nifdef CONFIG_CC_IS_CLANG\nKBUILD_CPPFLAGS +\u003d -Qunused-arguments\n# The kernel builds with \u0027-std\u003dgnu89\u0027 so use of GNU extensions is acceptable.\nKBUILD_CFLAGS +\u003d -Wno-gnu\n# CLANG uses a _MergedGlobals as optimization, but this breaks modpost, as the\n# source of a reference will be _MergedGlobals and not on of the whitelisted names.\n# See modpost pattern 2\nKBUILD_CFLAGS +\u003d -mno-global-merge\nelse\n\n# Warn about unmarked fall-throughs in switch statement.\n# Disabled for clang while comment to attribute conversion happens and\n# https://github.com/ClangBuiltLinux/linux/issues/636 is discussed.\nKBUILD_CFLAGS +\u003d $(call cc-option,-Wimplicit-fallthrough\u003d5,)\n# gcc inanely warns about local variables called \u0027main\u0027\nKBUILD_CFLAGS +\u003d -Wno-main\nendif\n\n\nand the warning changed to an error with the following, but not sure where\nCONFIG_WERROR is being set:\n\nKBUILD_CFLAGS-$(CONFIG_WERROR) +\u003d -Werror\n\n\nSo yeah, clang is not enabling this. And maybe the clue why other gcc builds in\nzero-day don\u0027t catch this could be due due how/where/if CONFIG_WERROR is set?\n",
+      "revId": "13ffe168bfc9a0aaabc14819c099b0ea27e1465b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17ec3c9_bc782b6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-24T02:11:41Z",
+      "side": 1,
+      "message": "Maybe other compilers have",
+      "parentUuid": "7ef4cb32_8f1e6970",
+      "revId": "13ffe168bfc9a0aaabc14819c099b0ea27e1465b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

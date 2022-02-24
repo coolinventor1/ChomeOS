@@ -161,6 +161,9 @@
 };
 
 &i2c1 {
+	clock-frequency = <400000>;
+	i2c-scl-internal-delay-ns = <8000>;
+
 	touchscreen: touchscreen@10 {
 		compatible = "hid-over-i2c";
 		reg = <0x10>;
@@ -175,6 +178,9 @@
 };
 
 &i2c2 {
+	clock-frequency = <400000>;
+	i2c-scl-internal-delay-ns = <10000>;
+
 	touchpad@15 {
 		compatible = "elan,ekth3000";
 		reg = <0x15>;

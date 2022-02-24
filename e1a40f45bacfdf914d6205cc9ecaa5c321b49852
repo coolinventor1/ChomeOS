@@ -52,6 +52,24 @@
       "parentUuid": "3440185b_c0ad7aed",
       "revId": "e1a40f45bacfdf914d6205cc9ecaa5c321b49852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49a68ad_9cbf472d",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-02-24T21:25:33Z",
+      "side": 1,
+      "message": "Just to make sure we are on the same page, the feature (privacy-screen) is truly truly optional even today. So yes, it can be built as a module today, if a platform chooses to. The only thing is, that building it as a module as a disadvantage because of the way upstream folks implemented this: the drm probe shall be delayed until this driver is loaded (only on the systems that have this ACPI property in their firmware). This limitation isn\u0027t something that chromeos introduced, it is in drm core: https://hansdegoede.livejournal.com/25948.html . Fixing it will require redesigning the privacy screen support in the drm core. So are you suggesting filing a bug against the drm to remove this limitation upstream?",
+      "parentUuid": "f95d13e9_6ab929b1",
+      "revId": "e1a40f45bacfdf914d6205cc9ecaa5c321b49852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

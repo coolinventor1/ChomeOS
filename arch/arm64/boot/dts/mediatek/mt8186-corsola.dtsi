@@ -417,6 +417,8 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+	bias-disable;
+	drive-strength = <MTK_DRIVE_2mA>;
 };
 
 &i2c1 {
@@ -426,6 +428,8 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+	bias-disable;
+	drive-strength = <MTK_DRIVE_2mA>;
 };
 
 &i2c2 {
@@ -435,6 +439,8 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+	bias-disable;
+	drive-strength = <MTK_DRIVE_2mA>;
 };
 
 &i2c3 {
@@ -443,6 +449,8 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+	bias-disable;
+	drive-strength = <MTK_DRIVE_2mA>;
 };
 
 &i2c4 {
@@ -451,6 +459,8 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+	bias-disable;
+	drive-strength = <MTK_DRIVE_2mA>;
 };
 
 &i2c5 {
@@ -459,6 +469,8 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+	bias-disable;
+	drive-strength = <MTK_DRIVE_2mA>;
 
 	da7219: da7219@1a {
 		pinctrl-names = "default";
@@ -505,24 +517,32 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c6_pins>;
 	status = "okay";
+	bias-disable;
+	drive-strength = <MTK_DRIVE_2mA>;
 };
 
 &i2c7 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c7_pins>;
 	status = "okay";
+	bias-disable;
+	drive-strength = <MTK_DRIVE_2mA>;
 };
 
 &i2c8 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c8_pins>;
 	status = "okay";
+	bias-disable;
+	drive-strength = <MTK_DRIVE_2mA>;
 };
 
 &i2c9 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c9_pins>;
 	status = "okay";
+	bias-disable;
+	drive-strength = <MTK_DRIVE_2mA>;
 };
 
 &mfg0 {

@@ -104,6 +104,8 @@ struct mtk_mmsys_driver_data {
 	const unsigned int num_configs;
 	bool has_gce_client_reg;
 	const unsigned int *mdp_isp_ctrl;
+	u32 sw_reset_start;
+	u32 num_resets;
 };
 
 /*

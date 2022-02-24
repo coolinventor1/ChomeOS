@@ -16,6 +16,24 @@
       "message": "export ARCH\u003darm64\nexport CROSS_COMPILE\u003daarch64-linux-gnu-\nmake allmodconfig\nmake\n\nIs that a reasonable compiler to use for pre-CQ tests? I think zero-day does not use this.",
       "revId": "13ffe168bfc9a0aaabc14819c099b0ea27e1465b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef4cb32_8f1e6970",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-24T01:09:44Z",
+      "side": 1,
+      "message": "definitely yes. I just don\u0027t understand why clang doesn\u0027t bail out, and I don\u0027t think 0-day uses only clang.",
+      "parentUuid": "4c176255_ea2225e9",
+      "revId": "13ffe168bfc9a0aaabc14819c099b0ea27e1465b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

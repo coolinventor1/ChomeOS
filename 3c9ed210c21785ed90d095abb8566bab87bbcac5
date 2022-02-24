@@ -16,6 +16,40 @@
       "message": "Here the problem (as I understood) was that DRM_INPUT_HELPER was a builtin (bool) and it had a dependency on a tristate (INPUT). In the random config (https://groups.google.com/g/cros-kernel-buildreports/c/F1vdv5kMOFY?hl\u003den) INPUT was equal to m, so DRM_INPUT_HELPER was getting selected but since INPUT (\u003dm) was not part of the kernel, we were getting the linker error. \n\nDiscussion on the same topic: https://linux-kernel.vger.kernel.narkive.com/7x2vIJvz/kconfig-depend-vs-select",
       "revId": "3c9ed210c21785ed90d095abb8566bab87bbcac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50915db_b6bce0c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-02-24T18:07:32Z",
+      "side": 1,
+      "message": "argh, being fancy with Kconfig is always a source for gotchas.\n\nFWIW, this was *supposed* to work even if both DRM_KMS_HELPER and INPUT were \u003dm, but now it doesn\u0027t.\n\nSee my other comment, but I guess this is as good as we\u0027re going to reasonably get. And it doesn\u0027t really matter to get this into the most fully-flexible shape, as this probably doesn\u0027t have a future upstream as-is.",
+      "revId": "3c9ed210c21785ed90d095abb8566bab87bbcac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b29ea6_92506210",
+        "filename": "drivers/gpu/drm/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-02-24T18:07:32Z",
+      "side": 1,
+      "message": "One way to fix this problem would be to instead add a line like:\n\n  depends on INPUT || INPUT\u003dn\n  \nThat way, INPUT\u003dm would force DRM_KMS_HELPER\u003dm properly. But then, there are tons of other Kconfig symbols that \u0027select DRM_KMS_HELPER\u0027, so that would create a ton of new problems...\n\nMaybe it\u0027s better to call it a lost cause, and just go with forcing \u003dy.",
+      "revId": "3c9ed210c21785ed90d095abb8566bab87bbcac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

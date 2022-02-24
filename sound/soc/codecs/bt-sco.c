@@ -22,23 +22,6 @@ static const struct snd_soc_dapm_route bt_sco_routes[] = {
 
 static struct snd_soc_dai_driver bt_sco_dai[] = {
 	{
-		.name = "bt-sco-pcm",
-		.playback = {
-			.stream_name = "Playback",
-			.channels_min = 1,
-			.channels_max = 1,
-			.rates = SNDRV_PCM_RATE_8000,
-			.formats = SNDRV_PCM_FMTBIT_S16_LE,
-		},
-		.capture = {
-			 .stream_name = "Capture",
-			.channels_min = 1,
-			.channels_max = 1,
-			.rates = SNDRV_PCM_RATE_8000,
-			.formats = SNDRV_PCM_FMTBIT_S16_LE,
-		},
-	},
-	{
 		.name = "bt-sco-pcm-wb",
 		.playback = {
 			.stream_name = "Playback",

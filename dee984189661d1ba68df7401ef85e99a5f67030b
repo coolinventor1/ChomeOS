@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db3bd254_118eae36",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-tomato-rev4.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2022-02-24T02:30:26Z",
+      "side": 1,
+      "message": "Oh not my fault.\npatch#1 is a new file for rev4, then you should use 2022.\npatch#2 is not a new file, so you should use 2021 (no need to modify it).",
+      "parentUuid": "be95ca13_375f2ed0",
+      "range": {
+        "startLine": 3,
+        "startChar": 17,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "dee984189661d1ba68df7401ef85e99a5f67030b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b50cbfc3_ca3b7be5",
         "filename": "arch/arm64/boot/dts/mediatek/mt8195-tomato-rev4.dts",
         "patchSetId": 1

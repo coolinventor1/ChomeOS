@@ -16,6 +16,24 @@
       "message": "No, I think it doesn\u0027t need to be a separate Kconfig.\n\n(as CONFIG_SND_SOC_MT8192_MT6359_RT1015_RT5682 option already +\u003d mt8192-mt6359-rt1015-rt5682.o)\n\nYou should merge them (i.e. select SND_SOC_RT5682S in SND_SOC_MT8192_MT6359_RT1015_RT5682).",
       "revId": "2978ca48c1bc4968a98b7c4b7b35cd59657e7ac8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21dbdaf0_18e10769",
+        "filename": "sound/soc/mediatek/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-02-24T07:46:40Z",
+      "side": 1,
+      "message": "I see, however, this will open some kconfig that we don\u0027t need to use.(e.g. board with rt1015 and rt5682, but the rt1015p and rt5682s\u0027s driver are also compiled into the kernel.)  Am I understand right?",
+      "parentUuid": "0432377d_c92016f0",
+      "revId": "2978ca48c1bc4968a98b7c4b7b35cd59657e7ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

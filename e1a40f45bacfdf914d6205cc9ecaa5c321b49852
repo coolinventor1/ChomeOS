@@ -16,6 +16,24 @@
       "message": "Does this have to be built-in? Do all AMD devices have privacy screen?\n\nAlso can you please make sure that config is normalized as described in  https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#kconfig-changes",
       "revId": "e1a40f45bacfdf914d6205cc9ecaa5c321b49852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3440185b_c0ad7aed",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-02-24T18:32:01Z",
+      "side": 1,
+      "message": "\u003e Does this have to be built-in? \n\nYes, I recommend it be built into the kernel. Otherwise the drm init shall be delayed by a longer time (until the module is loaded).",
+      "parentUuid": "a33b8532_6c68b6c9",
+      "revId": "e1a40f45bacfdf914d6205cc9ecaa5c321b49852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

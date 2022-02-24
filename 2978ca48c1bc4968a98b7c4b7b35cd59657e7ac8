@@ -34,6 +34,24 @@
       "parentUuid": "0432377d_c92016f0",
       "revId": "2978ca48c1bc4968a98b7c4b7b35cd59657e7ac8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2633d814_1c73ea68",
+        "filename": "sound/soc/mediatek/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-02-24T09:03:29Z",
+      "side": 1,
+      "message": "That\u0027s acceptable AFAICT.\n\nActually, in CrOS we open all possible Kconfig for 1 platform.  e.g. see chromeos/config/arm64/chromiumos-mediatek.flavour.config has all options that uses for MTK platforms (but not just MT81XY).",
+      "parentUuid": "21dbdaf0_18e10769",
+      "revId": "2978ca48c1bc4968a98b7c4b7b35cd59657e7ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b1478f_22833a6f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-tomato-rev4.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1248957
+      },
+      "writtenOn": "2022-02-24T02:37:25Z",
+      "side": 1,
+      "message": "Thank you. Done.",
+      "parentUuid": "db3bd254_118eae36",
+      "range": {
+        "startLine": 3,
+        "startChar": 17,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "dee984189661d1ba68df7401ef85e99a5f67030b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b50cbfc3_ca3b7be5",
@@ -102,6 +126,30 @@
       "writtenOn": "2022-02-24T01:33:48Z",
       "side": 1,
       "message": "The compatible string is the only difference between mt8195-tomato-rev3.dts and mt8195-tomato-rev4.dts.\nPlease add \"google,tomato-rev4\" into mt8195-tomato-rev3.dts (ie. list both \"google,tomato-rev3\" and \"google,tomato-rev4\" in rev3.dts), then we don\u0027t have to create rev4.dts and duplicate everything.",
+      "range": {
+        "startLine": 11,
+        "startChar": 15,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "dee984189661d1ba68df7401ef85e99a5f67030b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d9a662_28338c00",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-tomato-rev4.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1248957
+      },
+      "writtenOn": "2022-02-24T02:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b50cbfc3_ca3b7be5",
       "range": {
         "startLine": 11,
         "startChar": 15,

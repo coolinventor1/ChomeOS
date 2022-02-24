@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee38f1c_953feb53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2022-02-24T02:00:27Z",
+      "side": 1,
+      "message": "Hi Yu-An,\n\nThis may affect functionality, please remember to pick this to factory branch.",
+      "revId": "dee984189661d1ba68df7401ef85e99a5f67030b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b50cbfc3_ca3b7be5",

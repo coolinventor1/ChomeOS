@@ -632,6 +632,11 @@ struct kvm_vcpu_arch {
 		struct gfn_to_pfn_cache cache;
 	} st;
 
+	struct {
+		u64 msr_val;
+		struct gfn_to_hva_cache cache;
+	} sched_hints;
+
 	u64 tsc_offset;
 	u64 last_guest_tsc;
 	u64 last_host_tsc;

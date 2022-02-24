@@ -1122,6 +1122,8 @@ static u32 emulated_msrs[] = {
 #endif
 	MSR_KVM_HOST_SUSPEND_TIME,
 
+	MSR_KVM_SCHED_HINTS,
+
 	MSR_IA32_TSC_ADJUST,
 	MSR_IA32_TSCDEADLINE,
 	MSR_IA32_MISC_ENABLE,
@@ -2400,6 +2402,41 @@ static int kvm_pv_enable_async_pf(struct kvm_vcpu *vcpu, u64 data)
 	return 0;
 }
 
+static void kvm_sched_hints_set(struct kvm_vcpu *vcpu)
+{
+	struct kvm_sched_hints hints;
+	int idx;
+
+	if (!(vcpu->arch.sched_hints.msr_val & KVM_MSR_ENABLED))
+		return;
+
+	hints.single_task_running = single_task_running();
+
+	/*
+	 * Disable pagefauls, we are in non-preemptible context.
+	 * We also need to take srcu lock, since we access memslots.
+	 */
+	pagefault_disable();
+	idx = srcu_read_lock(&vcpu->kvm->srcu);
+	kvm_write_guest_cached(vcpu->kvm, &vcpu->arch.sched_hints.cache,
+			       &hints, sizeof(struct kvm_sched_hints));
+	srcu_read_unlock(&vcpu->kvm->srcu, idx);
+	pagefault_enable();
+}
+
+static int kvm_sched_hints_init(struct kvm_vcpu *vcpu)
+{
+	gpa_t msr_val = vcpu->arch.sched_hints.msr_val & ~1ULL;
+
+	if (kvm_gfn_to_hva_cache_init(vcpu->kvm,
+				      &vcpu->arch.sched_hints.cache,
+				      msr_val,
+				      sizeof(struct kvm_sched_hints)))
+		return -EINVAL;
+
+	return 0;
+}
+
 static void kvmclock_reset(struct kvm_vcpu *vcpu)
 {
 	vcpu->arch.pv_time_enabled = false;
@@ -2629,6 +2666,15 @@ int kvm_set_msr_common(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
 			return 1;
 
 		vcpu->kvm->arch.msr_suspend_time = data;
+		break;
+	case MSR_KVM_SCHED_HINTS:
+		vcpu->arch.sched_hints.msr_val = data;
+
+		if (!(data & KVM_MSR_ENABLED))
+			break;
+
+		if (kvm_sched_hints_init(vcpu))
+			return 1;
 		break;
 	case MSR_IA32_MCG_CTL:
 	case MSR_IA32_MCG_STATUS:
@@ -2890,6 +2936,9 @@ int kvm_get_msr_common(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
 #endif
 	case MSR_KVM_HOST_SUSPEND_TIME:
 		msr_info->data = vcpu->kvm->arch.msr_suspend_time;
+		break;
+	case MSR_KVM_SCHED_HINTS:
+		msr_info->data = vcpu->arch.sched_hints.msr_val;
 		break;
 	case MSR_IA32_P5_MC_ADDR:
 	case MSR_IA32_P5_MC_TYPE:
@@ -7933,6 +7982,7 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 
 	preempt_disable();
 
+	kvm_sched_hints_set(vcpu);
 	kvm_x86_ops->prepare_guest_switch(vcpu);
 
 	/*

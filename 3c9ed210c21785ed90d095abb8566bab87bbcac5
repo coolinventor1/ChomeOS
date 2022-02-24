@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ab88d1_cb559143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-02-24T07:38:32Z",
+      "side": 1,
+      "message": "Here the problem (as I understood) was that DRM_INPUT_HELPER was a builtin (bool) and it had a dependency on a tristate (INPUT). In the random config (https://groups.google.com/g/cros-kernel-buildreports/c/F1vdv5kMOFY?hl\u003den) INPUT was equal to m, so DRM_INPUT_HELPER was getting selected but since INPUT (\u003dm) was not part of the kernel, we were getting the linker error. \n\nDiscussion on the same topic: https://linux-kernel.vger.kernel.narkive.com/7x2vIJvz/kconfig-depend-vs-select",
+      "revId": "3c9ed210c21785ed90d095abb8566bab87bbcac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

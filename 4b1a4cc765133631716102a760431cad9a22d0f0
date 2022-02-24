@@ -22,6 +22,30 @@
       },
       "revId": "4b1a4cc765133631716102a760431cad9a22d0f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eed3f99_6407ee1f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-tomato-rev3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-02-24T04:42:42Z",
+      "side": 1,
+      "message": "Yes, a bit confusion. \nBut, listing all these compatible strings in the same dts file avoids duplication.\nCheck previous MTK projects, we usually use the smallest supported rev number as the file name in this case.\n\n```\n./arch/arm64/boot/dts/mediatek/mt8183-kukui-kakadu-rev2.dts:\tcompatible \u003d \"google,kakadu-rev3\", \"google,kakadu-rev2\",\n./arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-rev3-sku176.dts:\tcompatible \u003d \"google,krane-rev3-sku176\", \"google,krane-rev4-sku176\",\n```",
+      "parentUuid": "b443f489_df7f281a",
+      "range": {
+        "startLine": 11,
+        "startChar": 37,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "4b1a4cc765133631716102a760431cad9a22d0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

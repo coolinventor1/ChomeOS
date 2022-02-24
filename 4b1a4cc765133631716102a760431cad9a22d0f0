@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b443f489_df7f281a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-tomato-rev3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1293716
+      },
+      "writtenOn": "2022-02-24T04:09:51Z",
+      "side": 1,
+      "message": "File name is rev3, but content is rev4 which is a bit confusion to me.",
+      "range": {
+        "startLine": 11,
+        "startChar": 37,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "4b1a4cc765133631716102a760431cad9a22d0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

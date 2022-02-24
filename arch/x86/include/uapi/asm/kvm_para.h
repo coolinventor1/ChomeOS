@@ -52,6 +52,8 @@
 #define MSR_KVM_HOST_SUSPEND_TIME      0x4b564d98
 #define MSR_KVM_PREEMPT_COUNT	0x4b564d99
 
+#define MSR_KVM_SCHED_HINTS	0x4b564e99
+
 struct kvm_steal_time {
 	__u64 steal;
 	__u32 version;
@@ -75,6 +77,11 @@ struct kvm_clock_pairing {
 
 struct kvm_suspend_time {
 	__u64   suspend_time_ns;
+};
+
+struct kvm_sched_hints {
+	__u8 single_task_running;
+	__u8 reserved[15];
 };
 
 #define KVM_STEAL_ALIGNMENT_BITS 5

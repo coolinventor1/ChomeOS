@@ -46,6 +46,23 @@
       },
       "revId": "c5bd960afd2a750b8073f540c3c6f227b450851d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d5e9f5_cd0b0ba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2022-02-25T08:26:04Z",
+      "side": 1,
+      "message": "Tested on Babymega and Bruce (Apollo lake).",
+      "revId": "c5bd960afd2a750b8073f540c3c6f227b450851d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -85,7 +85,8 @@ static irqreturn_t plat_irq_forward_handler_edge(int irq, void *data)
 
 static int plat_irq_forward_set_level_trigger(void *data,
 		uint32_t irq_number_host,
-		struct plat_irq_forward_level_triggered *level)
+		struct plat_irq_forward_level_triggered *level,
+		bool no_trigger)
 {
 	int32_t fd = *(int32_t *)data;
 	struct eventfd_ctx *trigger;
@@ -100,6 +101,9 @@ static int plat_irq_forward_set_level_trigger(void *data,
 
 	level->trigger = trigger;
 	spin_lock_init(&(level->spinlock));
+
+	if (no_trigger)
+		return 0;
 
 	ret = request_irq(irq_number_host, plat_irq_forward_handler_level,
 			  IRQF_SHARED, "level-triggered-irq", level);
@@ -194,11 +198,9 @@ int platform_set_irqs_ioctl_level_trigger(uint32_t irq_number_host, void *data,
 	level_irq->is_masked = false;
 	list_add(&(level_irq->list), &level_triggered_irqs);
 
-	if (no_trigger)
-		return 0;
-
 	return plat_irq_forward_set_level_trigger(data, irq_number_host,
-						  level_irq);
+						  level_irq,
+						  no_trigger);
 }
 
 int platform_set_irqs_ioctl_level_unmask(uint32_t irq_number_host, void *data)
@@ -273,13 +275,25 @@ static u32 gpe_forward_handler_level(acpi_handle dev, u32 gpe, void *data)
 	struct gpe_fwd *gf = data;
 	struct plat_irq_forward_level_triggered *l = gf->level;
 	unsigned long flags;
+	bool already_masked;
 
 	spin_lock_irqsave(&(l->spinlock), flags);
-	disable_irq_nosync(l->irq_num);
-	l->is_masked = true;
+
+	/*
+	 * Multiple GPEs may be handled within a single SCI interrupt.
+	 * Ensure that we trigger one SCI per one physical SCI
+	 * and don't do nested masking of SCI irq.
+	 */
+	already_masked = l->is_masked;
+	if (!already_masked) {
+		disable_irq_nosync(l->irq_num);
+		l->is_masked = true;
+	}
+
 	spin_unlock_irqrestore(&(l->spinlock), flags);
 
-	eventfd_signal(gf->trigger, 1);
+	if (!already_masked)
+		eventfd_signal(l->trigger, 1);
 
 	return ACPI_INTERRUPT_HANDLED;
 }

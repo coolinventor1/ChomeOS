@@ -16,6 +16,24 @@
       "message": "Hi Eliot, a couple comments:\n\n1. You are still pointing this bug to b/184895604, the general driver landing bug. Since this is now specific to the devlink feature, can we please create a new bug for the devlink feature land and use it in all these CLs?\n\n2. This series is on top of the V4 driver land, but don\u0027t we also need the UPSTREAM series (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3454778/4) for these patches to work? If so, can we please be sure to rebase these patches onto the UPSTREAM dependencies to make sure we don\u0027t risk landing these patches without the prerequisites?\n\n3. Have these patches been verified with a build with W\u003d1? CHROMIUM patches have failed such checks several times now, so let\u0027s please add this requirement to all future patches, and add it to a TEST tag.",
       "revId": "74f0d5d48e2803f10972a8f5a7524e2204296736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "497fe935_f11d67f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502980
+      },
+      "writtenOn": "2022-02-25T04:07:08Z",
+      "side": 1,
+      "message": "1. New feature request created as b/221149675 and will track any patches related to Devlink in it.\n2. The WWAN core UPSTREAM patches are not directly feature dependent for the Devlink enabling in mtk_t7xx. Those are for backporting the upstream WWAN framework to make the chromium WWAN core update to date.\n3. The patches are tested with W\u003d1 and now the commit messages are updated with the test tag.",
+      "parentUuid": "a4cd354f_009c7d05",
+      "revId": "74f0d5d48e2803f10972a8f5a7524e2204296736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

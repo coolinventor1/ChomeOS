@@ -349,7 +349,7 @@ static const unsigned long mt8183_mutex_mod[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_WDMA0] = MT8183_MUTEX_MOD_DISP_WDMA0,
 };
 
-static const unsigned long mt8183_mutex_mdp_mod[MDP_MAX_COMP_COUNT] = {
+static const unsigned int mt8183_mutex_mdp_mod[MDP_MAX_COMP_COUNT] = {
 	[MDP_COMP_RDMA0] = MT8183_MUTEX_MOD_MDP_RDMA0,
 	[MDP_COMP_RSZ0] = MT8183_MUTEX_MOD_MDP_RSZ0,
 	[MDP_COMP_RSZ1] = MT8183_MUTEX_MOD_MDP_RSZ1,

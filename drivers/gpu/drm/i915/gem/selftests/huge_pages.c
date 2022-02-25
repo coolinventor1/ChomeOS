@@ -5,6 +5,7 @@
  */
 
 #include <linux/prime_numbers.h>
+#include <linux/string_helpers.h>
 
 #include "i915_selftest.h"
 
@@ -787,7 +788,7 @@ static int igt_mock_ppgtt_huge_fill(void *arg)
 		if (vma->page_sizes.gtt != expected_gtt) {
 			pr_err("gtt=%u, expected=%u, size=%zd, single=%s\n",
 			       vma->page_sizes.gtt, expected_gtt,
-			       obj->base.size, yesno(!!single));
+			       obj->base.size, str_yes_no(!!single));
 			err = -EINVAL;
 			break;
 		}
@@ -943,7 +944,7 @@ static int igt_mock_ppgtt_64K(void *arg)
 			if (vma->page_sizes.gtt != expected_gtt) {
 				pr_err("gtt=%u, expected=%u, i=%d, single=%s\n",
 				       vma->page_sizes.gtt, expected_gtt, i,
-				       yesno(!!single));
+				       str_yes_no(!!single));
 				err = -EINVAL;
 				goto out_vma_unpin;
 			}

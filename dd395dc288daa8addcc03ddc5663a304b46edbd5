@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3394f1f8_6afa3ef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-02-25T21:49:10Z",
+      "side": 1,
+      "message": "Thanks Daisuke. I assume the rest of the userspace is ready...",
+      "revId": "dd395dc288daa8addcc03ddc5663a304b46edbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

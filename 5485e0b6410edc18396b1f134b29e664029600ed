@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "769314de_ddcdc41e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-02-25T22:14:54Z",
+      "side": 1,
+      "message": "Are there really two different sensors? That\u0027s an odd choice if so and I haven\u0027t seen any bug details about it.",
+      "parentUuid": "cbd8ac9a_ef96b404",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "5485e0b6410edc18396b1f134b29e664029600ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8018d9de_1f2cdc07",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r0.dts",
         "patchSetId": 1

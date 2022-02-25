@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c11fbd_04009995",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-02-25T23:17:10Z",
+      "side": 1,
+      "message": "keeping them for now as per out discussion",
+      "parentUuid": "3e6c1f32_ffac7f56",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "5485e0b6410edc18396b1f134b29e664029600ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "013a7472_2307f39e",
@@ -119,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7062b592_4d1502d7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-02-25T23:17:10Z",
+      "side": 1,
+      "message": "it seems there are actually two different sensors, keeping the postfix for now",
+      "parentUuid": "769314de_ddcdc41e",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "5485e0b6410edc18396b1f134b29e664029600ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8018d9de_1f2cdc07",
@@ -132,6 +180,24 @@
       "writtenOn": "2022-02-25T22:12:46Z",
       "side": 1,
       "message": "Don\u0027t you need:\n\n```\n\u0026mdss_edp {\n\tstatus \u003d \"okay\";\n};\n\n\u0026mdss_edp_phy {\n\tstatus \u003d \"okay\";\n};\n```\n\nLike the herobrine-rev1 dts?",
+      "revId": "5485e0b6410edc18396b1f134b29e664029600ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a5021f_b8ec29ed",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-02-25T23:17:10Z",
+      "side": 1,
+      "message": "thanks, dunno how I missed these ...",
+      "parentUuid": "8018d9de_1f2cdc07",
       "revId": "5485e0b6410edc18396b1f134b29e664029600ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

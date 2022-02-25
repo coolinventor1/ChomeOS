@@ -208,6 +208,9 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	bool tmp;
 	int ret;
 
+	if (pd->genpd.name && !strcmp("adsp", pd->genpd.name))
+		pr_emerg("[%s][%s]\n", __func__, pd->genpd.name);
+
 	ret = scpsys_regulator_enable(pd->supply);
 	if (ret)
 		return ret;
@@ -261,6 +264,9 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 	struct scpsys *scpsys = pd->scpsys;
 	bool tmp;
 	int ret;
+
+	if (pd->genpd.name && !strcmp("adsp", pd->genpd.name))
+		pr_emerg("[%s][%s]\n", __func__, pd->genpd.name);
 
 	ret = scpsys_bus_protect_enable(pd);
 	if (ret < 0)

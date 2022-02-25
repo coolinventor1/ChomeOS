@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6c1f32_ffac7f56",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-02-25T21:56:21Z",
+      "side": 1,
+      "message": "no 1/0 postfix please.",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 72,
+        "endChar": 30
+      },
+      "revId": "5485e0b6410edc18396b1f134b29e664029600ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "013a7472_2307f39e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-02-25T21:56:21Z",
+      "side": 1,
+      "message": "Yes we should push it into herobrine.dtsi and only pick one.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "5485e0b6410edc18396b1f134b29e664029600ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

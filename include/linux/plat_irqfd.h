@@ -34,7 +34,6 @@ struct plat_irq_forward_level_triggered {
 };
 
 struct gpe_fwd {
-	struct eventfd_ctx      *trigger;
 	struct list_head        list;
 	uint32_t                gpe;
 	struct plat_irq_forward_level_triggered *level;

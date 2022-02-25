@@ -54,12 +54,12 @@ struct plat_irq_forward_set {
 struct gpe_forward_set {
 	__u32	argsz;
 	__u32	action_flags;
-#define ACPI_GPE_FORWARD_SET_TRIGGER_EVENTFD		(1 << 0)
-#define ACPI_GPE_FORWARD_CLEAR_TRIGGER_EVENTFD		(1 << 1)
+#define ACPI_GPE_FORWARD_SET_TRIGGER		(1 << 0)
+#define ACPI_GPE_FORWARD_CLEAR_TRIGGER		(1 << 1)
 	__u32	gpe_host_nr;
 	__u32	sci_host_nr;
 	__u32	count;
-	__u8	eventfd[];
+	__u8	eventfd[];	/* unused */
 };
 
 /* ---- IOCTLs for GPE Forwarding fd (/dev/gpe-forward) ---- */

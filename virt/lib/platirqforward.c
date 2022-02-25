@@ -326,7 +326,6 @@ static inline void gpe_fwd_del(uint32_t gpe)
 			acpi_disable_gpe(NULL, gf->gpe);
 			acpi_remove_gpe_handler(NULL, gpe,
 						&gpe_forward_handler_level);
-			eventfd_ctx_put(gf->trigger);
 			list_del(&gf->list);
 			kfree(gf);
 			break;
@@ -335,18 +334,13 @@ static inline void gpe_fwd_del(uint32_t gpe)
 	spin_unlock_irqrestore(&gpe_spinlock, flags);
 }
 
-static int gpe_set_ioctl_trigger(uint32_t gpe, uint32_t sci, void *data)
+static int gpe_set_ioctl_trigger(uint32_t gpe, uint32_t sci)
 {
 	struct plat_irq_forward_level_triggered *cur, *level = NULL;
-	int32_t fd = *(int32_t *)data;
-	struct eventfd_ctx *trigger;
 	struct gpe_fwd *gf;
 	unsigned long flags;
 	acpi_status status;
 	int ret = 0;
-
-	if (fd < 0)
-		return -ENXIO;
 
 	// We must already have a trigger for the SCI before we add a GPE
 	list_for_each_entry(cur, &level_triggered_irqs, list) {
@@ -368,18 +362,12 @@ static int gpe_set_ioctl_trigger(uint32_t gpe, uint32_t sci, void *data)
 	if (!gf)
 		return -ENOMEM;
 
-	trigger = eventfd_ctx_fdget(fd);
-	if (IS_ERR(trigger)) {
-		ret = PTR_ERR(trigger);
-		goto free;
-	}
-
 	status = acpi_install_gpe_raw_handler(NULL, gpe,
 					      ACPI_GPE_LEVEL_TRIGGERED,
 					      &gpe_forward_handler_level, gf);
 	if (ACPI_FAILURE(status)) {
 		ret = -EINVAL;
-		goto trigger;
+		goto free;
 	}
 
 	status = acpi_enable_gpe(NULL, gpe);
@@ -390,7 +378,6 @@ static int gpe_set_ioctl_trigger(uint32_t gpe, uint32_t sci, void *data)
 
 	gf->gpe = gpe;
 	gf->level = level;
-	gf->trigger = trigger;
 
 	spin_lock_irqsave(&gpe_spinlock, flags);
 	list_add(&gf->list, &gpes_list);
@@ -400,8 +387,6 @@ static int gpe_set_ioctl_trigger(uint32_t gpe, uint32_t sci, void *data)
 
 gpe_handler:
 	acpi_remove_gpe_handler(NULL, gpe, &gpe_forward_handler_level);
-trigger:
-	eventfd_ctx_put(trigger);
 free:
 	kfree(gf);
 	return ret;
@@ -423,10 +408,9 @@ int gpe_forward_ioctl(void *device_data, unsigned long arg)
 		return PTR_ERR(data);
 
 	switch (hdr.action_flags) {
-	case ACPI_GPE_FORWARD_SET_TRIGGER_EVENTFD:
-		return gpe_set_ioctl_trigger(hdr.gpe_host_nr, hdr.sci_host_nr,
-					     data);
-	case ACPI_GPE_FORWARD_CLEAR_TRIGGER_EVENTFD:
+	case ACPI_GPE_FORWARD_SET_TRIGGER:
+		return gpe_set_ioctl_trigger(hdr.gpe_host_nr, hdr.sci_host_nr);
+	case ACPI_GPE_FORWARD_CLEAR_TRIGGER:
 		gpe_fwd_del(hdr.gpe_host_nr);
 		break;
 	default:

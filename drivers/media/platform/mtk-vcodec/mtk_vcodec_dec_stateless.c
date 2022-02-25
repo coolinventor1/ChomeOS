@@ -94,12 +94,6 @@ static const struct mtk_stateless_control mtk_stateless_controls[] = {
 	},
 	{
 		.cfg = {
-			.id = V4L2_CID_STATELESS_VP9_FRAME,
-		},
-		.codec_type = V4L2_PIX_FMT_VP9_FRAME,
-	},
-	{
-		.cfg = {
 			.id = V4L2_CID_MPEG_VIDEO_VP9_PROFILE,
 			.min = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
 			.def = V4L2_MPEG_VIDEO_VP9_PROFILE_0,

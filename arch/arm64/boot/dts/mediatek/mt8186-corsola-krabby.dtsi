@@ -312,7 +312,7 @@
 				 <PINMUX_GPIO100__FUNC_GPIO100>,
 				 <PINMUX_GPIO102__FUNC_GPIO102>,
 				 <PINMUX_GPIO99__FUNC_GPIO99>;
-			drive-strength = <MTK_DRIVE_6mA>;
+			drive-strength = <MTK_DRIVE_10mA>;
 			output-low;
 		};
 	};
@@ -335,7 +335,7 @@
 				 <PINMUX_GPIO100__FUNC_DPI_VSYNC>,
 				 <PINMUX_GPIO102__FUNC_DPI_DE>,
 				 <PINMUX_GPIO99__FUNC_DPI_PCLK>;
-			drive-strength = <MTK_DRIVE_6mA>;
+			drive-strength = <MTK_DRIVE_10mA>;
 		};
 	};
 

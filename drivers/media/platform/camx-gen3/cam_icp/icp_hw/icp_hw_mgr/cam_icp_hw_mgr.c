@@ -4877,7 +4877,7 @@ static int cam_icp_mgr_prepare_hw_update(void *hw_mgr_priv,
 	CAM_DBG(CAM_REQ, "req id = %lld for ctx = %u",
 		packet->header.request_id, ctx_data->ctx_id);
 
-	CAM_INFO(CAM_REQ, "req id = %lld before patching", packet->header.request_id);
+	CAM_DBG(CAM_REQ, "req id = %lld before patching", packet->header.request_id);
 	cam_packet_dump_patch_info(packet, icp_hw_mgr.iommu_hdl,
 		icp_hw_mgr.iommu_sec_hdl);
 
@@ -4889,7 +4889,7 @@ static int cam_icp_mgr_prepare_hw_update(void *hw_mgr_priv,
 		return rc;
 	}
 
-	CAM_INFO(CAM_REQ, "req id = %lld after patching", packet->header.request_id);
+	CAM_DBG(CAM_REQ, "req id = %lld after patching", packet->header.request_id);
 		cam_packet_dump_patch_info(packet, icp_hw_mgr.iommu_hdl,
 		icp_hw_mgr.iommu_sec_hdl);
 

@@ -22,6 +22,7 @@
 #include <linux/usb/typec_mux.h>
 #include <linux/usb/typec_tbt.h>
 #include <linux/usb/role.h>
+#include <linux/gpio.h>
 
 #define DRV_NAME "cros-ec-typec"
 
@@ -205,6 +206,18 @@ static void cros_typec_unregister_altmodes(struct cros_typec_data *typec, int po
 	}
 }
 
+static void enable_dp_mode(void)
+{
+	gpio_direction_output(238, 1);
+	gpio_request(238, "DP_MODE");
+}
+
+static void disable_dp_mode(void)
+{
+	gpio_direction_output(238, 0);
+	gpio_free(238);
+}
+
 static int cros_typec_usb_disconnect_state(struct cros_typec_port *port)
 {
 	port->state.alt = NULL;
@@ -226,6 +239,9 @@ static void cros_typec_remove_partner(struct cros_typec_data *typec,
 		return;
 
 	cros_typec_unregister_altmodes(typec, port_num, true);
+
+	if (port_num == 1)
+		disable_dp_mode();
 
 	cros_typec_usb_disconnect_state(port);
 	port->mux_flags = USB_PD_MUX_NONE;
@@ -462,6 +478,9 @@ static int cros_typec_enable_dp(struct cros_typec_data *typec,
 		dev_err(typec->dev, "No valid DP mode provided.\n");
 		return -EINVAL;
 	}
+
+	if (port_num == 1)
+		enable_dp_mode();
 
 	/* Status VDO. */
 	dp_data.status = DP_STATUS_ENABLED;

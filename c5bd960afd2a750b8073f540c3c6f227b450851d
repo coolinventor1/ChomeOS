@@ -22,6 +22,30 @@
       },
       "revId": "c5bd960afd2a750b8073f540c3c6f227b450851d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d5c774_91db469d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2022-02-25T08:08:51Z",
+      "side": 1,
+      "message": "The commit in subject (the one that is going to be reverted) was taken to the chromeos-5.10 as FROMGIT (from maintainers tree) and never landed in the vanilla 5.10, so I\u0027m not sure if doing now a cherry-pick a revert commit from the upstream (as BACKPORT because there is a minor conflict) is the right approach, but correct me  here if I\u0027m wrong. The code itself will remain be exactly the same.",
+      "parentUuid": "db911151_7af6dbf7",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 58
+      },
+      "revId": "c5bd960afd2a750b8073f540c3c6f227b450851d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

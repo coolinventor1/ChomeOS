@@ -16,6 +16,24 @@
       "message": "Nit: add empty line in between for separation like we normally have between device node siblings.",
       "revId": "8450c626036a906aa86ce2d7114b8624f921b494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54491c69_7b75aaff",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-02-25T06:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c724be4b_bf7f98bb",
+      "revId": "8450c626036a906aa86ce2d7114b8624f921b494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

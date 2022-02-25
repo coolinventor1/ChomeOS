@@ -45,6 +45,47 @@
       },
       "revId": "5485e0b6410edc18396b1f134b29e664029600ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405aa777_fd4e678c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-25T22:12:46Z",
+      "side": 1,
+      "message": "Ah, you mean herobrine.dtsi has the superset of them with status\u003d\"disabled\" and the individual boards just set to \"okay\" whichever ones they want. Works for me.",
+      "parentUuid": "013a7472_2307f39e",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "5485e0b6410edc18396b1f134b29e664029600ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8018d9de_1f2cdc07",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-villager-r0.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-25T22:12:46Z",
+      "side": 1,
+      "message": "Don\u0027t you need:\n\n```\n\u0026mdss_edp {\n\tstatus \u003d \"okay\";\n};\n\n\u0026mdss_edp_phy {\n\tstatus \u003d \"okay\";\n};\n```\n\nLike the herobrine-rev1 dts?",
+      "revId": "5485e0b6410edc18396b1f134b29e664029600ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

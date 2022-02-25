@@ -323,7 +323,6 @@ static inline void gpe_fwd_del(uint32_t gpe)
 	spin_lock_irqsave(&gpe_spinlock, flags);
 	list_for_each_entry_safe(gf, tmp, &gpes_list, list) {
 		if (gf->gpe == gpe) {
-			acpi_disable_gpe(NULL, gf->gpe);
 			acpi_remove_gpe_handler(NULL, gpe,
 						&gpe_forward_handler_level);
 			list_del(&gf->list);
@@ -370,12 +369,6 @@ static int gpe_set_ioctl_trigger(uint32_t gpe, uint32_t sci)
 		goto free;
 	}
 
-	status = acpi_enable_gpe(NULL, gpe);
-	if (ACPI_FAILURE(status)) {
-		ret = -EINVAL;
-		goto gpe_handler;
-	}
-
 	gf->gpe = gpe;
 	gf->level = level;
 
@@ -385,8 +378,6 @@ static int gpe_set_ioctl_trigger(uint32_t gpe, uint32_t sci)
 
 	return 0;
 
-gpe_handler:
-	acpi_remove_gpe_handler(NULL, gpe, &gpe_forward_handler_level);
 free:
 	kfree(gf);
 	return ret;

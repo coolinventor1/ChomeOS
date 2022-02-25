@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa42eba_5f7a33da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2022-02-25T05:35:18Z",
+      "side": 1,
+      "message": "will it have any side effect on older platforms? (probably not, just making sure)",
+      "revId": "a1735a13b8819fa0a6c1583ae607ac696d47c247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

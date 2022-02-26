@@ -73,6 +73,7 @@ enum mtk_mmsys_config_type {
 	MMSYS_CONFIG_MIXER_IN_CH_SWAP,
 	MMSYS_CONFIG_MIXER_IN_MODE,
 	MMSYS_CONFIG_MIXER_IN_BIWIDTH,
+	MMSYS_CONFIG_DPI,
 };
 
 enum mtk_mdp_comp_id {

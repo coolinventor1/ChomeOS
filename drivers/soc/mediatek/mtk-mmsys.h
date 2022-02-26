@@ -78,7 +78,7 @@
 #define DSI_SEL_IN_RDMA				0x1
 #define DSI_SEL_IN_MASK				0x1
 
-#define MMSYS_SW0_RST_B				0x140
+#define MMSYS_SW0_RST_B_DEFAULT			0x140
 
 struct mtk_mmsys_routes {
 	u32 from_comp;
@@ -109,6 +109,7 @@ struct mtk_mmsys_driver_data {
 	const u32 *mdp_mmsys_configs;
 	const unsigned int mdp_num_mmsys_configs;
 	bool vppsys;
+	const unsigned int sw0_rst_offset;
 };
 
 /*

@@ -72,6 +72,8 @@ static const struct mtk_mmsys_driver_data mt8186_mmsys_driver_data = {
 	.clk_driver = "clk-mt8186-mm",
 	.routes = mmsys_mt8186_routing_table,
 	.num_routes = ARRAY_SIZE(mmsys_mt8186_routing_table),
+	.config = mmsys_mt8186_config_table,
+	.num_configs = ARRAY_SIZE(mmsys_mt8186_config_table),
 };
 
 static const struct mtk_mmsys_driver_data mt8192_mmsys_driver_data = {

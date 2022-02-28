@@ -9,6 +9,7 @@
  * Hardware interface for audio DSP on mt8195
  */
 
+#include <linux/arm-smccc.h>
 #include <linux/delay.h>
 #include <linux/firmware.h>
 #include <linux/io.h>
@@ -31,6 +32,16 @@
 #include "mt8195-clk.h"
 
 #define CONTINUOUS_UPDATE_POSITION 1
+
+/* Audio DSP */
+#define MTK_SIP_ADSP_CONTROL_AARCH32   0x82000520
+#define MTK_SIP_ADSP_CONTROL_AARCH64   0xC2000520
+
+enum ADSP_ATF_CMD {
+       ADSP_ATF_EMI_MPU_SET_RO = 0x20,
+       ADSP_ATF_EMI_MPU_SET_RW = 0x30,
+       ADSP_ATF_CMD_COUNT
+};
 
 static struct snd_soc_acpi_mach sof_mt8195_mach = {
 	.drv_name = "mt8195_mt6359_rt1019_rt5682",
@@ -617,6 +628,39 @@ static void mt8195_adsp_dump(struct snd_sof_dev *sdev, u32 flags)
 }
 
 
+static unsigned long mt8195_adsp_sip_atf_call(unsigned int cmd, unsigned int para)
+{
+	struct arm_smccc_res res;
+	arm_smccc_smc(MTK_SIP_ADSP_CONTROL_AARCH32, cmd, para, 0, 0, 0, 0, 0,
+		      &res);
+	pr_info("[DPTX]%s cmd 0x%x, p1 0x%x, ret 0x%lx-0x%lx", __func__, cmd,
+		 para, res.a0, res.a1);
+	return res.a1;
+}
+
+static void mt8195_adsp_emimpu_set(bool enable)
+{
+	if (enable) {
+		mt8195_adsp_sip_atf_call(ADSP_ATF_EMI_MPU_SET_RW, enable);
+		pr_info("%s read write", __func__);
+	} else {
+		mt8195_adsp_sip_atf_call(ADSP_ATF_EMI_MPU_SET_RO, enable);
+		pr_info("%s read only", __func__);
+	}
+}
+
+static int mt8195_sof_load_firmware_memcpy(struct snd_sof_dev *sdev)
+{
+	int ret;
+
+	/* emimpu read & write */
+	mt8195_adsp_emimpu_set(true);
+	ret = snd_sof_load_firmware_memcpy(sdev);
+	/* emimpu read only */
+	mt8195_adsp_emimpu_set(false);
+	return ret;
+}
+
 static struct snd_soc_dai_driver mt8195_dai[] = {
 {
 	.name = "SOF_DL2",
@@ -692,7 +736,7 @@ const struct snd_sof_dsp_ops sof_mt8195_ops = {
 	/* module loading */
 	.load_module	= snd_sof_parse_module_memcpy,
 	/* firmware loading */
-	.load_firmware	= snd_sof_load_firmware_memcpy,
+	.load_firmware	= mt8195_sof_load_firmware_memcpy,
 
 	/* Firmware ops */
 	.dsp_arch_ops = &sof_xtensa_arch_ops,

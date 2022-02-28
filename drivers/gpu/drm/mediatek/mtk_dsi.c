@@ -837,10 +837,11 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
 	struct drm_device *drm = data;
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
 
+	dev_info(NULL, "mtk_dsi_bind begin\n");
 	ret = mtk_dsi_encoder_init(drm, dsi);
 	if (ret)
 		return ret;
-
+	dev_info(NULL, "mtk_dsi_bind end\n");
 	return device_reset_optional(dev);
 }
 
@@ -873,13 +874,14 @@ static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
 
 	drm_bridge_add(&dsi->bridge);
 
+	dev_info(dev, "mtk_dsi_host_attach begin\n");
 	ret = component_add(host->dev, &mtk_dsi_component_ops);
 	if (ret) {
 		DRM_ERROR("failed to add dsi_host component: %d\n", ret);
 		drm_bridge_remove(&dsi->bridge);
 		return ret;
 	}
-
+	dev_info(dev, "mtk_dsi_host_attach end\n");
 	return 0;
 }
 
@@ -1045,6 +1047,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	int irq_num;
 	int ret;
 
+	dev_info(dev, "mtk_dsi_probe begin\n");
 	dsi = devm_kzalloc(dev, sizeof(*dsi), GFP_KERNEL);
 	if (!dsi)
 		return -ENOMEM;
@@ -1121,6 +1124,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	dsi->bridge.of_node = dev->of_node;
 	dsi->bridge.type = DRM_MODE_CONNECTOR_DSI;
 
+	dev_info(dev, "mtk_dsi_probe end\n");
 	return 0;
 
 err_unregister_host:

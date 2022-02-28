@@ -762,6 +762,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	int ret;
 	int i;
 
+	dev_info(dev, "mtk_drm_probe begin\n");
 	of_id = of_match_node(mtk_drm_of_ids, phandle);
 	if (!of_id)
 		return -ENODEV;
@@ -880,6 +881,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	if (ret)
 		goto err_pm;
 
+	dev_info(dev, "mtk_drm_probe end\n");
 	return 0;
 
 err_pm:

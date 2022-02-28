@@ -161,6 +161,7 @@ static int mtk_disp_ccorr_probe(struct platform_device *pdev)
 	struct resource *res;
 	int ret;
 
+	dev_info(dev, "mtk_disp_ccorr_probe begin\n");
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
 		return -ENOMEM;
@@ -191,6 +192,7 @@ static int mtk_disp_ccorr_probe(struct platform_device *pdev)
 	if (ret)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 
+	dev_info(dev, "mtk_disp_ccorr_probe end\n");
 	return ret;
 }
 

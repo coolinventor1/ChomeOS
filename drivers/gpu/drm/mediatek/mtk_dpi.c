@@ -868,6 +868,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	struct resource *mem;
 	int ret;
 
+	dev_info(dev, "mtk_dpi_probe begin\n");
 	dpi = devm_kzalloc(dev, sizeof(*dpi), GFP_KERNEL);
 	if (!dpi)
 		return -ENOMEM;
@@ -974,6 +975,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	dev_info(dev, "mtk_dpi_probe end\n");
 	return 0;
 }
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfedb27a_65956160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-02-28T14:56:48Z",
+      "side": 1,
+      "message": "In general I always try to find ways to get clean cherry-picks if it\u0027s not too hard. In this case, if you add to your patch series:\n\n```\n5777eaed566a arm64: Implement optimised checksum routine\n```\n\nThen it gets the cherry-pick clean. That\u0027s also a nice, self-contained patch and seems nice to take. Then we don\u0027t have to later deal with additional conflicts if we decide to take it or something else that touches this same section of the Makefile again.",
+      "revId": "06197fdc9d11082f9ad2d9ac338a954907fb586c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

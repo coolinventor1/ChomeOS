@@ -16,6 +16,24 @@
       "message": "what is the difference to the abandoned patch ? Also, didn\u0027t you send this upstream ? Then we should simply apply the FROMLIST: patch you submitted.",
       "revId": "56e4e813b2b062659d1fa2468d5ea05652a7fa9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abb7749_1e0dff9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-02-28T05:25:32Z",
+      "side": 1,
+      "message": "The patch I sent upstream was for different error. In the abandoned patch for this error, atomic_inc_return was used but here in this patch I changed it to atomic_inc.",
+      "parentUuid": "fa9ec71b_a04c4a32",
+      "revId": "56e4e813b2b062659d1fa2468d5ea05652a7fa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

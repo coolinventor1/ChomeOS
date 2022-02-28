@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9ec71b_a04c4a32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-02-28T05:20:02Z",
+      "side": 1,
+      "message": "what is the difference to the abandoned patch ? Also, didn\u0027t you send this upstream ? Then we should simply apply the FROMLIST: patch you submitted.",
+      "revId": "56e4e813b2b062659d1fa2468d5ea05652a7fa9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -15,6 +15,8 @@
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
 
+#include <drm/drm_print.h>
+
 #define DISP_AAL_EN				0x0000
 #define AAL_EN						BIT(0)
 #define DISP_AAL_SIZE				0x0030
@@ -86,12 +88,18 @@ void mtk_aal_stop(struct device *dev)
 static int mtk_disp_aal_bind(struct device *dev, struct device *master,
 			       void *data)
 {
+	DRM_INFO("%s +\n", __func__);
+	DRM_INFO("%s -\n", __func__);
+
 	return 0;
 }
 
 static void mtk_disp_aal_unbind(struct device *dev, struct device *master,
 				  void *data)
 {
+	DRM_INFO("%s +\n", __func__);
+	DRM_INFO("%s -\n", __func__);
+
 }
 
 static const struct component_ops mtk_disp_aal_component_ops = {
@@ -106,6 +114,7 @@ static int mtk_disp_aal_probe(struct platform_device *pdev)
 	struct resource *res;
 	int ret;
 
+	DRM_INFO("%s +\n", __func__);
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
 		return -ENOMEM;
@@ -136,6 +145,7 @@ static int mtk_disp_aal_probe(struct platform_device *pdev)
 	if (ret)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 
+	DRM_INFO("%s -\n", __func__);
 	return ret;
 }
 

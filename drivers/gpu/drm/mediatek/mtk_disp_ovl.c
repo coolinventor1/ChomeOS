@@ -17,6 +17,7 @@
 #include "mtk_disp_drv.h"
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
+#include <drm/drm_print.h>
 
 #define DISP_REG_OVL_INTEN			0x0004
 #define OVL_FME_CPL_INT					BIT(1)
@@ -358,12 +359,16 @@ void mtk_ovl_bgclr_in_off(struct device *dev)
 static int mtk_disp_ovl_bind(struct device *dev, struct device *master,
 			     void *data)
 {
+	DRM_INFO("%s +\n", __func__);
+	DRM_INFO("%s -\n", __func__);
 	return 0;
 }
 
 static void mtk_disp_ovl_unbind(struct device *dev, struct device *master,
 				void *data)
 {
+	DRM_INFO("%s +\n", __func__);
+	DRM_INFO("%s -\n", __func__);
 }
 
 static const struct component_ops mtk_disp_ovl_component_ops = {
@@ -379,6 +384,7 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
 	int irq;
 	int ret;
 
+	DRM_INFO("%s +\n", __func__);
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
 		return -ENOMEM;
@@ -423,6 +429,7 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 	}
 
+	DRM_INFO("%s -\n", __func__);
 	return ret;
 }
 

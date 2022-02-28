@@ -29,6 +29,7 @@
 #include "mtk_dpi_regs.h"
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_drv.h"
+#include <drm/drm_print.h>
 
 enum mtk_dpi_out_bit_num {
 	MTK_DPI_OUT_BIT_NUM_8BITS,
@@ -868,6 +869,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	struct resource *mem;
 	int ret;
 
+	DRM_INFO("%s +\n", __func__);
 	dpi = devm_kzalloc(dev, sizeof(*dpi), GFP_KERNEL);
 	if (!dpi)
 		return -ENOMEM;
@@ -974,6 +976,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	DRM_INFO("%s -\n", __func__);
 	return 0;
 }
 

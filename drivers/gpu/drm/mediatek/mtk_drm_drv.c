@@ -398,6 +398,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	struct device *dma_dev = NULL;
 	int ret, i, j;
 
+	DRM_INFO("%s +\n", __func__);
+
 	ret = drmm_mode_config_init(drm);
 	if (ret)
 		goto put_mutex_dev;
@@ -488,6 +490,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	drm_kms_helper_poll_init(drm);
 	drm_mode_config_reset(drm);
 
+	DRM_INFO("%s -\n", __func__);
+
 	return 0;
 
 err_component_unbind:
@@ -571,8 +575,12 @@ static int mtk_drm_bind(struct device *dev)
 	struct drm_device *drm;
 	int ret, i;
 
-	if (!iommu_present(&platform_bus_type))
+	DRM_INFO("%s +\n", __func__);
+
+	if (!iommu_present(&platform_bus_type)) {
+		DRM_INFO("%s iommu not probe yet\n", __func__);
 		return -EPROBE_DEFER;
+	}
 
 	pdev = of_find_device_by_node(private->mutex_node);
 	if (!pdev) {
@@ -586,8 +594,10 @@ static int mtk_drm_bind(struct device *dev)
 	private->mtk_drm_bound = true;
 	private->dev = dev;
 
-	if (!mtk_drm_get_all_drm_priv(dev))
+	if (!mtk_drm_get_all_drm_priv(dev)) {
+		DRM_INFO("%s get all drm priv fail!\n", __func__);
 		return 0;
+	}
 
 	drm = drm_dev_alloc(&mtk_drm_driver, dev);
 	if (IS_ERR(drm))
@@ -607,6 +617,8 @@ static int mtk_drm_bind(struct device *dev)
 		goto err_deinit;
 
 	drm_fbdev_generic_setup(drm, 32);
+
+	DRM_INFO("%s -\n", __func__);
 
 	return 0;
 
@@ -762,6 +774,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	int ret;
 	int i;
 
+	DRM_INFO("%s +\n", __func__);
 	of_id = of_match_node(mtk_drm_of_ids, phandle);
 	if (!of_id)
 		return -ENODEV;
@@ -880,6 +893,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	if (ret)
 		goto err_pm;
 
+	DRM_INFO("%s -\n", __func__);
 	return 0;
 
 err_pm:

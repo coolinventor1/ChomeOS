@@ -14,6 +14,7 @@
 #include "mtk_disp_drv.h"
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
+#include <drm/drm_print.h>
 
 #define DISP_COLOR_CFG_MAIN			0x0400
 #define DISP_COLOR_START_MT2701			0x0f00
@@ -79,12 +80,16 @@ void mtk_color_start(struct device *dev)
 static int mtk_disp_color_bind(struct device *dev, struct device *master,
 			       void *data)
 {
+	DRM_INFO("%s +\n", __func__);
+	DRM_INFO("%s -\n", __func__);
 	return 0;
 }
 
 static void mtk_disp_color_unbind(struct device *dev, struct device *master,
 				  void *data)
 {
+	DRM_INFO("%s +\n", __func__);
+	DRM_INFO("%s -\n", __func__);
 }
 
 static const struct component_ops mtk_disp_color_component_ops = {
@@ -99,6 +104,7 @@ static int mtk_disp_color_probe(struct platform_device *pdev)
 	struct resource *res;
 	int ret;
 
+	DRM_INFO("%s +\n", __func__);
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
 		return -ENOMEM;
@@ -128,6 +134,7 @@ static int mtk_disp_color_probe(struct platform_device *pdev)
 	if (ret)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 
+	DRM_INFO("%s -\n", __func__);
 	return ret;
 }
 

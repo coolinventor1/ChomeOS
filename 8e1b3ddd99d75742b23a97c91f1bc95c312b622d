@@ -34,6 +34,52 @@
       "parentUuid": "b292c7bd_0548ac97",
       "revId": "8e1b3ddd99d75742b23a97c91f1bc95c312b622d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86023a52_585b8c0d",
+        "filename": "drivers/net/wwan/t7xx/t7xx_port_devlink.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2022-02-28T19:01:12Z",
+      "side": 1,
+      "message": "What is the reason for delaying in this loop? Should this be concerning?",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 14
+      },
+      "revId": "8e1b3ddd99d75742b23a97c91f1bc95c312b622d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c655d187_87e9045e",
+        "filename": "drivers/net/wwan/t7xx/t7xx_port_devlink.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2022-02-28T19:01:12Z",
+      "side": 1,
+      "message": "It seems like this is always used, so it shouldn\u0027t be considered a failure?",
+      "range": {
+        "startLine": 683,
+        "startChar": 0,
+        "endLine": 683,
+        "endChar": 18
+      },
+      "revId": "8e1b3ddd99d75742b23a97c91f1bc95c312b622d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

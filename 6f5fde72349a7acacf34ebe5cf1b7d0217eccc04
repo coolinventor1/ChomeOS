@@ -16,6 +16,23 @@
       "message": "same changes verified on v4.19 (sarien) and landed on v5.4 two weeks ago.",
       "revId": "6f5fde72349a7acacf34ebe5cf1b7d0217eccc04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427448b0_fe7997e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-28T23:49:34Z",
+      "side": 1,
+      "message": "\"proto not found\" isn\u0027t a problem caused by this code change.",
+      "revId": "6f5fde72349a7acacf34ebe5cf1b7d0217eccc04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

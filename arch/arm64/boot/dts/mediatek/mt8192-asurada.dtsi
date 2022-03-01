@@ -13,6 +13,21 @@
 	compatible = "google,asurada-rev1", "google,asurada", "mediatek,mt6873";
 
 	aliases {
+		i2c0 = &i2c0;
+		i2c1 = &i2c1;
+		i2c2 = &i2c2;
+		i2c3 = &i2c3;
+		i2c4 = &i2c4;
+		i2c5 = &i2c5;
+		i2c6 = &i2c6;
+		i2c7 = &i2c7;
+		i2c8 = &i2c8;
+		i2c9 = &i2c9;
+		ovl0 = &ovl0;
+		ovl-2l0 = &ovl_2l0;
+		ovl-2l2 = &ovl_2l2;
+		rdma0 = &rdma0;
+		rdma4 = &rdma4;
 		serial0 = &uart0;
 	};
 
@@ -314,13 +329,10 @@
 	pinctrl-0 = <&dpi_pin_default>;
 	pinctrl-1 = <&dpi_pin_func>;
 	status = "okay";
-	ports {
-		port {
-			dpi_out: endpoint {
-				remote-endpoint = <&anx7625_dp_in>;
-			};
-		};
-	};
+};
+
+&dpi_out {
+	remote-endpoint = <&anx7625_dp_in>;
 };
 
 &dsi0 {
@@ -1715,6 +1727,7 @@
 
 &spmi {
 	grpid = <11>;
+
 	mt6315_6: pmic@6 {
 		compatible = "mediatek,mt6315-regulator";
 		reg = <0x6 0>;

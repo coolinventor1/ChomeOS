@@ -16,6 +16,24 @@
       "message": "Error: arch/arm64/boot/dts/qcom/sc7280-idp2.dts:33.1-7 Label or path sound not found\nFATAL ERROR: Syntax error parsing input tree\nmake[2]: *** [scripts/Makefile.lib:358: arch/arm64/boot/dts/qcom/sc7280-idp2.dtb] Error 1\nmake[2]: *** Waiting for unfinished jobs....\nmake[1]: *** [scripts/Makefile.build:540: arch/arm64/boot/dts/qcom] Error 2\nmake: *** [Makefile:1407: dtbs] Error 2\nmake: *** Waiting for unfinished jobs....\n",
       "revId": "ed741db517a6cc66a3af7aa9715992a4b374547a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a2bdd9_683719c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-03-01T07:55:50Z",
+      "side": 1,
+      "message": "There is a lot of additional patches for pm8080, display, sound etc. This the reason for mentioned errors.",
+      "parentUuid": "c26b7640_59117ac4",
+      "revId": "ed741db517a6cc66a3af7aa9715992a4b374547a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

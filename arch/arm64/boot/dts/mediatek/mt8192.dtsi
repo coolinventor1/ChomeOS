@@ -22,24 +22,6 @@
 	#address-cells = <2>;
 	#size-cells = <2>;
 
-	aliases {
-		i2c0 = &i2c0;
-		i2c1 = &i2c1;
-		i2c2 = &i2c2;
-		i2c3 = &i2c3;
-		i2c4 = &i2c4;
-		i2c5 = &i2c5;
-		i2c6 = &i2c6;
-		i2c7 = &i2c7;
-		i2c8 = &i2c8;
-		i2c9 = &i2c9;
-		ovl0 = &ovl0;
-		ovl-2l0 = &ovl_2l0;
-		ovl-2l2 = &ovl_2l2;
-		rdma0 = &rdma0;
-		rdma4 = &rdma4;
-	};
-
 	clk26m: oscillator0 {
 		compatible = "fixed-clock";
 		#clock-cells = <0>;
@@ -465,14 +447,15 @@
 			#clock-cells = <1>;
 
 			infracfg_rst: reset-controller {
-				compatible = "mediatek,infra-reset", "ti,syscon-reset";
+				compatible = "ti,syscon-reset";
 				#reset-cells = <1>;
+
 				ti,reset-bits = <
 					0x120 0 0x124 0 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 0: lvts_ap */
 					0x730 12 0x734 12 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 1: lvts_mcu */
 					0x140 15 0x144 15 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 2: pcie phy */
 					0x730 1 0x734 1 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 3: pcie top */
-					0x150 5 0x154 5 0 0     (ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 4: svs */
+					0x150 5 0x154 5 0 0	(ASSERT_SET | DEASSERT_SET | STATUS_NONE) /* 4: svs */
 				>;
 			};
 		};
@@ -754,15 +737,13 @@
 				      "spmimst_clk_mux";
 			assigned-clocks = <&topckgen CLK_TOP_PWRAP_ULPOSC_SEL>;
 			assigned-clock-parents = <&topckgen CLK_TOP_OSC_D10>;
-			#address-cells = <2>;
-			#size-cells = <0>;
 		};
 
 		gce: mailbox@10228000 {
 			compatible = "mediatek,mt8192-gce";
 			reg = <0 0x10228000 0 0x4000>;
 			interrupts = <GIC_SPI 203 IRQ_TYPE_LEVEL_HIGH 0>;
-			#mbox-cells = <3>;
+			#mbox-cells = <2>;
 			clocks = <&infracfg CLK_INFRA_GCE>;
 			clock-names = "gce";
 		};
@@ -820,13 +801,10 @@
 			      <0 0x11278000 0 0x1000>;
 			interrupts = <GIC_SPI 169 IRQ_TYPE_LEVEL_HIGH 0>,
 				<GIC_SPI 170 IRQ_TYPE_LEVEL_HIGH 0>;
-
 			clocks = <&infracfg CLK_INFRA_THERM>;
 			clock-names = "lvts_clk";
-
 			resets = <&infracfg_rst 0>,
 				 <&infracfg_rst 1>;
-
 			nvmem-cells = <&lvts_e_data1>;
 			nvmem-cell-names = "e_data1";
 		};
@@ -853,6 +831,7 @@
 			clocks = <&topckgen CLK_TOP_DISP_PWM_SEL>,
 				 <&infracfg CLK_INFRA_DISP_PWM>;
 			clock-names = "main", "mm";
+			status = "disabled";
 		};
 
 		spi1: spi@11010000 {
@@ -956,8 +935,8 @@
 		scp: scp@10500000 {
 			compatible = "mediatek,mt8192-scp";
 			reg = <0 0x10500000 0 0x100000>,
-			    <0 0x10700000 0 0x8000>,
-			    <0 0x10720000 0 0xe0000>;
+			      <0 0x10700000 0 0x8000>,
+			      <0 0x10720000 0 0xe0000>;
 			reg-names = "sram", "l1tcm", "cfg";
 			interrupts = <GIC_SPI 435 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&infracfg CLK_INFRA_SCPSYS>;
@@ -965,7 +944,7 @@
 			status = "disabled";
 		};
 
-		xhci: xhci@11200000 {
+		xhci: usb@11200000 {
 			compatible = "mediatek,mt8192-xhci",
 				     "mediatek,mtk-xhci";
 			reg = <0 0x11200000 0 0x1000>,
@@ -985,14 +964,14 @@
 			clock-names = "sys_ck", "xhci_ck", "ref_ck";
 			wakeup-source;
 			mediatek,syscon-wakeup = <&pericfg 0x420 102>;
-			#address-cells = <2>;
-			#size-cells = <2>;
+			status = "disabled";
 		};
 
 		audsys: syscon@11210000 {
 			compatible = "mediatek,mt8192-audsys", "syscon";
 			reg = <0 0x11210000 0 0x2000>;
 			#clock-cells = <1>;
+
 			afe: mt8192-afe-pcm {
 				compatible = "mediatek,mt8192-audio";
 				interrupts = <GIC_SPI 202 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -1124,14 +1103,14 @@
 			reg-names = "pcie-mac";
 			#address-cells = <3>;
 			#size-cells = <2>;
-			clocks = <&infracfg CLK_INFRA_PCIE_TL_26M>,
-				<&infracfg CLK_INFRA_PCIE_TL_96M>,
-				<&infracfg CLK_INFRA_PCIE_TL_32K>,
-				<&infracfg CLK_INFRA_PCIE_PERI_26M>,
-				<&infracfg CLK_INFRA_PCIE_TOP_H_133M>,
-				<&infracfg CLK_INFRA_PCIE_PL_P_250M>;
-			clock-names = "sys_ck0", "ahb_ck0", "aux_ck0",
-				 "obff_ck0", "axi_ck0", "pipe_ck0";
+			clocks = <&infracfg CLK_INFRA_PCIE_PL_P_250M>,
+				 <&infracfg CLK_INFRA_PCIE_TL_26M>,
+				 <&infracfg CLK_INFRA_PCIE_TL_96M>,
+				 <&infracfg CLK_INFRA_PCIE_TL_32K>,
+				 <&infracfg CLK_INFRA_PCIE_PERI_26M>,
+				 <&infracfg CLK_INFRA_PCIE_TOP_H_133M>;
+			clock-names = "pl_250m", "tl_26m", "tl_96m",
+				      "tl_32k", "peri_26m", "top_133m";
 			assigned-clocks = <&topckgen CLK_TOP_TL_SEL>;
 			assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D6_D4>;
 			resets = <&infracfg_rst 2>,
@@ -1141,13 +1120,13 @@
 			bus-range = <0x00 0xff>;
 			ranges = <0x82000000 0 0x12000000 0x0 0x12000000 0 0x0800000>,
 				 <0x81000000 0 0x12800000 0x0 0x12800000 0 0x0800000>;
-
 			#interrupt-cells = <1>;
 			interrupt-map-mask = <0 0 0 7>;
 			interrupt-map = <0 0 0 1 &pcie_intc0 0>,
-				   <0 0 0 2 &pcie_intc0 1>,
-				   <0 0 0 3 &pcie_intc0 2>,
-				   <0 0 0 4 &pcie_intc0 3>;
+					<0 0 0 2 &pcie_intc0 1>,
+					<0 0 0 3 &pcie_intc0 2>,
+					<0 0 0 4 &pcie_intc0 3>;
+
 			pcie_intc0: interrupt-controller {
 				interrupt-controller;
 				#address-cells = <0>;
@@ -1176,15 +1155,16 @@
 			#address-cells = <1>;
 			#size-cells = <1>;
 
-			lvts_e_data1: data1 {
-				reg = <0x1C0 0x58>;
+			lvts_e_data1: data1@1c0 {
+				reg = <0x1c0 0x58>;
 			};
+
 			svs_calibration: calib@580 {
 				reg = <0x580 0x68>;
 			};
 		};
 
-		i2c3: i2c3@11cb0000 {
+		i2c3: i2c@11cb0000 {
 			compatible = "mediatek,mt8192-i2c";
 			reg = <0 0x11cb0000 0 0x1000>,
 			      <0 0x10217300 0 0x80>;
@@ -1198,13 +1178,13 @@
 			status = "disabled";
 		};
 
-		imp_iic_wrap_e: syscon@11cb1000 {
+		imp_iic_wrap_e: clock-controller@11cb1000 {
 			compatible = "mediatek,mt8192-imp_iic_wrap_e", "syscon";
 			reg = <0 0x11cb1000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
-		i2c7: i2c7@11d00000 {
+		i2c7: i2c@11d00000 {
 			compatible = "mediatek,mt8192-i2c";
 			reg = <0 0x11d00000 0 0x1000>,
 			      <0 0x10217600 0 0x180>;
@@ -1218,7 +1198,7 @@
 			status = "disabled";
 		};
 
-		i2c8: i2c8@11d01000 {
+		i2c8: i2c@11d01000 {
 			compatible = "mediatek,mt8192-i2c";
 			reg = <0 0x11d01000 0 0x1000>,
 			      <0 0x10217780 0 0x180>;
@@ -1232,7 +1212,7 @@
 			status = "disabled";
 		};
 
-		i2c9: i2c9@11d02000 {
+		i2c9: i2c@11d02000 {
 			compatible = "mediatek,mt8192-i2c";
 			reg = <0 0x11d02000 0 0x1000>,
 			      <0 0x10217900 0 0x180>;
@@ -1246,13 +1226,13 @@
 			status = "disabled";
 		};
 
-		imp_iic_wrap_s: syscon@11d03000 {
+		imp_iic_wrap_s: clock-controller@11d03000 {
 			compatible = "mediatek,mt8192-imp_iic_wrap_s", "syscon";
 			reg = <0 0x11d03000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
-		i2c1: i2c1@11d20000 {
+		i2c1: i2c@11d20000 {
 			compatible = "mediatek,mt8192-i2c";
 			reg = <0 0x11d20000 0 0x1000>,
 			      <0 0x10217100 0 0x80>;
@@ -1266,7 +1246,7 @@
 			status = "disabled";
 		};
 
-		i2c2: i2c2@11d21000 {
+		i2c2: i2c@11d21000 {
 			compatible = "mediatek,mt8192-i2c";
 			reg = <0 0x11d21000 0 0x1000>,
 			      <0 0x10217180 0 0x180>;
@@ -1280,7 +1260,7 @@
 			status = "disabled";
 		};
 
-		i2c4: i2c4@11d22000 {
+		i2c4: i2c@11d22000 {
 			compatible = "mediatek,mt8192-i2c";
 			reg = <0 0x11d22000 0 0x1000>,
 			      <0 0x10217380 0 0x180>;
@@ -1294,13 +1274,13 @@
 			status = "disabled";
 		};
 
-		imp_iic_wrap_ws: syscon@11d23000 {
+		imp_iic_wrap_ws: clock-controller@11d23000 {
 			compatible = "mediatek,mt8192-imp_iic_wrap_ws", "syscon";
 			reg = <0 0x11d23000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
-		i2c5: i2c5@11e00000 {
+		i2c5: i2c@11e00000 {
 			compatible = "mediatek,mt8192-i2c";
 			reg = <0 0x11e00000 0 0x1000>,
 			      <0 0x10217500 0 0x80>;
@@ -1314,48 +1294,45 @@
 			status = "disabled";
 		};
 
-		imp_iic_wrap_w: syscon@11e01000 {
+		imp_iic_wrap_w: clock-controller@11e01000 {
 			compatible = "mediatek,mt8192-imp_iic_wrap_w", "syscon";
 			reg = <0 0x11e01000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
-		u3phy0: usb-phy@11e40000 {
+		u3phy0: t-phy@11e40000 {
 			compatible = "mediatek,mt8192-tphy",
 				     "mediatek,generic-tphy-v2";
-			#address-cells = <2>;
-			#size-cells = <2>;
-			ranges;
-			status = "okay";
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges = <0x0 0x0 0x11e40000 0x1000>;
 
-			u2port0: usb-phy@11e40000 {
-				reg = <0 0x11e40000 0 0x700>;
+			u2port0: usb-phy@0 {
+				reg = <0x0 0x700>;
 				clocks = <&clk26m>;
 				clock-names = "ref";
 				#phy-cells = <1>;
-				status = "okay";
 			};
 
-			u3port0: usb-phy@11e40700 {
-				reg = <0 0x11e40700 0 0x900>;
+			u3port0: usb-phy@700 {
+				reg = <0x700 0x900>;
 				clocks = <&clk26m>;
 				clock-names = "ref";
 				#phy-cells = <1>;
-				status = "okay";
 			};
 		};
 
-		mipi_tx0: mipi-dphy@11e50000 {
+		mipi_tx0: dsi-dphy@11e50000 {
 			compatible = "mediatek,mt8183-mipi-tx";
 			reg = <0 0x11e50000 0 0x1000>;
 			clocks = <&apmixedsys CLK_APMIXED_MIPID26M>;
-			clock-names = "ref_clk";
 			#clock-cells = <0>;
 			#phy-cells = <0>;
 			clock-output-names = "mipi_tx0_pll";
+			status = "disabled";
 		};
 
-		i2c0: i2c0@11f00000 {
+		i2c0: i2c@11f00000 {
 			compatible = "mediatek,mt8192-i2c";
 			reg = <0 0x11f00000 0 0x1000>,
 			      <0 0x10217080 0 0x80>;
@@ -1369,7 +1346,7 @@
 			status = "disabled";
 		};
 
-		i2c6: i2c6@11f01000 {
+		i2c6: i2c@11f01000 {
 			compatible = "mediatek,mt8192-i2c";
 			reg = <0 0x11f01000 0 0x1000>,
 			      <0 0x10217580 0 0x80>;
@@ -1383,13 +1360,13 @@
 			status = "disabled";
 		};
 
-		imp_iic_wrap_n: syscon@11f02000 {
+		imp_iic_wrap_n: clock-controller@11f02000 {
 			compatible = "mediatek,mt8192-imp_iic_wrap_n", "syscon";
 			reg = <0 0x11f02000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
-		msdc_top: syscon@11f10000 {
+		msdc_top: clock-controller@11f10000 {
 			compatible = "mediatek,mt8192-msdc_top", "syscon";
 			reg = <0 0x11f10000 0 0x1000>;
 			#clock-cells = <1>;
@@ -1397,35 +1374,33 @@
 
 		mmc0: mmc@11f60000 {
 			compatible = "mediatek,mt8192-mmc", "mediatek,mt8183-mmc";
-			reg = <0 0x11f60000 0 0x1000>,
-			      <0 0x11f50000 0 0x1000>;
+			reg = <0 0x11f60000 0 0x1000>, <0 0x11f50000 0 0x1000>;
 			interrupts = <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_MSDC50_0_SEL>,
 				 <&msdc_top CLK_MSDC_TOP_H_MST_0P>,
 				 <&msdc_top CLK_MSDC_TOP_SRC_0P>,
 				 <&msdc_top CLK_MSDC_TOP_P_CFG>,
+				 <&msdc_top CLK_MSDC_TOP_P_MSDC0>,
 				 <&msdc_top CLK_MSDC_TOP_AXI>,
-				 <&msdc_top CLK_MSDC_TOP_AHB2AXI_BRG_AXI>,
-				 <&msdc_top CLK_MSDC_TOP_P_MSDC0>;
+				 <&msdc_top CLK_MSDC_TOP_AHB2AXI_BRG_AXI>;
 			clock-names = "source", "hclk", "source_cg", "sys_cg",
-				      "axi_cg", "ahb_cg", "pclk_cg";
+				      "pclk_cg", "axi_cg", "ahb_cg";
 			status = "disabled";
 		};
 
 		mmc1: mmc@11f70000 {
 			compatible = "mediatek,mt8192-mmc", "mediatek,mt8183-mmc";
-			reg = <0 0x11f70000 0 0x1000>,
-			      <0 0x11c70000 0 0x1000>;
+			reg = <0 0x11f70000 0 0x1000>, <0 0x11c70000 0 0x1000>;
 			interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_MSDC30_1_SEL>,
 				 <&msdc_top CLK_MSDC_TOP_H_MST_1P>,
 				 <&msdc_top CLK_MSDC_TOP_SRC_1P>,
 				 <&msdc_top CLK_MSDC_TOP_P_CFG>,
+				 <&msdc_top CLK_MSDC_TOP_P_MSDC1>,
 				 <&msdc_top CLK_MSDC_TOP_AXI>,
-				 <&msdc_top CLK_MSDC_TOP_AHB2AXI_BRG_AXI>,
-				 <&msdc_top CLK_MSDC_TOP_P_MSDC1>;
+				 <&msdc_top CLK_MSDC_TOP_AHB2AXI_BRG_AXI>;
 			clock-names = "source", "hclk", "source_cg", "sys_cg",
-				      "axi_cg", "ahb_cg", "pclk_cg";
+				      "pclk_cg", "axi_cg", "ahb_cg";
 			status = "disabled";
 		};
 
@@ -1585,11 +1560,11 @@
 			};
 
 			opp-819000000 {
-                                opp-hz = /bits/ 64 <819000000>;
-                                opp-hz-real = /bits/ 64 <819000000>,
-                                              /bits/ 64 <819000000>;
-                                opp-microvolt = <775000>,
-                                                <775000>;
+				opp-hz = /bits/ 64 <819000000>;
+				opp-hz-real = /bits/ 64 <819000000>,
+					      /bits/ 64 <819000000>;
+				opp-microvolt = <775000>,
+						<775000>;
                         };
 
 			opp-843000000 {
@@ -1609,7 +1584,7 @@
 			};
 		};
 
-		mfgcfg: syscon@13fbf000 {
+		mfgcfg: clock-controller@13fbf000 {
 			compatible = "mediatek,mt8192-mfgcfg", "syscon";
 			reg = <0 0x13fbf000 0 0x1000>;
 			#clock-cells = <1>;
@@ -1618,8 +1593,8 @@
 		mmsys: syscon@14000000 {
 			compatible = "mediatek,mt8192-mmsys", "syscon";
 			reg = <0 0x14000000 0 0x1000>;
-			mboxes = <&gce 0 CMDQ_THR_PRIO_HIGHEST 1>,
-				 <&gce 1 CMDQ_THR_PRIO_HIGHEST 1>;
+			mboxes = <&gce 0 CMDQ_THR_PRIO_HIGHEST>,
+				 <&gce 1 CMDQ_THR_PRIO_HIGHEST>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
 			#clock-cells = <1>;
 		};
@@ -1718,7 +1693,8 @@
 		};
 
 		aal0: aal@1400b000 {
-			compatible = "mediatek,mt8192-disp-aal";
+			compatible = "mediatek,mt8192-disp-aal",
+			             "mediatek,mt8193-disp-aal";
 			reg = <0 0x1400b000 0 0x1000>;
 			interrupts = <GIC_SPI 260 IRQ_TYPE_LEVEL_HIGH 0>;
 			power-domains = <&spm MT8192_POWER_DOMAIN_DISP>;
@@ -1762,11 +1738,16 @@
 			interrupts = <GIC_SPI 265 IRQ_TYPE_LEVEL_HIGH 0>;
 			mediatek,syscon-dsi = <&mmsys 0x140>;
 			clocks = <&mmsys CLK_MM_DSI0>,
-				<&mmsys CLK_MM_DSI_DSI0>,
-				<&mipi_tx0>;
+				 <&mmsys CLK_MM_DSI_DSI0>,
+				 <&mipi_tx0>;
 			clock-names = "engine", "digital", "hs";
 			phys = <&mipi_tx0>;
 			phy-names = "dphy";
+			status = "disabled";
+			
+			port {
+				dsi_out: endpoint { };
+			};
 		};
 
 		ovl_2l2: ovl@14014000 {
@@ -1796,19 +1777,24 @@
 			reg = <0 0x14016000 0 0x1000>;
 			interrupts = <GIC_SPI 270 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&mmsys CLK_MM_DPI_DPI0>,
-				<&mmsys CLK_MM_DISP_DPI0>,
-				<&apmixedsys CLK_APMIXED_TVDPLL>;
+				 <&mmsys CLK_MM_DISP_DPI0>,
+				 <&apmixedsys CLK_APMIXED_TVDPLL>;
 			clock-names = "pixel", "engine", "pll";
+			status = "disabled";
+
+			port {
+				dpi_out: endpoint { };
+			};
 		};
 
 		iommu0: m4u@1401d000 {
 			compatible = "mediatek,mt8192-m4u";
 			reg = <0 0x1401d000 0 0x1000>;
-			mediatek,larbs = <&larb0 &larb1 &larb2
-					  &larb4 &larb5 &larb7
-					  &larb9 &larb11 &larb13
-					  &larb14 &larb16 &larb17
-					  &larb18 &larb19 &larb20>;
+			mediatek,larbs = <&larb0>, <&larb1>, <&larb2>,
+					  <&larb4>, <&larb5>, <&larb7>,
+					  <&larb9>, <&larb11>, <&larb13>,
+					  <&larb14>, <&larb16>, <&larb17>,
+					  <&larb18>, <&larb19>, <&larb20>;
 			interrupts = <GIC_SPI 277 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&mmsys CLK_MM_SMI_IOMMU>;
 			clock-names = "bclk";
@@ -1816,7 +1802,7 @@
 			#iommu-cells = <1>;
 		};
 
-		imgsys: syscon@15020000 {
+		imgsys: clock-controller@15020000 {
 			compatible = "mediatek,mt8192-imgsys", "syscon";
 			reg = <0 0x15020000 0 0x1000>;
 			#clock-cells = <1>;
@@ -1833,7 +1819,7 @@
 			power-domains = <&spm MT8192_POWER_DOMAIN_ISP>;
 		};
 
-		imgsys2: syscon@15820000 {
+		imgsys2: clock-controller@15820000 {
 			compatible = "mediatek,mt8192-imgsys2", "syscon";
 			reg = <0 0x15820000 0 0x1000>;
 			#clock-cells = <1>;
@@ -1850,60 +1836,64 @@
 			power-domains = <&spm MT8192_POWER_DOMAIN_ISP2>;
 		};
 
-		vcodec_dec: vcodec_dec@16000000 {
+		vcodec_dec: vcodec-dec@16000000 {
 			compatible = "mediatek,mt8192-vcodec-dec";
-			reg = <0 0x16000000 0 0x1000>;		/* VDEC_SYS */
+			reg = <0 0x16000000 0 0x1000>;
 			mediatek,scp = <&scp>;
 			iommus = <&iommu0 M4U_PORT_L4_VDEC_MC_EXT>;
-		};
+			dma-ranges = <0x1 0x0 0x0 0x40000000 0x0 0xfff00000>;
+			#address-cells = <2>;
+			#size-cells = <2>;
+			ranges = <0 0 0 0x16000000 0 0x26000>;
 
-		vcodec_lat: vcodec_lat@0x16010000 {
-			compatible = "mediatek,mtk-vcodec-lat";
-			reg = <0 0x16010000 0 0x800>;		/* VDEC_MISC */
-			interrupts = <GIC_SPI 426 IRQ_TYPE_LEVEL_HIGH 0>;
-			iommus = <&iommu0 M4U_PORT_L5_VDEC_LAT0_VLD_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_LAT0_VLD2_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_LAT0_AVC_MV_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_LAT0_PRED_RD_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_LAT0_TILE_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_LAT0_WDMA_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_LAT0_RG_CTRL_DMA_EXT>,
-				<&iommu0 M4U_PORT_L5_VDEC_UFO_ENC_EXT>;
-			clocks = <&topckgen CLK_TOP_VDEC_SEL>,
-				 <&vdecsys_soc CLK_VDEC_SOC_VDEC>,
-				 <&vdecsys_soc CLK_VDEC_SOC_LAT>,
-				 <&vdecsys_soc CLK_VDEC_SOC_LARB1>,
-				 <&topckgen CLK_TOP_MAINPLL_D4>;
-			clock-names = "vdec-sel", "vdec-soc-vdec", "vdec-soc-lat", "vdec-vdec", "vdec-top";
-			assigned-clocks = <&topckgen CLK_TOP_VDEC_SEL>;
-			assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D4>;
-			power-domains = <&spm MT8192_POWER_DOMAIN_VDEC>;
-		};
+			vcodec_lat: vcodec-lat@10000 {
+				compatible = "mediatek,mtk-vcodec-lat";
+				reg = <0x0 0x10000 0 0x800>;
+				interrupts = <GIC_SPI 426 IRQ_TYPE_LEVEL_HIGH 0>;
+				iommus = <&iommu0 M4U_PORT_L5_VDEC_LAT0_VLD_EXT>,
+					 <&iommu0 M4U_PORT_L5_VDEC_LAT0_VLD2_EXT>,
+					 <&iommu0 M4U_PORT_L5_VDEC_LAT0_AVC_MV_EXT>,
+					 <&iommu0 M4U_PORT_L5_VDEC_LAT0_PRED_RD_EXT>,
+					 <&iommu0 M4U_PORT_L5_VDEC_LAT0_TILE_EXT>,
+					 <&iommu0 M4U_PORT_L5_VDEC_LAT0_WDMA_EXT>,
+					 <&iommu0 M4U_PORT_L5_VDEC_LAT0_RG_CTRL_DMA_EXT>,
+					 <&iommu0 M4U_PORT_L5_VDEC_UFO_ENC_EXT>;
+				clocks = <&topckgen CLK_TOP_VDEC_SEL>,
+					 <&vdecsys_soc CLK_VDEC_SOC_VDEC>,
+					 <&vdecsys_soc CLK_VDEC_SOC_LAT>,
+					 <&vdecsys_soc CLK_VDEC_SOC_LARB1>,
+					 <&topckgen CLK_TOP_MAINPLL_D4>;
+				clock-names = "sel", "soc-vdec", "soc-lat", "vdec", "top";
+				assigned-clocks = <&topckgen CLK_TOP_VDEC_SEL>;
+				assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D4>;
+				power-domains = <&spm MT8192_POWER_DOMAIN_VDEC>;
+			};
 
-		vcodec_core: vcodec_core@0x16025000 {
-			compatible = "mediatek,mtk-vcodec-core";
-			reg = <0 0x16025000 0 0x1000>;		/* VDEC_CORE_MISC */
-			interrupts = <GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>;
-			iommus = <&iommu0 M4U_PORT_L4_VDEC_MC_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_UFO_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_PP_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_PRED_RD_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_PRED_WR_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_PPWRAP_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_TILE_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_VLD_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_VLD2_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_AVC_MV_EXT>,
-				<&iommu0 M4U_PORT_L4_VDEC_RG_CTRL_DMA_EXT>;
-			clocks = <&topckgen CLK_TOP_VDEC_SEL>,
-				 <&vdecsys CLK_VDEC_VDEC>,
-				 <&vdecsys CLK_VDEC_LAT>,
-				 <&vdecsys CLK_VDEC_LARB1>,
-				 <&topckgen CLK_TOP_MAINPLL_D4>;
-			clock-names = "vdec-sel", "vdec-soc-vdec", "vdec-soc-lat", "vdec-vdec", "vdec-top";
-			assigned-clocks = <&topckgen CLK_TOP_VDEC_SEL>;
-			assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D4>;
-			power-domains = <&spm MT8192_POWER_DOMAIN_VDEC2>;
+			vcodec_core: vcodec-core@25000 {
+				compatible = "mediatek,mtk-vcodec-core";
+				reg = <0 0x25000 0 0x1000>;
+				interrupts = <GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>;
+				iommus = <&iommu0 M4U_PORT_L4_VDEC_MC_EXT>,
+					 <&iommu0 M4U_PORT_L4_VDEC_UFO_EXT>,
+					 <&iommu0 M4U_PORT_L4_VDEC_PP_EXT>,
+					 <&iommu0 M4U_PORT_L4_VDEC_PRED_RD_EXT>,
+					 <&iommu0 M4U_PORT_L4_VDEC_PRED_WR_EXT>,
+					 <&iommu0 M4U_PORT_L4_VDEC_PPWRAP_EXT>,
+					 <&iommu0 M4U_PORT_L4_VDEC_TILE_EXT>,
+					 <&iommu0 M4U_PORT_L4_VDEC_VLD_EXT>,
+					 <&iommu0 M4U_PORT_L4_VDEC_VLD2_EXT>,
+					 <&iommu0 M4U_PORT_L4_VDEC_AVC_MV_EXT>,
+					 <&iommu0 M4U_PORT_L4_VDEC_RG_CTRL_DMA_EXT>;
+				clocks = <&topckgen CLK_TOP_VDEC_SEL>,
+					 <&vdecsys CLK_VDEC_VDEC>,
+					 <&vdecsys CLK_VDEC_LAT>,
+					 <&vdecsys CLK_VDEC_LARB1>,
+					 <&topckgen CLK_TOP_MAINPLL_D4>;
+				clock-names = "sel", "soc-vdec", "soc-lat", "vdec", "top";
+				assigned-clocks = <&topckgen CLK_TOP_VDEC_SEL>;
+				assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D4>;
+				power-domains = <&spm MT8192_POWER_DOMAIN_VDEC2>;
+			};
 		};
 
 		larb5: larb@1600d000 {
@@ -1917,7 +1907,7 @@
 			power-domains = <&spm MT8192_POWER_DOMAIN_VDEC>;
 		};
 
-		vdecsys_soc: syscon@1600f000 {
+		vdecsys_soc: clock-controller@1600f000 {
 			compatible = "mediatek,mt8192-vdecsys_soc", "syscon";
 			reg = <0 0x1600f000 0 0x1000>;
 			#clock-cells = <1>;
@@ -1934,13 +1924,13 @@
 			power-domains = <&spm MT8192_POWER_DOMAIN_VDEC2>;
 		};
 
-		vdecsys: syscon@1602f000 {
+		vdecsys: clock-controller@1602f000 {
 			compatible = "mediatek,mt8192-vdecsys", "syscon";
 			reg = <0 0x1602f000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
-		vencsys: syscon@17000000 {
+		vencsys: clock-controller@17000000 {
 			compatible = "mediatek,mt8192-vencsys", "syscon";
 			reg = <0 0x17000000 0 0x1000>;
 			#clock-cells = <1>;
@@ -1957,20 +1947,20 @@
 			power-domains = <&spm MT8192_POWER_DOMAIN_VENC>;
 		};
 
-		vcodec_enc: vcodec@0x17020000 {
+		vcodec_enc: vcodec@17020000 {
 			compatible = "mediatek,mt8192-vcodec-enc";
 			reg = <0 0x17020000 0 0x2000>;
 			iommus = <&iommu0 M4U_PORT_L7_VENC_RCPU>,
-				<&iommu0 M4U_PORT_L7_VENC_REC>,
-				<&iommu0 M4U_PORT_L7_VENC_BSDMA>,
-				<&iommu0 M4U_PORT_L7_VENC_SV_COMV>,
-				<&iommu0 M4U_PORT_L7_VENC_RD_COMV>,
-				<&iommu0 M4U_PORT_L7_VENC_CUR_LUMA>,
-				<&iommu0 M4U_PORT_L7_VENC_CUR_CHROMA>,
-				<&iommu0 M4U_PORT_L7_VENC_REF_LUMA>,
-				<&iommu0 M4U_PORT_L7_VENC_REF_CHROMA>,
-				<&iommu0 M4U_PORT_L7_VENC_SUB_R_LUMA>,
-				<&iommu0 M4U_PORT_L7_VENC_SUB_W_LUMA>;
+				 <&iommu0 M4U_PORT_L7_VENC_REC>,
+				 <&iommu0 M4U_PORT_L7_VENC_BSDMA>,
+				 <&iommu0 M4U_PORT_L7_VENC_SV_COMV>,
+				 <&iommu0 M4U_PORT_L7_VENC_RD_COMV>,
+				 <&iommu0 M4U_PORT_L7_VENC_CUR_LUMA>,
+				 <&iommu0 M4U_PORT_L7_VENC_CUR_CHROMA>,
+				 <&iommu0 M4U_PORT_L7_VENC_REF_LUMA>,
+				 <&iommu0 M4U_PORT_L7_VENC_REF_CHROMA>,
+				 <&iommu0 M4U_PORT_L7_VENC_SUB_R_LUMA>,
+				 <&iommu0 M4U_PORT_L7_VENC_SUB_W_LUMA>;
 			interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH 0>;
 			mediatek,scp = <&scp>;
 			power-domains = <&spm MT8192_POWER_DOMAIN_VENC>;
@@ -1980,7 +1970,7 @@
 			assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D4>;
 		};
 
-		camsys: syscon@1a000000 {
+		camsys: clock-controller@1a000000 {
 			compatible = "mediatek,mt8192-camsys", "syscon";
 			reg = <0 0x1a000000 0 0x1000>;
 			#clock-cells = <1>;
@@ -2016,7 +2006,6 @@
 			clocks = <&camsys_rawa CLK_CAM_RAWA_CAM>,
 				 <&camsys_rawa CLK_CAM_RAWA_LARBX>;
 			clock-names = "apb", "smi";
-			mediatek,smi-id = <16>;
 			power-domains = <&spm MT8192_POWER_DOMAIN_CAM_RAWA>;
 		};
 
@@ -2042,25 +2031,25 @@
 			power-domains = <&spm MT8192_POWER_DOMAIN_CAM_RAWC>;
 		};
 
-		camsys_rawa: syscon@1a04f000 {
+		camsys_rawa: clock-controller@1a04f000 {
 			compatible = "mediatek,mt8192-camsys_rawa", "syscon";
 			reg = <0 0x1a04f000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
-		camsys_rawb: syscon@1a06f000 {
+		camsys_rawb: clock-controller@1a06f000 {
 			compatible = "mediatek,mt8192-camsys_rawb", "syscon";
 			reg = <0 0x1a06f000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
-		camsys_rawc: syscon@1a08f000 {
+		camsys_rawc: clock-controller@1a08f000 {
 			compatible = "mediatek,mt8192-camsys_rawc", "syscon";
 			reg = <0 0x1a08f000 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
-		ipesys: syscon@1b000000 {
+		ipesys: clock-controller@1b000000 {
 			compatible = "mediatek,mt8192-ipesys", "syscon";
 			reg = <0 0x1b000000 0 0x1000>;
 			#clock-cells = <1>;
@@ -2088,7 +2077,7 @@
 			power-domains = <&spm MT8192_POWER_DOMAIN_IPE>;
 		};
 
-		mdpsys: syscon@1f000000 {
+		mdpsys: clock-controller@1f000000 {
 			compatible = "mediatek,mt8192-mdpsys", "syscon";
 			reg = <0 0x1f000000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce 0x1f000 0 0x1000>;
@@ -2105,7 +2094,7 @@
 
 		mdp_rdma0: mdp_rdma0@1f003000 {
 			compatible = "mediatek,mt8192-mdp-rdma",
-						"mediatek,mt8192-mdp3";
+				     "mediatek,mt8192-mdp3";
 			mediatek,scp = <&scp>;
 			mediatek,mdp-id = <0>;
 			mdp-comps = "mediatek,mt8192-mdp-dl", "mediatek,mt8192-mdp-dl";
@@ -2121,10 +2110,10 @@
 			mediatek,mm-mutex = <&mdp_mutex>;
 			mediatek,imgsys = <&imgsys>;
 			mediatek,mailbox-gce = <&gce>;
-			mboxes = <&gce 19 CMDQ_THR_PRIO_1 0>,
-					<&gce 20 CMDQ_THR_PRIO_1 0>,
-					<&gce 21 CMDQ_THR_PRIO_1 0>,
-					<&gce 22 CMDQ_THR_PRIO_1 0>;
+			mboxes = <&gce 19 CMDQ_THR_PRIO_1>,
+				 <&gce 20 CMDQ_THR_PRIO_1>,
+				 <&gce 21 CMDQ_THR_PRIO_1>,
+				 <&gce 22 CMDQ_THR_PRIO_1>;
 			mdp_rdma1  = <&mdp_rdma1>;
 			mdp_rsz0   = <&mdp_rsz0>;
 			mdp_rsz1   = <&mdp_rsz1>;
@@ -2139,55 +2128,55 @@
 			mdp_hdr0   = <&mdp_hdr0>;
 			mdp_hdr1   = <&mdp_hdr1>;
 			mediatek,gce-events = <CMDQ_EVENT_MDP_RDMA0_SOF>,
-								<CMDQ_EVENT_MDP_RDMA1_SOF>,
-								<CMDQ_EVENT_MDP_AAL0_SOF>,
-								<CMDQ_EVENT_MDP_AAL1_SOF>,
-								<CMDQ_EVENT_MDP_HDR0_SOF>,
-								<CMDQ_EVENT_MDP_HDR1_SOF>,
-								<CMDQ_EVENT_MDP_RSZ0_SOF>,
-								<CMDQ_EVENT_MDP_RSZ1_SOF>,
-								<CMDQ_EVENT_MDP_WROT0_SOF>,
-								<CMDQ_EVENT_MDP_WROT1_SOF>,
-								<CMDQ_EVENT_MDP_TDSHP0_SOF>,
-								<CMDQ_EVENT_MDP_TDSHP1_SOF>,
-								<CMDQ_EVENT_IMG_DL_RELAY0_SOF>,
-								<CMDQ_EVENT_IMG_DL_RELAY1_SOF>,
-								<CMDQ_EVENT_MDP_COLOR0_SOF>,
-								<CMDQ_EVENT_MDP_COLOR1_SOF>,
-								<CMDQ_EVENT_MDP_WROT1_FRAME_DONE>,
-								<CMDQ_EVENT_MDP_WROT0_FRAME_DONE>,
-								<CMDQ_EVENT_MDP_TDSHP1_FRAME_DONE>,
-								<CMDQ_EVENT_MDP_TDSHP0_FRAME_DONE>,
-								<CMDQ_EVENT_MDP_RSZ1_FRAME_DONE	>,
-								<CMDQ_EVENT_MDP_RSZ0_FRAME_DONE	>,
-								<CMDQ_EVENT_MDP_RDMA1_FRAME_DONE>,
-								<CMDQ_EVENT_MDP_RDMA0_FRAME_DONE>,
-								<CMDQ_EVENT_MDP_HDR1_FRAME_DONE>,
-								<CMDQ_EVENT_MDP_HDR0_FRAME_DONE>,
-								<CMDQ_EVENT_MDP_COLOR1_FRAME_DONE>,
-								<CMDQ_EVENT_MDP_COLOR0_FRAME_DONE>,
-								<CMDQ_EVENT_MDP_AAL1_FRAME_DONE>,
-								<CMDQ_EVENT_MDP_AAL0_FRAME_DONE>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_0>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_1>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_2>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_3>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_4>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_5>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_6>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_7>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_8>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_9>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_10>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_11>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_12>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_13>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_14>,
-								<CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_15>,
-								<CMDQ_EVENT_MDP_WROT1_SW_RST_DONE_ENG_EVENT>,
-								<CMDQ_EVENT_MDP_WROT0_SW_RST_DONE_ENG_EVENT>,
-								<CMDQ_EVENT_MDP_RDMA1_SW_RST_DONE_ENG_EVENT>,
-								<CMDQ_EVENT_MDP_RDMA0_SW_RST_DONE_ENG_EVENT>;
+					      <CMDQ_EVENT_MDP_RDMA1_SOF>,
+					      <CMDQ_EVENT_MDP_AAL0_SOF>,
+					      <CMDQ_EVENT_MDP_AAL1_SOF>,
+					      <CMDQ_EVENT_MDP_HDR0_SOF>,
+					      <CMDQ_EVENT_MDP_HDR1_SOF>,
+					      <CMDQ_EVENT_MDP_RSZ0_SOF>,
+					      <CMDQ_EVENT_MDP_RSZ1_SOF>,
+					      <CMDQ_EVENT_MDP_WROT0_SOF>,
+					      <CMDQ_EVENT_MDP_WROT1_SOF>,
+					      <CMDQ_EVENT_MDP_TDSHP0_SOF>,
+					      <CMDQ_EVENT_MDP_TDSHP1_SOF>,
+					      <CMDQ_EVENT_IMG_DL_RELAY0_SOF>,
+					      <CMDQ_EVENT_IMG_DL_RELAY1_SOF>,
+					      <CMDQ_EVENT_MDP_COLOR0_SOF>,
+					      <CMDQ_EVENT_MDP_COLOR1_SOF>,
+					      <CMDQ_EVENT_MDP_WROT1_FRAME_DONE>,
+					      <CMDQ_EVENT_MDP_WROT0_FRAME_DONE>,
+					      <CMDQ_EVENT_MDP_TDSHP1_FRAME_DONE>,
+					      <CMDQ_EVENT_MDP_TDSHP0_FRAME_DONE>,
+					      <CMDQ_EVENT_MDP_RSZ1_FRAME_DONE	>,
+					      <CMDQ_EVENT_MDP_RSZ0_FRAME_DONE	>,
+					      <CMDQ_EVENT_MDP_RDMA1_FRAME_DONE>,
+					      <CMDQ_EVENT_MDP_RDMA0_FRAME_DONE>,
+					      <CMDQ_EVENT_MDP_HDR1_FRAME_DONE>,
+					      <CMDQ_EVENT_MDP_HDR0_FRAME_DONE>,
+					      <CMDQ_EVENT_MDP_COLOR1_FRAME_DONE>,
+					      <CMDQ_EVENT_MDP_COLOR0_FRAME_DONE>,
+					      <CMDQ_EVENT_MDP_AAL1_FRAME_DONE>,
+					      <CMDQ_EVENT_MDP_AAL0_FRAME_DONE>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_0>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_1>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_2>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_3>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_4>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_5>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_6>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_7>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_8>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_9>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_10>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_11>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_12>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_13>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_14>,
+					      <CMDQ_EVENT_MDP_STREAM_DONE_ENG_EVENT_15>,
+					      <CMDQ_EVENT_MDP_WROT1_SW_RST_DONE_ENG_EVENT>,
+					      <CMDQ_EVENT_MDP_WROT0_SW_RST_DONE_ENG_EVENT>,
+					      <CMDQ_EVENT_MDP_RDMA1_SW_RST_DONE_ENG_EVENT>,
+					      <CMDQ_EVENT_MDP_RDMA0_SW_RST_DONE_ENG_EVENT>;
 		};
 
 		mdp_rdma1: mdp_rdma1@1f004000 {

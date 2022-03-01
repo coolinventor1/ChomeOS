@@ -187,6 +187,9 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 
+		analogix,lane0-swing = /bits/ 8 <0x00 0x20 0x70 0x70>;
+		analogix,lane1-swing = /bits/ 8 <0x00 0x20 0x70 0x70>;
+
 		ports {
 			#address-cells = <1>;
 			#size-cells = <0>;

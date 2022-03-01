@@ -16,6 +16,24 @@
       "message": "I also took a poke at some of the conflicts and it does look like it may be hairy. I\u0027d say the potential for problems related to backports needed to grab those upstream patches (as well as the effort involved) outweighs the debt of adding this downstream patch.\n\nI don\u0027t think we\u0027ll be doing a large-scale drm forklift on 5.4 at this point, either.\n\nOne concern is if we bring in more upstream changes that affect `panel_bridge_debugfs_init` or `drm_bridge_connector_debugfs_init`, those changes might need to be duplicated over to `ti_sn65dsi86_connector_debugfs_init`. I\u0027m not sure how likely that is to happen, but I wanted to mention it in the context of this review.",
       "revId": "d89340afd6d9816b4e16963c55e3d308b7639e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4173e7f_cabe0687",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-01T18:30:45Z",
+      "side": 1,
+      "message": "\u003e I also took a poke at some of the conflicts and it does look like it may be hairy. I\u0027d say the potential for problems related to backports needed to grab those upstream patches (as well as the effort involved) outweighs the debt of adding this downstream patch.\n\u003e \n\u003e I don\u0027t think we\u0027ll be doing a large-scale drm forklift on 5.4 at this point, either.\n\u003e \n\u003e One concern is if we bring in more upstream changes that affect `panel_bridge_debugfs_init` or `drm_bridge_connector_debugfs_init`, those changes might need to be duplicated over to `ti_sn65dsi86_connector_debugfs_init`. I\u0027m not sure how likely that is to happen, but I wanted to mention it in the context of this review.\n\nThanks! I think we should be good since we expect to have moved trogdor (the only user of this bridge in chromeos-5.4) over to 5.15 before the end of the year (hopefully much sooner). At that point we could just revert this patch if we wanted. :-)",
+      "parentUuid": "58c18b88_b947d1ce",
+      "revId": "d89340afd6d9816b4e16963c55e3d308b7639e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

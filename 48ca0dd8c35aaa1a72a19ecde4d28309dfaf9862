@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8fbed2_7fc4b54b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500840
+      },
+      "writtenOn": "2022-03-01T16:01:08Z",
+      "side": 1,
+      "message": "I didn\u0027t get why we need to revert this one .. \n\nfirstly i didn\u0027t get what\u0027s problem with sof logs mentioned in ticket \"https://partnerissuetracker.corp.google.com/issues/220886998#comment35\" .. as sof module just get compiled but it won\u0027t load firmware.\n\nSecondly even if we want to use downstream approach for legacy audio yo can simply make the flags \u003d 0x00 in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3488249/1/sound/soc/amd/acp-config.c#39",
+      "revId": "48ca0dd8c35aaa1a72a19ecde4d28309dfaf9862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

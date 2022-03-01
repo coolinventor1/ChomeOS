@@ -34,6 +34,24 @@
       "parentUuid": "58b3a35b_d6d4da75",
       "revId": "af0f09b1d910529bbfeb14298a3d1f7b49c45608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31152443_218079ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-03-01T19:15:30Z",
+      "side": 1,
+      "message": "Yes, that solves this problem.\n\nI still think https://b.corp.google.com/issues/221112540#comment7 could improve the driver.",
+      "parentUuid": "ea16f63d_7495075a",
+      "revId": "af0f09b1d910529bbfeb14298a3d1f7b49c45608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

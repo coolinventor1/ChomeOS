@@ -16,6 +16,24 @@
       "message": "Sorry for coming late to the party, but this is not OK 😞\n\nYou always have to be able to open the device. Otherwise you cannot check the capabilites, owner, controls.....\n\nNo idea how is your timeline, but perhaps we can have a 1:1 to discuss alternatives to this.\n\nI would humbly recommend to work on an alternative to this.",
       "revId": "af0f09b1d910529bbfeb14298a3d1f7b49c45608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea16f63d_7495075a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-03-01T19:09:37Z",
+      "side": 1,
+      "message": "Thanks for checking (I guess we should wait a little bit before +2 ing). I might have hit this too when in testing.\n\nDoes https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3497367 aleviate the concerns?",
+      "parentUuid": "58b3a35b_d6d4da75",
+      "revId": "af0f09b1d910529bbfeb14298a3d1f7b49c45608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

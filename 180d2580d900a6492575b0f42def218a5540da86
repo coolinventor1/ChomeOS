@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b51db18_20971ef8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-03-01T01:15:38Z",
+      "side": 1,
+      "message": "I\u0027m not so familiar here either, but I did compare against the test driver, look at the docs, and look at a few other drivers (most of which didn\u0027t seem like good comparisons). LGTM.",
+      "revId": "180d2580d900a6492575b0f42def218a5540da86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9813e7_5c50efbe",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-03-01T01:15:38Z",
+      "side": 1,
+      "message": "super nit: any reason this wasn\u0027t just vb2_set_plane_payload(vb, i, 0)? I just ask b/c that\u0027s what the test driver did. It should roll out to being exactly the same, since the extra length-checks, etc., are doing nothing for a 0 value.",
+      "range": {
+        "startLine": 778,
+        "startChar": 3,
+        "endLine": 778,
+        "endChar": 30
+      },
+      "revId": "180d2580d900a6492575b0f42def218a5540da86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

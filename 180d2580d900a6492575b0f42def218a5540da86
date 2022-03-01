@@ -39,6 +39,30 @@
       },
       "revId": "180d2580d900a6492575b0f42def218a5540da86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b4ff4a_5c5c4832",
+        "filename": "drivers/staging/media/hantro/hantro_v4l2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-03-01T03:06:27Z",
+      "side": 1,
+      "message": "Looking at it again, this is from the v5.10 branch.\n\nIn upstream this got cleaned up by\n\n```\n05fd87b8d9a6 media: replace setting of bytesused with vb2_set_plane_payload\n```\n\nI\u0027ll do the same then.",
+      "parentUuid": "ea9813e7_5c50efbe",
+      "range": {
+        "startLine": 778,
+        "startChar": 3,
+        "endLine": 778,
+        "endChar": 30
+      },
+      "revId": "180d2580d900a6492575b0f42def218a5540da86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

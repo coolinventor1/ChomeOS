@@ -390,8 +390,17 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_adl_machines[] = {
 		.quirk_data = &adl_max98360a_amp,
 		.sof_tplg_filename = "sof-adl-max98360a-rt5682.tplg",
 	},
+<<<<<<< HEAD   (f7e774 UPSTREAM: ASoC: Intel: cirrus-common: support cs35l41 amplif)
 
 
+=======
+	/* place amp-only boards in the end of table */
+	{
+		.id = "CSC3541",
+		.drv_name = "adl_cs35l41",
+		.sof_tplg_filename = "sof-adl-cs35l41.tplg",
+	},
+>>>>>>> CHANGE (87b906 UPSTREAM: ASoC: Intel: sof_ssp_amp: rename driver and suppor)
 	{},
 };
 EXPORT_SYMBOL_GPL(snd_soc_acpi_intel_adl_machines);

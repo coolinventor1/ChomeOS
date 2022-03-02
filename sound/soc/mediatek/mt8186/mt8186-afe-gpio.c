@@ -71,8 +71,7 @@ static DEFINE_MUTEX(gpio_request_mutex);
 
 int mt8186_afe_gpio_init(struct device *dev)
 {
-	int ret;
-	int i = 0;
+	int i, j, ret;
 
 	aud_pinctrl = devm_pinctrl_get(dev);
 	if (IS_ERR(aud_pinctrl)) {
@@ -95,8 +94,10 @@ int mt8186_afe_gpio_init(struct device *dev)
 	}
 
 	/* gpio status init */
-	mt8186_afe_gpio_request(dev, false, MT8186_DAI_ADDA, 0);
-	mt8186_afe_gpio_request(dev, false, MT8186_DAI_ADDA, 1);
+	for (i = MT8186_DAI_ADDA; i <= MT8186_DAI_TDM_IN; i++) {
+		for (j = 0; j <= 1; j++)
+			mt8186_afe_gpio_request(dev, false, i, j);
+	}
 
 	return 0;
 }

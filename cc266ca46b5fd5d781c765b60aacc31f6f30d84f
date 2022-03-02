@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed493ed4_61bda672",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-03-02T05:30:35Z",
+      "side": 1,
+      "message": "I am paranoid of the existence of a chip which will throw different error than the one we know (0x12). Allowing all statuses just in case.",
+      "parentUuid": "44f0e22a_b665a371",
+      "revId": "cc266ca46b5fd5d781c765b60aacc31f6f30d84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c63ce070_64551ea3",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-02T04:59:35Z",
       "side": 1,
       "message": "Also dump the status code?",
+      "revId": "cc266ca46b5fd5d781c765b60aacc31f6f30d84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a38378_7c16b5bc",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3597,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-03-02T05:30:35Z",
+      "side": 1,
+      "message": "Yeah, maybe we should. Will it be useful though?",
+      "parentUuid": "c63ce070_64551ea3",
       "revId": "cc266ca46b5fd5d781c765b60aacc31f6f30d84f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -36,7 +36,7 @@ static const struct config_entry config_table[] = {
 		},
 	},
 	{
-		.flags = FLAG_AMD_LEGACY,
+		.flags = 0x00,
 		.device = ACP_PCI_DEV_ID,
 		.dmi_table = (const struct dmi_system_id []) {
 			{

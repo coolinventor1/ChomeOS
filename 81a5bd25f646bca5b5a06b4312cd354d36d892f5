@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcc8b39_51ae59ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-03-02T06:16:51Z",
+      "side": 1,
+      "message": "SHouldn\u0027t there be a regdb-2.bin file along with this file ?",
+      "revId": "81a5bd25f646bca5b5a06b4312cd354d36d892f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

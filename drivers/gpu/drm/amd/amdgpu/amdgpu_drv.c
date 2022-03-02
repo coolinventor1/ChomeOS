@@ -1920,6 +1920,7 @@ static int amdgpu_pci_probe(struct pci_dev *pdev,
 	bool is_fw_fb;
 	resource_size_t base, size;
 
+<<<<<<< HEAD   (a2dcf2 UPSTREAM: ASoC: Intel/SOF: use set_stream() instead of set_t)
 	/* skip devices which are owned by radeon */
 	for (i = 0; i < ARRAY_SIZE(amdgpu_unsupported_pciidlist); i++) {
 		if (amdgpu_unsupported_pciidlist[i] == pdev->device)
@@ -1930,6 +1931,10 @@ static int amdgpu_pci_probe(struct pci_dev *pdev,
 		DRM_INFO("Unsupported asic.  Remove me when IP discovery init is in place.\n");
 		return -ENODEV;
 	}
+=======
+	if (amdgpu_aspm == -1 && !pcie_aspm_enabled(pdev))
+		amdgpu_aspm = 0;
+>>>>>>> BRANCH (8993e6 Linux 5.15.26)
 
 	if (amdgpu_virtual_display ||
 	    amdgpu_device_asic_has_dc_support(flags & AMD_ASIC_MASK))

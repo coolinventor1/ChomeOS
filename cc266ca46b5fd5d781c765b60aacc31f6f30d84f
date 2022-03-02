@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f0e22a_b665a371",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2022-03-02T04:59:35Z",
+      "side": 1,
+      "message": "Would it be possible just to ignore certain error? Or we want to ignore all errors from le_del_from_accept_list?",
+      "revId": "cc266ca46b5fd5d781c765b60aacc31f6f30d84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63ce070_64551ea3",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3597,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2022-03-02T04:59:35Z",
+      "side": 1,
+      "message": "Also dump the status code?",
+      "revId": "cc266ca46b5fd5d781c765b60aacc31f6f30d84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

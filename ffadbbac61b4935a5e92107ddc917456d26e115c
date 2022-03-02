@@ -51,6 +51,24 @@
       "parentUuid": "9334897c_37c6b269",
       "revId": "ffadbbac61b4935a5e92107ddc917456d26e115c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa41a38d_f5b0f00c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-03-02T07:13:04Z",
+      "side": 1,
+      "message": "Yes, I separate them but still under reviewing.\nhttps://github.com/thesofproject/linux/pull/3451",
+      "parentUuid": "806b2510_dd4d9695",
+      "revId": "ffadbbac61b4935a5e92107ddc917456d26e115c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1150,6 +1150,8 @@ enum {
 #define   GT_FIFO_NUM_RESERVED_ENTRIES		20
 #define   GT_FIFO_CTL_BLOCK_ALL_POLICY_STALL	(1 << 12)
 #define   GT_FIFO_CTL_RC6_POLICY_STALL		(1 << 11)
+#define GEN12_RCU_MODE				_MMIO(0x14800)
+#define   GEN12_RCU_MODE_CCS_ENABLE		REG_BIT(0)
 
 #define HSW_IDICR				_MMIO(0x9008)
 #define   IDIHASHMSK(x)				(((x) & 0x3f) << 16)

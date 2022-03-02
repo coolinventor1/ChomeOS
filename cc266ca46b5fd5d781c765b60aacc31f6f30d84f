@@ -123,6 +123,24 @@
       "parentUuid": "b9c9669d_a2237522",
       "revId": "cc266ca46b5fd5d781c765b60aacc31f6f30d84f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b31ca28_815d4c5c",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3597,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2022-03-02T05:42:38Z",
+      "side": 1,
+      "message": "Well, let\u0027s keep it as is. We shall focus on the proper fix.",
+      "parentUuid": "b9c9669d_a2237522",
+      "revId": "cc266ca46b5fd5d781c765b60aacc31f6f30d84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbcb35a_b417d991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-03-02T03:05:16Z",
+      "side": 1,
+      "message": "Hi Sean, Stéphane, Drew,\n\nNeed your help to review this patch. Thanks!",
+      "revId": "22ba72abf3cb75ca22a87eacf8051fad5ae77082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

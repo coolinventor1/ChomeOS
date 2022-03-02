@@ -16,6 +16,23 @@
       "message": "Builder is full...\n```\nmv: error writing \u0027/mnt/host/source/src/build/images/brya/R101-14543.0.2022_03_02_0004-a1/rootfs/opt/google/vms/android/vendor.raw.img\u0027: No space left on device\n```",
       "revId": "aaae596d412b5fda03f93a7fe46d612dc64619c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5e4e32_0e46a4ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-03-02T08:35:16Z",
+      "side": 1,
+      "message": "brya disk full issue fixed in crrev/c/3497993",
+      "revId": "aaae596d412b5fda03f93a7fe46d612dc64619c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

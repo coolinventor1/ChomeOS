@@ -16,6 +16,24 @@
       "message": "Is it possible to only bail if type \u003d\u003d KCMP_SYSVSEM, and otherwise fall thru to the real syscall?\n\nBackground is I want to use type\u003d\u003dKCMP_FILE (ie. what mesa does elsewhere) in mesa\u0027s platform_android.c ;-)",
       "revId": "746942127dc716061c47ea9fd296a0ccac5a2c74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f094946d_483a862d",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-03-03T00:45:17Z",
+      "side": 1,
+      "message": "It should work to only let certain things pass.",
+      "parentUuid": "7ed6a479_557024ad",
+      "revId": "746942127dc716061c47ea9fd296a0ccac5a2c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

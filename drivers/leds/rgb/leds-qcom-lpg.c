@@ -952,6 +952,9 @@ static void lpg_pwm_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
 	if (ret)
 		return;
 
+	if ((val & PWM_CLK_SELECT_MASK) == 0)
+		return;
+
 	refclk = lpg_clk_rates[(val & PWM_CLK_SELECT_MASK) - 1];
 
 	ret = regmap_read(lpg->map, chan->base + LPG_PREDIV_CLK_REG, &val);

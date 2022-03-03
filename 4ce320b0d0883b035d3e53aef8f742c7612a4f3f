@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5950b4_e7418666",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2022-03-03T20:01:52Z",
+      "side": 1,
+      "message": "Does this change only affect guybrush or will it also affect released boards like Zork?",
+      "revId": "4ce320b0d0883b035d3e53aef8f742c7612a4f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

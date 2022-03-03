@@ -64,6 +64,7 @@ enum mdp_comp_type {
 	MDP_COMP_TYPE_HDR,
 	MDP_COMP_TYPE_AAL,
 	MDP_COMP_TYPE_TCC,
+	MDP_COMP_TYPE_MDPOT,
 
 	MDP_COMP_TYPE_EXTO,	/* External path */
 	MDP_COMP_TYPE_DL_PATH1, /* Direct-link path1 */

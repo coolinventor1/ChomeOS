@@ -16,6 +16,7 @@
 #include "mtk-mdp3-m2m.h"
 #include "mt8183_mdp.h"
 #include "mt8195_mdp.h"
+#include "mt8186_mdp.h"
 
 static const struct mtk_mdp_driver_data mt8183_mdp_driver_data = {
 	.mdp_cfg = &mt8183_plat_cfg,
@@ -26,6 +27,17 @@ static const struct mtk_mdp_driver_data mt8183_mdp_driver_data = {
 	.pipe_info_len = ARRAY_SIZE(mt8183_pipe_info),
 	.format = mt8183_formats,
 	.format_len = ARRAY_SIZE(mt8183_formats),
+};
+
+static const struct mtk_mdp_driver_data mt8186_mdp_driver_data = {
+	.mdp_cfg = &mt8186_plat_cfg,
+	.event = mt8186_mdp_event,
+	.event_len = ARRAY_SIZE(mt8186_mdp_event),
+	.comp_data = mt8186_mdp_comp_data,
+	.pipe_info = mt8186_pipe_info,
+	.pipe_info_len = ARRAY_SIZE(mt8186_pipe_info),
+	.format = mt8186_formats,
+	.format_len = ARRAY_SIZE(mt8186_formats),
 };
 
 static const struct mtk_mdp_driver_data mt8195_mdp_driver_data = {
@@ -46,6 +58,9 @@ static const struct of_device_id mdp_of_ids[] = {
 	},
 	{ .compatible = "mediatek,mt8195-mdp3",
 	  .data = &mt8195_mdp_driver_data,
+	},
+	{ .compatible = "mediatek,mt8186-mdp3",
+	  .data = &mt8186_mdp_driver_data,
 	},
 	{},
 };
@@ -200,9 +215,10 @@ static int mdp_probe(struct platform_device *pdev)
 		if (!dev)
 			return -EINVAL;
 
-		if (of_property_read_u32_index(mdp_node,
-					       "mediatek,gce-events",
-					       i + event_ofst, &event_id)) {
+		ret = of_property_read_u32_index(mdp_node, "mediatek,gce-events",
+						 i + event_ofst, &event_id);
+
+		if (ret) {
 			dev_err(dev, "can't parse gce-events property");
 
 			return -ENODEV;

@@ -38,6 +38,7 @@ struct plat_irq_forward_set {
 	PLAT_IRQ_FORWARD_SET_LEVEL_UNMASK_EVENTFD |		\
 	PLAT_IRQ_FORWARD_SET_EDGE_TRIGGER)
 #define PLAT_IRQ_FORWARD_SET_LEVEL_NO_TRIGGER	(1 << 3)
+#define PLAT_IRQ_FORWARD_SET_LEVEL_ACPI_SCI	(1 << 4)
 	__u32	irq_number_host;
 	__u32	count;
 	__u8	eventfd[];
@@ -57,7 +58,7 @@ struct gpe_forward_set {
 #define ACPI_GPE_FORWARD_SET_TRIGGER		(1 << 0)
 #define ACPI_GPE_FORWARD_CLEAR_TRIGGER		(1 << 1)
 	__u32	gpe_host_nr;
-	__u32	sci_host_nr;
+	__u32	sci_host_nr;    /* unused */
 	__u32	count;
 	__u8	eventfd[];	/* unused */
 };

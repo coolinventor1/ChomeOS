@@ -253,12 +253,20 @@ int plat_irq_forward_ioctl(void *device_data, unsigned long arg)
 	switch (hdr.action_flags & PLAT_IRQ_FORWARD_SET_MASK) {
 	case PLAT_IRQ_FORWARD_SET_LEVEL_TRIGGER_EVENTFD:
 		return platform_set_irqs_ioctl_level_trigger(
-				hdr.irq_number_host, data,
+				hdr.action_flags &
+					PLAT_IRQ_FORWARD_SET_LEVEL_ACPI_SCI
+						? acpi_gbl_FADT.sci_interrupt
+						: hdr.irq_number_host,
+				data,
 				hdr.action_flags &
 					PLAT_IRQ_FORWARD_SET_LEVEL_NO_TRIGGER);
 	case PLAT_IRQ_FORWARD_SET_LEVEL_UNMASK_EVENTFD:
 		return platform_set_irqs_ioctl_level_unmask(
-				hdr.irq_number_host, data);
+				hdr.action_flags &
+					PLAT_IRQ_FORWARD_SET_LEVEL_ACPI_SCI
+						? acpi_gbl_FADT.sci_interrupt
+						: hdr.irq_number_host,
+				data);
 	case PLAT_IRQ_FORWARD_SET_EDGE_TRIGGER:
 		return platform_set_irqs_ioctl_edge_trigger(
 				hdr.irq_number_host, data);
@@ -333,7 +341,7 @@ static inline void gpe_fwd_del(uint32_t gpe)
 	spin_unlock_irqrestore(&gpe_spinlock, flags);
 }
 
-static int gpe_set_ioctl_trigger(uint32_t gpe, uint32_t sci)
+static int gpe_set_ioctl_trigger(uint32_t gpe)
 {
 	struct plat_irq_forward_level_triggered *cur, *level = NULL;
 	struct gpe_fwd *gf;
@@ -343,7 +351,7 @@ static int gpe_set_ioctl_trigger(uint32_t gpe, uint32_t sci)
 
 	// We must already have a trigger for the SCI before we add a GPE
 	list_for_each_entry(cur, &level_triggered_irqs, list) {
-		if (cur->irq_num == sci) {
+		if (cur->irq_num == acpi_gbl_FADT.sci_interrupt) {
 			level = cur;
 			break;
 		}
@@ -400,7 +408,7 @@ int gpe_forward_ioctl(void *device_data, unsigned long arg)
 
 	switch (hdr.action_flags) {
 	case ACPI_GPE_FORWARD_SET_TRIGGER:
-		return gpe_set_ioctl_trigger(hdr.gpe_host_nr, hdr.sci_host_nr);
+		return gpe_set_ioctl_trigger(hdr.gpe_host_nr);
 	case ACPI_GPE_FORWARD_CLEAR_TRIGGER:
 		gpe_fwd_del(hdr.gpe_host_nr);
 		break;

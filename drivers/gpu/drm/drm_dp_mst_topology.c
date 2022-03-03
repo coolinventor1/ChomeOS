@@ -3561,10 +3561,18 @@ static int drm_dp_send_dpcd_read(struct drm_dp_mst_topology_mgr *mgr,
 
 	/* DPCD read should never be NACKed */
 	if (txmsg->reply.reply_type == 1) {
-		drm_err(mgr->dev, "mstb %p port %d: DPCD read on addr 0x%x for %d bytes NAKed\n",
-			mstb, port->port_num, offset, size);
-		ret = -EIO;
-		goto fail_free;
+		/* DPCD address 0x4b0 - 00400h to 004FFh is Vendor(Sink Device) specific */
+		if (offset == 0x4b0) {
+			drm_warn(mgr->dev, "Sink device does not support 004b0h DPCD read for Vendor specific address. Skipping on purpose.\n");
+			ret = 0;
+			goto fail_free;
+		}
+		else {
+			drm_err(mgr->dev, "mstb %p port %d: DPCD read on addr 0x%x for %d bytes NAKed\n",
+				mstb, port->port_num, offset, size);
+			ret = -EIO;
+			goto fail_free;
+		}
 	}
 
 	if (txmsg->reply.u.remote_dpcd_read_ack.num_bytes != size) {

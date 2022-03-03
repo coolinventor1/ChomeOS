@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c796a74c_42c36092",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-03T17:21:16Z",
+      "side": 1,
+      "message": "Singleton patch upstream requested by Kuogee.",
+      "revId": "02e0b621d33aaecc4c98e498aa899c5c386307ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

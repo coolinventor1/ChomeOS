@@ -2315,19 +2315,19 @@ static irqreturn_t mtk_dp_hpd_isr_handler(struct mtk_dp *mtk_dp)
 	else if (!connected || train_info->cable_plugged_in)
 		train_info->irq_status &= ~MTK_DP_HPD_CONNECT;
 
-	if (!(train_info->irq_status &
-	      (MTK_DP_HPD_CONNECT | MTK_DP_HPD_DISCONNECT)))
+	if (train_info->irq_status == 0)
 		return IRQ_HANDLED;
 
 	if (train_info->irq_status & MTK_DP_HPD_CONNECT) {
 		train_info->irq_status &= ~MTK_DP_HPD_CONNECT;
 		train_info->cable_plugged_in = true;
-	} else {
+		train_info->cable_state_change = true;
+	} else if (train_info->irq_status & MTK_DP_HPD_DISCONNECT) {
 		train_info->irq_status &= ~MTK_DP_HPD_DISCONNECT;
 		train_info->cable_plugged_in = false;
 		mtk_dp->train_state = MTK_DP_TRAIN_STATE_STARTUP;
+		train_info->cable_state_change = true;
 	}
-	train_info->cable_state_change = true;
 	return IRQ_WAKE_THREAD;
 }
 

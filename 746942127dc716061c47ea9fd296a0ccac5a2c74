@@ -34,6 +34,24 @@
       "parentUuid": "7ed6a479_557024ad",
       "revId": "746942127dc716061c47ea9fd296a0ccac5a2c74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb3f33a_1eb609fb",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-03-03T01:40:19Z",
+      "side": 1,
+      "message": "Also my understanding is arcvm doesn\u0027t use alt-syscall, so this only applies to the arc++ path.",
+      "parentUuid": "f094946d_483a862d",
+      "revId": "746942127dc716061c47ea9fd296a0ccac5a2c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

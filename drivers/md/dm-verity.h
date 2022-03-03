@@ -129,6 +129,9 @@ enum dm_verity_error_behavior {
 int dm_verity_register_error_notifier(struct notifier_block *nb);
 int dm_verity_unregister_error_notifier(struct notifier_block *nb);
 
+bool dm_is_verity_target(struct dm_target *ti);
+int dm_verity_get_root_digest(struct dm_target *ti, u8 **root_digest, unsigned *digest_size);
+
 static inline struct ahash_request *verity_io_hash_req(struct dm_verity *v,
 						     struct dm_verity_io *io)
 {

@@ -19,6 +19,7 @@
 #include <linux/delay.h>
 #include <linux/module.h>
 #include <linux/reboot.h>
+#include <linux/string.h>
 #include <crypto/hash.h>
 
 #define DM_MSG_PREFIX			"verity"
@@ -1581,6 +1582,26 @@ bad:
 	free_chromeos_argv(chromeos_argv);
 	return r;
 }
+
+bool dm_is_verity_target(struct dm_target *ti)
+{
+	return ti->type->module == THIS_MODULE;
+}
+EXPORT_SYMBOL_GPL(dm_is_verity_target);
+
+int dm_verity_get_root_digest(struct dm_target *ti, u8 **root_digest, unsigned *digest_size)
+{
+	struct dm_verity *v = ti->private;;
+
+	*root_digest = kmemdup(v->root_digest, v->digest_size, GFP_KERNEL);
+	if (NULL == *root_digest)
+		return -ENOMEM;
+
+	*digest_size = v->digest_size;
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(dm_verity_get_root_digest);
 
 static struct target_type verity_target = {
 	.name		= "verity",

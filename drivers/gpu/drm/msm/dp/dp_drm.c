@@ -129,7 +129,7 @@ static int edp_connector_get_modes(struct drm_connector *connector)
 
 	dp = to_dp_connector(connector)->dp_display;
 
-	return drm_bridge_get_modes(dp->panel_bridge, connector);
+	return drm_bridge_get_modes(dp->next_bridge, connector);
 }
 
 static enum drm_mode_status edp_connector_mode_valid(

@@ -97,6 +97,24 @@
       "message": "So we do want to use this syscall in Android, just not the type \u003d\u003d KCMP_SYSVSEM version? And CTS can pass while being able the call the type !\u003d KCMP_SYSVSEM invocations?",
       "revId": "0a8726edef4f38542ae2d3a4e807094e7596ff5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1383ba0_625e108f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-03-03T20:21:41Z",
+      "side": 1,
+      "message": "It needs to look like ENOSYS to userspace when type\u003d\u003dKCMP_SYSVSEM. Doing that will make CTS pass from what I can tell after reading the testcase.",
+      "parentUuid": "27968b99_07d8661e",
+      "revId": "0a8726edef4f38542ae2d3a4e807094e7596ff5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

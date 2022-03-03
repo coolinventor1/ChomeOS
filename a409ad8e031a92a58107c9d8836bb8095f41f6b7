@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ee2281e_ef35fdc9",
+        "filename": "drivers/net/ethernet/huawei/hinic/hinic_devlink.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2022-03-03T18:01:11Z",
+      "side": 1,
+      "message": "Won\u0027t this cause build warnings since there is no return value? Or should this be void return? Please build with W\u003d1 to verify.",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 3
+      },
+      "revId": "a409ad8e031a92a58107c9d8836bb8095f41f6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

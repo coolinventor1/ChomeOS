@@ -1693,6 +1693,7 @@ static const struct mdp_comp_ops *mdp_comp_ops[MDP_COMP_TYPE_COUNT] = {
 	[MDP_COMP_TYPE_PAD]      = &pad_ops,
 	[MDP_COMP_TYPE_TCC]      = &tcc_ops,
 	[MDP_COMP_TYPE_WROT]     = &wrot_ops,
+	[MDP_COMP_TYPE_MDPOT]	 = NULL,
 	[MDP_COMP_TYPE_WDMA]     = &wdma_ops,
 	[MDP_COMP_TYPE_MERGE]    = NULL,
 	[MDP_COMP_TYPE_PATH1]    = NULL,
@@ -1844,6 +1845,33 @@ static const struct of_device_id mdp_comp_dt_ids[] = {
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-tcc1",
 		.data = (void *)MDP_COMP_TCC1,
+	}, {
+		.compatible = "mediatek,mt8186-mdp3-rdma0",
+		.data = (void *)MDP_COMP_RDMA0,
+	}, {
+		.compatible = "mediatek,mt8186-mdp3-rsz0",
+		.data = (void *)MDP_COMP_RSZ0,
+	}, {
+		.compatible = "mediatek,mt8186-mdp3-rsz1",
+		.data = (void *)MDP_COMP_RSZ1,
+	}, {
+		.compatible = "mediatek,mt8186-mdp3-wrot0",
+		.data = (void *)MDP_COMP_WROT0,
+	}, {
+		.compatible = "mediatek,mt8186-mdp3-hdr0",
+		.data = (void *)MDP_COMP_HDR0,
+	}, {
+		.compatible = "mediatek,mt8186-mdp3-aal0",
+		.data = (void *)MDP_COMP_AAL0,
+	}, {
+		.compatible = "mediatek,mt8186-mdp3-tdshp0",
+		.data = (void *)MDP_COMP_TDSHP0,
+	}, {
+		.compatible = "mediatek,mt8186-mdp3-color0",
+		.data = (void *)MDP_COMP_COLOR0,
+	}, {
+		.compatible = "mediatek,mt8186-mdp3-mdpot0",
+		.data = (void *)MDP_COMP_MDPOT0,
 	},
 	{}
 };
@@ -1891,6 +1919,9 @@ static const struct of_device_id mdp_sub_comp_dt_ids[] = {
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-dl2",
 		.data = (void *)MDP_COMP_CAMIN2,
+	}, {
+		.compatible = "mediatek,mt8186-mdp3-path",
+		.data = (void *)MDP_COMP_MDPOT0,
 	},
 	{}
 };

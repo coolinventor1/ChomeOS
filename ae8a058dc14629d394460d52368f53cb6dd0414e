@@ -16,6 +16,24 @@
       "message": "Hi Eliot, I\u0027ve provided some comments in the CHROMIUM series. Over here too, please be sure to test with W\u003d1, and include the results in a TEST\u003d tag so we can track that it was fully validated.\n\nAlso there are some patches failing the Sean Paul bot check, which will prevent them from landing. Please be sure to verify that all patches were cherry-picked with the correct tag. Ideally, they would all be UPSTREAM patches (no local changes necessary), but I\u0027ll need to review any BACKPORTS.\n\nDaniel",
       "revId": "ae8a058dc14629d394460d52368f53cb6dd0414e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90144b43_1ba7f74a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502980
+      },
+      "writtenOn": "2022-03-03T08:29:43Z",
+      "side": 1,
+      "message": "Hi Daniel,\nThe Sean Paul issues have been resolved. There were Devlink dependent failures, and those are backported for 5.10.\nAlso W\u003d1 build has been tested including IOSM driver which is not enabled by default.\nDevlink api fix is added on top of the series of patches : https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3495907/1",
+      "parentUuid": "c019e052_fb165d71",
+      "revId": "ae8a058dc14629d394460d52368f53cb6dd0414e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

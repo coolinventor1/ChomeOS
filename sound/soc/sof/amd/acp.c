@@ -159,7 +159,7 @@ static int psp_mbox_ready(struct acp_dev_data *adata)
 
 	for (timeout = ACP_PSP_TIMEOUT_COUNTER; timeout > 0; timeout--) {
 		msleep(20);
-		smn_read(adata->smn_dev, MP0_C2PMSG_26_REG, &data);
+		smn_read(adata->smn_dev, MP0_C2PMSG_114_REG, &data);
 		if (data & MBOX_READY_MASK)
 			return 0;
 	}
@@ -171,12 +171,30 @@ static int psp_mbox_ready(struct acp_dev_data *adata)
 static int psp_send_cmd(struct acp_dev_data *adata)
 {
 	struct snd_sof_dev *sdev = adata->dev;
+	int timeout;
+	u32 data;
+
+	/* Get a non-zero Doorbell value from PSP */
+	for (timeout = ACP_PSP_TIMEOUT_COUNTER; timeout > 0; timeout--) {
+		msleep(MBOX_DELAY);
+		smn_read(adata->smn_dev, MP0_C2PMSG_73_REG, &data);
+		if (data)
+			break;
+	}
+
+	if (!timeout) {
+		dev_err(sdev->dev, "Failed to get Doorbell from MBOX %x\n", MP0_C2PMSG_73_REG);
+		return -EINVAL;
+	}
 
 	/* Check if PSP is ready for new command */
 	if (psp_mbox_ready(adata))
 		return -EBUSY;
 
-	smn_write(adata->smn_dev, MP0_C2PMSG_26_REG, MBOX_ACP_SHA_DMA_COMMAND);
+	smn_write(adata->smn_dev, MP0_C2PMSG_114_REG, MBOX_ACP_SHA_DMA_COMMAND);
+
+	/* Ring the Doorbell for PSP */
+	smn_write(adata->smn_dev, MP0_C2PMSG_73_REG, data);
 
 	/* Check MBOX ready as PSP ack */
 	if (psp_mbox_ready(adata))

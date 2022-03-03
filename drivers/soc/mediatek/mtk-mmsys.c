@@ -517,6 +517,10 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 		.compatible = "mediatek,mt8365-mmsys",
 		.data = &mt8365_mmsys_driver_data,
 	},
+	{
+		.compatible = "	mediatek,mdpsys_config",
+		.data = &mt8186_mmsys_driver_data,
+	},
 	{ }
 };
 

@@ -52,6 +52,24 @@
       "parentUuid": "f094946d_483a862d",
       "revId": "746942127dc716061c47ea9fd296a0ccac5a2c74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "745f3b6e_6086a19d",
+        "filename": "security/chromiumos/alt-syscall.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2022-03-03T03:01:44Z",
+      "side": 1,
+      "message": "I think that should be ok, since guest kernel is not enabling CONFIG_SYSVIPC (and I *assume* that KCMP dtrt in that case)",
+      "parentUuid": "aeb3f33a_1eb609fb",
+      "revId": "746942127dc716061c47ea9fd296a0ccac5a2c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

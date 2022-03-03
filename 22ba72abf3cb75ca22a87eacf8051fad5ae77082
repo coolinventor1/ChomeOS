@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5abf9bc_6af378f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-03-03T18:05:43Z",
+      "side": 1,
+      "message": "The only change that affects the backport is (df529053590d59 drm/i915: Introduce intel_crtc_is_bigjoiner_{slave,master}()), from drm-intel, which added the intel_crtc_is_bigjoiner_slave function. Can you reference this in the Conflicts notes?\n\nFWIW, I took a quick look and that patch does not apply cleanly. It\u0027s trivial to backport it, but I\u0027m not sure it\u0027s worthwhile to bring it in to make this patch apply cleanly, since it will require a backport as well.",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "22ba72abf3cb75ca22a87eacf8051fad5ae77082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1bbcb35a_b417d991",

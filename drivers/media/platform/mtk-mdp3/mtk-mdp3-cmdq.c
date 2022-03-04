@@ -925,7 +925,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	atomic_set(&mdp->cmdq_count[param->cmdq_user], get_pipe_num(scenario));
 	for (i = 0; i < get_pipe_num(scenario); i++) {
 		cmdq_pkt_finalize(cmd[i].pkt);
-
 		ret = cmdq_pkt_flush_async(cmd[i].pkt,
 					   mdp_handle_cmdq_callback,
 					   (void *)cb_param[i]);

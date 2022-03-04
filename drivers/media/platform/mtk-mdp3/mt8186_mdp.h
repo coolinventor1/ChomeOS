@@ -54,7 +54,7 @@ enum mt8186_mdp_comp_id {
 };
 
 static const struct mdp_comp_data mt8186_mdp_comp_data[MDP_MAX_COMP_COUNT] = {
-	[MDP_COMP_WPEI] = {
+	/*[MDP_COMP_WPEI] = {
 		{MDP_COMP_TYPE_WPEI, 0, MT8186_MDP_COMP_WPEI},
 		{0, 0, 0},
 		{0, 0, 0}
@@ -98,7 +98,7 @@ static const struct mdp_comp_data mt8186_mdp_comp_data[MDP_MAX_COMP_COUNT] = {
 		{MDP_COMP_TYPE_DL_PATH2, 1, MT8186_MDP_COMP_CAMIN2},
 		{2, 4, 1},
 		{0, 0, 0}
-	},
+	},*/
 	[MDP_COMP_RDMA0] = {
 		{MDP_COMP_TYPE_RDMA, 0, MT8186_MDP_COMP_RDMA0},
 		{2, 0, 0},
@@ -143,7 +143,7 @@ static const struct mdp_comp_data mt8186_mdp_comp_data[MDP_MAX_COMP_COUNT] = {
 #endif
 
 	[MDP_COMP_MDPOT0] = {
-		{MDP_COMP_TYPE_PATH1, 0, MT8186_MDP_COMP_PATH1},
+		{MDP_COMP_TYPE_MDPOT, 0, MT8186_MDP_COMP_MDPOT0},
 		{0, 0, 0},
 		{0, 0, 0}
 	},

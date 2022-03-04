@@ -269,6 +269,12 @@
 	google,remote-bus = <5>;
 };
 
+&mmc1_pins_uhs {
+	pins_clk {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+};
+
 &pio {
 	/* dp brigde anx7625bh */
 	anx7625_dp_pins: anx7625bh-pins {

@@ -3194,6 +3194,12 @@
 	noapic		[SMP,APIC] Tells the kernel to not make use of any
 			IOAPICs that may be present in the system.
 
+	manatee=option	ManaTEE mode options.
+
+		hyp		Kernel booted as ManaTEE hypervisor
+		chromeos	Kernel booted as ManaTEE ChromeOS main VM
+		sibling		Kernel booted as ManaTEE sibling VM
+
 	noautogroup	Disable scheduler automatic task group creation.
 
 	nobats		[PPC] Do not use BATs for mapping kernel lowmem

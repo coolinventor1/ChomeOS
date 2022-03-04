@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c838d3b_75ad59e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353577
+      },
+      "writtenOn": "2022-03-04T11:00:39Z",
+      "side": 1,
+      "message": "Rebase to ToT#101",
+      "revId": "8749f22fe533c27b2bd59f8e7011efb81f0e081e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

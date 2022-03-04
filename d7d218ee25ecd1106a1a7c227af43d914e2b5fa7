@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cfb235a_1e92274d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-03-04T17:39:23Z",
+      "side": 1,
+      "message": "Has ODM/OEM actually tested this patch set to verify it works? they should V+1 this series if yes",
+      "revId": "d7d218ee25ecd1106a1a7c227af43d914e2b5fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,23 @@
       "parentUuid": "77a2bdd9_683719c7",
       "revId": "ed741db517a6cc66a3af7aa9715992a4b374547a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03261756_37c38a06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-03-04T16:43:58Z",
+      "side": 1,
+      "message": "The patch is temporary WA, only applicable to IDP2.",
+      "revId": "ed741db517a6cc66a3af7aa9715992a4b374547a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

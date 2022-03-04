@@ -195,7 +195,7 @@ static int mdp_probe(struct platform_device *pdev)
 			goto err_return;
 		}
 	}
-		dev_err(dev, "mediatek,mmsys ok\n");
+	dev_err(dev, "mediatek,mmsys ok\n");
 	mdp->mdp_mmsys = &mm_pdev->dev;
 
 	mm_pdev2 = __get_pdev_by_name(pdev, "mediatek,mmsys2");
@@ -311,7 +311,7 @@ static int mdp_probe(struct platform_device *pdev)
 	}
 
 	mdp->rproc_handle = scp_get_rproc(mdp->scp);
-	dev_dbg(&pdev->dev, "MDP rproc_handle: %pK", mdp->rproc_handle);
+	dev_err(&pdev->dev, "MDP rproc_handle: %pK", mdp->rproc_handle);
 
 	mutex_init(&mdp->vpu_lock);
 	mutex_init(&mdp->m2m_lock);
@@ -350,7 +350,7 @@ static int mdp_probe(struct platform_device *pdev)
 	}
 
 success_return:
-	dev_dbg(dev, "mdp-%d registered successfully\n", pdev->id);
+	dev_err(dev, "mdp-%d registered successfully\n", pdev->id);
 	return 0;
 
 err_unregister_device:

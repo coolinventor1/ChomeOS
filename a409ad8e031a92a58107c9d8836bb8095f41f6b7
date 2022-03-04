@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93186276_b10c19c5",
+        "filename": "drivers/net/ethernet/huawei/hinic/hinic_devlink.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1502980
+      },
+      "writtenOn": "2022-03-04T15:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ee2281e_ef35fdc9",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 3
+      },
+      "revId": "a409ad8e031a92a58107c9d8836bb8095f41f6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9ce6f6e_a8a8014e",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "620fa439_ed0c9e78",
+        "filename": "drivers/net/ethernet/intel/ice/ice_devlink.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1502980
+      },
+      "writtenOn": "2022-03-04T15:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9ce6f6e_a8a8014e",
+      "range": {
+        "startLine": 348,
+        "startChar": 27,
+        "endLine": 348,
+        "endChar": 30
+      },
+      "revId": "a409ad8e031a92a58107c9d8836bb8095f41f6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac20fdac_633c0e3a",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-03-04T02:02:36Z",
       "side": 1,
       "message": "This is uninitialized.",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 11
+      },
+      "revId": "a409ad8e031a92a58107c9d8836bb8095f41f6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb66ff9_e40581e5",
+        "filename": "drivers/net/ethernet/marvell/prestera/prestera_devlink.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1502980
+      },
+      "writtenOn": "2022-03-04T15:19:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac20fdac_633c0e3a",
       "range": {
         "startLine": 57,
         "startChar": 8,

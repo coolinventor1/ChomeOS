@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5487fd92_0572486a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-03-04T18:28:49Z",
+      "side": 1,
+      "message": "For future, please try to keep stacks of patches in order. In this case, the UPSTREAM patches should be on the bottom, and the FROMGIT patches on top of those.",
+      "revId": "3232183f401d56c26838418aa02ee5b87f87359f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "49742d9f_e807f026",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-03-04T02:46:23Z",
+      "side": 1,
+      "message": "Totally agree with you. This commit df529053590d59 added this new function. But it can\u0027t cherry-pick directly and caused many conflictions. There are more patches need to backport. I check git log on drm-intel branch and more than 40 patches about bigjoiner might related. Based on ODM and my test result, cursor on 8k display works properly with this CL. It looks to me backport those patches is risky than have this minor change in cursor driver.",
+      "parentUuid": "a5abf9bc_6af378f2",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "22ba72abf3cb75ca22a87eacf8051fad5ae77082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1bbcb35a_b417d991",

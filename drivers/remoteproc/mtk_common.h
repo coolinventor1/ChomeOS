@@ -54,6 +54,8 @@
 #define SCP_FW_VER_LEN			32
 #define SCP_SHARE_BUFFER_SIZE		288
 
+#define MT8195_SCP_RSI_EMI_CTRL		0xF0
+
 struct scp_run {
 	u32 signaled;
 	s8 fw_ver[SCP_FW_VER_LEN];

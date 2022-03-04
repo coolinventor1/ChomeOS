@@ -365,22 +365,33 @@ static int mt8183_scp_before_load(struct mtk_scp *scp)
 	return 0;
 }
 
-static void mt8192_power_on_sram(void __iomem *addr)
+static void scp_sram_power_on(void __iomem *addr, u32 skip)
 {
 	int i;
 
 	for (i = 31; i >= 0; i--)
-		writel(GENMASK(i, 0), addr);
+		writel((GENMASK(i, 0) & ~skip), addr);
+
 	writel(0, addr);
 }
 
-static void mt8192_power_off_sram(void __iomem *addr)
+static void scp_sram_power_off(void __iomem *addr, u32 skip)
 {
 	int i;
 
 	writel(0, addr);
 	for (i = 0; i < 32; i++)
-		writel(GENMASK(i, 0), addr);
+		writel((GENMASK(i, 0) & ~skip), addr);
+}
+
+static void mt8192_power_on_sram(void __iomem *addr)
+{
+	scp_sram_power_on(addr, 0);
+}
+
+static void mt8192_power_off_sram(void __iomem *addr)
+{
+	scp_sram_power_off(addr, 0);
 }
 
 static int mt8192_scp_before_load(struct mtk_scp *scp)
@@ -394,7 +405,12 @@ static int mt8192_scp_before_load(struct mtk_scp *scp)
 	mt8192_power_on_sram(scp->reg_base + MT8192_L2TCM_SRAM_PD_0);
 	mt8192_power_on_sram(scp->reg_base + MT8192_L2TCM_SRAM_PD_1);
 	mt8192_power_on_sram(scp->reg_base + MT8192_L2TCM_SRAM_PD_2);
-	mt8192_power_on_sram(scp->reg_base + MT8192_L1TCM_SRAM_PDN);
+
+	if (of_device_is_compatible(scp->dev->of_node, "mediatek,mt8195-scp"))
+		scp_sram_power_on(scp->reg_base + MT8192_L1TCM_SRAM_PDN, MT8195_SCP_RSI_EMI_CTRL);
+	else
+		mt8192_power_on_sram(scp->reg_base + MT8192_L1TCM_SRAM_PDN);
+
 	mt8192_power_on_sram(scp->reg_base + MT8192_CPU0_SRAM_PD);
 
 	/* enable MPU for all memory regions */
@@ -554,7 +570,12 @@ static void mt8192_scp_stop(struct mtk_scp *scp)
 	mt8192_power_off_sram(scp->reg_base + MT8192_L2TCM_SRAM_PD_0);
 	mt8192_power_off_sram(scp->reg_base + MT8192_L2TCM_SRAM_PD_1);
 	mt8192_power_off_sram(scp->reg_base + MT8192_L2TCM_SRAM_PD_2);
-	mt8192_power_off_sram(scp->reg_base + MT8192_L1TCM_SRAM_PDN);
+
+	if (of_device_is_compatible(scp->dev->of_node, "mediatek,mt8195-scp"))
+		scp_sram_power_off(scp->reg_base + MT8192_L1TCM_SRAM_PDN, MT8195_SCP_RSI_EMI_CTRL);
+	else
+		mt8192_power_off_sram(scp->reg_base + MT8192_L1TCM_SRAM_PDN);
+
 	mt8192_power_off_sram(scp->reg_base + MT8192_CPU0_SRAM_PD);
 
 	/* Disable SCP watchdog */

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e689f6d_69920a12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-03-04T17:03:26Z",
+      "side": 1,
+      "message": "I agree that this small backport is better than trying to backport a larger stack. I\u0027m fine with +2ing this change. I\u0027d just like the notes in the commit message to clarify what the changes are and why, to make it easier for someone looking at this in the future.\n\nSomething like:\n`The intel_crtc_is_bigjoiner_slave function was introduced by (df529053590d drm/i915: Introduce intel_crtc_is_bigjoiner_{slave,master}()) and does not apply cleanly. Referred to https://patchwork.freedesktop.org/patch/474735/?series\u003d100154\u0026rev\u003d2 to do the backport`",
+      "parentUuid": "49742d9f_e807f026",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "22ba72abf3cb75ca22a87eacf8051fad5ae77082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1bbcb35a_b417d991",

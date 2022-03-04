@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81b56ce_1205d763",
+        "filename": "drivers/media/platform/camx-gen3/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-03-04T11:59:12Z",
+      "side": 1,
+      "message": "Code should be modularizable. We share the same kernel binary in multiple platforms.",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5266c069_2bcbd92d",
+        "filename": "drivers/media/platform/camx-gen3/cam_cpas/cpas_top/cam_cpastop_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-03-04T11:59:12Z",
+      "side": 1,
+      "message": "Please, no kernel version defines. This branch supports only one kernel version",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

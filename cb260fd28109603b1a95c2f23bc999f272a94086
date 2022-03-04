@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ccd6d1_bf3e6269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-04T22:21:11Z",
+      "side": 1,
+      "message": "overall lgtm with a few nits",
+      "revId": "cb260fd28109603b1a95c2f23bc999f272a94086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a9972a_60760d09",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3777,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-04T22:21:11Z",
+      "side": 1,
+      "message": "We should only write the final state in the header (so we know what the final result is). This seems like it would write each intermediate step too",
+      "revId": "cb260fd28109603b1a95c2f23bc999f272a94086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc579c9_879bc22e",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3801,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-04T22:21:11Z",
+      "side": 1,
+      "message": "Don\u0027t want to write Idle state into final dump...",
+      "revId": "cb260fd28109603b1a95c2f23bc999f272a94086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe5f1f9_62c53698",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3820,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-04T22:21:11Z",
+      "side": 1,
+      "message": "nit: `Do not call with hci_dev_lock since this calls driver code.`",
+      "revId": "cb260fd28109603b1a95c2f23bc999f272a94086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d53f38d_6d29da76",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3929,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-04T22:21:11Z",
+      "side": 1,
+      "message": "We should document the overall state machine here in this function and what\u0027s expected of the driver.\n\ni.e. Mention how we hit IDLE, ACTIVE and DONE states and what driver calls enter those states. Also document when you would hit ABORT or TIMEOUT.",
+      "revId": "cb260fd28109603b1a95c2f23bc999f272a94086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

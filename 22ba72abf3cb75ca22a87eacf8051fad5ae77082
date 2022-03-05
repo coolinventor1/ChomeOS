@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f20079c_ade3eaea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-03-05T11:47:36Z",
+      "side": 1,
+      "message": "I will update the commit messages later. Thank you for the recommendation!",
+      "parentUuid": "9e689f6d_69920a12",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "22ba72abf3cb75ca22a87eacf8051fad5ae77082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1bbcb35a_b417d991",

@@ -116,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93959bcd_cb3f5e7e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-03-07T15:38:47Z",
+      "side": 1,
+      "message": "This is dependency chain, because of drivers design (See #18). Actually, the CRM depends to SMMU.",
+      "parentUuid": "4af5df6a_09cef7b5",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6aa70af_eb93b3fa",
@@ -236,6 +260,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd859a05_f2a0569d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-03-07T15:38:47Z",
+      "side": 1,
+      "message": "This is dependency chain, because of drivers design (See #18).",
+      "parentUuid": "c00e3702_f40d41db",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c356c83d_f6cb0ca5",
@@ -249,6 +291,24 @@
       "writtenOn": "2022-03-07T12:52:44Z",
       "side": 1,
       "message": "any specific reason to keep cdm intf and cpas cdm are part of the CPAS DTSI entry?",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d42168b_7ad7980b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-03-07T15:38:47Z",
+      "side": 1,
+      "message": "This is dependency chain, because of drivers design (See #18).",
+      "parentUuid": "c356c83d_f6cb0ca5",
       "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -283,6 +343,24 @@
       "writtenOn": "2022-03-07T12:52:44Z",
       "side": 1,
       "message": "Any specific reason to keep CSIPHY, CSID and VFE under cam-isp DT node?",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469a8b40_ad1d34f3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-03-07T15:38:47Z",
+      "side": 1,
+      "message": "This is dependency chain, because of drivers design (See #18).",
+      "parentUuid": "6640474d_ee116c5f",
       "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

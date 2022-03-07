@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b4080e_96694fb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-03-07T15:16:35Z",
+      "side": 1,
+      "message": "Hi, would these also impact upstream 5.10, or did we pull back other code that isn\u0027t in upstream 5.10?",
+      "revId": "7e55f15bfff885d3adeb4c47b5023a4183cf1e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

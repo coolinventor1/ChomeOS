@@ -33,6 +33,24 @@
       "message": "All you are doing is changing the return value.\nThat may not help.\nI believe the objective of this hack/wip is to ignore the read failure and continue to execute next calls.",
       "revId": "bc0337f755e6d165bbee0f6d1d3a50ec65bce6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee32f094_9e9fd11d",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3568,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-03-07T10:32:07Z",
+      "side": 1,
+      "message": "Hi Shirish,\n\nIn case of 0x4b0 dpcd address is read failure, we are returning as \"0\" bytes read, along with a message, else it will cause Kernel Crash due to invalid read.\n\nSince after read operation, we copy the content to another buffer, which is not valid in case of read failure\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/drivers/gpu/drm/drm_dp_aux_dev.c;l\u003d166",
+      "parentUuid": "822a2159_9cdbf777",
+      "revId": "bc0337f755e6d165bbee0f6d1d3a50ec65bce6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

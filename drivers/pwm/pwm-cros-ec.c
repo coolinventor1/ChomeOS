@@ -12,6 +12,8 @@
 #include <linux/pwm.h>
 #include <linux/slab.h>
 
+#include <dt-bindings/mfd/cros_ec.h>
+
 /**
  * struct cros_ec_pwm_device - Driver data for EC PWM
  *
@@ -47,8 +49,24 @@ static int cros_ec_pwm_set_duty(struct cros_ec_device *ec, u8 index, u16 duty)
 	msg->outsize = sizeof(*params);
 
 	params->duty = duty;
-	params->pwm_type = EC_PWM_TYPE_GENERIC;
-	params->index = index;
+
+	switch (index) {
+	case PWM_CHANNEL_KB_LIGHT:
+		params->pwm_type = EC_PWM_TYPE_KB_LIGHT;
+		params->index = 0;
+		break;
+	case PWM_CHANNEL_DISPLAY_LIGHT:
+		params->pwm_type = EC_PWM_TYPE_DISPLAY_LIGHT;
+		params->index = 0;
+		break;
+	default:
+		params->pwm_type = EC_PWM_TYPE_GENERIC;
+		params->index = index;
+	}
+
+	// testing only, drop this
+	dev_info(ec->dev, "%s: pwm_type: %x index: %x",
+		 __func__, params->pwm_type, params->index);
 
 	return cros_ec_cmd_xfer_status(ec, msg);
 }
@@ -75,8 +93,19 @@ static int __cros_ec_pwm_get_duty(struct cros_ec_device *ec, u8 index,
 	msg->insize = sizeof(*resp);
 	msg->outsize = sizeof(*params);
 
-	params->pwm_type = EC_PWM_TYPE_GENERIC;
-	params->index = index;
+	switch (index) {
+	case PWM_CHANNEL_KB_LIGHT:
+		params->pwm_type = EC_PWM_TYPE_KB_LIGHT;
+		params->index = 0;
+		break;
+	case PWM_CHANNEL_DISPLAY_LIGHT:
+		params->pwm_type = EC_PWM_TYPE_DISPLAY_LIGHT;
+		params->index = 0;
+		break;
+	default:
+		params->pwm_type = EC_PWM_TYPE_GENERIC;
+		params->index = index;
+	}
 
 	ret = cros_ec_cmd_xfer_status(ec, msg);
 	if (result)

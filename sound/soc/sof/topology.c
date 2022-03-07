@@ -1699,6 +1699,7 @@ static int sof_widget_load_pipeline(struct snd_soc_component *scomp, int index,
 		swidget->widget->name, pipeline->period, pipeline->priority,
 		pipeline->period_mips, pipeline->core, pipeline->frames_per_sched);
 
+	swidget->core = pipeline->core;
 	swidget->private = pipeline;
 
 	return 0;

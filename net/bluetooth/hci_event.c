@@ -6297,6 +6297,85 @@ unlock:
 	hci_dev_unlock(hdev);
 }
 
+static struct hci_conn *hci_conn_sco_lookup_ba(struct hci_dev *hdev,
+					       bdaddr_t *dst)
+{
+	struct hci_conn *conn = NULL;
+
+	conn = hci_conn_hash_lookup_ba(hdev, SCO_LINK, dst);
+	if (!conn)
+		conn = hci_conn_hash_lookup_ba(hdev, ESCO_LINK, dst);
+
+	return conn;
+}
+
+void hci_peek_userchannel_packet(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct hci_event_hdr *hdr = (void *)skb->data;
+	struct hci_ev_conn_complete *cc_ev;
+	struct hci_ev_sync_conn_complete *scc_ev;
+	struct hci_ev_disconn_complete *dcc_ev;
+
+	struct hci_conn *conn;
+	u8 event = hdr->evt;
+	int conn_type = ACL_LINK;
+
+	skb_pull(skb, HCI_EVENT_HDR_SIZE);
+
+	cc_ev = (void *)skb->data;
+	scc_ev = (void *)skb->data;
+	dcc_ev = (void *)skb->data;
+
+	switch (event) {
+	case HCI_EV_CONN_COMPLETE:
+		if (!cc_ev->status) {
+			conn_type = (cc_ev->link_type == ACL_LINK) ? ACL_LINK :
+								     SCO_LINK;
+
+			conn = hci_conn_hash_lookup_ba(hdev, cc_ev->link_type,
+						       &cc_ev->bdaddr);
+			if (!conn) {
+				conn = hci_conn_add(hdev, cc_ev->link_type,
+						    &cc_ev->bdaddr, 0);
+			}
+
+			if (conn) {
+				conn->handle = __le16_to_cpu(cc_ev->handle);
+				conn->type = conn_type;
+				bt_dev_dbg(hdev, "%s:%d handle(%d) type (%d)",
+					   __func__, event, conn->handle,
+					   conn->type);
+
+				if (conn->type == SCO_LINK && hdev->notify)
+					hdev->notify(hdev, HCI_NOTIFY_ENABLE_SCO_CVSD);
+			}
+		}
+		break;
+	case HCI_EV_SYNC_CONN_COMPLETE:
+		if (!scc_ev->status) {
+			conn = hci_conn_sco_lookup_ba(hdev, &scc_ev->bdaddr);
+			if (!conn) {
+				conn = hci_conn_add(hdev, SCO_LINK,
+						    &scc_ev->bdaddr, 0);
+			}
+
+			if (conn && hdev->notify)
+				hdev->notify(hdev, HCI_NOTIFY_ENABLE_SCO_CVSD);
+		}
+		break;
+	case HCI_EV_DISCONN_COMPLETE:
+		conn = hci_conn_hash_lookup_handle(hdev,
+						   __le16_to_cpu(dcc_ev->handle));
+		if (conn)
+			hci_conn_del(conn);
+		break;
+	default:
+		break;
+	}
+
+	kfree_skb(skb);
+}
+
 void hci_event_packet(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	struct hci_event_hdr *hdr = (void *) skb->data;

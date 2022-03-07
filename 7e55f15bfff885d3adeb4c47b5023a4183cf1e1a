@@ -16,6 +16,24 @@
       "message": "Hi, would these also impact upstream 5.10, or did we pull back other code that isn\u0027t in upstream 5.10?",
       "revId": "7e55f15bfff885d3adeb4c47b5023a4183cf1e1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a79215_c46b7e5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-07T15:21:53Z",
+      "side": 1,
+      "message": "See b:222221770: This fixes our backport of commit 2a15ba82fa6c (\"ARM: highmem: Switch to generic kmap atomic\") which is in chromeos-5.10 as commit ebf97846a3e0 (\"UPSTREAM: ARM: highmem: Switch to generic kmap atomic\").",
+      "parentUuid": "c2b4080e_96694fb6",
+      "revId": "7e55f15bfff885d3adeb4c47b5023a4183cf1e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

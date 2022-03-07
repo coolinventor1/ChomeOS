@@ -124,3 +124,38 @@ examples:
       /* ... */
 
     };
+
+  - |
+    /* Example 3 (MT8183 SoC) */
+    #include <dt-bindings/clock/mt8183-clk.h>
+    cluster0_opp: opp-table-0 {
+      compatible = "operating-points-v2";
+      opp-shared;
+      opp0_00: opp-500000000 {
+        opp-hz = /bits/ 64 <793000000>;
+        opp-microvolt = <650000>;
+        required-opps = <&opp2_00>;
+      };
+
+      /* ... */
+
+    };
+
+    cpus {
+      #address-cells = <1>;
+      #size-cells = <0>;
+      cpu1: cpu@1 {
+        device_type = "cpu";
+        compatible = "arm,cortex-a53";
+        reg = <0x001>;
+        enable-method = "psci";
+        clocks = <&mcucfg CLK_MCU_MP0_SEL>, <&topckgen CLK_TOP_ARMPLL_DIV_PLL1>;
+        clock-names = "cpu", "intermediate";
+        operating-points-v2 = <&cluster0_opp>;
+        proc-supply = <&mt6358_vproc12_reg>;
+        cci-control-port = <&cci>;
+      };
+
+      /* ... */
+
+    };

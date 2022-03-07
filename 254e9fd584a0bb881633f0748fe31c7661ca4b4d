@@ -51,6 +51,222 @@
       "parentUuid": "f82b7407_72db1a09",
       "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3edcb51d_7cb09da3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-07T12:52:44Z",
+      "side": 1,
+      "message": "sync \u003d\u003d\u003e cam_sync to avoid confusion with generic sync driver?",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b887e7a6_c3a98419",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-07T12:52:44Z",
+      "side": 1,
+      "message": "cam_req_mgr doesnt depend on sync manager driver to be probed. could you please check and update?",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af5df6a_09cef7b5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-07T12:52:44Z",
+      "side": 1,
+      "message": "same as above for this entry as well.",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6aa70af_eb93b3fa",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-07T12:52:44Z",
+      "side": 1,
+      "message": "please refer to camera_main,c to avoid defered probe and based on dependencies met , camera probes will be called. and simple-bus helps to make sure dependencies will be met and camera probe will be called.",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451a9d65_2604c052",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-07T12:52:44Z",
+      "side": 1,
+      "message": "define region start and end value based on below values for IFE SMMU to have more IOVA space.\niova-region-start \u003d \u003c0x100000\u003e;\niova-region-len \u003d \u003c0xffe00000\u003e;",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158c5be3_d53d0229",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-07T12:52:44Z",
+      "side": 1,
+      "message": "change iova region start and len values, same as IFE SMMU Values mentioned in the above comment.",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b0014f_4a6bf5e4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-07T12:52:44Z",
+      "side": 1,
+      "message": "where memory region of ICP FW is mentioned? Any specific reason for not fixing the ICP FW memory phys address?",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2883a64a_58ca7602",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-07T12:52:44Z",
+      "side": 1,
+      "message": "same as above comment for start and len",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00e3702_f40d41db",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-07T12:52:44Z",
+      "side": 1,
+      "message": "same comment mentioned in CRM node applicable here",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c356c83d_f6cb0ca5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-07T12:52:44Z",
+      "side": 1,
+      "message": "any specific reason to keep cdm intf and cpas cdm are part of the CPAS DTSI entry?",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149de56c_f3dd6ac6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-07T12:52:44Z",
+      "side": 1,
+      "message": "Based on Gen1 design, make sure TITAN GDSC need not be in all CPAS clients DTSI entries.",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6640474d_ee116c5f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-07T12:52:44Z",
+      "side": 1,
+      "message": "Any specific reason to keep CSIPHY, CSID and VFE under cam-isp DT node?",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

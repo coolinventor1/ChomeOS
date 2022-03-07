@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8e9e29_ed12a8b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-03-07T10:00:40Z",
+      "side": 1,
+      "message": "Could you elaborate more on what\u0027s the scenario of the race condition?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "5f623efd70688f51d9de14d98efa21e2b1654036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

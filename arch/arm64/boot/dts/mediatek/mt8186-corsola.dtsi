@@ -1304,7 +1304,7 @@
 		pins1 {
 			pinmux = <PINMUX_GPIO96__FUNC_GPIO96>,
 				 <PINMUX_GPIO98__FUNC_GPIO98>;
-			output-low;
+			output-high;
 		};
 	};
 

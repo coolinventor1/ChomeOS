@@ -1173,8 +1173,11 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
 		case 0x28b: map_key_clear(KEY_FORWARDMAIL);	break;
 		case 0x28c: map_key_clear(KEY_SEND);		break;
 
+<<<<<<< HEAD   (266cde Merge "CHROMIUM: Merge 'v4.19.232' into chromeos-4.19" into )
 		case 0x29d: map_key_clear(KEY_KBD_LAYOUT_NEXT);	break;
 
+=======
+>>>>>>> BRANCH (375e0a CHROMIUM: Revert "Input: elan_i2c - move regulator_[en|dis]a)
 		case 0x2a2: map_key_clear(KEY_ALL_APPLICATIONS);	break;
 
 		case 0x2c7: map_key_clear(KEY_KBDINPUTASSIST_PREV);		break;

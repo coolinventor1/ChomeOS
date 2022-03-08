@@ -35,7 +35,7 @@ static struct cam_ipe_device_hw_info cam_ipe_hw_info[] = {
 
 static char ipe_dev_name[8];
 
-int cam_ipe_register_cpas(struct cam_hw_soc_info *soc_info,
+static int cam_ipe_register_cpas(struct cam_hw_soc_info *soc_info,
 	struct cam_ipe_device_core_info *core_info,
 	uint32_t hw_idx)
 {

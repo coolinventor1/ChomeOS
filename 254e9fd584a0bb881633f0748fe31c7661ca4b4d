@@ -210,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f3348d_48f19b84",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-03-08T11:38:00Z",
+      "side": 1,
+      "message": "I have no intention to argue, but we facing the mentioned issues during drivers bring-up, that\u0027s the reason for our different approach.\n\nWe doesn\u0027t changed the reference code just for fun.\n\nBTW: The Original approach takes care about proper probe sequence. It can\u0027t handling deferred probes provoked by external FW, it is a fact.",
+      "parentUuid": "7c700f2f_74b9360f",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "451a9d65_2604c052",

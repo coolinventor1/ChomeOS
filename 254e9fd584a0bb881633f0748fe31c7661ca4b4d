@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50ef79b0_449bd7d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-08T11:15:22Z",
+      "side": 1,
+      "message": "Ref-Id mentioned here are 5.10 gerrits, could you please update 5.15 references.",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f68a53f_a573982a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -171,6 +188,24 @@
       "side": 1,
       "message": "The \"camera_main\" approach doesn\u0027t work in case of deferred probes. You can ask QC developers to reproduce the mentioned issue. For example it is quite enough to deffer \"randomly/artificially\" CPAS, ICP or ISP (for example) and you will see for what exactly we talk about.\n\nWe cannot avoid deferred probes in up-stream kernels, because of different frameworks like a interconnect, clock etc. This is expected behavior and as you can see our current approach (also used in Gen1) handling this successfully.",
       "parentUuid": "a6aa70af_eb93b3fa",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c700f2f_74b9360f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-08T11:15:22Z",
+      "side": 1,
+      "message": "camera_main approach will avoid defered probe . It takes care of sequence of camera drivers dependency and external camera dependency will be taken care by DTSI.\n\nInternal drivers also uses upstream clock framework and interconnect.",
+      "parentUuid": "e9007426_21ff4ea0",
       "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

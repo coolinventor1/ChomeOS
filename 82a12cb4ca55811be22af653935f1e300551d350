@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2e2bff_43b9d979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-03-08T06:53:49Z",
+      "side": 1,
+      "message": "FYI, someone sent a patch for the file: https://patchwork.kernel.org/project/alsa-devel/patch/20220308015224.23585-1-linmq006@gmail.com/",
+      "revId": "82a12cb4ca55811be22af653935f1e300551d350",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

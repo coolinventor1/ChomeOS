@@ -246,7 +246,7 @@ static int cam_top_tpg_set_phy_clock(
 	return 0;
 }
 
-irqreturn_t cam_top_tpg_irq(int irq_num, void *data)
+static irqreturn_t cam_top_tpg_irq(int irq_num, void *data)
 {
 	struct cam_top_tpg_hw                        *tpg_hw;
 	struct cam_hw_soc_info                       *soc_info;

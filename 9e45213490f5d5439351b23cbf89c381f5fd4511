@@ -16,6 +16,24 @@
       "message": "Hi reviewers, this is a CP of a CHROMIUM patch from kernel v5.4.\nPlease review again like you did last time, thanks! ",
       "revId": "9e45213490f5d5439351b23cbf89c381f5fd4511",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e3ff549_8ddb1b91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2022-03-08T13:36:13Z",
+      "side": 1,
+      "message": "I am curious as to why it wasn\u0027t picked up automatically when the new kernel branch was created...",
+      "parentUuid": "aed15ecd_506515b1",
+      "revId": "9e45213490f5d5439351b23cbf89c381f5fd4511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

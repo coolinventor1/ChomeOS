@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99079f44_f04e74f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-03-08T22:57:33Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\ndrivers/hid/hid-input.c\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n                case 0x29d: map_key_clear(KEY_KBD_LAYOUT_NEXT); break;\n\n                case 0x2a2: map_key_clear(KEY_ALL_APPLICATIONS);        break;\n\n||||||| e853993d29aa\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n                case 0x2a2: map_key_clear(KEY_ALL_APPLICATIONS);        break;\n\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e linux-4.14.y-rc\n\n\nDue to a recent cherry-pick of the same patch that added 0x2a2. Just keep head.\nincoming:\naa6d3eef28f3 wmahon@chromium.org       2022-03-08  HID: add mapping for KEY_ALL_APPLICATIONS\nprevious cherry-pick:\ne2a21744fc28 wmahon@google.com         2022-02-24  FROMLIST: HID: Add mapping for KEY_ALL_APPLICATIONS\n\nThis is an example of patch arriving soon after a cherry-pick.\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\ndrivers/input/mouse/elan_i2c_core.c\n\nincoming patches\n\n674caa2728b2 hdegoede@redhat.com       2022-03-08  Input: elan_i2c - fix regulator enable count imbalance after suspend/resume\n247c7fe81ef0 hdegoede@redhat.com       2022-03-08  Input: elan_i2c - move regulator_[en|dis]able() out of elan_[en|dis]able_power()\n\nconflicts with:\n\nbdb1d9407239 dtor@chromium.org         2017-10-26  CHROMIUM: Input: elan_i2c - add support for inhibit/uninhibit\n\nelan_disable_power() was moved around, and was also done so in our patch for inhibit/uninhibit.\nWas not clear how these should be mergeged together, so reverted the above two patches on 4.14, (but same patch with\ndifferent SHA will also being reverted in 4.19 5.10, so all 3 kernels will need anttion).\nCould you please have a look at these and merge them in if required. Also, if you prefer, explain how\nthe merge should be done, and assign back to me to handle the work.\n\n\n\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\ninclude/uapi/linux/input-event-codes.h\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n#define KEY_DASHBOARD           204     /* AL Dashboard */\n#define KEY_ALL_APPLICATIONS KEY_DASHBOARD\n||||||| e853993d29aa\n#define KEY_DASHBOARD           204     /* AL Dashboard */\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n#define KEY_ALL_APPLICATIONS    204     /* AC Desktop Show All Applications */\n#define KEY_DASHBOARD           KEY_ALL_APPLICATIONS\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e linux-4.14.y-rc\n\nincoming from upstream:\n\n99bbce27227f wmahon@chromium.org       2022-03-07  HID: add mapping for KEY_ALL_APPLICATIONS\n31fea80f1078 wmahon@chromium.org       2022-03-07  HID: add mapping for KEY_DICTATE\n\nconflicts with recent cherry-picks:\ne2a21744fc28 wmahon@google.com         2022-02-24  FROMLIST: HID: Add mapping for KEY_ALL_APPLICATIONS\n\nPatch analsysis script indicates the patch was modified during its upstream progression, so go with the\nupstream version.\n",
+      "revId": "db722944c4c428c7e81d0d5a3536264f6731cfa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

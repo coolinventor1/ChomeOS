@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6447676f_8fc2e9bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-03-08T11:46:53Z",
+      "side": 1,
+      "message": "This is a squashed version of patches from 5.10. We keep the ID\u0027s, just to have references to changes in integration phase.",
+      "parentUuid": "50ef79b0_449bd7d6",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f68a53f_a573982a",

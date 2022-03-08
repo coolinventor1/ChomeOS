@@ -158,7 +158,7 @@ static int cam_icp_subdev_close(struct v4l2_subdev *sd,
 	return cam_icp_subdev_close_internal(sd, fh);
 }
 
-const struct v4l2_subdev_internal_ops cam_icp_subdev_internal_ops = {
+static const struct v4l2_subdev_internal_ops cam_icp_subdev_internal_ops = {
 	.open = cam_icp_subdev_open,
 	.close = cam_icp_subdev_close,
 };

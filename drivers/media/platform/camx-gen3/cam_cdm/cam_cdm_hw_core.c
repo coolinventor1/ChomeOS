@@ -174,7 +174,7 @@ static int cam_hw_cdm_pause_core(struct cam_hw_info *cdm_hw, bool pause)
 	return rc;
 }
 
-int cam_hw_cdm_enable_core_dbg(struct cam_hw_info *cdm_hw, uint32_t value)
+static int cam_hw_cdm_enable_core_dbg(struct cam_hw_info *cdm_hw, uint32_t value)
 {
 	int rc = 0;
 	struct cam_cdm *core = (struct cam_cdm *)cdm_hw->core_info;
@@ -189,7 +189,7 @@ int cam_hw_cdm_enable_core_dbg(struct cam_hw_info *cdm_hw, uint32_t value)
 	return rc;
 }
 
-int cam_hw_cdm_disable_core_dbg(struct cam_hw_info *cdm_hw)
+static int cam_hw_cdm_disable_core_dbg(struct cam_hw_info *cdm_hw)
 {
 	int rc = 0;
 	struct cam_cdm *cdm_core = (struct cam_cdm *)cdm_hw->core_info;
@@ -203,25 +203,7 @@ int cam_hw_cdm_disable_core_dbg(struct cam_hw_info *cdm_hw)
 	return rc;
 }
 
-void cam_hw_cdm_dump_scratch_registors(struct cam_hw_info *cdm_hw)
-{
-	uint32_t dump_reg = 0;
-	int i;
-	struct cam_cdm *core = (struct cam_cdm *)cdm_hw->core_info;
-
-	cam_cdm_read_hw_reg(cdm_hw,
-		core->offsets->cmn_reg->core_en, &dump_reg);
-	CAM_ERR(CAM_CDM, "dump core en=%x", dump_reg);
-
-	for (i = 0; i < core->offsets->reg_data->num_scratch_reg; i++) {
-		cam_cdm_read_hw_reg(cdm_hw,
-			core->offsets->cmn_reg->scratch[i]->scratch_reg,
-			&dump_reg);
-		CAM_ERR(CAM_CDM, "dump scratch%d=%x", i, dump_reg);
-	}
-}
-
-int cam_hw_cdm_bl_fifo_pending_bl_rb_in_fifo(
+static int cam_hw_cdm_bl_fifo_pending_bl_rb_in_fifo(
 	struct cam_hw_info *cdm_hw,
 	uint32_t fifo_idx,
 	uint32_t *pending_bl_req)
@@ -446,7 +428,7 @@ void cam_hw_cdm_dump_core_debug_registers(struct cam_hw_info *cdm_hw,
 		cam_hw_cdm_pause_core(cdm_hw, false);
 }
 
-enum cam_cdm_arbitration cam_cdm_get_arbitration_type(
+static enum cam_cdm_arbitration cam_cdm_get_arbitration_type(
 		uint32_t cdm_version,
 		enum cam_cdm_id id)
 {
@@ -468,7 +450,7 @@ end:
 	return arbitration;
 }
 
-int cam_hw_cdm_set_cdm_blfifo_cfg(struct cam_hw_info *cdm_hw)
+static int cam_hw_cdm_set_cdm_blfifo_cfg(struct cam_hw_info *cdm_hw)
 {
 	int rc = 0, i;
 	struct cam_cdm *core = (struct cam_cdm *)cdm_hw->core_info;
@@ -509,7 +491,7 @@ end:
 	return rc;
 }
 
-int cam_hw_cdm_set_cdm_core_cfg(struct cam_hw_info *cdm_hw)
+static int cam_hw_cdm_set_cdm_core_cfg(struct cam_hw_info *cdm_hw)
 {
 	uint32_t cdm_version;
 	uint32_t cfg_mask = 0;
@@ -563,7 +545,7 @@ end:
 	return rc;
 }
 
-int cam_hw_cdm_wait_for_bl_fifo(
+static int cam_hw_cdm_wait_for_bl_fifo(
 		struct cam_hw_info *cdm_hw,
 		uint32_t            bl_count,
 		uint32_t            fifo_idx)
@@ -641,7 +623,7 @@ end:
 	return rc;
 }
 
-bool cam_hw_cdm_bl_write(
+static bool cam_hw_cdm_bl_write(
 		struct cam_hw_info *cdm_hw, uint32_t src,
 		uint32_t len, uint32_t tag, bool set_arb,
 		uint32_t fifo_idx)
@@ -664,7 +646,7 @@ bool cam_hw_cdm_bl_write(
 	return false;
 }
 
-bool cam_hw_cdm_commit_bl_write(struct cam_hw_info *cdm_hw, uint32_t fifo_idx)
+static bool cam_hw_cdm_commit_bl_write(struct cam_hw_info *cdm_hw, uint32_t fifo_idx)
 {
 	struct cam_cdm *cdm_core = (struct cam_cdm *)cdm_hw->core_info;
 
@@ -677,7 +659,7 @@ bool cam_hw_cdm_commit_bl_write(struct cam_hw_info *cdm_hw, uint32_t fifo_idx)
 	return false;
 }
 
-int cam_hw_cdm_submit_gen_irq(
+static int cam_hw_cdm_submit_gen_irq(
 	struct cam_hw_info *cdm_hw,
 	struct cam_cdm_hw_intf_cmd_submit_bl *req,
 	uint32_t fifo_idx, bool set_arb)
@@ -756,7 +738,7 @@ end:
 	return rc;
 }
 
-int cam_hw_cdm_submit_debug_gen_irq(
+static int cam_hw_cdm_submit_debug_gen_irq(
 	struct cam_hw_info *cdm_hw,
 	uint32_t            fifo_idx)
 {
@@ -1414,7 +1396,7 @@ handle_cdm_pf:
 	}
 }
 
-irqreturn_t cam_hw_cdm_irq(int irq_num, void *data)
+static irqreturn_t cam_hw_cdm_irq(int irq_num, void *data)
 {
 	struct cam_hw_info *cdm_hw = data;
 	struct cam_hw_soc_info *soc_info = &cdm_hw->soc_info;
@@ -1706,7 +1688,7 @@ end:
 	return rc;
 }
 
-int cam_hw_cdm_handle_error_info(
+static int cam_hw_cdm_handle_error_info(
 	struct cam_hw_info *cdm_hw,
 	uint32_t            handle)
 {
@@ -1881,7 +1863,7 @@ int cam_hw_cdm_hang_detect(
 	return rc;
 }
 
-int cam_hw_cdm_get_cdm_config(struct cam_hw_info *cdm_hw)
+static int cam_hw_cdm_get_cdm_config(struct cam_hw_info *cdm_hw)
 {
 	struct cam_hw_soc_info *soc_info = NULL;
 	struct cam_cdm *core = NULL;
@@ -2220,7 +2202,7 @@ static int cam_hw_cdm_component_bind(struct device *dev,
 
 		init_completion(&cdm_core->bl_fifo[i].bl_complete);
 
-		len = strlcpy(work_q_name, cdm_core->name,
+		len = strscpy(work_q_name, cdm_core->name,
 				sizeof(cdm_core->name));
 		snprintf(work_q_name + len, sizeof(work_q_name) - len, "%d", i);
 		cdm_core->bl_fifo[i].work_queue = alloc_workqueue(work_q_name,
@@ -2249,7 +2231,7 @@ static int cam_hw_cdm_component_bind(struct device *dev,
 	cpas_parms.cell_index = cdm_hw->soc_info.index;
 	cpas_parms.dev = &pdev->dev;
 	cpas_parms.userdata = cdm_hw_intf;
-	strlcpy(cpas_parms.identifier, cdm_hw->soc_info.label_name,
+	strscpy(cpas_parms.identifier, cdm_hw->soc_info.label_name,
 		CAM_HW_IDENTIFIER_LENGTH);
 	rc = cam_cpas_register_client(&cpas_parms);
 	if (rc) {

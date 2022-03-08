@@ -187,7 +187,7 @@ static int cam_ife_mgr_get_hw_caps(void *hw_mgr_priv,
 	struct cam_isp_dev_cap_info       *ife_lite_hw_info = NULL;
 	struct cam_isp_dev_cap_info       *csid_full_hw_info = NULL;
 	struct cam_isp_dev_cap_info       *csid_lite_hw_info = NULL;
-	struct cam_ife_csid_hw_caps       *ife_csid_caps = {0};
+	struct cam_ife_csid_hw_caps       *ife_csid_caps = {NULL};
 
 	CAM_DBG(CAM_ISP, "enter");
 
@@ -2868,7 +2868,7 @@ err:
 	return rc;
 }
 
-void cam_ife_cam_cdm_callback(uint32_t handle, void *userdata,
+static void cam_ife_cam_cdm_callback(uint32_t handle, void *userdata,
 	enum cam_cdm_cb_status status, uint64_t cookie)
 {
 	struct cam_isp_prepare_hw_update_data   *hw_update_data = NULL;
@@ -3336,7 +3336,7 @@ err:
 	return rc;
 }
 
-void cam_ife_mgr_acquire_get_unified_dev_str(struct cam_isp_in_port_info *in,
+static void cam_ife_mgr_acquire_get_unified_dev_str(struct cam_isp_in_port_info *in,
 	struct cam_isp_in_port_generic_info *gen_port_info)
 {
 	int i;
@@ -4200,6 +4200,11 @@ static int cam_ife_mgr_bw_control(struct cam_ife_hw_mgr_ctx *ctx,
 static int cam_ife_mgr_pause_hw(struct cam_ife_hw_mgr_ctx *ctx)
 {
 	return cam_ife_mgr_bw_control(ctx, CAM_VFE_BW_CONTROL_EXCLUDE);
+}
+
+static int cam_ife_notify_safe_lut_scm(bool safe_trigger)
+{
+	return 0;
 }
 
 /* entry function: stop_hw */

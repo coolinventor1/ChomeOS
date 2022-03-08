@@ -372,7 +372,7 @@ int cam_jpeg_dma_stop_hw(void *data,
 	return 0;
 }
 
-int cam_jpeg_dma_dump_camnoc_misr_val(struct cam_jpeg_dma_device_hw_info *hw_info,
+static int cam_jpeg_dma_dump_camnoc_misr_val(struct cam_jpeg_dma_device_hw_info *hw_info,
 	struct cam_hw_soc_info *soc_info, void *cmd_args)
 {
 	void __iomem                         *dma_mem_base = NULL;
@@ -416,8 +416,10 @@ int cam_jpeg_dma_dump_camnoc_misr_val(struct cam_jpeg_dma_device_hw_info *hw_inf
 			hw_info->prev_camnoc_misr_val[index][1],
 			hw_info->prev_camnoc_misr_val[index][0],
 			pmisr_args->enable_bug);
-		if (pmisr_args->enable_bug)
-			BUG_ON(1);
+		if (pmisr_args->enable_bug) {
+			WARN_ON(1);
+			return -EINVAL;
+		}
 	}
 	CAM_DBG(CAM_JPEG,
 		"CAMNOC DMA_MISR req:%d SigData:0x %x %x %x %x",
@@ -435,7 +437,7 @@ int cam_jpeg_dma_dump_camnoc_misr_val(struct cam_jpeg_dma_device_hw_info *hw_inf
 	return rc;
 }
 
-int cam_jpeg_dma_dump_hw_misr_val(struct cam_jpeg_dma_device_hw_info *hw_info,
+static int cam_jpeg_dma_dump_hw_misr_val(struct cam_jpeg_dma_device_hw_info *hw_info,
 	struct cam_hw_soc_info *soc_info, void *cmd_args)
 {
 	void __iomem                         *dma_mem_base = NULL;
@@ -486,8 +488,10 @@ int cam_jpeg_dma_dump_hw_misr_val(struct cam_jpeg_dma_device_hw_info *hw_info,
 			hw_info->prev_dma_rd_misr_val[index][1],
 			hw_info->prev_dma_rd_misr_val[index][0],
 			pmisr_args->enable_bug);
-		if (pmisr_args->enable_bug)
-			BUG_ON(1);
+		if (pmisr_args->enable_bug) {
+			WARN_ON(1);
+			return -EINVAL;
+		}
 	}
 
 	CAM_DBG(CAM_JPEG,
@@ -523,8 +527,10 @@ int cam_jpeg_dma_dump_hw_misr_val(struct cam_jpeg_dma_device_hw_info *hw_info,
 			hw_info->prev_dma_wr_misr_val[index][1],
 			hw_info->prev_dma_wr_misr_val[index][0],
 			pmisr_args->enable_bug);
-		if (pmisr_args->enable_bug)
-			BUG_ON(1);
+		if (pmisr_args->enable_bug) {
+			WARN_ON(1);
+			return -EINVAL;
+		}
 	}
 	CAM_DBG(CAM_JPEG,
 		"CORE JPEG DMA WR MISR: 0x%x %x %x %x",
@@ -540,7 +546,7 @@ int cam_jpeg_dma_dump_hw_misr_val(struct cam_jpeg_dma_device_hw_info *hw_info,
 	return rc;
 }
 
-int cam_jpeg_dma_config_cmanoc_hw_misr(struct cam_jpeg_dma_device_hw_info *hw_info,
+static int cam_jpeg_dma_config_cmanoc_hw_misr(struct cam_jpeg_dma_device_hw_info *hw_info,
 	struct cam_hw_soc_info *soc_info, void *cmd_args)
 {
 	void __iomem                         *dma_mem_base = NULL;

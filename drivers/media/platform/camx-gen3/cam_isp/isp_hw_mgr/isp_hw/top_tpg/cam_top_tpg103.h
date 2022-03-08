@@ -115,7 +115,7 @@ static struct cam_top_tpg_ver3_reg_offset cam_top_tpg103_reg = {
 	.tpg_color_bar_qcfa_en_shift = 3,
 };
 
-struct cam_top_tpg_hw_info cam_top_tpg103_hw_info = {
+static struct cam_top_tpg_hw_info cam_top_tpg103_hw_info = {
 	.tpg_reg = &cam_top_tpg103_reg,
 	.hw_dts_version = CAM_TOP_TPG_VERSION_3,
 	.csid_max_clk = 480000000,

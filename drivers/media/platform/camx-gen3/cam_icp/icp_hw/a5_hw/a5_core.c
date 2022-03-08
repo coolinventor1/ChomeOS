@@ -169,7 +169,7 @@ static int32_t cam_icp_program_fw(const uint8_t *elf,
 			dest = (u8 *)(((u8 *)core_info->fw_kva_addr) +
 				prg_hdr->p_vaddr);
 
-			memcpy_toio(dest, src, prg_hdr->p_filesz);
+			memcpy_toio((void __iomem *)dest, src, prg_hdr->p_filesz);
 		}
 	}
 
@@ -296,7 +296,7 @@ static int cam_a5_fw_dump(
 	hdr->size = core_info->fw_buf_len;
 	src = (u8 *)core_info->fw_kva_addr;
 	dest = (u8 *)dest + sizeof(struct cam_icp_dump_header);
-	memcpy_fromio(dest, src, core_info->fw_buf_len);
+	memcpy_fromio(dest, (void __iomem *)src, core_info->fw_buf_len);
 	dump_args->offset += hdr->size + sizeof(struct cam_icp_dump_header);
 	return 0;
 }
@@ -561,7 +561,7 @@ void __iomem *cam_a5_iface_addr(void *priv)
 
 	if (!a5_info) {
 		CAM_ERR(CAM_ICP, "invalid A5 device info");
-		return ERR_PTR(-EINVAL);
+		return (void __iomem *)ERR_PTR(-EINVAL);
 	}
 
 	base = a5_info->soc_info.reg_map[A5_SIERRA_BASE].mem_base;

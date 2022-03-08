@@ -418,7 +418,7 @@ int cam_jpeg_enc_stop_hw(void *data,
 	return 0;
 }
 
-int cam_jpeg_enc_hw_dump(
+static int cam_jpeg_enc_hw_dump(
 	struct cam_hw_info           *jpeg_enc_dev,
 	struct cam_jpeg_hw_dump_args *dump_args)
 {
@@ -493,7 +493,7 @@ int cam_jpeg_enc_hw_dump(
 	return 0;
 }
 
-int cam_jpeg_enc_dump_camnoc_misr_val(struct cam_jpeg_enc_device_hw_info *hw_info,
+static int cam_jpeg_enc_dump_camnoc_misr_val(struct cam_jpeg_enc_device_hw_info *hw_info,
 	struct cam_hw_soc_info *soc_info, void *cmd_args)
 {
 	void __iomem                         *enc_mem_base = NULL;
@@ -540,8 +540,10 @@ int cam_jpeg_enc_dump_camnoc_misr_val(struct cam_jpeg_enc_device_hw_info *hw_inf
 			hw_info->prev_camnoc_misr_val[index][2],
 			hw_info->prev_camnoc_misr_val[index][1],
 			hw_info->prev_camnoc_misr_val[index][0], pmisr_args->enable_bug);
-		if (pmisr_args->enable_bug)
-			BUG_ON(1);
+		if (pmisr_args->enable_bug) {
+			WARN_ON(1);
+			return -EINVAL;
+		}
 	}
 	CAM_DBG(CAM_JPEG,
 		"CAMNOC ENC MISR req:%d SigData:0x%x %x %x %x",
@@ -557,7 +559,7 @@ int cam_jpeg_enc_dump_camnoc_misr_val(struct cam_jpeg_enc_device_hw_info *hw_inf
 	return 0;
 }
 
-int cam_jpeg_enc_dump_hw_misr_val(struct cam_jpeg_enc_device_hw_info *hw_info,
+static int cam_jpeg_enc_dump_hw_misr_val(struct cam_jpeg_enc_device_hw_info *hw_info,
 	struct cam_hw_soc_info *soc_info, void *cmd_args)
 {
 	void __iomem                         *enc_mem_base = NULL;
@@ -606,8 +608,10 @@ int cam_jpeg_enc_dump_hw_misr_val(struct cam_jpeg_enc_device_hw_info *hw_info,
 				hw_info->prev_enc_misr_val[i][index][2],
 				hw_info->prev_enc_misr_val[i][index][1],
 				hw_info->prev_enc_misr_val[i][index][0], pmisr_args->enable_bug);
-			if (pmisr_args->enable_bug)
-				BUG_ON(1);
+			if (pmisr_args->enable_bug) {
+				WARN_ON(1);
+				return -EINVAL;
+			}
 		}
 		CAM_DBG(CAM_JPEG, "ENC_MISR RD [req:%d][%d]: 0x%x %x %x %x",
 			pmisr_args->req_id, i,
@@ -622,7 +626,7 @@ int cam_jpeg_enc_dump_hw_misr_val(struct cam_jpeg_enc_device_hw_info *hw_info,
 	return 0;
 }
 
-int cam_jpeg_enc_config_cmanoc_hw_misr(struct cam_jpeg_enc_device_hw_info *hw_info,
+static int cam_jpeg_enc_config_cmanoc_hw_misr(struct cam_jpeg_enc_device_hw_info *hw_info,
 	struct cam_hw_soc_info *soc_info, void *cmd_args)
 {
 	void __iomem                         *enc_mem_base = NULL;

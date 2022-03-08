@@ -36,8 +36,8 @@
 #include "cam_req_mgr_workq.h"
 #include "cam_common_util.h"
 
-struct cam_camnoc_info *camnoc_info;
-struct cam_cpas_camnoc_qchannel *qchannel_info;
+static struct cam_camnoc_info *camnoc_info;
+static struct cam_cpas_camnoc_qchannel *qchannel_info;
 
 
 #define CAMNOC_SLAVE_MAX_ERR_CODE 7
@@ -782,11 +782,8 @@ static int cam_cpastop_poweron(struct cam_hw_info *cpas_hw)
 		}
 	}
 
-	if (errata_wa_list) {
+	if (errata_wa_list)
 		errata_wa = &errata_wa_list->tcsr_camera_hf_sf_ares_glitch;
-		if (errata_wa->enable)
-			cam_cpastop_scm_write(errata_wa);
-	}
 
 	return 0;
 }

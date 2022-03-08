@@ -5,14 +5,14 @@
 
 #include "cam_cdm.h"
 
-struct cam_cdm_bl_pending_req_reg_params cdm_hw_2_0_bl_pending_req0 = {
+static struct cam_cdm_bl_pending_req_reg_params cdm_hw_2_0_bl_pending_req0 = {
 	.rb_offset = 0x6c,
 	.rb_mask = 0x1ff,
 	.rb_num_fifo = 0x2,
 	.rb_next_fifo_shift = 0x10,
 };
 
-struct cam_cdm_bl_pending_req_reg_params cdm_hw_2_0_bl_pending_req1 = {
+static struct cam_cdm_bl_pending_req_reg_params cdm_hw_2_0_bl_pending_req1 = {
 	.rb_offset = 0x70,
 	.rb_mask = 0x1ff,
 	.rb_num_fifo = 0x2,
@@ -233,7 +233,7 @@ static struct cam_cdm_common_reg_data cdm_hw_2_0_cmn_reg_data = {
 	.num_scratch_reg = 0xc,
 };
 
-struct cam_cdm_hw_reg_offset cam_cdm_2_0_reg_offset = {
+static struct cam_cdm_hw_reg_offset cam_cdm_2_0_reg_offset = {
 	.cmn_reg = &cdm_hw_2_0_cmn_reg_offset,
 	.bl_fifo_reg = {
 			&cdm_hw_2_0_bl_fifo0,

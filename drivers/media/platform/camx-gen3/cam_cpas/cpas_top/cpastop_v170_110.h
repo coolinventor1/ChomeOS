@@ -559,7 +559,7 @@ static struct cam_cpas_hw_errata_wa_list cam170_cpas110_errata_wa_list = {
 	},
 };
 
-struct cam_camnoc_fifo_lvl_info cam170_cpas110_camnoc_fifo_info = {
+static struct cam_camnoc_fifo_lvl_info cam170_cpas110_camnoc_fifo_info = {
 	.IFE02_MAXWR_LOW = 0x420,
 	.IFE13_MAXWR_LOW = 0x820,
 };

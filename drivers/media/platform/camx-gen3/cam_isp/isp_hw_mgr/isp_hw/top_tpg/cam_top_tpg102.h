@@ -40,7 +40,7 @@ static struct cam_top_tpg_ver2_reg_offset cam_top_tpg102_reg = {
 	.tpg_split_en_shift = 5,
 };
 
-struct cam_top_tpg_hw_info cam_top_tpg102_hw_info = {
+static struct cam_top_tpg_hw_info cam_top_tpg102_hw_info = {
 	.tpg_reg = &cam_top_tpg102_reg,
 	.hw_dts_version = CAM_TOP_TPG_VERSION_2,
 	.csid_max_clk = 400000000,

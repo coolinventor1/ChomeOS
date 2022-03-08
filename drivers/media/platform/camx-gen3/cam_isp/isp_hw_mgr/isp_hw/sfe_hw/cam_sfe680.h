@@ -723,7 +723,7 @@ static struct cam_irq_controller_reg_info sfe680_top_irq_reg_info = {
 	.global_clear_bitmask = 0x00000001,
 };
 
-struct cam_sfe_hw_info cam_sfe680_hw_info = {
+static struct cam_sfe_hw_info cam_sfe680_hw_info = {
 	.irq_reg_info                  = &sfe680_top_irq_reg_info,
 
 	.bus_wr_version                = CAM_SFE_BUS_WR_VER_1_0,

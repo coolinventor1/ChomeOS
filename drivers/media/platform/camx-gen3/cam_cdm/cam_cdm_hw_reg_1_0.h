@@ -9,7 +9,7 @@ static struct cam_version_reg cdm_hw_1_0_titan_version = {
 	.hw_version = 0x4,
 };
 
-struct cam_cdm_bl_pending_req_reg_params cdm_hw_1_0_bl_pending_req0 = {
+static struct cam_cdm_bl_pending_req_reg_params cdm_hw_1_0_bl_pending_req0 = {
 	.rb_offset = 0x6c,
 	.rb_mask = 0x7F,
 	.rb_num_fifo = 0x1,

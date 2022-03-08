@@ -144,7 +144,7 @@ static struct cam_vfe_rdi_reg_data  vfe_170_rdi_2_data = {
 	.reg_update_irq_mask      = 0x80,
 };
 
-struct cam_vfe_top_dump_data vfe170_dump_data = {
+static struct cam_vfe_top_dump_data vfe170_dump_data = {
 	.num_reg_dump_entries  =  2,
 	.num_lut_dump_entries  =  1,
 	.dmi_cfg               =  0xc24,

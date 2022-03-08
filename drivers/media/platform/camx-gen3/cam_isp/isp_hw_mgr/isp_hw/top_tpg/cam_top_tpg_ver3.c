@@ -349,7 +349,7 @@ static int cam_top_tpg_ver3_stop(
 	tpg_hw = (struct cam_top_tpg_hw   *)tpg_hw_info->core_info;
 	tpg_reg = tpg_hw->tpg_info->tpg_reg;
 	tpg_res = (struct cam_isp_resource_node  *) stop_args;
-	tpg_data = (struct cam_top_tpg_cfg  *)tpg_res->res_state;
+	tpg_data = (struct cam_top_tpg_cfg  *)((uintptr_t)tpg_res->res_state);
 	soc_info = &tpg_hw->hw_info->soc_info;
 
 	if ((tpg_res->res_type != CAM_ISP_RESOURCE_TPG) ||

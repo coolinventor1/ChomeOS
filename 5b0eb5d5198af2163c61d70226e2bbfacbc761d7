@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc8d374_d9c85a6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-03-08T23:10:02Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n\ndrivers/input/mouse/elan_i2c_core.c\n\n\nIncoming patch 1:\n52b984b17df9 hdegoede@redhat.com       2022-03-08  Input: elan_i2c - fix regulator enable count imbalance after suspend/resume\nIncoming patch 2:\n16eb602eaddf hdegoede@redhat.com       2022-03-08  Input: elan_i2c - move regulator_[en|dis]able() out of elan_[en|dis]able_power()\n\n\n\nconflicts with:\n1a6ca4bbb556 dtor@chromium.org         2018-10-22  CHROMIUM: Input: elan_i2c - add support for inhibit/uninhibit\n\nrevert this incoming patch for deferred attention/resolution.\n\nBUG\u003db:223426708\nTEST\u003dCQ+1\n\n\n\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ninclude/uapi/linux/input-event-codes.h\n\nIncoming patch 1:\n99bbce27227f wmahon@chromium.org       2022-03-07  HID: add mapping for KEY_ALL_APPLICATIONS\n\nPreviously cherry-picked as:\n0444969d3e08 wmahon@google.com 2022-02-23 FROMLIST: HID: Add mapping for KEY_ALL_APPLICATIONS\ndiff of /tmp/upstream.patch.2 /tmp/cp.patch.2:\n1,3c1\n\u003c -#define KEY_DASHBOARD                204     /* AL Dashboard */\n\u003c +#define KEY_ALL_APPLICATIONS 204     /* AC Desktop Show All Applications */\n\u003c +#define KEY_DASHBOARD                KEY_ALL_APPLICATIONS\n---\n\u003e +#define KEY_ALL_APPLICATIONS KEY_DASHBOARD\n\npatch was modified upstream before reaching us again, so go with uptream version\n",
+      "revId": "5b0eb5d5198af2163c61d70226e2bbfacbc761d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

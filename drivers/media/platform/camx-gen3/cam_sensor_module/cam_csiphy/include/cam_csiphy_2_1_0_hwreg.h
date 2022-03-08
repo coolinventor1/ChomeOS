@@ -8,7 +8,7 @@
 
 #include "../cam_csiphy_dev.h"
 
-struct csiphy_reg_parms_t csiphy_v2_1_0 = {
+static struct csiphy_reg_parms_t csiphy_v2_1_0 = {
 	.mipi_csiphy_interrupt_status0_addr = 0x10B0,
 	.mipi_csiphy_interrupt_clear0_addr = 0x1058,
 	.mipi_csiphy_glbl_irq_cmd_addr = 0x1028,
@@ -20,7 +20,7 @@ struct csiphy_reg_parms_t csiphy_v2_1_0 = {
 	.csiphy_2ph_combo_ck_ln = 0x10,
 };
 
-struct csiphy_reg_t csiphy_common_reg_2_1_0[] = {
+static struct csiphy_reg_t csiphy_common_reg_2_1_0[] = {
 	{0x1014, 0xd5, 0x00, CSIPHY_LANE_ENABLE},
 	{0x1018, 0x01, 0x00, CSIPHY_DEFAULT_PARAMS},
 	{0x101C, 0x5a, 0x00, CSIPHY_DEFAULT_PARAMS},
@@ -29,7 +29,7 @@ struct csiphy_reg_t csiphy_common_reg_2_1_0[] = {
 	{0x1000, 0x0E, 0x00, CSIPHY_3PH_REGS},
 };
 
-struct csiphy_reg_t csiphy_reset_reg_2_1_0[] = {
+static struct csiphy_reg_t csiphy_reset_reg_2_1_0[] = {
 	{0x1014, 0x00, 0x00, CSIPHY_LANE_ENABLE},
 	{0x1018, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
 	{0x101C, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
@@ -37,7 +37,7 @@ struct csiphy_reg_t csiphy_reset_reg_2_1_0[] = {
 	{0x1000, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
 };
 
-struct csiphy_reg_t csiphy_irq_reg_2_1_0[] = {
+static struct csiphy_reg_t csiphy_irq_reg_2_1_0[] = {
 	{0x102c, 0xff, 0x00, CSIPHY_DEFAULT_PARAMS},
 	{0x1030, 0xff, 0x00, CSIPHY_DEFAULT_PARAMS},
 	{0x1034, 0xfb, 0x00, CSIPHY_DEFAULT_PARAMS},
@@ -51,7 +51,7 @@ struct csiphy_reg_t csiphy_irq_reg_2_1_0[] = {
 	{0x1054, 0xff, 0x00, CSIPHY_DEFAULT_PARAMS},
 };
 
-struct csiphy_reg_t csiphy_2ph_v2_1_0_reg[MAX_LANES][MAX_SETTINGS_PER_LANE] = {
+static struct csiphy_reg_t csiphy_2ph_v2_1_0_reg[MAX_LANES][MAX_SETTINGS_PER_LANE] = {
 	{
 		{0x0094, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
 		{0x00A0, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
@@ -179,7 +179,7 @@ struct csiphy_reg_t csiphy_2ph_v2_1_0_reg[MAX_LANES][MAX_SETTINGS_PER_LANE] = {
 	},
 };
 
-struct csiphy_reg_t
+static struct csiphy_reg_t
 	csiphy_2ph_v2_1_0_combo_mode_reg[MAX_LANES][MAX_SETTINGS_PER_LANE] = {
 	{
 		{0x0094, 0x00, 0x00, CSIPHY_DEFAULT_PARAMS},
@@ -313,7 +313,7 @@ struct csiphy_reg_t
 	},
 };
 
-struct csiphy_reg_t csiphy_3ph_v2_1_0_reg[MAX_LANES][MAX_SETTINGS_PER_LANE] = {
+static struct csiphy_reg_t csiphy_3ph_v2_1_0_reg[MAX_LANES][MAX_SETTINGS_PER_LANE] = {
 	{
 		{0x0294, 0x08, 0x00, CSIPHY_DEFAULT_PARAMS},
 		{0x02F4, 0x1A, 0x00, CSIPHY_DEFAULT_PARAMS},
@@ -409,7 +409,7 @@ struct csiphy_reg_t csiphy_3ph_v2_1_0_reg[MAX_LANES][MAX_SETTINGS_PER_LANE] = {
 	},
 };
 
-struct data_rate_settings_t data_rate_delta_table_2_1_0 = {
+static struct data_rate_settings_t data_rate_delta_table_2_1_0 = {
 	.num_data_rate_settings = 3,
 	.data_rate_settings = {
 		{

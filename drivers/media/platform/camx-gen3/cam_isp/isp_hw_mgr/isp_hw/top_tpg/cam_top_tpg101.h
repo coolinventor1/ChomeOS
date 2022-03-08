@@ -52,7 +52,7 @@ static struct cam_top_tpg_ver1_reg_offset cam_top_tpg101_reg = {
 	.top_unicolor_bar_shift = 2,
 };
 
-struct cam_top_tpg_hw_info cam_top_tpg101_hw_info = {
+static struct cam_top_tpg_hw_info cam_top_tpg101_hw_info = {
 	.tpg_reg = &cam_top_tpg101_reg,
 	.hw_dts_version = CAM_TOP_TPG_VERSION_1,
 	.csid_max_clk = 426400000,

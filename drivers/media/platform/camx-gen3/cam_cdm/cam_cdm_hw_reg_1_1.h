@@ -9,7 +9,7 @@ static struct cam_version_reg cdm_hw_1_1_titan_version = {
 	.hw_version = 0x4,
 };
 
-struct cam_cdm_bl_pending_req_reg_params cdm_hw_1_1_bl_pending_req0 = {
+static struct cam_cdm_bl_pending_req_reg_params cdm_hw_1_1_bl_pending_req0 = {
 	.rb_offset = 0x6c,
 	.rb_mask = 0x7f,
 	.rb_num_fifo = 0x1,
@@ -142,7 +142,7 @@ static struct cam_cdm_common_reg_data cdm_hw_1_1_cmn_reg_data = {
 	.num_scratch_reg = 0x8,
 };
 
-struct cam_cdm_hw_reg_offset cam_cdm_1_1_reg_offset = {
+static struct cam_cdm_hw_reg_offset cam_cdm_1_1_reg_offset = {
 	.cmn_reg = &cdm_hw_1_1_cmn_reg_offset,
 	.bl_fifo_reg = {
 			&cdm_hw_1_1_bl_fifo0,

@@ -1052,7 +1052,7 @@ end:
 	return rc;
 }
 
-bool cam_ife_csid_is_resolution_supported_by_fuse(uint32_t width)
+static bool cam_ife_csid_is_resolution_supported_by_fuse(uint32_t width)
 {
 	bool supported = true;
 	uint32_t hw_version, fuse_val = UINT_MAX;
@@ -1111,7 +1111,7 @@ bool cam_ife_csid_is_resolution_supported_by_fuse(uint32_t width)
 	return supported;
 }
 
-bool cam_ife_csid_is_resolution_supported_by_dt(struct cam_ife_csid_hw *csid_hw,
+static bool cam_ife_csid_is_resolution_supported_by_dt(struct cam_ife_csid_hw *csid_hw,
 	uint32_t width)
 {
 	bool supported = true;
@@ -1146,7 +1146,7 @@ end:
 	return supported;
 }
 
-bool cam_ife_csid_is_resolution_supported(struct cam_ife_csid_hw *csid_hw,
+static bool cam_ife_csid_is_resolution_supported(struct cam_ife_csid_hw *csid_hw,
 	uint32_t width)
 {
 	bool supported = false;
@@ -3570,7 +3570,7 @@ static int cam_ife_csid_set_csid_debug(struct cam_ife_csid_hw   *csid_hw,
 	return 0;
 }
 
-int cam_ife_csid_get_hw_caps(void *hw_priv,
+static int cam_ife_csid_get_hw_caps(void *hw_priv,
 	void *get_hw_cap_args, uint32_t arg_size)
 {
 	int rc = 0;
@@ -3619,7 +3619,7 @@ int cam_ife_csid_get_hw_caps(void *hw_priv,
 	return rc;
 }
 
-int cam_ife_csid_reset(void *hw_priv,
+static int cam_ife_csid_reset(void *hw_priv,
 	void *reset_args, uint32_t arg_size)
 {
 	struct cam_ife_csid_hw          *csid_hw;
@@ -3656,7 +3656,7 @@ int cam_ife_csid_reset(void *hw_priv,
 	return rc;
 }
 
-int cam_ife_csid_reserve(void *hw_priv,
+static int cam_ife_csid_reserve(void *hw_priv,
 	void *reserve_args, uint32_t arg_size)
 {
 	int rc = 0;
@@ -3695,7 +3695,7 @@ int cam_ife_csid_reserve(void *hw_priv,
 	return rc;
 }
 
-int cam_ife_csid_release(void *hw_priv,
+static int cam_ife_csid_release(void *hw_priv,
 	void *release_args, uint32_t arg_size)
 {
 	int rc = 0;
@@ -3873,7 +3873,7 @@ end:
 	return rc;
 }
 
-int cam_ife_csid_init_hw(void *hw_priv,
+static int cam_ife_csid_init_hw(void *hw_priv,
 	void *init_args, uint32_t arg_size)
 {
 	int rc = 0;
@@ -3966,7 +3966,7 @@ end:
 	return rc;
 }
 
-int cam_ife_csid_deinit_hw(void *hw_priv,
+static int cam_ife_csid_deinit_hw(void *hw_priv,
 	void *deinit_args, uint32_t arg_size)
 {
 	int rc = 0;
@@ -4029,14 +4029,14 @@ int cam_ife_csid_deinit_hw(void *hw_priv,
 	/* Disable CSID HW */
 	CAM_DBG(CAM_ISP, "Disabling CSID Hw\n");
 	cam_ife_csid_disable_hw(csid_hw);
-	CAM_DBG(CAM_ISP, "%s: Exit\n", __func__);
+	CAM_DBG(CAM_ISP, "Exit\n");
 
 end:
 	mutex_unlock(&csid_hw->hw_info->hw_mutex);
 	return rc;
 }
 
-int cam_ife_csid_start(void *hw_priv, void *start_args,
+static int cam_ife_csid_start(void *hw_priv, void *start_args,
 			uint32_t arg_size)
 {
 	int rc = 0;
@@ -4117,7 +4117,7 @@ end:
 	return rc;
 }
 
-int cam_ife_csid_halt(struct cam_ife_csid_hw *csid_hw,
+static int cam_ife_csid_halt(struct cam_ife_csid_hw *csid_hw,
 		void *halt_args)
 {
 	struct cam_isp_resource_node         *res;
@@ -4158,7 +4158,7 @@ int cam_ife_csid_halt(struct cam_ife_csid_hw *csid_hw,
 	return rc;
 }
 
-int cam_ife_csid_stop(void *hw_priv,
+static int cam_ife_csid_stop(void *hw_priv,
 	void *stop_args, uint32_t arg_size)
 {
 	int rc = 0;
@@ -4246,13 +4246,13 @@ int cam_ife_csid_stop(void *hw_priv,
 
 	csid_hw->error_irq_count = 0;
 
-	CAM_DBG(CAM_ISP,  "%s: Exit\n", __func__);
+	CAM_DBG(CAM_ISP, "Exit\n");
 
 	return rc;
 
 }
 
-int cam_ife_csid_read(void *hw_priv,
+static int cam_ife_csid_read(void *hw_priv,
 	void *read_args, uint32_t arg_size)
 {
 	CAM_ERR(CAM_ISP, "CSID: un supported");
@@ -4260,7 +4260,7 @@ int cam_ife_csid_read(void *hw_priv,
 	return -EINVAL;
 }
 
-int cam_ife_csid_write(void *hw_priv,
+static int cam_ife_csid_write(void *hw_priv,
 	void *write_args, uint32_t arg_size)
 {
 	CAM_ERR(CAM_ISP, "CSID: un supported");
@@ -4868,7 +4868,7 @@ static int cam_csid_handle_hw_err_irq(
 	return rc;
 }
 
-irqreturn_t cam_ife_csid_irq(int irq_num, void *data)
+static irqreturn_t cam_ife_csid_irq(int irq_num, void *data)
 {
 	struct cam_ife_csid_hw                         *csid_hw;
 	struct cam_hw_soc_info                         *soc_info;
@@ -5608,9 +5608,9 @@ int cam_ife_csid_hw_probe_init(struct cam_hw_intf  *csid_hw_intf,
 	ife_csid_hw->hw_info->hw_state = CAM_HW_STATE_POWER_DOWN;
 
 	if (!cam_cpas_is_feature_supported(CAM_CPAS_ISP_FUSE,
-		(1 << ife_csid_hw->hw_intf->hw_idx), 0) ||
+		(1 << ife_csid_hw->hw_intf->hw_idx), NULL) ||
 		!cam_cpas_is_feature_supported(CAM_CPAS_ISP_LITE_FUSE,
-		(1 << ife_csid_hw->hw_intf->hw_idx), 0)) {
+		(1 << ife_csid_hw->hw_intf->hw_idx), NULL)) {
 		CAM_DBG(CAM_ISP, "IFE:%d is not supported",
 			ife_csid_hw->hw_intf->hw_idx);
 		return -ENODEV;

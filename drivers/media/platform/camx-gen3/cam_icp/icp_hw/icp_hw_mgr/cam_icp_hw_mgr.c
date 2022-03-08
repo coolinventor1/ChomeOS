@@ -2492,7 +2492,8 @@ static int cam_icp_mgr_process_fatal_error(
 		CAM_INFO(CAM_ICP, "received HFI_EVENT_SYS_ERROR");
 		if (event_notify->event_data1 == HFI_ERR_SYS_FATAL) {
 			CAM_ERR(CAM_ICP, "received HFI_ERR_SYS_FATAL");
-			BUG();
+			WARN_ON(1);
+			return -EINVAL;
 		}
 		rc = cam_icp_mgr_trigger_recovery(hw_mgr);
 		cam_icp_mgr_process_dbg_buf(icp_hw_mgr.icp_dbg_lvl);
@@ -2662,7 +2663,7 @@ static int32_t cam_icp_mgr_process_msg(void *priv, void *data)
 	return rc;
 }
 
-int32_t cam_icp_hw_mgr_cb(uint32_t irq_status, void *data)
+static int32_t cam_icp_hw_mgr_cb(uint32_t irq_status, void *data)
 {
 	int32_t rc = 0;
 	unsigned long flags;
@@ -6081,7 +6082,7 @@ cmd_work_failed:
 	return rc;
 }
 
-void cam_icp_mgr_destroy_wq(void)
+static void cam_icp_mgr_destroy_wq(void)
 {
 	cam_req_mgr_workq_destroy(&icp_hw_mgr.timer_work);
 	cam_req_mgr_workq_destroy(&icp_hw_mgr.msg_work);

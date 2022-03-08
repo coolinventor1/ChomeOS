@@ -948,7 +948,7 @@ static bool cam_smmu_is_hdl_nonunique_or_null(int hdl)
 	return 0;
 }
 
-/**
+/*
  *  use low 2 bytes for handle cookie
  */
 static int cam_smmu_create_iommu_handle(int idx)

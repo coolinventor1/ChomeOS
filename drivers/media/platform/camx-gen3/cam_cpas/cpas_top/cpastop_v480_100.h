@@ -759,7 +759,7 @@ static struct cam_cpas_hw_errata_wa_list cam480_cpas100_errata_wa_list = {
 	},
 };
 
-struct cam_camnoc_fifo_lvl_info cam480_cpas100_camnoc_fifo_info = {
+static struct cam_camnoc_fifo_lvl_info cam480_cpas100_camnoc_fifo_info = {
 	.ife_linear = 0xA20,
 	.ife_rdi_wr = 0x1420,
 	.ife_ubwc_stats = 0x1A20,

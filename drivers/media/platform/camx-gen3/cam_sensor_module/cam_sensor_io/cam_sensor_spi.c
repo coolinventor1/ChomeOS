@@ -46,7 +46,7 @@ static int cam_spi_txfr_read(struct spi_device *spi, char *txbuf,
  * cam_set_addr() - helper function to set transfer address
  * @addr:	device address
  * @addr_len:	the addr field length of an instruction
- * @type:	type (i.e. byte-length) of @addr
+ * @addr_type:	type (i.e. byte-length) of @addr
  * @str:	shifted address output, must be zeroed when passed in
  *
  * This helper function sets @str based on the addr field length of an
@@ -82,8 +82,11 @@ static void cam_set_addr(uint32_t addr, uint8_t addr_len,
  * @inst:       inst of this transaction
  * @addr:       device addr following the inst
  * @data:       output byte array (could be NULL)
+ * @addr_type:  type (i.e. byte-length) of @addr
  * @num_byte:   size of @data
- * @tx, rx:     optional transfer buffer.  It must be at least header
+ * @tx:         optional transfer buffer.  It must be at least header
+ *              + @num_byte long.
+ * @rx:         optional transfer buffer.  It must be at least header
  *              + @num_byte long.
  *
  * This is the core function for SPI transaction, except for writes.  It first
@@ -391,6 +394,7 @@ static int32_t cam_spi_write_enable(struct camera_io_master *client,
  * @client: need for obtaining SPI device
  * @addr: address to program on device
  * @data: data to write
+ * @addr_type: type (i.e. byte-length) of @addr
  * @len: size of data
  * @tx: tx buffer, size >= header + len
  *

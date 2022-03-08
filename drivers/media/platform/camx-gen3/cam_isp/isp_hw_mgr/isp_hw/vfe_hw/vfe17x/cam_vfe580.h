@@ -55,7 +55,7 @@ static struct cam_vfe_camif_lite_ver3_reg_data vfe580_camif_rdi1_reg_data = {
 	.enable_diagnostic_hw            = 0x1,
 };
 
-struct cam_vfe_camif_lite_ver3_hw_info
+static struct cam_vfe_camif_lite_ver3_hw_info
 	vfe580_rdi_hw_info_arr[CAM_VFE_RDI_VER2_MAX] = {
 	{
 		.common_reg     = &vfe480_top_common_reg,

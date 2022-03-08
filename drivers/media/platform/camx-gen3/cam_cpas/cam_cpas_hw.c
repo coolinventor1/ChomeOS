@@ -113,7 +113,7 @@ int cam_cpas_util_reg_update(struct cam_hw_info *cpas_hw,
 		return 0;
 
 	if (reg_info->is_fuse_based &&
-		!cam_cpas_is_feature_supported(CAM_CPAS_RT_OT_FUSE, 0xFF, 0))
+		!cam_cpas_is_feature_supported(CAM_CPAS_RT_OT_FUSE, 0xFF, NULL))
 		return 0;
 
 	reg_base_index = cpas_core->regbase_index[reg_base];
@@ -1992,7 +1992,7 @@ static void cam_cpas_update_monitor_array(struct cam_hw_info *cpas_hw,
 	entry = &cpas_core->monitor_entries[iterator];
 
 	ktime_get_real_ts64(&entry->timestamp);
-	strlcpy(entry->identifier_string, identifier_string,
+	strscpy(entry->identifier_string, identifier_string,
 		sizeof(entry->identifier_string));
 
 	entry->identifier_value = identifier_value;

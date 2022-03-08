@@ -74,8 +74,8 @@ int cam_io_memcpy(void __iomem *dest_addr,
 	void __iomem *src_addr, uint32_t len)
 {
 	int i;
-	uint32_t *d = (uint32_t *) dest_addr;
-	uint32_t *s = (uint32_t *) src_addr;
+	uint32_t __iomem *d = (uint32_t __iomem *) dest_addr;
+	uint32_t __iomem *s = (uint32_t __iomem *) src_addr;
 
 	if (!dest_addr || !src_addr)
 		return -EINVAL;
@@ -83,8 +83,8 @@ int cam_io_memcpy(void __iomem *dest_addr,
 	CAM_DBG(CAM_IO_ACCESS, "%pK %pK %d", dest_addr, src_addr, len);
 
 	for (i = 0; i < len/4; i++) {
-		CAM_DBG(CAM_IO_ACCESS, "0x%pK %08x", d, *s);
-		writel_relaxed(*s++, d++);
+		CAM_DBG(CAM_IO_ACCESS, "0x%pK %08x", d, ioread32(s));
+		writel_relaxed(ioread32(s++), d++);
 	}
 
 	return 0;
@@ -94,8 +94,8 @@ int  cam_io_memcpy_mb(void __iomem *dest_addr,
 	void __iomem *src_addr, uint32_t len)
 {
 	int i;
-	uint32_t *d = (uint32_t *) dest_addr;
-	uint32_t *s = (uint32_t *) src_addr;
+	uint32_t __iomem *d = (uint32_t __iomem *) dest_addr;
+	uint32_t __iomem *s = (uint32_t __iomem *) src_addr;
 
 	if (!dest_addr || !src_addr)
 		return -EINVAL;
@@ -108,8 +108,8 @@ int  cam_io_memcpy_mb(void __iomem *dest_addr,
 	 */
 	wmb();
 	for (i = 0; i < (len / 4); i++) {
-		CAM_DBG(CAM_IO_ACCESS, "0x%pK %08x", d, *s);
-		writel_relaxed(*s++, d++);
+		CAM_DBG(CAM_IO_ACCESS, "0x%pK %08x", d, ioread32(s));
+		writel_relaxed(ioread32(s++), d++);
 	}
 	/* Ensure previous writes are done */
 	wmb();

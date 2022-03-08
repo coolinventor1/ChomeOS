@@ -468,11 +468,11 @@ static int cam_cpas_parse_node_tree(struct cam_cpas *cpas_core,
 
 
 
-int cam_cpas_get_hw_features(struct platform_device *pdev,
+static int cam_cpas_get_hw_features(struct platform_device *pdev,
 	struct cam_cpas_private_soc *soc_private)
 {
 	struct device_node *of_node;
-	void *fuse;
+	void __iomem *fuse;
 	uint32_t fuse_addr, fuse_mask, fuse_shift;
 	uint32_t val = 0, fuse_val = 0, feature;
 	uint32_t enable_type = 0, hw_map = 0;
@@ -618,7 +618,7 @@ end:
 	return 0;
 }
 
-int cam_cpas_get_custom_dt_info(struct cam_hw_info *cpas_hw,
+static int cam_cpas_get_custom_dt_info(struct cam_hw_info *cpas_hw,
 	struct platform_device *pdev, struct cam_cpas_private_soc *soc_private)
 {
 	struct device_node *of_node;

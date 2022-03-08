@@ -13,7 +13,7 @@
 #include "camera_main.h"
 
 static struct cam_hw_intf *cam_top_tpg_hw_list[CAM_TOP_TPG_HW_NUM_MAX] = {
-	0, 0};
+	NULL, NULL};
 
 static char tpg_dev_name[8];
 

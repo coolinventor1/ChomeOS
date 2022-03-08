@@ -70,6 +70,24 @@
       "parentUuid": "f95d13e9_6ab929b1",
       "revId": "e1a40f45bacfdf914d6205cc9ecaa5c321b49852",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab4d153_e259ca34",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-08T04:14:15Z",
+      "side": 1,
+      "message": "Yes, I think that would be good as that would allow us to generate more flexible kernel images without sacrificing the boot time.",
+      "parentUuid": "c49a68ad_9cbf472d",
+      "revId": "e1a40f45bacfdf914d6205cc9ecaa5c321b49852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

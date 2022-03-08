@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92707ba5_f0f3c0d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-08T12:14:36Z",
+      "side": 1,
+      "message": "please elaborate the changes done in this gerrit.",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f81b56ce_1205d763",
         "filename": "drivers/media/platform/camx-gen3/Kconfig",
         "patchSetId": 1
@@ -20,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd1ace24_742d1fbd",
+        "filename": "drivers/media/platform/camx-gen3/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-08T12:14:36Z",
+      "side": 1,
+      "message": "I think we need to go in phased manner here. first merge the changes in part of kernel compilation and DLKM needs to be planned.\ndiscussion on DLKM part is as part of BUG 222608958",
+      "parentUuid": "f81b56ce_1205d763",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5266c069_2bcbd92d",
         "filename": "drivers/media/platform/camx-gen3/cam_cpas/cpas_top/cam_cpastop_hw.c",
         "patchSetId": 1
@@ -31,6 +66,108 @@
       "writtenOn": "2022-03-04T11:59:12Z",
       "side": 1,
       "message": "Please, no kernel version defines. This branch supports only one kernel version",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9867ff66_177ef527",
+        "filename": "drivers/media/platform/camx-gen3/cam_cpas/cpas_top/cam_cpastop_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-08T12:14:36Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3431323/3 --\u003e is this change based on Gen3 downstream driver? if yes this change should not be present here. could you please check 3431323 contains everything from Gen3 downstream release?",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b302a4_b9800906",
+        "filename": "drivers/media/platform/camx-gen3/cam_cpas/cpas_top/cam_cpastop_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-08T12:14:36Z",
+      "side": 1,
+      "message": "This function is not needed for Gen3.",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "689db917_1c2dcd28",
+        "filename": "drivers/media/platform/camx-gen3/cam_isp/isp_hw_mgr/cam_ife_hw_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4207,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-08T12:14:36Z",
+      "side": 1,
+      "message": "No need of this function , so it can be removed . otherwise every camera session start/stop will capture warning messages.",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b0c0f2_38d9fb97",
+        "filename": "drivers/media/platform/camx-gen3/cam_sensor_module/cam_csiphy/cam_csiphy_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-08T12:14:36Z",
+      "side": 1,
+      "message": "same comment as previous file comment.",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc33d706_69e72149",
+        "filename": "drivers/media/platform/camx-gen3/cam_utils/cam_common_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-08T12:14:36Z",
+      "side": 1,
+      "message": "is this change due to 32 bit compilation in chrome environment for kernel?",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbbc6248_fca2641b",
+        "filename": "drivers/media/platform/camx-gen3/cam_utils/cam_soc_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-08T12:14:36Z",
+      "side": 1,
+      "message": "could you please refer the latest Gen1 code. there were few issues in suspend/resume usecases, where GDSC doesnt shutdown properly (for more issues details refer BUGNIZERS related LId close/open)",
       "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

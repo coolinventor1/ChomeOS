@@ -16,6 +16,24 @@
       "message": "Did you make sure that the branch also includes the referenced WWAN driver ? I think you\u0027ll need at least commit aa730a9905b7 (\"net: wwan: Add MHI MBIM network driver\") which doesn\u0027t seem to be in chromeos-5.10.\n",
       "revId": "5e6c7540a1a3908fb2d82bffcd9a1cda18186d42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83337eda_91c2d940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-03-09T02:22:41Z",
+      "side": 1,
+      "message": "Ack, they are in the same series (https://patchwork.kernel.org/project/netdevbpf/cover/1627997789-7323-1-git-send-email-loic.poulain@linaro.org/).  I overlooked it.",
+      "parentUuid": "367ca246_f93a1454",
+      "revId": "5e6c7540a1a3908fb2d82bffcd9a1cda18186d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

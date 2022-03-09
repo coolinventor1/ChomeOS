@@ -278,8 +278,13 @@
 #define KEY_PAUSECD		201
 #define KEY_PROG3		202
 #define KEY_PROG4		203
+<<<<<<< HEAD   (7bd4b6 FROMLIST: drm/i915/adl-n: Add PCH Support for Alder Lake N)
 #define KEY_DASHBOARD		204	/* AL Dashboard */
 #define KEY_ALL_APPLICATIONS KEY_DASHBOARD
+=======
+#define KEY_ALL_APPLICATIONS	204	/* AC Desktop Show All Applications */
+#define KEY_DASHBOARD		KEY_ALL_APPLICATIONS
+>>>>>>> BRANCH (efe316 Linux 5.15.27)
 #define KEY_SUSPEND		205
 #define KEY_CLOSE		206	/* AC Close */
 #define KEY_PLAY		207

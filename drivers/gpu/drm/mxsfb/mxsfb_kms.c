@@ -361,7 +361,15 @@ static void mxsfb_crtc_atomic_enable(struct drm_crtc *crtc,
 		bridge_state =
 			drm_atomic_get_new_bridge_state(state,
 							mxsfb->bridge);
+<<<<<<< HEAD   (7bd4b6 FROMLIST: drm/i915/adl-n: Add PCH Support for Alder Lake N)
 		bus_format = bridge_state->input_bus_cfg.format;
+=======
+		if (!bridge_state)
+			bus_format = MEDIA_BUS_FMT_FIXED;
+		else
+			bus_format = bridge_state->input_bus_cfg.format;
+
+>>>>>>> BRANCH (efe316 Linux 5.15.27)
 		if (bus_format == MEDIA_BUS_FMT_FIXED) {
 			dev_warn_once(drm->dev,
 				      "Bridge does not provide bus format, assuming MEDIA_BUS_FMT_RGB888_1X24.\n"

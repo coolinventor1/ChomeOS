@@ -13,7 +13,10 @@
 #include "intel_display_types.h"
 #include "intel_dmc.h"
 #include "intel_dp.h"
+<<<<<<< HEAD   (7bd4b6 FROMLIST: drm/i915/adl-n: Add PCH Support for Alder Lake N)
 #include "intel_dp_mst.h"
+=======
+>>>>>>> BRANCH (efe316 Linux 5.15.27)
 #include "intel_drrs.h"
 #include "intel_fbc.h"
 #include "intel_hdcp.h"

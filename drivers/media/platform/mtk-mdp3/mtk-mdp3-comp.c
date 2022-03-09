@@ -833,47 +833,51 @@ static const struct mdp_comp_ops *mdp_comp_ops[MDP_COMP_TYPE_COUNT] = {
 };
 
 struct mdp_comp_match {
+	enum mtk_mdp_comp_id id;
 	enum mdp_comp_type	type;
 	u32			alias_id;
 };
 
 static const struct mdp_comp_match mdp_comp_matches[MDP_MAX_COMP_COUNT] = {
-	[MDP_COMP_WPEI] =	{ MDP_COMP_TYPE_WPEI, 0 },
-	[MDP_COMP_WPEO] =	{ MDP_COMP_TYPE_EXTO, 2 },
-	[MDP_COMP_WPEI2] =	{ MDP_COMP_TYPE_WPEI, 1 },
-	[MDP_COMP_WPEO2] =	{ MDP_COMP_TYPE_EXTO, 3 },
-	[MDP_COMP_ISP_IMGI] =	{ MDP_COMP_TYPE_IMGI, 0 },
-	[MDP_COMP_ISP_IMGO] =	{ MDP_COMP_TYPE_EXTO, 0 },
-	[MDP_COMP_ISP_IMG2O] =	{ MDP_COMP_TYPE_EXTO, 1 },
+	[MDP_COMP_WPEI] =	{ MDP_COMP_WPEI, MDP_COMP_TYPE_WPEI, 0 },
+	[MDP_COMP_WPEO] =	{ MDP_COMP_WPEO, MDP_COMP_TYPE_EXTO, 2 },
+	[MDP_COMP_WPEI2] =	{ MDP_COMP_WPEI2, MDP_COMP_TYPE_WPEI, 1 },
+	[MDP_COMP_WPEO2] =	{ MDP_COMP_WPEO2, MDP_COMP_TYPE_EXTO, 3 },
+	[MDP_COMP_ISP_IMGI] =	{ MDP_COMP_ISP_IMGI, MDP_COMP_TYPE_IMGI, 0 },
+	[MDP_COMP_ISP_IMGO] =	{ MDP_COMP_ISP_IMGO, MDP_COMP_TYPE_EXTO, 0 },
+	[MDP_COMP_ISP_IMG2O] =	{ MDP_COMP_ISP_IMG2O, MDP_COMP_TYPE_EXTO, 1 },
 
-	[MDP_COMP_CAMIN] =	{ MDP_COMP_TYPE_DL_PATH1, 0 },
-	[MDP_COMP_CAMIN2] =	{ MDP_COMP_TYPE_DL_PATH2, 1 },
-	[MDP_COMP_RDMA0] =	{ MDP_COMP_TYPE_RDMA, 0 },
-	[MDP_COMP_CCORR0] =	{ MDP_COMP_TYPE_CCORR, 0 },
-	[MDP_COMP_RSZ0] =	{ MDP_COMP_TYPE_RSZ, 0 },
-	[MDP_COMP_RSZ1] =	{ MDP_COMP_TYPE_RSZ, 1 },
-	[MDP_COMP_PATH0_SOUT] =	{ MDP_COMP_TYPE_PATH1, 0 },
-	[MDP_COMP_PATH1_SOUT] =	{ MDP_COMP_TYPE_PATH2, 1 },
-	[MDP_COMP_WROT0] =	{ MDP_COMP_TYPE_WROT, 0 },
-	[MDP_COMP_WDMA] =	{ MDP_COMP_TYPE_WDMA, 0 },
+	[MDP_COMP_CAMIN] =	{ MDP_COMP_CAMIN, MDP_COMP_TYPE_DL_PATH1, 0 },
+	[MDP_COMP_CAMIN2] =	{ MDP_COMP_CAMIN2, MDP_COMP_TYPE_DL_PATH2, 1 },
+	[MDP_COMP_RDMA0] =	{ MDP_COMP_RDMA0, MDP_COMP_TYPE_RDMA, 0 },
+	[MDP_COMP_CCORR0] =	{ MDP_COMP_CCORR0, MDP_COMP_TYPE_CCORR, 0 },
+	[MDP_COMP_RSZ0] =	{ MDP_COMP_RSZ0, MDP_COMP_TYPE_RSZ, 0 },
+	[MDP_COMP_RSZ1] =	{ MDP_COMP_RSZ1, MDP_COMP_TYPE_RSZ, 1 },
+	[MDP_COMP_PATH0_SOUT] =	{ MDP_COMP_PATH0_SOUT, MDP_COMP_TYPE_PATH1, 0 },
+	[MDP_COMP_PATH1_SOUT] =	{ MDP_COMP_PATH1_SOUT, MDP_COMP_TYPE_PATH2, 1 },
+	[MDP_COMP_WROT0] =	{ MDP_COMP_WROT0, MDP_COMP_TYPE_WROT, 0 },
+	[MDP_COMP_WDMA] =	{ MDP_COMP_WDMA, MDP_COMP_TYPE_WDMA, 0 },
 };
 
 static const struct of_device_id mdp_comp_dt_ids[] = {
 	{
-		.compatible = "mediatek,mt8183-mdp3-rdma",
-		.data = (void *)MDP_COMP_TYPE_RDMA,
+		.compatible = "mediatek,mt8183-mdp3-rdma0",
+		.data = &mdp_comp_matches[MDP_COMP_RDMA0],
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-ccorr",
-		.data = (void *)MDP_COMP_TYPE_CCORR,
+		.data = &mdp_comp_matches[MDP_COMP_CCORR0],
 	}, {
-		.compatible = "mediatek,mt8183-mdp3-rsz",
-		.data = (void *)MDP_COMP_TYPE_RSZ,
+		.compatible = "mediatek,mt8183-mdp3-rsz0",
+		.data = &mdp_comp_matches[MDP_COMP_RSZ0],
 	}, {
-		.compatible = "mediatek,mt8183-mdp3-wrot",
-		.data = (void *)MDP_COMP_TYPE_WROT,
+		.compatible = "mediatek,mt8183-mdp3-rsz1",
+		.data = &mdp_comp_matches[MDP_COMP_RSZ1],
+	}, {
+		.compatible = "mediatek,mt8183-mdp3-wrot0",
+		.data = &mdp_comp_matches[MDP_COMP_WROT0],
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-wdma",
-		.data = (void *)MDP_COMP_TYPE_WDMA,
+		.data = &mdp_comp_matches[MDP_COMP_WDMA],
 	},
 	{}
 };
@@ -881,22 +885,22 @@ static const struct of_device_id mdp_comp_dt_ids[] = {
 static const struct of_device_id mdp_sub_comp_dt_ids[] = {
 	{
 		.compatible = "mediatek,mt8183-mdp3-path1",
-		.data = (void *)MDP_COMP_TYPE_PATH1,
+		.data = &mdp_comp_matches[MDP_COMP_PATH0_SOUT],
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-path2",
-		.data = (void *)MDP_COMP_TYPE_PATH2,
+		.data = &mdp_comp_matches[MDP_COMP_PATH1_SOUT],
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-imgi",
-		.data = (void *)MDP_COMP_TYPE_IMGI,
+		.data = &mdp_comp_matches[MDP_COMP_ISP_IMGI],
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-exto",
-		.data = (void *)MDP_COMP_TYPE_EXTO,
+		.data = &mdp_comp_matches[MDP_COMP_ISP_IMGO],
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-dl1",
-		.data = (void *)MDP_COMP_TYPE_DL_PATH1,
+		.data = &mdp_comp_matches[MDP_COMP_CAMIN],
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-dl2",
-		.data = (void *)MDP_COMP_TYPE_DL_PATH2,
+		.data = &mdp_comp_matches[MDP_COMP_CAMIN2],
 	},
 	{}
 };
@@ -921,17 +925,6 @@ static const struct mdp_comp_info mdp_comp_dt_info[MDP_COMP_TYPE_COUNT] = {
 	[MDP_COMP_TYPE_DL_PATH1]	= {2, 2, 1},
 	[MDP_COMP_TYPE_DL_PATH2]	= {2, 4, 1},
 };
-
-static int mdp_comp_get_id(enum mdp_comp_type type, u32 alias_id)
-{
-	int i;
-
-	for (i = 0; i < ARRAY_SIZE(mdp_comp_matches); i++)
-		if (mdp_comp_matches[i].type == type &&
-		    mdp_comp_matches[i].alias_id == alias_id)
-			return i;
-	return -ENODEV;
-}
 
 void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 {
@@ -1049,7 +1042,7 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 	}
 
 	comp->type = mdp_comp_matches[id].type;
-	comp->id = id;
+	comp->id = mdp_comp_matches[id].id;
 	comp->alias_id = mdp_comp_matches[id].alias_id;
 	comp->ops = mdp_comp_ops[comp->type];
 	__mdp_comp_init(mdp, node, comp);
@@ -1099,41 +1092,26 @@ static struct mdp_comp *mdp_comp_create(struct mdp_dev *mdp,
 
 static int mdp_sub_comps_create(struct mdp_dev *mdp, struct device_node *node)
 {
-	struct device *dev = &mdp->pdev->dev;
 	struct property *prop;
 	const char *name;
 	int index = 0;
 
 	of_property_for_each_string(node, "mediatek,mdp3-comps", prop, name) {
-		const struct of_device_id *matches = mdp_sub_comp_dt_ids;
-		enum mdp_comp_type type = MDP_COMP_TYPE_INVALID;
-		u32 alias_id;
-		int id, ret;
+		const struct of_device_id *list = mdp_sub_comp_dt_ids;
+		struct mdp_comp_match *match = NULL;
 		struct mdp_comp *comp;
 
-		for (; matches->compatible[0]; matches++) {
-			if (of_compat_cmp(name, matches->compatible,
-					  strlen(matches->compatible)) == 0) {
-				type = (enum mdp_comp_type)matches->data;
+		for (; list->compatible[0]; list++) {
+			if (of_compat_cmp(name, list->compatible,
+					  strlen(list->compatible)) == 0) {
+				match = (struct mdp_comp_match *)list->data;
 				break;
 			}
 		}
 
-		ret = of_property_read_u32_index(node, "mediatek,mdp3-comp-ids",
-						 index, &alias_id);
-		if (ret) {
-			dev_warn(dev, "Skipping unknown component %s\n", name);
-			return ret;
-		}
+		if (match)
+			comp = mdp_comp_create(mdp, node, match->id);
 
-		id = mdp_comp_get_id(type, alias_id);
-		if (id < 0) {
-			dev_err(dev, "Failed to get comp id: %s (%d, %d)\n",
-				name, type, alias_id);
-			return -ENODEV;
-		}
-
-		comp = mdp_comp_create(mdp, node, id);
 		if (IS_ERR(comp))
 			return PTR_ERR(comp);
 
@@ -1172,15 +1150,13 @@ int mdp_component_init(struct mdp_dev *mdp)
 	struct device *dev = &mdp->pdev->dev;
 	struct device_node *node, *parent;
 	struct platform_device *pdev;
-	u32 alias_id;
 	int ret;
 
 	parent = dev->of_node->parent;
 	/* Iterate over sibling MDP function blocks */
 	for_each_child_of_node(parent, node) {
 		const struct of_device_id *of_id;
-		enum mdp_comp_type type;
-		int id;
+		struct mdp_comp_match *match;
 		struct mdp_comp *comp;
 
 		of_id = of_match_node(mdp_comp_dt_ids, node);
@@ -1192,21 +1168,9 @@ int mdp_component_init(struct mdp_dev *mdp)
 			continue;
 		}
 
-		type = (enum mdp_comp_type)of_id->data;
-		ret = of_property_read_u32(node, "mediatek,mdp3-id", &alias_id);
-		if (ret) {
-			dev_warn(dev, "Skipping unknown component %pOF\n", node);
-			continue;
-		}
-		id = mdp_comp_get_id(type, alias_id);
-		if (id < 0) {
-			dev_err(dev,
-				"Fail to get component id: type %d alias %d\n",
-				type, alias_id);
-			continue;
-		}
+		match = (struct mdp_comp_match *)of_id->data;
 
-		comp = mdp_comp_create(mdp, node, id);
+		comp = mdp_comp_create(mdp, node, match->id);
 		if (IS_ERR(comp))
 			goto err_init_comps;
 

@@ -58,7 +58,7 @@ int cam_soc_util_get_clk_level(struct cam_hw_soc_info *soc_info,
 /**
  * cam_soc_util_get_string_from_level()
  *
- * @brief:     Returns the string for a given clk level
+ * Returns the string for a given clk level
  *
  * @level:     Clock level
  *
@@ -92,8 +92,8 @@ static const char *cam_soc_util_get_string_from_level(
 /**
  * cam_soc_util_get_supported_clk_levels()
  *
- * @brief:      Returns the string of all the supported clk levels for
- *              the given device
+ * Returns the string of all the supported clk levels for
+ * the given device
  *
  * @soc_info:   Device soc information
  *
@@ -176,7 +176,7 @@ DEFINE_SIMPLE_ATTRIBUTE(cam_soc_util_clk_lvl_control,
 /**
  * cam_soc_util_create_clk_lvl_debugfs()
  *
- * @brief:      Creates debugfs files to view/control device clk rates
+ * Creates debugfs files to view/control device clk rates
  *
  * @soc_info:   Device soc information
  *
@@ -224,8 +224,8 @@ end:
 /**
  * cam_soc_util_remove_clk_lvl_debugfs()
  *
- * @brief:      Removes the debugfs files used to view/control
- *              device clk rates
+ * Removes the debugfs files used to view/control
+ * device clk rates
  *
  * @soc_info:   Device soc information
  *
@@ -269,9 +269,9 @@ int cam_soc_util_get_level_from_string(const char *string,
 /**
  * cam_soc_util_get_clk_level_to_apply()
  *
- * @brief:              Get the clock level to apply. If the requested level
- *                      is not valid, bump the level to next available valid
- *                      level. If no higher level found, return failure.
+ * Get the clock level to apply. If the requested level
+ * is not valid, bump the level to next available valid
+ * level. If no higher level found, return failure.
  *
  * @soc_info:           Device soc struct to be populated
  * @req_level:          Requested level
@@ -405,7 +405,7 @@ long cam_soc_util_get_clk_round_rate(struct cam_hw_soc_info *soc_info,
 /**
  * cam_soc_util_set_clk_rate()
  *
- * @brief:            Sets the given rate for the clk requested for
+ * Sets the given rate for the clk requested for
  *
  * @clk:              Clock structure information for which rate is to be set
  * @clk_name:         Name of the clock for which rate is being set
@@ -670,8 +670,8 @@ int cam_soc_util_clk_disable(struct clk *clk, const char *clk_name)
 /**
  * cam_soc_util_clk_enable_default()
  *
- * @brief:              This function enables the default clocks present
- *                      in soc_info
+ * This function enables the default clocks present
+ * in soc_info
  *
  * @soc_info:           Device soc struct to be populated
  * @clk_level:          Clk level to apply while enabling
@@ -737,8 +737,8 @@ clk_disable:
 /**
  * cam_soc_util_clk_disable_default()
  *
- * @brief:              This function disables the default clocks present
- *                      in soc_info
+ * This function disables the default clocks present
+ * in soc_info
  *
  * @soc_info:           device soc struct to be populated
  *
@@ -761,7 +761,7 @@ void cam_soc_util_clk_disable_default(struct cam_hw_soc_info *soc_info)
 /**
  * cam_soc_util_get_dt_clk_info()
  *
- * @brief:              Parse the DT and populate the Clock properties
+ * Parse the DT and populate the Clock properties
  *
  * @soc_info:           device soc struct to be populated
  * @src_clk_str         name of src clock that has rate control
@@ -1461,7 +1461,7 @@ int cam_soc_util_get_dt_properties(struct cam_hw_soc_info *soc_info)
 /**
  * cam_soc_util_get_regulator()
  *
- * @brief:              Get regulator resource named vdd
+ * Get regulator resource named vdd
  *
  * @dev:                Device associated with regulator
  * @reg:                Return pointer to be filled with regulator on success
@@ -2681,8 +2681,8 @@ end:
 /**
  * cam_soc_util_print_clk_freq()
  *
- * @brief:              This function gets the clk rates for each clk from clk
- *                      driver and prints in log
+ * This function gets the clk rates for each clk from clk
+ * driver and prints in log
  *
  * @soc_info:           Device soc struct to be populated
  *

@@ -150,13 +150,10 @@ void cam_tasklet_put_cmd(
 /**
  * cam_tasklet_dequeue_cmd()
  *
- * @brief:              Initialize the tasklet info structure
+ * Initialize the tasklet info structure
  *
- * @hw_mgr_ctx:         Private Ctx data that will be passed to the handler
- *                      function
- * @idx:                Index of tasklet used as identity
- * @tasklet_action:     Tasklet callback function that will be called
- *                      when tasklet runs on CPU
+ * @tasklet:            Tasklet info
+ * @tasklet_cmd:        List of tasklet queue cmd
  *
  * @return:             0: Success
  *                      Negative: Failure

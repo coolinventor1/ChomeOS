@@ -553,14 +553,14 @@ int cam_irq_controller_unsubscribe_irq(void *irq_controller,
 /**
  * cam_irq_controller_match_bit_mask()
  *
- * @Brief:                This function checks if any of the enabled IRQ bits
- *                        for a certain handler is Set in the Status values
- *                        of the controller.
+ * This function checks if any of the enabled IRQ bits
+ * for a certain handler is Set in the Status values
+ * of the controller.
  *
  * @controller:           IRQ Controller structure
  * @evt_handler:          Event handler structure
  *
- * @Return:               True: If any interested IRQ Bit is Set
+ * @return:               True: If any interested IRQ Bit is Set
  *                        False: Otherwise
  */
 static bool cam_irq_controller_match_bit_mask(

@@ -53,6 +53,11 @@
 			reg = <0x0 0x9c700000 0x0 0x200000>;
 			no-map;
 		};
+
+		mdata_mem: memory@9d100000 {
+			reg = <0x0 0x9d100000 0x0 0x4000>;
+			no-map;
+		};
 	};
 };
 
@@ -91,7 +96,7 @@
 	firmware-name = "qcom/sc7280-herobrine/modem/mba.mbn",
 		        "qcom/sc7280-herobrine/modem/qdsp6sw.mbn";
 	interconnects = <&mc_virt MASTER_LLCC 0 &mc_virt SLAVE_EBI1 0>;
-	memory-region = <&mba_mem>, <&mpss_mem>;
+	memory-region = <&mba_mem>, <&mpss_mem>, <&mdata_mem>;
 };
 
 &remoteproc_wpss {

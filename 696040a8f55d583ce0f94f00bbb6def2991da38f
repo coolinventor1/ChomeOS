@@ -16,6 +16,24 @@
       "message": "what\u0027s our expected boot time cost for this? I recall you mentioning 250ms in our call last night. ",
       "revId": "696040a8f55d583ce0f94f00bbb6def2991da38f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ebedfb7_a8614118",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-03-09T15:27:56Z",
+      "side": 1,
+      "message": "Back of the napkin, 155ms:\n```\n[    1.333308] [drm:amdgpu_pci_probe] *ERROR* spdrm: Defer amdgpu probe\n[    1.488778] [drm:amdgpu_pci_probe] *ERROR* spdrm: Continue amdgpu probe!\n```",
+      "parentUuid": "812a2ca4_63ac0f22",
+      "revId": "696040a8f55d583ce0f94f00bbb6def2991da38f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

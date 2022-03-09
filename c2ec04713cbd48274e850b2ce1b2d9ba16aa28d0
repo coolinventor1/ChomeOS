@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95738f5f_bd212ba7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-09T11:30:33Z",
+      "side": 1,
+      "message": "leftover?",
+      "revId": "c2ec04713cbd48274e850b2ce1b2d9ba16aa28d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df2c016_2f1ab497",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-09T11:30:33Z",
+      "side": 1,
+      "message": "after backward compatibility , we can have a single generic config option to use latest SMMU drivers",
+      "revId": "c2ec04713cbd48274e850b2ce1b2d9ba16aa28d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e9b2c1_f03fb4b9",
+        "filename": "drivers/media/platform/camx-gen3/cam_smmu/cam_smmu_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-09T11:30:33Z",
+      "side": 1,
+      "message": "UAPI hedaer contains these definitions. Any specific reason to redefine?",
+      "revId": "c2ec04713cbd48274e850b2ce1b2d9ba16aa28d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

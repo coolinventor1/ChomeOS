@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4d5115_ab4ec1e6",
+        "filename": "drivers/media/platform/camx-gen3/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-09T11:30:33Z",
+      "side": 0,
+      "message": "Removing debug feature to dump context mapping information?",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

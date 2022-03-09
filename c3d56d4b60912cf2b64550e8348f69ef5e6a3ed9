@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d555573f_93deb584",
+        "filename": "drivers/media/platform/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2022-03-09T10:45:26Z",
+      "side": 1,
+      "message": "After backward compatability with Gen1 code this can be with camx or camx_gen3? better to be camx, as it needs to be for Both gen1 and Gen3",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f81b56ce_1205d763",
         "filename": "drivers/media/platform/camx-gen3/Kconfig",
         "patchSetId": 1

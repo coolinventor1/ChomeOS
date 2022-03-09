@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc35a5c_1ac52788",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3777,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-03-09T05:39:27Z",
+      "side": 1,
+      "message": "Yes, this would write intermediate states too, but this state won\u0027t be reported. It is overwritten after every state change. Devcoredump will be reported only after the final result - complete, aborted or timeout.",
+      "parentUuid": "15a9972a_60760d09",
+      "revId": "cb260fd28109603b1a95c2f23bc999f272a94086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cc579c9_879bc22e",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-04T22:21:11Z",
       "side": 1,
       "message": "Don\u0027t want to write Idle state into final dump...",
+      "revId": "cb260fd28109603b1a95c2f23bc999f272a94086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9554fa_dc35f719",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3801,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-03-09T05:39:27Z",
+      "side": 1,
+      "message": "This acts only as a placeholder in the header to store the state. As mentioned in the earlier comment, only the final state will be reported.",
+      "parentUuid": "4cc579c9_879bc22e",
       "revId": "cb260fd28109603b1a95c2f23bc999f272a94086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e736ddce_ddc72bc7",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3820,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-03-09T05:39:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfe5f1f9_62c53698",
+      "revId": "cb260fd28109603b1a95c2f23bc999f272a94086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d53f38d_6d29da76",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-03-04T22:21:11Z",
       "side": 1,
       "message": "We should document the overall state machine here in this function and what\u0027s expected of the driver.\n\ni.e. Mention how we hit IDLE, ACTIVE and DONE states and what driver calls enter those states. Also document when you would hit ABORT or TIMEOUT.",
+      "revId": "cb260fd28109603b1a95c2f23bc999f272a94086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d41066b_7ce6b30c",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3929,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-03-09T05:39:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d53f38d_6d29da76",
       "revId": "cb260fd28109603b1a95c2f23bc999f272a94086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

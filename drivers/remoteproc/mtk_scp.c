@@ -401,6 +401,14 @@ static int mt8186_scp_before_load(struct mtk_scp *scp)
         writel(0x0, scp->reg_base + MT8186_SCP_L1_SRAM_PD_P1);
         writel(0x0, scp->reg_base + MT8186_SCP_L1_SRAM_PD_p2);
 
+		/*
+		 * Set I-cache and D-cache size before loading SCP FW.
+		 * SCP SRAM logical address may change when cache size setting differs.
+		 */
+		writel(MT8183_SCP_CACHE_CON_WAYEN | MT8183_SCP_CACHESIZE_8KB,
+			   scp->reg_base + MT8183_SCP_CACHE_CON);
+		writel(MT8183_SCP_CACHESIZE_8KB, scp->reg_base + MT8183_SCP_DCACHE_CON);
+
         return 0;
 }
 

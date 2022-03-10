@@ -39,6 +39,30 @@
       },
       "revId": "cad30f7daedb00e2b8ffc7c21255676fb3aa9183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c56565_24df2c49",
+        "filename": "drivers/gpu/drm/drm_edid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4252,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-03-10T23:49:26Z",
+      "side": 1,
+      "message": "Let me handle ext_index when parse DisplayID block properly to avoid this condition. Thanks for your advice!",
+      "parentUuid": "6d4e7728_ae199651",
+      "range": {
+        "startLine": 4252,
+        "startChar": 2,
+        "endLine": 4252,
+        "endChar": 28
+      },
+      "revId": "cad30f7daedb00e2b8ffc7c21255676fb3aa9183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

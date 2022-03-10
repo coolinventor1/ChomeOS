@@ -70,6 +70,30 @@
       },
       "revId": "4728590734a02f01b346f27405bc3ac7ac064c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e893186_2ed29cd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2022-03-10T05:42:03Z",
+      "side": 1,
+      "message": "Since this is already merged on github, I think if this is posted to the mailing list this would qualify as FROMLIST.",
+      "parentUuid": "5b72f402_a52650f1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "4728590734a02f01b346f27405bc3ac7ac064c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

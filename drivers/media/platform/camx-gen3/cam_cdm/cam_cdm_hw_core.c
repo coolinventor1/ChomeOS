@@ -202,24 +202,6 @@ static int cam_hw_cdm_disable_core_dbg(struct cam_hw_info *cdm_hw)
 	return rc;
 }
 
-static void cam_hw_cdm_dump_scratch_registors(struct cam_hw_info *cdm_hw)
-{
-	uint32_t dump_reg = 0;
-	int i;
-	struct cam_cdm *core = (struct cam_cdm *)cdm_hw->core_info;
-
-	cam_cdm_read_hw_reg(cdm_hw,
-		core->offsets->cmn_reg->core_en, &dump_reg);
-	CAM_ERR(CAM_CDM, "dump core en=%x", dump_reg);
-
-	for (i = 0; i < core->offsets->reg_data->num_scratch_reg; i++) {
-		cam_cdm_read_hw_reg(cdm_hw,
-			core->offsets->cmn_reg->scratch[i]->scratch_reg,
-			&dump_reg);
-		CAM_ERR(CAM_CDM, "dump scratch%d=%x", i, dump_reg);
-	}
-}
-
 static int cam_hw_cdm_bl_fifo_pending_bl_rb_in_fifo(
 	struct cam_hw_info *cdm_hw,
 	uint32_t fifo_idx,

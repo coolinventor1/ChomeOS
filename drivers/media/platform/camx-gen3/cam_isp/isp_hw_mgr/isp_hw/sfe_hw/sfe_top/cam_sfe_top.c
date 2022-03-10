@@ -313,51 +313,6 @@ static int cam_sfe_top_bw_update(struct cam_sfe_soc_private *soc_private,
 	return rc;
 }
 
-static int cam_sfe_top_bw_control(struct cam_sfe_soc_private *soc_private,
-	struct cam_sfe_top_priv *top_priv, void *cmd_args,
-	uint32_t arg_size)
-{
-	struct cam_sfe_bw_control_args       *bw_ctrl = NULL;
-	struct cam_isp_resource_node         *res = NULL;
-	struct cam_hw_info                   *hw_info = NULL;
-	int                                   rc = 0;
-	int                                   i;
-
-	bw_ctrl = (struct cam_sfe_bw_control_args *)cmd_args;
-	res = bw_ctrl->node_res;
-
-	if (!res || !res->hw_intf->hw_priv)
-		return -EINVAL;
-
-	hw_info = res->hw_intf->hw_priv;
-
-	if (res->res_type != CAM_ISP_RESOURCE_SFE_IN ||
-		res->res_id >= CAM_ISP_HW_SFE_IN_MAX) {
-		CAM_ERR(CAM_SFE, "SFE:%d Invalid res_type:%d res id%d",
-			res->hw_intf->hw_idx, res->res_type,
-			res->res_id);
-		return -EINVAL;
-	}
-
-	for (i = 0; i < top_priv->num_in_ports; i++) {
-		if (top_priv->in_rsrc[i].res_id == res->res_id) {
-			top_priv->axi_vote_control[i] = bw_ctrl->action;
-			break;
-		}
-	}
-
-	if (hw_info->hw_state != CAM_HW_STATE_POWER_UP) {
-		CAM_ERR_RATE_LIMIT(CAM_SFE,
-			"SFE:%d Not ready to set BW yet :%d",
-			res->hw_intf->hw_idx,
-			hw_info->hw_state);
-	} else {
-		rc = cam_sfe_top_set_axi_bw_vote(soc_private, top_priv, true);
-	}
-
-	return rc;
-}
-
 static int cam_sfe_top_core_cfg(
 	struct cam_sfe_top_priv *top_priv,
 	void *cmd_args, uint32_t arg_size)

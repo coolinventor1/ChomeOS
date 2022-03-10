@@ -10,3 +10,23 @@
 	model = "Google Kingler board";
 	compatible = "google,corsola", "google,krabby", "mediatek,mt8186";
 };
+
+&mmc1_pins_default {
+	pins_clk {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+
+	pins_cmd_dat {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+};
+
+&mmc1_pins_uhs {
+	pins_clk {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+
+	pins_cmd_dat {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+};

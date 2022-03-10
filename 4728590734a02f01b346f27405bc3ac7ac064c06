@@ -22,6 +22,30 @@
       },
       "revId": "4728590734a02f01b346f27405bc3ac7ac064c06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5f636c_97c1e3c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-03-10T03:12:02Z",
+      "side": 1,
+      "message": "No, IIRC, the conclusion is: seeing them as CHROMIUM patches.",
+      "parentUuid": "832e97c0_48bfbc74",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "4728590734a02f01b346f27405bc3ac7ac064c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

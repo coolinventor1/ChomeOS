@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832e97c0_48bfbc74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2022-03-10T03:07:34Z",
+      "side": 1,
+      "message": "This wasn\u0027t what FROMGIT traditionally means but I feel we better\ndistinguish it from CHROMIUM patches.\n\nTzung-Bi, Curtis: ideas? Sorry I believe this was discussed before but\nI don\u0027t remember the conclusion.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "4728590734a02f01b346f27405bc3ac7ac064c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

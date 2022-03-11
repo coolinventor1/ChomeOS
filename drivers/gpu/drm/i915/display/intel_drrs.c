@@ -79,7 +79,7 @@ intel_drrs_compute_config(struct intel_dp *intel_dp,
 	const struct drm_display_mode *downclock_mode =
 		intel_panel_downclock_mode(connector, &pipe_config->hw.adjusted_mode);
 
-	if (!can_enable_drrs(connector, pipe_config, downclock_mode)) {
+	if (!can_enable_drrs(connector, pipe_config, downclock_mode))
 		return;
 
 	pipe_config->has_drrs = true;

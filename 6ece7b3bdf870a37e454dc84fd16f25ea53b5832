@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c3e7dff_b3445e4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2022-03-11T22:20:30Z",
+      "side": 1,
+      "message": "Yeah, I think this is what\u0027s expected. Here is a relevant [patch](https://chromium-review.googlesource.com/c/chromiumos/platform2/+/3516560).\n\nAdding Tom for visibility.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 76
+      },
+      "revId": "6ece7b3bdf870a37e454dc84fd16f25ea53b5832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b071201d_c96ed5e6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -32,6 +55,52 @@
       "side": 1,
       "message": "I\u0027ll submit it upstream early next week and then apply FROMLIST.",
       "parentUuid": "b071201d_c96ed5e6",
+      "revId": "6ece7b3bdf870a37e454dc84fd16f25ea53b5832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c7659d_243a2ee6",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2022-03-11T22:20:30Z",
+      "side": 1,
+      "message": "IIUC, send_command returns the data size \u0027transferred from the EC to the host\u0027. I imagined it was the other way \u0027from the host to the EC\u0027. May be \u0027received\u0027 makes it clearer. I think \u0027transfer\u0027 means both direction. Transmit (Tx) means host -\u003e EC. Receive (Rx) means EC -\u003e hsot.",
+      "range": {
+        "startLine": 573,
+        "startChar": 29,
+        "endLine": 573,
+        "endChar": 40
+      },
+      "revId": "6ece7b3bdf870a37e454dc84fd16f25ea53b5832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8acff71_9ff90b4b",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2022-03-11T22:20:30Z",
+      "side": 1,
+      "message": "In this case CrOS EC sets the response size to zero ([code]( https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/ec/common/host_command.c;l\u003d202-205;drc\u003dd64d5ca86d1fd6274011146e33597ef01bf551b1)). So, we can describe it separately:\n\n  \u003e0: Size of data returned from EC (excluding the header).\n  \u003d0: Successful communication but EC reported internal error code (EC_RES_* including EC_RES_SUCCESS).\n  \u003c0: Linux error. Communication failed.",
+      "range": {
+        "startLine": 574,
+        "startChar": 56,
+        "endLine": 575,
+        "endChar": 24
+      },
       "revId": "6ece7b3bdf870a37e454dc84fd16f25ea53b5832",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

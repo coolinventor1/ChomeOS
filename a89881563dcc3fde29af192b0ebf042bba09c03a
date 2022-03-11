@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87784f0_ec4dadbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-03-11T14:02:31Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\narch/arm/mm/proc-v7-bugs.c\n\nconflict set 1:\nadd this to ours:\n\n                state \u003d spectre_v2_get_cpu_fw_mitigation_state();\n                if (state !\u003d SPECTRE_MITIGATED)\n                        break;\n\n\nconflict set 2:\nin SMCCC_CONDUIT_HVC, first 3 statements moved elsewhere: and added this:\n                        method \u003d SPECTRE_V2_METHOD_HVC;\nhandling moved to spectre_v2_install_workaround()\n\n\nconflict set 3:\nsimilar resolution to set 2.\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/firmware/psci/psci.c\n\nIncoming patch 1:\na9348e6d4493 mark.rutland@arm.com      2022-03-10  arm/arm64: smccc/psci: add arm_smccc_1_1_get_conduit()\n\nPreviously cherry-picked as:\n33e79b6f30ca mark.rutland@arm.com 2020-09-01 UPSTREAM: arm/arm64: smccc/psci: add arm_smccc_1_1_get_conduit()\n\nbut has since been heavily modified/refactored with other patches we cherry-picked:\n\n5e730f80c7dd sudeep.holla@arm.com      2020-09-01  UPSTREAM: firmware: smccc: Refactor SMCCC specific bits into separate file\n2eb707cacd62 sudeep.holla@arm.com      2020-09-01  BACKPORT: UPSTREAM: firmware: smccc: Drop smccc_version enum and use ARM_SMCCC_VERSION_1_x instead\n\n\nLeaving our side as-is, rejecting this patch.\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ninclude/linux/arm-smccc.h\n\n\n\nIncoming patch 1:\nee37a7556dbf mark.rutland@arm.com      2022-03-08  arm/arm64: smccc/psci: add arm_smccc_1_1_get_conduit()\n\nconflicts with previous cherr-pick:\n\n33e79b6f30ca mark.rutland@arm.com 2020-09-01 UPSTREAM: arm/arm64: smccc/psci: add arm_smccc_1_1_get_conduit()\nNote: Uptream and cherry-picked patches are the same\n\n\nbut the conflict was flagged due to some added code on our side near the conflict.\nKeep our side as-is.\n",
+      "revId": "a89881563dcc3fde29af192b0ebf042bba09c03a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

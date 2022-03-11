@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66047fea_59315342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532332
+      },
+      "writtenOn": "2022-03-11T06:46:42Z",
+      "side": 1,
+      "message": "Hi Guenter,\n\nBoth patch series pushed to same commit.\nNow, I have pushed the patch series separately.\nPlease review.\n\nThanks,\nMonish Kumar R",
+      "revId": "402e20087ef6266fdef8e999cc8693c5bec850d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

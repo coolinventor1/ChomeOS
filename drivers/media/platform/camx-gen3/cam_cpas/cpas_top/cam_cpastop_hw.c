@@ -249,7 +249,6 @@ static int cam_cpas_translate_camera_cpas_version_id(
 	return 0;
 }
 
-#if KERNEL_VERSION(5, 4, 0) <= LINUX_VERSION_CODE
 static void cam_cpastop_scm_write(struct cam_cpas_hw_errata_wa *errata_wa)
 {
 	int reg_val;
@@ -258,16 +257,6 @@ static void cam_cpastop_scm_write(struct cam_cpas_hw_errata_wa *errata_wa)
 	reg_val |= errata_wa->data.reg_info.value;
 	qcom_scm_io_writel(errata_wa->data.reg_info.offset, reg_val);
 }
-#else
-static void cam_cpastop_scm_write(struct cam_cpas_hw_errata_wa *errata_wa)
-{
-	int reg_val;
-
-	reg_val = scm_io_read(errata_wa->data.reg_info.offset);
-	reg_val |= errata_wa->data.reg_info.value;
-	scm_io_write(errata_wa->data.reg_info.offset, reg_val);
-}
-#endif
 
 static int cam_cpastop_get_hw_info(struct cam_hw_info *cpas_hw,
 	struct cam_cpas_hw_caps *hw_caps)

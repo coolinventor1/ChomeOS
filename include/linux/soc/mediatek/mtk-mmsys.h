@@ -119,14 +119,6 @@ enum mtk_mdp_comp_id {
 	MDP_MAX_COMP_COUNT	/* ALWAYS keep at the end */
 };
 
-enum mtk_mdp_pipe_id {
-	MDP_PIPE_RDMA0,
-	MDP_PIPE_IMGI,
-	MDP_PIPE_WPEI,
-	MDP_PIPE_WPEI2,
-	MDP_PIPE_MAX
-};
-
 enum mtk_isp_ctrl {
 	ISP_REG_MMSYS_SW0_RST_B,
 	ISP_REG_MMSYS_SW1_RST_B,
@@ -152,10 +144,6 @@ void mtk_mmsys_ddp_disconnect(struct device *dev,
 
 void mtk_mmsys_ddp_config(struct device *dev, enum mtk_mmsys_config_type config,
 			  u32 id, u32 val, struct cmdq_pkt *cmdq_pkt);
-
-void mtk_mmsys_write_reg_by_cmdq(struct device *dev,
-				 struct mmsys_cmdq_cmd *cmd,
-				 u32 alias_id, u32 value, u32 mask);
 
 void mtk_mmsys_mdp_isp_ctrl(struct device *dev, struct mmsys_cmdq_cmd *cmd,
 			    enum mtk_mdp_comp_id id);

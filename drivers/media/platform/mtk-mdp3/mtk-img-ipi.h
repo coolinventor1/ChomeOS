@@ -268,6 +268,7 @@ struct img_compparam {
 struct img_mux {
 	u32 reg;
 	u32 value;
+	u32 subsys_id;
 };
 
 struct img_mmsys_ctrl {

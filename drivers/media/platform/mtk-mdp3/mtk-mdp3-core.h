@@ -33,8 +33,18 @@ struct mdp_platform_config {
 	u32	gce_event_offset;
 };
 
+/* indicate which mutex is used by each pipepline */
+enum mdp_pipe_id {
+	MDP_PIPE_RDMA0,
+	MDP_PIPE_IMGI,
+	MDP_PIPE_WPEI,
+	MDP_PIPE_WPEI2,
+	MDP_PIPE_MAX
+};
+
 struct mtk_mdp_driver_data {
 	const struct mdp_platform_config *mdp_cfg;
+	const u32 *mdp_mutex_table_idx;
 };
 
 struct mdp_dev {

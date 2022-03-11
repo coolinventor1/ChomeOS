@@ -12,7 +12,9 @@
 #include <linux/platform_device.h>
 #include <linux/reset-controller.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
 #include <linux/soc/mediatek/mtk-cmdq.h>
+#endif
 
 #include "mtk-mmsys.h"
 #include "mt8167-mmsys.h"
@@ -101,7 +103,9 @@ struct mtk_mmsys {
 	const struct mtk_mmsys_driver_data *data;
 	spinlock_t lock; /* protects mmsys_sw_rst_b reg */
 	struct reset_controller_dev rcdev;
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	struct cmdq_client_reg cmdq_base;
+#endif
 	phys_addr_t addr;
 };
 
@@ -142,20 +146,10 @@ void mtk_mmsys_ddp_disconnect(struct device *dev,
 }
 EXPORT_SYMBOL_GPL(mtk_mmsys_ddp_disconnect);
 
-void mtk_mmsys_write_reg_by_cmdq(struct device *dev,
-				 struct mmsys_cmdq_cmd *cmd,
-				 u32 offset, u32 value, u32 mask)
-{
-	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
-
-	cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys,
-			    mmsys->addr + offset, value, mask);
-}
-EXPORT_SYMBOL_GPL(mtk_mmsys_write_reg_by_cmdq);
-
 void mtk_mmsys_mdp_isp_ctrl(struct device *dev, struct mmsys_cmdq_cmd *cmd,
 			    enum mtk_mdp_comp_id id)
 {
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
 	const unsigned int *isp_ctrl = mmsys->data->mdp_isp_ctrl;
 	u32 reg;
@@ -224,12 +218,14 @@ void mtk_mmsys_mdp_isp_ctrl(struct device *dev, struct mmsys_cmdq_cmd *cmd,
 					    isp_ctrl[ISP_BIT_NO_SOF_MODE]);
 		}
 	}
+#endif
 }
 EXPORT_SYMBOL_GPL(mtk_mmsys_mdp_isp_ctrl);
 
 void mtk_mmsys_mdp_camin_ctrl(struct device *dev, struct mmsys_cmdq_cmd *cmd,
 			      enum mtk_mdp_comp_id id, u32 camin_w, u32 camin_h)
 {
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
 	const unsigned int *isp_ctrl = mmsys->data->mdp_isp_ctrl;
 	u32 reg;
@@ -264,6 +260,7 @@ void mtk_mmsys_mdp_camin_ctrl(struct device *dev, struct mmsys_cmdq_cmd *cmd,
 					    0x3FFF3FFF);
 		}
 	}
+#endif
 }
 EXPORT_SYMBOL_GPL(mtk_mmsys_mdp_camin_ctrl);
 
@@ -404,6 +401,7 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	else
 		mmsys->addr = res.start;
 
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	if (mmsys->data->has_gce_client_reg) {
 		ret = cmdq_dev_get_client_reg(dev, &mmsys->cmdq_base, 0);
 		if (ret) {
@@ -411,6 +409,7 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 			return ret;
 		}
 	}
+#endif
 
 	platform_set_drvdata(pdev, mmsys);
 

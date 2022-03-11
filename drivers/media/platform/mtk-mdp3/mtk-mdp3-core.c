@@ -30,8 +30,20 @@ static const struct mdp_platform_config mt8183_plat_cfg = {
 	.gce_event_offset		= 2,
 };
 
+static const u32 mt8183_mutex_idx[MDP_MAX_COMP_COUNT] = {
+	[MDP_COMP_RDMA0] = MUTEX_TABLE_IDX_MDP_RDMA0,
+	[MDP_COMP_RSZ0] = MUTEX_TABLE_IDX_MDP_RSZ0,
+	[MDP_COMP_RSZ1] = MUTEX_TABLE_IDX_MDP_RSZ1,
+	[MDP_COMP_TDSHP0] = MUTEX_TABLE_IDX_MDP_TDSHP0,
+	[MDP_COMP_WROT0] = MUTEX_TABLE_IDX_MDP_WROT0,
+	[MDP_COMP_WDMA] = MUTEX_TABLE_IDX_MDP_WDMA,
+	[MDP_COMP_AAL0] = MUTEX_TABLE_IDX_MDP_AAL0,
+	[MDP_COMP_CCORR0] = MUTEX_TABLE_IDX_MDP_CCORR0,
+};
+
 static const struct mtk_mdp_driver_data mt8183_mdp_driver_data = {
 	.mdp_cfg = &mt8183_plat_cfg,
+	.mdp_mutex_table_idx = mt8183_mutex_idx,
 };
 
 static const struct of_device_id mdp_of_ids[] = {
@@ -195,7 +207,7 @@ static int mdp_probe(struct platform_device *pdev)
 	}
 
 	for (i = 0; i < MDP_PIPE_MAX; i++) {
-		mdp->mdp_mutex[i] = mtk_mutex_mdp_get(&mm_pdev->dev, i);
+		mdp->mdp_mutex[i] = mtk_mutex_get(&mm_pdev->dev);
 		if (!mdp->mdp_mutex[i]) {
 			ret = -ENODEV;
 			goto err_return;

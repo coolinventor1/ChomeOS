@@ -31,7 +31,6 @@ struct mdp_path {
 
 struct mdp_path_subfrm {
 	s32	mutex_id;
-	u32	mutex_mod;
 	s32	sofs[MDP_PATH_MAX_COMPS];
 	u32	num_sofs;
 };
@@ -50,10 +49,10 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 {
 	const struct img_config *config = path->config;
 	const struct mdp_comp_ctx *ctx;
+	const struct mtk_mdp_driver_data *data = path->mdp_dev->mdp_data;
 	struct device *dev = &path->mdp_dev->pdev->dev;
 	struct mtk_mutex **mutex = path->mdp_dev->mdp_mutex;
 	s32 mutex_id = -1;
-	u32 mutex_bit = 0;
 	int index, id;
 
 	/* Default value */
@@ -85,25 +84,8 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		if (is_output_disable(ctx->param, count))
 			continue;
 		id = ctx->comp->id;
-		switch (id) {
-		case MDP_COMP_AAL0:
-		case MDP_COMP_CCORR0:
-		case MDP_COMP_WDMA:
-		case MDP_COMP_WROT0:
-		case MDP_COMP_TDSHP0:
-		case MDP_COMP_RSZ1:
-		case MDP_COMP_RSZ0:
-		case MDP_COMP_RDMA0:
-			mutex_bit = mtk_mutex_get_mdp_mod(mutex[mutex_id], id);
-			subfrm->mutex_mod |= mutex_bit;
-			break;
-		default:
-			break;
-		}
+		mtk_mutex_set_info(mutex[mutex_id], data->mdp_mutex_table_idx[id]);
 	}
-
-	if (subfrm->mutex_mod)
-		mtk_mutex_add_mod_by_cmdq(mutex[mutex_id], subfrm->mutex_mod, cmd);
 
 	/* Set SOF */
 	for (index = 0; index < config->num_components; index++) {
@@ -141,7 +123,7 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		return -EINVAL;
 	}
 
-	if (subfrm->mutex_mod) {
+	if (subfrm->num_sofs) {
 		int index;
 
 		/* Wait WROT SRAM shared to DISP RDMA */
@@ -229,7 +211,6 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 	const struct img_config *config = path->config;
 	const struct img_mmsys_ctrl *ctrl = &config->ctrls[count];
 	const struct img_mux *set;
-	struct device *mmsys_dev = path->mdp_dev->mdp_mmsys;
 	struct mdp_comp_ctx *ctx;
 	int index, ret;
 
@@ -240,10 +221,8 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 	/* Enable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
-		mmsys_dev = path->mdp_dev->mdp_mmsys;
-
-		mtk_mmsys_write_reg_by_cmdq(mmsys_dev, cmd,
-					    set->reg, set->value, 0xFFFFFFFF);
+		cmdq_pkt_write_mask(cmd->pkt, set->subsys_id, set->reg,
+					set->value, 0xFFFFFFFF);
 	}
 	/* Config sub-frame information */
 	for (index = (config->num_components - 1); index >= 0; index--) {
@@ -277,10 +256,8 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 	/* Disable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
-		mmsys_dev = path->mdp_dev->mdp_mmsys;
-
-		mtk_mmsys_write_reg_by_cmdq(mmsys_dev, cmd,
-					    set->reg, 0, 0xFFFFFFFF);
+		cmdq_pkt_write_mask(cmd->pkt, set->subsys_id, set->reg,
+					0, 0xFFFFFFFF);
 	}
 
 	return 0;

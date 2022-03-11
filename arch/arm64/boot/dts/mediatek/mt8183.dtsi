@@ -1753,7 +1753,6 @@
 					      "mediatek,mt8183-mdp3-path2",
 					      "mediatek,mt8183-mdp3-imgi",
 					      "mediatek,mt8183-mdp3-exto";
-			mediatek,mdp3-comp-ids = <0 1 0 1 0 1>;
 			reg = <0 0x14001000 0 0x1000>,
 			      <0 0x14000000 0 0x1000>,
 			      <0 0x14005000 0 0x1000>,

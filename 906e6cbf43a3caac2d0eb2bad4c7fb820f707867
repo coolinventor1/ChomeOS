@@ -22,6 +22,23 @@
       },
       "revId": "906e6cbf43a3caac2d0eb2bad4c7fb820f707867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f83aeda_a98163a5",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-14T05:53:38Z",
+      "side": 1,
+      "message": "I think instead of putting a check here we should simply not register the EC driver on hypervisor.",
+      "revId": "906e6cbf43a3caac2d0eb2bad4c7fb820f707867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

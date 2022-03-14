@@ -34,6 +34,24 @@
       "parentUuid": "fc8cd09f_b9af5c6c",
       "revId": "7aa9f64515b46be1a6f151d342f3d4003ca6dd68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98eb8af_35f623ec",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-03-14T09:36:58Z",
+      "side": 1,
+      "message": "In theory, yes.",
+      "parentUuid": "10f2e9c2_b971b5a9",
+      "revId": "7aa9f64515b46be1a6f151d342f3d4003ca6dd68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

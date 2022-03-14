@@ -16,6 +16,24 @@
       "message": "hi Roger, please review this CL and update the next version of SVS driver. thanks",
       "revId": "5b51c1d9908cc97446bb892a84301fb530c1f53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedc5811_f61455cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130012
+      },
+      "writtenOn": "2022-03-14T05:07:47Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, Okay. I\u0027ll update it on next version of SVS driver. Thanks for the notice.",
+      "parentUuid": "39254965_b306ac2b",
+      "revId": "5b51c1d9908cc97446bb892a84301fb530c1f53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

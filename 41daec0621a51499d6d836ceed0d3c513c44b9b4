@@ -16,6 +16,24 @@
       "message": "Let\u0027s pull the changes when https://github.com/thesofproject/linux/pull/3451 is merged upstream",
       "revId": "41daec0621a51499d6d836ceed0d3c513c44b9b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63774fda_dc547522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-03-14T09:23:53Z",
+      "side": 1,
+      "message": "These changes are pushed to upstream for review. Thanks.",
+      "parentUuid": "445a552b_69ab622d",
+      "revId": "41daec0621a51499d6d836ceed0d3c513c44b9b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

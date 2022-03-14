@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e856533a_5dc4b825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-03-14T05:12:54Z",
+      "side": 1,
+      "message": "Hi Tommy,\n\nIsn\u0027t it suppose to be modify in dts for dojo keyboard mapping ?\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-5.10/arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi#50\n\nThanks.",
+      "revId": "56b7560c5155d70215aaa43d2da1446f8374b183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

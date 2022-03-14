@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c449d7b_b322cb52",
+        "filename": "chromeos/config/manatee/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-03-14T11:41:31Z",
+      "side": 1,
+      "message": "As mention in different comment, there is no ACPI_EC Kconfig (always compiled in). Event it would exist, ACPI_EC is just not enough.",
+      "parentUuid": "442a11d8_1da9332a",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 20
+      },
+      "revId": "906e6cbf43a3caac2d0eb2bad4c7fb820f707867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f83aeda_a98163a5",
         "filename": "drivers/acpi/ec.c",
         "patchSetId": 2
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "I think our CrOS EC driver is not registered (CONFIG_CROS_EC) in the hypervisor, but this is generic code for any EC that is always compiled in? \n\nI don\u0027t see any way to turn this code off, so maybe we need a new flag after all.",
       "parentUuid": "5f83aeda_a98163a5",
+      "revId": "906e6cbf43a3caac2d0eb2bad4c7fb820f707867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1516b3_699f5b9b",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-03-14T11:41:31Z",
+      "side": 1,
+      "message": "ACPI EC direver is always compiled in, no CONFIG_ACPI_EC option. Currently, ACPI EC is part of ACPI generic code and is spread over many kernel components: PM (suspend/resume), driver/platform/.. etc. We could introduce CONFIG_ACPI_EC but it would be hard to avoid regression having future upstreaming in mind. What is more important skipping EC initialization is not enough, we need to find EC related GPE number upfront and make sure this wont wakeup the system while resuming (see updated patches). All these make the solution ManaTEE-specific.",
+      "parentUuid": "cda83dbf_23008a45",
       "revId": "906e6cbf43a3caac2d0eb2bad4c7fb820f707867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

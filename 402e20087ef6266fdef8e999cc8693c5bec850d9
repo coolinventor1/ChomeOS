@@ -16,6 +16,24 @@
       "message": "Hi Guenter,\n\nBoth patch series pushed to same commit.\nNow, I have pushed the patch series separately.\nPlease review.\n\nThanks,\nMonish Kumar R",
       "revId": "402e20087ef6266fdef8e999cc8693c5bec850d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9bce18b_ba965e50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-14T17:40:56Z",
+      "side": 1,
+      "message": "Sorry, I have trouble parsing \"Both patch series pushed to same commit\". Do you mean you combined multiple patches into one ? That would indeed be bad. And since you pushed the patches into unrelated separate CLs, I still don\u0027t know what \"The previous patch in the series\" refers to. On top of that, it looks like you abandoned the old version of this CL instead of updating it, I can not access it anymore, and thus I can not even see my own earlier comments anymore. That means I\u0027ll have to spend a lot of time tracking down the upstream history, and I won\u0027t have time to do that anytime soon. I\u0027ll try to get back to this in a week or two.\nIn the future I would suggest to updating CLs instead of abandoning them and creationg new ones, and I would also suggest to submit patches connected to each other as patch series and not as individual CLs.",
+      "parentUuid": "66047fea_59315342",
+      "revId": "402e20087ef6266fdef8e999cc8693c5bec850d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

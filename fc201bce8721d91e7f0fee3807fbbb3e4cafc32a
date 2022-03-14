@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d07df7e_0d146b75",
+        "filename": "arch/arm/mm/proc-v7-bugs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-14T19:18:53Z",
+      "side": -1,
+      "message": "arm_smccc_1_1_get_conduit() is only available under this conditional.",
+      "revId": "fc201bce8721d91e7f0fee3807fbbb3e4cafc32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa8a7c1_1666482b",
+        "filename": "arch/arm/mm/proc-v7-bugs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-14T19:18:53Z",
+      "side": -1,
+      "message": "Stable code is \"switch (psci_ops.conduit) {\"",
+      "revId": "fc201bce8721d91e7f0fee3807fbbb3e4cafc32a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

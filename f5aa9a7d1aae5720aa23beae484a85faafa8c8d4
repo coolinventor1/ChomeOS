@@ -52,6 +52,24 @@
       "parentUuid": "25f27323_abdc9a47",
       "revId": "f5aa9a7d1aae5720aa23beae484a85faafa8c8d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dde677f_1a6d0212",
+        "filename": "arch/x86/include/uapi/asm/kvm_para.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-03-14T09:31:27Z",
+      "side": 1,
+      "message": "Sure, can do `d97`.",
+      "parentUuid": "90ea7dec_90e040d2",
+      "revId": "f5aa9a7d1aae5720aa23beae484a85faafa8c8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Conflicts with MSR_KVM_PREEMPT_COUNT",
       "revId": "f5aa9a7d1aae5720aa23beae484a85faafa8c8d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f27323_abdc9a47",
+        "filename": "arch/x86/include/uapi/asm/kvm_para.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-03-14T09:28:06Z",
+      "side": 1,
+      "message": "PREEMPT_COUNT is `d99`, SCHED_HINTS is `e99`.",
+      "parentUuid": "aade47e0_7d96d51d",
+      "revId": "f5aa9a7d1aae5720aa23beae484a85faafa8c8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

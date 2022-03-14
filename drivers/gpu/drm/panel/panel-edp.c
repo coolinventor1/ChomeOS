@@ -987,6 +987,19 @@ static const struct panel_desc auo_b116xak01 = {
 	},
 };
 
+static const struct panel_desc auo_b116xan06_1 = {
+	.bpc = 6,
+	.size = {
+		.width = 256,
+		.height = 144,
+	},
+	.delay = {
+		.hpd_absent = 200,
+		.unprepare = 500,
+		.enable = 50,
+	},
+};
+
 static const struct drm_display_mode auo_b116xw03_mode = {
 	.clock = 70589,
 	.hdisplay = 1366,
@@ -1694,6 +1707,9 @@ static const struct of_device_id platform_of_match[] = {
 	}, {
 		.compatible = "auo,b116xa01",
 		.data = &auo_b116xak01,
+	}, {
+		.compatible = "auo,b116xan06-1",
+		.data = &auo_b116xan06_1,
 	}, {
 		.compatible = "auo,b116xw03",
 		.data = &auo_b116xw03,

@@ -16,6 +16,24 @@
       "message": "Hi Tommy,\n\nIsn\u0027t it suppose to be modify in dts for dojo keyboard mapping ?\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-5.10/arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi#50\n\nThanks.",
       "revId": "56b7560c5155d70215aaa43d2da1446f8374b183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13ff578_7a05f1f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1444467
+      },
+      "writtenOn": "2022-03-14T05:20:12Z",
+      "side": 1,
+      "message": "Hi Knox,\n\nYes, I have already uploaded CL:3518958 to updated dojo\u0027s KB mapping. However, for (0x00, 0x01) key, it\u0027ll be overrided by CROS_STD_MAIN_KEYMAP unless we remove this old keyboard matrix.",
+      "parentUuid": "e856533a_5dc4b825",
+      "revId": "56b7560c5155d70215aaa43d2da1446f8374b183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

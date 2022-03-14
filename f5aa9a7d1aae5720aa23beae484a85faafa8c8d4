@@ -34,6 +34,24 @@
       "parentUuid": "aade47e0_7d96d51d",
       "revId": "f5aa9a7d1aae5720aa23beae484a85faafa8c8d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ea7dec_90e040d2",
+        "filename": "arch/x86/include/uapi/asm/kvm_para.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-03-14T09:29:24Z",
+      "side": 1,
+      "message": "I\u0027m blind... Any reason not to make it d97?",
+      "parentUuid": "25f27323_abdc9a47",
+      "revId": "f5aa9a7d1aae5720aa23beae484a85faafa8c8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

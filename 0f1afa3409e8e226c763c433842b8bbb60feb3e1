@@ -16,6 +16,23 @@
       "message": "OK it\u0027s ready for review again. Had a silent mis-merge where code was duplicated (something I think we can write scripts to help detect this during the merge). I think this one would use more attention in review, due to the messy cherry-picking changes from upstream.",
       "revId": "0f1afa3409e8e226c763c433842b8bbb60feb3e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b05d3a_ae3a524e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-14T18:06:25Z",
+      "side": 1,
+      "message": "Backport of upstream commit 6825f17c950ca (\"firmware: smccc: Export both smccc functions\") is probably needed to fix the compile failure.\n",
+      "revId": "0f1afa3409e8e226c763c433842b8bbb60feb3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c9097f_b6a34c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-14T20:18:58Z",
+      "side": 1,
+      "message": "OK, I think we should land it now, but this leaves unbound \"struct acpi_ec\" instances around, and does not handle the ECDT case.\n\nPlease annotate it as \"HACK: MANATEE: ...\" and mention in the CL description what needs to be done later.",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb694ce5_2065c1ee",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-14T20:18:58Z",
+      "side": 1,
+      "message": "I\u0027d prefer calling this \"primary_ec_gpe\" and set it up in all cases (manatee and not).",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3196ac14_658f0239",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-14T20:18:58Z",
+      "side": 1,
+      "message": "I think we can avoid this if we make enough adjustments to acpi_ec_ecdt_probe/acpi_ec_dsdt_probe",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4810c6_621f0379",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-14T20:18:58Z",
+      "side": 1,
+      "message": "We might need to change this to boot_ec_is_ecdt.",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffcb7036_2270a65a",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-14T20:18:58Z",
+      "side": 1,
+      "message": "I\u0027d try doing\n\nprimary_ec_gpe \u003d ec-\u003egpe;\nif (manatee_hyp_domain()) {\n    acpi_ec_free(ec);\n    return;\n}\n\nand do similar change in acpi_ec_ecdt_probe.",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65a8179_2ed959c0",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-14T20:18:58Z",
+      "side": 1,
+      "message": "primary_ec_gpe \u003d ecdt_ptr-\u003egpe;\n  if (manatee_hyp_domain())\n    goto out;",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32283d49_d6191ce8",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-14T20:18:58Z",
+      "side": 1,
+      "message": "I think we might need to move this statement higher.",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6068786c_47a66542",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-14T20:18:58Z",
+      "side": 1,
+      "message": "I think if we do what I suggested above this can be changed to:\n\n    gpe_active \u003d acpi_any_gpe_status_set(primary_ec_gpe);\n    if (gpe_active || !first_ec)\n        return gpe_active;",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75da6655_071f9b6b",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2195,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-14T20:18:58Z",
+      "side": 1,
+      "message": "Do we need all these workqueues if we are not using EC?",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d455e89c_79efaed1",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2253,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-14T20:18:58Z",
+      "side": 1,
+      "message": "I think we could figure out how to not register driver in manatee hypervisor case.",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

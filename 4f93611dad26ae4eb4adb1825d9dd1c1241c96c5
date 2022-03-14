@@ -16,6 +16,24 @@
       "message": "The file mode of mt8195.dtsi is changed.",
       "revId": "4f93611dad26ae4eb4adb1825d9dd1c1241c96c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e6a2cd_01003506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2022-03-14T02:59:29Z",
+      "side": 1,
+      "message": "Thanks for catching. Fixed in PS3.",
+      "parentUuid": "aa7a4b19_2da8251e",
+      "revId": "4f93611dad26ae4eb4adb1825d9dd1c1241c96c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

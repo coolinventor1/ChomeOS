@@ -16,6 +16,24 @@
       "message": "Differ to Evan to approve.  \n\nHi William. \n\nMay I confirm the impact of this CL and the long term plan? since this is kernel change which we suppose may impact multiple devices. Thanks! ",
       "revId": "1745483cc66064a8cc7df93b92edb038aa277bfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58dc2dfa_997a8a5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431657
+      },
+      "writtenOn": "2022-03-14T09:24:24Z",
+      "side": 1,
+      "message": "Hi Henry\n\nYes.  This patch may only impact on the project, which is named by \"Bugzzy\".  It is just a WA for the issue and the reason behind the issue should be found. We are still working on it.",
+      "parentUuid": "6a2429bc_c9c071bd",
+      "revId": "1745483cc66064a8cc7df93b92edb038aa277bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

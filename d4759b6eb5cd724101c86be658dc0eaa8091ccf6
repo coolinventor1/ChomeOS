@@ -45,6 +45,30 @@
       },
       "revId": "d4759b6eb5cd724101c86be658dc0eaa8091ccf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0fc7cc_d39ac3c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-14T19:47:30Z",
+      "side": 1,
+      "message": "Same as always: Problems are reported by 0-day (https://groups.google.com/g/cros-kernel-buildreports), and we are fixing them as they are reported.",
+      "parentUuid": "c9121257_eb8f5e1a",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "d4759b6eb5cd724101c86be658dc0eaa8091ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

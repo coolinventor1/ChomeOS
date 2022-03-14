@@ -33,6 +33,24 @@
       "message": "Backport of upstream commit 6825f17c950ca (\"firmware: smccc: Export both smccc functions\") is probably needed to fix the compile failure.\n",
       "revId": "0f1afa3409e8e226c763c433842b8bbb60feb3e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "079db403_1d71164c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-14T18:12:22Z",
+      "side": 1,
+      "message": "no, that is wrong. Looks like the function isn\u0027t built (anymore ?) for arm targets but used in arm code.",
+      "parentUuid": "a3b05d3a_ae3a524e",
+      "revId": "0f1afa3409e8e226c763c433842b8bbb60feb3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

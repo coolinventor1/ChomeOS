@@ -122,6 +122,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fae0003c_55cb0d47",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-03-14T23:06:43Z",
+      "side": 1,
+      "message": "An update on what Tomasz and I found out today:\n- This skipping is not strongly necessary for now, because if ACPI EC is disabled, `acpi_ec_mark_gpe_for_wake()` does nothing, so this GPE is disabled before going to s2idle (like any normal non-wakeup GPE) and thus will not wake up the hypervisor.\n- On the other hand, this means some discrepancy between manatee and native wrt low-level HW behavior (which might be critical in case of EC). So it might make sense to keep this skipping and also make sure that GPE is enabled in s2idle, i.e. make `acpi_ec_mark_gpe_for_wake()` work for this GPE even if ACPI EC is disabled.\n- With both above approaches this still does not exactly match the native behavior, since we are just skipping the EC GPE instead of dispatching it to appropriate AML methods for wakeup. We\u0027re just lucky that this dispatching seems redundant on the platforms we are currently dealing with.",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6068786c_47a66542",
         "filename": "drivers/acpi/ec.c",
         "patchSetId": 3

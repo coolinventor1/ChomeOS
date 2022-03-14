@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44eec19a_ef4ec5d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-03-14T19:20:27Z",
+      "side": 1,
+      "message": "Can you comment on what the details of the conflict and resolution were? It will help down the road if we end up doing another drm forklift and run into a conflict when applying this patch as a part of that.\n\nI took a look myself, and it looks like commit (5898243ba7acdb83bdeb07c7d83064f9f4c876ea drm/amd/display: Add dsc pre-validation in atomic check) added \u0027static\u0027 to the affected functions, but we haven\u0027t cherry-picked that patch.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "d4759b6eb5cd724101c86be658dc0eaa8091ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9121257_eb8f5e1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-03-14T19:20:27Z",
+      "side": 1,
+      "message": "Is there an effort to clean up compiler warnings going on? Should there be a bug referenced? I\u0027m just wondering the background behind this change. +2 anyways, thanks.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 9
+      },
+      "revId": "d4759b6eb5cd724101c86be658dc0eaa8091ccf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

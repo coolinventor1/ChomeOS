@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aade47e0_7d96d51d",
+        "filename": "arch/x86/include/uapi/asm/kvm_para.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-03-14T09:23:17Z",
+      "side": 1,
+      "message": "Conflicts with MSR_KVM_PREEMPT_COUNT",
+      "revId": "f5aa9a7d1aae5720aa23beae484a85faafa8c8d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

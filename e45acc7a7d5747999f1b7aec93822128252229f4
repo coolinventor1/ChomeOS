@@ -16,6 +16,24 @@
       "message": "Could you please explain why this has to execute on CPU0 and why event can\u0027t be sent directly from acpi_ev_detect_gpe()/acpi_ev_finish_gpe().",
       "revId": "e45acc7a7d5747999f1b7aec93822128252229f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fecec21_e18f3f5c",
+        "filename": "drivers/acpi/osl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-03-14T20:57:30Z",
+      "side": 1,
+      "message": "1. to remove any possibility of sleeping in acpi_bus_generate_netlink_event() in interrupt context, this can\u0027t be executed directly in acpi_ev_detect_gpe()/acpi_ev_finish_gpe()\n2. sending it to CPU0 guarantees in-order GPE event delivery",
+      "parentUuid": "c3e25466_e881cdd4",
+      "revId": "e45acc7a7d5747999f1b7aec93822128252229f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

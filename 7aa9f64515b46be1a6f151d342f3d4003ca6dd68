@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8cd09f_b9af5c6c",
+        "filename": "arch/x86/configs/x86_64_arcvm_defconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-03-14T09:34:26Z",
+      "side": 1,
+      "message": "Did you do:\nmake ${ARCH}_arcvm_defconfig\nmake savedefconfig\nmv defconfig arch/${ARCH}/config/${ARCH}_arcvm_defconfig\n?",
+      "revId": "7aa9f64515b46be1a6f151d342f3d4003ca6dd68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

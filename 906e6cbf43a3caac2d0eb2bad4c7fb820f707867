@@ -39,6 +39,24 @@
       "message": "I think instead of putting a check here we should simply not register the EC driver on hypervisor.",
       "revId": "906e6cbf43a3caac2d0eb2bad4c7fb820f707867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda83dbf_23008a45",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2022-03-14T08:08:19Z",
+      "side": 1,
+      "message": "I think our CrOS EC driver is not registered (CONFIG_CROS_EC) in the hypervisor, but this is generic code for any EC that is always compiled in? \n\nI don\u0027t see any way to turn this code off, so maybe we need a new flag after all.",
+      "parentUuid": "5f83aeda_a98163a5",
+      "revId": "906e6cbf43a3caac2d0eb2bad4c7fb820f707867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

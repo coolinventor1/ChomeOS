@@ -99,6 +99,24 @@
       "parentUuid": "cda83dbf_23008a45",
       "revId": "906e6cbf43a3caac2d0eb2bad4c7fb820f707867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e15bb2_56f04254",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-03-14T12:38:58Z",
+      "side": 1,
+      "message": "Just to give more context: there used to be CONFIG_ACPI_EC option in mainline a long time go, but it was removed in the following commit:\n\n```\ncommit 8950d89acaa8c353869e681772479d7955ae6f7a\nAuthor: Bjorn Helgaas \u003cbjorn.helgaas@hp.com\u003e\nDate:   Wed Nov 5 16:18:03 2008 -0700\n\n    ACPI: remove CONFIG_ACPI_EC\n    \n    Remove CONFIG_ACPI_EC.  It was always set the same as CONFIG_ACPI,\n    and it had no menu label, so there was no way to set it to anything\n    other than \"y\".\n    \n    Per section 6.5.4 of the ACPI 3.0b specification,\n    \n        OSPM must make Embedded Controller operation regions, accessed\n        via the Embedded Controllers described in ECDT, available before\n        executing any control method.\n    \n    The ECDT table is optional, but if it is present, the above text\n    means that the EC it describes is a required part of the ACPI\n    subsystem, so CONFIG_ACPI_EC\u003dn wouldn\u0027t make sense.\n```",
+      "parentUuid": "4d1516b3_699f5b9b",
+      "revId": "906e6cbf43a3caac2d0eb2bad4c7fb820f707867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

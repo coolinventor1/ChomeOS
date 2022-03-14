@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e31177_d1c8796a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-03-14T05:21:48Z",
+      "side": 1,
+      "message": "drop this one:\nfromlist patches:\nCL:3521261, CL:3521262",
+      "revId": "1ef544ea33d98843d5e5947c809488af4ebb83e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

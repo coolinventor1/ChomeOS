@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd2fdfa_2cce3c93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-14T23:14:48Z",
+      "side": 1,
+      "message": "Doesn\u0027t it describe both revision 3 and revision 4? AKA I think it works for both CRD 1.0 and CRD 2.0, right? Probably nobody really cares about CRD 1.0 but might as well make it work?\n\nSaid another way, I don\u0027t think there are big differences between CRD 1.0 and CRD 2.0.",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "6f7726e809abc4247760463f837522e1fd072c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

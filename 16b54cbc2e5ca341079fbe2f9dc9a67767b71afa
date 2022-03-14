@@ -16,6 +16,24 @@
       "message": "Why __visible? I don\u0027t think it makes sense for static variables.",
       "revId": "16b54cbc2e5ca341079fbe2f9dc9a67767b71afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bfdf9a4_b144d048",
+        "filename": "arch/x86/kernel/kvm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-03-14T09:29:48Z",
+      "side": 1,
+      "message": "ACK.",
+      "parentUuid": "fbc335ae_a881d176",
+      "revId": "16b54cbc2e5ca341079fbe2f9dc9a67767b71afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

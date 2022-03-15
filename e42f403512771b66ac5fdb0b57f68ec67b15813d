@@ -16,6 +16,24 @@
       "message": "Hi,\n\nDid you want me to review the series?  We have a public mailing list \u003cchrome-platform@lists.linux.dev\u003e, we should review your code there if you wouldn\u0027t mind.",
       "revId": "e42f403512771b66ac5fdb0b57f68ec67b15813d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409e94ed_8552f004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1478788
+      },
+      "writtenOn": "2022-03-15T16:23:57Z",
+      "side": 1,
+      "message": "yeah, was wondering if this was worth an internal review before sending it out, I\u0027m familiar with the upstreaming process this is the first I do for ChromeOS. Should I send these to the list directly? (git send-email and after removing the gerrit tags etc...)",
+      "parentUuid": "ce001ef8_1edf9730",
+      "revId": "e42f403512771b66ac5fdb0b57f68ec67b15813d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

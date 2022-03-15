@@ -34,6 +34,24 @@
       "parentUuid": "bd9eef9a_d5ebdca5",
       "revId": "c29e4cd3633addd6b93099bdd50f19d1e514f5d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03008a80_bbe8bb9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-03-15T15:57:28Z",
+      "side": 1,
+      "message": "Yes, that is what Aaron meant is that once it lands in SOF we can send to alsa to mark as from list. Anything directly from the SOF repo is CHROMIUM as it does not directly feed into mainline linux. Is there an issue with just sending the patch now that it has landed in SOF to the mailing list so we can get it marked as FROMLIST?",
+      "parentUuid": "527168f3_aad4088f",
+      "revId": "c29e4cd3633addd6b93099bdd50f19d1e514f5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

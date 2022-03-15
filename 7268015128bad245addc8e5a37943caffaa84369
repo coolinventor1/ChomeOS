@@ -160,6 +160,76 @@
       },
       "revId": "7268015128bad245addc8e5a37943caffaa84369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4780e80_995c61c8",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-15T00:31:44Z",
+      "side": 1,
+      "message": "Ah, I think you just forgot to take away the TODO?",
+      "parentUuid": "3cb6e1f6_21f543ec",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 39
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c269797c_37c2d8ca",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-15T00:31:44Z",
+      "side": 1,
+      "message": "Should this be `AP_FLASH_WP_L`? I remember Mike changed the polarity on Herobrine with all his stuff which is why on herobrine we _don\u0027t_ have the `_L` (but we had it on trogdor).\n\nFrom my quick reading of schematics, I\u0027m going to guess that they are doing the same as herobrine (AKA it\u0027s _not_ active low) but they just forgot to update the schematics net name. Might be worth mentioning this in comments.\n\nIf you go to the Cr50 console you should be able to toggle WP (`wp ena` and `wp dis`) then go to the AP and do `crossystem  | grep wp`. Should see `0` when DP is forced disabled and `1` when it\u0027s enabled.",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 17
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108be7af_70ba6cd4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-15T00:31:44Z",
+      "side": 1,
+      "message": "The line has two names. I think `SD_CARD_DET_CONN` is a better choice here?",
+      "range": {
+        "startLine": 223,
+        "startChar": 6,
+        "endLine": 223,
+        "endChar": 16
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

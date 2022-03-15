@@ -68,6 +68,23 @@
       "message": "\n-- arm_smccc_1_1_get_conduit is referenced in proc-v7-bugs.c  build controlled by CONFIG_CPU_V7\n-- arm_smccc_1_1_get_conduit is defined in smccc.c  build  controlled by CONFIG_HAVE_ARM_SMCCC_DISCOVERY\n\n-- from these makefiles:\n\ndrivers/firmware/smccc/Makefile:obj-$(CONFIG_HAVE_ARM_SMCCC_DISCOVERY)  +\u003d smccc.o\narch/arm/mm/Makefile:obj-$(CONFIG_CPU_V7)               +\u003d proc-v7.o proc-v7-bugs.o\n\n\n-- non-chromeos local allmodconfig build:\nproc-v7-bugs.o  NOT built.  verified local .config does not show CONFIG_CPU_V7\nsmccc.o built.  verified local .config shows CONFIG_HAVE_ARM_SMCCC_DISCOVERY\n\n-- chromeos build:\nproc-v7-bugs.o  built because it\u0027s failing to find symbol\nsmccc.o  likely not built I don\u0027t see it in the logs, and it\u0027s failing to find it.\n\n\narm_smccc_1_1_get_conduit was moved from drivers/firmware/psci/psci.c to\n drivers/firmware/smccc/smccc.c  way back in:\n5e730f80c7dd sudeep.holla@arm.com      2020-09-01  UPSTREAM: firmware: smccc: Refactor SMCCC specific bits into separate file\n\n\n\nso chromeos likely has:  CONFIG_CPU_V7   but not CONFIG_HAVE_ARM_SMCCC_DISCOVERY\n\n\nlikely cause:\nsmccc.c was never build on chromeos, and still is not.\nproc-v7-bugs added references to it through the update, and expects that it should still live where upstream\n    has the function which is:  drivers/firmware/psci/psci.c\n\nthe latest patchset update delivers that function into drivers/firmware/psci/psci.c here:\n26171b016b40 mark.rutland@arm.com      2022-03-11  arm/arm64: smccc/psci: add arm_smccc_1_1_get_conduit()\n\nbut we got the same patch much earlier as:\n33e79b6f30ca mark.rutland@arm.com      2020-09-01  UPSTREAM: arm/arm64: smccc/psci: add arm_smccc_1_1_get_conduit()                         \n\nwhich that same cherry-pick set  immediately moved it off to smccc.c where it continues to lives today:\n5e730f80c7dd sudeep.holla@arm.com      2020-09-01  UPSTREAM: firmware: smccc: Refactor SMCCC specific bits into separate file\n\n",
       "revId": "0f1afa3409e8e226c763c433842b8bbb60feb3e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b30c3c5e_a9226831",
+        "filename": "arch/arm/mm/proc-v7-bugs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-15T19:24:45Z",
+      "side": 1,
+      "message": "This code (line 156 to 159) needs to be dropped. Don\u0027t ask why, but that will solve the problem.\nOk, long story: With the code dropped, spectre_v2_get_cpu_fw_mitigation_state() returns VULNERABLE (hardcoded), line 162 always matches, and the rest of the case statement is optimized away.",
+      "revId": "0f1afa3409e8e226c763c433842b8bbb60feb3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

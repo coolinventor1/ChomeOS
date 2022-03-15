@@ -1038,7 +1038,6 @@ static void hci_req_add_set_adv_filter_enable(struct hci_request *req,
 		msft_req_add_set_filter_enable(req, enable);
 		break;
 	default:
-		clear_bit(SUSPEND_SET_ADV_FILTER, hdev->suspend_tasks);
 		return;
 	}
 

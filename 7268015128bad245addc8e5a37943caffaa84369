@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef379c27_8e414365",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T19:39:29Z",
+      "side": 1,
+      "message": "yeah, I was doubting about that one, change it to \u0027sc7280-herobrine-crd\u0027",
+      "parentUuid": "bb1b75d3_034621bc",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a654f0c5_fc12e916",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-15T00:09:30Z",
       "side": 1,
       "message": "3+",
+      "range": {
+        "startLine": 3,
+        "startChar": 14,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038834ae_11a83ac1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T19:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a654f0c5_fc12e916",
       "range": {
         "startLine": 3,
         "startChar": 14,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "919ad27a_92914b36",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T19:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4f80fe4_69ea64c9",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e6f6240_9f6fa526",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-15T00:09:30Z",
       "side": 1,
       "message": "This looks wrong. I see `PP3300_FP_TP` going to the trackpad connector on crd. L18B is powering the pins on the SoC. They don\u0027t turn off, but if they did I think they\u0027d be powered on by the i2c controller.\n\nAh, I see. `PP3300_FP_TP` is actually a regulator parented by `PP3300_A` but automatically \"enabled\" (via an EN line) by L18B. So I _guess_ it\u0027s not totally wrong and probably not causing a bug, but it\u0027s confusing.\n\nOh. ...and in herobrine, I guess it\u0027s somewhat similar, we just don\u0027t really model it. On herobrine the power is actually `PP3300_TP` which is _also_ \"enabled\" by L18B. On herobrine I guess the regulator is sourced by `PP3300_Z1` which is just what herobrine calls `PP3300_A`.\n\nIt doesn\u0027t _really_ matter, but I suggest: match herobrine-r1 here and use `pp3300_z1`.",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5195ea3_46c7d6ea",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T19:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e6f6240_9f6fa526",
       "range": {
         "startLine": 47,
         "startChar": 17,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e91ae537_b5679b96",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T19:39:29Z",
+      "side": 1,
+      "message": "I wasn\u0027t aware it\u0027s the exactly same model as on herobrine. In any case it is probed now with the right regulator (see below).",
+      "parentUuid": "9dfeb7be_3376c4ed",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49929deb_507798aa",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-03-15T00:09:30Z",
       "side": 1,
       "message": "Are you sure this is right? Doesn\u0027t match herobrine. In the CRD schematics I think this is `VREG_EDP_3P3` which goes to pin 138 on the connector to qcard.\n\nThat regulator is enabled by the gpio `EN_PP3300_DX_EDP` (same as herobrine) and the regulator has a source of `PP3300_A`.\n\nI guess this could also explain why CRD touch has been broken a bunch?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ed5c98_ddcff4e7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T19:39:29Z",
+      "side": 1,
+      "message": "Indeed, I took this from the CRD file without revisiting the regulator. With `\u0026pp3300_left_in_mlb` (the herobrine name for `vreg_edp_3p3`) the touchscreen boots!",
+      "parentUuid": "49929deb_507798aa",
       "range": {
         "startLine": 70,
         "startChar": 2,
@@ -211,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cda8c310_be0636b9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T19:39:29Z",
+      "side": 1,
+      "message": "`ccd open` on my CRD doesn\u0027t actually unlock CCD. Leaving this open for now.",
+      "parentUuid": "c269797c_37c2d8ca",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 17
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "108be7af_70ba6cd4",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
         "patchSetId": 1
@@ -222,6 +390,30 @@
       "writtenOn": "2022-03-15T00:31:44Z",
       "side": 1,
       "message": "The line has two names. I think `SD_CARD_DET_CONN` is a better choice here?",
+      "range": {
+        "startLine": 223,
+        "startChar": 6,
+        "endLine": 223,
+        "endChar": 16
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e033f04c_6c08bd42",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T19:39:29Z",
+      "side": 1,
+      "message": "unfortunately it\u0027s not the name on the compression connector side, but agreed it\u0027s a better choice.",
+      "parentUuid": "108be7af_70ba6cd4",
       "range": {
         "startLine": 223,
         "startChar": 6,

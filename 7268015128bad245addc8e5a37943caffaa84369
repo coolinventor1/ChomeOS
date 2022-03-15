@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1b75d3_034621bc",
+        "filename": "arch/arm64/boot/dts/qcom/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-15T00:09:30Z",
+      "side": 1,
+      "message": "I\u0027d be tempted to call this \"sc7280-herobrine-crd\" since it\u0027s a subclass of the herobrine \"baseboard\", AKA it includes the herobrine dtsi file.",
+      "range": {
+        "startLine": 81,
+        "startChar": 27,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a654f0c5_fc12e916",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-15T00:09:30Z",
+      "side": 1,
+      "message": "3+",
+      "range": {
+        "startLine": 3,
+        "startChar": 14,
+        "endLine": 3,
+        "endChar": 17
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f80fe4_69ea64c9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-15T00:09:30Z",
+      "side": 1,
+      "message": "Fixed now, right?",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6f6240_9f6fa526",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-15T00:09:30Z",
+      "side": 1,
+      "message": "This looks wrong. I see `PP3300_FP_TP` going to the trackpad connector on crd. L18B is powering the pins on the SoC. They don\u0027t turn off, but if they did I think they\u0027d be powered on by the i2c controller.\n\nAh, I see. `PP3300_FP_TP` is actually a regulator parented by `PP3300_A` but automatically \"enabled\" (via an EN line) by L18B. So I _guess_ it\u0027s not totally wrong and probably not causing a bug, but it\u0027s confusing.\n\nOh. ...and in herobrine, I guess it\u0027s somewhat similar, we just don\u0027t really model it. On herobrine the power is actually `PP3300_TP` which is _also_ \"enabled\" by L18B. On herobrine I guess the regulator is sourced by `PP3300_Z1` which is just what herobrine calls `PP3300_A`.\n\nIt doesn\u0027t _really_ matter, but I suggest: match herobrine-r1 here and use `pp3300_z1`.",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dfeb7be_3376c4ed",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-15T00:09:30Z",
+      "side": 1,
+      "message": "I\u0027m confused about this. This same panel / touchscreen probes on herobrine, doesn\u0027t it?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 37
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49929deb_507798aa",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-15T00:09:30Z",
+      "side": 1,
+      "message": "Are you sure this is right? Doesn\u0027t match herobrine. In the CRD schematics I think this is `VREG_EDP_3P3` which goes to pin 138 on the connector to qcard.\n\nThat regulator is enabled by the gpio `EN_PP3300_DX_EDP` (same as herobrine) and the regulator has a source of `PP3300_A`.\n\nI guess this could also explain why CRD touch has been broken a bunch?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb6e1f6_21f543ec",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-crd.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-15T00:09:30Z",
+      "side": 1,
+      "message": "Do you want help with this?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 39
+      },
+      "revId": "7268015128bad245addc8e5a37943caffaa84369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

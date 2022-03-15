@@ -22,6 +22,30 @@
       },
       "revId": "6f7726e809abc4247760463f837522e1fd072c03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9535a6cf_709b92c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T19:39:05Z",
+      "side": 1,
+      "message": "I don\u0027t know anything about CRD 1.0, but it seems you do, I changed it to mention both.",
+      "parentUuid": "3cd2fdfa_2cce3c93",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "6f7726e809abc4247760463f837522e1fd072c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

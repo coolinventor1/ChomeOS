@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289b5986_eb05f049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-15T22:46:27Z",
+      "side": 1,
+      "message": "Seems good to me. Ideally we\u0027d figure out the flash_wp_l thing and then send it out?",
+      "revId": "d1d790e51e195eb1c27b0207fed42cd2d7651b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

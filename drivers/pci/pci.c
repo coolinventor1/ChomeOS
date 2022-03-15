@@ -1541,6 +1541,9 @@ static void pci_save_ltr_state(struct pci_dev *dev)
 	/* Some broken devices only support dword access to LTR */
 	cap = &save_state->cap.data[0];
 	pci_read_config_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, cap);
+
+	if (dev->dev_flags & PCI_DEV_FLAGS_DISABLE_LTR_FOR_SUSPEND)
+		pcie_capability_clear_word(dev, PCI_EXP_DEVCTL2, PCI_EXP_DEVCTL2_LTR_EN);
 }
 
 static void pci_restore_ltr_state(struct pci_dev *dev)
@@ -1557,6 +1560,9 @@ static void pci_restore_ltr_state(struct pci_dev *dev)
 	/* Some broken devices only support dword access to LTR */
 	cap = &save_state->cap.data[0];
 	pci_write_config_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, *cap);
+
+	if (dev->dev_flags & PCI_DEV_FLAGS_DISABLE_LTR_FOR_SUSPEND)
+		pcie_capability_set_word(dev, PCI_EXP_DEVCTL2, PCI_EXP_DEVCTL2_LTR_EN);
 }
 
 /**

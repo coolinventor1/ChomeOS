@@ -16,6 +16,24 @@
       "message": "you need to update this to the \"am from\" format and add the link to the alsa mailing list posting",
       "revId": "c29e4cd3633addd6b93099bdd50f19d1e514f5d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527168f3_aad4088f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2022-03-15T15:43:23Z",
+      "side": 1,
+      "message": "Hi Curtis,\n\nDo you mean I have to send the required patch to alsa mailing list by myself?\nIf yes, it\u0027s ok for this patch.\n\nBut for 3513136, there are some other changes before it.\nI think it\u0027s not a good idea to sent the only patch to mailing list.\n\nMaybe we should use CHROMIUM instead of FROMLIST at this moment.\nIs it ok for you?",
+      "parentUuid": "bd9eef9a_d5ebdca5",
+      "revId": "c29e4cd3633addd6b93099bdd50f19d1e514f5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

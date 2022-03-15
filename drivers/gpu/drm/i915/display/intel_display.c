@@ -1666,7 +1666,7 @@ static void intel_pre_plane_update(struct intel_atomic_state *state,
 		intel_atomic_get_new_crtc_state(state, crtc);
 	enum pipe pipe = crtc->pipe;
 
-	intel_drrs_disable(old_crtc_state);
+	intel_drrs_deactivate(old_crtc_state);
 
 	intel_psr_pre_plane_update(state, crtc);
 
@@ -1751,6 +1751,8 @@ static void intel_pre_plane_update(struct intel_atomic_state *state,
 	 */
 	if (old_crtc_state->uapi.async_flip && !new_crtc_state->uapi.async_flip)
 		intel_crtc_async_flip_disable_wa(state, crtc);
+
+	intel_drrs_activate(new_crtc_state);
 }
 
 static void intel_crtc_disable_planes(struct intel_atomic_state *state,
@@ -3487,8 +3489,6 @@ static void intel_set_transcoder_timings(const struct intel_crtc_state *crtc_sta
 	    (pipe == PIPE_B || pipe == PIPE_C))
 		intel_de_write(dev_priv, VTOTAL(pipe),
 		               intel_de_read(dev_priv, VTOTAL(cpu_transcoder)));
-
-	intel_drrs_enable(new_crtc_state);
 }
 
 static void intel_set_pipe_src_size(const struct intel_crtc_state *crtc_state)

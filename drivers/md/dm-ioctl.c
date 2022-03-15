@@ -455,6 +455,23 @@ static struct mapped_device *dm_hash_rename(struct dm_ioctl *param,
 		return ERR_PTR(-ENXIO);
 	}
 
+	if (!strcmp(new, "__set_deleting__")) {
+		void *out = ERR_PTR(-EINVAL);
+		/*
+		 * We're using our special name to set the deleting flag which
+		 * only works after initiating a deferred remove
+		 */
+		if (test_bit(DMF_DEFERRED_REMOVE, &hc->md->flags)) {
+			set_bit(DMF_DELETING, &hc->md->flags);
+			out = hc->md;
+		}
+
+		dm_put(hc->md);
+		up_write(&_hash_lock);
+		kfree(new_data);
+		return out;
+	}
+
 	/*
 	 * Does this device already have a uuid?
 	 */

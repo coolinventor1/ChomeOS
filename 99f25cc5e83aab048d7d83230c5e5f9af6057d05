@@ -16,6 +16,24 @@
       "message": "Please discuss further on the bug why this is necessary. Is there an alternative that doesn\u0027t require adding a downstream patch?",
       "revId": "99f25cc5e83aab048d7d83230c5e5f9af6057d05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba2853f_bb2fa745",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516803
+      },
+      "writtenOn": "2022-03-15T10:28:42Z",
+      "side": 1,
+      "message": "Hi Drew,\ngfxoff feature is still under development and not working as expected. If enabled now, it triggers in crashes/reboots/hangs and hence UI doesn\u0027t come up. Plan is to revert this temporary patch before 4/4 and get the actual patches pushed to chrome repo.\nPlease let me know if there are any concerns.",
+      "parentUuid": "c0e1f578_cd8cf752",
+      "revId": "99f25cc5e83aab048d7d83230c5e5f9af6057d05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

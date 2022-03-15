@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2416a12f_c47df31f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-crd.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T22:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9613469_05ef1a46",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "0a5296b1be01b660df1e6567ea7757d58ec4e6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78f23d93_97e4bdf0",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-15T22:12:54Z",
       "side": 1,
       "message": "Remove TODO",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 39
+      },
+      "revId": "0a5296b1be01b660df1e6567ea7757d58ec4e6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01339ee6_dcd007ac",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-crd.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-03-15T22:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78f23d93_97e4bdf0",
       "range": {
         "startLine": 94,
         "startChar": 0,

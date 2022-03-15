@@ -85,6 +85,24 @@
       "message": "This code (line 156 to 159) needs to be dropped. Don\u0027t ask why, but that will solve the problem.\nOk, long story: With the code dropped, spectre_v2_get_cpu_fw_mitigation_state() returns VULNERABLE (hardcoded), line 162 always matches, and the rest of the case statement is optimized away.",
       "revId": "0f1afa3409e8e226c763c433842b8bbb60feb3e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0d0ffe_d5310b84",
+        "filename": "arch/arm/mm/proc-v7-bugs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-15T19:27:04Z",
+      "side": 1,
+      "message": "You\u0027ll need to drop line 154 as well because it is now unused.",
+      "parentUuid": "b30c3c5e_a9226831",
+      "revId": "0f1afa3409e8e226c763c433842b8bbb60feb3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

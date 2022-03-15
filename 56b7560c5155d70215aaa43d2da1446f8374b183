@@ -34,6 +34,24 @@
       "parentUuid": "e856533a_5dc4b825",
       "revId": "56b7560c5155d70215aaa43d2da1446f8374b183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "480b4304_2366cd31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-03-15T06:28:03Z",
+      "side": 1,
+      "message": "Thanks for the patch, Tommy.\nThis modification shall go through upstream process.\nI\u0027m checking whether there\u0027s any other impact by this change internally.",
+      "parentUuid": "d13ff578_7a05f1f5",
+      "revId": "56b7560c5155d70215aaa43d2da1446f8374b183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

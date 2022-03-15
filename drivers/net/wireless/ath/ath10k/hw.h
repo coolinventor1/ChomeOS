@@ -636,6 +636,7 @@ struct ath10k_hw_params {
 
 	/* WAR - Delay the unmapping of the buffer */
 	bool delay_unmap_buffer;
+	bool hw_restart_disconnect;
 };
 
 struct htt_rx_desc;

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ac9817_e87476a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536792
+      },
+      "writtenOn": "2022-03-15T21:06:45Z",
+      "side": 1,
+      "message": "1. yes, now we don\u0027t have ECDT table but it should be handled. Fixed in the new version.\n2. Unbound `struct acpi_ec` instances e.g. `first_ec \u003d\u003d NULL` helps us to skip in EC external API functions if EC isn\u0027t present on system. No ideal but works for now.",
+      "parentUuid": "b4c9097f_b6a34c00",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb694ce5_2065c1ee",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b013d82d_745de848",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1609,
+      "author": {
+        "id": 1536792
+      },
+      "writtenOn": "2022-03-15T21:06:45Z",
+      "side": 1,
+      "message": "Because in new version I skipped in acpi_ec_ecdt_probe/acpi_ec_dsdt_probe this is not needed anymore.",
+      "parentUuid": "3196ac14_658f0239",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c4810c6_621f0379",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-03-14T20:18:58Z",
       "side": 1,
       "message": "We might need to change this to boot_ec_is_ecdt.",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ac1ed5_a3fae5b6",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1536792
+      },
+      "writtenOn": "2022-03-15T21:06:45Z",
+      "side": 1,
+      "message": "Good point. Option to improve in the future.",
+      "parentUuid": "6c4810c6_621f0379",
       "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +243,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f075cb13_be2388a2",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2195,
+      "author": {
+        "id": 1536792
+      },
+      "writtenOn": "2022-03-15T21:06:45Z",
+      "side": 1,
+      "message": "We don\u0027t need. Fixed in the new version.",
+      "parentUuid": "75da6655_071f9b6b",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d455e89c_79efaed1",
@@ -202,6 +274,24 @@
       "writtenOn": "2022-03-14T20:18:58Z",
       "side": 1,
       "message": "I think we could figure out how to not register driver in manatee hypervisor case.",
+      "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e02d87b_cbe5991a",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2253,
+      "author": {
+        "id": 1536792
+      },
+      "writtenOn": "2022-03-15T21:06:45Z",
+      "side": 1,
+      "message": "for now I skipped at the beginning of this function.",
+      "parentUuid": "d455e89c_79efaed1",
       "revId": "cf63826491b10345efd627e80e36fffc18b2fdd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

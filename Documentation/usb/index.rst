@@ -30,6 +30,7 @@ USB support
 
     usb-help
     text_files
+    dbc_raw
 
 .. only::  subproject and html
 

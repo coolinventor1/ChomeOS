@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abba18d0_5be5a1a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-16T16:18:08Z",
+      "side": 1,
+      "message": "Error is as cryptic as usual.\n\nPanic: Required variable \"typec.dutTbtPort\" not supplied via -var or -varsfile\n\nRetrying.\n",
+      "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

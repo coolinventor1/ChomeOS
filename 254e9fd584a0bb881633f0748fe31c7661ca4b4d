@@ -128,6 +128,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc90bb1_999c41c6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-03-16T10:03:20Z",
+      "side": 1,
+      "message": "It this dependency not defined here, should be defined for each driver using SMMU.",
+      "parentUuid": "b887e7a6_c3a98419",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4af5df6a_09cef7b5",
@@ -293,6 +311,24 @@
       "writtenOn": "2022-03-07T12:52:44Z",
       "side": 1,
       "message": "where memory region of ICP FW is mentioned? Any specific reason for not fixing the ICP FW memory phys address?",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6157ccc9_5deaf228",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-03-16T10:03:20Z",
+      "side": 1,
+      "message": "Region (iova-mem-region-firmware) is mentioned above in ICP.\nBecause, no any specific reason requiring to be on fixed address.",
+      "parentUuid": "75b0014f_4a6bf5e4",
       "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

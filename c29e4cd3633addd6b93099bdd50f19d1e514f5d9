@@ -52,6 +52,24 @@
       "parentUuid": "527168f3_aad4088f",
       "revId": "c29e4cd3633addd6b93099bdd50f19d1e514f5d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9b9ec4_16f1be14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2022-03-16T01:25:03Z",
+      "side": 1,
+      "message": "I only applied these two patches on my platform and it works well.\n\nIf I only send these two patches to mailing list, the history of mt8195.c will be changed. The history in topic/sof-dev will be different from ALSA maintainer\u0027s branch. I\u0027m not sure if it\u0027s ok.",
+      "parentUuid": "03008a80_bbe8bb9b",
+      "revId": "c29e4cd3633addd6b93099bdd50f19d1e514f5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

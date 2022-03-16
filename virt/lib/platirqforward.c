@@ -81,11 +81,10 @@ static irqreturn_t plat_irq_forward_handler_edge(int irq, void *data)
 	return IRQ_HANDLED;
 }
 
-static int plat_irq_forward_set_level_trigger(void *data,
+static int plat_irq_forward_set_level_trigger(int32_t fd,
 		uint32_t irq_number_host,
 		struct plat_irq_forward_level_triggered *level)
 {
-	int32_t fd = *(int32_t *)data;
 	struct eventfd_ctx *trigger;
 	int ret;
 
@@ -122,11 +121,9 @@ static int plat_irq_forward_set_level_trigger(void *data,
 	return 0;
 }
 
-static int plat_irq_forward_set_level_unmask(void *data,
+static int plat_irq_forward_set_level_unmask(int32_t fd,
 		struct plat_irq_forward_level_triggered *level)
 {
-	int32_t fd = *(int32_t *)data;
-
 	if (fd >= 0)
 		return plat_irq_forward_irqfd_enable(
 				plat_irq_forward_unmask_handler_level,
@@ -134,11 +131,10 @@ static int plat_irq_forward_set_level_unmask(void *data,
 	return -1;
 }
 
-static int plat_irq_forward_set_edge_trigger(void *data,
+static int plat_irq_forward_set_edge_trigger(int32_t fd,
 		uint32_t irq_number_host,
 		struct plat_irq_forward_edge_triggered *edge)
 {
-	int32_t fd = *(int32_t *)data;
 	struct eventfd_ctx *trigger;
 	int ret;
 
@@ -179,7 +175,7 @@ static int plat_irq_forward_set_edge_trigger(void *data,
 }
 
 
-int platform_set_irqs_ioctl_level_trigger(uint32_t irq_number_host, void *data)
+int platform_set_irqs_ioctl_level_trigger(uint32_t irq_number_host, int32_t fd)
 {
 	struct plat_irq_forward_level_triggered *level_irq = kzalloc(
 		sizeof(struct plat_irq_forward_level_triggered), GFP_KERNEL);
@@ -191,11 +187,11 @@ int platform_set_irqs_ioctl_level_trigger(uint32_t irq_number_host, void *data)
 	level_irq->is_masked = true;
 	list_add(&(level_irq->list), &level_triggered_irqs);
 
-	return plat_irq_forward_set_level_trigger(data, irq_number_host,
+	return plat_irq_forward_set_level_trigger(fd, irq_number_host,
 						  level_irq);
 }
 
-int platform_set_irqs_ioctl_level_unmask(uint32_t irq_number_host, void *data)
+int platform_set_irqs_ioctl_level_unmask(uint32_t irq_number_host, int32_t fd)
 {
 	struct list_head *position = NULL;
 	struct plat_irq_forward_level_triggered *level_irq = NULL;
@@ -206,14 +202,14 @@ int platform_set_irqs_ioctl_level_unmask(uint32_t irq_number_host, void *data)
 				       struct plat_irq_forward_level_triggered,
 				       list);
 		if (level_irq->irq_num == irq_number_host)
-			return plat_irq_forward_set_level_unmask(data,
+			return plat_irq_forward_set_level_unmask(fd,
 								 level_irq);
 	}
 
 	return -1;
 }
 
-int platform_set_irqs_ioctl_edge_trigger(uint32_t irq_number_host, void *data)
+int platform_set_irqs_ioctl_edge_trigger(uint32_t irq_number_host, int32_t fd)
 {
 	struct plat_irq_forward_edge_triggered *edge_irq = kzalloc(
 		sizeof(struct plat_irq_forward_edge_triggered), GFP_KERNEL);
@@ -223,13 +219,13 @@ int platform_set_irqs_ioctl_edge_trigger(uint32_t irq_number_host, void *data)
 	edge_irq->irq_num = irq_number_host;
 	list_add(&(edge_irq->list), &edge_triggered_irqs);
 
-	return plat_irq_forward_set_edge_trigger(data, irq_number_host,
+	return plat_irq_forward_set_edge_trigger(fd, irq_number_host,
 						 edge_irq);
 }
 
 int plat_irq_forward_ioctl(void *device_data, unsigned long arg)
 {
-	u8 *data = NULL;
+	int32_t fd;
 	unsigned long minsz;
 	struct plat_irq_forward_set hdr;
 
@@ -238,25 +234,24 @@ int plat_irq_forward_ioctl(void *device_data, unsigned long arg)
 	if (copy_from_user(&hdr, (void __user *)arg, minsz))
 		return -EFAULT;
 
-	data = memdup_user((void __user *)(arg + minsz), sizeof(int32_t));
-	if (IS_ERR(data))
-		return PTR_ERR(data);
+	if (copy_from_user(&fd, (void __user *)(arg + minsz),
+			   sizeof(int32_t)))
+		return -EFAULT;
 
 	switch (hdr.action_flags) {
 	case PLAT_IRQ_FORWARD_SET_LEVEL_TRIGGER_EVENTFD:
 		return platform_set_irqs_ioctl_level_trigger(
-				hdr.irq_number_host, data);
+				hdr.irq_number_host, fd);
 	case PLAT_IRQ_FORWARD_SET_LEVEL_UNMASK_EVENTFD:
 		return platform_set_irqs_ioctl_level_unmask(
-				hdr.irq_number_host, data);
+				hdr.irq_number_host, fd);
 	case PLAT_IRQ_FORWARD_SET_EDGE_TRIGGER:
 		return platform_set_irqs_ioctl_edge_trigger(
-				hdr.irq_number_host, data);
+				hdr.irq_number_host, fd);
 	default:
 		return -EINVAL;
 	}
 
-	kfree(data);
 	return 0;
 }
 

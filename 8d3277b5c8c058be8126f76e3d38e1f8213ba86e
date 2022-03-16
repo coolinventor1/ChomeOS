@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3e325d_8aa60b81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-03-16T02:18:44Z",
+      "side": 1,
+      "message": "Now, the merge is approved so Auto-Submit +1",
+      "revId": "8d3277b5c8c058be8126f76e3d38e1f8213ba86e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

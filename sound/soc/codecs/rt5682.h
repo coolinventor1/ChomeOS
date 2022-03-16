@@ -1424,7 +1424,12 @@ enum {
 	RT5682_CLK_SEL_I2S2_ASRC,
 };
 
-#define RT5682_NUM_SUPPLIES 3
+enum {
+	RT5682_SUPPLY_AVDD = 0,
+	RT5682_SUPPLY_MICVDD,
+	RT5682_SUPPLY_VBAT,
+	RT5682_NUM_SUPPLIES,
+};
 
 struct rt5682_priv {
 	struct snd_soc_component *component;

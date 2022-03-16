@@ -120,8 +120,21 @@ static struct snd_soc_dai_driver rt5682_dai[] = {
 static void rt5682_i2c_disable_regulators(void *data)
 {
 	struct rt5682_priv *rt5682 = data;
+	int ret = 0;
 
-	regulator_bulk_disable(ARRAY_SIZE(rt5682->supplies), rt5682->supplies);
+	ret = regulator_disable(rt5682->supplies[RT5682_SUPPLY_AVDD].consumer);
+	if (ret)
+		dev_err(rt5682->component->dev, "Failed to disable supply AVDD: %d\n", ret);
+	usleep_range(1000, 1500);
+
+	ret = regulator_disable(rt5682->supplies[RT5682_SUPPLY_MICVDD].consumer);
+	if (ret)
+		dev_err(rt5682->component->dev, "Failed to disable supply MICVDD: %d\n", ret);
+	usleep_range(1000, 1500);
+
+	ret = regulator_disable(rt5682->supplies[RT5682_SUPPLY_VBAT].consumer);
+	if (ret)
+		dev_err(rt5682->component->dev, "Failed to disable supply VBAT: %d\n", ret);
 }
 
 static int rt5682_i2c_probe(struct i2c_client *i2c,
@@ -169,10 +182,23 @@ static int rt5682_i2c_probe(struct i2c_client *i2c,
 	if (ret)
 		return ret;
 
-	ret = regulator_bulk_enable(ARRAY_SIZE(rt5682->supplies),
-				    rt5682->supplies);
+	ret = regulator_enable(rt5682->supplies[RT5682_SUPPLY_VBAT].consumer);
 	if (ret) {
-		dev_err(&i2c->dev, "Failed to enable supplies: %d\n", ret);
+		dev_err(&i2c->dev, "Failed to enable supply VBAT: %d\n", ret);
+		return ret;
+	}
+	usleep_range(1000, 1500);
+
+	ret = regulator_enable(rt5682->supplies[RT5682_SUPPLY_MICVDD].consumer);
+	if (ret) {
+		dev_err(&i2c->dev, "Failed to enable supply MICVDD: %d\n", ret);
+		return ret;
+	}
+	usleep_range(1000, 1500);
+
+	ret = regulator_enable(rt5682->supplies[RT5682_SUPPLY_AVDD].consumer);
+	if (ret) {
+		dev_err(&i2c->dev, "Failed to enable supply AVDD: %d\n", ret);
 		return ret;
 	}
 

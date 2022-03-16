@@ -2036,8 +2036,8 @@
 
 		thermal_zones: thermal-zones {
 			soc_max {
-				polling-delay = <1000>; /* milliseconds */
-				polling-delay-passive = <100>; /* milliseconds */
+				polling-delay = <1>; /* milliseconds */
+				polling-delay-passive = <1>; /* milliseconds */
 				thermal-sensors = <&lvts 0>;
 				sustainable-power = <1500>;
 
@@ -2049,13 +2049,13 @@
 					};
 
 					target: target@1 {
-						temperature = <85000>;
+						temperature = <80000>;
 						hysteresis = <2000>;
 						type = "passive";
 					};
 
 					soc_max_crit: soc_max_crit@0 {
-						temperature = <103000>;
+						temperature = <117000>;
 						hysteresis = <2000>;
 						type = "critical";
 					};
@@ -2079,7 +2079,7 @@
 								<&cpu4
 							THERMAL_NO_LIMIT
 							THERMAL_NO_LIMIT>;
-						contribution = <1024>;
+						contribution = <3072>;
 					};
 
 					map1 {
@@ -2090,7 +2090,7 @@
 								<&cpu7
 							THERMAL_NO_LIMIT
 							THERMAL_NO_LIMIT>;
-						contribution = <3072>;
+						contribution = <1024>;
 					};
 				};
 			};

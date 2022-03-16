@@ -32,9 +32,9 @@
 #include "rt5682.h"
 
 const char *rt5682_supply_names[RT5682_NUM_SUPPLIES] = {
-	"AVDD",
-	"MICVDD",
-	"VBAT",
+	[RT5682_SUPPLY_AVDD] = "AVDD",
+	[RT5682_SUPPLY_MICVDD] = "MICVDD",
+	[RT5682_SUPPLY_VBAT] = "VBAT",
 };
 EXPORT_SYMBOL_GPL(rt5682_supply_names);
 

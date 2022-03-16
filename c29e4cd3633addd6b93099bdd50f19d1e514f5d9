@@ -106,6 +106,24 @@
       "parentUuid": "bdee66f7_b27887b2",
       "revId": "c29e4cd3633addd6b93099bdd50f19d1e514f5d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd085a55_70977292",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2022-03-16T02:01:04Z",
+      "side": 1,
+      "message": "Got it. Thank you.",
+      "parentUuid": "bdee66f7_b27887b2",
+      "revId": "c29e4cd3633addd6b93099bdd50f19d1e514f5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

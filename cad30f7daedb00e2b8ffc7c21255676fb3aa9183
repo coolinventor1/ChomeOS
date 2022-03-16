@@ -63,6 +63,30 @@
       },
       "revId": "cad30f7daedb00e2b8ffc7c21255676fb3aa9183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca528b7f_1575639d",
+        "filename": "drivers/gpu/drm/drm_edid.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4252,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-03-16T00:25:00Z",
+      "side": 1,
+      "message": "Hi Drew, thanks for your comment! I\u0027m so sorry I miss this problem again. It looks to me we can add a few lines change to avoid this situation.\n\nBecause of DisplayID driver always return the first CTA block if it was found. We can have a local pointer to store current CEA pointer. If drm_find_cea_extension() return the same pointer to caller. That means no more new finding and it might be the end of this DisplayID block.\n\nu8 *curr_cea;\n...\n\tfor (;;) {\n\t\t...\n\t\tnew_cea \u003d drm_find_cea_extension(edid, \u0026ext_index);\n\t\tif (!new_cea || curr_cea \u003d\u003d new_cea)\n\t\t\tbreak;\n\t\tcurr_cea \u003d new_cea;\n\t\t...\n\t}\n\nAbout Jani\u0027s suggestion. It looks to me huge changes will be made in this driver. I would recommend to ask i915 developer (Jani, Ville ...) to base on their approach to re-design this driver. But i think it will not available very soon. That\u0027s why I post the short term and long term plan on mail thread. Could you please share your thought about next step? Thank you!",
+      "parentUuid": "12c56565_24df2c49",
+      "range": {
+        "startLine": 4252,
+        "startChar": 2,
+        "endLine": 4252,
+        "endChar": 28
+      },
+      "revId": "cad30f7daedb00e2b8ffc7c21255676fb3aa9183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

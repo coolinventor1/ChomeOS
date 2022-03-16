@@ -51,6 +51,29 @@
       "parentUuid": "e426bac4_c8795f6a",
       "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74ef525_70be5f43",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2022-03-16T21:01:37Z",
+      "side": 1,
+      "message": "Sorry if it wasn\u0027t clear. A caveat I\u0027m trying to point out is there are commands which return no data but just success as an error code. (e.g. EC_CMD_HOST_EVENT). So, when ret\u003d0 is returned, the caller of ioctl can\u0027t determine what happened. It needs to examine msg-\u003eresult.\n\nioctl callers can always check msg-\u003eresult if this is confusing.",
+      "range": {
+        "startLine": 575,
+        "startChar": 37,
+        "endLine": 575,
+        "endChar": 74
+      },
+      "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

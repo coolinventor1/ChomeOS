@@ -16,6 +16,23 @@
       "message": "Error is as cryptic as usual.\n\nPanic: Required variable \"typec.dutTbtPort\" not supplied via -var or -varsfile\n\nRetrying.\n",
       "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e426bac4_c8795f6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-03-16T18:03:23Z",
+      "side": 1,
+      "message": "Thanks! Leaving this to Daisuke or Benson to +2.\n\nI don\u0027t see this patch on the patchwork https://patchwork.kernel.org/project/chrome-platform/list/\n\nPerhaps we could also meake Seanbot happier if we pick it from patchwork by sending it to chrome-platform@lists.linux.dev?",
+      "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,3 +16,7 @@
 	model = "Google Pazquel (TI,LTE)";
 	compatible = "google,pazquel-sku0", "google,pazquel-sku2", "qcom,sc7180";
 };
+
+&ap_sar_sensor {
+	status = "okay";
+};

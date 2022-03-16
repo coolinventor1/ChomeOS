@@ -16,3 +16,7 @@
 	model = "Google Pazquel (Parade,LTE)";
 	compatible = "google,pazquel-sku4", "qcom,sc7180";
 };
+
+&ap_sar_sensor {
+	status = "okay";
+};

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae7999e_35b24985",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kingler.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1251537
+      },
+      "writtenOn": "2022-03-16T09:10:08Z",
+      "side": 1,
+      "message": "Per https://issuetracker.google.com/218939986#comment13, please use 6mA drive-strength for CMD/DAT pins.",
+      "range": {
+        "startLine": 265,
+        "startChar": 20,
+        "endLine": 265,
+        "endChar": 33
+      },
+      "revId": "43d67202a5ab46bf44333fe4de2d32310e60e841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

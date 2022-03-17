@@ -85,6 +85,24 @@
       "message": "Intel, please provide a link to the slides / data to provide a backround / context for this change. ",
       "revId": "0b4fd6990fb3cf9fd5814ec70335e9735818b88f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2937fd_799e766d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-03-17T19:34:09Z",
+      "side": 1,
+      "message": "@Rajat, can you please take a look at the document in the parner bug: comment #3. Details are int he document\nGoogle_Chrome_ADLP_HZ_250_HZ_1000_0317.pdf",
+      "parentUuid": "3dc40496_7e18b444",
+      "revId": "0b4fd6990fb3cf9fd5814ec70335e9735818b88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

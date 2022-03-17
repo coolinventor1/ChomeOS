@@ -33,6 +33,23 @@
       "message": "(Replying from vacation, back end of March)\nHi, the last time this was attempted, it caused performance issues. Sonny Rao had tried it. I am personally OK with the change, but it would more latency.\n\nHave we checked how it effects other x86 and ARM ChromeOS devices?",
       "revId": "0b4fd6990fb3cf9fd5814ec70335e9735818b88f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48bf69f0_7707ee56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-03-17T18:53:31Z",
+      "side": 1,
+      "message": "(+1\u0027d due to Just that \"how it effects\" other devices concern).",
+      "revId": "0b4fd6990fb3cf9fd5814ec70335e9735818b88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

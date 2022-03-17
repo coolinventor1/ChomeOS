@@ -112,6 +112,29 @@ static struct plat_irq_forward *plat_irq_forward_find(
 	return irq;
 }
 
+static void plat_irq_forward_del(uint32_t irq_number_host)
+{
+	struct plat_irq_forward *irq, *tmp;
+
+	mutex_lock(&plat_fwd_irq_mutex);
+	list_for_each_entry_safe(irq, tmp, &plat_fwd_irq_list, list) {
+		if (irq->irq_num == irq_number_host) {
+			if (irq->trigger) {
+				irq_clear_status_flags(irq->irq_num,
+						       IRQ_NOAUTOEN);
+				free_irq(irq->irq_num, irq);
+				kfree(irq->name);
+				eventfd_ctx_put(irq->trigger);
+				irq->trigger = NULL;
+			}
+			list_del(&irq->list);
+			kfree(irq);
+			break;
+		}
+	}
+	mutex_unlock(&plat_fwd_irq_mutex);
+}
+
 static int platform_set_irqs_ioctl_trigger(uint32_t irq_number_host, int32_t fd,
 					   uint32_t flags)
 {
@@ -119,6 +142,12 @@ static int platform_set_irqs_ioctl_trigger(uint32_t irq_number_host, int32_t fd,
 	struct plat_irq_forward *irq;
 	irq_handler_t handler;
 	int ret;
+
+	/* Disable only */
+	if (fd < 0) {
+		plat_irq_forward_del(irq_number_host);
+		return 0;
+	}
 
 	mutex_lock(&plat_fwd_irq_mutex);
 	irq = plat_irq_forward_find(irq_number_host);

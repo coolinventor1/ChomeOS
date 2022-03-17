@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6de3aa_886afc40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534427
+      },
+      "writtenOn": "2022-03-17T06:42:18Z",
+      "side": 1,
+      "message": "1) this is BTUSB change for dump collection for EVENT or ACL\n2) please contact QC for F/W which supports MEMDUMP via ACL if need to verify this feature.\n3) it depends on https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2697808 which need to be ported to this branch.\n4) this change includes debug info for debugging 2697808, we will remove them after\n2697808 is merged into this branch.",
+      "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

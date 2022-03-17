@@ -122,6 +122,30 @@
       },
       "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22cdd1cb_d122d362",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-17T21:07:56Z",
+      "side": 1,
+      "message": "Thank you for the clarification. I\u0027ll need to send another version. I\u0027ll wait until next week though to avoid flooding upstream mailing lists. I\u0027ll Cc everyone involved here; please comment on the upstream patch.",
+      "parentUuid": "d74ef525_70be5f43",
+      "range": {
+        "startLine": 575,
+        "startChar": 37,
+        "endLine": 575,
+        "endChar": 74
+      },
+      "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

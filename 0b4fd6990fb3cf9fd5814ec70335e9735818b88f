@@ -121,6 +121,24 @@
       "parentUuid": "5d2937fd_799e766d",
       "revId": "0b4fd6990fb3cf9fd5814ec70335e9735818b88f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e333eb65_c6be6009",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2022-03-17T21:17:10Z",
+      "side": 1,
+      "message": "Won\u0027t this also affect AMD?",
+      "parentUuid": "f54f1e9c_28555bb8",
+      "revId": "0b4fd6990fb3cf9fd5814ec70335e9735818b88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -164,6 +164,7 @@ static int mdp_vpu_sendmsg(struct mdp_vpu_dev *vpu, enum scp_ipi_id id,
 	}
 	ret = wait_for_completion_timeout(&vpu->ipi_acked,
 					  msecs_to_jiffies(t));
+	mdp_vpu_shared_mem_free(vpu);
 	if (!ret)
 		ret = -ETIME;
 	else if (vpu->status)

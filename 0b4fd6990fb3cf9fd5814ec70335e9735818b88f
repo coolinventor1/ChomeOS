@@ -50,6 +50,41 @@
       "message": "(+1\u0027d due to Just that \"how it effects\" other devices concern).",
       "revId": "0b4fd6990fb3cf9fd5814ec70335e9735818b88f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54f1e9c_28555bb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-03-17T18:58:52Z",
+      "side": 1,
+      "message": "Since Intel is proposing to change this only in \"5.10 kernel for Intel devices\" for now, I think TGL or older platforms are not affected right now. EXCEPT: I don\u0027t know if we already have other Intel devices that are transitioning to 5.10 as part of kernel uprev schedule. Added Bob for that.",
+      "parentUuid": "48bf69f0_7707ee56",
+      "revId": "0b4fd6990fb3cf9fd5814ec70335e9735818b88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc40496_7e18b444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-03-17T18:58:52Z",
+      "side": 1,
+      "message": "Intel, please provide a link to the slides / data to provide a backround / context for this change. ",
+      "revId": "0b4fd6990fb3cf9fd5814ec70335e9735818b88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

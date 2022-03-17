@@ -74,6 +74,30 @@
       },
       "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bcfeddc_393a80a0",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-03-17T20:29:39Z",
+      "side": 1,
+      "message": "Hi Daisuke. Was this comment \"just FYI\" or are you expecting Guenter to change current CL code? Since this change needs to go into M100 for FSI, thus I\u0027d really appreciate if we could get this in ASAP.",
+      "parentUuid": "d74ef525_70be5f43",
+      "range": {
+        "startLine": 575,
+        "startChar": 37,
+        "endLine": 575,
+        "endChar": 74
+      },
+      "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

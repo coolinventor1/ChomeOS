@@ -139,6 +139,24 @@
       "parentUuid": "f54f1e9c_28555bb8",
       "revId": "0b4fd6990fb3cf9fd5814ec70335e9735818b88f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81888548_70e12817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-03-17T21:55:31Z",
+      "side": 1,
+      "message": "Good point. I have now updated the patch to isolate it to Intel devices only.",
+      "parentUuid": "e333eb65_c6be6009",
+      "revId": "0b4fd6990fb3cf9fd5814ec70335e9735818b88f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

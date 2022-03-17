@@ -94,6 +94,15 @@ struct scp_ipi_desc {
 	void *priv;
 };
 
+struct scp_dual_as_subdev {
+	struct rproc_subdev subdev;
+	struct mtk_scp *scp;
+	struct mtk_scp *main_scp;
+	void (*scp_dual_wdt_timeout)(struct mtk_scp *scp, u32 scp_to_host);
+};
+
+#define to_as_subdev(d) container_of(d, struct scp_dual_as_subdev, subdev)
+
 struct mtk_scp;
 
 struct mtk_scp_of_data {
@@ -139,7 +148,10 @@ struct mtk_scp {
 	size_t dram_size;
 
 	struct rproc_subdev *rpmsg_subdev;
+
 	u32 sram_remap[SCP_SRAM_REMAP_SIZE];
+
+	struct rproc_subdev *dual_subdev;
 };
 
 /**
@@ -159,4 +171,8 @@ void scp_memcpy_aligned(void __iomem *dst, const void *src, unsigned int len);
 void scp_ipi_lock(struct mtk_scp *scp, u32 id);
 void scp_ipi_unlock(struct mtk_scp *scp, u32 id);
 
+#if IS_ENABLED(CONFIG_MTK_SCP_DUALCORE)
+struct rproc_subdev * scp_dual_create_subdev(struct mtk_scp *scp);
+void scp_dual_destroy_subdev(struct rproc_subdev *subdev);
+#endif
 #endif

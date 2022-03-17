@@ -230,6 +230,12 @@ static void mt8195_scp_irq_handler(struct mtk_scp *scp)
 	} else {
 		if (readl(scp->reg_base + MT8195_SYS_STATUS) & MT8195_CORE1_WDT) {
 			writel(1, scp->reg_base + MT8195_CORE1_WDT_IRQ);
+
+			if (scp->dual_subdev != 0) {
+				struct scp_dual_as_subdev *as_subdev = to_as_subdev(scp->dual_subdev);
+
+				as_subdev->scp_dual_wdt_timeout(scp, scp_to_host);
+			}
 		} else {
 			writel(1, scp->reg_base + MT8192_CORE0_WDT_IRQ);
 			scp_wdt_handler(scp, scp_to_host);
@@ -686,6 +692,28 @@ void *scp_mapping_dm_addr(struct mtk_scp *scp, u32 mem_addr)
 }
 EXPORT_SYMBOL_GPL(scp_mapping_dm_addr);
 
+static void scp_add_dual_subdev(struct mtk_scp *scp)
+{
+#if IS_ENABLED(CONFIG_MTK_SCP_DUALCORE)
+	scp->dual_subdev =
+		scp_dual_create_subdev(scp);
+#endif
+	if (scp->dual_subdev)
+		rproc_add_subdev(scp->rproc, scp->dual_subdev);
+}
+
+static void scp_remove_dual_subdev(struct mtk_scp *scp)
+{
+	if (scp->dual_subdev) {
+		rproc_remove_subdev(scp->rproc, scp->dual_subdev);
+#if IS_ENABLED(CONFIG_MTK_SCP_DUALCORE)
+		scp_dual_destroy_subdev(scp->dual_subdev);
+#endif
+		scp->dual_subdev = NULL;
+	}
+}
+
+
 static int scp_map_memory_region(struct mtk_scp *scp)
 {
 	int ret;
@@ -861,6 +889,17 @@ static int scp_probe(struct platform_device *pdev)
 		goto remove_subdev;
 	}
 
+	dev_info(dev, "of_platform_populate\n");
+	/* probe optional scp cores as subdev */
+	ret = of_platform_populate(np, NULL, NULL, &pdev->dev);
+	if (ret) {
+		dev_warn(&pdev->dev, "failed to register scp cores\n");
+	}
+
+	scp_add_dual_subdev(scp);
+
+	dev_info(dev, "rproc_add\n");
+
 	ret = rproc_add(rproc);
 	if (ret)
 		goto remove_subdev;
@@ -868,6 +907,7 @@ static int scp_probe(struct platform_device *pdev)
 	return 0;
 
 remove_subdev:
+	scp_remove_dual_subdev(scp);
 	scp_remove_rpmsg_subdev(scp);
 	scp_ipi_unregister(scp, SCP_IPI_INIT);
 release_dev_mem:
@@ -888,6 +928,7 @@ static int scp_remove(struct platform_device *pdev)
 	int i;
 
 	rproc_del(scp->rproc);
+	scp_remove_dual_subdev(scp);
 	scp_remove_rpmsg_subdev(scp);
 	scp_ipi_unregister(scp, SCP_IPI_INIT);
 	scp_unmap_memory_region(scp);

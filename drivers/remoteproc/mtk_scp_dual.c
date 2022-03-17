@@ -128,7 +128,7 @@ static void *mt8195_scp_dual_da_to_va(struct mtk_scp *scp, u64 da, size_t len)
 
 static void mt8195_scp_dual_stop(struct mtk_scp *scp)
 {
-	/* Disable SRAM clock */
+	/* Power off CPU SRAM */
 	mt8195_power_off_sram(scp->reg_base + MT8195_CPU1_SRAM_PD);
 
 	/* Disable SCP watchdog */
@@ -485,6 +485,7 @@ static void scp_unmap_memory_region(struct mtk_scp *scp)
 	of_reserved_mem_device_release(scp->dev);
 }
 
+
 static int scp_dual_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -495,6 +496,7 @@ static int scp_dual_probe(struct platform_device *pdev)
 	int ret, i;
 	struct platform_device *main_pdev;
 	struct resource *res;
+	/* struct scp_dual_as_subdev *as_subdev; */
 
 	dev_err(dev, "scp_dual_probe\n");
 
@@ -522,6 +524,8 @@ static int scp_dual_probe(struct platform_device *pdev)
 		ret = -EINVAL;
 		goto free_rproc;
 	}
+	main_scp = platform_get_drvdata(main_pdev);
+	put_device(&main_pdev->dev);
 
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "sram");
 	scp->sram_base = devm_ioremap(dev, res->start, resource_size(res));
@@ -578,16 +582,19 @@ static int scp_dual_probe(struct platform_device *pdev)
 
 	if (ret) {
 		dev_err(dev, "failed to request irq\n");
-		goto remove_subdev;
+		goto release_dev_mem;
 	}
 
-	ret = rproc_add(rproc);
+	/* disable auto boot before register this rproc.
+	 * it's booted as a subdevice of main_scp.
+	 */
+	rproc->auto_boot = false;
+	ret = devm_rproc_add(dev, rproc);
 	if (ret)
-		goto remove_subdev;
+		goto release_dev_mem;
 
 	return 0;
 
-remove_subdev:
 release_dev_mem:
 	scp_unmap_memory_region(scp);
 destroy_mutex:
@@ -603,7 +610,6 @@ static int scp_dual_remove(struct platform_device *pdev)
 	struct mtk_scp *scp = platform_get_drvdata(pdev);
 	int i;
 
-	rproc_del(scp->rproc);
 	scp_unmap_memory_region(scp);
 	for (i = 0; i < SCP_IPI_MAX; i++)
 		mutex_destroy(&scp->ipi_desc[i].lock);

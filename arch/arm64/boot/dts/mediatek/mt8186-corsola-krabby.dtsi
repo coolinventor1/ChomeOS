@@ -12,7 +12,8 @@
 	gpio_keys: gpio-keys {
 		compatible = "gpio-keys";
 		pinctrl-names = "default";
-		pinctrl-0 = <&pen_eject>;
+		pinctrl-0 = <&pen_eject>, <&mic_mute>;
+
 		pen_insert: pen-insert {
 			label = "Pen Insert";
 			/* Insert = low, eject = high */
@@ -21,6 +22,14 @@
 			linux,input-type = <EV_SW>;
 			wakeup-event-action = <EV_ACT_DEASSERTED>;
 			wakeup-source;
+		};
+
+		mic_mute {
+			label = "MicMute";
+			/* Mute = low, Unmute = high */
+			gpios = <&pio 1 GPIO_ACTIVE_LOW>;
+			linux,code = <SW_MUTE_DEVICE>;
+			linux,input-type = <EV_SW>;
 		};
 	};
 };
@@ -362,6 +371,15 @@
 	pen_eject: peneject {
 		pen_eject {
 			pinmux = <PINMUX_GPIO18__FUNC_GPIO18>;
+			input-enable;
+			/* External pull-up. */
+			bias-disable;
+		};
+	};
+
+	mic_mute: mic_mute {
+		mic_mute {
+			pinmux = <PINMUX_GPIO1__FUNC_GPIO1>;
 			input-enable;
 			/* External pull-up. */
 			bias-disable;

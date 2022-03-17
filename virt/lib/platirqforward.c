@@ -32,6 +32,7 @@ MODULE_AUTHOR(AUTHOR);
 MODULE_DESCRIPTION(DESC);
 MODULE_ALIAS("devname:plat-irq-forward");
 
+static DEFINE_MUTEX(plat_fwd_irq_mutex);
 static LIST_HEAD(plat_fwd_irq_list);
 
 static int plat_irq_forward_unmask_handler_level(int irq, void *data)
@@ -96,14 +97,19 @@ out:
 	return ret;
 }
 
-static int plat_irq_forward_set_level_unmask(int32_t fd,
-					     struct plat_irq_forward *level)
+static struct plat_irq_forward *plat_irq_forward_find(
+						uint32_t irq_number_host)
 {
-	if (fd >= 0)
-		return plat_irq_forward_irqfd_enable(
-				plat_irq_forward_unmask_handler_level,
-				level, &(level->unmask), fd);
-	return -1;
+	struct plat_irq_forward *cur, *irq = NULL;
+
+	list_for_each_entry(cur, &plat_fwd_irq_list, list) {
+		if (cur->irq_num == irq_number_host) {
+			irq = cur;
+			break;
+		}
+	}
+
+	return irq;
 }
 
 static int platform_set_irqs_ioctl_trigger(uint32_t irq_number_host, int32_t fd,
@@ -113,6 +119,13 @@ static int platform_set_irqs_ioctl_trigger(uint32_t irq_number_host, int32_t fd,
 	struct plat_irq_forward *irq;
 	irq_handler_t handler;
 	int ret;
+
+	mutex_lock(&plat_fwd_irq_mutex);
+	irq = plat_irq_forward_find(irq_number_host);
+	if (irq) {
+		ret = -EEXIST;
+		goto err;
+	}
 
 	irq = kzalloc(sizeof(struct plat_irq_forward), GFP_KERNEL);
 	if (!irq) {
@@ -147,6 +160,7 @@ static int platform_set_irqs_ioctl_trigger(uint32_t irq_number_host, int32_t fd,
 	ret = plat_irq_forward_request(irq, handler);
 
 err:
+	mutex_unlock(&plat_fwd_irq_mutex);
 	if (!ret)
 		return 0;
 
@@ -158,21 +172,22 @@ err:
 	kfree(irq);
 	return ret;
 }
-
 int platform_set_irqs_ioctl_level_unmask(uint32_t irq_number_host, int32_t fd)
 {
-	struct list_head *position = NULL;
-	struct plat_irq_forward *level_irq = NULL;
+	struct plat_irq_forward *irq;
 
-	// We must already have a trigger for the IRQ before we add an unmask
-	list_for_each(position, &plat_fwd_irq_list) {
-		level_irq = list_entry(position, struct plat_irq_forward, list);
-		if (level_irq->irq_num == irq_number_host)
-			return plat_irq_forward_set_level_unmask(fd,
-								 level_irq);
-	}
+	if (fd < 0)
+		return -EINVAL;
 
-	return -1;
+	mutex_lock(&plat_fwd_irq_mutex);
+	irq = plat_irq_forward_find(irq_number_host);
+	mutex_unlock(&plat_fwd_irq_mutex);
+	if (!irq)
+		return -ENXIO;
+
+	return plat_irq_forward_irqfd_enable(
+				plat_irq_forward_unmask_handler_level,
+				irq, &irq->unmask, fd);
 }
 
 int plat_irq_forward_ioctl(void *device_data, unsigned long arg)

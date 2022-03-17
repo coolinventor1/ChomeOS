@@ -34,6 +34,24 @@
       "parentUuid": "86e13838_060700b6",
       "revId": "3e3c05beadae86926a4d8ab4350eedb5d8c522f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef631501_6f86e663",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1444467
+      },
+      "writtenOn": "2022-03-17T12:46:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13cbc4f0_5f304e54",
+      "revId": "3e3c05beadae86926a4d8ab4350eedb5d8c522f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

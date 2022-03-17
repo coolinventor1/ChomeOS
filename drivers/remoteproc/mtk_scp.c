@@ -639,6 +639,12 @@ static int scp_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_subdev;
 
+	/* register optional scp cores */
+	ret = of_platform_populate(np, NULL, NULL, &pdev->dev);
+	if (ret) {
+		dev_warn(&pdev->dev, "failed to register scp cores\n");
+	}
+
 	return 0;
 
 remove_subdev:

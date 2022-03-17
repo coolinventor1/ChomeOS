@@ -34,7 +34,7 @@
 /**
  * enum cldma_id - Identifiers for CLDMA HW units.
  * @CLDMA_ID_MD: Modem control channel.
- * @CLDMA_ID_AP: Application Processor control channel (not used at the moment).
+ * @CLDMA_ID_AP: Application Processor control channel.
  * @CLDMA_NUM:   Number of CLDMA HW units available.
  */
 enum cldma_id {
@@ -59,6 +59,7 @@ struct cldma_ring {
 
 struct cldma_queue {
 	struct cldma_ctrl *md_ctrl;
+	enum cldma_id hif_id;
 	enum mtk_txrx dir;
 	unsigned int index;
 	struct cldma_ring *tr_ring;

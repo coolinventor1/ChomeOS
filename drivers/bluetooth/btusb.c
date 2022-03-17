@@ -625,6 +625,15 @@ struct btusb_data {
 
 	int oob_wake_irq;   /* irq for out-of-band wake-on-bt */
 	unsigned cmd_timeout_cnt;
+
+	/* fileds for dump collection */
+	u16 id_vendor;
+	u16 id_product;
+	u32 fw_version;
+
+	u32 ram_dump_size;
+	int dump_offs;
+	u16 dump_seqno;
 };
 
 static void btusb_intel_cmd_timeout(struct hci_dev *hdev)
@@ -693,6 +702,11 @@ static void btusb_qca_cmd_timeout(struct hci_dev *hdev)
 	struct btusb_data *data = hci_get_drvdata(hdev);
 	struct gpio_desc *reset_gpio = data->reset_gpio;
 	int err;
+
+	if (data->ram_dump_size) {
+		bt_dev_info(hdev, "Defer cmd_timeout due to dump active");
+		return;
+	}
 
 	if (++data->cmd_timeout_cnt < 5)
 		return;
@@ -2894,6 +2908,180 @@ static int btusb_set_bdaddr_wcn6855(struct hci_dev *hdev,
 	return 0;
 }
 
+#define QCA_MEMDUMP_SIZE_MAX  0x100000
+struct qca_dump_hdr {
+	u8 vse_class;
+	u8 msg_type;
+	__le16 seqno;
+	u8 reserved;
+	union {
+		u8 data[0];
+		struct {
+			__le32 ram_dump_size;
+			u8 data0[0];
+		}
+		__packed;
+	};
+} __packed;
+
+static int btusb_dump_hdr_qca(struct hci_dev *hdev, char *buf, size_t size)
+{
+	int len = 0;
+	struct btusb_data *data = hci_get_drvdata(hdev);
+
+	if((buf == NULL) || !size)
+		return -EINVAL;
+
+	len += snprintf(buf + len, size-len, "Firmware Version: 0x%x\n", data->fw_version);
+	len += snprintf(buf + len, size-len, "Driver: btusb\nVendor: qca\n");
+	len += snprintf(buf + len, size-len, "VID: 0x%x\nPID:0x%x\n", data->id_vendor, data->id_product);
+	len += snprintf(buf + len, size-len, "Lmp Subversion: 0x%x\n", hdev->lmp_subver);
+
+	bt_dev_info(hdev, "vendor dump hdr size(%d)", len);
+	return len;
+}
+
+static void btusb_dump_notify_qca(struct hci_dev *hdev, int state)
+{
+	struct btusb_data *data = hci_get_drvdata(hdev);
+	bt_dev_info(hdev, "dump notify state(%d), ram_dump_size(%u)", state, data->ram_dump_size);
+}
+
+/*
+ * ==0: not a dump pkt.
+ * < 0: fails to handle a dump pkt
+ * > 0: otherwise.
+ */
+static int handle_dump_pkt_qca(struct btusb_data *data, struct sk_buff *skb)
+{
+	int ret = 0;
+	u8 pkt_type;
+	u8 *sk_ptr;
+	unsigned int sk_len;
+	u16 seqno;
+	u32 ram_dump_size;
+	struct hci_event_hdr *event_hdr;
+	struct hci_acl_hdr *acl_hdr;
+	struct qca_dump_hdr *dump_hdr;
+	struct hci_dev *hdev = data->hdev;
+
+	pkt_type = hci_skb_pkt_type(skb);
+	sk_ptr = skb->data;
+	sk_len = skb->len;
+
+	if (pkt_type == HCI_ACLDATA_PKT) {
+		acl_hdr = hci_acl_hdr(skb);
+		if (le16_to_cpu(acl_hdr->handle) != 0x2EDD)
+			return 0;
+		sk_ptr += HCI_ACL_HDR_SIZE;
+		sk_len -= HCI_ACL_HDR_SIZE;
+		event_hdr = (struct hci_event_hdr *)sk_ptr;
+	} else {
+		event_hdr = hci_event_hdr(skb);
+	}
+
+	if (event_hdr->evt != HCI_VENDOR_PKT)
+		return 0;
+	if (event_hdr->plen != (sk_len - HCI_EVENT_HDR_SIZE))
+		return 0;
+	sk_ptr += HCI_EVENT_HDR_SIZE;
+	sk_len -= HCI_EVENT_HDR_SIZE;
+
+	if (sk_len < offsetof(struct qca_dump_hdr, data))
+		return 0;
+	dump_hdr = (struct qca_dump_hdr *)sk_ptr;
+	if ((dump_hdr->vse_class != 0x01) || (dump_hdr->msg_type != 0x08))
+		return 0;
+
+	/*it is dump pkt now*/
+	ret = 1;
+	seqno = le16_to_cpu(dump_hdr->seqno);
+	if (seqno == 0) {
+		ram_dump_size = le32_to_cpu(dump_hdr->ram_dump_size);
+		if (!ram_dump_size || (ram_dump_size > QCA_MEMDUMP_SIZE_MAX)) {
+			ret = -EILSEQ;
+			bt_dev_err(hdev, "Invalid memdump size(%u)", ram_dump_size);
+			goto out;
+		}
+
+		ret = hci_devcoredump_init(hdev, ram_dump_size);
+		if (ret < 0) {
+			bt_dev_err(hdev, "memdump init error(%d)", ret);
+			goto out;
+		}
+		ret = 1;
+
+		data->ram_dump_size = ram_dump_size;
+		data->dump_offs = 0;
+		data->dump_seqno = 0;
+		sk_ptr += offsetof(struct qca_dump_hdr, data0);
+		sk_len -= offsetof(struct qca_dump_hdr, data0);
+
+		usb_disable_autosuspend(data->udev);
+		bt_dev_info(hdev, "memdump size(%u)\n", ram_dump_size);
+	} else {
+		sk_ptr += offsetof(struct qca_dump_hdr, data);
+		sk_len -= offsetof(struct qca_dump_hdr, data);
+	}
+
+#if 1
+	{
+		u8 *p = skb->data;
+		bt_dev_info(hdev, "memdump dbg %u %d %ld", skb->len, skb->len - sk_len, sk_ptr - skb->data);
+		bt_dev_info(hdev, "memdump dbg %d : %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x\n", seqno, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9], p[10], p[11], p[12], p[13], p[14]);
+	}
+#endif
+
+	if (!data->ram_dump_size){
+		ret = -EILSEQ;
+		bt_dev_err(hdev, "memdump is not active");
+		goto out;
+	}
+
+	if ((seqno != data->dump_seqno) && (seqno != 0xFFFF)) {
+		ret = -EILSEQ;
+		bt_dev_err(hdev, "expected memdump seqno(%u) is not received(%u)\n", data->dump_seqno, seqno);
+		hci_devcoredump_abort(hdev);
+		goto out;
+	}
+
+	skb_pull(skb, skb->len - sk_len);
+	hci_devcoredump_append(hdev, skb);
+	data->dump_offs += sk_len;
+	data->dump_seqno++;
+	if (seqno != 0xFFFF) {
+		return ret;
+	}
+	hci_devcoredump_complete(hdev);
+
+out:
+	if (data->ram_dump_size) {
+		usb_enable_autosuspend(data->udev);
+		bt_dev_info(hdev, "memdump Done: result(%d), pkts(%u), dumped(%u)/total(%u)\n", ret, data->dump_seqno, data->dump_offs, data->ram_dump_size);
+	}
+	data->ram_dump_size = 0;
+	data->dump_offs = 0;
+	data->dump_seqno = 0;
+
+	if (ret < 0)
+		kfree_skb(skb);
+	return ret;
+}
+
+static int btusb_recv_acl_qca(struct btusb_data *data, struct sk_buff *skb)
+{
+	int res;
+
+	res = handle_dump_pkt_qca(data, skb);
+	if (res) {
+		bt_dev_info(data->hdev, "handle ACL dump pkt (%d)", res);
+		return 0;
+	}
+
+	return btusb_recv_acl(data, skb);
+}
+
+
 #define QCA_DFU_PACKET_LEN	4096
 
 #define QCA_GET_TARGET_VERSION	0x09
@@ -3227,6 +3415,8 @@ static int btusb_setup_qca(struct hci_dev *hdev)
 	if (err < 0)
 		return err;
 
+	btdata->fw_version = le32_to_cpu(ver.patch_version);
+
 	if (!(status & QCA_SYSCFG_UPDATED)) {
 		err = btusb_setup_qca_load_nvm(hdev, &ver, info);
 		if (err < 0)
@@ -3413,6 +3603,19 @@ static int btusb_recv_evt(struct btusb_data *data, struct sk_buff *skb)
 
 	/* Don't delay event processing */
 	return btusb_rx_queue(data, skb, &data->evt_q, 0);
+}
+
+static int btusb_recv_evt_qca(struct btusb_data *data, struct sk_buff *skb)
+{
+	int res;
+
+	res = handle_dump_pkt_qca(data, skb);
+	if (res) {
+		bt_dev_info(data->hdev, "handle EVENT dump pkt (%d)", res);
+		return 0;
+	}
+
+	return btusb_recv_evt(data, skb);
 }
 
 static int btusb_shutdown_qca(struct hci_dev *hdev)
@@ -3678,6 +3881,12 @@ static int btusb_probe(struct usb_interface *intf,
 	}
 
 	if (id->driver_info & BTUSB_QCA_WCN6855) {
+		data->id_vendor = id->idVendor;
+		data->id_product = id->idProduct;
+		data->recv_event = btusb_recv_evt_qca;
+		data->recv_acl = btusb_recv_acl_qca;
+		hci_devcoredump_register(hdev, btusb_dump_hdr_qca, btusb_dump_notify_qca);
+
 		data->setup_on_usb = btusb_setup_qca;
 		hdev->shutdown = btusb_shutdown_qca;
 		hdev->set_bdaddr = btusb_set_bdaddr_wcn6855;

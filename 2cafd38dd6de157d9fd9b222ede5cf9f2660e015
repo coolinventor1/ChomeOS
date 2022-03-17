@@ -98,6 +98,30 @@
       },
       "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb02709_c7de0ec3",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1106949
+      },
+      "writtenOn": "2022-03-17T20:49:01Z",
+      "side": 1,
+      "message": "Code is good. I\u0027m hoping the comment will be disambiguated: \u003d0 also includes a case where EC returns EC_RES_SUCCESS. \u0027execution error\u0027 doesn\u0027t sound like EC_RES_SUCCESS is included.",
+      "parentUuid": "2bcfeddc_393a80a0",
+      "range": {
+        "startLine": 575,
+        "startChar": 37,
+        "endLine": 575,
+        "endChar": 74
+      },
+      "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

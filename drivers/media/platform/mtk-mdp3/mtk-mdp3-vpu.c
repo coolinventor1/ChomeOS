@@ -164,6 +164,7 @@ static int mdp_vpu_sendmsg(struct mdp_vpu_dev *vpu, enum scp_ipi_id id,
 	}
 	ret = wait_for_completion_timeout(&vpu->ipi_acked,
 					  msecs_to_jiffies(t));
+
 	if (!ret)
 		ret = -ETIME;
 	else if (vpu->status)
@@ -223,12 +224,17 @@ err_mem_alloc:
 
 int mdp_vpu_dev_deinit(struct mdp_vpu_dev *vpu)
 {
+	int err;
+
 	struct mdp_ipi_deinit_msg msg = {
 		.drv_data = (unsigned long)vpu,
 		.work_addr = vpu->work_addr,
 	};
 
-	return mdp_vpu_sendmsg(vpu, SCP_IPI_MDP_DEINIT, &msg, sizeof(msg));
+	err = mdp_vpu_sendmsg(vpu, SCP_IPI_MDP_DEINIT, &msg, sizeof(msg));
+	mdp_vpu_shared_mem_free(vpu);
+
+	return err;
 }
 
 static struct img_config *mdp_config_get(struct mdp_vpu_dev *vpu,

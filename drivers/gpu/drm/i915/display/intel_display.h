@@ -617,6 +617,13 @@ intel_get_crtc_new_encoder(const struct intel_atomic_state *state,
 			   const struct intel_crtc_state *crtc_state);
 void intel_plane_disable_noatomic(struct intel_crtc *crtc,
 				  struct intel_plane *plane);
+<<<<<<< HEAD   (9ab3ed CHROMIUM: config: enable SX9324 SAR sensor for Qualcomm base)
+=======
+
+unsigned int intel_surf_alignment(const struct drm_framebuffer *fb,
+				  int color_plane);
+unsigned int intel_tile_width_bytes(const struct drm_framebuffer *fb, int color_plane);
+>>>>>>> BRANCH (b9a020 Linux 5.15.29)
 
 void intel_display_driver_register(struct drm_i915_private *i915);
 void intel_display_driver_unregister(struct drm_i915_private *i915);

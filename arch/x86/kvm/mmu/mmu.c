@@ -3967,8 +3967,14 @@ static bool kvm_faultin_pfn(struct kvm_vcpu *vcpu, bool prefault, gfn_t gfn,
 			goto out_retry;
 	}
 
+<<<<<<< HEAD   (9ab3ed CHROMIUM: config: enable SX9324 SAR sensor for Qualcomm base)
 	*pfn = __gfn_to_pfn_page_memslot(slot, gfn, false, NULL,
 					 write, writable, hva, page);
+=======
+	*pfn = __gfn_to_pfn_memslot(slot, gfn, false, NULL,
+				    write, writable, hva);
+	return false;
+>>>>>>> BRANCH (b9a020 Linux 5.15.29)
 
 out_retry:
 	*r = RET_PF_RETRY;

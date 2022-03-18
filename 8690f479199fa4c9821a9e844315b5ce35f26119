@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27ba0e1_674dce98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1409379
+      },
+      "writtenOn": "2022-03-18T14:08:55Z",
+      "side": 1,
+      "message": "I believe this commit has been reverted and hence this patch is unnecessary.\nhttps://source.chromium.org/chromiumos/_/chromium/chromiumos/third_party/kernel/+/302ce2946160b8c42196b8092429812a05501cf8",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 61
+      },
+      "revId": "8690f479199fa4c9821a9e844315b5ce35f26119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0376f116_e83b6511",

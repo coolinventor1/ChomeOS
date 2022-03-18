@@ -146,6 +146,30 @@
       },
       "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d29759b_7ffafe37",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-18T16:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22cdd1cb_d122d362",
+      "range": {
+        "startLine": 575,
+        "startChar": 37,
+        "endLine": 575,
+        "endChar": 74
+      },
+      "revId": "2cafd38dd6de157d9fd9b222ede5cf9f2660e015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

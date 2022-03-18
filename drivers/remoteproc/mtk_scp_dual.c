@@ -76,14 +76,12 @@ static void scp_wdt_handler(struct mtk_scp *scp, u32 scp_to_host)
 
 static void scp_init_ipi_handler(void *data, unsigned int len, void *priv)
 {
-	/* struct mtk_scp *scp = (struct mtk_scp *)priv; */
-	/* struct scp_run *run = (struct scp_run *)data; */
-/*  */
-	/* scp->run.signaled = run->signaled; */
-	/* strscpy(scp->run.fw_ver, run->fw_ver, SCP_FW_VER_LEN); */
-	/* scp->run.dec_capability = run->dec_capability; */
-	/* scp->run.enc_capability = run->enc_capability; */
-	/* wake_up_interruptible(&scp->run.wq); */
+	struct mtk_scp *scp = (struct mtk_scp *)priv;
+	struct scp_run *run = (struct scp_run *)data;
+
+	scp->run.signaled = run->signaled;
+	strscpy(scp->run.fw_ver, run->fw_ver, SCP_FW_VER_LEN);
+	wake_up_interruptible(&scp->run.wq);
 }
 
 static void scp_ipi_handler(struct mtk_scp *scp)

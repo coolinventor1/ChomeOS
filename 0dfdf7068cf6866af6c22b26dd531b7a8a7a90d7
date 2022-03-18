@@ -16,6 +16,24 @@
       "message": "I\u0027ll wait until this lands upstream and then pick it FROMGIT. This is just so I have a reminder to get the rest of this series as well.",
       "revId": "0dfdf7068cf6866af6c22b26dd531b7a8a7a90d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4fd6e2_31b80fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-03-18T19:20:36Z",
+      "side": 1,
+      "message": "Actually folks want to flash their fingerprint firmware now so let\u0027s just land this one?",
+      "parentUuid": "839ba689_79ec835c",
+      "revId": "0dfdf7068cf6866af6c22b26dd531b7a8a7a90d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

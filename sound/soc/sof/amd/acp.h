@@ -31,6 +31,7 @@
 
 #define ACP_DSP_INTR_EN_MASK			0x00000001
 #define ACP3X_SRAM_PTE_OFFSET			0x02050000
+#define ACP6X_SRAM_PTE_OFFSET			0x03800000
 #define PAGE_SIZE_4K_ENABLE			0x2
 #define ACP_PAGE_SIZE				0x1000
 #define ACP_DMA_CH_RUN				0x02
@@ -54,6 +55,7 @@
 #define ACP_DSP_TO_HOST_IRQ			0x04
 
 #define HOST_BRIDGE_CZN				0x1630
+#define HOST_BRIDGE_RMB				0x14B5
 #define ACP_SHA_STAT				0x8000
 #define ACP_PSP_TIMEOUT_COUNTER			5
 #define ACP_EXT_INTR_ERROR_STAT			0x20000000
@@ -148,6 +150,7 @@ struct sof_amd_acp_desc {
 	unsigned int sram_pte_offset;
 	unsigned int i2s_pin_config_offset;
 	unsigned int hw_semaphore_offset;
+	unsigned int fusion_dsp_offset;
 };
 
 /* Common device data struct for ACP devices */
@@ -221,7 +224,7 @@ int acp_pcm_hw_params(struct snd_sof_dev *sdev, struct snd_pcm_substream *substr
 		      struct snd_sof_platform_stream_params *platform_params);
 
 extern struct snd_sof_dsp_ops sof_renoir_ops;
-
+extern struct snd_sof_dsp_ops sof_rembrandt_ops;
 /* Machine configuration */
 int snd_amd_acp_find_config(struct pci_dev *pci);
 

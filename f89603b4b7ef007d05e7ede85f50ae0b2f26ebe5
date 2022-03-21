@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906ed91a_5b4f7256",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-03-21T00:50:57Z",
+      "side": 1,
+      "message": "Conflicts:\narch/arm64/include/asm/cpucaps.h - 3a16e1749ad0 conflicts with some commits made in cpucaps.h in CrOS branch.\nResolution: merge the change of 3a16e1749ad0 into CrOS branch.\n\nvirt/kvm/arm/psci.c - 074c88751dc1 conflicts with ‘0a687b4eff1f BACKPORT: KVM: arm/arm64: Factor out hypercall handling from PSCI code’ in CrOS branch.\nResolution: merge the change of 074c88751dc1 info CrOS branch. virt/kvm/arm/hypercalls.c is also modified as part of the resolution.",
+      "revId": "f89603b4b7ef007d05e7ede85f50ae0b2f26ebe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

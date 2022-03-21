@@ -16,6 +16,23 @@
       "message": "Patchset 2 fixes the compiler errors caused by 9013fd4bc958 (in v5.4.186) using older functional interfaces which were replaced by “22a3601f4229 UPSTREAM: arm64: errata: use arm_smccc_1_1_get_conduit()” in CrOS branch.",
       "revId": "6025e4032dc39706c39e1debbad1cbb8cf254a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee505a6_c16eb355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-03-21T12:16:11Z",
+      "side": 1,
+      "message": "Modified by referencing the same patch that has been applied on 5.10",
+      "revId": "6025e4032dc39706c39e1debbad1cbb8cf254a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

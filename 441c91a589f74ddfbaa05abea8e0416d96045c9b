@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a45802_d7a9a37b",
+        "filename": "kernel/kcmp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-21T17:12:09Z",
+      "side": 1,
+      "message": "That doesn\u0027t work because it is called from outside the ifdef (see below). The declaration in the include file needs to be unconditional instead.",
+      "revId": "441c91a589f74ddfbaa05abea8e0416d96045c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

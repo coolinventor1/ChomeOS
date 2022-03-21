@@ -567,6 +567,7 @@ static int scp_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
+	struct device_node *sub_np;
 	struct mtk_scp *scp;
 	struct rproc *rproc;
 	struct resource *res;
@@ -656,6 +657,20 @@ static int scp_probe(struct platform_device *pdev)
 	ret = rproc_add(rproc);
 	if (ret)
 		goto remove_subdev;
+
+	sub_np = of_get_next_child(np);
+	if (sub_np) {
+		uint32_t arr[4];
+		uint32_t irq;
+
+		dev_info(dev, "core 2 name %s\n", sub_np->name);
+
+		of_property_read_u32_array(sub_np, "ram", arr, 4);
+		dev_info(dev, "ram %u %u %u %u\n", arr[0], arr[1], arr[2], arr[3]);
+
+		of_property_read_u32(sub_np, "interrupt", irq);
+		dev_info(dev, "irq %u\n", irq);
+	}
 
 	return 0;
 

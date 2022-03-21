@@ -129,6 +129,9 @@ struct mtk_scp {
 	size_t dram_size;
 
 	struct rproc_subdev *rpmsg_subdev;
+
+	void __iomem *sram_base;
+	size_t sram_size;
 };
 
 /**

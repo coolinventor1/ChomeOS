@@ -551,7 +551,7 @@ static void scp_remove_rpmsg_subdev(struct mtk_scp *scp)
 	/* } */
 }
 
-static int scp_c1_probe(struct platform_device *pdev)
+static int scp_dual_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
@@ -560,6 +560,8 @@ static int scp_c1_probe(struct platform_device *pdev)
 	struct resource *res;
 	char *fw_name = "scp-c1.img";
 	int ret, i;
+
+	dev_err(dev, "scp_dual_probe\n");
 
 	rproc = rproc_alloc(dev,
 			    np->name,
@@ -571,7 +573,7 @@ static int scp_c1_probe(struct platform_device *pdev)
 		return -ENOMEM;
 	}
 
-	dev_err(dev, "scp_c1_probe\n");
+	dev_err(dev, "scp_dual_probe rproc\n");
 
 	scp = (struct mtk_scp *)rproc->priv;
 	scp->rproc = rproc;
@@ -664,7 +666,7 @@ free_rproc:
 	return ret;
 }
 
-static int scp_c1_remove(struct platform_device *pdev)
+static int scp_dual_remove(struct platform_device *pdev)
 {
 	struct mtk_scp *scp = platform_get_drvdata(pdev);
 	int i;
@@ -699,7 +701,7 @@ static void mt8192_power_off_sram(void __iomem *addr)
 		writel(GENMASK(i, 0), addr);
 }
 
-static int mt8195_scp_c1_before_load(struct mtk_scp *scp)
+static int mt8195_scp_dual_before_load(struct mtk_scp *scp)
 {
 	/* clear SPM interrupt, SCP2SPM_IPC_CLR */
 	writel(0xff, scp->reg_base + MT8192_SCP2SPM_IPC_CLR);
@@ -719,7 +721,7 @@ static int mt8195_scp_c1_before_load(struct mtk_scp *scp)
 	return 0;
 }
 
-static void mt8195_scp_c1_irq_handler(struct mtk_scp *scp)
+static void mt8195_scp_dual_irq_handler(struct mtk_scp *scp)
 {
 	u32 scp_to_host;
 
@@ -740,17 +742,17 @@ static void mt8195_scp_c1_irq_handler(struct mtk_scp *scp)
 	}
 }
 
-static void mt8195_scp_c1_reset_assert(struct mtk_scp *scp)
+static void mt8195_scp_dual_reset_assert(struct mtk_scp *scp)
 {
 	writel(1, scp->reg_base + MT8192_CORE0_SW_RSTN_SET);
 }
 
-static void mt8195_scp_c1_reset_deassert(struct mtk_scp *scp)
+static void mt8195_scp_dual_reset_deassert(struct mtk_scp *scp)
 {
 	writel(1, scp->reg_base + MT8192_CORE0_SW_RSTN_CLR);
 }
 
-static void *mt8195_scp_c1_da_to_va(struct mtk_scp *scp, u64 da, size_t len)
+static void *mt8195_scp_dual_da_to_va(struct mtk_scp *scp, u64 da, size_t len)
 {
 	int offset;
 
@@ -779,7 +781,7 @@ static void *mt8195_scp_c1_da_to_va(struct mtk_scp *scp, u64 da, size_t len)
 	return NULL;
 }
 
-static void mt8195_scp_c1_stop(struct mtk_scp *scp)
+static void mt8195_scp_dual_stop(struct mtk_scp *scp)
 {
 	/* Disable SRAM clock */
 	mt8192_power_off_sram(scp->reg_base + MT8192_L2TCM_SRAM_PD_0);
@@ -792,41 +794,41 @@ static void mt8195_scp_c1_stop(struct mtk_scp *scp)
 	writel(0, scp->reg_base + MT8192_CORE0_WDT_CFG);
 }
 
-static int mt8195_scp_c1_clk_get(struct mtk_scp *scp)
+static int mt8195_scp_dual_clk_get(struct mtk_scp *scp)
 {
 	scp->clk = NULL;
 
 	return 0;
 }
 
-static const struct mtk_scp_of_data mt8195_c1_of_data = {
-	.scp_clk_get = mt8195_scp_c1_clk_get,
-	.scp_before_load = mt8195_scp_c1_before_load,
-	.scp_irq_handler = mt8195_scp_c1_irq_handler,
-	.scp_reset_assert = mt8195_scp_c1_reset_assert,
-	.scp_reset_deassert = mt8195_scp_c1_reset_deassert,
-	.scp_stop = mt8195_scp_c1_stop,
-	.scp_da_to_va = mt8195_scp_c1_da_to_va,
+static const struct mtk_scp_of_data mt8195_scp_dual_of_data = {
+	.scp_clk_get = mt8195_scp_dual_clk_get,
+	.scp_before_load = mt8195_scp_dual_before_load,
+	.scp_irq_handler = mt8195_scp_dual_irq_handler,
+	.scp_reset_assert = mt8195_scp_dual_reset_assert,
+	.scp_reset_deassert = mt8195_scp_dual_reset_deassert,
+	.scp_stop = mt8195_scp_dual_stop,
+	.scp_da_to_va = mt8195_scp_dual_da_to_va,
 	.host_to_scp_reg = MT8192_GIPC_IN_SET,
 	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
 };
 
-static const struct of_device_id mtk_scp_c1_of_match[] = {
-	{ .compatible = "mediatek,mt8195-scp-core1", .data = &mt8195_c1_of_data },
+static const struct of_device_id mtk_scp_dual_of_match[] = {
+	{ .compatible = "mediatek,mt8195-scp-dual", .data = &mt8195_scp_dual_of_data },
 	{},
 };
-MODULE_DEVICE_TABLE(of, mtk_scp_c1_of_match);
+MODULE_DEVICE_TABLE(of, mtk_scp_dual_of_match);
 
-static struct platform_driver mtk_scp_c1_driver = {
-	.probe = scp_c1_probe,
-	.remove = scp_c1_remove,
+static struct platform_driver mtk_scp_dual_driver = {
+	.probe = scp_dual_probe,
+	.remove = scp_dual_remove,
 	.driver = {
-		.name = "mtk-scp-core1",
-		.of_match_table = mtk_scp_c1_of_match,
+		.name = "mtk-scp-dual",
+		.of_match_table = mtk_scp_dual_of_match,
 	},
 };
 
-module_platform_driver(mtk_scp_c1_driver);
+module_platform_driver(mtk_scp_dual_driver);
 
 MODULE_LICENSE("GPL v2");
-MODULE_DESCRIPTION("MediaTek SCP 2nd core control driver");
+MODULE_DESCRIPTION("MediaTek SCP dualcore control driver");

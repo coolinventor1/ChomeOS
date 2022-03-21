@@ -36,10 +36,6 @@ config USB_XHCI_DBGCAP
 	  you want a TTY serial device based on the xHCI debug capability
 	  before enabling this option. If unsure, say 'N'.
 
-choice
-	prompt "Select function for debug capability"
-	depends on USB_XHCI_DBGCAP
-
 config USB_XHCI_DBGCAP_TTY
 	tristate "xHCI DbC tty driver support"
 	depends on USB_XHCI_HCD && USB_XHCI_DBGCAP && TTY
@@ -57,7 +53,6 @@ config USB_XHCI_DBGCAP_RAW
          debug capability. This will expose a device node corresponding to
          1 bulk IN and 1 bulk OUT endpoints to be presented to debug host.
          If unsure, say 'N'.
-endchoice
 
 config USB_XHCI_PCI
        tristate

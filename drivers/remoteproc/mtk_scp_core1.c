@@ -76,14 +76,14 @@ static void scp_wdt_handler(struct mtk_scp *scp, u32 scp_to_host)
 
 static void scp_init_ipi_handler(void *data, unsigned int len, void *priv)
 {
-	struct mtk_scp *scp = (struct mtk_scp *)priv;
-	struct scp_run *run = (struct scp_run *)data;
-
-	scp->run.signaled = run->signaled;
-	strscpy(scp->run.fw_ver, run->fw_ver, SCP_FW_VER_LEN);
-	scp->run.dec_capability = run->dec_capability;
-	scp->run.enc_capability = run->enc_capability;
-	wake_up_interruptible(&scp->run.wq);
+	/* struct mtk_scp *scp = (struct mtk_scp *)priv; */
+	/* struct scp_run *run = (struct scp_run *)data; */
+/*  */
+	/* scp->run.signaled = run->signaled; */
+	/* strscpy(scp->run.fw_ver, run->fw_ver, SCP_FW_VER_LEN); */
+	/* scp->run.dec_capability = run->dec_capability; */
+	/* scp->run.enc_capability = run->enc_capability; */
+	/* wake_up_interruptible(&scp->run.wq); */
 }
 
 static void scp_ipi_handler(struct mtk_scp *scp)
@@ -501,6 +501,7 @@ static void scp_unmap_memory_region(struct mtk_scp *scp)
 	of_reserved_mem_device_release(scp->dev);
 }
 
+#if 0
 static int scp_register_ipi(struct platform_device *pdev, u32 id,
 			    ipi_handler_t handler, void *priv)
 {
@@ -530,26 +531,27 @@ static struct mtk_rpmsg_info mtk_scp_rpmsg_info = {
 	.unregister_ipi = scp_unregister_ipi,
 	.ns_ipi_id = SCP_IPI_NS_SERVICE,
 };
+#endif
 
-/* static void scp_add_rpmsg_subdev(struct mtk_scp *scp) */
-/* { */
+static void scp_add_rpmsg_subdev(struct mtk_scp *scp)
+{
 	/* scp->rpmsg_subdev = */
 		/* mtk_rpmsg_create_rproc_subdev(to_platform_device(scp->dev), */
 					      /* &mtk_scp_rpmsg_info); */
 	/* if (scp->rpmsg_subdev) */
 		/* rproc_add_subdev(scp->rproc, scp->rpmsg_subdev); */
-/* } */
-/*  */
-/* static void scp_remove_rpmsg_subdev(struct mtk_scp *scp) */
-/* { */
+}
+
+static void scp_remove_rpmsg_subdev(struct mtk_scp *scp)
+{
 	/* if (scp->rpmsg_subdev) { */
 		/* rproc_remove_subdev(scp->rproc, scp->rpmsg_subdev); */
 		/* mtk_rpmsg_destroy_rproc_subdev(scp->rpmsg_subdev); */
 		/* scp->rpmsg_subdev = NULL; */
 	/* } */
-/* } */
+}
 
-static int scp_probe(struct platform_device *pdev)
+static int scp_c1_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
@@ -558,7 +560,6 @@ static int scp_probe(struct platform_device *pdev)
 	struct resource *res;
 	char *fw_name = "scp-c1.img";
 	int ret, i;
-	void *prop;
 
 	rproc = rproc_alloc(dev,
 			    np->name,
@@ -569,6 +570,8 @@ static int scp_probe(struct platform_device *pdev)
 		dev_err(dev, "unable to allocate remoteproc\n");
 		return -ENOMEM;
 	}
+
+	dev_err(dev, "scp_c1_probe\n");
 
 	scp = (struct mtk_scp *)rproc->priv;
 	scp->rproc = rproc;
@@ -620,16 +623,16 @@ static int scp_probe(struct platform_device *pdev)
 		goto release_dev_mem;
 
 	/* register SCP initialization IPI */
-	/* ret = scp_ipi_register(scp, SCP_IPI_INIT, scp_init_ipi_handler, scp); */
-	/* if (ret) { */
-		/* dev_err(dev, "Failed to register IPI_SCP_INIT\n"); */
-		/* goto release_dev_mem; */
-	/* } */
+	ret = scp_ipi_register(scp, SCP_IPI_INIT, scp_init_ipi_handler, scp);
+	if (ret) {
+		dev_err(dev, "Failed to register IPI_SCP_INIT\n");
+		goto release_dev_mem;
+	}
 
 	init_waitqueue_head(&scp->run.wq);
 	init_waitqueue_head(&scp->ack_wq);
 
-	/* scp_add_rpmsg_subdev(scp); */
+	scp_add_rpmsg_subdev(scp);
 
 	ret = devm_request_threaded_irq(dev, platform_get_irq(pdev, 0), NULL,
 					scp_irq_handler, IRQF_ONESHOT,
@@ -640,14 +643,14 @@ static int scp_probe(struct platform_device *pdev)
 		goto remove_subdev;
 	}
 
-	ret = rproc_add(rproc);
-	if (ret)
-		goto remove_subdev;
+	/* ret = rproc_add(rproc); */
+	/* if (ret) */
+		/* goto remove_subdev; */
 
 	return 0;
 
 remove_subdev:
-	/* scp_remove_rpmsg_subdev(scp); */
+	scp_remove_rpmsg_subdev(scp);
 	/* scp_ipi_unregister(scp, SCP_IPI_INIT); */
 release_dev_mem:
 	scp_unmap_memory_region(scp);
@@ -661,7 +664,7 @@ free_rproc:
 	return ret;
 }
 
-static int scp_remove(struct platform_device *pdev)
+static int scp_c1_remove(struct platform_device *pdev)
 {
 	struct mtk_scp *scp = platform_get_drvdata(pdev);
 	int i;
@@ -676,6 +679,24 @@ static int scp_remove(struct platform_device *pdev)
 	rproc_free(scp->rproc);
 
 	return 0;
+}
+
+static void mt8192_power_on_sram(void __iomem *addr)
+{
+	int i;
+
+	for (i = 31; i >= 0; i--)
+		writel(GENMASK(i, 0), addr);
+	writel(0, addr);
+}
+
+static void mt8192_power_off_sram(void __iomem *addr)
+{
+	int i;
+
+	writel(0, addr);
+	for (i = 0; i < 32; i++)
+		writel(GENMASK(i, 0), addr);
 }
 
 static int mt8195_scp_c1_before_load(struct mtk_scp *scp)
@@ -758,24 +779,6 @@ static void *mt8195_scp_c1_da_to_va(struct mtk_scp *scp, u64 da, size_t len)
 	return NULL;
 }
 
-static void mt8192_power_on_sram(void __iomem *addr)
-{
-	int i;
-
-	for (i = 31; i >= 0; i--)
-		writel(GENMASK(i, 0), addr);
-	writel(0, addr);
-}
-
-static void mt8192_power_off_sram(void __iomem *addr)
-{
-	int i;
-
-	writel(0, addr);
-	for (i = 0; i < 32; i++)
-		writel(GENMASK(i, 0), addr);
-}
-
 static void mt8195_scp_c1_stop(struct mtk_scp *scp)
 {
 	/* Disable SRAM clock */
@@ -797,28 +800,28 @@ static int mt8195_scp_c1_clk_get(struct mtk_scp *scp)
 }
 
 static const struct mtk_scp_of_data mt8195_c1_of_data = {
-	.scp_clk_get = mt8195_scp_clk_get,
-	.scp_before_load = mt8195_scp_before_load,
-	.scp_irq_handler = mt8195_scp_irq_handler,
-	.scp_reset_assert = mt8195_scp_reset_assert,
-	.scp_reset_deassert = mt8195_scp_reset_deassert,
+	.scp_clk_get = mt8195_scp_c1_clk_get,
+	.scp_before_load = mt8195_scp_c1_before_load,
+	.scp_irq_handler = mt8195_scp_c1_irq_handler,
+	.scp_reset_assert = mt8195_scp_c1_reset_assert,
+	.scp_reset_deassert = mt8195_scp_c1_reset_deassert,
 	.scp_stop = mt8195_scp_c1_stop,
-	.scp_da_to_va = mt8192_scp_c1_da_to_va,
+	.scp_da_to_va = mt8195_scp_c1_da_to_va,
 	.host_to_scp_reg = MT8192_GIPC_IN_SET,
 	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
 };
 
 static const struct of_device_id mtk_scp_c1_of_match[] = {
-	{ .compatible = "mediatek,mt8195-scp-c1", .data = &mt8195_c1_of_data },
+	{ .compatible = "mediatek,mt8195-scp-core1", .data = &mt8195_c1_of_data },
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_scp_c1_of_match);
 
 static struct platform_driver mtk_scp_c1_driver = {
-	.probe = scp_probe,
-	.remove = scp_remove,
+	.probe = scp_c1_probe,
+	.remove = scp_c1_remove,
 	.driver = {
-		.name = "mtk-scp-c1",
+		.name = "mtk-scp-core1",
 		.of_match_table = mtk_scp_c1_of_match,
 	},
 };

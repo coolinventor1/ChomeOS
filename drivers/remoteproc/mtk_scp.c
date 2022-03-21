@@ -572,7 +572,6 @@ static int scp_probe(struct platform_device *pdev)
 	struct resource *res;
 	char *fw_name = "scp.img";
 	int ret, i;
-	void *prop;
 
 	rproc = rproc_alloc(dev,
 			    np->name,

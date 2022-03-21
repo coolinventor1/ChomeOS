@@ -43,6 +43,7 @@ static int plat_irq_forward_unmask_handler_level(int irq, void *data)
 	unsigned long flags;
 
 	spin_lock_irqsave(&(l->spinlock), flags);
+	pr_debug("level irq %d resample (is_masked=%d)\n", l->irq_num, l->is_masked);
 	if (l->is_masked) {
 		enable_irq(l->irq_num);
 		l->is_masked = false;
@@ -66,8 +67,10 @@ static irqreturn_t plat_irq_forward_handler_level(int irq, void *data)
 
 	spin_unlock_irqrestore(&(l->spinlock), flags);
 
-	if (ret == IRQ_HANDLED)
+	if (ret == IRQ_HANDLED) {
 		eventfd_signal(l->trigger, 1);
+		pr_debug("level irq %d triggered\n", irq);
+	}
 
 	return ret;
 }
@@ -77,6 +80,7 @@ static irqreturn_t plat_irq_forward_handler_edge(int irq, void *data)
 	struct plat_irq_forward *e = data;
 
 	eventfd_signal(e->trigger, 1);
+	pr_debug("edge irq %d triggered\n", irq);
 
 	return IRQ_HANDLED;
 }
@@ -303,8 +307,10 @@ static u32 gpe_forward_handler_level(acpi_handle dev, u32 gpe, void *data)
 
 	spin_unlock_irqrestore(&sci->spinlock, flags);
 
-	if (!already_masked)
+	if (!already_masked) {
 		eventfd_signal(sci->trigger, 1);
+		pr_debug("level sci irq %u for gpe %u triggered\n", sci->irq_num, gpe);
+	}
 
 	return ACPI_INTERRUPT_HANDLED;
 }

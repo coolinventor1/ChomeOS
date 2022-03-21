@@ -658,7 +658,7 @@ static int scp_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_subdev;
 
-	sub_np = of_get_next_child(np);
+	sub_np = of_get_next_child(np, NULL);
 	if (sub_np) {
 		uint32_t arr[4];
 		uint32_t irq;
@@ -666,10 +666,12 @@ static int scp_probe(struct platform_device *pdev)
 		dev_info(dev, "core 2 name %s\n", sub_np->name);
 
 		of_property_read_u32_array(sub_np, "ram", arr, 4);
-		dev_info(dev, "ram %u %u %u %u\n", arr[0], arr[1], arr[2], arr[3]);
+		dev_info(dev, "ram %x %x %x %x\n", arr[0], arr[1], arr[2], arr[3]);
 
-		of_property_read_u32(sub_np, "interrupt", irq);
+		of_property_read_u32(sub_np, "interrupt", &irq);
 		dev_info(dev, "irq %u\n", irq);
+		dev_info(dev, "platform_get_irq core0 %u\n", platform_get_irq(pdev, 0));
+		dev_info(dev, "platform_get_irq core1 %u\n", platform_get_irq(pdev, 1));
 	}
 
 	return 0;

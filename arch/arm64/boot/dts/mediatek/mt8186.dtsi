@@ -1026,6 +1026,14 @@
 			clocks = <&clk13m>;
 		};
 
+		systracker: systracker@10208000 {
+			compatible = "mediatek,bus_dbg-v2";
+			reg = <0 0x10208000 0 0x1000>,
+			      <0 0x10001000 0 0x1000>;
+			mediatek,bus_dbg_con_offset = <0x2fc>;
+			interrupts = <GIC_SPI 158 IRQ_TYPE_LEVEL_HIGH 0>;
+		};
+
 		gce: mailbox@1022c000 {
 			compatible = "mediatek,mt8186-gce",
 				     "mediatek,mt8192-gce";
@@ -2438,7 +2446,8 @@
 
 		bring-up {
 			compatible = "mediatek,clk-bring-up";
-			clocks = <&infracfg_ao CLK_INFRA_AO_UART0>;
+			clocks = <&infracfg_ao CLK_INFRA_AO_UART0>,
+				 <&infracfg_ao CLK_INFRA_AO_DEBUGTOP>;
 		};
 	};
 };

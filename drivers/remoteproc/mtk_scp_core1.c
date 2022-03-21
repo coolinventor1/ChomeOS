@@ -359,6 +359,7 @@ static int scp_core1_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
 	struct mtk_scp *scp;
+	struct mtk_scp *scp_c0;
 	struct rproc *rproc;
 	struct resource *res;
 	char *fw_name = "scp-core1.img";
@@ -385,10 +386,10 @@ static int scp_core1_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, scp);
 
 	/* TODO: remove this static variable? */
-	_scp = scp;
+	scp_c0 = scp_get(pdev);
+
 	_pdev = pdev;
 
-	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "sram");
 	scp->sram_size = resource_size(res);
 	scp->sram_phys = res->start;
 
@@ -440,7 +441,7 @@ static int scp_core1_remove(struct platform_device *pdev)
 	return 0;
 }
 
-static const struct mtk_scp_of_data mt8195_of_data = {
+static const struct mtk_scp_of_data mt8195_core1_of_data = {
 	.scp_clk_get = mt8195_scp_clk_get,
 	.scp_before_load = mt8195_scp_before_load,
 	.scp_irq_handler = mt8195_scp_irq_handler,
@@ -452,18 +453,18 @@ static const struct mtk_scp_of_data mt8195_of_data = {
 	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
 };
 
-static const struct of_device_id mtk_scp_of_match[] = {
-	{ .compatible = "mediatek,mt8195-scp-core1", .data = &mt8195_of_data },
+static const struct of_device_id mtk_scp_core1_of_match[] = {
+	{ .compatible = "mediatek,mt8195-scp-core1", .data = &mt8195_core1_of_data },
 	{},
 };
-MODULE_DEVICE_TABLE(of, mtk_scp_of_match);
+MODULE_DEVICE_TABLE(of, mtk_scp_core1_of_match);
 
 static struct platform_driver mtk_scp_driver = {
 	.probe = scp_core1_probe,
 	.remove = scp_core1_remove,
 	.driver = {
 		.name = "mtk-scp-core1",
-		.of_match_table = mtk_scp_of_match,
+		.of_match_table = mtk_scp_core1_of_match,
 	},
 };
 

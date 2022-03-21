@@ -567,12 +567,12 @@ static int scp_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
-	struct device_node *sub_np;
 	struct mtk_scp *scp;
 	struct rproc *rproc;
 	struct resource *res;
 	char *fw_name = "scp.img";
 	int ret, i;
+	void *prop;
 
 	rproc = rproc_alloc(dev,
 			    np->name,
@@ -657,22 +657,6 @@ static int scp_probe(struct platform_device *pdev)
 	ret = rproc_add(rproc);
 	if (ret)
 		goto remove_subdev;
-
-	sub_np = of_get_next_child(np, NULL);
-	if (sub_np) {
-		uint32_t arr[4];
-		uint32_t irq;
-
-		dev_info(dev, "core 2 name %s\n", sub_np->name);
-
-		of_property_read_u32_array(sub_np, "ram", arr, 4);
-		dev_info(dev, "ram %x %x %x %x\n", arr[0], arr[1], arr[2], arr[3]);
-
-		of_property_read_u32(sub_np, "interrupt", &irq);
-		dev_info(dev, "irq %u\n", irq);
-		dev_info(dev, "platform_get_irq core0 %u\n", platform_get_irq(pdev, 0));
-		dev_info(dev, "platform_get_irq core1 %u\n", platform_get_irq(pdev, 1));
-	}
 
 	return 0;
 
@@ -936,6 +920,18 @@ static int mt8195_scp_clk_get(struct mtk_scp *scp)
 }
 
 static const struct mtk_scp_of_data mt8195_of_data = {
+	.scp_clk_get = mt8195_scp_clk_get,
+	.scp_before_load = mt8192_scp_before_load,
+	.scp_irq_handler = mt8192_scp_irq_handler,
+	.scp_reset_assert = mt8192_scp_reset_assert,
+	.scp_reset_deassert = mt8192_scp_reset_deassert,
+	.scp_stop = mt8192_scp_stop,
+	.scp_da_to_va = mt8192_scp_da_to_va,
+	.host_to_scp_reg = MT8192_GIPC_IN_SET,
+	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
+};
+
+static const struct mtk_scp_of_data mt8195_core1_of_data = {
 	.scp_clk_get = mt8195_scp_clk_get,
 	.scp_before_load = mt8192_scp_before_load,
 	.scp_irq_handler = mt8192_scp_irq_handler,

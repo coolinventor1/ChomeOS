@@ -134,6 +134,7 @@ void machine_power_off(void)
  */
 void machine_restart(char *cmd)
 {
+#if 0
 	local_irq_disable();
 	smp_send_stop();
 
@@ -145,4 +146,15 @@ void machine_restart(char *cmd)
 	/* Whoops - the platform was unable to reboot. Tell the user! */
 	printk("Reboot failed -- System halted\n");
 	while (1);
+#endif
+
+	local_fiq_disable();
+	preempt_disable();
+	local_irq_disable();
+
+	printk("Reboot failed -- GGG\n");
+	while(1);
+
 }
+
+

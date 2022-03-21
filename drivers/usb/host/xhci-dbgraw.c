@@ -289,6 +289,7 @@ static int dbc_raw_register_device(struct xhci_hcd *xhci)
 	dev->misc_dev.minor = MISC_DYNAMIC_MINOR;
 
 	dev->misc_dev.fops = &dbc_fops;
+	dev->misc_dev.mode = S_IRUGO | S_IWUGO;
 
 	ret = misc_register(&dev->misc_dev);
 	if (ret) {
@@ -330,7 +331,7 @@ static int dbc_raw_stop(struct xhci_dbc *dbc)
 	return 0;
 }
 
-static struct dbc_function raw_func = {
+struct dbc_function raw_func = {
 	.owner = THIS_MODULE,
 	.string = {
 		.manufacturer = DBC_STR_MANUFACTURER,

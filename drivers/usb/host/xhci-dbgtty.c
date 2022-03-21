@@ -533,7 +533,7 @@ static int dbc_tty_stop(struct xhci_dbc *dbc)
 	return 0;
 }
 
-static struct dbc_function tty_func = {
+struct dbc_function tty_func = {
 	.owner = THIS_MODULE,
 	.string = {
 		.manufacturer = DBC_STR_MANUFACTURER,

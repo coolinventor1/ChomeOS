@@ -16,6 +16,8 @@
 #include "xhci-dbgcap.h"
 
 static struct dbc_function *dbc_registered_func;
+extern struct dbc_function raw_func;
+extern struct dbc_function tty_func;
 
 static inline void *
 dbc_dma_alloc_coherent(struct xhci_hcd *xhci, size_t size,
@@ -872,26 +874,6 @@ static int xhci_do_dbc_init(struct xhci_hcd *xhci)
 	return 0;
 }
 
-static ssize_t dbc_function_show(struct device *dev,
-			struct device_attribute *attr,
-			char *buf)
-{
-	struct xhci_dbc         *dbc;
-	struct xhci_hcd         *xhci;
-	int    count = 0;
-
-	xhci = hcd_to_xhci(dev_get_drvdata(dev));
-	dbc = xhci->dbc;
-	if (!dbc)
-		return -ENODEV;
-	if (!dbc_registered_func)
-		count += sprintf(buf, "%s\n", "none");
-	else
-		count += sprintf(buf, "%s\n", dbc_registered_func->func_name);
-
-	return count;
-}
-
 static ssize_t dbc_manufacturer_show(struct device *dev,
 			struct device_attribute *attr,
 			char *buf)
@@ -1290,8 +1272,77 @@ err:
 	return ret;
 }
 
+static ssize_t dbc_function_show(struct device *dev,
+			struct device_attribute *attr,
+			char *buf)
+{
+	struct xhci_dbc         *dbc;
+	struct xhci_hcd         *xhci;
+	int    count = 0;
+
+	xhci = hcd_to_xhci(dev_get_drvdata(dev));
+	dbc = xhci->dbc;
+	if (!dbc)
+		return -ENODEV;
+	if (!dbc_registered_func)
+		count += sprintf(buf, "%s\n", "none");
+	else
+		count += sprintf(buf, "%s\n", dbc_registered_func->func_name);
+
+	return count;
+}
+
+
+static ssize_t dbc_function_store(struct device *dev,
+			 struct device_attribute *attr,
+			 const char *buf, size_t count)
+{
+    struct xhci_dbc         *dbc;
+    struct xhci_hcd         *xhci;
+    int                     ret = 0;
+    int                     cmp_len = strlen("RAW");
+
+    xhci = hcd_to_xhci(dev_get_drvdata(dev));
+    dbc = xhci->dbc;
+
+    if (!dbc)
+        return -ENODEV;
+
+	/* + 1 is needed to include \n as input count contains it */
+    if (count != (cmp_len + 1))
+        return -EPERM;
+
+	/* if the buf and the registered function are same, then return as success with postive integer */
+    if (!strncmp(buf, (const char*)dbc_registered_func->func_name, cmp_len))
+        return count;
+
+    if ((!strncmp(buf, "TTY", cmp_len)) ||
+		(!strncmp(buf, "RAW", cmp_len))) {
+        if (dbc->state != DS_DISABLED) {
+            ret = dbc_store(dev, attr, "disable", strlen("disable"));
+            if (ret != strlen("disable"))
+                return ret;
+        }
+
+        xhci_dbc_unregister_function();
+
+        ret = xhci_dbc_register_function((!strncmp(buf, "RAW", cmp_len)) ? &raw_func : &tty_func);
+        if (ret != 0)
+            return ret;
+
+        ret = dbc_store(dev, attr, "enable", strlen("enable"));
+        if (ret != strlen("enable"))
+            return ret;
+    } else {
+        // input is neither RAR nor TTY
+        return -EPERM;
+    }
+
+    return count;
+}
+
 static DEVICE_ATTR_RW(dbc);
-static DEVICE_ATTR_RO(dbc_function);
+static DEVICE_ATTR_RW(dbc_function);
 
 static struct attribute *dbc_dev_attributes[] = {
 	&dev_attr_dbc.attr,
@@ -1302,7 +1353,6 @@ static struct attribute *dbc_dev_attributes[] = {
 static const struct attribute_group dbc_dev_attrib_grp = {
 	.attrs = dbc_dev_attributes,
 };
-
 
 int xhci_dbc_init(struct xhci_hcd *xhci)
 {

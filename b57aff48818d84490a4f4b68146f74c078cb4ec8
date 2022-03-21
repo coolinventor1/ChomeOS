@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a352860_ca49499a",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-21T07:31:06Z",
+      "side": 1,
+      "message": "This is separate from v1. But I\u0027m not sure why we don\u0027t want to use the generic one. Can you state the reason in commit message?",
+      "range": {
+        "startLine": 591,
+        "startChar": 1,
+        "endLine": 591,
+        "endChar": 24
+      },
+      "revId": "b57aff48818d84490a4f4b68146f74c078cb4ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

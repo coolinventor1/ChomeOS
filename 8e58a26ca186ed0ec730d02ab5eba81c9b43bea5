@@ -16,6 +16,23 @@
       "message": "How can this patch be verified? It won\u0027t even be complied successfully?",
       "revId": "8e58a26ca186ed0ec730d02ab5eba81c9b43bea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "036d5776_facc16e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2022-03-21T06:29:53Z",
+      "side": 1,
+      "message": "It looks like the upstream maintainer still has some questions about this patch.",
+      "revId": "8e58a26ca186ed0ec730d02ab5eba81c9b43bea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

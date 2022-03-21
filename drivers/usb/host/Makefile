@@ -19,8 +19,13 @@ ifneq ($(CONFIG_USB_XHCI_DBGCAP), )
 	xhci-hcd-y += xhci-dbgcap.o
 endif
 
-obj-$(CONFIG_USB_XHCI_DBGCAP_TTY) += xhci-dbgtty.o
-obj-$(CONFIG_USB_XHCI_DBGCAP_RAW) += xhci-dbgraw.o
+ifneq ($(CONFIG_USB_XHCI_DBGCAP_TTY), )
+    xhci-hcd-y += xhci-dbgtty.o
+endif
+
+ifneq ($(CONFIG_USB_XHCI_DBGCAP_RAW), )
+    xhci-hcd-y += xhci-dbgraw.o
+endif
 
 xhci-mtk-hcd-y := xhci-mtk.o xhci-mtk-sch.o
 

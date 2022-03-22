@@ -16,6 +16,108 @@
       "message": "Charles, do you think you can take a look at these balloon changes?",
       "revId": "d9da19f259db6daa4b5ee0dc53d53c3b7b467e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33675438_11e5c0c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368712
+      },
+      "writtenOn": "2022-03-22T02:22:55Z",
+      "side": 1,
+      "message": "Mostly minor things, but I want to understand the stats change more before I can LGTM.",
+      "revId": "d9da19f259db6daa4b5ee0dc53d53c3b7b467e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ecf5ebf_392efb8a",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1368712
+      },
+      "writtenOn": "2022-03-22T02:22:55Z",
+      "side": 1,
+      "message": "These can\u0027t happen at the same time?\n\nEDIT: never mind, tell_host blocks until we get the buffer back.\n\nThen why not just allocate it on the stack?",
+      "revId": "d9da19f259db6daa4b5ee0dc53d53c3b7b467e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e165b54_0b173584",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1368712
+      },
+      "writtenOn": "2022-03-22T02:22:55Z",
+      "side": 1,
+      "message": "non-binding recommendation: It might be less error prone to have a function per event, so you don\u0027t forget to set some event state.",
+      "revId": "d9da19f259db6daa4b5ee0dc53d53c3b7b467e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b7c570_dfd7014b",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1368712
+      },
+      "writtenOn": "2022-03-22T02:22:55Z",
+      "side": 1,
+      "message": "Why didn\u0027t the diff figure out this was a move?",
+      "revId": "d9da19f259db6daa4b5ee0dc53d53c3b7b467e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382bd8c4_fc9ac09f",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1368712
+      },
+      "writtenOn": "2022-03-22T02:22:55Z",
+      "side": 1,
+      "message": "This sleep is now done without holding vb-\u003eballoon_lock. Does that change anything?",
+      "revId": "d9da19f259db6daa4b5ee0dc53d53c3b7b467e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41267413_5660f11b",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1368712
+      },
+      "writtenOn": "2022-03-22T02:22:55Z",
+      "side": 1,
+      "message": "I think this breaks the virtio_balloon stats spec (5.5.6.3 Memory Statistics)\n\nThe device is supposed to hold onto the buffer it receives from the driver until it wants more stats. I\u0027m not sure our (or every) implementation will be OK with more than one stats buffer. I\u0027m also not sure the device can distinguish the buffers, so it might hold onto this buffer and immediately leak the wrong one (which would request more stats).\n\nPlease add an explanation on how this should work, as it\u0027s not explained in the CL message.",
+      "revId": "d9da19f259db6daa4b5ee0dc53d53c3b7b467e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

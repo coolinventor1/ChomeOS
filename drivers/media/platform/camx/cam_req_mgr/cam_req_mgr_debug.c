@@ -1,14 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2016-2018, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2016-2020, The Linux Foundation. All rights reserved.
  */
 
 #include "cam_req_mgr_debug.h"
@@ -16,6 +8,7 @@
 #define MAX_SESS_INFO_LINE_BUFF_LEN 256
 
 static char sess_info_buffer[MAX_SESS_INFO_LINE_BUFF_LEN];
+static int cam_debug_mgr_delay_detect;
 
 static int cam_req_mgr_debug_set_bubble_recovery(void *data, u64 val)
 {
@@ -64,8 +57,8 @@ static int session_info_open(struct inode *inode, struct file *file)
 	return 0;
 }
 
-static ssize_t session_info_read(struct file *t_file, char __user *t_char,
-				 size_t t_size_t, loff_t *t_loff_t)
+static ssize_t session_info_read(struct file *t_file, char *t_char,
+	size_t t_size_t, loff_t *t_loff_t)
 {
 	int i;
 	char *out_buffer = sess_info_buffer;
@@ -105,7 +98,7 @@ static ssize_t session_info_read(struct file *t_file, char __user *t_char,
 }
 
 static ssize_t session_info_write(struct file *t_file,
-	const char __user *t_char, size_t t_size_t, loff_t *t_loff_t)
+	const char *t_char, size_t t_size_t, loff_t *t_loff_t)
 {
 	memset(sess_info_buffer, 0, MAX_SESS_INFO_LINE_BUFF_LEN);
 
@@ -118,23 +111,46 @@ static const struct file_operations session_info = {
 	.write = session_info_write,
 };
 
+static struct dentry *debugfs_root;
 int cam_req_mgr_debug_register(struct cam_req_mgr_core_device *core_dev)
 {
-	struct dentry *debugfs_root;
-	char dirname[32] = {0};
+	int rc = 0;
+	struct dentry *dbgfileptr = NULL;
 
-	snprintf(dirname, sizeof(dirname), "cam_req_mgr");
-	debugfs_root = debugfs_create_dir(dirname, NULL);
-	if (!debugfs_root)
-		return -ENOMEM;
+	dbgfileptr = debugfs_create_dir("cam_req_mgr", NULL);
+	if (!dbgfileptr) {
+		CAM_ERR(CAM_MEM, "DebugFS could not create directory!");
+		rc = -ENOENT;
+		goto end;
+	}
+	/* Store parent inode for cleanup in caller */
+	debugfs_root = dbgfileptr;
 
-	if (!debugfs_create_file("sessions_info", 0644,
-		debugfs_root, core_dev, &session_info))
-		return -ENOMEM;
+	dbgfileptr = debugfs_create_file("sessions_info", 0644, debugfs_root,
+		core_dev, &session_info);
+	dbgfileptr = debugfs_create_file("bubble_recovery", 0644,
+		debugfs_root, core_dev, &bubble_recovery);
+	debugfs_create_bool("recovery_on_apply_fail", 0644,
+		debugfs_root, &core_dev->recovery_on_apply_fail);
+	debugfs_create_u32("delay_detect_count", 0644,
+		debugfs_root, &cam_debug_mgr_delay_detect);
+	if (IS_ERR(dbgfileptr)) {
+		if (PTR_ERR(dbgfileptr) == -ENODEV)
+			CAM_WARN(CAM_MEM, "DebugFS not enabled in kernel!");
+		else
+			rc = PTR_ERR(dbgfileptr);
+	}
+end:
+	return rc;
+}
 
-	if (!debugfs_create_file("bubble_recovery", 0644,
-		debugfs_root, core_dev, &bubble_recovery))
-		return -ENOMEM;
-
+int cam_req_mgr_debug_unregister(void)
+{
+	debugfs_remove_recursive(debugfs_root);
 	return 0;
+}
+
+void cam_req_mgr_debug_delay_detect(void)
+{
+	cam_debug_mgr_delay_detect += 1;
 }

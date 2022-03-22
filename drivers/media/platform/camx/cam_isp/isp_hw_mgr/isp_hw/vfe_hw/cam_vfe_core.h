@@ -1,14 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-/* Copyright (c) 2017-2018, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2017-2020, The Linux Foundation. All rights reserved.
  */
 
 #ifndef _CAM_VFE_CORE_H_
@@ -19,6 +11,13 @@
 #include "cam_vfe_top.h"
 #include "cam_vfe_bus.h"
 #include "cam_vfe_hw_intf.h"
+
+#define CAM_VFE_HW_IRQ_CAP_SOF             0x1
+#define CAM_VFE_HW_IRQ_CAP_EPOCH_0         0x2
+#define CAM_VFE_HW_IRQ_CAP_EPOCH_1         0x4
+#define CAM_VFE_HW_IRQ_CAP_RUP             0x8
+#define CAM_VFE_HW_IRQ_CAP_BUF_DONE        0x10
+#define CAM_VFE_HW_IRQ_CAP_EOF             0x20
 
 struct cam_vfe_hw_info {
 	struct cam_irq_controller_reg_info *irq_reg_info;
@@ -59,13 +58,8 @@ struct cam_vfe_hw_core_info {
 	struct cam_vfe_bus                 *vfe_bus;
 	struct cam_vfe_bus                 *vfe_rd_bus;
 	void                               *tasklet_info;
-	struct cam_vfe_top_irq_evt_payload  evt_payload[CAM_VFE_EVT_MAX];
-	struct list_head                    free_payload_list;
-	struct cam_vfe_irq_handler_priv     irq_payload;
-	uint32_t                            cpas_handle;
-	int                                 irq_handle;
-	int                                 irq_err_handle;
 	spinlock_t                          spin_lock;
+	int                                 reset_irq_handle;
 };
 
 int cam_vfe_get_hw_caps(void *device_priv,
@@ -94,11 +88,11 @@ int cam_vfe_process_cmd(void *device_priv, uint32_t cmd_type,
 irqreturn_t cam_vfe_irq(int irq_num, void *data);
 
 int cam_vfe_core_init(struct cam_vfe_hw_core_info *core_info,
-		      struct cam_hw_soc_info *soc_info,
-		      struct cam_hw_intf *hw_intf,
-		      struct cam_vfe_hw_info *vfe_hw_info);
+	struct cam_hw_soc_info             *soc_info,
+	struct cam_hw_intf                 *hw_intf,
+	struct cam_vfe_hw_info             *vfe_hw_info);
 
 int cam_vfe_core_deinit(struct cam_vfe_hw_core_info *core_info,
-			struct cam_vfe_hw_info *vfe_hw_info);
+	struct cam_vfe_hw_info             *vfe_hw_info);
 
 #endif /* _CAM_VFE_CORE_H_ */

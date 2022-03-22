@@ -1,14 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2016-2018, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2016-2019, The Linux Foundation. All rights reserved.
  */
 
 #include "cam_req_mgr_timer.h"
@@ -16,7 +8,7 @@
 
 #define CRM_TIMER_CACHE_NAME "crm_timer"
 
-static struct tm_kmem_cache *g_tm_cachep = NULL;
+static struct tm_kmem_cache *g_tm_cachep;
 static DEFINE_MUTEX(tm_mutex); /* protects timer cache */
 
 void crm_timer_reset(struct cam_req_mgr_timer *crm_timer)
@@ -33,9 +25,10 @@ static void crm_timer_callback(struct timer_list *timer_data)
 {
 	struct cam_req_mgr_timer *timer =
 		container_of(timer_data, struct cam_req_mgr_timer, sys_timer);
-	if (!timer)
+	if (!timer) {
+		CAM_ERR(CAM_CRM, "NULL timer");
 		return;
-
+	}
 	CAM_DBG(CAM_CRM, "timer %pK parent %pK", timer, timer->parent);
 	crm_timer_reset(timer);
 }

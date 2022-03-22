@@ -1,14 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2017-2018, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2017-2021, The Linux Foundation. All rights reserved.
  */
 
 #include <linux/device.h>
@@ -16,7 +8,6 @@
 #include <linux/slab.h>
 #include <linux/module.h>
 #include <linux/kernel.h>
-#include <linux/of_platform.h>
 
 #include "cam_subdev.h"
 #include "cam_node.h"
@@ -80,7 +71,7 @@ static int cam_lrme_dev_open(struct v4l2_subdev *sd,
 	return 0;
 }
 
-static int cam_lrme_dev_close(struct v4l2_subdev *sd,
+int cam_lrme_dev_close_internal(struct v4l2_subdev *sd,
 	struct v4l2_subdev_fh *fh)
 {
 	int rc = 0;
@@ -114,6 +105,18 @@ end:
 	return rc;
 }
 
+static int cam_lrme_dev_close(struct v4l2_subdev *sd,
+	struct v4l2_subdev_fh *fh)
+{
+	bool crm_active = cam_req_mgr_is_open(CAM_LRME);
+
+	if (crm_active) {
+		CAM_DBG(CAM_LRME, "CRM is ACTIVE, close should be from CRM");
+		return 0;
+	}
+	return cam_lrme_dev_close_internal(sd, fh);
+}
+
 static const struct v4l2_subdev_internal_ops cam_lrme_subdev_internal_ops = {
 	.open = cam_lrme_dev_open,
 	.close = cam_lrme_dev_close,
@@ -143,28 +146,29 @@ static int cam_lrme_dev_probe(struct platform_device *pdev)
 		return -ENOMEM;
 	}
 	g_lrme_dev->sd.internal_ops = &cam_lrme_subdev_internal_ops;
+	g_lrme_dev->sd.close_seq_prior = CAM_SD_CLOSE_MEDIUM_PRIORITY;
 
 	mutex_init(&g_lrme_dev->lock);
-
-	/* Probe child nodes, before the call of "cam_subdev_probe" */
-	rc = devm_of_platform_populate(&pdev->dev);
-	if (rc) {
-		CAM_ERR(CAM_LRME, "Cannot initialize child nodes");
-		goto err_mutex_destroy;
-	}
 
 	rc = cam_subdev_probe(&g_lrme_dev->sd, pdev, CAM_LRME_DEV_NAME,
 		CAM_LRME_DEVICE_TYPE);
 	if (rc) {
 		CAM_ERR(CAM_LRME, "LRME cam_subdev_probe failed");
-		goto err_depopulate;
+		goto free_mem;
 	}
 	node = (struct cam_node *)g_lrme_dev->sd.token;
+
+       /* Probe child nodes, before the call of "cam_lrme_hw_mgr_init" */
+	rc = devm_of_platform_populate(&pdev->dev);
+	if (rc) {
+		CAM_ERR(CAM_ISP, "Cannot initialize child nodes");
+		goto unregister;
+	}
 
 	rc = cam_lrme_hw_mgr_init(&hw_mgr_intf, cam_lrme_dev_buf_done_cb);
 	if (rc) {
 		CAM_ERR(CAM_LRME, "Can not initialized LRME HW manager");
-		goto unregister;
+		goto err_depopulate;
 	}
 
 	for (i = 0; i < CAM_CTX_MAX; i++) {
@@ -184,7 +188,7 @@ static int cam_lrme_dev_probe(struct platform_device *pdev)
 		goto deinit_ctx;
 	}
 
-	pr_info("%s driver probed successfully\n", KBUILD_MODNAME);
+	CAM_INFO(CAM_LRME, "Component bound successfully");
 
 	return 0;
 
@@ -198,8 +202,7 @@ err_depopulate:
 unregister:
 	if (cam_subdev_remove(&g_lrme_dev->sd))
 		CAM_ERR(CAM_LRME, "Failed in subdev remove");
-err_mutex_destroy:
-	mutex_destroy(&g_lrme_dev->lock);
+free_mem:
 	kfree(g_lrme_dev);
 
 	return rc;
@@ -222,7 +225,7 @@ static int cam_lrme_dev_remove(struct platform_device *pdev)
 
 	rc = cam_subdev_remove(&g_lrme_dev->sd);
 	if (rc)
-		CAM_ERR(CAM_LRME, "Unregister failed");
+		CAM_ERR(CAM_LRME, "Unregister failed rc: %d", rc);
 
 	mutex_destroy(&g_lrme_dev->lock);
 	kfree(g_lrme_dev);
@@ -249,17 +252,7 @@ static struct platform_driver cam_lrme_driver = {
 	},
 };
 
-static int __init cam_lrme_dev_init_module(void)
-{
-	return platform_driver_register(&cam_lrme_driver);
-}
+module_platform_driver(cam_lrme_driver);
 
-static void __exit cam_lrme_dev_exit_module(void)
-{
-	platform_driver_unregister(&cam_lrme_driver);
-}
-
-module_init(cam_lrme_dev_init_module);
-module_exit(cam_lrme_dev_exit_module);
 MODULE_DESCRIPTION("MSM LRME driver");
 MODULE_LICENSE("GPL v2");

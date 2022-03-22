@@ -1,20 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2017-2020, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2017-2020, The Linux Foundation. All rights reserved.
  */
 
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <media/cam_cpas.h>
 #include <media/cam_req_mgr.h>
+#include <media/cam_sync.h>
 
 #include "cam_io_util.h"
 #include "cam_soc_util.h"
@@ -95,8 +88,7 @@ static int cam_lrme_mgr_util_packet_validate(struct cam_packet *packet,
 		return -EINVAL;
 	}
 
-	CAM_DBG(CAM_LRME,
-		"Packet request=%llu, op_code=0x%x, size=%d, flags=%d",
+	CAM_DBG(CAM_LRME, "Packet request=%d, op_code=0x%x, size=%d, flags=%d",
 		packet->header.request_id, packet->header.op_code,
 		packet->header.size, packet->header.flags);
 	CAM_DBG(CAM_LRME,
@@ -153,7 +145,7 @@ static int cam_lrme_mgr_util_prepare_io_buffer(int32_t iommu_hdl,
 	int rc = -EINVAL;
 	uint32_t num_in_buf, num_out_buf, i, j, plane;
 	struct cam_buf_io_cfg *io_cfg;
-	uint64_t io_addr[CAM_PACKET_MAX_PLANES];
+	dma_addr_t io_addr[CAM_PACKET_MAX_PLANES];
 	size_t size;
 
 	num_in_buf = 0;
@@ -263,8 +255,6 @@ static int cam_lrme_mgr_util_prepare_hw_update_entries(
 	uint32_t kmd_buf_used_bytes = 0;
 	struct cam_hw_update_entry *hw_entry;
 	struct cam_cmd_buf_desc *cmd_desc = NULL;
-	uintptr_t vaddr_ptr = 0;
-	size_t len = 0;
 
 	hw_device = config_args->hw_device;
 	if (!hw_device) {
@@ -334,17 +324,7 @@ static int cam_lrme_mgr_util_prepare_hw_update_entries(
 			CAM_ERR(CAM_LRME, "Exceed max num of entry");
 			return -EINVAL;
 		}
-		rc = cam_mem_get_cpu_buf(cmd_desc[i].mem_handle,
-			 &vaddr_ptr, &len);
 
-		if (rc || (!vaddr_ptr) || (!len)) {
-			CAM_ERR(CAM_LRME,
-				"hdl=%x vaddr=%pK offset=%d cmdBufflen=%d cmdlen=%ld index=%d num_cmd_buf=%d",
-				cmd_desc[i].mem_handle, (void *)vaddr_ptr,
-				cmd_desc[i].offset, cmd_desc[i].length, len, i,
-				prepare->packet->num_cmd_buf);
-			return -EINVAL;
-		}
 		hw_entry[num_entry].handle = cmd_desc[i].mem_handle;
 		hw_entry[num_entry].len = cmd_desc[i].length;
 		hw_entry[num_entry].offset = cmd_desc[i].offset;
@@ -395,6 +375,7 @@ static int cam_lrme_mgr_util_get_frame_req(
 static int cam_lrme_mgr_util_submit_req(void *priv, void *data)
 {
 	struct cam_lrme_device *hw_device;
+	struct cam_lrme_hw_mgr *hw_mgr;
 	struct cam_lrme_frame_request *frame_req = NULL;
 	struct cam_lrme_hw_submit_args submit_args;
 	struct cam_lrme_mgr_work_data *work_data;
@@ -406,6 +387,7 @@ static int cam_lrme_mgr_util_submit_req(void *priv, void *data)
 		return -EINVAL;
 	}
 
+	hw_mgr = (struct cam_lrme_hw_mgr *)priv;
 	work_data = (struct cam_lrme_mgr_work_data *)data;
 	hw_device = work_data->hw_device;
 
@@ -437,27 +419,22 @@ static int cam_lrme_mgr_util_submit_req(void *priv, void *data)
 			CAM_LRME_HW_CMD_SUBMIT,
 			&submit_args, sizeof(struct cam_lrme_hw_submit_args));
 
+		if (rc == -EBUSY)
+			CAM_DBG(CAM_LRME, "device busy");
+		else if (rc)
+			CAM_ERR(CAM_LRME, "submit request failed rc %d", rc);
 		if (rc) {
-			if (rc == -EBUSY) {
-				CAM_DBG(CAM_LRME, "device busy");
-
-				req_prio == 0 ?
-					spin_lock(&hw_device->high_req_lock) :
-					spin_lock(&hw_device->normal_req_lock);
-				list_add(&frame_req->frame_list,
-					(req_prio == 0 ?
-					&hw_device->frame_pending_list_high :
-					&hw_device->frame_pending_list_normal));
-				req_prio == 0 ?
-					spin_unlock(&hw_device->high_req_lock) :
-					spin_unlock(
-						&hw_device->normal_req_lock);
-				rc = 0;
-			} else
-				CAM_ERR(CAM_LRME,
-					"submit request failed for frame req id: %llu rc %d",
-					frame_req->req_id, rc);
+			req_prio == 0 ? spin_lock(&hw_device->high_req_lock) :
+				spin_lock(&hw_device->normal_req_lock);
+			list_add(&frame_req->frame_list,
+				(req_prio == 0 ?
+				 &hw_device->frame_pending_list_high :
+				 &hw_device->frame_pending_list_normal));
+			req_prio == 0 ? spin_unlock(&hw_device->high_req_lock) :
+				spin_unlock(&hw_device->normal_req_lock);
 		}
+		if (rc == -EBUSY)
+			rc = 0;
 	} else {
 		req_prio == 0 ? spin_lock(&hw_device->high_req_lock) :
 			spin_lock(&hw_device->normal_req_lock);
@@ -522,7 +499,7 @@ static int cam_lrme_mgr_cb(void *data,
 {
 	struct cam_lrme_hw_mgr *hw_mgr = &g_lrme_hw_mgr;
 	int rc = 0;
-	bool frame_abort = true;
+	uint32_t evt_id = CAM_CTX_EVT_ID_ERROR;
 	struct cam_lrme_frame_request *frame_req;
 	struct cam_lrme_device *hw_device;
 
@@ -554,10 +531,10 @@ static int cam_lrme_mgr_cb(void *data,
 
 	if (cb_args->cb_type & CAM_LRME_CB_BUF_DONE) {
 		cb_args->cb_type &= ~CAM_LRME_CB_BUF_DONE;
-		frame_abort = false;
+		evt_id = CAM_CTX_EVT_ID_SUCCESS;
 	} else if (cb_args->cb_type & CAM_LRME_CB_ERROR) {
 		cb_args->cb_type &= ~CAM_LRME_CB_ERROR;
-		frame_abort = true;
+		evt_id = CAM_CTX_EVT_ID_ERROR;
 	} else {
 		CAM_ERR(CAM_LRME, "Wrong cb type %d, req %lld",
 			cb_args->cb_type, frame_req->req_id);
@@ -568,10 +545,13 @@ static int cam_lrme_mgr_cb(void *data,
 		struct cam_hw_done_event_data buf_data;
 
 		buf_data.request_id = frame_req->req_id;
-		CAM_DBG(CAM_LRME, "frame req %llu, frame_abort %d",
-			frame_req->req_id, frame_abort);
+		buf_data.evt_param = (cb_args->cb_type & CAM_LRME_CB_ERROR) ?
+			CAM_SYNC_LRME_EVENT_CB_ERROR :
+			CAM_SYNC_COMMON_EVENT_SUCCESS;
+		CAM_DBG(CAM_LRME, "frame req %llu, evt_id %d",
+			frame_req->req_id, evt_id);
 		rc = hw_mgr->event_cb(frame_req->ctxt_to_hw_map,
-			frame_abort, &buf_data);
+			evt_id, &buf_data);
 	} else {
 		CAM_ERR(CAM_LRME, "No cb function");
 	}
@@ -633,7 +613,7 @@ static int cam_lrme_mgr_hw_acquire(void *hw_mgr_priv, void *hw_acquire_args)
 
 	device_index = cam_lrme_mgr_util_reserve_device(hw_mgr,
 		&lrme_acquire_args);
-	CAM_DBG(CAM_LRME, "Get device id %lu", device_index);
+	CAM_DBG(CAM_LRME, "Get device id %llu", device_index);
 
 	if (device_index >= hw_mgr->device_count) {
 		CAM_ERR(CAM_LRME, "Get wrong device id %lu", device_index);
@@ -698,10 +678,9 @@ static int cam_lrme_mgr_hw_dump(void *hw_mgr_priv, void *hw_dump_args)
 	rc  = cam_mem_get_cpu_buf(dump_args->buf_handle,
 		&lrme_dump_args.cpu_addr,
 		&lrme_dump_args.buf_len);
-	if (!lrme_dump_args.cpu_addr || !lrme_dump_args.buf_len || rc) {
-		CAM_ERR(CAM_LRME,
-			"lnvalid addr %u len %zu rc %d",
-			dump_args->buf_handle, lrme_dump_args.buf_len, rc);
+	if (rc) {
+		CAM_ERR(CAM_LRME, "Invalid handle %u rc %d",
+			dump_args->buf_handle, rc);
 		return rc;
 	}
 	lrme_dump_args.offset =  dump_args->offset;
@@ -712,12 +691,9 @@ static int cam_lrme_mgr_hw_dump(void *hw_mgr_priv, void *hw_dump_args)
 		CAM_LRME_HW_CMD_DUMP,
 		&lrme_dump_args,
 		sizeof(struct cam_lrme_hw_dump_args));
+	CAM_DBG(CAM_LRME, "Offset before %zu after %zu",
+		dump_args->offset, lrme_dump_args.offset);
 	dump_args->offset = lrme_dump_args.offset;
-
-	rc  = cam_mem_put_cpu_buf(dump_args->buf_handle);
-	if (rc)
-		CAM_ERR(CAM_LRME, "Cpu put failed handle %u",
-			dump_args->buf_handle);
 	return rc;
 }
 
@@ -727,7 +703,6 @@ static int cam_lrme_mgr_hw_flush(void *hw_mgr_priv, void *hw_flush_args)
 	struct cam_hw_flush_args *args;
 	struct cam_lrme_device *hw_device;
 	struct cam_lrme_frame_request *frame_req = NULL, *req_to_flush = NULL;
-	struct cam_lrme_frame_request *frame_req_temp = NULL;
 	struct cam_lrme_frame_request **req_list = NULL;
 	uint32_t device_index;
 	struct cam_lrme_hw_flush_args lrme_flush_args;
@@ -751,20 +726,6 @@ static int cam_lrme_mgr_hw_flush(void *hw_mgr_priv, void *hw_flush_args)
 		CAM_ERR(CAM_LRME, "Error in getting device %d", rc);
 		goto end;
 	}
-
-	spin_lock(&hw_device->high_req_lock);
-	list_for_each_entry_safe(frame_req, frame_req_temp,
-		&hw_device->frame_pending_list_high, frame_list) {
-		list_del_init(&frame_req->frame_list);
-	}
-	spin_unlock(&hw_device->high_req_lock);
-
-	spin_lock(&hw_device->normal_req_lock);
-	list_for_each_entry_safe(frame_req, frame_req_temp,
-		&hw_device->frame_pending_list_normal, frame_list) {
-		list_del_init(&frame_req->frame_list);
-	}
-	spin_unlock(&hw_device->normal_req_lock);
 
 	req_list = (struct cam_lrme_frame_request **)args->flush_req_pending;
 	for (i = 0; i < args->num_req_pending; i++) {
@@ -951,8 +912,7 @@ static int cam_lrme_mgr_hw_prepare_update(void *hw_mgr_priv,
 		kmd_buf.size, kmd_buf.used_bytes);
 
 	rc = cam_packet_util_process_patches(args->packet,
-		hw_mgr->device_iommu.non_secure,
-		hw_mgr->device_iommu.secure, 0);
+		hw_mgr->device_iommu.non_secure, hw_mgr->device_iommu.secure);
 	if (rc) {
 		CAM_ERR(CAM_LRME, "Patch packet failed, rc=%d", rc);
 		return rc;
@@ -1059,21 +1019,31 @@ static int cam_lrme_mgr_hw_config(void *hw_mgr_priv,
 
 static int cam_lrme_mgr_create_debugfs_entry(void)
 {
-	g_lrme_hw_mgr.debugfs_entry.dentry =
-		debugfs_create_dir("camera_lrme", NULL);
-	if (!g_lrme_hw_mgr.debugfs_entry.dentry) {
-		CAM_ERR(CAM_LRME, "failed to create dentry");
-		return -ENOMEM;
-	}
+	int rc = 0;
+	struct dentry *dbgfileptr = NULL;
 
-	debugfs_create_bool("dump_register",
-		0644,
+	dbgfileptr = debugfs_create_dir("camera_lrme", NULL);
+	if (!dbgfileptr) {
+		CAM_ERR(CAM_ISP, "DebugFS could not create directory!");
+		rc = -ENOENT;
+		goto err;
+	}
+	/* Store parent inode for cleanup in caller */
+	g_lrme_hw_mgr.debugfs_entry.dentry = dbgfileptr;
+
+	debugfs_create_bool("dump_register", 0644,
 		g_lrme_hw_mgr.debugfs_entry.dentry,
 		&g_lrme_hw_mgr.debugfs_entry.dump_register);
 
-	return 0;
+err:
+	return rc;
 }
 
+static void cam_req_mgr_process_workq_cam_lrme_device_submit_worker(
+	struct work_struct *w)
+{
+	cam_req_mgr_process_workq(w);
+}
 
 int cam_lrme_mgr_register_device(
 	struct cam_hw_intf *lrme_hw_intf,
@@ -1101,8 +1071,8 @@ int cam_lrme_mgr_register_device(
 	CAM_DBG(CAM_LRME, "Create submit workq for %s", buf);
 	rc = cam_req_mgr_workq_create(buf,
 		CAM_LRME_WORKQ_NUM_TASK,
-		&hw_device->work, CRM_WORKQ_USAGE_NON_IRQ,
-		0);
+		&hw_device->work, CRM_WORKQ_USAGE_NON_IRQ, 0,
+		cam_req_mgr_process_workq_cam_lrme_device_submit_worker);
 	if (rc) {
 		CAM_ERR(CAM_LRME,
 			"Unable to create a worker, rc=%d", rc);
@@ -1173,6 +1143,7 @@ int cam_lrme_mgr_deregister_device(int device_index)
 int cam_lrme_hw_mgr_deinit(void)
 {
 	mutex_destroy(&g_lrme_hw_mgr.hw_mgr_mutex);
+	debugfs_remove_recursive(g_lrme_hw_mgr.debugfs_entry.dentry);
 	memset(&g_lrme_hw_mgr, 0x0, sizeof(g_lrme_hw_mgr));
 
 	return 0;
@@ -1222,12 +1193,11 @@ int cam_lrme_hw_mgr_init(struct cam_hw_mgr_intf *hw_mgr_intf,
 	hw_mgr_intf->hw_write = NULL;
 	hw_mgr_intf->hw_close = NULL;
 	hw_mgr_intf->hw_flush = cam_lrme_mgr_hw_flush;
-	hw_mgr_intf->hw_dump = cam_lrme_mgr_hw_dump;
 
 	g_lrme_hw_mgr.event_cb = cam_lrme_dev_buf_done_cb;
+	hw_mgr_intf->hw_dump = cam_lrme_mgr_hw_dump;
 
 	cam_lrme_mgr_create_debugfs_entry();
-
 	CAM_DBG(CAM_LRME, "Hw mgr init done");
 	return rc;
 }

@@ -25,7 +25,6 @@
 #include <linux/genalloc.h>
 #include <linux/platform_device.h>
 #include <linux/scatterlist.h>
-#include <uapi/media/cam_req_mgr.h>
 #include <linux/debugfs.h>
 #include "cam_smmu_api.h"
 #include "cam_debug_util.h"
@@ -120,7 +119,7 @@ struct cam_context_bank_info {
 	int handle;
 	enum cam_smmu_ops_param state;
 
-	cam_smmu_client_page_fault_handler handler[CAM_SMMU_CB_MAX];
+	void (*handler[CAM_SMMU_CB_MAX]) (struct cam_smmu_pf_info  *pf_info);
 	void *token[CAM_SMMU_CB_MAX];
 	int cb_count;
 	int pf_count;
@@ -210,6 +209,9 @@ static void cam_smmu_page_fault_work(struct work_struct *work)
 	int idx;
 	struct cam_smmu_work_payload *payload;
 	uint32_t buf_info;
+	// TODO
+//	struct iommu_fault_ids fault_ids = {0, 0, 0};
+	struct cam_smmu_pf_info  pf_info;
 
 	mutex_lock(&iommu_cb_set.payload_list_lock);
 	if (list_empty(&iommu_cb_set.payload_list)) {
@@ -230,18 +232,31 @@ static void cam_smmu_page_fault_work(struct work_struct *work)
 	if (buf_info != 0)
 		CAM_INFO(CAM_SMMU, "closest buf 0x%x idx %d", buf_info, idx);
 
+	pf_info.domain = payload->domain;
+	pf_info.dev    = payload->dev;
+	pf_info.iova  = payload->iova;
+	pf_info.flags = payload->flags;
+	pf_info.buf_info = buf_info;
+	pf_info.bid = 0;
+	pf_info.pid = 0;
+	pf_info.mid = 0;
+
 	for (j = 0; j < CAM_SMMU_CB_MAX; j++) {
 		if ((iommu_cb_set.cb_info[idx].handler[j])) {
-			iommu_cb_set.cb_info[idx].handler[j](
-				payload->domain,
-				payload->dev,
-				payload->iova,
-				payload->flags,
-				iommu_cb_set.cb_info[idx].token[j],
-				buf_info);
+			pf_info.token = iommu_cb_set.cb_info[idx].token[j];
+			iommu_cb_set.cb_info[idx].handler[j](&pf_info);
 		}
 	}
 	kfree(payload);
+}
+
+void cam_smmu_reset_cb_page_fault_cnt(void)
+{
+	int idx;
+
+	for (idx = 0; idx < iommu_cb_set.cb_num; idx++)
+		iommu_cb_set.cb_info[idx].pf_count = 0;
+
 }
 
 static int cam_smmu_create_debugfs_entry(void)
@@ -250,10 +265,8 @@ static int cam_smmu_create_debugfs_entry(void)
 	if (!smmu_dentry)
 		return -ENOMEM;
 
-	debugfs_create_bool("cam_smmu_fatal",
-		0644,
-		smmu_dentry,
-		&smmu_fatal_flag);
+	debugfs_create_bool("cam_smmu_fatal", 0644,
+		smmu_dentry, &smmu_fatal_flag);
 
 	return 0;
 }
@@ -358,7 +371,7 @@ end:
 }
 
 void cam_smmu_set_client_page_fault_handler(int handle,
-	cam_smmu_client_page_fault_handler handler_cb, void *token)
+	void (*handler_cb)(struct cam_smmu_pf_info  *pf_info), void *token)
 {
 	int idx, i = 0;
 
@@ -566,7 +579,7 @@ static int cam_smmu_check_handle_unique(int hdl)
 	return 0;
 }
 
-/**
+/*
  *  use low 2 bytes for handle cookie
  */
 static int cam_smmu_create_iommu_handle(int idx)
@@ -838,14 +851,16 @@ int cam_smmu_alloc_firmware(int32_t smmu_hdl,
 			goto free_pages;
 	}
 
-	icp_fw.fw_kva = vmap(icp_fw.pages, icp_fw.num_pages, VM_MAP, pgprot_writecombine(PAGE_KERNEL));
+	icp_fw.fw_kva = vmap(icp_fw.pages, icp_fw.num_pages, VM_MAP,
+			     pgprot_writecombine(PAGE_KERNEL));
 	if (!icp_fw.fw_kva) {
 		CAM_ERR(CAM_SMMU, "FW memory alloc failed");
 		rc = -ENOMEM;
 		goto free_pages;
 	}
 
-	rc = sg_alloc_table_from_pages(&sgt, icp_fw.pages, icp_fw.num_pages, 0, firmware_len, GFP_KERNEL);
+	rc = sg_alloc_table_from_pages(&sgt, icp_fw.pages, icp_fw.num_pages, 0,
+				       firmware_len, GFP_KERNEL);
 	if (rc)
 		goto vunmap;
 
@@ -863,7 +878,8 @@ int cam_smmu_alloc_firmware(int32_t smmu_hdl,
 	dma_unmap_sg_attrs(icp_fw.fw_dev, sgt.sgl, sgt.orig_nents, DMA_BIDIRECTIONAL, 0);
 
 	domain = iommu_cb_set.cb_info[idx].domain;
-	rc = iommu_map_sg(domain, firmware_start, sgt.sgl, sgt.orig_nents, IOMMU_READ | IOMMU_WRITE | IOMMU_PRIV);
+	rc = iommu_map_sg(domain, firmware_start, sgt.sgl, sgt.orig_nents,
+			  IOMMU_READ | IOMMU_WRITE | IOMMU_PRIV);
 	sg_free_table(&sgt);
 
 	if (rc < firmware_len) {
@@ -1316,7 +1332,7 @@ static int cam_smmu_map_buffer_validate(struct dma_buf *buf,
 		return rc;
 	}
 
-	attach = dma_buf_attach(buf, cb->dev);
+	attach = dma_buf_attach(buf, cb->dev->parent);
 	if (IS_ERR_OR_NULL(attach)) {
 		rc = PTR_ERR(attach);
 		CAM_ERR(CAM_SMMU, "Error: dma buf attach failed");
@@ -2144,6 +2160,8 @@ static int cam_alloc_smmu_context_banks(struct device *dev)
 
 	cam_smmu_reset_iommu_table(CAM_SMMU_TABLE_INIT);
 	iommu_cb_set.cb_init_count = 0;
+	dma_set_mask(dev, DMA_BIT_MASK(64));
+	dma_set_max_seg_size(dev, UINT_MAX);
 
 	CAM_DBG(CAM_SMMU, "no of context banks :%d", iommu_cb_set.cb_num);
 	return 0;
@@ -2376,6 +2394,7 @@ static int cam_smmu_probe(struct platform_device *pdev)
 		icp_fw.pages = NULL;
 		icp_fw.num_pages = 0;
 		dma_set_mask_and_coherent(dev, DMA_BIT_MASK(64));
+		dma_set_max_seg_size(dev, UINT_MAX);
 		return rc;
 	}
 
@@ -2390,7 +2409,7 @@ static int cam_smmu_probe(struct platform_device *pdev)
 		INIT_LIST_HEAD(&iommu_cb_set.payload_list);
 	}
 
-	pr_info("%s driver probed successfully\n", KBUILD_MODNAME);
+	CAM_INFO(CAM_SMMU, "Probed successfully");
 
 	return rc;
 }

@@ -1,26 +1,30 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-/* Copyright (c) 2017-2018, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2017-2019, The Linux Foundation. All rights reserved.
  */
 
 #ifndef _CAM_VFE_BUS_H_
 #define _CAM_VFE_BUS_H_
 
-#include <uapi/media/cam_isp.h>
+#include <media/cam_isp.h>
+
 #include "cam_hw_intf.h"
 #include "cam_isp_hw.h"
 
 #define CAM_VFE_BUS_VER_1_0             0x1000
 #define CAM_VFE_BUS_VER_2_0             0x2000
-#define CAM_VFE_BUS_RD_VER_4_0          0x4000
+#define CAM_VFE_BUS_VER_3_0             0x3000
+
+#define CAM_VFE_BUS_RD_VER_1_0          0x1000
+
+#define CAM_VFE_ADD_REG_VAL_PAIR(buf_array, index, offset, val)    \
+	do {                                               \
+		buf_array[(index)++] = offset;             \
+		buf_array[(index)++] = val;                \
+	} while (0)
+
+#define ALIGNUP(value, alignment) \
+	((value + alignment - 1) / alignment * alignment)
 
 enum cam_vfe_bus_plane_type {
 	PLANE_Y,
@@ -58,6 +62,7 @@ struct cam_vfe_bus {
  * @Brief:                   Initialize Bus layer
  *
  * @bus_version:             Version of BUS to initialize
+ * @bus_type:                Bus Type RD/WR
  * @soc_info:                Soc Information for the associated HW
  * @hw_intf:                 HW Interface of HW to which this resource belongs
  * @bus_hw_info:             BUS HW info that contains details of BUS registers
@@ -69,9 +74,13 @@ struct cam_vfe_bus {
  * @Return:                  0: Success
  *                           Non-zero: Failure
  */
-int cam_vfe_bus_init(uint32_t bus_version, struct cam_hw_soc_info *soc_info,
-		     struct cam_hw_intf *hw_intf, void *bus_hw_info,
-		     void *vfe_irq_controller, struct cam_vfe_bus **vfe_bus);
+int cam_vfe_bus_init(uint32_t          bus_version,
+	int                            bus_type,
+	struct cam_hw_soc_info        *soc_info,
+	struct cam_hw_intf            *hw_intf,
+	void                          *bus_hw_info,
+	void                          *vfe_irq_controller,
+	struct cam_vfe_bus           **vfe_bus);
 
 /*
  * cam_vfe_bus_deinit()
@@ -84,6 +93,7 @@ int cam_vfe_bus_init(uint32_t bus_version, struct cam_hw_soc_info *soc_info,
  * @Return:                  0: Success
  *                           Non-zero: Failure
  */
-int cam_vfe_bus_deinit(uint32_t bus_version, struct cam_vfe_bus **vfe_bus);
+int cam_vfe_bus_deinit(uint32_t        bus_version,
+	struct cam_vfe_bus           **vfe_bus);
 
 #endif /* _CAM_VFE_BUS_ */

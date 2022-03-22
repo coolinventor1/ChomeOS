@@ -1,14 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2017-2018, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2017-2018, 2020 The Linux Foundation. All rights reserved.
  */
 
 #include "cam_cpas_hw_intf.h"
@@ -16,7 +8,7 @@
 #include "cam_cpas_soc.h"
 
 static int cam_camsstop_get_hw_info(struct cam_hw_info *cpas_hw,
-				    struct cam_cpas_hw_caps *hw_caps)
+	struct cam_cpas_hw_caps *hw_caps)
 {
 	struct cam_cpas *cpas_core = (struct cam_cpas *) cpas_hw->core_info;
 	struct cam_hw_soc_info *soc_info = &cpas_hw->soc_info;
@@ -43,9 +35,8 @@ static int cam_camsstop_get_hw_info(struct cam_hw_info *cpas_hw,
 	return 0;
 }
 
-static int
-cam_camsstop_setup_regbase_indices(struct cam_hw_soc_info *soc_info,
-				   int32_t regbase_index[], int32_t num_reg_map)
+static int cam_camsstop_setup_regbase_indices(struct cam_hw_soc_info *soc_info,
+	int32_t regbase_index[], int32_t num_reg_map)
 {
 	uint32_t index;
 	int rc;
@@ -86,6 +77,9 @@ int cam_camsstop_get_internal_ops(struct cam_cpas_internal_ops *internal_ops)
 	internal_ops->setup_regbase = cam_camsstop_setup_regbase_indices;
 	internal_ops->power_on = NULL;
 	internal_ops->power_off = NULL;
+	internal_ops->setup_qos_settings = NULL;
+	internal_ops->print_poweron_settings = NULL;
+	internal_ops->qchannel_handshake = NULL;
 
 	return 0;
 }

@@ -1,16 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2017-2018, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2017-2020, The Linux Foundation. All rights reserved.
  */
 
+//#include <linux/dma-contiguous.h>
 #include "cam_sensor_spi.h"
 #include "cam_debug_util.h"
 
@@ -53,7 +46,7 @@ static int cam_spi_txfr_read(struct spi_device *spi, char *txbuf,
  * cam_set_addr() - helper function to set transfer address
  * @addr:	device address
  * @addr_len:	the addr field length of an instruction
- * @type:	type (i.e. byte-length) of @addr
+ * @addr_type:	type (i.e. byte-length) of @addr
  * @str:	shifted address output, must be zeroed when passed in
  *
  * This helper function sets @str based on the addr field length of an
@@ -89,8 +82,11 @@ static void cam_set_addr(uint32_t addr, uint8_t addr_len,
  * @inst:       inst of this transaction
  * @addr:       device addr following the inst
  * @data:       output byte array (could be NULL)
+ * @addr_type:  type (i.e. byte-length) of @addr
  * @num_byte:   size of @data
- * @tx, rx:     optional transfer buffer.  It must be at least header
+ * @tx:         optional transfer buffer.  It must be at least header
+ *              + @num_byte long.
+ * @rx:         optional transfer buffer.  It must be at least header
  *              + @num_byte long.
  *
  * This is the core function for SPI transaction, except for writes.  It first
@@ -117,6 +113,9 @@ static int32_t cam_spi_tx_helper(struct camera_io_master *client,
 	char *ctx = NULL, *crx = NULL;
 	uint32_t len, hlen;
 	uint8_t retries = client->spi_client->retries;
+	uint32_t txr = 0, rxr = 0;
+	void  *vaddr_tx = NULL;
+	void  *vaddr_rx = NULL;
 
 	hlen = cam_camera_spi_get_hlen(inst);
 	len = hlen + num_byte;
@@ -130,16 +129,32 @@ static int32_t cam_spi_tx_helper(struct camera_io_master *client,
 	if (tx) {
 		ctx = tx;
 	} else {
-		CAM_ERR(CAM_SENSOR, "CMA allocation not supported");
-		return -ENOMEM;
+		txr = len;
+		vaddr_tx = vmalloc(txr);
+		if (!vaddr_tx) {
+			CAM_ERR(CAM_SENSOR,
+				 "Fail to allocate Memory: len: %u", txr);
+			return -ENOMEM;
+		}
+
+		ctx = (char *)vaddr_tx;
 	}
 
 	if (num_byte) {
 		if (rx) {
 			crx = rx;
 		} else {
-			CAM_ERR(CAM_SENSOR, "CMA allocation not supported");
-			return -ENOMEM;
+			rxr = len;
+			vaddr_rx = vmalloc(rxr);
+			if (!vaddr_rx) {
+				if (!tx)
+					vfree(vaddr_tx);
+				CAM_ERR(CAM_SENSOR,
+					"Fail to allocate memory: len: %u",
+					rxr);
+				return -ENOMEM;
+			}
+			crx = (char *)vaddr_rx;
 		}
 	} else {
 		crx = NULL;
@@ -153,11 +168,20 @@ static int32_t cam_spi_tx_helper(struct camera_io_master *client,
 	}
 	if (rc < 0) {
 		CAM_ERR(CAM_EEPROM, "failed: spi txfr rc %d", rc);
-		return rc;
+		goto out;
 	}
 	if (data && num_byte && !rx)
 		memcpy(data, crx + hlen, num_byte);
 
+out:
+	if (!tx) {
+		vfree(vaddr_tx);
+		vaddr_tx = NULL;
+	}
+	if (!rx) {
+		vfree(vaddr_rx);
+		vaddr_rx = NULL;
+	}
 	return rc;
 }
 
@@ -272,6 +296,8 @@ int32_t cam_spi_read_seq(struct camera_io_master *client,
 		return -EINVAL;
 	}
 
+	CAM_DBG(CAM_SENSOR, "Read Seq addr: 0x%x NB:%d",
+		addr, num_bytes);
 	return cam_spi_tx_helper(client,
 		&client->spi_client->cmd_tbl.read_seq, addr, data,
 		addr_type, num_bytes, NULL, NULL);
@@ -281,6 +307,8 @@ int cam_spi_query_id(struct camera_io_master *client,
 	uint32_t addr, enum camera_sensor_i2c_type addr_type,
 	uint8_t *data, uint32_t num_byte)
 {
+	CAM_DBG(CAM_SENSOR, "SPI Queryid : 0x%x, addr: 0x%x",
+		client->spi_client->cmd_tbl.query_id, addr);
 	return cam_spi_tx_helper(client,
 		&client->spi_client->cmd_tbl.query_id,
 		addr, data, addr_type, num_byte, NULL, NULL);
@@ -366,6 +394,7 @@ static int32_t cam_spi_write_enable(struct camera_io_master *client,
  * @client: need for obtaining SPI device
  * @addr: address to program on device
  * @data: data to write
+ * @addr_type: type (i.e. byte-length) of @addr
  * @len: size of data
  * @tx: tx buffer, size >= header + len
  *
@@ -529,6 +558,8 @@ int cam_spi_write_table(struct camera_io_master *client,
 	int i;
 	int rc = -EFAULT;
 	struct cam_sensor_i2c_reg_array *reg_setting;
+	uint16_t client_addr_type;
+	enum camera_sensor_i2c_type addr_type;
 
 	if (!client || !write_setting)
 		return rc;
@@ -540,6 +571,8 @@ int cam_spi_write_table(struct camera_io_master *client,
 		return rc;
 
 	reg_setting = write_setting->reg_setting;
+	client_addr_type = write_setting->addr_type;
+	addr_type = write_setting->addr_type;
 	for (i = 0; i < write_setting->size; i++) {
 		CAM_DBG(CAM_SENSOR, "addr %x data %x",
 			reg_setting->reg_addr, reg_setting->reg_data);
@@ -556,6 +589,7 @@ int cam_spi_write_table(struct camera_io_master *client,
 			usleep_range(write_setting->delay * 1000,
 			(write_setting->delay
 			* 1000) + 1000);
+	addr_type = client_addr_type;
 	return rc;
 }
 

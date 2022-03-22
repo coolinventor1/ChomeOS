@@ -6,5 +6,7 @@ ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_sensor_module/cam_sens
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_req_mgr
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_smmu/
 
-
-obj-$(CONFIG_QTI_CCI) += cam_cci_dev.o cam_cci_core.o cam_cci_soc.o
+obj-$(CONFIG_SPECTRA_CAMERA) += \
+	cam_cci_dev.o \
+	cam_cci_core.o \
+	cam_cci_soc.o

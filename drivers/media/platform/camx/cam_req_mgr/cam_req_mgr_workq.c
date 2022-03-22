@@ -1,29 +1,22 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2016-2018, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2016-2021, The Linux Foundation. All rights reserved.
  */
 
 #include "cam_req_mgr_workq.h"
 #include "cam_debug_util.h"
+#include "cam_common_util.h"
 
 #define WORKQ_ACQUIRE_LOCK(workq, flags) {\
 	if ((workq)->in_irq) \
-		spin_lock_irqsave(&(workq)->lock_irq, (flags)); \
+		spin_lock_irqsave(&(workq)->lock_bh, (flags)); \
 	else \
 		spin_lock_bh(&(workq)->lock_bh); \
 }
 
 #define WORKQ_RELEASE_LOCK(workq, flags) {\
 	if ((workq)->in_irq) \
-		spin_unlock_irqrestore(&(workq)->lock_irq, (flags)); \
+		spin_unlock_irqrestore(&(workq)->lock_bh, (flags)); \
 	else	\
 		spin_unlock_bh(&(workq)->lock_bh); \
 }
@@ -77,9 +70,12 @@ static void cam_req_mgr_workq_put_task(struct crm_workq_task *task)
  */
 static int cam_req_mgr_process_task(struct crm_workq_task *task)
 {
+	struct cam_req_mgr_core_workq *workq = NULL;
+
 	if (!task)
 		return -EINVAL;
 
+	workq = (struct cam_req_mgr_core_workq *)task->parent;
 	if (task->process_cb)
 		task->process_cb(task->priv, task->payload);
 	else
@@ -93,12 +89,13 @@ static int cam_req_mgr_process_task(struct crm_workq_task *task)
  * cam_req_mgr_process_workq() - main loop handling
  * @w: workqueue task pointer
  */
-static void cam_req_mgr_process_workq(struct work_struct *w)
+void cam_req_mgr_process_workq(struct work_struct *w)
 {
 	struct cam_req_mgr_core_workq *workq = NULL;
 	struct crm_workq_task         *task;
 	int32_t                        i = CRM_TASK_PRIORITY_0;
 	unsigned long                  flags = 0;
+	ktime_t                        curr_time;
 
 	if (!w) {
 		CAM_ERR(CAM_CRM, "NULL task pointer can not schedule");
@@ -107,6 +104,11 @@ static void cam_req_mgr_process_workq(struct work_struct *w)
 	workq = (struct cam_req_mgr_core_workq *)
 		container_of(w, struct cam_req_mgr_core_workq, work);
 
+	cam_common_util_thread_switch_delay_detect(
+		"CRM workq schedule",
+		workq->workq_scheduled_ts,
+		CAM_WORKQ_SCHEDULE_TIME_THRESHOLD);
+	curr_time = ktime_get();
 	while (i < CRM_TASK_PRIORITY_MAX) {
 		WORKQ_ACQUIRE_LOCK(workq, flags);
 		while (!list_empty(&workq->task.process_head[i])) {
@@ -123,6 +125,10 @@ static void cam_req_mgr_process_workq(struct work_struct *w)
 		WORKQ_RELEASE_LOCK(workq, flags);
 		i++;
 	}
+	cam_common_util_thread_switch_delay_detect(
+		"CRM workq execution",
+		curr_time,
+		CAM_WORKQ_EXE_TIME_THRESHOLD);
 }
 
 int cam_req_mgr_workq_enqueue_task(struct crm_workq_task *task,
@@ -170,6 +176,7 @@ int cam_req_mgr_workq_enqueue_task(struct crm_workq_task *task,
 		task, atomic_read(&workq->task.pending_cnt));
 
 	queue_work(workq->job, &workq->work);
+	workq->workq_scheduled_ts = ktime_get();
 	WORKQ_RELEASE_LOCK(workq, flags);
 end:
 	return rc;
@@ -177,7 +184,7 @@ end:
 
 int cam_req_mgr_workq_create(char *name, int32_t num_tasks,
 	struct cam_req_mgr_core_workq **workq, enum crm_workq_context in_irq,
-	int flags)
+	int flags, void (*func)(struct work_struct *w))
 {
 	int32_t i, wq_flags = 0, max_active_tasks = 0;
 	struct crm_workq_task  *task;
@@ -185,8 +192,7 @@ int cam_req_mgr_workq_create(char *name, int32_t num_tasks,
 	char buf[128] = "crm_workq-";
 
 	if (!*workq) {
-		crm_workq = (struct cam_req_mgr_core_workq *)
-			kzalloc(sizeof(struct cam_req_mgr_core_workq),
+		crm_workq = kzalloc(sizeof(struct cam_req_mgr_core_workq),
 			GFP_KERNEL);
 		if (crm_workq == NULL)
 			return -ENOMEM;
@@ -208,15 +214,10 @@ int cam_req_mgr_workq_create(char *name, int32_t num_tasks,
 		}
 
 		/* Workq attributes initialization */
-		INIT_WORK(&crm_workq->work, cam_req_mgr_process_workq);
+		INIT_WORK(&crm_workq->work, func);
 		spin_lock_init(&crm_workq->lock_bh);
-		spin_lock_init(&crm_workq->lock_irq);
-		if (in_irq)
-			CAM_DBG(CAM_CRM, "LOCK_DBG workq %s lock %pK",
-				name, &crm_workq->lock_irq);
-		else
-			CAM_DBG(CAM_CRM, "LOCK_DBG workq %s lock %pK",
-				name, &crm_workq->lock_bh);
+		CAM_DBG(CAM_CRM, "LOCK_DBG workq %s lock %pK",
+			name, &crm_workq->lock_bh);
 
 		/* Task attributes initialization */
 		atomic_set(&crm_workq->task.pending_cnt, 0);
@@ -226,10 +227,8 @@ int cam_req_mgr_workq_create(char *name, int32_t num_tasks,
 		INIT_LIST_HEAD(&crm_workq->task.empty_head);
 		crm_workq->in_irq = in_irq;
 		crm_workq->task.num_task = num_tasks;
-		crm_workq->task.pool = (struct crm_workq_task *)
-			kcalloc(crm_workq->task.num_task,
-				sizeof(struct crm_workq_task),
-				GFP_KERNEL);
+		crm_workq->task.pool = kcalloc(crm_workq->task.num_task,
+				sizeof(struct crm_workq_task), GFP_KERNEL);
 		if (!crm_workq->task.pool) {
 			CAM_WARN(CAM_CRM, "Insufficient memory %zu",
 				sizeof(struct crm_workq_task) *
@@ -257,6 +256,7 @@ void cam_req_mgr_workq_destroy(struct cam_req_mgr_core_workq **crm_workq)
 {
 	unsigned long flags = 0;
 	struct workqueue_struct   *job;
+
 	CAM_DBG(CAM_CRM, "destroy workque %pK", crm_workq);
 	if (*crm_workq) {
 		WORKQ_ACQUIRE_LOCK(*crm_workq, flags);

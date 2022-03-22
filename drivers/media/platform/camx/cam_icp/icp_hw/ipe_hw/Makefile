@@ -7,5 +7,6 @@ ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_icp/icp_hw/ipe_hw
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_icp/fw_inc
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_cpas/include
+ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_smmu/
 
 obj-$(CONFIG_SPECTRA_CAMERA) += ipe_dev.o ipe_core.o ipe_soc.o

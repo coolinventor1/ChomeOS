@@ -1,14 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2016-2019, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2016-2021, The Linux Foundation. All rights reserved.
  */
 
 #include <uapi/linux/dma-buf.h>
@@ -992,12 +984,12 @@ static void cmm_slot_table_destroy(struct cam_mem_table *table)
 void cam_mem_mgr_close(void)
 {
 	struct cam_mem_mgr_release_cmd cmd;
-        int i = 1;
+	int i = 1;
 
-        for_each_set_bit_from(i, tbl.bitmap, tbl.bits) {
+	for_each_set_bit_from(i, tbl.bitmap, tbl.bits) {
 		mutex_lock(&tbl.m_lock);
-                if (tbl.bufq[i].active) {
-                        CAM_DBG(CAM_MEM, "Active buffer idx=%d", i);
+		if (tbl.bufq[i].active) {
+			CAM_DBG(CAM_MEM, "Active buffer idx=%d", i);
 			cmd.buf_handle = tbl.bufq[i].buf_handle;
 			mutex_lock(&tbl.bufq[i].q_lock);
 			mutex_unlock(&tbl.m_lock);
@@ -1006,7 +998,7 @@ void cam_mem_mgr_close(void)
 		} else {
 			mutex_unlock(&tbl.m_lock);
 		}
-        }
+	}
 }
 
 int cam_mem_mgr_init(struct platform_device *pdev)

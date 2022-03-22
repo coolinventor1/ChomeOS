@@ -1,14 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2017-2018, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2017-2021, The Linux Foundation. All rights reserved.
  */
 
 #include "cam_subdev.h"
@@ -18,7 +10,7 @@
 /**
  * cam_subdev_subscribe_event()
  *
- * @brief: function to subscribe to v4l2 events
+ * function to subscribe to v4l2 events
  *
  * @sd:                    Pointer to struct v4l2_subdev.
  * @fh:                    Pointer to struct v4l2_fh.
@@ -34,7 +26,7 @@ static int cam_subdev_subscribe_event(struct v4l2_subdev *sd,
 /**
  * cam_subdev_unsubscribe_event()
  *
- * @brief: function to unsubscribe from v4l2 events
+ * function to unsubscribe from v4l2 events
  *
  * @sd:                    Pointer to struct v4l2_subdev.
  * @fh:                    Pointer to struct v4l2_fh.
@@ -53,6 +45,8 @@ static long cam_subdev_ioctl(struct v4l2_subdev *sd, unsigned int cmd,
 	long rc;
 	struct cam_node *node =
 		(struct cam_node *) v4l2_get_subdevdata(sd);
+	struct v4l2_subdev_fh *fh = (struct v4l2_subdev_fh *)arg;
+	struct cam_control cntrl_cmd;
 
 	if (!node || node->state == CAM_NODE_STATE_UNINIT) {
 		rc = -EINVAL;
@@ -63,6 +57,19 @@ static long cam_subdev_ioctl(struct v4l2_subdev *sd, unsigned int cmd,
 	case VIDIOC_CAM_CONTROL:
 		rc = cam_node_handle_ioctl(node,
 			(struct cam_control *) arg);
+		break;
+	case CAM_SD_SHUTDOWN:
+		if (!cam_req_mgr_is_shutdown()) {
+			CAM_WARN(CAM_CORE, "SD shouldn't come from user space");
+			return 0;
+		}
+
+		cntrl_cmd.op_code = CAM_SD_SHUTDOWN;
+		cntrl_cmd.handle = (uint64_t)sd;
+		rc = cam_node_handle_shutdown_dev(node, &cntrl_cmd, fh);
+		if (rc)
+			CAM_ERR(CAM_CORE, "shutdown device failed(rc = %ld)",
+				rc);
 		break;
 	default:
 		CAM_ERR(CAM_CORE, "Invalid command %d for %s", cmd,
@@ -101,7 +108,7 @@ static long cam_subdev_compat_ioctl(struct v4l2_subdev *sd,
 }
 #endif
 
-static const struct v4l2_subdev_core_ops cam_subdev_core_ops = {
+const struct v4l2_subdev_core_ops cam_subdev_core_ops = {
 	.ioctl = cam_subdev_ioctl,
 #ifdef CONFIG_COMPAT
 	.compat_ioctl32 = cam_subdev_compat_ioctl,

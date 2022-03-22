@@ -1,14 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2017-2018, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2017-2020, The Linux Foundation. All rights reserved.
  */
 
 #include <linux/module.h>
@@ -26,7 +18,7 @@
 #include "cam_cpas_api.h"
 #include "cam_debug_util.h"
 
-static const struct cam_bps_device_hw_info cam_bps_hw_info = {
+static struct cam_bps_device_hw_info cam_bps_hw_info = {
 	.hw_idx = 0,
 	.pwr_ctrl = 0x5c,
 	.pwr_status = 0x58,
@@ -70,8 +62,8 @@ static bool cam_bps_cpas_cb(uint32_t client_handle, void *userdata,
 }
 
 static int cam_bps_register_cpas(struct cam_hw_soc_info *soc_info,
-				 struct cam_bps_device_core_info *core_info,
-				 uint32_t hw_idx)
+			struct cam_bps_device_core_info *core_info,
+			uint32_t hw_idx)
 {
 	struct cam_cpas_register_params cpas_register_params;
 	int rc;
@@ -98,19 +90,8 @@ static int cam_bps_probe(struct platform_device *pdev)
 	struct cam_hw_intf            *bps_dev_intf = NULL;
 	const struct of_device_id         *match_dev = NULL;
 	struct cam_bps_device_core_info   *core_info = NULL;
-	const struct cam_bps_device_hw_info     *hw_info = NULL;
+	struct cam_bps_device_hw_info     *hw_info = NULL;
 	int                                rc = 0;
-	struct device_node *cpas_intf;
-	struct platform_device *cpas_pdev;
-
-	/* Check, that the CPAS interface is available */
-	cpas_intf = of_parse_phandle(pdev->dev.of_node, "cpas_intf", 0);
-	cpas_pdev = of_find_device_by_node(cpas_intf);
-	if (!cpas_pdev || !cpas_pdev->dev.driver) {
-		CAM_DBG(CAM_ICP, "Probe deferred, until CDM Intf become ready");
-		return -EPROBE_DEFER;
-	}
-	put_device(&cpas_pdev->dev);
 
 	bps_dev_intf = kzalloc(sizeof(struct cam_hw_intf), GFP_KERNEL);
 	if (!bps_dev_intf)
@@ -185,10 +166,30 @@ static int cam_bps_probe(struct platform_device *pdev)
 	spin_lock_init(&bps_dev->hw_lock);
 	init_completion(&bps_dev->hw_complete);
 
-	pr_info("%s[%d] driver probed successfully\n", KBUILD_MODNAME,
+	CAM_INFO(CAM_ICP, "BPS:%d component bound successfully",
 		bps_dev_intf->hw_idx);
 
 	return rc;
+}
+
+static int cam_bps_remove(struct platform_device *pdev)
+{
+	struct cam_hw_info            *bps_dev = NULL;
+	struct cam_hw_intf            *bps_dev_intf = NULL;
+	struct cam_bps_device_core_info   *core_info = NULL;
+
+	CAM_DBG(CAM_ICP, "Unbinding component: %s", pdev->name);
+	bps_dev_intf = platform_get_drvdata(pdev);
+	bps_dev = bps_dev_intf->hw_priv;
+	core_info = (struct cam_bps_device_core_info *)bps_dev->core_info;
+	cam_cpas_unregister_client(core_info->cpas_handle);
+	cam_bps_deinit_soc_resources(&bps_dev->soc_info);
+
+	kfree(bps_dev->core_info);
+	kfree(bps_dev);
+	kfree(bps_dev_intf);
+
+	return 0;
 }
 
 static const struct of_device_id cam_bps_dt_match[] = {
@@ -202,6 +203,7 @@ MODULE_DEVICE_TABLE(of, cam_bps_dt_match);
 
 static struct platform_driver cam_bps_driver = {
 	.probe = cam_bps_probe,
+	.remove = cam_bps_remove,
 	.driver = {
 		.name = "cam-bps",
 		.owner = THIS_MODULE,
@@ -210,17 +212,7 @@ static struct platform_driver cam_bps_driver = {
 	},
 };
 
-static int __init cam_bps_init_module(void)
-{
-	return platform_driver_register(&cam_bps_driver);
-}
+module_platform_driver(cam_bps_driver);
 
-static void __exit cam_bps_exit_module(void)
-{
-	platform_driver_unregister(&cam_bps_driver);
-}
-
-module_init(cam_bps_init_module);
-module_exit(cam_bps_exit_module);
 MODULE_DESCRIPTION("CAM BPS driver");
 MODULE_LICENSE("GPL v2");

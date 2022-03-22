@@ -1,48 +1,52 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-/* Copyright (c) 2015-2019, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2015-2021, The Linux Foundation. All rights reserved.
  */
 
 #ifndef _CAM_SOC_UTIL_H_
 #define _CAM_SOC_UTIL_H_
 
+#include <linux/types.h>
+#include <linux/slab.h>
 #include <linux/clk.h>
 #include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/delay.h>
 #include <linux/platform_device.h>
 #include <linux/i2c.h>
-#include <linux/spi/spi.h>
 #include <linux/regulator/consumer.h>
 #include <linux/debugfs.h>
+#include <linux/of_fdt.h>
 
 #include "cam_io_util.h"
+#include <media/cam_defs.h>
 
 #define NO_SET_RATE  -1
 #define INIT_RATE    -2
 
 /* maximum number of device block */
-#define CAM_SOC_MAX_BLOCK           4
+#define CAM_SOC_MAX_BLOCK           7
 
 /* maximum number of device base */
 #define CAM_SOC_MAX_BASE            CAM_SOC_MAX_BLOCK
 
 /* maximum number of device regulator */
-#define CAM_SOC_MAX_REGULATOR       5
+#define CAM_SOC_MAX_REGULATOR       10
 
 /* maximum number of device power domains */
-#define CAM_SOC_MAX_POWER_DOMAINS   5
+#define CAM_SOC_MAX_POWER_DOMAINS   10
 
 /* maximum number of device clock */
 #define CAM_SOC_MAX_CLK             32
+
+/* DDR device types */
+#define DDR_TYPE_LPDDR4        6
+#define DDR_TYPE_LPDDR4X       7
+#define DDR_TYPE_LPDDR5        8
+#define DDR_TYPE_LPDDR5X       9
+
+/* Maximum length of tag while dumping */
+#define CAM_SOC_HW_DUMP_TAG_MAX_LEN 32
 
 /**
  * enum cam_vote_level - Enum for voting level
@@ -126,8 +130,10 @@ struct cam_soc_gpio_data {
  * @index:                  Instance id for the camera device
  * @dev_name:               Device Name
  * @irq_name:               Name of the irq associated with the device
+ * @label_name:             label name
  * @irq_line:               Irq resource
  * @irq_data:               Private data that is passed when IRQ is requested
+ * @compatible:             Compatible string associated with the device
  * @num_mem_block:          Number of entry in the "reg-names"
  * @mem_block_name:         Array of the reg block name
  * @mem_block_cam_base:     Array of offset of this register space compared
@@ -147,6 +153,9 @@ struct cam_soc_gpio_data {
  * @rgltr_type:             Array of regulator names
  * @rgltr:                  Array of associated regulator resources
  * @rgltr_delay:            Array of regulator delay values
+ * @num_pds:                Number of power domains
+ * @pds_name:               Array of power domain names
+ * @pds:                    Array of associated power domain resources
  * @num_clk:                Number of clocks
  * @clk_name:               Array of clock names
  * @clk:                    Array of associated clock resources
@@ -155,6 +164,9 @@ struct cam_soc_gpio_data {
  * @prev_clk_level          Last vote level
  * @src_clk_idx:            Source clock index that is rate-controllable
  * @clk_level_valid:        Indicates whether corresponding level is valid
+ * @scl_clk_count:          Number of scalable clocks present
+ * @scl_clk_idx:            Index of scalable clocks
+ * @applied_src_clk_rate    Current clock rate of the core source clk
  * @gpio_data:              Pointer to gpio info
  * @pinctrl_info:           Pointer to pinctrl info
  * @dentry:                 Debugfs entry
@@ -171,8 +183,10 @@ struct cam_hw_soc_info {
 	uint32_t                        index;
 	const char                     *dev_name;
 	const char                     *irq_name;
+	const char                     *label_name;
 	struct resource                *irq_line;
 	void                           *irq_data;
+	const char                     *compatible;
 
 	uint32_t                        num_mem_block;
 	const char                     *mem_block_name[CAM_SOC_MAX_BLOCK];
@@ -192,6 +206,10 @@ struct cam_hw_soc_info {
 	struct regulator               *rgltr[CAM_SOC_MAX_REGULATOR];
 	uint32_t                        rgltr_delay[CAM_SOC_MAX_REGULATOR];
 
+	uint32_t                        num_pds;
+	const char                     *pds_name[CAM_SOC_MAX_POWER_DOMAINS];
+	struct device                  *pds[CAM_SOC_MAX_POWER_DOMAINS];
+
 	uint32_t                        use_shared_clk;
 	uint32_t                        num_clk;
 	const char                     *clk_name[CAM_SOC_MAX_CLK];
@@ -199,7 +217,10 @@ struct cam_hw_soc_info {
 	int32_t                         clk_rate[CAM_MAX_VOTE][CAM_SOC_MAX_CLK];
 	int32_t                         prev_clk_level;
 	int32_t                         src_clk_idx;
+	unsigned long                   applied_src_clk_rate;
 	bool                            clk_level_valid[CAM_MAX_VOTE];
+	int32_t                         scl_clk_count;
+	int32_t                         scl_clk_idx[CAM_SOC_MAX_CLK];
 
 	struct cam_soc_gpio_data       *gpio_data;
 	struct cam_soc_pinctrl_info     pinctrl_info;
@@ -211,6 +232,34 @@ struct cam_hw_soc_info {
 	int32_t                         cam_cx_ipeak_bit;
 
 	void                           *soc_private;
+};
+
+/**
+ * struct cam_hw_soc_dump_header - SOC dump header
+ *
+ * @Brief:        soc hw dump header
+ *
+ * @tag:          Tag name for the header
+ * @word_size:    Size of each word
+ * @size:         Total size of dumped data
+ */
+struct cam_hw_soc_dump_header {
+	uint8_t   tag[CAM_SOC_HW_DUMP_TAG_MAX_LEN];
+	uint64_t  size;
+	uint32_t  word_size;
+};
+
+/**
+ * struct cam_hw_soc_dump_args:   SOC Dump args
+ *
+ * @request_id:          Issue request id
+ * @offset:              Buffer offset, updated as the informaton is dumped
+ * @buf_handle:          Buffer handle of the out buffer
+ */
+struct cam_hw_soc_dump_args {
+	uint64_t             request_id;
+	size_t               offset;
+	uint32_t             buf_handle;
 };
 
 /*
@@ -369,18 +418,17 @@ long cam_soc_util_get_clk_round_rate(struct cam_hw_soc_info *soc_info,
 	uint32_t clk_index, unsigned long clk_rate);
 
 /**
- * cam_soc_util_set_clk_flags()
+ * cam_soc_util_get_clk_rate()
  *
- * @brief:              Camera SOC util to set the flags for a specified clock
+ * @brief:              Get the rate on the source clock.
+ * @clk:                Src clock reference pointer to get clock rate
+ * @clk_name:           Name of src clock
+ * @clk_rate:           Clock rate associated with the src clk
  *
- * @soc_info:           Device soc information
- * @clk_index:          Clock index in soc_info for which flags are to be set
- * @flags:              Flags to set
- *
- * @return:             Success or Failure
+ * @return:             success or failure
  */
-int cam_soc_util_set_clk_flags(struct cam_hw_soc_info *soc_info,
-	 uint32_t clk_index, unsigned long flags);
+int cam_soc_util_get_clk_rate(struct clk *clk, const char *clk_name,
+	uint32_t *clk_rate);
 
 /**
  * cam_soc_util_set_src_clk_rate()
@@ -432,11 +480,12 @@ int cam_soc_util_clk_put(struct clk **clk);
  * @clk:                Clock that needs to be turned ON
  * @clk_name:           Clocks name associated with clk
  * @clk_rate:           Clocks rate associated with clk
+ * @applied_clock_rate  Final Clock rate applied to the clk
  *
  * @return:             Success or failure
  */
 int cam_soc_util_clk_enable(struct clk *clk, const char *clk_name,
-	int32_t clk_rate);
+	int32_t clk_rate, unsigned long *applied_clock_rate);
 
 /**
  * cam_soc_util_set_clk_rate_level()
@@ -447,11 +496,12 @@ int cam_soc_util_clk_enable(struct clk *clk, const char *clk_name,
  *
  * @soc_info:           Device soc information
  * @clk_level:          Clock level number to set
+ * @do_not_set_src_clk: If true, set clock rates except the src clk
  *
  * @return:             Success or failure
  */
 int cam_soc_util_set_clk_rate_level(struct cam_hw_soc_info *soc_info,
-	enum cam_vote_level clk_level);
+	enum cam_vote_level clk_level, bool do_not_set_src_clk);
 
 /**
  * cam_soc_util_clk_disable()
@@ -634,9 +684,52 @@ void cam_soc_util_clk_disable_default(struct cam_hw_soc_info *soc_info);
 int cam_soc_util_clk_enable_default(struct cam_hw_soc_info *soc_info,
 	enum cam_vote_level clk_level);
 
-uint32_t cam_soc_util_get_vote_level(struct cam_hw_soc_info *soc_info,
-	uint64_t clock_rate);
+int cam_soc_util_get_clk_level(struct cam_hw_soc_info *soc_info,
+	int64_t clk_rate, int clk_idx, int32_t *clk_lvl);
 
-int cam_soc_util_power_domain_enable_default(struct cam_hw_soc_info *soc_info);
-void cam_soc_util_power_domain_disable_default(struct cam_hw_soc_info *soc_info);
+unsigned long cam_soc_util_get_clk_rate_applied(
+	struct cam_hw_soc_info *soc_info, int32_t index, bool is_src,
+	enum cam_vote_level clk_level);
+
+/* Callback to get reg space data for specific HW */
+typedef int (*cam_soc_util_regspace_data_cb)(uint32_t reg_base_type,
+	void *ctx, struct cam_hw_soc_info **soc_info_ptr,
+	uint32_t *reg_base_idx);
+
+/**
+ * cam_soc_util_reg_dump_to_cmd_buf()
+ *
+ * @brief:                 Camera SOC util for dumping sets of register ranges
+ *                         command buffer
+ *
+ * @ctx:                   Context info from specific hardware manager
+ * @cmd_desc:              Command buffer descriptor
+ * @req_id:                Last applied req id for which reg dump is required
+ * @reg_data_cb:           Callback function to get reg space info based on type
+ *                         in command buffer
+ * @soc_dump_args:         Dump buffer args to dump the soc information.
+ * @user_triggered_dump:   Flag to indicate if the dump request is issued by
+ *                         user.
+ * @return:                Success or Failure
+ */
+int cam_soc_util_reg_dump_to_cmd_buf(void *ctx,
+	struct cam_cmd_buf_desc *cmd_desc, uint64_t req_id,
+	cam_soc_util_regspace_data_cb reg_data_cb,
+	struct cam_hw_soc_dump_args *soc_dump_args,
+	bool user_triggered_dump);
+
+/**
+ * cam_soc_util_print_clk_freq()
+ *
+ * @brief:              This function gets the clk rates for each clk from clk
+ *                      driver and prints in log
+ *
+ * @soc_info:           Device soc struct to be populated
+ *
+ * @return:             success or failure
+ */
+int cam_soc_util_print_clk_freq(struct cam_hw_soc_info *soc_info);
+
+int cam_util_of_fdt_get_ddrtype(void);
+
 #endif /* _CAM_SOC_UTIL_H_ */

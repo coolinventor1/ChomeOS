@@ -1,14 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2017-2019, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2017-2020, The Linux Foundation. All rights reserved.
  */
 
 #include <linux/timer.h>
@@ -35,26 +27,37 @@ static int  cam_lrme_dump_regs_to_buf(
 	struct cam_hw_info *lrme_hw,
 	struct cam_lrme_hw_dump_args *dump_args)
 {
-	struct cam_hw_soc_info *soc_info = &lrme_hw->soc_info;
-	int i;
-	char *dst;
-	uint32_t *addr, *start;
-	uint32_t num_reg, min_len, remain_len;
+	int                             i;
+	uint8_t                        *dst;
+	uint32_t                       *addr, *start;
+	uint32_t                        num_reg, min_len;
+	size_t                          remain_len;
+	struct cam_hw_soc_info         *soc_info;
 	struct cam_lrme_hw_dump_header *hdr;
 
-	soc_info = &lrme_hw->soc_info;
-	remain_len = dump_args->buf_len - dump_args->offset;
-	min_len =  2 * (sizeof(struct cam_lrme_hw_dump_header) +
-		    CAM_LRME_HW_DUMP_TAG_MAX_LEN) +
-		    soc_info->reg_map[0].size;
-	if (remain_len < min_len) {
-		CAM_ERR(CAM_LRME, "dump buffer exhaust %d %d",
-			remain_len, min_len);
-		return 0;
+	if (!lrme_hw || !req || !dump_args) {
+		CAM_ERR(CAM_LRME, "Invalid params %pK, %pK, %pK",
+			lrme_hw, req, dump_args);
+		return -EINVAL;
 	}
-	dst = (char *)dump_args->cpu_addr + dump_args->offset;
+	soc_info = &lrme_hw->soc_info;
+	if (dump_args->buf_len <= dump_args->offset) {
+		CAM_WARN(CAM_LRME, "dump buffer overshoot len %zu offset %zu",
+			dump_args->buf_len, dump_args->offset);
+		return -ENOSPC;
+	}
+	remain_len = dump_args->buf_len - dump_args->offset;
+	min_len =  sizeof(struct cam_lrme_hw_dump_header) +
+		    soc_info->reg_map[0].size + sizeof(uint32_t);
+
+	if (remain_len < min_len) {
+		CAM_WARN(CAM_LRME, "dump buffer exhaust remain %zu min %u",
+			remain_len, min_len);
+		return -ENOSPC;
+	}
+	dst = (uint8_t *)dump_args->cpu_addr + dump_args->offset;
 	hdr = (struct cam_lrme_hw_dump_header *)dst;
-	snprintf(hdr->tag, CAM_LRME_HW_DUMP_TAG_MAX_LEN,
+	scnprintf(hdr->tag, CAM_LRME_HW_DUMP_TAG_MAX_LEN,
 		"LRME_REG:");
 	hdr->word_size = sizeof(uint32_t);
 	addr = (uint32_t *)(dst + sizeof(struct cam_lrme_hw_dump_header));
@@ -68,23 +71,25 @@ static int  cam_lrme_dump_regs_to_buf(
 	hdr->size = hdr->word_size * (addr - start);
 	dump_args->offset += hdr->size +
 		sizeof(struct cam_lrme_hw_dump_header);
-	CAM_DBG(CAM_LRME, "offset %lld", dump_args->offset);
+	CAM_DBG(CAM_LRME, "offset %zu", dump_args->offset);
 	return 0;
 }
 
-static int cam_lrme_hw_dump(struct cam_hw_info *lrme_hw,
+static int cam_lrme_hw_dump(
+	struct cam_hw_info           *lrme_hw,
 	struct cam_lrme_hw_dump_args *dump_args)
 {
-	struct cam_lrme_core *lrme_core =
-		(struct cam_lrme_core *)lrme_hw->core_info;
-	struct cam_lrme_frame_request *req = NULL;
-	s64 diff;
-	ktime_t cur_time;
-	char *dst;
-	uint64_t *addr, *start;
-	uint32_t min_len, remain_len;
+	uint8_t                        *dst;
+	ktime_t                         cur_time;
+	size_t                          remain_len;
+	uint32_t                        min_len;
+	uint64_t                        diff;
+	uint64_t                       *addr, *start;
+	struct timespec64               cur_ts;
+	struct timespec64               req_ts;
+	struct cam_lrme_core           *lrme_core;
+	struct cam_lrme_frame_request  *req = NULL;
 	struct cam_lrme_hw_dump_header *hdr;
-	struct timespec64 tm, cur_tm;
 
 	mutex_lock(&lrme_hw->hw_mutex);
 	if (lrme_hw->hw_state == CAM_HW_STATE_POWER_DOWN) {
@@ -92,59 +97,76 @@ static int cam_lrme_hw_dump(struct cam_hw_info *lrme_hw,
 		mutex_unlock(&lrme_hw->hw_mutex);
 		return 0;
 	}
+
+	lrme_core = (struct cam_lrme_core *)lrme_hw->core_info;
+
 	if (lrme_core->req_submit &&
 		lrme_core->req_submit->req_id == dump_args->request_id)
 		req = lrme_core->req_submit;
 	else if (lrme_core->req_proc &&
 		lrme_core->req_proc->req_id == dump_args->request_id)
 		req = lrme_core->req_proc;
+
 	if (!req) {
 		CAM_DBG(CAM_LRME, "LRME req %lld not with hw",
 			dump_args->request_id);
 		mutex_unlock(&lrme_hw->hw_mutex);
 		return 0;
 	}
-	cur_time = cam_common_util_get_curr_timestamp();
-	diff = ktime_us_delta(cur_time, req->submit_timestamp);
-	tm = ktime_to_timespec64(req->submit_timestamp);
-	cur_tm = ktime_to_timespec64(cur_time);
+
+	cur_time = ktime_get();
+	diff = ktime_us_delta(req->submit_timestamp, cur_time);
+	cur_ts = ktime_to_timespec64(cur_time);
+	req_ts = ktime_to_timespec64(req->submit_timestamp);
+
 	if (diff < CAM_LRME_RESPONSE_TIME_THRESHOLD) {
 		CAM_INFO(CAM_LRME, "No error req %lld %lld:%06ld %lld:%06ld",
-			 dump_args->request_id,
-			 tm.tv_sec,
-			 tm.tv_nsec / NSEC_PER_USEC,
-			 cur_tm.tv_sec,
-			 cur_tm.tv_nsec / NSEC_PER_USEC);
+			dump_args->request_id,
+			req_ts.tv_sec,
+			req_ts.tv_nsec/NSEC_PER_USEC,
+			cur_ts.tv_sec,
+			cur_ts.tv_nsec/NSEC_PER_USEC);
 		mutex_unlock(&lrme_hw->hw_mutex);
 		return 0;
 	}
+
 	CAM_INFO(CAM_LRME, "Error req %lld %lld:%06ld %lld:%06ld",
-		 dump_args->request_id,
-		 tm.tv_sec,
-		 tm.tv_nsec / NSEC_PER_USEC,
-		 cur_tm.tv_sec,
-		 cur_tm.tv_nsec / NSEC_PER_USEC);
+		dump_args->request_id,
+		req_ts.tv_sec,
+		req_ts.tv_nsec/NSEC_PER_USEC,
+		cur_ts.tv_sec,
+		cur_ts.tv_nsec/NSEC_PER_USEC);
+
+	if (dump_args->buf_len <= dump_args->offset) {
+		CAM_WARN(CAM_LRME, "dump buffer overshoot len %zu offset %zu",
+			dump_args->buf_len, dump_args->offset);
+		mutex_unlock(&lrme_hw->hw_mutex);
+		return 0;
+	}
+
 	remain_len = dump_args->buf_len - dump_args->offset;
-	min_len =  2 * (sizeof(struct cam_lrme_hw_dump_header) +
-		    CAM_LRME_HW_DUMP_TAG_MAX_LEN);
+	min_len =  sizeof(struct cam_lrme_hw_dump_header) +
+		    (CAM_LRME_HW_DUMP_NUM_WORDS * sizeof(uint64_t));
+
 	if (remain_len < min_len) {
-		CAM_ERR(CAM_LRME, "dump buffer exhaust %d %d",
+		CAM_WARN(CAM_LRME, "dump buffer exhaust remain %zu min %u",
 			remain_len, min_len);
 		mutex_unlock(&lrme_hw->hw_mutex);
 		return 0;
 	}
-	dst = (char *)dump_args->cpu_addr + dump_args->offset;
+
+	dst = (uint8_t *)dump_args->cpu_addr + dump_args->offset;
 	hdr = (struct cam_lrme_hw_dump_header *)dst;
-	snprintf(hdr->tag, CAM_LRME_HW_DUMP_TAG_MAX_LEN,
+	scnprintf(hdr->tag, CAM_LRME_HW_DUMP_TAG_MAX_LEN,
 		"LRME_REQ:");
 	hdr->word_size = sizeof(uint64_t);
 	addr = (uint64_t *)(dst + sizeof(struct cam_lrme_hw_dump_header));
 	start = addr;
 	*addr++ = req->req_id;
-	*addr++ = tm.tv_sec;
-	*addr++ = tm.tv_nsec / NSEC_PER_USEC;
-	*addr++ = cur_tm.tv_sec;
-	*addr++ = cur_tm.tv_nsec / NSEC_PER_USEC;
+	*addr++ = req_ts.tv_sec;
+	*addr++ = req_ts.tv_nsec/NSEC_PER_USEC;
+	*addr++ = cur_ts.tv_sec;
+	*addr++ = cur_ts.tv_nsec/NSEC_PER_USEC;
 	hdr->size = hdr->word_size * (addr - start);
 	dump_args->offset += hdr->size +
 		sizeof(struct cam_lrme_hw_dump_header);
@@ -548,12 +570,14 @@ static int cam_lrme_hw_util_submit_req(struct cam_lrme_core *lrme_core,
 		cdm_cmd->flag = false;
 		cdm_cmd->userdata = NULL;
 		cdm_cmd->cookie = 0;
+		cdm_cmd->gen_irq_arb = false;
 
 		for (i = 0; i <= frame_req->num_hw_update_entries; i++) {
 			cmd = (frame_req->hw_update_entries + i);
 			cdm_cmd->cmd[i].bl_addr.mem_handle = cmd->handle;
 			cdm_cmd->cmd[i].offset = cmd->offset;
 			cdm_cmd->cmd[i].len = cmd->len;
+			cdm_cmd->cmd[i].arbitrate = false;
 		}
 
 		rc = cam_cdm_submit_bls(hw_cdm_info->cdm_handle, cdm_cmd);
@@ -576,6 +600,7 @@ static int cam_lrme_hw_util_flush_ctx(struct cam_hw_info *lrme_hw,
 	struct cam_lrme_core *lrme_core = lrme_hw->core_info;
 	struct cam_lrme_hw_cb_args cb_args;
 	struct cam_lrme_frame_request *req_proc, *req_submit;
+	struct cam_lrme_hw_submit_args submit_args;
 
 	rc = cam_lrme_hw_util_reset(lrme_hw, CAM_LRME_HW_RESET_TYPE_HW_RESET);
 	if (rc) {
@@ -596,6 +621,10 @@ static int cam_lrme_hw_util_flush_ctx(struct cam_hw_info *lrme_hw,
 			lrme_core->hw_mgr_cb.cam_lrme_hw_mgr_cb(
 				lrme_core->hw_mgr_cb.data, &cb_args);
 	} else if (req_submit) {
+		submit_args.frame_req = req_submit;
+		submit_args.hw_update_entries = req_submit->hw_update_entries;
+		submit_args.num_hw_update_entries =
+			req_submit->num_hw_update_entries;
 		rc = cam_lrme_hw_util_submit_req(lrme_core, req_submit);
 		if (rc)
 			CAM_ERR(CAM_LRME, "Submit failed");
@@ -611,6 +640,10 @@ static int cam_lrme_hw_util_flush_ctx(struct cam_hw_info *lrme_hw,
 			lrme_core->hw_mgr_cb.cam_lrme_hw_mgr_cb(
 				lrme_core->hw_mgr_cb.data, &cb_args);
 	} else if (req_proc) {
+		submit_args.frame_req = req_proc;
+		submit_args.hw_update_entries = req_proc->hw_update_entries;
+		submit_args.num_hw_update_entries =
+			req_proc->num_hw_update_entries;
 		rc = cam_lrme_hw_util_submit_req(lrme_core, req_proc);
 		if (rc)
 			CAM_ERR(CAM_LRME, "Submit failed");
@@ -629,6 +662,7 @@ static int cam_lrme_hw_util_flush_req(struct cam_hw_info *lrme_hw,
 	struct cam_lrme_core *lrme_core = lrme_hw->core_info;
 	struct cam_lrme_hw_cb_args cb_args;
 	struct cam_lrme_frame_request *req_proc, *req_submit;
+	struct cam_lrme_hw_submit_args submit_args;
 
 	rc = cam_lrme_hw_util_reset(lrme_hw, CAM_LRME_HW_RESET_TYPE_HW_RESET);
 	if (rc) {
@@ -649,6 +683,10 @@ static int cam_lrme_hw_util_flush_req(struct cam_hw_info *lrme_hw,
 			lrme_core->hw_mgr_cb.cam_lrme_hw_mgr_cb(
 				lrme_core->hw_mgr_cb.data, &cb_args);
 	} else if (req_submit) {
+		submit_args.frame_req = req_submit;
+		submit_args.hw_update_entries = req_submit->hw_update_entries;
+		submit_args.num_hw_update_entries =
+			req_submit->num_hw_update_entries;
 		rc = cam_lrme_hw_util_submit_req(lrme_core, req_submit);
 		if (rc)
 			CAM_ERR(CAM_LRME, "Submit failed");
@@ -664,6 +702,10 @@ static int cam_lrme_hw_util_flush_req(struct cam_hw_info *lrme_hw,
 			lrme_core->hw_mgr_cb.cam_lrme_hw_mgr_cb(
 				lrme_core->hw_mgr_cb.data, &cb_args);
 	} else if (req_proc) {
+		submit_args.frame_req = req_proc;
+		submit_args.hw_update_entries = req_proc->hw_update_entries;
+		submit_args.num_hw_update_entries =
+			req_proc->num_hw_update_entries;
 		rc = cam_lrme_hw_util_submit_req(lrme_core, req_proc);
 		if (rc)
 			CAM_ERR(CAM_LRME, "Submit failed");
@@ -1062,8 +1104,7 @@ int cam_lrme_hw_submit_req(void *hw_priv, void *hw_submit_args,
 
 	if (lrme_core->req_submit != NULL) {
 		CAM_ERR(CAM_LRME, "req_submit is not NULL");
-		rc = -EBUSY;
-		goto error;
+		return -EBUSY;
 	}
 
 	rc = cam_lrme_hw_util_submit_req(lrme_core, frame_req);
@@ -1071,7 +1112,9 @@ int cam_lrme_hw_submit_req(void *hw_priv, void *hw_submit_args,
 		CAM_ERR(CAM_LRME, "Submit req failed");
 		goto error;
 	}
-	frame_req->submit_timestamp = cam_common_util_get_curr_timestamp();
+
+	frame_req->submit_timestamp = ktime_get();
+
 	switch (lrme_core->state) {
 	case CAM_LRME_CORE_STATE_PROCESSING:
 		lrme_core->state = CAM_LRME_CORE_STATE_REQ_PROC_PEND;
@@ -1352,12 +1395,14 @@ int cam_lrme_hw_process_cmd(void *hw_priv, uint32_t cmd_type,
 
 	case CAM_LRME_HW_CMD_REGISTER_CB: {
 		struct cam_lrme_hw_cmd_set_cb *cb_args;
+		struct cam_lrme_device *hw_device;
 		struct cam_lrme_core *lrme_core =
 			(struct cam_lrme_core *)lrme_hw->core_info;
 		cb_args = (struct cam_lrme_hw_cmd_set_cb *)cmd_args;
 		lrme_core->hw_mgr_cb.cam_lrme_hw_mgr_cb =
 			cb_args->cam_lrme_hw_mgr_cb;
 		lrme_core->hw_mgr_cb.data = cb_args->data;
+		hw_device = cb_args->data;
 		rc = 0;
 		break;
 	}

@@ -10,5 +10,11 @@ ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_top/include
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_isp/isp_hw_mgr/isp_hw/vfe_hw/vfe_bus/include
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_cpas/include
+ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_cpas
+ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_sensor_module/cam_csiphy
+ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_sensor_module/cam_sensor_utils
+ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_req_mgr
+ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_smmu
+ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_cpas/cpas_top
 
-obj-$(CONFIG_SPECTRA_CAMERA) += cam_vfe_bus.o cam_vfe_bus_ver2.o cam_vfe_bus_rd_ver1.o
+obj-$(CONFIG_SPECTRA_CAMERA) += cam_vfe_bus.o cam_vfe_bus_rd_ver1.o cam_vfe_bus_ver2.o cam_vfe_bus_ver3.o

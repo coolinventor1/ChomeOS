@@ -1,14 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2017-2018, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2017-2021, The Linux Foundation. All rights reserved.
  */
 
 #include <linux/slab.h>
@@ -19,13 +11,13 @@
 #include "cam_ife_csid_hw_intf.h"
 #include "cam_debug_util.h"
 
-static struct cam_hw_intf *cam_ife_csid_hw_list[CAM_IFE_CSID_HW_RES_MAX] = {};
+static struct cam_hw_intf *cam_ife_csid_hw_list[CAM_IFE_CSID_HW_NUM_MAX] = {
+	0, 0, 0, 0};
 
-static char csid_dev_name[32];
+static char csid_dev_name[8];
 
 int cam_ife_csid_probe(struct platform_device *pdev)
 {
-
 	struct cam_hw_intf             *csid_hw_intf;
 	struct cam_hw_info             *csid_hw_info;
 	struct cam_ife_csid_hw         *csid_dev = NULL;
@@ -34,7 +26,7 @@ int cam_ife_csid_probe(struct platform_device *pdev)
 	uint32_t                        csid_dev_idx;
 	int                             rc = 0;
 
-	CAM_DBG(CAM_ISP, "probe called");
+	CAM_DBG(CAM_ISP, "Binding IFE CSID component");
 
 	csid_hw_intf = kzalloc(sizeof(*csid_hw_intf), GFP_KERNEL);
 	if (!csid_hw_intf) {
@@ -83,19 +75,22 @@ int cam_ife_csid_probe(struct platform_device *pdev)
 	/* need to setup the pdev before call the ife hw probe init */
 	csid_dev->csid_info = csid_hw_data;
 
-	rc = cam_ife_csid_hw_probe_init(csid_hw_intf, csid_dev_idx);
-	if (rc)
+	rc = cam_ife_csid_hw_probe_init(csid_hw_intf, csid_dev_idx, false);
+	if (rc) {
+		if (rc == -ENODEV)
+			rc = 0;
 		goto free_dev;
+	}
 
 	platform_set_drvdata(pdev, csid_dev);
+	CAM_DBG(CAM_ISP, "CSID:%d component bound successfully",
+		csid_hw_intf->hw_idx);
 
-	if (csid_hw_intf->hw_idx < CAM_IFE_CSID_HW_RES_MAX)
+
+	if (csid_hw_intf->hw_idx < CAM_IFE_CSID_HW_NUM_MAX)
 		cam_ife_csid_hw_list[csid_hw_intf->hw_idx] = csid_hw_intf;
 	else
 		goto free_dev;
-
-	pr_info("%s[%d] driver probed successfully\n", KBUILD_MODNAME,
-		csid_hw_intf->hw_idx);
 
 	return 0;
 
@@ -119,7 +114,7 @@ int cam_ife_csid_remove(struct platform_device *pdev)
 	csid_hw_intf = csid_dev->hw_intf;
 	csid_hw_info = csid_dev->hw_info;
 
-	CAM_DBG(CAM_ISP, "CSID:%d remove",
+	CAM_DBG(CAM_ISP, "CSID:%d component unbind",
 		csid_dev->hw_intf->hw_idx);
 
 	cam_ife_csid_hw_deinit(csid_dev);
@@ -128,6 +123,7 @@ int cam_ife_csid_remove(struct platform_device *pdev)
 	kfree(csid_dev);
 	kfree(csid_hw_info);
 	kfree(csid_hw_intf);
+
 	return 0;
 }
 

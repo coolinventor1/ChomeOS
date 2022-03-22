@@ -10,4 +10,7 @@ ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_cpas/include
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_smmu/
 
 obj-$(CONFIG_SPECTRA_CAMERA) += icp_hw/
-obj-$(CONFIG_SPECTRA_CAMERA) += cam_icp_subdev.o cam_icp_context.o hfi.o
+obj-$(CONFIG_SPECTRA_CAMERA) += \
+	cam_icp_subdev.o \
+	cam_icp_context.o \
+	hfi.o

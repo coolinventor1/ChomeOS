@@ -1,21 +1,12 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-/* Copyright (c) 2017-2019, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2017-2019, The Linux Foundation. All rights reserved.
  */
 
 #ifndef _CAM_SENSOR_DEV_H_
 #define _CAM_SENSOR_DEV_H_
 
 #include <linux/delay.h>
-#include <linux/clk.h>
 #include <linux/io.h>
 #include <linux/of.h>
 #include <linux/module.h>
@@ -55,14 +46,14 @@ enum cam_sensor_state_t {
 };
 
 /**
- * struct intf_params
+ * struct sensor_intf_params
  * @device_hdl: Device Handle
  * @session_hdl: Session Handle
  * @link_hdl: Link Handle
  * @ops: KMD operations
  * @crm_cb: Callback API pointers
  */
-struct intf_params {
+struct sensor_intf_params {
 	int32_t device_hdl;
 	int32_t session_hdl;
 	int32_t link_hdl;
@@ -113,14 +104,13 @@ struct cam_sensor_ctrl_t {
 	uint8_t sensor_probe_data_type;
 	struct i2c_data_settings i2c_data;
 	struct  cam_sensor_query_cap sensor_info;
-	struct intf_params bridge_intf;
+	struct sensor_intf_params bridge_intf;
 	uint32_t streamon_count;
 	uint32_t streamoff_count;
 	int bob_reg_index;
 	bool bob_pwm_switch;
 	uint32_t last_flush_req;
 	uint16_t pipeline_delay;
-	bool is_dummy_probe;
 };
 
 #endif /* _CAM_SENSOR_DEV_H_ */

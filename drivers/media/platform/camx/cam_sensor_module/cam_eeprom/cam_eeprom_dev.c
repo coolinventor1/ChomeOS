@@ -1,19 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Copyright (c) 2017-2018, The Linux Foundation. All rights reserved.
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 and
- * only version 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+/*
+ * Copyright (c) 2017-2021, The Linux Foundation. All rights reserved.
  */
-
-#include "linux/mutex.h"
-#include "linux/of.h"
-#include <linux/nvmem-provider.h>
 
 #include "cam_eeprom_dev.h"
 #include "cam_req_mgr_dev.h"
@@ -21,25 +9,7 @@
 #include "cam_eeprom_core.h"
 #include "cam_debug_util.h"
 
-static long cam_eeprom_subdev_ioctl(struct v4l2_subdev *sd,
-	unsigned int cmd, void *arg)
-{
-	int                       rc     = 0;
-	struct cam_eeprom_ctrl_t *e_ctrl = v4l2_get_subdevdata(sd);
-
-	switch (cmd) {
-	case VIDIOC_CAM_CONTROL:
-		rc = cam_eeprom_driver_cmd(e_ctrl, arg);
-		break;
-	default:
-		rc = -ENOIOCTLCMD;
-		break;
-	}
-
-	return rc;
-}
-
-static int cam_eeprom_subdev_close(struct v4l2_subdev *sd,
+static int cam_eeprom_subdev_close_internal(struct v4l2_subdev *sd,
 	struct v4l2_subdev_fh *fh)
 {
 	struct cam_eeprom_ctrl_t *e_ctrl =
@@ -55,6 +25,48 @@ static int cam_eeprom_subdev_close(struct v4l2_subdev *sd,
 	mutex_unlock(&(e_ctrl->eeprom_mutex));
 
 	return 0;
+}
+
+static int cam_eeprom_subdev_close(struct v4l2_subdev *sd,
+	struct v4l2_subdev_fh *fh)
+{
+	bool crm_active = cam_req_mgr_is_open(CAM_EEPROM);
+
+	if (crm_active) {
+		CAM_DBG(CAM_EEPROM, "CRM is ACTIVE, close should be from CRM");
+		return 0;
+	}
+
+	return cam_eeprom_subdev_close_internal(sd, fh);
+}
+
+static long cam_eeprom_subdev_ioctl(struct v4l2_subdev *sd,
+	unsigned int cmd, void *arg)
+{
+	int                       rc     = 0;
+	struct cam_eeprom_ctrl_t *e_ctrl = v4l2_get_subdevdata(sd);
+
+	switch (cmd) {
+	case VIDIOC_CAM_CONTROL:
+		rc = cam_eeprom_driver_cmd(e_ctrl, arg);
+		if (rc)
+			CAM_ERR(CAM_EEPROM,
+				"Failed in Driver cmd: %d", rc);
+		break;
+	case CAM_SD_SHUTDOWN:
+		if (!cam_req_mgr_is_shutdown()) {
+			CAM_ERR(CAM_CORE, "SD shouldn't come from user space");
+			return 0;
+		}
+
+		rc = cam_eeprom_subdev_close_internal(sd, NULL);
+		break;
+	default:
+		rc = -ENOIOCTLCMD;
+		break;
+	}
+
+	return rc;
 }
 
 int32_t cam_eeprom_update_i2c_info(struct cam_eeprom_ctrl_t *e_ctrl,
@@ -77,6 +89,9 @@ int32_t cam_eeprom_update_i2c_info(struct cam_eeprom_ctrl_t *e_ctrl,
 	} else if (e_ctrl->io_master_info.master_type == I2C_MASTER) {
 		e_ctrl->io_master_info.client->addr = i2c_info->slave_addr;
 		CAM_DBG(CAM_EEPROM, "Slave addr: 0x%x", i2c_info->slave_addr);
+	} else if (e_ctrl->io_master_info.master_type == SPI_MASTER) {
+		CAM_ERR(CAM_EEPROM, "Slave addr: 0x%x Freq Mode: %d",
+		i2c_info->slave_addr, i2c_info->i2c_freq_mode);
 	}
 	return 0;
 }
@@ -139,14 +154,6 @@ static struct v4l2_subdev_ops cam_eeprom_subdev_ops = {
 	.core = &cam_eeprom_subdev_core_ops,
 };
 
-static int cam_eeprom_read(void *priv, unsigned int off, void *val,
-			   size_t count)
-{
-	struct cam_eeprom_ctrl_t *e_ctrl = priv;
-
-	return cam_eeprom_nvmem_read(e_ctrl, off, val, count);
-}
-
 static int cam_eeprom_init_subdev(struct cam_eeprom_ctrl_t *e_ctrl)
 {
 	int rc = 0;
@@ -160,14 +167,13 @@ static int cam_eeprom_init_subdev(struct cam_eeprom_ctrl_t *e_ctrl)
 		(V4L2_SUBDEV_FL_HAS_DEVNODE | V4L2_SUBDEV_FL_HAS_EVENTS);
 	e_ctrl->v4l2_dev_str.ent_function = CAM_EEPROM_DEVICE_TYPE;
 	e_ctrl->v4l2_dev_str.token = e_ctrl;
+	e_ctrl->v4l2_dev_str.close_seq_prior = CAM_SD_CLOSE_MEDIUM_PRIORITY;
 
 	rc = cam_register_subdev(&(e_ctrl->v4l2_dev_str));
-	if (rc) {
+	if (rc)
 		CAM_ERR(CAM_SENSOR, "Fail with cam_register_subdev");
-		return rc;
-	}
 
-	return 0;
+	return rc;
 }
 
 static int cam_eeprom_i2c_driver_probe(struct i2c_client *client,
@@ -200,6 +206,7 @@ static int cam_eeprom_i2c_driver_probe(struct i2c_client *client,
 
 	mutex_init(&(e_ctrl->eeprom_mutex));
 
+	INIT_LIST_HEAD(&(e_ctrl->wr_settings.list_head));
 	soc_info = &e_ctrl->soc_info;
 	soc_info->dev = &client->dev;
 	soc_info->dev_name = client->name;
@@ -325,7 +332,7 @@ static int cam_eeprom_spi_setup(struct spi_device *spi)
 	e_ctrl->io_master_info.spi_client = spi_client;
 	e_ctrl->io_master_info.master_type = SPI_MASTER;
 	spi_client->spi_master = spi;
-
+	INIT_LIST_HEAD(&(e_ctrl->wr_settings.list_head));
 	power_info = &eb_info->power_info;
 	power_info->dev = &spi->dev;
 
@@ -336,6 +343,7 @@ static int cam_eeprom_spi_setup(struct spi_device *spi)
 	/* Initialize mutex */
 	mutex_init(&(e_ctrl->eeprom_mutex));
 
+	e_ctrl->bridge_intf.device_hdl = -1;
 	rc = cam_eeprom_parse_dt(e_ctrl);
 	if (rc) {
 		CAM_ERR(CAM_EEPROM, "failed: spi soc init rc %d", rc);
@@ -352,7 +360,6 @@ static int cam_eeprom_spi_setup(struct spi_device *spi)
 	if (rc)
 		goto board_free;
 
-	e_ctrl->bridge_intf.device_hdl = -1;
 	e_ctrl->bridge_intf.ops.get_dev_info = NULL;
 	e_ctrl->bridge_intf.ops.link_setup = NULL;
 	e_ctrl->bridge_intf.ops.apply_req = NULL;
@@ -433,8 +440,6 @@ static int32_t cam_eeprom_platform_driver_probe(
 	int32_t                         rc = 0;
 	struct cam_eeprom_ctrl_t       *e_ctrl = NULL;
 	struct cam_eeprom_soc_private  *soc_private = NULL;
-	struct nvmem_config nvmem_config = { };
-	struct device *dev = &pdev->dev;
 
 	e_ctrl = kzalloc(sizeof(struct cam_eeprom_ctrl_t), GFP_KERNEL);
 	if (!e_ctrl)
@@ -478,49 +483,10 @@ static int32_t cam_eeprom_platform_driver_probe(
 		goto free_soc;
 	}
 
-	rc = of_property_read_u32(dev->of_node, "i2c-address",
-				  &e_ctrl->i2c_address);
-	if (rc < 0)
-		goto free_soc;
-	rc = of_property_read_u32(dev->of_node, "memory-bytes",
-				  &e_ctrl->memory_bytes);
-	if (rc < 0)
-		goto free_soc;
-	rc = of_property_read_u32(dev->of_node, "address-bits",
-				  &e_ctrl->address_bits);
-	if (rc < 0)
-		goto free_soc;
-
-	e_ctrl->reg = devm_regulator_get(dev, "cam_vio");
-	if (IS_ERR(e_ctrl->reg)) {
-		rc = PTR_ERR(e_ctrl->reg);
-		if (rc != 0) {
-			CAM_ERR(CAM_EEPROM, "Can't get regulator");
-			goto free_soc;
-		}
-	}
-
-	nvmem_config.dev = dev;
-	nvmem_config.read_only = true;
-	nvmem_config.root_only = false;
-	nvmem_config.owner = THIS_MODULE;
-	nvmem_config.compat = true;
-	nvmem_config.base_dev = dev;
-	nvmem_config.reg_read = cam_eeprom_read;
-	nvmem_config.priv = e_ctrl;
-	nvmem_config.stride = 1;
-	nvmem_config.word_size = 1;
-	nvmem_config.size = e_ctrl->memory_bytes;
-
-	e_ctrl->nvmem = nvmem_register(&nvmem_config);
-	if (IS_ERR(e_ctrl->nvmem)) {
-		rc = PTR_ERR(e_ctrl->nvmem);
-		goto free_soc;
-	}
-
+	INIT_LIST_HEAD(&(e_ctrl->wr_settings.list_head));
 	rc = cam_eeprom_init_subdev(e_ctrl);
 	if (rc)
-		goto unreg_nvmem;
+		goto free_soc;
 
 	e_ctrl->bridge_intf.device_hdl = -1;
 	e_ctrl->bridge_intf.ops.get_dev_info = NULL;
@@ -528,10 +494,9 @@ static int32_t cam_eeprom_platform_driver_probe(
 	e_ctrl->bridge_intf.ops.apply_req = NULL;
 	platform_set_drvdata(pdev, e_ctrl);
 	e_ctrl->cam_eeprom_state = CAM_EEPROM_INIT;
+	CAM_DBG(CAM_EEPROM, "Component bound successfully");
 
 	return rc;
-unreg_nvmem:
-	nvmem_unregister(e_ctrl->nvmem);
 free_soc:
 	kfree(soc_private);
 free_cci_client:
@@ -551,13 +516,11 @@ static int cam_eeprom_platform_driver_remove(struct platform_device *pdev)
 	e_ctrl = platform_get_drvdata(pdev);
 	if (!e_ctrl) {
 		CAM_ERR(CAM_EEPROM, "eeprom device is NULL");
-		return -EINVAL;
+		return -ENODEV;
 	}
 
-	CAM_INFO(CAM_EEPROM, "Platform driver remove invoked");
+	CAM_DBG(CAM_EEPROM, "Component unbind called for: %s", pdev->name);
 	soc_info = &e_ctrl->soc_info;
-
-	nvmem_unregister(e_ctrl->nvmem);
 
 	for (i = 0; i < soc_info->num_clk; i++)
 		devm_clk_put(soc_info->dev, soc_info->clk[i]);
@@ -618,7 +581,8 @@ static struct spi_driver cam_eeprom_spi_driver = {
 	.probe = cam_eeprom_spi_driver_probe,
 	.remove = cam_eeprom_spi_driver_remove,
 };
-static int __init cam_eeprom_driver_init(void)
+
+static int cam_eeprom_driver_init(void)
 {
 	int rc = 0;
 
@@ -644,7 +608,7 @@ static int __init cam_eeprom_driver_init(void)
 	return rc;
 }
 
-static void __exit cam_eeprom_driver_exit(void)
+static void cam_eeprom_driver_exit(void)
 {
 	platform_driver_unregister(&cam_eeprom_platform_driver);
 	spi_unregister_driver(&cam_eeprom_spi_driver);
@@ -653,5 +617,6 @@ static void __exit cam_eeprom_driver_exit(void)
 
 module_init(cam_eeprom_driver_init);
 module_exit(cam_eeprom_driver_exit);
+
 MODULE_DESCRIPTION("CAM EEPROM driver");
 MODULE_LICENSE("GPL v2");

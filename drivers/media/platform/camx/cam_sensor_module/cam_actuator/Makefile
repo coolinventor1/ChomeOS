@@ -8,4 +8,9 @@ ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_sensor_module/cam_sens
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_smmu/
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_utils
 
-obj-$(CONFIG_QTI_ACTUATOR) += cam_actuator_dev.o cam_actuator_core.o cam_actuator_soc.o
+ifneq (,$(filter $(CONFIG_SPECTRA_CAMERA),y m))
+	obj-$(CONFIG_SPECTRA_CAMERA) += \
+		cam_actuator_dev.o \
+		cam_actuator_core.o \
+		cam_actuator_soc.o
+endif

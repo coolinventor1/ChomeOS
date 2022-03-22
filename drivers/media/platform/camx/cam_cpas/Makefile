@@ -4,6 +4,7 @@ ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_core
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_cpas/include
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_cpas/cpas_top
 ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_cpas/camss_top
+ccflags-y += -I$(srctree)/drivers/media/platform/camx/cam_smmu
 
 obj-$(CONFIG_SPECTRA_CAMERA) += cpas_top/
 obj-$(CONFIG_SPECTRA_CAMERA) += camss_top/

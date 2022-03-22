@@ -1,4 +1,8 @@
-/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
+/* SPDX-License-Identifier: GPL-2.0-only WITH Linux-syscall-note */
+/*
+ * Copyright (c) 2016-2018, 2020 The Linux Foundation. All rights reserved.
+ */
+
 #ifndef __UAPI_CAM_SYNC_H__
 #define __UAPI_CAM_SYNC_H__
 
@@ -11,6 +15,7 @@
 
 /* V4L event which user space will subscribe to */
 #define CAM_SYNC_V4L_EVENT                       (V4L2_EVENT_PRIVATE_START + 0)
+#define CAM_SYNC_V4L_EVENT_V2                    (V4L2_EVENT_PRIVATE_START + 1)
 
 /* Specific event ids to get notified in user space */
 #define CAM_SYNC_V4L_EVENT_ID_CB_TRIG            0
@@ -22,15 +27,98 @@
 #define CAM_SYNC_DEVICE_TYPE                     (MEDIA_ENT_F_OLD_BASE)
 
 #define CAM_SYNC_GET_PAYLOAD_PTR(ev, type)       \
-	(type *)((char *)ev.u.data + sizeof(struct cam_sync_ev_header))
+	((type *)((char *)ev.u.data + sizeof(struct cam_sync_ev_header)))
 
 #define CAM_SYNC_GET_HEADER_PTR(ev)              \
 	((struct cam_sync_ev_header *)ev.u.data)
+
+#define CAM_SYNC_GET_PAYLOAD_PTR_V2(ev, type)       \
+	((type *)((char *)ev.u.data + sizeof(struct cam_sync_ev_header_v2)))
+
+#define CAM_SYNC_GET_HEADER_PTR_V2(ev)              \
+	((struct cam_sync_ev_header_v2 *)ev.u.data)
 
 #define CAM_SYNC_STATE_INVALID                   0
 #define CAM_SYNC_STATE_ACTIVE                    1
 #define CAM_SYNC_STATE_SIGNALED_SUCCESS          2
 #define CAM_SYNC_STATE_SIGNALED_ERROR            3
+#define CAM_SYNC_STATE_SIGNALED_CANCEL           4
+
+/* Top level common sync event reason types */
+#define CAM_SYNC_COMMON_EVENT_START       0
+#define CAM_SYNC_COMMON_EVENT_UNUSED      (CAM_SYNC_COMMON_EVENT_START + 0)
+#define CAM_SYNC_COMMON_EVENT_SUCCESS     (CAM_SYNC_COMMON_EVENT_START + 1)
+#define CAM_SYNC_COMMON_EVENT_FLUSH       (CAM_SYNC_COMMON_EVENT_START + 2)
+#define CAM_SYNC_COMMON_EVENT_STOP        (CAM_SYNC_COMMON_EVENT_START + 3)
+#define CAM_SYNC_COMMON_EVENT_SYNX        (CAM_SYNC_COMMON_EVENT_START + 4)
+#define CAM_SYNC_COMMON_REG_PAYLOAD_EVENT (CAM_SYNC_COMMON_EVENT_START + 5)
+#define CAM_SYNC_COMMON_SYNC_SIGNAL_EVENT (CAM_SYNC_COMMON_EVENT_START + 6)
+#define CAM_SYNC_COMMON_RELEASE_EVENT     (CAM_SYNC_COMMON_EVENT_START + 7)
+#define CAM_SYNC_COMMON_EVENT_END         (CAM_SYNC_COMMON_EVENT_START + 50)
+
+/* ISP Sync event reason types */
+#define CAM_SYNC_ISP_EVENT_START          (CAM_SYNC_COMMON_EVENT_END + 1)
+#define CAM_SYNC_ISP_EVENT_UNKNOWN        (CAM_SYNC_ISP_EVENT_START + 0)
+#define CAM_SYNC_ISP_EVENT_BUBBLE         (CAM_SYNC_ISP_EVENT_START + 1)
+#define CAM_SYNC_ISP_EVENT_OVERFLOW       (CAM_SYNC_ISP_EVENT_START + 2)
+#define CAM_SYNC_ISP_EVENT_P2I_ERROR      (CAM_SYNC_ISP_EVENT_START + 3)
+#define CAM_SYNC_ISP_EVENT_VIOLATION      (CAM_SYNC_ISP_EVENT_START + 4)
+#define CAM_SYNC_ISP_EVENT_BUSIF_OVERFLOW (CAM_SYNC_ISP_EVENT_START + 5)
+#define CAM_SYNC_ISP_EVENT_FLUSH          (CAM_SYNC_ISP_EVENT_START + 6)
+#define CAM_SYNC_ISP_EVENT_HW_STOP        (CAM_SYNC_ISP_EVENT_START + 7)
+#define CAM_SYNC_ISP_EVENT_BAD_FRAME      (CAM_SYNC_ISP_EVENT_START + 8)
+#define CAM_SYNC_ISP_EVENT_END            (CAM_SYNC_ISP_EVENT_START + 50)
+
+/* ICP Sync event reason types */
+#define CAM_SYNC_ICP_EVENT_START                 (CAM_SYNC_ISP_EVENT_END + 1)
+#define CAM_SYNC_ICP_EVENT_UNKNOWN               (CAM_SYNC_ICP_EVENT_START + 0)
+#define CAM_SYNC_ICP_EVENT_FRAME_PROCESS_FAILURE (CAM_SYNC_ICP_EVENT_START + 1)
+#define CAM_SYNC_ICP_EVENT_CONFIG_ERR            (CAM_SYNC_ICP_EVENT_START + 2)
+#define CAM_SYNC_ICP_EVENT_END                   (CAM_SYNC_ICP_EVENT_START + 50)
+
+/* JPEG Sync event reason types */
+#define CAM_SYNC_JPEG_EVENT_START               (CAM_SYNC_ICP_EVENT_END + 1)
+#define CAM_SYNC_JPEG_EVENT_UNKNOWN             (CAM_SYNC_JPEG_EVENT_START + 0)
+#define CAM_SYNC_JPEG_EVENT_INVLD_CMD           (CAM_SYNC_JPEG_EVENT_START + 1)
+#define CAM_SYNC_JPEG_EVENT_SET_IRQ_CB          (CAM_SYNC_JPEG_EVENT_START + 2)
+#define CAM_SYNC_JPEG_EVENT_HW_RESET_FAILED     (CAM_SYNC_JPEG_EVENT_START + 3)
+#define CAM_SYNC_JPEG_EVENT_CDM_CHANGE_BASE_ERR (CAM_SYNC_JPEG_EVENT_START + 4)
+#define CAM_SYNC_JPEG_EVENT_CDM_CONFIG_ERR      (CAM_SYNC_JPEG_EVENT_START + 5)
+#define CAM_SYNC_JPEG_EVENT_START_HW_ERR        (CAM_SYNC_JPEG_EVENT_START + 6)
+#define CAM_SYNC_JPEG_EVENT_END                 (CAM_SYNC_JPEG_EVENT_START + 50)
+
+/* FD Sync event reason types */
+#define CAM_SYNC_FD_EVENT_START           (CAM_SYNC_JPEG_EVENT_END + 1)
+#define CAM_SYNC_FD_EVENT_UNKNOWN         (CAM_SYNC_FD_EVENT_START + 0)
+#define CAM_SYNC_FD_EVENT_IRQ_FRAME_DONE  (CAM_SYNC_FD_EVENT_START + 1)
+#define CAM_SYNC_FD_EVENT_IRQ_RESET_DONE  (CAM_SYNC_FD_EVENT_START + 2)
+#define CAM_SYNC_FD_EVENT_HALT            (CAM_SYNC_FD_EVENT_START + 3)
+#define CAM_SYNC_FD_EVENT_END             (CAM_SYNC_FD_EVENT_START + 50)
+
+/* LRME Sync event reason types */
+#define CAM_SYNC_LRME_EVENT_START           (CAM_SYNC_FD_EVENT_END + 1)
+#define CAM_SYNC_LRME_EVENT_UNKNOWN         (CAM_SYNC_LRME_EVENT_START + 0)
+#define CAM_SYNC_LRME_EVENT_CB_ERROR        (CAM_SYNC_LRME_EVENT_START + 1)
+#define CAM_SYNC_LRME_EVENT_END             (CAM_SYNC_LRME_EVENT_START + 50)
+
+/* OPE Sync event reason types */
+#define CAM_SYNC_OPE_EVENT_START              (CAM_SYNC_LRME_EVENT_END + 1)
+#define CAM_SYNC_OPE_EVENT_UNKNOWN            (CAM_SYNC_OPE_EVENT_START + 0)
+#define CAM_SYNC_OPE_EVENT_PAGE_FAULT         (CAM_SYNC_OPE_EVENT_START + 1)
+#define CAM_SYNC_OPE_EVENT_HW_HANG            (CAM_SYNC_OPE_EVENT_START + 2)
+#define CAM_SYNC_OPE_EVENT_HALT               (CAM_SYNC_OPE_EVENT_START + 3)
+#define CAM_SYNC_OPE_EVENT_CONFIG_ERR         (CAM_SYNC_OPE_EVENT_START + 4)
+#define CAM_SYNC_OPE_EVENT_HW_FLUSH           (CAM_SYNC_OPE_EVENT_START + 5)
+#define CAM_SYNC_OPE_EVENT_HW_RESUBMIT        (CAM_SYNC_OPE_EVENT_START + 6)
+#define CAM_SYNC_OPE_EVENT_HW_RESET_DONE      (CAM_SYNC_OPE_EVENT_START + 7)
+#define CAM_SYNC_OPE_EVENT_HW_ERROR           (CAM_SYNC_OPE_EVENT_START + 8)
+#define CAM_SYNC_OPE_EVENT_INVLD_CMD          (CAM_SYNC_OPE_EVENT_START + 9)
+#define CAM_SYNC_OPE_EVENT_HW_RESET_FAILED    (CAM_SYNC_OPE_EVENT_START + 10)
+#define CAM_SYNC_OPE_EVENT_END                (CAM_SYNC_OPE_EVENT_START + 50)
+
+#define CAM_SYNC_EVENT_CNT                7
+#define CAM_SYNC_EVENT_REASON_CODE_INDEX  0
+
 
 /**
  * struct cam_sync_ev_header - Event header for sync event notification
@@ -39,8 +127,23 @@
  * @status:   Status of the object
  */
 struct cam_sync_ev_header {
-	int32_t sync_obj;
-	int32_t status;
+	__s32 sync_obj;
+	__s32 status;
+};
+
+/**
+ * struct cam_sync_ev_header_v2 - Event header for sync event notification
+ *
+ * @sync_obj:    Sync object
+ * @status:      Status of the object
+ * @version:     sync driver version
+ * @evt_param:   event parameter
+ */
+struct cam_sync_ev_header_v2 {
+	__s32 sync_obj;
+	__s32 status;
+	uint32_t version;
+	uint32_t evt_param[CAM_SYNC_EVENT_CNT];
 };
 
 /**
@@ -50,8 +153,8 @@ struct cam_sync_ev_header {
  * @sync_obj:   Sync object returned after creation in kernel
  */
 struct cam_sync_info {
-	char name[64];
-	int32_t sync_obj;
+	char  name[64];
+	__s32 sync_obj;
 };
 
 /**
@@ -61,8 +164,8 @@ struct cam_sync_info {
  * @sync_state: State of the sync object to which it should be signaled
  */
 struct cam_sync_signal {
-	int32_t sync_obj;
-	uint32_t sync_state;
+	__s32 sync_obj;
+	__u32 sync_state;
 };
 
 /**
@@ -74,8 +177,8 @@ struct cam_sync_signal {
  */
 struct cam_sync_merge {
 	__u64 sync_objs;
-	uint32_t num_objs;
-	int32_t merged;
+	__u32 num_objs;
+	__s32 merged;
 };
 
 /**
@@ -86,8 +189,8 @@ struct cam_sync_merge {
  * @payload:    Pointer to user payload
  */
 struct cam_sync_userpayload_info {
-	int32_t sync_obj;
-	uint32_t reserved;
+	__s32 sync_obj;
+	__u32 reserved;
 	__u64 payload[CAM_SYNC_USER_PAYLOAD_SIZE];
 };
 
@@ -99,8 +202,8 @@ struct cam_sync_userpayload_info {
  * @timeout_ms: Timeout in milliseconds
  */
 struct cam_sync_wait {
-	int32_t sync_obj;
-	uint32_t reserved;
+	__s32    sync_obj;
+	__u32    reserved;
 	uint64_t timeout_ms;
 };
 

@@ -104,6 +104,24 @@
       "parentUuid": "1aa96e96_07f120b3",
       "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d8574d_ef758603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2022-03-22T21:09:31Z",
+      "side": 1,
+      "message": "HZ does not affect the number of preemptions per second, it affects the granularity of the preemptions. If you have 1000 HZ, it does not tell the kernel to scheduling things out every millisecond. The amount of time things will run will be the same. It\u0027s just the division will be a bit better. If the scheduler sets 3 tasks to run 333ms each, then 1000 Hz means that it will be scheduled out at exactly at 333 ms (as we break it up at 1ms granularity) but for 250 HZ, it may not be as fine tuned, and will schedule out on 4 ms intervals, so instead of scheduling it out at 333, it may schedule it out at 336.",
+      "parentUuid": "0eeea0b5_a3078581",
+      "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

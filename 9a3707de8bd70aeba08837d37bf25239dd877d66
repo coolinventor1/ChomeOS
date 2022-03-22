@@ -51,6 +51,23 @@
       "message": "I understand the changes to convert from 1000 Hz to 250 Hz (although we should probably ask the video folks if we should use 300 Hz, in case the video drivers perform better with that). But why are some configs explicitly being given 1000 Hz in this change set. Just because we don\u0027t know if the problem exists there too?",
       "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa96e96_07f120b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2022-03-22T17:39:34Z",
+      "side": 1,
+      "message": "From the traces I\u0027ve seen, it appears that the kernel thread rcu_preempt (which is just a helper thread for the RCU subsystem) naturally migrated to the idle CPU. And is constantly woken up (on the 1000 Hz trace, it was woken up every 3 ms and on the 100 Hz trace, it was woken up every 30 ms). This is like any other kernel tread, and just by the fact that it is woken up on this CPU could cause a side effect of triggering other house keeping tasks that could cause other timer interrupts to be processed. I\u0027d like to see what happens if we pin rcu_preempt to CPU 0, and see if that helps things.",
+      "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

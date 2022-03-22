@@ -55,6 +55,9 @@
 #define SCP_SHARE_BUFFER_SIZE		288
 
 #define MT8195_CPU1_SRAM_PD			0x1084
+#define MT8195_SYS_STATUS			0x4004
+#define   MT8195_CORE0_WDT			BIT(16)
+#define   MT8195_CORE1_WDT			BIT(17)
 #define MT8195_SSHUB2APMCU_IPC_SET		0x4088
 #define MT8195_SSHUB2APMCU_IPC_CLR		0x408C
 #define MT8195_CORE1_SW_RSTN_CLR		0x20000
@@ -132,6 +135,9 @@ struct mtk_scp {
 
 	struct rproc_subdev *rpmsg_subdev;
 	struct mtk_scp *main_scp;
+
+	void (*scp_dual_wdt_timeout)(struct mtk_scp *scp);
+	struct mtk_scp *sub_scp;
 };
 
 /**
@@ -151,4 +157,6 @@ void scp_memcpy_aligned(void __iomem *dst, const void *src, unsigned int len);
 void scp_ipi_lock(struct mtk_scp *scp, u32 id);
 void scp_ipi_unlock(struct mtk_scp *scp, u32 id);
 
+int scp_register_dual_wdt_handler(struct mtk_scp *scp, struct mtk_scp *sub_scp,
+				  void (*wdt_handler)(struct mtk_scp *scp));
 #endif

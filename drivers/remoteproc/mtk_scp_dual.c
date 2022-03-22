@@ -68,13 +68,14 @@ void scp_put(struct mtk_scp *scp)
 	put_device(scp->dev);
 }
 EXPORT_SYMBOL_GPL(scp_put);
+#endif
 
-static void scp_wdt_handler(struct mtk_scp *scp, u32 scp_to_host)
+static void scp_wdt_handler(struct mtk_scp *scp)
 {
-	dev_err(scp->dev, "SCP watchdog timeout! 0x%x", scp_to_host);
+	dev_err(scp->dev, "SCP core 1 watchdog timeout!");
+
 	rproc_report_crash(scp->rproc, RPROC_WATCHDOG);
 }
-#endif
 
 static void scp_init_ipi_handler(void *data, unsigned int len, void *priv)
 {
@@ -689,6 +690,12 @@ static int scp_dual_probe(struct platform_device *pdev)
 
 	if (ret) {
 		dev_err(dev, "failed to request irq\n");
+		goto remove_subdev;
+	}
+
+	ret = scp_register_dual_wdt_handler(scp->main_scp, scp, scp_wdt_handler);
+	if (ret) {
+		dev_err(dev, "failed to register wdt handler\n");
 		goto remove_subdev;
 	}
 

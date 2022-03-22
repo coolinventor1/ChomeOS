@@ -460,6 +460,19 @@ void *scp_mapping_dm_addr(struct mtk_scp *scp, u32 mem_addr)
 }
 EXPORT_SYMBOL_GPL(scp_mapping_dm_addr);
 
+int scp_register_dual_wdt_handler(struct mtk_scp *scp, struct mtk_scp *sub_scp,
+				  void (*wdt_handler)(struct mtk_scp *scp))
+{
+	if (scp->sub_scp != 0 || scp->scp_dual_wdt_timeout != 0)
+		return -EINVAL;
+
+	scp->scp_dual_wdt_timeout = wdt_handler;
+	scp->sub_scp = sub_scp;
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(scp_register_dual_wdt_handler);
+
 static int scp_map_memory_region(struct mtk_scp *scp)
 {
 	int ret;
@@ -899,6 +912,38 @@ static const struct mtk_scp_of_data mt8192_of_data = {
 	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
 };
 
+static void mt8195_scp_irq_handler(struct mtk_scp *scp)
+{
+	u32 scp_to_host;
+
+	scp_to_host = readl(scp->reg_base + MT8192_SCP2APMCU_IPC_SET);
+
+	if (scp_to_host & MT8192_SCP_IPC_INT_BIT) {
+		scp_ipi_handler(scp);
+
+		/*
+		 * SCP won't send another interrupt until we clear
+		 * MT8192_SCP2APMCU_IPC.
+		 */
+		writel(MT8192_SCP_IPC_INT_BIT,
+		       scp->reg_base + MT8192_SCP2APMCU_IPC_CLR);
+	} else {
+
+		pr_info("SCP scp_to_host %x WDT status %x\n", scp_to_host, readl(scp->reg_base + MT8195_SYS_STATUS));
+
+		if (readl(scp->reg_base + MT8195_SYS_STATUS) & MT8195_CORE1_WDT) {
+			writel(1, scp->reg_base + MT8195_CORE1_WDT_IRQ);
+
+			if (scp->scp_dual_wdt_timeout != 0)
+				scp->scp_dual_wdt_timeout(scp->sub_scp);
+		} else {
+			writel(1, scp->reg_base + MT8192_CORE0_WDT_IRQ);
+
+			scp_wdt_handler(scp, scp_to_host);
+		}
+	}
+}
+
 static int mt8195_scp_clk_get(struct mtk_scp *scp)
 {
 	scp->clk = NULL;
@@ -909,7 +954,7 @@ static int mt8195_scp_clk_get(struct mtk_scp *scp)
 static const struct mtk_scp_of_data mt8195_of_data = {
 	.scp_clk_get = mt8195_scp_clk_get,
 	.scp_before_load = mt8192_scp_before_load,
-	.scp_irq_handler = mt8192_scp_irq_handler,
+	.scp_irq_handler = mt8195_scp_irq_handler,
 	.scp_reset_assert = mt8192_scp_reset_assert,
 	.scp_reset_deassert = mt8192_scp_reset_deassert,
 	.scp_stop = mt8192_scp_stop,

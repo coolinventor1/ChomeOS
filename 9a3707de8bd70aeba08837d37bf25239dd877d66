@@ -34,6 +34,23 @@
       "parentUuid": "7e6e17ac_48391e56",
       "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455d45a7_a75926f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2022-03-22T17:36:56Z",
+      "side": 1,
+      "message": "I understand the changes to convert from 1000 Hz to 250 Hz (although we should probably ask the video folks if we should use 300 Hz, in case the video drivers perform better with that). But why are some configs explicitly being given 1000 Hz in this change set. Just because we don\u0027t know if the problem exists there too?",
+      "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -486,6 +486,39 @@ static void scp_unmap_memory_region(struct mtk_scp *scp)
 }
 
 
+#ifdef CONFIG_DEBUG_FS
+static struct dentry *d;
+static struct dentry *f;
+
+static int debugfs_set(void *data, u64 val)
+{
+	printk("%s val:%llu\n", __func__, val);
+
+	if (val == 0) {
+
+	} else if (val == 1) {
+
+	} else if (val == 2) {
+
+	}
+
+	return 0;
+}
+
+static int debugfs_get(void *data, u64 *val)
+{
+	static u64 cnt = 0;
+
+	printk("%s\n", __func__);
+
+	*val = cnt++;
+
+	return 0;
+}
+
+DEFINE_SIMPLE_ATTRIBUTE(fops, debugfs_get, debugfs_set, "%llu\n");
+#endif
+
 static int scp_dual_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -592,6 +625,20 @@ static int scp_dual_probe(struct platform_device *pdev)
 	ret = devm_rproc_add(dev, rproc);
 	if (ret)
 		goto release_dev_mem;
+
+#ifdef CONFIG_DEBUG_FS
+	d = debugfs_create_dir("demo", NULL);
+	if (!d) {
+		printk("create debugfs dir failed\n");
+		return -ENOMEM;
+	}
+
+	f = debugfs_create_file("op", 0644, d, NULL, &fops);
+	if (!f) {
+		printk("create debugfs file failed\n");
+		return -ENOMEM;
+	}
+#endif
 
 	return 0;
 

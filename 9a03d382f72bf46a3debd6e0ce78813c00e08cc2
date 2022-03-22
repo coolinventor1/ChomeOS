@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81434365_339c0ffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-03-22T18:12:36Z",
+      "side": 1,
+      "message": "I wish the quirks can be set on specific firmware.",
+      "revId": "9a03d382f72bf46a3debd6e0ce78813c00e08cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

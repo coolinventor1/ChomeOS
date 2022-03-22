@@ -68,6 +68,24 @@
       "message": "From the traces I\u0027ve seen, it appears that the kernel thread rcu_preempt (which is just a helper thread for the RCU subsystem) naturally migrated to the idle CPU. And is constantly woken up (on the 1000 Hz trace, it was woken up every 3 ms and on the 100 Hz trace, it was woken up every 30 ms). This is like any other kernel tread, and just by the fact that it is woken up on this CPU could cause a side effect of triggering other house keeping tasks that could cause other timer interrupts to be processed. I\u0027d like to see what happens if we pin rcu_preempt to CPU 0, and see if that helps things.",
       "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72a5200_1db750a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2022-03-22T17:48:35Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion here since it\u0027s not easy to predict all the possible outcomes. I\u0027m generally in favor of experiments to lower power consumption provided we\u0027re well instrumented enough to monitor for performance regressions.\n\nI\u0027ll defer to the domain experts, but it is good to know about this while we A/B test performance/power on Intel 5.10 uprevs.",
+      "parentUuid": "f87c390d_0ddead6d",
+      "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

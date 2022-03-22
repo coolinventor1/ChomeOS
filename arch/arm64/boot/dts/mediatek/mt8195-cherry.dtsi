@@ -1314,6 +1314,9 @@
 		sram-remap = <0xaf000 0x10000>;
 		interrupts = <GIC_SPI 463 IRQ_TYPE_LEVEL_HIGH 0>;
 		memory-region = <&scp_dual_mem_reserved>;
+
+		/* ipi test */
+		mediatek,scp = <&scp_dual>;
 	};
 };
 

@@ -17,6 +17,8 @@
 #include <linux/remoteproc/mtk_scp.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
 
+#include <linux/debugfs.h>
+
 #include "mtk_common.h"
 #include "remoteproc_internal.h"
 
@@ -490,16 +492,61 @@ static void scp_unmap_memory_region(struct mtk_scp *scp)
 static struct dentry *d;
 static struct dentry *f;
 
+struct echo_test {
+	uint32_t v;
+	uint32_t p;
+};
+static void ipi_echo_test (void *data, unsigned int len, void *priv)
+{
+	struct echo_test *rx;
+
+	pr_info("%s rx data %px len %x(%d) priv %px\n", __func__, data, len, len, priv);
+
+	rx = (struct echo_test *)data;
+
+	pr_info("%s rx v %u p %px\n", __func__, rx->v, rx->p);
+}
+
+struct platform_device *debugfs_pdev;
+
 static int debugfs_set(void *data, u64 val)
 {
-	printk("%s val:%llu\n", __func__, val);
+	struct mtk_scp *scp_dual;
+	static struct echo_test tx = {0, 0x20000000};
+	int ret;
+
+	pr_info("%s val:%llu\n", __func__, val);
 
 	if (val == 0) {
-
+		pr_info("%s register ipi\n", __func__);
+		scp_dual = scp_get(debugfs_pdev);
+		if (!scp_dual) {
+			pr_err("cannot find scp_dual\n");
+		} else {
+			ret = scp_ipi_register(scp_dual, SCP_IPI_DEBUG, ipi_echo_test, NULL);
+			pr_info("scp_ipi_register ret %d\n", ret);
+		}
+		scp_put(scp_dual);
 	} else if (val == 1) {
-
+		pr_info("%s unregister ipi\n", __func__);
+		scp_dual = scp_get(debugfs_pdev);
+		scp_ipi_unregister(scp_dual, SCP_IPI_DEBUG);
+		scp_put(scp_dual);
 	} else if (val == 2) {
+		scp_dual = scp_get(debugfs_pdev);
 
+		pr_info("scp dual %px reg_base %px reg %x bit %x\n",
+			scp_dual, scp_dual->reg_base,
+			scp_dual->data->host_to_scp_reg, scp_dual->data->host_to_scp_int_bit);
+
+		pr_info("tx v %d %px size %x %x %x\n", tx.v, tx.p, sizeof(tx), sizeof(tx.v), sizeof(tx.p));
+
+		ret = scp_ipi_send(scp_dual, SCP_IPI_DEBUG, &tx, sizeof(tx), 1000);
+		pr_info("scp_ipi_send ret %d\n", ret);
+
+		tx.v += 1;
+		tx.p += 0x100;
+		scp_put(scp_dual);
 	}
 
 	return 0;
@@ -627,6 +674,7 @@ static int scp_dual_probe(struct platform_device *pdev)
 		goto release_dev_mem;
 
 #ifdef CONFIG_DEBUG_FS
+	debugfs_pdev = pdev;
 	d = debugfs_create_dir("demo", NULL);
 	if (!d) {
 		printk("create debugfs dir failed\n");

@@ -317,28 +317,6 @@
 		pinctrl-0 = <&pmic_edp_bl_en>;
 	};
 
-	/*
-	 * TODO: This belongs under the eDP controller and should use the
-	 * generic "edp-panel" once that's implemented.
-	 */
-	panel: panel {
-		compatible = "sharp,lq140m1jw46";
-
-		power-supply = <&vreg_edp_3p3>;
-		backlight = <&backlight>;
-
-		ports {
-			#address-cells = <1>;
-			#size-cells = <0>;
-			port@0 {
-				reg = <0>;
-				edp_panel_in: endpoint {
-					remote-endpoint = <&mdss_edp_out>;
-				};
-			};
-		};
-	};
-
 	pwmleds {
 		compatible = "pwm-leds";
 		status = "disabled";
@@ -416,6 +394,38 @@ ap_i2c_tpm: &i2c14 {
 
 &mdss {
 	status = "okay";
+};
+
+&mdss_dp {
+	status = "okay";
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&dp_hot_plug_det>;
+	data-lanes = <0 1>;
+	vdda-1p2-supply = <&vdd_a_edp_0_1p2>;
+	vdda-0p9-supply = <&vdd_a_edp_0_0p9>;
+};
+
+&mdss_edp {
+        aux-bus {
+                edp_panel: edp-panel {
+                        compatible = "edp-panel";
+
+                        power-supply = <&vreg_edp_3p3>;
+			backlight = <&backlight>;
+
+                        ports {
+                                #address-cells = <1>;
+                                #size-cells = <0>;
+                                port@0 {
+                                        reg = <0>;
+                                        edp_panel_in: endpoint {
+                                                remote-endpoint = <&mdss_edp_out>;
+                                        };
+                                };
+                        };
+                };
+        };
 };
 
 &mdss_edp_out {

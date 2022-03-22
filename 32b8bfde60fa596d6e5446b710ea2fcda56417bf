@@ -22,6 +22,30 @@
       },
       "revId": "32b8bfde60fa596d6e5446b710ea2fcda56417bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8245775_1c9fa82c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1538827
+      },
+      "writtenOn": "2022-03-22T07:48:04Z",
+      "side": 1,
+      "message": "From the reason, the issue should occur on other chips.\nCould you tell us which chip has the same stress test but has no issue, so we can investigate more about the issue.",
+      "parentUuid": "b6216ef4_978f5410",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "32b8bfde60fa596d6e5446b710ea2fcda56417bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

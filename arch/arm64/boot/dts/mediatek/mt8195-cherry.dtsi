@@ -1319,6 +1319,9 @@
 			compatible = "google,cros-ec-rpmsg";
 			mediatek,rpmsg-name = "cros-ec-rpmsg";
 		};
+
+		/* ipi test */
+		mediatek,scp = <&scp_dual>;
 	};
 };
 

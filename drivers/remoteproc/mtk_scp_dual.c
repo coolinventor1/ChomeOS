@@ -9,6 +9,8 @@
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 
+#include <linux/debugfs.h>
+
 #include "mtk_common.h"
 #include "remoteproc_internal.h"
 
@@ -179,16 +181,100 @@ static void scp_init_ipi_handler(void *data, unsigned int len, void *priv)
 static struct dentry *d;
 static struct dentry *f;
 
+struct echo_test {
+	uint32_t v;
+	uint32_t p;
+	uint32_t dram_pa;
+	uint32_t dram_sz;
+};
+
+#define SCP_IPI_DEBUG SCP_IPI_VDEC_H264
+
+static void ipi_echo_test (void *data, unsigned int len, void *priv)
+{
+	struct echo_test *rx;
+
+	pr_info("[SCP_IPI]%s rx data %px len %x(%d) priv %px\n", __func__, data, len, len, priv);
+
+	rx = (struct echo_test *)data;
+
+	pr_info("[SCP_IPI]%s rx v %u p %px\n", __func__, rx->v, rx->p);
+
+	if (rx->dram_pa != 0) {
+		void __iomem *dram_va;
+
+		pr_info("[SCP_IPI] dram pa %x sz %x\n", rx->dram_pa, rx->dram_sz);
+
+		dram_va = ioremap(rx->dram_pa, rx->dram_sz);
+		if (!dram_va)
+			pr_info("[SCP_IPI]fail to remap\n");
+		else {
+			uint32_t i;
+			uint32_t *va = (uint32_t *)dram_va;
+
+			for (i = 0; i < rx->dram_sz/4; i++) {
+				pr_info("[SCP_IPI] [%d]=%d\n", i, ioread32(&va[i]));
+			}
+			iounmap(dram_va);
+		}
+	}
+}
+
+struct platform_device *debugfs_pdev;
+
 static int debugfs_set(void *data, u64 val)
 {
-	printk("%s val:%llu\n", __func__, val);
+	struct mtk_scp *scp_dual;
+	static struct echo_test tx = {0, 0x20000000};
+	int ret;
+
+	pr_info("[SCP_IPI]%s val:%llu\n", __func__, val);
 
 	if (val == 0) {
-
+		pr_info("[SCP_IPI]%s register ipi\n", __func__);
+		scp_dual = scp_get(debugfs_pdev);
+		if (!scp_dual) {
+			pr_err("[SCP_IPI]cannot find scp_dual\n");
+		} else {
+			ret = scp_ipi_register(scp_dual, SCP_IPI_DEBUG, ipi_echo_test, NULL);
+			pr_info("[SCP_IPI]scp_ipi_register ret %d\n", ret);
+		}
+		scp_put(scp_dual);
 	} else if (val == 1) {
-
+		pr_info("[SCP_IPI] %s unregister ipi\n", __func__);
+		scp_dual = scp_get(debugfs_pdev);
+		scp_ipi_unregister(scp_dual, SCP_IPI_DEBUG);
+		scp_put(scp_dual);
 	} else if (val == 2) {
+		scp_dual = scp_get(debugfs_pdev);
 
+		pr_info("[SCP_IPI]scp dual %px reg_base %px reg %x bit %x\n",
+			scp_dual, scp_dual->reg_base,
+			scp_dual->data->host_to_scp_reg, scp_dual->data->host_to_scp_int_bit);
+
+		pr_info("[SCP_IPI]scp dual tx v %d %px size %x %x %x\n", tx.v, tx.p, sizeof(tx), sizeof(tx.v), sizeof(tx.p));
+
+		tx.dram_pa = 0;
+		ret = scp_ipi_send(scp_dual, SCP_IPI_DEBUG, &tx, sizeof(tx), 1000);
+		pr_info("[SCP_IPI]scp_ipi_send ret %d\n", ret);
+
+		tx.v += 1;
+		tx.p += 0x100;
+		scp_put(scp_dual);
+	} else if (val == 3) {
+		/* scp write on non-cacheable dram */
+		scp_dual = scp_get(debugfs_pdev);
+		tx.dram_pa = 1;
+		tx.v += 100;
+		ret = scp_ipi_send(scp_dual, SCP_IPI_DEBUG, &tx, sizeof(tx), 3000);
+		scp_put(scp_dual);
+	} else if (val == 4) {
+		/* scp write on cacheable dram */
+		scp_dual = scp_get(debugfs_pdev);
+		tx.dram_pa = 2;
+		tx.v += 10000;
+		ret = scp_ipi_send(scp_dual, SCP_IPI_DEBUG, &tx, sizeof(tx), 3000);
+		scp_put(scp_dual);
 	}
 
 	return 0;
@@ -293,6 +379,7 @@ static int scp_dual_probe(struct platform_device *pdev)
 	scp->dual_probe_done = 1;
 
 #ifdef CONFIG_DEBUG_FS
+	debugfs_pdev = pdev;
 	d = debugfs_create_dir("demo", NULL);
 	if (!d) {
 		printk("create debugfs dir failed\n");

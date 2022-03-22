@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ae0486_57c67cce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2022-03-22T23:00:12Z",
+      "side": 1,
+      "message": "Please mark this CL V+1 if it has been verified and is ready for submission.",
+      "revId": "c3ad0e163d02dd8b81190a4e20d431b665e1a8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

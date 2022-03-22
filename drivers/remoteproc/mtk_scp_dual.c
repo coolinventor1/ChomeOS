@@ -17,6 +17,8 @@
 #include <linux/remoteproc/mtk_scp.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
 
+#include <linux/debugfs.h>
+
 #include "mtk_common.h"
 #include "remoteproc_internal.h"
 
@@ -554,16 +556,46 @@ static void scp_remove_rpmsg_subdev(struct mtk_scp *scp)
 static struct dentry *d;
 static struct dentry *f;
 
+struct echo_test {
+	uint32_t v;
+	void *p;
+};
+static void ipi_echo_test (void *data, unsigned int len, void *priv)
+{
+	pr_info("%s data %px len %x(%d) priv %px\n", __func__, data, len, len, priv);
+
+}
+
+struct platform_device *debugfs_pdev;
+
 static int debugfs_set(void *data, u64 val)
 {
-	printk("%s val:%llu\n", __func__, val);
+	struct mtk_scp *scp_dual;
+	static struct echo_test tx = {0, (void*)0x20000000};
+	int ret;
+
+	pr_info("%s val:%llu\n", __func__, val);
 
 	if (val == 0) {
-
+		pr_info("%s register ipi\n", __func__);
+		scp_dual = scp_get(debugfs_pdev);
+		if (!scp_dual) {
+			pr_err("cannot find scp_dual\n");
+		} else {
+			ret = scp_ipi_register(scp_dual, SCP_IPI_DEBUG, ipi_echo_test, NULL);
+			pr_info("scp_ipi_register ret %d\n", ret);
+		}
 	} else if (val == 1) {
-
+		pr_info("%s unregister ipi\n", __func__);
+		scp_dual = scp_get(debugfs_pdev);
+		scp_ipi_unregister(scp_dual, SCP_IPI_DEBUG);
 	} else if (val == 2) {
+		scp_dual = scp_get(debugfs_pdev);
+		ret = scp_ipi_send(scp_dual, SCP_IPI_DEBUG, &tx, sizeof(tx), 1000);
+		pr_info("scp_ipi_send ret %d\n", ret);
 
+		tx.v += 1;
+		tx.p += 0x100;
 	}
 
 	return 0;
@@ -665,6 +697,7 @@ static int scp_dual_probe(struct platform_device *pdev)
 		goto remove_subdev;
 
 #ifdef CONFIG_DEBUG_FS
+	debugfs_pdev = pdev;
 	d = debugfs_create_dir("demo", NULL);
 	if (!d) {
 		printk("create debugfs dir failed\n");

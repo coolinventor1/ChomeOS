@@ -86,6 +86,24 @@
       "parentUuid": "f87c390d_0ddead6d",
       "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eeea0b5_a3078581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-03-22T18:56:33Z",
+      "side": 1,
+      "message": "I\u0027m not an expert in the field, but isn\u0027t possible that additional power consumption might came from more L1 and TLD trashing (increased lookup and wait cycles) rather than additional cpu cycles from executed code? Caches are power hungry those days. Isn\u0027t that in case of NO_HZ this change should affect only case where cpu_load \u003e cpu_count as it basically increase number of preemption per sec?",
+      "parentUuid": "1aa96e96_07f120b3",
+      "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

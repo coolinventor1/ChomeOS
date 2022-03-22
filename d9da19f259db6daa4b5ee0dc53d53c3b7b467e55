@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5147783_0dc7a972",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-03-22T03:26:32Z",
+      "side": 1,
+      "message": "Stack addresses can\u0027t be used for DMA [1]. Given that these events are meant to occur during low/out of memory situations, I think it\u0027s better to preallocate them instead of allocating them dynamically on demand. This follows the pattern of the pfn and stats arrays in this struct.\n\n[1] https://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.10-manatee/kernel/dma/debug.c;rcl\u003d39afed394cc62365d54b02e091668bd68c3a5299;l\u003d1042",
+      "parentUuid": "5ecf5ebf_392efb8a",
+      "revId": "d9da19f259db6daa4b5ee0dc53d53c3b7b467e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0e165b54_0b173584",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f16dee6_586287f0",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-03-22T03:26:32Z",
+      "side": 1,
+      "message": "`git diff --color-moved` does detect this as a move. I guess gerrit doesn\u0027t try to integrate with that feature.",
+      "parentUuid": "94b7c570_dfd7014b",
+      "revId": "d9da19f259db6daa4b5ee0dc53d53c3b7b467e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "382bd8c4_fc9ac09f",
@@ -105,6 +141,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92c6ad48_ba48578f",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-03-22T03:26:32Z",
+      "side": 1,
+      "message": "It wasn\u0027t done under vb-\u003eballoon_lock before, it was just done before the inflate event gets sent to the host.\n\nI can\u0027t think of anything that would change based on where the sleep occurs. Doing the sleep later isn\u0027t strictly necessary, but doing it after notifying the device does allow the device to handle the PUFF_FAILURE event more quickly.",
+      "parentUuid": "382bd8c4_fc9ac09f",
+      "revId": "d9da19f259db6daa4b5ee0dc53d53c3b7b467e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41267413_5660f11b",
         "filename": "drivers/virtio/virtio_balloon.c",
         "patchSetId": 1
@@ -116,6 +170,24 @@
       "writtenOn": "2022-03-22T02:22:55Z",
       "side": 1,
       "message": "I think this breaks the virtio_balloon stats spec (5.5.6.3 Memory Statistics)\n\nThe device is supposed to hold onto the buffer it receives from the driver until it wants more stats. I\u0027m not sure our (or every) implementation will be OK with more than one stats buffer. I\u0027m also not sure the device can distinguish the buffers, so it might hold onto this buffer and immediately leak the wrong one (which would request more stats).\n\nPlease add an explanation on how this should work, as it\u0027s not explained in the CL message.",
+      "revId": "d9da19f259db6daa4b5ee0dc53d53c3b7b467e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58211744_1cdc3194",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-03-22T03:26:32Z",
+      "side": 1,
+      "message": "This isn\u0027t sent on the stats queue, it\u0027s sent as part of the `virtio_balloon_event_pressure_impl` event. The device will definitely need to get updated information about the memory state of the guest to handle the pressure event. I think it\u0027s better to include that information directly in the event itself, rather than requiring a round trip from the device back into the guest to query the information via the stats queue.\n\nIt also seems better to reuse the existing stats metrics rather than define a new set of metrics for the pressure event. If we end up finding that the device can better respond to pressure events with some new metrics (e.g. PSI, MGLRU generations, etc), those new metrics should probably be added to the stats queue as well.",
+      "parentUuid": "41267413_5660f11b",
       "revId": "d9da19f259db6daa4b5ee0dc53d53c3b7b467e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

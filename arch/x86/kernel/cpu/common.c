@@ -1648,7 +1648,9 @@ static void identify_cpu(struct cpuinfo_x86 *c)
 	/* Init Machine Check Exception if available. */
 	mcheck_cpu_init(c);
 
+	pr_info_once("x86/cpu: Entering idle routine selection\n");
 	select_idle_routine(c);
+	pr_info_once("x86/cpu: Exiting idle routine selection\n");
 
 #ifdef CONFIG_NUMA
 	numa_add_cpu(smp_processor_id());

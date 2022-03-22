@@ -686,6 +686,7 @@ void arch_cpu_idle(void)
  */
 void __cpuidle default_idle(void)
 {
+	// pr_info("In default idle triggering raw_safe_halt\n");	
 	raw_safe_halt();
 }
 #if defined(CONFIG_APM_MODULE) || defined(CONFIG_HALTPOLL_CPUIDLE_MODULE)
@@ -777,12 +778,14 @@ static void amd_e400_idle(void)
  */
 static int prefer_mwait_c1_over_halt(const struct cpuinfo_x86 *c)
 {
+	pr_info("In prefer_mwait_c1_over_halt\n");
 	if (c->x86_vendor != X86_VENDOR_INTEL)
 		return 0;
 
 	if (!cpu_has(c, X86_FEATURE_MWAIT) || boot_cpu_has_bug(X86_BUG_MONITOR))
 		return 0;
 
+	pr_info("In prefer_mwait_c1_over_halt returning 1\n");
 	return 1;
 }
 
@@ -813,10 +816,13 @@ static __cpuidle void mwait_idle(void)
 
 void select_idle_routine(const struct cpuinfo_x86 *c)
 {
+	pr_info("In x86 select_idle_routine\n");
 #ifdef CONFIG_SMP
 	if (boot_option_idle_override == IDLE_POLL && smp_num_siblings > 1)
 		pr_warn_once("WARNING: polling idle and HT enabled, performance may degrade\n");
 #endif
+	pr_info("In x86 x86_idle : %x idle_override: %d vendor: %d, mwait feature: %d, bug: %d cap: %x\n", 
+				x86_idle, boot_option_idle_override, c->x86_vendor, cpu_has(c, X86_FEATURE_MWAIT), boot_cpu_has_bug(X86_BUG_MONITOR), (unsigned long *)((c)->x86_capability));
 	if (x86_idle || boot_option_idle_override == IDLE_POLL)
 		return;
 
@@ -826,8 +832,10 @@ void select_idle_routine(const struct cpuinfo_x86 *c)
 	} else if (prefer_mwait_c1_over_halt(c)) {
 		pr_info("using mwait in idle threads\n");
 		x86_idle = mwait_idle;
-	} else
+	} else {
+		pr_info("using default in idle threads\n");	
 		x86_idle = default_idle;
+	}
 }
 
 void amd_e400_c1e_apic_setup(void)

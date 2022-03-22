@@ -182,6 +182,7 @@ static struct acpi_ec *boot_ec;
 static bool boot_ec_is_ecdt = false;
 static struct workqueue_struct *ec_wq;
 static struct workqueue_struct *ec_query_wq;
+static u32 primary_ec_gpe;
 
 static int EC_FLAGS_CORRECT_ECDT; /* Needs ECDT port address correction */
 static int EC_FLAGS_IGNORE_DSDT_GPE; /* Needs ECDT GPE as correction setting */
@@ -1730,10 +1731,6 @@ void __init acpi_ec_dsdt_probe(void)
 	acpi_status status;
 	int ret;
 
-	/* ManaTEE hypervisor does not take control over EC driver */
-	if (manatee_hyp_domain())
-		return;
-
 	/*
 	 * If a platform has ECDT, there is no need to proceed as the
 	 * following probe is not a part of the ACPI device enumeration,
@@ -1753,6 +1750,13 @@ void __init acpi_ec_dsdt_probe(void)
 	 */
 	status = acpi_get_devices(ec_device_ids[0].id, ec_parse_device, ec, NULL);
 	if (ACPI_FAILURE(status) || !ec->handle) {
+		acpi_ec_free(ec);
+		return;
+	}
+
+	primary_ec_gpe = ec->gpe;
+	/* ManaTEE hypervisor does not take control over EC driver */
+	if (manatee_hyp_domain()) {
 		acpi_ec_free(ec);
 		return;
 	}
@@ -1936,10 +1940,6 @@ void __init acpi_ec_ecdt_probe(void)
 	acpi_status status;
 	int ret;
 
-	/* ManaTEE hypervisor does not take control over EC driver */
-	if (manatee_hyp_domain())
-		return;
-
 	/* Generate a boot ec context. */
 	dmi_check_system(ec_dmi_table);
 	status = acpi_get_table(ACPI_SIG_ECDT, 1,
@@ -1954,6 +1954,11 @@ void __init acpi_ec_ecdt_probe(void)
 		 */
 		goto out;
 	}
+
+	primary_ec_gpe = ecdt_ptr->gpe;
+	/* ManaTEE hypervisor does not take control over EC driver */
+	if (manatee_hyp_domain())
+		goto out;
 
 	ec = acpi_ec_alloc();
 	if (!ec)
@@ -2047,15 +2052,16 @@ static int acpi_ec_resume(struct device *dev)
 
 void acpi_ec_mark_gpe_for_wake(void)
 {
-	if (first_ec && !ec_no_wakeup)
-		acpi_mark_gpe_for_wake(NULL, first_ec->gpe);
+	if ((first_ec || manatee_hyp_domain()) && !ec_no_wakeup)
+		acpi_mark_gpe_for_wake(NULL, primary_ec_gpe);
 }
 EXPORT_SYMBOL_GPL(acpi_ec_mark_gpe_for_wake);
 
 void acpi_ec_set_gpe_wake_mask(u8 action)
 {
-	if (pm_suspend_no_platform() && first_ec && !ec_no_wakeup)
-		acpi_set_gpe_wake_mask(NULL, first_ec->gpe, action);
+	if (pm_suspend_no_platform() && (first_ec || manatee_hyp_domain()) &&
+	    !ec_no_wakeup)
+		acpi_set_gpe_wake_mask(NULL, primary_ec_gpe, action);
 }
 
 bool acpi_ec_dispatch_gpe(void)

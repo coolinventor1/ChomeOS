@@ -807,7 +807,7 @@ static void mt8195_scp_dual_irq_handler(struct mtk_scp *scp)
 
 		/*
 		 * SCP won't send another interrupt until we clear
-		 * MT8192_SCP2APMCU_IPC.
+		 * MT8195_SSHUB2APMCU_IPC_CLR.
 		 */
 		writel(MT8192_SCP_IPC_INT_BIT,
 		       main_scp->reg_base + MT8195_SSHUB2APMCU_IPC_CLR);
@@ -881,7 +881,7 @@ static const struct mtk_scp_of_data mt8195_scp_dual_of_data = {
 	.scp_stop = mt8195_scp_dual_stop,
 	.scp_da_to_va = mt8195_scp_dual_da_to_va,
 	.host_to_scp_reg = MT8192_GIPC_IN_SET,
-	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
+	.host_to_scp_int_bit = MT8195_HOST_IPC_INT_BIT,
 };
 
 static const struct of_device_id mtk_scp_dual_of_match[] = {

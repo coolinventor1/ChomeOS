@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b61f4ca_f0b9c521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2022-03-23T16:20:19Z",
+      "side": 1,
+      "message": "Will this be included in V6 submission to upstream?",
+      "revId": "b5531b70c4a202f5eec6c352ca34cfa15a7cb6d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf85e045_d24238e5",
+        "filename": "drivers/net/wwan/t7xx/t7xx_netdev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2022-03-23T16:20:19Z",
+      "side": 1,
+      "message": "NIT there is an extra tab character here.",
+      "range": {
+        "startLine": 554,
+        "startChar": 0,
+        "endLine": 554,
+        "endChar": 1
+      },
+      "revId": "b5531b70c4a202f5eec6c352ca34cfa15a7cb6d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

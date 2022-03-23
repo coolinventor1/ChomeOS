@@ -3256,7 +3256,17 @@ static const struct pci_device_id nvme_id_table[] = {
 	{ PCI_DEVICE(PCI_VENDOR_ID_APPLE, 0x2005),
 		.driver_data = NVME_QUIRK_SINGLE_VECTOR |
 				NVME_QUIRK_128_BYTES_SQES |
+<<<<<<< HEAD   (b8daa4 UPSTREAM: media: venus: vdec: fixed possible memory leak iss)
 				NVME_QUIRK_SHARED_TAGS },
+=======
+				NVME_QUIRK_SHARED_TAGS |
+				NVME_QUIRK_SKIP_CID_GEN },
+	{ PCI_DEVICE(0x144d, 0xa808),   /* Samsung X5 */
+		.driver_data =  NVME_QUIRK_DELAY_BEFORE_CHK_RDY|
+				NVME_QUIRK_NO_DEEPEST_PS |
+				NVME_QUIRK_IGNORE_DEV_SUBNQN, },
+	{ PCI_DEVICE_CLASS(PCI_CLASS_STORAGE_EXPRESS, 0xffffff) },
+>>>>>>> CHANGE (9f829b FROMGIT: nvme-pci: Add quirk changes for Samsung X5 SSDs)
 	{ 0, }
 };
 MODULE_DEVICE_TABLE(pci, nvme_id_table);

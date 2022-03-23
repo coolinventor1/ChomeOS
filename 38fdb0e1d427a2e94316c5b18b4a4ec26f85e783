@@ -34,6 +34,24 @@
       "parentUuid": "0563cd52_4ded98ef",
       "revId": "38fdb0e1d427a2e94316c5b18b4a4ec26f85e783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340e8368_e95e7bcc",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1381907
+      },
+      "writtenOn": "2022-03-23T17:46:05Z",
+      "side": 1,
+      "message": "yes , we can add this a module params now. Thanks for catching.\ni will abandon the patch.",
+      "parentUuid": "908a9384_986e3ba3",
+      "revId": "38fdb0e1d427a2e94316c5b18b4a4ec26f85e783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

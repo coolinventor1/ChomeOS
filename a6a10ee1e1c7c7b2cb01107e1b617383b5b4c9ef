@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9629f78_f30708e6",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-03-23T10:34:55Z",
+      "side": 1,
+      "message": "Can you rename put/get as init/end?\n\nPut/get is usually reserved for refcnt.",
+      "revId": "a6a10ee1e1c7c7b2cb01107e1b617383b5b4c9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd10647_0cd8499c",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-03-23T10:34:55Z",
+      "side": 1,
+      "message": "Maybe we want to remove this argument?",
+      "range": {
+        "startLine": 294,
+        "startChar": 16,
+        "endLine": 294,
+        "endChar": 39
+      },
+      "revId": "a6a10ee1e1c7c7b2cb01107e1b617383b5b4c9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

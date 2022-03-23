@@ -16,6 +16,24 @@
       "message": "It looks like this config was removed in https://chromium.googlesource.com/chromiumos/third_party/kernel/+/246dd4287dfbaaddc1511c744893621814618bc8%5E%21/ and replaced by a kernel parameter.",
       "revId": "38fdb0e1d427a2e94316c5b18b4a4ec26f85e783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908a9384_986e3ba3",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-03-23T17:41:24Z",
+      "side": 1,
+      "message": "Thanks for catching that.",
+      "parentUuid": "0563cd52_4ded98ef",
+      "revId": "38fdb0e1d427a2e94316c5b18b4a4ec26f85e783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

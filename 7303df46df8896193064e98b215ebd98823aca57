@@ -34,6 +34,24 @@
       "parentUuid": "3fe6bf93_a309ed86",
       "revId": "7303df46df8896193064e98b215ebd98823aca57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a524f951_d089f644",
+        "filename": "net/bluetooth/sco.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2022-03-23T05:14:58Z",
+      "side": 1,
+      "message": "I would +1 to moving the check instead given that it avoid adding extra hci_dev_unlock() and hci_dev_put(). The error code also make it clear that the second connect request is not suppose to work.",
+      "parentUuid": "d97d7464_02f8ab4a",
+      "revId": "7303df46df8896193064e98b215ebd98823aca57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

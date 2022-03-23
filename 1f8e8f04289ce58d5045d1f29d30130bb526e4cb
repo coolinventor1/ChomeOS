@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6995d05_35a3be5a",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-03-23T12:58:17Z",
+      "side": 1,
+      "message": "If this does not become a flag then just do:\n    lo-\u003eblock_open_on_autoclear \u003d should_block_open_on_auto_clear(file);\n\nIf this gets switched to a flag then we can just do:\n    if (should_block_open_on_auto_clear(file))\n      lo-\u003elo_flags |\u003d LO_BlockOpenOnAutoClear;",
+      "revId": "1f8e8f04289ce58d5045d1f29d30130bb526e4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557e465e_99ee5b84",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-03-23T12:58:17Z",
+      "side": 1,
+      "message": "not needed if we use flags.",
+      "range": {
+        "startLine": 1159,
+        "startChar": 0,
+        "endLine": 1159,
+        "endChar": 37
+      },
+      "revId": "1f8e8f04289ce58d5045d1f29d30130bb526e4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "770cc7fb_19299770",
+        "filename": "drivers/block/loop.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-03-23T12:58:17Z",
+      "side": 1,
+      "message": "I think this would be easier if we just added another flag:\n\nhttp://cs/chromeos_public/src/third_party/kernel/v5.15/include/uapi/linux/loop.h?l\u003d25\n\nNote: that flag with value 2 is unused, let\u0027s use that, or we can use a really large value, perhaps 1\u003c\u003c24.",
+      "revId": "1f8e8f04289ce58d5045d1f29d30130bb526e4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

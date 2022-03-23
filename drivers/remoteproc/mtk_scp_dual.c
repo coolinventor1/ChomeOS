@@ -563,8 +563,13 @@ struct echo_test {
 };
 static void ipi_echo_test (void *data, unsigned int len, void *priv)
 {
+	struct echo_test *rx;
+
 	pr_info("%s data %px len %x(%d) priv %px\n", __func__, data, len, len, priv);
 
+	rx = (struct echo_test *)data;
+
+	pr_info("%s echo v %u p %px\n", __func__, rx->v, rx->p);
 }
 
 struct platform_device *debugfs_pdev;
@@ -626,6 +631,7 @@ static int scp_dual_probe(struct platform_device *pdev)
 	char *fw_name = "scp-dual.img";
 	int ret, i;
 	struct platform_device *main_pdev;
+	struct resource *res;
 
 	dev_err(dev, "scp_dual_probe\n");
 
@@ -659,6 +665,30 @@ static int scp_dual_probe(struct platform_device *pdev)
 	scp->main_scp = platform_get_drvdata(main_pdev);
 
 	dev_err(dev, "main sram size %x phys %x\n", scp->main_scp->sram_size, scp->main_scp->sram_phys);
+
+	scp->sram_size = scp->main_scp->sram_size;
+	scp->sram_phys = scp->main_scp->sram_phys;
+	scp->sram_base = devm_ioremap(dev, scp->sram_phys, scp->sram_size);
+	if (IS_ERR((__force void *)scp->sram_base)) {
+		dev_err(dev, "Failed to parse and map sram memory\n");
+		ret = PTR_ERR((__force void *)scp->sram_base);
+		/* goto free_rproc; */
+	}
+	dev_err(dev, "dual sram size %x phys %x base %x\n", scp->sram_size, scp->sram_phys, scp->sram_base);
+
+	scp->l1tcm_size = scp->main_scp->l1tcm_size;
+	scp->l1tcm_phys = scp->main_scp->l1tcm_phys;
+	scp->l1tcm_base = devm_ioremap(dev, scp->l1tcm_phys, scp->l1tcm_size);
+	if (IS_ERR((__force void *)scp->l1tcm_base)) {
+		ret = PTR_ERR((__force void *)scp->l1tcm_base);
+		dev_err(dev, "Failed to map l1tcm memory\n");
+		/* goto free_rproc; */
+	}
+	dev_err(dev, "dual l1tcm size %x phys %x base %x\n", scp->l1tcm_size, scp->l1tcm_phys, scp->l1tcm_base);
+
+	res = platform_get_resource_byname(main_pdev, IORESOURCE_MEM, "cfg");
+	dev_err(dev, "dual cfg size %x phys %x\n", res->start, resource_size(res));
+	/* scp->reg_base = devm_ioremap(dev, ); */
 
 	mutex_init(&scp->send_lock);
 	for (i = 0; i < SCP_IPI_MAX; i++)
@@ -801,6 +831,8 @@ static void mt8195_scp_dual_irq_handler(struct mtk_scp *scp)
 	struct mtk_scp *main_scp = scp->main_scp;
 
 	scp_to_host = readl(main_scp->reg_base + MT8195_SSHUB2APMCU_IPC_SET);
+
+	dev_err(scp->dev, "mt8195_scp_dual_irq_handler");
 
 	if (scp_to_host & MT8192_SCP_IPC_INT_BIT) {
 		scp_ipi_handler(scp);

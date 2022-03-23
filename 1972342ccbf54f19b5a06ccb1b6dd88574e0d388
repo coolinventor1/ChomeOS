@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f457f6_7ca66fd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-03-23T19:54:40Z",
+      "side": 1,
+      "message": "Turns out it was not worth trying to do this in the merge. The SHA to cherry-pick was not removed from this new reference branche, so does not revert. Only other way was using stash but the stacked merges are already too messy. So here we go.",
+      "revId": "1972342ccbf54f19b5a06ccb1b6dd88574e0d388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

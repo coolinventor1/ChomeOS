@@ -177,6 +177,7 @@ static void mtk_drm_cmdq_pkt_destroy(struct cmdq_pkt *pkt)
 static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	int i;
 
 	DRM_INFO("crtc destroy\n");
 
@@ -190,6 +191,14 @@ static void mtk_drm_crtc_destroy(struct drm_crtc *crtc)
 		mtk_crtc->cmdq_client.chan = NULL;
 	}
 #endif
+
+	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+		struct mtk_ddp_comp *comp;
+		comp = mtk_crtc->ddp_comp[i];
+
+		mtk_ddp_comp_unregister_vblank_cb(comp);
+	}
+
 	drm_crtc_cleanup(crtc);
 }
 
@@ -355,8 +364,10 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	struct drm_encoder *encoder;
 	struct drm_connector_list_iter conn_iter;
 	unsigned int width, height, vrefresh, bpc = MTK_MAX_BPC;
-	int ret;
+	int ret, pm_ret;
 	int i;
+
+	DRM_INFO("%s\n", __func__);
 
 	if (WARN_ON(!crtc->state))
 		return -EINVAL;
@@ -382,9 +393,10 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 
 	ret = pm_runtime_resume_and_get(crtc->dev->dev);
 	if (ret < 0) {
-		DRM_ERROR("Failed to enable power domain: %d\n", ret);
+		dev_err(crtc->dev->dev, "Failed to pm_runtime_resume_and_get(), err: %d\n", ret);
 		return ret;
 	}
+	dev_err(crtc->dev->dev, "Success to pm_runtime_resume_and_get()\n");
 
 	ret = mtk_mutex_prepare(mtk_crtc->mutex);
 	if (ret < 0) {
@@ -437,7 +449,12 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 err_mutex_unprepare:
 	mtk_mutex_unprepare(mtk_crtc->mutex);
 err_pm_runtime_put:
-	pm_runtime_put(crtc->dev->dev);
+	pm_ret = pm_runtime_put(crtc->dev->dev);
+	if (pm_ret < 0)
+		dev_err(crtc->dev->dev, "Failed to pm_runtime_put(), err: %d\n", pm_ret);
+	else
+		dev_err(crtc->dev->dev, "Success to pm_runtime_put()\n");
+
 	return ret;
 }
 
@@ -445,7 +462,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct drm_device *drm = mtk_crtc->base.dev;
 	struct drm_crtc *crtc = &mtk_crtc->base;
-	int i;
+	int i, ret;
 
 	DRM_INFO("%s\n", __func__);
 
@@ -470,7 +487,11 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 	mtk_crtc_ddp_clk_disable(mtk_crtc);
 	mtk_mutex_unprepare(mtk_crtc->mutex);
 
-	pm_runtime_put(drm->dev);
+	ret = pm_runtime_put(drm->dev);
+	if (ret < 0)
+		dev_err(drm->dev, "Failed to pm_runtime_put(), err: %d\n", ret);
+	else
+		dev_err(drm->dev, "Success to pm_runtime_put()\n");
 
 	if (crtc->state->event && !crtc->state->active) {
 		spin_lock_irq(&crtc->dev->event_lock);
@@ -666,8 +687,7 @@ static int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 
 	DRM_INFO("%s crtc %d enable vblank\n", __func__, drm_crtc_index(crtc));
-
-	mtk_ddp_comp_enable_vblank(comp, mtk_crtc_ddp_irq, &mtk_crtc->base);
+	mtk_ddp_comp_enable_vblank(comp);
 
 	return 0;
 }
@@ -716,12 +736,17 @@ static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
 
 	ret = pm_runtime_resume_and_get(comp->dev);
 	if (ret < 0)
-		DRM_DEV_ERROR(comp->dev, "Failed to enable power domain: %d\n",
-			      ret);
+		dev_err(comp->dev, "Failed to pm_runtime_resume_and_get(), err: %d\n", ret);
+	else
+		dev_err(comp->dev, "Success to pm_runtime_resume_and_get()\n");
 
 	ret = mtk_crtc_ddp_hw_init(mtk_crtc);
 	if (ret) {
-		pm_runtime_put(comp->dev);
+		int pm_ret = pm_runtime_put(comp->dev);
+		if (pm_ret < 0)
+			dev_err(comp->dev, "Failed to pm_runtime_put(), err: %d\n", pm_ret);
+		else
+			dev_err(comp->dev, "Success to pm_runtime_put()\n");
 		return;
 	}
 
@@ -766,8 +791,9 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
 	mtk_crtc_ddp_hw_fini(mtk_crtc);
 	ret = pm_runtime_put(comp->dev);
 	if (ret < 0)
-		DRM_DEV_ERROR(comp->dev, "Failed to disable power domain: %d\n",
-			      ret);
+		dev_err(comp->dev, "Failed to pm_runtime_put(), err: %d\n", ret);
+	else
+		dev_err(comp->dev, "Success to pm_runtime_put()\n");
 
 	mtk_crtc->enabled = false;
 }
@@ -987,6 +1013,9 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			if (comp->funcs->ctm_set)
 				has_ctm = true;
 		}
+
+		mtk_ddp_comp_register_vblank_cb(comp, mtk_crtc_ddp_irq,
+						&mtk_crtc->base);
 	}
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)

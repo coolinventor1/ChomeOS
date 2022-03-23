@@ -70,6 +70,24 @@
       "parentUuid": "d97d7464_02f8ab4a",
       "revId": "7303df46df8896193064e98b215ebd98823aca57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6200397_87b20ccf",
+        "filename": "net/bluetooth/sco.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-03-23T07:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ab00ec_c6e2187a",
+      "revId": "7303df46df8896193064e98b215ebd98823aca57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

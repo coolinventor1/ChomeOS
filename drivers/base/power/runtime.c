@@ -973,6 +973,7 @@ static void pm_runtime_work(struct work_struct *work)
 }
 
 /**
+_ESr-ONLY: Add pm_runtime debug log
  * pm_suspend_timer_fn - Timer function for pm_schedule_suspend().
  * @data: Device pointer passed by pm_schedule_suspend().
  *

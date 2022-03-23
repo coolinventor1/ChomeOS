@@ -239,20 +239,21 @@ void mtk_ovl_adaptor_clk_disable(struct device *dev)
 {
 	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
 	struct device *comp;
-	int i;
+	int i = OVL_ADAPTOR_ID_MAX;
 
-	for (i = 0; i < OVL_ADAPTOR_ID_MAX; i++) {
+	while (--i >= 0) {
 		comp = ovl_adaptor->ovl_adaptor_comp[i];
-
-		if (i < OVL_ADAPTOR_MERGE0) {
+		if (i < OVL_ADAPTOR_MERGE0)
 			mtk_mdp_rdma_clk_disable(comp);
-			pm_runtime_put(comp);
-		} else if (i < OVL_ADAPTOR_ETHDR0) {
+		else if (i < OVL_ADAPTOR_ETHDR0)
 			mtk_merge_clk_disable(comp);
-		} else {
+		else
 			mtk_ethdr_clk_disable(comp);
-		}
 	}
+	i = OVL_ADAPTOR_MERGE0;
+
+	while (--i >= 0)
+		pm_runtime_put(ovl_adaptor->ovl_adaptor_comp[i]);
 }
 
 unsigned int mtk_ovl_adaptor_layer_nr(struct device *dev)
@@ -260,13 +261,27 @@ unsigned int mtk_ovl_adaptor_layer_nr(struct device *dev)
 	return MTK_OVL_ADAPTOR_LAYER_NUM;
 }
 
-void mtk_ovl_adaptor_enable_vblank(struct device *dev, void (*vblank_cb)(void *),
-				   void *vblank_cb_data)
+void mtk_ovl_adaptor_register_vblank_cb(struct device *dev, void (*vblank_cb)(void *),
+					void *vblank_cb_data)
 {
 	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
 
-	mtk_ethdr_enable_vblank(ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0],
-				vblank_cb, vblank_cb_data);
+	mtk_ethdr_register_vblank_cb(ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0],
+				     vblank_cb, vblank_cb_data);
+}
+
+void mtk_ovl_adaptor_unregister_vblank_cb(struct device *dev)
+{
+	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
+
+	mtk_ethdr_unregister_vblank_cb(ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0]);
+}
+
+void mtk_ovl_adaptor_enable_vblank(struct device *dev)
+{
+	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
+
+	mtk_ethdr_enable_vblank(ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0]);
 }
 
 void mtk_ovl_adaptor_disable_vblank(struct device *dev)

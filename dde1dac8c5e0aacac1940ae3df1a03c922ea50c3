@@ -33,6 +33,233 @@
       "message": "I think these cosmetic changes should be removed or separated into another patch.\nBesides, the remaining 8186-specific settings need to be listed after 8195.",
       "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5c57ea_640146d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "Hi Xiandong,\nCould you help to remove those debug only info and separate those cosmetic changes to another patch?\nThis patch can be used to view 8186 settings only.",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24088995_f5627e40",
+        "filename": "drivers/media/platform/mtk-mdp3/mt8186_mdp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 57,
+        "startChar": 21,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85fcdbc5_511234b1",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6292ce_da86c363",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566b5b10_985b9dab",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193e05c5_e585d0d4",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "debug only, unnecessary",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691a5b68_113dbe2a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a375415c_55d15948",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "debug only, unnecessary",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02175bf_7bfcf404",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931c77a4_3b7b7522",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb0bd25_9904de32",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bbf449a_64e7a50f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "debug only, unnecessary",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec2a530_84c5fb39",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:17:33Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

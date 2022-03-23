@@ -16,6 +16,23 @@
       "message": "hi Moudy, \n\nShould these fixes applied to your patch sent to the list?",
       "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9f4c05_8d196c1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468102
+      },
+      "writtenOn": "2022-03-23T11:12:43Z",
+      "side": 1,
+      "message": "I think these cosmetic changes should be removed or separated into another patch.\nBesides, the remaining 8186-specific settings need to be listed after 8195.",
+      "revId": "dde1dac8c5e0aacac1940ae3df1a03c922ea50c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -558,17 +558,17 @@ static struct dentry *f;
 
 struct echo_test {
 	uint32_t v;
-	void *p;
+	uint32_t p;
 };
 static void ipi_echo_test (void *data, unsigned int len, void *priv)
 {
 	struct echo_test *rx;
 
-	pr_info("%s data %px len %x(%d) priv %px\n", __func__, data, len, len, priv);
+	pr_info("%s rx data %px len %x(%d) priv %px\n", __func__, data, len, len, priv);
 
 	rx = (struct echo_test *)data;
 
-	pr_info("%s echo v %u p %px\n", __func__, rx->v, rx->p);
+	pr_info("%s rx v %u p %px\n", __func__, rx->v, rx->p);
 }
 
 struct platform_device *debugfs_pdev;
@@ -576,7 +576,7 @@ struct platform_device *debugfs_pdev;
 static int debugfs_set(void *data, u64 val)
 {
 	struct mtk_scp *scp_dual;
-	static struct echo_test tx = {0, (void*)0x20000000};
+	static struct echo_test tx = {0, 0x20000000};
 	int ret;
 
 	pr_info("%s val:%llu\n", __func__, val);
@@ -596,6 +596,13 @@ static int debugfs_set(void *data, u64 val)
 		scp_ipi_unregister(scp_dual, SCP_IPI_DEBUG);
 	} else if (val == 2) {
 		scp_dual = scp_get(debugfs_pdev);
+
+		pr_info("scp dual %px reg_base %px reg %x bit %x\n",
+			scp_dual, scp_dual->reg_base,
+			scp_dual->data->host_to_scp_reg, scp_dual->data->host_to_scp_int_bit);
+
+		pr_info("tx v %d %px size %x %x %x\n", tx.v, tx.p, sizeof(tx), sizeof(tx.v), sizeof(tx.p));
+
 		ret = scp_ipi_send(scp_dual, SCP_IPI_DEBUG, &tx, sizeof(tx), 1000);
 		pr_info("scp_ipi_send ret %d\n", ret);
 
@@ -688,6 +695,8 @@ static int scp_dual_probe(struct platform_device *pdev)
 		ret = PTR_ERR((__force void *)scp->reg_base);
 		goto free_rproc;
 	}
+	dev_info(scp->dev, "scp %px reg_base %px reg %x bit %x\n",
+			scp, scp->reg_base, scp->data->host_to_scp_reg, scp->data->host_to_scp_int_bit);
 
 	mutex_init(&scp->send_lock);
 	for (i = 0; i < SCP_IPI_MAX; i++)

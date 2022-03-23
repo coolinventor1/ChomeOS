@@ -1296,12 +1296,12 @@
 		mediatek,rpmsg-name = "cros-ec-rpmsg";
 	};
 
-	scp-dual {
+	scp_dual: scp-dual {
 		compatible = "mediatek,mt8195-scp-dual";
 		interrupts = <GIC_SPI 463 IRQ_TYPE_LEVEL_HIGH 0>;
 
 		/* ipi test */
-		mediatek,scp = <&scp>;
+		mediatek,scp = <&scp_dual>;
 	};
 };
 

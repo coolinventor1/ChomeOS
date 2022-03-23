@@ -538,12 +538,17 @@ out:
 	return ret;
 }
 
+<<<<<<< HEAD   (a50a76 CHROMIUM: arm64: dts: mt8183: jacuzzi: always on anx7625 pow)
 static int scpsys_mfg_power_on(struct generic_pm_domain *genpd)
+=======
+static void init_clks(struct platform_device *pdev, struct clk **clk)
+>>>>>>> BRANCH (67aefb Linux 4.19.236)
 {
 	struct scp_domain *scpd = container_of(genpd, struct scp_domain, genpd);
 	struct scp *scp = scpd->scp;
 	int ret;
 
+<<<<<<< HEAD   (a50a76 CHROMIUM: arm64: dts: mt8183: jacuzzi: always on anx7625 pow)
 	ret = scpsys_power_on(&scp->domains[MT8173_POWER_DOMAIN_MFG_ASYNC].genpd);
 	if (ret)
 		return ret;
@@ -576,6 +581,10 @@ static int scpsys_mfg_power_off(struct generic_pm_domain *genpd)
 	scpsys_power_off(&scp->domains[MT8173_POWER_DOMAIN_MFG_ASYNC].genpd);
 
 	return 0;
+=======
+	for (i = CLK_NONE + 1; i < CLK_MAX; i++)
+		clk[i] = devm_clk_get(&pdev->dev, clk_names[i]);
+>>>>>>> BRANCH (67aefb Linux 4.19.236)
 }
 
 static int init_subsys_clks(struct platform_device *pdev,

@@ -54,7 +54,11 @@
 #define ARM64_WORKAROUND_1463225		33
 #define ARM64_SSBS				34
 #define ARM64_WORKAROUND_1542419		35
+<<<<<<< HEAD   (a50a76 CHROMIUM: arm64: dts: mt8183: jacuzzi: always on anx7625 pow)
 #define ARM64_HW_AF				36
+=======
+#define ARM64_SPECTRE_BHB			36
+>>>>>>> BRANCH (67aefb Linux 4.19.236)
 
 #define ARM64_NCAPS				37
 

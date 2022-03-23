@@ -1169,7 +1169,11 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
 		case 0x28b: map_key_clear(KEY_FORWARDMAIL);	break;
 		case 0x28c: map_key_clear(KEY_SEND);		break;
 
+<<<<<<< HEAD   (a50a76 CHROMIUM: arm64: dts: mt8183: jacuzzi: always on anx7625 pow)
 		case 0x29d: map_key_clear(KEY_KBD_LAYOUT_NEXT);	break;
+=======
+		case 0x2a2: map_key_clear(KEY_ALL_APPLICATIONS);	break;
+>>>>>>> BRANCH (67aefb Linux 4.19.236)
 
 		case 0x2c7: map_key_clear(KEY_KBDINPUTASSIST_PREV);		break;
 		case 0x2c8: map_key_clear(KEY_KBDINPUTASSIST_NEXT);		break;

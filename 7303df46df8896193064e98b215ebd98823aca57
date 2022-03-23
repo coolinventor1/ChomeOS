@@ -16,6 +16,24 @@
       "message": "Maybe move \n\n  if (sk-\u003esk_state !\u003d BT_OPEN \u0026\u0026 sk-\u003esk_state !\u003d BT_BOUND) {\n                ...\n  }\n\t\t\nto here?",
       "revId": "7303df46df8896193064e98b215ebd98823aca57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97d7464_02f8ab4a",
+        "filename": "net/bluetooth/sco.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-03-23T04:37:35Z",
+      "side": 1,
+      "message": "I think this is another way to fix the KASAN bug, but I need to take a closer look for their differences. Will it be easier to be accepted by upstream if we move existing logic instead of adding another one?",
+      "parentUuid": "3fe6bf93_a309ed86",
+      "revId": "7303df46df8896193064e98b215ebd98823aca57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

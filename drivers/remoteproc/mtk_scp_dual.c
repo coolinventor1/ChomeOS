@@ -130,7 +130,6 @@ static int scp_ipi_init(struct mtk_scp *scp, const struct firmware *fw)
 {
 	int ret;
 	size_t offset;
-	struct mtk_scp *main_scp = scp->main_scp;
 
 	/* read the ipi buf addr from FW itself first */
 	ret = scp_elf_read_ipi_buf_addr(scp, fw, &offset);
@@ -143,9 +142,9 @@ static int scp_ipi_init(struct mtk_scp *scp, const struct firmware *fw)
 	dev_info(scp->dev, "IPI buf addr %#010zx\n", offset);
 
 	scp->recv_buf = (struct mtk_share_obj __iomem *)
-			(main_scp->sram_base + offset);
+			(scp->sram_base + offset);
 	scp->send_buf = (struct mtk_share_obj __iomem *)
-			(main_scp->sram_base + offset + sizeof(*scp->recv_buf));
+			(scp->sram_base + offset + sizeof(*scp->recv_buf));
 	memset_io(scp->recv_buf, 0, sizeof(*scp->recv_buf));
 	memset_io(scp->send_buf, 0, sizeof(*scp->send_buf));
 
@@ -626,7 +625,7 @@ static int scp_dual_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
-	struct mtk_scp *scp;
+	struct mtk_scp *scp, *main_scp;
 	struct rproc *rproc;
 	char *fw_name = "scp-dual.img";
 	int ret, i;
@@ -660,35 +659,35 @@ static int scp_dual_probe(struct platform_device *pdev)
 		goto free_rproc;
 	}
 
-	dev_err(dev, "main_pdev %px\n", main_pdev);
+	main_scp = platform_get_drvdata(main_pdev);
 
-	scp->main_scp = platform_get_drvdata(main_pdev);
-
-	dev_err(dev, "main sram size %x phys %x\n", scp->main_scp->sram_size, scp->main_scp->sram_phys);
-
-	scp->sram_size = scp->main_scp->sram_size;
-	scp->sram_phys = scp->main_scp->sram_phys;
+	scp->sram_size = main_scp->sram_size;
+	scp->sram_phys = main_scp->sram_phys;
 	scp->sram_base = devm_ioremap(dev, scp->sram_phys, scp->sram_size);
 	if (IS_ERR((__force void *)scp->sram_base)) {
 		dev_err(dev, "Failed to parse and map sram memory\n");
 		ret = PTR_ERR((__force void *)scp->sram_base);
-		/* goto free_rproc; */
+		goto free_rproc;
 	}
-	dev_err(dev, "dual sram size %x phys %x base %x\n", scp->sram_size, scp->sram_phys, scp->sram_base);
 
-	scp->l1tcm_size = scp->main_scp->l1tcm_size;
-	scp->l1tcm_phys = scp->main_scp->l1tcm_phys;
+	scp->l1tcm_size = main_scp->l1tcm_size;
+	scp->l1tcm_phys = main_scp->l1tcm_phys;
 	scp->l1tcm_base = devm_ioremap(dev, scp->l1tcm_phys, scp->l1tcm_size);
 	if (IS_ERR((__force void *)scp->l1tcm_base)) {
 		ret = PTR_ERR((__force void *)scp->l1tcm_base);
-		dev_err(dev, "Failed to map l1tcm memory\n");
-		/* goto free_rproc; */
+		if (ret != -EINVAL) {
+			dev_err(dev, "Failed to map l1tcm memory\n");
+			goto free_rproc;
+		}
 	}
-	dev_err(dev, "dual l1tcm size %x phys %x base %x\n", scp->l1tcm_size, scp->l1tcm_phys, scp->l1tcm_base);
 
 	res = platform_get_resource_byname(main_pdev, IORESOURCE_MEM, "cfg");
-	dev_err(dev, "dual cfg size %x phys %x\n", res->start, resource_size(res));
-	/* scp->reg_base = devm_ioremap(dev, ); */
+	scp->reg_base = devm_ioremap(dev, res->start, resource_size(res));
+	if (IS_ERR((__force void *)scp->reg_base)) {
+		dev_err(dev, "Failed to parse and map cfg memory\n");
+		ret = PTR_ERR((__force void *)scp->reg_base);
+		goto free_rproc;
+	}
 
 	mutex_init(&scp->send_lock);
 	for (i = 0; i < SCP_IPI_MAX; i++)
@@ -723,7 +722,7 @@ static int scp_dual_probe(struct platform_device *pdev)
 		goto remove_subdev;
 	}
 
-	ret = scp_register_dual_wdt_handler(scp->main_scp, scp, scp_wdt_handler);
+	ret = scp_register_dual_wdt_handler(main_scp, scp, scp_wdt_handler);
 	if (ret) {
 		dev_err(dev, "failed to register wdt handler\n");
 		goto remove_subdev;
@@ -802,25 +801,24 @@ static void mt8192_power_off_sram(void __iomem *addr)
 
 static int mt8195_scp_dual_before_load(struct mtk_scp *scp)
 {
-	struct mtk_scp *main_scp = scp->main_scp;
 	u32 sec_ctrl;
 
-	mt8192_power_on_sram(main_scp->reg_base + MT8195_CPU1_SRAM_PD);
+	mt8192_power_on_sram(scp->reg_base + MT8195_CPU1_SRAM_PD);
 
 	/* Hold SCP in reset while loading FW. */
 	scp->data->scp_reset_assert(scp);
 
 	/* enable MPU for all memory regions */
-	writel(0xff, main_scp->reg_base + MT8195_CORE1_MEM_ATT_PREDEF);
+	writel(0xff, scp->reg_base + MT8195_CORE1_MEM_ATT_PREDEF);
 
 	/* remap core1 view of L2TCM */
-	writel(0x0, main_scp->reg_base + MT8195_L2TCM_OFFSET_RANGE_0_LOW);
-	writel(0x10000, main_scp->reg_base + MT8195_L2TCM_OFFSET_RANGE_0_HIGH);
-	writel(0xaf000, main_scp->reg_base + MT8195_L2TCM_OFFSET);
+	writel(0x0, scp->reg_base + MT8195_L2TCM_OFFSET_RANGE_0_LOW);
+	writel(0x10000, scp->reg_base + MT8195_L2TCM_OFFSET_RANGE_0_HIGH);
+	writel(0xaf000, scp->reg_base + MT8195_L2TCM_OFFSET);
 
-	sec_ctrl = readl(main_scp->reg_base + MT8195_SEC_CTRL);
+	sec_ctrl = readl(scp->reg_base + MT8195_SEC_CTRL);
 	sec_ctrl |= MT8195_CORE_OFFSET_ENABLE_I | MT8195_CORE_OFFSET_ENABLE_D;
-	writel(sec_ctrl, main_scp->reg_base + MT8195_SEC_CTRL);
+	writel(sec_ctrl, scp->reg_base + MT8195_SEC_CTRL);
 
 	return 0;
 }
@@ -828,9 +826,8 @@ static int mt8195_scp_dual_before_load(struct mtk_scp *scp)
 static void mt8195_scp_dual_irq_handler(struct mtk_scp *scp)
 {
 	u32 scp_to_host;
-	struct mtk_scp *main_scp = scp->main_scp;
 
-	scp_to_host = readl(main_scp->reg_base + MT8195_SSHUB2APMCU_IPC_SET);
+	scp_to_host = readl(scp->reg_base + MT8195_SSHUB2APMCU_IPC_SET);
 
 	dev_err(scp->dev, "mt8195_scp_dual_irq_handler");
 
@@ -842,45 +839,44 @@ static void mt8195_scp_dual_irq_handler(struct mtk_scp *scp)
 		 * MT8195_SSHUB2APMCU_IPC_CLR.
 		 */
 		writel(MT8192_SCP_IPC_INT_BIT,
-		       main_scp->reg_base + MT8195_SSHUB2APMCU_IPC_CLR);
+		       scp->reg_base + MT8195_SSHUB2APMCU_IPC_CLR);
 	}
 }
 
 static void mt8195_scp_dual_reset_assert(struct mtk_scp *scp)
 {
-	writel(1, scp->main_scp->reg_base + MT8195_CORE1_SW_RSTN_SET);
+	writel(1, scp->reg_base + MT8195_CORE1_SW_RSTN_SET);
 }
 
 static void mt8195_scp_dual_reset_deassert(struct mtk_scp *scp)
 {
-	writel(1, scp->main_scp->reg_base + MT8195_CORE1_SW_RSTN_CLR);
+	writel(1, scp->reg_base + MT8195_CORE1_SW_RSTN_CLR);
 }
 
 static void *mt8195_scp_dual_da_to_va(struct mtk_scp *scp, u64 da, size_t len)
 {
 	int offset;
-	struct mtk_scp *main_scp = scp->main_scp;
 
-	if (da >= main_scp->sram_phys &&
-	    (da + len) <= main_scp->sram_phys + main_scp->sram_size) {
-		offset = da - main_scp->sram_phys;
-		return (void __force *)main_scp->sram_base + offset;
+	if (da >= scp->sram_phys &&
+	    (da + len) <= scp->sram_phys + scp->sram_size) {
+		offset = da - scp->sram_phys;
+		return (void __force *)scp->sram_base + offset;
 	}
 
 	/* optional memory region */
-	if (main_scp->l1tcm_size &&
-	    da >= main_scp->l1tcm_phys &&
-	    (da + len) <= main_scp->l1tcm_phys + main_scp->l1tcm_size) {
-		offset = da - main_scp->l1tcm_phys;
-		return (void __force *)main_scp->l1tcm_base + offset;
+	if (scp->l1tcm_size &&
+	    da >= scp->l1tcm_phys &&
+	    (da + len) <= scp->l1tcm_phys + scp->l1tcm_size) {
+		offset = da - scp->l1tcm_phys;
+		return (void __force *)scp->l1tcm_base + offset;
 	}
 
 	/* optional memory region */
-	if (main_scp->dram_size &&
-	    da >= main_scp->dma_addr &&
-	    (da + len) <= main_scp->dma_addr + main_scp->dram_size) {
-		offset = da - main_scp->dma_addr;
-		return main_scp->cpu_addr + offset;
+	if (scp->dram_size &&
+	    da >= scp->dma_addr &&
+	    (da + len) <= scp->dma_addr + scp->dram_size) {
+		offset = da - scp->dma_addr;
+		return scp->cpu_addr + offset;
 	}
 
 	return NULL;
@@ -889,10 +885,10 @@ static void *mt8195_scp_dual_da_to_va(struct mtk_scp *scp, u64 da, size_t len)
 static void mt8195_scp_dual_stop(struct mtk_scp *scp)
 {
 	/* Disable SRAM clock */
-	mt8192_power_off_sram(scp->main_scp->reg_base + MT8195_CPU1_SRAM_PD);
+	mt8192_power_off_sram(scp->reg_base + MT8195_CPU1_SRAM_PD);
 
 	/* Disable SCP watchdog */
-	writel(0, scp->main_scp->reg_base + MT8195_CORE1_WDT_CFG);
+	writel(0, scp->reg_base + MT8195_CORE1_WDT_CFG);
 }
 
 static int mt8195_scp_dual_clk_get(struct mtk_scp *scp)

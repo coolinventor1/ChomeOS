@@ -135,7 +135,6 @@ struct mtk_scp {
 	size_t dram_size;
 
 	struct rproc_subdev *rpmsg_subdev;
-	struct mtk_scp *main_scp;
 
 	void (*scp_dual_wdt_timeout)(struct mtk_scp *scp);
 	struct mtk_scp *sub_scp;

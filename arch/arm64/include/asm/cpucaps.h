@@ -55,6 +55,7 @@
 #define ARM64_WORKAROUND_CAVIUM_TX2_219_TVM	45
 #define ARM64_WORKAROUND_CAVIUM_TX2_219_PRFM	46
 #define ARM64_WORKAROUND_1542419		47
+<<<<<<< HEAD   (b202cb CHROMIUM: Merge 'v5.4.177' into release-R96-14268.B-chromeos)
 #define ARM64_WORKAROUND_SPECULATIVE_AT_NVHE	48
 #define ARM64_HAS_E0PD				49
 #define ARM64_HAS_RNG				50
@@ -63,7 +64,14 @@
 #define ARM64_HAS_GENERIC_AUTH			53
 #define ARM64_HAS_32BIT_EL1			54
 #define ARM64_HW_AF				55
+=======
+#define ARM64_SPECTRE_BHB			48
+>>>>>>> BRANCH (055c4c Linux 5.4.187)
 
+<<<<<<< HEAD   (b202cb CHROMIUM: Merge 'v5.4.177' into release-R96-14268.B-chromeos)
 #define ARM64_NCAPS				56
+=======
+#define ARM64_NCAPS				49
+>>>>>>> BRANCH (055c4c Linux 5.4.187)
 
 #endif /* __ASM_CPUCAPS_H */

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e733bb85_9bfd7c24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-23T20:02:13Z",
+      "side": 1,
+      "message": "The patch reverted here was supposed to fix a build failure. How does re-introducing a build failure fix anything ?\n",
+      "revId": "bc1fca9c62480b67c4f7a2e47554c18a3170ac75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

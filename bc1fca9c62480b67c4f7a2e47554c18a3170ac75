@@ -16,6 +16,24 @@
       "message": "The patch reverted here was supposed to fix a build failure. How does re-introducing a build failure fix anything ?\n",
       "revId": "bc1fca9c62480b67c4f7a2e47554c18a3170ac75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2725f541_835a84c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-03-23T20:04:55Z",
+      "side": 1,
+      "message": "This was to fix Core drop 68 ... Later we found some regressions on core68, so reverting the core68 drop as well and so the fix is not required. Both the CLs will land atomically due to circular CL dependency. I can stack them one on top of each other to make it clear.",
+      "parentUuid": "e733bb85_9bfd7c24",
+      "revId": "bc1fca9c62480b67c4f7a2e47554c18a3170ac75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

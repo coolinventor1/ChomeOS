@@ -1691,20 +1691,43 @@ static void hidinput_close(struct input_dev *dev)
 		hid_hw_close(hid);
 }
 
+static int hidinput_set_power(struct hid_device *hdev, unsigned char param)
+{
+
+	int ret;
+	unsigned char *dmabuf;
+
+	if ((hdev->vendor == 0x04f3) && ((hdev->product & 0xF000) == 0x3000)) {
+		dmabuf = kmalloc(0x05, GFP_KERNEL);
+		dmabuf[0] = 0x0D;
+		dmabuf[1] = 0x07;
+		dmabuf[2] = 0x03;
+		dmabuf[3] = param;
+		dmabuf[4] = 0x00;
+
+		ret = hid_hw_raw_request(hdev, 0x0D, dmabuf,
+					 0x05, HID_FEATURE_REPORT,
+					 HID_REQ_SET_REPORT);
+		if (ret != 0x05)
+			hid_err(hdev, "Set report error ret %d\n", ret);
+		kfree(dmabuf);
+		return ret;
+	} else
+		return 0;
+}
 static int hidinput_inhibit(struct input_dev *dev)
 {
 	struct hid_device *hid = input_get_drvdata(dev);
-
+	hidinput_set_power(hid, 1);
 	if (dev->users)
 		hid_hw_close(hid);
-
 	return 0;
 }
 
 static int hidinput_uninhibit(struct input_dev *dev)
 {
 	struct hid_device *hid = input_get_drvdata(dev);
-
+	hidinput_set_power(hid, 0);
 	return dev->users ? hid_hw_open(hid) : 0;
 }
 
@@ -1868,7 +1891,6 @@ static struct hid_input *hidinput_allocate(struct hid_device *hid,
 				goto fail;
 		}
 	}
-
 	input_set_drvdata(input_dev, hid);
 	input_dev->event = hidinput_input_event;
 	input_dev->open = hidinput_open;
@@ -1892,7 +1914,6 @@ static struct hid_input *hidinput_allocate(struct hid_device *hid,
 	list_add_tail(&hidinput->list, &hid->inputs);
 
 	INIT_LIST_HEAD(&hidinput->reports);
-
 	return hidinput;
 
 fail:

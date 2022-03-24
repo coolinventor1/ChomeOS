@@ -28,6 +28,8 @@
 #include <linux/slab.h>
 #include <linux/spi/spi.h>
 #include <linux/uaccess.h>
+#include <linux/acpi.h>
+#include <linux/gpio/consumer.h>
 
 #define SR1XX_MAGIC 0xEA
 #define SR1XX_SET_PWR _IOW(SR1XX_MAGIC, 0x01, long)
@@ -62,6 +64,9 @@ struct sr1xx_spi_platform_data {
 	unsigned int irq_gpio; /* SR1XX will interrupt host for any ntf */
 	unsigned int ce_gpio; /* SW reset gpio */
 	unsigned int spi_handshake_gpio; /* Host ready to read data */
+	struct gpio_desc *gpiod_irq;
+	struct gpio_desc *gpiod_ce;
+	struct gpio_desc *gpiod_spi_handshake;
 };
 
 /* Device specific macro and structure */
@@ -72,6 +77,9 @@ struct sr1xx_dev {
 	unsigned int ce_gpio; /* SW reset gpio */
 	unsigned int irq_gpio; /* SR1XX will interrupt host for any ntf */
 	unsigned int spi_handshake_gpio; /* Host ready to read data */
+	struct gpio_desc *gpiod_ce;
+	struct gpio_desc *gpiod_irq;
+	struct gpio_desc *gpiod_spi_handshake;
 	bool irq_enabled; /* Flag to indicate disable/enable irq sequence */
 	bool irq_received; /* Flag to indicate that irq is received */
 	spinlock_t irq_enabled_lock; /* Spin lock for read irq */
@@ -535,6 +543,7 @@ read_end:
 	return ret;
 }
 
+#ifndef CONFIG_ACPI
 static int sr1xx_hw_setup(struct device *dev,
 			  struct sr1xx_spi_platform_data *platform_data)
 {
@@ -597,6 +606,8 @@ fail:
 	dev_err(dev, "%s failed\n", __func__);
 	return ret;
 }
+#endif //CONFIG_ACPI
+
 
 static inline void sr1xx_set_data(struct spi_device *spi, void *data)
 {
@@ -617,6 +628,43 @@ static const struct file_operations sr1xx_dev_fops = {
 	.unlocked_ioctl = sr1xx_dev_ioctl,
 };
 
+#ifdef CONFIG_ACPI
+static int sr1xx_parse_acpi(struct device *dev,
+				struct sr1xx_spi_platform_data *pdata)
+{
+	pdata->gpiod_ce = devm_gpiod_get(dev, "nxp,sr1xx-ce", GPIOD_OUT_LOW);
+	if (!IS_ERR(pdata->gpiod_ce)) {
+		pdata->ce_gpio = desc_to_gpio(pdata->gpiod_ce);
+		if (!gpio_is_valid(pdata->ce_gpio))
+			return -EINVAL;
+	} else
+		return -EINVAL;
+
+
+	pdata->gpiod_irq = devm_gpiod_get(dev, "nxp,sr1xx-irq", GPIOD_IN);
+	if (!IS_ERR(pdata->gpiod_irq)) {
+		pdata->irq_gpio = desc_to_gpio(pdata->gpiod_irq);
+		if (!gpio_is_valid(pdata->irq_gpio))
+			return -EINVAL;
+	} else //TODO:HP:gpiod_put(pdata->gpiod_ce)
+		return -EINVAL;
+
+	pdata->gpiod_spi_handshake = devm_gpiod_get(dev, "nxp,sr1xx-ri", GPIOD_OUT_LOW);
+	if (!IS_ERR(pdata->gpiod_spi_handshake)) {
+		pdata->spi_handshake_gpio = desc_to_gpio(pdata->gpiod_spi_handshake);
+		if (!gpio_is_valid(pdata->spi_handshake_gpio))
+			return -EINVAL;
+	} else //TODO:HP:gpiod_put() for ce and irq
+		return -EINVAL;
+
+	dev_info(
+		dev,
+		"sr1xx : irq_gpio = %d, ce_gpio = %d, spi_handshake_gpio = %d\n",
+		pdata->irq_gpio, pdata->ce_gpio, pdata->spi_handshake_gpio);
+
+	return 0;
+}
+#else
 static int sr1xx_parse_dt(struct device *dev,
 			  struct sr1xx_spi_platform_data *pdata)
 {
@@ -635,8 +683,11 @@ static int sr1xx_parse_dt(struct device *dev,
 		dev,
 		"sr1xx : irq_gpio = %d, ce_gpio = %d, spi_handshake_gpio = %d\n",
 		pdata->irq_gpio, pdata->ce_gpio, pdata->spi_handshake_gpio);
+
 	return 0;
 }
+#endif //ACPI_CONFIG
+
 
 /**
  * sr1xx_gpio_cleanup
@@ -647,11 +698,14 @@ static int sr1xx_parse_dt(struct device *dev,
 static void sr1xx_gpio_cleanup(struct sr1xx_spi_platform_data *pdata)
 {
 	if (gpio_is_valid(pdata->spi_handshake_gpio))
-		gpio_free(pdata->spi_handshake_gpio);
+		gpiod_put(pdata->gpiod_spi_handshake);
+		// gpio_free(pdata->spi_handshake_gpio);
 	if (gpio_is_valid(pdata->ce_gpio))
-		gpio_free(pdata->ce_gpio);
+		gpiod_put(pdata->gpiod_ce);
+		// gpio_free(pdata->ce_gpio);
 	if (gpio_is_valid(pdata->irq_gpio))
-		gpio_free(pdata->irq_gpio);
+		gpiod_put(pdata->gpiod_irq);
+		// gpio_free(pdata->irq_gpio);
 }
 
 static int sr1xx_probe(struct spi_device *spi)
@@ -665,11 +719,24 @@ static int sr1xx_probe(struct spi_device *spi)
 	dev_info(&spi->dev, "%s chip select : %d , bus number = %d\n", __func__,
 		 spi->chip_select, spi->master->bus_num);
 
+	if(ACPI_COMPANION(&spi->dev)) {
+		dev_err(&spi->dev, "%s ACPI_COMPANION works\n", __func__);
+	}
+
+#ifdef CONFIG_ACPI
+	ret = sr1xx_parse_acpi(&spi->dev, &platform_data1);
+	if (ret) {
+		dev_err(&spi->dev, "%s - Failed to parse ACPI\n", __func__);
+		goto err_exit;
+	}
+#else
 	ret = sr1xx_parse_dt(&spi->dev, &platform_data1);
 	if (ret) {
 		dev_err(&spi->dev, "%s - Failed to parse DT\n", __func__);
 		goto err_exit;
 	}
+#endif
+
 	platform_data = &platform_data1;
 
 	sr1xx_dev = kzalloc(sizeof(*sr1xx_dev), GFP_KERNEL);
@@ -677,11 +744,14 @@ static int sr1xx_probe(struct spi_device *spi)
 		ret = -ENOMEM;
 		goto err_exit;
 	}
+
+#ifndef CONFIG_ACPI
 	ret = sr1xx_hw_setup(&spi->dev, platform_data);
 	if (ret < 0) {
 		dev_err(&spi->dev, "Failed to sr1xx_enable_SR1XX_IRQ_ENABLE\n");
 		goto err_setup;
 	}
+#endif //CONFIG_ACPI
 
 	spi->bits_per_word = 8;
 	spi->mode = SPI_MODE_0;
@@ -700,6 +770,9 @@ static int sr1xx_probe(struct spi_device *spi)
 	sr1xx_dev->irq_gpio = platform_data->irq_gpio;
 	sr1xx_dev->ce_gpio = platform_data->ce_gpio;
 	sr1xx_dev->spi_handshake_gpio = platform_data->spi_handshake_gpio;
+	sr1xx_dev->gpiod_irq = platform_data->gpiod_irq;
+	sr1xx_dev->gpiod_ce = platform_data->gpiod_ce;
+	sr1xx_dev->gpiod_spi_handshake = platform_data->gpiod_spi_handshake;
 
 	dev_set_drvdata(&spi->dev, sr1xx_dev);
 
@@ -726,7 +799,7 @@ static int sr1xx_probe(struct spi_device *spi)
 		goto exit_free_dev;
 	}
 
-	sr1xx_dev->spi->irq = gpio_to_irq(platform_data->irq_gpio);
+	sr1xx_dev->spi->irq = gpiod_to_irq(platform_data->gpiod_irq);
 
 	if (sr1xx_dev->spi->irq < 0) {
 		dev_err(&spi->dev, "gpio_to_irq request failed gpio = 0x%x\n",
@@ -759,9 +832,9 @@ exit_free_dev:
 err_setup:
 	if (sr1xx_dev != NULL)
 		mutex_destroy(&sr1xx_dev->sr1xx_access_lock);
-err_exit:
 	sr1xx_gpio_cleanup(platform_data);
 	kfree(sr1xx_dev);
+err_exit:
 	dev_err(&spi->dev, "ERROR: Exit : %s ret %d\n", __func__, ret);
 	return ret;
 }
@@ -770,11 +843,14 @@ static int sr1xx_remove(struct spi_device *spi)
 {
 	struct sr1xx_dev *sr1xx_dev = sr1xx_get_data(spi);
 
-	gpio_free(sr1xx_dev->ce_gpio);
+	// gpio_free(sr1xx_dev->ce_gpio);
+	gpiod_put(sr1xx_dev->gpiod_ce);
 	mutex_destroy(&sr1xx_dev->sr1xx_access_lock);
 	free_irq(sr1xx_dev->spi->irq, sr1xx_dev);
-	gpio_free(sr1xx_dev->irq_gpio);
-	gpio_free(sr1xx_dev->spi_handshake_gpio);
+	// gpio_free(sr1xx_dev->irq_gpio);
+	// gpio_free(sr1xx_dev->spi_handshake_gpio);
+	gpiod_put(sr1xx_dev->gpiod_irq);
+	gpiod_put(sr1xx_dev->gpiod_spi_handshake);
 	misc_deregister(&sr1xx_dev->sr1xx_device);
 	if (sr1xx_dev != NULL) {
 		kfree(sr1xx_dev->tx_buffer);
@@ -816,12 +892,21 @@ int sr1xx_dev_resume(struct device *dev)
 	return 0;
 }
 
+#ifndef CONFIG_ACPI
 static const struct of_device_id sr1xx_dt_match[] = {
 	{
 		.compatible = "nxp,sr1xx",
 	},
 	{}
 };
+#endif //CONFIG_ACPI
+
+static const struct acpi_device_id sr1xx_acpi_match[] = {
+	{"PRP0001", 0},
+	{"", 0},
+};
+
+MODULE_DEVICE_TABLE(acpi, sr1xx_acpi_match);
 
 static const struct dev_pm_ops sr1xx_dev_pm_ops = { SET_SYSTEM_SLEEP_PM_OPS(
 	sr1xx_dev_suspend, sr1xx_dev_resume) };
@@ -832,7 +917,12 @@ static struct spi_driver sr1xx_driver = {
 		   .pm = &sr1xx_dev_pm_ops,
 		   .bus = &spi_bus_type,
 		   .owner = THIS_MODULE,
+		   #ifndef CONFIG_ACPI
+
 		   .of_match_table = sr1xx_dt_match,
+		   #endif// CONFIG_ACPI
+
+		   .acpi_match_table = sr1xx_acpi_match,
 		    },
 	.probe = sr1xx_probe,
 	.remove = (sr1xx_remove),

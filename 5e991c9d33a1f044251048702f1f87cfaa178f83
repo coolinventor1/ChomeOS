@@ -70,6 +70,30 @@
       },
       "revId": "5e991c9d33a1f044251048702f1f87cfaa178f83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cdb3b09_b14f5a81",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2022-03-24T20:42:04Z",
+      "side": 1,
+      "message": "Maybe we only need to validate prior to swapon?",
+      "parentUuid": "84079508_988ade8b",
+      "range": {
+        "startLine": 778,
+        "startChar": 36,
+        "endLine": 778,
+        "endChar": 40
+      },
+      "revId": "5e991c9d33a1f044251048702f1f87cfaa178f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

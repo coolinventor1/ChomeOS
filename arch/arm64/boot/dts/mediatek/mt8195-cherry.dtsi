@@ -136,7 +136,13 @@
 
 		scp_mem_reserved: scp_mem_region {
 			compatible = "shared-dma-pool";
-			reg = <0 0x50000000 0 0x2900000>;
+			reg = <0 0x50000000 0 0xA00000>;
+			no-map;
+		};
+
+		scp_dual_mem_reserved: scp-dual-mem-region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x50A00000 0 0xA00000>;
 			no-map;
 		};
 
@@ -1299,6 +1305,7 @@
 	scp_dual: scp-dual {
 		compatible = "mediatek,mt8195-scp-dual";
 		interrupts = <GIC_SPI 463 IRQ_TYPE_LEVEL_HIGH 0>;
+		memory-region = <&scp_dual_mem_reserved>;
 
 		/* ipi test */
 		mediatek,scp = <&scp_dual>;

@@ -16,6 +16,23 @@
       "message": "Looks like this is just the fallout of devfreq stuff becoming \"default\" on mediatek, via: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3299094",
       "revId": "18008698e6f62ef6e4ffde3b48991971497fd865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17ffe53_a40cb234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2022-03-24T23:47:19Z",
+      "side": 1,
+      "message": "Just to confirm. This is just running the current config through \"oldconfig\" and using the result, correct?",
+      "revId": "18008698e6f62ef6e4ffde3b48991971497fd865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

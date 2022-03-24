@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dcfc885_b42f0c79",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2022-03-24T15:14:39Z",
+      "side": 1,
+      "message": "We need to be careful to make sure the link count for the backing file is zero otherwise it might be possible to ready it by opening either the original file or a hard link to it.",
+      "range": {
+        "startLine": 778,
+        "startChar": 36,
+        "endLine": 778,
+        "endChar": 40
+      },
+      "revId": "5e991c9d33a1f044251048702f1f87cfaa178f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

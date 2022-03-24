@@ -16,6 +16,24 @@
       "message": "Hi Brent, \n\nMoving this file outside of the folder will result in a series of import failure. Please help to find the related changes for files in `sound/soc/codec`.",
       "revId": "a094db9fa9c2cfba1c6fd76bce9d9d7a9ec0a336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27647e83_993b9408",
+        "filename": "include/linux/firmware/cirrus/wmfw.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2022-03-24T10:11:52Z",
+      "side": 1,
+      "message": "Build fail of wm2200 driver was fixed in main branch. Backport the fix:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3547966",
+      "parentUuid": "bd97b3f8_6fb05ab5",
+      "revId": "a094db9fa9c2cfba1c6fd76bce9d9d7a9ec0a336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

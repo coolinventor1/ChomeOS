@@ -156,6 +156,7 @@ enum mtk_mdp_comp_id {
 	MDP_COMP_VDO1DL0,         /* 69 */
 	MDP_COMP_VDO0DL1,         /* 70 */
 	MDP_COMP_VDO1DL1,         /* 71 */
+	MDP_COMP_MDPOT0,          /* 72 */
 
 	MDP_MAX_COMP_COUNT	/* ALWAYS keep at the end */
 };

@@ -22,6 +22,30 @@
       },
       "revId": "5e991c9d33a1f044251048702f1f87cfaa178f83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84079508_988ade8b",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-24T20:39:59Z",
+      "side": 1,
+      "message": "The original file will also be unlinked once the device is setup. The ref count is a good point, though adding check here would only address interjection before loop device configuration, that wouldn\u0027t address interjection between configuration and unlink. Do you think racing it is a major concern? Do you have ideas on top of your head about how to possibly address it? I will think about it on my side as well.",
+      "parentUuid": "3dcfc885_b42f0c79",
+      "range": {
+        "startLine": 778,
+        "startChar": 36,
+        "endLine": 778,
+        "endChar": 40
+      },
+      "revId": "5e991c9d33a1f044251048702f1f87cfaa178f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

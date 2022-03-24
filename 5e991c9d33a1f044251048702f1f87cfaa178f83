@@ -94,6 +94,30 @@
       },
       "revId": "5e991c9d33a1f044251048702f1f87cfaa178f83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86f0ebb_b0a9dd7c",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-24T20:47:16Z",
+      "side": 1,
+      "message": "I am not sure we can \"validate\" afterwards, but checking refcount and unlinking immediately may work (need to check if it still can be raced).\nre: swapon - we hope we don\u0027t need to do swapon mid session - we hope we can get by with adding a writeback device for necessary cases, refer to this CL for more context https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/3201480",
+      "parentUuid": "1cdb3b09_b14f5a81",
+      "range": {
+        "startLine": 778,
+        "startChar": 36,
+        "endLine": 778,
+        "endChar": 40
+      },
+      "revId": "5e991c9d33a1f044251048702f1f87cfaa178f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -122,6 +122,24 @@
       "parentUuid": "0eeea0b5_a3078581",
       "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad3ad41_0a5a3e77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2022-03-24T18:34:16Z",
+      "side": 1,
+      "message": "The fact that this is not a cross the board change (all boards going to 250 HZ) tells me that this is an anecdotal fix, and can possibly cause more harm then it solves. How sure are we that 250 HZ really does make a difference. Do we have an understanding of it yet? So far, in the traces I analyzed, a few tasks are woken up a bit more, but nothing else stands out.",
+      "parentUuid": "f4d8574d_ef758603",
+      "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

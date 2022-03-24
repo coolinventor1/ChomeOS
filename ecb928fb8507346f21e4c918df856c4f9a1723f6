@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11706f8b_c33b1962",
+        "filename": "include/sound/soc-component.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-03-24T18:43:51Z",
+      "side": 0,
+      "message": "my recommendation is you build a kernel without DEBUG_FS enabled to make sure this works. Otherwise 0day will catch this and complain.",
+      "revId": "ecb928fb8507346f21e4c918df856c4f9a1723f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

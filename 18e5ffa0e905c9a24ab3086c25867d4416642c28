@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a63b00_26338860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2022-03-24T13:22:02Z",
+      "side": 1,
+      "message": "Please help to review the CL:https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3547967\nThanks.",
+      "revId": "18e5ffa0e905c9a24ab3086c25867d4416642c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

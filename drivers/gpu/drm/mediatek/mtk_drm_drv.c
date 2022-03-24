@@ -4,6 +4,8 @@
  * Author: YT SHEN <yt.shen@mediatek.com>
  */
 
+#include <linux/clk.h>
+#include <linux/clk-provider.h>
 #include <linux/component.h>
 #include <linux/iommu.h>
 #include <linux/module.h>
@@ -287,13 +289,51 @@ static const struct of_device_id mtk_drm_of_ids[] = {
 	  .data = &mt8183_mmsys_driver_data},
 	{ .compatible = "mediatek,mt8192-mmsys",
 	  .data = &mt8192_mmsys_driver_data},
-	{ .compatible = "mediatek,mt8195-vdosys0",
-	  .data = &mt8195_vdosys0_driver_data},
-	{ .compatible = "mediatek,mt8195-vdosys1",
-	  .data = &mt8195_vdosys1_driver_data},
+	{ .compatible = "mediatek,mt8195-mmsys" },
 	{ }
 };
 MODULE_DEVICE_TABLE(of, mtk_drm_of_ids);
+
+static int mtk_drm_mt8195_get_match_data(const struct mtk_mmsys_driver_data** data,
+					   struct device *dev)
+{
+	int i;
+	struct platform_device *pdev;
+	struct clk *clk;
+	const char *clk_name;
+	const struct mtk_mmsys_driver_data *drvdata[2] = {
+		&mt8195_vdosys0_driver_data,
+		&mt8195_vdosys1_driver_data
+	};
+
+	pdev = of_find_device_by_node(dev->parent->of_node);
+	if (!pdev) {
+		dev_err(dev, "failed to get parent pdev\n");
+		return PTR_ERR(pdev);
+	}
+	clk = devm_clk_get(&pdev->dev, NULL);
+	if (IS_ERR(clk)) {
+		dev_err(&pdev->dev, "failed to get parent clk\n");
+		return PTR_ERR(clk);
+	}
+	clk_name = __clk_get_name(clk);
+	if (!clk_name) {
+		dev_err(dev, "invalid mmsys clk name\n");
+		return -EINVAL;
+	}
+
+	for (i = 0; i < ARRAY_SIZE(drvdata); i++) {
+		/* the last character is mmsys id */
+		unsigned int mmsys_id = clk_name[strlen(clk_name) - 1] - '0';
+
+		if (drvdata[i]->mmsys_id == mmsys_id) {
+			*data = drvdata[i];
+			return 0;
+		}
+	}
+
+	return -EINVAL;
+}
 
 static int mtk_drm_match(struct device *dev, void *data)
 {
@@ -762,6 +802,11 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		return -ENODEV;
 
 	drv_data = of_id->data;
+	if (!drv_data && mtk_drm_mt8195_get_match_data(&drv_data, dev) < 0) {
+		dev_err(dev, "Couldn't get match driver data\n");
+		return -EINVAL;
+	}
+
 	private = devm_kzalloc(dev, sizeof(*private), GFP_KERNEL);
 	if (!private)
 		return -ENOMEM;

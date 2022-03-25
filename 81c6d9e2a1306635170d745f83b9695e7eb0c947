@@ -16,6 +16,24 @@
       "message": "Is this the right kernel branch? Do you plan cherry-pick this to -manatee?",
       "revId": "81c6d9e2a1306635170d745f83b9695e7eb0c947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2041595_57a1d031",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-03-25T05:09:51Z",
+      "side": 1,
+      "message": "I was planning on just waiting for Junichi\u0027s next merge, although I could also cherry-pick it manually.\n\nI was under the impression that these sort of safe changes should be done in the main CrOS kernel branch and then merged/cherry-picked into the manatee one. Is that backwards?",
+      "parentUuid": "0868943b_af108368",
+      "revId": "81c6d9e2a1306635170d745f83b9695e7eb0c947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

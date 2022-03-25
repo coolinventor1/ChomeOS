@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47c56a9_35141ef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-25T10:26:22Z",
+      "side": 1,
+      "message": "The offending patch was backported to v5.4.y, so we\u0027ll want its fix there as well.",
+      "revId": "1fd9b5de6b7cea547085a9ac6cde3456d832f6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

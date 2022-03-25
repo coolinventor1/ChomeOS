@@ -1782,6 +1782,14 @@ out:
 	return pcibios_err_to_errno(ret);
 }
 
+bool vfio_pci_skip_pm(struct pci_dev *pdev)
+{
+	return manatee_hyp_domain() &&
+		(pci_dev_driver(pdev) == &vfio_pci_driver ||
+		 pci_dev_driver(pdev) == &vfio_pci_driver_pm);
+}
+EXPORT_SYMBOL_GPL(vfio_pci_skip_pm);
+
 void vfio_config_free(struct vfio_pci_device *vdev)
 {
 	kfree(vdev->vconfig);

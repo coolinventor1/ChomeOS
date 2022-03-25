@@ -234,4 +234,5 @@ extern int vfio_virqfd_enable(void *opaque,
 			      void *data, struct virqfd **pvirqfd, int fd);
 extern void vfio_virqfd_disable(struct virqfd **pvirqfd);
 
+extern bool vfio_pci_skip_pm(struct pci_dev *pdev);
 #endif /* VFIO_H */

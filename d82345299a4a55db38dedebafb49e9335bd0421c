@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97843210_1bacbae9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2022-03-25T22:30:23Z",
+      "side": 1,
+      "message": "CHROMIUM: config: Enable Landlock LSM.\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#commit-messages-summary-lines-chromium_upstream_fromlist_backport",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "d82345299a4a55db38dedebafb49e9335bd0421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ccd527f_458c5403",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2022-03-25T22:30:23Z",
+      "side": 1,
+      "message": "You can deploy and check /proc/config.gz:\n\nlocalhost ~ # modprobe configs\nlocalhost ~ # zcat /proc/config.gz | grep LSM                                                                                          \n# CONFIG_BPF_LSM is not set\n# CONFIG_IIO_ST_LSM6DSX is not set\n# CONFIG_IIO_ST_LSM9DS0 is not set\nCONFIG_LSM_MMAP_MIN_ADDR\u003d32768\n# CONFIG_SECURITY_LOCKDOWN_LSM is not set\nCONFIG_LSM\u003d\"lockdown,yama,loadpin,safesetid,integrity,chromiumos,selinux,bpf\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "d82345299a4a55db38dedebafb49e9335bd0421c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

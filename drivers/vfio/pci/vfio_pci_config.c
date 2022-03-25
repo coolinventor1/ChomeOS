@@ -1772,6 +1772,9 @@ int vfio_config_init(struct vfio_pci_device *vdev)
 	if (ret)
 		goto out;
 
+	if (manatee_hyp_domain())
+		pci_start_coordinated_pm(true);
+
 	return 0;
 
 out:
@@ -1792,6 +1795,8 @@ EXPORT_SYMBOL_GPL(vfio_pci_skip_pm);
 
 void vfio_config_free(struct vfio_pci_device *vdev)
 {
+	if (manatee_hyp_domain())
+		pci_start_coordinated_pm(false);
 	kfree(vdev->vconfig);
 	vdev->vconfig = NULL;
 	kfree(vdev->pci_config_map);

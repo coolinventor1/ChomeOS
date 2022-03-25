@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926d0c0f_186d78a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-03-25T16:21:00Z",
+      "side": 1,
+      "message": "Why do we need these CLs when the bug is closed and https://b.corp.google.com/issues/188483412#comment37 says that the issue is not reproduced?",
+      "revId": "982ec338944daf5a5a1dbc5039327959d1443025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

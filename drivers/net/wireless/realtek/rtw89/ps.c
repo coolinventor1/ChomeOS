@@ -88,6 +88,7 @@ void rtw89_enter_lps(struct rtw89_dev *rtwdev, u8 mac_id)
 	if (test_and_set_bit(RTW89_FLAG_LEISURE_PS, rtwdev->flags))
 		return;
 
+	printk("%s:%d\n", __func__, __LINE__);
 	__rtw89_enter_lps(rtwdev, mac_id);
 	__rtw89_enter_ps_mode(rtwdev);
 }
@@ -110,6 +111,7 @@ void rtw89_leave_lps(struct rtw89_dev *rtwdev)
 	if (!test_and_clear_bit(RTW89_FLAG_LEISURE_PS, rtwdev->flags))
 		return;
 
+	printk("%s:%d\n", __func__, __LINE__);
 	rtw89_for_each_rtwvif(rtwdev, rtwvif)
 		rtw89_leave_lps_vif(rtwdev, rtwvif);
 }
@@ -118,6 +120,7 @@ void rtw89_enter_ips(struct rtw89_dev *rtwdev)
 {
 	struct rtw89_vif *rtwvif;
 
+	printk("%s:%d\n", __func__, __LINE__);
 	set_bit(RTW89_FLAG_INACTIVE_PS, rtwdev->flags);
 
 	rtw89_for_each_rtwvif(rtwdev, rtwvif)
@@ -131,6 +134,7 @@ void rtw89_leave_ips(struct rtw89_dev *rtwdev)
 	struct rtw89_vif *rtwvif;
 	int ret;
 
+	printk("%s:%d\n", __func__, __LINE__);
 	ret = rtw89_core_start(rtwdev);
 	if (ret)
 		rtw89_err(rtwdev, "failed to leave idle state\n");

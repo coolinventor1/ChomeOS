@@ -710,4 +710,5 @@ bool pci_allowed_to_attach(struct pci_driver *drv, struct pci_dev *dev);
 void pci_dev_restore(struct pci_dev *dev);
 void pci_dev_save_and_disable(struct pci_dev *dev);
 
+pci_power_t pci_pm_hyp_current_state(struct pci_dev *pci_dev);
 #endif /* DRIVERS_PCI_H */

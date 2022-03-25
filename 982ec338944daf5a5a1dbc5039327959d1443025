@@ -16,6 +16,23 @@
       "message": "Why do we need these CLs when the bug is closed and https://b.corp.google.com/issues/188483412#comment37 says that the issue is not reproduced?",
       "revId": "982ec338944daf5a5a1dbc5039327959d1443025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e856fbf_f948c2af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-03-25T16:21:46Z",
+      "side": 1,
+      "message": "Also, please use the fromupstream.py to upload create the cherry-picks so that it takes care of seanbot\u0027s comments. ",
+      "revId": "982ec338944daf5a5a1dbc5039327959d1443025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

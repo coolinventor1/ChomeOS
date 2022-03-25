@@ -33,6 +33,24 @@
       "message": "Just to confirm. This is just running the current config through \"oldconfig\" and using the result, correct?",
       "revId": "18008698e6f62ef6e4ffde3b48991971497fd865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7651c841_2736b7f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-03-25T04:00:17Z",
+      "side": 1,
+      "message": "I can add a change to make the driver depend on those devfreq configs so they can all be put in common.config, if that\u0027s preferred.",
+      "parentUuid": "5e014280_bc30a25a",
+      "revId": "18008698e6f62ef6e4ffde3b48991971497fd865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

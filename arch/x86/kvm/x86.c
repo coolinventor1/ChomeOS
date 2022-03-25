@@ -58,6 +58,7 @@
 #include <linux/mem_encrypt.h>
 #include <linux/entry-kvm.h>
 #include <linux/suspend.h>
+#include <linux/vfio.h>
 
 #include <trace/events/kvm.h>
 
@@ -3957,6 +3958,51 @@ long kvm_arch_dev_ioctl(struct file *filp,
 	case KVM_GET_MSRS:
 		r = msr_io(NULL, argp, do_get_msr_feature, 1);
 		break;
+	case KVM_HOST_RP_INIT: {
+		struct kvm_host_rp_init __user *rpiu = argp;
+		struct kvm_host_rp_init rpi;
+		int (*fn)(unsigned int devfn);
+
+		r = -EFAULT;
+		if (copy_from_user(&rpi, rpiu, sizeof(rpi)))
+			goto out;
+
+		fn = symbol_get(vfio_rp_config_init);
+		if (!fn) {
+			r = -EPERM;
+			goto out;
+		}
+
+		r = fn(rpi.devfn);
+		symbol_put(vfio_rp_config_init);
+		break;
+	}
+	case KVM_HOST_RP_CFG: {
+		struct kvm_host_rp_cfg __user *rpcu = argp;
+		struct kvm_host_rp_cfg rpc;
+		ssize_t (*fn)(unsigned int devfn, char __user *buf,
+			      size_t count, loff_t *ppos, bool iswrite);
+
+		r = -EFAULT;
+		if (copy_from_user(&rpc, rpcu, sizeof(rpc)))
+			goto out;
+
+		fn = symbol_get(vfio_rp_pci_config_rw);
+		if (!fn) {
+			r = -EPERM;
+			goto out;
+		}
+
+		r = fn(rpc.devfn, (char __user *)&rpcu->buf,
+		       rpc.count, (loff_t *)&rpc.pos, rpc.iswrite);
+		symbol_put(vfio_rp_pci_config_rw);
+
+		if (r > 0 && copy_to_user(&rpcu->pos, &rpc.pos, sizeof(rpc.pos))) {
+			r = -EFAULT;
+			goto out;
+		}
+		break;
+	}
 	default:
 		r = -EINVAL;
 		break;

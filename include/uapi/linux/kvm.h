@@ -823,6 +823,9 @@ struct kvm_ppc_resize_hpt {
 /*
  * ioctls for /dev/kvm fds:
  */
+#define KVM_HOST_RP_INIT          _IOWR(KVMIO, 0xf0, struct kvm_host_rp_init)
+#define KVM_HOST_RP_CFG           _IOWR(KVMIO, 0xf1, struct kvm_host_rp_cfg)
+
 #define KVM_GET_API_VERSION       _IO(KVMIO,   0x00)
 #define KVM_CREATE_VM             _IO(KVMIO,   0x01) /* returns a VM fd */
 #define KVM_GET_MSR_INDEX_LIST    _IOWR(KVMIO, 0x02, struct kvm_msr_list)

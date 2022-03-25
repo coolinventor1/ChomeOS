@@ -486,4 +486,14 @@ struct kvm_pmu_event_filter {
 #define KVM_PMU_EVENT_ALLOW 0
 #define KVM_PMU_EVENT_DENY 1
 
+struct kvm_host_rp_init {
+	__u32 devfn;
+};
+struct kvm_host_rp_cfg {
+	__u32 devfn;
+	__u32 buf;
+	__u32 count;
+	__u32 iswrite;
+	__u64 pos;
+};
 #endif /* _ASM_X86_KVM_H */

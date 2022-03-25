@@ -1764,6 +1764,9 @@ int vfio_config_init(struct vfio_pci_device *vdev)
 	if (ret)
 		goto out;
 
+	if (manatee_hyp_domain())
+		pci_skip_pm(true);
+
 	return 0;
 
 out:
@@ -1945,6 +1948,8 @@ int vfio_rp_config_init(unsigned int devfn)
 	if (ret)
 		goto out;
 
+	pci_skip_pm(true);
+
 	pci_notice(vdev->pdev, "%s: rp [0:%x.%x] init complete\n",
 		   __func__, PCI_SLOT(devfn), PCI_FUNC(devfn));
 	return 0;
@@ -1960,6 +1965,8 @@ EXPORT_SYMBOL_GPL(vfio_rp_config_init);
 
 void vfio_config_free(struct vfio_pci_device *vdev)
 {
+	if (manatee_hyp_domain())
+		pci_skip_pm(false);
 	kfree(vdev->vconfig);
 	vdev->vconfig = NULL;
 	kfree(vdev->pci_config_map);

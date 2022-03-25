@@ -33,6 +33,24 @@
       "message": "Also, please use the fromupstream.py to upload create the cherry-picks so that it takes care of seanbot\u0027s comments. ",
       "revId": "982ec338944daf5a5a1dbc5039327959d1443025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94031f63_50f36672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507305
+      },
+      "writtenOn": "2022-03-25T16:26:58Z",
+      "side": 1,
+      "message": "Yes Rajat, this issue was closed as not reproduced. As you may have seen in the bug that it was reported 100% for ADL and sporadically reported for the TGL also. \n\nOnce the bug the was not seen in few BKCs, the issue was closed a not reproducible. \nRecently, during stress test, issue was seen again and with same frequency as TGL. Then team debugged and submitted the patch after validation.",
+      "parentUuid": "926d0c0f_186d78a1",
+      "revId": "982ec338944daf5a5a1dbc5039327959d1443025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

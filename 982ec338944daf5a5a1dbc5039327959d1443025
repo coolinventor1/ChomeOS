@@ -86,6 +86,24 @@
       "parentUuid": "94031f63_50f36672",
       "revId": "982ec338944daf5a5a1dbc5039327959d1443025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3af4fe0_cd5df7d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393137
+      },
+      "writtenOn": "2022-03-25T18:03:15Z",
+      "side": 1,
+      "message": "I tried to reopen earlier in the day, it does not give me option to do that.\nCan you pls reopen and assign to Monish. He can update all the details.",
+      "parentUuid": "164b34f7_b116a809",
+      "revId": "982ec338944daf5a5a1dbc5039327959d1443025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

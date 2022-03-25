@@ -145,6 +145,9 @@ struct vfio_pci_device {
 	struct rw_semaphore	memory_lock;
 };
 
+extern struct pci_driver vfio_pci_driver;
+extern struct pci_driver vfio_pci_driver_pm;
+
 #define is_intx(vdev) (vdev->irq_type == VFIO_PCI_INTX_IRQ_INDEX)
 #define is_msi(vdev) (vdev->irq_type == VFIO_PCI_MSI_IRQ_INDEX)
 #define is_msix(vdev) (vdev->irq_type == VFIO_PCI_MSIX_IRQ_INDEX)

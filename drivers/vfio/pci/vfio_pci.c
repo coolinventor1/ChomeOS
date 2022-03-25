@@ -497,9 +497,6 @@ out:
 		vfio_pci_set_power_state(vdev, PCI_D3hot);
 }
 
-static struct pci_driver vfio_pci_driver;
-static struct pci_driver vfio_pci_driver_pm;
-
 static struct vfio_pci_device *get_pf_vdev(struct vfio_pci_device *vdev)
 {
 	struct pci_dev *physfn = pci_physfn(vdev->pdev);
@@ -2207,7 +2204,7 @@ static const struct pci_error_handlers vfio_err_handlers = {
 	.error_detected = vfio_pci_aer_err_detected,
 };
 
-static struct pci_driver vfio_pci_driver = {
+struct pci_driver vfio_pci_driver = {
 	.name			= "vfio-pci",
 	.id_table		= NULL, /* only dynamic ids */
 	.probe			= vfio_pci_probe,
@@ -2218,7 +2215,7 @@ static struct pci_driver vfio_pci_driver = {
 
 static const struct dev_pm_ops vfio_pci_pm_ops = {};
 
-static struct pci_driver vfio_pci_driver_pm = {
+struct pci_driver vfio_pci_driver_pm = {
 	.name			= "vfio-pci-pm",
 	.id_table		= NULL, /* only dynamic ids */
 	.probe			= vfio_pci_probe_pm,

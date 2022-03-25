@@ -234,6 +234,7 @@ extern int vfio_virqfd_enable(void *opaque,
 			      void *data, struct virqfd **pvirqfd, int fd);
 extern void vfio_virqfd_disable(struct virqfd **pvirqfd);
 
+extern bool vfio_pci_skip_pm(struct pci_dev *pdev);
 extern int vfio_rp_config_init(unsigned int devfn);
 extern ssize_t vfio_rp_pci_config_rw(unsigned int devfn, char __user *buf,
 				     size_t count, loff_t *ppos, bool iswrite);

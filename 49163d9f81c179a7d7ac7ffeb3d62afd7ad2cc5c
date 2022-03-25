@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b937f59_4a605bf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518333
+      },
+      "writtenOn": "2022-03-25T06:27:43Z",
+      "side": 1,
+      "message": "Factory branch kernel build failed[1] since https://crrev.com/c/3512168 depends on this CL.\n\n```\nchromeos-kernel-5_10-5.10.91-r1353: Error: /build/cherry/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.91-r1353/work/chromeos-kernel-5_10-5.10.91/arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi:32.1-13 Label or path cros_ec_pwm not found\n```\n\n[1]https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8819747365666456033/+/steps/WorkspaceBuildPackages/0/stdout\n\n\n\n",
+      "revId": "49163d9f81c179a7d7ac7ffeb3d62afd7ad2cc5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

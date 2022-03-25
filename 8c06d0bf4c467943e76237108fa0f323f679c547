@@ -16,6 +16,23 @@
       "message": "Mattias, do we want this config for the hypervisor kernel? If it\u0027s not necessary, we should probably modify cros-kernel2.eclass to skip compiler retpoline support for manatee.\n\n[1] https://source.corp.google.com/chromeos_public/src/third_party/chromiumos-overlay/eclass/cros-kernel2.eclass;rcl\u003df42785a2244634465427b107ab4504ecaf22a3d2;l\u003d2156",
       "revId": "8c06d0bf4c467943e76237108fa0f323f679c547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18f0aa9_88310f47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2022-03-25T07:59:42Z",
+      "side": 1,
+      "message": "Yes, we need to enable all the relevant existing (and future) speculative execution vulnerability mitigations.",
+      "revId": "8c06d0bf4c467943e76237108fa0f323f679c547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

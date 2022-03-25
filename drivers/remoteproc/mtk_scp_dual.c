@@ -463,6 +463,7 @@ void *scp_rproc_da_to_va(struct mtk_scp *scp, u64 da, size_t len, bool *is_iomem
 	return (void __iomem *)rproc_da_to_va(scp->rproc, da, len, is_iomem);
 }
 EXPORT_SYMBOL_GPL(scp_rproc_da_to_va);
+#endif
 
 static int scp_map_memory_region(struct mtk_scp *scp)
 {
@@ -500,7 +501,6 @@ static void scp_unmap_memory_region(struct mtk_scp *scp)
 			  scp->dma_addr);
 	of_reserved_mem_device_release(scp->dev);
 }
-#endif
 
 #if 0
 static int scp_register_ipi(struct platform_device *pdev, u32 id,

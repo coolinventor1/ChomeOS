@@ -637,7 +637,7 @@ static inline int __do_cpuid_func(struct kvm_cpuid_array *array, u32 function)
 		}
 		break;
 	case 6: /* Thermal management */
-		entry->eax = 0x4; /* allow ARAT */
+		entry->eax = 0x484; /* allow ARAT, HWP and HWP_EPP*/
 		entry->ebx = 0;
 		entry->ecx = 0;
 		entry->edx = 0;

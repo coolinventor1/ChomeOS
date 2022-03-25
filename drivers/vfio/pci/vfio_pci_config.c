@@ -519,6 +519,21 @@ static int vfio_basic_config_read(struct vfio_pci_device *vdev, int pos,
 				  int count, struct perm_bits *perm,
 				  int offset, __le32 *val)
 {
+	if (manatee_hyp_domain() && offset == PCI_CACHE_LINE_SIZE) {
+		struct pci_dev *pdev = vdev->pdev;
+		u8 state;
+		u32 v;
+
+		pci_update_current_state(pdev, pdev->current_state);
+		state = pdev->current_state;
+
+		v = le32_to_cpu(*(__le32 *)&vdev->vconfig[PCI_CACHE_LINE_SIZE]);
+		v &= ~0xff000000;
+		v |= state << 24;
+		*val = cpu_to_le32(v);
+		return count;
+	}
+
 	if (is_bar(offset)) /* pos == offset for basic config */
 		vfio_bar_fixup(vdev);
 
@@ -601,6 +616,10 @@ static int vfio_basic_config_write(struct vfio_pci_device *vdev, int pos,
 		    (new_io && virt_io && !phys_io) ||
 		    vfio_need_bar_restore(vdev))
 			vfio_bar_restore(vdev);
+	} else if (manatee_hyp_domain() &&
+		   offset == PCI_REVISION_ID && count == 1) {
+		pci_pm_op_call(pdev, le32_to_cpu(val));
+		return count;
 	}
 
 	count = vfio_default_config_write(vdev, pos, count, perm, offset, val);

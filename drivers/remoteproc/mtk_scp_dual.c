@@ -725,6 +725,7 @@ static int scp_dual_probe(struct platform_device *pdev)
 		goto remove_subdev;
 	}
 
+	main_scp = platform_get_drvdata(main_pdev);
 	ret = scp_register_dual_wdt_handler(main_scp, scp, scp_wdt_handler);
 	if (ret) {
 		dev_err(dev, "failed to register wdt handler\n");

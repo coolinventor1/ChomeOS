@@ -16,6 +16,114 @@
       "message": "Hi guys,\n\nlet me know what you think of this patch and if it could be upstreamed.\n\nRegards,\nAngela",
       "revId": "c780452c2969abb175594892f11ce255817d979e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a07b514_523c80e3",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-03-25T17:50:52Z",
+      "side": 1,
+      "message": "use bool instead of int",
+      "revId": "c780452c2969abb175594892f11ce255817d979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebbc9c67_e3764db8",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-03-25T17:50:52Z",
+      "side": 1,
+      "message": "use bool instead of int",
+      "revId": "c780452c2969abb175594892f11ce255817d979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a399315e_0b49e708",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-03-25T17:50:52Z",
+      "side": 1,
+      "message": "use \"false\"",
+      "revId": "c780452c2969abb175594892f11ce255817d979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c1a535_30595af4",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-03-25T17:50:52Z",
+      "side": 1,
+      "message": "use \"true\"",
+      "range": {
+        "startLine": 1175,
+        "startChar": 25,
+        "endLine": 1175,
+        "endChar": 26
+      },
+      "revId": "c780452c2969abb175594892f11ce255817d979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdde1c57_ed2ff5d3",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-03-25T17:50:52Z",
+      "side": 1,
+      "message": "use \"true\"",
+      "revId": "c780452c2969abb175594892f11ce255817d979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e71b88_9464a9d9",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-03-25T17:50:52Z",
+      "side": 1,
+      "message": "use \"false\"",
+      "revId": "c780452c2969abb175594892f11ce255817d979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

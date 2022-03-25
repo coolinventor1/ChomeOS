@@ -1296,6 +1296,9 @@
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&scp_pins>;
+	#address-cells = <1>;
+	#size-cells = <1>;
+	ranges;
 
 	cros_ec {
 		compatible = "google,cros-ec-rpmsg";
@@ -1304,6 +1307,10 @@
 
 	scp_dual: scp-dual {
 		compatible = "mediatek,mt8195-scp-dual";
+		reg = <0x105af000 0x10000>,
+		      <0x10720000 0xe0000>;
+		reg-names = "sram", "cfg";
+		sram-remap = <0xaf000 0x10000>;
 		interrupts = <GIC_SPI 463 IRQ_TYPE_LEVEL_HIGH 0>;
 		memory-region = <&scp_dual_mem_reserved>;
 

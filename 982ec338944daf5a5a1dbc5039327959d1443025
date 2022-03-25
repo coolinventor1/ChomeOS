@@ -104,6 +104,24 @@
       "parentUuid": "164b34f7_b116a809",
       "revId": "982ec338944daf5a5a1dbc5039327959d1443025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b359594e_ec68d58e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393137
+      },
+      "writtenOn": "2022-03-25T18:08:22Z",
+      "side": 1,
+      "message": "George/Monish, can you pls update the patch with FROMGIT link?",
+      "parentUuid": "99aae467_da69e6bc",
+      "revId": "982ec338944daf5a5a1dbc5039327959d1443025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

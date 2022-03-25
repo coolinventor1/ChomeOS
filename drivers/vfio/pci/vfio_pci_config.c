@@ -25,6 +25,7 @@
 #include <linux/uaccess.h>
 #include <linux/vfio.h>
 #include <linux/slab.h>
+#include <linux/manatee.h>
 
 #include "vfio_pci_private.h"
 
@@ -1773,6 +1774,181 @@ out:
 	return pcibios_err_to_errno(ret);
 }
 
+static LIST_HEAD(vfio_rp_list);
+static DEFINE_SPINLOCK(vfio_rp_list_lock);
+
+/*
+ * No per-device lock since we anticipate the guest will implement
+ * mutually exclusive device accesses.
+ */
+struct vfio_pcie_root_port {
+	struct list_head node;
+	unsigned int devfn;
+	struct vfio_pci_device vdev;
+};
+
+static struct vfio_pci_device *add_vfio_rp(unsigned int devfn)
+{
+	struct vfio_pcie_root_port *vrp;
+
+	vrp = kzalloc(sizeof(*vrp), GFP_KERNEL);
+	if (!vrp)
+		return NULL;
+	INIT_LIST_HEAD(&vrp->node);
+	vrp->devfn = devfn;
+
+	spin_lock(&vfio_rp_list_lock);
+
+	if (!list_empty(&vfio_rp_list)) {
+		struct vfio_pcie_root_port *r;
+
+		list_for_each_entry(r, &vfio_rp_list, node)
+			if (r->devfn == devfn)
+				goto out_err;
+	}
+	list_add_tail(&vrp->node, &vfio_rp_list);
+
+	spin_unlock(&vfio_rp_list_lock);
+	return &vrp->vdev;
+
+out_err:
+	spin_unlock(&vfio_rp_list_lock);
+	kfree(vrp);
+	return NULL;
+}
+
+static struct vfio_pci_device *find_vfio_rp(unsigned int devfn)
+{
+	struct vfio_pci_device *vdev = NULL;
+
+	spin_lock(&vfio_rp_list_lock);
+
+	if (!list_empty(&vfio_rp_list)) {
+		struct vfio_pcie_root_port *r;
+
+		list_for_each_entry(r, &vfio_rp_list, node)
+			if (r->devfn == devfn) {
+				vdev = &r->vdev;
+				break;
+			}
+	}
+
+	spin_unlock(&vfio_rp_list_lock);
+	return vdev;
+}
+
+int vfio_rp_config_init(unsigned int devfn)
+{
+	struct vfio_pci_device *vdev;
+	struct pci_dev *pdev;
+	u8 *map, *vconfig;
+	int ret;
+
+	if (!manatee_hyp_domain())
+		return -EINVAL;
+
+	vdev = add_vfio_rp(devfn);
+	if (!vdev) {
+		pr_err("%s: [0:%x.%x] failed (already exists?)\n",
+			__func__, PCI_SLOT(devfn), PCI_FUNC(devfn));
+		return -EINVAL;
+	}
+
+	ret = vfio_rp_init(vdev, devfn);
+	if (ret)
+		return ret;
+
+	pdev = vdev->pdev;
+
+	/*
+	 * Config space, caps and ecaps are all dword aligned, so we could
+	 * use one byte per dword to record the type.  However, there are
+	 * no requiremenst on the length of a capability, so the gap between
+	 * capabilities needs byte granularity.
+	 */
+	map = kmalloc(pdev->cfg_size, GFP_KERNEL);
+	if (!map)
+		return -ENOMEM;
+
+	vconfig = kmalloc(pdev->cfg_size, GFP_KERNEL);
+	if (!vconfig) {
+		kfree(map);
+		return -ENOMEM;
+	}
+
+	vdev->pci_config_map = map;
+	vdev->vconfig = vconfig;
+
+	memset(map, PCI_CAP_ID_BASIC, PCI_STD_HEADER_SIZEOF);
+	memset(map + PCI_STD_HEADER_SIZEOF, PCI_CAP_ID_INVALID,
+	       pdev->cfg_size - PCI_STD_HEADER_SIZEOF);
+
+	ret = vfio_fill_vconfig_bytes(vdev, 0, PCI_STD_HEADER_SIZEOF);
+	if (ret) {
+		pci_err(pdev,
+			"%s: rp [0:%x.%x]: error reading config space (%d)\n",
+			__func__, PCI_SLOT(devfn), PCI_FUNC(devfn), ret);
+		goto out;
+	}
+
+	//vdev->bardirty = true;
+
+	/*
+	 * XXX can we just pci_load_saved_state/pci_restore_state?
+	 * may need to rebuild vconfig after that
+	 */
+
+	/* For restore after reset */
+	vdev->rbar[0] = le32_to_cpu(*(__le32 *)&vconfig[PCI_BASE_ADDRESS_0]);
+	vdev->rbar[1] = le32_to_cpu(*(__le32 *)&vconfig[PCI_BASE_ADDRESS_1]);
+	vdev->rbar[2] = le32_to_cpu(*(__le32 *)&vconfig[PCI_BASE_ADDRESS_2]);
+	vdev->rbar[3] = le32_to_cpu(*(__le32 *)&vconfig[PCI_BASE_ADDRESS_3]);
+	vdev->rbar[4] = le32_to_cpu(*(__le32 *)&vconfig[PCI_BASE_ADDRESS_4]);
+	vdev->rbar[5] = le32_to_cpu(*(__le32 *)&vconfig[PCI_BASE_ADDRESS_5]);
+	vdev->rbar[6] = le32_to_cpu(*(__le32 *)&vconfig[PCI_ROM_ADDRESS]);
+
+	if (pdev->is_virtfn) {
+		pci_err(pdev, "%s: rp [0:%x.%x] is virtual\n",
+			__func__, PCI_SLOT(devfn), PCI_FUNC(devfn));
+		ret = -EINVAL;
+		goto out;
+	}
+	if (pdev->no_command_memory) {
+		/*
+		 * VFs and devices that set pdev->no_command_memory do not
+		 * implement the memory enable bit of the COMMAND register
+		 * therefore we'll not have it set in our initial copy of
+		 * config space after pci_enable_device().  For consistency
+		 * with PFs, set the virtual enable bit here.
+		 */
+		*(__le16 *)&vconfig[PCI_COMMAND] |=
+					cpu_to_le16(PCI_COMMAND_MEMORY);
+	}
+
+	if (!IS_ENABLED(CONFIG_VFIO_PCI_INTX) || vdev->nointx)
+		vconfig[PCI_INTERRUPT_PIN] = 0;
+
+	ret = vfio_cap_init(vdev);
+	if (ret)
+		goto out;
+
+	ret = vfio_ecap_init(vdev);
+	if (ret)
+		goto out;
+
+	pci_notice(vdev->pdev, "%s: rp [0:%x.%x] init complete\n",
+		   __func__, PCI_SLOT(devfn), PCI_FUNC(devfn));
+	return 0;
+
+out:
+	kfree(map);
+	vdev->pci_config_map = NULL;
+	kfree(vconfig);
+	vdev->vconfig = NULL;
+	return pcibios_err_to_errno(ret);
+}
+EXPORT_SYMBOL_GPL(vfio_rp_config_init);
+
 void vfio_config_free(struct vfio_pci_device *vdev)
 {
 	kfree(vdev->vconfig);
@@ -1909,3 +2085,19 @@ ssize_t vfio_pci_config_rw(struct vfio_pci_device *vdev, char __user *buf,
 
 	return done;
 }
+
+ssize_t vfio_rp_pci_config_rw(unsigned int devfn, char __user *buf,
+			      size_t count, loff_t *ppos, bool iswrite)
+{
+	struct vfio_pci_device *vdev;
+
+	if (!manatee_hyp_domain())
+		return -EINVAL;
+
+	vdev = find_vfio_rp(devfn);
+	if (!vdev)
+		return -EINVAL;
+
+	return vfio_pci_config_rw(vdev, buf, count, ppos, iswrite);
+}
+EXPORT_SYMBOL_GPL(vfio_rp_pci_config_rw);

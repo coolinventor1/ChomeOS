@@ -1983,6 +1983,50 @@ static void vfio_pci_vga_uninit(struct vfio_pci_device *vdev)
 					      VGA_RSRC_LEGACY_MEM);
 }
 
+int vfio_rp_init(struct vfio_pci_device *vdev, unsigned int devfn)
+{
+	struct pci_dev *pdev = pci_get_domain_bus_and_slot(0, 0, devfn);
+
+	if (!pdev) {
+		pr_err("%s: pci dev [0:%x.%x] not found\n",
+			__func__, PCI_SLOT(devfn), PCI_FUNC(devfn));
+		return -EINVAL;
+	}
+
+	if (vfio_pci_is_denylisted(pdev))
+		return -EINVAL;
+
+	if (pdev->hdr_type != PCI_HEADER_TYPE_BRIDGE) {
+		pci_err(pdev, "%s: pci dev [0:%x.%x] is not a bridge\n",
+			__func__, PCI_SLOT(devfn), PCI_FUNC(devfn));
+		return -EINVAL;
+	}
+
+	if (!pdev->pm_cap) {
+		pci_err(pdev, "%s: rp [0:%x.%x] must implement PM Capability\n",
+			__func__, PCI_SLOT(devfn), PCI_FUNC(devfn));
+		return -EINVAL;
+	}
+
+	memset(vdev, 0, sizeof(*vdev));
+
+	vfio_init_group_dev(&vdev->vdev, &pdev->dev, &vfio_pci_ops);
+	vdev->pdev = pdev;
+	vdev->irq_type = VFIO_PCI_NUM_IRQS;
+	mutex_init(&vdev->igate);
+	spin_lock_init(&vdev->irqlock);
+	mutex_init(&vdev->ioeventfds_lock);
+	INIT_LIST_HEAD(&vdev->dummy_resources_list);
+	INIT_LIST_HEAD(&vdev->ioeventfds_list);
+	mutex_init(&vdev->vma_lock);
+	INIT_LIST_HEAD(&vdev->vma_list);
+	init_rwsem(&vdev->memory_lock);
+
+	vfio_pci_probe_power_state(vdev);
+
+	return 0;
+}
+
 static int vfio_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 {
 	struct vfio_pci_device *vdev;

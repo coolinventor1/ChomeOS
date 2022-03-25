@@ -73,6 +73,10 @@
 #define MT8195_L2TCM_OFFSET_RANGE_0_LOW		0x850b0
 #define MT8195_L2TCM_OFFSET_RANGE_0_HIGH	0x850b4
 #define MT8195_L2TCM_OFFSET			0x850d0
+#define SCP_SRAM_REMAP_LOW			0
+#define SCP_SRAM_REMAP_HIGH			1
+#define SCP_SRAM_REMAP_OFFSET			2
+#define SCP_SRAM_REMAP_SIZE			3
 
 
 struct scp_run {
@@ -138,6 +142,7 @@ struct mtk_scp {
 
 	void (*scp_dual_wdt_timeout)(struct mtk_scp *scp);
 	struct mtk_scp *sub_scp;
+	u32 sram_remap[SCP_SRAM_REMAP_SIZE];
 };
 
 /**

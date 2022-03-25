@@ -666,37 +666,31 @@ static int scp_dual_probe(struct platform_device *pdev)
 		goto free_rproc;
 	}
 
-	main_scp = platform_get_drvdata(main_pdev);
-
-	scp->sram_size = main_scp->sram_size;
-	scp->sram_phys = main_scp->sram_phys;
-	scp->sram_base = devm_ioremap(dev, scp->sram_phys, scp->sram_size);
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "sram");
+	scp->sram_base = devm_ioremap(dev, res->start, resource_size(res));
 	if (IS_ERR((__force void *)scp->sram_base)) {
 		dev_err(dev, "Failed to parse and map sram memory\n");
 		ret = PTR_ERR((__force void *)scp->sram_base);
 		goto free_rproc;
+	} else {
+		scp->sram_size = resource_size(res);
+		scp->sram_phys = res->start;
 	}
 
-	scp->l1tcm_size = main_scp->l1tcm_size;
-	scp->l1tcm_phys = main_scp->l1tcm_phys;
-	scp->l1tcm_base = devm_ioremap(dev, scp->l1tcm_phys, scp->l1tcm_size);
-	if (IS_ERR((__force void *)scp->l1tcm_base)) {
-		ret = PTR_ERR((__force void *)scp->l1tcm_base);
-		if (ret != -EINVAL) {
-			dev_err(dev, "Failed to map l1tcm memory\n");
-			goto free_rproc;
-		}
-	}
-
-	res = platform_get_resource_byname(main_pdev, IORESOURCE_MEM, "cfg");
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "cfg");
 	scp->reg_base = devm_ioremap(dev, res->start, resource_size(res));
 	if (IS_ERR((__force void *)scp->reg_base)) {
 		dev_err(dev, "Failed to parse and map cfg memory\n");
 		ret = PTR_ERR((__force void *)scp->reg_base);
 		goto free_rproc;
 	}
-	dev_info(scp->dev, "scp %px reg_base %px reg %x bit %x\n",
-			scp, scp->reg_base, scp->data->host_to_scp_reg, scp->data->host_to_scp_int_bit);
+
+	ret = of_property_read_u32_array(scp->dev->of_node, "sram-remap", scp->sram_remap,
+				   SCP_SRAM_REMAP_SIZE);
+	if (ret) {
+		dev_err(dev, "Failed to parse sram-remap property\n");
+		goto free_rproc;
+	}
 
 	mutex_init(&scp->send_lock);
 	for (i = 0; i < SCP_IPI_MAX; i++)
@@ -820,11 +814,11 @@ static int mt8195_scp_dual_before_load(struct mtk_scp *scp)
 	/* enable MPU for all memory regions */
 	writel(0xff, scp->reg_base + MT8195_CORE1_MEM_ATT_PREDEF);
 
-	/* remap core1 view of L2TCM */
-	writel(0x0, scp->reg_base + MT8195_L2TCM_OFFSET_RANGE_0_LOW);
-	writel(0x10000, scp->reg_base + MT8195_L2TCM_OFFSET_RANGE_0_HIGH);
-	writel(0xaf000, scp->reg_base + MT8195_L2TCM_OFFSET);
+	writel(scp->sram_remap[SCP_SRAM_REMAP_LOW], scp->reg_base + MT8195_L2TCM_OFFSET_RANGE_0_LOW);
+	writel(scp->sram_remap[SCP_SRAM_REMAP_HIGH], scp->reg_base + MT8195_L2TCM_OFFSET_RANGE_0_HIGH);
+	writel(scp->sram_remap[SCP_SRAM_REMAP_OFFSET], scp->reg_base + MT8195_L2TCM_OFFSET);
 
+	/* enable remap for fetching instruction and data */
 	sec_ctrl = readl(scp->reg_base + MT8195_SEC_CTRL);
 	sec_ctrl |= MT8195_CORE_OFFSET_ENABLE_I | MT8195_CORE_OFFSET_ENABLE_D;
 	writel(sec_ctrl, scp->reg_base + MT8195_SEC_CTRL);

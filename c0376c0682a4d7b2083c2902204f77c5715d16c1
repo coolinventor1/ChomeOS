@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c63436_edc8680a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-03-25T07:16:52Z",
+      "side": 1,
+      "message": "Arowa, since core68 is revert, lets not merge it. May be you can keep a self -1 for safety.",
+      "revId": "c0376c0682a4d7b2083c2902204f77c5715d16c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

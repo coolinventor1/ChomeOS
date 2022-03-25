@@ -33,6 +33,23 @@
       "message": "Please pick this to kernel 5.15, and (if the original CL was in 5.4) then to 5.4 too.",
       "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b80689c_47091132",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-03-25T18:02:11Z",
+      "side": 1,
+      "message": "The test in the TEST flag is insufficient here. WHat is this patch fixing?\n\nALso, the patch mentions that the problem fixed by the original patch, is now being fixed by the \"previous patch in the series\". Why is that not being picked here too?\n\nPlease pick the entire series, and provide better justification / testing.",
+      "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

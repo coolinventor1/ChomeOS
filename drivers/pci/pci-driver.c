@@ -21,6 +21,7 @@
 #include <linux/acpi.h>
 #include <linux/dma-map-ops.h>
 #include <linux/coiommu.h>
+#include <linux/vfio.h>
 #include "pci.h"
 #include "pcie/portdrv.h"
 
@@ -660,6 +661,33 @@ static bool __def_skip_pci_pm(struct pci_dev *pdev)
 }
 
 static bool (*skip_pci_pm)(struct pci_dev *pdev) = &__def_skip_pci_pm;
+
+void pci_skip_pm(bool enter)
+{
+	static DEFINE_SPINLOCK(skip_pm_lock);
+	static int skip_cnt;
+	bool (*fn)(struct pci_dev *pdev);
+
+	spin_lock(&skip_pm_lock);
+
+	if (enter) {
+		fn = symbol_get(vfio_pci_skip_pm);
+		if (fn) {
+			skip_cnt++;
+			if (skip_pci_pm == &__def_skip_pci_pm)
+				skip_pci_pm = fn;
+		}
+	} else {
+		if (skip_cnt > 0) {
+			if (!--skip_cnt)
+				skip_pci_pm = &__def_skip_pci_pm;
+			symbol_put(vfio_pci_skip_pm);
+		}
+	}
+
+	spin_unlock(&skip_pm_lock);
+}
+EXPORT_SYMBOL_GPL(pci_skip_pm);
 
 #define PM_OP_CALL_PREPARE		0
 #define PM_OP_CALL_SUSPEND		1

@@ -68,6 +68,24 @@
       "message": "I still need CR+2, did you intend that rather thant CQ+2?  Thanks!",
       "revId": "e09e0a2fb1cdd4821aa58351b3e09b9a458a285f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d99224_e9f04994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2022-03-28T13:14:50Z",
+      "side": 1,
+      "message": "I see, unfortunately I can only give CR+1 though",
+      "parentUuid": "d61be8e1_cff44267",
+      "revId": "e09e0a2fb1cdd4821aa58351b3e09b9a458a285f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

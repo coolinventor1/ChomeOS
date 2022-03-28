@@ -16,6 +16,24 @@
       "message": "please pick https://patchwork.kernel.org/project/linux-mediatek/patch/20220314074239.28507-2-yongqiang.niu@mediatek.com/",
       "revId": "bacf239ab5121229cb93d5d37b3463794ee81626",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fbc181_74e12979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2022-03-28T09:33:31Z",
+      "side": 1,
+      "message": "OK, backport fromlist patch:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3551408/",
+      "parentUuid": "37b3367a_05e2f360",
+      "revId": "bacf239ab5121229cb93d5d37b3463794ee81626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

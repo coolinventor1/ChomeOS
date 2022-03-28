@@ -22,6 +22,30 @@
       },
       "revId": "b0ba5dea81607888af929d73c91a4b8a07793f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bcd70b_dcd67fcf",
+        "filename": "drivers/nfc/st21nfca/se.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-03-28T13:15:35Z",
+      "side": 0,
+      "message": "the patch is actually severely broken.  see my merge notes that I just uploaded for explanation.  (I plan to submit a revised patch today to upstream folks).",
+      "parentUuid": "6536f312_f1447cad",
+      "range": {
+        "startLine": 360,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 72
+      },
+      "revId": "b0ba5dea81607888af929d73c91a4b8a07793f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

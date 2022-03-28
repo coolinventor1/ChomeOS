@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6fccf5_6ae28566",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2022-03-28T02:22:04Z",
+      "side": 1,
+      "message": "It seem that clock name could be member of mtk_mmsys_driver_data and this function would be simpler.",
+      "range": {
+        "startLine": 132,
+        "startChar": 36,
+        "endLine": 132,
+        "endChar": 82
+      },
+      "revId": "c77cfaa4039adb36e1f88b40860de5c5bb7951c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

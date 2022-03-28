@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88149e0_b4c6e749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:48:24Z",
+      "side": 1,
+      "message": "Overall, this all is too tied to tpm, this should be coupled much more losely for upstream to allow it I recon.",
+      "revId": "b09012a5355b2ef5a690725af703671b401c3fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bb9f97_307d7aca",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:48:24Z",
+      "side": 1,
+      "message": "why do you need to keep the key in the data? can\u0027t you just immediately pass necessary key to aead and get rid of it? In general, I am not sure why you need to involve keyrings at all.",
+      "range": {
+        "startLine": 566,
+        "startChar": 1,
+        "endLine": 566,
+        "endChar": 17
+      },
+      "revId": "b09012a5355b2ef5a690725af703671b401c3fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f704e7b_177e373d",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:48:24Z",
+      "side": 1,
+      "message": "magic number :)",
+      "range": {
+        "startLine": 602,
+        "startChar": 21,
+        "endLine": 602,
+        "endChar": 24
+      },
+      "revId": "b09012a5355b2ef5a690725af703671b401c3fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

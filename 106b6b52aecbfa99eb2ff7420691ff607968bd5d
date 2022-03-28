@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a42ea2b_960671c5",
+        "filename": "drivers/thermal/intel/int340x_thermal/int3400_thermal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-03-28T11:13:44Z",
+      "side": 1,
+      "message": "The thermal_prop[] is freed before it\u0027s referenced.",
+      "revId": "106b6b52aecbfa99eb2ff7420691ff607968bd5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

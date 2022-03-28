@@ -158,6 +158,24 @@
       "parentUuid": "9ad3ad41_0a5a3e77",
       "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696c0cb3_b38cf03a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2022-03-28T16:51:36Z",
+      "side": 1,
+      "message": "On an idle CPU the timer tick will cause an increase in power consumption, but I doubt (but haven\u0027t tested) that it will increase the power consumption on a CPU that is busy. But with NO_HZ, it should not be triggering on an idle CPU. Which is why I think the problem is that we are not letting a CPU go idle when it should.",
+      "parentUuid": "08734cee_5fc3ead5",
+      "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

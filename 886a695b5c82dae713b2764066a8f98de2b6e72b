@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72dbf490_527f5352",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "So, we need to have half of the memory free for hibernation capsule, but we also do allocate a bunch of things in the process. is it possible that those transient allocations would actually prevent suspend because of occupying some some extra pages beyond 50%? Also, the hibernate image has some overhead for tags, which also should be written to the capsule before hibernation, right? Do you account for overhead from those (excuse me if I am confusing things, just want to make sure those are accounted for)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d383817a_f2e1e8e7",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "this line can be in common setup",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb26780_1d636d5f",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "You probably mean won\u0027t be re-used since overflow is possible if initial random value is generated very closely to the limit",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e04cc86_42189b47",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "This works, but by accident. If instead of updating low you would have updated high, you would be re-using IVs, please make sure you are explicit about IV being 12 size everywhere to avoid accedental bugs. The same for decrypt",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f980ab19_b1b32c86",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "you are susceptible here to length extension attack. When you use AES-GCM you have to make sure you always encrypt/decrypt fixed block size (especially since you only mixin offset to AD but not the length of the chunk). You need to pad the trailing chunk on encrypt. That would also simplify the code a bit I reckon.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5d9117_54d0e705",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "how the rest of the stack handles a failure of a certain chunk? will it retry or will it just give up entirely? Do you want to make sure you log that the error was because of encryption or some other reason (the same for decrypt)",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "943ec23c_f5d523ef",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "can be in common setup",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 20
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b620bb0_49930574",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "So, one thing that might be happening because of the tag packing with the data pages is that page alignment will be floating each chunk. I haven\u0027t look through the rest of snapshot code, but that may cause twice as many calls: getting tail of one page and then beginning of the next. Did you check if that is gonna be an issue?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 41
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753dad70_4409befa",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "add data-\u003ecrypt_pages[i] \u003d NULL ?",
+      "range": {
+        "startLine": 319,
+        "startChar": 3,
+        "endLine": 319,
+        "endChar": 50
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3a4819_b92fe098",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "I think it should be CRYPTO_ALG_ALLOCATES_MEMORY",
+      "range": {
+        "startLine": 335,
+        "startChar": 51,
+        "endLine": 335,
+        "endChar": 52
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca478174_d37db403",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "AES-GCM IV is 12 bytes and that is not configurable. I have one more comment about it, but in general, make sure you are properly dealing with that. Use GCM_AES_IV_SIZE constant",
+      "range": {
+        "startLine": 367,
+        "startChar": 1,
+        "endLine": 367,
+        "endChar": 14
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5cc2329_a82ef8e8",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "SNAPSHOT_AUTH_TAG_SIZE, also the line can be in common setup.",
+      "range": {
+        "startLine": 387,
+        "startChar": 46,
+        "endLine": 387,
+        "endChar": 62
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12a0ec0_d2ad569f",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "can be in common setup",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 33
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0673d2ae_47dc38f6",
+        "filename": "kernel/power/user.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-03-28T00:47:22Z",
+      "side": 1,
+      "message": "is 16 enough? may be better use 32? and use\nAES_KEYSIZE_* instead of a raw number (AES_KEYSIZE_128, AES_KEYSIZE_192 or AES_KEYSIZE_256)",
+      "range": {
+        "startLine": 3,
+        "startChar": 37,
+        "endLine": 3,
+        "endChar": 39
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

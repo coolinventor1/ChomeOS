@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad367ae_c45bd1fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-03-28T06:22:45Z",
+      "side": 1,
+      "message": "Please combine the fix in https://lore.kernel.org/all/20220318142009.2796-18-nancy.lin@mediatek.com/ and submit again once it\u0027s merged on upstream.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "aa046f5c45eb3ee31be7cc6597832749fcff50fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

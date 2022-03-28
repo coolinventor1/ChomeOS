@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce29fb7e_8a6925a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-28T17:35:23Z",
+      "side": 1,
+      "message": "In my mind there are 4 main things VFIO does:\n- sets up IOMMUs\n- exposes MMIO / IO ports to guest\n- forwards interrupts\n- virtualizes PCI config space\n\nAre we still giving ownership of the MMIO/IO/interrupts for the root ports to the host (assuming they exist for root port HW)?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "5e318ae7d312121aca8390b80c6dc3ea21406ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

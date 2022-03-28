@@ -1118,6 +1118,7 @@ err_init_vpu:
 err_reg_vpu:
 err_load_vpu:
 	mdp->vpu_count--;
+	mutex_unlock(&mdp->vpu_lock);
 	return ret;
 }
 

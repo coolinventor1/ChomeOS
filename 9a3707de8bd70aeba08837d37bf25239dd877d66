@@ -140,6 +140,24 @@
       "parentUuid": "f4d8574d_ef758603",
       "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08734cee_5fc3ead5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-03-28T15:27:23Z",
+      "side": 1,
+      "message": "Other than the fact that processes may wake up more often, the fact that the timer IRQ will run 4 times more often due to the timer tick will also cause increased power, right?\n\nI will go check with the Android folks about this as well, since I remember they reduced the tick from 1KHz to something lower (presumably for power reasons).\n\nRegarding the rcu_preempt wake up issue, there is another bug on that which RCU_FAST_NO_HZ and RCU_NOCB_CPU options seem to fix. Perhaps we should fix that first before reducing tick frequency.",
+      "parentUuid": "9ad3ad41_0a5a3e77",
+      "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

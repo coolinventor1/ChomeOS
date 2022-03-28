@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ceefdd_3ea60d80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-03-28T13:14:28Z",
+      "side": 1,
+      "message": "merge notes:\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/nfc/st21nfca/se.c\n\nIncoming patch 1:\n84f88c314907 jordy@pwning.systems      2022-03-24  nfc: st21nfca: Fix potential buffer overflows in EVT_TRANSACTION\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n\n                /* Check next byte is PARAMETERS tag (82) and the length field */\n                if (skb-\u003edata[transaction-\u003eaid_len + 2] !\u003d\n                    NFC_EVT_TRANSACTION_PARAMS_TAG ||\n                    skb-\u003elen \u003c transaction-\u003eaid_len + transaction-\u003eparams_len + 4) {\n                        devm_kfree(dev, transaction);\n                        return -EPROTO;\n                }\n\n||||||| 67aefbfee14b\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n                /* Total size is allocated (skb-\u003elen - 2) minus fixed array members */\n                if (transaction-\u003eparams_len \u003e ((skb-\u003elen - 2) - sizeof(struct nfc_evt_transaction)))\n                        return -EINVAL;\n\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e linux-4.19.237-queue-reference\n\n\nKeep our side of this conflict as-is and don\u0027t take upstream.  Upstream attempts to add the check that we already\nare doing, which caused the conflict, from:\n\n79b119f8e00c surenb@google.com         2018-10-22  ANDROID: NFC: st21nfca: Fix memory OOB and leak issues in connectivity events handler\n\n\nThe new code appears to be attempting to add the check which we already have, but it is done in a way that does not\nmake sense.  It appears to be making sure that the params_len does not exceed what was available\nin the skb before doing memcpy, which we are doing right, but which upstream is improperly.\nthe skb never contained the same fields that nfc_evt_transaction contains,  but yet uses it to calculate a check\nfor buffer overrun.  The other part of this part which not causing a conflicts is accepted.\n",
+      "revId": "9fb96460169e23a2ee7b5202536443e89bba2375",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

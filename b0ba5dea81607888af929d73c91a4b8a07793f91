@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6536f312_f1447cad",
+        "filename": "drivers/nfc/st21nfca/se.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-03-28T10:36:52Z",
+      "side": 0,
+      "message": "The purpose of buffer checking here seems to be different from above. Shouldn\u0027t it be kept?",
+      "range": {
+        "startLine": 360,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 72
+      },
+      "revId": "b0ba5dea81607888af929d73c91a4b8a07793f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

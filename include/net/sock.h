@@ -2447,6 +2447,7 @@ extern int sysctl_optmem_max;
 extern __u32 sysctl_wmem_default;
 extern __u32 sysctl_rmem_default;
 
+<<<<<<< HEAD   (7f7860 UPSTREAM: drm/amd/display: Fix a NULL pointer dereference in)
 static inline int sk_get_wmem0(const struct sock *sk, const struct proto *proto)
 {
 	/* Does this proto have per netns sysctl_wmem ? */
@@ -2475,5 +2476,9 @@ static inline void sk_pacing_shift_update(struct sock *sk, int val)
 		return;
 	sk->sk_pacing_shift = val;
 }
+=======
+/* On 32bit arches, an skb frag is limited to 2^15 */
+#define SKB_FRAG_PAGE_ORDER	get_order(32768)
+>>>>>>> BRANCH (af1af6 Linux 4.14.274)
 
 #endif	/* _SOCK_H */

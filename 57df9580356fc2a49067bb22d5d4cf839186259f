@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4386cfab_c10e38e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-03-28T01:55:42Z",
+      "side": 1,
+      "message": "Could you give an example of the impact of pm_ops ? From pci_prepare_to_sleep, I didn\u0027t get pm_ops\u0027s purpose or its caller",
+      "revId": "57df9580356fc2a49067bb22d5d4cf839186259f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

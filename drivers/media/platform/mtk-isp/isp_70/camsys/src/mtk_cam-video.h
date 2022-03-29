@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2019 MediaTek Inc.
  */
 
 #ifndef __MTK_CAM_VIDEO_H
@@ -17,8 +17,23 @@
 #include "mtk_cam-ipi.h"
 
 #define MAX_PLANE_NUM 3
+#define MAX_SUBSAMPLE_PLANE_NUM 8
 
 struct mtk_cam_device;
+struct mtk_cam_resource;
+struct mtk_raw_pde_config;
+
+typedef int (*set_pad_fmt_func_t)(struct v4l2_subdev *sd,
+			struct v4l2_subdev_pad_config *cfg,
+			struct v4l2_mbus_framefmt *sink_fmt,
+			struct mtk_cam_resource *res,
+			int pad, int which);
+
+typedef int (*set_pad_selection_func_t)(struct v4l2_subdev *sd,
+			struct v4l2_subdev_pad_config *cfg,
+			struct v4l2_mbus_framefmt *sink_fmt,
+			struct mtk_cam_resource *res,
+			int pad, int which);
 
 /*
  * struct mtk_cam_buffer - MTK camera device buffer.
@@ -39,6 +54,16 @@ struct mtk_cam_buffer {
 	dma_addr_t scp_addr;
 };
 
+struct mtk_cam_format_desc {
+	struct v4l2_format vfmt;
+	struct v4l2_mbus_framefmt pfmt;
+};
+
+struct mtk_cam_pad_ops {
+	set_pad_fmt_func_t set_pad_fmt;
+	set_pad_selection_func_t set_pad_selection;
+};
+
 /*
  * struct mtk_cam_dev_node_desc - MTK camera device node descriptor
  *
@@ -49,6 +74,8 @@ struct mtk_cam_buffer {
  * @dma_port: the dma ports associated to the node
  * @link_flags: default media link flags
  * @smem_alloc: using the smem_dev as alloc device or not
+ * @need_cache_sync_on_prepare: do cache sync at buf_prepare
+ * @need_cache_sync_on_finish: do cache sync at buf_finish
  * @image: true for image node, false for meta node
  * @num_fmts: the number of supported node formats
  * @default_fmt_idx: default format of this node
@@ -66,13 +93,17 @@ struct mtk_cam_dev_node_desc {
 	u32 dma_port;
 	u32 link_flags;
 	u8 smem_alloc:1;
+	u8 need_cache_sync_on_prepare:1;
+	u8 need_cache_sync_on_finish:1;
 	u8 image:1;
 	u8 num_fmts;
 	u8 default_fmt_idx;
 	u8 max_buf_count;
 	const struct v4l2_ioctl_ops *ioctl_ops;
-	const struct v4l2_format *fmts;
+	const struct mtk_cam_format_desc *fmts;
 	const struct v4l2_frmsizeenum *frmsizes;
+	struct mtk_cam_pad_ops *pad_ops;
+	u8 hsf_en;
 };
 
 /*
@@ -100,11 +131,6 @@ struct mtk_cam_video_device {
 
 	/* cached ctx info */
 	struct mtk_cam_ctx *ctx;
-
-	/* Lock used to protect  buffer list */
-	spinlock_t buf_list_lock;
-	struct list_head buf_list;
-	int raw_feature;
 };
 
 struct mtk_format_info {
@@ -164,8 +190,6 @@ int mtk_cam_vidioc_s_fmt(struct file *file, void *fh,
 int mtk_cam_vidioc_try_fmt(struct file *file, void *fh,
 			   struct v4l2_format *f);
 
-int video_try_fmt(struct mtk_cam_video_device *node, struct v4l2_format *f);
-
 int mtk_cam_vidioc_meta_enum_fmt(struct file *file, void *fh,
 				 struct v4l2_fmtdesc *f);
 
@@ -180,10 +204,25 @@ unsigned int mtk_cam_get_sensor_pixel_id(unsigned int fmt);
 
 unsigned int mtk_cam_get_sensor_fmt(unsigned int fmt);
 
-int mtk_cam_get_plane_num(unsigned int ipi_fmt);
+int mtk_cam_get_fmt_size_factor(unsigned int ipi_fmt);
 
 unsigned int mtk_cam_get_pixel_bits(unsigned int pix_fmt);
 
 unsigned int mtk_cam_get_img_fmt(unsigned int fourcc);
+
+void mtk_cam_set_meta_stats_info(u32 dma_port, void *vaddr,
+				 struct mtk_raw_pde_config *pde_cfg);
+
+int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format *f, int feature);
+
+int is_mtk_format(u32 pixelformat);
+
+int is_yuv_ufo(u32 pixelformat);
+
+int is_raw_ufo(u32 pixelformat);
+
+int is_fullg_rb(u32 pixelformat);
+
+const struct mtk_format_info *mtk_format_info(u32 format);
 
 #endif /*__MTK_CAM_VIDEO_H*/

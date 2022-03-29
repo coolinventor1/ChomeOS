@@ -676,6 +676,7 @@ size_t ipu_mmu_unmap(struct ipu_mmu_info *mmu_info, unsigned long iova,
 	 * Keep iterating until we either unmap 'size' bytes (or more)
 	 * or we hit an area that isn't mapped.
 	 */
+	dev_info(mmu_info->dev, "unmap: iova 0x%lx size 0x%zx\n", iova, size);
 	while (unmapped < size) {
 		size_t pgsize = ipu_mmu_pgsize(mmu_info->pgsize_bitmap,
 						iova, size - unmapped);
@@ -716,21 +717,21 @@ int ipu_mmu_map(struct ipu_mmu_info *mmu_info, unsigned long iova,
 	 */
 	if (!IS_ALIGNED(iova | paddr | size, min_pagesz)) {
 		dev_err(mmu_info->dev,
-			"unaligned: iova 0x%lx pa %pa size 0x%zx min_pagesz 0x%x\n",
-			iova, &paddr, size, min_pagesz);
+			"unaligned: iova 0x%lx pa %lx size 0x%zx min_pagesz 0x%x\n",
+			iova, paddr, size, min_pagesz);
 		return -EINVAL;
 	}
 
-	dev_dbg(mmu_info->dev, "map: iova 0x%lx pa %pa size 0x%zx\n",
-		iova, &paddr, size);
+	dev_info(mmu_info->dev, "map: iova 0x%lx pa %lx size 0x%zx\n",
+		iova, paddr, size);
 
 	while (size) {
 		size_t pgsize = ipu_mmu_pgsize(mmu_info->pgsize_bitmap,
 					       iova | paddr, size);
 
 		dev_dbg(mmu_info->dev,
-			"mapping: iova 0x%lx pa %pa pgsize 0x%zx\n",
-			iova, &paddr, pgsize);
+			"mapping: iova 0x%lx pa %lx pgsize 0x%zx\n",
+			iova, paddr, pgsize);
 
 		ret = __ipu_mmu_map(mmu_info, iova, paddr, pgsize);
 		if (ret)

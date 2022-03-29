@@ -87,6 +87,42 @@
       "parentUuid": "f17ffe53_a40cb234",
       "revId": "18008698e6f62ef6e4ffde3b48991971497fd865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5be1485_7e471c36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-03-29T17:28:48Z",
+      "side": 1,
+      "message": "[ huh, I typed a reply last week but just saved it as a draft. Thanks Ross ]",
+      "parentUuid": "f17ffe53_a40cb234",
+      "revId": "18008698e6f62ef6e4ffde3b48991971497fd865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68170415_918c8dce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-03-29T17:28:48Z",
+      "side": 1,
+      "message": "\u003e The functional difference between having it in arm64/common.config and in the 3 configs we have in this CL is that this option is turned off on chromiumos-mediatek.flavour.config.\n\nThat\u0027s not true. It\u0027s not turned off; it\u0027s just default-on (because of a \"select\" statement), so it no longer shows up in our defconfig.\n\nBut anyway, this is currently the intended behavior. It\u0027s just a little awkward.\n\n@Fei: No, I think \"select\" is probably the right thing there.",
+      "parentUuid": "86385ccd_cf65c48c",
+      "revId": "18008698e6f62ef6e4ffde3b48991971497fd865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

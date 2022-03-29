@@ -33,6 +33,24 @@
       "message": "One other question. Is it possible to write the mass storage logic in userspace? Or whatever gadget you need in userspace? I noticed the gadget has \u0027legacy\u0027 in the pathname so I\u0027m wondering if we can make tast test happy enough by responding to gadget requests in the host\u0027s userspace.",
       "revId": "404f204eb4c0b0d8103d4944633a1f99c5e36f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4494a691_2782e437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146976
+      },
+      "writtenOn": "2022-03-29T22:47:52Z",
+      "side": 1,
+      "message": "I think that\u0027s like writing a customized USB driver and will result in maintenance cost. I would avoid that unless this module turns out to have negative impact.\n\nBut I don\u0027t have enough kernel knowledge and I propose this include the module because I see this module is included in many configs(non chromeos configs).",
+      "parentUuid": "59651273_a099bcf4",
+      "revId": "404f204eb4c0b0d8103d4944633a1f99c5e36f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

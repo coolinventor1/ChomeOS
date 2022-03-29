@@ -5,7 +5,8 @@
 MKFILE_PATH := $(lastword $(MAKEFILE_LIST))
 IMGSENSOR_DRIVER_PATH := $(patsubst %/,%,$(dir $(realpath $(MKFILE_PATH))))
 MTK_DRIVER_PATH := $(srctree)/drivers/misc/mediatek
-
+MTK_ISP_DRIVER_PATH := $(srctree)/drivers/media/platform/mtk-isp/isp_70
+MTK_CAMSYS_DRIVER_PATH := $(srctree)/drivers/media/platform/mtk-isp/isp_70/camsys/src
 IMGSENSOR_PROJECT := $(subst ",,$(CONFIG_MTK_IMGSENSOR_PROJECT))
 
 FRAME_SYNC := frame-sync
@@ -13,6 +14,8 @@ FRAME_SYNC := frame-sync
 subdir-ccflags-y += \
 	-I$(MTK_DRIVER_PATH)/imgsensor/inc \
 	-I$(IMGSENSOR_DRIVER_PATH)/ \
+	-I$(MTK_ISP_DRIVER_PATH)/ \
+	-I$(MTK_CAMSYS_DRIVER_PATH)/ \
 
 imgsensor-objs := \
 	adaptor-hw.o \

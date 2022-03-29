@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2019 MediaTek Inc.
  */
 
 #ifndef _CAM_REGS_H
@@ -35,7 +35,16 @@
 
 /* CAM DMA done status */
 #define IMGO_DONE_ST						(1L << 0)
-#define CQI_R1_DONE_ST						(1L << 8)
+#define AFO_DONE_ST						(1L << 8)
+#define CQI_R1_DONE_ST						(1L << 15)
+
+/* RAW input trigger ctrl*/
+#define RAWI_R2_TRIG					(1L << 0)
+#define RAWI_R3_TRIG					(1L << 1)
+#define RAWI_R4_TRIG					(1L << 2)
+#define RAWI_R5_TRIG					(1L << 3)
+#define RAWI_R6_TRIG					(1L << 4)
+
 
 /* IRQ signal mask */
 #define INT_ST_MASK_CAM (VS_INT_ST	 |\
@@ -64,6 +73,7 @@
 #define REG_HALT4_EN					0x035c
 #define REG_HALT5_EN					0x0360
 #define REG_HALT6_EN					0x0364
+#define REG_FLASH					0x03A0
 #define REG_ULTRA_HALT1_EN				0x0368
 #define REG_ULTRA_HALT2_EN				0x036c
 #define REG_ULTRA_HALT3_EN				0x03b0
@@ -84,11 +94,18 @@
 
 /* DMA Enable Register, DMA_EN */
 #define REG_CTL_MOD5_EN					0x0010
+#define REG_CTL_MOD6_EN					0x0014
+/* RAW input trigger*/
+#define REG_CTL_RAWI_TRIG					0x00C0
+
+#define REG_CTL_MISC					0x0060
+#define CTL_DB_EN						BIT(4)
 
 
 #define REG_CTL_SW_CTL					0x00C4
 #define REG_CTL_START					0x00B0
 
+#define REG_CTL_RAW_INT_EN				0x0100
 #define REG_CTL_RAW_INT_STAT				0x0104
 #define REG_CTL_RAW_INT2_EN				0x0110
 #define REG_CTL_RAW_INT2_STAT				0x0114
@@ -110,6 +127,9 @@
 #define REG_CTL_DBG_PORT				0x00F4
 #define REG_DMA_DBG_SEL					0x4070
 #define REG_DMA_DBG_PORT				0x4074
+#ifdef ISP7_1
+#define REG_CTL_DBG_SET2				0x00F8
+#endif
 
 #define REG_CTL_RAW_MOD_REQ_STAT			0x0340
 #define REG_CTL_RAW_MOD2_REQ_STAT			0x0344
@@ -133,8 +153,7 @@
 
 #define REG_CTL_SW_PASS1_DONE			0x00c8
 #define SW_DONE_SAMPLE_EN				BIT(8)
-
-#define REG_RAWI_TRIG					0x00C0
+#define REG_CTL_SW_SUB_CTL					0x00cc
 
 #define REG_CQ_THR0_BASEADDR				0x0418
 #define REG_CQ_THR0_DESC_SIZE				0x041C
@@ -158,22 +177,49 @@
 #define TG_SEN_MODE_CMOS_EN				BIT(0)
 #define TG_VFDATA_EN					BIT(0)
 #define TG_TG_FULL_SEL					BIT(15)
+#define TG_STAGGER_EN					BIT(22)
+
 #define REG_TG_VF_CON					0x0704
 #define REG_TG_SEN_GRAB_PXL				0x0708
 #define REG_TG_SEN_GRAB_LIN				0x070C
 #define REG_TG_PATH_CFG					0x0710
+#define TG_DB_LOAD_DIS			BIT(8)
+#define TG_SUB_SOF_SRC_SEL_0			BIT(20)
+#define TG_SUB_SOF_SRC_SEL_1			BIT(21)
+
 #define REG_TG_INTER_ST					0x073C
 /* use this MASK to extract TG_CAM_CS from TG_INTER_ST */
 #define TG_CAM_CS_MASK					0x3f00
 #define TG_IDLE_ST					BIT(8)
 
+
 #define REG_TG_FRMSIZE_ST				0x0738
+#define REG_TG_DCIF_CTL				0x075C
+#define TG_DCIF_EN					BIT(16)
+
 #define REG_TG_FRMSIZE_ST_R				0x076C
 #define REG_TG_TIME_STAMP				0x0778
 #define REG_TG_TIME_STAMP_CNT				0x077C
 
+/* tg flash */
+#define	REG_TG_XENON_FLASH_CTL				0x0780
+#define REG_TG_XENON_FLASH_OFFSET			0x0784
+#define REG_TG_XENON_FLASH_HIGH_WIDTH			0x0788
+#define REG_TG_XENON_FLASH_LOW_WIDTH			0x078C
+#define	REG_TG_IR_FLASH_CTL				0x0798
+#define REG_TG_IR_FLASH_OFFSET				0x079C
+#define REG_TG_IR_FLASH_HIGH_WIDTH			0x07A0
+#define REG_TG_IR_FLASH_LOW_WIDTH			0x07A4
+
 /* for raw & yuv's dma top base */
 #define CAMDMATOP_BASE					0x4000
+
+#define REG_DMA_SOFT_RST_STAT               0x4068
+#ifdef ISP7_1
+#define REG_DMA_SOFT_RST_STAT2              0x406C
+#define REG_DMA_DBG_CHASING_STATUS          0x4098
+#define REG_DMA_DBG_CHASING_STATUS2         0x409c
+#endif
 
 /* use spare register FH_SPARE_5 */
 #define REG_FRAME_SEQ_NUM				0x4930
@@ -184,6 +230,62 @@
 #define CAMCTL_CQ_THR0_DONE_ST				BIT(0)
 #define CTL_CQ_THR0_START				BIT(0)
 
+/* AE debug info */
+/* CAMSYS_RAW 0x1a03 */
+#define OFFSET_OBC_R1_R_SUM_L          0x1178
+#define OFFSET_OBC_R1_R_SUM_H          0x117c
+#define OFFSET_OBC_R1_B_SUM_L          0x1180
+#define OFFSET_OBC_R1_B_SUM_H          0x1184
+#define OFFSET_OBC_R1_GR_SUM_L         0x1188
+#define OFFSET_OBC_R1_GR_SUM_H         0x118c
+#define OFFSET_OBC_R1_GB_SUM_L         0x1190
+#define OFFSET_OBC_R1_GB_SUM_H         0x1194
+#define OFFSET_OBC_R1_ACT_WIN_X        0x1198
+#define OFFSET_OBC_R1_ACT_WIN_Y        0x119c
+
+#define OFFSET_OBC_R2_R_SUM_L          0x1438
+#define OFFSET_OBC_R2_R_SUM_H          0x143c
+#define OFFSET_OBC_R2_B_SUM_L          0x1440
+#define OFFSET_OBC_R2_B_SUM_H          0x1444
+#define OFFSET_OBC_R2_GR_SUM_L         0x1448
+#define OFFSET_OBC_R2_GR_SUM_H         0x144c
+#define OFFSET_OBC_R2_GB_SUM_L         0x1450
+#define OFFSET_OBC_R2_GB_SUM_H         0x1454
+#define OFFSET_OBC_R2_ACT_WIN_X        0x1458
+#define OFFSET_OBC_R2_ACT_WIN_Y        0x145c
+
+#define OFFSET_OBC_R3_R_SUM_L          0x16f8
+#define OFFSET_OBC_R3_R_SUM_H          0x16fc
+#define OFFSET_OBC_R3_B_SUM_L          0x1700
+#define OFFSET_OBC_R3_B_SUM_H          0x1704
+#define OFFSET_OBC_R3_GR_SUM_L         0x1708
+#define OFFSET_OBC_R3_GR_SUM_H         0x170c
+#define OFFSET_OBC_R3_GB_SUM_L         0x1710
+#define OFFSET_OBC_R3_GB_SUM_H         0x1714
+#define OFFSET_OBC_R3_ACT_WIN_X        0x1718
+#define OFFSET_OBC_R3_ACT_WIN_Y        0x171c
+
+#define REG_LTM_AE_DEBUG_B_MSB         0x23f0
+#define REG_LTM_AE_DEBUG_B_LSB         0x23f4
+#define REG_LTM_AE_DEBUG_GB_MSB        0x23f8
+#define REG_LTM_AE_DEBUG_GB_LSB        0x23fc
+#define REG_LTM_AE_DEBUG_GR_MSB        0x2400
+#define REG_LTM_AE_DEBUG_GR_LSB        0x2404
+#define REG_LTM_AE_DEBUG_R_MSB         0x2408
+#define REG_LTM_AE_DEBUG_R_LSB         0x240c
+#define REG_LTMS_ACT_WIN_X             0x2578
+#define REG_LTMS_ACT_WIN_Y             0x257c
+
+#define REG_AA_R_SUM_L                 0x2a1c
+#define REG_AA_R_SUM_H                 0x2a20
+#define REG_AA_B_SUM_L                 0x2a24
+#define REG_AA_B_SUM_H                 0x2a28
+#define REG_AA_GR_SUM_L                0x2a2c
+#define REG_AA_GR_SUM_H                0x2a30
+#define REG_AA_GB_SUM_L                0x2a34
+#define REG_AA_GB_SUM_H                0x2a30
+#define REG_AA_ACT_WIN_X               0x2a3c
+#define REG_AA_ACT_WIN_Y               0x2a40
 
 #define DMA_OFFSET_CON0        0x01c
 #define DMA_OFFSET_CON1        0x020
@@ -197,6 +299,8 @@
 #define REG_FBC_CTL1(base, idx)    (base + idx * 8)
 #define REG_FBC_CTL2(base, idx)    (base + idx * 8 + 4)
 #define WCNT_BIT_MASK				0xFF00
+#define CNT_BIT_MASK				0xFF0000
+#define TG_FULLSEL_BIT_MASK			0x8000
 /* ORIDMA */
 /* CAMSYS_RAW 0x1603 */
 #define REG_IMGO_R1_BASE       0x4820

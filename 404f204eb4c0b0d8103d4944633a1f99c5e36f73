@@ -16,6 +16,23 @@
       "message": "PTAL this cherrypick",
       "revId": "404f204eb4c0b0d8103d4944633a1f99c5e36f73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59651273_a099bcf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-03-29T20:21:41Z",
+      "side": 1,
+      "message": "One other question. Is it possible to write the mass storage logic in userspace? Or whatever gadget you need in userspace? I noticed the gadget has \u0027legacy\u0027 in the pathname so I\u0027m wondering if we can make tast test happy enough by responding to gadget requests in the host\u0027s userspace.",
+      "revId": "404f204eb4c0b0d8103d4944633a1f99c5e36f73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

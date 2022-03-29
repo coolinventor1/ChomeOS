@@ -37,18 +37,32 @@ enum mtkcam_pipe_subdev {
 	MTKCAM_SUBDEV_CAMSV_3,
 	MTKCAM_SUBDEV_CAMSV_4,
 	MTKCAM_SUBDEV_CAMSV_5,
+#ifdef ISP7_1
+	MTKCAM_SUBDEV_CAMSV_6,
+	MTKCAM_SUBDEV_CAMSV_7,
+	MTKCAM_SUBDEV_CAMSV_8,
+	MTKCAM_SUBDEV_CAMSV_9,
+	MTKCAM_SUBDEV_CAMSV_10,
+	MTKCAM_SUBDEV_CAMSV_11,
+	MTKCAM_SUBDEV_CAMSV_12,
+	MTKCAM_SUBDEV_CAMSV_13,
+	MTKCAM_SUBDEV_CAMSV_14,
+	MTKCAM_SUBDEV_CAMSV_15,
+#endif
 	MTKCAM_SUBDEV_CAMSV_END,
 	MTKCAM_SUBDEV_MRAW_START = MTKCAM_SUBDEV_CAMSV_END,
 	MTKCAM_SUBDEV_MRAW_0 = MTKCAM_SUBDEV_MRAW_START,
 	MTKCAM_SUBDEV_MRAW_1,
+	MTKCAM_SUBDEV_MRAW_2,
+	MTKCAM_SUBDEV_MRAW_3,
 	MTKCAM_SUBDEV_MRAW_END,
 	MTKCAM_SUBDEV_MAX = MTKCAM_SUBDEV_MRAW_END,
 };
 
+#define MTKCAM_MSTREAM_MAX 2
 #define MTKCAM_SUBDEV_RAW_MASK (1 << MTKCAM_SUBDEV_RAW_0| \
 				1 << MTKCAM_SUBDEV_RAW_1| \
 				1 << MTKCAM_SUBDEV_RAW_2)
-
 
 static inline int is_raw_subdev(unsigned char subdev_id)
 {
@@ -56,6 +70,21 @@ static inline int is_raw_subdev(unsigned char subdev_id)
 		subdev_id == MTKCAM_SUBDEV_RAW_1 ||
 		subdev_id == MTKCAM_SUBDEV_RAW_2);
 }
+
+static inline int is_camsv_subdev(unsigned char subdev_id)
+{
+	return (subdev_id >= MTKCAM_SUBDEV_CAMSV_START &&
+		subdev_id < MTKCAM_SUBDEV_CAMSV_END);
+}
+
+
+#ifdef ISP7_1
+static inline int is_mraw_subdev(unsigned char subdev_id)
+{
+	return (subdev_id >= MTKCAM_SUBDEV_MRAW_START &&
+		subdev_id < MTKCAM_SUBDEV_MRAW_END);
+}
+#endif
 
 enum mtkcam_pipe_dev {
 	MTKCAM_PIPE_RAW_A	= 0,
@@ -67,8 +96,22 @@ enum mtkcam_pipe_dev {
 	MTKCAM_PIPE_CAMSV_3,
 	MTKCAM_PIPE_CAMSV_4,
 	MTKCAM_PIPE_CAMSV_5,
+#ifdef ISP7_1
+	MTKCAM_PIPE_CAMSV_6,
+	MTKCAM_PIPE_CAMSV_7,
+	MTKCAM_PIPE_CAMSV_8,
+	MTKCAM_PIPE_CAMSV_9,
+	MTKCAM_PIPE_CAMSV_10,
+	MTKCAM_PIPE_CAMSV_11,
+	MTKCAM_PIPE_CAMSV_12,
+	MTKCAM_PIPE_CAMSV_13,
+	MTKCAM_PIPE_CAMSV_14,
+	MTKCAM_PIPE_CAMSV_15,
+#endif
 	MTKCAM_PIPE_MRAW_0,
 	MTKCAM_PIPE_MRAW_1,
+	MTKCAM_PIPE_MRAW_2,
+	MTKCAM_PIPE_MRAW_3,
 	MTKCAM_PIPE_MAX
 };
 
@@ -83,28 +126,16 @@ enum mtkcam_ipi_raw_video_id {
 	MTKCAM_IPI_RAW_RRZO,		/* RRZO_R1 */
 	MTKCAM_IPI_RAW_UFGO,		/* UFGO_R1 */
 	MTKCAM_IPI_RAW_YUVO_1,		/* YUVO_R1 */
-	MTKCAM_IPI_RAW_YUVBO_1,		/* YUVBO_R1 */
-	MTKCAM_IPI_RAW_YUVCO_1,		/* YUVCO_R1 */
 	MTKCAM_IPI_RAW_YUVO_2,		/* YUVO_R2 */
-	MTKCAM_IPI_RAW_YUVBO_2,		/* YUVBO_R2 */
-	MTKCAM_IPI_RAW_YUVCO_2,		/* YUVCO_R2 */
 	MTKCAM_IPI_RAW_YUVO_3,		/* YUVO_R3 */
-	MTKCAM_IPI_RAW_YUVBO_3,		/* YUVBO_R3 */
-	MTKCAM_IPI_RAW_YUVCO_3,		/* YUVCO_R3 */
 	MTKCAM_IPI_RAW_YUVO_4,		/* YUVO_R4 */
-	MTKCAM_IPI_RAW_YUVBO_4,		/* YUVBO_R4 */
-	MTKCAM_IPI_RAW_YUVCO_4,		/* YUVCO_R4 */
 	MTKCAM_IPI_RAW_YUVO_5,		/* YUVO_R5 */
-	MTKCAM_IPI_RAW_YUVBO_5,		/* YUVBO_R5 */
-	MTKCAM_IPI_RAW_YUVCO_5,		/* YUVCO_R5 */
 	MTKCAM_IPI_RAW_RZH1N2TO_2,	/* RZH1N2TO_R2 */
 	MTKCAM_IPI_RAW_DRZS4NO_1,	/* DRZS4NO_R1 */
 	MTKCAM_IPI_RAW_DRZS4NO_2,	/* DRZS4NO_R2 */
 	MTKCAM_IPI_RAW_DRZS4NO_3,	/* DRZS4NO_R3 */
 	MTKCAM_IPI_RAW_RZH1N2TO_3,	/* RZH1N2TO_R3 */
-	MTKCAM_IPI_RAW_RZH1N2TBO_3,	/* RZH1N2TBO_R3 */
 	MTKCAM_IPI_RAW_RZH1N2TO_1,	/* RZH1N2TO_R1 */
-	MTKCAM_IPI_RAW_RZH1N2TBO_1,	/* RZH1N2TBO_R1 */
 	MTKCAM_IPI_RAW_META_STATS_CFG,	/* All settings */
 	MTKCAM_IPI_RAW_META_STATS_0,	/* statistics */
 
@@ -121,16 +152,15 @@ enum mtkcam_ipi_raw_video_id {
 
 enum mtkcam_ipi_camsv_video_id {
 	MTKCAM_IPI_CAMSV_ID_UNKNOWN	= 0,
-	MTKCAM_IPI_CAMSV_MAIN_OUT = 0x30,	/* imgo */
+	MTKCAM_IPI_CAMSV_MAIN_OUT = MTKCAM_IPI_RAW_ID_MAX,	/* imgo */
 
 	MTKCAM_IPI_CAMSV_ID_MAX,
 };
 
 enum mtkcam_ipi_mraw_video_id {
 	MTKCAM_IPI_MRAW_ID_UNKNOWN	= 0,
-	MTKCAM_IPI_MRAW_MAIN_OUT,	/* imgo */
-	MTKCAM_IPI_MRAW_STATISTICS, /* all statistics */
-
+	MTKCAM_IPI_MRAW_META_STATS_CFG = MTKCAM_IPI_CAMSV_ID_MAX,
+	MTKCAM_IPI_MRAW_META_STATS_0,
 	MTKCAM_IPI_MRAW_ID_MAX,
 };
 
@@ -174,14 +204,35 @@ enum mtkcam_ipi_raw_path_control {
 	MTKCAM_IPI_IMGO_FULLY_PROCESSED = MTKCAM_IPI_IMGO_AFTER_LTM,
 };
 
+/* For LBIT_MODE G2 */
+enum mtkcam_ipi_sw_feature_control {
+	MTKCAM_IPI_SW_FEATURE_NORMAL		= 0,
+	/* TG direct link */
+	MTKCAM_IPI_SW_FEATURE_VHDR_STAGGER	= 1,
+	/* Stagger: multi or single exposure */
+	MTKCAM_IPI_SW_FEATURE_VHDR_MSTREAM	= 2,
+	/* Mstream: multi or single exposure */
+};
+
 enum mtkcam_ipi_hw_path_control {
-	MTKCAM_IPI_HW_PATH_ON_THE_FLY				= 0,  /* TG direct link */
-	MTKCAM_IPI_HW_PATH_ON_THE_FLY_M2M			= 1,  /* Mstream */
-	MTKCAM_IPI_HW_PATH_ON_THE_FLY_M2M_REINJECT		= 2,  /* On device tuning */
-	MTKCAM_IPI_HW_PATH_ON_THE_FLY_DCIF_STAGGER		= 3,  /* on the fly stagger */
-	MTKCAM_IPI_HW_PATH_OFFLINE_STAGGER			= 4,  /* offline stagger */
-	MTKCAM_IPI_HW_PATH_OFFLINE_DCIF_STAGGER			= 5,  /* direct couple stagger */
-	MTKCAM_IPI_HW_PATH_OFFLINE_M2M				= 6,  /* SW trigger rawi */
+	MTKCAM_IPI_HW_PATH_ON_THE_FLY			= 0,
+	/* TG direct link */
+	MTKCAM_IPI_HW_PATH_ON_THE_FLY_M2M		= 1,
+	/* On device tuning */
+	MTKCAM_IPI_HW_PATH_ON_THE_FLY_MSTREAM_SE_NE	= 2,
+	/* Mstream */
+	MTKCAM_IPI_HW_PATH_ON_THE_FLY_MSTREAM_NE_SE	= 3,
+	/* Mstream */
+	MTKCAM_IPI_HW_PATH_ON_THE_FLY_DCIF_STAGGER	= 4,
+	/* on the fly stagger */
+	MTKCAM_IPI_HW_PATH_OFFLINE_STAGGER		= 5,
+	/* offline stagger */
+	MTKCAM_IPI_HW_PATH_OFFLINE_SRT_DCIF_STAGGER	= 6,
+	/* sw real time direct couple */
+	MTKCAM_IPI_HW_PATH_OFFLINE_M2M			= 7,
+	/* SW trigger rawi */
+	MTKCAM_IPI_HW_PATH_ON_THE_FLY_RAWB		= 8,
+	/* TG direct link, for RAW_BC or single B */
 };
 
 enum mtkcam_ipi_meta_valid_num_control {
@@ -195,7 +246,20 @@ enum mtkcam_ipi_meta_valid_num_control {
 	MTKCAM_IPI_FBCX_ACTSO,
 	MTKCAM_IPI_FBCX_PDO,
 	MTKCAM_IPI_FBCX_TNCSYO,
+	MTKCAM_IPI_FBCX_RZH1N2TO_R1,
+	MTKCAM_IPI_FBCX_RZH1N2TO_R2,
+	MTKCAM_IPI_FBCX_RZH1N2TO_R3,
 	MTKCAM_IPI_FBCX_LAST,
+};
+
+enum {
+	BIN_AUTO	= 0,
+	BIN_OFF		= BIN_AUTO,
+	BIN_ON		= (1 << 0),
+	CBN_2X2_ON	= (1 << 4),
+	CBN_3X3_ON	= (1 << 5),
+	CBN_4X4_ON	= (1 << 6),
+	QBND_ON		= (1 << 8)
 };
 
 #endif /* __MTKCAM_DEFS_H */

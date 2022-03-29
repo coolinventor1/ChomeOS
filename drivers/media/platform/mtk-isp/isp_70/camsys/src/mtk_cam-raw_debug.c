@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 //
-// Copyright (c) 2021 MediaTek Inc.
+// Copyright (c) 2019 MediaTek Inc.
 
 #include <linux/device.h>
 #include <linux/io.h>
@@ -73,12 +73,12 @@ struct buffered_logger {
 	(logger)->size = 0;			\
 })
 
-static __printf(2, 3)
 #define INIT_LOGGER_ALWAYS(logger, dev)		\
 	_INIT_LOGGER(logger, dev, mtk_cam_log_handle_info)
 #define INIT_LOGGER_LIMITED(logger, dev)	\
 	_INIT_LOGGER(logger, dev, mtk_cam_log_handle_limited)
 
+static __printf(2, 3)
 void mtk_cam_log_set_prefix(struct buffered_logger *log, const char *fmt, ...)
 {
 	va_list args;
@@ -348,9 +348,18 @@ void mtk_cam_set_topdebug_rdyreq(struct device *dev,
 {
 	u32 val = event << 16 | 0xa << 12;
 
+#ifdef ISP7_1
+	writel(val, base + REG_CTL_DBG_SET);
+	writel(event, base + REG_CTL_DBG_SET2);
+	writel(val, yuvbase + REG_CTL_DBG_SET);
+	dev_info(dev, "set CAMCTL_DBG_SET2/CAMCTL_DBG_SET (RAW/YUV) 0x%08x/0x%08x\n",
+		event, val);
+#else
 	writel(val, base + REG_CTL_DBG_SET);
 	writel(val, yuvbase + REG_CTL_DBG_SET);
-	dev_info(dev, "set CAMCTL_DBG_SET 0x%08x\n", val);
+	dev_info(dev, "set CAMCTL_DBG_SET (RAW) 0x%08x\n",
+		event, val);
+#endif
 }
 
 void mtk_cam_dump_topdebug_rdyreq(struct device *dev,

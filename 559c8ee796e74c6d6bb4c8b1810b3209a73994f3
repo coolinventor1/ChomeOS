@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "073f5bdb_465f647b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-03-29T18:14:23Z",
+      "side": 1,
+      "message": "LGTM and works fine for me on Volteer. Just a note: this is actually a fix-up for manatee\u0027s out-of-tree patch 0003-CHROMIUM-kvm-IO-APIC-support-for-120-input-lines.patch which turns out to be buggy, so isn\u0027t it better to add this fix to that patch itself?",
+      "revId": "559c8ee796e74c6d6bb4c8b1810b3209a73994f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

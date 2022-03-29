@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0 */
-// Copyright (c) 2021 MediaTek Inc.
+// Copyright (c) 2019 MediaTek Inc.
 
 #ifndef __MTK_CAM_SENINF_IF_H__
 #define __MTK_CAM_SENINF_IF_H__
@@ -18,6 +18,9 @@ int mtk_cam_seninf_calc_pixelrate(struct device *dev, s64 width, s64 height, s64
 				  s64 vblank, int fps_n, int fps_d, s64 sensor_pixel_rate);
 
 int mtk_cam_seninf_dump(struct v4l2_subdev *sd);
+
+int mtk_cam_seninf_check_timeout(struct v4l2_subdev *sd, u64 time_waited);
+
 
 /**
  * struct mtk_cam_seninf_mux_setting - mux setting change setting
@@ -80,4 +83,9 @@ struct mtk_seninf_sof_notify_param {
 void
 mtk_cam_seninf_sof_notify(struct mtk_seninf_sof_notify_param *param);
 
+unsigned int
+mtk_cam_seninf_get_vc_feature(struct v4l2_subdev *sd, unsigned int pad);
+
+void
+mtk_cam_seninf_set_secure(struct v4l2_subdev *sd, int enable, unsigned int SecInfo_addr);
 #endif

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 //
-// Copyright (c) 2021 MediaTek Inc.
+// Copyright (c) 2019 MediaTek Inc.
 
 #include <linux/clk.h>
 #include <linux/component.h>
@@ -19,12 +19,22 @@
 #include <media/v4l2-ioctl.h>
 #include <media/v4l2-subdev.h>
 
+#include <soc/mediatek/smi.h>
+
 #include "mtk_cam.h"
-#include "mtk_cam-pm.h"
+#include "mtk_cam-feature.h"
+#include "mtk_cam_pm.h"
 #include "mtk_cam-pool.h"
-#include "mtk_cam-sv-regs.h"
+
+#ifdef ISP7_1
+#include "mtk_cam-sv-regs_ISP7_1.h"
+#else //MT8195
+#include "mtk_cam-sv-regs_ISP7_0.h"
+#endif
+
 #include "mtk_cam-sv.h"
-#include "mtk_cam-v4l2.h"
+#include "mtk_camera-v4l2-controls.h"
+#include "mtk_camera-videodev2.h"
 
 #ifdef CONFIG_MTK_SMI_EXT
 #include "smi_public.h"
@@ -35,106 +45,125 @@
 #include "mach/pseudo_m4u.h"
 #endif
 
+#ifdef CAMSYS_TF_DUMP_71_1
+#include <dt-bindings/memory/mt6983-larb-port.h>
+#include "iommu_debug.h"
+#endif
+
 #define MTK_CAMSV_STOP_HW_TIMEOUT			(33 * USEC_PER_MSEC)
 
 
 static const struct of_device_id mtk_camsv_of_ids[] = {
-	{.compatible = "mediatek,mt8195-camsv",},
+
+	{.compatible = "mediatek,camsv",},
 	{}
 };
 MODULE_DEVICE_TABLE(of, mtk_camsv_of_ids);
 
-#define MAX_NUM_CAMSV_CLOCKS 6
-#define LARB13_PORT_SIZE 12
-#define LARB14_PORT_SIZE 6
+static void mtk_camsv_register_iommu_tf_callback(struct mtk_camsv_device *sv)
+{
+#ifdef CAMSYS_TF_DUMP_71_1
+	dev_dbg(sv->dev, "%s : sv->id:%d\n", __func__, sv->id);
 
-
-struct sv_resource {
-	char *clock[MAX_NUM_CAMSV_CLOCKS];
-};
-
-static const struct sv_resource sv_resources[] = {
-	[CAMSV_0] = {
-		.clock = {"camsys_larb13_cgpdn", "camsys_larb14_cgpdn",
-			"camsys_gcamsva_cgpdn", "camsys_camsv_top_cgpdn",
-			"camsys_camsv_cq_cgpdn", "topckgen_top_muxcamtm"},
-	},
-	[CAMSV_1] = {
-		.clock = {"camsys_larb13_cgpdn", "camsys_larb14_cgpdn",
-			"camsys_gcamsva_cgpdn", "camsys_camsv_top_cgpdn",
-			"camsys_camsv_cq_cgpdn", "topckgen_top_muxcamtm"},
-	},
-	[CAMSV_2] = {
-		.clock = {"camsys_larb13_cgpdn", "camsys_larb14_cgpdn",
-			"camsys_gcamsvb_cgpdn", "camsys_camsv_top_cgpdn",
-			"camsys_camsv_cq_cgpdn", "topckgen_top_muxcamtm"},
-	},
-	[CAMSV_3] = {
-		.clock = {"camsys_larb13_cgpdn", "camsys_larb14_cgpdn",
-			"camsys_gcamsvb_cgpdn", "camsys_camsv_top_cgpdn",
-			"camsys_camsv_cq_cgpdn", "topckgen_top_muxcamtm"},
-	},
-	[CAMSV_4] = {
-		.clock = {"camsys_larb13_cgpdn", "camsys_larb14_cgpdn",
-			"camsys_gcamsvc_cgpdn", "camsys_camsv_top_cgpdn",
-			"camsys_camsv_cq_cgpdn", "topckgen_top_muxcamtm"},
-	},
-	[CAMSV_5] = {
-		.clock = {"camsys_larb13_cgpdn", "camsys_larb14_cgpdn",
-			"camsys_gcamsvc_cgpdn", "camsys_camsv_top_cgpdn",
-			"camsys_camsv_cq_cgpdn", "topckgen_top_muxcamtm"},
-	},
-};
-
-#ifdef CONFIG_MTK_SMI_EXT
-static const char *larb13_port_name[LARB13_PORT_SIZE] = {
-	"mrawi_mdp",
-	"mrawo0_mdp",
-	"mrawo1_mdp",
-	"camsv1_mdp",
-	"camsv2_mdp",
-	"camsv3_mdp",
-	"camsv4_mdp",
-	"camsv5_mdp",
-	"camsv6_mdp",
-	"ccui_mdp",
-	"ccuo_mdp",
-	"fake_mdp"
-};
-
-static const char *larb14_port_name[LARB14_PORT_SIZE] = {
-	"mrawi_disp",
-	"mrawo0_disp",
-	"mrawo1_disp",
-	"camsv0_disp",
-	"ccui_disp",
-	"ccuo_disp"
-};
+	switch (sv->id) {
+	case CAMSV_0:
+		mtk_iommu_register_fault_callback(M4U_PORT_L13_CAM1_GCAMSV_A_IMGO_1,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_1:
+		mtk_iommu_register_fault_callback(M4U_PORT_L13_CAM1_GCAMSV_A_IMGO_2,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_2:
+		mtk_iommu_register_fault_callback(M4U_PORT_L14_CAM1_GCAMSV_B_IMGO_1,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_3:
+		mtk_iommu_register_fault_callback(M4U_PORT_L14_CAM1_GCAMSV_B_IMGO_2,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_4:
+		mtk_iommu_register_fault_callback(M4U_PORT_L13_CAM1_GCAMSV_C_IMGO_1,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_5:
+		mtk_iommu_register_fault_callback(M4U_PORT_L13_CAM1_GCAMSV_C_IMGO_2,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_6:
+		mtk_iommu_register_fault_callback(M4U_PORT_L14_CAM1_GCAMSV_D_IMGO_1,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_7:
+		mtk_iommu_register_fault_callback(M4U_PORT_L14_CAM1_GCAMSV_D_IMGO_2,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_8:
+		mtk_iommu_register_fault_callback(M4U_PORT_L13_CAM1_GCAMSV_E_IMGO_1,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_9:
+		mtk_iommu_register_fault_callback(M4U_PORT_L13_CAM1_GCAMSV_E_IMGO_2,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_10:
+		mtk_iommu_register_fault_callback(M4U_PORT_L14_CAM1_GCAMSV_F_IMGO_1,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_11:
+		mtk_iommu_register_fault_callback(M4U_PORT_L14_CAM1_GCAMSV_F_IMGO_2,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_12:
+		mtk_iommu_register_fault_callback(M4U_PORT_L13_CAM1_GCAMSV_G_IMGO_1,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_13:
+		mtk_iommu_register_fault_callback(M4U_PORT_L13_CAM1_GCAMSV_G_IMGO_2,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_14:
+		mtk_iommu_register_fault_callback(M4U_PORT_L14_CAM1_GCAMSV_H_IMGO_1,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	case CAMSV_15:
+		mtk_iommu_register_fault_callback(M4U_PORT_L14_CAM1_GCAMSV_H_IMGO_2,
+			mtk_camsv_translation_fault_callback, (void *)sv, false);
+		break;
+	}
 #endif
-
-static const int larb13_support_port_map[LARB13_PORT_SIZE] = {
-	false,	 /* MRAWI */
-	false,	 /* MRAWO0 */
-	false,	 /* MRAWO1 */
-	true,	 /* CAMSV1 */
-	true,	 /* CAMSV2 */
-	true,	 /* CAMSV3 */
-	true,	 /* CAMSV4 */
-	true,	 /* CAMSV5 */
-	true,	 /* CAMSV6 */
-	false,	 /* CCUI */
-	false,	 /* CCUO */
-	false,	 /* FAKE */
 };
 
-static const int larb14_support_port_map[LARB14_PORT_SIZE] = {
-	false,	 /* MRAWI */
-	false,	 /* MRAWO0 */
-	false,	 /* MRAWO1 */
-	true,	 /* CAMSV0 */
-	false,	 /* CCUI */
-	false,	 /* CCUO */
-};
+#ifdef CAMSYS_TF_DUMP_71_1
+int mtk_camsv_translation_fault_callback(int port, dma_addr_t mva, void *data)
+{
+	struct mtk_camsv_device *sv_dev = (struct mtk_camsv_device *)data;
+
+	dev_info(sv_dev->dev, "mod_en:0x%x fmt_sel:0x%x imgo_fbc_ctrl1:0x%x imgo_fbc_ctrl2:0x%x",
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_MODULE_EN),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_FMT_SEL),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_FBC_IMGO_CTL1),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_FBC_IMGO_CTL2));
+
+	dev_info(sv_dev->dev, "tg_sen_mode:0x%x tg_vf_con:0x%x tg_path_cfg:0x%x tg_grab_pxl:0x%x tg_grab_lin:0x%x",
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_TG_SEN_MODE),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_TG_VF_CON),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_TG_PATH_CFG),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_TG_SEN_GRAB_PXL),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_TG_SEN_GRAB_LIN));
+
+	dev_info(sv_dev->dev, "imgo_xsize:0x%x imgo_ysize:0x%x imgo_stride:0x%x imgo_addr:0x%x_%x imgo_ofst_addr:0x%x_%x",
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_IMGO_XSIZE),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_IMGO_YSIZE),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_IMGO_STRIDE),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_IMGO_BASE_ADDR_MSB),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_IMGO_BASE_ADDR),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_IMGO_OFST_ADDR_MSB),
+		readl_relaxed(sv_dev->base_inner + REG_CAMSV_IMGO_OFST_ADDR));
+
+	return 0;
+}
+#endif
 
 static const struct v4l2_mbus_framefmt sv_mfmt_default = {
 	.code = MEDIA_BUS_FMT_SBGGR10_1X10,
@@ -251,7 +280,7 @@ static int mtk_camsv_try_fmt(struct v4l2_subdev *sd,
 				node->desc.name, node->desc.num_fmts);
 		for (i = 0; i < node->desc.num_fmts; i++) {
 			img_fmt = mtk_cam_get_img_fmt(
-				node->desc.fmts[i].fmt.pix_mp.pixelformat);
+				node->desc.fmts[i].vfmt.fmt.pix_mp.pixelformat);
 			dev_dbg(sv->cam_dev,
 				"try format sensor_fmt 0x%x img_fmt 0x%x",
 				sensor_fmt, img_fmt);
@@ -277,7 +306,7 @@ static struct v4l2_mbus_framefmt *get_sv_fmt(struct mtk_camsv_pipeline *pipe,
 	return &pipe->cfg[padid].mbus_fmt;
 }
 
-static int mtk_camsv_set_fmt(struct v4l2_subdev *sd,
+static int mtk_camsv_call_set_fmt(struct v4l2_subdev *sd,
 			  struct v4l2_subdev_pad_config *cfg,
 			  struct v4l2_subdev_format *fmt)
 {
@@ -286,9 +315,15 @@ static int mtk_camsv_set_fmt(struct v4l2_subdev *sd,
 	struct mtk_camsv *sv = pipe->sv;
 	struct v4l2_mbus_framefmt *mf;
 
-	if (!sd || !cfg) {
-		dev_dbg(sv->cam_dev, "%s: Required sd(%p), cfg(%p)\n",
-			__func__, sd, cfg);
+	if (!sd || !fmt) {
+		dev_dbg(sv->cam_dev, "%s: Required sd(%p), fmt(%p)\n",
+			__func__, sd, fmt);
+		return -EINVAL;
+	}
+
+	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY && !cfg) {
+		dev_dbg(sv->cam_dev, "%s: Required sd(%p), cfg(%p) for FORMAT_TRY\n",
+					__func__, sd, cfg);
 		return -EINVAL;
 	}
 
@@ -302,6 +337,66 @@ static int mtk_camsv_set_fmt(struct v4l2_subdev *sd,
 			"sd:%s pad:%d set format w/h/code %d/%d/0x%x\n",
 			sd->name, fmt->pad, mf->width, mf->height, mf->code);
 	}
+
+	return 0;
+}
+
+int mtk_camsv_call_pending_set_fmt(struct v4l2_subdev *sd,
+				 struct v4l2_subdev_format *fmt)
+{
+	struct mtk_camsv_pipeline *pipe =
+		container_of(sd, struct mtk_camsv_pipeline, subdev);
+	struct mtk_cam_device *cam = dev_get_drvdata(pipe->sv->cam_dev);
+
+	/* We only allow V4L2_SUBDEV_FORMAT_ACTIVE for pending set fmt */
+	if (fmt->which != V4L2_SUBDEV_FORMAT_ACTIVE) {
+		dev_info(cam->dev,
+			"%s:pipe(%d):pad(%d): only allow V4L2_SUBDEV_FORMAT_ACTIVE\n",
+			__func__, pipe->id, fmt->pad);
+		return -EINVAL;
+	}
+
+	return mtk_camsv_call_set_fmt(sd, NULL, fmt);
+}
+
+static int mtk_camsv_set_fmt(struct v4l2_subdev *sd,
+			  struct v4l2_subdev_pad_config *cfg,
+			  struct v4l2_subdev_format *fmt)
+{
+	struct media_request *req;
+	struct mtk_cam_request *cam_req;
+	struct mtk_cam_request_stream_data *stream_data;
+
+	struct mtk_camsv_pipeline *pipe =
+		container_of(sd, struct mtk_camsv_pipeline, subdev);
+	struct mtk_cam_device *cam = dev_get_drvdata(pipe->sv->cam_dev);
+
+	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
+		return mtk_camsv_call_set_fmt(sd, cfg, fmt);
+
+	/* if the pipeline is streaming, pending the change */
+	if (!sd->entity.stream_count)
+		return mtk_camsv_call_set_fmt(sd, cfg, fmt);
+
+	if (fmt->request_fd <= 0)
+		return -EINVAL;
+
+	req = media_request_get_by_fd(&cam->media_dev, fmt->request_fd);
+	if (req) {
+		cam_req = to_mtk_cam_req(req);
+		dev_info(cam->dev, "sd:%s pad:%d pending success, req fd(%d)\n",
+			sd->name, fmt->pad, fmt->request_fd);
+	} else {
+		dev_info(cam->dev, "sd:%s pad:%d pending failed, req fd(%d) invalid\n",
+			sd->name, fmt->pad, fmt->request_fd);
+		return -EINVAL;
+	}
+
+	stream_data = mtk_cam_req_get_s_data_no_chk(cam_req, pipe->id, 0);
+	stream_data->pad_fmt_update |= (1 << fmt->pad);
+	stream_data->pad_fmt[fmt->pad] = *fmt;
+
+	media_request_put(req);
 
 	return 0;
 }
@@ -366,7 +461,11 @@ static const struct v4l2_subdev_video_ops mtk_camsv_subdev_video_ops = {
 };
 
 static const struct v4l2_subdev_pad_ops mtk_camsv_subdev_pad_ops = {
+#ifdef ISP7_1
+	.link_validate = mtk_cam_link_validate,
+#else
 	.link_validate = v4l2_subdev_link_validate_default,
+#endif
 	.init_cfg = mtk_camsv_init_cfg,
 	.set_fmt = mtk_camsv_set_fmt,
 	.get_fmt = mtk_camsv_get_fmt,
@@ -403,117 +502,117 @@ static const struct v4l2_ioctl_ops mtk_camsv_v4l2_vcap_ioctl_ops = {
 	.vidioc_unsubscribe_event = v4l2_event_unsubscribe,
 };
 
-static const struct v4l2_format sv_stream_out_fmts[] = {
+static const struct mtk_cam_format_desc sv_stream_out_fmts[] = {
 	/* This is a default image format */
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_MTISP_SBGGR10,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_SBGGR8,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_MTISP_SBGGR12,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_MTISP_SBGGR14,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_SGBRG8,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_MTISP_SGBRG10,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_MTISP_SGBRG12,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_MTISP_SGBRG14,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_SGRBG8,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_MTISP_SGRBG10,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_MTISP_SGRBG12,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_MTISP_SGRBG14,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_SRGGB8,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_MTISP_SRGGB10,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_MTISP_SRGGB12,
 		},
 	},
 	{
-		.fmt.pix_mp = {
-			.width = IMG_MAX_WIDTH,
-			.height = IMG_MAX_HEIGHT,
+		.vfmt.fmt.pix_mp = {
+			.width = SV_IMG_MAX_WIDTH,
+			.height = SV_IMG_MAX_HEIGHT,
 			.pixelformat = V4L2_PIX_FMT_MTISP_SRGGB14,
 		},
 	},
@@ -540,10 +639,10 @@ mtk_cam_dev_node_desc sv_capture_queues[] = {
 			.index = 0,
 			.type = V4L2_FRMSIZE_TYPE_CONTINUOUS,
 			.stepwise = {
-				.max_width = IMG_MAX_WIDTH,
-				.min_width = IMG_MIN_WIDTH,
-				.max_height = IMG_MAX_HEIGHT,
-				.min_height = IMG_MIN_HEIGHT,
+				.max_width = SV_IMG_MAX_WIDTH,
+				.min_width = SV_IMG_MIN_WIDTH,
+				.max_height = SV_IMG_MAX_HEIGHT,
+				.min_height = SV_IMG_MIN_HEIGHT,
 				.step_height = 1,
 				.step_width = 1,
 			},
@@ -557,11 +656,78 @@ static const char *sv_capture_queue_names[CAMSV_PIPELINE_NUM][MTK_CAMSV_TOTAL_CA
 	{"mtk-cam camsv-2 main-stream"},
 	{"mtk-cam camsv-3 main-stream"},
 	{"mtk-cam camsv-4 main-stream"},
-	{"mtk-cam camsv-5 main-stream"}
+	{"mtk-cam camsv-5 main-stream"},
+#ifdef ISP7_1
+	{"mtk-cam camsv-6 main-stream"},
+	{"mtk-cam camsv-7 main-stream"},
+#endif
 };
+
+static int reset_msgfifo(struct mtk_camsv_device *dev)
+{
+	atomic_set(&dev->is_fifo_overflow, 0);
+	return kfifo_init(&dev->msg_fifo, dev->msg_buffer, dev->fifo_size);
+}
+
+static int push_msgfifo(struct mtk_camsv_device *dev,
+			struct mtk_camsys_irq_info *info)
+{
+	int len;
+
+	if (unlikely(kfifo_avail(&dev->msg_fifo) < sizeof(*info))) {
+		atomic_set(&dev->is_fifo_overflow, 1);
+		return -1;
+	}
+
+	len = kfifo_in(&dev->msg_fifo, info, sizeof(*info));
+	WARN_ON(len != sizeof(*info));
+
+	return 0;
+}
 
 void sv_reset(struct mtk_camsv_device *dev)
 {
+#ifdef ISP7_1
+	int sw_ctl;
+	int ret;
+
+	dev_dbg(dev->dev, "%s camsv_id:%d\n", __func__, dev->id);
+
+	writel(0, dev->base + REG_CAMSV_SW_CTL);
+	writel(1, dev->base + REG_CAMSV_SW_CTL);
+	wmb(); /* make sure committed */
+
+	ret = readx_poll_timeout(readl, dev->base + REG_CAMSV_SW_CTL, sw_ctl,
+				 sw_ctl & 0x2,
+				 1 /* delay, us */,
+				 100000 /* timeout, us */);
+	if (ret < 0) {
+		dev_info(dev->dev, "%s: timeout\n", __func__);
+
+		dev_info(dev->dev,
+			 "tg_sen_mode: 0x%x, ctl_en: 0x%x, ctl_sw_ctl:0x%x, frame_no:0x%x\n",
+			 readl(dev->base + REG_CAMSV_TG_SEN_MODE),
+			 readl(dev->base + REG_CAMSV_MODULE_EN),
+			 readl(dev->base + REG_CAMSV_SW_CTL),
+			 readl(dev->base + REG_CAMSV_FRAME_SEQ_NO)
+			);
+
+		//mtk_smi_dbg_hang_detect("camsys-camsv");
+
+		goto RESET_FAILURE;
+	}
+
+	/* hw issue: second channel dma's ck/rst not refer to its own status */
+	/* for above reason, merely do fbc reset rather than do hw reset */
+	/* writel(4, dev->base + REG_CAMSV_SW_CTL); */
+	writel(0x100, dev->base + REG_CAMSV_FBC_IMGO_CTL1);
+
+	writel(0, dev->base + REG_CAMSV_SW_CTL);
+	wmb(); /* make sure committed */
+
+RESET_FAILURE:
+	return;
+#else //mt8195
 	unsigned long end = jiffies + msecs_to_jiffies(100);
 
 	dev_dbg(dev->dev, "%s\n", __func__);
@@ -569,6 +735,7 @@ void sv_reset(struct mtk_camsv_device *dev)
 	writel_relaxed(0, dev->base + REG_CAMSV_SW_CTL);
 	writel_relaxed(1, dev->base + REG_CAMSV_SW_CTL);
 	wmb(); /* TBC */
+
 
 	while (time_before(jiffies, end)) {
 		if (readl(dev->base + REG_CAMSV_SW_CTL) & 0x2) {
@@ -590,6 +757,7 @@ void sv_reset(struct mtk_camsv_device *dev)
 	}
 
 	dev_dbg(dev->dev, "reset hw timeout\n");
+#endif //#ifdef ISP7_1
 }
 
 int mtk_cam_sv_pipeline_config(
@@ -605,7 +773,7 @@ int mtk_cam_sv_pipeline_config(
 	if (ctx->streaming) {
 		for (i = 0; i < ARRAY_SIZE(sv->devs); i++)
 			if (sv_pipe->enabled_sv & 1<<i)
-				pm_runtime_put(sv->devs[i]);
+				pm_runtime_put_sync(sv->devs[i]);
 	}
 
 	ret = mtk_cam_sv_select(sv_pipe, cfg_in_param);
@@ -625,7 +793,7 @@ int mtk_cam_sv_pipeline_config(
 			dev_driver_string(sv->devs[i]));
 		for (i = i-1; i >= 0; i--)
 			if (sv_pipe->enabled_sv & 1<<i)
-				pm_runtime_put(sv->devs[i]);
+				pm_runtime_put_sync(sv->devs[i]);
 		return ret;
 	}
 
@@ -685,6 +853,32 @@ unsigned int mtk_cam_sv_format_sel(unsigned int pixel_fmt)
 	}
 
 	return fmt.Raw;
+}
+
+unsigned int mtk_cam_sv_pak_sel(unsigned int tg_fmt,
+	unsigned int pixel_mode)
+{
+	union CAMSV_PAK pak;
+
+	pak.Raw = 0;
+
+	switch (tg_fmt) {
+	case SV_TG_FMT_RAW8:
+		pak.Bits.PAK_MODE = 128;
+		break;
+	case SV_TG_FMT_RAW10:
+		pak.Bits.PAK_MODE = 129;
+		break;
+	case SV_TG_FMT_RAW12:
+		pak.Bits.PAK_MODE = 130;
+		break;
+	default:
+		break;
+	}
+
+	pak.Bits.PAK_DBL_MODE = pixel_mode;
+
+	return pak.Raw;
 }
 
 unsigned int mtk_cam_sv_xsize_cal(struct mtkcam_ipi_input_param *cfg_in_param)
@@ -761,13 +955,22 @@ int mtk_cam_sv_tg_config(struct mtk_camsv_device *dev, struct mtkcam_ipi_input_p
 			CAMSV_TG_SUB_PERIOD, SOF_PERIOD, cfg_in_param->subsample);
 	}
 
-	if (dev->pipeline->stag_en) {
+	if (dev->pipeline->hw_scen &
+		MTK_CAMSV_SUPPORTED_STAGGER_SCENARIO) {
+	#ifdef ISP7_1
+		if (dev->pipeline->exp_order == 0) {
+	#else //MT8195
 		if (dev->id == 0) {
+	#endif
 			CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_SEN_MODE,
 				CAMSV_TG_SEN_MODE, STAGGER_EN, 0);
 			CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_PATH_CFG,
 				CAMSV_TG_PATH_CFG, SUB_SOF_SRC_SEL, 0);
+	#ifdef ISP7_1
+		} else {
+	#else //MT8195
 		} else if (dev->id == 1) {
+	#endif
 			CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_SEN_MODE,
 				CAMSV_TG_SEN_MODE, STAGGER_EN, 1);
 			CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_PATH_CFG,
@@ -836,6 +1039,15 @@ int mtk_cam_sv_top_config(
 	struct mtk_camsv_device *dev,
 	struct mtkcam_ipi_input_param *cfg_in_param)
 {
+
+#ifdef ISP7_1
+	unsigned int int_en = (SV_INT_EN_TG_ERR_INT_EN |
+							SV_INT_EN_TG_GBERR_INT_EN |
+							SV_INT_EN_TG_SOF_INT_EN |
+							SV_INT_EN_SW_PASS1_DON_INT_EN |
+							SV_INT_EN_DMA_ERR_INT_EN);
+	union CAMSV_PAK pak;
+#else //MT8195
 	unsigned int int_en = (SV_INT_EN_VS1_INT_EN |
 							SV_INT_EN_TG_ERR_INT_EN |
 							SV_INT_EN_TG_GBERR_INT_EN |
@@ -844,6 +1056,7 @@ int mtk_cam_sv_top_config(
 							SV_INT_EN_SW_PASS1_DON_INT_EN |
 							SV_INT_EN_DMA_ERR_INT_EN |
 							SV_INT_EN_IMGO_OVERR_INT_EN);
+#endif
 	union CAMSV_FMT_SEL fmt;
 	int ret = 0;
 
@@ -855,15 +1068,23 @@ int mtk_cam_sv_top_config(
 		CAMSV_MODULE_EN, TG_EN, 1);
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
 		CAMSV_MODULE_EN, DB_EN, 0);
+#ifdef ISP7_1
+	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
+		CAMSV_MODULE_EN, DB_LOAD_SRC, SV_DB_SRC_SUB_SOF);
+#else //MT8195
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
 		CAMSV_MODULE_EN, DB_LOAD_SRC, SV_DB_SRC_SOF);
-	if (dev->pipeline->stag_en) {
+	if ((dev->pipeline->hw_scen &
+		(1 << MTKCAM_IPI_HW_PATH_ON_THE_FLY_DCIF_STAGGER)) ||
+		(dev->pipeline->hw_scen &
+		(1 << MTKCAM_IPI_HW_PATH_OFFLINE_SRT_DCIF_STAGGER))) {
 		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
 			CAMSV_MODULE_EN, DB_LOAD_SRC, SV_DB_SRC_SUB_SOF);
 	} else {
 		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
 			CAMSV_MODULE_EN, DB_LOAD_SRC, SV_DB_SRC_SUB_SOF);
 	}
+#endif
 
 	/* central sub en */
 	if (cfg_in_param->subsample > 0)
@@ -877,7 +1098,10 @@ int mtk_cam_sv_top_config(
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_DCIF_SET,
 		CAMSV_DCIF_SET, MASK_DB_LOAD, 0);
 
-	if (dev->pipeline->stag_en) {
+	if ((dev->pipeline->hw_scen &
+		(1 << MTKCAM_IPI_HW_PATH_ON_THE_FLY_DCIF_STAGGER)) ||
+		(dev->pipeline->hw_scen &
+		(1 << MTKCAM_IPI_HW_PATH_OFFLINE_SRT_DCIF_STAGGER))) {
 		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_DCIF_SET,
 			CAMSV_DCIF_SET, FOR_DCIF_SUBSAMPLE_EN, 1);
 		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_DCIF_SET,
@@ -908,7 +1132,19 @@ int mtk_cam_sv_top_config(
 			CAMSV_MODULE_EN, DOWN_SAMPLE_PERIOD, cfg_in_param->subsample);
 	}
 
+	/* pak */
 	fmt.Raw = cfg_in_param->fmt;
+
+#ifdef ISP7_1
+	pak.Raw = mtk_cam_sv_pak_sel(fmt.Bits.TG1_FMT, cfg_in_param->pixel_mode);
+	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
+		CAMSV_MODULE_EN, PAK_EN, 1);
+	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
+		CAMSV_MODULE_EN, PAK_SEL, 0);
+	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_PAK_CON,
+		CAMSV_PAK_CON, PAK_IN_BIT, 14);
+	CAMSV_WRITE_REG(dev->base + REG_CAMSV_PAK, pak.Raw);
+#else //MT8195
 	switch (fmt.Bits.TG1_FMT) {
 	case SV_TG_FMT_RAW8:
 		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
@@ -945,11 +1181,14 @@ int mtk_cam_sv_top_config(
 		ret = -1;
 		goto EXIT;
 	}
+#endif //#ifdef ISP7_1
 
 	/* ufe disable */
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
 		CAMSV_MODULE_EN, UFE_EN, 0);
 
+#ifdef ISP7_1
+#else //MT8195
 	/* pixel mode */
 	switch (cfg_in_param->pixel_mode) {
 	case 0:
@@ -973,6 +1212,7 @@ int mtk_cam_sv_top_config(
 		ret = -1;
 		goto EXIT;
 	}
+#endif //#ifdef ISP7_1
 
 	/* dma performance */
 	CAMSV_WRITE_REG(dev->base + REG_CAMSV_SPECIAL_FUN_EN, 0x4000000);
@@ -984,7 +1224,9 @@ EXIT:
 int mtk_cam_sv_dmao_config(
 	struct mtk_camsv_device *top_dev,
 	struct mtk_camsv_device *sub_dev,
-	struct mtkcam_ipi_input_param *cfg_in_param)
+	struct mtkcam_ipi_input_param *cfg_in_param,
+	int hw_scen,
+	int raw_imgo_stride)
 {
 	int ret = 0;
 	unsigned int stride;
@@ -997,16 +1239,41 @@ int mtk_cam_sv_dmao_config(
 	CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_STRIDE,
 		mtk_cam_sv_xsize_cal(cfg_in_param));
 
-	dev_info(sub_dev->dev, "xsize:%d\n",
-		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_XSIZE));
-	dev_info(sub_dev->dev, "ysize:%d\n",
-		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_YSIZE));
-	dev_info(sub_dev->dev, "stride:%d\n",
+	dev_info(sub_dev->dev, "xsize:%d ysize:%d stride:%d\n",
+		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_XSIZE),
+		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_YSIZE),
 		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_STRIDE));
 
 	/* imgo crop */
 	CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CROP, 0);
 
+#ifdef ISP7_1
+	/* check raw's imgo stride */
+	if (hw_scen & MTK_CAMSV_SUPPORTED_SPECIAL_HW_SCENARIO) {
+		if (raw_imgo_stride > mtk_cam_sv_xsize_cal(cfg_in_param)) {
+			dev_info(sub_dev->dev, "Special feature:0x%x, raw/sv stride = %d(THIS)/%d\n",
+				hw_scen, raw_imgo_stride, mtk_cam_sv_xsize_cal(cfg_in_param));
+			CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_STRIDE,
+				raw_imgo_stride);
+		}
+	}
+
+	/* imgo con */
+	if (sub_dev->id >= 0 && sub_dev->id < 10) {
+		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON0, 0x10000300);
+		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON1, 0x00C00060);
+		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON2, 0x01800120);
+		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON3, 0x020001A0);
+		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON4, 0x012000C0);
+	} else {
+		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON0, 0x10000080);
+		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON1, 0x00200010);
+		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON2, 0x00400030);
+		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON3, 0x00550045);
+		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON4, 0x00300020);
+	}
+
+#else //MT8195
 	/* imgo stride */
 	stride = CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_STRIDE);
 	switch (cfg_in_param->pixel_mode) {
@@ -1071,6 +1338,7 @@ int mtk_cam_sv_dmao_config(
 		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON4, 0x00600040);
 		break;
 	}
+#endif //#ifdef ISP7_1
 
 EXIT:
 	return ret;
@@ -1099,21 +1367,62 @@ int mtk_cam_sv_tg_enable(
 	return ret;
 }
 
+int mtk_cam_sv_toggle_tg_db(struct mtk_camsv_device *dev)
+{
+	int val, val2;
+
+	val = CAMSV_READ_REG(dev->base_inner + REG_CAMSV_TG_PATH_CFG);
+	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_PATH_CFG,
+		CAMSV_TG_PATH_CFG, DB_LOAD_DIS, 1);
+
+	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_PATH_CFG,
+		CAMSV_TG_PATH_CFG, DB_LOAD_DIS, 0);
+	val2 = CAMSV_READ_REG(dev->base_inner + REG_CAMSV_TG_PATH_CFG);
+	dev_info(dev->dev, "%s 0x%x->0x%x\n", __func__, val, val2);
+
+	return 0;
+}
+
+int mtk_cam_sv_toggle_db(struct mtk_camsv_device *dev)
+{
+	int val, val2;
+
+	val = CAMSV_READ_REG(dev->base_inner + REG_CAMSV_MODULE_EN);
+	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
+		CAMSV_MODULE_EN, DB_EN, 0);
+
+	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
+		CAMSV_MODULE_EN, DB_EN, 1);
+	val2 = CAMSV_READ_REG(dev->base_inner + REG_CAMSV_MODULE_EN);
+	dev_info(dev->dev, "%s 0x%x->0x%x\n", __func__, val, val2);
+
+	return 0;
+}
+
 int mtk_cam_sv_top_enable(struct mtk_camsv_device *dev)
 {
 	int ret = 0;
 
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_CLK_EN,
 		CAMSV_CLK_EN, TG_DP_CK_EN, 1);
+#ifdef ISP7_1
+	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_CLK_EN,
+		CAMSV_CLK_EN, QBN_DP_CK_EN, 1);
+#endif
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_CLK_EN,
 		CAMSV_CLK_EN, PAK_DP_CK_EN, 1);
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_CLK_EN,
 		CAMSV_CLK_EN, IMGO_DP_CK_EN, 1);
 
+#ifdef ISP7_1
+	mtk_cam_sv_toggle_db(dev);
+	mtk_cam_sv_toggle_tg_db(dev);
+#else //MT8195
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
 		CAMSV_MODULE_EN, DB_EN, 0);
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
 		CAMSV_MODULE_EN, DB_EN, 1);
+#endif
 
 	dev_info(dev->dev, "%s FBC_IMGO_CTRL1/2:0x%x/0x%x\n",
 		__func__,
@@ -1121,9 +1430,10 @@ int mtk_cam_sv_top_enable(struct mtk_camsv_device *dev)
 		CAMSV_READ_REG(dev->base + REG_CAMSV_FBC_IMGO_CTL2));
 
 	if (CAMSV_READ_BITS(dev->base + REG_CAMSV_TG_SEN_MODE,
-		CAMSV_TG_SEN_MODE, CMOS_EN))
+		CAMSV_TG_SEN_MODE, CMOS_EN) && dev->is_enqueued) {
 		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_VF_CON,
 			CAMSV_TG_VF_CON, VFDATA_EN, 1);
+	}
 
 	return ret;
 }
@@ -1181,6 +1491,9 @@ int mtk_cam_sv_top_disable(struct mtk_camsv_device *dev)
 			CAMSV_TG_VF_CON, VFDATA_EN)) {
 		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_VF_CON,
 			CAMSV_TG_VF_CON, VFDATA_EN, 0);
+#ifdef ISP7_1
+		mtk_cam_sv_toggle_tg_db(dev);
+#endif
 		sv_reset(dev);
 	}
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
@@ -1221,24 +1534,159 @@ int mtk_cam_sv_fbc_disable(struct mtk_camsv_device *dev)
 	return ret;
 }
 
+int mtk_cam_sv_vf_on(struct mtk_camsv_device *dev, unsigned int is_on)
+{
+	int ret = 0;
+
+	if (is_on) {
+		if (CAMSV_READ_BITS(dev->base + REG_CAMSV_TG_VF_CON,
+			CAMSV_TG_VF_CON, VFDATA_EN) == 0) {
+			CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_VF_CON,
+				CAMSV_TG_VF_CON, VFDATA_EN, 1);
+		}
+	} else {
+		if (CAMSV_READ_BITS(dev->base + REG_CAMSV_TG_VF_CON,
+			CAMSV_TG_VF_CON, VFDATA_EN) == 1) {
+			CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_VF_CON,
+				CAMSV_TG_VF_CON, VFDATA_EN, 0);
+		}
+	}
+
+	return ret;
+}
+
+int mtk_cam_sv_is_vf_on(struct mtk_camsv_device *dev)
+{
+	if (CAMSV_READ_BITS(dev->base + REG_CAMSV_TG_VF_CON,
+			CAMSV_TG_VF_CON, VFDATA_EN) == 1)
+		return 1;
+	else
+		return 0;
+}
+
+
 int mtk_cam_sv_enquehwbuf(
-	struct mtk_camsv_device *top_dev,
-	struct mtk_camsv_device *sub_dev,
+	struct mtk_camsv_device *dev,
 	dma_addr_t ba,
 	unsigned int seq_no)
 {
 	int ret = 0;
 	union CAMSV_TOP_FBC_CNT_SET reg;
 
+#ifdef ISP7_1
+#else
+	struct mtk_camsv_device *top_dev = dev_get_drvdata(dev->cam->sv.devs[dev->id / 2 * 2]);
+#endif
+
 	reg.Raw = 0;
 
-	CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_FRAME_SEQ_NO, seq_no);
-	CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_BASE_ADDR, ba);
-	if (sub_dev->id % 2)
+#ifdef ISP7_1
+	CAMSV_WRITE_REG(dev->base + REG_CAMSV_FRAME_SEQ_NO, seq_no);
+	CAMSV_WRITE_REG(dev->base + REG_CAMSV_IMGO_BASE_ADDR, ba & 0xFFFFFFFF);
+	CAMSV_WRITE_REG(dev->base + REG_CAMSV_IMGO_BASE_ADDR_MSB, (ba >> 32) & 0xF);
+	reg.Bits.RCNT_INC1 = 1;
+	CAMSV_WRITE_REG(dev->base + REG_CAMSV_TOP_FBC_CNT_SET, reg.Raw);
+#else
+	CAMSV_WRITE_REG(dev->base + REG_CAMSV_FRAME_SEQ_NO, seq_no);
+	CAMSV_WRITE_REG(dev->base + REG_CAMSV_IMGO_BASE_ADDR, ba);
+	if (dev->id % 2)
 		reg.Bits.RCNT_INC3 = 1;
 	else
 		reg.Bits.RCNT_INC1 = 1;
 	CAMSV_WRITE_REG(top_dev->base + REG_CAMSV_TOP_FBC_CNT_SET, reg.Raw);
+#endif
+	return ret;
+}
+
+int mtk_cam_sv_write_rcnt(struct mtk_cam_ctx *ctx, unsigned int pipe_id)
+{
+	int ret = 0;
+	union CAMSV_TOP_FBC_CNT_SET reg;
+	struct device *dev_sv;
+	struct mtk_camsv_device *camsv_dev;
+
+	dev_sv = ctx->cam->sv.devs[pipe_id - MTKCAM_SUBDEV_CAMSV_START];
+	camsv_dev = dev_get_drvdata(dev_sv);
+
+	reg.Raw = 0;
+	reg.Bits.RCNT_INC1 = 1;
+	CAMSV_WRITE_REG(camsv_dev->base + REG_CAMSV_TOP_FBC_CNT_SET, reg.Raw);
+
+	return ret;
+}
+
+int mtk_cam_sv_cal_cfg_info(struct mtk_cam_ctx *ctx,
+	const struct v4l2_format *img_fmt,
+	struct mtk_camsv_frame_params *params)
+{
+	int ret = 0;
+	union CAMSV_FMT_SEL fmt;
+	struct mtkcam_ipi_input_param cfg_in_param;
+	unsigned int pxl, lin;
+
+	fmt.Raw = mtk_cam_sv_format_sel(img_fmt->fmt.pix_mp.pixelformat);
+
+	cfg_in_param.fmt = fmt.Raw;
+	cfg_in_param.in_crop.p.x = 0;
+	cfg_in_param.in_crop.p.y = 0;
+	cfg_in_param.in_crop.s.w = ALIGN(img_fmt->fmt.pix_mp.width, 4);
+	cfg_in_param.in_crop.s.h = ALIGN(img_fmt->fmt.pix_mp.height, 4);
+	cfg_in_param.pixel_mode = 3;
+
+	pxl = ((cfg_in_param.in_crop.s.w + cfg_in_param.in_crop.p.x) << 16) |
+			cfg_in_param.in_crop.p.x;
+	lin = ((cfg_in_param.in_crop.s.h + cfg_in_param.in_crop.p.y) << 16) |
+			cfg_in_param.in_crop.p.y;
+
+	params->is_reconfig = 1;
+	params->cfg_info.grab_pxl = pxl;
+	params->cfg_info.grab_lin = lin;
+	params->cfg_info.fmt_sel = fmt.Raw;
+	params->cfg_info.pak =
+		mtk_cam_sv_pak_sel(fmt.Bits.TG1_FMT, cfg_in_param.pixel_mode);
+	params->cfg_info.imgo_xsize =
+		mtk_cam_sv_xsize_cal(&cfg_in_param) - 1;
+	params->cfg_info.imgo_ysize = cfg_in_param.in_crop.s.h - 1;
+	params->cfg_info.imgo_stride =
+		mtk_cam_sv_xsize_cal(&cfg_in_param);
+
+	dev_info(ctx->cam->dev, "%s pxl(0x%x)lin(0x%x)fmtsel(0x%x)pak(0x%x)xsize(0x%x)ysize(0x%x)stride(0x%x)",
+		__func__, params->cfg_info.grab_pxl, params->cfg_info.grab_lin,
+		params->cfg_info.fmt_sel, params->cfg_info.pak,
+		params->cfg_info.imgo_xsize, params->cfg_info.imgo_ysize,
+		params->cfg_info.imgo_stride);
+
+	return ret;
+}
+
+int mtk_cam_sv_setup_cfg_info(struct mtk_camsv_device *dev,
+	struct mtk_cam_request_stream_data *s_data)
+{
+	int ret = 0;
+#ifdef ISP7_1
+	if (s_data->sv_frame_params.is_reconfig) {
+		dev_dbg(dev->dev, "%s +", __func__);
+		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_PATH_CFG,
+			CAMSV_TG_PATH_CFG, DB_LOAD_HOLD, 1);
+		CAMSV_WRITE_REG(dev->base + REG_CAMSV_TG_SEN_GRAB_PXL,
+			s_data->sv_frame_params.cfg_info.grab_pxl);
+		CAMSV_WRITE_REG(dev->base + REG_CAMSV_TG_SEN_GRAB_LIN,
+			s_data->sv_frame_params.cfg_info.grab_lin);
+		CAMSV_WRITE_REG(dev->base + REG_CAMSV_FMT_SEL,
+			s_data->sv_frame_params.cfg_info.fmt_sel);
+		CAMSV_WRITE_REG(dev->base + REG_CAMSV_PAK,
+			s_data->sv_frame_params.cfg_info.pak);
+		CAMSV_WRITE_REG(dev->base + REG_CAMSV_IMGO_XSIZE,
+			s_data->sv_frame_params.cfg_info.imgo_xsize);
+		CAMSV_WRITE_REG(dev->base + REG_CAMSV_IMGO_YSIZE,
+			s_data->sv_frame_params.cfg_info.imgo_ysize);
+		CAMSV_WRITE_REG(dev->base + REG_CAMSV_IMGO_STRIDE,
+			s_data->sv_frame_params.cfg_info.imgo_stride);
+		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_PATH_CFG,
+			CAMSV_TG_PATH_CFG, DB_LOAD_HOLD, 0);
+		dev_dbg(dev->dev, "%s -", __func__);
+	}
+#endif
 
 	return ret;
 }
@@ -1257,66 +1705,207 @@ int mtk_cam_find_sv_dev_index(
 	return -1;
 }
 
-int mtk_cam_sv_apply_next_buffer(struct mtk_cam_ctx *ctx)
+int mtk_cam_sv_apply_all_buffers(struct mtk_cam_ctx *ctx, u64 ts_ns)
 {
-	unsigned int seq_no, used_sv_dev;
+	unsigned int seq_no;
 	dma_addr_t base_addr;
-	struct mtk_camsv_working_buf_entry *buf_entry;
-	struct device *dev_sv;
-	struct mtk_camsv_device *camsv_top_dev;
+	struct mtk_camsv_working_buf_entry *buf_entry, *buf_entry_prev;
 	struct mtk_camsv_device *camsv_dev;
+	int i;
 
-	spin_lock(&ctx->sv_using_buffer_list.lock);
-	if (list_empty(&ctx->sv_using_buffer_list.list)) {
-		spin_unlock(&ctx->sv_using_buffer_list.lock);
-		return 0;
+	for (i = 0; i < ctx->used_sv_num; i++) {
+		camsv_dev = get_camsv_dev(ctx->cam, ctx->sv_pipe[i]);
+
+		spin_lock(&ctx->sv_using_buffer_list[i].lock);
+		if (list_empty(&ctx->sv_using_buffer_list[i].list)) {
+			spin_unlock(&ctx->sv_using_buffer_list[i].lock);
+			return 0;
+		}
+		list_for_each_entry_safe(buf_entry, buf_entry_prev,
+			&ctx->sv_using_buffer_list[i].list, list_entry) {
+			if (buf_entry->ts_raw == 0) {
+				buf_entry->ts_raw = ts_ns;
+				break;
+			}
+		}
+		buf_entry = list_first_entry(&ctx->sv_using_buffer_list[i].list,
+				struct mtk_camsv_working_buf_entry, list_entry);
+		if (mtk_cam_sv_is_vf_on(camsv_dev) &&
+			(ctx->used_raw_num != 0)) {
+			if ((buf_entry->ts_sv == 0) ||
+				((buf_entry->ts_sv < buf_entry->ts_raw) &&
+				((buf_entry->ts_raw - buf_entry->ts_sv) > 10000000))) {
+				dev_dbg(ctx->cam->dev, "%s pipe_id:%d ts_raw:%lld ts_sv:%lld",
+					__func__, ctx->sv_pipe[i]->id,
+					buf_entry->ts_raw, buf_entry->ts_sv);
+				spin_unlock(&ctx->sv_using_buffer_list[i].lock);
+				continue;
+			}
+		}
+		list_del(&buf_entry->list_entry);
+		ctx->sv_using_buffer_list[i].cnt--;
+		spin_unlock(&ctx->sv_using_buffer_list[i].lock);
+		spin_lock(&ctx->sv_processing_buffer_list[i].lock);
+		list_add_tail(&buf_entry->list_entry,
+				&ctx->sv_processing_buffer_list[i].list);
+		ctx->sv_processing_buffer_list[i].cnt++;
+		spin_unlock(&ctx->sv_processing_buffer_list[i].lock);
+
+		if (buf_entry->s_data->req->pipe_used & (1 << ctx->sv_pipe[i]->id)) {
+			if (buf_entry->s_data->frame_seq_no == 1) {
+				seq_no = buf_entry->s_data->frame_seq_no;
+				base_addr =
+					buf_entry->s_data->sv_frame_params.img_out.buf[0][0].iova;
+				camsv_dev->is_enqueued = 1;
+				mtk_cam_sv_enquehwbuf(camsv_dev, base_addr, seq_no);
+				/* initial request readout will be delayed 1 frame */
+				if (ctx->used_raw_num && !mtk_cam_is_subsample(ctx) &&
+					!mtk_cam_is_stagger(ctx) && !mtk_cam_is_stagger_m2m(ctx) &&
+					!mtk_cam_is_time_shared(ctx) && !mtk_cam_is_mstream(ctx))
+					mtk_cam_sv_write_rcnt(ctx, ctx->sv_pipe[i]->id);
+			} else {
+				if (ctx->sv_wq)
+					queue_work(ctx->sv_wq, &buf_entry->s_data->sv_work.work);
+			}
+		} else {
+			/* under seamless/sat case, to turn off vf */
+			if (ctx->sv_wq)
+				queue_work(ctx->sv_wq, &buf_entry->s_data->sv_work.work);
+		}
 	}
-	buf_entry = list_first_entry(&ctx->sv_using_buffer_list.list,
-			struct mtk_camsv_working_buf_entry, list_entry);
-	list_del(&buf_entry->list_entry);
-	ctx->sv_using_buffer_list.cnt--;
-	spin_unlock(&ctx->sv_using_buffer_list.lock);
-	spin_lock(&ctx->sv_processing_buffer_list.lock);
-	list_add_tail(&buf_entry->list_entry,
-			&ctx->sv_processing_buffer_list.list);
-	ctx->sv_processing_buffer_list.cnt++;
-	spin_unlock(&ctx->sv_processing_buffer_list.lock);
-	used_sv_dev = buf_entry->buffer.used_sv_dev;
-	seq_no = buf_entry->buffer.frame_seq_no;
-	base_addr = buf_entry->buffer.img_iova;
-	dev_sv = mtk_cam_find_sv_dev(ctx->cam, used_sv_dev);
-	if (dev_sv == NULL) {
-		dev_dbg(ctx->cam->dev, "camsv device not found\n");
-		return 0;
-	}
-	camsv_dev = dev_get_drvdata(dev_sv);
-	camsv_top_dev = dev_get_drvdata(ctx->cam->sv.devs[camsv_dev->id / 2 * 2]);
-	mtk_cam_sv_enquehwbuf(camsv_top_dev, camsv_dev, base_addr, seq_no);
+
 	return 1;
 }
 
-int mtk_cam_sv_write_readcount(struct mtk_cam_ctx *ctx)
+int mtk_cam_sv_apply_next_buffer(struct mtk_cam_ctx *ctx,
+	unsigned int pipe_id, u64 ts_ns)
 {
-	int i;
-	struct device *dev_sv;
-	struct mtk_camsv_device *camsv_top_dev;
+	unsigned int seq_no;
+	dma_addr_t base_addr;
+	struct mtk_camsv_working_buf_entry *buf_entry;
 	struct mtk_camsv_device *camsv_dev;
-	union CAMSV_TOP_FBC_CNT_SET reg;
+	struct mtk_cam_request_stream_data *s_data;
+	int i;
 
-	for (i = 0 ; i < ctx->used_sv_num ; i++) {
-		reg.Raw = 0;
-		dev_sv = mtk_cam_find_sv_dev(ctx->cam, ctx->used_sv_dev[i]);
-		if (dev_sv == NULL) {
-			dev_dbg(ctx->cam->dev, "camsv device not found\n");
-			continue;
+	for (i = 0; i < ctx->used_sv_num; i++) {
+		if (ctx->sv_pipe[i]->id == pipe_id) {
+			camsv_dev = get_camsv_dev(ctx->cam, ctx->sv_pipe[i]);
+
+			spin_lock(&ctx->sv_using_buffer_list[i].lock);
+			if (list_empty(&ctx->sv_using_buffer_list[i].list)) {
+				spin_unlock(&ctx->sv_using_buffer_list[i].lock);
+				return 0;
+			}
+			buf_entry = list_first_entry(&ctx->sv_using_buffer_list[i].list,
+					struct mtk_camsv_working_buf_entry, list_entry);
+			buf_entry->ts_sv = ts_ns;
+			if (((buf_entry->ts_raw == 0) && (ctx->used_raw_num != 0)) ||
+				((buf_entry->ts_sv < buf_entry->ts_raw) &&
+				((buf_entry->ts_raw - buf_entry->ts_sv) > 10000000))) {
+				dev_dbg(ctx->cam->dev, "%s pipe_id:%d ts_raw:%lld ts_sv:%lld",
+					__func__, ctx->sv_pipe[i]->id,
+					buf_entry->ts_raw, buf_entry->ts_sv);
+				spin_unlock(&ctx->sv_using_buffer_list[i].lock);
+				return 1;
+			}
+			list_del(&buf_entry->list_entry);
+			ctx->sv_using_buffer_list[i].cnt--;
+			spin_unlock(&ctx->sv_using_buffer_list[i].lock);
+			spin_lock(&ctx->sv_processing_buffer_list[i].lock);
+			list_add_tail(&buf_entry->list_entry,
+					&ctx->sv_processing_buffer_list[i].list);
+			ctx->sv_processing_buffer_list[i].cnt++;
+			spin_unlock(&ctx->sv_processing_buffer_list[i].lock);
+
+			if (buf_entry->s_data->req->pipe_used & (1 << ctx->sv_pipe[i]->id)) {
+				if (buf_entry->s_data->frame_seq_no == 1) {
+					s_data = buf_entry->s_data;
+					seq_no = s_data->frame_seq_no;
+					base_addr =
+						s_data->sv_frame_params.img_out.buf[0][0].iova;
+					camsv_dev->is_enqueued = 1;
+					mtk_cam_sv_enquehwbuf(camsv_dev, base_addr, seq_no);
+					/* initial request readout will be delayed 1 frame */
+					if (ctx->used_raw_num && !mtk_cam_is_subsample(ctx) &&
+						!mtk_cam_is_stagger(ctx) &&
+						!mtk_cam_is_stagger_m2m(ctx) &&
+						!mtk_cam_is_time_shared(ctx) &&
+						!mtk_cam_is_mstream(ctx))
+						mtk_cam_sv_write_rcnt(ctx, ctx->sv_pipe[i]->id);
+				} else {
+					if (ctx->sv_wq)
+						queue_work(ctx->sv_wq,
+							&buf_entry->s_data->sv_work.work);
+				}
+			} else {
+				/* under seamless/sat case, to turn off vf */
+				if (ctx->sv_wq)
+					queue_work(ctx->sv_wq, &buf_entry->s_data->sv_work.work);
+			}
+			break;
 		}
-		camsv_dev = dev_get_drvdata(dev_sv);
-		camsv_top_dev = dev_get_drvdata(ctx->cam->sv.devs[camsv_dev->id / 2 * 2]);
-		if (camsv_dev->id % 2)
-			reg.Bits.RCNT_INC3 = 1;
-		else
-			reg.Bits.RCNT_INC1 = 1;
-		CAMSV_WRITE_REG(camsv_top_dev->base + REG_CAMSV_TOP_FBC_CNT_SET, reg.Raw);
+	}
+
+	return 1;
+}
+
+int mtk_cam_sv_rgbw_apply_next_buffer(
+	struct mtk_cam_request_stream_data *s_data)
+{
+	struct mtk_cam_ctx *ctx = s_data->ctx;
+	struct mtk_camsv_device *camsv_dev;
+	dma_addr_t base_addr;
+	unsigned int seq_no;
+	int i, ret = 0;
+
+	for (i = MTKCAM_SUBDEV_CAMSV_START; i < MTKCAM_SUBDEV_CAMSV_END; i++) {
+		if (ctx->pipe->enabled_raw & (1 << i)) {
+			camsv_dev = get_camsv_dev(
+				ctx->cam, &ctx->cam->sv.pipelines[i - MTKCAM_SUBDEV_CAMSV_START]);
+			base_addr = s_data->sv_frame_params.img_out.buf[0][0].iova;
+			seq_no = s_data->frame_seq_no;
+			mtk_cam_sv_enquehwbuf(camsv_dev, base_addr, seq_no);
+			ret = 1;
+		}
+	}
+
+	return ret;
+}
+
+int mtk_cam_sv_apply_switch_buffers(struct mtk_cam_ctx *ctx)
+{
+	unsigned int seq_no;
+	dma_addr_t base_addr;
+	struct mtk_camsv_working_buf_entry *buf_entry;
+	struct mtk_camsv_device *camsv_dev;
+	int i;
+
+	for (i = 0; i < ctx->used_sv_num; i++) {
+		camsv_dev = get_camsv_dev(ctx->cam, ctx->sv_pipe[i]);
+
+		spin_lock(&ctx->sv_using_buffer_list[i].lock);
+		if (list_empty(&ctx->sv_using_buffer_list[i].list)) {
+			spin_unlock(&ctx->sv_using_buffer_list[i].lock);
+			return 0;
+		}
+		buf_entry = list_first_entry(&ctx->sv_using_buffer_list[i].list,
+				struct mtk_camsv_working_buf_entry, list_entry);
+		list_del(&buf_entry->list_entry);
+		ctx->sv_using_buffer_list[i].cnt--;
+		spin_unlock(&ctx->sv_using_buffer_list[i].lock);
+		spin_lock(&ctx->sv_processing_buffer_list[i].lock);
+		list_add_tail(&buf_entry->list_entry,
+				&ctx->sv_processing_buffer_list[i].list);
+		ctx->sv_processing_buffer_list[i].cnt++;
+		spin_unlock(&ctx->sv_processing_buffer_list[i].lock);
+
+		if (buf_entry->s_data->req->pipe_used & (1 << ctx->sv_pipe[i]->id)) {
+			seq_no = buf_entry->s_data->frame_seq_no;
+			base_addr =
+				buf_entry->s_data->sv_frame_params.img_out.buf[0][0].iova;
+			camsv_dev->is_enqueued = 1;
+			mtk_cam_sv_enquehwbuf(camsv_dev, base_addr, seq_no);
+		}
 	}
 
 	return 1;
@@ -1325,7 +1914,8 @@ int mtk_cam_sv_write_readcount(struct mtk_cam_ctx *ctx)
 int mtk_cam_sv_dev_config(
 	struct mtk_cam_ctx *ctx,
 	unsigned int idx,
-	unsigned int stag_en)
+	unsigned int hw_scen,
+	unsigned int exp_order)
 {
 	struct mtk_cam_device *cam = ctx->cam;
 	struct device *dev = cam->dev;
@@ -1338,11 +1928,18 @@ int mtk_cam_sv_dev_config(
 	unsigned int i;
 	int ret, pad_idx, pixel_mode = 0;
 
-	if (stag_en) {
-		img_fmt = &ctx->pipe->vdev_nodes[MTK_RAW_MAIN_STREAM_OUT - MTK_RAW_SINK_NUM]
-			.active_fmt;
-		pad_idx = PAD_SRC_RAW0;
-		mf = &ctx->pipe->cfg[MTK_RAW_SINK].mbus_fmt;
+	if (hw_scen & MTK_CAMSV_SUPPORTED_SPECIAL_HW_SCENARIO) {
+		if (hw_scen & (1 << MTKCAM_SV_SPECIAL_SCENARIO_ADDITIONAL_RAW)) {
+			img_fmt = &ctx->pipe->vdev_nodes[
+				MTK_RAW_MAIN_STREAM_SV_1_OUT - MTK_RAW_SINK_NUM].active_fmt;
+			pad_idx = PAD_SRC_RAW_W0;
+			mf = &ctx->pipe->cfg[MTK_RAW_SINK].mbus_fmt;
+		} else {
+			img_fmt = &ctx->pipe->vdev_nodes[MTK_RAW_MAIN_STREAM_OUT - MTK_RAW_SINK_NUM]
+				.active_fmt;
+			pad_idx = PAD_SRC_RAW0;
+			mf = &ctx->pipe->cfg[MTK_RAW_SINK].mbus_fmt;
+		}
 	} else {
 		img_fmt = &ctx->sv_pipe[idx]
 			->vdev_nodes[MTK_CAMSV_MAIN_STREAM_OUT-MTK_CAMSV_SINK_NUM].active_fmt;
@@ -1356,14 +1953,24 @@ int mtk_cam_sv_dev_config(
 	cfg_in_param.data_pattern = 0x0;
 	cfg_in_param.in_crop.p.x = 0;
 	cfg_in_param.in_crop.p.y = 0;
+#ifdef ISP7_1 //TODO: why?
+	cfg_in_param.in_crop.s.w = img_fmt->fmt.pix_mp.width;
+	cfg_in_param.in_crop.s.h = img_fmt->fmt.pix_mp.height;
+#else
 	cfg_in_param.in_crop.s.w = ALIGN(img_fmt->fmt.pix_mp.width, 4);
 	cfg_in_param.in_crop.s.h = ALIGN(img_fmt->fmt.pix_mp.height, 4);
-	dev_info(dev, "sink pad code:0x%x\n", mf->code);
+#endif //#ifdef ISP7_1
+	dev_info(dev, "sink pad code:0x%x raw's imgo stride:%d\n", mf->code,
+		img_fmt->fmt.pix_mp.plane_fmt[0].bytesperline);
 	cfg_in_param.raw_pixel_id = mtk_cam_get_sensor_pixel_id(mf->code);
 	cfg_in_param.subsample = 0;
 	cfg_in_param.fmt = mtk_cam_sv_format_sel(img_fmt->fmt.pix_mp.pixelformat);
 
-	if (stag_en) {
+	if (cfg_in_param.in_crop.s.w % (1 << pixel_mode))
+		dev_info(dev, "crop width(%d) is not the multiple of pixel mode(%d)\n",
+			cfg_in_param.in_crop.s.w, pixel_mode);
+
+	if (hw_scen & MTK_CAMSV_SUPPORTED_SPECIAL_HW_SCENARIO) {
 		pm_runtime_get_sync(cam->sv.devs[idx]);
 	} else {
 		ret = mtk_cam_sv_pipeline_config(ctx, idx, &cfg_in_param);
@@ -1371,19 +1978,17 @@ int mtk_cam_sv_dev_config(
 			return ret;
 	}
 
-	if (stag_en) {
+	if (hw_scen & MTK_CAMSV_SUPPORTED_SPECIAL_HW_SCENARIO) {
 		dev_sv = cam->sv.devs[idx];
 		if (dev_sv == NULL) {
 			dev_dbg(dev, "config camsv device not found\n");
 			return -EINVAL;
 		}
 		camsv_dev = dev_get_drvdata(dev_sv);
-
-
 		camsv_dev->pipeline = &cam->sv.pipelines[idx];
-
-		camsv_dev->pipeline->stag_en = 1;
+		camsv_dev->pipeline->hw_scen = hw_scen;
 		camsv_dev->pipeline->master_pipe_id = ctx->pipe->id;
+		camsv_dev->pipeline->exp_order = exp_order;
 		camsv_top_dev = dev_get_drvdata(cam->sv.devs[camsv_dev->id / 2 * 2]);
 	} else {
 		dev_sv = mtk_cam_find_sv_dev(cam, ctx->used_sv_dev[idx]);
@@ -1397,18 +2002,26 @@ int mtk_cam_sv_dev_config(
 				camsv_dev->pipeline = &cam->sv.pipelines[i];
 				break;
 			}
-		camsv_dev->pipeline->stag_en = 0;
+		camsv_dev->pipeline->hw_scen = hw_scen;
 		camsv_dev->pipeline->master_pipe_id = 0;
+		camsv_dev->pipeline->exp_order = 0;
 		camsv_top_dev = dev_get_drvdata(cam->sv.devs[camsv_dev->id / 2 * 2]);
 	}
 
+	/* reset enqueued status */
+	camsv_dev->is_enqueued = 0;
+	reset_msgfifo(camsv_dev);
+
 	mtk_cam_sv_tg_config(camsv_dev, &cfg_in_param);
 	mtk_cam_sv_top_config(camsv_dev, &cfg_in_param);
-	mtk_cam_sv_dmao_config(camsv_top_dev, camsv_dev, &cfg_in_param);
+	mtk_cam_sv_dmao_config(camsv_top_dev, camsv_dev, &cfg_in_param,
+					hw_scen, img_fmt->fmt.pix_mp.plane_fmt[0].bytesperline);
 	mtk_cam_sv_fbc_config(camsv_dev, &cfg_in_param);
 	mtk_cam_sv_tg_enable(camsv_dev, &cfg_in_param);
 	mtk_cam_sv_dmao_enable(camsv_dev, &cfg_in_param);
 	mtk_cam_sv_fbc_enable(camsv_dev, &cfg_in_param);
+
+	mtk_camsv_register_iommu_tf_callback(camsv_dev);
 
 	dev_info(dev, "camsv %d %s done\n", camsv_dev->id, __func__);
 
@@ -1419,7 +2032,7 @@ int mtk_cam_sv_dev_stream_on(
 	struct mtk_cam_ctx *ctx,
 	unsigned int idx,
 	unsigned int streaming,
-	unsigned int stag_en)
+	unsigned int hw_scen)
 {
 	struct mtk_cam_device *cam = ctx->cam;
 	struct device *dev = cam->dev;
@@ -1428,13 +2041,14 @@ int mtk_cam_sv_dev_stream_on(
 	unsigned int i;
 	int ret = 0;
 
-	if (stag_en) {
+	if (hw_scen & MTK_CAMSV_SUPPORTED_SPECIAL_HW_SCENARIO) {
 		dev_sv = cam->sv.devs[idx];
 		if (dev_sv == NULL) {
 			dev_dbg(dev, "stream on camsv device not found\n");
 			return -EINVAL;
 		}
 		camsv_dev = dev_get_drvdata(dev_sv);
+		camsv_dev->is_enqueued = 1;
 	} else {
 		dev_sv = mtk_cam_find_sv_dev(cam, ctx->used_sv_dev[idx]);
 		if (dev_sv == NULL) {
@@ -1452,11 +2066,14 @@ int mtk_cam_sv_dev_stream_on(
 	if (streaming)
 		ret = mtk_cam_sv_top_enable(camsv_dev);
 	else {
+		/* reset enqueued status */
+		camsv_dev->is_enqueued = 0;
+
 		ret = mtk_cam_sv_top_disable(camsv_dev) ||
 			mtk_cam_sv_fbc_disable(camsv_dev) ||
 			mtk_cam_sv_dmao_disable(camsv_dev) ||
 			mtk_cam_sv_tg_disable(camsv_dev);
-		pm_runtime_put(camsv_dev->dev);
+		pm_runtime_put_sync(camsv_dev->dev);
 	}
 
 	dev_info(dev, "camsv %d %s en(%d)\n", camsv_dev->id, __func__, streaming);
@@ -1484,12 +2101,15 @@ static int mtk_camsv_pipeline_register(
 	struct v4l2_device *v4l2_dev)
 {
 	struct mtk_cam_device *cam = dev_get_drvdata(pipe->sv->cam_dev);
+	struct mtk_camsv_device *camsv_dev = dev_get_drvdata(dev);
 	struct v4l2_subdev *sd = &pipe->subdev;
 	struct mtk_cam_video_device *video;
 	unsigned int i;
 	int ret;
 
 	pipe->id = id;
+	pipe->hw_cap = camsv_dev->hw_cap;
+	pipe->cammux_id = camsv_dev->cammux_id;
 
 	/* Initialize subdev */
 	v4l2_subdev_init(sd, &mtk_camsv_subdev_ops);
@@ -1526,17 +2146,11 @@ static int mtk_camsv_pipeline_register(
 	for (i = 0; i < ARRAY_SIZE(pipe->vdev_nodes); i++) {
 		video = pipe->vdev_nodes + i;
 
-		switch (pipe->id) {
-		case MTKCAM_SUBDEV_CAMSV_0:
-		case MTKCAM_SUBDEV_CAMSV_1:
-		case MTKCAM_SUBDEV_CAMSV_2:
-		case MTKCAM_SUBDEV_CAMSV_3:
-		case MTKCAM_SUBDEV_CAMSV_4:
-		case MTKCAM_SUBDEV_CAMSV_5:
+		if (pipe->id >= MTKCAM_SUBDEV_CAMSV_START &&
+			pipe->id < MTKCAM_SUBDEV_CAMSV_END)
 			video->uid.pipe_id = pipe->id;
-			break;
-		default:
-			dev_dbg(dev, "invalid pipe id\n");
+		else {
+			dev_info(dev, "invalid pipe id\n");
 			return -EINVAL;
 		}
 
@@ -1597,6 +2211,16 @@ int mtk_camsv_setup_dependencies(struct mtk_camsv *sv, struct mtk_larb *larb)
 		}
 
 		switch (i) {
+#ifdef ISP7_1
+		case 0:
+		case 1:
+		case 4:
+		case 5:
+		case 8:
+		case 9:
+		case 12:
+		case 13:
+#else //MT8195
 		case 3: /* special case: 13 + 14 */
 			supplier = find_larb(larb, 14);
 			link = device_link_add(consumer, supplier,
@@ -1611,6 +2235,7 @@ int mtk_camsv_setup_dependencies(struct mtk_camsv *sv, struct mtk_larb *larb)
 		case 0:
 		case 2:
 		case 4:
+#endif
 			supplier = find_larb(larb, 13);
 			break;
 		default:
@@ -1665,6 +2290,42 @@ void mtk_camsv_unregister_entities(struct mtk_camsv *sv)
 		mtk_camsv_pipeline_unregister(sv->pipelines + i);
 }
 
+void camsv_dump_dma_debug_data(struct mtk_camsv_device *camsv_dev)
+{
+#ifdef ISP7_1
+	u32 checksum, line_pix_cnt, line_pix_cnt_temp, smi_debug_data;
+	u32 fifo_debug_data_1, fifo_debug_data_3, smi_crc, smi_latency;
+	u32 smi_len_dle_cnt, smi_com_bvalid_cnt;
+
+	writel_relaxed(0x00000100, camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_SEL);
+	checksum = readl_relaxed(camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT);
+	writel_relaxed(0x00000200, camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_SEL);
+	line_pix_cnt = readl_relaxed(camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT);
+	writel_relaxed(0x00000300, camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_SEL);
+	line_pix_cnt_temp = readl_relaxed(camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT);
+	writel_relaxed(0x00000800, camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_SEL);
+	smi_debug_data = readl_relaxed(camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT);
+	writel_relaxed(0x00010700, camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_SEL);
+	fifo_debug_data_1 = readl_relaxed(camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT);
+	writel_relaxed(0x00030700, camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_SEL);
+	fifo_debug_data_3 = readl_relaxed(camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT);
+	writel_relaxed(0x01000040, camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_SEL);
+	smi_crc = readl_relaxed(camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT);
+	writel_relaxed(0x00000080, camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_SEL);
+	smi_latency = readl_relaxed(camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT);
+	writel_relaxed(0x000000A0, camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_SEL);
+	smi_len_dle_cnt = readl_relaxed(camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT);
+	writel_relaxed(0x000000A1, camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_SEL);
+	smi_com_bvalid_cnt = readl_relaxed(camsv_dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT);
+
+	dev_info_ratelimited(camsv_dev->dev,
+		"dma_top_debug:0x%x_0x%x_0x%x_0x%x_0x%x_0x%x_0x%x_0x%x_0x%x_0x%x\n",
+		checksum, line_pix_cnt, line_pix_cnt_temp, smi_debug_data,
+		fifo_debug_data_1, fifo_debug_data_3, smi_crc, smi_latency,
+		smi_len_dle_cnt, smi_com_bvalid_cnt);
+#endif
+}
+
 void camsv_irq_handle_tg_grab_err(
 	struct mtk_camsv_device *camsv_dev)
 {
@@ -1695,6 +2356,82 @@ void camsv_irq_handle_dma_err(struct mtk_camsv_device *camsv_dev)
 		readl_relaxed(camsv_dev->base + REG_CAMSV_IMGO_ERR_STAT));
 }
 
+void camsv_irq_handle_err(
+	struct mtk_camsv_device *camsv_dev,
+	unsigned int dequeued_frame_seq_no)
+{
+	int val, val2;
+	struct mtk_cam_request_stream_data *s_data;
+	struct mtk_cam_device *cam = camsv_dev->cam;
+	struct mtk_cam_ctx *ctx;
+	struct mtk_raw_pipeline *raw_pipe;
+	unsigned int stream_id;
+
+	val = readl_relaxed(camsv_dev->base + REG_CAMSV_TG_PATH_CFG);
+	val = val | CAMSV_TG_PATH_TG_FULL_SEL;
+	writel_relaxed(val, camsv_dev->base + REG_CAMSV_TG_PATH_CFG);
+	wmb(); /* TBC */
+	val2 = readl_relaxed(camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
+	val2 = val2 | CAMSV_TG_SEN_MODE_CMOS_RDY_SEL;
+	writel_relaxed(val2, camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
+	wmb(); /* TBC */
+	dev_info_ratelimited(camsv_dev->dev,
+		"TG PATHCFG/SENMODE/FRMSIZE/RGRABPXL/LIN:%x/%x/%x/%x/%x/%x\n",
+		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_PATH_CFG),
+		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_SEN_MODE),
+		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_FRMSIZE_ST),
+		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_FRMSIZE_ST_R),
+		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_SEN_GRAB_PXL),
+		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_SEN_GRAB_LIN));
+	dev_info_ratelimited(camsv_dev->dev,
+		"IMGO:0x%x\n",
+		readl_relaxed(camsv_dev->base + REG_CAMSV_IMGO_ERR_STAT));
+
+	if (camsv_dev->pipeline->hw_scen &
+		MTK_CAMSV_SUPPORTED_SPECIAL_HW_SCENARIO) {
+		raw_pipe = &cam->raw
+			.pipelines[camsv_dev->pipeline->master_pipe_id];
+		ctx = mtk_cam_find_ctx(cam, &raw_pipe->subdev.entity);
+		if (!ctx) {
+			dev_info(camsv_dev->dev, "%s: cannot find ctx\n", __func__);
+			return;
+		}
+		stream_id = camsv_dev->pipeline->master_pipe_id;
+	} else {
+		ctx = mtk_cam_find_ctx(camsv_dev->cam,
+			&camsv_dev->pipeline->subdev.entity);
+		if (!ctx) {
+			dev_info(camsv_dev->dev, "%s: cannot find ctx\n", __func__);
+			return;
+		}
+		stream_id = camsv_dev->id + MTKCAM_SUBDEV_CAMSV_START;
+	}
+
+	s_data = mtk_cam_get_req_s_data(ctx, stream_id, dequeued_frame_seq_no);
+	if (s_data) {
+		//mtk_cam_debug_seninf_dump(s_data); //TODO: wait for define
+	} else {
+		dev_info(camsv_dev->dev,
+			 "%s: req(%d) can't be found for seninf dump\n",
+			 __func__, dequeued_frame_seq_no);
+	}
+}
+
+void camsv_handle_err(
+	struct mtk_camsv_device *camsv_dev,
+	struct mtk_camsys_irq_info *data)
+{
+	int err_status = data->e.err_status;
+	int frame_idx_inner = data->frame_idx_inner;
+
+	dev_info_ratelimited(camsv_dev->dev, "error status:0x%x", err_status);
+
+	/* show more error detail */
+	camsv_irq_handle_err(camsv_dev, frame_idx_inner);
+
+	/* dump dma debug data */
+	camsv_dump_dma_debug_data(camsv_dev);
+}
 
 static irqreturn_t mtk_irq_camsv(int irq, void *data)
 {
@@ -1702,16 +2439,24 @@ static irqreturn_t mtk_irq_camsv(int irq, void *data)
 	struct device *dev = camsv_dev->dev;
 	struct mtk_camsys_irq_info irq_info;
 	unsigned int dequeued_imgo_seq_no, dequeued_imgo_seq_no_inner;
+#ifdef ISP7_1
+#else //mt8195
 	unsigned int tg_timestamp;
+#endif
 	unsigned int irq_status, err_status;
 	unsigned int drop_status, imgo_err_status, imgo_overr_status;
 	unsigned int fbc_imgo_status, imgo_addr;
-	unsigned long flags;
-	int ret;
+	bool wake_thread = 0;
+#ifdef ISP7_1
+	unsigned int imgo_addr_msb;
+	unsigned int tg_sen_mode, dcif_set, tg_vf_con, tg_path_cfg;
+#endif
 
-	spin_lock_irqsave(&camsv_dev->spinlock_irq, flags);
 	irq_status	= readl_relaxed(camsv_dev->base + REG_CAMSV_INT_STATUS);
+#ifdef ISP7_1
+#else //mt8195
 	tg_timestamp = readl_relaxed(camsv_dev->base + REG_CAMSV_TG_TIME_STAMP);
+#endif
 	dequeued_imgo_seq_no =
 		readl_relaxed(camsv_dev->base + REG_CAMSV_FRAME_SEQ_NO);
 	dequeued_imgo_seq_no_inner =
@@ -1720,7 +2465,18 @@ static irqreturn_t mtk_irq_camsv(int irq, void *data)
 		readl_relaxed(camsv_dev->base + REG_CAMSV_FBC_IMGO_CTL2);
 	imgo_addr =
 		readl_relaxed(camsv_dev->base + REG_CAMSV_IMGO_BASE_ADDR);
-	spin_unlock_irqrestore(&camsv_dev->spinlock_irq, flags);
+#ifdef ISP7_1
+	imgo_addr_msb =
+		readl_relaxed(camsv_dev->base + REG_CAMSV_IMGO_BASE_ADDR_MSB);
+	tg_sen_mode =
+		readl_relaxed(camsv_dev->base_inner + REG_CAMSV_TG_SEN_MODE);
+	dcif_set =
+		readl_relaxed(camsv_dev->base_inner + REG_CAMSV_DCIF_SET);
+	tg_vf_con =
+		readl_relaxed(camsv_dev->base_inner + REG_CAMSV_TG_VF_CON);
+	tg_path_cfg =
+		readl_relaxed(camsv_dev->base_inner + REG_CAMSV_TG_PATH_CFG);
+#endif
 
 	err_status = irq_status & INT_ST_MASK_CAMSV_ERR;
 	imgo_err_status = irq_status & CAMSV_INT_DMA_ERR_ST;
@@ -1728,18 +2484,25 @@ static irqreturn_t mtk_irq_camsv(int irq, void *data)
 	drop_status = irq_status & CAMSV_INT_IMGO_DROP_ST;
 
 	dev_info(dev,
-		"%i status:0x%x(err:0x%x) drop:0x%x imgo_dma_err:0x%x_%x fbc:0x%x (imgo:0x%x)\n",
+		"%i status:0x%x(err:0x%x) drop:0x%x imgo_dma_err:0x%x_%x fbc:0x%x (imgo:0x%x) ",
 		camsv_dev->id,
 		irq_status, err_status,
 		drop_status, imgo_err_status, imgo_overr_status,
 		fbc_imgo_status, imgo_addr);
+
+#ifdef ISP7_1
+	dev_info(dev,
+		"imgo_msb:0x%x, in:%d tg_sen/dcif_set/tg_vf/tg_path:0x%x_%x_%x_%x\n",
+		imgo_addr_msb, dequeued_imgo_seq_no_inner,
+		tg_sen_mode, dcif_set, tg_vf_con, tg_path_cfg);
+#endif
 	/*
 	 * In normal case, the next SOF ISR should come after HW PASS1 DONE ISR.
 	 * If these two ISRs come together, print warning msg to hint.
 	 */
-	irq_info.engine_id = CAMSYS_ENGINE_CAMSV_BEGIN + camsv_dev->id;
+	irq_info.ts_ns = ktime_get_boottime_ns();
 	irq_info.frame_idx = dequeued_imgo_seq_no;
-	irq_info.frame_inner_idx = dequeued_imgo_seq_no_inner;
+	irq_info.frame_idx_inner = dequeued_imgo_seq_no_inner;
 	irq_info.irq_type = 0;
 	irq_info.slave_engine = 0;
 	if ((irq_status & CAMSV_INT_TG_SOF_INT_ST) &&
@@ -1747,69 +2510,188 @@ static irqreturn_t mtk_irq_camsv(int irq, void *data)
 		dev_dbg(dev, "sof_done block cnt:%d\n", camsv_dev->sof_count);
 	/* Frame done */
 	if (irq_status & CAMSV_INT_SW_PASS1_DON_ST)
-		irq_info.irq_type |= 1<<CAMSYS_IRQ_FRAME_DONE;
+		irq_info.irq_type |= (1 << CAMSYS_IRQ_FRAME_DONE);
 	/* Frame start */
 	if (irq_status & CAMSV_INT_TG_SOF_INT_ST) {
-		irq_info.irq_type |= 1<<CAMSYS_IRQ_FRAME_START;
+		irq_info.irq_type |= (1 << CAMSYS_IRQ_FRAME_START);
 		camsv_dev->sof_count++;
 	}
-	/* inform interrupt information to camsys controller */
-	ret = mtk_camsys_isr_event(camsv_dev->cam, &irq_info);
-	if (ret)
-		goto ctx_not_found;
+
+	if (irq_info.irq_type && push_msgfifo(camsv_dev, &irq_info) == 0)
+		wake_thread = 1;
+
 	/* Check ISP error status */
 	if (err_status) {
-		dev_dbg(dev, "int_err:0x%x 0x%x\n", irq_status, err_status);
-		/* Show DMA errors in detail */
-		if (err_status & DMA_ST_MASK_CAMSV_ERR)
-			camsv_irq_handle_dma_err(camsv_dev);
-		/* Show TG register for more error detail*/
-		if (err_status & CAMSV_INT_TG_GBERR_ST)
-			camsv_irq_handle_tg_grab_err(camsv_dev);
+		struct mtk_camsys_irq_info err_info;
+
+		err_info.irq_type = CAMSYS_IRQ_ERROR;
+		err_info.ts_ns = irq_info.ts_ns;
+		err_info.frame_idx = irq_info.frame_idx;
+		err_info.frame_idx_inner = irq_info.frame_idx_inner;
+		err_info.e.err_status = err_status;
+
+		if (push_msgfifo(camsv_dev, &err_info) == 0)
+			wake_thread = 1;
 	}
-ctx_not_found:
+
+	return wake_thread ? IRQ_WAKE_THREAD : IRQ_HANDLED;
+}
+
+static irqreturn_t mtk_thread_irq_camsv(int irq, void *data)
+{
+	struct mtk_camsv_device *camsv_dev = (struct mtk_camsv_device *)data;
+	struct mtk_camsys_irq_info irq_info;
+
+	if (unlikely(atomic_cmpxchg(&camsv_dev->is_fifo_overflow, 1, 0)))
+		dev_info(camsv_dev->dev, "msg fifo overflow\n");
+
+	while (kfifo_len(&camsv_dev->msg_fifo) >= sizeof(irq_info)) {
+		int len = kfifo_out(&camsv_dev->msg_fifo, &irq_info, sizeof(irq_info));
+
+		WARN_ON(len != sizeof(irq_info));
+
+		/* error case */
+		if (unlikely(irq_info.irq_type == CAMSYS_IRQ_ERROR)) {
+			camsv_handle_err(camsv_dev, &irq_info);
+			continue;
+		}
+
+		/* normal case */
+
+		/* inform interrupt information to camsys controller */
+		mtk_camsys_isr_event(camsv_dev->cam,
+				     CAMSYS_ENGINE_CAMSV, camsv_dev->id,
+				     &irq_info);
+	}
 
 	return IRQ_HANDLED;
 }
 
-bool mtk_cam_sv_finish_buf(struct mtk_cam_ctx *ctx,
-			     struct mtk_cam_request *req)
+bool
+mtk_cam_sv_finish_buf(struct mtk_cam_request_stream_data *req_stream_data)
 {
 	bool result = false;
-	int cnt = 0;
 	struct mtk_camsv_working_buf_entry *sv_buf_entry, *sv_buf_entry_prev;
+	struct mtk_cam_ctx *ctx = req_stream_data->ctx;
+	int i;
 
+	if (!ctx->used_sv_num)
+		return false;
 
-	spin_lock(&ctx->sv_processing_buffer_list.lock);
-
-	/* TBC: Workaround, to be optimized */
-	list_for_each_entry_safe(sv_buf_entry, sv_buf_entry_prev,
-				 &ctx->sv_processing_buffer_list.list,
-				 list_entry) {
-		if (sv_buf_entry->buffer.frame_seq_no ==
-		    req->stream_data[ctx->stream_id].frame_seq_no) {
-			list_del(&sv_buf_entry->list_entry);
-			mtk_cam_sv_working_buf_put(ctx, sv_buf_entry);
-			ctx->sv_processing_buffer_list.cnt--;
-			cnt++;
-			result = true;
+	for (i = 0; i < ctx->used_sv_num; i++) {
+		spin_lock(&ctx->sv_processing_buffer_list[i].lock);
+		list_for_each_entry_safe(sv_buf_entry, sv_buf_entry_prev,
+					 &ctx->sv_processing_buffer_list[i].list,
+					 list_entry) {
+			if (sv_buf_entry->s_data->frame_seq_no ==
+				req_stream_data->frame_seq_no) {
+				list_del(&sv_buf_entry->list_entry);
+				mtk_cam_sv_wbuf_set_s_data(sv_buf_entry, NULL);
+				mtk_cam_sv_working_buf_put(sv_buf_entry);
+				ctx->sv_processing_buffer_list[i].cnt--;
+				result = true;
+				break;
+			}
 		}
+		spin_unlock(&ctx->sv_processing_buffer_list[i].lock);
 	}
-	spin_unlock(&ctx->sv_processing_buffer_list.lock);
-
-	dev_dbg(ctx->cam->dev, "put %d sv bufs, %s\n", cnt, req->req.debug_str);
 
 	return result;
+}
+static int mtk_camsv_pm_suspend(struct device *dev)
+{
+	struct mtk_camsv_device *camsv_dev = dev_get_drvdata(dev);
+	u32 val;
+	int ret;
+
+	dev_dbg(dev, "- %s\n", __func__);
+
+	if (pm_runtime_suspended(dev))
+		return 0;
+
+	/* Disable ISP's view finder and wait for TG idle */
+	dev_dbg(dev, "camsv suspend, disable VF\n");
+	val = readl(camsv_dev->base + REG_CAMSV_TG_VF_CON);
+	writel(val & (~CAMSV_TG_VF_CON_VFDATA_EN),
+		camsv_dev->base + REG_CAMSV_TG_VF_CON);
+	ret = readl_poll_timeout_atomic(
+					camsv_dev->base + REG_CAMSV_TG_INTER_ST, val,
+					(val & CAMSV_TG_CS_MASK) == CAMSV_TG_IDLE_ST,
+					USEC_PER_MSEC, MTK_CAMSV_STOP_HW_TIMEOUT);
+	if (ret)
+		dev_dbg(dev, "can't stop HW:%d:0x%x\n", ret, val);
+
+	/* Disable CMOS */
+	val = readl(camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
+	writel(val & (~CAMSV_TG_SEN_MODE_CMOS_EN),
+		camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
+
+	/* Force ISP HW to idle */
+	ret = pm_runtime_put_sync(dev);
+	return ret;
+}
+
+static int mtk_camsv_pm_resume(struct device *dev)
+{
+	struct mtk_camsv_device *camsv_dev = dev_get_drvdata(dev);
+	u32 val;
+	int ret;
+
+	dev_dbg(dev, "- %s\n", __func__);
+
+	if (pm_runtime_suspended(dev))
+		return 0;
+
+	/* Force ISP HW to resume */
+	ret = pm_runtime_get_sync(dev);
+	if (ret)
+		return ret;
+
+	/* Enable CMOS */
+	dev_dbg(dev, "camsv resume, enable CMOS/VF\n");
+	val = readl(camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
+	writel(val | CAMSV_TG_SEN_MODE_CMOS_EN,
+		camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
+
+	/* Enable VF */
+	val = readl(camsv_dev->base + REG_CAMSV_TG_VF_CON);
+	writel(val | CAMSV_TG_VF_CON_VFDATA_EN,
+		camsv_dev->base + REG_CAMSV_TG_VF_CON);
+
+	return 0;
+}
+
+static int mtk_camsv_suspend_pm_event(struct notifier_block *notifier,
+			unsigned long pm_event, void *unused)
+{
+	struct mtk_camsv_device *camsv_dev =
+		container_of(notifier, struct mtk_camsv_device, notifier_blk);
+	struct device *dev = camsv_dev->dev;
+
+	switch (pm_event) {
+	case PM_HIBERNATION_PREPARE:
+		return NOTIFY_DONE;
+	case PM_RESTORE_PREPARE:
+		return NOTIFY_DONE;
+	case PM_POST_HIBERNATION:
+		return NOTIFY_DONE;
+	case PM_SUSPEND_PREPARE: /* before enter suspend */
+		mtk_camsv_pm_suspend(dev);
+		return NOTIFY_DONE;
+	case PM_POST_SUSPEND: /* after resume */
+		mtk_camsv_pm_resume(dev);
+		return NOTIFY_DONE;
+	}
+	return NOTIFY_OK;
 }
 
 static int mtk_camsv_of_probe(struct platform_device *pdev,
 			    struct mtk_camsv_device *sv)
 {
 	struct device *dev = &pdev->dev;
-	const struct sv_resource *sv_res;
-	struct resource *res, *res_inner;
+	struct resource *res;
 	unsigned int i;
-	int irq, ret;
+	int clks, ret;
 
 	ret = of_property_read_u32(dev->of_node, "mediatek,camsv-id",
 						       &sv->id);
@@ -1818,11 +2700,25 @@ static int mtk_camsv_of_probe(struct platform_device *pdev,
 		return ret;
 	}
 
-	sv_res = sv_resources + sv->id;
+	ret = of_property_read_u32(dev->of_node, "mediatek,camsv-hwcap",
+						       &sv->hw_cap);
+	sv->hw_cap |= (1 << MTKCAM_SV_SPECIAL_SCENARIO_ADDITIONAL_RAW);
+	if (ret) {
+		dev_dbg(dev, "missing hardware capability property\n");
+		return ret;
+	}
+
+	ret = of_property_read_u32(dev->of_node, "mediatek,cammux-id",
+						       &sv->cammux_id);
+	if (ret) {
+		dev_dbg(dev, "missing cammux id property\n");
+		return ret;
+	}
+
 	/* base outer register */
-	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "base");
 	if (!res) {
-		dev_dbg(dev, "failed to get mem\n");
+		dev_info(dev, "failed to get mem\n");
 		return -ENODEV;
 	}
 
@@ -1834,54 +2730,64 @@ static int mtk_camsv_of_probe(struct platform_device *pdev,
 	dev_dbg(dev, "camsv, map_addr=0x%pK\n", sv->base);
 
 	/* base inner register */
-	res_inner = platform_get_resource(pdev, IORESOURCE_MEM, 1);
-	if (!res_inner) {
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "inner_base");
+	if (!res) {
 		dev_dbg(dev, "failed to get mem\n");
 		return -ENODEV;
 	}
 
-	sv->base_inner = devm_ioremap_resource(dev, res_inner);
+	sv->base_inner = devm_ioremap_resource(dev, res);
 	if (IS_ERR(sv->base_inner)) {
 		dev_dbg(dev, "failed to map register inner base\n");
 		return PTR_ERR(sv->base_inner);
 	}
 	dev_dbg(dev, "camsv, map_addr(inner)=0x%pK\n", sv->base_inner);
 
-
-	irq = platform_get_irq(pdev, 0);
-	if (!irq) {
+	sv->irq = platform_get_irq(pdev, 0);
+	if (!sv->irq) {
 		dev_dbg(dev, "failed to get irq\n");
 		return -ENODEV;
 	}
 
-	ret = devm_request_irq(dev, irq, mtk_irq_camsv, 0,
-				dev_name(dev), sv);
+	ret = devm_request_threaded_irq(dev, sv->irq,
+					mtk_irq_camsv,
+					mtk_thread_irq_camsv,
+					0, dev_name(dev), sv);
 	if (ret) {
-		dev_dbg(dev, "failed to request irq=%d\n", irq);
+		dev_dbg(dev, "failed to request irq=%d\n", sv->irq);
 		return ret;
 	}
-	dev_dbg(dev, "registered irq=%d\n", irq);
+	dev_dbg(dev, "registered irq=%d\n", sv->irq);
 
-	sv->num_clks = 0;
-	while (sv_res->clock[sv->num_clks] && sv->num_clks < MAX_NUM_CAMSV_CLOCKS)
-		sv->num_clks++;
-	if (!sv->num_clks) {
-		dev_dbg(dev, "no clock\n");
+	disable_irq(sv->irq);
+
+	clks  = of_count_phandle_with_args(pdev->dev.of_node, "clocks",
+			"#clock-cells");
+
+	sv->num_clks = (clks == -ENOENT) ? 0:clks;
+	dev_info(dev, "clk_num:%d\n", sv->num_clks);
+
+	if (sv->num_clks) {
+		sv->clks = devm_kcalloc(dev, sv->num_clks, sizeof(*sv->clks),
+					 GFP_KERNEL);
+		if (!sv->clks)
+			return -ENOMEM;
+	}
+
+	for (i = 0; i < sv->num_clks; i++) {
+		sv->clks[i] = of_clk_get(pdev->dev.of_node, i);
+		if (IS_ERR(sv->clks[i])) {
+			dev_info(dev, "failed to get clk %d\n", i);
+			return -ENODEV;
+		}
+	}
+
+	sv->notifier_blk.notifier_call = mtk_camsv_suspend_pm_event;
+	sv->notifier_blk.priority = 0;
+	ret = register_pm_notifier(&sv->notifier_blk);
+	if (ret) {
+		dev_info(dev, "Failed to register PM notifier");
 		return -ENODEV;
-	}
-
-	sv->clks = devm_kcalloc(dev, sv->num_clks, sizeof(*sv->clks),
-				 GFP_KERNEL);
-	if (!sv->clks)
-		return -ENOMEM;
-
-	for (i = 0; i < sv->num_clks; i++)
-		sv->clks[i].id = sv_res->clock[i];
-
-	ret = devm_clk_bulk_get(dev, sv->num_clks, sv->clks);
-	if (ret) {
-		dev_dbg(dev, "failed to get camsv clock:%d\n", ret);
-		return ret;
 	}
 
 	return 0;
@@ -1988,14 +2894,23 @@ static int mtk_camsv_probe(struct platform_device *pdev)
 	camsv_dev->dev = dev;
 	dev_set_drvdata(dev, camsv_dev);
 
-	spin_lock_init(&camsv_dev->spinlock_irq);
-
 	ret = mtk_camsv_of_probe(pdev, camsv_dev);
 	if (ret)
 		return ret;
 
+#ifdef ISP7_1
+#else //MT8195
 	pm_runtime_set_autosuspend_delay(dev, 2 * MTK_CAMSV_STOP_HW_TIMEOUT);
 	pm_runtime_use_autosuspend(dev);
+#endif
+
+	camsv_dev->fifo_size =
+		roundup_pow_of_two(8 * sizeof(struct mtk_camsys_irq_info));
+	camsv_dev->msg_buffer = devm_kzalloc(dev, camsv_dev->fifo_size,
+					     GFP_KERNEL);
+	if (!camsv_dev->msg_buffer)
+		return -ENOMEM;
+
 	pm_runtime_enable(dev);
 
 	return component_add(dev, &mtk_camsv_component_ops);
@@ -2013,150 +2928,50 @@ static int mtk_camsv_remove(struct platform_device *pdev)
 	return 0;
 }
 
-static int mtk_camsv_pm_suspend(struct device *dev)
-{
-	struct mtk_camsv_device *camsv_dev = dev_get_drvdata(dev);
-	u32 val;
-	int ret;
-
-	dev_dbg(dev, "- %s\n", __func__);
-
-	if (pm_runtime_suspended(dev))
-		return 0;
-
-	/* Disable ISP's view finder and wait for TG idle */
-	dev_dbg(dev, "camsv suspend, disable VF\n");
-	val = readl(camsv_dev->base + REG_CAMSV_TG_VF_CON);
-	writel(val & (~CAMSV_TG_VF_CON_VFDATA_EN),
-		camsv_dev->base + REG_CAMSV_TG_VF_CON);
-	ret = readl_poll_timeout_atomic(
-					camsv_dev->base + REG_CAMSV_TG_INTER_ST, val,
-					(val & CAMSV_TG_CS_MASK) == CAMSV_TG_IDLE_ST,
-					USEC_PER_MSEC, MTK_CAMSV_STOP_HW_TIMEOUT);
-	if (ret)
-		dev_dbg(dev, "can't stop HW:%d:0x%x\n", ret, val);
-
-	/* Disable CMOS */
-	val = readl(camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
-	writel(val & (~CAMSV_TG_SEN_MODE_CMOS_EN),
-		camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
-
-	/* Force ISP HW to idle */
-	ret = pm_runtime_force_suspend(dev);
-	return ret;
-}
-
-static int mtk_camsv_pm_resume(struct device *dev)
-{
-	struct mtk_camsv_device *camsv_dev = dev_get_drvdata(dev);
-	u32 val;
-	int ret;
-
-	dev_dbg(dev, "- %s\n", __func__);
-
-	if (pm_runtime_suspended(dev))
-		return 0;
-
-	/* Force ISP HW to resume */
-	ret = pm_runtime_force_resume(dev);
-	if (ret)
-		return ret;
-
-	/* Enable CMOS */
-	dev_dbg(dev, "camsv resume, enable CMOS/VF\n");
-	val = readl(camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
-	writel(val | CAMSV_TG_SEN_MODE_CMOS_EN,
-		camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
-
-	/* Enable VF */
-	val = readl(camsv_dev->base + REG_CAMSV_TG_VF_CON);
-	writel(val | CAMSV_TG_VF_CON_VFDATA_EN,
-		camsv_dev->base + REG_CAMSV_TG_VF_CON);
-
-	return 0;
-}
-
 static int mtk_camsv_runtime_suspend(struct device *dev)
 {
 	struct mtk_camsv_device *camsv_dev = dev_get_drvdata(dev);
-	int ret = 0;
-
-	dev_dbg(dev, "%s:disable clock\n", __func__);
-	clk_bulk_disable_unprepare(camsv_dev->num_clks, camsv_dev->clks);
-	pm_runtime_put(camsv_dev->cam->dev);
-
-#ifdef CONFIG_MTK_SMI_EXT
 	int i;
 
-	for (i = 0; i < LARB13_PORT_SIZE; i++) {
-		if (larb13_support_port_map[i]) {
-			ret = smi_bus_disable_unprepare(SMI_LARB13,
-						larb13_port_name[i]);
-			if (ret != 0) {
-				dev_dbg(dev, "smi_bus_disable_unprepare fail:%d, %s\n",
-					SMI_LARB13, larb13_port_name[i]);
-			}
-		}
-	}
-	for (i = 0; i < LARB14_PORT_SIZE; i++) {
-		if (larb14_support_port_map[i]) {
-			ret = smi_bus_disable_unprepare(SMI_LARB14,
-						larb14_port_name[i]);
-			if (ret != 0) {
-				dev_dbg(dev, "smi_bus_disable_unprepare fail:%d, %s\n",
-					SMI_LARB14, larb14_port_name[i]);
-			}
-		}
-	}
-#endif
+	dev_dbg(dev, "%s:disable clock\n", __func__);
 
-	return ret;
+	for (i = 0; i < camsv_dev->num_clks; i++)
+		clk_disable_unprepare(camsv_dev->clks[i]);
+
+	disable_irq(camsv_dev->irq);
+
+	return 0;
 }
 
 static int mtk_camsv_runtime_resume(struct device *dev)
 {
 	struct mtk_camsv_device *camsv_dev = dev_get_drvdata(dev);
-	int ret = 0;
+	int i, ret;
+
+	/* reset_msgfifo before enable_irq */
+	ret = reset_msgfifo(camsv_dev);
+	if (ret)
+		return ret;
+
+	enable_irq(camsv_dev->irq);
 
 	dev_dbg(dev, "%s:enable clock\n", __func__);
-	pm_runtime_get_sync(camsv_dev->cam->dev);
-	ret = clk_bulk_prepare_enable(camsv_dev->num_clks, camsv_dev->clks);
-	if (ret) {
-		dev_dbg(dev, "failed to enable clock:%d\n", ret);
-		return ret;
-	}
 
-#ifdef CONFIG_MTK_SMI_EXT
-	int i;
+	for (i = 0; i < camsv_dev->num_clks; i++) {
+		ret = clk_prepare_enable(camsv_dev->clks[i]);
+		if (ret) {
+			dev_info(dev, "enable failed at clk #%d, ret = %d\n",
+				 i, ret);
+			i--;
+			while (i >= 0)
+				clk_disable_unprepare(camsv_dev->clks[i--]);
 
-	for (i = 0; i < LARB13_PORT_SIZE; i++) {
-		if (larb13_support_port_map[i]) {
-			ret = smi_bus_prepare_enable(SMI_LARB13,
-						larb13_port_name[i]);
-			if (ret != 0) {
-				dev_dbg(dev, "smi_bus_disable_unprepare fail:%d, %s\n",
-					SMI_LARB13, larb13_port_name[i]);
-			}
+			return ret;
 		}
 	}
-	for (i = 0; i < LARB14_PORT_SIZE; i++) {
-		if (larb14_support_port_map[i]) {
-			ret = smi_bus_prepare_enable(SMI_LARB14,
-						larb14_port_name[i]);
-			if (ret != 0) {
-				dev_dbg(dev, "smi_bus_disable_unprepare fail:%d, %s\n",
-					SMI_LARB14, larb14_port_name[i]);
-			}
-		}
-	}
-#endif
-
-#ifdef CONFIG_MTK_IOMMU_V2
-	m4u_control_camsv_iommu_port();
-#endif
 	sv_reset(camsv_dev);
 
-	return ret;
+	return 0;
 }
 
 static const struct dev_pm_ops mtk_camsv_pm_ops = {

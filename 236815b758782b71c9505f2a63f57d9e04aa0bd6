@@ -45,6 +45,30 @@
       },
       "revId": "236815b758782b71c9505f2a63f57d9e04aa0bd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10971d60_071467fd",
+        "filename": "drivers/pci/pci-driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-03-29T18:52:54Z",
+      "side": 1,
+      "message": "NVM, I see that pci_skip_pm() redirects the function pointer to point to vfio_pci_skip_pm() and that is what gets called to make the choice",
+      "parentUuid": "fa9ec886_b4dced8e",
+      "range": {
+        "startLine": 681,
+        "startChar": 17,
+        "endLine": 681,
+        "endChar": 28
+      },
+      "revId": "236815b758782b71c9505f2a63f57d9e04aa0bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

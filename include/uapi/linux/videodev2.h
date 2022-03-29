@@ -2390,6 +2390,7 @@ struct v4l2_pix_format_mplane {
 	__u8				quantization;
 	__u8				xfer_func;
 	__s32				request_fd;
+	__u32				feature;
 	__u8				reserved[3];
 } __attribute__ ((packed));
 

@@ -46,6 +46,30 @@
       },
       "revId": "b0ba5dea81607888af929d73c91a4b8a07793f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea5cb8c5_39b153d9",
+        "filename": "drivers/nfc/st21nfca/se.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-03-29T00:36:23Z",
+      "side": 0,
+      "message": "The latter part I guess is checking against the newly allocated buffer - transaction, which has different structure as the original skb buffer, while the former part is doing the check of that in skb buffer (skb-\u003edata). The structure format in skb-\u003edata is something like - 1 byte (TAG) + 1 byte (aid length) + length of aid + 1 byte (TAG) + 1 byte (params length) + length of params, while the \u0027transaction\u0027 buffer, with the length of (skb-\u003elen -2), is like struct(nfc_evt_transaction) + params. So I think they are doing different checks.",
+      "parentUuid": "c7bcd70b_dcd67fcf",
+      "range": {
+        "startLine": 360,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 72
+      },
+      "revId": "b0ba5dea81607888af929d73c91a4b8a07793f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

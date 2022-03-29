@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4fec9a_837daee6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2022-03-29T01:30:45Z",
+      "side": 1,
+      "message": "This change is failing because Core68 has not landed yet. We should wait for Core68/69 to land before landing this change.",
+      "revId": "9a418938f65e8f27cfea7c3119d9ec7580323b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

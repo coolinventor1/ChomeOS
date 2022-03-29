@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2c64b5_be9ec5d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1146976
+      },
+      "writtenOn": "2022-03-29T19:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bb85817_a94277b4",
+      "revId": "590350267a50ba8981caed739e81b8ddf7ed95fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75b89a8f_4f7adb60",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e792722_780b1580",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146976
+      },
+      "writtenOn": "2022-03-29T19:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75b89a8f_4f7adb60",
+      "revId": "590350267a50ba8981caed739e81b8ddf7ed95fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbd4c7bd_6d086d4e",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-29T19:04:51Z",
       "side": 1,
       "message": "Remove this newline.",
+      "revId": "590350267a50ba8981caed739e81b8ddf7ed95fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ac807e_cc52eff0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1146976
+      },
+      "writtenOn": "2022-03-29T19:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd4c7bd_6d086d4e",
       "revId": "590350267a50ba8981caed739e81b8ddf7ed95fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +136,24 @@
       "writtenOn": "2022-03-29T19:04:51Z",
       "side": 1,
       "message": "Please fix the commit message. Did repo upload allow it?",
+      "revId": "590350267a50ba8981caed739e81b8ddf7ed95fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d9e011_740444ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146976
+      },
+      "writtenOn": "2022-03-29T19:25:58Z",
+      "side": 1,
+      "message": "Done.\n\nRepo upload didn\u0027t complain about it. It complains I should not use \"dummy\" which I can\u0027t replace.",
+      "parentUuid": "da1293bc_0bdc6cc2",
       "revId": "590350267a50ba8981caed739e81b8ddf7ed95fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

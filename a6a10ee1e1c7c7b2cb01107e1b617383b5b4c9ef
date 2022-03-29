@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "496e40c4_8148fdef",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-03-29T11:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9629f78_f30708e6",
+      "revId": "a6a10ee1e1c7c7b2cb01107e1b617383b5b4c9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dd10647_0cd8499c",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-23T10:34:55Z",
       "side": 1,
       "message": "Maybe we want to remove this argument?",
+      "range": {
+        "startLine": 294,
+        "startChar": 16,
+        "endLine": 294,
+        "endChar": 39
+      },
+      "revId": "a6a10ee1e1c7c7b2cb01107e1b617383b5b4c9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a18abecf_2d83bd5b",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-03-29T11:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dd10647_0cd8499c",
       "range": {
         "startLine": 294,
         "startChar": 16,

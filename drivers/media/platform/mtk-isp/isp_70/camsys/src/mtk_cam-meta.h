@@ -281,6 +281,23 @@ struct mtk_cam_uapi_tsf_param {
 	__u32 vertical_num;
 };
 
+/*
+ * struct mtk_cam_uapi_pde_param
+ *
+ * @pdi_max_size: the max required memory size for pd table
+ * @pdo_max_size: the max required memory size for pd point output
+ * @pdo_x_size: the pd points out x size
+ * @pdo_y_size: the pd points out y size
+ * @pd_table_offset: the offset of pd table in the meta_cfg
+ */
+struct mtk_cam_uapi_pde_param {
+	__u32 pdi_max_size;
+	__u32 pdo_max_size;
+	__u32 pdo_x_size;
+	__u32 pdo_y_size;
+	__u32 pd_table_offset;
+};
+
 /**
  * Common stuff for all statistics
  */
@@ -560,6 +577,7 @@ struct mtk_cam_uapi_meta_raw_stats_cfg {
 	__s8 flk_enable;
 	__s8 tsf_enable;
 	__s8 wb_enable;
+	__s8 pde_enable;
 
 	struct mtk_cam_uapi_ae_param ae_param;
 	struct mtk_cam_uapi_awb_param awb_param;
@@ -568,6 +586,7 @@ struct mtk_cam_uapi_meta_raw_stats_cfg {
 	struct mtk_cam_uapi_flk_param flk_param;
 	struct mtk_cam_uapi_tsf_param tsf_param;
 	struct mtk_cam_uapi_wb_param wb_param;
+	struct mtk_cam_uapi_pde_param pde_param;
 
 	__u8 bytes[1024 * 94];
 };
@@ -594,6 +613,7 @@ struct mtk_cam_uapi_meta_raw_stats_0 {
 	__u8 flk_stats_enabled;
 	__u8 tsf_stats_enabled;
 	__u8 tncy_stats_enabled;
+	__u8 pde_stats_enabled;
 
 	struct mtk_cam_uapi_pipeline_config pipeline_config;
 
@@ -602,6 +622,7 @@ struct mtk_cam_uapi_meta_raw_stats_0 {
 	struct mtk_cam_uapi_flk_stats flk_stats;
 	struct mtk_cam_uapi_tsf_stats tsf_stats;
 	struct mtk_cam_uapi_tncy_stats tncy_stats;
+	struct mtk_cam_uapi_pd_stats pde_stats;
 };
 
 /**

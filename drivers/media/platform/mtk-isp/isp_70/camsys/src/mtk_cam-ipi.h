@@ -60,7 +60,11 @@ struct mtkcam_ipi_fract {
  * @size: buffer size.
  */
 struct mtkcam_ipi_sw_buffer {
+#ifdef ISP7_1
+	__u64 iova;
+#else
 	__u32 iova;
+#endif
 	union {
 		__u32 ccd_fd;
 		__u32 scp_addr;
@@ -75,7 +79,11 @@ struct mtkcam_ipi_sw_buffer {
  * @size: buffer size.
  */
 struct mtkcam_ipi_hw_buffer {
+#ifdef ISP7_1
+	__u64 iova;
+#else
 	__u32 iova;
+#endif
 	__u32 size;
 } __attribute__ ((__packed__));
 
@@ -185,11 +193,27 @@ struct cam_camsv_params {
 	/* sth here */
 } __attribute__ ((__packed__));
 
-/* TODO: support MRAW */
-struct cam_mraw_params {
-	/* sth here */
-} __attribute__ ((__packed__));
+#ifdef ISP7_1
+#define MRAW_MAX_IMAGE_OUTPUT (3)
+struct mtkcam_ipi_mraw_frame_param {
+	__u8 is_config;
+	__u8 pixel_mode;
 
+	__u32 tg_pos_x;
+	__u32 tg_pos_y;
+	__u32 tg_size_w;
+	__u32 tg_size_h;
+	__u32 tg_fmt;
+
+	__u32 crop_pos_x;
+	__u32 crop_pos_y;
+	__u32 crop_size_w;
+	__u32 crop_size_h;
+
+	struct mtkcam_ipi_meta_input mraw_meta_inputs;
+	struct mtkcam_ipi_img_output mraw_img_outputs[MRAW_MAX_IMAGE_OUTPUT];
+} __attribute__ ((__packed__));
+#endif
 struct mtkcam_ipi_session_cookie {
 	__u8 session_id;
 	__u32 frame_no;
@@ -203,12 +227,14 @@ struct mtkcam_ipi_session_param {
 struct mtkcam_ipi_hw_mapping {
 	__u8 pipe_id; /* ref. to mtkcam_pipe_subdev */
 	__u16 dev_mask; /* ref. to mtkcam_pipe_dev */
+	__u8 exp_order;
 } __attribute__ ((__packed__));
 
 /*  Control flags of CAM_CMD_CONFIG */
 #define MTK_CAM_IPI_CONFIG_TYPE_INIT			0x0001
 #define MTK_CAM_IPI_CONFIG_TYPE_INPUT_CHANGE		0x0002
 #define MTK_CAM_IPI_CONFIG_TYPE_EXEC_TWICE		0x0004
+#define MTK_CAM_IPI_CONFIG_TYPE_SMVR_PREVIEW		0x0008
 
 struct mtkcam_ipi_config_param {
 	__u8 flags;
@@ -218,24 +244,27 @@ struct mtkcam_ipi_config_param {
 	struct mtkcam_ipi_hw_mapping maps[6];
 	/* sub_ratio:8, valid number: 8 */
 	__u16 valid_numbers[MTKCAM_IPI_FBCX_LAST];
+	__u8	sw_feature;
 } __attribute__ ((__packed__));
 
 #define CAM_MAX_IMAGE_INPUT	(5)
 #define CAM_MAX_IMAGE_OUTPUT	(15)
 #define CAM_MAX_META_OUTPUT	(4)
 #define CAM_MAX_PIPE_USED	(4)
+#define MRAW_MAX_PIPE_USED  (4)
 
 struct mtkcam_ipi_frame_param {
-	__u32	cur_workbuf_offset;
-	__u32	cur_workbuf_size;
+	__u32 cur_workbuf_offset;
+	__u32 cur_workbuf_size;
 
-	struct mtkcam_ipi_raw_frame_param	raw_param;
-	/* TODO: other cam_xxx_param */
-
-	struct mtkcam_ipi_img_input	img_ins[CAM_MAX_IMAGE_INPUT];
-	struct mtkcam_ipi_img_output	img_outs[CAM_MAX_IMAGE_OUTPUT];
-	struct mtkcam_ipi_meta_output	meta_outputs[CAM_MAX_META_OUTPUT];
-	struct mtkcam_ipi_meta_input	meta_inputs[CAM_MAX_PIPE_USED];
+	struct mtkcam_ipi_raw_frame_param raw_param;
+#ifdef ISP7_1
+	struct mtkcam_ipi_mraw_frame_param mraw_param[MRAW_MAX_PIPE_USED];
+#endif
+	struct mtkcam_ipi_img_input img_ins[CAM_MAX_IMAGE_INPUT];
+	struct mtkcam_ipi_img_output img_outs[CAM_MAX_IMAGE_OUTPUT];
+	struct mtkcam_ipi_meta_output meta_outputs[CAM_MAX_META_OUTPUT];
+	struct mtkcam_ipi_meta_input meta_inputs[CAM_MAX_PIPE_USED];
 } __attribute__ ((__packed__));
 
 struct mtkcam_ipi_frame_info {
@@ -246,8 +275,10 @@ struct mtkcam_ipi_frame_info {
 struct mtkcam_ipi_frame_ack_result {
 	__u32 cq_desc_offset;
 	__u32 sub_cq_desc_offset;
+	__u32 mraw_cq_desc_offset[MRAW_MAX_PIPE_USED];
 	__u32 cq_desc_size;
 	__u32 sub_cq_desc_size;
+	__u32 mraw_cq_desc_size[MRAW_MAX_PIPE_USED];
 } __attribute__ ((__packed__));
 
 struct mtkcam_ipi_ack_info {

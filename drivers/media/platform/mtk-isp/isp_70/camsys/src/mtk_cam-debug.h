@@ -12,6 +12,7 @@ struct mtk_cam_device;
 struct mtk_cam_dump_param;
 struct mtk_raw_device;
 struct mtk_cam_request;
+struct mtk_cam_request_stream_data;
 struct mtk_cam_debug_fs;
 
 #define MTK_CAM_DEBUG_DUMP_MAX_BUF		(33 * 5)
@@ -34,6 +35,7 @@ struct mtk_cam_debug_fs;
 #define MTK_CAM_REQ_DBGWORK_S_INIT		0
 #define MTK_CAM_REQ_DBGWORK_S_PREPARED		1
 #define MTK_CAM_REQ_DBGWORK_S_FINISHED		2
+#define MTK_CAM_REQ_DBGWORK_S_CANCEL		3
 
 struct mtk_cam_dump_param {
 	/* Common Debug Information*/
@@ -46,7 +48,11 @@ struct mtk_cam_dump_param {
 	/* CQ dump */
 	void *cq_cpu_addr;
 	__u32 cq_size;
-	__u32 cq_iova;
+#if defined ISP7_1
+	__u64	cq_iova;
+#elif defined ISP7_0
+	__u32	cq_iova;
+#endif
 	__u32 cq_desc_offset;
 	__u32 cq_desc_size;
 	__u32 sub_cq_desc_offset;
@@ -55,23 +61,35 @@ struct mtk_cam_dump_param {
 	/* meta in */
 	void *meta_in_cpu_addr;
 	__u32 meta_in_dump_buf_size;
-	__u32 meta_in_iova;
-
+#if defined ISP7_1
+	__u64	meta_in_iova;
+#elif defined ISP7_0
+	__u32	meta_in_iova;
+#endif
 	/* meta out 0 */
 	void *meta_out_0_cpu_addr;
 	__u32 meta_out_0_dump_buf_size;
-	__u32 meta_out_0_iova;
-
+#if defined ISP7_1
+	__u64	meta_out_0_iova;
+#elif defined ISP7_0
+	__u32	meta_out_0_iova;
+#endif
 	/* meta out 1 */
 	void *meta_out_1_cpu_addr;
 	__u32 meta_out_1_dump_buf_size;
-	__u32 meta_out_1_iova;
-
+#if defined ISP7_1
+	__u64	meta_out_1_iova;
+#elif defined ISP7_0
+	__u32	meta_out_1_iova;
+#endif
 	/* meta out 2 */
 	void *meta_out_2_cpu_addr;
 	__u32 meta_out_2_dump_buf_size;
-	__u32 meta_out_2_iova;
-
+#if defined ISP7_1
+	__u64	meta_out_2_iova;
+#elif defined ISP7_0
+	__u32	meta_out_2_iova;
+#endif
 	/* ipi frame param */
 	struct mtkcam_ipi_frame_param *frame_params;
 	__u32 frame_param_size;
@@ -81,14 +99,25 @@ struct mtk_cam_dump_param {
 	__u32 config_param_size;
 };
 
+struct mtk_cam_req_dump_work {
+	struct work_struct work;
+	atomic_t state;
+	unsigned int dump_flags;
+};
+
+struct mtk_cam_seninf_dump_work {
+	struct work_struct work;
+	struct v4l2_subdev *seninf;
+};
+
 struct mtk_cam_req_dbg_work {
 	struct work_struct work;
-	struct mtk_cam_ctx *ctx;
-	struct mtk_cam_request *req;
-	int state;
+	struct mtk_cam_request_stream_data *s_data;
+	atomic_t state;
 	unsigned int dump_flags;
 	int buffer_state;
 	char desc[MTK_CAM_DEBUG_DUMP_DESC_SIZE];
+	bool smi_dump;
 };
 
 struct mtk_cam_dump_header {
@@ -109,7 +138,11 @@ struct mtk_cam_dump_header {
 	/* CQ dump */
 	__u32	cq_dump_buf_offset;
 	__u32	cq_size;
+#if defined ISP7_1
+	__u64	cq_iova;
+#elif defined ISP7_0
 	__u32	cq_iova;
+#endif
 	__u32	cq_desc_offset;
 	__u32	cq_desc_size;
 	__u32	sub_cq_desc_offset;
@@ -118,22 +151,38 @@ struct mtk_cam_dump_header {
 	/* meta in */
 	__u32	meta_in_dump_buf_offset;
 	__u32	meta_in_dump_buf_size;
+#if defined ISP7_1
+	__u64	meta_in_iova;
+#elif defined ISP7_0
 	__u32	meta_in_iova;
+#endif
 
 	/* meta out 0 */
 	__u32	meta_out_0_dump_buf_offset;
 	__u32	meta_out_0_dump_buf_size;
+#if defined ISP7_1
+	__u64	meta_out_0_iova;
+#elif defined ISP7_0
 	__u32	meta_out_0_iova;
+#endif
 
 	/* meta out 1 */
 	__u32	meta_out_1_dump_buf_offset;
 	__u32	meta_out_1_dump_buf_size;
+#if defined ISP7_1
+	__u64	meta_out_1_iova;
+#elif defined ISP7_0
 	__u32	meta_out_1_iova;
+#endif
 
 	/* meta out 2 */
 	__u32	meta_out_2_dump_buf_offset;
 	__u32	meta_out_2_dump_buf_size;
+#if defined ISP7_1
+	__u64	meta_out_2_iova;
+#elif defined ISP7_0
 	__u32	meta_out_2_iova;
+#endif
 
 	/* status dump */
 	__u32	status_dump_offset;
@@ -203,17 +252,17 @@ static inline struct mtk_cam_debug_fs *mtk_cam_get_debugfs(void)
 	return NULL;
 }
 
-static inline int mtk_cam_req_dump(struct mtk_cam_ctx *ctx,
-				   struct mtk_cam_request *req,
-				   unsigned int dump_flag, char *desc)
+static inline int mtk_cam_req_dump(struct mtk_cam_request_stream_data *s_data,
+				   unsigned int dump_flag, char *desc, bool smi_dump)
 {
 	return 0;
 }
 
 static inline void
-mtk_cam_debug_detect_dequeue_failed(struct mtk_cam_ctx *ctx,
-				    struct mtk_cam_request *req,
-				    const unsigned int frame_no_update_limit)
+mtk_cam_debug_detect_dequeue_failed(struct mtk_cam_request_stream_data *s_data,
+				    const unsigned int frame_no_update_limit,
+				    struct mtk_camsys_irq_info *irq_info,
+				    struct mtk_raw_device *raw_dev)
 {
 }
 
@@ -221,16 +270,39 @@ static inline void mtk_cam_debug_wakeup(struct wait_queue_head *wq_head)
 {
 }
 
+static inline void
+mtk_cam_req_dump_work_init(struct mtk_cam_request_stream_data *s_data)
+{
+}
+
+static inline void
+mtk_cam_req_dbg_works_clean(struct mtk_cam_request_stream_data *s_data)
+{
+}
+
+static inline void
+mtk_cam_debug_seninf_dump(struct mtk_cam_request_stream_data *s_data)
+{
+}
+
 #else
 struct mtk_cam_debug_fs *mtk_cam_get_debugfs(void);
 
-int mtk_cam_req_dump(struct mtk_cam_ctx *ctx, struct mtk_cam_request *req,
-		     unsigned int dump_flag, char *desc);
+int mtk_cam_req_dump(struct mtk_cam_request_stream_data *s_data,
+		     unsigned int dump_flag, char *desc, bool smi_dump);
 void
-mtk_cam_debug_detect_dequeue_failed(struct mtk_cam_ctx *ctx,
-				    struct mtk_cam_request *req,
-				    const unsigned int frame_no_update_limit);
+mtk_cam_debug_detect_dequeue_failed(struct mtk_cam_request_stream_data *s_data,
+				    const unsigned int frame_no_update_limit,
+				    struct mtk_camsys_irq_info *irq_info,
+				    struct mtk_raw_device *raw_dev);
 void mtk_cam_debug_wakeup(struct wait_queue_head *wq_head);
+
+void mtk_cam_req_dump_work_init(struct mtk_cam_request_stream_data *s_data);
+
+void mtk_cam_req_dbg_works_clean(struct mtk_cam_request_stream_data *s_data);
+
+void
+mtk_cam_debug_seninf_dump(struct mtk_cam_request_stream_data *s_data);
 
 #endif /* CONFIG_DEBUG_FS */
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47ba01f_350ffa0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-03-29T20:42:58Z",
+      "side": 1,
+      "message": "CQ should be fixed, giving another go.",
+      "revId": "a8a58fec1e1c2a5313b9bbad5f400d71a49b8352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

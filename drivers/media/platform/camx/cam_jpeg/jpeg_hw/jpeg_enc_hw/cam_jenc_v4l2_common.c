@@ -55,7 +55,7 @@ static const struct jenc_v4l2_format jenc_dst_formats[] = {
 		.id	= JENC_DST_ID,
 		.deept	= { 24 },
 		.x_div	= { 1 },
-		.y_div	= { 1 }
+		.y_div	= { 2 }	/* Compression is ~50% in worst case (Quality == 100) */
 	}
 };
 
@@ -137,8 +137,16 @@ static void jenc_update_planes(struct jenc_context *jctx,
 	for (i = 0; i < pix_mp->num_planes; i++) {
 		pfmt[i].bytesperline = width * jf->deept[i] / jf->x_div[i] /
 				       BITS_PER_BYTE;
-		pfmt[i].sizeimage = pfmt[i].bytesperline * height /
-				    jf->y_div[i];
+		if (jf->fourcc == V4L2_PIX_FMT_JPEG) {
+			/**
+			 * Calculate maximum possible jpeg buffer size (Quality: 100):
+			 *   ALIGN(((Stride * 24(bits) / 8) * Height) * 50%, 4096);
+			 */
+			pfmt[i].sizeimage = ALIGN((pfmt[i].bytesperline * height) / jf->y_div[i],
+						  PAGE_SIZE);
+		} else {
+			pfmt[i].sizeimage = pfmt[i].bytesperline * height / jf->y_div[i];
+		}
 	}
 }
 

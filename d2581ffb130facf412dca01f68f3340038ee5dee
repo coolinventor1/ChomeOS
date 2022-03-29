@@ -16,6 +16,24 @@
       "message": "Backport notes here will be very appreciated!",
       "revId": "d2581ffb130facf412dca01f68f3340038ee5dee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af030135_4fd43d67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-03-29T13:06:42Z",
+      "side": 1,
+      "message": "Done. BACKPORT notes added. Thanks.",
+      "parentUuid": "a9e4a85e_d95d72fe",
+      "revId": "d2581ffb130facf412dca01f68f3340038ee5dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

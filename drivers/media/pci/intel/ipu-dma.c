@@ -22,19 +22,23 @@
 struct vm_info {
 	struct list_head list;
 	struct page **pages;
+	dma_addr_t *pci_dma_addrs;
+	dma_addr_t ipu_iova;
 	void *vaddr;
 	unsigned long size;
 };
 
-static struct vm_info *get_vm_info(struct ipu_mmu *mmu, void *vaddr)
+static struct vm_info *get_vm_info(struct ipu_mmu *mmu, dma_addr_t iova)
 {
 	struct vm_info *info, *save;
 
 	list_for_each_entry_safe(info, save, &mmu->vma_list, list) {
-		if (info->vaddr == vaddr)
+		if (iova >= info->ipu_iova &&
+		    iova < (info->ipu_iova + info->size))
 			return info;
 	}
 
+	pr_err("get_vm_info failed.\n");
 	return NULL;
 }
 
@@ -62,6 +66,7 @@ static struct page **__dma_alloc_buffer(struct device *dev, size_t size,
 	int array_size = count * sizeof(struct page *);
 	int i = 0;
 
+	dev_dbg(dev, "%s\n", __func__);
 	pages = kvzalloc(array_size, GFP_KERNEL);
 	if (!pages)
 		return NULL;
@@ -105,6 +110,7 @@ static int __dma_free_buffer(struct device *dev, struct page **pages,
 	int count = size >> PAGE_SHIFT;
 	int i;
 
+	dev_dbg(dev, "%s\n", __func__);
 	for (i = 0; i < count; i++) {
 		if (pages[i]) {
 			__dma_clear_buffer(pages[i], PAGE_SIZE, attrs);
@@ -116,6 +122,36 @@ static int __dma_free_buffer(struct device *dev, struct page **pages,
 	return 0;
 }
 
+static dma_addr_t *__alloc_pci_dma_addrs(struct device *dev, size_t size)
+{
+	dma_addr_t *pci_dma_addrs;
+	int count = size >> PAGE_SHIFT;
+	int array_size = count * sizeof(dma_addr_t);
+
+	dev_dbg(dev, "%s\n", __func__);
+	pci_dma_addrs = kvzalloc(array_size, GFP_KERNEL);
+	if (!pci_dma_addrs)
+		return NULL;
+
+	return pci_dma_addrs;
+}
+
+static void __pci_dma_unmap(struct pci_dev *pdev, dma_addr_t *pci_dma_addrs,
+			    size_t size, unsigned long attrs)
+{
+	int count = size >> PAGE_SHIFT;
+	int i;
+
+	for (i = 0; i < count; i++) {
+		if (!pci_dma_addrs[i])
+			break;
+		dma_unmap_page_attrs(&pdev->dev, pci_dma_addrs[i], PAGE_SIZE,
+				     DMA_BIDIRECTIONAL, attrs);
+	}
+
+	kvfree(pci_dma_addrs);
+}
+
 /* End of things adapted from arch/arm/mm/dma-mapping.c */
 
 static void ipu_dma_sync_single_for_cpu(struct device *dev,
@@ -123,22 +159,49 @@ static void ipu_dma_sync_single_for_cpu(struct device *dev,
 					size_t size,
 					enum dma_data_direction dir)
 {
+	void *vaddr;
+	u32 offset;
+	struct vm_info *info;
 	struct ipu_mmu *mmu = to_ipu_bus_device(dev)->mmu;
-	unsigned long pa = ipu_mmu_iova_to_phys(mmu->dmap->mmu_info,
-						dma_handle);
+#if 0
+	struct pci_dev *pdev = to_ipu_bus_device(dev)->isp->pdev;
+	dma_addr_t pci_dma_addr = ipu_mmu_iova_to_phys(mmu->dmap->mmu_info,
+						       dma_handle);
+#endif
+	dev_dbg(dev, "%s for pci_dma 0x%lx\n", __func__, dma_handle);
+	info = get_vm_info(mmu, dma_handle);
+	if (WARN_ON(!info))
+		return;
 
-	clflush_cache_range(phys_to_virt(pa), size);
+	offset = dma_handle - info->ipu_iova;
+	if (WARN_ON(size > (info->size - offset)))
+		return;
+
+	vaddr = info->vaddr + offset;
+	dev_dbg(dev, "%s flush virt 0x%px\n", __func__, vaddr);
+	clflush_cache_range(vaddr, size);
+	//dma_sync_single_for_cpu(&pdev->dev, pci_dma_addr, size, dir);
 }
 
 static void ipu_dma_sync_sg_for_cpu(struct device *dev,
 				    struct scatterlist *sglist,
 				    int nents, enum dma_data_direction dir)
 {
+	struct ipu_mmu *mmu = to_ipu_bus_device(dev)->mmu;
 	struct scatterlist *sg;
+	dma_addr_t pci_dma_addr;
 	int i;
 
-	for_each_sg(sglist, sg, nents, i)
+	dev_dbg(dev, "%s for sglist 0x%px\n", __func__, sglist);
+	for_each_sg(sglist, sg, nents, i) {
+		pci_dma_addr = ipu_mmu_iova_to_phys(mmu->dmap->mmu_info,
+						    sg_dma_address(sg));
+		dev_dbg(dev, "%s: ipu_dma 0x%lx pci_dma 0x%lx nents %d/%d\n",
+			__func__, sg_dma_address(sg), pci_dma_addr, i, nents);
 		clflush_cache_range(page_to_virt(sg_page(sg)), sg->length);
+	}
+
+	//dma_sync_sg_for_cpu(&pdev->dev, sglist, nents, dir);
 }
 
 static void *ipu_dma_alloc(struct device *dev, size_t size,
@@ -146,12 +209,16 @@ static void *ipu_dma_alloc(struct device *dev, size_t size,
 			   unsigned long attrs)
 {
 	struct ipu_mmu *mmu = to_ipu_bus_device(dev)->mmu;
+	struct pci_dev *pdev = to_ipu_bus_device(dev)->isp->pdev;
 	struct page **pages;
+	dma_addr_t *pci_dma_addrs;
 	struct iova *iova;
 	struct vm_info *info;
 	int i;
 	int rval;
 	unsigned long count;
+
+	dev_dbg(dev, "%s size = 0x%zx\n", __func__, size);
 
 	info = kzalloc(sizeof(*info), GFP_KERNEL);
 	if (!info)
@@ -169,10 +236,27 @@ static void *ipu_dma_alloc(struct device *dev, size_t size,
 	if (!pages)
 		goto out_free_iova;
 
+	pci_dma_addrs = __alloc_pci_dma_addrs(dev, size);
+	if (!pci_dma_addrs) {
+		dev_err(dev, "__alloc_pci_dma_addrs() failed\n");
+		goto out_free_dma;
+	}
+
+	for (i = 0; iova->pfn_lo + i <= iova->pfn_hi; i++) {
+		pci_dma_addrs[i] = dma_map_page_attrs(&pdev->dev, pages[i], 0,
+						      PAGE_SIZE, DMA_BIDIRECTIONAL,
+						      attrs);
+		if (dma_mapping_error(&pdev->dev, pci_dma_addrs[i])) {
+			dev_err(dev, "pci_dma_mapping for size %zu failed",
+				size);
+			goto out_free_pci_dma_addrs;
+		}
+	}
+
 	for (i = 0; iova->pfn_lo + i <= iova->pfn_hi; i++) {
 		rval = ipu_mmu_map(mmu->dmap->mmu_info,
 				   (iova->pfn_lo + i) << PAGE_SHIFT,
-				   page_to_phys(pages[i]), PAGE_SIZE);
+				   pci_dma_addrs[i], PAGE_SIZE);
 		if (rval)
 			goto out_unmap;
 	}
@@ -182,8 +266,12 @@ static void *ipu_dma_alloc(struct device *dev, size_t size,
 		goto out_unmap;
 
 	*dma_handle = iova->pfn_lo << PAGE_SHIFT;
+	dev_dbg(dev, "%s ipu dma_handle = 0x%lx vaddr = 0x%px\n", __func__,
+		*dma_handle, info->vaddr);
 
 	info->pages = pages;
+	info->pci_dma_addrs = pci_dma_addrs;
+	info->ipu_iova = *dma_handle;
 	info->size = size;
 	list_add(&info->list, &mmu->vma_list);
 
@@ -194,6 +282,14 @@ out_unmap:
 		ipu_mmu_unmap(mmu->dmap->mmu_info,
 			      (iova->pfn_lo + i) << PAGE_SHIFT, PAGE_SIZE);
 	}
+
+out_free_pci_dma_addrs:
+	for (i--; i >= 0; i--) {
+		pci_unmap_page(pdev, pci_dma_addrs[i], PAGE_SIZE,
+			       DMA_BIDIRECTIONAL);
+	}
+
+out_free_dma:
 	__dma_free_buffer(dev, pages, size, attrs);
 
 out_free_iova:
@@ -209,15 +305,17 @@ static void ipu_dma_free(struct device *dev, size_t size, void *vaddr,
 			 unsigned long attrs)
 {
 	struct ipu_mmu *mmu = to_ipu_bus_device(dev)->mmu;
+	struct pci_dev *pdev = to_ipu_bus_device(dev)->isp->pdev;
 	struct page **pages;
 	struct vm_info *info;
 	struct iova *iova = find_iova(&mmu->dmap->iovad,
 				      dma_handle >> PAGE_SHIFT);
 
+	dev_dbg(dev, "%s\n", __func__);
 	if (WARN_ON(!iova))
 		return;
 
-	info = get_vm_info(mmu, vaddr);
+	info = get_vm_info(mmu, dma_handle);
 	if (WARN_ON(!info))
 		return;
 
@@ -225,6 +323,9 @@ static void ipu_dma_free(struct device *dev, size_t size, void *vaddr,
 		return;
 
 	if (WARN_ON(!info->pages))
+		return;
+
+	if (WARN_ON(!info->pci_dma_addrs))
 		return;
 
 	list_del(&info->list);
@@ -237,6 +338,8 @@ static void ipu_dma_free(struct device *dev, size_t size, void *vaddr,
 
 	ipu_mmu_unmap(mmu->dmap->mmu_info, iova->pfn_lo << PAGE_SHIFT,
 		      (iova->pfn_hi - iova->pfn_lo + 1) << PAGE_SHIFT);
+
+	__pci_dma_unmap(pdev, info->pci_dma_addrs, size, attrs);
 
 	__dma_free_buffer(dev, pages, size, attrs);
 
@@ -256,7 +359,8 @@ static int ipu_dma_mmap(struct device *dev, struct vm_area_struct *vma,
 	size_t count = PAGE_ALIGN(size) >> PAGE_SHIFT;
 	size_t i;
 
-	info = get_vm_info(mmu, addr);
+	dev_dbg(dev, "%s\n", __func__);
+	info = get_vm_info(mmu, iova);
 	if (!info)
 		return -EFAULT;
 
@@ -281,10 +385,16 @@ static void ipu_dma_unmap_sg(struct device *dev,
 			     int nents, enum dma_data_direction dir,
 			     unsigned long attrs)
 {
+	int i;
+	struct scatterlist *sg;
+	dma_addr_t pci_dma_addr;
 	struct ipu_mmu *mmu = to_ipu_bus_device(dev)->mmu;
+	struct pci_dev *pdev = to_ipu_bus_device(dev)->isp->pdev;
 	struct iova *iova = find_iova(&mmu->dmap->iovad,
 				      sg_dma_address(sglist) >> PAGE_SHIFT);
 
+	dev_dbg(dev, "%s for sglist 0x%px with %d nents\n", __func__,
+		 sglist, nents);
 	if (!nents)
 		return;
 
@@ -294,10 +404,23 @@ static void ipu_dma_unmap_sg(struct device *dev,
 	if ((attrs & DMA_ATTR_SKIP_CPU_SYNC) == 0)
 		ipu_dma_sync_sg_for_cpu(dev, sglist, nents, DMA_BIDIRECTIONAL);
 
+	/* before ipu mmu unmap, return the pci dma address back to sg */
+	for_each_sg(sglist, sg, nents, i) {
+		dev_dbg(dev, "%s ipu_unmap sg[%d] 0x%lx\n", __func__, i,
+			sg_dma_address(sg));
+		pci_dma_addr = ipu_mmu_iova_to_phys(mmu->dmap->mmu_info,
+						    sg_dma_address(sg));
+		dev_dbg(dev, "%s return 0x%lx back to sg[%d]\n", __func__,
+			pci_dma_addr, i);
+		sg_dma_address(sg) = pci_dma_addr;
+	}
+
 	ipu_mmu_unmap(mmu->dmap->mmu_info, iova->pfn_lo << PAGE_SHIFT,
 		      (iova->pfn_hi - iova->pfn_lo + 1) << PAGE_SHIFT);
 
 	mmu->tlb_invalidate(mmu);
+
+	dma_unmap_sg_attrs(&pdev->dev, sglist, nents, dir, attrs);
 
 	__free_iova(&mmu->dmap->iovad, iova);
 }
@@ -307,11 +430,19 @@ static int ipu_dma_map_sg(struct device *dev, struct scatterlist *sglist,
 			  unsigned long attrs)
 {
 	struct ipu_mmu *mmu = to_ipu_bus_device(dev)->mmu;
+	struct pci_dev *pdev = to_ipu_bus_device(dev)->isp->pdev;
 	struct scatterlist *sg;
 	struct iova *iova;
 	size_t size = 0;
 	u32 iova_addr;
-	int i;
+	int i, ret;
+
+	dev_dbg(dev, "%s for sglist 0x%px\n", __func__, sglist);
+	ret = dma_map_sg_attrs(&pdev->dev, sglist, nents, dir, attrs);
+	if (ret <= 0) {
+		dev_err(dev, "pci_dma_map_sg %d ents failed", nents);
+		return 0;
+	}
 
 	for_each_sg(sglist, sg, nents, i)
 		size += PAGE_ALIGN(sg->length) >> PAGE_SHIFT;
@@ -331,11 +462,11 @@ static int ipu_dma_map_sg(struct device *dev, struct scatterlist *sglist,
 	for_each_sg(sglist, sg, nents, i) {
 		int rval;
 
-		dev_dbg(dev, "mapping entry %d: iova 0x%8.8x,phy 0x%16.16llx\n",
+		dev_dbg(dev, "mapping entry %d: iova 0x%lx,phy 0x%lx\n",
 			i, iova_addr << PAGE_SHIFT,
-			(unsigned long long)page_to_phys(sg_page(sg)));
+			(unsigned long long)sg_dma_address(sg));
 		rval = ipu_mmu_map(mmu->dmap->mmu_info, iova_addr << PAGE_SHIFT,
-				   page_to_phys(sg_page(sg)),
+				   sg_dma_address(sg),
 				   PAGE_ALIGN(sg->length));
 		if (rval)
 			goto out_fail;
@@ -372,7 +503,8 @@ static int ipu_dma_get_sgtable(struct device *dev, struct sg_table *sgt,
 	int n_pages;
 	int ret = 0;
 
-	info = get_vm_info(mmu, cpu_addr);
+	dev_dbg(dev, "%s: IPU get sgt table\n", __func__);
+	info = get_vm_info(mmu, handle);
 	if (!info)
 		return -EFAULT;
 
@@ -387,7 +519,7 @@ static int ipu_dma_get_sgtable(struct device *dev, struct sg_table *sgt,
 	ret = sg_alloc_table_from_pages(sgt, info->pages, n_pages, 0, size,
 					GFP_KERNEL);
 	if (ret)
-		dev_dbg(dev, "IPU get sgt table fail\n");
+		dev_warn(dev, "IPU get sgt table fail\n");
 
 	return ret;
 }

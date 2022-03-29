@@ -156,6 +156,24 @@
       "parentUuid": "da1293bc_0bdc6cc2",
       "revId": "590350267a50ba8981caed739e81b8ddf7ed95fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d625ab_325742c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-03-29T19:56:04Z",
+      "side": 1,
+      "message": "Ok. We try to follow the bug/test in one section and SoB and changeid in another. I guess it isn\u0027t enforced.",
+      "parentUuid": "f0d9e011_740444ed",
+      "revId": "590350267a50ba8981caed739e81b8ddf7ed95fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

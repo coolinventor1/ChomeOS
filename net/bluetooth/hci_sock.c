@@ -1557,8 +1557,19 @@ static int hci_mgmt_cmd(struct hci_mgmt_chan *chan, struct sock *sk,
 		}
 
 		if (hci_dev_test_flag(hdev, HCI_SETUP) ||
-		    hci_dev_test_flag(hdev, HCI_CONFIG) ||
-		    hci_dev_test_flag(hdev, HCI_USER_CHANNEL)) {
+		    hci_dev_test_flag(hdev, HCI_CONFIG)) {
+			err = mgmt_cmd_status(sk, index, opcode,
+					      MGMT_STATUS_INVALID_INDEX);
+			goto done;
+		}
+
+		/* Some MGMT commands can be sent by userchannel (requiring
+		 * access to the driver). When these opcodes are called, we must
+		 * be in a valid user channel AND the opcode must be
+		 * a userchannel opcode.
+		 */
+		if (hci_dev_test_flag(hdev, HCI_CHANNEL_USER) ^
+		    test_bit(HCI_MGMT_USERCHANNEL, &handler->flags)) {
 			err = mgmt_cmd_status(sk, index, opcode,
 					      MGMT_STATUS_INVALID_INDEX);
 			goto done;

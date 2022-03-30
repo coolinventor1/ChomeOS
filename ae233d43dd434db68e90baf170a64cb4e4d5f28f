@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6e542c_81dffebc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-03-30T10:25:59Z",
+      "side": 1,
+      "message": "build error: https://groups.google.com/g/cros-kernel-buildreports/c/48k9ZkszxE4/m/5urSEr25BAAJ ",
+      "revId": "ae233d43dd434db68e90baf170a64cb4e4d5f28f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

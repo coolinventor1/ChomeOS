@@ -34,6 +34,24 @@
       "parentUuid": "073f5bdb_465f647b",
       "revId": "559c8ee796e74c6d6bb4c8b1810b3209a73994f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83fdd439_8ef4dede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-03-30T21:23:58Z",
+      "side": 1,
+      "message": "The 0003 patch is only applied to the hypervisor kernel, whereas here we patching sources that will be used for both hypervisor and main/VM kernel. The set routing will likely fail in this case as KVM_IOAPIC_NUM_PINS would still be 24 in this case.\n\nI think we indeed need to turn this into a patch format for now...",
+      "parentUuid": "cc4fc260_29fa3c3e",
+      "revId": "559c8ee796e74c6d6bb4c8b1810b3209a73994f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

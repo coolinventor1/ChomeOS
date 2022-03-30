@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ff19ba_f72581c2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2022-03-30T03:49:26Z",
+      "side": 1,
+      "message": "This could be removed.",
+      "range": {
+        "startLine": 304,
+        "startChar": 45,
+        "endLine": 304,
+        "endChar": 46
+      },
+      "revId": "7d074c0cef6572ae3c067e7c4e12d1257e54e197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8234512e_243df18a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2022-03-30T03:49:26Z",
+      "side": 1,
+      "message": "Why check this? I think pdev would be not NULL.",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 2
+      },
+      "revId": "7d074c0cef6572ae3c067e7c4e12d1257e54e197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f11cd930_84ef8527",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2022-03-30T03:49:26Z",
+      "side": 1,
+      "message": "It\u0027s not necessary for every loop to get this.",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 63
+      },
+      "revId": "7d074c0cef6572ae3c067e7c4e12d1257e54e197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34a8bcf_4667037c",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2022-03-30T03:49:26Z",
+      "side": 1,
+      "message": "This could be removed.",
+      "range": {
+        "startLine": 134,
+        "startChar": 45,
+        "endLine": 134,
+        "endChar": 46
+      },
+      "revId": "7d074c0cef6572ae3c067e7c4e12d1257e54e197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61208894_14f21f89",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2022-03-30T03:49:26Z",
+      "side": 1,
+      "message": "I think this could be simpler as:\n\ndrop label_len, label, cmp_str, and\n\n\t/* The last 4 character of clock driver name and clock name are identical */\n\tfor (i \u003d 0; i \u003c ARRAY_SIZE(drvdata); i++)\n\t\tif ((strcmp(drvdata[i]-\u003eclk_driver +\n\t\t            strlen(strcmp(drvdata[i]-\u003eclk_driver) - 4,\n\t\t            clk_name + strlen(clk_name) - 4) \u003d\u003d 0) {\n\t\t\t*data \u003d drvdata[i];\n\t\t\treturn 0;\n\t\t}",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 2
+      },
+      "revId": "7d074c0cef6572ae3c067e7c4e12d1257e54e197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

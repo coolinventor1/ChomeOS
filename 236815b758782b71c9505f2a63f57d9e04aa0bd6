@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0c690a_ea2f877c",
+        "filename": "drivers/pci/pci-driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-03-30T00:18:27Z",
+      "side": 1,
+      "message": "I can add a comment for that.\nThe PCI subsystem starts up pretty early during the boot stage, so it has to have a default handler in case VFIO is a kernel module and has not been loaded into memory. There are guards in my VFIO patch to make the switch only in the hypervisor.\nI do acknowledge that inter-module calls are generally not the best practice and there is likely a better way to do this in the future.",
+      "parentUuid": "4b7bf145_4eac5b27",
+      "range": {
+        "startLine": 659,
+        "startChar": 1,
+        "endLine": 659,
+        "endChar": 14
+      },
+      "revId": "236815b758782b71c9505f2a63f57d9e04aa0bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa9ec886_b4dced8e",

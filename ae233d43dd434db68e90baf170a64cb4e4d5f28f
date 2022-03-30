@@ -16,6 +16,23 @@
       "message": "build error: https://groups.google.com/g/cros-kernel-buildreports/c/48k9ZkszxE4/m/5urSEr25BAAJ ",
       "revId": "ae233d43dd434db68e90baf170a64cb4e4d5f28f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759f1d77_bfe41924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-30T14:55:18Z",
+      "side": 1,
+      "message": "We should probably have a generic open bug for fixes like this, but we can do this separately.",
+      "revId": "ae233d43dd434db68e90baf170a64cb4e4d5f28f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

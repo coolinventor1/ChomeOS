@@ -109,7 +109,7 @@ static bool psr2_global_enabled(struct intel_dp *intel_dp)
 	default:
 		if (i915->params.enable_psr == 1)
 			return false;
-		return true;
+		return false;
 	}
 }
 

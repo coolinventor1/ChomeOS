@@ -176,6 +176,24 @@
       "parentUuid": "08734cee_5fc3ead5",
       "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a06925c_92bf96fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2022-03-30T04:42:54Z",
+      "side": 1,
+      "message": "Hi all, I see few comments above on RCU, so like to point to partnerissue 222463781, where we have analyzed the impact of RCU, including benefits of pinning RCU callbacks to a couple of CPUs. Specifically see the comments attached on commnet7. Please post any questions to me on the partner issue. \nhttps://partnerissuetracker.corp.google.com/issues/222463781#comment7",
+      "parentUuid": "696c0cb3_b38cf03a",
+      "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

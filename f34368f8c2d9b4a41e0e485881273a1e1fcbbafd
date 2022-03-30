@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e3614a_a43b4e6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-03-30T14:03:34Z",
+      "side": 1,
+      "message": "I fixed these printk related changes in v5.4, now just cherry-picked them to v5.10.",
+      "revId": "f34368f8c2d9b4a41e0e485881273a1e1fcbbafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

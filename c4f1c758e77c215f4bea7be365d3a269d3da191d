@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c156b54_2c5d0901",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-03-31T03:07:04Z",
+      "side": 1,
+      "message": "probably need to calculate an offset between dma_handle and info-\u003eipu_iova, and then let info-\u003evaddr to add the offset to get the exact vaddr for the dma_handle. E.g. vaddr \u003d info-\u003evaddr + (dma_handle - info-\u003eipu_iova)",
+      "range": {
+        "startLine": 176,
+        "startChar": 25,
+        "endLine": 176,
+        "endChar": 26
+      },
+      "revId": "c4f1c758e77c215f4bea7be365d3a269d3da191d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de419425_c3981d4f",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-03-31T03:07:04Z",
+      "side": 1,
+      "message": "probably need to  use dma_map_page_attr to include the attr parameter as well",
+      "range": {
+        "startLine": 237,
+        "startChar": 21,
+        "endLine": 237,
+        "endChar": 33
+      },
+      "revId": "c4f1c758e77c215f4bea7be365d3a269d3da191d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21192e9_264690b5",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-03-31T03:07:04Z",
+      "side": 1,
+      "message": "use dma_unmap_page_attr to pair with dma_map_page_attr?",
+      "range": {
+        "startLine": 276,
+        "startChar": 2,
+        "endLine": 276,
+        "endChar": 16
+      },
+      "revId": "c4f1c758e77c215f4bea7be365d3a269d3da191d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6099a620_5c6e5dd9",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-03-31T03:07:04Z",
+      "side": 1,
+      "message": "move this before __dma_free_buffer().",
+      "range": {
+        "startLine": 332,
+        "startChar": 1,
+        "endLine": 332,
+        "endChar": 16
+      },
+      "revId": "c4f1c758e77c215f4bea7be365d3a269d3da191d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d6b959d_3bd5fb67",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-03-31T03:07:04Z",
+      "side": 1,
+      "message": "Before calling ipu_mmu_unmap, need to recover the sg_address first to the pci_dma_addr. Otherwise the later dma_unmap_sg_attrs will be incorrect.\n\n+       /* before unmap, recover the original dma address */\n+       for_each_sg(sglist, sg, nents, i) {\n+               sg_dma_address(sg) \u003d ipu_mmu_iova_to_phys(mmu-\u003edmap-\u003emmu_info, iova_addr);\n+               iova_addr +\u003d PAGE_ALIGN(sg-\u003elength);\n+       }\n+\n        ipu_mmu_unmap(mmu-\u003edmap-\u003emmu_info, iova-\u003epfn_lo \u003c\u003c PAGE_SHIFT,\n                      (iova-\u003epfn_hi - iova-\u003epfn_lo + 1) \u003c\u003c PAGE_SHIFT);",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 14
+      },
+      "revId": "c4f1c758e77c215f4bea7be365d3a269d3da191d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092e3c0d_965785f3",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-03-31T03:07:04Z",
+      "side": 1,
+      "message": "better to move this earlier than the line 414?",
+      "range": {
+        "startLine": 429,
+        "startChar": 7,
+        "endLine": 429,
+        "endChar": 23
+      },
+      "revId": "c4f1c758e77c215f4bea7be365d3a269d3da191d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

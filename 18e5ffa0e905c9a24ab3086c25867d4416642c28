@@ -51,6 +51,24 @@
       "parentUuid": "5e9ed666_628408c5",
       "revId": "18e5ffa0e905c9a24ab3086c25867d4416642c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74285aa_c57e8702",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-03-31T17:24:10Z",
+      "side": 1,
+      "message": "Thanks, please update the patch",
+      "parentUuid": "a814bba1_b9643398",
+      "revId": "18e5ffa0e905c9a24ab3086c25867d4416642c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

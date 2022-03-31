@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4630cb1_57a3b83c",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-31T12:39:02Z",
+      "side": 1,
+      "message": "AFAIK, they share vproc. Do they also share sram?\n\nOn mt8183, sram is also not presented in cpu. But cpufreq had handled this case.",
+      "parentUuid": "0efb568a_fca9a63c",
+      "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b426308_ecbaff32",
         "filename": "drivers/devfreq/mtk-cci-devfreq.c",
         "patchSetId": 4

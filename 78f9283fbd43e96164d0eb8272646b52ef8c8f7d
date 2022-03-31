@@ -34,6 +34,24 @@
       "parentUuid": "c4491b45_aa7db695",
       "revId": "78f9283fbd43e96164d0eb8272646b52ef8c8f7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff10be8_6ec82653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-03-31T14:30:20Z",
+      "side": 1,
+      "message": "That was meant to mean \"myself instead of waiting for someone from the graphics team\". You submitted it, so CR+2 from me is not a problem. The rubber stamper has been disabled for the kernel because it could be used by anyone outside Google to push random reverts (while changing the subject and description to any arbitrary text), which made it a big security hole.",
+      "parentUuid": "5dc7d26a_0df8d7dc",
+      "revId": "78f9283fbd43e96164d0eb8272646b52ef8c8f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

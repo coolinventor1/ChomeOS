@@ -33,6 +33,24 @@
       "message": "Need CQ+2",
       "revId": "4e4dab35a911aea1b26920de28d08560ade881df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2379e6c5_5e744e11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184140
+      },
+      "writtenOn": "2022-03-31T04:14:32Z",
+      "side": 1,
+      "message": "CR+2, could you help us to get CQ+2 ?",
+      "parentUuid": "ba0db83a_41226808",
+      "revId": "4e4dab35a911aea1b26920de28d08560ade881df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

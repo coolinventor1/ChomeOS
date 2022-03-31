@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7acb516_2b3af93b",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-03-31T08:28:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a07b514_523c80e3",
+      "revId": "c780452c2969abb175594892f11ce255817d979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebbc9c67_e3764db8",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "055fab13_a6e32a6b",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-03-31T08:28:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ebbc9c67_e3764db8",
+      "revId": "c780452c2969abb175594892f11ce255817d979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a399315e_0b49e708",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-03-25T17:50:52Z",
       "side": 1,
       "message": "use \"false\"",
+      "revId": "c780452c2969abb175594892f11ce255817d979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c364a00_5181900c",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-03-31T08:28:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a399315e_0b49e708",
       "revId": "c780452c2969abb175594892f11ce255817d979e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "633e0e47_531469db",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-03-31T08:28:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d4c1a535_30595af4",
+      "range": {
+        "startLine": 1175,
+        "startChar": 25,
+        "endLine": 1175,
+        "endChar": 26
+      },
+      "revId": "c780452c2969abb175594892f11ce255817d979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdde1c57_ed2ff5d3",
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3fa0158_3da28ffe",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-03-31T08:28:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fdde1c57_ed2ff5d3",
+      "revId": "c780452c2969abb175594892f11ce255817d979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07e71b88_9464a9d9",
@@ -122,6 +218,24 @@
       "writtenOn": "2022-03-25T17:50:52Z",
       "side": 1,
       "message": "use \"false\"",
+      "revId": "c780452c2969abb175594892f11ce255817d979e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2e19e3_b6e55cd1",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-03-31T08:28:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07e71b88_9464a9d9",
       "revId": "c780452c2969abb175594892f11ce255817d979e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

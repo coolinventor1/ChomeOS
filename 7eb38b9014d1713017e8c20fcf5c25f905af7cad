@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0efb568a_fca9a63c",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-03-31T12:35:43Z",
+      "side": 1,
+      "message": "yes, we will confirm this problem with Jia-wei.\nBut I think it\u0027s actually required because CPUFREQ and CCI use the same regulator.\nIf sram and proc are all needed, I think it\u0027s necessary for CCI to adjust voltage.",
+      "parentUuid": "ba431e93_016ea61a",
+      "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b426308_ecbaff32",
         "filename": "drivers/devfreq/mtk-cci-devfreq.c",
         "patchSetId": 4

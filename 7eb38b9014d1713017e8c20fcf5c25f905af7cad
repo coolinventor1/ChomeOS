@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba431e93_016ea61a",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-31T12:29:26Z",
+      "side": 1,
+      "message": "According to the bindings, sram-supply is not required, right? It\u0027s also obtained by get_optional, so the way you handle now will cause error for the case that doesn\u0027t state sram-supply.",
+      "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b426308_ecbaff32",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-31T12:29:26Z",
+      "side": 1,
+      "message": "in L289, it\u0027s already checked if IS_ERR(drv-\u003esram_reg). You might want to do the way similar to cpufreq:\n```\nif (IS_ERR(info-\u003esram_reg))\n\tinfo-\u003esram_reg \u003d NULL;\n\n....\n\ndrv-\u003eneed_voltage_tracking \u003d drv-\u003esram_reg !\u003d NULL;\n```\nWDYT?",
+      "range": {
+        "startLine": 326,
+        "startChar": 30,
+        "endLine": 326,
+        "endChar": 53
+      },
+      "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

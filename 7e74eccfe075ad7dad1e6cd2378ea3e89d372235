@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762a010c_43894d34",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-03-31T10:44:01Z",
+      "side": 1,
+      "message": "Rex, I remove this on v4. Can you state why you add it back?",
+      "range": {
+        "startLine": 592,
+        "startChar": 1,
+        "endLine": 592,
+        "endChar": 28
+      },
+      "revId": "7e74eccfe075ad7dad1e6cd2378ea3e89d372235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

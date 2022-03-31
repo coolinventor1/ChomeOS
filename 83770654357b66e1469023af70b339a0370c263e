@@ -16,6 +16,24 @@
       "message": "to prevent rcu callbacks from blocking the dyntick idle mode, don\u0027t you also have to pin the rcu nocb threads to a subset of CPUs so that the idle CPUs can actually remain idle, as also mentioned in [1] ?\n\n[1] https://paulmck.livejournal.com/66807.html\n\nside note:\nAlso, just trying to understand the \u0027reduction in wakeups\u0027 issue better. Are you referring to process wake up or a CPU waking up from idle? With rcu nocb threads, you actually have more threads in the system not less. So I would intuitively expect number of \"process wake ups\" to increase.",
       "revId": "83770654357b66e1469023af70b339a0370c263e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd12e74_be67c011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1189594
+      },
+      "writtenOn": "2022-03-31T03:20:12Z",
+      "side": 1,
+      "message": "Hi Joel\n\n\u003e\u003e don\u0027t you also have to pin the rcu nocb threads to a subset of CPUs\n\nYou are right. I set the rcu_nocbs CPUs in the cmdline here\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/3534020\n\nI was having an issue with submitting this cmdline patch, so requested George Sworo to submit for me.\n\n\u003e\u003e Are you referring to process wake up or a CPU waking up from idle? \n\nI\u0027m referring at the CPU wakes. We use socwatch to get the wake count (powertop would do too). \n\n\u003e\u003e With rcu nocb threads, you actually have more threads in the system not less. So I would intuitively expect number of \"process wake ups\" to increase.\n\nI think you are right, and we see that in our stats. If you can please take a look at the slide #11 on issues/222463781#comment7, you will see that the scheduler wakes go up a bit with NOCB compare to FAST_NO_HZ. but the timer wakes continue to go down so overall you still have significant wake reduction compare to default case (but only ~comparable to FAST_NO_HZ) \nhttps://partnerissuetracker.corp.google.com/issues/222463781#comment7\n\nLet me know if this aligns with your expectation\n\nThanks!",
+      "parentUuid": "b91f8531_a99d1f91",
+      "revId": "83770654357b66e1469023af70b339a0370c263e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

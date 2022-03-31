@@ -57,6 +57,30 @@
       },
       "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d461e91_d39ad0ab",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-03-31T12:37:06Z",
+      "side": 1,
+      "message": "After confirm the requirement of sram, we can deal with this issue.",
+      "parentUuid": "1b426308_ecbaff32",
+      "range": {
+        "startLine": 326,
+        "startChar": 30,
+        "endLine": 326,
+        "endChar": 53
+      },
+      "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

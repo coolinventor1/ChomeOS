@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16bb12b8_37101e70",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T03:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dea143ca_6cc4f6a3",
+      "range": {
+        "startLine": 348,
+        "startChar": 3,
+        "endLine": 349,
+        "endChar": 10
+      },
+      "revId": "4767af0e7e4465187f85447b564b482559cda158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce07b507_37d9f4c9",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-03-31T13:28:56Z",
       "side": 1,
       "message": "I should remove this blank..\nwill update in next patchset",
+      "revId": "4767af0e7e4465187f85447b564b482559cda158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58803f4d_df4a4e4d",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T03:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce07b507_37d9f4c9",
       "revId": "4767af0e7e4465187f85447b564b482559cda158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

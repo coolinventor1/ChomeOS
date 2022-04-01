@@ -669,7 +669,7 @@ static int scp_dual_probe(struct platform_device *pdev)
 
 	dev_err(dev, "scp_dual_probe\n");
 
-	rproc = rproc_alloc(dev,
+	rproc = devm_rproc_alloc(dev,
 			    np->name,
 			    &scp_ops,
 			    fw_name,
@@ -812,8 +812,6 @@ destroy_mutex:
 		mutex_destroy(&scp->ipi_desc[i].lock);
 	mutex_destroy(&scp->send_lock);
 free_rproc:
-	rproc_free(rproc);
-
 	return ret;
 }
 
@@ -830,7 +828,6 @@ static int scp_dual_remove(struct platform_device *pdev)
 	for (i = 0; i < SCP_IPI_MAX; i++)
 		mutex_destroy(&scp->ipi_desc[i].lock);
 	mutex_destroy(&scp->send_lock);
-	rproc_free(scp->rproc);
 
 	return 0;
 }

@@ -20,7 +20,7 @@ static struct coiommu *global_coiommu;
 
 static inline struct coiommu_dtt *get_coiommu_dtt(struct device *dev)
 {
-	return (struct coiommu_dtt *)dev_iommu_priv_get(dev);
+	return &global_coiommu->dtt;
 }
 
 static inline unsigned int dtt_level_to_offset(unsigned long pfn,
@@ -792,21 +792,7 @@ static int coiommu_setup_endpoint(struct device *dev)
 		return -EPROBE_DEFER;
 	}
 
-	if (dev->iommu) {
-		if (dev_iommu_priv_get(dev)) {
-			dev_info(dev, "%s: already translated by coiommu\n", __func__);
-			return 0;
-		}
-	} else {
-		dev->iommu = kzalloc(sizeof(struct dev_iommu), GFP_KERNEL);
-		if (!dev->iommu)
-			return -ENOMEM;
-		mutex_init(&dev->iommu->lock);
-	}
-
-	dev_iommu_priv_set(dev, (void *)&coiommu->dtt);
 	set_dma_ops(dev, &coiommu_ops);
-
 	return 0;
 }
 

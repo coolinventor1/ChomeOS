@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93da21d2_f61caf3c",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T18:30:19Z",
+      "side": 1,
+      "message": "ok, I will help to reply to Rob.\nThanks for your explanation.",
+      "parentUuid": "54583b1d_a9235214",
+      "range": {
+        "startLine": 272,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 45
+      },
+      "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba431e93_016ea61a",
         "filename": "drivers/devfreq/mtk-cci-devfreq.c",
         "patchSetId": 4
@@ -127,6 +151,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c8e731b_029220f4",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T18:30:19Z",
+      "side": 1,
+      "message": "for cci,\nproc is neccessary.\nsram is not neccessary.",
+      "parentUuid": "f4630cb1_57a3b83c",
+      "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b426308_ecbaff32",
         "filename": "drivers/devfreq/mtk-cci-devfreq.c",
         "patchSetId": 4
@@ -162,6 +204,30 @@
       "side": 1,
       "message": "After confirm the requirement of sram, we can deal with this issue.",
       "parentUuid": "1b426308_ecbaff32",
+      "range": {
+        "startLine": 326,
+        "startChar": 30,
+        "endLine": 326,
+        "endChar": 53
+      },
+      "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97195691_08573457",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T18:30:19Z",
+      "side": 1,
+      "message": "yes,\nit\u0027s better to use:\ndrv-\u003eneed_voltage_tracking \u003d (drv-\u003esram_reg !\u003d NULL);",
+      "parentUuid": "8d461e91_d39ad0ab",
       "range": {
         "startLine": 326,
         "startChar": 30,

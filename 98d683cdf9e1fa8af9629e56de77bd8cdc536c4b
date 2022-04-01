@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e74ae0_1b5769f2",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T18:30:19Z",
+      "side": 1,
+      "message": "struct mutex reg_lock; /* avoid notify and policy race condition */",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 65
+      },
+      "revId": "98d683cdf9e1fa8af9629e56de77bd8cdc536c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "440a8208_ee7afe4a",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T18:30:19Z",
+      "side": 1,
+      "message": "no need to add this.\nI think dev_err is enough.\nThe same issue for all logs in this file.",
+      "range": {
+        "startLine": 276,
+        "startChar": 10,
+        "endLine": 276,
+        "endChar": 15
+      },
+      "revId": "98d683cdf9e1fa8af9629e56de77bd8cdc536c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98a0c41_4340da5a",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T18:30:19Z",
+      "side": 1,
+      "message": "it\u0027s not necessary for sram_reg, so I think we should modify the logic.",
+      "range": {
+        "startLine": 288,
+        "startChar": 1,
+        "endLine": 294,
+        "endChar": 2
+      },
+      "revId": "98d683cdf9e1fa8af9629e56de77bd8cdc536c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44fbfaad_b778cfec",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T18:30:19Z",
+      "side": 1,
+      "message": "dev_err",
+      "range": {
+        "startLine": 298,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 10
+      },
+      "revId": "98d683cdf9e1fa8af9629e56de77bd8cdc536c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d9db82_172a3195",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T18:30:19Z",
+      "side": 1,
+      "message": "I think we can place proc_reg before sram_reg",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 2
+      },
+      "revId": "98d683cdf9e1fa8af9629e56de77bd8cdc536c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba2be28e_9b0dd153",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T18:30:19Z",
+      "side": 1,
+      "message": "dev_err",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 10
+      },
+      "revId": "98d683cdf9e1fa8af9629e56de77bd8cdc536c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef7244a_f0066894",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T18:30:19Z",
+      "side": 1,
+      "message": "Can we disable regulator using:\n\n\tif (regulator_is_enabled(info-\u003eproc_reg))\n\t\tregulator_disable(info-\u003eproc_reg);\n\tif (info-\u003esram_reg \u0026\u0026 regulator_is_enabled(info-\u003esram_reg))\n\t\tregulator_disable(info-\u003esram_reg);",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 35
+      },
+      "revId": "98d683cdf9e1fa8af9629e56de77bd8cdc536c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e007982_387ed3eb",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T18:30:19Z",
+      "side": 1,
+      "message": "Do we need free resource like:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3521562/11/drivers/cpufreq/mediatek-cpufreq.c#378",
+      "revId": "98d683cdf9e1fa8af9629e56de77bd8cdc536c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b405caec_971c214c",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T18:30:19Z",
+      "side": 1,
+      "message": "mt8183_platform_data",
+      "range": {
+        "startLine": 428,
+        "startChar": 46,
+        "endLine": 428,
+        "endChar": 64
+      },
+      "revId": "98d683cdf9e1fa8af9629e56de77bd8cdc536c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

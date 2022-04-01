@@ -676,6 +676,13 @@ static int scp_dual_probe(struct platform_device *pdev)
 		scp->sram_size = resource_size(res);
 		scp->sram_phys = res->start;
 	}
+	dev_info(dev, "sram phys %x size %x\n", scp->sram_phys, scp->sram_size);
+	scp->sram_remap[SCP_SRAM_REMAP_LOW] = 0;
+	scp->sram_remap[SCP_SRAM_REMAP_HIGH] = scp->sram_size;
+	scp->sram_remap[SCP_SRAM_REMAP_OFFSET] = scp->sram_phys - main_scp->sram_phys;
+
+	dev_info(scp->dev, "%s %d calc sram_remap %x %x %x\n", __func__, __LINE__,
+			scp->sram_remap[0], scp->sram_remap[1], scp->sram_remap[2]);
 
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "cfg");
 	scp->reg_base = devm_ioremap(dev, res->start, resource_size(res));
@@ -684,13 +691,7 @@ static int scp_dual_probe(struct platform_device *pdev)
 		ret = PTR_ERR((__force void *)scp->reg_base);
 		goto free_rproc;
 	}
-
-	ret = of_property_read_u32_array(scp->dev->of_node, "sram-remap", scp->sram_remap,
-				   SCP_SRAM_REMAP_SIZE);
-	if (ret) {
-		dev_err(dev, "Failed to parse sram-remap property\n");
-		goto free_rproc;
-	}
+	dev_info(dev, "cfg phys %x size %x\n", res->start, resource_size(res));
 
 	mutex_init(&scp->send_lock);
 	for (i = 0; i < SCP_IPI_MAX; i++)

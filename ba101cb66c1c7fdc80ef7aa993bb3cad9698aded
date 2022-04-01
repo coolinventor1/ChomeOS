@@ -16,6 +16,24 @@
       "message": "maybe the BIST stuff from the commit message in (3552658) would be better as part of this CL\u0027s commit message?.. since this is where its being used",
       "revId": "ba101cb66c1c7fdc80ef7aa993bb3cad9698aded",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98875df_f9f9f299",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-01T11:55:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5084ad3b_8b32aade",
+      "revId": "ba101cb66c1c7fdc80ef7aa993bb3cad9698aded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

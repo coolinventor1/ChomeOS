@@ -628,6 +628,30 @@ DEFINE_SIMPLE_ATTRIBUTE(fops, debugfs_get, debugfs_set, "%llu\n");
 
 #endif
 
+struct scp_dual_as_subdev {
+	struct rproc_subdev subdev;
+	struct mtk_scp *scp;
+	struct mtk_scp *main_scp;
+};
+
+#define to_as_subdev(d) container_of(d, struct scp_dual_as_subdev, subdev)
+
+static int scp_dual_rproc_start(struct rproc_subdev *subdev)
+{
+	struct scp_dual_as_subdev *as_subdev = to_as_subdev(subdev);
+
+	rproc_boot(as_subdev->scp->rproc);
+
+	return 0;
+}
+
+static void scp_dual_rproc_stop(struct rproc_subdev *subdev, bool crashed)
+{
+	struct scp_dual_as_subdev *as_subdev = to_as_subdev(subdev);
+
+	rproc_shutdown(as_subdev->scp->rproc);
+}
+
 static int scp_dual_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -638,6 +662,7 @@ static int scp_dual_probe(struct platform_device *pdev)
 	int ret, i;
 	struct platform_device *main_pdev;
 	struct resource *res;
+	struct scp_dual_as_subdev *as_subdev;
 
 	dev_err(dev, "scp_dual_probe\n");
 
@@ -665,6 +690,22 @@ static int scp_dual_probe(struct platform_device *pdev)
 		ret = -EINVAL;
 		goto free_rproc;
 	}
+	main_scp = platform_get_drvdata(main_pdev);
+	put_device(&main_pdev->dev);
+
+	as_subdev = devm_kzalloc(dev, sizeof(*as_subdev), GFP_KERNEL);
+	if (!as_subdev) {
+		dev_err(dev, "unable to allocate remoteproc subdev\n");
+		ret = -ENOMEM;
+		goto free_rproc;
+	}
+
+	scp->dual_subdev = &as_subdev->subdev;
+	as_subdev->scp = scp;
+	as_subdev->main_scp = main_scp;
+	as_subdev->subdev.start = scp_dual_rproc_start;
+	as_subdev->subdev.stop = scp_dual_rproc_stop;
+	scp_add_subdev(main_scp, &as_subdev->subdev);
 
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "sram");
 	scp->sram_base = devm_ioremap(dev, res->start, resource_size(res));
@@ -726,14 +767,17 @@ static int scp_dual_probe(struct platform_device *pdev)
 		goto remove_subdev;
 	}
 
-	main_scp = platform_get_drvdata(main_pdev);
 	ret = scp_register_dual_wdt_handler(main_scp, scp, scp_wdt_handler);
 	if (ret) {
 		dev_err(dev, "failed to register wdt handler\n");
 		goto remove_subdev;
 	}
 
-	ret = rproc_add(rproc);
+	/* disable aut boot to register this rproc only.
+	 * boot it as a subdevice of main_scp.
+	 */
+	rproc->auto_boot = false;
+	ret = devm_rproc_add(dev, rproc);
 	if (ret)
 		goto remove_subdev;
 
@@ -755,6 +799,7 @@ static int scp_dual_probe(struct platform_device *pdev)
 	return 0;
 
 remove_subdev:
+	scp_remove_subdev(main_scp, &as_subdev->subdev);
 	scp_remove_rpmsg_subdev(scp);
 	/* scp_ipi_unregister(scp, SCP_IPI_INIT); */
 release_dev_mem:
@@ -772,9 +817,10 @@ free_rproc:
 static int scp_dual_remove(struct platform_device *pdev)
 {
 	struct mtk_scp *scp = platform_get_drvdata(pdev);
+	struct scp_dual_as_subdev *as_subdev = to_as_subdev(scp->dual_subdev);
 	int i;
 
-	rproc_del(scp->rproc);
+	scp_remove_subdev(as_subdev->main_scp, &as_subdev->subdev);
 	scp_remove_rpmsg_subdev(scp);
 	/* scp_ipi_unregister(scp, SCP_IPI_INIT); */
 	scp_unmap_memory_region(scp);

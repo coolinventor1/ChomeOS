@@ -140,6 +140,8 @@ struct mtk_scp {
 
 	struct rproc_subdev *rpmsg_subdev;
 
+	struct rproc_subdev *dual_subdev;
+
 	void (*scp_dual_wdt_timeout)(struct mtk_scp *scp);
 	struct mtk_scp *sub_scp;
 	u32 sram_remap[SCP_SRAM_REMAP_SIZE];
@@ -164,4 +166,6 @@ void scp_ipi_unlock(struct mtk_scp *scp, u32 id);
 
 int scp_register_dual_wdt_handler(struct mtk_scp *scp, struct mtk_scp *sub_scp,
 				  void (*wdt_handler)(struct mtk_scp *scp));
+void scp_add_subdev(struct mtk_scp *scp, struct rproc_subdev *subdev);
+void scp_remove_subdev(struct mtk_scp *scp, struct rproc_subdev *subdev);
 #endif

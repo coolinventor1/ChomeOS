@@ -473,6 +473,18 @@ int scp_register_dual_wdt_handler(struct mtk_scp *scp, struct mtk_scp *sub_scp,
 }
 EXPORT_SYMBOL_GPL(scp_register_dual_wdt_handler);
 
+void scp_add_subdev(struct mtk_scp *scp, struct rproc_subdev *subdev)
+{
+	rproc_add_subdev(scp->rproc, subdev);
+}
+EXPORT_SYMBOL_GPL(scp_add_subdev);
+
+void scp_remove_subdev(struct mtk_scp *scp, struct rproc_subdev *subdev)
+{
+	rproc_remove_subdev(scp->rproc, subdev);
+}
+EXPORT_SYMBOL_GPL(scp_remove_subdev);
+
 static int scp_map_memory_region(struct mtk_scp *scp)
 {
 	int ret;
@@ -648,15 +660,18 @@ static int scp_probe(struct platform_device *pdev)
 		goto remove_subdev;
 	}
 
-	ret = rproc_add(rproc);
-	if (ret)
-		goto remove_subdev;
-
-	/* register optional scp cores */
+	dev_info(dev, "of_platform_populate\n");
+	/* probe optional scp cores as subdev */
 	ret = of_platform_populate(np, NULL, NULL, &pdev->dev);
 	if (ret) {
 		dev_warn(&pdev->dev, "failed to register scp cores\n");
 	}
+
+	dev_info(dev, "rproc_add\n");
+
+	ret = rproc_add(rproc);
+	if (ret)
+		goto remove_subdev;
 
 	return 0;
 

@@ -46,6 +46,30 @@
       },
       "revId": "b57aff48818d84490a4f4b68146f74c078cb4ec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f1cfe5_77522967",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-04-01T09:00:59Z",
+      "side": 1,
+      "message": "An issue from common code of cpufreq.\nIn a short talk, this callback use lookup table to get frequency and reduce side effect from the generic one.",
+      "parentUuid": "3d9cbb9c_91d1076e",
+      "range": {
+        "startLine": 591,
+        "startChar": 1,
+        "endLine": 591,
+        "endChar": 24
+      },
+      "revId": "b57aff48818d84490a4f4b68146f74c078cb4ec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

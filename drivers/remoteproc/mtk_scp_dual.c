@@ -590,10 +590,12 @@ static int debugfs_set(void *data, u64 val)
 			ret = scp_ipi_register(scp_dual, SCP_IPI_DEBUG, ipi_echo_test, NULL);
 			pr_info("scp_ipi_register ret %d\n", ret);
 		}
+		scp_put(scp_dual);
 	} else if (val == 1) {
 		pr_info("%s unregister ipi\n", __func__);
 		scp_dual = scp_get(debugfs_pdev);
 		scp_ipi_unregister(scp_dual, SCP_IPI_DEBUG);
+		scp_put(scp_dual);
 	} else if (val == 2) {
 		scp_dual = scp_get(debugfs_pdev);
 
@@ -608,6 +610,7 @@ static int debugfs_set(void *data, u64 val)
 
 		tx.v += 1;
 		tx.p += 0x100;
+		scp_put(scp_dual);
 	}
 
 	return 0;

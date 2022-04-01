@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e47dfb5_887f6f34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-01T11:41:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ed05d1c_3a4eac91",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "57df9580356fc2a49067bb22d5d4cf839186259f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4386cfab_c10e38e4",
@@ -72,6 +96,30 @@
       "writtenOn": "2022-03-28T23:23:02Z",
       "side": 1,
       "message": "nit: maybe add a comment \"struct members mostly copied from vfio-pci struct above\" or something to make it more obvious what\u0027s going on",
+      "range": {
+        "startLine": 2220,
+        "startChar": 0,
+        "endLine": 2220,
+        "endChar": 0
+      },
+      "revId": "57df9580356fc2a49067bb22d5d4cf839186259f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa87ecfb_adfb371b",
+        "filename": "drivers/vfio/pci/vfio_pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-01T11:41:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "532cdb10_8418728f",
       "range": {
         "startLine": 2220,
         "startChar": 0,

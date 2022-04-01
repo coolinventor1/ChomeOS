@@ -21,6 +21,7 @@
 #include <linux/acpi.h>
 #include <linux/dma-map-ops.h>
 #include <linux/coiommu.h>
+#include <linux/manatee.h>
 #include "pci.h"
 #include "pcie/portdrv.h"
 
@@ -654,10 +655,76 @@ static bool pci_has_legacy_pm_support(struct pci_dev *pci_dev)
 
 /* New power management framework */
 
+static LIST_HEAD(pci_skip_list);
+static DEFINE_SPINLOCK(pci_skip_list_lock);
+
+struct pci_skip {
+	struct list_head node;
+	struct pci_dev *dev;
+};
+
+static int add_coordinated_pci_dev(struct pci_dev *pdev)
+{
+	struct pci_skip *ps;
+	int ret = 0;
+
+	ps = kzalloc(sizeof(*ps), GFP_KERNEL);
+	if (!ps)
+		return -ENOMEM;
+	INIT_LIST_HEAD(&ps->node);
+	ps->dev = pdev;
+
+	spin_lock(&pci_skip_list_lock);
+
+	if (!list_empty(&pci_skip_list)) {
+		struct pci_skip *p;
+
+		list_for_each_entry(p, &pci_skip_list, node)
+			if (p->dev == pdev) {
+				ret = -EEXIST;
+				goto out_err;
+			}
+	}
+	list_add_tail(&ps->node, &pci_skip_list);
+
+	spin_unlock(&pci_skip_list_lock);
+	return 0;
+
+out_err:
+	spin_unlock(&pci_skip_list_lock);
+	kfree(ps);
+	return ret;
+}
+
+static bool find_coordinated_pci_dev(struct pci_dev *pdev)
+{
+	bool found = false;
+
+	spin_lock(&pci_skip_list_lock);
+
+	if (!list_empty(&pci_skip_list)) {
+		struct pci_skip *p;
+
+		list_for_each_entry(p, &pci_skip_list, node)
+			if (p->dev == pdev) {
+				found = true;
+				break;
+			}
+	}
+
+	spin_unlock(&pci_skip_list_lock);
+	return found;
+}
+
+int pci_enter_coordinated_pm(struct pci_dev *pdev)
+{
+	return add_coordinated_pci_dev(pdev);
+}
+EXPORT_SYMBOL_GPL(pci_enter_coordinated_pm);
+
 static bool skip_pci_pm(struct pci_dev *pdev)
 {
-	/* XXX this is just a placeholder */
-	return false;
+	return manatee_hyp_domain() && find_coordinated_pci_dev(pdev);
 }
 
 #define PM_OP_CALL_PREPARE		0

@@ -1310,7 +1310,6 @@
 		reg = <0x105af000 0x10000>,
 		      <0x10720000 0xe0000>;
 		reg-names = "sram", "cfg";
-		sram-remap = <0 0x10000 0xaf000>;
 		interrupts = <GIC_SPI 463 IRQ_TYPE_LEVEL_HIGH 0>;
 		memory-region = <&scp_dual_mem_reserved>;
 

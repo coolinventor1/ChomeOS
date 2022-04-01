@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a50464fa_06992034",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-01T06:36:55Z",
+      "side": 1,
+      "message": "comment from Rob: https://patchwork.kernel.org/comment/24774594/\n\nI think we can use cci-control-port.\n\nreference:\nhttps://mjmwired.net/kernel/Documentation/devicetree/bindings/arm/cci-control-port.yaml",
+      "range": {
+        "startLine": 272,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 45
+      },
+      "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba431e93_016ea61a",
         "filename": "drivers/devfreq/mtk-cci-devfreq.c",
         "patchSetId": 4

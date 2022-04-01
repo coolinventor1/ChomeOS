@@ -258,6 +258,8 @@ int intel_crtc_init(struct drm_i915_private *dev_priv, enum pipe pipe)
 	struct intel_crtc *crtc;
 	int sprite, ret;
 
+	DRM_ERROR("Vidya: intel_crtc_init\n");
+
 	crtc = intel_crtc_alloc();
 	if (IS_ERR(crtc))
 		return PTR_ERR(crtc);

@@ -374,6 +374,18 @@ static int scp_parse_fw(struct rproc *rproc, const struct firmware *fw)
 	return ret;
 }
 
+static void scp_dump(struct mtk_scp *scp, u32 *addr, u32 len)
+{
+	struct device *dev = scp->dev;
+	u32 i;
+	u32 size = len >> 2;
+
+	dev_err(dev, "dump %px %x\n", addr, len);
+	for (i = 0; i < size; i++) {
+		dev_err(dev, "%x\n", addr[i]);
+	}
+}
+
 static int scp_start(struct rproc *rproc)
 {
 	struct mtk_scp *scp = (struct mtk_scp *)rproc->priv;
@@ -399,6 +411,7 @@ static int scp_start(struct rproc *rproc)
 	if (ret == 0) {
 		dev_err(dev, "wait SCP initialization timeout!\n");
 		ret = -ETIME;
+		scp_dump(scp, (u32 *)scp->recv_buf, 64);
 		goto stop;
 	}
 	if (ret == -ERESTARTSYS) {

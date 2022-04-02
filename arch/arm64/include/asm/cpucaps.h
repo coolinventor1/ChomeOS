@@ -45,8 +45,17 @@
 #define ARM64_SSBD				25
 #define ARM64_MISMATCHED_CACHE_TYPE		26
 #define ARM64_SSBS				27
+<<<<<<< HEAD   (0c1433 CHROMIUM: Merge 'v4.14.274' into release-R96-14268.B-chromeo)
 #define ARM64_HW_AF				28
+=======
+#define ARM64_WORKAROUND_1188873		28
+#define ARM64_SPECTRE_BHB			29
+>>>>>>> BRANCH (74766a Linux 4.14.275)
 
+<<<<<<< HEAD   (0c1433 CHROMIUM: Merge 'v4.14.274' into release-R96-14268.B-chromeo)
 #define ARM64_NCAPS				29
+=======
+#define ARM64_NCAPS				30
+>>>>>>> BRANCH (74766a Linux 4.14.275)
 
 #endif /* __ASM_CPUCAPS_H */

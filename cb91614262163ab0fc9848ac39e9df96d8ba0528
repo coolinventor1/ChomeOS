@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cacca075_b06d687f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-04-02T14:26:24Z",
+      "side": 1,
+      "message": "Conflicts:\n        arch/arm64/include/asm/cpucaps.h\nConflict with other commits in cros that updated the arch/arm64/include/asm/cpucaps.h file.\n",
+      "revId": "cb91614262163ab0fc9848ac39e9df96d8ba0528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

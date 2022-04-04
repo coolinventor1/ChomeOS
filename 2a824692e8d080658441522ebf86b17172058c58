@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b64fb2c_9b3ffe7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-04-04T12:46:35Z",
+      "side": 1,
+      "message": "I think it would be much cleaner to add a simple generic functionality for physical wakeup-arming of forwarded IRQs, instead of enabling these drivers in hypervisor and adding ad-hoc hacks in CL:3564093.\n\nOTOH in principle there may be cases where a driver in ChromeOS may either wakeup-arm or not wakeup-arm an IRQ, depending on some condition known only to this driver. But do we actually have such cases?",
+      "revId": "2a824692e8d080658441522ebf86b17172058c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

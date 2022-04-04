@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50e7aae_fd6172fe",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2022-04-04T12:22:22Z",
+      "side": 1,
+      "message": "Yes, I used it for debug and forget to remove, will fix in next.",
+      "parentUuid": "fff99d7c_56945afa",
+      "revId": "bf27466621dd0aafd40a1c54936a41f63089fc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb8b07b4_c27f1210",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-04T07:40:15Z",
       "side": 1,
       "message": "probably need to put this before line 285? As the line 285 calls ipu_mmu_unmap first, then line 290 ipu_mmu_iova_to_phys seems not able to get the right pci_dma_addr then, no?",
+      "revId": "bf27466621dd0aafd40a1c54936a41f63089fc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1cc354_79640b50",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2022-04-04T12:22:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb8b07b4_c27f1210",
       "revId": "bf27466621dd0aafd40a1c54936a41f63089fc9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

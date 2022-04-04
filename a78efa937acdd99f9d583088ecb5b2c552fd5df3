@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7839cd99_ced219e9",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2022-04-04T03:11:46Z",
+      "side": 1,
+      "message": "How is this between CONFIG_SCSI_UFSHCD and CONFIG_SCSI_UFSHCD_PCI?",
+      "revId": "a78efa937acdd99f9d583088ecb5b2c552fd5df3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

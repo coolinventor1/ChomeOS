@@ -32,6 +32,8 @@ MODULE_AUTHOR(AUTHOR);
 MODULE_DESCRIPTION(DESC);
 MODULE_ALIAS("devname:plat-irq-forward");
 
+static int delay_irq_request = 1;
+
 static DEFINE_MUTEX(plat_fwd_irq_mutex);
 static LIST_HEAD(plat_fwd_irq_list);
 
@@ -94,6 +96,7 @@ static int plat_irq_forward_request(struct plat_irq_forward *irq)
 		/* TODO: Retrieve polarity */
 		ret = acpi_register_gsi(NULL, irq->irq_num, trigger,
 					ACPI_ACTIVE_LOW);
+
 		if (ret < 0)
 			goto out;
 
@@ -190,10 +193,12 @@ static int platform_set_irqs_ioctl_trigger(uint32_t irq_number_host, void *data,
 	spin_lock_init(&irq->spinlock);
 	list_add(&irq->list, &plat_fwd_irq_list);
 
-	if (!(flags & PLAT_IRQ_FORWARD_SET_LEVEL_SCI_FOR_GPE_TRIGGER_EVENTFD)) {
-		error = plat_irq_forward_request(irq);
-		if (error)
-			goto err_put_ctx;
+	if (!delay_irq_request) {
+		if (!(flags & PLAT_IRQ_FORWARD_SET_LEVEL_SCI_FOR_GPE_TRIGGER_EVENTFD)) {
+			error = plat_irq_forward_request(irq);
+			if (error)
+				goto err_put_ctx;
+		}
 	}
 
 	mutex_unlock(&plat_fwd_irq_mutex);
@@ -230,6 +235,31 @@ int platform_set_irqs_ioctl_level_unmask(uint32_t irq_number_host, void *data)
 	error = plat_irq_forward_irqfd_enable(
 				plat_irq_forward_unmask_handler_level,
 				irq, &irq->unmask, fd);
+	if (error)
+		goto err;
+
+	if (delay_irq_request) {
+		pr_debug("%s: %d calling delay_irq_request");
+		if (!(irq->flags & PLAT_IRQ_FORWARD_SET_LEVEL_SCI_FOR_GPE_TRIGGER_EVENTFD)) {
+			error = plat_irq_forward_request(irq);
+			if (error)
+				goto err_put_ctx;
+		}
+	}
+
+	mutex_unlock(&plat_fwd_irq_mutex);
+	pr_debug("%s: %d done register unmask handler\n", __func__, irq->irq_num);
+
+	return 0;
+
+err_put_ctx:
+	eventfd_ctx_put(irq->trigger);
+	list_del(&irq->list);
+err_free_name:
+	kfree(irq->name);
+err_free_irq:
+	kfree(irq);
+
 err:
 	mutex_unlock(&plat_fwd_irq_mutex);
 	return error;

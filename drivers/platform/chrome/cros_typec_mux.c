@@ -1,0 +1,159 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Copyright 2022 Google LLC
+ *
+ * This driver provides the ability to configure Type C muxes and retimers which are controlled by
+ * the Chrome OS EC.
+ */
+
+#include <linux/acpi.h>
+#include <linux/module.h>
+#include <linux/platform_data/cros_ec_commands.h>
+#include <linux/platform_device.h>
+#include <linux/usb/typec_mux.h>
+
+#define DRV_NAME "cros-typec-mux"
+
+/* Handles and other relevant data required for each port's mux/retimer. */
+struct cros_typec_port {
+	int port_num;
+	struct typec_mux *mux;
+	struct cros_typec_mux_data *mdata;
+	/* TODO(pmalani): Add handle for typec_retimer once you define it. */
+};
+
+/* Driver-specific data. */
+struct cros_typec_mux_data {
+	struct device *dev;
+	struct cros_ec_device *ec;
+	struct cros_typec_port *ports[EC_USB_PD_MAX_PORTS];
+};
+
+static int
+cros_typec_mux_set(struct typec_mux *mux, struct typec_mux_state *state)
+{
+	/* TODO(pmalani): Fill in with calls to the EC. */
+	return 0;
+}
+
+void cros_typec_unregister_switches(struct cros_typec_mux_data *mdata)
+{
+	int i;
+
+	for (i = 0; i < EC_USB_PD_MAX_PORTS; i++) {
+		if (!mdata->ports[i])
+			continue;
+		typec_mux_unregister(mdata->ports[i]->mux);
+		/* TODO(pmalani): Unregister any retimers. */
+	}
+}
+
+static int cros_typec_register_muxes(struct cros_typec_mux_data *mdata)
+{
+	struct typec_mux_desc mux_desc = { };
+	struct cros_typec_port *port = NULL;
+	struct device *dev = mdata->dev;
+	struct fwnode_handle *fwnode;
+	struct acpi_device *adev;
+	unsigned long long index;
+	int ret = 0;
+	int nports;
+
+	nports = device_get_child_node_count(dev);
+	if (nports == 0) {
+		dev_err(dev, "No mux devices found.\n");
+		return -ENODEV;
+	}
+
+	device_for_each_child_node(dev, fwnode) {
+		/*
+		 * TODO(pmalani): Query the EC to find out the linked list of
+		 * muxes and retimers.
+		 */
+		port = devm_kzalloc(dev, sizeof(*port), GFP_KERNEL);
+		if (!port) {
+			ret = -ENOMEM;
+			goto err_mux;
+		}
+
+		adev = to_acpi_device_node(fwnode);
+		if (!adev) {
+			dev_err(fwnode->dev, "Couldn't get ACPI device handle\n");
+			ret = -ENODEV;
+			goto err_mux;
+		}
+
+		ret = acpi_evaluate_integer(adev->handle, "_ADR", NULL, &index);
+		if (ACPI_FAILURE(ret)) {
+			dev_err(fwnode->dev, "_ADR wasn't evaluated\n");
+			ret = -ENODATA;
+			goto err_mux;
+		}
+
+		if (index < 0 || index >= EC_USB_PD_MAX_PORTS) {
+			dev_err(fwnode->dev, "Invalid port index number: %llu", index);
+			ret = -EINVAL;
+			goto err_mux;
+		}
+		port->mdata = mdata;
+		port->port_num = index;
+		mdata->ports[index] = port;
+
+		mux_desc.fwnode = fwnode;
+		mux_desc.drvdata = port;
+		mux_desc.name = fwnode_get_name(fwnode);
+		mux_desc.set = cros_typec_mux_set;
+		port->mux = typec_mux_register(dev, &mux_desc);
+		if (IS_ERR(port->mux)) {
+			ret = PTR_ERR(port->mux);
+			dev_err(dev, "Mux register failed\n");
+			goto err_mux;
+		}
+
+		dev_info(dev, "Mux registered for index %llu\n", index);
+
+		/* TODO(pmalani): Register any retimers. */
+	}
+
+	return 0;
+err_mux:
+	cros_typec_unregister_switches(mdata);
+	return ret;
+}
+
+static int cros_typec_mux_probe(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct cros_typec_mux_data *mdata;
+
+	mdata = devm_kzalloc(dev, sizeof(*mdata), GFP_KERNEL);
+	if (!mdata)
+		return -ENOMEM;
+
+	mdata->dev = dev;
+	mdata->ec = dev_get_drvdata(pdev->dev.parent);
+
+	return cros_typec_register_muxes(mdata);
+}
+
+#ifdef CONFIG_ACPI
+static const struct acpi_device_id cros_typec_mux_acpi_id[] = {
+	{ "GOOG001A", 0 },
+	{}
+};
+MODULE_DEVICE_TABLE(acpi, cros_typec_mux_acpi_id);
+#endif
+
+static struct platform_driver cros_typec_mux_driver = {
+	.driver	= {
+		.name = DRV_NAME,
+		.acpi_match_table = ACPI_PTR(cros_typec_mux_acpi_id),
+	},
+	.probe = cros_typec_mux_probe,
+};
+
+module_platform_driver(cros_typec_mux_driver);
+
+MODULE_AUTHOR("Prashant Malani <pmalani@chromium.org>");
+MODULE_DESCRIPTION("Chrome OS EC Type C Mux control");
+MODULE_LICENSE("GPL");

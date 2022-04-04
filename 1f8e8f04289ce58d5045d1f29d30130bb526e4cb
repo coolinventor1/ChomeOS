@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "683fb288_b6ecfeec",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-04-04T00:40:35Z",
+      "side": 1,
+      "message": "The idea is that even if by any chance underlying fd changes, the block_open is still present, thus if is necessary.",
+      "parentUuid": "f6995d05_35a3be5a",
+      "revId": "1f8e8f04289ce58d5045d1f29d30130bb526e4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "557e465e_99ee5b84",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23186a0e_9904bee9",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-04-04T00:40:35Z",
+      "side": 1,
+      "message": "as discussed offline, not using falgs",
+      "parentUuid": "557e465e_99ee5b84",
+      "range": {
+        "startLine": 1159,
+        "startChar": 0,
+        "endLine": 1159,
+        "endChar": 37
+      },
+      "revId": "1f8e8f04289ce58d5045d1f29d30130bb526e4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "770cc7fb_19299770",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-03-23T12:58:17Z",
       "side": 1,
       "message": "I think this would be easier if we just added another flag:\n\nhttp://cs/chromeos_public/src/third_party/kernel/v5.15/include/uapi/linux/loop.h?l\u003d25\n\nNote: that flag with value 2 is unused, let\u0027s use that, or we can use a really large value, perhaps 1\u003c\u003c24.",
+      "revId": "1f8e8f04289ce58d5045d1f29d30130bb526e4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "880c1688_4cbcfd35",
+        "filename": "drivers/block/loop.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-04-04T00:40:35Z",
+      "side": 1,
+      "message": "as discussed offline, not using falgs",
+      "parentUuid": "770cc7fb_19299770",
       "revId": "1f8e8f04289ce58d5045d1f29d30130bb526e4cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

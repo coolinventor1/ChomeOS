@@ -67,6 +67,23 @@
       "message": "Hi Prashant,\n\nAs per the description mentioned, \"previous patch in this series\" were handled with timeout condition and also to check if the port has been suspended for the timeout case to prevent the suspended port from incorrect handling.\n\nThis fix was tested with usb device connected behind Dell dock in Brya, it passed with 10/10 hotplug iterations. I have added the entire series for review. Please take a look at this link\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3520100\n\nOriginal patch series for reference:\nhttps://lore.kernel.org/lkml/20210514045405.5261-2-chris.chiu@canonical.com/\nhttps://lore.kernel.org/lkml/20210514045405.5261-3-chris.chiu@canonical.com/\n\nRegards,\nMonish Kumar R",
       "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa09ead1_5a03f24a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532332
+      },
+      "writtenOn": "2022-04-04T06:02:03Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nA gentle reminder !!!\nPlease review this fix.\n\nRegards,\nMonish Kumar R",
+      "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

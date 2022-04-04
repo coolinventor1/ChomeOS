@@ -32,11 +32,14 @@
  */
 
 #include <linux/device.h>
+#include <linux/delay.h>
+#include <linux/dmi.h>
 #include <linux/hid.h>
 #include <linux/module.h>
 #include <linux/slab.h>
 #include <linux/input/mt.h>
 #include <linux/jiffies.h>
+#include <linux/sched.h>
 #include <linux/string.h>
 #include <linux/timer.h>
 
@@ -72,6 +75,7 @@ MODULE_LICENSE("GPL");
 #define MT_QUIRK_WIN8_PTP_BUTTONS	BIT(18)
 #define MT_QUIRK_SEPARATE_APP_REPORT	BIT(19)
 #define MT_QUIRK_FORCE_MULTI_INPUT	BIT(20)
+#define MT_QUIRK_SWITCH_WHEN_LID	BIT(21)
 
 #define MT_INPUTMODE_TOUCHSCREEN	0x02
 #define MT_INPUTMODE_TOUCHPAD		0x03
@@ -171,6 +175,16 @@ struct mt_device {
 
 	struct list_head applications;
 	struct list_head reports;
+
+	struct input_handler lid_handler;
+	struct workqueue_struct *mode_wq;
+	struct work_struct switch_work;
+	struct work_struct latency_work;
+	spinlock_t mode_lock;
+	struct completion latency_done;
+	struct completion switch_done;
+	bool switch_on;
+	bool latency_high;
 };
 
 static void mt_post_parse_default_settings(struct mt_device *td,
@@ -374,6 +388,104 @@ static const struct mt_class mt_classes[] = {
 	{ }
 };
 
+static void mt_input_lid_event(struct input_handle *handle, unsigned int type,
+			     unsigned int code, int value)
+{
+	struct input_handler *handler = handle->handler;
+	struct mt_device *td = container_of(handler, struct mt_device,
+					    lid_handler);
+	bool change = false;
+
+	if (type == EV_SW && code  == SW_LID) {
+		spin_lock(&td->mode_lock);
+		if (td->switch_on != !value) {
+			td->switch_on = !value;
+			change = true;
+			init_completion(&td->switch_done);
+		}
+		spin_unlock(&td->mode_lock);
+		if (change) {
+			int msecs = 300;
+
+			queue_work(td->mode_wq, &td->switch_work);
+			while (!try_wait_for_completion(&td->switch_done) && msecs--)
+				udelay(1000);
+			if (msecs < 0)
+				dev_err(&handle->dev->dev,
+					"Failed to wait for surface switch completion.\n");
+		}
+	}
+}
+
+struct mt_input_lid {
+	struct input_handle handle;
+};
+
+static int mt_input_lid_connect(struct input_handler *handler,
+				struct input_dev *dev,
+				const struct input_device_id *id)
+{
+	struct mt_input_lid *lid;
+	const char *prefix = "mt-lid";
+	char *name;
+	int error;
+
+	lid = kzalloc(sizeof(*lid), GFP_KERNEL);
+	if (!lid)
+		return -ENOMEM;
+
+	name = kmalloc(strlen(prefix) + strlen(dev->name) + 2, GFP_KERNEL);
+	if (name) {
+		sprintf(name, "%s-%s", prefix, dev->name);
+	} else {
+		error = -ENOMEM;
+		goto err_free_lid;
+	}
+
+	lid->handle.dev = dev;
+	lid->handle.handler = handler;
+	lid->handle.name = name;
+	lid->handle.private = lid;
+
+	error = input_register_handle(&lid->handle);
+	if (error)
+		goto err_free_name;
+
+	error = input_open_device(&lid->handle);
+	if (error)
+		goto err_unregister_handle;
+
+	return 0;
+
+err_unregister_handle:
+	input_unregister_handle(&lid->handle);
+err_free_name:
+	kfree(name);
+err_free_lid:
+	kfree(lid);
+	return error;
+}
+
+static void mt_input_lid_disconnect(struct input_handle *handle)
+{
+	struct mt_input_lid *lid = handle->private;
+
+	input_close_device(handle);
+	input_unregister_handle(handle);
+
+	kfree(handle->name);
+	kfree(lid);
+}
+
+static const struct input_device_id mt_input_lid_ids[] = {
+	{
+		.flags = INPUT_DEVICE_ID_MATCH_EVBIT | INPUT_DEVICE_ID_MATCH_SWBIT,
+		.evbit = { BIT_MASK(EV_SW) },
+		.swbit = { [BIT_WORD(SW_LID)] = BIT_MASK(SW_LID) },
+	},
+	{ },
+};
+
 static ssize_t mt_show_quirks(struct device *dev,
 			   struct device_attribute *attr,
 			   char *buf)
@@ -528,6 +640,105 @@ static struct mt_usages *mt_allocate_usage(struct hid_device *hdev,
 	return usage;
 }
 
+static void mt_set_modes(struct hid_device *hdev, enum latency_mode latency,
+			 bool surface_switch, bool button_switch);
+
+static void switch_work_handler(struct work_struct *work)
+{
+
+	struct mt_device *td = container_of(work, struct mt_device,
+					    switch_work);
+	struct hid_device *hdev = td->hdev;
+	bool switch_on, latency_high;
+
+	spin_lock(&td->mode_lock);
+	switch_on = td->switch_on;
+	latency_high = td->latency_high;
+	spin_unlock(&td->mode_lock);
+	mt_set_modes(hdev, latency_high, switch_on, switch_on);
+	complete(&td->switch_done);
+}
+
+static void latency_work_handler(struct work_struct *work)
+{
+
+	struct mt_device *td = container_of(work, struct mt_device,
+					    latency_work);
+	struct hid_device *hdev = td->hdev;
+	bool switch_on, latency_high;
+
+	spin_lock(&td->mode_lock);
+	switch_on = td->switch_on;
+	latency_high = td->latency_high;
+	spin_unlock(&td->mode_lock);
+	mt_set_modes(hdev, latency_high, switch_on, switch_on);
+	complete(&td->latency_done);
+}
+
+static void mt_setup_lid_handler(struct mt_device *td)
+{
+	struct hid_device *hdev = td->hdev;
+	const char *prefix = "mt-lid";
+	char *name;
+
+	if (!hid_is_using_ll_driver(hdev, &i2c_hid_ll_driver))
+		return;
+
+	if (!dmi_match(DMI_SYS_VENDOR, "Google"))
+		return;
+
+	if (!dmi_match(DMI_PRODUCT_NAME, "Redrix") &&
+	    !dmi_match(DMI_PRODUCT_NAME, "Redrix4ES"))
+		return;
+
+	name = kmalloc(strlen(prefix) + strlen(hdev->name) + 2, GFP_KERNEL);
+	if (name) {
+		sprintf(name, "%s-%s", prefix, hdev->name);
+		td->mode_wq = create_singlethread_workqueue(name);
+	} else {
+		dev_err(&hdev->dev, "Lid handler wq creation failed.\n");
+		return;
+	}
+
+	if (td->mode_wq == NULL) {
+		dev_err(&hdev->dev, "Lid handler wq creation failed.\n");
+		goto free_name;
+	}
+
+	td->lid_handler.event =		mt_input_lid_event;
+	td->lid_handler.connect =	mt_input_lid_connect;
+	td->lid_handler.disconnect =	mt_input_lid_disconnect;
+	td->lid_handler.name =		name;
+	td->lid_handler.id_table =	mt_input_lid_ids;
+
+	if (input_register_handler(&td->lid_handler)) {
+		dev_err(&hdev->dev, "Lid handler registering failed.\n");
+		goto remove_wq;
+	}
+	spin_lock_init(&td->mode_lock);
+	INIT_WORK(&td->switch_work, switch_work_handler);
+	INIT_WORK(&td->latency_work, latency_work_handler);
+
+	td->latency_high = false;
+	td->switch_on = true;
+	td->mtclass.quirks |= MT_QUIRK_SWITCH_WHEN_LID;
+
+	return;
+free_name:
+	kfree(name);
+remove_wq:
+	destroy_workqueue(td->mode_wq);
+}
+
+static void mt_cleanup_lid_handler(struct mt_device *td)
+{
+	input_unregister_handler(&td->lid_handler);
+
+	destroy_workqueue(td->mode_wq);
+
+	kfree(td->lid_handler.name);
+}
+
 static struct mt_application *mt_allocate_application(struct mt_device *td,
 						      struct hid_report *report)
 {
@@ -551,6 +762,7 @@ static struct mt_application *mt_allocate_application(struct mt_device *td,
 	if (application == HID_DG_TOUCHPAD) {
 		mt_application->mt_flags |= INPUT_MT_POINTER;
 		td->inputmode_value = MT_INPUTMODE_TOUCHPAD;
+		mt_setup_lid_handler(td);
 	}
 
 	mt_application->scantime = DEFAULT_ZERO;
@@ -1810,7 +2022,26 @@ static int mt_suspend(struct hid_device *hdev, pm_message_t state)
 	struct hid_haptic_device *haptic = td->haptic;
 
 	/* High latency is desirable for power savings during S3/S0ix */
-	mt_set_modes(hdev, HID_LATENCY_HIGH, true, true);
+	if (td->mtclass.quirks & MT_QUIRK_SWITCH_WHEN_LID) {
+		bool change = false;
+
+		spin_lock(&td->mode_lock);
+		if (!td->latency_high) {
+			td->latency_high = true;
+			change = true;
+		}
+		spin_unlock(&td->mode_lock);
+		if (change) {
+			/* Defer the work so that right switch surface
+			 * on back again by unintentionally.
+			 */
+			init_completion(&td->latency_done);
+			queue_work(td->mode_wq, &td->latency_work);
+			wait_for_completion(&td->latency_done);
+		}
+	} else {
+		mt_set_modes(hdev, HID_LATENCY_HIGH, true, true);
+	}
 
 	if (td->is_haptic_touchpad)
 		hid_haptic_resume(hdev, haptic);
@@ -1824,7 +2055,23 @@ static int mt_reset_resume(struct hid_device *hdev)
 	struct hid_haptic_device *haptic = td->haptic;
 
 	mt_release_contacts(hdev);
-	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+	if (td->mtclass.quirks & MT_QUIRK_SWITCH_WHEN_LID) {
+		bool change = false;
+
+		spin_lock(&td->mode_lock);
+		if (td->latency_high) {
+			td->latency_high = false;
+			change = true;
+		}
+		spin_unlock(&td->mode_lock);
+		if (change) {
+			init_completion(&td->latency_done);
+			queue_work(td->mode_wq, &td->latency_work);
+			wait_for_completion(&td->latency_done);
+		}
+	} else {
+		mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+	}
 
 	if (td->is_haptic_touchpad)
 		hid_haptic_resume(hdev, haptic);
@@ -1843,7 +2090,23 @@ static int mt_resume(struct hid_device *hdev)
 
 	hid_hw_idle(hdev, 0, 0, HID_REQ_SET_IDLE);
 
-	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+	if (td->mtclass.quirks & MT_QUIRK_SWITCH_WHEN_LID) {
+		bool change = false;
+
+		spin_lock(&td->mode_lock);
+		if (td->latency_high) {
+			td->latency_high = false;
+			change = true;
+		}
+		spin_unlock(&td->mode_lock);
+		if (change) {
+			init_completion(&td->latency_done);
+			queue_work(td->mode_wq, &td->latency_work);
+			wait_for_completion(&td->latency_done);
+		}
+	} else {
+		mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+	}
 
 	if (td->is_haptic_touchpad)
 		hid_haptic_suspend(hdev, haptic);
@@ -1860,6 +2123,9 @@ static void mt_remove(struct hid_device *hdev)
 
 	sysfs_remove_group(&hdev->dev.kobj, &mt_attribute_group);
 	hid_hw_stop(hdev);
+
+	if (td->mtclass.quirks & MT_QUIRK_SWITCH_WHEN_LID)
+		mt_cleanup_lid_handler(td);
 }
 
 /*

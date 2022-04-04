@@ -34,6 +34,24 @@
       "parentUuid": "5b64fb2c_9b3ffe7a",
       "revId": "2a824692e8d080658441522ebf86b17172058c58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40537b5_fa126bc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-04-04T18:24:57Z",
+      "side": 1,
+      "message": "Yes I agree this is a temporary solution before we have a chance to implement a cleaner way, for example, initiate the wakeup IRQ arming from the guest kernel.",
+      "parentUuid": "32e7fa8b_5dc98ff0",
+      "revId": "2a824692e8d080658441522ebf86b17172058c58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

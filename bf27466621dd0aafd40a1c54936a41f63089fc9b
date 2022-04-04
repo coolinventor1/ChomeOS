@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff99d7c_56945afa",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-04-04T07:40:15Z",
+      "side": 1,
+      "message": "Seems like we don\u0027t need to modify ipu_dma_sync_sg_for_cpu at all because this pci_dma_addr is actually not been used for any code, right?",
+      "revId": "bf27466621dd0aafd40a1c54936a41f63089fc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8b07b4_c27f1210",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-04-04T07:40:15Z",
+      "side": 1,
+      "message": "probably need to put this before line 285? As the line 285 calls ipu_mmu_unmap first, then line 290 ipu_mmu_iova_to_phys seems not able to get the right pci_dma_addr then, no?",
+      "revId": "bf27466621dd0aafd40a1c54936a41f63089fc9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

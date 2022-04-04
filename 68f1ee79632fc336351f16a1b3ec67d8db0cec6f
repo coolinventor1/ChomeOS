@@ -34,6 +34,24 @@
       "parentUuid": "6feff902_3414037c",
       "revId": "68f1ee79632fc336351f16a1b3ec67d8db0cec6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c19ef8b_e5a6375c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1445620
+      },
+      "writtenOn": "2022-04-04T19:35:56Z",
+      "side": 1,
+      "message": "\u003e The conflict is caused by the order of patches we previously applied not being the same as the one in the upstream.\n\nTo address more details:\n\n(\"mt76: mt7921s: run sleep mode by default\") is applied earlier than (\"mt76: mt7921: toggle runtime-pm adding a monitor vif\") on ChromeOS, but it isn\u0027t on the upstream driver.",
+      "parentUuid": "35255935_4ffe943b",
+      "revId": "68f1ee79632fc336351f16a1b3ec67d8db0cec6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

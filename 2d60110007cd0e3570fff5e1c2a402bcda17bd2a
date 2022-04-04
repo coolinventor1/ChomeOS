@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b52e9c_d1341bd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-04-04T18:03:03Z",
+      "side": 1,
+      "message": "does not build, unfortunately. Need to examine in detail.",
+      "revId": "2d60110007cd0e3570fff5e1c2a402bcda17bd2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

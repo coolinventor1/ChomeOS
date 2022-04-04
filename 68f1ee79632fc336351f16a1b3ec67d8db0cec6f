@@ -16,6 +16,24 @@
       "message": "why not include the missing patches that caused conflict ?",
       "revId": "68f1ee79632fc336351f16a1b3ec67d8db0cec6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35255935_4ffe943b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1445620
+      },
+      "writtenOn": "2022-04-04T19:25:40Z",
+      "side": 1,
+      "message": "The conflict is caused by the order of patches we previously applied not being the same as the one in the upstream.",
+      "parentUuid": "6feff902_3414037c",
+      "revId": "68f1ee79632fc336351f16a1b3ec67d8db0cec6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

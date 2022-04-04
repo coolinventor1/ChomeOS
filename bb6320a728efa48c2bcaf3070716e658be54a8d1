@@ -84,6 +84,41 @@
       "message": "Hi Prashant,\n\nA gentle reminder !!!\nPlease review this fix.\n\nRegards,\nMonish Kumar R",
       "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2e4a27_bec7cdd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-04T16:52:02Z",
+      "side": 1,
+      "message": "OK. Thanks for the information. I would like the previous patch to be submitted first before this goes in (or the two be submitted together, but we can\u0027t guarantee that unless you add a Cq-Depend).\n\nPlease ensure the 1st patch is submitted and then we can submit this one.",
+      "parentUuid": "19612d7c_b66900e2",
+      "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "921cc1f9_f34f4b3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-04T16:52:02Z",
+      "side": 1,
+      "message": "Sorry, I had written up a comment but forgot to hit send.",
+      "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

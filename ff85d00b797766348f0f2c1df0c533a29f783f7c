@@ -16,6 +16,24 @@
       "message": "Per the patch style requirement, the commit message should include the \"BUG\u003d\" and \"TEST\u003d\" information, just like the other patches.",
       "revId": "ff85d00b797766348f0f2c1df0c533a29f783f7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ce799a_356ce33b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2022-04-04T12:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eded419_055cddf4",
+      "revId": "ff85d00b797766348f0f2c1df0c533a29f783f7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

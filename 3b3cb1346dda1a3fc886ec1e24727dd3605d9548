@@ -16,6 +16,24 @@
       "message": "This breaks boot sometimes on lazor. Still investigating. I see a crash pretty reliably on v5.10.106 when I pick this patch over in IPA, but on Linus\u0027 tree I don\u0027t see anything, after 100 reboots. Maybe IPA driver got fixed in the meantime\n\n```\n[   21.549213] IPv6: ADDRCONF(NETDEV_CHANGE): arc_ns0: link becomes ready\n[   21.549520] IPv6: ADDRCONF(NETDEV_CHANGE): veth0: link becomes ready\n[   21.743188] IPv6: ADDRCONF(NETDEV_CHANGE): veth1: link becomes ready\n[   22.913881] ipa 1e40000.ipa: received modem running event\n[   22.913945] remoteproc remoteproc0: remote processor 4080000.remoteproc is now up\n[   23.206024] ipa 1e40000.ipa: IPA driver setup completed successfully\n[   23.311131] ipa 1e40000.ipa: unsupported microcontroller event 2\n[   23.670778] ath10k_snoc 18800000.wifi: qmi chip_id 0x320 chip_family 0x4001 board_id 0xff soc_id 0x400c0000\n[   23.670814] ath10k_snoc 18800000.wifi: qmi fw_version 0x322102f2 fw_build_timestamp 2021-08-02 05:27 fw_build_id QC_IMAGE_VERSION_STRING\u003dWLAN.HL.3.2.2.c10-00754-QCAHLSWMTPL-1\n[   23.708432] Internal error: synchronous external abort: 96000010 [#1] PREEMPT SMP\n[   23.708451] Modules linked in: veth rfcomm algif_hash algif_skcipher af_alg uinput xt_MASQUERADE uvcvideo videobuf2_vmalloc venus_enc venus_dec videobuf2_dma_sg videobuf2_memops venus_core v4l2_mem2mem videobuf2_v4l2 cros_ec_typec videobuf2_common hci_uart typec btqca qcom_q6v5_mss ipa qcom_pil_info qcom_q6v5 qcom_common rmtfs_mem ip6table_nat fuse 8021q bluetooth ecdh_generic ecc ath10k_snoc ath10k_core ath lzo_rle lzo_compress mac80211 zram cfg80211 r8152 mii joydev\n[   23.708565] CPU: 5 PID: 3706 Comm: mmdata_mgr Not tainted 5.10.109+ #61\n[   23.708571] Hardware name: Google Lazor (rev1+) with LTE (DT)\n[   23.708578] pstate: 60400009 (nZCv daif +PAN -UAO -TCO BTYPE\u003d--)\n[   23.708597] pc : gsi_channel_start+0x78/0x1dc [ipa]\n[   23.708609] lr : gsi_channel_start+0x4c/0x1dc [ipa]\n[   23.708614] sp : ffffffc013d9ba20\n[   23.708619] x29: ffffffc013d9ba20 x28: 0000000000000000 \n[   23.708628] x27: 0000000000000000 x26: ffffffc013d9bc20 \n[   23.708637] x25: 000000000001c000 x24: 0000000000000000 \n[   23.708646] x23: ffffffab00cb9410 x22: 00000000712dcf80 \n[   23.708654] x21: ffffffab486bc148 x20: ffffffab486b8a18 \n[   23.708663] x19: ffffffab486b8000 x18: 00000000ffff0a00 \n[   23.708671] x17: 000000002f7254f1 x16: ffffffeb3db6f344 \n[   23.708680] x15: 00000000ffee6094 x14: ffffffffffffffff \n[   23.708689] x13: 0000000000000010 x12: 0101010101010101 \n[   23.708697] x11: 000000000000013c x10: 0000000000000000 \n[   23.708706] x9 : 000000000001c000 x8 : ffffffc018f1c000 \n[   23.708715] x7 : fefefefefeff2f60 x6 : 0000808080808080 \n[   23.708724] x5 : 0000000000000000 x4 : 8080808080800000 \n[   23.708732] x3 : 0000000000000000 x2 : ffffffab5089eac0 \n[   23.708741] x1 : 0000000000000000 x0 : 0000000000000000 \n[   23.708750] Call trace:\n[   23.708762]  gsi_channel_start+0x78/0x1dc [ipa]\n[   23.708773]  ipa_endpoint_enable_one+0x34/0xc0 [ipa]\n[   23.708785]  ipa_open+0x30/0x98 [ipa]\n[   23.708795]  __dev_open+0xd8/0x190\n[   23.708803]  __dev_change_flags+0xbc/0x1c8\n[   23.708810]  dev_change_flags+0x30/0x70\n[   23.708818]  devinet_ioctl+0x274/0x500\n[   23.708824]  inet_ioctl+0x10c/0x394\n[   23.708831]  sock_do_ioctl+0x58/0x324\n[   23.708837]  compat_sock_ioctl+0x238/0xdb0\n[   23.708845]  __arm64_compat_sys_ioctl+0xcc/0x104\n[   23.708854]  el0_svc_common+0xec/0x1dc\n[   23.708860]  do_el0_svc_compat+0x28/0x54\n[   23.708868]  el0_svc_compat+0x10/0x1c\n[   23.708874]  el0_sync_compat_handler+0xc0/0xf0\n[   23.708880]  el0_sync_compat+0x184/0x1c0\n[   23.708890] Code: 51286129 53037d29 1b166529 8b090108 (b9400108) \n```",
       "revId": "3b3cb1346dda1a3fc886ec1e24727dd3605d9548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a81cc4_e01de9dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-04-05T21:48:01Z",
+      "side": 1,
+      "message": "There were definitely quite a few IPA changes since 5.10.\n\nDid you see the crash on 5.15 too? I did a quick check yesterday of patches that are upstream and not yet in CrOS v5.15, but couldn\u0027t spot an obvious culprit.",
+      "parentUuid": "641705ae_1e04abc5",
+      "revId": "3b3cb1346dda1a3fc886ec1e24727dd3605d9548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

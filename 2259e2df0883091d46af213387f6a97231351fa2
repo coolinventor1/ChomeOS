@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec126442_bd36fabb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-05T16:44:52Z",
+      "side": 1,
+      "message": "this symbol is \u0027default y\u0027, so it was already on and this CL did nothing. it\u0027s going away again in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3570335/1\n\nNo action required, but in the future, please run \u0027chromeos/scripts/kernelconfig olddefconfig\u0027 or \u0027chromeos/scripts/kernelconfig checkconfig\u0027\n\nhttps://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration/#alternative-method-to-edit-config",
+      "revId": "2259e2df0883091d46af213387f6a97231351fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

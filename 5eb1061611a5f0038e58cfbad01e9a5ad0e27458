@@ -22,6 +22,30 @@
       },
       "revId": "5eb1061611a5f0038e58cfbad01e9a5ad0e27458",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0542d291_90970627",
+        "filename": "drivers/usb/gadget/function/rndis.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-04-05T18:03:57Z",
+      "side": 1,
+      "message": "the line on #659, to be clear.",
+      "parentUuid": "578b85b7_120871e8",
+      "range": {
+        "startLine": 658,
+        "startChar": 0,
+        "endLine": 658,
+        "endChar": 45
+      },
+      "revId": "5eb1061611a5f0038e58cfbad01e9a5ad0e27458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

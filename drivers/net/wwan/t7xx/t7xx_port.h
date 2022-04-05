@@ -143,6 +143,7 @@ struct t7xx_port {
 	struct t7xx_trace	*trace;
 	struct dentry		*debugfs_dir;
 #endif
+	struct t7xx_devlink	*dl;
 };
 
 struct sk_buff *t7xx_port_alloc_skb(int payload);

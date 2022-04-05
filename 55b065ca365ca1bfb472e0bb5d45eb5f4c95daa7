@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dfd52cd_27c491d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2022-04-05T00:00:13Z",
+      "side": 1,
+      "message": "LGTM, but same comment as crrev/c/3570202: we should try to reuse the same Change-Id: line.",
+      "revId": "55b065ca365ca1bfb472e0bb5d45eb5f4c95daa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -8,6 +8,7 @@
 #include <linux/io.h>
 #include <linux/iopoll.h>
 #include <linux/err.h>
+#include <linux/mutex.h>
 #include <linux/pm_clock.h>
 #include <linux/pm_domain.h>
 #include <linux/of_address.h>
@@ -16,6 +17,7 @@
 #include <linux/clk.h>
 #include <linux/regmap.h>
 #include <linux/mfd/syscon.h>
+#include <soc/rockchip/pm_domains.h>
 #include <dt-bindings/power/px30-power.h>
 #include <dt-bindings/power/rk3036-power.h>
 #include <dt-bindings/power/rk3066-power.h>
@@ -87,6 +89,9 @@ struct rockchip_pmu {
 
 #define to_rockchip_pd(gpd) container_of(gpd, struct rockchip_pm_domain, genpd)
 
+static struct rockchip_pmu *dmc_pmu;
+static DEFINE_MUTEX(dmc_pmu_mutex);
+
 #define DOMAIN(_name, pwr, status, req, idle, ack, wakeup)	\
 {							\
 	.name = _name,				\
@@ -135,6 +140,93 @@ struct rockchip_pmu {
 
 #define DOMAIN_RK3399(name, pwr, status, req, wakeup)		\
 	DOMAIN(name, pwr, status, req, req, req, wakeup)
+
+struct rockchip_pmu *rockchip_pmu_get(void)
+{
+	struct rockchip_pmu *pmu;
+
+	mutex_lock(&dmc_pmu_mutex);
+	pmu = dmc_pmu;
+	mutex_unlock(&dmc_pmu_mutex);
+
+	return pmu;
+}
+
+/*
+ * Pause PMU transitions and make sure they don't interfere with ARM Trusted
+ * Firmware operations.
+ *
+ * There are two conflicts between ATF operations and this driver:
+ *
+ * 1) The PMU_BUS_IDLE_REQ (our ".idle_offset") register: ARM Trusted Firmware
+ * also needs to idle domains in certain cases, so we can't read/modify/write
+ * it at the same time.
+ *
+ * 2) Power domain clocks: Per Rockchip, we *must* keep certain clocks enabled
+ * for the duration of power-domain transitions. Most of these are handled by
+ * this driver, but some cases (in particular, DRAM DVFS / memory-controller
+ * idle) must be handled by firmware. Firmware can handle most clock management
+ * via a special "ungate" register (PMU_CRU_GATEDIS_CON0), but unfortunately,
+ * this doesn't handle PLLs. We can assist this transition by doing the clock
+ * management on behalf of firmware.
+ */
+int rockchip_pmu_pause(struct rockchip_pmu *pmu)
+	__acquires(&pmu->mutex)
+{
+	struct generic_pm_domain *genpd;
+	struct rockchip_pm_domain *pd;
+	int i, ret;
+
+	mutex_lock(&pmu->mutex);
+
+	for (i = 0; i < pmu->genpd_data.num_domains; i++) {
+		genpd = pmu->genpd_data.domains[i];
+		if (genpd) {
+			pd = to_rockchip_pd(genpd);
+			ret = clk_bulk_enable(pd->num_clks, pd->clks);
+			if (ret < 0) {
+				dev_err(pmu->dev,
+					"failed to enable clks for domain '%s': %d\n",
+					genpd->name, ret);
+				goto err;
+			}
+		}
+	}
+
+	return 0;
+
+err:
+	for (i = i - 1; i >= 0; i--) {
+		genpd = pmu->genpd_data.domains[i];
+		if (genpd) {
+			pd = to_rockchip_pd(genpd);
+			clk_bulk_disable(pd->num_clks, pd->clks);
+		}
+	}
+	mutex_unlock(&pmu->mutex);
+
+	return ret;
+}
+EXPORT_SYMBOL_GPL(rockchip_pmu_pause);
+
+void rockchip_pmu_resume(struct rockchip_pmu *pmu)
+	__releases(&pmu->mutex)
+{
+	struct generic_pm_domain *genpd;
+	struct rockchip_pm_domain *pd;
+	int i;
+
+	for (i = 0; i < pmu->genpd_data.num_domains; i++) {
+		genpd = pmu->genpd_data.domains[i];
+		if (genpd) {
+			pd = to_rockchip_pd(genpd);
+			clk_bulk_disable(pd->num_clks, pd->clks);
+		}
+	}
+
+	mutex_unlock(&pmu->mutex);
+}
+EXPORT_SYMBOL_GPL(rockchip_pmu_resume);
 
 static bool rockchip_pmu_domain_is_idle(struct rockchip_pm_domain *pd)
 {
@@ -715,6 +807,12 @@ static int rockchip_pm_domain_probe(struct platform_device *pdev)
 		dev_err(dev, "failed to add provider: %d\n", error);
 		goto err_out;
 	}
+
+	mutex_lock(&dmc_pmu_mutex);
+	/* We only expect one PMU. */
+	WARN_ON_ONCE(dmc_pmu);
+	dmc_pmu = pmu;
+	mutex_unlock(&dmc_pmu_mutex);
 
 	return 0;
 

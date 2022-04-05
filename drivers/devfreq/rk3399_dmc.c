@@ -25,6 +25,7 @@
 #include <linux/suspend.h>
 #include <linux/workqueue.h>
 
+#include <soc/rockchip/pm_domains.h>
 #include <soc/rockchip/rk3399_ddrclk.h>
 #include <soc/rockchip/rk3399_dmc.h>
 #include <soc/rockchip/rk3399_grf.h>
@@ -58,6 +59,7 @@ struct rk3399_dmcfreq {
 	struct devfreq_dev_profile profile;
 	struct clk *dmc_clk;
 	struct devfreq_event_dev *edev;
+	struct rockchip_pmu *pmu;
 	struct mutex lock;
 	struct mutex en_lock;
 	int num_sync_nb;
@@ -341,6 +343,16 @@ static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 	mutex_lock(&dmcfreq->lock);
 
 	/*
+	 * Ensure power-domain transitions don't interfere with ARM Trusted
+	 * Firmware power-domain idling.
+	 */
+	err = rockchip_pmu_pause(dmcfreq->pmu);
+	if (err) {
+		dev_err(dev, "Failed to pause PMU: %d\n", err);
+		goto out_unlock;
+	}
+
+	/*
 	 * Some idle parameters may be based on the DDR controller clock, which
 	 * is half of the DDR frequency.
 	 * pd_idle and standby_idle are based on the controller clock cycle.
@@ -465,6 +477,8 @@ static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 	rk3399_dfi_calc_top_threshold(dmcfreq->devfreq);
 	devfreq_event_set_event(dmcfreq->edev);
 out:
+	rockchip_pmu_resume(dmcfreq->pmu);
+out_unlock:
 	mutex_unlock(&dmcfreq->lock);
 	return err;
 }
@@ -727,6 +741,8 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 		ret = PTR_ERR(data->regmap_pmu);
 		goto out;
 	}
+
+	data->pmu = rockchip_pmu_get();
 
 	regmap_read(data->regmap_pmu, RK3399_PMUGRF_OS_REG2, &val);
 	ddr_type = (val >> RK3399_PMUGRF_DDRTYPE_SHIFT) &

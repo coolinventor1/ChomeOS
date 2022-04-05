@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f845bfc_594b7044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-04-05T18:21:43Z",
+      "side": 1,
+      "message": "Can I get some comments on this? Basically Brya coreboot includes EC_HOST_EVENT_HANG_DETECT in MAINBOARD_EC_S0IX_WAKE_EVENTS, and it seems to me we need this WA to make Brya boards able to enter s2idle.\n\nBut we may revert this after we can reliably make host enter s0ix after TF entry.",
+      "revId": "b70e7a8f4ef5018fbc130c99f68d07d89a791d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

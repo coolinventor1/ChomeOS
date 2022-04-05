@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ca52e5_a7f51269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-05T16:27:42Z",
+      "side": 1,
+      "message": "please run \u0027chromeos/scripts/kernelconfig olddefconfig\u0027 or \u0027chromeos/scripts/kernelconfig checkconfig\u0027 in the future. we\u0027re fixing things up for you:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3570338/",
+      "revId": "f96e80018530da414f8bd3a2f09a37f694052ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

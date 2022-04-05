@@ -1414,6 +1414,17 @@ IS_SUBPLATFORM(const struct drm_i915_private *i915,
 	return ((mask << (msb - pb)) & (mask << (msb - s))) & BIT(msb);
 }
 
+static __always_inline bool
+IS_ALDERLAKE_N(const struct drm_i915_private *i915)
+{
+	const struct intel_runtime_info *info = RUNTIME_INFO(i915);
+
+	return (info->device_id == 0x46D0 ||
+		info->device_id == 0x46D1 ||
+		info->device_id == 0x46D2);
+
+}
+
 #define IS_MOBILE(dev_priv)	(INTEL_INFO(dev_priv)->is_mobile)
 #define IS_DGFX(dev_priv)   (INTEL_INFO(dev_priv)->is_dgfx)
 
@@ -1569,7 +1580,8 @@ IS_SUBPLATFORM(const struct drm_i915_private *i915,
 	 IS_GT_STEP(__i915, since, until))
 
 #define IS_ADLP_DISPLAY_STEP(__i915, since, until) \
-	(IS_ALDERLAKE_P(__i915) && \
+	(!IS_ALDERLAKE_N(__i915) && \
+	 IS_ALDERLAKE_P(__i915) && \
 	 IS_DISPLAY_STEP(__i915, since, until))
 
 #define IS_ADLP_GT_STEP(__i915, since, until) \

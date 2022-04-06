@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842a773c_0788dcc7",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-06T13:14:22Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 7
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bef8f72_906e8b91",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-06T13:14:22Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 7
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

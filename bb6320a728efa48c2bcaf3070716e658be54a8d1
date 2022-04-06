@@ -119,6 +119,23 @@
       "message": "Sorry, I had written up a comment but forgot to hit send.",
       "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9312de46_f966bb86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532332
+      },
+      "writtenOn": "2022-04-06T05:05:58Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nThis is the 1st patch which was already sent for review.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3520100\n\nRegards,\nMonish Kumar R",
+      "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

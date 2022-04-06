@@ -154,6 +154,23 @@
       "parentUuid": "9312de46_f966bb86",
       "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc34f82b_7ba53fd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-06T18:49:40Z",
+      "side": 1,
+      "message": "LGTM now that crrev/c/3520100 is submitted.\n\nPlease also create cherrypicks to release branches if  you would like these submitted to R101.",
+      "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

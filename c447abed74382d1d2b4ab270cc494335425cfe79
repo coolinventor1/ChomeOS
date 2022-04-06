@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df88587_89bf8b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-04-06T06:05:45Z",
+      "side": 1,
+      "message": "Hi David, regarding the kernel patch, this one is on chromeos-5.10-manatee branch. there is another patch which is for chromeos-5.10 branch. As I remembered that, the merging should perform on chromeos-5.10 branch, and later synced to chromeos-5.10-manatee branch. So just would like to remind if the merging happens in the right branch. Please ignore if I am wrong about this.",
+      "revId": "c447abed74382d1d2b4ab270cc494335425cfe79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -136,6 +136,24 @@
       "message": "Hi Prashant,\n\nThis is the 1st patch which was already sent for review.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3520100\n\nRegards,\nMonish Kumar R",
       "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cbf697_6a555289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-06T06:05:42Z",
+      "side": 1,
+      "message": "Ok. Why are the two not in a series? CL:3520100 needs to go in before this one.\n\nYou have a +2 for it, please submit that one first, and then this one can go in (that\u0027s the order in which the series was submitted upstream).\n\nYou can submit the two together by:\n- uploading them together (so that there is a relation cbain)\n\u003cor\u003e\n- Adding Cq-Depend tags to create a cyclic dependency.",
+      "parentUuid": "9312de46_f966bb86",
+      "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

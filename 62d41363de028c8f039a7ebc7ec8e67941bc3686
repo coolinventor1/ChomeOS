@@ -34,6 +34,24 @@
       "parentUuid": "56893568_46736427",
       "revId": "62d41363de028c8f039a7ebc7ec8e67941bc3686",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5fb7d1_f5bb47a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-06T19:51:45Z",
+      "side": 1,
+      "message": "\u003e Yes, this is the patch Heikki shared. I have uploaded to Gerrit to create and share a series of patches so that I can get feedback\n\nSo then, it needs to be uploaded (even to Gerrit) with correct attribution and S-o-b tags (and incorporating the modifications that Heikki requested).",
+      "parentUuid": "23a5f54c_0899b46e",
+      "revId": "62d41363de028c8f039a7ebc7ec8e67941bc3686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

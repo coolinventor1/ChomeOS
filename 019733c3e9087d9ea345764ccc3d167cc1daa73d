@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de80986_7a3a9ebe",
+        "filename": "drivers/vfio/pci/vfio_pci_config.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-04-06T18:08:22Z",
+      "side": 1,
+      "message": "We had to change this to ALL_WRITE on eve (Kaby Lake) to get better latency from the touch I2C controller... I\u0027m wondering where that change went... or whether we are at less-than-ideal touch latency at the moment.\n\nBTW what is the effect of this line in light of the code added above?",
+      "range": {
+        "startLine": 755,
+        "startChar": 36,
+        "endLine": 755,
+        "endChar": 59
+      },
+      "revId": "019733c3e9087d9ea345764ccc3d167cc1daa73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

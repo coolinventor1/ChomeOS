@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6029b5_f076a022",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-06T06:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b31155_8de3953d",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 37
+      },
+      "revId": "a0f4e3e0ff8d0c056c2d96966568a190fd3fa549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78d39ac1_099e659a",
@@ -60,6 +84,30 @@
       "writtenOn": "2022-04-01T17:15:19Z",
       "side": 1,
       "message": "move to previous line?",
+      "range": {
+        "startLine": 380,
+        "startChar": 3,
+        "endLine": 380,
+        "endChar": 8
+      },
+      "revId": "a0f4e3e0ff8d0c056c2d96966568a190fd3fa549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c13cac81_4528c6a6",
+        "filename": "drivers/cpufreq/mediatek-cpufreq.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-06T06:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78d39ac1_099e659a",
       "range": {
         "startLine": 380,
         "startChar": 3,

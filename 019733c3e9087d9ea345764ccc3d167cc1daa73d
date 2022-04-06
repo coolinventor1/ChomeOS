@@ -46,6 +46,30 @@
       },
       "revId": "019733c3e9087d9ea345764ccc3d167cc1daa73d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d229d978_c2fae7c4",
+        "filename": "drivers/vfio/pci/vfio_pci_config.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-06T23:25:11Z",
+      "side": 1,
+      "message": "I believe the intent is to do the VFIO-trapped power state transition in vfio_pm_config_write(), specifically through vfio_pci_set_power_state(), since changing the power state can involve pci_platform_pm.",
+      "parentUuid": "8cee6fae_821b1241",
+      "range": {
+        "startLine": 755,
+        "startChar": 36,
+        "endLine": 755,
+        "endChar": 59
+      },
+      "revId": "019733c3e9087d9ea345764ccc3d167cc1daa73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

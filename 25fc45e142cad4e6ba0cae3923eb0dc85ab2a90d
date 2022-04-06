@@ -52,6 +52,24 @@
       "parentUuid": "af2c95ee_a0812d42",
       "revId": "25fc45e142cad4e6ba0cae3923eb0dc85ab2a90d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0663a282_bee73f61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341996
+      },
+      "writtenOn": "2022-04-06T15:38:54Z",
+      "side": 1,
+      "message": "Finally, I have produced a kernel patch in the format acceptable to the maintainers:\nhttps://lore.kernel.org/linux-integrity/20220405173741.4023216-1-jbk@chromium.org/",
+      "parentUuid": "41b74ec0_28c3cd96",
+      "revId": "25fc45e142cad4e6ba0cae3923eb0dc85ab2a90d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

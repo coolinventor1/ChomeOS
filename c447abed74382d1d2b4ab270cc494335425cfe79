@@ -16,6 +16,24 @@
       "message": "Hi David, regarding the kernel patch, this one is on chromeos-5.10-manatee branch. there is another patch which is for chromeos-5.10 branch. As I remembered that, the merging should perform on chromeos-5.10 branch, and later synced to chromeos-5.10-manatee branch. So just would like to remind if the merging happens in the right branch. Please ignore if I am wrong about this.",
       "revId": "c447abed74382d1d2b4ab270cc494335425cfe79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22093dd9_074da237",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-06T09:59:16Z",
+      "side": 1,
+      "message": "When I asked uekawa@ about this earlier, he said merging here first is okay and something that his chromeos-5.10-\u003echromeos-5.10-manatee merge handles. It\u0027s a bit more work to do it this way, but it\u0027s faster, and this change is needed for teamfood.",
+      "parentUuid": "3df88587_89bf8b4a",
+      "revId": "c447abed74382d1d2b4ab270cc494335425cfe79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

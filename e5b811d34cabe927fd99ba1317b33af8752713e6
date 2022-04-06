@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8c4b71_95fc5537",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2022-04-06T21:43:57Z",
+      "side": 1,
+      "message": "For this and the other CLs, can you add more details?  Manual testing on MM2, maybe checking for regressions in MM1 if you have it.",
+      "revId": "e5b811d34cabe927fd99ba1317b33af8752713e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

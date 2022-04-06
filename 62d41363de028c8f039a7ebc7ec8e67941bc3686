@@ -16,6 +16,24 @@
       "message": "Is this your patch or Heikki\u0027s? AFAIK this was provided by Heikki. If so, it needs his authorship and S-o-b.",
       "revId": "62d41363de028c8f039a7ebc7ec8e67941bc3686",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a5f54c_0899b46e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525977
+      },
+      "writtenOn": "2022-04-06T19:46:14Z",
+      "side": 1,
+      "message": "Hey Prashant,\n\nYes, this is the patch Heikki shared. I have uploaded to Gerrit to create and share a series of patches so that I can get feedback before I send these upstream. (since I have been making too many mistakes and fixes on patches to upstream)\n\nI initially shared code changes in crrev/c/3508444 but separated into series.\n\nThanks,\nWon",
+      "parentUuid": "56893568_46736427",
+      "revId": "62d41363de028c8f039a7ebc7ec8e67941bc3686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

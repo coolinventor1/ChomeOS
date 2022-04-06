@@ -158,6 +158,7 @@ int scp_ipi_send(struct mtk_scp *scp, u32 id, void *buf, unsigned int len,
 	struct mtk_share_obj __iomem *send_obj = scp->send_buf;
 	unsigned long timeout;
 	int ret;
+	u32 busy;
 
 	if (WARN_ON(id <= SCP_IPI_INIT) || WARN_ON(id >= SCP_IPI_MAX) ||
 	    WARN_ON(id == SCP_IPI_NS_SERVICE) ||
@@ -175,12 +176,15 @@ int scp_ipi_send(struct mtk_scp *scp, u32 id, void *buf, unsigned int len,
 	 /* Wait until SCP receives the last command */
 	timeout = jiffies + msecs_to_jiffies(2000);
 	do {
+		busy = readl(scp->reg_base + scp->data->host_to_scp_reg) &
+		       scp->data->host_to_scp_int_bit;
+
 		if (time_after(jiffies, timeout)) {
 			dev_err(scp->dev, "%s: IPI timeout!\n", __func__);
 			ret = -ETIMEDOUT;
 			goto clock_disable;
 		}
-	} while (readl(scp->reg_base + scp->data->host_to_scp_reg));
+	} while (busy);
 
 	scp_memcpy_aligned(send_obj->share_buf, buf, len);
 

@@ -22,6 +22,30 @@
       },
       "revId": "019733c3e9087d9ea345764ccc3d167cc1daa73d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cee6fae_821b1241",
+        "filename": "drivers/vfio/pci/vfio_pci_config.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-04-06T22:12:16Z",
+      "side": 1,
+      "message": "Original commit that added this power state virtualization stuff for reference: https://github.com/torvalds/linux/commit/2dd1194833de133960f286903ce704cb10fa7eb0",
+      "parentUuid": "9de80986_7a3a9ebe",
+      "range": {
+        "startLine": 755,
+        "startChar": 36,
+        "endLine": 755,
+        "endChar": 59
+      },
+      "revId": "019733c3e9087d9ea345764ccc3d167cc1daa73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

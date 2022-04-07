@@ -16,6 +16,23 @@
       "message": "Hi Prashant,\nPlease see b:224471170 for the background of this change.",
       "revId": "e2abac9a535a6d25a474851d3c3c0dd653e2e1cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd76331_503d9576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-07T18:27:00Z",
+      "side": 1,
+      "message": "I\u0027ve elaborated on this in the bug (https://buganizer.corp.google.com/issues/224471170#comment9), but I don\u0027t agree with this approach.\n\nThe EC shouldn\u0027t be issuing PD hard resets on reboot (volteer, brya and several other platforms don\u0027t).\n\nIf there are components that require hard reset, please fix those instead of papering over the issue by using destructive approaches like hard resets.",
+      "revId": "e2abac9a535a6d25a474851d3c3c0dd653e2e1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -475,6 +475,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dcbe848_f0f05275",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1901d7b0_bbb5e545",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c84d67e_e12e2e54",
@@ -511,6 +529,48 @@
         "endLine": 128,
         "endChar": 43
       },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d481ca1_ad3263a3",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f74bbae2_d8c29264",
+      "range": {
+        "startLine": 128,
+        "startChar": 42,
+        "endLine": 128,
+        "endChar": 43
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6242b063_26c1de20",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c84d67e_e12e2e54",
       "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -555,6 +615,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4269f1ff_b69c748f",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de050d51_058d012e",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0559b7_189ec61b",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ea7633e_6375f2de",
+      "range": {
+        "startLine": 129,
+        "startChar": 54,
+        "endLine": 129,
+        "endChar": 55
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35e9cf3c_a3799003",
@@ -568,6 +670,30 @@
       "writtenOn": "2022-04-07T02:35:57Z",
       "side": 1,
       "message": "the",
+      "range": {
+        "startLine": 130,
+        "startChar": 9,
+        "endLine": 130,
+        "endChar": 10
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbed8e58_8277e90d",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35e9cf3c_a3799003",
       "range": {
         "startLine": 130,
         "startChar": 9,

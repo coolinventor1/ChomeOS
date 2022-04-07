@@ -1112,6 +1112,16 @@ static int cros_typec_probe(struct platform_device *pdev)
 	 * PD notifier yet.
 	 */
 	for (i = 0; i < typec->num_ports; i++) {
+		/* Clear the hard reset event emitted before jumping to kernel. */
+		ret = cros_typec_send_clear_event(typec, i,
+						  PD_STATUS_EVENT_HARD_RESET);
+		if (ret < 0) {
+			dev_warn(typec->dev,
+				 "Failed hard reset event clear, port: %d\n", i);
+
+			goto unregister_ports;
+		}
+
 		ret = cros_typec_port_update(typec, i);
 		if (ret < 0)
 			goto unregister_ports;

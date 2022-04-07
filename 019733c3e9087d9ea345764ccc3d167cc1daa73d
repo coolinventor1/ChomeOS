@@ -70,6 +70,30 @@
       },
       "revId": "019733c3e9087d9ea345764ccc3d167cc1daa73d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c38e9c_45ed25e6",
+        "filename": "drivers/vfio/pci/vfio_pci_config.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-04-07T20:16:05Z",
+      "side": 1,
+      "message": "Sorry I missed the fact that you had a `return 0;` in the case for the host so the second line doesn\u0027t get run.",
+      "parentUuid": "d229d978_c2fae7c4",
+      "range": {
+        "startLine": 755,
+        "startChar": 36,
+        "endLine": 755,
+        "endChar": 59
+      },
+      "revId": "019733c3e9087d9ea345764ccc3d167cc1daa73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

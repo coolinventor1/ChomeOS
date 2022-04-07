@@ -33,6 +33,23 @@
       "message": "Add reviewers.",
       "revId": "22826a18fef82bc5d636735ed11944c137747963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9085adf4_1250a74e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-04-07T03:14:40Z",
+      "side": 1,
+      "message": "Hi Louis,\nPatch shows Merge Conflict. Please rebase on top of latest chromeos-5.4 kernel to resolve it.",
+      "revId": "22826a18fef82bc5d636735ed11944c137747963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

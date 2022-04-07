@@ -69,6 +69,24 @@
       "parentUuid": "a814bba1_b9643398",
       "revId": "18e5ffa0e905c9a24ab3086c25867d4416642c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53eb80dd_a1ff42f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2022-04-07T11:02:46Z",
+      "side": 1,
+      "message": "Would you mind advise what need to revise this patch ? Thanks.",
+      "parentUuid": "d74285aa_c57e8702",
+      "revId": "18e5ffa0e905c9a24ab3086c25867d4416642c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

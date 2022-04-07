@@ -16,6 +16,24 @@
       "message": "No longer needs to be a backport if your series includes\n e24aeff6db73 (\"HID: vivaldi: Minor cleanups\")\n\nRight?",
       "revId": "d7782f512fa177a9b7512d06f77b94fdc7e4447e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601e43c0_cc5ba7d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141739
+      },
+      "writtenOn": "2022-04-07T08:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31e4aa2_66a316bb",
+      "revId": "d7782f512fa177a9b7512d06f77b94fdc7e4447e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

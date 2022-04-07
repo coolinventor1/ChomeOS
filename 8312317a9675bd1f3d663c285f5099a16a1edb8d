@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73047e36_4301aeba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T10:46:02Z",
+      "side": 1,
+      "message": "This can be backported as FROMLIST after Johnson upstreams next version",
+      "revId": "8312317a9675bd1f3d663c285f5099a16a1edb8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

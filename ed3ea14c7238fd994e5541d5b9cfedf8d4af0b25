@@ -16,6 +16,24 @@
       "message": "Do we need \"if manatee_hyp_domain()\" here as well?",
       "revId": "ed3ea14c7238fd994e5541d5b9cfedf8d4af0b25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05083307_7ad1e1b3",
+        "filename": "drivers/base/power/sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-07T08:20:18Z",
+      "side": 1,
+      "message": "Looking at other fail conditions in this function I think it\u0027s okay to let sysfs_unmerge_group() fail silently if the attr group wasn\u0027t merged in the first place.",
+      "parentUuid": "87ceca7b_7b0f75f3",
+      "revId": "ed3ea14c7238fd994e5541d5b9cfedf8d4af0b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

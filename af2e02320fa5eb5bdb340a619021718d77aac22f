@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0121f8_b40e76d9",
+        "filename": "drivers/pci/pci-driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-07T08:16:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a43d7a16_7f88a1af",
+      "revId": "af2e02320fa5eb5bdb340a619021718d77aac22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f710706_00a4e8d9",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-07T01:19:44Z",
       "side": 1,
       "message": "Same here. Also, I wonder if it would not be easier to simply have a flag in pci_dev structure.",
+      "revId": "af2e02320fa5eb5bdb340a619021718d77aac22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4217d1b7_7ba26317",
+        "filename": "drivers/pci/pci-driver.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-04-07T08:16:44Z",
+      "side": 1,
+      "message": "I\u0027m usually a bit wary of changing such a common structure but I can certainly do that. It\u0027ll be more performant at the very least. Do you think that\u0027d be preferred?",
+      "parentUuid": "5f710706_00a4e8d9",
       "revId": "af2e02320fa5eb5bdb340a619021718d77aac22f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

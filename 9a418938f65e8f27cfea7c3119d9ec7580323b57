@@ -16,6 +16,23 @@
       "message": "This change is failing because Core68 has not landed yet. We should wait for Core68/69 to land before landing this change.",
       "revId": "9a418938f65e8f27cfea7c3119d9ec7580323b57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3bebc0_bb431b1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-04-07T19:59:55Z",
+      "side": 1,
+      "message": "This should be part of core69 merge ... without this iwl7000 will not be picked. For nissa specifically this is done in overlay, but we need this for generic 5.15",
+      "revId": "9a418938f65e8f27cfea7c3119d9ec7580323b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb33a709_706a8222",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79e6c05e_6970c2fb",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbe9b5c1_16dba445",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87c92fe2_9ae3972c",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98f1bc2e_2840e407",
@@ -81,6 +123,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe4838c_5fe81487",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36bb81ac_c3a7f201",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b068df7_0ad8c967",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98f1bc2e_2840e407",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11b4d106_ef16bb8f",
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f663321b_1e0edbf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11b4d106_ef16bb8f",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "112d281b_4f065c45",
@@ -111,6 +213,30 @@
       "writtenOn": "2022-04-07T02:35:57Z",
       "side": 1,
       "message": "the",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83a18ab_b27fd39d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "112d281b_4f065c45",
       "range": {
         "startLine": 12,
         "startChar": 22,
@@ -201,6 +327,90 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "902b03da_b104ed8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a71075c7_9247813e",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe26132_c775cbcd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a14e769_b865f2b1",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0fcb60_0e987bea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d858c6cb_5447a178",
+      "range": {
+        "startLine": 13,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c9747b_dfc9a686",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "018cde69_86f8b6ec",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d2d6d39_f8bdca61",
@@ -214,6 +424,30 @@
       "writtenOn": "2022-04-07T02:35:57Z",
       "side": 1,
       "message": "the same regulators with the little core CPUs.",
+      "range": {
+        "startLine": 14,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 54
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d76223_46fee430",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d2d6d39_f8bdca61",
       "range": {
         "startLine": 14,
         "startChar": 15,
@@ -369,6 +603,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38d2c06d_5845572b",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "/* Avoid race condition for regulators between notify and policy */",
+      "parentUuid": "6a43787b_7552a98e",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 69
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "842a773c_0788dcc7",
         "filename": "drivers/devfreq/mtk-cci-devfreq.c",
         "patchSetId": 8
@@ -403,6 +661,54 @@
       "writtenOn": "2022-04-07T03:34:14Z",
       "side": 1,
       "message": "from Chanwoo\u0027s comment.\nremove __func__\n\nI think we can use one line for this log.",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 16
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a51e6ff_0bbb990a",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "842a773c_0788dcc7",
+      "range": {
+        "startLine": 52,
+        "startChar": 3,
+        "endLine": 52,
+        "endChar": 7
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a620c2_6254e5e9",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c086e7c2_ee90e3b1",
       "range": {
         "startLine": 52,
         "startChar": 8,
@@ -459,6 +765,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7af4a6_26cd53d1",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42b95296_564cb363",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 16
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1db6756_f11e57a9",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bef8f72_906e8b91",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 7
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2edf3e85_2c238001",
@@ -476,6 +830,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7812aa_20767b14",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2edf3e85_2c238001",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aec198b_6667b8c7",
@@ -489,6 +861,30 @@
       "writtenOn": "2022-04-07T02:35:57Z",
       "side": 1,
       "message": "we can move it to previous line although it could be over 80 words.",
+      "range": {
+        "startLine": 288,
+        "startChar": 9,
+        "endLine": 288,
+        "endChar": 12
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b50c01_6d1851a6",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aec198b_6667b8c7",
       "range": {
         "startLine": 288,
         "startChar": 9,
@@ -522,6 +918,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5c4cb8_f0b89ecc",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8274e34_121ea8c6",
+      "range": {
+        "startLine": 297,
+        "startChar": 9,
+        "endLine": 297,
+        "endChar": 12
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba73cc74_c35835bd",
@@ -535,6 +955,24 @@
       "writtenOn": "2022-04-07T02:35:57Z",
       "side": 1,
       "message": "ditto",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fbf0d83_44fb0061",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba73cc74_c35835bd",
       "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -556,6 +994,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b76454_f6b8a6ca",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15f95882_f8cc6f57",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3d2e2b0_851747a0",
@@ -569,6 +1025,24 @@
       "writtenOn": "2022-04-07T02:35:57Z",
       "side": 1,
       "message": "move to previous line",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf06d0a_3518e880",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T11:07:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3d2e2b0_851747a0",
       "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

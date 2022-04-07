@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6863a5_b561dfbc",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93da21d2_f61caf3c",
+      "range": {
+        "startLine": 272,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 45
+      },
+      "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba431e93_016ea61a",
@@ -167,6 +191,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed4a940_8028db03",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8c8e731b_029220f4",
+      "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b426308_ecbaff32",
@@ -228,6 +270,30 @@
       "side": 1,
       "message": "yes,\nit\u0027s better to use:\ndrv-\u003eneed_voltage_tracking \u003d (drv-\u003esram_reg !\u003d NULL);",
       "parentUuid": "8d461e91_d39ad0ab",
+      "range": {
+        "startLine": 326,
+        "startChar": 30,
+        "endLine": 326,
+        "endChar": 53
+      },
+      "revId": "7eb38b9014d1713017e8c20fcf5c25f905af7cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09df535_5a587f33",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97195691_08573457",
       "range": {
         "startLine": 326,
         "startChar": 30,

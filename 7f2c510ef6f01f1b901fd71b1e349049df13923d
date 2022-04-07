@@ -3,6 +3,372 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79e6c05e_6970c2fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "PM / devfreq:",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c92fe2_9ae3972c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "Introduce MediaTek CCI devfreq driver",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f1bc2e_2840e407",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "MeidaTek",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36bb81ac_c3a7f201",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "We introduce",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b4d106_ef16bb8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112d281b_4f065c45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d858c6cb_5447a178",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "voltages",
+      "range": {
+        "startLine": 13,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71075c7_9247813e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018cde69_86f8b6ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "In MT8183 and MT8186",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a14e769_b865f2b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "CCI",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2d6d39_f8bdca61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "the same regulators with the little core CPUs.",
+      "range": {
+        "startLine": 14,
+        "startChar": 15,
+        "endLine": 14,
+        "endChar": 54
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1901d7b0_bbb5e545",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "MediaTek",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c84d67e_e12e2e54",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "regulators",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f74bbae2_d8c29264",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 128,
+        "startChar": 42,
+        "endLine": 128,
+        "endChar": 43
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea7633e_6375f2de",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 129,
+        "startChar": 54,
+        "endLine": 129,
+        "endChar": 55
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de050d51_058d012e",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "voltages",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e9cf3c_a3799003",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "the",
+      "range": {
+        "startLine": 130,
+        "startChar": 9,
+        "endLine": 130,
+        "endChar": 10
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a43787b_7552a98e",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "line too long.\nmaybe\n\n/* Avoid race condition for regulators between notify and policy */\nstruct mutex reg_lock;",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 69
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "842a773c_0788dcc7",
         "filename": "drivers/devfreq/mtk-cci-devfreq.c",
         "patchSetId": 8
@@ -43,6 +409,103 @@
         "endLine": 59,
         "endChar": 7
       },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aec198b_6667b8c7",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "we can move it to previous line although it could be over 80 words.",
+      "range": {
+        "startLine": 288,
+        "startChar": 9,
+        "endLine": 288,
+        "endChar": 12
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8274e34_121ea8c6",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 297,
+        "startChar": 9,
+        "endLine": 297,
+        "endChar": 12
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba73cc74_c35835bd",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f95882_f8cc6f57",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "dev_err\n\nI think this is a error if we do not register this notifier.",
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d2e2b0_851747a0",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-07T02:35:57Z",
+      "side": 1,
+      "message": "move to previous line",
       "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

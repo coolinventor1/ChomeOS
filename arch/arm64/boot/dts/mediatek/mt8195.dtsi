@@ -3912,4 +3912,9 @@
 		reg = <0 0x10817000 0 0x1000>;
 		interrupts = <GIC_SPI 703 IRQ_TYPE_LEVEL_HIGH 0>;
 	};
+
+	bring-up {
+		compatible = "mediatek,clk-bring-up";
+		clocks = <&infracfg_ao CLK_INFRA_AO_UART2>;
+	};
 };

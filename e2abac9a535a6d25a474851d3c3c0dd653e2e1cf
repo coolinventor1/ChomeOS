@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65fb42b5_09da7073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-04-07T10:15:37Z",
+      "side": 1,
+      "message": "Hi Prashant,\nPlease see b:224471170 for the background of this change.",
+      "revId": "e2abac9a535a6d25a474851d3c3c0dd653e2e1cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

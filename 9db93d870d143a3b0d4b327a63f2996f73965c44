@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7013d5ce_490f65fb",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2022-04-08T04:10:15Z",
+      "side": 1,
+      "message": "Chuanxiao,\n\nThe type of \u0027dma_addr_t\u0027 can vary based on build options, not exactly related to the width of CPU data path. Where did you get the warnings?",
+      "parentUuid": "3f2f8848_ba27bcdf",
+      "revId": "9db93d870d143a3b0d4b327a63f2996f73965c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72480730_ff8b4319",

@@ -275,7 +275,11 @@ int asoc_simple_hw_params(struct snd_pcm_substream *substream,
 	struct asoc_simple_priv *priv = snd_soc_card_get_drvdata(rtd->card);
 	struct simple_dai_props *props = simple_priv_to_props(priv, rtd->num);
 	unsigned int mclk, mclk_fs = 0;
+<<<<<<< HEAD   (ab50e6 UPSTREAM: Bluetooth: msft: fix null pointer deref on msft_mo)
 	int i, ret;
+=======
+	int ret;
+>>>>>>> BRANCH (3238bf Linux 5.10.110)
 
 	if (props->mclk_fs)
 		mclk_fs = props->mclk_fs;

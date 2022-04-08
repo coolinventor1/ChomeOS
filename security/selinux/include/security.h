@@ -220,11 +220,19 @@ static inline bool selinux_policycap_genfs_seclabel_symlinks(void)
 	return READ_ONCE(state->policycap[POLICYDB_CAPABILITY_GENFS_SECLABEL_SYMLINKS]);
 }
 
+<<<<<<< HEAD   (ab50e6 UPSTREAM: Bluetooth: msft: fix null pointer deref on msft_mo)
 static inline bool selinux_android_nlroute_getlink(void)
 {
 	struct selinux_state *state = &selinux_state;
 
 	return state->android_netlink_route;
+=======
+static inline bool selinux_policycap_ioctl_skip_cloexec(void)
+{
+	struct selinux_state *state = &selinux_state;
+
+	return READ_ONCE(state->policycap[POLICYDB_CAPABILITY_IOCTL_SKIP_CLOEXEC]);
+>>>>>>> BRANCH (3238bf Linux 5.10.110)
 }
 
 struct selinux_policy_convert_data;

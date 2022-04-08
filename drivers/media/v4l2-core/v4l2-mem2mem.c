@@ -606,7 +606,11 @@ int v4l2_m2m_querybuf(struct file *file, struct v4l2_m2m_ctx *m2m_ctx,
 		      struct v4l2_buffer *buf)
 {
 	struct vb2_queue *vq;
+<<<<<<< HEAD   (ab50e6 UPSTREAM: Bluetooth: msft: fix null pointer deref on msft_mo)
 	int ret = 0;
+=======
+	int ret;
+>>>>>>> BRANCH (3238bf Linux 5.10.110)
 
 	vq = v4l2_m2m_get_vq(m2m_ctx, buf->type);
 	ret = vb2_querybuf(vq, buf);

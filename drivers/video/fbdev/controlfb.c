@@ -67,7 +67,12 @@
 #define out_8(addr, val)	(void)(val)
 #define in_le32(addr)		0
 #define out_le32(addr, val)	(void)(val)
+<<<<<<< HEAD   (ab50e6 UPSTREAM: Bluetooth: msft: fix null pointer deref on msft_mo)
+=======
+#ifndef pgprot_cached_wthru
+>>>>>>> BRANCH (3238bf Linux 5.10.110)
 #define pgprot_cached_wthru(prot) (prot)
+#endif
 #else
 static void invalid_vram_cache(void __force *addr)
 {

@@ -2104,6 +2104,7 @@ static int default_attr_update(struct amdgpu_device *adev, struct amdgpu_device_
 		}
 	}
 
+<<<<<<< HEAD   (ab50e6 UPSTREAM: Bluetooth: msft: fix null pointer deref on msft_mo)
 	if (DEVICE_ATTR_IS(pp_dpm_dcefclk)) {
 		/* SMU MP1 does not support dcefclk level setting */
 		if (asic_type >= CHIP_NAVI10) {
@@ -2114,6 +2115,10 @@ static int default_attr_update(struct amdgpu_device *adev, struct amdgpu_device_
 
 	/* setting should not be allowed from VF */
 	if (amdgpu_sriov_vf(adev)) {
+=======
+	/* setting should not be allowed from VF if not in one VF mode */
+	if (amdgpu_sriov_vf(adev) && !amdgpu_sriov_is_pp_one_vf(adev)) {
+>>>>>>> BRANCH (3238bf Linux 5.10.110)
 		dev_attr->attr.mode &= ~S_IWUGO;
 		dev_attr->store = NULL;
 	}

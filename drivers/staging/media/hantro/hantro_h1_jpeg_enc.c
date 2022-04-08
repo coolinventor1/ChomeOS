@@ -21,6 +21,7 @@ static void hantro_h1_set_src_img_ctrl(struct hantro_dev *vpu,
 	u32 overfill_r, overfill_b;
 	u32 reg;
 
+<<<<<<< HEAD   (ab50e6 UPSTREAM: Bluetooth: msft: fix null pointer deref on msft_mo)
 	/*
 	 * The format width and height are already macroblock aligned
 	 * by .vidioc_s_fmt_vid_cap_mplane() callback. Destination
@@ -33,6 +34,11 @@ static void hantro_h1_set_src_img_ctrl(struct hantro_dev *vpu,
 	reg = H1_REG_IN_IMG_CTRL_ROW_LEN(ctx->src_fmt.width)
 		| H1_REG_IN_IMG_CTRL_OVRFLR_D4(overfill_r / 4)
 		| H1_REG_IN_IMG_CTRL_OVRFLB(overfill_b)
+=======
+	reg = H1_REG_IN_IMG_CTRL_ROW_LEN(pix_fmt->width)
+		| H1_REG_IN_IMG_CTRL_OVRFLR_D4(0)
+		| H1_REG_IN_IMG_CTRL_OVRFLB(0)
+>>>>>>> BRANCH (3238bf Linux 5.10.110)
 		| H1_REG_IN_IMG_CTRL_FMT(ctx->vpu_src_fmt->enc_fmt);
 	vepu_write_relaxed(vpu, reg, H1_REG_IN_IMG_CTRL);
 }

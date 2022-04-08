@@ -75,9 +75,17 @@ static int vfio_amba_probe(struct amba_device *adev, const struct amba_id *id)
 
 static void vfio_amba_remove(struct amba_device *adev)
 {
+<<<<<<< HEAD   (ab50e6 UPSTREAM: Bluetooth: msft: fix null pointer deref on msft_mo)
 	struct vfio_platform_device *vdev = dev_get_drvdata(&adev->dev);
+=======
+	struct vfio_platform_device *vdev =
+		vfio_platform_remove_common(&adev->dev);
+>>>>>>> BRANCH (3238bf Linux 5.10.110)
 
+<<<<<<< HEAD   (ab50e6 UPSTREAM: Bluetooth: msft: fix null pointer deref on msft_mo)
 	vfio_platform_remove_common(vdev);
+=======
+>>>>>>> BRANCH (3238bf Linux 5.10.110)
 	kfree(vdev->name);
 	kfree(vdev);
 }

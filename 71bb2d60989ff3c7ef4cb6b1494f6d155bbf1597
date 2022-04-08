@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78bb0d56_a2f486a9",
+        "filename": "drivers/pci/pci-driver.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-04-08T01:31:26Z",
+      "side": 1,
+      "message": "I take it bits 6 and 7 here are hard-coded signals for can and may wakeup to the host? Maybe add a comment \"existing code only uses 5 of the 8 bits so we use the last 2 for our purposes\" or something?",
+      "range": {
+        "startLine": 780,
+        "startChar": 1,
+        "endLine": 781,
+        "endChar": 45
+      },
+      "revId": "71bb2d60989ff3c7ef4cb6b1494f6d155bbf1597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

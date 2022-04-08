@@ -20,15 +20,35 @@ struct mfg_base {
  *				private data.
  *
  * @num_pm_domains:		The number of GPU power domains.
+ * @vgpu_min_volt:		Minimal required voltage for vgpu. (in uV)
+ * @vgpu_max_volt:		Maximal acceptable voltage for vgpu. (in uV)
+ * @vsram_gpu_min_volt:		Minimal required voltage for vsram-gpu. (in uV)
+ * @vsram_gpu_max_volt:		Maximal acceptable voltage for vsram-gpu. (in uV)
+ * @min_volt_bias:		Minimal required voltage bias between vgpu and
+ *				vsram-gpu. (in uV)
+ * @max_volt_bias:		Maximal acceptable voltage bias between vgpu and
+ *				vsram-gpu. (in uV)
+ *				@min_volt_bias <= vsram - vgpu <= @max_volt_bias
  * @mfg:			The MFG structure.
  */
 struct mt_platform_context {
 	/* Power domain */
 	unsigned long num_pm_domains;
 
+	/* Voltage configuration for PMIC regulators */
+	unsigned long vgpu_min_volt;
+	unsigned long vgpu_max_volt;
+	unsigned long vsram_gpu_min_volt;
+	unsigned long vsram_gpu_max_volt;
+	unsigned long min_volt_bias;
+	unsigned long max_volt_bias;
+	unsigned long volt_tol;
+
 	/* MFG */
 	struct mfg_base mfg;
 };
+
+void voltage_range_check(struct kbase_device *kbdev, unsigned long *volts);
 
 void kbase_pm_domain_term(struct kbase_device *kbdev);
 int kbase_pm_callback_runtime_init(struct kbase_device *kbdev);

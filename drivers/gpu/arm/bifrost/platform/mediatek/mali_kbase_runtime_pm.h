@@ -54,6 +54,8 @@ struct mt_platform_context {
 	struct mfg_base mfg;
 };
 
+void voltage_range_check(struct kbase_device *kbdev, unsigned long *volts);
+
 void pm_domain_term(struct kbase_device *kbdev);
 void platform_term(struct kbase_device *kbdev);
 

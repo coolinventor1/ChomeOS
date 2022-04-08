@@ -303,6 +303,8 @@ static char *ath11k_mhi_op_callback_to_str(enum mhi_callback reason)
 		return "MHI_CB_FATAL_ERROR";
 	case MHI_CB_BW_REQ:
 		return "MHI_CB_BW_REQ";
+	case MHI_CB_DUMP_SRAM:
+		return "MHI_CB_DUMP_SRAM";
 	default:
 		return "UNKNOWN";
 	}
@@ -323,6 +325,9 @@ static void ath11k_mhi_op_status_cb(struct mhi_controller *mhi_cntrl,
 	case MHI_CB_EE_RDDM:
 		if (!(test_bit(ATH11K_FLAG_UNREGISTERING, &ab->dev_flags)))
 			queue_work(ab->workqueue_aux, &ab->reset_work);
+		break;
+	case MHI_CB_DUMP_SRAM:
+		ath11k_core_cache_sram_dump(ab);
 		break;
 	default:
 		break;

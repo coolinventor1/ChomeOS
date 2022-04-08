@@ -1192,12 +1192,33 @@ static int ath11k_open_sram_dump(struct inode *inode, struct file *file)
 	return 0;
 }
 
+static int ath11k_open_sram_dump_dummy(struct inode *inode, struct file *file)
+{
+	return 0;
+}
+
 static ssize_t ath11k_read_sram_dump(struct file *file,
 				     char __user *user_buf,
 				     size_t count, loff_t *ppos)
 {
 	struct ath11k_base *ab = file->f_inode->i_private;
 	const char *buf = file->private_data;
+	int len;
+	u32 start, end;
+
+	start = ab->hw_params.sram_dump->start;
+	end = ab->hw_params.sram_dump->end;
+	len = end - start + 1;
+
+	return simple_read_from_buffer(user_buf, count, ppos, buf, len);
+}
+
+static ssize_t ath11k_read_sram_dump_cached(struct file *file,
+				     char __user *user_buf,
+				     size_t count, loff_t *ppos)
+{
+	struct ath11k_base *ab = file->f_inode->i_private;
+	const char *buf = ab->sram_buf;
 	int len;
 	u32 start, end;
 
@@ -1216,6 +1237,11 @@ static int ath11k_release_sram_dump(struct inode *inode, struct file *file)
 	return 0;
 }
 
+static int ath11k_release_sram_dump_dummy(struct inode *inode, struct file *file)
+{
+	return 0;
+}
+
 static const struct file_operations fops_sram_dump = {
 	.open = ath11k_open_sram_dump,
 	.read = ath11k_read_sram_dump,
@@ -1224,8 +1250,18 @@ static const struct file_operations fops_sram_dump = {
 	.llseek = default_llseek,
 };
 
+static const struct file_operations fops_sram_dump_cached = {
+	.open = ath11k_open_sram_dump_dummy,
+	.read = ath11k_read_sram_dump_cached,
+	.release = ath11k_release_sram_dump_dummy,
+	.owner = THIS_MODULE,
+	.llseek = default_llseek,
+};
+
 void ath11k_debugfs_sram_dump_create(struct ath11k_base *ab)
 {
 	debugfs_create_file("sram", 0400, ab->debugfs_soc, ab,
 			    &fops_sram_dump);
+	debugfs_create_file("sram-cache", 0600, ab->debugfs_ath11k, ab,
+			    &fops_sram_dump_cached);
 }

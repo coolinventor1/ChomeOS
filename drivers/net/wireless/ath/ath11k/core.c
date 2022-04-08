@@ -1543,6 +1543,21 @@ EXPORT_SYMBOL(ath11k_core_pre_init);
 int ath11k_core_init(struct ath11k_base *ab)
 {
 	int ret;
+	u32 start, end, len;
+
+	if (ab->hw_params.sram_dump) {
+		start = ab->hw_params.sram_dump->start;
+		end = ab->hw_params.sram_dump->end;
+		len = end - start + 1;
+
+		ab->sram_buf = vmalloc(len);
+		if (!ab->sram_buf) {
+			ath11k_err(ab, "failed to alloc mem for sram buf\n");
+			return -ENOMEM;
+		}
+		ath11k_info(ab, "sizeof(ab->sram_buf): %u\n", len);
+		memset(ab->sram_buf, 0, len);
+	}
 
 	ret = ath11k_core_soc_create(ab);
 	if (ret) {
@@ -1556,6 +1571,11 @@ EXPORT_SYMBOL(ath11k_core_init);
 
 void ath11k_core_deinit(struct ath11k_base *ab)
 {
+	if (ab->hw_params.sram_dump) {
+		vfree(ab->sram_buf);
+		ab->sram_buf = NULL;
+	}
+
 	mutex_lock(&ab->core_lock);
 
 	ath11k_core_pdev_destroy(ab);
@@ -1633,6 +1653,28 @@ err_sc_free:
 	return NULL;
 }
 EXPORT_SYMBOL(ath11k_core_alloc);
+
+int ath11k_core_cache_sram_dump(struct ath11k_base *ab)
+{
+	u32 start, end, len;
+	char *buf = ab->sram_buf;
+
+	if (!buf) {
+		ath11k_err(ab, "ab->sram_buf is NULL, aborting dump\n");
+		return -ENOMEM;
+	}
+
+	start = ab->hw_params.sram_dump->start;
+	end = ab->hw_params.sram_dump->end;
+	len = end - start + 1;
+
+	memset(buf, 0, len);
+
+	return ath11k_hif_dump_sram(ab, (u8 *)buf, start, end);
+
+
+}
+EXPORT_SYMBOL(ath11k_core_cache_sram_dump);
 
 MODULE_DESCRIPTION("Core module for Qualcomm Atheros 802.11ax wireless LAN cards.");
 MODULE_LICENSE("Dual BSD/GPL");

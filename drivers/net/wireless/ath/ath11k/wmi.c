@@ -314,9 +314,13 @@ int ath11k_wmi_cmd_send(struct ath11k_pdev_wmi *wmi, struct sk_buff *skb,
 	if (ret == -EAGAIN)
 		ath11k_warn(wmi_sc->ab, "wmi command %d timeout\n", cmd_id);
 
-	if (ret == -ENOBUFS)
+	if (ret == -ENOBUFS) {
 		ath11k_warn(wmi_sc->ab, "ce desc not available for wmi command %d\n",
 			    cmd_id);
+		ath11k_info(ab, "%s: sram dump ...\n", __func__);
+		ath11k_core_cache_sram_dump(ab);
+		ath11k_info(ab, "%s: done!\n", __func__);
+	}
 
 	return ret;
 }

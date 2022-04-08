@@ -753,6 +753,11 @@ static void ath11k_dp_reo_cache_flush(struct ath11k_base *ab,
 	if (ret) {
 		ath11k_err(ab, "failed to send HAL_REO_CMD_FLUSH_CACHE cmd, tid %d (%d)\n",
 			   rx_tid->tid, ret);
+
+		ath11k_info(ab, "%s: sram dump ...\n", __func__);
+		ath11k_core_cache_sram_dump(ab);
+		ath11k_info(ab, "%s: done!\n", __func__);
+
 		dma_unmap_single(ab->dev, rx_tid->paddr, rx_tid->size,
 				 DMA_BIDIRECTIONAL);
 		kfree(rx_tid->vaddr);

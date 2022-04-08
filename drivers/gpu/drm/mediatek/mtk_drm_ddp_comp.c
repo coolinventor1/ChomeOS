@@ -60,6 +60,10 @@
 #define DISP_REG_UFO_START			0x0000
 #define UFO_BYPASS				BIT(2)
 
+#define DISP_AAL_EN				0x0000
+#define DISP_AAL_SIZE				0x0030
+#define AAL_EN					BIT(0)
+
 struct mtk_ddp_comp_dev {
 	struct clk *clk;
 	void __iomem *regs;
@@ -268,10 +272,33 @@ static void mtk_ufoe_start(struct device *dev)
 	writel(UFO_BYPASS, priv->regs + DISP_REG_UFO_START);
 }
 
+static void mtk_aal_config(struct device *dev, unsigned int w,
+				unsigned int h, unsigned int vrefresh,
+				unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
+{
+	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
+
+	mtk_ddp_write(cmdq_pkt, h << 16 | w, &priv->cmdq_reg, priv->regs, DISP_AAL_SIZE);
+}
+
+static void mtk_aal_start(struct device *dev)
+{
+	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
+
+	writel(AAL_EN, priv->regs + DISP_AAL_EN);
+}
+
+static void mtk_aal_stop(struct device *dev)
+{
+	struct mtk_ddp_comp_dev *priv = dev_get_drvdata(dev);
+
+	writel_relaxed(0x0, priv->regs + DISP_AAL_EN);
+}
+
 static const struct mtk_ddp_comp_funcs ddp_aal = {
-	.clk_enable = mtk_aal_clk_enable,
-	.clk_disable = mtk_aal_clk_disable,
-	.gamma_set = mtk_aal_gamma_set,
+	.clk_enable = mtk_ddp_clk_enable,
+	.clk_disable = mtk_ddp_clk_disable,
+	.gamma_set = mtk_gamma_set,
 	.config = mtk_aal_config,
 	.start = mtk_aal_start,
 	.stop = mtk_aal_stop,
@@ -558,8 +585,7 @@ int mtk_ddp_comp_init(struct device_node *node, struct mtk_ddp_comp *comp,
 		comp->dev = &comp_pdev->dev;
 	}
 
-	if (type == MTK_DISP_AAL ||
-	    type == MTK_DISP_BLS ||
+	if (type == MTK_DISP_BLS ||
 	    type == MTK_DISP_CCORR ||
 	    type == MTK_DISP_COLOR ||
 	    type == MTK_DISP_GAMMA ||

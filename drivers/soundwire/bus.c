@@ -793,7 +793,8 @@ static int sdw_program_device_num(struct sdw_bus *bus)
 			 * but the user/integration will be able to see the
 			 * device, enumeration status and device number in sysfs
 			 */
-			sdw_slave_add(bus, &id, NULL);
+			if (addr) /* Check for valid slave id */
+				sdw_slave_add(bus, &id, NULL);
 
 			dev_err(bus->dev, "Slave Entry not found\n");
 		}

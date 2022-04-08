@@ -16,6 +16,24 @@
       "message": "Looks reasonable. Thanks for pushing towards an upstream fix that we can backport. Will this need to be applied to chromeos-5.10 for monkey-island as well?",
       "revId": "6615bb816f6904cb75d8a15b5e37322980a045ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a19175_c66e8915",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2022-04-08T18:33:09Z",
+      "side": 1,
+      "message": "I don\u0027t think it will. Monkey island uses s0ix which is handled differently. \n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c?h\u003dv5.18-rc1#n2336",
+      "parentUuid": "79f01efa_f839caac",
+      "revId": "6615bb816f6904cb75d8a15b5e37322980a045ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

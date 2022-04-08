@@ -16,6 +16,142 @@
       "message": "Hi Dmitry,\n\nthis is the initial version of the patch adding a lid handler for hid-multitouch.\n\nPlease let me know if this is more or less what you expected and what should be improved.\n\nSean, let me know if you have any remarks.\n\nRegards,\nAngela",
       "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f5e5e9_02f90942",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-08T17:58:47Z",
+      "side": 1,
+      "message": "The event handler is running in an atomic context, you can\u0027t wait here.",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b0c2f4_1583ebdd",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-08T17:58:47Z",
+      "side": 1,
+      "message": "kasprintf()?",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f7e7e0_dc7601a5",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-08T17:58:47Z",
+      "side": 1,
+      "message": "I do not see reinit_completion() anywhere... I wonder if that works just once?",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e66c1730_bb89217b",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-08T17:58:47Z",
+      "side": 1,
+      "message": "factor out this block?",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a86b8b_5168f741",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-08T17:58:47Z",
+      "side": 1,
+      "message": "I\u0027d use more idiomatic static match table and dmi_check_system()",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80813d45_d394da45",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-08T17:58:47Z",
+      "side": 1,
+      "message": "Do we really need a workqueue per device?",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4992db8b_4dd42049",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-08T17:58:47Z",
+      "side": 1,
+      "message": "I\u0027d be doing this (register handler) once when initializing the hid-multitouch module instead of each hid-multitouch device.",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db831830_de1db0b6",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-08T17:58:47Z",
+      "side": 1,
+      "message": "This code block can be factored out and shared with mt_suspend().",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a88bf2f_44929ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-08T19:15:37Z",
+      "side": 1,
+      "message": "This is a GFX patch, so it will need Sean (or another member from the GFX team to review).\n\nMy meta comment is: If you are running into conflicts while cherry-picking this, can you try picking the patches which introduced the conflicts?\n\nWe greatly prefer unmodified patches to those that have to be conflict-resolved.",
+      "revId": "5c9195e04ffb6524cc1a073720a3a88145209b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

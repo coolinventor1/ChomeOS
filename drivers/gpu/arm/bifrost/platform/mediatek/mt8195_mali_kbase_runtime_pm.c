@@ -29,7 +29,7 @@
 #define MAX_VOLT_BIAS (250000)	/* uV */
 #define VOLT_TOL (125)	/* uV */
 
-#define GPU_CORE_NUM 5
+#define GPU_PD_NUM 5
 
 /* Definition for MFG registers */
 #define MFG_QCHANNEL_CON 0xb4
@@ -62,6 +62,20 @@
  */
 #define AUTO_SUSPEND_DELAY (50)
 
+struct mt_platform_context mt8195_platform_context = {
+	.gpu_pd_num = GPU_PD_NUM,
+	.vgpu_min_volt = 625000,
+	.vgpu_max_volt = 750000,
+	.vsram_gpu_min_volt = 750000,
+	.vsram_gpu_max_volt = 750000,
+	.min_volt_bias = 0,
+	.max_volt_bias = 250000,
+	.volt_tol = 125,
+	.gpu_freq_khz_min = 390000,
+	.gpu_freq_khz_max = 880000,
+	.auto_suspend_delay = 50,
+};
+
 enum gpu_clk_idx {mux, pll, main, sub, cg};
 /* list of clocks required by GPU */
 static const char * const gpu_clocks[] = {
@@ -76,7 +90,7 @@ static int pm_domain_init(struct kbase_device *kbdev)
 {
 	int err;
 	int i, num_domains, num_domain_names;
-	const char *pd_names[GPU_CORE_NUM];
+	const char *pd_names[GPU_PD_NUM];
 
 	num_domains = of_count_phandle_with_args(kbdev->dev->of_node,
 						 "power-domains",
@@ -147,16 +161,10 @@ err:
 	return err;
 }
 
-struct mfg_base {
-	struct clk_bulk_data *clks;
-	int num_clks;
-	void __iomem *g_mfg_base;
-	bool is_powered;
-};
-
 static void check_bus_idle(struct kbase_device *kbdev)
 {
-	struct mfg_base *mfg = kbdev->platform_context;
+	struct mt_platform_context *ctx = kbdev->platform_context;
+	struct mfg_base *mfg = &ctx->mfg;
 	u32 val;
 
 	/* MFG_QCHANNEL_CON (0x13fb_f0b4) bit [1:0] = 0x1 */
@@ -174,7 +182,8 @@ static void check_bus_idle(struct kbase_device *kbdev)
 
 static void enable_timestamp_register(struct kbase_device *kbdev)
 {
-	struct mfg_base *mfg = kbdev->platform_context;
+	struct mt_platform_context *ctx = kbdev->platform_context;
+	struct mfg_base *mfg = &ctx->mfg;
 
 	/* MFG_TIMESTAMP (0x13fb_f130) bit [0:0]: TOP_TSVALUEB_EN,
 	 * write 1 into 0x13fb_f130 bit 0 to enable timestamp register
@@ -197,7 +206,8 @@ static void *get_mfg_base(const char *node_name)
 static int pm_callback_power_on(struct kbase_device *kbdev)
 {
 	int error, err, r_idx, p_idx;
-	struct mfg_base *mfg = kbdev->platform_context;
+	struct mt_platform_context *ctx = kbdev->platform_context;
+	struct mfg_base *mfg = &ctx->mfg;
 
 	if (mfg->is_powered) {
 		dev_dbg(kbdev->dev, "mali_device is already powered\n");
@@ -269,8 +279,9 @@ reg_err:
 
 static void pm_callback_power_off(struct kbase_device *kbdev)
 {
-	struct mfg_base *mfg = kbdev->platform_context;
 	int error, i;
+	struct mt_platform_context *ctx = kbdev->platform_context;
+	struct mfg_base *mfg = &ctx->mfg;
 
 	if (!mfg->is_powered) {
 		dev_dbg(kbdev->dev, "mali_device is already powered off\n");
@@ -335,7 +346,7 @@ static int mali_mfgsys_init(struct kbase_device *kbdev, struct mfg_base *mfg)
 	int err, i;
 	unsigned long volt;
 
-	kbdev->num_pm_domains = GPU_CORE_NUM;
+	kbdev->num_pm_domains = GPU_PD_NUM;
 
 	err = pm_domain_init(kbdev);
 	if (err < 0)
@@ -403,7 +414,8 @@ static void voltage_range_check(struct kbase_device *kbdev,
 static int set_frequency(struct kbase_device *kbdev, unsigned long freq)
 {
 	int err;
-	struct mfg_base *mfg = kbdev->platform_context;
+	struct mt_platform_context *ctx = kbdev->platform_context;
+	struct mfg_base *mfg = &ctx->mfg;
 
 	if (kbdev->current_freqs[0] != freq) {
 		err = clk_set_parent(mfg->clks[mux].clk, mfg->clks[sub].clk);
@@ -435,17 +447,15 @@ static int set_frequency(struct kbase_device *kbdev, unsigned long freq)
 static int platform_init(struct kbase_device *kbdev)
 {
 	int err, i;
-	struct mfg_base *mfg;
+	struct mt_platform_context *ctx = &mt8195_platform_context;
+	struct mfg_base *mfg = &ctx->mfg;
 
-	mfg = devm_kzalloc(kbdev->dev, sizeof(*mfg), GFP_KERNEL);
-	if (!mfg)
-		return -ENOMEM;
+	kbdev->platform_context = ctx;
 
 	err = mali_mfgsys_init(kbdev, mfg);
 	if (err)
 		return err;
 
-	kbdev->platform_context = mfg;
 	for (i = 0; i < kbdev->num_pm_domains; i++) {
 		pm_runtime_set_autosuspend_delay(kbdev->pm_domain_devs[i],
 						AUTO_SUSPEND_DELAY);

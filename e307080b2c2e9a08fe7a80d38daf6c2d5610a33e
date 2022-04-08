@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cef574d_acf3d649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-08T20:59:41Z",
+      "side": 1,
+      "message": "please take the upstream version: https://b.corp.google.com/issues/215224287#comment19",
+      "revId": "e307080b2c2e9a08fe7a80d38daf6c2d5610a33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

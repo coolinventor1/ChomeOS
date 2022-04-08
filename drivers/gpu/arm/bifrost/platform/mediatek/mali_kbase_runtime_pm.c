@@ -3,6 +3,19 @@
 
 #include "mali_kbase_runtime_pm.h"
 
+void voltage_range_check(struct kbase_device *kbdev, unsigned long *volts)
+{
+	struct mt_platform_context *ctx = kbdev->platform_context;
+	const struct mt_hw_config *cfg = ctx->config;
+
+	if (volts[1] < volts[0] + cfg->min_volt_bias ||
+	    volts[1] > volts[0] + cfg->max_volt_bias)
+		volts[1] = volts[0] + cfg->min_volt_bias;
+	volts[1] = clamp_t(unsigned long, volts[1],
+			   cfg->vsram_gpu_min_volt,
+			   cfg->vsram_gpu_max_volt);
+}
+
 void kbase_pm_domain_term(struct kbase_device *kbdev)
 {
 	int i;

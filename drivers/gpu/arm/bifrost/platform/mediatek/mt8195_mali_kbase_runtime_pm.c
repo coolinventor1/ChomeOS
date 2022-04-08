@@ -19,16 +19,6 @@
 #include "mali_kbase_config_platform.h"
 #include "mali_kbase_runtime_pm.h"
 
-/* Definition for PMIC regulators */
-#define VSRAM_GPU_MAX_VOLT (750000)	/* uV */
-#define VSRAM_GPU_MIN_VOLT (750000)	/* uV */
-#define VGPU_MAX_VOLT (750000)	/* uV */
-#define VGPU_MIN_VOLT (625000)	/* uV */
-
-#define MIN_VOLT_BIAS (0)	/* uV */
-#define MAX_VOLT_BIAS (250000)	/* uV */
-#define VOLT_TOL (125)	/* uV */
-
 #define NUM_PM_DOMAINS 5
 
 /* Definition for MFG registers */
@@ -64,6 +54,13 @@
 
 const struct mt_hw_config mt8195_hw_config = {
 	.num_pm_domains = NUM_PM_DOMAINS,
+	.vgpu_min_volt = 625000,
+	.vgpu_max_volt = 750000,
+	.vsram_gpu_min_volt = 750000,
+	.vsram_gpu_max_volt = 750000,
+	.min_volt_bias = 0,
+	.max_volt_bias = 250000,
+	.volt_tol = 125,
 };
 
 struct mt_platform_context mt8195_platform_context = {
@@ -336,6 +333,7 @@ static int mali_mfgsys_init(struct kbase_device *kbdev)
 	int err, i;
 	unsigned long volt;
 	struct mt_platform_context *mfg = kbdev->platform_context;
+	const struct mt_hw_config *cfg = mfg->config;
 
 	kbdev->num_pm_domains = NUM_PM_DOMAINS;
 
@@ -366,9 +364,9 @@ static int mali_mfgsys_init(struct kbase_device *kbdev)
 	}
 
 	for (i = 0; i < kbdev->nr_regulators; i++) {
-		volt = (i == 0) ? VGPU_MAX_VOLT : VSRAM_GPU_MAX_VOLT;
+		volt = (i == 0) ? cfg->vgpu_max_volt : cfg->vsram_gpu_max_volt;
 		err = regulator_set_voltage(kbdev->regulators[i],
-			volt, volt + VOLT_TOL);
+			volt, volt + cfg->volt_tol);
 		if (err < 0) {
 			dev_err(kbdev->dev,
 				"Regulator %d set voltage failed: %d\n",
@@ -392,16 +390,6 @@ static int mali_mfgsys_init(struct kbase_device *kbdev)
 }
 
 #ifdef CONFIG_MALI_VALHALL_DEVFREQ
-static void voltage_range_check(struct kbase_device *kbdev,
-				unsigned long *voltages)
-{
-	if (voltages[1] - voltages[0] < MIN_VOLT_BIAS ||
-	    voltages[1] - voltages[0] > MAX_VOLT_BIAS)
-		voltages[1] = voltages[0] + MIN_VOLT_BIAS;
-	voltages[1] = clamp_t(unsigned long, voltages[1], VSRAM_GPU_MIN_VOLT,
-			      VSRAM_GPU_MAX_VOLT);
-}
-
 static int set_frequency(struct kbase_device *kbdev, unsigned long freq)
 {
 	int err;

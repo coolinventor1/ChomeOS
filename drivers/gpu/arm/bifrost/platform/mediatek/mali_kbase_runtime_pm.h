@@ -11,10 +11,29 @@
 /**
  * mt_hw_config - config of the hardware specific constants
  * @num_pm_domains: number of GPU power domains
+ * @vgpu_min_volt: Minimal required voltage for vgpu. (in uV)
+ * @vgpu_max_volt: Maximal acceptable voltage for vgpu. (in uV)
+ * @vsram_gpu_min_volt: Minimal required voltage for vsram-gpu. (in uV)
+ * @vsram_gpu_max_volt: Maximal acceptable voltage for vsram-gpu. (in uV)
+ * @min_volt_bias: Minimal required voltage bias between vgpu and
+ *		   vsram-gpu. (in uV)
+ * @max_volt_bias: Maximal acceptable voltage bias between vgpu and
+ *		   vsram-gpu. (in uV)
+ *		   @min_volt_bias <= vsram - vgpu <= @max_volt_bias
+ * @volt_tol: The voltage diff tolerance.
  */
 struct mt_hw_config {
 	/* Power domain */
 	int num_pm_domains;
+
+	/* Voltage configuration for PMIC regulators */
+	unsigned long vgpu_min_volt;
+	unsigned long vgpu_max_volt;
+	unsigned long vsram_gpu_min_volt;
+	unsigned long vsram_gpu_max_volt;
+	unsigned long min_volt_bias;
+	unsigned long max_volt_bias;
+	unsigned long volt_tol;
 };
 
 /**
@@ -36,6 +55,8 @@ struct mt_platform_context {
 
 	const struct mt_hw_config *config;
 };
+
+void voltage_range_check(struct kbase_device *kbdev, unsigned long *volts);
 
 void kbase_pm_domain_term(struct kbase_device *kbdev);
 int kbase_pm_runtime_callback_init(struct kbase_device *kbdev);

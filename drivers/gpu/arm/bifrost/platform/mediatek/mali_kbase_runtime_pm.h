@@ -4,11 +4,14 @@
 #ifndef _MALI_KBASE_RUNTIME_PM_H_
 #define _MALI_KBASE_RUNTIME_PM_H_
 
+#include <linux/of_address.h>
 #include <linux/pm_domain.h>
+
 #include <mali_kbase.h>
 #include <mali_kbase_defs.h>
 
 struct mfg_base {
+	const char *dts_node_name;
 	struct clk_bulk_data *clks;
 	int num_clks;
 	void __iomem *g_mfg_base;
@@ -49,6 +52,9 @@ struct mt_platform_context {
 };
 
 void voltage_range_check(struct kbase_device *kbdev, unsigned long *volts);
+
+int map_mfg_base(struct mfg_base *mfg);
+void unmap_mfg_base(struct mfg_base *mfg);
 
 void kbase_pm_domain_term(struct kbase_device *kbdev);
 int kbase_pm_callback_runtime_init(struct kbase_device *kbdev);

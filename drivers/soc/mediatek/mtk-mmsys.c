@@ -83,8 +83,6 @@ static const struct mtk_mmsys_driver_data mt8195_vdosys1_driver_data = {
 	.clk_driver = "clk-mt8195-vdo1",
 	.routes = mmsys_mt8195_routing_table,
 	.num_routes = ARRAY_SIZE(mmsys_mt8195_routing_table),
-	.config = mmsys_mt8195_config_table,
-	.num_configs = ARRAY_SIZE(mmsys_mt8195_config_table),
 	.sw_reset_start = MT8195_VDO1_SW0_RST_B,
 	.num_resets = 64,
 	.has_gce_client_reg = true,
@@ -328,43 +326,60 @@ static const struct reset_control_ops mtk_mmsys_reset_ops = {
 	.reset = mtk_mmsys_reset,
 };
 
-void mtk_mmsys_ddp_config(struct device *dev, enum mtk_mmsys_config_type config,
-			  u32 id, u32 val, struct cmdq_pkt *cmdq_pkt)
+static void mtk_mmsys_write_reg(struct device *dev, u32 offset, u32 mask, u32 val,
+				struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
-	const struct mtk_mmsys_config *mmsys_config = mmsys->data->config;
-	u32 reg_val;
-	u32 mask;
-	u32 offset;
 	u32 tmp;
-	int i;
-
-	if (!mmsys->data->num_configs)
-		return;
-
-	for (i = 0; i < mmsys->data->num_configs; i++)
-		if (config == mmsys_config[i].config && id == mmsys_config[i].id)
-			break;
-
-	if (i == mmsys->data->num_configs)
-		return;
-
-	offset = mmsys_config[i].addr;
-	mask = mmsys_config[i].mask;
-	reg_val = val << mmsys_config[i].shift;
 
 	if (cmdq_pkt && mmsys->cmdq_base.size) {
 		cmdq_pkt_write_mask(cmdq_pkt, mmsys->cmdq_base.subsys,
-				    mmsys->cmdq_base.offset + offset, reg_val,
+				    mmsys->cmdq_base.offset + offset, val,
 				    mask);
 	} else {
 		tmp = readl(mmsys->regs + offset);
 
-		tmp = (tmp & ~mask) | reg_val;
+		tmp = (tmp & ~mask) | val;
 		writel(tmp, mmsys->regs + offset);
 	}
 }
-EXPORT_SYMBOL_GPL(mtk_mmsys_ddp_config);
+
+void mtk_mmsys_merge_async_config(struct device *dev, int idx, int width,
+				  int height, struct cmdq_pkt *cmdq_pkt)
+{
+	mtk_mmsys_write_reg(dev, MT8195_VDO1_MERGE0_ASYNC_CFG_WD + 0x10 * idx,
+			    ~0, height << 16 | width, cmdq_pkt);
+}
+EXPORT_SYMBOL_GPL(mtk_mmsys_merge_async_config);
+
+void mtk_mmsys_hdr_confing(struct device *dev, int be_width, int be_height,
+			   struct cmdq_pkt *cmdq_pkt)
+{
+	mtk_mmsys_write_reg(dev, MT8195_VDO1_HDRBE_ASYNC_CFG_WD, ~0,
+			    be_height << 16 | be_width, cmdq_pkt);
+}
+EXPORT_SYMBOL_GPL(mtk_mmsys_hdr_confing);
+
+void mtk_mmsys_mixer_in_config(struct device *dev, int idx, bool alpha_sel, u16 alpha,
+			       u8 mode, u32 biwidth, struct cmdq_pkt *cmdq_pkt)
+{
+	mtk_mmsys_write_reg(dev, MT8195_VDO1_MIXER_IN1_ALPHA + (idx - 1) * 4, ~0,
+			    alpha << 16 | alpha, cmdq_pkt);
+	mtk_mmsys_write_reg(dev, MT8195_VDO1_HDR_TOP_CFG, BIT(19 + idx),
+			    alpha_sel << (19 + idx), cmdq_pkt);
+	mtk_mmsys_write_reg(dev, MT8195_VDO1_MIXER_IN1_PAD + (idx - 1) * 4,
+			    GENMASK(31, 16) | GENMASK(1, 0),
+			    biwidth << 16 | mode, cmdq_pkt);
+}
+EXPORT_SYMBOL_GPL(mtk_mmsys_mixer_in_config);
+
+void mtk_mmsys_mixer_in_channel_swap(struct device *dev, int idx, bool channel_swap,
+				     struct cmdq_pkt *cmdq_pkt)
+{
+	mtk_mmsys_write_reg(dev, MT8195_VDO1_MIXER_IN1_PAD + (idx - 1) * 4, BIT(4),
+			    channel_swap << 4, cmdq_pkt);
+}
+EXPORT_SYMBOL_GPL(mtk_mmsys_mixer_in_channel_swap);
 
 void mtk_mmsys_mdp_write_config(struct device *dev,
 			 struct mmsys_cmdq_cmd *cmd,

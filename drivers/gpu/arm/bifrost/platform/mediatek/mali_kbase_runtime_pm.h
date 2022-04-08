@@ -8,6 +8,28 @@
 #include <mali_kbase.h>
 #include <mali_kbase_defs.h>
 
+struct mfg_base {
+	struct clk_bulk_data *clks;
+	int num_clks;
+	void __iomem *g_mfg_base;
+	bool is_powered;
+};
+
+/**
+ * mt_platform_context:		Struct that stores the MediaTek platform specific
+ *				private data.
+ *
+ * @gpu_pd_num:			How many GPU power domains there are.
+ * @mfg:			The MFG structure.
+ */
+struct mt_platform_context {
+	/* Power domain */
+	unsigned long gpu_pd_num;
+
+	/* MFG */
+	struct mfg_base mfg;
+};
+
 void kbase_pm_domain_term(struct kbase_device *kbdev);
 void platform_term(struct kbase_device *kbdev);
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38536c2_26bf10b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2022-04-08T11:45:08Z",
+      "side": 1,
+      "message": "I have run a rebase and submitted - Not sure why it keeps giving me merge conflict.\n\nIt gives me merge conflict for this reason\n  - -\tstruct drm_i915_private *i915 \u003d to_i915(encoder-\u003ebase.dev);\n  + -\tstruct drm_i915_private *i915 \u003d dp_to_i915(intel_dp);\n  \nIn FROMLIST patch, dp_to_i915 is used. Also since we have intel_dp already, it would not be good to derive i915 with older method.",
+      "revId": "6cdf0b9bbabc94b75961140b41372132be709b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

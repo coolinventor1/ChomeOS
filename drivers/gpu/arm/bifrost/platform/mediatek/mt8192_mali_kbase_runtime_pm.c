@@ -11,7 +11,6 @@
  * See http://www.gnu.org/licenses/gpl-2.0.html for more details.
  */
 
-#include <linux/of_address.h>
 #include <linux/of_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/regulator/consumer.h>
@@ -174,18 +173,6 @@ static void check_bus_idle(struct kbase_device *kbdev)
 	} while ((val & BUS_IDLE_BIT) != BUS_IDLE_BIT);
 }
 
-static void *get_mfg_base(const char *node_name)
-{
-	struct device_node *node;
-
-	node = of_find_compatible_node(NULL, NULL, node_name);
-
-	if (node)
-		return of_iomap(node, 0);
-
-	return NULL;
-}
-
 static int pm_callback_power_on(struct kbase_device *kbdev)
 {
 	int error, i;
@@ -342,10 +329,10 @@ static int mali_mfgsys_init(struct kbase_device *kbdev, struct mfg_base *mfg)
 #endif
 	}
 
-	mfg->g_mfg_base = get_mfg_base("mediatek,mt8192-mfgcfg");
-	if (!mfg->g_mfg_base) {
+	err = map_mfg_base(mfg, "mediatek,mt8192-mfgcfg");
+	if (err) {
 		dev_err(kbdev->dev, "Cannot find mfgcfg node\n");
-		return -ENODEV;
+		return err;
 	}
 
 	mfg->is_powered = false;

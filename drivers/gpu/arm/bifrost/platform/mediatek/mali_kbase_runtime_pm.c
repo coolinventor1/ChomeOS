@@ -15,6 +15,27 @@ void voltage_range_check(struct kbase_device *kbdev, unsigned long *volts)
 			   ctx->vsram_gpu_max_volt);
 }
 
+int map_mfg_base(struct mfg_base *mfg, const char *node_name)
+{
+	struct device_node *node;
+
+	node = of_find_compatible_node(NULL, NULL, node_name);
+	if (!node)
+		return -ENODEV;
+
+	mfg->g_mfg_base = of_iomap(node, 0);
+	of_node_put(node);
+	if (!mfg->g_mfg_base)
+		return -ENOMEM;
+
+	return 0;
+}
+
+void unmap_mfg_base(struct mfg_base *mfg)
+{
+	iounmap(mfg->g_mfg_base);
+}
+
 void pm_domain_term(struct kbase_device *kbdev)
 {
 	int i;
@@ -26,6 +47,10 @@ void pm_domain_term(struct kbase_device *kbdev)
 
 void platform_term(struct kbase_device *kbdev)
 {
+	struct mt_platform_context *ctx = kbdev->platform_context;
+	struct mfg_base *mfg = &ctx->mfg;
+
+	unmap_mfg_base(mfg);
 	kbdev->platform_context = NULL;
 	pm_domain_term(kbdev);
 }

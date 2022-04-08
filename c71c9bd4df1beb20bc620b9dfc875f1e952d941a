@@ -33,6 +33,24 @@
       "message": "Was the original class MT_CLS_WIN_8?\n  \n\t{ .name \u003d MT_CLS_WIN_8,\n\t\t.quirks \u003d MT_QUIRK_ALWAYS_VALID |\n\t\t\tMT_QUIRK_IGNORE_DUPLICATES |\n\t\t\tMT_QUIRK_HOVERING |\n\t\t\tMT_QUIRK_CONTACT_CNT_ACCURATE |\n\t\t\tMT_QUIRK_STICKY_FINGERS |\n\t\t\tMT_QUIRK_WIN8_PTP_BUTTONS,\n\t\t.export_all_inputs \u003d true\n\t}\n...\n\t{ .name \u003d MT_CLS_GOOGLE,\n\t\t.quirks \u003d MT_QUIRK_ALWAYS_VALID |\n\t\t\tMT_QUIRK_CONTACT_CNT_ACCURATE |\n\t\t\tMT_QUIRK_SLOT_IS_CONTACTID |\n\t\t\tMT_QUIRK_HOVERING\n\t},\n...\n\nI thought that the only problem was caused by MT_QUIRK_STICKY_FINGERS, but choosing MT_CLS_GOOGLE means you are probably changing some other behaviour (dropping MT_QUIRK_IGNORE_DUPLICATES \u0026 MT_QUIRK_WIN8_PTP_BUTTONS, adding MT_QUIRK_SLOT_IS_CONTACTID).\nIs it necessary?\nIt seems as if MT_QUIRK_IGNORE_DUPLICATES did not do any harm in kernel v4.4.\nNot sure if it is relevant, but it may prevent the driver from applying MT_QUIRK_CONFIDENCE.\nWhy not just use MT_CLS_WIN_8_NO_STICKY_FINGERS from upstream?\nhttps://lore.kernel.org/lkml/20211001172513.27822-1-jose.exposito89@gmail.com/\n\nCould you be more clear about what the problem was and why MT_CLS_GOOGLE is the right solution?",
       "revId": "c71c9bd4df1beb20bc620b9dfc875f1e952d941a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa75c80f_075cc920",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-04-08T16:21:50Z",
+      "side": 1,
+      "message": "From my tests:\n- MT_QUIRK_IGNORE_DUPLICATES quirk is useless for this touchpad, as it is not involved in communication/data flow in the input subsystem,\n- MT_QUIRK_WIN8_PTP_BUTTONS quirk is redundant for this touchpad, it’s involved in the input subsystem, but without it the touchpad works fine,\n\nI decided to use the existing MT_CLS_GOOGLE because it just works fine and has fewer quirks than MT_CLS_WIN_8_NO_STICKY_FINGERS. Additionally, the MT_CLS_WIN_8_NO_STICKY_FINGERS quirk requires an additional patch to backport.",
+      "parentUuid": "4d2f90a6_015dae58",
+      "revId": "c71c9bd4df1beb20bc620b9dfc875f1e952d941a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

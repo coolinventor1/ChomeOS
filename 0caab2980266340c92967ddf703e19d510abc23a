@@ -16,6 +16,24 @@
       "message": "Hi Hsin-chen, could you review this CL (with all the cherry-picks)? Thanks! ",
       "revId": "0caab2980266340c92967ddf703e19d510abc23a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75daffeb_4cc136fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-04-08T10:55:50Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "parentUuid": "03d5e35a_8eddd2cf",
+      "revId": "0caab2980266340c92967ddf703e19d510abc23a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

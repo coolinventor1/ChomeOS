@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85eac42c_b3f152e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2022-04-08T06:57:22Z",
+      "side": 1,
+      "message": "It gives me merge conflict for this reason\n  - -\tstruct drm_i915_private *i915 \u003d to_i915(encoder-\u003ebase.dev);\n  + -\tstruct drm_i915_private *i915 \u003d dp_to_i915(intel_dp);\n  \nIn FROMLIST patch, dp_to_i915 is used. Also since we have intel_dp already, it would not be good to derive i915 with older method.",
+      "revId": "b616ad251a5ef63f686781e88bb0e8ab6afb0f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

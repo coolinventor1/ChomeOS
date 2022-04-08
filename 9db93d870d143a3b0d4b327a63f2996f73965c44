@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d1dbc6_fd4c3a2f",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-04-08T01:48:55Z",
+      "side": 1,
+      "message": "Should use 0x%llx instead of 0x%lx to print pci_dma_addr to avoid the compiling warning.",
+      "revId": "9db93d870d143a3b0d4b327a63f2996f73965c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72480730_ff8b4319",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-04-08T01:48:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "9db93d870d143a3b0d4b327a63f2996f73965c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417b8985_4020f402",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-04-08T01:48:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "9db93d870d143a3b0d4b327a63f2996f73965c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb0c820_466b3ad7",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-04-08T01:48:55Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "9db93d870d143a3b0d4b327a63f2996f73965c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe41c535_59a9d184",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1376700
+      },
+      "writtenOn": "2022-04-08T01:48:55Z",
+      "side": 1,
+      "message": "iova_addr is a u32, probably should use \"(unsigned long)iova_addr \u003c\u003c PAGE_SHIFT\" to print as a %lx. And (unsigned long long) requires 0x%llx, so need either changing to (unsigned long) or phy 0x%llx",
+      "revId": "9db93d870d143a3b0d4b327a63f2996f73965c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

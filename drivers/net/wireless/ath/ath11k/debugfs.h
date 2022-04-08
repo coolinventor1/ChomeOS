@@ -154,6 +154,7 @@ static inline int ath11k_debugfs_rx_filter(struct ath11k *ar)
 
 void ath11k_debugfs_crash_trigger_create(struct ath11k_base *ab);
 void ath11k_debugfs_dp_stats_create(struct ath11k_base *ab);
+void ath11k_debugfs_sram_dump_create(struct ath11k_base *ab);
 #else
 static inline int ath11k_debugfs_soc_create(struct ath11k_base *ab)
 {
@@ -232,6 +233,10 @@ static inline void ath11k_debugfs_crash_trigger_create(struct ath11k_base *ab)
 }
 
 static inline void ath11k_debugfs_dp_stats_create(struct ath11k_base *ab)
+{
+}
+
+static inline void ath11k_debugfs_sram_dump_create(struct ath11k_base *ab)
 {
 }
 #endif /* CONFIG_MAC80211_DEBUGFS*/

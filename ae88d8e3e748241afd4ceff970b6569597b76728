@@ -16,6 +16,24 @@
       "message": "```\nAuto-merging drivers/firmware/cirrus/cs_dsp.c\nCONFLICT (content): Merge conflict in drivers/firmware/cirrus/cs_dsp.c\nerror: could not apply eff83d0ce2caf... UPSTREAM: firmware: cs_dsp: Add offset to cs_dsp read/write\n```",
       "revId": "ae88d8e3e748241afd4ceff970b6569597b76728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d290f4_ffc94073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-04-11T17:24:50Z",
+      "side": 1,
+      "message": "Terry this chain likely needs a rebase",
+      "parentUuid": "672e33dc_bb082ee1",
+      "revId": "ae88d8e3e748241afd4ceff970b6569597b76728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

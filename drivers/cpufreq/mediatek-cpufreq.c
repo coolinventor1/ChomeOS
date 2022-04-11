@@ -8,22 +8,18 @@
 #include <linux/cpu.h>
 #include <linux/cpufreq.h>
 #include <linux/cpumask.h>
-#include <linux/minmax.h>
 #include <linux/module.h>
 #include <linux/of.h>
-#include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/pm_opp.h>
 #include <linux/regulator/consumer.h>
+#include <linux/slab.h>
+#include <linux/thermal.h>
 
-struct mtk_cpufreq_platform_data {
-	int min_volt_shift;
-	int max_volt_shift;
-	int proc_max_volt;
-	int sram_min_volt;
-	int sram_max_volt;
-	bool is_ccifreq_support;
-};
+#define MIN_VOLT_SHIFT		(100000)
+#define MAX_VOLT_SHIFT		(200000)
+#define MAX_VOLT_LIMIT		(1150000)
+#define VOLT_TOL		(10000)
 
 /*
  * The struct mtk_cpu_dvfs_info holds necessary information for doing CPU DVFS
@@ -39,7 +35,6 @@ struct mtk_cpufreq_platform_data {
 struct mtk_cpu_dvfs_info {
 	struct cpumask cpus;
 	struct device *cpu_dev;
-	struct device *cci_dev;
 	struct regulator *proc_reg;
 	struct regulator *sram_reg;
 	struct clk *cpu_clk;
@@ -47,17 +42,7 @@ struct mtk_cpu_dvfs_info {
 	struct list_head list_head;
 	int intermediate_voltage;
 	bool need_voltage_tracking;
-	int old_vproc;
-	/* Avoid race condition for regulators between notify and policy */
-	struct mutex reg_lock;
-	struct notifier_block opp_nb;
-	int opp_cpu;
-	unsigned long opp_freq;
-	const struct mtk_cpufreq_platform_data *soc_data;
-	bool is_ccifreq_bounded;
 };
-
-static struct platform_device *cpufreq_pdev;
 
 static LIST_HEAD(dvfs_info_list);
 
@@ -73,130 +58,145 @@ static struct mtk_cpu_dvfs_info *mtk_cpu_dvfs_info_lookup(int cpu)
 	return NULL;
 }
 
-static unsigned int mtk_cpufreq_get(unsigned int cpu)
-{
-	struct mtk_cpu_dvfs_info *info;
-
-	info = mtk_cpu_dvfs_info_lookup(cpu);
-
-	return !info ? 0 : (info->opp_freq / 1000);
-}
-
 static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 					int new_vproc)
 {
-	const struct mtk_cpufreq_platform_data *soc_data = info->soc_data;
 	struct regulator *proc_reg = info->proc_reg;
 	struct regulator *sram_reg = info->sram_reg;
 	int old_vproc, old_vsram, new_vsram, vsram, vproc, ret;
 
 	old_vproc = regulator_get_voltage(proc_reg);
 	if (old_vproc < 0) {
-		dev_err(info->cpu_dev,
-			"%s: invalid Vproc value: %d\n", __func__, old_vproc);
+		pr_err("%s: invalid Vproc value: %d\n", __func__, old_vproc);
 		return old_vproc;
 	}
+	/* Vsram should not exceed the maximum allowed voltage of SoC. */
+	new_vsram = min(new_vproc + MIN_VOLT_SHIFT, MAX_VOLT_LIMIT);
 
-	old_vsram = regulator_get_voltage(sram_reg);
-	if (old_vsram < 0) {
-		dev_err(info->cpu_dev,
-			"%s: invalid Vsram value: %d\n", __func__, old_vsram);
-		return old_vsram;
-	}
+	if (old_vproc < new_vproc) {
+		/*
+		 * When scaling up voltages, Vsram and Vproc scale up step
+		 * by step. At each step, set Vsram to (Vproc + 200mV) first,
+		 * then set Vproc to (Vsram - 100mV).
+		 * Keep doing it until Vsram and Vproc hit target voltages.
+		 */
+		do {
+			old_vsram = regulator_get_voltage(sram_reg);
+			if (old_vsram < 0) {
+				pr_err("%s: invalid Vsram value: %d\n",
+				       __func__, old_vsram);
+				return old_vsram;
+			}
+			old_vproc = regulator_get_voltage(proc_reg);
+			if (old_vproc < 0) {
+				pr_err("%s: invalid Vproc value: %d\n",
+				       __func__, old_vproc);
+				return old_vproc;
+			}
 
-	new_vsram = clamp(new_vproc + soc_data->min_volt_shift,
-			  soc_data->sram_min_volt, soc_data->sram_max_volt);
+			vsram = min(new_vsram, old_vproc + MAX_VOLT_SHIFT);
 
-	do {
-		if (old_vproc <= new_vproc) {
-			vsram = clamp(old_vproc + soc_data->max_volt_shift,
-				      soc_data->sram_min_volt, new_vsram);
-			ret = regulator_set_voltage(sram_reg, vsram,
-						    soc_data->sram_max_volt);
+			if (vsram + VOLT_TOL >= MAX_VOLT_LIMIT) {
+				vsram = MAX_VOLT_LIMIT;
 
+				/*
+				 * If the target Vsram hits the maximum voltage,
+				 * try to set the exact voltage value first.
+				 */
+				ret = regulator_set_voltage(sram_reg, vsram,
+							    vsram);
+				if (ret)
+					ret = regulator_set_voltage(sram_reg,
+							vsram - VOLT_TOL,
+							vsram);
+
+				vproc = new_vproc;
+			} else {
+				ret = regulator_set_voltage(sram_reg, vsram,
+							    vsram + VOLT_TOL);
+
+				vproc = vsram - MIN_VOLT_SHIFT;
+			}
 			if (ret)
 				return ret;
 
-			if (vsram == soc_data->sram_max_volt ||
-			    new_vsram == soc_data->sram_min_volt)
-				vproc = new_vproc;
-			else
-				vproc = vsram - soc_data->min_volt_shift;
-
 			ret = regulator_set_voltage(proc_reg, vproc,
-						    soc_data->proc_max_volt);
+						    vproc + VOLT_TOL);
 			if (ret) {
 				regulator_set_voltage(sram_reg, old_vsram,
-						      soc_data->sram_max_volt);
+						      old_vsram);
 				return ret;
 			}
-		} else if (old_vproc > new_vproc) {
-			vproc = max(new_vproc,
-				    old_vsram - soc_data->max_volt_shift);
+		} while (vproc < new_vproc || vsram < new_vsram);
+	} else if (old_vproc > new_vproc) {
+		/*
+		 * When scaling down voltages, Vsram and Vproc scale down step
+		 * by step. At each step, set Vproc to (Vsram - 200mV) first,
+		 * then set Vproc to (Vproc + 100mV).
+		 * Keep doing it until Vsram and Vproc hit target voltages.
+		 */
+		do {
+			old_vproc = regulator_get_voltage(proc_reg);
+			if (old_vproc < 0) {
+				pr_err("%s: invalid Vproc value: %d\n",
+				       __func__, old_vproc);
+				return old_vproc;
+			}
+			old_vsram = regulator_get_voltage(sram_reg);
+			if (old_vsram < 0) {
+				pr_err("%s: invalid Vsram value: %d\n",
+				       __func__, old_vsram);
+				return old_vsram;
+			}
+
+			vproc = max(new_vproc, old_vsram - MAX_VOLT_SHIFT);
 			ret = regulator_set_voltage(proc_reg, vproc,
-						    soc_data->proc_max_volt);
+						    vproc + VOLT_TOL);
 			if (ret)
 				return ret;
 
 			if (vproc == new_vproc)
 				vsram = new_vsram;
 			else
-				vsram = max(new_vsram,
-					    vproc + soc_data->min_volt_shift);
+				vsram = max(new_vsram, vproc + MIN_VOLT_SHIFT);
 
-			ret = regulator_set_voltage(sram_reg, vsram,
-						    soc_data->sram_max_volt);
+			if (vsram + VOLT_TOL >= MAX_VOLT_LIMIT) {
+				vsram = MAX_VOLT_LIMIT;
+
+				/*
+				 * If the target Vsram hits the maximum voltage,
+				 * try to set the exact voltage value first.
+				 */
+				ret = regulator_set_voltage(sram_reg, vsram,
+							    vsram);
+				if (ret)
+					ret = regulator_set_voltage(sram_reg,
+							vsram - VOLT_TOL,
+							vsram);
+			} else {
+				ret = regulator_set_voltage(sram_reg, vsram,
+							    vsram + VOLT_TOL);
+			}
+
 			if (ret) {
 				regulator_set_voltage(proc_reg, old_vproc,
-						      soc_data->proc_max_volt);
+						      old_vproc);
 				return ret;
 			}
-		}
-
-		old_vproc = vproc;
-		old_vsram = vsram;
-	} while (vproc != new_vproc || vsram != new_vsram);
+		} while (vproc > new_vproc + VOLT_TOL ||
+			 vsram > new_vsram + VOLT_TOL);
+	}
 
 	return 0;
 }
 
 static int mtk_cpufreq_set_voltage(struct mtk_cpu_dvfs_info *info, int vproc)
 {
-	const struct mtk_cpufreq_platform_data *soc_data = info->soc_data;
-	int ret;
-
 	if (info->need_voltage_tracking)
-		ret = mtk_cpufreq_voltage_tracking(info, vproc);
+		return mtk_cpufreq_voltage_tracking(info, vproc);
 	else
-		ret = regulator_set_voltage(info->proc_reg, vproc,
-					    soc_data->proc_max_volt);
-	if (!ret)
-		info->old_vproc = vproc;
-
-	return ret;
-}
-
-static bool is_ccifreq_ready(struct mtk_cpu_dvfs_info *info)
-{
-	struct device_link *sup_link;
-
-	if (info->is_ccifreq_bounded)
-		return true;
-
-	sup_link = device_link_add(info->cpu_dev, info->cci_dev,
-				   DL_FLAG_AUTOREMOVE_CONSUMER);
-	if (!sup_link) {
-		dev_err(info->cpu_dev, "cpu%d: sup_link is NULL\n",
-			info->opp_cpu);
-		return false;
-	}
-
-	if (sup_link->supplier->links.status != DL_DEV_DRIVER_BOUND)
-		return false;
-
-	info->is_ccifreq_bounded = true;
-
-	return true;
+		return regulator_set_voltage(info->proc_reg, vproc,
+					     vproc + VOLT_TOL);
 }
 
 static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
@@ -211,73 +211,69 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 	long freq_hz, old_freq_hz;
 	int vproc, old_vproc, inter_vproc, target_vproc, ret;
 
-	if (info->soc_data->is_ccifreq_support && !is_ccifreq_ready(info))
-		return 0;
-
 	inter_vproc = info->intermediate_voltage;
 
+	old_freq_hz = clk_get_rate(cpu_clk);
+	old_vproc = regulator_get_voltage(info->proc_reg);
+	if (old_vproc < 0) {
+		pr_err("%s: invalid Vproc value: %d\n", __func__, old_vproc);
+		return old_vproc;
+	}
+
 	freq_hz = freq_table[index].frequency * 1000;
+
 	opp = dev_pm_opp_find_freq_ceil(cpu_dev, &freq_hz);
 	if (IS_ERR(opp)) {
-		dev_err(cpu_dev, "cpu%d: failed to find OPP for %ld\n",
-			policy->cpu, freq_hz);
+		pr_err("cpu%d: failed to find OPP for %ld\n",
+		       policy->cpu, freq_hz);
 		return PTR_ERR(opp);
 	}
 	vproc = dev_pm_opp_get_voltage(opp);
 	dev_pm_opp_put(opp);
 
-	old_freq_hz = clk_get_rate(cpu_clk);
-	old_vproc = info->old_vproc;
-	if (old_vproc == 0)
-		old_vproc = regulator_get_voltage(info->proc_reg);
-	if (old_vproc < 0) {
-		dev_err(cpu_dev, "%s: invalid Vproc value: %d\n",
-			__func__, old_vproc);
-		return old_vproc;
-	}
-
-	mutex_lock(&info->reg_lock);
 	/*
 	 * If the new voltage or the intermediate voltage is higher than the
 	 * current voltage, scale up voltage first.
 	 */
-	target_vproc = max(inter_vproc, vproc);
-	if (old_vproc <= target_vproc) {
+	target_vproc = (inter_vproc > vproc) ? inter_vproc : vproc;
+	if (old_vproc < target_vproc) {
 		ret = mtk_cpufreq_set_voltage(info, target_vproc);
 		if (ret) {
-			dev_err(cpu_dev, "cpu%d: failed to scale up voltage!\n",
-				policy->cpu);
+			pr_err("cpu%d: failed to scale up voltage!\n",
+			       policy->cpu);
 			mtk_cpufreq_set_voltage(info, old_vproc);
-			goto out;
+			return ret;
 		}
 	}
 
 	/* Reparent the CPU clock to intermediate clock. */
 	ret = clk_set_parent(cpu_clk, info->inter_clk);
 	if (ret) {
-		dev_err(cpu_dev, "cpu%d: failed to re-parent cpu clock!\n",
-			policy->cpu);
+		pr_err("cpu%d: failed to re-parent cpu clock!\n",
+		       policy->cpu);
 		mtk_cpufreq_set_voltage(info, old_vproc);
-		goto out;
+		WARN_ON(1);
+		return ret;
 	}
 
 	/* Set the original PLL to target rate. */
 	ret = clk_set_rate(armpll, freq_hz);
 	if (ret) {
-		dev_err(cpu_dev, "cpu%d: failed to scale cpu clock rate!\n",
-			policy->cpu);
+		pr_err("cpu%d: failed to scale cpu clock rate!\n",
+		       policy->cpu);
 		clk_set_parent(cpu_clk, armpll);
 		mtk_cpufreq_set_voltage(info, old_vproc);
-		goto out;
+		return ret;
 	}
 
 	/* Set parent of CPU clock back to the original PLL. */
 	ret = clk_set_parent(cpu_clk, armpll);
 	if (ret) {
-		dev_err(cpu_dev, "cpu%d: failed to re-parent cpu clock!\n",
-			policy->cpu);
+		pr_err("cpu%d: failed to re-parent cpu clock!\n",
+		       policy->cpu);
 		mtk_cpufreq_set_voltage(info, inter_vproc);
-		goto out;
+		WARN_ON(1);
+		return ret;
 	}
 
 	/*
@@ -287,248 +283,134 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 	if (vproc < inter_vproc || vproc < old_vproc) {
 		ret = mtk_cpufreq_set_voltage(info, vproc);
 		if (ret) {
-			dev_err(cpu_dev,
-				"cpu%d: failed to scale down voltage!\n",
-				policy->cpu);
+			pr_err("cpu%d: failed to scale down voltage!\n",
+			       policy->cpu);
 			clk_set_parent(cpu_clk, info->inter_clk);
 			clk_set_rate(armpll, old_freq_hz);
 			clk_set_parent(cpu_clk, armpll);
-			goto out;
+			return ret;
 		}
 	}
 
-	info->opp_freq = freq_hz;
-
-out:
-	mutex_unlock(&info->reg_lock);
-
-	return ret;
+	return 0;
 }
 
 #define DYNAMIC_POWER "dynamic-power-coefficient"
 
-static int mtk_cpufreq_opp_notifier(struct notifier_block *nb,
-				    unsigned long event, void *data)
-{
-	struct dev_pm_opp *opp = data;
-	struct dev_pm_opp *new_opp;
-	struct mtk_cpu_dvfs_info *info;
-	unsigned long freq, volt;
-	struct cpufreq_policy *policy;
-	int ret = 0;
-
-	info = container_of(nb, struct mtk_cpu_dvfs_info, opp_nb);
-
-	if (event == OPP_EVENT_ADJUST_VOLTAGE) {
-		freq = dev_pm_opp_get_freq(opp);
-
-		mutex_lock(&info->reg_lock);
-		if (info->opp_freq == freq) {
-			volt = dev_pm_opp_get_voltage(opp);
-			ret = mtk_cpufreq_set_voltage(info, volt);
-			if (ret)
-				dev_err(info->cpu_dev,
-					"%s: failed to scale voltage: %d\n",
-					__func__, ret);
-		}
-		mutex_unlock(&info->reg_lock);
-	} else if (event == OPP_EVENT_DISABLE) {
-		freq = dev_pm_opp_get_freq(opp);
-
-		/* case of current opp item is disabled */
-		if (info->opp_freq == freq) {
-			freq = 1;
-			new_opp = dev_pm_opp_find_freq_ceil(info->cpu_dev,
-							    &freq);
-			if (IS_ERR(new_opp)) {
-				dev_err(info->cpu_dev,
-					"%s: all opp items are disabled\n",
-					__func__);
-				ret = PTR_ERR(new_opp);
-				return notifier_from_errno(ret);
-			}
-
-			dev_pm_opp_put(new_opp);
-			policy = cpufreq_cpu_get(info->opp_cpu);
-			if (policy) {
-				cpufreq_driver_target(policy, freq / 1000,
-						      CPUFREQ_RELATION_L);
-				cpufreq_cpu_put(policy);
-			}
-		}
-	}
-
-	return notifier_from_errno(ret);
-}
-
-static struct device *of_get_cci(struct device *cpu_dev)
-{
-	struct device_node *np;
-	struct platform_device *pdev;
-
-	np = of_parse_phandle(cpu_dev->of_node, "cci", 0);
-	if (IS_ERR(np))
-		return NULL;
-
-	pdev = of_find_device_by_node(np);
-	of_node_put(np);
-	if (IS_ERR(pdev))
-		return NULL;
-
-	return &pdev->dev;
-}
-
 static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 {
 	struct device *cpu_dev;
+	struct regulator *proc_reg = ERR_PTR(-ENODEV);
+	struct regulator *sram_reg = ERR_PTR(-ENODEV);
+	struct clk *cpu_clk = ERR_PTR(-ENODEV);
+	struct clk *inter_clk = ERR_PTR(-ENODEV);
 	struct dev_pm_opp *opp;
-	unsigned long rate, opp_volt;
+	unsigned long rate;
 	int ret;
 
 	cpu_dev = get_cpu_device(cpu);
 	if (!cpu_dev) {
-		dev_err(cpu_dev, "failed to get cpu%d device\n", cpu);
+		pr_err("failed to get cpu%d device\n", cpu);
 		return -ENODEV;
 	}
-	info->cpu_dev = cpu_dev;
 
-	info->is_ccifreq_bounded = false;
-	if (info->soc_data->is_ccifreq_support) {
-		info->cci_dev = of_get_cci(info->cpu_dev);
-		if (IS_ERR_OR_NULL(info->cci_dev)) {
-			ret = PTR_ERR(info->cci_dev);
-			dev_err(cpu_dev, "cpu%d: failed to get cci device\n",
+	cpu_clk = clk_get(cpu_dev, "cpu");
+	if (IS_ERR(cpu_clk)) {
+		if (PTR_ERR(cpu_clk) == -EPROBE_DEFER)
+			pr_warn("cpu clk for cpu%d not ready, retry.\n", cpu);
+		else
+			pr_err("failed to get cpu clk for cpu%d\n", cpu);
+
+		ret = PTR_ERR(cpu_clk);
+		return ret;
+	}
+
+	inter_clk = clk_get(cpu_dev, "intermediate");
+	if (IS_ERR(inter_clk)) {
+		if (PTR_ERR(inter_clk) == -EPROBE_DEFER)
+			pr_warn("intermediate clk for cpu%d not ready, retry.\n",
 				cpu);
-			return -ENODEV;
-		}
-	}
+		else
+			pr_err("failed to get intermediate clk for cpu%d\n",
+			       cpu);
 
-	info->cpu_clk = clk_get(cpu_dev, "cpu");
-	if (IS_ERR(info->cpu_clk)) {
-		ret = PTR_ERR(info->cpu_clk);
-		return dev_err_probe(cpu_dev, ret,
-				     "cpu%d: failed to get cpu clk\n", cpu);
-	}
-
-	info->inter_clk = clk_get(cpu_dev, "intermediate");
-	if (IS_ERR(info->inter_clk)) {
-		ret = PTR_ERR(info->inter_clk);
-		dev_err_probe(cpu_dev, ret,
-			      "cpu%d: failed to get intermediate clk\n", cpu);
+		ret = PTR_ERR(inter_clk);
 		goto out_free_resources;
 	}
 
-	info->proc_reg = regulator_get_optional(cpu_dev, "proc");
-	if (IS_ERR(info->proc_reg)) {
-		ret = PTR_ERR(info->proc_reg);
-		dev_err_probe(cpu_dev, ret,
-			      "cpu%d: failed to get proc regulator\n", cpu);
-		goto out_free_resources;
-	}
+	proc_reg = regulator_get_optional(cpu_dev, "proc");
+	if (IS_ERR(proc_reg)) {
+		if (PTR_ERR(proc_reg) == -EPROBE_DEFER)
+			pr_warn("proc regulator for cpu%d not ready, retry.\n",
+				cpu);
+		else
+			pr_err("failed to get proc regulator for cpu%d\n",
+			       cpu);
 
-	ret = regulator_enable(info->proc_reg);
-	if (ret) {
-		dev_warn(cpu_dev, "cpu%d: failed to enable vproc\n", cpu);
+		ret = PTR_ERR(proc_reg);
 		goto out_free_resources;
 	}
 
 	/* Both presence and absence of sram regulator are valid cases. */
-	info->sram_reg = regulator_get_optional(cpu_dev, "sram");
-	if (IS_ERR(info->sram_reg))
-		info->sram_reg = NULL;
-	else {
-		ret = regulator_enable(info->sram_reg);
-		if (ret) {
-			dev_warn(cpu_dev, "cpu%d: failed to enable vsram\n", cpu);
-			goto out_free_resources;
-		}
-	}
+	sram_reg = regulator_get_exclusive(cpu_dev, "sram");
 
 	/* Get OPP-sharing information from "operating-points-v2" bindings */
 	ret = dev_pm_opp_of_get_sharing_cpus(cpu_dev, &info->cpus);
 	if (ret) {
-		dev_err(cpu_dev,
-			"cpu%d: failed to get OPP-sharing information\n", cpu);
+		pr_err("failed to get OPP-sharing information for cpu%d\n",
+		       cpu);
 		goto out_free_resources;
 	}
 
 	ret = dev_pm_opp_of_cpumask_add_table(&info->cpus);
 	if (ret) {
-		dev_warn(cpu_dev, "cpu%d: no OPP table\n", cpu);
+		pr_warn("no OPP table for cpu%d\n", cpu);
 		goto out_free_resources;
 	}
 
-	ret = clk_prepare_enable(info->cpu_clk);
-	if (ret)
-		goto out_free_opp_table;
-
-	ret = clk_prepare_enable(info->inter_clk);
-	if (ret)
-		goto out_disable_mux_clock;
-
 	/* Search a safe voltage for intermediate frequency. */
-	rate = clk_get_rate(info->inter_clk);
+	rate = clk_get_rate(inter_clk);
 	opp = dev_pm_opp_find_freq_ceil(cpu_dev, &rate);
 	if (IS_ERR(opp)) {
-		dev_err(cpu_dev, "cpu%d: failed to get intermediate opp\n", cpu);
+		pr_err("failed to get intermediate opp for cpu%d\n", cpu);
 		ret = PTR_ERR(opp);
-		goto out_disable_inter_clock;
+		goto out_free_opp_table;
 	}
 	info->intermediate_voltage = dev_pm_opp_get_voltage(opp);
 	dev_pm_opp_put(opp);
 
-	/* Use highest opp voltage in the init stage */
-	rate = U32_MAX;
-	opp = dev_pm_opp_find_freq_floor(info->cpu_dev, &rate);
-	if (IS_ERR(opp)) {
-		ret = PTR_ERR(opp);
-		dev_err(cpu_dev, "cpu%d: failed to get opp\n", info->opp_cpu);
-		goto out_disable_inter_clock;
-	}
-
-	opp_volt = dev_pm_opp_get_voltage(opp);
-	dev_pm_opp_put(opp);
-	ret = mtk_cpufreq_set_voltage(info, opp_volt);
-	if (ret) {
-		dev_err(cpu_dev, "cpu%d: failed to scale to highest voltage %lu in proc_reg\n",
-			info->opp_cpu, opp_volt);
-		goto out_disable_inter_clock;
-	}
-
-	info->opp_cpu = cpu;
-	info->opp_nb.notifier_call = mtk_cpufreq_opp_notifier;
-	ret = dev_pm_opp_register_notifier(cpu_dev, &info->opp_nb);
-	if (ret) {
-		dev_warn(cpu_dev, "cpu%d: failed to register opp notifier\n", cpu);
-		goto out_disable_inter_clock;
-	}
-
-	mutex_init(&info->reg_lock);
-	info->opp_freq = clk_get_rate(info->cpu_clk);
+	info->cpu_dev = cpu_dev;
+	info->proc_reg = proc_reg;
+	info->sram_reg = IS_ERR(sram_reg) ? NULL : sram_reg;
+	info->cpu_clk = cpu_clk;
+	info->inter_clk = inter_clk;
 
 	/*
 	 * If SRAM regulator is present, software "voltage tracking" is needed
 	 * for this CPU power domain.
 	 */
-	info->need_voltage_tracking = (info->sram_reg != NULL);
+	info->need_voltage_tracking = !IS_ERR(sram_reg);
 
 	return 0;
-
-out_disable_inter_clock:
-	clk_disable_unprepare(info->inter_clk);
-
-out_disable_mux_clock:
-	clk_disable_unprepare(info->cpu_clk);
 
 out_free_opp_table:
 	dev_pm_opp_of_cpumask_remove_table(&info->cpus);
 
 out_free_resources:
-	if (regulator_is_enabled(info->proc_reg))
-		regulator_disable(info->proc_reg);
-	if (info->sram_reg && regulator_is_enabled(info->sram_reg))
-		regulator_disable(info->sram_reg);
+	if (!IS_ERR(proc_reg))
+		regulator_put(proc_reg);
+	if (!IS_ERR(sram_reg))
+		regulator_put(sram_reg);
+	if (!IS_ERR(cpu_clk))
+		clk_put(cpu_clk);
+	if (!IS_ERR(inter_clk))
+		clk_put(inter_clk);
 
+	return ret;
+}
+
+static void mtk_cpu_dvfs_info_release(struct mtk_cpu_dvfs_info *info)
+{
 	if (!IS_ERR(info->proc_reg))
 		regulator_put(info->proc_reg);
 	if (!IS_ERR(info->sram_reg))
@@ -537,28 +419,6 @@ out_free_resources:
 		clk_put(info->cpu_clk);
 	if (!IS_ERR(info->inter_clk))
 		clk_put(info->inter_clk);
-
-	return ret;
-}
-
-static void mtk_cpu_dvfs_info_release(struct mtk_cpu_dvfs_info *info)
-{
-	if (!IS_ERR(info->proc_reg)) {
-		regulator_disable(info->proc_reg);
-		regulator_put(info->proc_reg);
-	}
-	if (!IS_ERR(info->sram_reg)) {
-		regulator_disable(info->sram_reg);
-		regulator_put(info->sram_reg);
-	}
-	if (!IS_ERR(info->cpu_clk)) {
-		clk_disable_unprepare(info->cpu_clk);
-		clk_put(info->cpu_clk);
-	}
-	if (!IS_ERR(info->inter_clk)) {
-		clk_disable_unprepare(info->inter_clk);
-		clk_put(info->inter_clk);
-	}
 
 	dev_pm_opp_of_cpumask_remove_table(&info->cpus);
 }
@@ -571,17 +431,15 @@ static int mtk_cpufreq_init(struct cpufreq_policy *policy)
 
 	info = mtk_cpu_dvfs_info_lookup(policy->cpu);
 	if (!info) {
-		dev_err(info->cpu_dev,
-			"dvfs info for cpu%d is not initialized.\n",
-			policy->cpu);
+		pr_err("dvfs info for cpu%d is not initialized.\n",
+		       policy->cpu);
 		return -EINVAL;
 	}
 
 	ret = dev_pm_opp_init_cpufreq_table(info->cpu_dev, &freq_table);
 	if (ret) {
-		dev_err(info->cpu_dev,
-			"failed to init cpufreq table for cpu%d: %d\n",
-			policy->cpu, ret);
+		pr_err("failed to init cpufreq table for cpu%d: %d\n",
+		       policy->cpu, ret);
 		return ret;
 	}
 
@@ -608,7 +466,7 @@ static struct cpufreq_driver mtk_cpufreq_driver = {
 		 CPUFREQ_IS_COOLING_DEV,
 	.verify = cpufreq_generic_frequency_table_verify,
 	.target_index = mtk_cpufreq_set_target,
-	.get = mtk_cpufreq_get,
+	.get = cpufreq_generic_get,
 	.init = mtk_cpufreq_init,
 	.exit = mtk_cpufreq_exit,
 	.register_em = cpufreq_register_em_with_opp,
@@ -618,16 +476,8 @@ static struct cpufreq_driver mtk_cpufreq_driver = {
 
 static int mtk_cpufreq_probe(struct platform_device *pdev)
 {
-	const struct of_device_id *match;
 	struct mtk_cpu_dvfs_info *info, *tmp;
 	int cpu, ret;
-
-	match = dev_get_platdata(&pdev->dev);
-	if (!match || !match->data) {
-		dev_err(&pdev->dev,
-			"failed to get mtk cpufreq platform data\n");
-		return -ENODEV;
-	}
 
 	for_each_possible_cpu(cpu) {
 		info = mtk_cpu_dvfs_info_lookup(cpu);
@@ -640,7 +490,6 @@ static int mtk_cpufreq_probe(struct platform_device *pdev)
 			goto release_dvfs_info_list;
 		}
 
-		info->soc_data = match->data;
 		ret = mtk_cpu_dvfs_info_init(info, cpu);
 		if (ret) {
 			dev_err(&pdev->dev,
@@ -676,47 +525,20 @@ static struct platform_driver mtk_cpufreq_platdrv = {
 	.probe		= mtk_cpufreq_probe,
 };
 
-static const struct mtk_cpufreq_platform_data mtk_platform_data = {
-	.min_volt_shift = 100000,
-	.max_volt_shift = 200000,
-	.proc_max_volt = 1150000,
-	.sram_min_volt = 0,
-	.sram_max_volt = 1150000,
-	.is_ccifreq_support = false,
-};
-
-static const struct mtk_cpufreq_platform_data mt8183_platform_data = {
-	.min_volt_shift = 100000,
-	.max_volt_shift = 200000,
-	.proc_max_volt = 1150000,
-	.sram_min_volt = 0,
-	.sram_max_volt = 1150000,
-	.is_ccifreq_support = true,
-};
-
-static const struct mtk_cpufreq_platform_data mt8186_platform_data = {
-	.min_volt_shift = 100000,
-	.max_volt_shift = 250000,
-	.proc_max_volt = 1118750,
-	.sram_min_volt = 850000,
-	.sram_max_volt = 1118750,
-	.is_ccifreq_support = true,
-};
-
 /* List of machines supported by this driver */
 static const struct of_device_id mtk_cpufreq_machines[] __initconst = {
-	{ .compatible = "mediatek,mt2701", .data = &mtk_platform_data },
-	{ .compatible = "mediatek,mt2712", .data = &mtk_platform_data },
-	{ .compatible = "mediatek,mt7622", .data = &mtk_platform_data },
-	{ .compatible = "mediatek,mt7623", .data = &mtk_platform_data },
-	{ .compatible = "mediatek,mt8167", .data = &mtk_platform_data },
-	{ .compatible = "mediatek,mt817x", .data = &mtk_platform_data },
-	{ .compatible = "mediatek,mt8173", .data = &mtk_platform_data },
-	{ .compatible = "mediatek,mt8176", .data = &mtk_platform_data },
-	{ .compatible = "mediatek,mt8183", .data = &mt8183_platform_data },
-	{ .compatible = "mediatek,mt8186", .data = &mt8186_platform_data },
-	{ .compatible = "mediatek,mt8365", .data = &mtk_platform_data },
-	{ .compatible = "mediatek,mt8516", .data = &mtk_platform_data },
+	{ .compatible = "mediatek,mt2701", },
+	{ .compatible = "mediatek,mt2712", },
+	{ .compatible = "mediatek,mt7622", },
+	{ .compatible = "mediatek,mt7623", },
+	{ .compatible = "mediatek,mt8167", },
+	{ .compatible = "mediatek,mt817x", },
+	{ .compatible = "mediatek,mt8173", },
+	{ .compatible = "mediatek,mt8176", },
+	{ .compatible = "mediatek,mt8183", },
+	{ .compatible = "mediatek,mt8365", },
+	{ .compatible = "mediatek,mt8516", },
+
 	{ }
 };
 MODULE_DEVICE_TABLE(of, mtk_cpufreq_machines);
@@ -725,6 +547,7 @@ static int __init mtk_cpufreq_driver_init(void)
 {
 	struct device_node *np;
 	const struct of_device_id *match;
+	struct platform_device *pdev;
 	int err;
 
 	np = of_find_node_by_path("/");
@@ -748,24 +571,16 @@ static int __init mtk_cpufreq_driver_init(void)
 	 * and the device registration codes are put here to handle defer
 	 * probing.
 	 */
-	cpufreq_pdev = platform_device_register_data(NULL, "mtk-cpufreq", -1,
-						     match, sizeof(*match));
-	if (IS_ERR(cpufreq_pdev)) {
+	pdev = platform_device_register_simple("mtk-cpufreq", -1, NULL, 0);
+	if (IS_ERR(pdev)) {
 		pr_err("failed to register mtk-cpufreq platform device\n");
 		platform_driver_unregister(&mtk_cpufreq_platdrv);
-		return PTR_ERR(cpufreq_pdev);
+		return PTR_ERR(pdev);
 	}
 
 	return 0;
 }
-module_init(mtk_cpufreq_driver_init)
-
-static void __exit mtk_cpufreq_driver_exit(void)
-{
-	platform_device_unregister(cpufreq_pdev);
-	platform_driver_unregister(&mtk_cpufreq_platdrv);
-}
-module_exit(mtk_cpufreq_driver_exit)
+device_initcall(mtk_cpufreq_driver_init);
 
 MODULE_DESCRIPTION("MediaTek CPUFreq driver");
 MODULE_AUTHOR("Pi-Cheng Chen <pi-cheng.chen@linaro.org>");

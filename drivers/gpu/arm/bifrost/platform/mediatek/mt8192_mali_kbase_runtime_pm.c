@@ -281,10 +281,12 @@ struct kbase_pm_callback_conf mt8192_pm_callbacks = {
 };
 
 
-static int mali_mfgsys_init(struct kbase_device *kbdev, struct mfg_base *mfg)
+static int mali_mfgsys_init(struct kbase_device *kbdev)
 {
 	int err, i;
 	unsigned long volt;
+	struct mt_platform_context *ctx = kbdev->platform_context;
+	struct mfg_base *mfg = &ctx->mfg;
 
 	kbdev->num_pm_domains = GPU_PD_NUM;
 
@@ -382,7 +384,7 @@ static int platform_init(struct kbase_device *kbdev)
 
 	kbdev->platform_context = ctx;
 
-	err = mali_mfgsys_init(kbdev, mfg);
+	err = mali_mfgsys_init(kbdev);
 	if (err)
 		return err;
 

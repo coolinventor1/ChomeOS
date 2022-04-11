@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f97317a6_c82be8a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-04-11T07:17:21Z",
+      "side": 1,
+      "message": "Yes, I will upstream this patch with the surfacing patches in my next series version. This patch was asked by Marcel and the concept agreed by Marcel too. But we will land it as CHROMIUM first owing to the deadline. Thanks.",
+      "parentUuid": "c0146bd2_df35be9f",
+      "revId": "a35cdfe59d01781e18351d5751cfea187df1c521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f6ab361_35ee3003",

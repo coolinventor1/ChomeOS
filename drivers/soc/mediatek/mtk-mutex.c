@@ -28,6 +28,7 @@
 #define DISP_REG_MUTEX(n)			(0x24 + 0x20 * (n))
 #define DISP_REG_MUTEX_RST(n)			(0x28 + 0x20 * (n))
 #define DISP_REG_MUTEX_MOD(mutex_mod_reg, n)	(mutex_mod_reg + 0x20 * (n))
+#define DISP_REG_MUTEX_MOD1(mutex_mod_reg, n)	((mutex_mod_reg) + 0x20 * (n) + 0x4)
 #define DISP_REG_MUTEX_SOF(mutex_sof_reg, n)	(mutex_sof_reg + 0x20 * (n))
 #define DISP_REG_MUTEX_MOD2(n)			(0x34 + 0x20 * (n))
 
@@ -601,11 +602,18 @@ void mtk_mutex_set_mod(struct mtk_mutex *mutex,
 		return;
 	}
 
-	offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
-				    mutex->id);
+	if (mtx->data->mutex_table_mod[idx] < 32) {
+		offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
+					    mutex->id);
+		reg = readl_relaxed(mtx->regs + offset);
+		reg |= 1 << mtx->data->mutex_table_mod[idx];
 
-	reg = readl_relaxed(mtx->regs + offset);
-	reg |= 1 << mtx->data->mutex_table_mod[idx];
+	} else {
+		offset = DISP_REG_MUTEX_MOD1(mtx->data->mutex_mod_reg,
+					     mutex->id);
+		reg = readl_relaxed(mtx->regs + offset);
+		reg |= 1 << (mtx->data->mutex_table_mod[idx] - 32);
+	}
 	writel_relaxed(reg, mtx->regs + offset);
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_set_mod);
@@ -691,11 +699,18 @@ void mtk_mutex_clear_mod(struct mtk_mutex *mutex,
 		return;
 	}
 
-	offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
-				    mutex->id);
+	if (mtx->data->mutex_table_mod[idx] < 32) {
+		offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
+					    mutex->id);
+		reg = readl_relaxed(mtx->regs + offset);
+		reg &= ~(1 << mtx->data->mutex_table_mod[idx]);
 
-	reg = readl_relaxed(mtx->regs + offset);
-	reg &= ~(1 << mtx->data->mutex_table_mod[idx]);
+	} else {
+		offset = DISP_REG_MUTEX_MOD1(mtx->data->mutex_mod_reg,
+					     mutex->id);
+		reg = readl_relaxed(mtx->regs + offset);
+		reg &= ~(1 << (mtx->data->mutex_table_mod[idx] - 32));
+	}
 	writel_relaxed(reg, mtx->regs + offset);
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_clear_mod);

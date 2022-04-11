@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca504f5_b801ada0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-04-11T19:10:55Z",
+      "side": 1,
+      "message": "Can this patch be brought in UPSTREAM or FROMGIT?",
+      "revId": "5b45cf34346097b509e7caad6cb962b295da76fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "450b592e_6a6dac8b",
+        "filename": "drivers/gpu/drm/i915/gt/gen8_engine_cs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-04-11T19:10:55Z",
+      "side": 1,
+      "message": "This patch doesn\u0027t change hweight8-\u003ehweight32; please leave this as hweight8.\n\nFTR, it looks like the change from hweight8-\u003ehweight32 happened in https://patchwork.freedesktop.org/patch/446105/, but there are a lot of other changes going on there so it\u0027s probably not worthwhile to backport that in the interest of making this patch apply cleanly.",
+      "range": {
+        "startLine": 290,
+        "startChar": 15,
+        "endLine": 290,
+        "endChar": 24
+      },
+      "revId": "5b45cf34346097b509e7caad6cb962b295da76fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

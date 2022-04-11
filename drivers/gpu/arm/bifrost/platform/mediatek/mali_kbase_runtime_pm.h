@@ -16,6 +16,8 @@ struct mfg_base {
 	int num_clks;
 	void __iomem *g_mfg_base;
 	bool is_powered;
+	unsigned int reg_timestamp;
+	unsigned int top_tsvalueb_en;
 };
 
 /**
@@ -65,6 +67,8 @@ void voltage_range_check(struct kbase_device *kbdev, unsigned long *volts);
 
 int map_mfg_base(struct mfg_base *mfg);
 void unmap_mfg_base(struct mfg_base *mfg);
+
+void enable_timestamp_register(struct kbase_device *kbdev);
 
 void kbase_pm_domain_term(struct kbase_device *kbdev);
 int kbase_pm_callback_runtime_init(struct kbase_device *kbdev);

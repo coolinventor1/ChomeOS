@@ -25,8 +25,6 @@
 #define MFG_DEBUG_SEL 0x170
 #define MFG_DEBUG_TOP 0x178
 #define BUS_IDLE_BIT 0x4
-#define MFG_TIMESTAMP 0x130
-#define TOP_TSVALUEB_EN 0x00000001
 
 struct mt_platform_context mt8195_platform_context = {
 	.num_pm_domains = NUM_PM_DOMAINS,
@@ -42,6 +40,8 @@ struct mt_platform_context mt8195_platform_context = {
 	.auto_suspend_delay = 50,
 	.mfg = {
 		.dts_node_name = "mediatek,mt8195-mfgcfg",
+		.reg_timestamp = 0x130,
+		.top_tsvalueb_en = 0x1,
 	},
 };
 
@@ -147,17 +147,6 @@ static void check_bus_idle(struct kbase_device *kbdev)
 	do {
 		val = readl(mfg->g_mfg_base + MFG_DEBUG_TOP);
 	} while ((val & BUS_IDLE_BIT) != BUS_IDLE_BIT);
-}
-
-static void enable_timestamp_register(struct kbase_device *kbdev)
-{
-	struct mt_platform_context *ctx = kbdev->platform_context;
-	struct mfg_base *mfg = &ctx->mfg;
-
-	/* MFG_TIMESTAMP (0x13fb_f130) bit [0:0]: TOP_TSVALUEB_EN,
-	 * write 1 into 0x13fb_f130 bit 0 to enable timestamp register
-	 */
-	writel(TOP_TSVALUEB_EN, mfg->g_mfg_base + MFG_TIMESTAMP);
 }
 
 static int kbase_pm_callback_power_on(struct kbase_device *kbdev)

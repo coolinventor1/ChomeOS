@@ -40,6 +40,8 @@ struct mt_platform_context mt8192_platform_context = {
 	.auto_suspend_delay = 50,
 	.mfg = {
 		.dts_node_name = "mediatek,mt8192-mfgcfg",
+		.reg_timestamp = 0x130,
+		.top_tsvalueb_en = 0x3,
 	},
 };
 
@@ -181,6 +183,8 @@ static int kbase_pm_callback_power_on(struct kbase_device *kbdev)
 			error);
 		return error;
 	}
+
+	enable_timestamp_register(kbdev);
 
 	mfg->is_powered = true;
 

@@ -8,16 +8,6 @@
 #include "mali_kbase_config_platform.h"
 #include "mali_kbase_runtime_pm.h"
 
-/* Definition for PMIC regulators */
-#define VSRAM_GPU_MAX_VOLT (1050000)	/* uV */
-#define VSRAM_GPU_MIN_VOLT (850000)	/* uV */
-#define VGPU_MAX_VOLT (950000)	/* uV */
-#define VGPU_MIN_VOLT (612500)	/* uV */
-
-#define MIN_VOLT_BIAS (100000)	/* uV */
-#define MAX_VOLT_BIAS (250000)	/* uV */
-#define VOLT_TOL (125)	/* uV */
-
 #define GPU_PD_NUM 2
 
 /* Definition for MFG registers */
@@ -27,29 +17,6 @@
 #define BUS_IDLE_BIT 0x4
 #define MFG_TIMESTAMP 0x130
 #define TOP_TSVALUEB_EN 0x3
-
-/**
- * Maximum frequency GPU will be clocked at. Given in kHz.
- * This must be specified as there is no default value.
- *
- * Attached value: number in kHz
- * Default value: NA
- */
-#define GPU_FREQ_KHZ_MAX (1000000)
-/**
- * Minimum frequency GPU will be clocked at. Given in kHz.
- * This must be specified as there is no default value.
- *
- * Attached value: number in kHz
- * Default value: NA
- */
-#define GPU_FREQ_KHZ_MIN (299000)
-/**
- * Autosuspend delay
- *
- * The delay time (in milliseconds) to be used for autosuspend
- */
-#define AUTO_SUSPEND_DELAY (50)
 
 struct mt_platform_context mt8186_platform_context = {
 	.gpu_pd_num = GPU_PD_NUM,
@@ -356,9 +323,9 @@ static int mali_mfgsys_init(struct kbase_device *kbdev)
 	}
 
 	for (i = 0; i < kbdev->nr_regulators; i++) {
-		volt = (i == 0) ? VGPU_MAX_VOLT : VSRAM_GPU_MAX_VOLT;
+		volt = (i == 0) ? ctx->vgpu_max_volt : ctx->vsram_gpu_max_volt;
 		err = regulator_set_voltage(kbdev->regulators[i],
-			volt, volt + VOLT_TOL);
+			volt, volt + ctx->volt_tol);
 		if (err < 0) {
 			dev_err(kbdev->dev,
 				"Regulator %d set voltage failed: %d\n",
@@ -429,7 +396,7 @@ static int platform_init(struct kbase_device *kbdev)
 
 	for (i = 0; i < kbdev->num_pm_domains; i++) {
 		pm_runtime_set_autosuspend_delay(kbdev->pm_domain_devs[i],
-						AUTO_SUSPEND_DELAY);
+						 ctx->auto_suspend_delay);
 		pm_runtime_use_autosuspend(kbdev->pm_domain_devs[i]);
 	}
 
@@ -439,10 +406,10 @@ static int platform_init(struct kbase_device *kbdev)
 		return err;
 	}
 
-	err = clk_set_rate(mfg->clks[pll].clk, GPU_FREQ_KHZ_MAX * 1000);
+	err = clk_set_rate(mfg->clks[pll].clk, ctx->gpu_freq_khz_max * 1000);
 	if (err) {
 		dev_err(kbdev->dev, "Failed to set clock %d kHz\n",
-			GPU_FREQ_KHZ_MAX);
+			ctx->gpu_freq_khz_max);
 		return err;
 	}
 

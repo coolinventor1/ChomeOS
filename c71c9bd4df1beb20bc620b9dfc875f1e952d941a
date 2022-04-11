@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "637f2a73_92df15c3",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-11T07:58:02Z",
+      "side": 1,
+      "message": "Could you confirm that this path is not entered before applying the patch?\nI think there is a relevant field in the report:\n  INPUT(1)[INPUT]\n    Field(0)\n      Logical(Digitizers.Finger)\n      Application(Digitizers.TouchPad)\n      Usage(3)\n        Digitizers.Confidence\n        Digitizers.TipSwitch\n        Digitizers.InRange\n      Logical Minimum(0)",
+      "revId": "c71c9bd4df1beb20bc620b9dfc875f1e952d941a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d2f90a6_015dae58",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 2

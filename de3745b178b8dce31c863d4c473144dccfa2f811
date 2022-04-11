@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8172b8ff_5cb831cc",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-11T21:01:21Z",
+      "side": 1,
+      "message": "I think neither `udelay()` and `try_wait_for_completion()` sleeps, at least to me it seems to be busy waiting.\nI wanted to make sure that the switch off command is actually sent out before the device suspends. Do we have some guarantees when it comes to work queues and suspend?\nI want to avoid a situation where we don\u0027t really send out the switch off, when the lid has been closed, and then only send the switch on after resume. I believe Elan\u0027s FW might rely on this switch really changing, though I will ask them to clarify.\nOr would you recommend using a separate works for the switch on and off?\nAnyway, I am just still wondering if it is possible that we may not actually switch the surface off before the suspend ends.",
+      "parentUuid": "a7f5e5e9_02f90942",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b0c2f4_1583ebdd",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-08T17:58:47Z",
       "side": 1,
       "message": "kasprintf()?",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c549fd_7dd083ef",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-11T21:01:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81b0c2f4_1583ebdd",
       "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba16d9bc_7f781d57",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-11T21:01:21Z",
+      "side": 1,
+      "message": "I thought `init_completion()` as in `mt_input_lid_event()` was enough. I will change it to `reinit*()` version so that the bug is removed.",
+      "parentUuid": "58f7e7e0_dc7601a5",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e66c1730_bb89217b",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1
@@ -82,6 +136,24 @@
       "writtenOn": "2022-04-08T17:58:47Z",
       "side": 1,
       "message": "factor out this block?",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceee9398_0bdd779c",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-11T21:01:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e66c1730_bb89217b",
       "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +171,24 @@
       "writtenOn": "2022-04-08T17:58:47Z",
       "side": 1,
       "message": "I\u0027d use more idiomatic static match table and dmi_check_system()",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd6969b_b5dd1529",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-11T21:01:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "47a86b8b_5168f741",
       "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c632be1_1c3ee645",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-11T21:01:21Z",
+      "side": 1,
+      "message": "I suppose not, works per device should be enough.",
+      "parentUuid": "80813d45_d394da45",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4992db8b_4dd42049",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1
@@ -139,6 +247,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70e27fb2_7d09ea9e",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-11T21:01:21Z",
+      "side": 1,
+      "message": "Just to make sure: should I create this handler even though there might be no users? Or should I perform DMI checks there?\nIt is fine with me, but it allows me to translate the input handler to an mt device. I know that currently only one device needs it and it won\u0027t be unplugged.\nIt just potentially saves me some iterating over a list of mt devices, guarding it to make sure everyone sees no new device is added in between etc, in case there are two devices needing it.\nAnother thing is that it seems that `struct hid_driver` does not have a callback for registering the hid submodule/subdriver and I wanted to avoid adding such a change or trying to figure out something like that during probe.\nI added one more patch and remodelled this one a little bit, but I am not sure it actually looks better in the area of input handler registration.",
+      "parentUuid": "4992db8b_4dd42049",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db831830_de1db0b6",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1
@@ -150,6 +276,24 @@
       "writtenOn": "2022-04-08T17:58:47Z",
       "side": 1,
       "message": "This code block can be factored out and shared with mt_suspend().",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de146fae_53b634d7",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2058,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-11T21:01:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db831830_de1db0b6",
       "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

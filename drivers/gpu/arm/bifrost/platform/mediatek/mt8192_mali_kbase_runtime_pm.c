@@ -27,22 +27,6 @@
 #define BUS_IDLE_BIT 0x4
 
 /**
- * Maximum frequency GPU will be clocked at. Given in kHz.
- * This must be specified as there is no default value.
- *
- * Attached value: number in kHz
- * Default value: NA
- */
-#define GPU_FREQ_KHZ_MAX (950000)
-/**
- * Minimum frequency GPU will be clocked at. Given in kHz.
- * This must be specified as there is no default value.
- *
- * Attached value: number in kHz
- * Default value: NA
- */
-#define GPU_FREQ_KHZ_MIN (358000)
-/**
  * Autosuspend delay
  *
  * The delay time (in milliseconds) to be used for autosuspend
@@ -58,6 +42,8 @@ struct mt_platform_context mt8192_platform_context = {
 	.min_volt_bias = 0,
 	.max_volt_bias = 250000,
 	.volt_tol = 125,
+	.gpu_freq_khz_min = 358000,
+	.gpu_freq_khz_max = 950000,
 };
 
 enum gpu_clk_idx {main, sub, mux, cg};
@@ -386,10 +372,10 @@ static int platform_init(struct kbase_device *kbdev)
 		return err;
 	}
 
-	err = clk_set_rate(mfg->clks[main].clk, GPU_FREQ_KHZ_MAX * 1000);
+	err = clk_set_rate(mfg->clks[main].clk, ctx->gpu_freq_khz_max * 1000);
 	if (err) {
 		dev_err(kbdev->dev, "Failed to set clock %d kHz\n",
-			GPU_FREQ_KHZ_MAX);
+			ctx->gpu_freq_khz_max);
 		return err;
 	}
 

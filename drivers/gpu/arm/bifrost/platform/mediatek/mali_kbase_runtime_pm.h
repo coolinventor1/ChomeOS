@@ -24,6 +24,8 @@
  *		   vsram-gpu. (in uV)
  *		   @min_volt_bias <= vsram - vgpu <= @max_volt_bias
  * @volt_tol: The voltage diff tolerance.
+ * @gpu_freq_khz_min: Minimum frequency GPU will be clocked at. (in kHz)
+ * @gpu_freq_khz_max: Maximum frequency GPU will be clocked at. (in kHz)
  */
 struct mt_hw_config {
 	/* Power domain */
@@ -40,6 +42,10 @@ struct mt_hw_config {
 	unsigned long min_volt_bias;
 	unsigned long max_volt_bias;
 	unsigned long volt_tol;
+
+	/* GPU frequency */
+	unsigned long gpu_freq_khz_min;
+	unsigned long gpu_freq_khz_max;
 };
 
 /**

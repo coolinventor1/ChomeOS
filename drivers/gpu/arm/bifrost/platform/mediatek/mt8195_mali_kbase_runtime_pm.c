@@ -29,22 +29,6 @@
 #define TOP_TSVALUEB_EN 0x00000001
 
 /**
- * Maximum frequency GPU will be clocked at. Given in kHz.
- * This must be specified as there is no default value.
- *
- * Attached value: number in kHz
- * Default value: NA
- */
-#define GPU_FREQ_KHZ_MAX (880000)
-/**
- * Minimum frequency GPU will be clocked at. Given in kHz.
- * This must be specified as there is no default value.
- *
- * Attached value: number in kHz
- * Default value: NA
- */
-#define GPU_FREQ_KHZ_MIN (390000)
-/**
  * Autosuspend delay
  *
  * The delay time (in milliseconds) to be used for autosuspend
@@ -61,6 +45,8 @@ const struct mt_hw_config mt8195_hw_config = {
 	.min_volt_bias = 0,
 	.max_volt_bias = 250000,
 	.volt_tol = 125,
+	.gpu_freq_khz_min = 390000,
+	.gpu_freq_khz_max = 880000,
 };
 
 struct mt_platform_context mt8195_platform_context = {
@@ -414,6 +400,7 @@ static int platform_init(struct kbase_device *kbdev)
 {
 	int err, i;
 	struct mt_platform_context *mfg = &mt8195_platform_context;
+	const struct mt_hw_config *cfg = mfg->config;
 
 	kbdev->platform_context = mfg;
 
@@ -433,10 +420,10 @@ static int platform_init(struct kbase_device *kbdev)
 		return err;
 	}
 
-	err = clk_set_rate(mfg->clks[pll].clk, GPU_FREQ_KHZ_MAX * 1000);
+	err = clk_set_rate(mfg->clks[pll].clk, cfg->gpu_freq_khz_max * 1000);
 	if (err) {
 		dev_err(kbdev->dev, "Failed to set clock %d kHz\n",
-			GPU_FREQ_KHZ_MAX);
+			cfg->gpu_freq_khz_max);
 		return err;
 	}
 

@@ -2163,13 +2163,7 @@ static bool svs_is_efuse_data_correct(struct svs_platform *svsp)
 	svsp->efuse_max /= sizeof(u32);
 	nvmem_cell_put(cell);
 
-	if (!svsp->efuse_parsing(svsp)) {
-		dev_err(svsp->dev, "cannot parse svs efuse\n");
-		kfree(svsp->efuse);
-		return false;
-	}
-
-	return true;
+	return svsp->efuse_parsing(svsp);
 }
 
 static struct device *svs_get_subsys_device(struct svs_platform *svsp,

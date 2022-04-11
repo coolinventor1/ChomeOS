@@ -49,6 +49,25 @@ void enable_timestamp_register(struct kbase_device *kbdev)
 	writel(cfg->top_tsvalueb_en, ctx->g_mfg_base + cfg->reg_mfg_timestamp);
 }
 
+void check_bus_idle(struct kbase_device *kbdev)
+{
+	struct mt_platform_context *ctx = kbdev->platform_context;
+	const struct mt_hw_config *cfg = ctx->config;
+	u32 val;
+
+	/* Set register MFG_QCHANNEL_CON bit [1:0] = 0x1 */
+	writel(0x1, ctx->g_mfg_base + cfg->reg_mfg_qchannel_con);
+
+	/* Set register MFG_DEBUG_SEL bit [7:0] = 0x3 */
+	writel(0x3, ctx->g_mfg_base + cfg->reg_mfg_debug_sel);
+
+	/* Poll register MFG_DEBUG_TOP bit 2 = 0x1 */
+	/* => 1 for bus idle, 0 for bus non-idle */
+	do {
+		val = readl(ctx->g_mfg_base + cfg->reg_mfg_debug_top);
+	} while ((val & cfg->bus_idle_bit) != cfg->bus_idle_bit);
+}
+
 void kbase_pm_domain_term(struct kbase_device *kbdev)
 {
 	int i;

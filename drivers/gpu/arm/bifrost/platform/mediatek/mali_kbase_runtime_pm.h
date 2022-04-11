@@ -15,7 +15,11 @@
  * @num_pm_domains: number of GPU power domains
  * @mfg_compatible_name: MFG compatible name in DT
  * @reg_mfg_timestamp: MFG_TIMESTAMP register address
+ * @reg_mfg_qchannel_con: MFG_QCHANNEL_CON register address
+ * @reg_mfg_debug_sel: MFG_DEBUG_SEL register address
+ * @reg_mfg_debug_top: MFG_DEBUG_TOP register address
  * @top_tsvalueb_en: MFG_TIMESTAMP enable bit
+ * @bus_idle_bit: bus idle checker bit
  * @vgpu_min_volt: Minimal required voltage for vgpu. (in uV)
  * @vgpu_max_volt: Maximal acceptable voltage for vgpu. (in uV)
  * @vsram_gpu_min_volt: Minimal required voltage for vsram-gpu. (in uV)
@@ -37,7 +41,11 @@ struct mt_hw_config {
 	/* MFG */
 	const char *mfg_compatible_name;
 	unsigned int reg_mfg_timestamp;
+	unsigned int reg_mfg_qchannel_con;
+	unsigned int reg_mfg_debug_sel;
+	unsigned int reg_mfg_debug_top;
 	unsigned int top_tsvalueb_en;
+	unsigned int bus_idle_bit;
 
 	/* Voltage configuration for PMIC regulators */
 	unsigned long vgpu_min_volt;
@@ -82,6 +90,7 @@ int map_mfg_base(struct mt_platform_context *ctx);
 void unmap_mfg_base(struct mt_platform_context *ctx);
 
 void enable_timestamp_register(struct kbase_device *kbdev);
+void check_bus_idle(struct kbase_device *kbdev);
 
 void kbase_pm_domain_term(struct kbase_device *kbdev);
 int kbase_pm_runtime_callback_init(struct kbase_device *kbdev);

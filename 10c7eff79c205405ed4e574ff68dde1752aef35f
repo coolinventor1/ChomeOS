@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7098c4ca_f0412030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-04-11T14:59:37Z",
+      "side": 1,
+      "message": "Hi Joseph, the next time you cherry pick to multiple kernel versions, make sure you use the same Change ID so gerrit can show this in the \"cherry picks\" section on the right side.",
+      "revId": "10c7eff79c205405ed4e574ff68dde1752aef35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

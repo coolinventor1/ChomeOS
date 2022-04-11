@@ -16,6 +16,24 @@
       "message": "This is a GFX patch, so it will need Sean (or another member from the GFX team to review).\n\nMy meta comment is: If you are running into conflicts while cherry-picking this, can you try picking the patches which introduced the conflicts?\n\nWe greatly prefer unmodified patches to those that have to be conflict-resolved.",
       "revId": "5c9195e04ffb6524cc1a073720a3a88145209b54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa067b2_75462122",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2022-04-11T15:46:00Z",
+      "side": 1,
+      "message": "Hello Prashant. I completely understand.\nBut the problem is, upstream driver has structural change compared to where we are in our tree. It will be kind of forklift/rebase effort.\n\nOn a highlevel, we need \nhttps://patchwork.freedesktop.org/series/97959/ -\u003e drm/dp: Move DisplayPort helpers into own module\nThat doesnt apply as is, so we need https://patchwork.freedesktop.org/series/92914/ -\u003e eDP: Support probing eDP panels dynamically instead of hardcoding\nThis doesnt apply as is -\u003e this needs picking too many patches",
+      "parentUuid": "4a88bf2f_44929ae2",
+      "revId": "5c9195e04ffb6524cc1a073720a3a88145209b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

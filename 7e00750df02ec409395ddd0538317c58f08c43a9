@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c60e052_45af6660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2022-04-11T15:46:00Z",
+      "side": 1,
+      "message": "Backport reason: \nUpstream driver has structural change compared to where we are in our tree. It will be kind of forklift/rebase effort.\n\nOn a highlevel, we need \nhttps://patchwork.freedesktop.org/series/97959/ -\u003e drm/dp: Move DisplayPort helpers into own module\nThat doesnt apply as is, so we need https://patchwork.freedesktop.org/series/92914/ -\u003e eDP: Support probing eDP panels dynamically instead of hardcoding\nThis doesnt apply as is -\u003e this needs picking too many patches\n\nRequesting approval for BACKPORT. Thank you.",
+      "revId": "7e00750df02ec409395ddd0538317c58f08c43a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

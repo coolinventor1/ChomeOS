@@ -2570,17 +2570,26 @@ int __hid_register_driver(struct hid_driver *hdrv, struct module *owner,
 	spin_lock_init(&hdrv->dyn_lock);
 
 	ret = driver_register(&hdrv->driver);
+	if (ret)
+		goto exit;
 
-	if (ret == 0)
-		bus_for_each_drv(&hid_bus_type, NULL, NULL,
-				 __hid_bus_driver_added);
+	ret = hdrv->init();
+	if (ret)
+		goto driver_unregister;
 
+	bus_for_each_drv(&hid_bus_type, NULL, NULL, __hid_bus_driver_added);
+
+driver_unregister:
+		driver_unregister(&hdrv->driver);
+exit:
 	return ret;
 }
 EXPORT_SYMBOL_GPL(__hid_register_driver);
 
 void hid_unregister_driver(struct hid_driver *hdrv)
 {
+	if (hdrv->term)
+		hdrv->term();
 	driver_unregister(&hdrv->driver);
 	hid_free_dynids(hdrv);
 

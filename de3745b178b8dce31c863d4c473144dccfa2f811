@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a8243a1_0014ef1b",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-12T20:51:39Z",
+      "side": 1,
+      "message": "I can just skip waiting and queue the work, so that closing is noticed as well when no suspend happens (for instance an external monitor is plugged in or a user simply reconfigures the power settings in such a manner).\nBut I don\u0027t really think we should assume that lid action will result in suspend/resume.\nOn the other hand this is obviously not safe in the case of immediately opening and closing the lid.\nElan confirmed that it not the switch surface alone that trigger recallibration, they need to observe switch off before.",
+      "parentUuid": "048d7aae_63d8e83f",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b0c2f4_1583ebdd",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1
@@ -295,6 +313,24 @@
       "side": 1,
       "message": "If you register the handler before hid driver itself (note - you are not forced to use module_hid_driver(mt_driver), you can have more elaborate module init/exit calls) you will be sure that the connect() will be called for each hid-device services by hid-multitouch so you would not need to iterate over lists - input core will do that for you and mt_input_lid_event() will be called for each relevant device for each EV_SW/SW_LID.",
       "parentUuid": "70e27fb2_7d09ea9e",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac8a931_817a13b1",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-12T20:51:39Z",
+      "side": 1,
+      "message": "I am a bit lost here; I think that `mt_input_lid_event()` is actually called for the input device that handles `EV_SW/SW_LID`, so that would be a lid device etc.\nSo is the connect function; it is called not for HID multitouch devices but for the input devices associated with the lid.",
+      "parentUuid": "c3d8e03e_99672ba4",
       "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

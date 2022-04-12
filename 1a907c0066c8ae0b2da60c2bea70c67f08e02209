@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ed2bfe_44cc98b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-04-12T20:31:08Z",
+      "side": 1,
+      "message": "Here\u0027s my updated CL, based on v5.15 and including all the missing trogdor devices.",
+      "revId": "1a907c0066c8ae0b2da60c2bea70c67f08e02209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

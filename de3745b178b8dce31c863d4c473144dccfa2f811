@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4c2dbad_73a78816",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-12T20:57:05Z",
+      "side": 1,
+      "message": "Yes, I think you are right that we should not rely on entering suspend. OK, so the solution then is to queue work on lid open/close and make sure that you flush (i.e. wait for current batch of works to complete) before executing suspend callback.",
+      "parentUuid": "9a8243a1_0014ef1b",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b0c2f4_1583ebdd",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1
@@ -331,6 +349,24 @@
       "side": 1,
       "message": "I am a bit lost here; I think that `mt_input_lid_event()` is actually called for the input device that handles `EV_SW/SW_LID`, so that would be a lid device etc.\nSo is the connect function; it is called not for HID multitouch devices but for the input devices associated with the lid.",
       "parentUuid": "c3d8e03e_99672ba4",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06139aaf_b76f1d94",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-12T20:57:05Z",
+      "side": 1,
+      "message": "Ugh, yes, you are right, I got lost in all the devices we are dealing with here. You indeed would need to iterate a list of affected touch devices.",
+      "parentUuid": "7ac8a931_817a13b1",
       "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

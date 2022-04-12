@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0409b15d_2be2fdb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2022-04-12T23:13:31Z",
+      "side": 1,
+      "message": "I still see the `cros_ec` keyboard device with this Kernel on. (The volume keys work, though.)",
+      "revId": "5496f01aaf1bb3b58baa086f36670fa32b3515f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

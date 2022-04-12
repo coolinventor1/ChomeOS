@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "442d8cb1_a008aa6d",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1492643
+      },
+      "writtenOn": "2022-04-12T05:43:53Z",
+      "side": 1,
+      "message": "This case is visited before applying the patch, so we lose MT_QUIRK_CONFIDENCE quirk",
+      "parentUuid": "637f2a73_92df15c3",
+      "revId": "c71c9bd4df1beb20bc620b9dfc875f1e952d941a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d2f90a6_015dae58",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 2

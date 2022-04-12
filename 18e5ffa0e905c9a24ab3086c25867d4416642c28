@@ -176,7 +176,7 @@
       "submitRequirement": {
         "name": "Review-Enforcement",
         "description": {
-          "value": "Two googlers using a trusted device must approve the change, see http://go/change-management-policy"
+          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval."
         },
         "applicabilityExpression": {
           "value": {

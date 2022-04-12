@@ -16,6 +16,24 @@
       "message": "I still see the `cros_ec` keyboard device with this Kernel on. (The volume keys work, though.)",
       "revId": "5496f01aaf1bb3b58baa086f36670fa32b3515f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6aae22c_df476329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289152
+      },
+      "writtenOn": "2022-04-12T23:36:01Z",
+      "side": 1,
+      "message": "Ah, I hadn\u0027t spotted that this was part of a pair of CLs. Using both together works great (no `cros_ec` keyboard, while volume \u0026 power keys and the lid sensor still work).",
+      "parentUuid": "0409b15d_2be2fdb2",
+      "revId": "5496f01aaf1bb3b58baa086f36670fa32b3515f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

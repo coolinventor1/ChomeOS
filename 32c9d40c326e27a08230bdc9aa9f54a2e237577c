@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df778ed_94382a6c",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mali_kbase_runtime_pm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-04-12T09:50:47Z",
+      "side": 1,
+      "message": "Having `kbase_` prefix for all functions would be better. You could rename them in a following CL.",
+      "revId": "32c9d40c326e27a08230bdc9aa9f54a2e237577c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "dry run",
       "revId": "2d3b5451096c26d1a5cf771f59e6e5d061173f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d340f71a_48a30583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-04-13T17:20:51Z",
+      "side": 1,
+      "message": "I have verified this patch with \n- HFP test to confirm that BQR works after adapter power cycle; and\n- bluetooth_AdapterSAHealth to confirm that there are no HCI command timeouts.\n\nThe patch was verified on both octopus/phaser (intel) and octopus/blooglet (realtek).",
+      "revId": "2d3b5451096c26d1a5cf771f59e6e5d061173f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb7d667_6e392207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158029
+      },
+      "writtenOn": "2022-04-13T22:17:45Z",
+      "side": 1,
+      "message": "This seems to be a way for a VFIO user to perform execute arbitrary ACPI methods.  I\u0027m not an ACPI or VFIO maintainer, but this seems unlikely to fly because the method may change the state of the device in a way the host kernel doesn\u0027t expect.\n\nFor example, if I were evaluating this purely from a PCI perspective, ignoring VFIO, running an arbitrary ACPI method might put the device in D3cold, it might turn off interrupts, it might turn off bus mastering, etc.  The PCI core assumes these things happen via PCI core interfaces, so if they happen via an ACPI interface that\u0027s invisible to the PCI core, those assumptions would be broken.\n\nI\u0027m sorry that this isn\u0027t very constructive feedback.  I think you would get more useful feedback by posting this to the kvm and linux-pm mailing lists (and maybe linux-pci as well) where Rafael Wysocki and Alex Williamson will see it.  Also include a sample user of this functionality so we can see how the pieces fit together.\n\nGiven the use case, maybe there would be a way to define a more restricted interface that could be implemented safely.",
+      "revId": "62d7586e6f45f14cf6035b6da341d79b7157a38d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

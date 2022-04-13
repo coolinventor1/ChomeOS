@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1f9897_b28672f4",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T20:18:11Z",
+      "side": 1,
+      "message": "I\u0027d be curious to see how well this will work if you queue many EV_SW/SW_LID events at once (maybe via a uinput test device?).",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf2c3952_c0a1b0cc",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T20:18:11Z",
+      "side": 1,
+      "message": "Not sure of this needs to be a quirks vs a private to hid-multitouch flag.",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263dccbe_94a920b9",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T20:18:11Z",
+      "side": 1,
+      "message": "Sorry, I do not quite understand this comment.",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68911f77_a0e52fff",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2054,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T20:18:11Z",
+      "side": 1,
+      "message": "I believe mt_latency_modify() is not called from atomic context anymore, so you do not need to schedule and wait here, you could set the mode directly.",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f02ece00_461cf3ee",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T20:18:11Z",
+      "side": 1,
+      "message": "I would do \"flush_workqueue(mt_mode_wq)\" to make sure we completed all transitions scheduled by on/off switch.",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

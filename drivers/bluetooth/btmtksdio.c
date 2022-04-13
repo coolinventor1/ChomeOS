@@ -363,6 +363,9 @@ static int btmtksdio_drv_pmctrl(struct btmtksdio_dev *bdev)
 	err = readx_poll_timeout(btmtksdio_drv_own_query, bdev, status,
 				 status & C_COM_DRV_OWN, 2000, 1000000);
 
+	if (err < 0)
+		bt_dev_err(bdev->hdev, "Cannot get ownership from device0");
+
 	if (!err && bdev->data->lp_mbox_supported &&
 	    test_bit(BTMTKSDIO_PATCH_ENABLED, &bdev->tx_state))
 		err = readx_poll_timeout(btmtksdio_drv_own_query_79xx, bdev,
@@ -373,7 +376,7 @@ out:
 	sdio_release_host(bdev->func);
 
 	if (err < 0)
-		bt_dev_err(bdev->hdev, "Cannot get ownership from device");
+		bt_dev_err(bdev->hdev, "Cannot get ownership from device1");
 
 	return err;
 }

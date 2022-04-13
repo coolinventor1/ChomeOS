@@ -261,6 +261,8 @@ static int mtk_ccifreq_probe(struct platform_device *pdev)
 	unsigned long rate, opp_volt;
 	int ret;
 
+	pr_err("Rex: %s,%d\n",__func__, __LINE__);
+
 	drv = devm_kzalloc(cci_dev, sizeof(*drv), GFP_KERNEL);
 	if (!drv)
 		return -ENOMEM;
@@ -380,6 +382,7 @@ static int mtk_ccifreq_probe(struct platform_device *pdev)
 		dev_err(cci_dev, "failed to register opp notifier: %d\n", ret);
 		goto out_remove_devfreq_device;
 	}
+	pr_err("Rex: %s,%d\n",__func__, __LINE__);
 	return 0;
 
 out_remove_devfreq_device:

@@ -54,7 +54,6 @@ struct mtk_cpu_dvfs_info {
 	int opp_cpu;
 	unsigned long opp_freq;
 	const struct mtk_cpufreq_platform_data *soc_data;
-	bool ccifreq_bound;
 };
 
 static struct platform_device *cpufreq_pdev;
@@ -175,28 +174,6 @@ static int mtk_cpufreq_set_voltage(struct mtk_cpu_dvfs_info *info, int vproc)
 	return ret;
 }
 
-static bool is_ccifreq_ready(struct mtk_cpu_dvfs_info *info)
-{
-	struct device_link *sup_link;
-
-	if (info->ccifreq_bound)
-		return true;
-
-	sup_link = device_link_add(info->cpu_dev, info->cci_dev,
-				   DL_FLAG_AUTOREMOVE_CONSUMER);
-	if (!sup_link) {
-		dev_err(info->cpu_dev, "cpu%d: sup_link is NULL\n", info->opp_cpu);
-		return false;
-	}
-
-	if (sup_link->supplier->links.status != DL_DEV_DRIVER_BOUND)
-		return false;
-
-	info->ccifreq_bound = true;
-
-	return true;
-}
-
 static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 				  unsigned int index)
 {
@@ -209,8 +186,10 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 	long freq_hz, old_freq_hz;
 	int vproc, old_vproc, inter_vproc, target_vproc, ret;
 
-	if (info->soc_data->ccifreq_supported && !is_ccifreq_ready(info))
-		return 0;
+	if (info->soc_data->ccifreq_supported && !info->cci_dev) {
+		pr_err("Rex: %s, %d ?????\n", __func__, __LINE__);
+		return 0;//-EINVALID;
+	}
 
 	inter_vproc = info->intermediate_voltage;
 
@@ -375,6 +354,39 @@ static struct device *of_get_cci(struct device *cpu_dev)
 	return &pdev->dev;
 }
 
+static int mtk_cpufreq_get_cci_dev(struct mtk_cpu_dvfs_info *info)
+{
+	struct device_link *sup_link;
+	struct device *cci_dev;
+
+	cci_dev = of_get_cci(info->cpu_dev);
+	if (IS_ERR_OR_NULL(cci_dev)) {
+		dev_err(info->cpu_dev,
+			"cpu%d: failed to get cci device\n", info->opp_cpu);
+		return -ENODEV;
+	}
+
+	sup_link = device_link_add(info->cpu_dev, cci_dev,
+				   DL_FLAG_AUTOREMOVE_CONSUMER);
+	if (!sup_link) {
+		dev_err(info->cpu_dev,
+			"cpu%d: sup_link is NULL\n", info->opp_cpu);
+		return -ENODEV;
+	}
+
+	if (sup_link->supplier->links.status != DL_DEV_DRIVER_BOUND) {
+		dev_err(info->cpu_dev,
+			"Rex: cpu%d: wait for cci probe done\n", info->opp_cpu);
+		return -EPROBE_DEFER;
+	}
+
+	dev_err(info->cpu_dev, "Rex: cpu%d: link status ok\n", info->opp_cpu);
+
+	info->cci_dev = cci_dev;
+
+	return 0;
+}
+
 static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 {
 	struct device *cpu_dev;
@@ -389,15 +401,10 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 	}
 	info->cpu_dev = cpu_dev;
 
-	info->ccifreq_bound = false;
 	if (info->soc_data->ccifreq_supported) {
-		info->cci_dev = of_get_cci(info->cpu_dev);
-		if (IS_ERR_OR_NULL(info->cci_dev)) {
-			ret = PTR_ERR(info->cci_dev);
-			dev_err(cpu_dev, "cpu%d: failed to get cci device\n",
-				cpu);
-			return -ENODEV;
-		}
+		ret = mtk_cpufreq_get_cci_dev(info);
+		if (ret)
+			return ret;
 	}
 
 	info->cpu_clk = clk_get(cpu_dev, "cpu");
@@ -621,6 +628,8 @@ static int mtk_cpufreq_probe(struct platform_device *pdev)
 	struct mtk_cpu_dvfs_info *info, *tmp;
 	int cpu, ret;
 
+	pr_err("Rex: %s,%d\n",__func__, __LINE__);
+
 	match = dev_get_platdata(&pdev->dev);
 	if (!match || !match->data) {
 		dev_err(&pdev->dev,
@@ -642,9 +651,9 @@ static int mtk_cpufreq_probe(struct platform_device *pdev)
 		info->soc_data = match->data;
 		ret = mtk_cpu_dvfs_info_init(info, cpu);
 		if (ret) {
-			dev_err(&pdev->dev,
-				"failed to initialize dvfs info for cpu%d\n",
-				cpu);
+			if (ret != -EPROBE_DEFER)
+				dev_err(&pdev->dev,
+					"failed to initialize dvfs info for cpu%d\n", cpu);
 			goto release_dvfs_info_list;
 		}
 
@@ -656,6 +665,8 @@ static int mtk_cpufreq_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "failed to register mtk cpufreq driver\n");
 		goto release_dvfs_info_list;
 	}
+
+	pr_err("Rex: %s,%d\n",__func__, __LINE__);
 
 	return 0;
 

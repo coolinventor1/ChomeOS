@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551b279a_2f65abd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-04-13T13:19:54Z",
+      "side": 1,
+      "message": "BACKPORT: UPSTREAM:",
+      "revId": "2ced9767a506da2d07f34fefce6bbc4d4adf6ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709c1f49_429dc6f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-04-13T13:19:54Z",
+      "side": 1,
+      "message": "BUG and TEST",
+      "revId": "2ced9767a506da2d07f34fefce6bbc4d4adf6ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97fe6292_328bbbbb",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5044,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-04-13T13:19:54Z",
+      "side": 1,
+      "message": "I see that in upstream this line was left as is (https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/commit/?id\u003d5b6547ed97f4f5dfc23f8e3970af6d11d7b7ed7e)\n\nWas this difference due 5.4 backport or it is just earlier version of the patch?",
+      "revId": "2ced9767a506da2d07f34fefce6bbc4d4adf6ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -33,6 +33,7 @@ struct mfg_base {
  *				@min_volt_bias <= vsram - vgpu <= @max_volt_bias
  * @gpu_freq_khz_min:		Minimum frequency GPU will be clocked at. (in kHz)
  * @gpu_freq_khz_max:		Maximum frequency GPU will be clocked at. (in kHz)
+ * @auto_suspend_delay:		The delay time to be used for auto-suspend. (in ms)
  * @mfg:			The MFG structure.
  */
 struct mt_platform_context {
@@ -51,6 +52,9 @@ struct mt_platform_context {
 	/* GPU frequency */
 	unsigned long gpu_freq_khz_min;
 	unsigned long gpu_freq_khz_max;
+
+	/* Auto-suspend */
+	unsigned long auto_suspend_delay;
 
 	/* MFG */
 	struct mfg_base mfg;

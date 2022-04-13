@@ -26,13 +26,6 @@
 #define MFG_DEBUG_TOP 0x178
 #define BUS_IDLE_BIT 0x4
 
-/**
- * Autosuspend delay
- *
- * The delay time (in milliseconds) to be used for autosuspend
- */
-#define AUTO_SUSPEND_DELAY (100)
-
 struct mt_platform_context mt8192_platform_context = {
 	.gpu_pd_num = GPU_PD_NUM,
 	.vgpu_min_volt = 562500,
@@ -44,6 +37,7 @@ struct mt_platform_context mt8192_platform_context = {
 	.volt_tol = 125,
 	.gpu_freq_khz_min = 358000,
 	.gpu_freq_khz_max = 950000,
+	.auto_suspend_delay = 50,
 };
 
 enum gpu_clk_idx {main, sub, mux, cg};
@@ -362,7 +356,8 @@ static int platform_init(struct kbase_device *kbdev)
 		return err;
 
 	for (i = 0; i < kbdev->num_pm_domains; i++) {
-		pm_runtime_set_autosuspend_delay(kbdev->pm_domain_devs[i], 50);
+		pm_runtime_set_autosuspend_delay(kbdev->pm_domain_devs[i],
+						 ctx->auto_suspend_delay);
 		pm_runtime_use_autosuspend(kbdev->pm_domain_devs[i]);
 	}
 

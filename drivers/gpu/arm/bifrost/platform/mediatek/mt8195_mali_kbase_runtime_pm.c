@@ -28,13 +28,6 @@
 #define MFG_TIMESTAMP 0x130
 #define TOP_TSVALUEB_EN 0x00000001
 
-/**
- * Autosuspend delay
- *
- * The delay time (in milliseconds) to be used for autosuspend
- */
-#define AUTO_SUSPEND_DELAY (50)
-
 struct mt_platform_context mt8195_platform_context = {
 	.gpu_pd_num = GPU_PD_NUM,
 	.vgpu_min_volt = 625000,
@@ -46,6 +39,7 @@ struct mt_platform_context mt8195_platform_context = {
 	.volt_tol = 125,
 	.gpu_freq_khz_min = 390000,
 	.gpu_freq_khz_max = 880000,
+	.auto_suspend_delay = 50,
 };
 
 enum gpu_clk_idx {mux, pll, main, sub, cg};
@@ -410,7 +404,7 @@ static int platform_init(struct kbase_device *kbdev)
 
 	for (i = 0; i < kbdev->num_pm_domains; i++) {
 		pm_runtime_set_autosuspend_delay(kbdev->pm_domain_devs[i],
-						AUTO_SUSPEND_DELAY);
+						 ctx->auto_suspend_delay);
 		pm_runtime_use_autosuspend(kbdev->pm_domain_devs[i]);
 	}
 

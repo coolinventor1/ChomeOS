@@ -26,6 +26,7 @@
  * @volt_tol: The voltage diff tolerance.
  * @gpu_freq_khz_min: Minimum frequency GPU will be clocked at. (in kHz)
  * @gpu_freq_khz_max: Maximum frequency GPU will be clocked at. (in kHz)
+ * @auto_suspend_delay: The delay time to be used for auto-suspend. (in ms)
  */
 struct mt_hw_config {
 	/* Power domain */
@@ -46,6 +47,9 @@ struct mt_hw_config {
 	/* GPU frequency */
 	unsigned long gpu_freq_khz_min;
 	unsigned long gpu_freq_khz_max;
+
+	/* Auto-suspend */
+	unsigned long auto_suspend_delay;
 };
 
 /**

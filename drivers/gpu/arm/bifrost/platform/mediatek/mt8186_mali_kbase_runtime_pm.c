@@ -18,13 +18,6 @@
 #define MFG_TIMESTAMP 0x130
 #define TOP_TSVALUEB_EN 0x3
 
-/**
- * Autosuspend delay
- *
- * The delay time (in milliseconds) to be used for autosuspend
- */
-#define AUTO_SUSPEND_DELAY (50)
-
 const struct mt_hw_config mt8186_hw_config = {
 	.num_pm_domains = NUM_PM_DOMAINS,
 	.mfg_compatible_name = "mediatek,mt8186-mfgsys",
@@ -37,6 +30,7 @@ const struct mt_hw_config mt8186_hw_config = {
 	.volt_tol = 125,
 	.gpu_freq_khz_min = 299000,
 	.gpu_freq_khz_max = 1000000,
+	.auto_suspend_delay = 50,
 };
 
 struct mt_platform_context mt8186_platform_context = {
@@ -402,7 +396,7 @@ static int platform_init(struct kbase_device *kbdev)
 
 	for (i = 0; i < kbdev->num_pm_domains; i++) {
 		pm_runtime_set_autosuspend_delay(kbdev->pm_domain_devs[i],
-						AUTO_SUSPEND_DELAY);
+						 cfg->auto_suspend_delay);
 		pm_runtime_use_autosuspend(kbdev->pm_domain_devs[i]);
 	}
 

@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5db169f2_967d70e5",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T20:27:49Z",
+      "side": 1,
+      "message": "I want to make sure that queued \"lid close - switch off\" action is complete before we suspend the device.\n\nBy the way, will the firmware react properly if on lid open we first issue \"switch off\", and then immediately \"switch on\" to trigger recalibration? So we do not need to deal with multiple works?",
+      "parentUuid": "ef3e1aac_73ef1a47",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b0c2f4_1583ebdd",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1
@@ -439,6 +457,24 @@
       "side": 1,
       "message": "So would you rather I switch back to the handler per hid multitouch device?",
       "parentUuid": "06139aaf_b76f1d94",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a53b00_76a59068",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-13T20:27:49Z",
+      "side": 1,
+      "message": "No, I think the way you have it now is how it should be.",
+      "parentUuid": "0fc19830_cbbf0223",
       "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

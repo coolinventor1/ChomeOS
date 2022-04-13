@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f72ba5_cb8b75e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-04-13T00:55:21Z",
+      "side": 1,
+      "message": "For the FROMGIT patches, please re-upload as UPSTREAM.\n\nAdditionally, please rebase such that the CHROMIUM patches are on top of the UPSTREAM ones.",
+      "revId": "269056cfc7cb3308691d41db355e11bf9b24f307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "I think it would make more sense to add the fields in each CL that migrates one part of the PM code. That way everything is tied together: it\u0027s clear what fields are used where, and where the constants were migrated from. This also avoids a situation where we end up with incomplete cherry-picks.",
       "revId": "eacc6bbf5319d89bd00b77f6d4ef4f0ebd52cfc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c8ff8d_5cf27e0b",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mali_kbase_runtime_pm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-04-13T12:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c47bf91_41af87bc",
+      "revId": "eacc6bbf5319d89bd00b77f6d4ef4f0ebd52cfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

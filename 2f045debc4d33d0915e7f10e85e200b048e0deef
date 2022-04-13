@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e8c4a4_e7ac611f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-04-13T06:51:05Z",
+      "side": 1,
+      "message": "will upstream after series \"Input: cros-ec-keyb: Don\u0027t register keyboard if doesn\u0027t exist\".",
+      "revId": "2f045debc4d33d0915e7f10e85e200b048e0deef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

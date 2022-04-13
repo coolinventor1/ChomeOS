@@ -50,6 +50,24 @@
       "message": "I see that in upstream this line was left as is (https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/commit/?id\u003d5b6547ed97f4f5dfc23f8e3970af6d11d7b7ed7e)\n\nWas this difference due 5.4 backport or it is just earlier version of the patch?",
       "revId": "2ced9767a506da2d07f34fefce6bbc4d4adf6ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3225ff_9212b8a8",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5044,
+      "author": {
+        "id": 1513487
+      },
+      "writtenOn": "2022-04-13T13:43:01Z",
+      "side": 1,
+      "message": "You are correct. Thanks for finding this. This line was in the original version of the patch we got from Peter and is what I used for my testing with 5.4. It\u0027s not a change specific to 5.4. The CL I posted here for 5.10:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3537608\n\nis verbatim what Peter posted and includes this change. So, I guess Peter decided not to include that line? This is less than ideal in my view because now I believe that for full certainty we would want to re-run the GtsMediaTest cases. I  asked Matt and he told me that Atlas kernelnext is now 5.10 so I figured it was not useful to do more 5.4 testing anyway.",
+      "parentUuid": "97fe6292_328bbbbb",
+      "revId": "2ced9767a506da2d07f34fefce6bbc4d4adf6ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

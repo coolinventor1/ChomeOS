@@ -88,6 +88,24 @@
       "parentUuid": "06487b5d_619d6a69",
       "revId": "ae88d8e3e748241afd4ceff970b6569597b76728",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e6aa65_8ca37470",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2022-04-13T02:47:44Z",
+      "side": 1,
+      "message": "\"UPSTREAM: firmware: cs_dsp: Add offset to cs_dsp read/write\" should be the next commit to merge.",
+      "parentUuid": "f7b43273_b7a4e84f",
+      "revId": "ae88d8e3e748241afd4ceff970b6569597b76728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

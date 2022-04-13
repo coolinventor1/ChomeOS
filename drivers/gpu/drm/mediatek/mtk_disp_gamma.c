@@ -53,25 +53,37 @@ void mtk_gamma_clk_disable(struct device *dev)
 	clk_disable_unprepare(gamma->clk);
 }
 
-void mtk_gamma_set_common(void __iomem *regs, struct drm_crtc_state *state)
+void mtk_gamma_set_common(void __iomem *regs, struct drm_color_lut *lut_data)
 {
 	unsigned int i, reg;
 	struct drm_color_lut *lut;
 	void __iomem *lut_base;
 	u32 word;
 
-	if (state->gamma_lut) {
+	if (lut_data) {
 		reg = readl(regs + DISP_GAMMA_CFG);
 		reg = reg | GAMMA_LUT_EN;
 		writel(reg, regs + DISP_GAMMA_CFG);
 		lut_base = regs + DISP_GAMMA_LUT;
-		lut = (struct drm_color_lut *)state->gamma_lut->data;
+		lut = lut_data;
 		for (i = 0; i < MTK_LUT_SIZE; i++) {
 			word = (((lut[i].red >> 6) & LUT_10BIT_MASK) << 20) +
 				(((lut[i].green >> 6) & LUT_10BIT_MASK) << 10) +
 				((lut[i].blue >> 6) & LUT_10BIT_MASK);
+
+			pr_info("%s lut %03d  0x%08X {.red = 0x%04X, .green = 0x%04X, .blue = 0x%04X},\n",
+				__func__,
+				i,
+				word,
+				lut[i].red,
+				lut[i].green,
+				lut[i].blue);
 			writel(word, (lut_base + i * 4));
 		}
+	} else {
+		reg = readl(regs + DISP_GAMMA_CFG);
+		reg = reg & ~GAMMA_LUT_EN;
+		writel(reg, regs + DISP_GAMMA_CFG);
 	}
 }
 
@@ -79,7 +91,8 @@ void mtk_gamma_set(struct device *dev, struct drm_crtc_state *state)
 {
 	struct mtk_disp_gamma *gamma = dev_get_drvdata(dev);
 
-	mtk_gamma_set_common(gamma->regs, state);
+	if (state->gamma_lut)
+		mtk_gamma_set_common(gamma->regs, state->gamma_lut->data);
 }
 
 void mtk_gamma_config(struct device *dev, unsigned int w,

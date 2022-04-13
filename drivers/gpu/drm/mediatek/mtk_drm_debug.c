@@ -19,9 +19,13 @@
 #include <video/videomode.h>
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_debug.h"
+#include "mtk_drm_crtc.h"
+#include "mtk_disp_drv.h"
 
 #define BUF_SIZE 4096
 #define MAX_BUF 50
+
+struct drm_color_lut gamma_lut[MTK_LUT_SIZE];
 
 #define MTK_DRM_DBG_CHK_PTR(ptr, msg)			\
 	if (unlikely(!ptr)) {				\
@@ -357,6 +361,26 @@ static void mtk_drm_dbg_set_ovl_bg_clr(u32 clr)
 	mtk_drm_dbg_ovl_reset(0);
 }
 
+static void mtk_drm_dbg_set_gamma_enable(u32 gamma_en)
+{
+	struct mtk_drm_dbg_table *table;
+	void __iomem *reg_va;
+	struct drm_color_lut *lut_data = NULL;
+
+	table = mtk_drm_dbg_find_comp("disp_gamma0");
+	if (!table || !table->reg_va)
+		return;
+
+	reg_va = table->reg_va;
+
+	mtk_drm_dbg("set gamma enable 0x%X\n", gamma_en);
+
+	if (gamma_en)
+		lut_data = &gamma_lut[0];
+
+	mtk_gamma_set_common(reg_va, lut_data);
+}
+
 static struct mtk_drm_dbg_buf_info *mtk_drm_dbg_find_buf_with(dma_addr_t dma_addr)
 {
 	u32 idx;
@@ -538,6 +562,14 @@ static int mtk_drm_dbg_process_cmd(char *cmd)
 		DDP_STR_CONVERT(&p, &clr, uint, goto errcode);
 
 		mtk_drm_dbg_set_ovl_bg_clr(clr);
+
+	} else if (strncmp(opt, "force_gamma:", 12) == 0) {
+		char *p = (char *)opt + 12;
+		u32 gamma_en = 0;
+
+		DDP_STR_CONVERT(&p, &gamma_en, uint, goto errcode);
+
+		mtk_drm_dbg_set_gamma_enable(gamma_en);
 
 	} else {
 		goto errcode;

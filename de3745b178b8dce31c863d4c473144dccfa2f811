@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9713e8f8_fe1e83f7",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-13T22:46:35Z",
+      "side": 1,
+      "message": "I believe it should react prperly, at least from what I understand the touchpad just needs to be able to notice that the switch value changed.\nWould you rather just keep the surface switch on when the lid is closed?\nOr try to switch it off, but don\u0027t care about the actual result?\n\nI suppose there should be no harm in associating opening the lid with issuing A\u003d[latency\u003dnormal \u0026 switch\u003doff] and then B[latency\u003dnormal \u0026 switch\u003don]. And since the resume is [switch\u003don \u0026 latency\u003dnormal], it can be sent before both A \u0026 B or  after A and before B or after both A \u0026 B.",
+      "parentUuid": "5db169f2_967d70e5",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b0c2f4_1583ebdd",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1

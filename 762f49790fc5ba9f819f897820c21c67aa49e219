@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e0ee95e_77ccf2e2",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-13T22:46:35Z",
+      "side": 1,
+      "message": "Ack, I will try and let you know.",
+      "parentUuid": "6a1f9897_b28672f4",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf2c3952_c0a1b0cc",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 3
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbe24841_d312ed32",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-13T22:46:35Z",
+      "side": 1,
+      "message": "A completely new field in `struct mt_device` or some other structure? Or do you mean something that is already implemented?",
+      "parentUuid": "cf2c3952_c0a1b0cc",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "263dccbe_94a920b9",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 3
@@ -48,6 +84,24 @@
       "writtenOn": "2022-04-13T20:18:11Z",
       "side": 1,
       "message": "Sorry, I do not quite understand this comment.",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "372f43a6_0a69653f",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-13T22:46:35Z",
+      "side": 1,
+      "message": "Ack.\nI think I stopped writing in the middle and did not revisit my comment.",
+      "parentUuid": "263dccbe_94a920b9",
       "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f492101_c08590d9",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2054,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-13T22:46:35Z",
+      "side": 1,
+      "message": "I want to use the worker as a means to make sure the order of operations is preserved:\n\n```\nmt_input_lid_event():\n\nspin_lock(\u0026td-\u003emode_lock);\nif (td-\u003eswitch_on !\u003d !value) {\n  td-\u003eswitch_on \u003d !value;\n  /* Enqueue the request only if the opposite\n   * change has already been applied.\n   */\n  if (td-\u003ecur_switch_on !\u003d td-\u003eswitch_on)\n    change \u003d true;\n  }\nspin_unlock(\u0026td-\u003emode_lock);\n\n// so even suspend work sees new switch_on value\n// Even if by any chance the suspend goes in there, it affects only the latency part:\n\nmt_suspend() -\u003e mt_latency_modify():\n\nspin_lock(\u0026td-\u003emode_lock);\nif (td-\u003elatency_high !\u003d latency) {\n\ttd-\u003elatency_high \u003d latency;\n\tchange \u003d true;\n}\nspin_unlock(\u0026td-\u003emode_lock);\n\n```\n\nI believe that if `mt_suspend()` issued `mt_set_modes()` on its own the following scenario could happen when closing the lid:\n\n1. mt_input_lid_event() is started first.\n2. mt_suspend() is started.\n3. mt_suspend() takes mode lock, reads switch_on\u003d1 and sets latency\u003dhigh, releases the lock.\n...\n4. mt_input_lid_event() takes mode lock and sets switch_on\u003d0, releases the lock.\n...\n5. mt_suspend() issues mt_set_modes()...\n...\n6. mt_input_lid_event() enqueues the work\n7. worker/queue starts processing the lid close/switch off work\n8. worker/queue reads that switch_on\u003d0 \u0026 latency\u003dhigh\n9. worker sends the feature report with switch_on\u003d0 \u0026 latency\u003dhigh\n10. I2C write initiated by worker starts and then finishes\n...\n11. mt_set_modes() (issued by mt_suspend()) sends the feature report with switch_on\u003d1...\n\nWhich will trigger calibration prematurely, before resuming/opening the lid.\n\nUsing a third party lets me not to worry about such scenarios as even if:\n1. mt_input_lid_event() sets switch_on\u003d0\n2. mt_suspend() sets latency\u003dhigh\n3. mt_suspend() queues its work\n4. mt_input_lid_event() queues its work\n\nThe worker should still read the correct switch_on and latency values, the same report will be sent twice, but it should not do any harm.\n\nIf you know my made up scenarios are impossible, please let me know :)",
+      "parentUuid": "68911f77_a0e52fff",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f02ece00_461cf3ee",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 3
@@ -82,6 +154,24 @@
       "writtenOn": "2022-04-13T20:18:11Z",
       "side": 1,
       "message": "I would do \"flush_workqueue(mt_mode_wq)\" to make sure we completed all transitions scheduled by on/off switch.",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27755f3_9e6e511c",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-13T22:46:35Z",
+      "side": 1,
+      "message": "Can we be sure that mt_suspend() will be never called before mt_input_lid_event()?\nIt seems reasonable since suspend is actually triggered by the user space, so the event must have been passed by some other (evdev?) input handler, but I am basing rather on my beliefs regarding runtime, whereas maybe there is some solid proof that switch off work will never be enqueued once mt_suspend() started.",
+      "parentUuid": "f02ece00_461cf3ee",
       "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

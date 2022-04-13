@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef3e1aac_73ef1a47",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-13T10:15:12Z",
+      "side": 1,
+      "message": "So isn\u0027t enqueueing the suspend/latency work and waiting for it to complete enough? I would assume that since `switch_on` change means lid action and it leads to enqueueing a work, then if suspend does that as well the order should be granted, right? Either way, I would expect the kernel thread to have read the updated `switch_on` value and since it is a single thread per queue, the handlers should not be interleaved, should they?\nThe only case is if we enqueue the lid close action after suspend, but I suspect it is unlikely and worst case scenario we will just switch the surface off and on during somewhere around resuming.",
+      "parentUuid": "c4c2dbad_73a78816",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b0c2f4_1583ebdd",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "I thought `init_completion()` as in `mt_input_lid_event()` was enough. I will change it to `reinit*()` version so that the bug is removed.",
       "parentUuid": "58f7e7e0_dc7601a5",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e77efe_8014b292",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-13T10:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba16d9bc_7f781d57",
       "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -282,6 +318,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa85ee1d_c912f857",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-13T10:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c632be1_1c3ee645",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4992db8b_4dd42049",
@@ -367,6 +421,24 @@
       "side": 1,
       "message": "Ugh, yes, you are right, I got lost in all the devices we are dealing with here. You indeed would need to iterate a list of affected touch devices.",
       "parentUuid": "7ac8a931_817a13b1",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc19830_cbbf0223",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-13T10:15:12Z",
+      "side": 1,
+      "message": "So would you rather I switch back to the handler per hid multitouch device?",
+      "parentUuid": "06139aaf_b76f1d94",
       "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

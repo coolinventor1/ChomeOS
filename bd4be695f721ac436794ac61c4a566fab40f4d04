@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92020cae_278b5b25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-04-14T16:29:03Z",
+      "side": 1,
+      "message": "These config changes are being updated with this CL:\n\nhttp://go/crrv/c/3587208\n\nPlease make sure to run \"$ chromeos/scripts/kernelconfig olddefconfig\" to update the configs using the splitconfig scripts after any changes.",
+      "revId": "bd4be695f721ac436794ac61c4a566fab40f4d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

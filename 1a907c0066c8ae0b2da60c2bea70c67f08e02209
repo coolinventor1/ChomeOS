@@ -164,6 +164,30 @@
       },
       "revId": "1a907c0066c8ae0b2da60c2bea70c67f08e02209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8efca68e_a23534a9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-04-14T17:08:52Z",
+      "side": 1,
+      "message": "oops, no, it is there.",
+      "parentUuid": "9b38102b_ac1e3142",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "1a907c0066c8ae0b2da60c2bea70c67f08e02209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -54,6 +54,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3f2d1a_e145223d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-04-14T17:02:27Z",
+      "side": 1,
+      "message": "It ",
+      "revId": "1a907c0066c8ae0b2da60c2bea70c67f08e02209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "838ef660_9e7196a3",
@@ -114,6 +131,30 @@
       "writtenOn": "2022-04-14T16:59:01Z",
       "side": 1,
       "message": "I see that sc7180-trogdor-coachz.dtsi (already checked in) also has this include. Is that a mistake?",
+      "parentUuid": "2b5350fc_2b50922f",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "1a907c0066c8ae0b2da60c2bea70c67f08e02209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23aca4b_36ade692",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-04-14T17:02:27Z",
+      "side": 1,
+      "message": "Yeah, it should fail. If it\u0027s not failing then I\u0027m assuming you\u0027re not building what you thought you were building?\n\nThe problem is that in this patch you\u0027re not targeting _upstream_. You\u0027re targeting chromeos-5.15. That file _does_ exist in chromeos-5.15. ...but it doesn\u0027t exist in upstream. What you need to do is:\n\n* check out upstream. Ideally the Qualcomm tree\u0027s for-next (git://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git)\n* You should see that the file isn\u0027t there upstream.\n* You\u0027ll want to post patches upstream against the upstream tree.\n* Then, you\u0027ll pick them fromlist to chromeos-5.15\n* Then, in a patch atop this one, you\u0027d add a CHROMIUM patch adding the extra #include and anything else we have downstream that doesn\u0027t work yet upstream.",
       "parentUuid": "2b5350fc_2b50922f",
       "range": {
         "startLine": 16,

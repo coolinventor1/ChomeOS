@@ -206,6 +206,24 @@
       "parentUuid": "64456730_8f477623",
       "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffcc1b0b_5c25730a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-04-14T14:37:29Z",
+      "side": 1,
+      "message": "That should only apply for non-upstream patches; everything upstream will be picked up automatically. Patches should still be applied to later kernel branches if applicable, though. In this case, that is not necessary, because the patch was integrated in v5.14 and is therefore already present in chromeos-5.15.",
+      "parentUuid": "64456730_8f477623",
+      "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

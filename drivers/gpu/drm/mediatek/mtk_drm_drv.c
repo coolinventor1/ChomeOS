@@ -31,6 +31,7 @@
 #include "mtk_ddp_comp.h"
 #include "mtk_drm_drv.h"
 #include "mtk_gem.h"
+#include "mtk_drm_debug.h"
 
 #define DRIVER_NAME "mediatek"
 #define DRIVER_DESC "Mediatek SoC DRM"
@@ -1274,6 +1275,8 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		ret = -ENODEV;
 		goto err_node;
 	}
+
+	mtk_drm_dbg_init(pdev);
 
 	pm_runtime_enable(dev);
 

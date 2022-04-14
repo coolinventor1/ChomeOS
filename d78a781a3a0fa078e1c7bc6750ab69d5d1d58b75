@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b7e602_4c4eeeeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-04-14T01:22:23Z",
+      "side": 1,
+      "message": "Sorry, looks like I missed this one somehow. LGTM!",
+      "revId": "d78a781a3a0fa078e1c7bc6750ab69d5d1d58b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17f9446_5610523c",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-04-14T01:22:23Z",
+      "side": 1,
+      "message": "nit: stray empty line?",
+      "revId": "d78a781a3a0fa078e1c7bc6750ab69d5d1d58b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

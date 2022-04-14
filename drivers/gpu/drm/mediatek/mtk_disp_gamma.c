@@ -54,7 +54,7 @@ void mtk_gamma_clk_disable(struct device *dev)
 	clk_disable_unprepare(gamma->clk);
 }
 
-void mtk_gamma_set_common(void __iomem *regs, struct drm_crtc_state *state, bool lut_diff)
+void mtk_gamma_set_common(void __iomem *regs, struct drm_color_lut *lut_data)
 {
 	unsigned int i, reg;
 	struct drm_color_lut *lut;
@@ -62,29 +62,33 @@ void mtk_gamma_set_common(void __iomem *regs, struct drm_crtc_state *state, bool
 	u32 word;
 	u32 diff[3] = {0};
 
-	if (state->gamma_lut) {
+	if (lut_data) {
 		reg = readl(regs + DISP_GAMMA_CFG);
 		reg = reg | GAMMA_LUT_EN;
 		writel(reg, regs + DISP_GAMMA_CFG);
 		lut_base = regs + DISP_GAMMA_LUT;
-		lut = (struct drm_color_lut *)state->gamma_lut->data;
+		lut = lut_data;
 		for (i = 0; i < MTK_LUT_SIZE; i++) {
+			word = (((lut[i].red >> 6) & LUT_10BIT_MASK) << 20) +
+				(((lut[i].green >> 6) & LUT_10BIT_MASK) << 10) +
+				((lut[i].blue >> 6) & LUT_10BIT_MASK);
 
-			if (!lut_diff || (i % 2 == 0)) {
-				word = (((lut[i].red >> 6) & LUT_10BIT_MASK) << 20) +
-					(((lut[i].green >> 6) & LUT_10BIT_MASK) << 10) +
-					((lut[i].blue >> 6) & LUT_10BIT_MASK);
-			} else {
-				diff[0] = (lut[i].red >> 6) - (lut[i - 1].red >> 6);
-				diff[1] = (lut[i].green >> 6) - (lut[i - 1].green >> 6);
-				diff[2] = (lut[i].blue >> 6) - (lut[i - 1].blue >> 6);
-
-				word = ((diff[0] & LUT_10BIT_MASK) << 20) +
-					((diff[1] & LUT_10BIT_MASK) << 10) +
-					(diff[2] & LUT_10BIT_MASK);
-			}
+			pr_info("%s lut %03d 0x%08X %04d %04d %04d {.red = 0x%04X, .green = 0x%04X, .blue = 0x%04X},\n",
+				__func__,
+				i,
+				word,
+				(lut[i].red >> 6),
+				(lut[i].green >> 6),
+				(lut[i].blue >> 6),
+				lut[i].red,
+				lut[i].green,
+				lut[i].blue);
 			writel(word, (lut_base + i * 4));
 		}
+	} else {
+		reg = readl(regs + DISP_GAMMA_CFG);
+		reg = reg & ~GAMMA_LUT_EN;
+		writel(reg, regs + DISP_GAMMA_CFG);
 	}
 }
 
@@ -96,7 +100,8 @@ void mtk_gamma_set(struct device *dev, struct drm_crtc_state *state)
 	if (gamma->data)
 		lut_diff = gamma->data->lut_diff;
 
-	mtk_gamma_set_common(gamma->regs, state, lut_diff);
+	if (state->gamma_lut)
+		mtk_gamma_set_common(gamma->regs, state->gamma_lut->data);
 }
 
 void mtk_gamma_config(struct device *dev, unsigned int w,
@@ -105,7 +110,7 @@ void mtk_gamma_config(struct device *dev, unsigned int w,
 {
 	struct mtk_disp_gamma *gamma = dev_get_drvdata(dev);
 
-	mtk_ddp_write(cmdq_pkt, h << 16 | w, &gamma->cmdq_reg, gamma->regs,
+	mtk_ddp_write(cmdq_pkt, w << 16 | h, &gamma->cmdq_reg, gamma->regs,
 		      DISP_GAMMA_SIZE);
 	if (gamma->data && gamma->data->has_dither)
 		mtk_dither_set_common(gamma->regs, &gamma->cmdq_reg, bpc,

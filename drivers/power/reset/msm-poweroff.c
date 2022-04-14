@@ -14,6 +14,16 @@
 #include <linux/pm.h>
 
 static void __iomem *msm_ps_hold;
+
+void __iomem *msm_reset_debug;
+EXPORT_SYMBOL_GPL(msm_reset_debug);
+
+static void __iomem *kaslr_imem_addr;
+
+#ifdef CONFIG_POWER_RESET_MSM_DOWNLOAD_MODE
+void __iomem *dload_imem_addr;
+EXPORT_SYMBOL_GPL(dload_imem_addr);
+#endif
 static int deassert_pshold(struct notifier_block *nb, unsigned long action,
 			   void *data)
 {
@@ -37,11 +47,31 @@ static int msm_restart_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct resource *mem;
+#if defined(CONFIG_POWER_RESET_MSM_DOWNLOAD_MODE)
+	struct device_node *np;
+#endif
 
+#ifdef CONFIG_POWER_RESET_MSM_DOWNLOAD_MODE
+	np = of_find_compatible_node(NULL, NULL, "qcom,msm-imem-dload_mode");
+	if (!np) {
+		dev_err(dev, "unable to find qcom,msm-imem-dload_mode node\n");
+	} else {
+		dload_imem_addr = of_iomap(np, 0);
+		if (!dload_imem_addr)
+			dev_err(dev, "unable to map imem dload addr\n");
+	}
+
+	if (dload_imem_addr)
+		writel(0xE47B337D, dload_imem_addr);
+#endif
 	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	msm_ps_hold = devm_ioremap_resource(dev, mem);
 	if (IS_ERR(msm_ps_hold))
 		return PTR_ERR(msm_ps_hold);
+
+	msm_reset_debug = ioremap(0x01ffa000, 0x4);
+	if (!msm_reset_debug)
+		return -ENXIO;
 
 	register_restart_handler(&restart_nb);
 

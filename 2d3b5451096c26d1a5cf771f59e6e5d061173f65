@@ -33,6 +33,23 @@
       "message": "I have verified this patch with \n- HFP test to confirm that BQR works after adapter power cycle; and\n- bluetooth_AdapterSAHealth to confirm that there are no HCI command timeouts.\n\nThe patch was verified on both octopus/phaser (intel) and octopus/blooglet (realtek).",
       "revId": "2d3b5451096c26d1a5cf771f59e6e5d061173f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55eec42_1e6f5868",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-04-14T02:18:32Z",
+      "side": 1,
+      "message": "offline discussion:\n(1) TODO: also bring the msft_do_close() above, if possible\n(2) close aosp regardless of HCI_QUALITY_REPORT flag\n\n+2 to expedite process.",
+      "revId": "2d3b5451096c26d1a5cf771f59e6e5d061173f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

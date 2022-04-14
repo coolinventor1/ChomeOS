@@ -77,6 +77,7 @@ void unmap_mfg_base(struct mfg_base *mfg);
 void enable_timestamp_register(struct kbase_device *kbdev);
 void check_bus_idle(struct kbase_device *kbdev);
 
+int kbase_pm_domain_init(struct kbase_device *kbdev);
 void kbase_pm_domain_term(struct kbase_device *kbdev);
 int kbase_pm_callback_runtime_init(struct kbase_device *kbdev);
 void kbase_pm_callback_runtime_term(struct kbase_device *kbdev);

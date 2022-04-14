@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b235fa6b_ea4ff50a",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-14T18:23:07Z",
+      "side": 1,
+      "message": "No, I did not have more specific cases in mind, I was just worried if juggling 3 work entries might cause some ill effects if we send events at unfortunate time.",
+      "parentUuid": "9cea82af_68d21467",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2c3952_c0a1b0cc",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "A completely new field in `struct mt_device` or some other structure? Or do you mean something that is already implemented?",
       "parentUuid": "cf2c3952_c0a1b0cc",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de671ee8_5305d8f9",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-14T18:23:07Z",
+      "side": 1,
+      "message": "Just a new bool field in \u0027struct mt_device\u0027 I think.",
+      "parentUuid": "fbe24841_d312ed32",
       "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -161,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c35bf1a3_e92ba4a3",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2054,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-14T18:23:07Z",
+      "side": 1,
+      "message": "I see. I think this point might be moot if we use only one work that toggles the surface switch on and off.",
+      "parentUuid": "5f492101_c08590d9",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f02ece00_461cf3ee",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 3
@@ -190,6 +244,24 @@
       "side": 1,
       "message": "Can we be sure that mt_suspend() will be never called before mt_input_lid_event()?\nIt seems reasonable since suspend is actually triggered by the user space, so the event must have been passed by some other (evdev?) input handler, but I am basing rather on my beliefs regarding runtime, whereas maybe there is some solid proof that switch off work will never be enqueued once mt_suspend() started.",
       "parentUuid": "f02ece00_461cf3ee",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d377bab6_ae97bcc1",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-14T18:23:07Z",
+      "side": 1,
+      "message": "I think this can be addressed if you declare the workqueue you are using as WQ_FREEZABLE. Or maybe use pm_wq to schedule the works - it is also freezable and is supposed to be used for pm related tasks, which recalibration might be classified as IMO. And I\u0027d double check, but I think WQ_FREEZABLE does drain the work queue so explicit flush would not be needed.",
+      "parentUuid": "f27755f3_9e6e511c",
       "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

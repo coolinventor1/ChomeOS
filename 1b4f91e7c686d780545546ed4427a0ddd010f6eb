@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f703ef_433d2713",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-14T18:23:07Z",
+      "side": 1,
+      "message": "Does double module init actually works if this is compiled as a module? I did not know that.\n\nI would add hid_register_driver() here (and hid_unregister_driver() to mt_exit) to be safe and stopped using module_hid_driver().",
+      "revId": "1b4f91e7c686d780545546ed4427a0ddd010f6eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 
 #include <linux/of_address.h>
 #include <linux/pm_domain.h>
+#include <linux/pm_runtime.h>
 
 #include <mali_kbase.h>
 #include <mali_kbase_defs.h>
@@ -83,6 +84,10 @@ int kbase_pm_callback_runtime_init(struct kbase_device *kbdev);
 void kbase_pm_callback_runtime_term(struct kbase_device *kbdev);
 int kbase_pm_callback_runtime_on(struct kbase_device *kbdev);
 void kbase_pm_callback_runtime_off(struct kbase_device *kbdev);
+int kbase_pm_callback_power_on(struct kbase_device *kbdev);
+void kbase_pm_callback_power_off(struct kbase_device *kbdev);
+void kbase_pm_callback_suspend(struct kbase_device *kbdev);
+void kbase_pm_callback_resume(struct kbase_device *kbdev);
 
 void platform_term(struct kbase_device *kbdev);
 #endif /* _MALI_KBASE_RUNTIME_PM_H_ */

@@ -57,6 +57,30 @@
       },
       "revId": "1a907c0066c8ae0b2da60c2bea70c67f08e02209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b5350fc_2b50922f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-04-14T16:49:17Z",
+      "side": 1,
+      "message": "Is there a way of checking whether a dts file tries to include a non-existent dts file? I thought building would fail if that happened, but I guess not.",
+      "parentUuid": "838ef660_9e7196a3",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "1a907c0066c8ae0b2da60c2bea70c67f08e02209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

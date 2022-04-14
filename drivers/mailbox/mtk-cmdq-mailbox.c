@@ -130,12 +130,14 @@ static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 
 static void cmdq_thread_resume(struct cmdq_thread *thread)
 {
+
 	writel(CMDQ_THR_RESUME, thread->base + CMDQ_THR_SUSPEND_TASK);
 }
 
 static void cmdq_init(struct cmdq *cmdq)
 {
 	int i;
+
 
 	if (cmdq->control_by_sw)
 		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
@@ -162,6 +164,7 @@ static int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread)
 
 static void cmdq_thread_disable(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
+
 	cmdq_thread_reset(cmdq, thread);
 	writel(CMDQ_THR_DISABLED, thread->base + CMDQ_THR_ENABLE_TASK);
 }
@@ -169,6 +172,7 @@ static void cmdq_thread_disable(struct cmdq *cmdq, struct cmdq_thread *thread)
 /* notify GCE to re-fetch commands by setting GCE thread PC */
 static void cmdq_thread_invalidate_fetched_data(struct cmdq_thread *thread)
 {
+
 	writel(readl(thread->base + CMDQ_THR_CURR_ADDR),
 	       thread->base + CMDQ_THR_CURR_ADDR);
 }
@@ -195,6 +199,7 @@ static void cmdq_task_insert_into_thread(struct cmdq_task *task)
 
 static bool cmdq_thread_is_in_wfe(struct cmdq_thread *thread)
 {
+
 	return readl(thread->base + CMDQ_THR_WAIT_TOKEN) & CMDQ_THR_IS_WAITING;
 }
 
@@ -410,6 +415,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 
 static int cmdq_mbox_startup(struct mbox_chan *chan)
 {
+
 	return 0;
 }
 

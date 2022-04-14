@@ -24,7 +24,6 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
-
 /*
  * struct mtk_drm_crtc - MediaTek specific crtc structure.
  * @base: crtc object.
@@ -38,6 +37,19 @@
  *
  * TODO: Needs update: this header is missing a bunch of member descriptions.
  */
+struct mtk_disp_gamma {
+	struct clk *clk;
+	void __iomem *regs;
+	struct cmdq_client_reg cmdq_reg;
+	const struct mtk_disp_gamma_data *data;
+};
+struct mtk_disp_gamma_data {
+		bool has_dither;
+		bool lut_diff;
+		int lut_size;
+};
+
+
 struct mtk_drm_crtc {
 	struct drm_crtc			base;
 	bool				enabled;
@@ -232,6 +244,7 @@ static bool mtk_drm_crtc_mode_fixup(struct drm_crtc *crtc,
 				    const struct drm_display_mode *mode,
 				    struct drm_display_mode *adjusted_mode)
 {
+
 	/* Nothing to do here, but this callback is mandatory. */
 	return true;
 }
@@ -239,6 +252,7 @@ static bool mtk_drm_crtc_mode_fixup(struct drm_crtc *crtc,
 static void mtk_drm_crtc_mode_set_nofb(struct drm_crtc *crtc)
 {
 	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
+
 
 	state->pending_width = crtc->mode.hdisplay;
 	state->pending_height = crtc->mode.vdisplay;
@@ -284,6 +298,7 @@ struct mtk_ddp_comp *mtk_drm_ddp_comp_for_plane(struct drm_crtc *crtc,
 	struct mtk_ddp_comp *comp;
 	int i, count = 0;
 	unsigned int local_index = plane - mtk_crtc->planes;
+
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		comp = mtk_crtc->ddp_comp[i];
@@ -672,6 +687,7 @@ int mtk_drm_crtc_plane_check(struct drm_crtc *crtc, struct drm_plane *plane,
 	unsigned int local_layer;
 	struct mtk_ddp_comp *comp;
 
+
 	comp = mtk_drm_ddp_comp_for_plane(crtc, plane, &local_layer);
 	if (comp)
 		return mtk_ddp_comp_layer_check(comp, local_layer, state);
@@ -763,6 +779,7 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 									  crtc);
 	struct mtk_crtc_state *mtk_crtc_state = to_mtk_crtc_state(crtc_state);
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
 
 	if (mtk_crtc->event && mtk_crtc_state->base.event)
 		DRM_ERROR("new event while there is still a pending event\n");
@@ -860,6 +877,7 @@ static inline
 enum drm_plane_type mtk_drm_crtc_plane_type(unsigned int plane_idx,
 					    unsigned int num_planes)
 {
+
 	if (plane_idx == 0)
 		return DRM_PLANE_TYPE_PRIMARY;
 	else if (plane_idx == (num_planes - 1))
@@ -957,14 +975,16 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		enum mtk_ddp_comp_id comp_id = path[i];
 		struct mtk_ddp_comp *comp;
+		struct mtk_disp_gamma *gamma;
 
 		comp = &priv->ddp_comp[comp_id];
 		mtk_crtc->ddp_comp[i] = comp;
 
 		if (comp->funcs) {
-			if (comp->funcs->gamma_set)
-				gamma_lut_size = MTK_LUT_SIZE;
-
+			if (comp->funcs->gamma_set){
+				gamma = dev_get_drvdata(comp->dev);
+				gamma_lut_size = gamma->data->lut_size;
+				}
 			if (comp->funcs->ctm_set)
 				has_ctm = true;
 		}

@@ -112,6 +112,7 @@ void mtk_merge_stop_cmdq(struct device *dev, struct cmdq_pkt *cmdq_pkt)
 static void mtk_merge_fifo_setting(struct mtk_disp_merge *priv,
 				   struct cmdq_pkt *cmdq_pkt)
 {
+
 	mtk_ddp_write(cmdq_pkt, ULTRA_EN | PREULTRA_EN,
 		      &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CFG_36);
 
@@ -132,6 +133,7 @@ void mtk_merge_config(struct device *dev, unsigned int w,
 		      unsigned int h, unsigned int vrefresh,
 		      unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
 {
+
 	mtk_merge_advance_config(dev, w, 0, h, vrefresh, bpc, cmdq_pkt);
 }
 
@@ -292,6 +294,7 @@ static int mtk_disp_merge_probe(struct platform_device *pdev)
 
 static int mtk_disp_merge_remove(struct platform_device *pdev)
 {
+
 	component_del(&pdev->dev, &mtk_disp_merge_component_ops);
 
 	return 0;

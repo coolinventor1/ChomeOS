@@ -340,7 +340,6 @@ static bool mtk_drm_get_all_drm_priv(struct device *dev)
 
 		return true;
 	}
-
 	return false;
 }
 
@@ -598,6 +597,7 @@ err_deinit:
 	mtk_drm_kms_deinit(drm);
 err_free:
 	drm_dev_put(drm);
+
 	return ret;
 }
 
@@ -614,6 +614,7 @@ static void mtk_drm_unbind(struct device *dev)
 	private->mtk_drm_bound = false;
 	private->drm_master = false;
 	private->drm = NULL;
+
 }
 
 static const struct component_master_ops mtk_drm_ops = {
@@ -653,6 +654,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	{ .compatible = "mediatek,mt8173-disp-gamma",
 	  .data = (void *)MTK_DISP_GAMMA, },
 	{ .compatible = "mediatek,mt8183-disp-gamma",
+	  .data = (void *)MTK_DISP_GAMMA, },
+	{ .compatible = "mediatek,mt8195-disp-gamma",
 	  .data = (void *)MTK_DISP_GAMMA, },
 	{ .compatible = "mediatek,mt8195-disp-merge",
 	  .data = (void *)MTK_DISP_MERGE },

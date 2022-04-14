@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cea82af_68d21467",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-14T15:40:06Z",
+      "side": 1,
+      "message": "Following file:\n```\nE: 1649940624.698252 0005 0000 1\nE: 1649940624.698252 0000 0000 0\nE: 1649940624.698262 0005 0000 0\nE: 1649940624.698262 0000 0000 0\nE: 1649940624.698272 0005 0000 1\nE: 1649940624.698272 0000 0000 0\nE: 1649940624.698282 0005 0000 0\nE: 1649940624.698282 0000 0000 0\nE: 1649940624.698292 0005 0000 1\nE: 1649940624.698292 0000 0000 0\nE: 1649940624.698302 0005 0000 0\nE: 1649940624.698302 0000 0000 0\nE: 1649940624.698292 0005 0000 1\nE: 1649940624.698292 0000 0000 0\nE: 1649940624.698302 0005 0000 0\nE: 1649940624.698302 0000 0000 0\nE: 1649940624.698312 0005 0000 1\nE: 1649940624.698312 0000 0000 0\nE: 1649940624.698322 0005 0000 0\nE: 1649940624.698322 0000 0000 0\nE: 1649940624.698332 0005 0000 1\nE: 1649940624.698332 0000 0000 0\nE: 1649940624.698342 0005 0000 0\nE: 1649940624.698342 0000 0000 0\nE: 1649940624.698352 0005 0000 1\nE: 1649940624.698352 0000 0000 0\nE: 1649940624.698362 0005 0000 0\nE: 1649940624.698362 0000 0000 0\nE: 1649940624.698372 0005 0000 1\nE: 1649940624.698372 0000 0000 0\nE: 1649940624.698382 0005 0000 0\nE: 1649940624.698382 0000 0000 0\n```\nused through evemu:\n```\nlocalhost / # cat /tmp/lid0.evemu | evemu-play /dev/input/event0\n```\n\ncauses the following I2C writes:\n```\nlocalhost /sys/kernel/debug/tracing # cat trace\n# tracer: nop\n#\n# entries-in-buffer/entries-written: 6/6   #P:12\n#\n#                                _-----\u003d\u003e irqs-off\n#                               / _----\u003d\u003e need-resched\n#                              | / _---\u003d\u003e hardirq/softirq\n#                              || / _--\u003d\u003e preempt-depth\n#                              ||| /     delay\n#           TASK-PID     CPU#  ||||   TIMESTAMP  FUNCTION\n#              | |         |   ||||      |         |\n           \u003c...\u003e-28173   [009] .... 12914.573215: i2c_write: i2c-5 #0 a\u003d015 f\u003d0000 l\u003d11 [05-00-37-03-06-00-05-00-07-00-00]\n           \u003c...\u003e-28173   [009] .... 12914.586410: i2c_write: i2c-5 #0 a\u003d015 f\u003d0000 l\u003d11 [05-00-33-03-06-00-05-00-03-03-00]\n           \u003c...\u003e-28173   [009] .... 12914.587262: i2c_write: i2c-5 #0 a\u003d015 f\u003d0000 l\u003d11 [05-00-35-03-06-00-05-00-05-00-00]\n           \u003c...\u003e-28173   [009] .... 12914.588083: i2c_write: i2c-5 #0 a\u003d015 f\u003d0000 l\u003d11 [05-00-37-03-06-00-05-00-07-00-00]\n           \u003c...\u003e-28173   [009] .... 12914.588766: i2c_write: i2c-5 #0 a\u003d015 f\u003d0000 l\u003d11 [05-00-33-03-06-00-05-00-03-03-00]\n           \u003c...\u003e-28173   [009] .... 12914.589327: i2c_write: i2c-5 #0 a\u003d015 f\u003d0000 l\u003d11 [05-00-35-03-06-00-05-00-05-03-00]\nlocalhost /sys/kernel/debug/tracing #\n```\n\nThis basically means mt_set_modes() was issued twice with switch\u003don and latency\u003dnormal.\n\nPlease let me know if you think the result should be different (and how) and if there are more specific cases you would like me to try.",
+      "parentUuid": "9e0ee95e_77ccf2e2",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf2c3952_c0a1b0cc",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 3

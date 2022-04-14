@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1d9f072_da5b4ac0",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-14T15:40:06Z",
+      "side": 1,
+      "message": "Ok, a couple of hours later and I think it would be good if I add that the resume may have switch_on fixed if we do not really switch the surface off. Otherwise we would need to make sure that we do not accidentally switch the surface off after opening the lid.",
+      "parentUuid": "9713e8f8_fe1e83f7",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b0c2f4_1583ebdd",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1
@@ -493,6 +511,24 @@
       "side": 1,
       "message": "No, I think the way you have it now is how it should be.",
       "parentUuid": "0fc19830_cbbf0223",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881fa2f5_73171ba9",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-14T15:40:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0a53b00_76a59068",
       "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

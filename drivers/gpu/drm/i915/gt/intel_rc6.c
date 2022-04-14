@@ -102,7 +102,7 @@ static void gen11_rc6_enable(struct intel_rc6 *rc6)
 	rc6->ctl_enable =
 		GEN6_RC_CTL_HW_ENABLE |
 		GEN6_RC_CTL_RC6_ENABLE |
-		GEN6_RC_CTL_EI_MODE(1);
+		GEN7_RC_CTL_TO_MODE;
 
 	pg_enable =
 		GEN9_RENDER_PG_ENABLE |
@@ -605,14 +605,19 @@ void intel_rc6_unpark(struct intel_rc6 *rc6)
 	if (!rc6->enabled)
 		return;
 
+	intel_uncore_forcewake_get(uncore, FORCEWAKE_ALL);
+
 	/* Restore HW timers for automatic RC6 entry while busy */
 	set(uncore, GEN6_RC_CONTROL, rc6->ctl_enable);
+
+	intel_uncore_forcewake_put(uncore, FORCEWAKE_ALL);
 }
 
 void intel_rc6_park(struct intel_rc6 *rc6)
 {
 	struct intel_uncore *uncore = rc6_to_uncore(rc6);
 	unsigned int target;
+	unsigned int fw_domanins;
 
 	if (!rc6->enabled)
 		return;
@@ -625,6 +630,9 @@ void intel_rc6_park(struct intel_rc6 *rc6)
 	if (!rc6->manual)
 		return;
 
+	fw_domanins = intel_uncore_forcewake_for_reg(uncore, GEN6_RC_CONTROL, FW_REG_WRITE);
+	intel_uncore_forcewake_get(uncore, fw_domanins);
+
 	/* Turn off the HW timers and go directly to rc6 */
 	set(uncore, GEN6_RC_CONTROL, GEN6_RC_CTL_RC6_ENABLE);
 
@@ -635,6 +643,8 @@ void intel_rc6_park(struct intel_rc6 *rc6)
 	else
 		target = 0x4; /* normal rc6 */
 	set(uncore, GEN6_RC_STATE, target << RC_SW_TARGET_STATE_SHIFT);
+
+	intel_uncore_forcewake_get(uncore, fw_domanins);
 }
 
 void intel_rc6_disable(struct intel_rc6 *rc6)

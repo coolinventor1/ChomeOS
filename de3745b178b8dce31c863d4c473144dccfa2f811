@@ -199,6 +199,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6af9a508_0015a462",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-14T21:31:27Z",
+      "side": 1,
+      "message": "Generally I am OK with this approach.\nOne more thing, though: on my device I can see two input devices being the source of EV_SW/SW_LID events (\"Lid Switch\" and \"cros_ec_buttons\"). Since I used a critical section to update the desired switch and latency values I could also not trigger a work_queue if it should not cause a change.\nAre we fine with duplicated work? It should not do any harm, I just thought it may be worth mentioning that something like that happens.",
+      "parentUuid": "6a3ea230_9ebcf8fd",
+      "revId": "de3745b178b8dce31c863d4c473144dccfa2f811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b0c2f4_1583ebdd",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 1

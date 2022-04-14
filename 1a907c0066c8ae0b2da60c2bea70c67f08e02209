@@ -236,6 +236,30 @@
       },
       "revId": "1a907c0066c8ae0b2da60c2bea70c67f08e02209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ee8e99_a4feec8f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-04-14T22:46:45Z",
+      "side": 1,
+      "message": "I guess I\u0027d respond by saying that the chromeos-5.15 tree one of the eventual places we\u0027ll want this to land. So if you felt like you needed a pre-review before posting this upstream it\u0027s probably the best place to post it for your pre-review.\n\nThat being said, I\u0027m not convinced that there\u0027s a real reason for a pre-review for this patch. It\u0027s fine to post upstream and get feedback there and then post a new version upstream in response to feedback.\n\n...but the important thing to remember is that we should be targeting upstream first and making sure it works there and then _after_ we\u0027ve posted and (ideally) landed upstream then we can pick it to the chromeos-5.15 tree. ...and that\u0027s where we\u0027d do all of the downstream-specific stuff, which is (hopefully) not much.",
+      "parentUuid": "4b78eabb_df13232b",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "1a907c0066c8ae0b2da60c2bea70c67f08e02209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

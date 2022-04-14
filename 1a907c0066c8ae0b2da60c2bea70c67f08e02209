@@ -212,6 +212,30 @@
       },
       "revId": "1a907c0066c8ae0b2da60c2bea70c67f08e02209",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b78eabb_df13232b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-mrbland.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-04-14T19:57:42Z",
+      "side": 1,
+      "message": "to land it in chromeos-5.15 FROMGIT the tag would need to be added to the patch, meaning it would need to be upstreamed first. So you should send the patch upstream and then pick it back here to CL:3583974",
+      "parentUuid": "6dfa1ecb_11c4b407",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "1a907c0066c8ae0b2da60c2bea70c67f08e02209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

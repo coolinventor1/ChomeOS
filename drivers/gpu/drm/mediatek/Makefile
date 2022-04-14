@@ -31,6 +31,9 @@ mediatek-drm-y := mtk_crtc.o \
 
 mediatek-drm-y += mtk_drm_debug.o
 
+
+mediatek-drm-y += mtk_drm_debug.o
+
 obj-$(CONFIG_DRM_MEDIATEK) += mediatek-drm.o
 
 mediatek-drm-hdmi-objs := mtk_cec.o \

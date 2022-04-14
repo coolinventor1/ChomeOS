@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "506f8de9_f066a591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-04-14T01:35:39Z",
+      "side": 1,
+      "message": "Conflicts:\n    include/net/bluetooth/bluetooth.h\n    kernel/static_call.c\n\ninclude/net/bluetooth/bluetooth.h\n(stable release) 0000de40b9f3 Bluetooth: Fix not checking for valid hdev on bt_dev_{info,warn,err,dbg}\nconflicts with\n(cros) 1a40725a588e FROMLIST: Bluetooth: create CONFIG_BT_DEBUG_FEATURE_FUNC_NAME\nResolution: Keep both by manually resolving the conflict.\n\nkernel/static_call.c\n(stable release) 68cea1e243b8 static_call: Don\u0027t make __static_call_return0 static\nconflicts with \n(cros) 6c01b4bc58d9 FROMLIST: static_call: Fix unused variable warning\nResolution - Pick the upstream version.\n",
+      "revId": "9d1793696f60f6020f94a20d124526248842fb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

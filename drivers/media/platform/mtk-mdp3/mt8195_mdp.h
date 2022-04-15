@@ -54,7 +54,8 @@ static const u32 mt8195_mutex_idx[MDP_MAX_COMP_COUNT] = {
 };
 
 static const struct of_device_id mt8195_mdp_probe_infra[MDP_INFRA_MAX] = {
-       [MDP_INFRA_MMSYS] = { .compatible = "mediatek,mt8195-mmsys" },
+       [MDP_INFRA_MMSYS] = { .compatible = "mediatek,mt8195-vppsys0" },
+       [MDP_INFRA_MMSYS2] = { .compatible = "mediatek,mt8195-vppsys1" },
        [MDP_INFRA_MUTEX] = { .compatible = "mediatek,mt8195-vpp-mutex" },
        [MDP_INFRA_SCP] = { .compatible = "mediatek,mt8195-scp" }
 };

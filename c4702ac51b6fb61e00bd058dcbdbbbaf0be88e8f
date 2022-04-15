@@ -16,6 +16,23 @@
       "message": "+Anton,\n\nstabilize-14682 is an experimental branch by ARC team for testing\nthe feasibility of migrating a few boards to ARCVM. Can I cherry-pick\nthe change to test it for 5.4 devices (Nami, Soraka, Nautilus)?",
       "revId": "c4702ac51b6fb61e00bd058dcbdbbbaf0be88e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a36502_732c17ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2022-04-15T02:02:44Z",
+      "side": 1,
+      "message": "+Shao-Chuan, could you +2 the reconfiguration of the ARCVM experimental branch?",
+      "revId": "c4702ac51b6fb61e00bd058dcbdbbbaf0be88e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -75,6 +75,7 @@ static const struct mdp_platform_config mt8195_plat_cfg = {
 	.mdp_version_8195               = true,
 	.mdp_version_6885               = true,
 	.gce_event_offset               = 0,
+	.merge_alias_offset		= 2,
 };
 
 enum mt8195_mdp_comp_id {

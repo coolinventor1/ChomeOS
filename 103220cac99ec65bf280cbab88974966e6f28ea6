@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c14219_84aa721e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-04-15T23:56:14Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/usb/host/xhci.c\n\nIncoming patch 1:\n1c713660c51f mathias.nyman@linux.int.. 2022-04-15  xhci: make xhci_handshake timeout for xhci_reset() adjustable\n    xhci_reset() is called with interrupts disabled in other places, and\n    waiting for 10 seconds there is not acceptable.\n\n    Add a timeout parameter to xhci_reset(), and adjust it back to 250ms\n    when called from xhci_stop() or xhci_shutdown() where interrupts are\n    disabled, and successful reset isn\u0027t that critical.\n\n\nA bit more complex of a merge. Our side increased the timeout from 10 to 20 seconds\nway back in 2018, from a patch from intel made in 2015:\n7a5b9680c97c232bf84d6cb4f63e31d7c3a1b24a CHROMIUM: HACK: xhci: Increase the reset handshake timeout\n\n    There are few occasions where the xhci controller\n    is found to require more than 10s to complete\n    the reset operation.\n\nas previously discussed on the 5.x version of this patch, on 4.19 we\u0027ll take the upstream change\nand merge it with ours, so that the LONG reset goes from 10 to 20 seconds.\n\nResolution for this file is to take upstream\u0027s version. But modify our side to 20 seconds:\n\ndrivers/usb/host/xhci.h\n\n#define XHCI_RESET_LONG_USEC           (10 * 1000 * 1000)\nto\n#define XHCI_RESET_LONG_USEC           (20 * 1000 * 1000)\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/usb/host/xhci.h\n\nThis file was not in conflict, but has a change from the above conflict, which is\nXHCI_RESET_LONG_USEC  change 10 -\u003e 20\n\nneeds to use merge-kernel -a (stash) for this one.\n\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\narch/x86/kvm/hyperv.c\n\nIncoming patch 1:\n2f4835b5188f vkuznets@redhat.com       2022-04-15  KVM: x86: Forbid VMM to set SYNIC/STIMER MSRs when SynIC wasn\u0027t activated\n\nconflict cause of code we had that is not related to this one, proceeding this patch.\njoin them together.\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\ndrivers/gpu/drm/amd/amdgpu/amdgpu.h\n\nIncoming patch 1:\nf08fb393786d bas@basnieuwenhuizen.nl   2022-04-15  drm/amdgpu: Check if fd really is an amdgpu fd.\n\nincoming patch just adds two lines:\n+int amdgpu_file_to_fpriv(struct file *filp, struct amdgpu_fpriv **fpriv);\n+\n\nBut because proceeding code is different the markers are fairly confused. So just manually add this\nin where it belongs.\n",
+      "revId": "103220cac99ec65bf280cbab88974966e6f28ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -453,6 +453,11 @@ int mtk_clk_simple_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, clk_data);
 
+	if (mcd->rst && mcd->rst->supported && mcd->rst->register_rst_ctrl)
+		mcd->rst->register_rst_ctrl(node, mcd->rst->num_regs,
+					    mcd->rst->regofs);
+
+
 	return r;
 
 unregister_clks:

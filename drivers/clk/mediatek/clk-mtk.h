@@ -169,6 +169,15 @@ struct mtk_clk_divider {
 	const struct clk_div_table *clk_div_table;
 };
 
+struct mtk_clk_rst {
+	bool supported;
+	int num_regs;
+	int regofs;
+	void (*register_rst_ctrl)(struct device_node *np,
+				  unsigned int num_regs,
+				  int regofs);
+};
+
 #define DIV_ADJ(_id, _name, _parent, _reg, _shift, _width) {	\
 		.id = _id,					\
 		.name = _name,					\
@@ -199,6 +208,7 @@ void mtk_register_reset_controller_set_clr(struct device_node *np,
 struct mtk_clk_desc {
 	const struct mtk_gate *clks;
 	size_t num_clks;
+	const struct mtk_clk_rst *rst;
 };
 
 int mtk_clk_simple_probe(struct platform_device *pdev);

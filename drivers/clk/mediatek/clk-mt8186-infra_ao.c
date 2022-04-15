@@ -191,9 +191,17 @@ static const struct mtk_gate infra_ao_clks[] = {
 	GATE_INFRA_AO3(CLK_INFRA_AO_FLASHIF_66M, "infra_ao_flashif_66m", "top_axi", 29),
 };
 
+static const struct mtk_clk_rst infra_ao_rst = {
+	.supported = true,
+	.num_regs = 4,
+	.regofs = 0x120,
+	.register_rst_ctrl = &mtk_register_reset_controller_set_clr,
+};
+
 static const struct mtk_clk_desc infra_ao_desc = {
 	.clks = infra_ao_clks,
 	.num_clks = ARRAY_SIZE(infra_ao_clks),
+	.rst = &infra_ao_rst,
 };
 
 static const struct of_device_id of_match_clk_mt8186_infra_ao[] = {

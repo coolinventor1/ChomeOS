@@ -58,6 +58,7 @@
 #include <linux/mem_encrypt.h>
 #include <linux/entry-kvm.h>
 #include <linux/suspend.h>
+#include <linux/plat_irqfd.h>
 
 #include <trace/events/kvm.h>
 
@@ -8293,6 +8294,11 @@ int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 		kvm_make_request(KVM_REQ_HV_S2IDLE, vcpu);
 		ret = 0;
 		break;
+#ifdef CONFIG_PLAT_IRQ_FORWARD
+	case KVM_HC_SYSTEM_WAKE_IRQ:
+		ret = plat_irq_forward_set_irq_wake(a0, a1);
+		break;
+#endif
 	default:
 		ret = -KVM_ENOSYS;
 		break;

@@ -8293,6 +8293,12 @@ int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 		kvm_make_request(KVM_REQ_HV_S2IDLE, vcpu);
 		ret = 0;
 		break;
+	case KVM_HC_WAKE_IRQ:
+		if (a1)
+			enable_irq_wake(a0);
+		else
+			disable_irq_wake(a0);
+		break;
 	default:
 		ret = -KVM_ENOSYS;
 		break;

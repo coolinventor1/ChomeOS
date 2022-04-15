@@ -20,6 +20,7 @@
 #include <linux/sched/task.h>
 #include <linux/sched/isolation.h>
 #include <uapi/linux/sched/types.h>
+#include <uapi/linux/kvm_para.h>
 #include <linux/task_work.h>
 
 #include "internals.h"
@@ -792,8 +793,13 @@ int irq_set_irq_wake(unsigned int irq, unsigned int on)
 			ret = set_irq_wake_real(irq, on);
 			if (ret)
 				desc->wake_depth = 0;
-			else
+			else {
 				irqd_set(&desc->irq_data, IRQD_WAKEUP_STATE);
+#ifdef CONFIG_X86
+				if (static_cpu_has(X86_FEATURE_HYPERVISOR))
+					kvm_hypercall2(KVM_HC_WAKE_IRQ, irq, 1);
+#endif
+			}
 		}
 	} else {
 		if (desc->wake_depth == 0) {
@@ -802,8 +808,13 @@ int irq_set_irq_wake(unsigned int irq, unsigned int on)
 			ret = set_irq_wake_real(irq, on);
 			if (ret)
 				desc->wake_depth = 1;
-			else
+			else {
 				irqd_clear(&desc->irq_data, IRQD_WAKEUP_STATE);
+#ifdef CONFIG_X86
+				if (static_cpu_has(X86_FEATURE_HYPERVISOR))
+					kvm_hypercall2(KVM_HC_WAKE_IRQ, irq, 0);
+#endif
+			}
 		}
 	}
 

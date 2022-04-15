@@ -49,14 +49,18 @@ static const struct of_device_id mdp_of_ids[] = {
 	{ .compatible = "mediatek,mt8183-mdp3",
 	  .data = &mt8183_mdp_driver_data,
 	},
+	{ .compatible = "mediatek,mt8195-mdp3-rdma",
+	  .data = &mt8195_mdp_driver_data,
+	},
 	{},
 };
 MODULE_DEVICE_TABLE(of, mdp_of_ids);
 
 static struct platform_device *__get_pdev_by_id(struct platform_device *pdev,
+						struct platform_device *from_dev,
 						enum mdp_infra_id id)
 {
-	struct device_node *node;
+	struct device_node *node, *from = NULL;
 	struct platform_device *mdp_pdev = NULL;
 	const struct mtk_mdp_driver_data *mdp_data;
 	const char *compat;
@@ -76,7 +80,10 @@ static struct platform_device *__get_pdev_by_id(struct platform_device *pdev,
 	}
 	compat = mdp_data->mdp_probe_infra[id].compatible;
 
-	node = of_find_compatible_node(NULL, NULL, compat);
+	if (from_dev)
+		from = from_dev->dev.of_node;
+
+	node = of_find_compatible_node(from, NULL, compat);
 	if (WARN_ON(!node)) {
 		dev_err(&pdev->dev, "find node from id %d failed\n", id);
 		return NULL;
@@ -115,6 +122,7 @@ int mdp_vpu_get_locked(struct mdp_dev *mdp)
 {
 	int ret = 0;
 
+	mutex_lock(&mdp->vpu_lock);
 	if (mdp->vpu_count++ == 0) {
 		ret = rproc_boot(mdp->rproc_handle);
 		if (ret) {
@@ -135,6 +143,7 @@ int mdp_vpu_get_locked(struct mdp_dev *mdp)
 			goto err_init_vpu;
 		}
 	}
+	mutex_unlock(&mdp->vpu_lock);
 	return 0;
 
 err_init_vpu:
@@ -142,15 +151,18 @@ err_init_vpu:
 err_reg_vpu:
 err_load_vpu:
 	mdp->vpu_count--;
+	mutex_unlock(&mdp->vpu_lock);
 	return ret;
 }
 
 void mdp_vpu_put_locked(struct mdp_dev *mdp)
 {
+	mutex_lock(&mdp->vpu_lock);
 	if (--mdp->vpu_count == 0) {
 		mdp_vpu_dev_deinit(&mdp->vpu);
 		mdp_vpu_unregister(mdp);
 	}
+	mutex_unlock(&mdp->vpu_lock);
 }
 
 void mdp_video_device_release(struct video_device *vdev)
@@ -177,7 +189,7 @@ static int mdp_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct mdp_dev *mdp;
 	struct device_node *mdp_node;
-	struct platform_device *mm_pdev;
+	struct platform_device *mm_pdev, *mm_pdev2;
 	u32 event_ofst;
 	int ret, i, mutex_id;
 
@@ -190,28 +202,31 @@ static int mdp_probe(struct platform_device *pdev)
 	mdp->pdev = pdev;
 	mdp->mdp_data = of_device_get_match_data(&pdev->dev);
 
-	mm_pdev = __get_pdev_by_id(pdev, MDP_INFRA_MMSYS);
+	if (of_get_property(pdev->dev.of_node, "dma-ranges", NULL))
+		dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34));
+
+	if (strcmp(dev->of_node->name, "mdp-rdma0")) {
+		platform_set_drvdata(pdev, mdp);
+		goto success_return;
+	}
+
+	mm_pdev = __get_pdev_by_id(pdev, NULL, MDP_INFRA_MMSYS);
 	if (!mm_pdev) {
 		ret = -ENODEV;
 		goto err_return;
 	}
 	mdp->mdp_mmsys = &mm_pdev->dev;
 
-	mm_pdev = __get_pdev_by_id(pdev, MDP_INFRA_MUTEX);
+	mm_pdev2 = __get_pdev_by_id(pdev, mm_pdev, MDP_INFRA_MMSYS);
+	if (!mm_pdev2)
+		dev_err(dev, "Failed to get mdp mmsys2\n");
+	else
+		mdp->mdp_mmsys2 = &mm_pdev2->dev;
+
+	mm_pdev = __get_pdev_by_id(pdev, NULL, MDP_INFRA_MUTEX);
 	if (WARN_ON(!mm_pdev)) {
 		ret = -ENODEV;
 		goto err_return;
-	}
-	for (i = 0; i < mdp->mdp_data->pipe_info_len; i++) {
-		mutex_id = mdp->mdp_data->pipe_info[i].mutex_id;
-		if (mdp->mdp_mutex[mutex_id])
-			continue;
-
-		mdp->mdp_mutex[mutex_id] = mtk_mutex_get(&mm_pdev->dev);
-		if (!mdp->mdp_mutex[mutex_id]) {
-			ret = -ENODEV;
-			goto err_return;
-		}
 	}
 
 	mdp_node = dev_of_node(&mm_pdev->dev);
@@ -237,6 +252,36 @@ static int mdp_probe(struct platform_device *pdev)
 		dev_dbg(dev, "Get event id:%d\n", mdp->event[i]);
 	}
 	of_node_put(mdp_node);
+
+	mm_pdev2 = __get_pdev_by_id(pdev, mm_pdev, MDP_INFRA_MUTEX);
+	if (!mm_pdev2) {
+		dev_err(dev, "Failed to get mdp mm-mutex2\n");
+	}
+
+	for (i = 0; i < mdp->mdp_data->pipe_info_len; i++) {
+		mutex_id = mdp->mdp_data->pipe_info[i].mutex_id;
+		if (mdp->mdp_data->pipe_info[i].mmsys_id != 0) {
+			if (mdp->mdp_mutex2[mutex_id])
+				continue;
+			mdp->mdp_mutex2[mutex_id] =
+				mtk_mutex_get(&mm_pdev2->dev);
+
+			if (!mdp->mdp_mutex2[mutex_id]) {
+				ret = -ENODEV;
+				goto err_return;
+			}
+		} else {
+			if (mdp->mdp_mutex[mutex_id])
+				continue;
+			mdp->mdp_mutex[mutex_id] =
+				mtk_mutex_get(&mm_pdev->dev);
+
+			if (!mdp->mdp_mutex[mutex_id]) {
+				ret = -ENODEV;
+				goto err_return;
+			}
+		}
+	}
 
 	ret = mdp_component_init(mdp);
 	if (ret) {
@@ -297,6 +342,7 @@ static int mdp_probe(struct platform_device *pdev)
 		goto err_unregister_device;
 	}
 
+success_return:
 	dev_dbg(dev, "mdp-%d registered successfully\n", pdev->id);
 	return 0;
 

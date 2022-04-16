@@ -85,4 +85,13 @@ void mtk_mmsys_ddp_disconnect(struct device *dev,
 void mtk_mmsys_ddp_config(struct device *dev, enum mtk_mmsys_config_type config,
 			  u32 id, u32 val, struct cmdq_pkt *cmdq_pkt);
 
+void mtk_mmsys_merge_async_config(struct device *dev, int idx, int width, int height);
+
+void mtk_mmsys_hdr_confing(struct device *dev, int be_width, int be_height);
+
+void mtk_mmsys_mixer_in_config(struct device *dev, int idx, bool alpha_sel, u16 alpha,
+			       u8 mode, u32 biwidth);
+
+void mtk_mmsys_mixer_in_channel_swap(struct device *dev, int idx, bool channel_swap);
+
 #endif /* __MTK_MMSYS_H */

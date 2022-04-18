@@ -93,6 +93,8 @@ struct mtk_mmsys_driver_data {
 	const unsigned int num_routes;
 	const u16 sw0_rst_offset;
 	const u32 num_resets;
+	bool has_gce_client_reg;
+	bool vppsys;
 };
 
 struct mtk_mmsys_match_data {

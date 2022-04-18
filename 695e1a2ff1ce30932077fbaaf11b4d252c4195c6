@@ -50,6 +50,24 @@
       "message": "I mean, both these patches has to be merged in Release branch R101.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3517044 \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3520100",
       "revId": "695e1a2ff1ce30932077fbaaf11b4d252c4195c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de599a1_13026fe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-18T07:02:44Z",
+      "side": 1,
+      "message": "Can you please provide links for the cherry-picks of the required CLs to both R101 and R102 branches (we need R102 as well, since that branched recently). Please post these to the buganizer issue so we can better track what remains to go in.",
+      "parentUuid": "c5597a7d_c5d58f73",
+      "revId": "695e1a2ff1ce30932077fbaaf11b4d252c4195c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

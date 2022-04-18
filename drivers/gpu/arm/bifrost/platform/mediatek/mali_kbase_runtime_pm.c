@@ -65,6 +65,70 @@ void check_bus_idle(struct kbase_device *kbdev)
 	} while ((val & mfg->bus_idle_bit) != mfg->bus_idle_bit);
 }
 
+int mfgsys_init(struct kbase_device *kbdev)
+{
+	int err, i;
+	unsigned long volt;
+	struct mt_platform_context *ctx = kbdev->platform_context;
+	struct mfg_base *mfg = &ctx->mfg;
+
+	if (WARN_ON(ctx->num_pm_domains <= 0))
+		return -EINVAL;
+	kbdev->num_pm_domains = ctx->num_pm_domains;
+
+	err = kbase_pm_domain_init(kbdev);
+	if (err < 0)
+		return err;
+
+	for (i = 0; i < kbdev->nr_regulators; i++)
+		if (kbdev->regulators[i] == NULL)
+			return -EINVAL;
+
+	if (WARN_ON(mfg->num_clks <= 0))
+		return -EINVAL;
+	mfg->clks = devm_kcalloc(kbdev->dev, mfg->num_clks,
+				     sizeof(*mfg->clks), GFP_KERNEL);
+
+	if (!mfg->clks)
+		return -ENOMEM;
+
+	for (i = 0; i < mfg->num_clks; ++i)
+		mfg->clks[i].id = mfg->clk_names[i];
+
+	err = devm_clk_bulk_get(kbdev->dev, mfg->num_clks, mfg->clks);
+	if (err < 0) {
+		dev_err(kbdev->dev,
+			"clk_bulk_get error: %d\n",
+			err);
+		return err;
+	}
+
+	for (i = 0; i < kbdev->nr_regulators; i++) {
+		volt = (i == 0) ? ctx->vgpu_max_volt : ctx->vsram_gpu_max_volt;
+		err = regulator_set_voltage(kbdev->regulators[i],
+			volt, volt + ctx->volt_tol);
+		if (err < 0) {
+			dev_err(kbdev->dev,
+				"Regulator %d set voltage failed: %d\n",
+				i, err);
+			return err;
+		}
+#if defined(CONFIG_MALI_BIFROST_DEVFREQ) || defined(CONFIG_MALI_VALHALL_DEVFREQ)
+		kbdev->current_voltages[i] = volt;
+#endif
+	}
+
+	err = map_mfg_base(mfg);
+	if (err) {
+		dev_err(kbdev->dev, "Cannot find mfgcfg node\n");
+		return err;
+	}
+
+	mfg->is_powered = false;
+
+	return 0;
+}
+
 int kbase_pm_domain_init(struct kbase_device *kbdev)
 {
 	int err, i, num_domains;

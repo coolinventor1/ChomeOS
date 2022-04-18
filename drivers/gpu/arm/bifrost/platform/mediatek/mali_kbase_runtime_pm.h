@@ -11,9 +11,29 @@
 #include <mali_kbase.h>
 #include <mali_kbase_defs.h>
 
+/*
+ * Note that reordering the clock indices without extra care may cause
+ * fatal errors.
+ *
+ * Different MediaTek platforms expose different number of clocks to its GPU,
+ * and some of them are used for calibrating the GPU frequency.
+ *
+ * At the moment of this writing, the following pattern applies:
+ * - MT8183 and MT8186 have 4 clocks: mux, main, sub and cg.
+ *   The main clock is used for calibrating the GPU frequency.
+ * - MT8192 and MT8195 have 5 clocks: mux, main, sub, cg and pll.
+ *   The pll clock is used for calibrating the GPU frequency.
+ * Given the above we make some hard-coded assumption for the ease of migration.
+ *
+ * Please carefully change the order and the corresponding freqency-switching
+ * logic if a new HW design breaks the above rules.
+ */
+enum gpu_clk_idx {mux, main, sub, cg, pll};
+
 struct mfg_base {
 	const char *dts_node_name;
 	struct clk_bulk_data *clks;
+	const char * const *clk_names;
 	int num_clks;
 	void __iomem *g_mfg_base;
 	bool is_powered;
@@ -77,6 +97,8 @@ void unmap_mfg_base(struct mfg_base *mfg);
 
 void enable_timestamp_register(struct kbase_device *kbdev);
 void check_bus_idle(struct kbase_device *kbdev);
+
+int mfgsys_init(struct kbase_device *kbdev);
 
 int kbase_pm_domain_init(struct kbase_device *kbdev);
 void kbase_pm_domain_term(struct kbase_device *kbdev);

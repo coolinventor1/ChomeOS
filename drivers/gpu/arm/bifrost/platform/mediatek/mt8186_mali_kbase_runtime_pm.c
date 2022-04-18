@@ -7,6 +7,15 @@
 #include "mali_kbase_config_platform.h"
 #include "mali_kbase_runtime_pm.h"
 
+/* list of clocks required by GPU */
+static const char * const mt8186_gpu_clks[] = {
+	"clk_mux",
+	"clk_main_parent",
+	"clk_sub_parent",
+	"subsys_mfg_cg",
+	"clk_pll_src",
+};
+
 struct mt_platform_context mt8186_platform_context = {
 	.num_pm_domains = 2,
 	.vgpu_min_volt = 612500,
@@ -21,6 +30,8 @@ struct mt_platform_context mt8186_platform_context = {
 	.auto_suspend_delay = 50,
 	.mfg = {
 		.dts_node_name = "mediatek,mt8186-mfgsys",
+		.clk_names = mt8186_gpu_clks,
+		.num_clks = ARRAY_SIZE(mt8186_gpu_clks),
 		.reg_timestamp = 0x130,
 		.reg_qchannel_con = 0xb4,
 		.reg_debug_sel = 0x170,
@@ -28,16 +39,6 @@ struct mt_platform_context mt8186_platform_context = {
 		.top_tsvalueb_en = 0x3,
 		.bus_idle_bit = 0x4,
 	},
-};
-
-enum gpu_clk_idx {mux, main, sub, cg, pll};
-/* list of clocks required by GPU */
-static const char * const gpu_clocks[] = {
-	"clk_mux",
-	"clk_main_parent",
-	"clk_sub_parent",
-	"subsys_mfg_cg",
-	"clk_pll_src",
 };
 
 struct kbase_pm_callback_conf mt8186_pm_callbacks = {
@@ -57,68 +58,6 @@ struct kbase_pm_callback_conf mt8186_pm_callbacks = {
 	.power_runtime_off_callback = NULL,
 #endif				/* KBASE_PM_RUNTIME */
 };
-
-
-static int mali_mfgsys_init(struct kbase_device *kbdev)
-{
-	int err, i;
-	unsigned long volt;
-	struct mt_platform_context *ctx = kbdev->platform_context;
-	struct mfg_base *mfg = &ctx->mfg;
-
-	kbdev->num_pm_domains = ctx->num_pm_domains;
-
-	err = kbase_pm_domain_init(kbdev);
-	if (err < 0)
-		return err;
-
-	for (i = 0; i < kbdev->nr_regulators; i++)
-		if (kbdev->regulators[i] == NULL)
-			return -EINVAL;
-
-	mfg->num_clks = ARRAY_SIZE(gpu_clocks);
-	mfg->clks = devm_kcalloc(kbdev->dev, mfg->num_clks,
-				     sizeof(*mfg->clks), GFP_KERNEL);
-
-	if (!mfg->clks)
-		return -ENOMEM;
-
-	for (i = 0; i < mfg->num_clks; ++i)
-		mfg->clks[i].id = gpu_clocks[i];
-
-	err = devm_clk_bulk_get(kbdev->dev, mfg->num_clks, mfg->clks);
-	if (err != 0) {
-		dev_err(kbdev->dev,
-			"clk_bulk_get error: %d\n",
-			err);
-		return err;
-	}
-
-	for (i = 0; i < kbdev->nr_regulators; i++) {
-		volt = (i == 0) ? ctx->vgpu_max_volt : ctx->vsram_gpu_max_volt;
-		err = regulator_set_voltage(kbdev->regulators[i],
-			volt, volt + ctx->volt_tol);
-		if (err < 0) {
-			dev_err(kbdev->dev,
-				"Regulator %d set voltage failed: %d\n",
-				i, err);
-			return err;
-		}
-#ifdef CONFIG_MALI_BIFROST_DEVFREQ
-		kbdev->current_voltages[i] = volt;
-#endif
-	}
-
-	err = map_mfg_base(mfg);
-	if (err) {
-		dev_err(kbdev->dev, "Cannot find mfgcfg node\n");
-		return err;
-	}
-
-	mfg->is_powered = false;
-
-	return 0;
-}
 
 #ifdef CONFIG_MALI_BIFROST_DEVFREQ
 static int set_frequency(struct kbase_device *kbdev, unsigned long freq)
@@ -162,7 +101,7 @@ static int platform_init(struct kbase_device *kbdev)
 
 	kbdev->platform_context = ctx;
 
-	err = mali_mfgsys_init(kbdev);
+	err = mfgsys_init(kbdev);
 	if (err)
 		return err;
 

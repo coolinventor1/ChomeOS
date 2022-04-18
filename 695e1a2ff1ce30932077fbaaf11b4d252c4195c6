@@ -85,6 +85,24 @@
       "message": "Hi Prashant,\n\nThese are the patches link respective to release branch R101 and R102.\nI could find patches 1/2 were already merged to respective branches, \nwhen cherry-picking it.\n\nR101:\nPatch 1 :USB: Verify the port status when timeout happens during port suspend\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3585498\n\nPatch 2: Revert \"USB: Add reset-resume quirk for WD19\u0027s Realtek Hub\nI believe that this fix was already merged in R101 branch.\n\nR102:\nPatch 1: USB: Verify the port status when timeout happens during port suspend\nThis patch got merged to R102 branch.\n\nPatch 2: Revert \"USB: Add reset-resume quirk for WD19\u0027s Realtek Hub\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3583708\n\nRegards,\nMonish Kumar R\n\n\n",
       "revId": "695e1a2ff1ce30932077fbaaf11b4d252c4195c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29422873_70506862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-18T20:26:36Z",
+      "side": 1,
+      "message": "\u003e Hi Prashant,\n\u003e \n\u003e These are the patches link respective to release branch R101 and R102.\n\u003e I could find patches 1/2 were already merged to respective branches, \n\u003e when cherry-picking it.\n\u003e \n\u003e R101:\n\u003e Patch 1 :USB: Verify the port status when timeout happens during port suspend\n\u003e https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3585498\n\nAck.\n\n\u003e \n\u003e Patch 2: Revert \"USB: Add reset-resume quirk for WD19\u0027s Realtek Hub\n\u003e I believe that this fix was already merged in R101 branch.\n\nCan you point to the commit/gittiles URL? I don\u0027t see it picked from the git log (but I may be missing something):\n(From the release branch):\n~/cros/src/third_party/kernel/v5.10$ git log --oneline drivers/usb/core/quirks.c\nc4fa1d5adf7d CHROMIUM: Merge \u0027v5.10.88\u0027 into chromeos-5.10\n2b2edc8fc5a8 USB: NO_LPM quirk Lenovo USB-C to Ethernet Adapher(RTL8153-04)\n0cb95aaa94d9 CHROMIUM: Merge \u0027v5.10.84\u0027 into chromeos-5.10\n6d8c191bf464 USB: NO_LPM quirk Lenovo Powered USB-C Travel Hub\n711057846aa7 Revert \"USB: quirks: ignore remote wake-up on Fibocom L850-GL LTE modem\"\n4479bf781dd5 FROMGIT: Revert \"USB: quirks: ignore remote wake-up on Fibocom L850-GL LTE modem\"\ncd728be9a7b0 CHROMIUM: Merge \u0027v5.10.35\u0027 into chromeos-5.10\nac2cd82c7609 USB: Add reset-resume quirk for WD19\u0027s Realtek Hub\nd844aaa49ac8 USB: Add LPM quirk for Lenovo ThinkPad USB-C Dock Gen2 Ethernet\n60bd14da674b CHROMIUM: Merge \u0027v5.10.28\u0027 into chromeos-5.10\n15e61d9ae7ac USB: quirks: ignore remote wake-up on Fibocom L850-GL LTE modem\nf8c284bf1ea0 CHROMIUM: Merge \u0027v5.10.19\u0027 into chromeos-5.10\n92c8c930caa0 usb: quirks: add quirk to start video capture on ELMO L-12F document camera reliable\nf8921ed4d330 USB: quirks: sort quirk entries\ne2b4363457fc CHROMIUM: Merge \u0027v5.10.2\u0027 into chromeos-5.10\nd8f0c9ec3638 USB: add RESET_RESUME quirk for Snapscan 1212\n41c78efa59b6 CHROMIUM: usb: quirks: add NO_LPM quirk for plankton\n184eead057cc USB: core: Fix regression in Hercules audio card\n9ca575183614 USB: quirks: Add USB_QUIRK_DISCONNECT_SUSPEND quirk for Lenovo A630Z TIO built-in usb-audio card\nafaa2e745a24 USB: Add NO_LPM quirk for Kingston flash drive\nbcea6dafeeef USB: quirks: Add USB_QUIRK_IGNORE_REMOTE_WAKEUP quirk for BYD zhaoxin notebook\n068834a2773b USB: quirks: Ignore duplicate endpoint on Sound Devices MixPre-D\n5967116e8358 USB: quirks: Add no-lpm quirk for another Raydium touchscreen\nb1b6bed3b503 usb: core: fix quirks_param_set() writing to a const pointer\n\nPlease create the cherrypick for the revert if you cannot locate where it was merged.\n\n\u003e \n\u003e R102:\n\u003e Patch 1: USB: Verify the port status when timeout happens during port suspend\n\u003e This patch got merged to R102 branch.\n\u003e \n\nAck\n\n\u003e Patch 2: Revert \"USB: Add reset-resume quirk for WD19\u0027s Realtek Hub\n\u003e https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3583708\n\nOK.\n\nLet\u0027s consolidate all the missing picks before requesting a merge, since there is a turn around for each merge request.",
+      "parentUuid": "ac1a4ffc_68934cf1",
+      "revId": "695e1a2ff1ce30932077fbaaf11b4d252c4195c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

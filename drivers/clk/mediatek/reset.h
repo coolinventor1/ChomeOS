@@ -15,13 +15,19 @@ enum mtk_reset_version {
 	MTK_RST_MAX,
 };
 
-struct mtk_reset {
+struct mtk_clk_rst_desc {
+	u8 version;
+	u32 rst_set_nr;
+	u16 reg_ofs;
+};
+
+struct mtk_clk_rst_data {
 	struct regmap *regmap;
-	int regofs;
 	struct reset_controller_dev rcdev;
+	const struct mtk_clk_rst_desc *desc;
 };
 
 void mtk_register_reset_controller(struct device_node *np,
-				   u32 rst_set_nr, u16 reg_ofs, u8 version);
+				   const struct mtk_clk_rst_desc *desc);
 
 #endif /* __DRV_CLK_MTK_RESET_H */

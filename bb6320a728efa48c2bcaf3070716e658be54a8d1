@@ -259,6 +259,23 @@
       "message": "This should also be picked to R101 right?",
       "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3032061d_18e5103d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532332
+      },
+      "writtenOn": "2022-04-18T04:47:14Z",
+      "side": 1,
+      "message": "yes Prashant, this patch has to be merged to R101 release branch.\nAlso, this patch was already merged to Kernel 5.15. Proceeding with commit-queue.\n\nThanks,\nMonish Kumar R",
+      "revId": "bb6320a728efa48c2bcaf3070716e658be54a8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

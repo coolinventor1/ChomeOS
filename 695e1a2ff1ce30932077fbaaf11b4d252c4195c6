@@ -33,6 +33,23 @@
       "message": "Prashant, \n\nThis patch has to be merged to release branch.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3520100\n",
       "revId": "695e1a2ff1ce30932077fbaaf11b4d252c4195c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5597a7d_c5d58f73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532332
+      },
+      "writtenOn": "2022-04-18T04:55:23Z",
+      "side": 1,
+      "message": "I mean, both these patches has to be merged in Release branch R101.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3517044 \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3520100",
+      "revId": "695e1a2ff1ce30932077fbaaf11b4d252c4195c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

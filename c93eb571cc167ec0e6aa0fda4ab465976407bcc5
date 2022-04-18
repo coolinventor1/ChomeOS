@@ -16,6 +16,235 @@
       "message": "1) this is BTUSB change for dump collection for EVENT or ACL\n2) please contact QC for F/W which supports MEMDUMP via ACL if need to verify this feature.\n3) it depends on https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2697808 which need to be ported to this branch.\n4) this change includes debug info for debugging 2697808, we will remove them after\n2697808 is merged into this branch.",
       "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b0cb08_a2d27435",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-04-18T17:32:38Z",
+      "side": 1,
+      "message": "nit: typo - \"fields\"",
+      "range": {
+        "startLine": 629,
+        "startChar": 4,
+        "endLine": 629,
+        "endChar": 10
+      },
+      "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac656583_a8db61a0",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2923,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-04-18T17:32:38Z",
+      "side": 1,
+      "message": "nit: please combine it into one line:\n\n\"} __packed;\"",
+      "range": {
+        "startLine": 2922,
+        "startChar": 0,
+        "endLine": 2923,
+        "endChar": 11
+      },
+      "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fda7444_4701bc73",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2925,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-04-18T17:32:38Z",
+      "side": 1,
+      "message": "nit: same as above: \"} __packed;\"",
+      "range": {
+        "startLine": 2924,
+        "startChar": 0,
+        "endLine": 2925,
+        "endChar": 11
+      },
+      "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce2b8fc_5655a8fc",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2930,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-04-18T17:32:38Z",
+      "side": 1,
+      "message": "QQ: do we need a NULL check for \u0027data\u0027 before using it?",
+      "range": {
+        "startLine": 2930,
+        "startChar": 20,
+        "endLine": 2930,
+        "endChar": 24
+      },
+      "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c66e4b5_7b6d4c4d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2935,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-04-18T17:32:38Z",
+      "side": 1,
+      "message": "Can you also add \"Controller Name:\" field?",
+      "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63d10b5_1829c2d1",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2936,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-04-18T17:32:38Z",
+      "side": 1,
+      "message": "instead of hard-coding the driver name, please use \u0027btusb_driver.name\u0027.\n\nsnprintf(buf + len, size-len, \"Driver: %s\\nVendor: qca\\n\", btusb_driver.name);",
+      "range": {
+        "startLine": 2936,
+        "startChar": 47,
+        "endLine": 2936,
+        "endChar": 52
+      },
+      "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c780801_972db720",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2948,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-04-18T17:32:38Z",
+      "side": 1,
+      "message": "Looks like this function is not really doing anything except for printing a debug log. Implementing notify_change() callback is optional. So, this function can be removed if it is not required.",
+      "range": {
+        "startLine": 2943,
+        "startChar": 0,
+        "endLine": 2948,
+        "endChar": 1
+      },
+      "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54d991b_8bb9361d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3033,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-04-18T17:32:38Z",
+      "side": 1,
+      "message": "I am guessing this is the debug info added as mentioned in 4) and will be removed before merging?",
+      "range": {
+        "startLine": 3027,
+        "startChar": 0,
+        "endLine": 3033,
+        "endChar": 6
+      },
+      "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f076add1_7732f697",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3043,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-04-18T17:32:38Z",
+      "side": 1,
+      "message": "nit: line more than 80 characters",
+      "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7f815d_dddb5695",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3060,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-04-18T17:32:38Z",
+      "side": 1,
+      "message": "nit: line more than 80 characters",
+      "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ab992b_4c687974",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3084,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-04-18T17:32:38Z",
+      "side": 1,
+      "message": "nit: please remove extra blank line",
+      "revId": "c93eb571cc167ec0e6aa0fda4ab465976407bcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

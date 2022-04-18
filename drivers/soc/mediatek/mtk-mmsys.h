@@ -106,6 +106,7 @@ struct mtk_mmsys_driver_data {
 	u32 sw_reset_start;
 	u32 num_resets;
 	bool has_gce_client_reg;
+	bool vppsys;
 };
 
 struct mtk_mmsys_match_data {

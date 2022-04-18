@@ -68,6 +68,23 @@
       "parentUuid": "c5597a7d_c5d58f73",
       "revId": "695e1a2ff1ce30932077fbaaf11b4d252c4195c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac1a4ffc_68934cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532332
+      },
+      "writtenOn": "2022-04-18T07:46:12Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nThese are the patches link respective to release branch R101 and R102.\nI could find patches 1/2 were already merged to respective branches, \nwhen cherry-picking it.\n\nR101:\nPatch 1 :USB: Verify the port status when timeout happens during port suspend\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3585498\n\nPatch 2: Revert \"USB: Add reset-resume quirk for WD19\u0027s Realtek Hub\nI believe that this fix was already merged in R101 branch.\n\nR102:\nPatch 1: USB: Verify the port status when timeout happens during port suspend\nThis patch got merged to R102 branch.\n\nPatch 2: Revert \"USB: Add reset-resume quirk for WD19\u0027s Realtek Hub\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3583708\n\nRegards,\nMonish Kumar R\n\n\n",
+      "revId": "695e1a2ff1ce30932077fbaaf11b4d252c4195c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -245,6 +245,17 @@
 #define MT8195_VDO1_MIXER_IN3_PAD      0xd48
 #define MT8195_VDO1_MIXER_IN4_PAD      0xd4c
 
+/* VPPSYS0 */
+#define MT8195_SVPP0_HW_DCM_1ST_DIS0				0x050
+
+/* VPPSYS1 */
+#define MT8195_SVPP1_HW_DCM_1ST_DIS0				0x150
+#define MT8195_SVPP1_HW_DCM_1ST_DIS1				0x160
+#define MT8195_SVPP1_HW_DCM_2ND_DIS0				0x1a0
+#define MT8195_SVPP1_HW_DCM_2ND_DIS1				0x1b0
+#define MT8195_SVPP0_DL_IRELAY_WR				0x920
+#define MT8195_SVPP2_BUF_BF_RSZ_SWITCH				0xf48
+#define MT8195_SVPP3_BUF_BF_RSZ_SWITCH				0xf74
 
 static const struct mtk_mmsys_routes mmsys_mt8195_routing_table[] = {
 	{

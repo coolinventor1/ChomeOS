@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa102546_89d7053f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525977
+      },
+      "writtenOn": "2022-04-19T23:31:25Z",
+      "side": 1,
+      "message": "Hi Sean,\n\nI used fromupstream.py script for the commit message, but your bot still seems to have -1 review. Can you take a look at this CL when you have time? Thank you.\n\nWon",
+      "revId": "6ae462523f96857b64691b114145591d01cd03fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

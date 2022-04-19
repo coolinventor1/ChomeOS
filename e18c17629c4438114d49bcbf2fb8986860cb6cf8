@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08516c8_576669aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-04-19T22:34:14Z",
+      "side": 1,
+      "message": "As per chromeos kernel\u0027s commit message guidelines, if there are conflicts, then we should write a short note about the conflict, I mentioned the same on TOT CL, something to keep in mind for the future reviews.",
+      "revId": "e18c17629c4438114d49bcbf2fb8986860cb6cf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

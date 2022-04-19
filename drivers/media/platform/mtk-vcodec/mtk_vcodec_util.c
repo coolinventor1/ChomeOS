@@ -50,10 +50,10 @@ int mtk_vcodec_mem_alloc(struct mtk_vcodec_ctx *data,
 		return -ENOMEM;
 	}
 
-	mtk_v4l2_debug(3, "[%d]  - va      = %p", ctx->id, mem->va);
-	mtk_v4l2_debug(3, "[%d]  - dma     = 0x%lx", ctx->id,
-		       (unsigned long)mem->dma_addr);
-	mtk_v4l2_debug(3, "[%d]    size = 0x%lx", ctx->id, size);
+	mtk_v4l2_err("[%d]  - va      = %p", ctx->id, mem->va);
+	mtk_v4l2_err("[%d]  - dma     = 0x%lx", ctx->id,
+		     (unsigned long)mem->dma_addr);
+	mtk_v4l2_err("[%d]    size = 0x%lx", ctx->id, size);
 
 	return 0;
 }

@@ -20,7 +20,7 @@
 #include "mtk_common.h"
 #include "remoteproc_internal.h"
 
-#define MAX_CODE_SIZE 0x500000
+#define MAX_CODE_SIZE 0x400000
 #define SECTION_NAME_IPI_BUFFER ".ipi_buffer"
 
 /**
@@ -777,8 +777,18 @@ int scp_map_memory_region(struct mtk_scp *scp)
 	scp->dram_size = MAX_CODE_SIZE;
 	scp->cpu_addr = dma_alloc_coherent(scp->dev, scp->dram_size,
 					   &scp->dma_addr, GFP_KERNEL);
+	dev_err(scp->dev, "dma_addr %x %x\n", scp->dma_addr, scp->dram_size);
 	if (!scp->cpu_addr)
 		return -ENOMEM;
+
+	{
+		void *cpu_addr;
+		dma_addr_t dma_addr;
+
+		cpu_addr = dma_alloc_coherent(scp->dev, 0x1000,
+					   &dma_addr, GFP_KERNEL);
+		dev_err(scp->dev, "dma_addr %x %x\n", dma_addr, 0x1000);
+	}
 
 	return 0;
 }

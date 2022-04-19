@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ba29748_fbf359c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-04-19T11:05:44Z",
+      "side": 1,
+      "message": "Sounds fair, I\u0027m all for it to replace them with clearer names but I\u0027m not sure what will be the better choices...\n\nFor mfg_base, I actually don\u0027t know what MFG stands for across the MTK drivers. Perhaps just reuse [xxx_]platform_context and prefix the mfg_ to the members.\n\nFor the old mt_platform_context, maybe [xxx_]platform_constant? Any suggestion?",
+      "parentUuid": "818f2b9e_84852133",
+      "revId": "9bf3f2e8ae75f745f0f324087558e1f2ec40b108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc571ae_2a0300c2",

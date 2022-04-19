@@ -2061,11 +2061,18 @@ static int __init typec_init(void)
 	if (ret)
 		goto err_unregister_bus;
 
-	ret = class_register(&typec_class);
+	ret = class_register(&typec_retimer_class);
 	if (ret)
 		goto err_unregister_mux_class;
 
+	ret = class_register(&typec_class);
+	if (ret)
+		goto err_unregister_retimer_class;
+
 	return 0;
+
+err_unregister_retimer_class:
+	class_unregister(&typec_retimer_class);
 
 err_unregister_mux_class:
 	class_unregister(&typec_mux_class);

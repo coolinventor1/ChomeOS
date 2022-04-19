@@ -64,26 +64,26 @@ static const struct reset_control_ops *rst_op[MTK_RST_MAX] = {
 	[MTK_RST_SET_CLR] = &mtk_reset_ops_set_clr,
 };
 
-void mtk_clk_register_rst_ctrl(struct device_node *np,
-			       struct mtk_clk_rst_data *clk_rst)
+int mtk_clk_register_rst_ctrl(struct device_node *np,
+			      struct mtk_clk_rst_data *clk_rst)
 {
 	struct regmap *regmap;
 	int ret;
 
 	if (!clk_rst) {
 		pr_err("mtk clock reset data is NULL\n");
-		return;
+		return -EINVAL;
 	}
 
 	if (clk_rst->version >= MTK_RST_MAX) {
 		pr_err("Error version number: %d\n", clk_rst->version);
-		return;
+		return -EINVAL;
 	}
 
 	regmap = device_node_to_regmap(np);
 	if (IS_ERR(regmap)) {
 		pr_err("Cannot find regmap for %pOF: %pe\n", np, regmap);
-		return;
+		return -EINVAL;
 	}
 
 	clk_rst->regmap = regmap;
@@ -95,6 +95,8 @@ void mtk_clk_register_rst_ctrl(struct device_node *np,
 	ret = reset_controller_register(&clk_rst->rcdev);
 	if (ret)
 		pr_err("could not register reset controller: %d\n", ret);
+
+	return ret;
 }
 
 int mtk_clk_unregister_rst_ctrl(struct mtk_clk_rst_data *clk_rst)

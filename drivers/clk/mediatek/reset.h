@@ -24,8 +24,8 @@ struct mtk_clk_rst_data {
 	u16 reg_ofs;
 };
 
-void mtk_clk_register_rst_ctrl(struct device_node *np,
-			       struct mtk_clk_rst_data *clk_rst);
+int mtk_clk_register_rst_ctrl(struct device_node *np,
+			      struct mtk_clk_rst_data *clk_rst);
 
 int mtk_clk_unregister_rst_ctrl(struct mtk_clk_rst_data *clk_rst);
 

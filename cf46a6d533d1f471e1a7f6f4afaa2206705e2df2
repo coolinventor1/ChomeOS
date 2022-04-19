@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ea4140_cabc1bcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-19T20:40:30Z",
+      "side": 1,
+      "message": "Hey Won,\n\nHave you uploaded these patches using fromupstream.py ? That script will ensure the patches are formatted in a manner which passes the SeanBot scripts.",
+      "revId": "cf46a6d533d1f471e1a7f6f4afaa2206705e2df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

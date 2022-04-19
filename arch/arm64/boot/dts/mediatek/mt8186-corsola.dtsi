@@ -410,7 +410,9 @@
 	supply-names = "mali","mali_sram";
 	mali-supply = <&mt6366_vgpu_reg>;
 	mali_sram-supply = <&mt6366_vsram_gpu_reg>;
-	operating-points-v2 = <&gpu_opp_table>;
+	operating-points-v2 = <&gpu_opp_table>, <&gpu_opp_table2>, <&gpu_opp_table3>;
+	volt-bin-mapping = <3 4 5>;
+	volt-bin-mask = <0x7>;
 
 	power_model@0 {
 		compatible = "arm,mali-simple-power-model";

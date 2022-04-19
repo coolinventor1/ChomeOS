@@ -2322,6 +2322,272 @@
 			};
 		};
 
+		gpu_opp_table2: opp_table4 {
+			compatible = "operating-points-v2", "operating-points-v2-mali";
+			opp-shared;
+
+			opp-299000000 {
+				opp-hz = /bits/ 64 <299000000>;
+				opp-hz-real = /bits/ 64 <299000000>,
+					      /bits/ 64 <299000000>;
+				opp-microvolt = <612500>,
+						<850000>;
+			};
+
+			opp-332000000 {
+				opp-hz = /bits/ 64 <332000000>;
+				opp-hz-real = /bits/ 64 <332000000>,
+					      /bits/ 64 <332000000>;
+				opp-microvolt = <625000>,
+						<850000>;
+			};
+
+			opp-366000000 {
+				opp-hz = /bits/ 64 <366000000>;
+				opp-hz-real = /bits/ 64 <366000000>,
+					      /bits/ 64 <366000000>;
+				opp-microvolt = <637500>,
+						<850000>;
+			};
+
+			opp-400000000 {
+				opp-hz = /bits/ 64 <400000000>;
+				opp-hz-real = /bits/ 64 <400000000>,
+					      /bits/ 64 <400000000>;
+				opp-microvolt = <643750>,
+						<850000>;
+			};
+
+			opp-434000000 {
+				opp-hz = /bits/ 64 <434000000>;
+				opp-hz-real = /bits/ 64 <434000000>,
+					      /bits/ 64 <434000000>;
+				opp-microvolt = <656250>,
+						<850000>;
+			};
+
+			opp-484000000 {
+				opp-hz = /bits/ 64 <484000000>;
+				opp-hz-real = /bits/ 64 <484000000>,
+					      /bits/ 64 <484000000>;
+				opp-microvolt = <668750>,
+						<850000>;
+			};
+
+			opp-535000000 {
+				opp-hz = /bits/ 64 <535000000>;
+				opp-hz-real = /bits/ 64 <535000000>,
+					      /bits/ 64 <535000000>;
+				opp-microvolt = <687500>,
+						<850000>;
+			};
+
+			opp-586000000 {
+				opp-hz = /bits/ 64 <586000000>;
+				opp-hz-real = /bits/ 64 <586000000>,
+					      /bits/ 64 <586000000>;
+				opp-microvolt = <700000>,
+						<850000>;
+			};
+
+			opp-637000000 {
+				opp-hz = /bits/ 64 <637000000>;
+				opp-hz-real = /bits/ 64 <637000000>,
+					      /bits/ 64 <637000000>;
+				opp-microvolt = <712500>,
+						<850000>;
+			};
+
+			opp-690000000 {
+				opp-hz = /bits/ 64 <690000000>;
+				opp-hz-real = /bits/ 64 <690000000>,
+					      /bits/ 64 <690000000>;
+				opp-microvolt = <737500>,
+						<850000>;
+			};
+
+			opp-743000000 {
+				opp-hz = /bits/ 64 <743000000>;
+				opp-hz-real = /bits/ 64 <743000000>,
+					      /bits/ 64 <743000000>;
+				opp-microvolt = <756250>,
+						<856250>;
+			};
+
+			opp-796000000 {
+				opp-hz = /bits/ 64 <796000000>;
+				opp-hz-real = /bits/ 64 <796000000>,
+					      /bits/ 64 <796000000>;
+				opp-microvolt = <781250>,
+						<881250>;
+			};
+
+			opp-850000000 {
+				opp-hz = /bits/ 64 <850000000>;
+				opp-hz-real = /bits/ 64 <850000000>,
+					      /bits/ 64 <850000000>;
+				opp-microvolt = <800000>,
+						<900000>;
+			};
+
+			opp-900000000 {
+				opp-hz = /bits/ 64 <900000000>;
+				opp-hz-real = /bits/ 64 <900000000>,
+					      /bits/ 64 <900000000>;
+				opp-microvolt = <837500>,
+						<937500>;
+			};
+
+			opp-950000000 {
+				opp-hz = /bits/ 64 <950000000>;
+				opp-hz-real = /bits/ 64 <950000000>,
+					      /bits/ 64 <950000000>;
+				opp-microvolt = <875000>,
+						<975000>;
+			};
+
+			opp-1000000000 {
+				opp-hz = /bits/ 64 <1000000000>;
+				opp-hz-real = /bits/ 64 <1000000000>,
+					      /bits/ 64 <1000000000>;
+				opp-microvolt = <912500>,
+						<1012500>;
+			};
+		};
+
+		gpu_opp_table3: opp_table5 {
+			compatible = "operating-points-v2", "operating-points-v2-mali";
+			opp-shared;
+
+			opp-299000000 {
+				opp-hz = /bits/ 64 <299000000>;
+				opp-hz-real = /bits/ 64 <299000000>,
+					      /bits/ 64 <299000000>;
+				opp-microvolt = <612500>,
+						<850000>;
+			};
+
+			opp-332000000 {
+				opp-hz = /bits/ 64 <332000000>;
+				opp-hz-real = /bits/ 64 <332000000>,
+					      /bits/ 64 <332000000>;
+				opp-microvolt = <625000>,
+						<850000>;
+			};
+
+			opp-366000000 {
+				opp-hz = /bits/ 64 <366000000>;
+				opp-hz-real = /bits/ 64 <366000000>,
+					      /bits/ 64 <366000000>;
+				opp-microvolt = <637500>,
+						<850000>;
+			};
+
+			opp-400000000 {
+				opp-hz = /bits/ 64 <400000000>;
+				opp-hz-real = /bits/ 64 <400000000>,
+					      /bits/ 64 <400000000>;
+				opp-microvolt = <643750>,
+						<850000>;
+			};
+
+			opp-434000000 {
+				opp-hz = /bits/ 64 <434000000>;
+				opp-hz-real = /bits/ 64 <434000000>,
+					      /bits/ 64 <434000000>;
+				opp-microvolt = <656250>,
+						<850000>;
+			};
+
+			opp-484000000 {
+				opp-hz = /bits/ 64 <484000000>;
+				opp-hz-real = /bits/ 64 <484000000>,
+					      /bits/ 64 <484000000>;
+				opp-microvolt = <668750>,
+						<850000>;
+			};
+
+			opp-535000000 {
+				opp-hz = /bits/ 64 <535000000>;
+				opp-hz-real = /bits/ 64 <535000000>,
+					      /bits/ 64 <535000000>;
+				opp-microvolt = <687500>,
+						<850000>;
+			};
+
+			opp-586000000 {
+				opp-hz = /bits/ 64 <586000000>;
+				opp-hz-real = /bits/ 64 <586000000>,
+					      /bits/ 64 <586000000>;
+				opp-microvolt = <700000>,
+						<850000>;
+			};
+
+			opp-637000000 {
+				opp-hz = /bits/ 64 <637000000>;
+				opp-hz-real = /bits/ 64 <637000000>,
+					      /bits/ 64 <637000000>;
+				opp-microvolt = <712500>,
+						<850000>;
+			};
+
+			opp-690000000 {
+				opp-hz = /bits/ 64 <690000000>;
+				opp-hz-real = /bits/ 64 <690000000>,
+					      /bits/ 64 <690000000>;
+				opp-microvolt = <737500>,
+						<850000>;
+			};
+
+			opp-743000000 {
+				opp-hz = /bits/ 64 <743000000>;
+				opp-hz-real = /bits/ 64 <743000000>,
+					      /bits/ 64 <743000000>;
+				opp-microvolt = <756250>,
+						<856250>;
+			};
+
+			opp-796000000 {
+				opp-hz = /bits/ 64 <796000000>;
+				opp-hz-real = /bits/ 64 <796000000>,
+					      /bits/ 64 <796000000>;
+				opp-microvolt = <781250>,
+						<881250>;
+			};
+
+			opp-850000000 {
+				opp-hz = /bits/ 64 <850000000>;
+				opp-hz-real = /bits/ 64 <850000000>,
+					      /bits/ 64 <850000000>;
+				opp-microvolt = <800000>,
+						<900000>;
+			};
+
+			opp-900000000 {
+				opp-hz = /bits/ 64 <900000000>;
+				opp-hz-real = /bits/ 64 <900000000>,
+					      /bits/ 64 <900000000>;
+				opp-microvolt = <825000>,
+						<925000>;
+			};
+
+			opp-950000000 {
+				opp-hz = /bits/ 64 <950000000>;
+				opp-hz-real = /bits/ 64 <950000000>,
+					      /bits/ 64 <950000000>;
+				opp-microvolt = <850000>,
+						<950000>;
+			};
+
+			opp-1000000000 {
+				opp-hz = /bits/ 64 <1000000000>;
+				opp-hz-real = /bits/ 64 <1000000000>,
+					      /bits/ 64 <1000000000>;
+				opp-microvolt = <875000>,
+						<975000>;
+			};
+		};
+
 		thermal_zones: thermal-zones {
 			soc_max {
 				polling-delay = <1000>; /* milliseconds */

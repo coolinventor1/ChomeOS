@@ -51,6 +51,11 @@ static int mdp_vpu_shared_mem_alloc(struct mdp_vpu_dev *vpu)
 			goto err_free_config;
 	}
 
+	pr_info("[SCP] mdp %x %x %x %x %x %x\n",
+			vpu->work_addr, vpu->work_size,
+			vpu->config_addr, vpu->config_size,
+			vpu->path_addr, vpu->path_size);
+
 	return 0;
 
 err_free_config:

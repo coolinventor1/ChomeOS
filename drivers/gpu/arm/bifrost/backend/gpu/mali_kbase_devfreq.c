@@ -460,7 +460,7 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 	return 0;
 #else
 	struct device_node *opp_node = of_parse_phandle(kbdev->dev->of_node,
-			"operating-points-v2", 0);
+			"operating-points-v2", 2);
 	struct device_node *node;
 	int i = 0;
 	int count;
@@ -578,8 +578,8 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 		}
 #endif
 
-		dev_info(kbdev->dev, "OPP %d : opp_freq=%llu core_mask=%llx\n",
-				i, opp_freq, core_mask);
+		dev_info(kbdev->dev, "OPP %d : opp_freq=%llu vgpu:%u vsram:%u core_mask=%llx\n",
+				i, opp_freq, opp_volts[0], opp_volts[1], core_mask);
 
 		i++;
 	}

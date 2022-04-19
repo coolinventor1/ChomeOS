@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "818f2b9e_84852133",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-04-19T09:59:09Z",
+      "side": 1,
+      "message": "Instead of embedding `struct mfg_base` inside `struct mt_platform_context`, I would have added `const struct mt_platform_context *` to `struct mfg_base`.\n\nThe idea is that you have a *constant* data structure that contains all constants for a given platform, and another data structure that holds everything that gets probed at runtime, including which constant data structure is tied to the current platform. This is a common pattern used among drivers.\n\nObviously the name \"platform_context\" would no longer match the intent and should be changed given such a design.\n\nLet me know if you have doubts or other design concerns that I might not have noticed.",
+      "revId": "9bf3f2e8ae75f745f0f324087558e1f2ec40b108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc571ae_2a0300c2",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mali_kbase_runtime_pm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-04-19T09:59:09Z",
+      "side": 1,
+      "message": "For kerneldoc style, this should be like:\n\n```\nstruct mt_platform_context - \u003cdescription\u003e\n```\n\nand the following lines don\u0027t need to be indented.",
+      "revId": "9bf3f2e8ae75f745f0f324087558e1f2ec40b108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

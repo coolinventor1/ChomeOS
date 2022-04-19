@@ -87,6 +87,24 @@
       "parentUuid": "b1f5a2ec_23d78a65",
       "revId": "579090d79dd94892c4c360e78e18be6772e13965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa71eeb_ee924f09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-19T20:38:16Z",
+      "side": 1,
+      "message": "Actually, no, I\u0027m pretty sure review-o-matic (and friends) *don\u0027t* support non-patchwork for FROMLIST. Several features (like its comment-scraping) aren\u0027t as easy on public-inbox, I think. Or at least, it\u0027s not implemented. See, for instance:\n\nhttps://github.com/atseanpaul/review-o-matic/blob/main/trollreviewerfromlist.py#L101\n\nI even went as far as to get a dry run going locally:\n\n.../review-o-matic$ ./troll-o-matic.py --force-cl 3591058 --config my-config.ini  --dry-run\n...\n  INFO - rom - Force reviewing change  \"FROMLIST: regulator: core: Sleep (not delay) in set_voltage()\" (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3591058/1)\n ERROR - rom.patchwork - Malformed patchwork URL \"https://lore.kernel.org/r/20220418141158.1.If0fc61a894f537b052ca41572aff098cf8e7e673@changeid\"\nWARNING - rom.troll.reviewer.fromlist - patch missing from patchwork, or patchwork host not allowed for \"FROMLIST: regulator: core: Sleep (not delay) in set_voltage()\" (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3591058/1) ([\u0027https://lore.kernel.org/r/20220418141158.1.If0fc61a894f537b052ca41572aff098cf8e7e673@changeid\u0027])",
+      "parentUuid": "42704caf_a89920f5",
+      "revId": "579090d79dd94892c4c360e78e18be6772e13965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

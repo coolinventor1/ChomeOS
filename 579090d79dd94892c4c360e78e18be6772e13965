@@ -16,6 +16,41 @@
       "message": "looks like seanbot is MIA",
       "revId": "579090d79dd94892c4c360e78e18be6772e13965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afe3f3f_2be9c633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-19T17:39:49Z",
+      "side": 1,
+      "message": "I wonder if that\u0027s a temporary \"outage\" (i.e., need to poke Sean or his machine) or if it somehow chokes without a patchwork link (no patchwork for LKML...). Or maybe we should make this a real Google service (e.g., Tricium?) someday.",
+      "parentUuid": "f8266795_f0d4cd01",
+      "revId": "579090d79dd94892c4c360e78e18be6772e13965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f5a2ec_23d78a65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-19T17:39:49Z",
+      "side": 1,
+      "message": "BTW, I plan to wait a bit more in case Mark has some feedback. He\u0027s usually pretty quick. I\u0027ll submit maybe ~end of week if I don\u0027t hear anything.",
+      "revId": "579090d79dd94892c4c360e78e18be6772e13965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

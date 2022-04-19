@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a074a506_b0766ad3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-04-19T22:33:25Z",
+      "side": 1,
+      "message": "As per chromeos kernel\u0027s commit message guidelines, if there are conflicts, then we should write a short note about the conflict.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "fb4648e8f697bbfcbcdda2ec5d8f022befd6db7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

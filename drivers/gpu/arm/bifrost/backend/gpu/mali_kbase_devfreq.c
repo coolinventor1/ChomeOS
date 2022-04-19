@@ -460,7 +460,7 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 	return 0;
 #else
 	struct device_node *opp_node = of_parse_phandle(kbdev->dev->of_node,
-			"operating-points-v2", 0);
+			"operating-points-v2", 1);
 	struct device_node *node;
 	int i = 0;
 	int count;

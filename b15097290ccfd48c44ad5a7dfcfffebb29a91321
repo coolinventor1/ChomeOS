@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "934fdcaf_0a385f50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-20T22:38:28Z",
+      "side": 1,
+      "message": "This version actually passes $TEST a little more reliably, I think. (At least, closer to the margins where kernel 4.4 was at.) The extra (x2) sleep was still hurting our latency, just not as badly as a busy loop.",
+      "revId": "b15097290ccfd48c44ad5a7dfcfffebb29a91321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -329,15 +329,16 @@ static void msft_le_cancel_monitor_advertisement_cb(struct hci_dev *hdev,
 		/* Do not free the monitor if it is being removed due to
 		 * suspend. It will be re-monitored on resume.
 		 */
-		if (monitor && !msft->suspending)
+		if (monitor && !msft->suspending) {
 			hci_free_adv_monitor(hdev, monitor);
 
-		/* Clear any monitored devices by this Adv Monitor */
-		msft_monitor_device_del(hdev, handle_data->mgmt_handle, NULL,
-					0, false);
+			/* Clear any monitored devices by this Adv Monitor */
+			msft_monitor_device_del(hdev, handle_data->mgmt_handle, NULL,
+						0, false);
 
-		list_del(&handle_data->list);
-		kfree(handle_data);
+			list_del(&handle_data->list);
+			kfree(handle_data);
+		}
 	}
 
 	/* If remove all monitors is required, we need to continue the process
@@ -511,6 +512,24 @@ static int msft_add_monitor_sync(struct hci_dev *hdev,
 	return status;
 }
 
+/* This function requires the caller holds hdev->lock */
+static void clear_on_resume(struct hci_dev *hdev)
+{
+	struct monitored_device *dev, *tmp_dev;
+
+	hdev->advmon_pend_notify = false;
+
+	list_for_each_entry_safe(dev, tmp_dev, &hdev->monitored_devices, list) {
+		if (dev->notified)
+			mgmt_adv_monitor_device_lost(hdev, dev->handle,
+						     &dev->bdaddr,
+						     dev->addr_type);
+
+		list_del(&dev->list);
+		kfree(dev);
+	}
+}
+
 /* This function requires the caller holds hci_req_sync_lock */
 int msft_resume_sync(struct hci_dev *hdev)
 {
@@ -520,6 +539,12 @@ int msft_resume_sync(struct hci_dev *hdev)
 
 	if (!msft || !msft_monitor_supported(hdev))
 		return 0;
+
+	/* Clear already tracked devices on resume. Once the monitors
+	 * are reregistered, devices in range will be found again after
+	 * system resume.
+	 */
+	clear_on_resume(hdev);
 
 	msft->resuming = true;
 
@@ -566,6 +591,7 @@ void msft_do_open(struct hci_dev *hdev)
 	}
 
 	if (msft_monitor_supported(hdev)) {
+
 		msft->resuming = true;
 		msft_set_filter_enable(hdev, true);
 		/* Monitors get removed on power off, so we need to explicitly

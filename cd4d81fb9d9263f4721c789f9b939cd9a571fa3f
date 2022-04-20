@@ -16,6 +16,24 @@
       "message": "Sergey, could you share how to root-cause this issue? Add debug configure options?",
       "revId": "cd4d81fb9d9263f4721c789f9b939cd9a571fa3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e685ab0_c465f538",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-04-20T10:29:11Z",
+      "side": 1,
+      "message": "I unfortunately don\u0027t have any solution/recommendation. I was spectacularly bad at triggering that issue with CTS (hit only two times in 2 days), so mostly had to read the code.",
+      "parentUuid": "8068e8c9_71c1f450",
+      "revId": "cd4d81fb9d9263f4721c789f9b939cd9a571fa3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

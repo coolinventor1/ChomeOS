@@ -127,6 +127,8 @@ struct lvts_data {
 	unsigned int num_efuse_block;	/* Number of contiguous efuse indexes */
 	struct sensor_cal_data cal_data;
 	struct formula_coeff coeff;
+
+	char *rst_name[512];
 };
 
 struct soc_temp_tz {

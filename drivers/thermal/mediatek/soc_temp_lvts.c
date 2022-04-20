@@ -720,9 +720,9 @@ static int of_update_lvts_data(struct lvts_data *lvts_data,
 		domain[i].irq_num = res->start;
 
 		/* Get reset control */
-		domain[i].reset = devm_reset_control_get_by_index(dev, i);
+		domain[i].reset = devm_reset_control_get_optional(dev, lvts_data->rst_name[i]);
 		if (IS_ERR(domain[i].reset)) {
-			dev_err(dev, "Failed to get, index %d\n", i);
+			dev_err(dev, "Failed to get, name: %d\n", lvts_data->rst_name[i]);
 			return PTR_ERR(domain[i].reset);
 		}
 	}
@@ -1623,6 +1623,9 @@ static struct lvts_data mt8169_lvts_data = {
 	.coeff = {
 		.a = -204650,
 		.b = 204650,
+	},
+	.rst_name = {
+		"ctrl_rst",
 	},
 };
 

@@ -16,11 +16,15 @@ struct rtw89_sar_handler {
 	int (*query_sar_config)(struct rtw89_dev *rtwdev, s32 *cfg);
 };
 
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0))
 extern const struct cfg80211_sar_capa rtw89_sar_capa;
+#endif
 
 s8 rtw89_query_sar(struct rtw89_dev *rtwdev);
 void rtw89_print_sar(struct seq_file *m, struct rtw89_dev *rtwdev);
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0))
 int rtw89_ops_set_sar_specs(struct ieee80211_hw *hw,
 			    const struct cfg80211_sar_specs *sar);
+#endif
 
 #endif

@@ -84,6 +84,24 @@
       "message": "I do not believe this check is needed: we create lid handler unconditionally and if it fails we abort module initialization, so on exit we should also remove the handler unconditionally.",
       "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cabaa602_828ae916",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2465,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-20T18:10:35Z",
+      "side": 1,
+      "message": "Actually, I create the lid handler only if the DMI match is found; should I understand that I should get rid of `lid_switch` and perform switch-off/switch-on for every hid-multitouch device on lid open?\nI am not sure if this is desired right now, especially that we want to backport this patch to release 101 and I actually thought this will not affect other devices in any way (and this way the behaviour would be somewhat changed).",
+      "parentUuid": "f5f7560b_a74bd21f",
+      "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

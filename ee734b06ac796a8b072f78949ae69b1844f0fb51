@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d0dded_b8c63393",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-20T19:18:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d268ecea_98430ee3",
+      "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be98f98c_464f3e06",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-20T17:10:34Z",
       "side": 1,
       "message": "static",
+      "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05af4ca5_28f98edc",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-20T19:18:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be98f98c_464f3e06",
       "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +137,24 @@
       "side": 1,
       "message": "I think if you unconditionally do INIT_LIST_HEAD(\u0026td-\u003elist) then you will be able to unconditionally do list_del(\u0026td-\u003elist) even if the MT device has not been placed on  mt_devices_with_lid_handler list.\n\nIf you prefer to have the deletion conditional it is fine, but I still like all fields to be initialized properly even if they end up not being actively used.",
       "parentUuid": "3f6c5263_ff83e907",
+      "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b56450_084eb711",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-20T19:18:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "94804b82_e0cc1fca",
       "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

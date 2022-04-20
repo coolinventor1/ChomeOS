@@ -22,6 +22,30 @@
       },
       "revId": "74a2f5c58325ce596d7e0ab8d27e7f3e04aabab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e632e55_64cf1869",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-04-20T09:39:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a36a5a9_d3f4778d",
+      "range": {
+        "startLine": 792,
+        "startChar": 11,
+        "endLine": 792,
+        "endChar": 39
+      },
+      "revId": "74a2f5c58325ce596d7e0ab8d27e7f3e04aabab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

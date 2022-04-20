@@ -59,6 +59,21 @@ static const struct reset_control_ops mtk_reset_ops_set_clr = {
 	.reset = mtk_reset_set_clr,
 };
 
+static int reset_xlate(struct reset_controller_dev *rcdev,
+		       const struct of_phandle_args *reset_spec)
+{
+        unsigned int offset, bit;
+
+	if (reset_spec->args_count <= 1)
+		return reset_spec->args[0];
+
+        offset = reset_spec->args[0];
+        bit = reset_spec->args[1];
+
+        return (offset >> 4) * 32 + bit;
+}
+
+
 static const struct reset_control_ops *rst_op[MTK_RST_MAX] = {
 	[MTK_RST_SIMPLE] = &reset_simple_ops,
 	[MTK_RST_SET_CLR] = &mtk_reset_ops_set_clr,
@@ -97,6 +112,11 @@ int mtk_clk_register_rst_ctrl(struct device_node *np,
 	data->rcdev.nr_resets = desc->reg_num * 32;
 	data->rcdev.ops = rst_op[desc->version];
 	data->rcdev.of_node = np;
+
+	if (desc->version == MTK_RST_SET_CLR) {
+		data->rcdev.of_reset_n_cells = max(desc->reset_n_cells, 1);
+		data->rcdev.of_xlate = reset_xlate;
+	}
 
 	ret = reset_controller_register(&data->rcdev);
 	if (ret) {
@@ -142,6 +162,11 @@ int mtk_clk_register_rst_ctrl_with_dev(struct device *dev,
 	data->rcdev.ops = rst_op[desc->version];
 	data->rcdev.of_node = np;
 	data->rcdev.dev = dev;
+
+	if (desc->version == MTK_RST_SET_CLR) {
+		data->rcdev.of_reset_n_cells = max(desc->reset_n_cells, 1);
+		data->rcdev.of_xlate = reset_xlate;
+	}
 
 	ret = devm_reset_controller_register(dev, &data->rcdev);
 	if (ret)

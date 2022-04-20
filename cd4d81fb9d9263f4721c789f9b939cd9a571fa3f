@@ -88,6 +88,24 @@
       "parentUuid": "e3bcdd03_bed30318",
       "revId": "cd4d81fb9d9263f4721c789f9b939cd9a571fa3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2da34fc_a8eff080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-04-20T10:58:08Z",
+      "side": 1,
+      "message": "`for i in *; do if [ -e /proc/$i/fd ]; then echo \"PID $i\"; cat /proc/$i/comm; ls -la /proc/$i/fd | wc -l; fi; done` while running CTS shows\n\n\ncros_camera_ser\n1022",
+      "parentUuid": "93cf9a33_45de0d9c",
+      "revId": "cd4d81fb9d9263f4721c789f9b939cd9a571fa3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

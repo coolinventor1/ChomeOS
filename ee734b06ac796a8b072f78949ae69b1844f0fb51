@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f6c5263_ff83e907",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-20T18:23:18Z",
+      "side": 1,
+      "message": "One last question, as I am not entirely sure if I am not misunderstanding something about lists: do I have to perform `INIT_LIST_HEAD(\u0026td-\u003elist)` anywhere? This field is used just to allow binding the devices to `mt_devices_with_lid_handler` (the actual list), which is statically initialised, which I assumed was enough.",
+      "parentUuid": "7d89306f_598a882b",
+      "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5f7560b_a74bd21f",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 5

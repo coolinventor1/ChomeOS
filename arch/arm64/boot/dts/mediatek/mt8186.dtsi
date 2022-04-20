@@ -1173,8 +1173,6 @@
 			clock-names = "main";
 			nvmem-cells = <&svs_calibration>, <&lvts_e_data1>;
 			nvmem-cell-names = "svs-calibration-data", "t-calibration-data";
-			resets = <&infracfg_rst 1>;
-			reset-names = "svs_rst";
 		};
 
 		disp_pwm: disp_pwm0@1100e000 {

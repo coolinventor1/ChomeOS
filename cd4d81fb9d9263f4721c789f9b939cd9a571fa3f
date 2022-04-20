@@ -34,6 +34,24 @@
       "parentUuid": "8068e8c9_71c1f450",
       "revId": "cd4d81fb9d9263f4721c789f9b939cd9a571fa3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd352bb6_1fb240d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-04-20T10:32:15Z",
+      "side": 1,
+      "message": "I was hoping that KASAN could help, but surprisingly enough it didn\u0027t. Maybe KASAN cannot track slab object double free; or maybe I just messed the configuration. The main problem with the issue was that it was really difficult to reproduce and debug it on the h/w that I had.",
+      "parentUuid": "1e685ab0_c465f538",
+      "revId": "cd4d81fb9d9263f4721c789f9b939cd9a571fa3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

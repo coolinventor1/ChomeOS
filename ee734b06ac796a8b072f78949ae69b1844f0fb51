@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94804b82_e0cc1fca",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-20T18:27:22Z",
+      "side": 1,
+      "message": "I think if you unconditionally do INIT_LIST_HEAD(\u0026td-\u003elist) then you will be able to unconditionally do list_del(\u0026td-\u003elist) even if the MT device has not been placed on  mt_devices_with_lid_handler list.\n\nIf you prefer to have the deletion conditional it is fine, but I still like all fields to be initialized properly even if they end up not being actively used.",
+      "parentUuid": "3f6c5263_ff83e907",
+      "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5f7560b_a74bd21f",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 5

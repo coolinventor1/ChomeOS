@@ -2303,13 +2303,6 @@ static int svs_mt8186_platform_probe(struct svs_platform *svsp)
 	bool is_cpu_big_supported, is_mt6357_supported = true;
 	u32 idx, cpu, gpu;
 
-	svsp->rst = devm_reset_control_get_optional(svsp->dev, "svs_rst");
-	if (IS_ERR(svsp->rst)) {
-		dev_err_probe(svsp->dev, PTR_ERR(svsp->rst),
-			      "cannot get svs reset control\n");
-		return PTR_ERR(svsp->rst);
-	}
-
 	dev = svs_add_device_link(svsp, "lvts");
 	if (IS_ERR(dev))
 		return PTR_ERR(dev);

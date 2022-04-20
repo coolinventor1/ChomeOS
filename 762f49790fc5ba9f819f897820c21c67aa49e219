@@ -125,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80833e13_fa1ec7ec",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-20T19:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de671ee8_5305d8f9",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "263dccbe_94a920b9",
@@ -280,6 +298,24 @@
       "side": 1,
       "message": "I think this can be addressed if you declare the workqueue you are using as WQ_FREEZABLE. Or maybe use pm_wq to schedule the works - it is also freezable and is supposed to be used for pm related tasks, which recalibration might be classified as IMO. And I\u0027d double check, but I think WQ_FREEZABLE does drain the work queue so explicit flush would not be needed.",
       "parentUuid": "f27755f3_9e6e511c",
+      "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c78188_bb82d6bf",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2064,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-20T19:42:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d377bab6_ae97bcc1",
       "revId": "762f49790fc5ba9f819f897820c21c67aa49e219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

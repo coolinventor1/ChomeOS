@@ -11,6 +11,7 @@
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_device.h>
 #include <linux/usb/typec_mux.h>
+#include <linux/usb/typec_retimer.h>
 
 #define DRV_NAME "cros-typec-mux"
 
@@ -18,8 +19,8 @@
 struct cros_typec_port {
 	int port_num;
 	struct typec_mux *mux;
+	struct typec_retimer *retimer;
 	struct cros_typec_mux_data *mdata;
-	/* TODO(pmalani): Add handle for typec_retimer once you define it. */
 };
 
 /* Driver-specific data. */
@@ -36,6 +37,13 @@ cros_typec_mux_set(struct typec_mux *mux, struct typec_mux_state *state)
 	return 0;
 }
 
+static int
+cros_typec_retimer_set(struct typec_retimer *mux, struct typec_retimer_state *state)
+{
+	/* TODO(pmalani): Fill in with calls to the EC. */
+	return 0;
+}
+
 void cros_typec_unregister_switches(struct cros_typec_mux_data *mdata)
 {
 	int i;
@@ -44,12 +52,13 @@ void cros_typec_unregister_switches(struct cros_typec_mux_data *mdata)
 		if (!mdata->ports[i])
 			continue;
 		typec_mux_unregister(mdata->ports[i]->mux);
-		/* TODO(pmalani): Unregister any retimers. */
+		typec_retimer_unregister(mdata->ports[i]->retimer);
 	}
 }
 
 static int cros_typec_register_muxes(struct cros_typec_mux_data *mdata)
 {
+	struct typec_retimer_desc rt_desc = { };
 	struct typec_mux_desc mux_desc = { };
 	struct cros_typec_port *port = NULL;
 	struct device *dev = mdata->dev;
@@ -112,7 +121,18 @@ static int cros_typec_register_muxes(struct cros_typec_mux_data *mdata)
 
 		dev_info(dev, "Mux registered for index %llu\n", index);
 
-		/* TODO(pmalani): Register any retimers. */
+		rt_desc.fwnode = fwnode;
+		rt_desc.drvdata = port;
+		rt_desc.name = fwnode_get_name(fwnode);
+		rt_desc.set = cros_typec_retimer_set;
+		port->retimer = typec_retimer_register(dev, &rt_desc);
+		if (IS_ERR(port->retimer)) {
+			ret = PTR_ERR(port->retimer);
+			dev_err(dev, "Retimer register failed\n");
+			goto err_mux;
+		}
+
+		dev_info(dev, "Retimer registered for index %llu\n", index);
 	}
 
 	return 0;

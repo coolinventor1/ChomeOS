@@ -70,6 +70,24 @@
       "parentUuid": "cd352bb6_1fb240d7",
       "revId": "cd4d81fb9d9263f4721c789f9b939cd9a571fa3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93cf9a33_45de0d9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-04-20T10:51:51Z",
+      "side": 1,
+      "message": "True. fds tables are usually pretty small, smaller than dmabuf (300-400 bytes?) or even kbuf, so we are more likely to fail allocating those than extending fds table. My _guess_ is that user-space sometimes hits the ENFILE. But I need to check this theory.",
+      "parentUuid": "e3bcdd03_bed30318",
+      "revId": "cd4d81fb9d9263f4721c789f9b939cd9a571fa3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

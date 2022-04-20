@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6491eeb2_8cf63434",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-04-20T09:13:04Z",
+      "side": 1,
+      "message": "This is FROMGIT: https://git.kernel.org/pub/scm/linux/kernel/git/matthias.bgg/linux.git/commit/?h\u003dv5.17-next/soc.2\u0026id\u003d62dc30150c06774a8122c52aedd0eddaceaf5940",
+      "revId": "4cf271da3a312bf0ac1320b978bda28353ba1b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

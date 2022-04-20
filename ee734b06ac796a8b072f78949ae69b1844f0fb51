@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e4310f_91ee2778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-20T17:10:34Z",
+      "side": 1,
+      "message": "Angela I have just a couple of small nits, otherwise I am ready to +2 this.",
+      "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d268ecea_98430ee3",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-20T17:10:34Z",
+      "side": 1,
+      "message": "static",
+      "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be98f98c_464f3e06",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-20T17:10:34Z",
+      "side": 1,
+      "message": "static",
+      "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d89306f_598a882b",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-20T17:10:34Z",
+      "side": 1,
+      "message": "My recommendation would be to initialize the mutex, work, and do INIT_LIST_HEAD(\u0026td-\u003elist) always when creating an MT device, not only when we initialize lid handler, so we do not deal with uninitialized fields.\n\nThen we can lock/unlock mutex unconditionally and also unconditionally remove mt_device from list of lid-affected devices (this last part is just a suggestion).",
+      "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f7560b_a74bd21f",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2465,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-20T17:10:34Z",
+      "side": 1,
+      "message": "I do not believe this check is needed: we create lid handler unconditionally and if it fails we abort module initialization, so on exit we should also remove the handler unconditionally.",
+      "revId": "ee734b06ac796a8b072f78949ae69b1844f0fb51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

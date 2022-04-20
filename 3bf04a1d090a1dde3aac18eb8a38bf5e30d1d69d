@@ -16,6 +16,75 @@
       "message": "Dmitry, is this something you could review? Otherwise, can you suggest an appropriate reviewer?",
       "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be3152e_9328ab55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-20T20:37:24Z",
+      "side": 1,
+      "message": "It looks you are the main expert on IOMMU in our org ;)\n\nVineeth agreed to do a pass over this, and I wonder if Will will be able to do us a favor and take a look at this as well.",
+      "parentUuid": "daa90d6a_f53a06e7",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce700959_c4a679a2",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-20T20:37:24Z",
+      "side": 1,
+      "message": "Do we add a separate flag instead of having enumeration to avoid disturbing existing code?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29cd2188_b817aedd",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3395,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-20T20:37:24Z",
+      "side": 1,
+      "message": "Why not test_bit()?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853939ad_f215d769",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3571,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-20T20:37:24Z",
+      "side": 1,
+      "message": "s/replying/replaying ?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

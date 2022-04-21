@@ -171,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a92e77_464ffd0e",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3376,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-04-21T16:59:12Z",
+      "side": 1,
+      "message": "Understood. Thanks for explaining..",
+      "parentUuid": "6346f56e_79f2c392",
+      "range": {
+        "startLine": 3376,
+        "startChar": 39,
+        "endLine": 3376,
+        "endChar": 50
+      },
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29cd2188_b817aedd",
@@ -307,6 +331,24 @@
       "side": 1,
       "message": "Each iteration of the loop processes one xarray value, which may contain up to ENTRIES_PER_XA_VAL (which I just renamed to IOVA_PFNS_PER_XA_VAL) pfns. We want to advance iova_pfn to the first pfn of the next xarray value. If we just add `subidx_max`, we may overshoot that target pfn. We need to add `subidx_max - subidx + 1`, since that\u0027s how many pfns we actually processed.\n\nAn alternative would be to do:\n  iova_pfn \u003d (xas.xa_index + 1) * IOVA_PFNS_PER_XA_VAL\n\nDo you think that would be clearer?",
       "parentUuid": "2b059965_f49f56ca",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "304a34b1_6dbf6238",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3507,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-04-21T16:59:12Z",
+      "side": 1,
+      "message": "Thanks for explaining. Yes, the above one is more clear.\n\nI was actually mentioning the fact that, even if iova_pfn overshoots, it doesn\u0027t tamper the logic as we do not use it anywhere in the loop except for determining subidx_max and also to terminate the loop.And since subidx_max is a function of iova_pfn_max, we don\u0027t terminate early as well.\n\nNow when I think more about it, I feel we can remove all math of determining subidx_max also maintaining iova_pfn, by taking the logic outside of the loop. Something like:\n\n```\n\tidx \u003d iova_pfn / IOVA_PFNS_PER_XA_VAL;\n\tidx_max \u003d iova_pfn_max / IOVA_PFNS_PER_XA_VAL;\n\tsubidx \u003d iova_pfn % IOVA_PFNS_PER_XA_VAL;\n\tsubidx_max \u003d IOVA_PFNS_PER_XA_VAL - 1;\n\twhile (idx \u003c\u003d idx_max) {\n\t\tvoid *entry \u003d xas_next(\u0026xas);\n\t\tu64 bits \u003d xa_is_value(entry) ? xa_to_value(entry) : 0;\n\t\tu64 mask, subidx_max;\n\n\t\tif (idx \u003d\u003d idx_max)\n\t\t\tsubidx_max \u003d iova_pfn_max % IOVA_PFNS_PER_XA_VAL;\n\t\t\t\n\t\t...\n\t\t...\n\t\t...\n\t\t\n\t\tidx++;\n\t\tsubidx \u003d 0;\n\t}\n```\n\nJust wanted to run it by you, what do you feel?.",
+      "parentUuid": "94915f21_72c6a198",
       "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

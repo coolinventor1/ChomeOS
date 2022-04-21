@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b071464_2921b59a",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-21T05:37:10Z",
+      "side": 1,
+      "message": "We need to track IOMMU_WRITE because that determines whether or not VFIO should mark pages as dirty when it unpins them in `put_pfn`. IOMMU_READ doesn\u0027t actually affect anything when we unmap pages. I\u0027ve added a note to this comment, since it\u0027s definitely not obvious.",
+      "parentUuid": "0fd4e4dd_046a6489",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce700959_c4a679a2",
@@ -84,6 +102,24 @@
       "writtenOn": "2022-04-20T20:37:24Z",
       "side": 1,
       "message": "Do we add a separate flag instead of having enumeration to avoid disturbing existing code?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc975ac7_0033c01d",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-21T05:37:10Z",
+      "side": 1,
+      "message": "Yeah, I wanted to minimize changes to make it easier to carry this patch. We\u0027ll need to carry this to 5.15 and almost certainly the next LTS. Hopefully not further than that, but we\u0027ll see how iommufd goes.",
+      "parentUuid": "ce700959_c4a679a2",
       "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -113,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6346f56e_79f2c392",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3376,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-21T05:37:10Z",
+      "side": 1,
+      "message": "Storing 0 directly instead of xa_mk_value(0) is useful because it allows the nodes in the underlying tree structure to be freed.\n\nSince we know that all entries are values, I don\u0027t think it\u0027s necessary to check xa_is_value for entries that we know are present. However, for entries that may be NULL, I think it\u0027s more faithful to the xarray API to call xa_is_value (even though technically xa_to_value(NULL) \u003d\u003e 0).",
+      "parentUuid": "cf500124_68e86b94",
+      "range": {
+        "startLine": 3376,
+        "startChar": 39,
+        "endLine": 3376,
+        "endChar": 50
+      },
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29cd2188_b817aedd",
         "filename": "drivers/vfio/vfio_iommu_type1.c",
         "patchSetId": 2
@@ -124,6 +184,24 @@
       "writtenOn": "2022-04-20T20:37:24Z",
       "side": 1,
       "message": "Why not test_bit()?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e5209d_603d22bc",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3395,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-21T05:37:10Z",
+      "side": 1,
+      "message": "The types don\u0027t quite work, since test_bit takes a `const volatile unsigned long*`. I did switch to using the BIT_ULL macro, though.",
+      "parentUuid": "29cd2188_b817aedd",
       "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -145,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2060990_37284fbe",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3403,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-21T05:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ff0cfeb_b127f2d3",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adc0fca4_227e3f64",
@@ -158,6 +254,24 @@
       "writtenOn": "2022-04-21T00:55:54Z",
       "side": 1,
       "message": "minor: Would it make sense to maintain `start` and `end` in iommu-\u003etype1v3 and pass it here instead of 0 and U64_MAX?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20383c0d_74976a87",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3441,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-21T05:37:10Z",
+      "side": 1,
+      "message": "The xarray iterator only visits present entries, so using tighter start/end values won\u0027t make a difference.",
+      "parentUuid": "adc0fca4_227e3f64",
       "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -181,6 +295,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94915f21_72c6a198",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3507,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-21T05:37:10Z",
+      "side": 1,
+      "message": "Each iteration of the loop processes one xarray value, which may contain up to ENTRIES_PER_XA_VAL (which I just renamed to IOVA_PFNS_PER_XA_VAL) pfns. We want to advance iova_pfn to the first pfn of the next xarray value. If we just add `subidx_max`, we may overshoot that target pfn. We need to add `subidx_max - subidx + 1`, since that\u0027s how many pfns we actually processed.\n\nAn alternative would be to do:\n  iova_pfn \u003d (xas.xa_index + 1) * IOVA_PFNS_PER_XA_VAL\n\nDo you think that would be clearer?",
+      "parentUuid": "2b059965_f49f56ca",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "470daa88_59f0a565",
         "filename": "drivers/vfio/vfio_iommu_type1.c",
         "patchSetId": 2
@@ -192,6 +324,24 @@
       "writtenOn": "2022-04-21T00:55:54Z",
       "side": 1,
       "message": "Do we need to put_task and vfio_unlink_dma here?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bdf70ee_311f82ec",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-21T05:37:10Z",
+      "side": 1,
+      "message": "`vfio_pin_map_dma` calls `vfio_remove_dma` in the failure case. The prior calls to get_task_struct and vfio_link_dma are to make sure things work in that case. I\u0027ve added a comment to the subsequent cleanup of the temporary state to call it out as well.",
+      "parentUuid": "470daa88_59f0a565",
       "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -213,6 +363,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1186af36_c5f6e673",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3571,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-21T05:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "853939ad_f215d769",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c29b1fe9_a3214a84",
@@ -226,6 +394,24 @@
       "writtenOn": "2022-04-21T00:55:54Z",
       "side": 1,
       "message": "Is it same as xa_empty?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a5507e_8ca9fcaa",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3574,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-21T05:37:10Z",
+      "side": 1,
+      "message": "Yep. I didn\u0027t notice that function.",
+      "parentUuid": "c29b1fe9_a3214a84",
       "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

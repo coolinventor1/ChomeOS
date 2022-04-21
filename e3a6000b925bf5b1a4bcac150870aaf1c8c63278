@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0ff338_dffd434d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2022-04-21T20:37:05Z",
+      "side": 1,
+      "message": "please wait for M101 approval on the bug. thanks!",
+      "revId": "e3a6000b925bf5b1a4bcac150870aaf1c8c63278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab4d732_e087a76b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-04-21T00:27:44Z",
+      "side": 1,
+      "message": "Note: the binding hasn\u0027t landed yet: https://patchwork.kernel.org/project/linux-arm-msm/patch/1650395470-31333-2-git-send-email-quic_c_sanm@quicinc.com/\n\nStill picking this since it has landed in Bjorn\u0027s tree. In case he reverts we can pick the revert",
+      "revId": "9d488eb2f37750904ba672f0b3135bd2f5e4e381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

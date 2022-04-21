@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a931c018_ea2030b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-04-21T08:36:51Z",
+      "side": 1,
+      "message": "Please correct the title format as CHROMIUM: arm64: dts..., thanks.",
+      "revId": "eabfdc3b4b8f861c8273e309d7c680eb4bf6f4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

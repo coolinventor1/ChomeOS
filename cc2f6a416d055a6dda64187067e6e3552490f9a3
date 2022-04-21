@@ -33,6 +33,24 @@
       "message": "I think there is a small issue here. If subidx \u003e 0 and/or subidx_max \u003c IOVA_PFNS_PER_XA_VAL, we would set PRESENT bit outside of the `((2 * subidx_max) + 1, 2 * subidx)` in mask. And then, following check for returning EEXIST will pass if `bits` had some entries with PRESENT bit set outside of `((2 * subidx_max) + 1, 2 * subidx)`. What do you think?",
       "revId": "cc2f6a416d055a6dda64187067e6e3552490f9a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e7b485_cad45499",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3499,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-04-21T18:51:59Z",
+      "side": 1,
+      "message": "Sorry this is a false alarm. I was confused between the variables bits and mask. Please ignore this.",
+      "parentUuid": "8a192345_fc5db64c",
+      "revId": "cc2f6a416d055a6dda64187067e6e3552490f9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

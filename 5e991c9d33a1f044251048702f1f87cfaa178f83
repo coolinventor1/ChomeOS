@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f05e673_bb88d017",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-04-21T01:22:39Z",
+      "side": 1,
+      "message": "Expanded in the comment:\nflag based version of this patch for device mapper was rejected upstream. This patch is a hack and not upstreamable, but produces a minimal diff from upstream to intro necessary behaviour.",
+      "parentUuid": "39fd83be_2089e62c",
+      "revId": "5e991c9d33a1f044251048702f1f87cfaa178f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c4248d9_62124fc0",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-20T23:35:53Z",
       "side": 1,
       "message": "This is not an acceptable description.",
+      "revId": "5e991c9d33a1f044251048702f1f87cfaa178f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49796ff2_5368ab99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-04-21T01:22:39Z",
+      "side": 1,
+      "message": "expanded",
+      "parentUuid": "7c4248d9_62124fc0",
       "revId": "5e991c9d33a1f044251048702f1f87cfaa178f83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,24 @@
       "writtenOn": "2022-04-20T23:35:53Z",
       "side": 1,
       "message": "The rationale points to severely different code that doesn\u0027t even match the code that is currently being added to the dm code. I am especially concerned about the feedback on the upstream exchange.\n\"Seriously brittle and even if finely tuned to have a suitable value\nfor some niche usecase like android: an absolute hack.\"\nI think we should consider this and work with upstream to find a less brittle and acceptable solution for the problem.\n",
+      "revId": "5e991c9d33a1f044251048702f1f87cfaa178f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d30bd48_08d8a061",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-04-21T01:22:39Z",
+      "side": 1,
+      "message": "From the tone of the response, it sounds like maintainer is opposed to the whole idea of blocking open in any circumstances. And that is a requirement for us. Given for the time being the feature can not be setup in early boot, initially planned alternative with LSM is not feasible without major changes to its behaviour. This change doesn\u0027t need to be in forever if we find a better alternative (which we don\u0027t see now) since it doesn\u0027t generate any persistent state and can be easily substituted by another mechanism",
+      "parentUuid": "3509948d_d42f5f37",
       "revId": "5e991c9d33a1f044251048702f1f87cfaa178f83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -36,6 +36,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb1c90d1_6efeb6df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-04-21T00:55:54Z",
+      "side": 1,
+      "message": "I am also pretty new to vfio iommu. Had a pass and looks good to me. Left some comments mostly minor..",
+      "parentUuid": "1be3152e_9328ab55",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd4e4dd_046a6489",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-04-21T00:55:54Z",
+      "side": 1,
+      "message": "Just curious, why don\u0027t we need to track IOMMU_READ?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce700959_c4a679a2",
@@ -49,6 +84,29 @@
       "writtenOn": "2022-04-20T20:37:24Z",
       "side": 1,
       "message": "Do we add a separate flag instead of having enumeration to avoid disturbing existing code?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf500124_68e86b94",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3376,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-04-21T00:55:54Z",
+      "side": 1,
+      "message": "Here we do xa_to_value(), but in rest of the code, we check for xa_is_value(). I think it would be better to store 0 also as a value(xa_mk_value(0)) so that we need not check every where.",
+      "range": {
+        "startLine": 3376,
+        "startChar": 39,
+        "endLine": 3376,
+        "endChar": 50
+      },
       "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -72,6 +130,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ff0cfeb_b127f2d3",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3403,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-04-21T00:55:54Z",
+      "side": 1,
+      "message": "super-minor: a check for dma-\u003esize before calling vfio_unmap_unpin would be nice",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc0fca4_227e3f64",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3441,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-04-21T00:55:54Z",
+      "side": 1,
+      "message": "minor: Would it make sense to maintain `start` and `end` in iommu-\u003etype1v3 and pass it here instead of 0 and U64_MAX?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b059965_f49f56ca",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3507,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-04-21T00:55:54Z",
+      "side": 1,
+      "message": "minor: Do we need this math here? I think `iova_pfn +\u003d subidx_max` should be sufficient and the loop should take care of itself.",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470daa88_59f0a565",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3533,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-04-21T00:55:54Z",
+      "side": 1,
+      "message": "Do we need to put_task and vfio_unlink_dma here?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "853939ad_f215d769",
         "filename": "drivers/vfio/vfio_iommu_type1.c",
         "patchSetId": 2
@@ -83,6 +209,23 @@
       "writtenOn": "2022-04-20T20:37:24Z",
       "side": 1,
       "message": "s/replying/replaying ?",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c29b1fe9_a3214a84",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3574,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-04-21T00:55:54Z",
+      "side": 1,
+      "message": "Is it same as xa_empty?",
       "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

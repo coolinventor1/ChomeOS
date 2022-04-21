@@ -29,6 +29,9 @@ properties:
   '#clock-cells':
     const: 1
 
+  '#reset-cells':
+    maxItems: 2
+
 required:
   - compatible
   - reg

@@ -227,6 +227,8 @@ void virtio_video_dequeue_cmd_func(struct work_struct *work)
 	struct virtio_video_vbuffer *entry, *tmp;
 	struct virtio_video_cmd_hdr *resp;
 
+	v4l2_err(&vv->v4l2_dev, "%d virtio_video_dequeue_cmd_func(struct work_struct *work)", current->pid);
+
 	INIT_LIST_HEAD(&reclaim_list);
 	spin_lock(&vv->commandq.qlock);
 	do {
@@ -258,6 +260,8 @@ void virtio_video_dequeue_event_func(struct work_struct *work)
 			     eventq.dequeue_work);
 	struct list_head reclaim_list;
 	struct virtio_video_vbuffer *entry, *tmp;
+
+	v4l2_err(&vv->v4l2_dev, "%d virtio_video_dequeue_event_func(struct work_struct *work)", current->pid);
 
 	INIT_LIST_HEAD(&reclaim_list);
 	spin_lock(&vv->eventq.qlock);
@@ -307,7 +311,9 @@ retry:
 	ret = virtqueue_add_sgs(vq, sgs, outcnt, incnt, vbuf, GFP_ATOMIC);
 	if (ret == -ENOSPC) {
 		spin_unlock(&vv->commandq.qlock);
+		v4l2_err(&vv->v4l2_dev, "BAG %d pre  wait_event(vv->commandq.ack_queue, vq->num_free)", current->pid);
 		wait_event(vv->commandq.ack_queue, vq->num_free);
+		v4l2_err(&vv->v4l2_dev, "BAG %d post  wait_event(vv->commandq.ack_queue, vq->num_free)", current->pid);
 		spin_lock(&vv->commandq.qlock);
 		goto retry;
 	} else {
@@ -441,6 +447,7 @@ int virtio_video_cmd_stream_create(struct virtio_video *vv, uint32_t stream_id,
 	if (IS_ERR(req_p))
 		return PTR_ERR(req_p);
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_STREAM_CREATE", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_STREAM_CREATE);
 	req_p->hdr.stream_id = cpu_to_le32(stream_id);
 	req_p->coded_format = cpu_to_le32(format);
@@ -462,6 +469,7 @@ int virtio_video_cmd_stream_destroy(struct virtio_video *vv, uint32_t stream_id)
 	if (IS_ERR(req_p))
 		return PTR_ERR(req_p);
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_STREAM_DESTROY", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_STREAM_DESTROY);
 	req_p->hdr.stream_id = cpu_to_le32(stream_id);
 
@@ -477,6 +485,7 @@ int virtio_video_cmd_stream_drain(struct virtio_video *vv, uint32_t stream_id)
 	if (IS_ERR(req_p))
 		return PTR_ERR(req_p);
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_STREAM_DRAIN", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_STREAM_DRAIN);
 	req_p->hdr.stream_id = cpu_to_le32(stream_id);
 
@@ -488,6 +497,7 @@ static void virtio_video_cmd_resource_create_core(
 	uint32_t stream_id, uint32_t resource_id, uint32_t queue_type,
 	unsigned int num_planes)
 {
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_RESOURCE_CREATE", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_RESOURCE_CREATE);
 	req_p->hdr.stream_id = cpu_to_le32(stream_id);
 	req_p->resource_id = cpu_to_le32(resource_id);
@@ -593,6 +603,7 @@ int virtio_video_cmd_resource_destroy_all(struct virtio_video *vv,
 	if (IS_ERR(req_p))
 		return PTR_ERR(req_p);
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_RESOURCE_DESTROY_ALL", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_RESOURCE_DESTROY_ALL);
 	req_p->hdr.stream_id = cpu_to_le32(stream->stream_id);
 	req_p->queue_type = cpu_to_le32(qtype);
@@ -637,6 +648,7 @@ int virtio_video_cmd_resource_queue(struct virtio_video *vv, uint32_t stream_id,
 	if (IS_ERR(req_p))
 		return PTR_ERR(req_p);
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_RESOURCE_QUEUE", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_RESOURCE_QUEUE);
 	req_p->hdr.stream_id = cpu_to_le32(stream_id);
 	req_p->queue_type = cpu_to_le32(queue_type);
@@ -686,6 +698,7 @@ int virtio_video_cmd_queue_clear(struct virtio_video *vv,
 	if (IS_ERR(req_p))
 		return PTR_ERR(req_p);
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_QUEUE_CLEAR", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_QUEUE_CLEAR);
 	req_p->hdr.stream_id = cpu_to_le32(stream->stream_id);
 	req_p->queue_type = cpu_to_le32(queue_type);
@@ -719,6 +732,7 @@ int virtio_video_query_capability(struct virtio_video *vv, void *resp_buf,
 	if (IS_ERR(req_p))
 		return -1;
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_QUERY_CAPABILITY", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_QUERY_CAPABILITY);
 	req_p->queue_type = cpu_to_le32(queue_type);
 
@@ -747,6 +761,7 @@ int virtio_video_query_control_level(struct virtio_video *vv, void *resp_buf,
 	if (IS_ERR(req_p))
 		return -1;
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_QUERY_CONTROL", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_QUERY_CONTROL);
 	req_p->control = cpu_to_le32(VIRTIO_VIDEO_CONTROL_LEVEL);
 	ctrl_l = (void *)((char *)req_p +
@@ -778,6 +793,7 @@ int virtio_video_query_control_profile(struct virtio_video *vv, void *resp_buf,
 	if (IS_ERR(req_p))
 		return -1;
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_QUERY_CONTROL", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_QUERY_CONTROL);
 	req_p->control = cpu_to_le32(VIRTIO_VIDEO_CONTROL_PROFILE);
 	ctrl_p = (void *)((char *)req_p +
@@ -862,6 +878,7 @@ int virtio_video_cmd_get_params(struct virtio_video *vv,
 	if (IS_ERR(req_p))
 		return PTR_ERR(req_p);
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_GET_PARAMS_EXT", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_GET_PARAMS_EXT);
 	req_p->hdr.stream_id = cpu_to_le32(stream->stream_id);
 	req_p->queue_type = cpu_to_le32(queue_type);
@@ -904,6 +921,7 @@ virtio_video_cmd_set_params(struct virtio_video *vv,
 	if (IS_ERR(req_p))
 		return PTR_ERR(req_p);
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_SET_PARAMS_EXT", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_SET_PARAMS_EXT);
 	req_p->hdr.stream_id = cpu_to_le32(stream->stream_id);
 	req_p->params.queue_type = cpu_to_le32(queue_type);
@@ -1106,6 +1124,7 @@ int virtio_video_cmd_get_control(struct virtio_video *vv,
 	if (IS_ERR(req_p))
 		return PTR_ERR(req_p);
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_GET_CONTROL", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_GET_CONTROL);
 	req_p->hdr.stream_id = cpu_to_le32(stream->stream_id);
 	req_p->control = cpu_to_le32(virtio_ctrl);
@@ -1174,6 +1193,7 @@ int virtio_video_cmd_set_control(struct virtio_video *vv, uint32_t stream_id,
 	if (IS_ERR(req_p))
 		return PTR_ERR(req_p);
 
+	v4l2_err(&vv->v4l2_dev, "BAG %d Command VIRTIO_VIDEO_CMD_SET_CONTROL", current->pid);
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_SET_CONTROL);
 	req_p->hdr.stream_id = cpu_to_le32(stream_id);
 	req_p->control = cpu_to_le32(control);

@@ -33,6 +33,24 @@
       "message": "Nit: os.join()",
       "revId": "3ab3a383a3f43601b95d97fb9aa7e876171317c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67d80ae_88f2c07a",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-22T19:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e1d8f6_e2921854",
+      "revId": "3ab3a383a3f43601b95d97fb9aa7e876171317c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

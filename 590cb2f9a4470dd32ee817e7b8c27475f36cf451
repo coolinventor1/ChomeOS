@@ -16,6 +16,29 @@
       "message": "build report: https://groups.google.com/g/cros-kernel-buildreports/c/yZ32SZBaOV4/m/1LBOZbEbCwAJ\n",
       "revId": "590cb2f9a4470dd32ee817e7b8c27475f36cf451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e0c014_4f3f63d9",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-22T16:31:27Z",
+      "side": 1,
+      "message": "this doesn\u0027t make sense; the reported \"failure\" already had this in the config. and the relevant symbols are already exported.\n\nis this just a problem of expressing linker dependencies? I\u0027m honestly not sure how Kbuild does that. Would that be:\n\n  depends on (ROCKCHIP_PM_DOMAINS || ROCKCHIP_PM_DOMAINS\u003dn)\n  \n?",
+      "range": {
+        "startLine": 148,
+        "startChar": 47,
+        "endLine": 148,
+        "endChar": 66
+      },
+      "revId": "590cb2f9a4470dd32ee817e7b8c27475f36cf451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

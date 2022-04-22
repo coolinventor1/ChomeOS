@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb55831_1cfbb29f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-04-22T07:35:47Z",
+      "side": 1,
+      "message": "Sean, looks like this is empty after rebase. I am abandoning this, so your CLs can be merged. Let me know if you have any comments",
+      "revId": "e76b4b1dbbc3e416939ef36869eb18fee65876a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

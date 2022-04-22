@@ -137,6 +137,23 @@
       "message": "Please ignore the previous comment",
       "revId": "695e1a2ff1ce30932077fbaaf11b4d252c4195c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c40bc02_20b18d92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532332
+      },
+      "writtenOn": "2022-04-22T07:41:34Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nI have cherry picked the following patch to R101 branch. Please review\nRevert \"USB: Add reset-resume quirk for WD19\u0027s Realtek Hub\"\nLink: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3601841\n\nRegards,\nMonish Kumar R",
+      "revId": "695e1a2ff1ce30932077fbaaf11b4d252c4195c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

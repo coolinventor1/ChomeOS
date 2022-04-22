@@ -52,6 +52,24 @@
       "parentUuid": "2501d743_cba771ee",
       "revId": "8d2193b5ba6688f46a47f738406e60df55f1e4c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e80b38_0ed67ead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513487
+      },
+      "writtenOn": "2022-04-22T17:05:49Z",
+      "side": 1,
+      "message": "FWIW, it looks like @kinaba ignored the Sean Paul suggestions in his cherry pick:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3587566",
+      "parentUuid": "2501d743_cba771ee",
+      "revId": "8d2193b5ba6688f46a47f738406e60df55f1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

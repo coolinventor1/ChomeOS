@@ -86,6 +86,24 @@
       "parentUuid": "c84a6bb6_3ea4750b",
       "revId": "22826a18fef82bc5d636735ed11944c137747963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1c5847_f6c9a92e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-04-22T02:18:16Z",
+      "side": 1,
+      "message": "This patch applies cleanly, and reduces the backport footprint in 3314492.\n\nLouis, instead of using CQ-Depends, rebase or cherry-pick this commit on top of 3314492, and upload them to gerrit together.",
+      "parentUuid": "b74abc00_b88b54b5",
+      "revId": "22826a18fef82bc5d636735ed11944c137747963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

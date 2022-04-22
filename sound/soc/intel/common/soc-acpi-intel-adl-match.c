@@ -377,6 +377,7 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_adl_machines[] = {
 		.sof_fw_filename = "sof-adl.ri",
 		.sof_tplg_filename = "sof-adl-rt5682.tplg",
 	},
+<<<<<<< HEAD   (2ca51e Revert "CHROMIUM: config: enable sof_amp_only machine driver)
 	/* place amp-only boards in the end of table */
 	{
 		.id = "CSC3541",
@@ -385,6 +386,8 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_adl_machines[] = {
 		.sof_tplg_filename = "sof-adl-cs35l41.tplg",
 	},
 
+=======
+>>>>>>> CHANGE (212dea Revert "CHROMIUM: ASoC: Intel: sof_amp_only: add adl_cs35l41)
 	{
 		.id = "10134242",
 		.drv_name = "adl_mx98360a_cs4242",

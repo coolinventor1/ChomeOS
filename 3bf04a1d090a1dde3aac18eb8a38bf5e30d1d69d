@@ -353,6 +353,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da91ef6_ac07029a",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3507,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-22T06:10:48Z",
+      "side": 1,
+      "message": "That is a bit cleaner, although it does also require updating the error cleanup.\n\nWhile looking at this section more closely, I found some overflow/underflow issues that weren\u0027t being properly handled. I think I\u0027ve fixed them all now.",
+      "parentUuid": "304a34b1_6dbf6238",
+      "revId": "3bf04a1d090a1dde3aac18eb8a38bf5e30d1d69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "470daa88_59f0a565",

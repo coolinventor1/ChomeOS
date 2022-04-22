@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f846cf0_191c9061",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-22T06:10:48Z",
+      "side": 1,
+      "message": "I put it here to reduce the chance of conflicts when carrying this CL.",
+      "parentUuid": "c0c5ecd4_8b88d9dc",
+      "revId": "cc2f6a416d055a6dda64187067e6e3552490f9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a192345_fc5db64c",
         "filename": "drivers/vfio/vfio_iommu_type1.c",
         "patchSetId": 3
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Sorry this is a false alarm. I was confused between the variables bits and mask. Please ignore this.",
       "parentUuid": "8a192345_fc5db64c",
+      "revId": "cc2f6a416d055a6dda64187067e6e3552490f9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02caa2f3_ba6baddd",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3499,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-04-22T06:10:48Z",
+      "side": 1,
+      "message": "True, the name is confusing. I\u0027ve renamed `mask` to `new_bits`.",
+      "parentUuid": "d0e7b485_cad45499",
       "revId": "cc2f6a416d055a6dda64187067e6e3552490f9a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

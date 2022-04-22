@@ -16,6 +16,24 @@
       "message": "Cherrypick of fix for b/227403512 to M102. Please confirm this is the correct branch. Thanks!",
       "revId": "8d2193b5ba6688f46a47f738406e60df55f1e4c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2501d743_cba771ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2022-04-22T16:23:16Z",
+      "side": 1,
+      "message": "This looks like the right branch. I\u0027m going to follow the instructions from the review bot just in case the messages below are significant, but since this is a cherry pick my guess is that they should just be ignored instead of modifying the CL.",
+      "parentUuid": "c4382fa4_6e012ac5",
+      "revId": "8d2193b5ba6688f46a47f738406e60df55f1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

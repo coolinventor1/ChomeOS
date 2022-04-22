@@ -85,6 +85,30 @@
       },
       "revId": "590cb2f9a4470dd32ee817e7b8c27475f36cf451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39918ce1_4dd57997",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-04-22T17:31:30Z",
+      "side": 1,
+      "message": "This is with ARCH_ROCKCHIP\u003dn. ROCKCHIP_PM_DOMAINS\u003dy is set, that is corrrect, but COMMON_CLK_ROCKCHIP is not set because it does not build if COMPILE_TEST\u003dy and ARCH_ROCKCHIP\u003dn. Also, while ROCKCHIP_PM_DOMAINS\u003dy, that only helps if ARCH_ROCKCHIP\u003dy and has otherwise no practical effect other than resulting in build failures. I would suggest to drop \"|| (COMPILE_TEST \u0026\u0026 HAVE_ARM_SMCCC)\" from the first set of dependencies.",
+      "parentUuid": "28e0c014_4f3f63d9",
+      "range": {
+        "startLine": 148,
+        "startChar": 47,
+        "endLine": 148,
+        "endChar": 66
+      },
+      "revId": "590cb2f9a4470dd32ee817e7b8c27475f36cf451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

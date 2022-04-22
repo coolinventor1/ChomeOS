@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4382fa4_6e012ac5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513487
+      },
+      "writtenOn": "2022-04-22T14:00:59Z",
+      "side": 1,
+      "message": "Cherrypick of fix for b/227403512 to M102. Please confirm this is the correct branch. Thanks!",
+      "revId": "8d2193b5ba6688f46a47f738406e60df55f1e4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ddc6fe0_4c70a2b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-22T16:34:34Z",
+      "side": 1,
+      "message": "these clk-related ones are from a different commit; it would be nice to have a separate patch, since $subject (FROMLIST) one is actually targeting upstream (still pending maintainer decision), whereas the clk-related one is not",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 42
+      },
+      "revId": "590cb2f9a4470dd32ee817e7b8c27475f36cf451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "21c32abf_9831a77d",
@@ -36,6 +59,29 @@
         "startChar": 47,
         "endLine": 148,
         "endChar": 66
+      },
+      "revId": "590cb2f9a4470dd32ee817e7b8c27475f36cf451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c161ee_16fc1d87",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-22T16:34:34Z",
+      "side": 1,
+      "message": "ack, this one is fine. it isn\u0027t really worth stubbing out like I did for the PM_DOMAINS one.",
+      "range": {
+        "startLine": 148,
+        "startChar": 24,
+        "endLine": 148,
+        "endChar": 43
       },
       "revId": "590cb2f9a4470dd32ee817e7b8c27475f36cf451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

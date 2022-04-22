@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc72c1b0_6930ca1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-04-22T03:10:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a43625b_3c929f44",
+      "range": {
+        "startLine": 2,
+        "startChar": 12,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "49081649f0bdf72f6db6aae94ae6ded836da2376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc67fa69_b57fa926",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-21T15:55:42Z",
       "side": 1,
       "message": "add qcom:",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "49081649f0bdf72f6db6aae94ae6ded836da2376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53cf588_d61522f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-04-22T03:10:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc67fa69_b57fa926",
       "range": {
         "startLine": 7,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd797cf0_d05eff77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-04-22T03:10:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb65bf97_1399d5e5",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 85
+      },
+      "revId": "49081649f0bdf72f6db6aae94ae6ded836da2376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1c34731_f22bea77",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-04-21T15:55:42Z",
       "side": 1,
       "message": "This is supposed to be a real name, not a username.",
+      "range": {
+        "startLine": 16,
+        "startChar": 15,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "49081649f0bdf72f6db6aae94ae6ded836da2376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "829af013_db5ee361",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-04-22T03:10:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c34731_f22bea77",
       "range": {
         "startLine": 16,
         "startChar": 15,

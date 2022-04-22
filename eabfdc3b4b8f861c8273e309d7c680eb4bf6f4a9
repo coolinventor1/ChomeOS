@@ -16,6 +16,24 @@
       "message": "Please correct the title format as CHROMIUM: arm64: dts..., thanks.",
       "revId": "eabfdc3b4b8f861c8273e309d7c680eb4bf6f4a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f2796b_6a94457e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1541987
+      },
+      "writtenOn": "2022-04-22T03:10:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a931c018_ea2030b8",
+      "revId": "eabfdc3b4b8f861c8273e309d7c680eb4bf6f4a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

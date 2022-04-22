@@ -16,6 +16,23 @@
       "message": "ping for re-(non-sticky)-review, since I bugfixed a bit",
       "revId": "3ab3a383a3f43601b95d97fb9aa7e876171317c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e1d8f6_e2921854",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-22T18:28:49Z",
+      "side": 1,
+      "message": "Nit: os.join()",
+      "revId": "3ab3a383a3f43601b95d97fb9aa7e876171317c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

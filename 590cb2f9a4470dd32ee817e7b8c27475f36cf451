@@ -137,6 +137,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f3c41383_3f64e805",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-22T18:22:53Z",
+      "side": 1,
+      "message": "\u003e I think we need this fix upstream (I can send it):\n\nDone: https://lore.kernel.org/lkml/20220422111914.1.Id5f16dec920f620120c0a143a97a12e16d401760@changeid\n\nI don\u0027t think you need any ROCKCHIP_PM_DOMAINS dependencies after that.",
+      "parentUuid": "eb0d1ff3_3fa8f493",
+      "range": {
+        "startLine": 148,
+        "startChar": 47,
+        "endLine": 148,
+        "endChar": 66
+      },
+      "revId": "590cb2f9a4470dd32ee817e7b8c27475f36cf451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "07900e0d_b19b34f1",
         "filename": "drivers/soc/rockchip/Kconfig",
         "patchSetId": 1

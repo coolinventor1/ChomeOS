@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3de8567_d25914b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-04-23T09:12:02Z",
+      "side": 1,
+      "message": "Thanks Brian for the patch upstream. I didn\u0027t notice the inconsistency in the Makefile you fixed, thanks for that. \nI have updated the patch, now adding only COMMON_CLK_ROCKCHIP as a dependency in ARM_RK3399_DMC_DEVFREQ and since COMMON_CLK_ROCKCHIP already depends on ARCH_ROCKCHIP, I have removed the redundant \"|| (COMPILE_TEST \u0026\u0026 HAVE_ARM_SMCCC)\".",
+      "revId": "b0346773499e06a99a10e56269bd155e46de5803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

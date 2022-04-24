@@ -16,6 +16,24 @@
       "message": "The upstream commit 1f682dc9fb37 (\"ath11k: reduce the wait time of 11d scan and hw scan while add interface\") is different with the 2 commit, so add the other part:\n\n1c5b2b0a81f106 - CHROMIUM: ath11k: fix wait timed out of 11d scan after iw reg set\n647c215207f2a9 - CHROMIUM: ath11k: reduce the wait time of 11d scan and hw scan while add interface",
       "revId": "1e1846f317a1ca71af0060b4e26fffa64057a182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98fb8a28_8bfcbfbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-04-24T08:18:23Z",
+      "side": 1,
+      "message": "The right way should be to revert the CHROMIUM patches and add the FROMGIT patches.",
+      "parentUuid": "5d532aaa_6d62a437",
+      "revId": "1e1846f317a1ca71af0060b4e26fffa64057a182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

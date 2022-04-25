@@ -34,6 +34,24 @@
       "parentUuid": "2a7d76c9_13d49692",
       "revId": "a37a82b949b6397cb44c7abd021fe9b8a6d34ec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c5d349_e5767ceb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-25T17:15:22Z",
+      "side": 1,
+      "message": "Ah, OK. I suppose there still could be reasonable ways to do compile testing without having to keep it in our hand-tuned splitconfig stuff, but maybe that has some advantages too (like tending to build and find errors in the stuff we specifically are choosing to enable...like this very patch I guess).",
+      "parentUuid": "32da84cb_6d7b97f1",
+      "revId": "a37a82b949b6397cb44c7abd021fe9b8a6d34ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "Thanks Brian for the patch upstream. I didn\u0027t notice the inconsistency in the Makefile you fixed, thanks for that. \nI have updated the patch, now adding only COMMON_CLK_ROCKCHIP as a dependency in ARM_RK3399_DMC_DEVFREQ and since COMMON_CLK_ROCKCHIP already depends on ARCH_ROCKCHIP, I have removed the redundant \"|| (COMPILE_TEST \u0026\u0026 HAVE_ARM_SMCCC)\".",
       "revId": "b0346773499e06a99a10e56269bd155e46de5803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb816ee_393f0c8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-25T17:26:31Z",
+      "side": 1,
+      "message": "\u003e since COMMON_CLK_ROCKCHIP already depends on ARCH_ROCKCHIP, I have removed the redundant \"|| (COMPILE_TEST \u0026\u0026 HAVE_ARM_SMCCC)\".\n\nI don\u0027t feel like that makes much sense. It\u0027s not necessary (right?), and it just means you\u0027re worrying about COMMON_CLK_ROCKCHIP implementation details in a different place. What if COMMON_CLK_ROCKCHIP learns to build under COMPILE_TEST?",
+      "parentUuid": "a3de8567_d25914b2",
+      "revId": "b0346773499e06a99a10e56269bd155e46de5803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

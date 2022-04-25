@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d02b994_0d4dcd80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-04-25T17:24:05Z",
+      "side": 1,
+      "message": "These are cherry-picks from v5.10-manatee right? can you do it through the cherry pick UI in the top right on gerrit vs manual upload?",
+      "revId": "e259e567e966bebea814f5e4c234e5a41c3b9f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

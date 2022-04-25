@@ -16,6 +16,24 @@
       "message": "Do we want to merge this or wait for collabora to upstream the proper solution? ",
       "revId": "71c2ddeecdade37f8d017e5e30e83930d7b92a65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521efa8c_850aafdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-04-25T09:28:29Z",
+      "side": 1,
+      "message": "In our previous discussion through track, we think that is a separate work and should not block the uprev process.",
+      "parentUuid": "e1101026_5d8bbd99",
+      "revId": "71c2ddeecdade37f8d017e5e30e83930d7b92a65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

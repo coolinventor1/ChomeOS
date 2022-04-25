@@ -34,6 +34,24 @@
       "parentUuid": "a3de8567_d25914b2",
       "revId": "b0346773499e06a99a10e56269bd155e46de5803",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c737527_3c09e5af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-04-25T18:04:13Z",
+      "side": 1,
+      "message": "thanks, that seems right, didn\u0027t think of it that way. I have updated the patch.",
+      "parentUuid": "4eb816ee_393f0c8e",
+      "revId": "b0346773499e06a99a10e56269bd155e46de5803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

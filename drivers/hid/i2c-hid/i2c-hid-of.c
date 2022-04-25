@@ -126,7 +126,11 @@ static struct i2c_driver i2c_hid_of_driver = {
 	.driver = {
 		.name	= "i2c_hid_of",
 		.pm	= &i2c_hid_core_pm,
+#ifdef CONFIG_I2C_HID_OF_SYNC_PROBE
+		.probe_type = PROBE_FORCE_SYNCHRONOUS,
+#else
 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
+#endif
 		.of_match_table = of_match_ptr(i2c_hid_of_match),
 	},
 

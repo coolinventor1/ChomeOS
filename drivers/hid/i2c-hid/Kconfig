@@ -47,6 +47,13 @@ config I2C_HID_OF_GOODIX
 	  will be called i2c-hid-of-goodix.  It will also build/depend on
 	  the module i2c-hid.
 
+config I2C_HID_OF_SYNC_PROBE
+	tristate "Use sync probe for HID over I2C driver"
+	default n
+	depends on I2C_HID_OF
+	help
+	  Use force sync in probe type.
+
 endmenu
 
 config I2C_HID_CORE

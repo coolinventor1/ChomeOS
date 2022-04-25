@@ -185,6 +185,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f5536420_8c94d889",
+        "filename": "drivers/devfreq/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-04-25T18:53:58Z",
+      "side": 1,
+      "message": "Yes, confirmed with your upstream patch.",
+      "parentUuid": "f3c41383_3f64e805",
+      "range": {
+        "startLine": 148,
+        "startChar": 47,
+        "endLine": 148,
+        "endChar": 66
+      },
+      "revId": "590cb2f9a4470dd32ee817e7b8c27475f36cf451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "07900e0d_b19b34f1",
         "filename": "drivers/soc/rockchip/Kconfig",
         "patchSetId": 1

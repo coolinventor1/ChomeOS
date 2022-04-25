@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e594472_a7da662c",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-04-25T05:53:41Z",
+      "side": 1,
+      "message": "why there will be 2 if(!ret) drv-\u003eold_voltage \u003d new_voltage; ?",
+      "parentUuid": "69d3b503_99ec4c0d",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 15
+      },
+      "revId": "18e8dcec2f194b7aad99d17f477043ced18591b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12d2c1dd_3a3069c6",
         "filename": "drivers/devfreq/mtk-cci-devfreq.c",
         "patchSetId": 12

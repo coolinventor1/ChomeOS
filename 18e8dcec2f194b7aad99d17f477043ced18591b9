@@ -22,6 +22,75 @@
       },
       "revId": "18e8dcec2f194b7aad99d17f477043ced18591b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d2c1dd_3a3069c6",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-25T05:12:55Z",
+      "side": 1,
+      "message": "replace old_* with pre_*",
+      "range": {
+        "startLine": 138,
+        "startChar": 14,
+        "endLine": 138,
+        "endChar": 17
+      },
+      "revId": "18e8dcec2f194b7aad99d17f477043ced18591b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32375f84_4c661806",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-25T05:12:55Z",
+      "side": 1,
+      "message": "if (unlikely(drv-\u003eproc_reg \u003c\u003d 0))\n\t\told_voltage \u003d regulator_get_voltage(drv-\u003eproc_reg);\n\telse\n\t\told_voltage \u003d drv-\u003eold_voltage;",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 53
+      },
+      "revId": "18e8dcec2f194b7aad99d17f477043ced18591b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42747542_5c232460",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-25T05:12:55Z",
+      "side": 1,
+      "message": "move to before voltage \u003d dev_pm_opp_get_voltage(opp);",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 28
+      },
+      "revId": "18e8dcec2f194b7aad99d17f477043ced18591b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -751,6 +751,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "810eba99_87136244",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-04-25T05:12:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38d2c06d_5845572b",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 69
+      },
+      "revId": "7f2c510ef6f01f1b901fd71b1e349049df13923d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "842a773c_0788dcc7",

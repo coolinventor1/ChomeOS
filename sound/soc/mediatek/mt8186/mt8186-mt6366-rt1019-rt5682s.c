@@ -903,6 +903,23 @@ static struct snd_soc_card mt8186_mt6366_rt1019_rt5682s_soc_card = {
 	.num_configs = ARRAY_SIZE(mt6366_codec_conf),
 };
 
+/* need to be determined dai link control. */
+/*
+static struct snd_soc_card mt8186_mt6366_max98357_rt5682s_soc_card = {
+        .name = "mt8186_mt6366_max98357_rt5682s",
+        .owner = THIS_MODULE,
+        .dai_link = mt8186_mt6366_rt1019_rt5682s_dai_links,
+        .num_links = ARRAY_SIZE(mt8186_mt6366_rt1019_rt5682s_dai_links),
+        .controls = mt8186_mt6366_rt1019_rt5682s_controls,
+        .num_controls = ARRAY_SIZE(mt8186_mt6366_rt1019_rt5682s_controls),
+        .dapm_widgets = mt8186_mt6366_rt1019_rt5682s_widgets,
+        .num_dapm_widgets = ARRAY_SIZE(mt8186_mt6366_rt1019_rt5682s_widgets),
+        .dapm_routes = mt8186_mt6366_rt1019_rt5682s_routes,
+        .num_dapm_routes = ARRAY_SIZE(mt8186_mt6366_rt1019_rt5682s_routes),
+        .codec_conf = mt6366_codec_conf,
+        .num_configs = ARRAY_SIZE(mt6366_codec_conf),
+};
+*/
 static int mt8186_mt6366_rt1019_rt5682s_dev_probe(struct platform_device *pdev)
 {
 	struct snd_soc_card *card = &mt8186_mt6366_rt1019_rt5682s_soc_card;
@@ -972,6 +989,7 @@ err_platform_node:
 #if IS_ENABLED(CONFIG_OF)
 static const struct of_device_id mt8186_mt6366_rt1019_rt5682s_dt_match[] = {
 	{.compatible = "mediatek,mt8186_mt6366_rt1019_rt5682s_sound",},
+	{.compatible = "mediatek,mt8186_mt6366_max98357_rt5682s_sound",},
 	{}
 };
 #endif

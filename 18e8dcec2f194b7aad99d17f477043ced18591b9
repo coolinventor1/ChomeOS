@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb9bcef3_4c2e39e7",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2022-04-25T06:06:32Z",
+      "side": 1,
+      "message": "Both tracking and non-tracking cases will update the drv-\u003eold_voltage once the voltage is changed",
+      "parentUuid": "4e594472_a7da662c",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 15
+      },
+      "revId": "18e8dcec2f194b7aad99d17f477043ced18591b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12d2c1dd_3a3069c6",
         "filename": "drivers/devfreq/mtk-cci-devfreq.c",
         "patchSetId": 12

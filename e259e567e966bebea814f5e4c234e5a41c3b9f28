@@ -16,6 +16,24 @@
       "message": "These are cherry-picks from v5.10-manatee right? can you do it through the cherry pick UI in the top right on gerrit vs manual upload?",
       "revId": "e259e567e966bebea814f5e4c234e5a41c3b9f28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "398f9512_2b4bd37c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-04-25T18:46:48Z",
+      "side": 1,
+      "message": "Yeap this is cherry-pick from v5.10-manatee. I\u0027ve tried to cherry-pick it through UI at first but it failed since:\n\n```\nCould not perform action: Cherry-pick with Change-Id If9671f25048c19aa40801b712a0757a861d10d64 could not update the existing change 3354236 in destination branch refs/heads/chromeos-5.10 of project chromiumos/third_party/kernel, because the change was closed (ABANDONED)\n```\n\nand it is because this patch with the same change-id: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3354236 was abandon on chromeos-5.10 branch and it is owned by Zide.\n\nNot sure how to proceed with recommended UI cherry-pick in such case - maybe it is enough to re-open it and try cherry-picking again merged version from v5.10-manatee branch through UI?",
+      "parentUuid": "8d02b994_0d4dcd80",
+      "revId": "e259e567e966bebea814f5e4c234e5a41c3b9f28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

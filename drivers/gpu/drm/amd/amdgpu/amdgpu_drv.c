@@ -2669,6 +2669,7 @@ static int __init amdgpu_init(void)
 		goto error_fence;
 
 	DRM_INFO("amdgpu kernel modesetting enabled.\n");
+	DRM_INFO("amdgpu kernel : test patch.\n");
 	amdgpu_register_atpx_handler();
 	amdgpu_acpi_detect();
 

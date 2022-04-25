@@ -16,6 +16,24 @@
       "message": "We should probably do this now. But do we actually need to keep armel around still?",
       "revId": "a37a82b949b6397cb44c7abd021fe9b8a6d34ec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32da84cb_6d7b97f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-04-25T17:08:32Z",
+      "side": 1,
+      "message": "This is for build testing 32-bit images. We do have an upstream-first policy and thus should build 32 bit images. If anything, we should dd x86 32-bit test builds.",
+      "parentUuid": "2a7d76c9_13d49692",
+      "revId": "a37a82b949b6397cb44c7abd021fe9b8a6d34ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

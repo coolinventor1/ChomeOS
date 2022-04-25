@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4997a11_60c73f43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2022-04-25T06:01:03Z",
+      "side": 1,
+      "message": "This CL breaks the brya factory builder.\n\nError messages:\n\n```\nchromeos-kernel-5_10-5.10.99-r1517: \u001b[1m/build/brya/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.99-r1517/work/chromeos-kernel-5_10-5.10.99/sound/soc/codecs/rt5682-i2c.c:193:22: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mno member named \u0027jdet_mutex\u0027 in \u0027struct rt5682_priv\u0027\u001b[0m\nchromeos-kernel-5_10-5.10.99-r1517:         mutex_init(\u0026rt5682-\u003ejdet_mutex);\nchromeos-kernel-5_10-5.10.99-r1517: \u001b[0;1;32m                    ~~~~~~  ^\nchromeos-kernel-5_10-5.10.99-r1517: \u001b[0m\u001b[1m/build/brya/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.99-r1517/work/chromeos-kernel-5_10-5.10.99/include/linux/mutex.h:119:16: \u001b[0m\u001b[0;1;30mnote: \u001b[0mexpanded from macro \u0027mutex_init\u0027\u001b[0m\nchromeos-kernel-5_10-5.10.99-r1517:         __mutex_init((mutex), #mutex, \u0026__key);                          \\\nchromeos-kernel-5_10-5.10.99-r1517: \u001b[0;1;32m                      ^~~~~\nchromeos-kernel-5_10-5.10.99-r1517: \u001b[0m1 error generated.\nchromeos-kernel-5_10-5.10.99-r1517: make[4]: *** [/build/brya/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.99-r1517/work/chromeos-kernel-5_10-5.10.99/scripts/Makefile.build:280: sound/soc/codecs/rt5682-i2c.o] Error 1\n```\n\nBuilder link: https://ci.chromium.org/ui/p/chromeos/builders/general/Factory/b8816010115046327201/overview",
+      "revId": "fbe4a5cb12ead052dece295f4edce5fcd2684658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

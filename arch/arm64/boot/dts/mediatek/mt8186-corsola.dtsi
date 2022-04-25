@@ -57,19 +57,6 @@
 		stdout-path = "serial0:115200n8";
 	};
 
-	dmic_codec: dmic-codec {
-		compatible = "dmic-codec";
-		num-channels = <2>;
-		wakeup-delay-ms = <50>;
-		status = "disabled";
-	};
-
-	max98357a: max98357a {
-		compatible = "maxim,max98357a";
-		sdmode-gpios = <&pio 150 0>;
-		status = "disabled";
-	};
-
 	memory {
 		device_type = "memory";
 		reg = <0 0x40000000 0 0x3e605000>;
@@ -272,14 +259,6 @@
 			reg = <0 0x50000000 0 0x10a0000>;
 			no-map;
 		};
-	};
-
-	rt1019p: rt1019p {
-		compatible = "realtek,rt1019p";
-		pinctrl-names = "default";
-		pinctrl-0 = <&rt1019p_pins_default>;
-		sdb-gpios = <&pio 150 GPIO_ACTIVE_HIGH>;
-		status = "disabled";
 	};
 
 	sound: sound {
@@ -497,46 +476,6 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
-
-	da7219: da7219@1a {
-		pinctrl-names = "default";
-		pinctrl-0 = <&da7219_pins>;
-		compatible = "dlg,da7219";
-		reg = <0x1a>;
-		interrupt-parent = <&pio>;
-		interrupts = <17 IRQ_TYPE_LEVEL_LOW 17 0>;
-		dlg,micbias-lvl = <2600>;
-		dlg,mic-amp-in-sel = "diff";
-		VDD-supply = <&pp1800_alw>;
-		VDDMIC-supply = <&pp3300_alw>;
-		VDDIO-supply = <&pp1800_alw>;
-		status = "disabled";
-
-		da7219_aad {
-			dlg,adc-1bit-rpt = <1>;
-			dlg,btn-avg = <4>;
-			dlg,btn-cfg = <50>;
-			dlg,mic-det-thr = <500>;
-			dlg,jack-ins-deb = <20>;
-			dlg,jack-det-rate = "32ms_64ms";
-			dlg,jack-rem-deb = <1>;
-			dlg,a-d-btn-thr = <0xa>;
-			dlg,d-b-btn-thr = <0x16>;
-			dlg,b-c-btn-thr = <0x21>;
-			dlg,c-mic-btn-thr = <0x3E>;
-		};
-	};
-
-	rt5682s: rt5682s@1a {
-		compatible = "realtek,rt5682s";
-		reg = <0x1a>;
-		interrupt-parent = <&pio>;
-		interrupts = <17 IRQ_TYPE_EDGE_BOTH>;
-		realtek,jd-src = <1>;
-		AVDD-supply = <&mt6358_vio18_reg>;
-		MICVDD-supply = <&pp3300_z2>;
-		status = "disabled";
-	};
 };
 
 &i2c6 {

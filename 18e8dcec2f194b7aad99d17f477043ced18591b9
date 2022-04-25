@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d50f628_0e0a5a16",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-04-25T06:11:42Z",
+      "side": 1,
+      "message": "oh, right. I see. Then current implementation is fine.",
+      "parentUuid": "fb9bcef3_4c2e39e7",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 15
+      },
+      "revId": "18e8dcec2f194b7aad99d17f477043ced18591b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12d2c1dd_3a3069c6",

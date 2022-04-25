@@ -501,6 +501,13 @@ config TOUCHSCREEN_ELAN
 	  To compile this driver as a module, choose M here: the
 	  module will be called elants_i2c.
 
+config TOUCHSCREEN_ELAN_SYNC_PROBE
+	tristate "Use sync probe for eKTH I2C touchscreen"
+	default n
+	depends on TOUCHSCREEN_ELAN
+	help
+	  Use force sync in probe type.
+
 config TOUCHSCREEN_ELO
 	tristate "Elo serial touchscreens"
 	select SERIO

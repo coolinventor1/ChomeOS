@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "551eb926_34c3af67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-26T16:02:22Z",
+      "side": 1,
+      "message": "Hi Dmitry,\n\nperhaps I should add a new function that will just return false if `CONFIG_I2C_HID_CORE` is false and otherwise the value of `hid_is_using_ll_driver(hdev, \u0026i2c_hid_ll_driver)`?\n\nRegards,\nAngela\n",
+      "revId": "40e9f6a991856ee7d504ac1ccd587e435775cfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d175b89_f16b69de",
         "filename": "drivers/hid/hid-multitouch.c",
         "patchSetId": 7

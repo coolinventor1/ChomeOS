@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471a48be_d89ce96a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534417
+      },
+      "writtenOn": "2022-04-26T00:58:36Z",
+      "side": 1,
+      "message": "Thanks for reviewing all the kernel CLs!!",
+      "revId": "c28b56f91924a4d56b3beb5c1d4a17f9a2ad1278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

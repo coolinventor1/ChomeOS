@@ -31,7 +31,12 @@
 #include <linux/version.h>
 #include <linux/pm_opp.h>
 
+#include <linux/nvmem-consumer.h>
+
 #include "mali_kbase_devfreq.h"
+
+/* number of max tables counts*/
+#define MAX_TABS	5
 
 /**
  * get_voltage() - Get the voltage value corresponding to the nominal frequency
@@ -459,12 +464,57 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 	 */
 	return 0;
 #else
-	struct device_node *opp_node = of_parse_phandle(kbdev->dev->of_node,
-			"operating-points-v2", 0);
+	struct nvmem_cell *cell;
+	u32 *buf;
+	u32 vb_mask, table_mapping[MAX_TABS];
+	int table_count;
+	int opp_table_idx = 0;
+	size_t len;
+	struct device_node *opp_node;
 	struct device_node *node;
 	int i = 0;
 	int count;
+	int err;
+	int idx;
 	u64 shader_present = kbdev->gpu_props.props.raw_props.shader_present;
+
+	cell = nvmem_cell_get(kbdev->dev, "volt-bin");
+	if (IS_ERR(cell)) {
+		dev_warn(kbdev->dev, "No volt-bin detected, using default opp table\n");
+		goto choosing_opp_idx;
+	}
+	buf = (u32 *)nvmem_cell_read(cell, &len);
+	nvmem_cell_put(cell);
+
+	if (IS_ERR(buf)) {
+		dev_err(kbdev->dev, "Invalid cell buffer, using default opp table\n");
+		goto choosing_opp_idx;
+	}
+
+	err = of_property_read_u32(kbdev->dev->of_node, "volt-bin-mask", &vb_mask);
+
+	if (err != 0)
+		goto choosing_opp_idx;
+
+	table_count = of_property_count_u32_elems(kbdev->dev->of_node, "volt-bin-mapping");
+
+	if (table_count > MAX_TABS)
+		table_count = MAX_TABS;
+
+	err = of_property_read_u32_array(kbdev->dev->of_node, "volt-bin-mapping",
+					table_mapping, table_count);
+	if (err)
+		goto choosing_opp_idx;
+
+	for (idx = 0; idx < table_count; idx++) {
+		if ((*buf & vb_mask) == table_mapping[idx])
+			opp_table_idx = idx;
+	}
+
+choosing_opp_idx:
+	kfree(buf);
+	opp_node = of_parse_phandle(kbdev->dev->of_node,
+			"operating-points-v2", opp_table_idx);
 
 	if (!opp_node)
 		return 0;

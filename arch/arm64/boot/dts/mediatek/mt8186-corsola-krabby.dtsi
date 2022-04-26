@@ -283,6 +283,27 @@
 	};
 };
 
+
+&mmc1_pins_default {
+	pins_clk {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+
+	pins_cmd_dat {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+};
+
+&mmc1_pins_uhs {
+	pins_clk {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+
+	pins_cmd_dat {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+};
+
 &mt6366_vcn33_bt_reg {
         /* ps8640 3.3V power supply */
         regulator-max-microvolt = <3300000>;

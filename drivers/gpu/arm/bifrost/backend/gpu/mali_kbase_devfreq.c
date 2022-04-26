@@ -31,6 +31,8 @@
 #include <linux/version.h>
 #include <linux/pm_opp.h>
 
+#include <linux/nvmem-consumer.h>
+
 #include "mali_kbase_devfreq.h"
 
 /**
@@ -459,12 +461,46 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 	 */
 	return 0;
 #else
-	struct device_node *opp_node = of_parse_phandle(kbdev->dev->of_node,
-			"operating-points-v2", 2);
+	struct nvmem_cell *cell;
+	u32 *buf;
+	int opp_table_idx;
+	size_t len;
+	struct device_node *opp_node;
 	struct device_node *node;
 	int i = 0;
 	int count;
 	u64 shader_present = kbdev->gpu_props.props.raw_props.shader_present;
+
+	cell = nvmem_cell_get(kbdev->dev, "vb");
+	if(IS_ERR(cell)) {
+		pr_err("Invalid cell\n");
+		return 0;
+	}
+	buf = (u32 *)nvmem_cell_read(cell, &len);
+        nvmem_cell_put(cell);
+
+	if(IS_ERR(buf)) {
+		pr_err("Invalid buf\n");
+		return 0;
+	}
+
+	switch(*buf & 0x7) {
+		case 4:
+			opp_table_idx = 1;
+			break;
+		case 5:
+			opp_table_idx = 2;
+			break;
+		default:
+		opp_table_idx = 0;
+	}
+
+	pr_err("Masked Val: 0x%X Opp table: %d\n", *buf & 0x7, opp_table_idx);
+
+	opp_node = of_parse_phandle(kbdev->dev->of_node,
+                        "operating-points-v2", opp_table_idx);
+
+	kfree(buf);
 
 	if (!opp_node)
 		return 0;

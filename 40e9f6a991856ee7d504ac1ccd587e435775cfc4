@@ -33,6 +33,24 @@
       "message": "Dmitry, should I get rid of it?\nI introduced a dependency on i2c hid core, which causes problems:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3605681\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3600091\nMy intention was just to simply make sure that switch-off/on message will be sent to the internal touchpad only, if by any chance there is another touchpad, which is external one \u0026 using hid multitouch.",
       "revId": "40e9f6a991856ee7d504ac1ccd587e435775cfc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f16322_13cf576b",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-04-26T17:23:32Z",
+      "side": 1,
+      "message": "I think you should be able to differentiate via HID device\u0027s id-\u003ebus \u003d\u003d BUS_I2C.",
+      "parentUuid": "0d175b89_f16b69de",
+      "revId": "40e9f6a991856ee7d504ac1ccd587e435775cfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

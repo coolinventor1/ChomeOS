@@ -17,8 +17,8 @@ enum mtk_reset_version {
 
 struct mtk_clk_rst_desc {
 	u8 version;
-	u32 rst_set_nr;
 	u16 reg_ofs;
+	u32 rst_bank_nr;
 };
 
 struct mtk_clk_rst_data {

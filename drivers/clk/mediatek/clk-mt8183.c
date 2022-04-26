@@ -1155,7 +1155,7 @@ static const struct mtk_pll_data plls[] = {
 
 static const struct mtk_clk_rst_desc clk_rst_desc = {
 	.version = MTK_RST_SET_CLR,
-	.rst_set_nr = 4,
+	.rst_bank_nr = 4,
 	.reg_ofs = INFRA_RST0_SET_OFFSET,
 };
 

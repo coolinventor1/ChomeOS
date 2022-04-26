@@ -1262,13 +1262,13 @@ static const struct mtk_clk_rst_desc clk_rst_desc[] = {
 	/* infra */
 	{
 		.version = MTK_RST_SIMPLE,
-		.rst_set_nr = 2,
+		.rst_bank_nr = 2,
 		.reg_ofs = 0x30,
 	},
 	/* peri */
 	{
 		.version = MTK_RST_SIMPLE,
-		.rst_set_nr = 2,
+		.rst_bank_nr = 2,
 		.reg_ofs = 0x0,
 	},
 };

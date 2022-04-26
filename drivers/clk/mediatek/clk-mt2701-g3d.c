@@ -37,7 +37,7 @@ static const struct mtk_gate g3d_clks[] = {
 
 static const struct mtk_clk_rst_desc clk_rst_desc = {
 	.version = MTK_RST_SIMPLE,
-	.rst_set_nr = 1,
+	.rst_bank_nr = 1,
 	.reg_ofs = 0xc,
 };
 

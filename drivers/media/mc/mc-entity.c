@@ -838,6 +838,11 @@ int __media_entity_setup_link(struct media_link *link, u32 flags)
 	if (link == NULL)
 		return -EINVAL;
 
+	if (flags == 1 && link->flags == 3) {
+		printk(KERN_ERR "chrome hack: Allowing invalid flag setup_link, Inmutable bit is cleared!\n");
+		return 0;
+	}
+
 	/* The non-modifiable link flags must not be modified. */
 	if ((link->flags & ~mask) != (flags & ~mask))
 		return -EINVAL;

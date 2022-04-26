@@ -1569,6 +1569,11 @@
 			svs_calibration: calib {
 				reg = <0x550 0x50>;
 			};
+
+			gpu_volt_bin: volt-bin {
+				reg = <0x59C 0x4>;
+				bits = <0 3>;
+			};
 		};
 
 		mipi_tx0: dsi-phy@11cc0000 {
@@ -1607,6 +1612,8 @@
 			power-domains = <&spm MT8186_POWER_DOMAIN_MFG2>,
 					<&spm MT8186_POWER_DOMAIN_MFG3>;
 			power-domain-names = "core0", "core1";
+			nvmem-cells = <&gpu_volt_bin>;
+			nvmem-cell-names = "volt-bin";
 			#cooling-cells = <2>;
 		};
 

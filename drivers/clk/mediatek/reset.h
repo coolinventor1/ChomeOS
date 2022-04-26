@@ -9,6 +9,8 @@
 #include <linux/reset-controller.h>
 #include <linux/types.h>
 
+#define RST_NR_PER_BANK 32
+
 enum mtk_reset_version {
 	MTK_RST_SIMPLE = 0,
 	MTK_RST_SET_CLR,
@@ -17,7 +19,7 @@ enum mtk_reset_version {
 
 struct mtk_clk_rst_desc {
 	u8 version;
-	u16 reg_ofs;
+	u16 *rst_bank_ofs;
 	u32 rst_bank_nr;
 };
 

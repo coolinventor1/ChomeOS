@@ -57,10 +57,17 @@ static int mtk_reset_update_set_clr(struct reset_controller_dev *rcdev,
 	struct mtk_clk_rst_data *data = to_mtk_clk_rst_data(rcdev);
 	unsigned int deassert_ofs = deassert ? 0x4 : 0;
 
+#if 1
+	pr_err("Rex: ofs = 0x%x, bit(%d)\n",
+	       data->desc->rst_bank_ofs[id / RST_NR_PER_BANK] + deassert_ofs,
+	       id % RST_NR_PER_BANK);
+	return 0;
+#else
 	return regmap_write(data->regmap,
 			    data->desc->rst_bank_ofs[id / RST_NR_PER_BANK] +
 			    deassert_ofs,
 			    BIT(id % RST_NR_PER_BANK));
+#endif
 }
 
 static int mtk_reset_assert_set_clr(struct reset_controller_dev *rcdev,

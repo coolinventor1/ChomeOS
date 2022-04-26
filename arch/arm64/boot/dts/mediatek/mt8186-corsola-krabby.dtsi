@@ -133,6 +133,11 @@
 	};
 };
 
+&mt6366_vcn33_bt_reg {
+        /* ps8640 3.3V power supply */
+        regulator-max-microvolt = <3300000>;
+};
+
 &pio {
 	pen_eject: peneject {
 		pen_eject {

@@ -16,6 +16,24 @@
       "message": "This seems to be a way for a VFIO user to perform execute arbitrary ACPI methods.  I\u0027m not an ACPI or VFIO maintainer, but this seems unlikely to fly because the method may change the state of the device in a way the host kernel doesn\u0027t expect.\n\nFor example, if I were evaluating this purely from a PCI perspective, ignoring VFIO, running an arbitrary ACPI method might put the device in D3cold, it might turn off interrupts, it might turn off bus mastering, etc.  The PCI core assumes these things happen via PCI core interfaces, so if they happen via an ACPI interface that\u0027s invisible to the PCI core, those assumptions would be broken.\n\nI\u0027m sorry that this isn\u0027t very constructive feedback.  I think you would get more useful feedback by posting this to the kvm and linux-pm mailing lists (and maybe linux-pci as well) where Rafael Wysocki and Alex Williamson will see it.  Also include a sample user of this functionality so we can see how the pieces fit together.\n\nGiven the use case, maybe there would be a way to define a more restricted interface that could be implemented safely.",
       "revId": "62d7586e6f45f14cf6035b6da341d79b7157a38d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26acbdfd_383a1f44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1494617
+      },
+      "writtenOn": "2022-04-27T11:21:23Z",
+      "side": 1,
+      "message": "Thanks Bjorn for providing your inputs. \n\nYes. This patch was allowing arbitrary ACPI method for the PCI device. So, in the next patch\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3403372\n\nWe have restricted for _DSM method alone.\n\nBut for the upstream mainline kernel, we know that the above approach won’t work since we need to make the things generic and address all the security concerns. Also, for our use case, we need ACPI method execution for vfio-pci device, but the ACPI method can be called for non-PCI device also. So, if we make some generic solution in which\n\n1. The kernel will control which ACPI scope is accessible to user-space (For example _DSM, or all methods given under some scope). \n\n2. Then provide user level interface to do ACPI calls from the userspace.\n\nThen it might be better use case.\n\nWhen I searched regarding doing ACPI calls from userspace, then I got following link which is quite old \nhttps://lwn.net/Articles/108486/\nThe source code file mentioned in this link is no more accessible. \nAs you mentioned, starting discussion on upstream mailing list will be better option to start with. We will plan regarding the same.",
+      "parentUuid": "adb7d667_6e392207",
+      "revId": "62d7586e6f45f14cf6035b6da341d79b7157a38d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

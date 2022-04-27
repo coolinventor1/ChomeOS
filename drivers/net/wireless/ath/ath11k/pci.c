@@ -119,6 +119,7 @@ static const struct ath11k_bus_params ath11k_pci_bus_params = {
 	.m3_fw_support = true,
 	.fixed_bdf_addr = false,
 	.fixed_mem_region = false,
+	.hybrid_bus_type = false,
 };
 
 static const struct ath11k_msi_config msi_config_one_msi = {

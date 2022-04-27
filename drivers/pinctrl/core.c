@@ -1496,6 +1496,18 @@ int pinctrl_force_default(struct pinctrl_dev *pctldev)
 }
 EXPORT_SYMBOL_GPL(pinctrl_force_default);
 
+static void pinctrl_probe_done(struct pinctrl *p)
+{
+	struct pinctrl_state *state = p->state;
+	struct pinctrl_setting *setting;
+
+	if (!state) return;
+
+	list_for_each_entry(setting, &state->settings, node) {
+		pinmux_probe_done(setting);
+	}
+}
+
 /**
  * pinctrl_init_done() - tell pinctrl probe is done
  *
@@ -1511,6 +1523,8 @@ int pinctrl_init_done(struct device *dev)
 
 	if (!pins)
 		return 0;
+
+	pinctrl_probe_done(pins->p);
 
 	if (IS_ERR(pins->init_state))
 		return 0; /* No such state */

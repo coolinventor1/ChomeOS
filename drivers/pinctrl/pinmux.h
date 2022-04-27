@@ -31,6 +31,7 @@ int pinmux_map_to_setting(const struct pinctrl_map *map,
 void pinmux_free_setting(const struct pinctrl_setting *setting);
 int pinmux_enable_setting(const struct pinctrl_setting *setting);
 void pinmux_disable_setting(const struct pinctrl_setting *setting);
+void pinmux_probe_done(const struct pinctrl_setting *setting);
 
 #else
 
@@ -86,6 +87,10 @@ static inline int pinmux_enable_setting(const struct pinctrl_setting *setting)
 }
 
 static inline void pinmux_disable_setting(const struct pinctrl_setting *setting)
+{
+}
+
+static inline void pinmux_probe_done(const struct pinctrl_setting *setting)
 {
 }
 

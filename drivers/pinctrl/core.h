@@ -168,6 +168,7 @@ struct pin_desc {
 	const struct pinctrl_setting_mux *mux_setting;
 	const char *gpio_owner;
 #endif
+	bool probe_done;
 };
 
 /**

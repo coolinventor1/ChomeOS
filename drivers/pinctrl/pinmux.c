@@ -128,6 +128,8 @@ static int pin_request(struct pinctrl_dev *pctldev,
 		dev_err(pctldev->dev,
 			"pin %s already requested by %s; cannot claim for %s\n",
 			desc->name, desc->mux_owner, owner);
+		if (!desc->probe_done)
+			status = -EPROBE_DEFER;
 		goto out;
 	}
 
@@ -135,6 +137,8 @@ static int pin_request(struct pinctrl_dev *pctldev,
 		dev_err(pctldev->dev,
 			"pin %s already requested by %s; cannot claim for %s\n",
 			desc->name, desc->gpio_owner, owner);
+		if (!desc->probe_done)
+			status = -EPROBE_DEFER;
 		goto out;
 	}
 
@@ -245,6 +249,7 @@ static const char *pin_free(struct pinctrl_dev *pctldev, int pin,
 		desc->mux_owner = NULL;
 		desc->mux_setting = NULL;
 	}
+	desc->probe_done = false;
 
 	module_put(pctldev->owner);
 
@@ -399,6 +404,26 @@ int pinmux_map_to_setting(const struct pinctrl_map *map,
 void pinmux_free_setting(const struct pinctrl_setting *setting)
 {
 	/* This function is currently unused */
+}
+
+void pinmux_probe_done(const struct pinctrl_setting *setting)
+{
+	struct pinctrl_dev *pctldev = setting->pctldev;
+	const struct pinctrl_ops *pctlops = pctldev->desc->pctlops;
+	const unsigned *pins = NULL;
+	unsigned num_pins = 0;
+	int i, ret;
+	struct pin_desc *desc;
+
+	if (pctlops->get_group_pins) {
+		ret = pctlops->get_group_pins(pctldev, setting->data.mux.group,
+					      &pins, &num_pins);
+	}
+
+	for (i = 0; i < num_pins; i++) {
+		desc = pin_desc_get(pctldev, pins[i]);
+		desc->probe_done = true;
+	}
 }
 
 int pinmux_enable_setting(const struct pinctrl_setting *setting)

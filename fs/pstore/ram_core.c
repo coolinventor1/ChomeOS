@@ -449,10 +449,15 @@ static void *persistent_ram_iomap(phys_addr_t start, size_t size,
 	}
 
 	if (memtype)
+	{	
+		printk("ramoops, memtype is 1, the start is %llx, the size is %d\n", start, size);
 		va = ioremap(start, size);
+	}
 	else
+	{
 		va = ioremap_wc(start, size);
-
+		pr_info("ramoops, memtype is 2, the start is %llx, the size is %d\n, the va is %p", start, size, va);
+	}
 	/*
 	 * Since request_mem_region() and ioremap() are byte-granularity
 	 * there is no need handle anything special like we do when the
@@ -540,6 +545,7 @@ void persistent_ram_free(struct persistent_ram_zone *prz)
 			vunmap(prz->vaddr - offset_in_page(prz->paddr));
 		} else {
 			iounmap(prz->vaddr);
+			pr_info("ramoops persistent_ram_free iounmap");
 			release_mem_region(prz->paddr, prz->size);
 		}
 		prz->vaddr = NULL;

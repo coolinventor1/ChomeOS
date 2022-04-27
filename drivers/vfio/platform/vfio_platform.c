@@ -8,6 +8,7 @@
 #include <linux/slab.h>
 #include <linux/vfio.h>
 #include <linux/platform_device.h>
+#include <linux/pstore_ram.h>
 
 #include "vfio_platform_private.h"
 
@@ -51,11 +52,17 @@ static int vfio_platform_probe(struct platform_device *pdev)
 {
 	struct vfio_platform_device *vdev;
 	int ret;
+	//struct device *idev = &(pdev->dev);
+	//struct ramoops_platform_data *ramoops_data = idev->platform_data;
+	
 
+	//pr_info("wangtao, begin vfio_platform_probe pdev->dev->fwnode is %p", idev->fwnode);
+	dev_info(&(pdev->dev), "legacy IDE quirk: reg 0x18: %pR\n", pdev->resource);
+	pr_info("wangtao, begin vfio_platform_probe pdev is %s", pdev->name);
 	vdev = kzalloc(sizeof(*vdev), GFP_KERNEL);
+
 	if (!vdev)
 		return -ENOMEM;
-
 	vdev->opaque = (void *) pdev;
 	vdev->name = pdev->name;
 	vdev->flags = VFIO_DEVICE_FLAGS_PLATFORM;
@@ -63,6 +70,10 @@ static int vfio_platform_probe(struct platform_device *pdev)
 	vdev->get_irq = get_platform_irq;
 	vdev->parent_module = THIS_MODULE;
 	vdev->reset_required = reset_required;
+
+	//dev_info(&(pdev->dev), "legacy IDE quirk: reg 0x18: %pR\n", dev->resource);
+	//pr_info("wangtao,  vfio_platform_probe mem_address is %llx", ramoops_data->mem_address);
+	//pr_info("wangtao,  vfio_platform_probe mem_size is %d", ramoops_data->mem_size);
 
 	ret = vfio_platform_probe_common(vdev, &pdev->dev);
 	if (ret) {

@@ -51,9 +51,12 @@ static int vfio_platform_acpi_probe(struct vfio_platform_device *vdev,
 				    struct device *dev)
 {
 	struct acpi_device *adev;
-
+	//typeof((dev)->fwnode) __to_acpi_device_node_fwnode = (dev)->fwnode;
 	if (acpi_disabled)
 		return -ENOENT;
+
+	pr_info("wangtao, vfio_platform_acpi_probe: bus_type is %s, driver is %s", dev->bus->name, dev->driver->name);
+	pr_info("wangtao vfio, vfio_platform_acpi_probe: %p", dev->fwnode);
 
 	adev = ACPI_COMPANION(dev);
 	if (!adev) {
@@ -138,10 +141,10 @@ static void vfio_platform_put_reset(struct vfio_platform_device *vdev)
 static int vfio_platform_regions_init(struct vfio_platform_device *vdev)
 {
 	int cnt = 0, i;
-
 	while (vdev->get_resource(vdev, cnt))
 		cnt++;
 
+	pr_info("ramoops, vfio_platform_regions_init, cnt is %d", cnt);
 	vdev->regions = kcalloc(cnt, sizeof(struct vfio_platform_region),
 				GFP_KERNEL);
 	if (!vdev->regions)
@@ -160,6 +163,7 @@ static int vfio_platform_regions_init(struct vfio_platform_device *vdev)
 
 		switch (resource_type(res)) {
 		case IORESOURCE_MEM:
+			pr_info("ramoops, vfio_platform_regions_init, address is %llx, size is %d", res->start, resource_size(res));
 			vdev->regions[i].type = VFIO_PLATFORM_REGION_TYPE_MMIO;
 			vdev->regions[i].flags |= VFIO_REGION_INFO_FLAG_READ;
 			if (!(res->flags & IORESOURCE_READONLY))
@@ -206,7 +210,9 @@ static void vfio_platform_regions_cleanup(struct vfio_platform_device *vdev)
 static int vfio_platform_call_reset(struct vfio_platform_device *vdev,
 				    const char **extra_dbg)
 {
+	pr_info("ramoops , vfio_platform_call_reset====,vdev name is %s",vdev->name);
 	if (VFIO_PLATFORM_IS_ACPI(vdev)) {
+		pr_info("ramoops , vfio_platform_call_reset====,VFIO_PLATFORM_IS_ACPI");
 		dev_info(vdev->device, "reset\n");
 		return vfio_platform_acpi_call_reset(vdev, extra_dbg);
 	} else if (vdev->of_reset) {
@@ -224,7 +230,7 @@ static void vfio_platform_release(struct vfio_device *core_vdev)
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 
 	mutex_lock(&driver_lock);
-
+	pr_info("ramoops, vfio_platform_release");
 	if (!(--vdev->refcnt)) {
 		const char *extra_dbg = NULL;
 		int ret;
@@ -250,7 +256,7 @@ static int vfio_platform_open(struct vfio_device *core_vdev)
 	struct vfio_platform_device *vdev =
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 	int ret;
-
+	pr_info("ramoops, vfio_platform_open");
 	if (!try_module_get(vdev->parent_module))
 		return -ENODEV;
 
@@ -302,10 +308,8 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 
 	unsigned long minsz;
-
 	if (cmd == VFIO_DEVICE_GET_INFO) {
 		struct vfio_device_info info;
-
 		minsz = offsetofend(struct vfio_device_info, num_irqs);
 
 		if (copy_from_user(&info, (void __user *)arg, minsz))
@@ -325,7 +329,7 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 
 	} else if (cmd == VFIO_DEVICE_GET_REGION_INFO) {
 		struct vfio_region_info info;
-
+		pr_info("ramoops, vfio_platform_ioctl, VFIO_DEVICE_GET_REGION_INFO");
 		minsz = offsetofend(struct vfio_region_info, offset);
 
 		if (copy_from_user(&info, (void __user *)arg, minsz))
@@ -341,6 +345,8 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 		info.offset = VFIO_PLATFORM_INDEX_TO_OFFSET(info.index);
 		info.size = vdev->regions[info.index].size;
 		info.flags = vdev->regions[info.index].flags;
+
+		pr_info("ramoops. vfio_platform ioctl, use is %px, kernel is %px, size is %d",(void __user *)arg, &info, minsz);
 
 		return copy_to_user((void __user *)arg, &info, minsz) ?
 			-EFAULT : 0;
@@ -466,7 +472,7 @@ static ssize_t vfio_platform_read(struct vfio_device *core_vdev,
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 	unsigned int index = VFIO_PLATFORM_OFFSET_TO_INDEX(*ppos);
 	loff_t off = *ppos & VFIO_PLATFORM_OFFSET_MASK;
-
+	pr_info("ramoops, vfio_platform_read");
 	if (index >= vdev->num_regions)
 		return -EINVAL;
 
@@ -542,7 +548,9 @@ static ssize_t vfio_platform_write(struct vfio_device *core_vdev, const char __u
 	struct vfio_platform_device *vdev =
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 	unsigned int index = VFIO_PLATFORM_OFFSET_TO_INDEX(*ppos);
+
 	loff_t off = *ppos & VFIO_PLATFORM_OFFSET_MASK;
+	printk("ramoops, vfio_platform_write");
 
 	if (index >= vdev->num_regions)
 		return -EINVAL;
@@ -584,7 +592,7 @@ static int vfio_platform_mmap(struct vfio_device *core_vdev, struct vm_area_stru
 	struct vfio_platform_device *vdev =
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 	unsigned int index;
-
+	pr_info("ramoops, vfio_platform_mmap");
 	index = vma->vm_pgoff >> (VFIO_PLATFORM_OFFSET_SHIFT - PAGE_SHIFT);
 
 	if (vma->vm_end < vma->vm_start)
@@ -676,7 +684,7 @@ int vfio_platform_probe_common(struct vfio_platform_device *vdev,
 		return ret;
 
 	vdev->device = dev;
-
+	vdev->reset_required = 0;
 	ret = vfio_platform_get_reset(vdev);
 	if (ret && vdev->reset_required) {
 		dev_err(dev, "No reset function found for device %s\n",

@@ -181,6 +181,7 @@ static ssize_t ramoops_pstore_read(struct pstore_record *record)
 	int header_length = 0;
 	bool free_prz = false;
 
+	printk("ramoops ramoops_pstore_read");
 	/*
 	 * Ramoops headers provide time stamps for PSTORE_TYPE_DMESG, but
 	 * PSTORE_TYPE_CONSOLE and PSTORE_TYPE_FTRACE don't currently have
@@ -310,7 +311,7 @@ static int notrace ramoops_pstore_write(struct pstore_record *record)
 	struct persistent_ram_zone *prz;
 	size_t size, hlen;
 
-	if (record->type == PSTORE_TYPE_CONSOLE) {
+	if (record->type == PSTORE_TYPE_CONSOLE) { //here
 		if (!cxt->cprz)
 			return -ENOMEM;
 		persistent_ram_write(cxt->cprz, record->buf, record->size);
@@ -481,6 +482,7 @@ static int ramoops_init_przs(const char *name,
 	size_t zone_sz;
 	struct persistent_ram_zone **prz_ar;
 
+	pr_info("ramoops, ramoops_init_przs");
 	/* Allocate nothing for 0 mem_sz or 0 record_size. */
 	if (mem_sz == 0 || record_size == 0) {
 		*cnt = 0;
@@ -941,7 +943,7 @@ static void __init ramoops_register_dummy(void)
 	dummy = platform_device_register_data(NULL, "ramoops", -1,
 			&pdata, sizeof(pdata));
 	if (IS_ERR(dummy)) {
-		pr_info("could not create platform device: %ld\n",
+		pr_info("ramoops could not create platform device: %ld\n",
 			PTR_ERR(dummy));
 		dummy = NULL;
 	}
@@ -950,9 +952,10 @@ static void __init ramoops_register_dummy(void)
 static int __init ramoops_init(void)
 {
 	int ret;
-
+	printk("ramoops_init ==============");
 	ramoops_register_dummy();
 	ret = platform_driver_register(&ramoops_driver);
+	printk("ramoops_init");
 	if (ret != 0)
 		ramoops_unregister_dummy();
 

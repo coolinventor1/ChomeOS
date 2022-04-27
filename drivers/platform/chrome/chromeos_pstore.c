@@ -91,6 +91,8 @@ static int __init chromeos_probe_acpi(struct platform_device *pdev)
 	if (!res)
 		return -ENOMEM;
 
+	dev_info(&(pdev->dev), "ramoops the resource is : %pR\n", pdev->resource);
+
 	len = resource_size(res);
 	if (!res->start || !len)
 		return -ENOMEM;
@@ -98,7 +100,11 @@ static int __init chromeos_probe_acpi(struct platform_device *pdev)
 	pr_info("chromeos ramoops using acpi device.\n");
 
 	chromeos_ramoops_data.mem_size = len;
+	//chromeos_ramoops_data.mem_size = 1048576;
 	chromeos_ramoops_data.mem_address = res->start;
+
+	pr_info("chromeos_ramoops_data mem_size is %d", chromeos_ramoops_data.mem_size);
+	pr_info("chromeos_ramoops_data mem_address is %llx", chromeos_ramoops_data.mem_address);
 
 	return 0;
 }
@@ -116,7 +122,7 @@ static inline bool chromeos_check_acpi(void) { return false; }
 static int __init chromeos_pstore_init(void)
 {
 	bool acpi_dev_found;
-
+	printk("chromeos_pstore_init ramoops=====");
 	/* First check ACPI for non-hardcoded values from firmware. */
 	acpi_dev_found = chromeos_check_acpi();
 

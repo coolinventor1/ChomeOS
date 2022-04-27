@@ -90,7 +90,7 @@ struct vfio_group {
 };
 
 #ifdef CONFIG_VFIO_NOIOMMU
-static bool noiommu __read_mostly;
+static bool noiommu __read_mostly = true;
 module_param_named(enable_unsafe_noiommu_mode,
 		   noiommu, bool, S_IRUGO | S_IWUSR);
 MODULE_PARM_DESC(enable_unsafe_noiommu_mode, "Enable UNSAFE, no-IOMMU mode.  This mode provides no device isolation, no DMA translation, no host kernel protection, cannot be used for device assignment to virtual machines, requires RAWIO permissions, and will taint the kernel.  If you do not know what this is for, step away. (default: false)");
@@ -837,9 +837,8 @@ static struct vfio_device *vfio_device_get_from_name(struct vfio_group *group,
 				break;
 			}
 		} else {
-			ret = !strcmp(dev_name(it->dev), buf);
+			ret = !strcmp(dev_name(it->dev), buf);   
 		}
-
 		if (ret && vfio_device_try_get(it)) {
 			device = it;
 			break;
@@ -1357,20 +1356,37 @@ static int vfio_group_get_device_fd(struct vfio_group *group, char *buf)
 	struct vfio_device *device;
 	struct file *filep;
 	int ret;
+	//struct iommu_group *noiommu_group;
+	struct device *dev;
 
+/***
 	if (0 == atomic_read(&group->container_users) ||
 	    !group->container->iommu_driver || !vfio_group_viable(group))
 		return -EINVAL;
-
-	if (group->noiommu && !capable(CAP_SYS_RAWIO))
-		return -EPERM;
+***/
+	//if (group->noiommu && !capable(CAP_SYS_RAWIO))
+	//	return -EPERM;
+	//noiommu_group = group->iommu_group;
+	pr_info("vfio_group_get_device_fd, the buf is %s", buf);
+	//pr_info("vfio_group_get_device_fd, the group is %s", (group->iommu_group)->name);
 
 	device = vfio_device_get_from_name(group, buf);
-	if (IS_ERR(device))
-		return PTR_ERR(device);
 
-	ret = device->ops->open(device);
+	dev = device -> dev;
+
+	pr_info("vfio_group_get_device_fd, the device is %s", dev->init_name);
+
+	if (IS_ERR(device)) {
+		pr_info("vfio_group_get_device_fd, IS_ERR");
+		return PTR_ERR(device);
+	}
+
+	pr_info("vfio_group_get_device_fd, ================1");
+	ret = device->ops->open(device);  //error
+
+	
 	if (ret) {
+		pr_info("vfio_group_get_device_fd, ===============2, ret is %d",ret);
 		vfio_device_put(device);
 		return ret;
 	}

@@ -679,6 +679,11 @@
 			};
 		};
 
+		pericfg: pericfg@10003000 {
+			compatible = "mediatek,pericfg", "syscon";
+			reg = <0 0x10003000 0 0x1000>;
+		};
+
 		pio: pinctrl@10005000 {
 			compatible = "mediatek,mt8186-pinctrl";
 			reg = <0 0x10005000 0 0x1000>,
@@ -1284,6 +1289,8 @@
 				 <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_REF>;
 			clock-names = "sys_ck", "ref_ck", "mcu_ck", "dma_ck", "xhci_ck";
 			power-domains = <&spm MT8186_POWER_DOMAIN_SSUSB>;
+			mediatek,syscon-wakeup = <&pericfg 0x420 2>;
+			wakeup-source;
 			status = "disabled";
 		};
 
@@ -1395,6 +1402,8 @@
 				 <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_P1_REF>;
 			clock-names = "sys_ck", "ref_ck", "mcu_ck", "xhci_ck";
 			power-domains = <&spm MT8186_POWER_DOMAIN_SSUSB_P1>;
+			mediatek,syscon-wakeup = <&pericfg 0x424 2>;
+			wakeup-source;
 			status = "disabled";
 		};
 

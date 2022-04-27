@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "282168fd_7e14d04f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-04-27T08:35:46Z",
+      "side": 1,
+      "message": "Many names have been used for essentially the same thing: parameters or differences between hardware. In this case \"config\" probably makes the most sense. Or \"hw_config\" if you want to be specific.",
+      "parentUuid": "1ba29748_fbf359c5",
+      "revId": "9bf3f2e8ae75f745f0f324087558e1f2ec40b108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc571ae_2a0300c2",

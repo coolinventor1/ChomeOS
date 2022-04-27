@@ -16,6 +16,24 @@
       "message": "Hi Guenter,\n\nWhen will you send the version for mtk_iommu improving dts safety?\n\nI just want to confirm your schedule since I plan to send next version for mt8195.\n\nThanks.",
       "revId": "ffbafa9878c70081f7252be8cd6c7b1a4817dcf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "615d866d_d0bdd51a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2022-04-27T09:29:46Z",
+      "side": 1,
+      "message": "Hi Guenter,\nJust ping for this issue. Would you like to continue for this? \nIf you have no time, I could do this for you, add your side-off-by of course.",
+      "parentUuid": "48930799_152d9c40",
+      "revId": "ffbafa9878c70081f7252be8cd6c7b1a4817dcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1311,6 +1311,7 @@ struct intel_crtc {
 		unsigned int busy_frontbuffer_bits;
 		enum transcoder cpu_transcoder;
 		struct intel_link_m_n m_n, m2_n2;
+		bool psr_enabled;
 		/* Only used to verify if programmed state matches */
 		unsigned int seamless_mode_switch_pixel_rate;
 	} drrs;

@@ -34,6 +34,24 @@
       "parentUuid": "48930799_152d9c40",
       "revId": "ffbafa9878c70081f7252be8cd6c7b1a4817dcf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8882b0a_22e89740",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-04-27T12:52:41Z",
+      "side": 1,
+      "message": "You mean the upstreaming part ? I don\u0027t think I\u0027ll have time for it anytime soon, so please feel free to handle it.",
+      "parentUuid": "615d866d_d0bdd51a",
+      "revId": "ffbafa9878c70081f7252be8cd6c7b1a4817dcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1988a421_5cc08c11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-04-27T16:34:11Z",
+      "side": 1,
+      "message": "M102 approved: https://buganizer.corp.google.com/issues/227982100#comment36",
+      "revId": "fe7c447bb1c8c2158a40adc20a237fe0a87ae3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -213,6 +213,10 @@ ap_ts_pen_1v8: &i2c13 {
         };
 };
 
+&mdss_dp {
+        status = "okay";
+};
+
 &mdss_edp {
 	status = "okay";
 };

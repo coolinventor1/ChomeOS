@@ -245,6 +245,18 @@ ap_ts_pen_1v8: &i2c13 {
 };
 
 &lpass_va_macro {
+        status = "okay";
+};
+
+&mdss_dp {
+        status = "okay";
+};
+
+&mdss_edp {
+        status = "okay";
+};
+
+&mdss_edp_phy {
 	status = "okay";
 };
 

@@ -96,7 +96,7 @@ enum mdp_comp_type {
 	MDP_COMP_TYPE_IMGI,
 	MDP_COMP_TYPE_WPEI,
 	MDP_COMP_TYPE_EXTO,	/* External path */
-	MDP_COMP_TYPE_DL_PATH, /* Direct-link path1 */
+	MDP_COMP_TYPE_DL_PATH,	/* Direct-link path */
 
 	MDP_COMP_TYPE_COUNT	/* ALWAYS keep at the end */
 };
@@ -180,6 +180,6 @@ void mdp_comp_clocks_on(struct device *dev, struct mdp_comp *comps, int num);
 void mdp_comp_clocks_off(struct device *dev, struct mdp_comp *comps, int num);
 int mdp_comp_ctx_init(struct mdp_dev *mdp, struct mdp_comp_ctx *ctx,
 		      const struct img_compparam *param,
-	const struct img_ipi_frameparam *frame);
+		      const struct img_ipi_frameparam *frame);
 
 #endif  /* __MTK_MDP3_COMP_H__ */

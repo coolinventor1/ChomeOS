@@ -100,8 +100,9 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		case MDP_COMP_RSZ1:
 		case MDP_COMP_RSZ0:
 		case MDP_COMP_RDMA0:
+			mtk_mutex_set_sof(mutex[mutex_id],
+					  data->mdp_mutex_table_idx[id]);
 			subfrm->sofs[subfrm->num_sofs++] = id;
-			mtk_mutex_set_sof(mutex[mutex_id], data->mdp_mutex_table_idx[id]);
 			break;
 		default:
 			break;
@@ -155,7 +156,7 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		}
 
 		/* Enable the mutex */
-		mtk_mutex_enable_by_cmdq(mutex[mutex_id], cmd->pkt);
+		mtk_mutex_enable_by_cmdq(mutex[mutex_id], (void *)cmd->pkt);
 
 		/* Wait SOF events and clear mutex modules (optional) */
 		for (index = 0; index < subfrm->num_sofs; index++) {
@@ -223,7 +224,7 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
 		cmdq_pkt_write_mask(cmd->pkt, set->subsys_id, set->reg,
-					set->value, 0xFFFFFFFF);
+				    set->value, 0xFFFFFFFF);
 	}
 	/* Config sub-frame information */
 	for (index = (config->num_components - 1); index >= 0; index--) {
@@ -258,7 +259,7 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
 		cmdq_pkt_write_mask(cmd->pkt, set->subsys_id, set->reg,
-					0, 0xFFFFFFFF);
+				    0, 0xFFFFFFFF);
 	}
 
 	return 0;

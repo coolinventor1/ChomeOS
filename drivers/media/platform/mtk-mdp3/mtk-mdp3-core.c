@@ -356,4 +356,4 @@ module_platform_driver(mdp_driver);
 
 MODULE_AUTHOR("Ping-Hsun Wu <ping-hsun.wu@mediatek.com>");
 MODULE_DESCRIPTION("Mediatek image processor 3 driver");
-MODULE_LICENSE("GPL v2");
+MODULE_LICENSE("GPL");

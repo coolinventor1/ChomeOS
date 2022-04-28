@@ -16,6 +16,23 @@
       "message": "After a round of review, my upstream patch has been accepted.\nI have updated this one to match the revisions to the upstream one.\nPTAL\n\nhttps://lore.kernel.org/linux-integrity/201df1fcf9f54283518ef2811cd7fa7b8ad37d0a.camel@kernel.org/",
       "revId": "192685f833c4a8bc2b6819291291eff911879b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3ff272_67f1c081",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341996
+      },
+      "writtenOn": "2022-04-28T19:51:12Z",
+      "side": 1,
+      "message": "Andrey, Julius suggested you as reviewer for this kernel modification.\n\nAlso, do we need to make similar change in the 5.15 directory, in case any new designs use that and Ti50?",
+      "revId": "192685f833c4a8bc2b6819291291eff911879b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c7c6b488_767f5235",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-04-28T02:03:30Z",
+      "side": 1,
+      "message": "to avoid any possibility of the flag being reset by changing fd (shouldn\u0027t be possible but just in case)",
+      "parentUuid": "98f13dec_933d8830",
+      "range": {
+        "startLine": 1272,
+        "startChar": 1,
+        "endLine": 1273,
+        "endChar": 37
+      },
+      "revId": "cac631c17abaefe24121b07c055dedfdc01a4b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7e114e24_8d322f17",
         "filename": "drivers/block/loop.h",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-27T20:02:33Z",
       "side": 1,
       "message": "why did you put this field here rather than the end?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "cac631c17abaefe24121b07c055dedfdc01a4b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b328f2d6_d052843b",
+        "filename": "drivers/block/loop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-04-28T02:03:30Z",
+      "side": 1,
+      "message": "to minimize a chance for merge conflicts",
+      "parentUuid": "7e114e24_8d322f17",
       "range": {
         "startLine": 35,
         "startChar": 0,

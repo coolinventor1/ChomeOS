@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6301932f_5ce2adfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-04-28T20:56:26Z",
+      "side": 1,
+      "message": "Hi,\n\nI don\u0027t really think this will work in every case as I don\u0027t see any possibility to send a message if the lid is closed when the system has already been suspended.\n\nI think it would be better to ask Elan to try and solve such cases in their FW or verify this will not be an issue if they receive late \"lid closed\" messages.\n\nDmitry, please let me know if there is anything to change. Perhaps I should really use a freezable workqueue. On the other hand, it seems to me it will not guarantee that the \"lid closed\" message is sent before suspend. It still seems possible that we can upload the work after the queue has been freezed, it will just be delayed and processed after the system is resumed (but maybe that is enough).\n\nRegards,\nAngela",
+      "revId": "455eda0ea5699e1ec3846593a85b47c80b0aa38b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

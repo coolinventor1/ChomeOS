@@ -17,7 +17,8 @@
 #include "mdp_reg_rsz.h"
 #include "mdp_reg_wrot.h"
 #include "mdp_reg_wdma.h"
-#include "mdp_reg_isp.h"
+
+u32 mdp_comp_alias_id[MDP_COMP_TYPE_COUNT];
 
 static const struct mdp_platform_config *__get_plat_cfg(const struct mdp_comp_ctx *ctx)
 {
@@ -38,7 +39,7 @@ static s64 get_comp_flag(const struct mdp_comp_ctx *ctx)
 	return BIT(ctx->comp->id);
 }
 
-static int init_rdma(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
+static int init_rdma(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 {
 	const struct mdp_platform_config *mdp_cfg = __get_plat_cfg(ctx);
 	phys_addr_t base = ctx->comp->reg_base;
@@ -61,7 +62,7 @@ static int init_rdma(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 }
 
 static int config_rdma_frame(struct mdp_comp_ctx *ctx,
-			     struct mmsys_cmdq_cmd *cmd,
+			     struct mdp_cmdq_cmd *cmd,
 			     const struct v4l2_rect *compose)
 {
 	const struct mdp_rdma_data *rdma = &ctx->param->rdma;
@@ -136,7 +137,7 @@ static int config_rdma_frame(struct mdp_comp_ctx *ctx,
 }
 
 static int config_rdma_subfrm(struct mdp_comp_ctx *ctx,
-			      struct mmsys_cmdq_cmd *cmd, u32 index)
+			      struct mdp_cmdq_cmd *cmd, u32 index)
 {
 	const struct mdp_rdma_subfrm *subfrm = &ctx->param->rdma.subfrms[index];
 	const struct img_comp_subfrm *csf = &ctx->param->subfrms[index];
@@ -185,7 +186,7 @@ static int config_rdma_subfrm(struct mdp_comp_ctx *ctx,
 	return 0;
 }
 
-static int wait_rdma_event(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
+static int wait_rdma_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 {
 	struct device *dev = &ctx->comp->mdp_dev->pdev->dev;
 	phys_addr_t base = ctx->comp->reg_base;
@@ -211,7 +212,7 @@ static const struct mdp_comp_ops rdma_ops = {
 	.post_process = NULL,
 };
 
-static int init_rsz(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
+static int init_rsz(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 {
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
@@ -225,7 +226,7 @@ static int init_rsz(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 }
 
 static int config_rsz_frame(struct mdp_comp_ctx *ctx,
-			    struct mmsys_cmdq_cmd *cmd,
+			    struct mdp_cmdq_cmd *cmd,
 			    const struct v4l2_rect *compose)
 {
 	const struct mdp_rsz_data *rsz = &ctx->param->rsz;
@@ -250,7 +251,7 @@ static int config_rsz_frame(struct mdp_comp_ctx *ctx,
 }
 
 static int config_rsz_subfrm(struct mdp_comp_ctx *ctx,
-			     struct mmsys_cmdq_cmd *cmd, u32 index)
+			     struct mdp_cmdq_cmd *cmd, u32 index)
 {
 	const struct mdp_rsz_subfrm *subfrm = &ctx->param->rsz.subfrms[index];
 	const struct img_comp_subfrm *csf = &ctx->param->subfrms[index];
@@ -291,7 +292,7 @@ static int config_rsz_subfrm(struct mdp_comp_ctx *ctx,
 }
 
 static int advance_rsz_subfrm(struct mdp_comp_ctx *ctx,
-			      struct mmsys_cmdq_cmd *cmd, u32 index)
+			      struct mdp_cmdq_cmd *cmd, u32 index)
 {
 	const struct mdp_platform_config *mdp_cfg = __get_plat_cfg(ctx);
 
@@ -318,7 +319,7 @@ static const struct mdp_comp_ops rsz_ops = {
 	.post_process = NULL,
 };
 
-static int init_wrot(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
+static int init_wrot(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 {
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
@@ -332,7 +333,7 @@ static int init_wrot(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 }
 
 static int config_wrot_frame(struct mdp_comp_ctx *ctx,
-			     struct mmsys_cmdq_cmd *cmd,
+			     struct mdp_cmdq_cmd *cmd,
 			     const struct v4l2_rect *compose)
 {
 	const struct mdp_wrot_data *wrot = &ctx->param->wrot;
@@ -379,7 +380,7 @@ static int config_wrot_frame(struct mdp_comp_ctx *ctx,
 }
 
 static int config_wrot_subfrm(struct mdp_comp_ctx *ctx,
-			      struct mmsys_cmdq_cmd *cmd, u32 index)
+			      struct mdp_cmdq_cmd *cmd, u32 index)
 {
 	const struct mdp_wrot_subfrm *subfrm = &ctx->param->wrot.subfrms[index];
 	phys_addr_t base = ctx->comp->reg_base;
@@ -412,7 +413,7 @@ static int config_wrot_subfrm(struct mdp_comp_ctx *ctx,
 	return 0;
 }
 
-static int wait_wrot_event(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
+static int wait_wrot_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 {
 	const struct mdp_platform_config *mdp_cfg = __get_plat_cfg(ctx);
 	struct device *dev = &ctx->comp->mdp_dev->pdev->dev;
@@ -444,7 +445,7 @@ static const struct mdp_comp_ops wrot_ops = {
 	.post_process = NULL,
 };
 
-static int init_wdma(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
+static int init_wdma(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 {
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
@@ -457,7 +458,7 @@ static int init_wdma(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 }
 
 static int config_wdma_frame(struct mdp_comp_ctx *ctx,
-			     struct mmsys_cmdq_cmd *cmd,
+			     struct mdp_cmdq_cmd *cmd,
 			     const struct v4l2_rect *compose)
 {
 	const struct mdp_wdma_data *wdma = &ctx->param->wdma;
@@ -491,7 +492,7 @@ static int config_wdma_frame(struct mdp_comp_ctx *ctx,
 }
 
 static int config_wdma_subfrm(struct mdp_comp_ctx *ctx,
-			      struct mmsys_cmdq_cmd *cmd, u32 index)
+			      struct mdp_cmdq_cmd *cmd, u32 index)
 {
 	const struct mdp_wdma_subfrm *subfrm = &ctx->param->wdma.subfrms[index];
 	phys_addr_t base = ctx->comp->reg_base;
@@ -522,7 +523,7 @@ static int config_wdma_subfrm(struct mdp_comp_ctx *ctx,
 	return 0;
 }
 
-static int wait_wdma_event(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
+static int wait_wdma_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 {
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
@@ -543,7 +544,7 @@ static const struct mdp_comp_ops wdma_ops = {
 	.post_process = NULL,
 };
 
-static int init_ccorr(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
+static int init_ccorr(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 {
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
@@ -556,7 +557,7 @@ static int init_ccorr(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 }
 
 static int config_ccorr_frame(struct mdp_comp_ctx *ctx,
-			      struct mmsys_cmdq_cmd *cmd,
+			      struct mdp_cmdq_cmd *cmd,
 			      const struct v4l2_rect *compose)
 {
 	/* Disabled function */
@@ -564,7 +565,7 @@ static int config_ccorr_frame(struct mdp_comp_ctx *ctx,
 }
 
 static int config_ccorr_subfrm(struct mdp_comp_ctx *ctx,
-			       struct mmsys_cmdq_cmd *cmd, u32 index)
+			       struct mdp_cmdq_cmd *cmd, u32 index)
 {
 	const struct img_comp_subfrm *csf = &ctx->param->subfrms[index];
 	phys_addr_t base = ctx->comp->reg_base;
@@ -588,296 +589,60 @@ static const struct mdp_comp_ops ccorr_ops = {
 	.post_process = NULL,
 };
 
-static int init_isp(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
-{
-	struct device *dev = ctx->comp->mdp_dev->mdp_mmsys;
-	const struct isp_data *isp = &ctx->param->isp;
-
-	/* Direct link */
-	if (isp->dl_flags & BIT(MDP_COMP_CAMIN)) {
-		dev_dbg(dev, "SW_RST ASYNC");
-		mtk_mmsys_mdp_isp_ctrl(dev, cmd, MDP_COMP_CAMIN);
-	}
-
-	if (isp->dl_flags & BIT(MDP_COMP_CAMIN2)) {
-		dev_dbg(dev, "SW_RST ASYNC2");
-		mtk_mmsys_mdp_isp_ctrl(dev, cmd, MDP_COMP_CAMIN2);
-	}
-
-	return 0;
-}
-
-static int config_isp_frame(struct mdp_comp_ctx *ctx,
-			    struct mmsys_cmdq_cmd *cmd,
-			    const struct v4l2_rect *compose)
-{
-	struct device *dev = &ctx->comp->mdp_dev->pdev->dev;
-	const struct isp_data *isp = &ctx->param->isp;
-	phys_addr_t base = ctx->comp->reg_base;
-	u8 subsys_id = ctx->comp->subsys_id;
-
-	/* DIP_X_SMX1I_BASE_ADDR, DIP_X_SMX1O_BASE_ADDR */
-	MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2890, isp->smxi_iova[0],
-			  0xFFFFFFFF);
-	MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x27D0, isp->smxi_iova[0],
-			  0xFFFFFFFF);
-	/* DIP_X_SMX2I_BASE_ADDR, DIP_X_SMX2O_BASE_ADDR */
-	MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x28C0, isp->smxi_iova[1],
-			  0xFFFFFFFF);
-	MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2800, isp->smxi_iova[1],
-			  0xFFFFFFFF);
-	/* DIP_X_SMX3I_BASE_ADDR, DIP_X_SMX3O_BASE_ADDR */
-	MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x28F0, isp->smxi_iova[2],
-			  0xFFFFFFFF);
-	MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2830, isp->smxi_iova[2],
-			  0xFFFFFFFF);
-	/* DIP_X_SMX4I_BASE_ADDR, DIP_X_SMX4O_BASE_ADDR */
-	MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2920, isp->smxi_iova[3],
-			  0xFFFFFFFF);
-	MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2860, isp->smxi_iova[3],
-			  0xFFFFFFFF);
-
-	switch (isp->cq_idx) {
-	case ISP_DRV_DIP_CQ_THRE0:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2208,
-				  isp->cq_iova, 0xFFFFFFFF);
-		break;
-	case ISP_DRV_DIP_CQ_THRE1:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2214,
-				  isp->cq_iova, 0xFFFFFFFF);
-		break;
-	case ISP_DRV_DIP_CQ_THRE2:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2220,
-				  isp->cq_iova, 0xFFFFFFFF);
-		break;
-	case ISP_DRV_DIP_CQ_THRE3:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x222C,
-				  isp->cq_iova, 0xFFFFFFFF);
-		break;
-	case ISP_DRV_DIP_CQ_THRE4:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2238,
-				  isp->cq_iova, 0xFFFFFFFF);
-		break;
-	case ISP_DRV_DIP_CQ_THRE5:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2244,
-				  isp->cq_iova, 0xFFFFFFFF);
-		break;
-	case ISP_DRV_DIP_CQ_THRE6:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2250,
-				  isp->cq_iova, 0xFFFFFFFF);
-		break;
-	case ISP_DRV_DIP_CQ_THRE7:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x225C,
-				  isp->cq_iova, 0xFFFFFFFF);
-		break;
-	case ISP_DRV_DIP_CQ_THRE8:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2268,
-				  isp->cq_iova, 0xFFFFFFFF);
-		break;
-	case ISP_DRV_DIP_CQ_THRE9:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2274,
-				  isp->cq_iova, 0xFFFFFFFF);
-		break;
-	case ISP_DRV_DIP_CQ_THRE10:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2280,
-				  isp->cq_iova, 0xFFFFFFFF);
-		break;
-	case ISP_DRV_DIP_CQ_THRE11:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x228C,
-				  isp->cq_iova, 0xFFFFFFFF);
-		break;
-	default:
-		dev_err(dev, "Do not support this cq (%d)", isp->cq_idx);
-		return -EINVAL;
-	}
-
-	return 0;
-}
-
-static int config_isp_subfrm(struct mdp_comp_ctx *ctx,
-			     struct mmsys_cmdq_cmd *cmd, u32 index)
-{
-	phys_addr_t base = ctx->comp->reg_base;
-	u8 subsys_id = ctx->comp->subsys_id;
-
-	MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2304,
-			  ctx->param->isp.tpipe_iova[index], 0xFFFFFFFF);
-	return 0;
-}
-
-static int wait_isp_event(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
-{
-	const struct isp_data *isp = &ctx->param->isp;
-	struct device *dev = &ctx->comp->mdp_dev->pdev->dev;
-	phys_addr_t base = ctx->comp->reg_base;
-	u8 subsys_id = ctx->comp->subsys_id;
-
-	/* MDP_DL_SEL: select MDP_CROP */
-	if (isp->dl_flags & BIT(MDP_COMP_CAMIN))
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x30, 0x0, BIT(9));
-	/* MDP2_DL_SEL: select MDP_CROP2 */
-	if (isp->dl_flags & BIT(MDP_COMP_CAMIN2))
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x30, 0x0,
-				  BIT(10) | BIT(11));
-
-	switch (isp->cq_idx) {
-	case ISP_DRV_DIP_CQ_THRE0:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, BIT(0), BIT(0));
-		MM_REG_WAIT(cmd, ISP_P2_0_DONE);
-		break;
-	case ISP_DRV_DIP_CQ_THRE1:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, BIT(1), BIT(1));
-		MM_REG_WAIT(cmd, ISP_P2_1_DONE);
-		break;
-	case ISP_DRV_DIP_CQ_THRE2:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, BIT(2), BIT(2));
-		MM_REG_WAIT(cmd, ISP_P2_2_DONE);
-		break;
-	case ISP_DRV_DIP_CQ_THRE3:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, BIT(3), BIT(3));
-		MM_REG_WAIT(cmd, ISP_P2_3_DONE);
-		break;
-	case ISP_DRV_DIP_CQ_THRE4:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, BIT(4), BIT(4));
-		MM_REG_WAIT(cmd, ISP_P2_4_DONE);
-		break;
-	case ISP_DRV_DIP_CQ_THRE5:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, BIT(5), BIT(5));
-		MM_REG_WAIT(cmd, ISP_P2_5_DONE);
-		break;
-	case ISP_DRV_DIP_CQ_THRE6:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, BIT(6), BIT(6));
-		MM_REG_WAIT(cmd, ISP_P2_6_DONE);
-		break;
-	case ISP_DRV_DIP_CQ_THRE7:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, BIT(7), BIT(7));
-		MM_REG_WAIT(cmd, ISP_P2_7_DONE);
-		break;
-	case ISP_DRV_DIP_CQ_THRE8:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, BIT(8), BIT(8));
-		MM_REG_WAIT(cmd, ISP_P2_8_DONE);
-		break;
-	case ISP_DRV_DIP_CQ_THRE9:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, BIT(9), BIT(9));
-		MM_REG_WAIT(cmd, ISP_P2_9_DONE);
-		break;
-	case ISP_DRV_DIP_CQ_THRE10:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, BIT(10), BIT(10));
-		MM_REG_WAIT(cmd, ISP_P2_10_DONE);
-		break;
-	case ISP_DRV_DIP_CQ_THRE11:
-		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x2000, BIT(11), BIT(11));
-		MM_REG_WAIT(cmd, ISP_P2_11_DONE);
-		break;
-	default:
-		dev_err(dev, "Do not support this cq (%d)", isp->cq_idx);
-		return -EINVAL;
-	}
-
-	return 0;
-}
-
-static const struct mdp_comp_ops imgi_ops = {
-	.get_comp_flag = get_comp_flag,
-	.init_comp = init_isp,
-	.config_frame = config_isp_frame,
-	.config_subfrm = config_isp_subfrm,
-	.wait_comp_event = wait_isp_event,
-	.advance_subfrm = NULL,
-	.post_process = NULL,
-};
-
-static int config_camin_subfrm(struct mdp_comp_ctx *ctx,
-			       struct mmsys_cmdq_cmd *cmd, u32 index)
-{
-	const struct img_comp_subfrm *csf = &ctx->param->subfrms[index];
-	struct device *dev = ctx->comp->mdp_dev->mdp_mmsys;
-	u32 camin_w, camin_h;
-
-	camin_w = csf->in.right - csf->in.left + 1;
-	camin_h = csf->in.bottom - csf->in.top + 1;
-
-	/* Config for direct link */
-	if (ctx->comp->alias_id == 0)
-		mtk_mmsys_mdp_camin_ctrl(dev, cmd, MDP_COMP_CAMIN,
-					 camin_w, camin_h);
-	if (ctx->comp->alias_id == 1)
-		mtk_mmsys_mdp_camin_ctrl(dev, cmd, MDP_COMP_CAMIN2,
-					 camin_w, camin_h);
-
-	return 0;
-}
-
-static const struct mdp_comp_ops camin_ops = {
-	.get_comp_flag = get_comp_flag,
-	.init_comp = NULL,
-	.config_frame = NULL,
-	.config_subfrm = config_camin_subfrm,
-	.wait_comp_event = NULL,
-	.advance_subfrm = NULL,
-	.post_process = NULL,
-};
-
 static const struct mdp_comp_ops *mdp_comp_ops[MDP_COMP_TYPE_COUNT] = {
 	[MDP_COMP_TYPE_RDMA] =		&rdma_ops,
 	[MDP_COMP_TYPE_RSZ] =		&rsz_ops,
 	[MDP_COMP_TYPE_WROT] =		&wrot_ops,
 	[MDP_COMP_TYPE_WDMA] =		&wdma_ops,
-	[MDP_COMP_TYPE_PATH1] =		NULL,
-	[MDP_COMP_TYPE_PATH2] =		NULL,
+	[MDP_COMP_TYPE_PATH] =		NULL,
 	[MDP_COMP_TYPE_CCORR] =		&ccorr_ops,
-	[MDP_COMP_TYPE_IMGI] =		&imgi_ops,
+	[MDP_COMP_TYPE_IMGI] =		NULL,
 	[MDP_COMP_TYPE_EXTO] =		NULL,
-	[MDP_COMP_TYPE_DL_PATH1] =	&camin_ops,
-	[MDP_COMP_TYPE_DL_PATH2] =	&camin_ops,
+	[MDP_COMP_TYPE_DL_PATH] =	NULL,
 };
 
 struct mdp_comp_match {
-	enum mtk_mdp_comp_id id;
 	enum mdp_comp_type	type;
 	u32			alias_id;
 };
 
 static const struct mdp_comp_match mdp_comp_matches[MDP_MAX_COMP_COUNT] = {
-	[MDP_COMP_WPEI] =	{ MDP_COMP_WPEI, MDP_COMP_TYPE_WPEI, 0 },
-	[MDP_COMP_WPEO] =	{ MDP_COMP_WPEO, MDP_COMP_TYPE_EXTO, 2 },
-	[MDP_COMP_WPEI2] =	{ MDP_COMP_WPEI2, MDP_COMP_TYPE_WPEI, 1 },
-	[MDP_COMP_WPEO2] =	{ MDP_COMP_WPEO2, MDP_COMP_TYPE_EXTO, 3 },
-	[MDP_COMP_ISP_IMGI] =	{ MDP_COMP_ISP_IMGI, MDP_COMP_TYPE_IMGI, 0 },
-	[MDP_COMP_ISP_IMGO] =	{ MDP_COMP_ISP_IMGO, MDP_COMP_TYPE_EXTO, 0 },
-	[MDP_COMP_ISP_IMG2O] =	{ MDP_COMP_ISP_IMG2O, MDP_COMP_TYPE_EXTO, 1 },
+	[MDP_COMP_WPEI] =	{ MDP_COMP_TYPE_WPEI, 0 },
+	[MDP_COMP_WPEO] =	{ MDP_COMP_TYPE_EXTO, 2 },
+	[MDP_COMP_WPEI2] =	{ MDP_COMP_TYPE_WPEI, 1 },
+	[MDP_COMP_WPEO2] =	{ MDP_COMP_TYPE_EXTO, 3 },
+	[MDP_COMP_ISP_IMGI] =	{ MDP_COMP_TYPE_IMGI, 0 },
+	[MDP_COMP_ISP_IMGO] =	{ MDP_COMP_TYPE_EXTO, 0 },
+	[MDP_COMP_ISP_IMG2O] =	{ MDP_COMP_TYPE_EXTO, 1 },
 
-	[MDP_COMP_CAMIN] =	{ MDP_COMP_CAMIN, MDP_COMP_TYPE_DL_PATH1, 0 },
-	[MDP_COMP_CAMIN2] =	{ MDP_COMP_CAMIN2, MDP_COMP_TYPE_DL_PATH2, 1 },
-	[MDP_COMP_RDMA0] =	{ MDP_COMP_RDMA0, MDP_COMP_TYPE_RDMA, 0 },
-	[MDP_COMP_CCORR0] =	{ MDP_COMP_CCORR0, MDP_COMP_TYPE_CCORR, 0 },
-	[MDP_COMP_RSZ0] =	{ MDP_COMP_RSZ0, MDP_COMP_TYPE_RSZ, 0 },
-	[MDP_COMP_RSZ1] =	{ MDP_COMP_RSZ1, MDP_COMP_TYPE_RSZ, 1 },
-	[MDP_COMP_PATH0_SOUT] =	{ MDP_COMP_PATH0_SOUT, MDP_COMP_TYPE_PATH1, 0 },
-	[MDP_COMP_PATH1_SOUT] =	{ MDP_COMP_PATH1_SOUT, MDP_COMP_TYPE_PATH2, 1 },
-	[MDP_COMP_WROT0] =	{ MDP_COMP_WROT0, MDP_COMP_TYPE_WROT, 0 },
-	[MDP_COMP_WDMA] =	{ MDP_COMP_WDMA, MDP_COMP_TYPE_WDMA, 0 },
+	[MDP_COMP_CAMIN] =	{ MDP_COMP_TYPE_DL_PATH, 0 },
+	[MDP_COMP_CAMIN2] =	{ MDP_COMP_TYPE_DL_PATH, 1 },
+	[MDP_COMP_RDMA0] =	{ MDP_COMP_TYPE_RDMA, 0 },
+	[MDP_COMP_CCORR0] =	{ MDP_COMP_TYPE_CCORR, 0 },
+	[MDP_COMP_RSZ0] =	{ MDP_COMP_TYPE_RSZ, 0 },
+	[MDP_COMP_RSZ1] =	{ MDP_COMP_TYPE_RSZ, 1 },
+	[MDP_COMP_PATH0_SOUT] =	{ MDP_COMP_TYPE_PATH, 0 },
+	[MDP_COMP_PATH1_SOUT] =	{ MDP_COMP_TYPE_PATH, 1 },
+	[MDP_COMP_WROT0] =	{ MDP_COMP_TYPE_WROT, 0 },
+	[MDP_COMP_WDMA] =	{ MDP_COMP_TYPE_WDMA, 0 },
 };
 
 static const struct of_device_id mdp_comp_dt_ids[] = {
 	{
-		.compatible = "mediatek,mt8183-mdp3-rdma0",
-		.data = &mdp_comp_matches[MDP_COMP_RDMA0],
+		.compatible = "mediatek,mt8183-mdp3-rdma",
+		.data = (void *)MDP_COMP_TYPE_RDMA,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-ccorr",
-		.data = &mdp_comp_matches[MDP_COMP_CCORR0],
+		.data = (void *)MDP_COMP_TYPE_CCORR,
 	}, {
-		.compatible = "mediatek,mt8183-mdp3-rsz0",
-		.data = &mdp_comp_matches[MDP_COMP_RSZ0],
+		.compatible = "mediatek,mt8183-mdp3-rsz",
+		.data = (void *)MDP_COMP_TYPE_RSZ,
 	}, {
-		.compatible = "mediatek,mt8183-mdp3-rsz1",
-		.data = &mdp_comp_matches[MDP_COMP_RSZ1],
-	}, {
-		.compatible = "mediatek,mt8183-mdp3-wrot0",
-		.data = &mdp_comp_matches[MDP_COMP_WROT0],
+		.compatible = "mediatek,mt8183-mdp3-wrot",
+		.data = (void *)MDP_COMP_TYPE_WROT,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-wdma",
-		.data = &mdp_comp_matches[MDP_COMP_WDMA],
+		.data = (void *)MDP_COMP_TYPE_WDMA,
 	},
 	{}
 };
@@ -885,22 +650,22 @@ static const struct of_device_id mdp_comp_dt_ids[] = {
 static const struct of_device_id mdp_sub_comp_dt_ids[] = {
 	{
 		.compatible = "mediatek,mt8183-mdp3-path1",
-		.data = &mdp_comp_matches[MDP_COMP_PATH0_SOUT],
+		.data = (void *)MDP_COMP_TYPE_PATH,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-path2",
-		.data = &mdp_comp_matches[MDP_COMP_PATH1_SOUT],
+		.data = (void *)MDP_COMP_TYPE_PATH,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-imgi",
-		.data = &mdp_comp_matches[MDP_COMP_ISP_IMGI],
+		.data = (void *)MDP_COMP_TYPE_IMGI,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-exto",
-		.data = &mdp_comp_matches[MDP_COMP_ISP_IMGO],
+		.data = (void *)MDP_COMP_TYPE_EXTO,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-dl1",
-		.data = &mdp_comp_matches[MDP_COMP_CAMIN],
+		.data = (void *)MDP_COMP_TYPE_DL_PATH,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-dl2",
-		.data = &mdp_comp_matches[MDP_COMP_CAMIN2],
+		.data = (void *)MDP_COMP_TYPE_DL_PATH,
 	},
 	{}
 };
@@ -912,19 +677,30 @@ struct mdp_comp_info {
 	u32	dts_reg_ofst;
 };
 
-static const struct mdp_comp_info mdp_comp_dt_info[MDP_COMP_TYPE_COUNT] = {
-	[MDP_COMP_TYPE_RDMA]		= {2, 0, 0},
-	[MDP_COMP_TYPE_RSZ]		= {1, 0, 0},
-	[MDP_COMP_TYPE_WROT]		= {1, 0, 0},
-	[MDP_COMP_TYPE_WDMA]		= {1, 0, 0},
-	[MDP_COMP_TYPE_PATH1]		= {0, 0, 2},
-	[MDP_COMP_TYPE_PATH2]		= {0, 0, 3},
-	[MDP_COMP_TYPE_CCORR]		= {1, 0, 0},
-	[MDP_COMP_TYPE_IMGI]		= {0, 0, 4},
-	[MDP_COMP_TYPE_EXTO]		= {0, 0, 4},
-	[MDP_COMP_TYPE_DL_PATH1]	= {2, 2, 1},
-	[MDP_COMP_TYPE_DL_PATH2]	= {2, 4, 1},
+static const struct mdp_comp_info mdp_comp_dt_info[MDP_MAX_COMP_COUNT] = {
+	[MDP_COMP_RDMA0]	= {2, 0, 0},
+	[MDP_COMP_RSZ0]		= {1, 0, 0},
+	[MDP_COMP_WROT0]	= {1, 0, 0},
+	[MDP_COMP_WDMA]		= {1, 0, 0},
+	[MDP_COMP_PATH0_SOUT]	= {0, 0, 2},
+	[MDP_COMP_PATH1_SOUT]	= {0, 0, 3},
+	[MDP_COMP_CCORR0]	= {1, 0, 0},
+	[MDP_COMP_ISP_IMGI]	= {0, 0, 4},
+	[MDP_COMP_ISP_IMGO]	= {0, 0, 4},
+	[MDP_COMP_CAMIN]	= {2, 2, 1},
+	[MDP_COMP_CAMIN2]	= {2, 4, 1},
 };
+
+static int mdp_comp_get_id(enum mdp_comp_type type, int alias_id)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(mdp_comp_matches); i++)
+		if (mdp_comp_matches[i].type == type &&
+		    mdp_comp_matches[i].alias_id == alias_id)
+			return i;
+	return -ENODEV;
+}
 
 void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 {
@@ -998,7 +774,7 @@ static int mdp_get_subsys_id(struct device *dev, struct device_node *node,
 		return -ENODEV;
 	}
 
-	index = mdp_comp_dt_info[comp->type].dts_reg_ofst;
+	index = mdp_comp_dt_info[comp->id].dts_reg_ofst;
 	ret = cmdq_dev_get_client_reg(&comp_pdev->dev, &cmdq_reg, index);
 	if (ret != 0) {
 		dev_err(&comp_pdev->dev, "cmdq_dev_get_subsys fail!\n");
@@ -1016,7 +792,7 @@ static void __mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 {
 	struct resource res;
 	phys_addr_t base;
-	int index = mdp_comp_dt_info[comp->type].dts_reg_ofst;
+	int index = mdp_comp_dt_info[comp->id].dts_reg_ofst;
 
 	if (of_address_to_resource(node, index, &res) < 0)
 		base = 0L;
@@ -1041,14 +817,14 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 		return -EINVAL;
 	}
 
+	comp->id = id;
 	comp->type = mdp_comp_matches[id].type;
-	comp->id = mdp_comp_matches[id].id;
 	comp->alias_id = mdp_comp_matches[id].alias_id;
 	comp->ops = mdp_comp_ops[comp->type];
 	__mdp_comp_init(mdp, node, comp);
 
-	clk_num = mdp_comp_dt_info[comp->type].clk_num;
-	clk_ofst = mdp_comp_dt_info[comp->type].clk_ofst;
+	clk_num = mdp_comp_dt_info[id].clk_num;
+	clk_ofst = mdp_comp_dt_info[id].clk_ofst;
 
 	for (i = 0; i < clk_num; i++) {
 		comp->clks[i] = of_clk_get(node, i + clk_ofst);
@@ -1092,26 +868,34 @@ static struct mdp_comp *mdp_comp_create(struct mdp_dev *mdp,
 
 static int mdp_sub_comps_create(struct mdp_dev *mdp, struct device_node *node)
 {
+	struct device *dev = &mdp->pdev->dev;
 	struct property *prop;
 	const char *name;
 	int index = 0;
 
 	of_property_for_each_string(node, "mediatek,mdp3-comps", prop, name) {
-		const struct of_device_id *list = mdp_sub_comp_dt_ids;
-		struct mdp_comp_match *match = NULL;
+		const struct of_device_id *matches = mdp_sub_comp_dt_ids;
+		enum mdp_comp_type type = MDP_COMP_TYPE_INVALID;
+		int id, alias_id;
 		struct mdp_comp *comp;
 
-		for (; list->compatible[0]; list++) {
-			if (of_compat_cmp(name, list->compatible,
-					  strlen(list->compatible)) == 0) {
-				match = (struct mdp_comp_match *)list->data;
+		for (; matches->compatible[0]; matches++) {
+			if (of_compat_cmp(name, matches->compatible,
+					  strlen(matches->compatible)) == 0) {
+				type = (enum mdp_comp_type)matches->data;
 				break;
 			}
 		}
 
-		if (match)
-			comp = mdp_comp_create(mdp, node, match->id);
+		alias_id = mdp_comp_alias_id[type]++;
+		id = mdp_comp_get_id(type, alias_id);
+		if (id < 0) {
+			dev_err(dev, "Failed to get comp id: %s (%d, %d)\n",
+				name, type, alias_id);
+			return -ENODEV;
+		}
 
+		comp = mdp_comp_create(mdp, node, id);
 		if (IS_ERR(comp))
 			return PTR_ERR(comp);
 
@@ -1152,11 +936,14 @@ int mdp_component_init(struct mdp_dev *mdp)
 	struct platform_device *pdev;
 	int ret;
 
+	memset(mdp_comp_alias_id, 0, sizeof(mdp_comp_alias_id));
+
 	parent = dev->of_node->parent;
 	/* Iterate over sibling MDP function blocks */
 	for_each_child_of_node(parent, node) {
 		const struct of_device_id *of_id;
-		struct mdp_comp_match *match;
+		enum mdp_comp_type type;
+		int id, alias_id;
 		struct mdp_comp *comp;
 
 		of_id = of_match_node(mdp_comp_dt_ids, node);
@@ -1168,9 +955,17 @@ int mdp_component_init(struct mdp_dev *mdp)
 			continue;
 		}
 
-		match = (struct mdp_comp_match *)of_id->data;
+		type = (enum mdp_comp_type)of_id->data;
+		alias_id = mdp_comp_alias_id[type]++;
+		id = mdp_comp_get_id(type, alias_id);
+		if (id < 0) {
+			dev_err(dev,
+				"Fail to get component id: type %d alias %d\n",
+				type, alias_id);
+			continue;
+		}
 
-		comp = mdp_comp_create(mdp, node, match->id);
+		comp = mdp_comp_create(mdp, node, id);
 		if (IS_ERR(comp))
 			goto err_init_comps;
 

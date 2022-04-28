@@ -575,19 +575,46 @@ void mtk_mutex_add_comp(struct mtk_mutex *mutex,
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_add_comp);
 
-void mtk_mutex_set_info(struct mtk_mutex *mutex,
+void mtk_mutex_set_mod(struct mtk_mutex *mutex,
 			enum mtk_mutex_table_index idx)
 {
 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
 						 mutex[mutex->id]);
 	unsigned int reg;
-	unsigned int sof_id;
 	unsigned int offset;
 
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
-	if ((idx == MUTEX_TABLE_IDX_NONE) ||
-		(idx >= MUTEX_TABLE_IDX_MAX))
+	if (idx == MUTEX_TABLE_IDX_NONE ||
+		idx >= MUTEX_TABLE_IDX_MAX)
+		return;
+
+	if (mtx->data->mutex_table_mod[idx] <= BIT(31)) {
+		offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
+					    mutex->id);
+		reg = readl_relaxed(mtx->regs + offset);
+		reg |= mtx->data->mutex_table_mod[idx];
+		writel_relaxed(reg, mtx->regs + offset);
+	} else {
+		offset = DISP_REG_MUTEX_MOD2(mutex->id);
+		reg = readl_relaxed(mtx->regs + offset);
+		reg |= (mtx->data->mutex_table_mod[idx] >> 32);
+		writel_relaxed(reg, mtx->regs + offset);
+	}
+}
+EXPORT_SYMBOL_GPL(mtk_mutex_set_mod);
+
+void mtk_mutex_set_sof(struct mtk_mutex *mutex,
+			enum mtk_mutex_table_index idx)
+{
+	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
+						 mutex[mutex->id]);
+	unsigned int sof_id;
+
+	WARN_ON(&mtx->mutex[mutex->id] != mutex);
+
+	if (idx == MUTEX_TABLE_IDX_NONE ||
+		idx >= MUTEX_TABLE_IDX_MAX)
 		return;
 
 	switch (idx) {
@@ -616,27 +643,15 @@ void mtk_mutex_set_info(struct mtk_mutex *mutex,
 		sof_id = MUTEX_SOF_DP_INTF1;
 		break;
 	default:
-		if (mtx->data->mutex_table_mod[idx] <= BIT(31)) {
-			offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
-						    mutex->id);
-			reg = readl_relaxed(mtx->regs + offset);
-			printk("moudy debug here idx %d, reg %x, reg or %x\n", idx, reg, reg | mtx->data->mutex_table_mod[idx]);
-			reg |= mtx->data->mutex_table_mod[idx];
-			writel_relaxed(reg, mtx->regs + offset);
-		} else {
-			offset = DISP_REG_MUTEX_MOD2(mutex->id);
-			reg = readl_relaxed(mtx->regs + offset);
-			reg |= (mtx->data->mutex_table_mod[idx] >> 32);
-			writel_relaxed(reg, mtx->regs + offset);
-		}
-		return;
+		sof_id = MUTEX_SOF_SINGLE_MODE;
+		break;
 	}
 
 	writel_relaxed(mtx->data->mutex_sof[sof_id],
 		       mtx->regs +
 		       DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg, mutex->id));
 }
-EXPORT_SYMBOL_GPL(mtk_mutex_set_info);
+EXPORT_SYMBOL_GPL(mtk_mutex_set_sof);
 
 void mtk_mutex_remove_comp(struct mtk_mutex *mutex,
 			   enum mtk_ddp_comp_id id)
@@ -680,7 +695,7 @@ void mtk_mutex_remove_comp(struct mtk_mutex *mutex,
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_remove_comp);
 
-void mtk_mutex_clear_info(struct mtk_mutex *mutex,
+void mtk_mutex_clear_mod(struct mtk_mutex *mutex,
 			   enum mtk_mutex_table_index idx)
 {
 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
@@ -690,37 +705,38 @@ void mtk_mutex_clear_info(struct mtk_mutex *mutex,
 
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
-	switch (idx) {
-	case MUTEX_TABLE_IDX_DDP_DSI0:
-	case MUTEX_TABLE_IDX_DDP_DSI1:
-	case MUTEX_TABLE_IDX_DDP_DSI2:
-	case MUTEX_TABLE_IDX_DDP_DSI3:
-	case MUTEX_TABLE_IDX_DDP_DPI0:
-	case MUTEX_TABLE_IDX_DDP_DPI1:
-	case MUTEX_TABLE_IDX_DDP_DP_INTF0:
-	case MUTEX_TABLE_IDX_DDP_DP_INTF1:
-		writel_relaxed(MUTEX_SOF_SINGLE_MODE,
-			       mtx->regs +
-			       DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg,
-						  mutex->id));
-		break;
-	default:
-		if (mtx->data->mutex_table_mod[idx] <= BIT(31)) {
-			offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
-						    mutex->id);
-			reg = readl_relaxed(mtx->regs + offset);
-			reg &= ~(mtx->data->mutex_table_mod[idx]);
-			writel_relaxed(reg, mtx->regs + offset);
-		} else {
-			offset = DISP_REG_MUTEX_MOD2(mutex->id);
-			reg = readl_relaxed(mtx->regs + offset);
-			reg &= ~(mtx->data->mutex_table_mod[idx] >> 32);
-			writel_relaxed(reg, mtx->regs + offset);
-		}
-		break;
+	if (idx == MUTEX_TABLE_IDX_NONE ||
+		idx >= MUTEX_TABLE_IDX_MAX)
+		return;
+
+	if (mtx->data->mutex_table_mod[idx] <= BIT(31)) {
+		offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
+					    mutex->id);
+		reg = readl_relaxed(mtx->regs + offset);
+		reg &= ~(mtx->data->mutex_table_mod[idx]);
+		writel_relaxed(reg, mtx->regs + offset);
+	} else {
+		offset = DISP_REG_MUTEX_MOD2(mutex->id);
+		reg = readl_relaxed(mtx->regs + offset);
+		reg &= ~(mtx->data->mutex_table_mod[idx] >> 32);
+		writel_relaxed(reg, mtx->regs + offset);
 	}
 }
-EXPORT_SYMBOL_GPL(mtk_mutex_clear_info);
+EXPORT_SYMBOL_GPL(mtk_mutex_clear_mod);
+
+void mtk_mutex_clear_sof(struct mtk_mutex *mutex)
+{
+	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
+						 mutex[mutex->id]);
+
+	WARN_ON(&mtx->mutex[mutex->id] != mutex);
+
+	writel_relaxed(MUTEX_SOF_SINGLE_MODE,
+		       mtx->regs +
+		       DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg,
+					  mutex->id));
+}
+EXPORT_SYMBOL_GPL(mtk_mutex_clear_sof);
 
 void mtk_mutex_enable(struct mtk_mutex *mutex)
 {
@@ -734,15 +750,15 @@ void mtk_mutex_enable(struct mtk_mutex *mutex)
 EXPORT_SYMBOL_GPL(mtk_mutex_enable);
 
 void mtk_mutex_enable_by_cmdq(struct mtk_mutex *mutex,
-			      struct mmsys_cmdq_cmd *cmd)
+	struct cmdq_pkt *pkt)
 {
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
-						 mutex[mutex->id]);
+											 mutex[mutex->id]);
 
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
-	cmdq_pkt_write_mask(cmd->pkt, mtx->cmdq_reg.subsys,
+	cmdq_pkt_write_mask(pkt, mtx->cmdq_reg.subsys,
 			    mtx->addr + DISP_REG_MUTEX_EN(mutex->id),
 			    MTK_MUTEX_ENABLE, MTK_MUTEX_ENABLE);
 #endif

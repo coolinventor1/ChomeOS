@@ -45,7 +45,7 @@ static bool is_output_disable(const struct img_compparam *param, u32 count)
 
 static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 				   const struct mdp_path *path,
-				   struct mmsys_cmdq_cmd *cmd, u32 count)
+				   struct mdp_cmdq_cmd *cmd, u32 count)
 {
 	const struct img_config *config = path->config;
 	const struct mdp_comp_ctx *ctx;
@@ -84,7 +84,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		if (is_output_disable(ctx->param, count))
 			continue;
 		id = ctx->comp->id;
-		mtk_mutex_set_info(mutex[mutex_id], data->mdp_mutex_table_idx[id]);
+		mtk_mutex_set_mod(mutex[mutex_id], data->mdp_mutex_table_idx[id]);
 	}
 
 	/* Set SOF */
@@ -101,6 +101,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		case MDP_COMP_RSZ0:
 		case MDP_COMP_RDMA0:
 			subfrm->sofs[subfrm->num_sofs++] = id;
+			mtk_mutex_set_sof(mutex[mutex_id], data->mdp_mutex_table_idx[id]);
 			break;
 		default:
 			break;
@@ -112,7 +113,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 
 static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			       const struct mdp_path *path,
-			       struct mmsys_cmdq_cmd *cmd)
+			       struct mdp_cmdq_cmd *cmd)
 {
 	struct device *dev = &path->mdp_dev->pdev->dev;
 	struct mtk_mutex **mutex = path->mdp_dev->mdp_mutex;
@@ -154,7 +155,7 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		}
 
 		/* Enable the mutex */
-		mtk_mutex_enable_by_cmdq(mutex[mutex_id], cmd);
+		mtk_mutex_enable_by_cmdq(mutex[mutex_id], cmd->pkt);
 
 		/* Wait SOF events and clear mutex modules (optional) */
 		for (index = 0; index < subfrm->num_sofs; index++) {
@@ -204,7 +205,7 @@ static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 	return 0;
 }
 
-static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
+static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 				  struct mdp_path *path, u32 count)
 {
 	struct mdp_path_subfrm subfrm;
@@ -263,7 +264,7 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 	return 0;
 }
 
-static int mdp_path_config(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
+static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmdq_cmd *cmd,
 			   struct mdp_path *path)
 {
 	const struct img_config *config = path->config;
@@ -378,7 +379,7 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 {
-	struct mmsys_cmdq_cmd cmd;
+	struct mdp_cmdq_cmd cmd;
 	struct mdp_path *path = NULL;
 	struct mdp_cmdq_cb_param *cb_param = NULL;
 	struct mdp_comp *comps = NULL;

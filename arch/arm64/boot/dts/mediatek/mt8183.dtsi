@@ -1745,7 +1745,7 @@
 
 		mdp3_rdma0: mdp3_rdma0@14001000 {
 			compatible = "mediatek,mt8183-mdp3",
-				     "mediatek,mt8183-mdp3-rdma0";
+				     "mediatek,mt8183-mdp3-rdma";
 			mediatek,scp = <&scp>;
 			mediatek,mdp3-comps = "mediatek,mt8183-mdp3-dl1",
 					      "mediatek,mt8183-mdp3-dl2",
@@ -1790,21 +1790,21 @@
 		};
 
 		mdp3_rsz0: mdp3_rsz0@14003000 {
-			compatible = "mediatek,mt8183-mdp3-rsz0";
+			compatible = "mediatek,mt8183-mdp3-rsz";
 			reg = <0 0x14003000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x3000 0x1000>;
 			clocks = <&mmsys CLK_MM_MDP_RSZ0>;
 		};
 
 		mdp3_rsz1: mdp3_rsz1@14004000 {
-			compatible = "mediatek,mt8183-mdp3-rsz1";
+			compatible = "mediatek,mt8183-mdp3-rsz";
 			reg = <0 0x14004000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x4000 0x1000>;
 			clocks = <&mmsys CLK_MM_MDP_RSZ1>;
 		};
 
 		mdp3_wrot0: mdp3_wrot0@14005000 {
-			compatible = "mediatek,mt8183-mdp3-wrot0";
+			compatible = "mediatek,mt8183-mdp3-wrot";
 			reg = <0 0x14005000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x5000 0x1000>;
 			power-domains = <&spm MT8183_POWER_DOMAIN_DISP>;

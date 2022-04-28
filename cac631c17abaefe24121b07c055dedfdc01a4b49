@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed3f968d_f109b41d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-04-28T20:34:38Z",
+      "side": 1,
+      "message": "Add link to the upstream conversation.",
+      "revId": "cac631c17abaefe24121b07c055dedfdc01a4b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9f5ad4_a84fb17c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-04-28T20:34:38Z",
+      "side": 1,
+      "message": "Do not link documents that are not accessible outside google if possible.",
+      "revId": "cac631c17abaefe24121b07c055dedfdc01a4b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98f13dec_933d8830",
         "filename": "drivers/block/loop.c",
         "patchSetId": 4
@@ -38,6 +72,30 @@
       "side": 1,
       "message": "to avoid any possibility of the flag being reset by changing fd (shouldn\u0027t be possible but just in case)",
       "parentUuid": "98f13dec_933d8830",
+      "range": {
+        "startLine": 1272,
+        "startChar": 1,
+        "endLine": 1273,
+        "endChar": 37
+      },
+      "revId": "cac631c17abaefe24121b07c055dedfdc01a4b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c703d854_45dd1e35",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-04-28T20:34:38Z",
+      "side": 1,
+      "message": "I am not sure that helps, the compiler may generate identical code.",
+      "parentUuid": "c7c6b488_767f5235",
       "range": {
         "startLine": 1272,
         "startChar": 1,
@@ -85,6 +143,30 @@
       "side": 1,
       "message": "to minimize a chance for merge conflicts",
       "parentUuid": "7e114e24_8d322f17",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "cac631c17abaefe24121b07c055dedfdc01a4b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3330da93_1373b5d6",
+        "filename": "drivers/block/loop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-04-28T20:34:38Z",
+      "side": 1,
+      "message": "No intention to upstream?",
+      "parentUuid": "b328f2d6_d052843b",
       "range": {
         "startLine": 35,
         "startChar": 0,

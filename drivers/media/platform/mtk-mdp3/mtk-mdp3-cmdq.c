@@ -387,10 +387,12 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	struct device *dev = &mdp->pdev->dev;
 	int i, ret;
 
-	if (atomic_read(&mdp->suspended))
-		return -ECANCELED;
-
 	atomic_inc(&mdp->job_count);
+
+	if (atomic_read(&mdp->suspended)) {
+		atomic_dec(&mdp->job_count);
+		return -ECANCELED;
+	}
 
 	cmd.pkt = cmdq_pkt_create(mdp->cmdq_clt, SZ_16K);
 	if (IS_ERR(cmd.pkt)) {

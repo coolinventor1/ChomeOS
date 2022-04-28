@@ -337,9 +337,7 @@ static inline bool mdp_target_is_compose(u32 target)
 struct mdp_frameparam {
 	struct list_head	list;
 	struct mdp_m2m_ctx	*ctx;
-	/* synchronization protect for m2m context state */
-	struct mutex		state_lock;
-	u32			state;
+	atomic_t		state;
 	const struct mdp_limit	*limit;
 	u32			type;	/* enum mdp_stream_type */
 	u32			frame_no;

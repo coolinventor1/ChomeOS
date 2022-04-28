@@ -21,7 +21,7 @@ static const struct mdp_format mdp_formats[] = {
 		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
 	}, {
 		.pixelformat	= V4L2_PIX_FMT_RGB565X,
-		.mdp_color	= MDP_COLOR_RGB565,
+		.mdp_color	= MDP_COLOR_BGR565,
 		.depth		= { 16 },
 		.row_depth	= { 16 },
 		.num_planes	= 1,
@@ -708,7 +708,6 @@ int mdp_frameparam_init(struct mdp_frameparam *param)
 		return -EINVAL;
 
 	INIT_LIST_HEAD(&param->list);
-	mutex_init(&param->state_lock);
 	param->limit = &mdp_def_limit;
 	param->type = MDP_STREAM_TYPE_BITBLT;
 

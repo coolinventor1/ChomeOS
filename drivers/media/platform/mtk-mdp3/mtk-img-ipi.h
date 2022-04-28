@@ -10,7 +10,11 @@
 
 #include <linux/types.h>
 
-/* ISP-MDP generic input information */
+/*
+ * ISP-MDP generic input information
+ * MD5 of the target SCP blob:
+ *     6da52bdcf4bf76a0983b313e1d4745d6
+ */
 
 #define IMG_MAX_HW_INPUTS	3
 

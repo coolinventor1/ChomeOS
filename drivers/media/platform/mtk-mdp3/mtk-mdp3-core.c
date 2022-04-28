@@ -30,6 +30,11 @@ static const struct mdp_platform_config mt8183_plat_cfg = {
 	.gce_event_offset		= 2,
 };
 
+static const struct of_device_id mt8183_mdp_probe_infra[MDP_INFRA_MAX] = {
+	[MDP_INFRA_MMSYS] = { .compatible = "mediatek,mt8183-mmsys" },
+	[MDP_INFRA_MUTEX] = { .compatible = "mediatek,mt8183-disp-mutex" }
+};
+
 static const u32 mt8183_mutex_idx[MDP_MAX_COMP_COUNT] = {
 	[MDP_COMP_RDMA0] = MUTEX_TABLE_IDX_MDP_RDMA0,
 	[MDP_COMP_RSZ0] = MUTEX_TABLE_IDX_MDP_RSZ0,
@@ -42,6 +47,7 @@ static const u32 mt8183_mutex_idx[MDP_MAX_COMP_COUNT] = {
 };
 
 static const struct mtk_mdp_driver_data mt8183_mdp_driver_data = {
+	.mdp_probe_infra = mt8183_mdp_probe_infra,
 	.mdp_cfg = &mt8183_plat_cfg,
 	.mdp_mutex_table_idx = mt8183_mutex_idx,
 };
@@ -54,23 +60,39 @@ static const struct of_device_id mdp_of_ids[] = {
 };
 MODULE_DEVICE_TABLE(of, mdp_of_ids);
 
-static struct platform_device *__get_pdev_by_name(struct platform_device *pdev,
-						  char *ref_name)
+static struct platform_device *__get_pdev_by_id(struct platform_device *pdev,
+						enum mdp_infra_id id)
 {
-	struct device *dev = &pdev->dev;
-	struct device_node *mdp_node;
-	struct platform_device *mdp_pdev;
+	struct device_node *node;
+	struct platform_device *mdp_pdev = NULL;
+	const struct mtk_mdp_driver_data *mdp_data;
+	const char *compat;
 
-	mdp_node = of_parse_phandle(dev->of_node, ref_name, 0);
-	if (!mdp_node) {
-		dev_err(dev, "can't get node %s\n", ref_name);
+	if (!pdev)
+		return NULL;
+
+	if ((id < MDP_INFRA_MMSYS) || (id >= MDP_INFRA_MAX)) {
+		dev_err(&pdev->dev, "Illegal infra id %d\n", id);
 		return NULL;
 	}
 
-	mdp_pdev = of_find_device_by_node(mdp_node);
-	of_node_put(mdp_node);
+	mdp_data = of_device_get_match_data(&pdev->dev);
+	if (!mdp_data) {
+		dev_err(&pdev->dev, "have no driver data to find node\n");
+		return NULL;
+	}
+	compat = mdp_data->mdp_probe_infra[id].compatible;
+
+	node = of_find_compatible_node(NULL, NULL, compat);
+	if (WARN_ON(!node)) {
+		dev_err(&pdev->dev, "find node from id %d failed\n", id);
+		return NULL;
+	}
+
+	mdp_pdev = of_find_device_by_node(node);
+	of_node_put(node);
 	if (WARN_ON(!mdp_pdev)) {
-		dev_err(dev, "find %s pdev failed\n", ref_name);
+		dev_err(&pdev->dev, "find pdev from id %d failed\n", id);
 		return NULL;
 	}
 
@@ -79,10 +101,20 @@ static struct platform_device *__get_pdev_by_name(struct platform_device *pdev,
 
 struct platform_device *mdp_get_plat_device(struct platform_device *pdev)
 {
-	if (!pdev)
-		return NULL;
+	struct device *dev = &pdev->dev;
+	struct device_node *mdp_node;
+	struct platform_device *mdp_pdev;
 
-	return __get_pdev_by_name(pdev, "mediatek,mdp3");
+	mdp_node = of_parse_phandle(dev->of_node, MDP_PHANDLE_NAME, 0);
+	if (!mdp_node) {
+		dev_err(dev, "can't get node %s\n", MDP_PHANDLE_NAME);
+		return NULL;
+	}
+
+	mdp_pdev = of_find_device_by_node(mdp_node);
+	of_node_put(mdp_node);
+
+	return mdp_pdev;
 }
 EXPORT_SYMBOL_GPL(mdp_get_plat_device);
 
@@ -168,19 +200,32 @@ static int mdp_probe(struct platform_device *pdev)
 
 	mdp->pdev = pdev;
 	mdp->mdp_data = of_device_get_match_data(&pdev->dev);
-	mm_pdev = __get_pdev_by_name(pdev, "mediatek,mmsys");
+
+	mm_pdev = __get_pdev_by_id(pdev, MDP_INFRA_MMSYS);
 	if (!mm_pdev) {
 		ret = -ENODEV;
 		goto err_return;
 	}
 	mdp->mdp_mmsys = &mm_pdev->dev;
 
-	mdp_node = of_parse_phandle(pdev->dev.of_node, "mediatek,mm-mutex", 0);
+	mm_pdev = __get_pdev_by_id(pdev, MDP_INFRA_MUTEX);
+	if (WARN_ON(!mm_pdev)) {
+		ret = -ENODEV;
+		goto err_return;
+	}
+	for (i = 0; i < MDP_PIPE_MAX; i++) {
+		mdp->mdp_mutex[i] = mtk_mutex_get(&mm_pdev->dev);
+		if (!mdp->mdp_mutex[i]) {
+			ret = -ENODEV;
+			goto err_return;
+		}
+	}
+
+	mdp_node = dev_of_node(&mm_pdev->dev);
 	if (!mdp_node) {
 		ret = -ENODEV;
 		goto err_return;
 	}
-
 	event_ofst = mdp->mdp_data->mdp_cfg->gce_event_offset;
 	for (i = RDMA0_SOF; i < MDP_MAX_EVENT_COUNT; i++) {
 		s32 event_id;
@@ -198,21 +243,7 @@ static int mdp_probe(struct platform_device *pdev)
 		mdp->event[i] = (event_id < 0) ? -i : event_id;
 		dev_dbg(dev, "Get event id:%d\n", mdp->event[i]);
 	}
-
-	mm_pdev = of_find_device_by_node(mdp_node);
 	of_node_put(mdp_node);
-	if (WARN_ON(!mm_pdev)) {
-		ret = -ENODEV;
-		goto err_return;
-	}
-
-	for (i = 0; i < MDP_PIPE_MAX; i++) {
-		mdp->mdp_mutex[i] = mtk_mutex_get(&mm_pdev->dev);
-		if (!mdp->mdp_mutex[i]) {
-			ret = -ENODEV;
-			goto err_return;
-		}
-	}
 
 	ret = mdp_component_init(mdp);
 	if (ret) {

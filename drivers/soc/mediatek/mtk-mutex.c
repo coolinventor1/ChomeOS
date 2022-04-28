@@ -583,54 +583,6 @@ void mtk_mutex_add_comp(struct mtk_mutex *mutex,
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_add_comp);
 
-void mtk_mutex_set_mod(struct mtk_mutex *mutex,
-		       enum mtk_mutex_table_index idx)
-{
-	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
-						 mutex[mutex->id]);
-	unsigned int reg;
-	unsigned int offset;
-
-	WARN_ON(&mtx->mutex[mutex->id] != mutex);
-
-	if (idx < MUTEX_TABLE_IDX_MDP_RDMA0 ||
-	    idx >= MUTEX_TABLE_IDX_MAX) {
-		dev_err(mtx->dev, "Not supported MOD table index : %d", idx);
-		return;
-	}
-
-	offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
-				    mutex->id);
-
-	reg = readl_relaxed(mtx->regs + offset);
-	reg |= 1 << mtx->data->mutex_table_mod[idx];
-	writel_relaxed(reg, mtx->regs + offset);
-}
-EXPORT_SYMBOL_GPL(mtk_mutex_set_mod);
-
-void mtk_mutex_set_sof(struct mtk_mutex *mutex,
-		       enum mtk_mutex_table_index idx)
-{
-	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
-						 mutex[mutex->id]);
-	unsigned int sof_id;
-
-	WARN_ON(&mtx->mutex[mutex->id] != mutex);
-
-	if (idx < MUTEX_TABLE_IDX_MDP_RDMA0 ||
-	    idx >= MUTEX_TABLE_IDX_MAX) {
-		dev_err(mtx->dev, "Not supported SOF table index : %d", idx);
-		return;
-	}
-
-	sof_id = mtx->data->mutex_table_sof[idx];
-
-	writel_relaxed(mtx->data->mutex_sof[sof_id],
-		       mtx->regs +
-		       DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg, mutex->id));
-}
-EXPORT_SYMBOL_GPL(mtk_mutex_set_sof);
-
 void mtk_mutex_remove_comp(struct mtk_mutex *mutex,
 			   enum mtk_ddp_comp_id id)
 {
@@ -673,45 +625,6 @@ void mtk_mutex_remove_comp(struct mtk_mutex *mutex,
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_remove_comp);
 
-void mtk_mutex_clear_mod(struct mtk_mutex *mutex,
-			 enum mtk_mutex_table_index idx)
-{
-	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
-						 mutex[mutex->id]);
-	unsigned int reg;
-	unsigned int offset;
-
-	WARN_ON(&mtx->mutex[mutex->id] != mutex);
-
-	if (idx < MUTEX_TABLE_IDX_MDP_RDMA0 ||
-	    idx >= MUTEX_TABLE_IDX_MAX) {
-		dev_err(mtx->dev, "Not supported MOD table index : %d", idx);
-		return;
-	}
-
-	offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
-				    mutex->id);
-
-	reg = readl_relaxed(mtx->regs + offset);
-	reg &= ~(1 << mtx->data->mutex_table_mod[idx]);
-	writel_relaxed(reg, mtx->regs + offset);
-}
-EXPORT_SYMBOL_GPL(mtk_mutex_clear_mod);
-
-void mtk_mutex_clear_sof(struct mtk_mutex *mutex)
-{
-	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
-						 mutex[mutex->id]);
-
-	WARN_ON(&mtx->mutex[mutex->id] != mutex);
-
-	writel_relaxed(MUTEX_SOF_SINGLE_MODE,
-		       mtx->regs +
-		       DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg,
-					  mutex->id));
-}
-EXPORT_SYMBOL_GPL(mtk_mutex_clear_sof);
-
 void mtk_mutex_enable(struct mtk_mutex *mutex)
 {
 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
@@ -723,7 +636,7 @@ void mtk_mutex_enable(struct mtk_mutex *mutex)
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_enable);
 
-void mtk_mutex_enable_by_cmdq(struct mtk_mutex *mutex, void *pkt)
+int mtk_mutex_enable_by_cmdq(struct mtk_mutex *mutex, void *pkt)
 {
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
@@ -733,14 +646,16 @@ void mtk_mutex_enable_by_cmdq(struct mtk_mutex *mutex, void *pkt)
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
 	if (!mtx->has_gce_client_reg) {
-		dev_dbg(mtx->dev, "mediatek,gce-client-reg hasn't been set in dts");
-		return;
+		dev_err(mtx->dev, "mediatek,gce-client-reg hasn't been set in dts");
+		return -EINVAL;
 	}
 
 	cmdq_pkt_write(cmdq_pkt, mtx->cmdq_reg.subsys,
 		       mtx->addr + DISP_REG_MUTEX_EN(mutex->id), 1);
+	return 0;
 #else
 	dev_err(mtx->dev, "Not support for enable MUTEX by CMDQ");
+	return -ENODEV;
 #endif
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_enable_by_cmdq);
@@ -778,6 +693,92 @@ void mtk_mutex_release(struct mtk_mutex *mutex)
 	writel(0, mtx->regs + DISP_REG_MUTEX(mutex->id));
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_release);
+
+static int mtk_mutex_write_mod(struct mtk_mutex *mutex,
+			       enum mtk_mutex_table_index idx, bool clear)
+{
+	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
+						 mutex[mutex->id]);
+	unsigned int reg;
+	unsigned int offset;
+
+	WARN_ON(&mtx->mutex[mutex->id] != mutex);
+
+	if (idx < MUTEX_TABLE_IDX_MDP_RDMA0 ||
+	    idx >= MUTEX_TABLE_IDX_MAX) {
+		dev_err(mtx->dev, "Not supported MOD table index : %d", idx);
+		return -EINVAL;
+	}
+
+	offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
+				    mutex->id);
+	reg = readl_relaxed(mtx->regs + offset);
+
+	if (clear)
+		reg &= ~BIT(mtx->data->mutex_table_mod[idx]);
+	else
+		reg |= BIT(mtx->data->mutex_table_mod[idx]);
+
+	writel_relaxed(reg, mtx->regs + offset);
+
+	return 0;
+}
+
+int mtk_mutex_set_mod(struct mtk_mutex *mutex,
+		      enum mtk_mutex_table_index idx)
+{
+	return mtk_mutex_write_mod(mutex, idx, false);
+}
+EXPORT_SYMBOL_GPL(mtk_mutex_set_mod);
+
+int mtk_mutex_clear_mod(struct mtk_mutex *mutex,
+			enum mtk_mutex_table_index idx)
+{
+	return mtk_mutex_write_mod(mutex, idx, true);
+}
+EXPORT_SYMBOL_GPL(mtk_mutex_clear_mod);
+
+int mtk_mutex_write_sof(struct mtk_mutex *mutex,
+			enum mtk_mutex_table_index idx, bool clear)
+{
+	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
+						 mutex[mutex->id]);
+	unsigned int sof_id, val;
+
+	WARN_ON(&mtx->mutex[mutex->id] != mutex);
+
+	if (idx < MUTEX_TABLE_IDX_MDP_RDMA0 ||
+	    idx >= MUTEX_TABLE_IDX_MAX) {
+		dev_err(mtx->dev, "Not supported SOF table index : %d", idx);
+		return -EINVAL;
+	}
+
+	sof_id = mtx->data->mutex_table_sof[idx];
+
+	if (clear)
+		val = MUTEX_SOF_SINGLE_MODE;
+	else
+		val = mtx->data->mutex_sof[sof_id];
+
+	writel_relaxed(val, mtx->regs +
+		       DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg, mutex->id));
+
+	return 0;
+}
+
+int mtk_mutex_set_sof(struct mtk_mutex *mutex,
+		      enum mtk_mutex_table_index idx)
+{
+	return mtk_mutex_write_sof(mutex, idx, false);
+}
+EXPORT_SYMBOL_GPL(mtk_mutex_set_sof);
+
+int mtk_mutex_clear_sof(struct mtk_mutex *mutex,
+			enum mtk_mutex_table_index idx)
+{
+	return mtk_mutex_write_sof(mutex, idx, true);
+}
+EXPORT_SYMBOL_GPL(mtk_mutex_clear_sof);
 
 static int mtk_mutex_probe(struct platform_device *pdev)
 {

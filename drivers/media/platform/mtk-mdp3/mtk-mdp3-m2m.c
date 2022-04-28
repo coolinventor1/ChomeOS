@@ -31,23 +31,16 @@ static inline struct mdp_frame *ctx_get_frame(struct mdp_m2m_ctx *ctx,
 
 static void mdp_m2m_ctx_set_state(struct mdp_m2m_ctx *ctx, u32 state)
 {
-	mutex_lock(&ctx->curr_param.state_lock);
-	ctx->curr_param.state |= state;
-	mutex_unlock(&ctx->curr_param.state_lock);
+	atomic_or(state, &ctx->curr_param.state);
 }
 
 static bool mdp_m2m_ctx_is_state_set(struct mdp_m2m_ctx *ctx, u32 mask)
 {
 	bool ret;
 
-	mutex_lock(&ctx->curr_param.state_lock);
-	ret = (ctx->curr_param.state & mask) == mask;
-	mutex_unlock(&ctx->curr_param.state_lock);
-	return ret;
-}
+	ret = ((atomic_read(&ctx->curr_param.state) & mask) == mask);
 
-static void mdp_m2m_job_abort(void *priv)
-{
+	return ret;
 }
 
 static void mdp_m2m_process_done(void *priv, int vb_state)
@@ -69,9 +62,9 @@ static void mdp_m2m_process_done(void *priv, int vb_state)
 	v4l2_m2m_job_finish(ctx->mdp_dev->m2m_dev, ctx->m2m_ctx);
 }
 
-static void mdp_m2m_worker(struct work_struct *work)
+static void mdp_m2m_device_run(void *priv)
 {
-	struct mdp_m2m_ctx *ctx = container_of(work, struct mdp_m2m_ctx, work);
+	struct mdp_m2m_ctx *ctx = priv;
 	struct mdp_frame *frame;
 	struct vb2_v4l2_buffer *src_vb, *dst_vb;
 	struct img_ipi_frameparam param = {0};
@@ -126,13 +119,6 @@ static void mdp_m2m_worker(struct work_struct *work)
 
 worker_end:
 	mdp_m2m_process_done(ctx, vb_state);
-}
-
-static void mdp_m2m_device_run(void *priv)
-{
-	struct mdp_m2m_ctx *ctx = priv;
-
-	queue_work(ctx->mdp_dev->job_wq, &ctx->work);
 }
 
 static int mdp_m2m_start_streaming(struct vb2_queue *q, unsigned int count)
@@ -649,8 +635,6 @@ static int mdp_m2m_open(struct file *file)
 	}
 	ctx->fh.m2m_ctx = ctx->m2m_ctx;
 
-	INIT_WORK(&ctx->work, mdp_m2m_worker);
-
 	ctx->curr_param.ctx = ctx;
 	ret = mdp_frameparam_init(&ctx->curr_param);
 	if (ret) {
@@ -724,7 +708,6 @@ static const struct v4l2_file_operations mdp_m2m_fops = {
 
 static const struct v4l2_m2m_ops mdp_m2m_ops = {
 	.device_run	= mdp_m2m_device_run,
-	.job_abort	= mdp_m2m_job_abort,
 };
 
 int mdp_m2m_device_register(struct mdp_dev *mdp)

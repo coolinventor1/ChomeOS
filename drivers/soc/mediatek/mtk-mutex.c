@@ -14,8 +14,6 @@
 #include <linux/soc/mediatek/mtk-mutex.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 
-#define MTK_MUTEX_ENABLE			BIT(0)
-
 #define MT2701_MUTEX0_MOD0			0x2c
 #define MT2701_MUTEX0_SOF0			0x30
 #define MT8183_MUTEX0_MOD0			0x30
@@ -226,17 +224,13 @@ enum mtk_mutex_sof_id {
 	DDP_MUTEX_SOF_MAX,
 };
 
-struct mtk_mutex_mod {
-	u8 tab;
-	u32 value;
-};
-
 struct mtk_mutex_data {
 	const unsigned long *mutex_mod;
 	const unsigned int *mutex_sof;
 	const unsigned int mutex_mod_reg;
 	const unsigned int mutex_sof_reg;
-	const struct mtk_mutex_mod *mutex_table_mod;
+	const unsigned int *mutex_table_mod;
+	const unsigned int *mutex_table_sof;
 	const bool no_clk;
 };
 
@@ -248,7 +242,7 @@ struct mtk_mutex_ctx {
 	const struct mtk_mutex_data	*data;
 	phys_addr_t			addr;
 	struct cmdq_client_reg		cmdq_reg;
-	bool has_gce_client_reg;
+	bool				has_gce_client_reg;
 };
 
 static const unsigned long mt2701_mutex_mod[DDP_COMPONENT_ID_MAX] = {
@@ -327,31 +321,15 @@ static const unsigned long mt8183_mutex_mod[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_WDMA0] = MT8183_MUTEX_MOD_DISP_WDMA0,
 };
 
-static const struct mtk_mutex_mod mt8183_mutex_table_mod[MUTEX_TABLE_IDX_MAX] = {
-	[MUTEX_TABLE_IDX_MDP_RDMA0] = {
-		0, MT8183_MUTEX_MOD_MDP_RDMA0
-	},
-	[MUTEX_TABLE_IDX_MDP_RSZ0] = {
-		0, MT8183_MUTEX_MOD_MDP_RSZ0
-	},
-	[MUTEX_TABLE_IDX_MDP_RSZ1] = {
-		0, MT8183_MUTEX_MOD_MDP_RSZ1
-	},
-	[MUTEX_TABLE_IDX_MDP_TDSHP0] = {
-		0, MT8183_MUTEX_MOD_MDP_TDSHP0
-	},
-	[MUTEX_TABLE_IDX_MDP_WROT0] = {
-		0, MT8183_MUTEX_MOD_MDP_WROT0
-	},
-	[MUTEX_TABLE_IDX_MDP_WDMA] = {
-		0, MT8183_MUTEX_MOD_MDP_WDMA
-	},
-	[MUTEX_TABLE_IDX_MDP_AAL0] = {
-		0, MT8183_MUTEX_MOD_MDP_AAL0
-	},
-	[MUTEX_TABLE_IDX_MDP_CCORR0] = {
-		0, MT8183_MUTEX_MOD_MDP_CCORR0
-	},
+static const unsigned int mt8183_mutex_table_mod[MUTEX_TABLE_IDX_MAX] = {
+	[MUTEX_TABLE_IDX_MDP_RDMA0] = MT8183_MUTEX_MOD_MDP_RDMA0,
+	[MUTEX_TABLE_IDX_MDP_RSZ0] = MT8183_MUTEX_MOD_MDP_RSZ0,
+	[MUTEX_TABLE_IDX_MDP_RSZ1] = MT8183_MUTEX_MOD_MDP_RSZ1,
+	[MUTEX_TABLE_IDX_MDP_TDSHP0] = MT8183_MUTEX_MOD_MDP_TDSHP0,
+	[MUTEX_TABLE_IDX_MDP_WROT0] = MT8183_MUTEX_MOD_MDP_WROT0,
+	[MUTEX_TABLE_IDX_MDP_WDMA] = MT8183_MUTEX_MOD_MDP_WDMA,
+	[MUTEX_TABLE_IDX_MDP_AAL0] = MT8183_MUTEX_MOD_MDP_AAL0,
+	[MUTEX_TABLE_IDX_MDP_CCORR0] = MT8183_MUTEX_MOD_MDP_CCORR0,
 };
 
 static const unsigned long mt8192_mutex_mod[DDP_COMPONENT_ID_MAX] = {
@@ -429,6 +407,17 @@ static const unsigned int mt8183_mutex_sof[DDP_MUTEX_SOF_MAX] = {
 	[MUTEX_SOF_DPI0] = MT8183_MUTEX_SOF_DPI0 | MT8183_MUTEX_EOF_DPI0,
 };
 
+static const unsigned int mt8183_mutex_table_sof[MUTEX_TABLE_IDX_MAX] = {
+	[MUTEX_TABLE_IDX_MDP_RDMA0] = MUTEX_SOF_SINGLE_MODE,
+	[MUTEX_TABLE_IDX_MDP_RSZ0] = MUTEX_SOF_SINGLE_MODE,
+	[MUTEX_TABLE_IDX_MDP_RSZ1] = MUTEX_SOF_SINGLE_MODE,
+	[MUTEX_TABLE_IDX_MDP_TDSHP0] = MUTEX_SOF_SINGLE_MODE,
+	[MUTEX_TABLE_IDX_MDP_WROT0] = MUTEX_SOF_SINGLE_MODE,
+	[MUTEX_TABLE_IDX_MDP_WDMA] = MUTEX_SOF_SINGLE_MODE,
+	[MUTEX_TABLE_IDX_MDP_AAL0] = MUTEX_SOF_SINGLE_MODE,
+	[MUTEX_TABLE_IDX_MDP_CCORR0] = MUTEX_SOF_SINGLE_MODE,
+};
+
 static const unsigned int mt8195_mutex_sof[DDP_MUTEX_SOF_MAX] = {
 	[MUTEX_SOF_SINGLE_MODE] = MUTEX_SOF_SINGLE_MODE,
 	[MUTEX_SOF_DSI0] = MT8195_MUTEX_SOF_DSI0 | MT8195_MUTEX_EOF_DSI0,
@@ -476,6 +465,7 @@ static const struct mtk_mutex_data mt8183_mutex_driver_data = {
 	.mutex_mod_reg = MT8183_MUTEX0_MOD0,
 	.mutex_sof_reg = MT8183_MUTEX0_SOF0,
 	.mutex_table_mod = mt8183_mutex_table_mod,
+	.mutex_table_sof = mt8183_mutex_table_sof,
 	.no_clk = true,
 };
 
@@ -604,19 +594,17 @@ void mtk_mutex_set_mod(struct mtk_mutex *mutex,
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
 	if (idx < MUTEX_TABLE_IDX_MDP_RDMA0 ||
-	    idx >= MUTEX_TABLE_IDX_MAX)
+	    idx >= MUTEX_TABLE_IDX_MAX) {
+		dev_err(mtx->dev, "Not supported MOD table index : %d", idx);
 		return;
+	}
 
-	if (mtx->data->mutex_table_mod[idx].tab)
-		offset = DISP_REG_MUTEX_MOD2(mutex->id);
-	else
-		offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
-					    mutex->id);
+	offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
+				    mutex->id);
 
 	reg = readl_relaxed(mtx->regs + offset);
-	reg |= 1 << mtx->data->mutex_table_mod[idx].value;
+	reg |= 1 << mtx->data->mutex_table_mod[idx];
 	writel_relaxed(reg, mtx->regs + offset);
-
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_set_mod);
 
@@ -630,22 +618,12 @@ void mtk_mutex_set_sof(struct mtk_mutex *mutex,
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
 	if (idx < MUTEX_TABLE_IDX_MDP_RDMA0 ||
-	    idx >= MUTEX_TABLE_IDX_MAX)
+	    idx >= MUTEX_TABLE_IDX_MAX) {
+		dev_err(mtx->dev, "Not supported SOF table index : %d", idx);
 		return;
-
-	switch (idx) {
-	case MUTEX_TABLE_IDX_MDP_RDMA0:
-	case MUTEX_TABLE_IDX_MDP_RSZ0:
-	case MUTEX_TABLE_IDX_MDP_RSZ1:
-	case MUTEX_TABLE_IDX_MDP_TDSHP0:
-	case MUTEX_TABLE_IDX_MDP_WROT0:
-	case MUTEX_TABLE_IDX_MDP_WDMA:
-	case MUTEX_TABLE_IDX_MDP_AAL0:
-	case MUTEX_TABLE_IDX_MDP_CCORR0:
-	default:
-		sof_id = MUTEX_SOF_SINGLE_MODE;
-		break;
 	}
+
+	sof_id = mtx->data->mutex_table_sof[idx];
 
 	writel_relaxed(mtx->data->mutex_sof[sof_id],
 		       mtx->regs +
@@ -706,17 +684,16 @@ void mtk_mutex_clear_mod(struct mtk_mutex *mutex,
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
 	if (idx < MUTEX_TABLE_IDX_MDP_RDMA0 ||
-	    idx >= MUTEX_TABLE_IDX_MAX)
+	    idx >= MUTEX_TABLE_IDX_MAX) {
+		dev_err(mtx->dev, "Not supported MOD table index : %d", idx);
 		return;
+	}
 
-	if (mtx->data->mutex_table_mod[idx].tab)
-		offset = DISP_REG_MUTEX_MOD2(mutex->id);
-	else
-		offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
-					    mutex->id);
+	offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg,
+				    mutex->id);
 
 	reg = readl_relaxed(mtx->regs + offset);
-	reg &= ~(1 << mtx->data->mutex_table_mod[idx].value);
+	reg &= ~(1 << mtx->data->mutex_table_mod[idx]);
 	writel_relaxed(reg, mtx->regs + offset);
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_clear_mod);
@@ -760,11 +737,10 @@ void mtk_mutex_enable_by_cmdq(struct mtk_mutex *mutex, void *pkt)
 		return;
 	}
 
-	cmdq_pkt_write_mask(cmdq_pkt, mtx->cmdq_reg.subsys,
-			    mtx->addr + DISP_REG_MUTEX_EN(mutex->id),
-			    MTK_MUTEX_ENABLE, MTK_MUTEX_ENABLE);
+	cmdq_pkt_write(cmdq_pkt, mtx->cmdq_reg.subsys,
+		       mtx->addr + DISP_REG_MUTEX_EN(mutex->id), 1);
 #else
-	dev_dbg(mtx->dev, "Not support for enable MUTEX by CMDQ");
+	dev_err(mtx->dev, "Not support for enable MUTEX by CMDQ");
 #endif
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_enable_by_cmdq);
@@ -808,7 +784,10 @@ static int mtk_mutex_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct mtk_mutex_ctx *mtx;
 	struct resource *regs, addr;
-	int i, ret;
+	int i;
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	int ret;
+#endif
 
 	mtx = devm_kzalloc(dev, sizeof(*mtx), GFP_KERNEL);
 	if (!mtx)

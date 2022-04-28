@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ddc9b4a_5279a8dd",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-04-28T21:04:01Z",
+      "side": 1,
+      "message": "No, the identical code would be something like\nlo-\u003eblock_open_on_autoclear |\u003d should_block_open_on_autoclear(file);\nto prevent the flag from being cleared if it was previously set (assuming that can technically happen).",
+      "parentUuid": "c703d854_45dd1e35",
+      "range": {
+        "startLine": 1272,
+        "startChar": 1,
+        "endLine": 1273,
+        "endChar": 37
+      },
+      "revId": "cac631c17abaefe24121b07c055dedfdc01a4b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7e114e24_8d322f17",

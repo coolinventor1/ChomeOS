@@ -16,6 +16,23 @@
       "message": "Please follow the kernel development guide at https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#commit-messages-summary-lines-chromium_upstream_fromlist_backport to update the commit message and rebase against tot.",
       "revId": "29b56f9502127cb34ecca0d75565a15d1f6f8053",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8bcd6ff_e0d89ebb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2022-04-28T22:42:26Z",
+      "side": 1,
+      "message": "The next step here is for the patch owner to send this to Linux mailing list for review.",
+      "revId": "29b56f9502127cb34ecca0d75565a15d1f6f8053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

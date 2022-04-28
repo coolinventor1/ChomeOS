@@ -16,6 +16,24 @@
       "message": "Seanbot is unhappy though.",
       "revId": "065ef41fd84cf5ad983c2b948404c6366d481d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c49a31_090ddddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-04-28T21:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9773d90_a623a752",
+      "revId": "065ef41fd84cf5ad983c2b948404c6366d481d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

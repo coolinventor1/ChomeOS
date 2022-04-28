@@ -636,6 +636,7 @@ static void lid_work_handler(struct work_struct *work)
 
 	mutex_lock(&td->mode_mutex);
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, false, false);
+	msleep(50);
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
 	mutex_unlock(&td->mode_mutex);
 }

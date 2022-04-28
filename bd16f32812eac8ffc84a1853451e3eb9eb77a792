@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8331188_59321823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418383
+      },
+      "writtenOn": "2022-04-28T12:19:27Z",
+      "side": 1,
+      "message": "fix build fail issue by modify rt5682-i2c.c",
+      "revId": "bd16f32812eac8ffc84a1853451e3eb9eb77a792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

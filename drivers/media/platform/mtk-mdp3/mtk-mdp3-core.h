@@ -20,6 +20,7 @@
 enum mdp_infra_id {
 	MDP_INFRA_MMSYS,
 	MDP_INFRA_MUTEX,
+	MDP_INFRA_SCP,
 	MDP_INFRA_MAX
 };
 

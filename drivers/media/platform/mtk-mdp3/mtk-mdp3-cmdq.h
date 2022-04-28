@@ -14,10 +14,6 @@
 
 struct platform_device *mdp_get_plat_device(struct platform_device *pdev);
 
-int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *config,
-		      struct img_ipi_frameparam *param, struct v4l2_rect *compose,
-		      void (*cmdq_cb)(struct cmdq_cb_data data), void *cb_data);
-
 struct mdp_cmdq_cmd {
 	struct cmdq_pkt *pkt;
 	s32 *event;

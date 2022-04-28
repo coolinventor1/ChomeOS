@@ -169,6 +169,7 @@ mtk_dip_hw_working_buf_alloc(struct mtk_dip_dev *dip_dev)
 	return working_buf;
 }
 
+#if 0
 static void mtk_dip_notify(struct mtk_dip_request *req)
 {
 	struct mtk_dip_dev *dip_dev = req->dip_pipe->dip_dev;
@@ -241,22 +242,22 @@ static void dip_mdp_cb_func(struct cmdq_cb_data data)
 		mtk_dip_notify(req);
 	}
 }
-
+#endif
 static void dip_runner_func(struct work_struct *work)
 {
 	struct mtk_dip_request *req = mtk_dip_hw_mdp_work_to_req(work);
 	struct mtk_dip_dev *dip_dev = req->dip_pipe->dip_dev;
-	struct img_config *config_data =
-		(struct img_config *)req->working_buf->config_data.vaddr;
+	/*struct img_config *config_data =
+		(struct img_config *)req->working_buf->config_data.vaddr;*/
 
 	/*
 	 * Call MDP/GCE API to do HW excecution
 	 * Pass the framejob to MDP driver
 	 */
 	pm_runtime_get_sync(dip_dev->dev);
-	mdp_cmdq_sendtask(dip_dev->mdp_pdev, config_data,
+	/*mdp_cmdq_sendtask(dip_dev->mdp_pdev, config_data,
 			  &req->img_fparam.frameparam, NULL,
-			  dip_mdp_cb_func, req);
+			  dip_mdp_cb_func, req);*/
 }
 
 static void dip_scp_handler(void *data, unsigned int len, void *priv)

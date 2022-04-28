@@ -32,7 +32,8 @@ static const struct mdp_platform_config mt8183_plat_cfg = {
 
 static const struct of_device_id mt8183_mdp_probe_infra[MDP_INFRA_MAX] = {
 	[MDP_INFRA_MMSYS] = { .compatible = "mediatek,mt8183-mmsys" },
-	[MDP_INFRA_MUTEX] = { .compatible = "mediatek,mt8183-disp-mutex" }
+	[MDP_INFRA_MUTEX] = { .compatible = "mediatek,mt8183-disp-mutex" },
+	[MDP_INFRA_SCP] = { .compatible = "mediatek,mt8183-scp" }
 };
 
 static const u32 mt8183_mutex_idx[MDP_MAX_COMP_COUNT] = {
@@ -53,7 +54,7 @@ static const struct mtk_mdp_driver_data mt8183_mdp_driver_data = {
 };
 
 static const struct of_device_id mdp_of_ids[] = {
-	{ .compatible = "mediatek,mt8183-mdp3",
+	{ .compatible = "mediatek,mt8183-mdp3-rdma",
 	  .data = &mt8183_mdp_driver_data,
 	},
 	{},
@@ -266,13 +267,13 @@ static int mdp_probe(struct platform_device *pdev)
 		goto err_destroy_job_wq;
 	}
 
-	mdp->scp = scp_get(pdev);
-	if (!mdp->scp) {
+	mm_pdev = __get_pdev_by_id(pdev, MDP_INFRA_SCP);
+	if (WARN_ON(!mm_pdev)) {
 		dev_err(&pdev->dev, "Could not get scp device\n");
 		ret = -ENODEV;
 		goto err_destroy_clock_wq;
 	}
-
+	mdp->scp = platform_get_drvdata(mm_pdev);
 	mdp->rproc_handle = scp_get_rproc(mdp->scp);
 	dev_dbg(&pdev->dev, "MDP rproc_handle: %pK", mdp->rproc_handle);
 

@@ -487,21 +487,3 @@ err_destroy_pkt:
 
 	return ret;
 }
-
-int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *config,
-		      struct img_ipi_frameparam *param,
-		      struct v4l2_rect *compose,
-		      void (*cmdq_cb)(struct cmdq_cb_data data), void *cb_data)
-{
-	struct mdp_dev *mdp = platform_get_drvdata(pdev);
-	struct mdp_cmdq_param task = {
-		.config = config,
-		.param = param,
-		.composes[0] = compose,
-		.cmdq_cb = cmdq_cb,
-		.cb_data = cb_data,
-	};
-
-	return mdp_cmdq_send(mdp, &task);
-}
-EXPORT_SYMBOL_GPL(mdp_cmdq_sendtask);

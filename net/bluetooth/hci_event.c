@@ -6274,7 +6274,7 @@ void hci_handle_userchannel_packet(struct hci_dev *hdev, struct sk_buff *skb)
 					   event, conn->handle, conn->type);
 
 				if (conn->type == SCO_LINK && hdev->notify)
-					hdev->notify(hdev, HCI_NOTIFY_ENABLE_SCO_CVSD);
+					hdev->notify(hdev, HCI_NOTIFY_ENABLE_SCO_TRANSP);
 			}
 		}
 		break;
@@ -6289,7 +6289,7 @@ void hci_handle_userchannel_packet(struct hci_dev *hdev, struct sk_buff *skb)
 			}
 
 			if (conn && hdev->notify)
-				hdev->notify(hdev, HCI_NOTIFY_ENABLE_SCO_CVSD);
+				hdev->notify(hdev, HCI_NOTIFY_ENABLE_SCO_TRANSP);
 		}
 		break;
 	case HCI_EV_DISCONN_COMPLETE:

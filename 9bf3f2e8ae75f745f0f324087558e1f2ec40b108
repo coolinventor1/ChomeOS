@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "446d8c99_e7d1daa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-04-29T07:40:52Z",
+      "side": 1,
+      "message": "Updated with the names `mt_platform_context` and `mt_hw_config`.",
+      "parentUuid": "282168fd_7e14d04f",
+      "revId": "9bf3f2e8ae75f745f0f324087558e1f2ec40b108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc571ae_2a0300c2",
@@ -67,6 +85,24 @@
       "writtenOn": "2022-04-19T09:59:09Z",
       "side": 1,
       "message": "For kerneldoc style, this should be like:\n\n```\nstruct mt_platform_context - \u003cdescription\u003e\n```\n\nand the following lines don\u0027t need to be indented.",
+      "revId": "9bf3f2e8ae75f745f0f324087558e1f2ec40b108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1b1db5_45538ec8",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mali_kbase_runtime_pm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-04-29T07:40:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc571ae_2a0300c2",
       "revId": "9bf3f2e8ae75f745f0f324087558e1f2ec40b108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

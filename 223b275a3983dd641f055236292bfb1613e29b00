@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3c9d7d_ce57d8bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-29T17:42:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure who manages arcvm kernels, but I\u0027m open to other suggestions. kernel/OWENRS.all is a pretty wide net, anyway.",
+      "revId": "223b275a3983dd641f055236292bfb1613e29b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

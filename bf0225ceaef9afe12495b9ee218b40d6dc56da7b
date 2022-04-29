@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0cdc0c_a704be9a",
+        "filename": "drivers/platform/x86/amd-pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-04-29T16:50:29Z",
+      "side": 1,
+      "message": "I think it\u0027s complaining about this:\n\n```\n --- a/drivers/platform/x86/amd-pmc.c\n  +++ b/drivers/platform/x86/amd-pmc.c\n  + -\treturn 0;\n  + +\treturn rc;\n  ```",
+      "range": {
+        "startLine": 607,
+        "startChar": 8,
+        "endLine": 607,
+        "endChar": 10
+      },
+      "revId": "bf0225ceaef9afe12495b9ee218b40d6dc56da7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

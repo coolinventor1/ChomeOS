@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443f33ac_a0254f70",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-04-29T15:24:41Z",
+      "side": 1,
+      "message": "UPSTREAM: patches come from Linus\u0027 tree. That\u0027s why the Sean bot is not happy.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 89
+      },
+      "revId": "5d3d0b08bfa6befefe3ce57ad31052824ec5b1e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7f800a4_5ffe2b68",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mali_kbase_runtime_pm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-04-29T08:52:00Z",
+      "side": 1,
+      "message": "Instead of leaving a hint about the unit in the doc, you could simply name it `vgpu_min_microvolt`.",
+      "revId": "c1c84b7d5c101a8fcda1c8f0d53fab563fe9b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90ee2e6_2004272e",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mali_kbase_runtime_pm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-04-29T08:52:00Z",
+      "side": 1,
+      "message": "`bias_(min|max)_microvolt`?\n\nBTW, kernel style allows for up to 100 characters per line now. Ignore what gerrit hooks say.",
+      "revId": "c1c84b7d5c101a8fcda1c8f0d53fab563fe9b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d00472a_07e23246",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mali_kbase_runtime_pm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-04-29T08:52:00Z",
+      "side": 1,
+      "message": "`supply_tolerance_microvolt`",
+      "revId": "c1c84b7d5c101a8fcda1c8f0d53fab563fe9b2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Wen, just curious, is there any functional difference b/w FROGGIT version and the CHROMIUM version that we merged ?",
       "revId": "522362e78486e2dc001aec3e638cedc7e58f9d6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2521996_9b51d9b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-04-29T00:45:59Z",
+      "side": 1,
+      "message": "FROMGIT added:\nfixed the stress test of \"ifconfig wlan0 down;sleep 5;ifconfig wlan0 up\"",
+      "parentUuid": "eea6687a_e0185e38",
+      "revId": "522362e78486e2dc001aec3e638cedc7e58f9d6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

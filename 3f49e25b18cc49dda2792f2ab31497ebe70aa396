@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69368159_f3260dd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-04-29T16:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1b084e8_222402c6",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "3f49e25b18cc49dda2792f2ab31497ebe70aa396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0625f73c_6f8a2d7f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-29T16:04:14Z",
       "side": 1,
       "message": "Just need `(cherry picked from commit 854abe25ddb0d33532f15cca7eb5240b02f7db6b)`",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 89
+      },
+      "revId": "3f49e25b18cc49dda2792f2ab31497ebe70aa396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c06797_52101b6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-04-29T16:26:53Z",
+      "side": 1,
+      "message": "Ah, misunderstood.   I think I\u0027ve got it now.\n\nSean bot still seems indifferent (+0) rather than giving a +1.   Maybe that\u0027s expected though?",
+      "parentUuid": "0625f73c_6f8a2d7f",
       "range": {
         "startLine": 20,
         "startChar": 0,

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea07aff0_d6d01833",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-04-29T11:18:34Z",
+      "side": 1,
+      "message": "Just FYI, this works for Mali, but using one runtime context for the whole driver when there might be multiple devices generally doesn\u0027t work.",
+      "revId": "675c466fc810260f17d62fedb071bf213fe7cc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95719b1_8a00ba39",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-04-29T11:18:34Z",
+      "side": 1,
+      "message": "Nit, you might want to change the variable name from `mfg` to `context` or `ctx` to match the structure name. Maybe do it in another CL at the end of the series as a cleanup.",
+      "revId": "675c466fc810260f17d62fedb071bf213fe7cc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

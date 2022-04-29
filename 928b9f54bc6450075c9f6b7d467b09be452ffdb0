@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ff597d_58bc71ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513487
+      },
+      "writtenOn": "2022-04-29T18:32:13Z",
+      "side": 1,
+      "message": "I like it when the error message tells me how to fix the problem. Thanks!",
+      "revId": "928b9f54bc6450075c9f6b7d467b09be452ffdb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

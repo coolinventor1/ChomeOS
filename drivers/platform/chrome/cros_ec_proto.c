@@ -15,43 +15,6 @@
 
 #define EC_COMMAND_RETRIES	50
 
-static const int cros_ec_error_map[] = {
-	[EC_RES_INVALID_COMMAND] = -EOPNOTSUPP,
-	[EC_RES_ERROR] = -EIO,
-	[EC_RES_INVALID_PARAM] = -EINVAL,
-	[EC_RES_ACCESS_DENIED] = -EACCES,
-	[EC_RES_INVALID_RESPONSE] = -EPROTO,
-	[EC_RES_INVALID_VERSION] = -ENOPROTOOPT,
-	[EC_RES_INVALID_CHECKSUM] = -EBADMSG,
-	[EC_RES_IN_PROGRESS] = -EINPROGRESS,
-	[EC_RES_UNAVAILABLE] = -ENODATA,
-	[EC_RES_TIMEOUT] = -ETIMEDOUT,
-	[EC_RES_OVERFLOW] = -EOVERFLOW,
-	[EC_RES_INVALID_HEADER] = -EBADR,
-	[EC_RES_REQUEST_TRUNCATED] = -EBADR,
-	[EC_RES_RESPONSE_TOO_BIG] = -EFBIG,
-	[EC_RES_BUS_ERROR] = -EFAULT,
-	[EC_RES_BUSY] = -EBUSY,
-	[EC_RES_INVALID_HEADER_VERSION] = -EBADMSG,
-	[EC_RES_INVALID_HEADER_CRC] = -EBADMSG,
-	[EC_RES_INVALID_DATA_CRC] = -EBADMSG,
-	[EC_RES_DUP_UNAVAILABLE] = -ENODATA,
-};
-
-static int cros_ec_map_error(uint32_t result)
-{
-	int ret = 0;
-
-	if (result != EC_RES_SUCCESS) {
-		if (result < ARRAY_SIZE(cros_ec_error_map) && cros_ec_error_map[result])
-			ret = cros_ec_error_map[result];
-		else
-			ret = -EPROTO;
-	}
-
-	return ret;
-}
-
 static int prepare_packet(struct cros_ec_device *ec_dev,
 			  struct cros_ec_command *msg)
 {
@@ -560,28 +523,22 @@ exit:
 EXPORT_SYMBOL(cros_ec_query_all);
 
 /**
- * cros_ec_cmd_xfer() - Send a command to the ChromeOS EC.
+ * cros_ec_cmd_xfer_status() - Send a command to the ChromeOS EC.
  * @ec_dev: EC device.
  * @msg: Message to write.
  *
- * Call this to send a command to the ChromeOS EC. This should be used instead
- * of calling the EC's cmd_xfer() callback directly. This function does not
- * convert EC command execution error codes to Linux error codes. Most
- * in-kernel users will want to use cros_ec_cmd_xfer_status() instead since
- * that function implements the conversion.
+ * Call this to send a command to the ChromeOS EC. This should be used instead of calling the EC's
+ * cmd_xfer() callback directly. It returns success status only if both the command was transmitted
+ * successfully and the EC replied with success status.
  *
  * Return:
- * >0 - EC command was executed successfully. The return value is the number
- *      of bytes returned by the EC (excluding the header).
- * =0 - EC communication was successful. EC command execution results are
- *      reported in msg->result. The result will be EC_RES_SUCCESS if the
- *      command was executed successfully or report an EC command execution
- *      error.
- * <0 - EC communication error. Return value is the Linux error code.
+ * >=0 - The number of bytes transferred
+ * <0 - Linux error code
  */
-int cros_ec_cmd_xfer(struct cros_ec_device *ec_dev, struct cros_ec_command *msg)
+int cros_ec_cmd_xfer_status(struct cros_ec_device *ec_dev,
+			    struct cros_ec_command *msg)
 {
-	int ret;
+	int ret, mapped;
 
 	mutex_lock(&ec_dev->lock);
 	if (ec_dev->proto_version == EC_PROTO_VERSION_UNKNOWN) {
@@ -636,23 +593,25 @@ EXPORT_SYMBOL(cros_ec_cmd_xfer);
  * successfully and the EC replied with success status.
  *
  * Return:
- * >=0 - The number of bytes transferred.
- * <0 - Linux error code
+ * >=0 - The number of bytes transferred
+ * -ENOPROTOOPT - Operation not supported
+ * -EPROTO - Protocol error
  */
 int cros_ec_cmd_xfer_status(struct cros_ec_device *ec_dev,
 			    struct cros_ec_command *msg)
 {
-	int ret, mapped;
+	int ret;
 
 	ret = cros_ec_cmd_xfer(ec_dev, msg);
-	if (ret < 0)
-		return ret;
-
-	mapped = cros_ec_map_error(msg->result);
-	if (mapped) {
-		dev_dbg(ec_dev->dev, "Command result (err: %d [%d])\n",
-			msg->result, mapped);
-		ret = mapped;
+	if (ret < 0) {
+		dev_err(ec_dev->dev, "Command xfer error (err:%d)\n", ret);
+	} else if (msg->result == EC_RES_INVALID_VERSION) {
+		dev_dbg(ec_dev->dev, "Command invalid version (err:%d)\n",
+			msg->result);
+		return -ENOPROTOOPT;
+	} else if (msg->result != EC_RES_SUCCESS) {
+		dev_dbg(ec_dev->dev, "Command result (err: %d)\n", msg->result);
+		return -EPROTO;
 	}
 
 	return ret;

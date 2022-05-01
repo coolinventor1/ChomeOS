@@ -2104,6 +2104,31 @@ static void xhci_set_hc_event_deq(struct xhci_hcd *xhci)
 			&xhci->ir_set->erst_dequeue);
 }
 
+/*
+ * Hosts with XHCI_USB32_NO_X2 quirk set have Gen 2x2 PSI entries even if
+ * host only supports Gen 2x1. Skip those Gen 2x2 PSI entries.
+ */
+static bool xhci_quirk_skip_gen2x2_psi(struct xhci_hcd *xhci, u32 psi)
+{
+	u32 psie	= XHCI_EXT_PORT_PSIE(psi);
+	u32 psim	= XHCI_EXT_PORT_PSIM(psi);
+	u32 psiv	= XHCI_EXT_PORT_PSIV(psi);
+	u32 lp		= XHCI_EXT_PORT_LP(psi);
+
+	if (!(xhci->quirks & XHCI_USB32_NO_X2) || psie < 2)
+		return false;
+
+	/* psim in Mbps */
+	if (psie == 3)
+		psim = psim * 1000;
+
+	/* 20Gbps, and 10Gbps without SSP default value 6 are the x2 entries */
+	if (psim == 20000 || (psim == 10000 && !lp && psiv == 6))
+		return true;
+
+	return false;
+}
+
 static void xhci_add_in_port(struct xhci_hcd *xhci, unsigned int num_ports,
 		__le32 __iomem *addr, int max_caps)
 {
@@ -2165,6 +2190,10 @@ static void xhci_add_in_port(struct xhci_hcd *xhci, unsigned int num_ports,
 	port_cap->psi_count = XHCI_EXT_PORT_PSIC(temp);
 
 	if (port_cap->psi_count) {
+		int psi_count	= port_cap->psi_count;
+		int j		= 0;
+		u32 psi_entry;
+
 		port_cap->psi = kcalloc_node(port_cap->psi_count,
 					     sizeof(*port_cap->psi),
 					     GFP_KERNEL, dev_to_node(dev));
@@ -2172,8 +2201,16 @@ static void xhci_add_in_port(struct xhci_hcd *xhci, unsigned int num_ports,
 			port_cap->psi_count = 0;
 
 		port_cap->psi_uid_count++;
-		for (i = 0; i < port_cap->psi_count; i++) {
-			port_cap->psi[i] = readl(addr + 4 + i);
+
+		for (i = 0; i < psi_count; i++) {
+			psi_entry = readl(addr + 4 + i);
+
+			if (xhci_quirk_skip_gen2x2_psi(xhci, psi_entry)) {
+				port_cap->psi_count--;
+				continue;
+			}
+
+			port_cap->psi[j++] = psi_entry;
 
 			/* count unique ID values, two consecutive entries can
 			 * have the same ID if link is assymetric

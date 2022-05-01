@@ -5141,6 +5141,13 @@ int xhci_gen_setup(struct usb_hcd *hcd, xhci_get_quirks_t get_quirks)
 			hcd->self.root_hub->speed = USB_SPEED_SUPER_PLUS;
 			break;
 		}
+
+		/* host claims to be USB 3.2 but only supports single lane */
+		if (xhci->quirks & XHCI_USB32_NO_X2) {
+			hcd->self.root_hub->rx_lanes = 1;
+			hcd->self.root_hub->tx_lanes = 1;
+		}
+
 		xhci_info(xhci, "Host supports USB 3.%x %sSuperSpeed\n",
 			  minor_rev,
 			  minor_rev ? "Enhanced " : "");

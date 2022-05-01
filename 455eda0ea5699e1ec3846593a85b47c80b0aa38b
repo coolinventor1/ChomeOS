@@ -16,6 +16,41 @@
       "message": "Hi,\n\nI don\u0027t really think this will work in every case as I don\u0027t see any possibility to send a message if the lid is closed when the system has already been suspended.\n\nI think it would be better to ask Elan to try and solve such cases in their FW or verify this will not be an issue if they receive late \"lid closed\" messages.\n\nDmitry, please let me know if there is anything to change. Perhaps I should really use a freezable workqueue. On the other hand, it seems to me it will not guarantee that the \"lid closed\" message is sent before suspend. It still seems possible that we can upload the work after the queue has been freezed, it will just be delayed and processed after the system is resumed (but maybe that is enough).\n\nRegards,\nAngela",
       "revId": "455eda0ea5699e1ec3846593a85b47c80b0aa38b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e65a1da_3a01c0ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-05-01T05:42:57Z",
+      "side": 1,
+      "message": "Typically lid event is what causes the system to suspend, so queuing the work will naturally happen before we initiate suspend sequence.\n\nYes, I think there is a \"race\" if use closes the lid the moment powerd decides to suspend the system due to inactivity. This will not hurt compared to just closing the lid after the system actually suspends, so I would not dwell on that too much.\n\nI agree this does not fix all isses but should fix the most common use case so we can land it I think.",
+      "parentUuid": "6301932f_5ce2adfe",
+      "revId": "455eda0ea5699e1ec3846593a85b47c80b0aa38b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f85a9c_703083ba",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-05-01T05:42:57Z",
+      "side": 1,
+      "message": "I would probably iterate in the work, not in the LID handler, although for practical purposes this does not make much difference.",
+      "revId": "455eda0ea5699e1ec3846593a85b47c80b0aa38b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,23 @@
       "message": "What is the functional impact of this ?",
       "revId": "2396f7cb0f1847991b5a830be1fe368c9e0c24f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f3589a_b481016d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-05-02T23:57:06Z",
+      "side": 1,
+      "message": "Also mark as verified if done ?",
+      "revId": "2396f7cb0f1847991b5a830be1fe368c9e0c24f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

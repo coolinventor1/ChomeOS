@@ -50,6 +50,23 @@
       "message": "Follow-up: So the patch that was supposed to fid the fingerprint sensor supposedly breaks the fingerprint sensor. The explanation lacks consistency. Instead of doing all this silently, can someone please update the bug(s) accordingly and explain ?",
       "revId": "916a8f8a2672e299f8757a87c51e5793a8bd6ec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bd669c_216f0f6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-05-02T15:02:53Z",
+      "side": 1,
+      "message": "On top of that, reverting the secondary patch most likely breaks things elsewhere since it has been in the tree forever. This should not be applied as-is, much less without detailed explanation.\n",
+      "revId": "916a8f8a2672e299f8757a87c51e5793a8bd6ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

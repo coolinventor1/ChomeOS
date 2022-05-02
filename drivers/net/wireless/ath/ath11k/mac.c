@@ -8427,6 +8427,7 @@ ath11k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
 				enum ieee80211_reconfig_type reconfig_type)
 {
 	struct ath11k *ar = hw->priv;
+	struct ath11k_vif *arvif;
 	struct ath11k_base *ab = ar->ab;
 	int recovery_count;
 
@@ -8447,6 +8448,13 @@ ath11k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
 
 			memcpy(&set_current_param.alpha2, ar->alpha2, 2);
 			ath11k_wmi_send_set_current_country_cmd(ar, &set_current_param);
+		}
+
+		if (ar->ab->hw_params.hw_restart_disconnect) {
+			list_for_each_entry(arvif, &ar->arvifs, list) {
+				if (arvif->is_up && arvif->vdev_type == WMI_VDEV_TYPE_STA)
+					ieee80211_hw_restart_disconnect(arvif->vif);
+			}
 		}
 
 		if (ab->is_reset) {

@@ -216,6 +216,7 @@ struct ath11k_hw_params {
 	u32 tx_ring_size;
 	bool smp2p_wow_exit;
 	bool supports_multi_bssid;
+	bool hw_restart_disconnect;
 };
 
 struct ath11k_hw_ops {

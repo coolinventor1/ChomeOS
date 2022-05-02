@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca381730_2706fb7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445620
+      },
+      "writtenOn": "2022-05-02T23:54:36Z",
+      "side": 1,
+      "message": "@Abhishek, we found out there is a regression that impacted Rx throughput performance in the current 5.10 kernel for the MT8195 board, that happened since the patch (\"BACKPORT: FROMLIST: mt76: mt7921: fix up the monitor mode\") was applied. We are investigating the cause,  could you help apply the reverted patch for the moment.",
+      "revId": "2396f7cb0f1847991b5a830be1fe368c9e0c24f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -67,6 +67,23 @@
       "message": "On top of that, reverting the secondary patch most likely breaks things elsewhere since it has been in the tree forever. This should not be applied as-is, much less without detailed explanation.\n",
       "revId": "916a8f8a2672e299f8757a87c51e5793a8bd6ec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9cb758_52ca38f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-05-02T17:05:07Z",
+      "side": 1,
+      "message": "This may and likely wil have impact on other code which relies on \"Convert EC error codes ...\". Dropping my absolute objection, but you have been warned.",
+      "revId": "916a8f8a2672e299f8757a87c51e5793a8bd6ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

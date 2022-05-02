@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0a7d8e_687dbbfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-05-02T23:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed3f968d_f109b41d",
+      "revId": "cac631c17abaefe24121b07c055dedfdc01a4b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f9f5ad4_a84fb17c",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-28T20:34:38Z",
       "side": 1,
       "message": "Do not link documents that are not accessible outside google if possible.",
+      "revId": "cac631c17abaefe24121b07c055dedfdc01a4b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f383790_012035bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-05-02T23:10:54Z",
+      "side": 1,
+      "message": "For internal readers, It provides more context, including some confidential info.",
+      "parentUuid": "1f9f5ad4_a84fb17c",
       "revId": "cac631c17abaefe24121b07c055dedfdc01a4b49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -130,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c68111a_64881598",
+        "filename": "drivers/block/loop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-05-02T23:10:54Z",
+      "side": 1,
+      "message": "Are you particular on use |\u003d instead of if? Can change if necessary.",
+      "parentUuid": "3ddc9b4a_5279a8dd",
+      "range": {
+        "startLine": 1272,
+        "startChar": 1,
+        "endLine": 1273,
+        "endChar": 37
+      },
+      "revId": "cac631c17abaefe24121b07c055dedfdc01a4b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7e114e24_8d322f17",
@@ -191,6 +251,30 @@
       "side": 1,
       "message": "No intention to upstream?",
       "parentUuid": "b328f2d6_d052843b",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "cac631c17abaefe24121b07c055dedfdc01a4b49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e5a1824_713ad476",
+        "filename": "drivers/block/loop.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-05-02T23:10:54Z",
+      "side": 1,
+      "message": "This is not upstreamable. After upstream rejected the overall idea, we are looking for minimal diff to introduce the desirable behaviour, even though it is more hacky than the original proposition.",
+      "parentUuid": "3330da93_1373b5d6",
       "range": {
         "startLine": 35,
         "startChar": 0,

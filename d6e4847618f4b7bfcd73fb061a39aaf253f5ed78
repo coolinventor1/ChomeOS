@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "fd128599_a14d72fa",
         "filename": "/COMMIT_MSG",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "I\u0027m confused by this logic. S3 state is very different from s0ix. What are we trying to duplicate that is necessary? It seems wrong to see policy for all devices within the kernel. What\u0027s your reasoning?",
       "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "f6b87a99_c0572011",
         "filename": "/COMMIT_MSG",
@@ -32,10 +33,10 @@
       "message": "Idea was to set s0ix wake masks from kernel. But we realized that wake masks may vary from platform to platform (like EC_HOST_EVENT_MODE_CHANGE). So this needs to be taken care in EC (in https://chromium-review.googlesource.com/#/c/513705/2/power/common.c where host sleep events are handled). So will abandon this patch and submit EC patch to address this",
       "parentUuid": "fd128599_a14d72fa",
       "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d282c05c_75ec1beb",
         "filename": "drivers/mfd/cros_ec.c",
@@ -55,10 +56,10 @@
         "endChar": 18
       },
       "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "4f555aa1_e6a4ee63",
         "filename": "drivers/mfd/cros_ec.c",
@@ -78,10 +79,10 @@
         "endChar": 1
       },
       "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "043ff217_9af23b78",
         "filename": "drivers/mfd/cros_ec.c",
@@ -101,10 +102,10 @@
         "endChar": 18
       },
       "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "2e3e63e6_6b76b142",
         "filename": "drivers/mfd/cros_ec.c",
@@ -124,10 +125,10 @@
         "endChar": 10
       },
       "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "0b16c881_1101ac78",
         "filename": "drivers/mfd/cros_ec.c",
@@ -147,10 +148,10 @@
         "endChar": 39
       },
       "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "03c90a6a_9c6d253f",
         "filename": "drivers/mfd/cros_ec.c",
@@ -170,10 +171,10 @@
         "endChar": 10
       },
       "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "eed72709_8bed7696",
         "filename": "drivers/mfd/cros_ec.c",
@@ -193,10 +194,10 @@
         "endChar": 51
       },
       "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "6b6bd877_abb900c6",
         "filename": "drivers/mfd/cros_ec.c",
@@ -216,10 +217,10 @@
         "endChar": 39
       },
       "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "217fb8fd_4178480e",
         "filename": "drivers/mfd/cros_ec.c",
@@ -239,10 +240,10 @@
         "endChar": 21
       },
       "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "493ac172_d9f6414d",
         "filename": "drivers/mfd/cros_ec.c",
@@ -262,8 +263,133 @@
         "endChar": 46
       },
       "revId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
+  "submitRequirementResults": [
+    {
+      "submitRequirement": {
+        "name": "Code-Owners",
+        "description": {
+          "value": "User with the code owner override approved the change"
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "has:enabled_code-owners"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "has:approval_code-owners"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Owners-Override\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:enabled_code-owners"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["has:enabled_code-owners"]}
+      },
+      "submittabilityExpressionResult": {},
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Code-Review",
+        "description": {
+          "value": "Submit requirement for the \u0027Code-Review\u0027 label"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Code-Review\u003dMAX,user\u003dnon_uploader -label:Code-Review\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Code-Review=MAX,user=non_uploader","label:Code-Review=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1"]}
+      },
+      "patchSetCommitId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Review-Enforcement",
+        "description": {
+          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval."
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:review-enforced_gerrit"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:review-enforcement-satisfied_gerrit"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": false
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforced_gerrit"]}
+      },
+      "submittabilityExpressionResult": {},
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Verified",
+        "description": {
+          "value": "CI or human verified the change"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Verified\u003dMAX AND -label:Verified\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Verified=MAX AND -label:Verified=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Verified=MAX","label:Verified=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1"]}
+      },
+      "patchSetCommitId": "d6e4847618f4b7bfcd73fb061a39aaf253f5ed78",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "809b1377_bd495999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-05-03T17:08:27Z",
+      "side": 1,
+      "message": "I guess it would just be more cumbersome to coordinate between the host kernel and VMM the state of the physical status/enable bits as well as virtual status/enable bits for the guest?",
+      "parentUuid": "12452379_4e93ff5d",
+      "revId": "416a51683b6d1712ffc34fde5e06925971fa7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da66d8cc_ccc43d14",

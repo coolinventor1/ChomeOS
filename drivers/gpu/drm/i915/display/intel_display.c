@@ -4139,8 +4139,13 @@ static int intel_crtc_compute_config(struct intel_atomic_state *state,
 	struct intel_crtc_state *pipe_config =
 		intel_atomic_get_new_crtc_state(state, crtc);
 	struct drm_display_mode *pipe_mode = &pipe_config->hw.pipe_mode;
+	int ret;
 
 	drm_mode_copy(pipe_mode, &pipe_config->hw.adjusted_mode);
+
+	ret = intel_dpll_crtc_compute_clock(state, crtc);
+	if (ret)
+		return ret;
 
 	/* Adjust pipe_mode for bigjoiner, with half the horizontal mode */
 	if (pipe_config->bigjoiner) {
@@ -9807,10 +9812,6 @@ static int intel_atomic_check(struct drm_device *dev,
 					    new_crtc_state, i) {
 		if (intel_crtc_needs_modeset(new_crtc_state)) {
 			any_ms = true;
-
-			ret = intel_dpll_crtc_compute_clock(state, crtc);
-			if (ret)
-				goto fail;
 
 			intel_release_shared_dplls(state, crtc);
 			continue;

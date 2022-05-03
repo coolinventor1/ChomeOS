@@ -1467,9 +1467,6 @@ int intel_dpll_crtc_get_shared_dpll(struct intel_atomic_state *state,
 
 	drm_WARN_ON(&i915->drm, !intel_crtc_needs_modeset(crtc_state));
 
-	if (drm_WARN_ON(&i915->drm, crtc_state->shared_dpll))
-		return 0;
-
 	if (!crtc_state->hw.enable)
 		return 0;
 

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "27001228_55697102",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1445620
+      },
+      "writtenOn": "2022-05-03T00:14:05Z",
+      "side": 1,
+      "message": "Ok, we will create a bug for the issue.",
+      "parentUuid": "53318f0c_b82a6568",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 3
+      },
+      "revId": "2396f7cb0f1847991b5a830be1fe368c9e0c24f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ca381730_2706fb7e",

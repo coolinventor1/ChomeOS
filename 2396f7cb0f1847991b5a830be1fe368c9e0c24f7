@@ -50,6 +50,24 @@
       "message": "Also mark as verified if done ?",
       "revId": "2396f7cb0f1847991b5a830be1fe368c9e0c24f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ca94d4_300c9afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445620
+      },
+      "writtenOn": "2022-05-03T00:02:26Z",
+      "side": 1,
+      "message": "We found out Rx throughput is really low while we did the iperf test",
+      "parentUuid": "46f3589a_b481016d",
+      "revId": "2396f7cb0f1847991b5a830be1fe368c9e0c24f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

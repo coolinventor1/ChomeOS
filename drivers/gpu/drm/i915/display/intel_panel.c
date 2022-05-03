@@ -64,7 +64,7 @@ intel_panel_highest_mode(struct intel_connector *connector,
 	const struct drm_display_mode *fixed_mode, *best_mode = adjusted_mode;
 
 	/* pick the fixed_mode that has the highest clock */
-	list_for_each_entry(fixed_mode, &connector->panel.fixed_modes, head) {
+	list_for_each_entry(fixed_mode, &connector->base.probed_modes, head) {
 		if (fixed_mode->clock > best_mode->clock)
 			best_mode = fixed_mode;
 	}

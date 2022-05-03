@@ -88,6 +88,12 @@ intel_drrs_compute_config(struct intel_dp *intel_dp,
 	int pixel_clock;
 	const struct drm_display_mode *downclock_mode =
 		intel_panel_downclock_mode(connector, &pipe_config->hw.adjusted_mode);
+	struct intel_crtc *crtc = to_intel_crtc(pipe_config->uapi.crtc);
+	struct drm_i915_private *i915 = to_i915(crtc->base.dev);
+
+	if ((DISPLAY_VER(i915) >= 9 || IS_BROADWELL(i915)) &&
+	    intel_panel_drrs_type(connector) == DRRS_TYPE_SEAMLESS)
+		pipe_config->seamless_m_n = true;
 
 	if (!can_enable_drrs(connector, pipe_config))
 		return;

@@ -82,7 +82,7 @@ static bool can_enable_drrs(struct intel_connector *connector,
 void
 intel_drrs_compute_config(struct intel_dp *intel_dp,
 			  struct intel_crtc_state *pipe_config,
-			  int output_bpp, bool constant_n)
+			  int output_bpp)
 {
 	struct intel_connector *connector = intel_dp->attached_connector;
 	int pixel_clock;
@@ -106,7 +106,7 @@ intel_drrs_compute_config(struct intel_dp *intel_dp,
 
 	intel_link_compute_m_n(output_bpp, pipe_config->lane_count, pixel_clock,
 			       pipe_config->port_clock, &pipe_config->dp_m2_n2,
-			       constant_n, pipe_config->fec_enable);
+			       pipe_config->fec_enable);
 
 	/* FIXME: abstract this better */
 	if (pipe_config->splitter.enable)

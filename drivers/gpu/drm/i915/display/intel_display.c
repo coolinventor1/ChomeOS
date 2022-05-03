@@ -12889,8 +12889,6 @@ static void intel_modeset_readout_hw_state(struct drm_device *dev)
 
 		intel_bw_crtc_update(bw_state, crtc_state);
 
-		intel_pipe_config_sanity_check(dev_priv, crtc_state);
-
 		/* discard our incomplete slave state, copy it from master */
 		if (crtc_state->bigjoiner && crtc_state->hw.active) {
 			struct intel_crtc *slave = crtc_state->bigjoiner_linked_crtc;

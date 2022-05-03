@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd506a5f_265fe36d",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-03T10:41:43Z",
+      "side": 1,
+      "message": "This is reverted.\n\nkbase_pm_callback_power_on() will be migrated in the following CLs so yes it\u0027d be better to leave this untouched.",
+      "parentUuid": "bb325b19_e8bfff47",
+      "revId": "6e104cab7f121d8018947e1bf59b4f328112e46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6942202e_aa394fea",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-29T09:04:35Z",
       "side": 1,
       "message": "For MT8192 this should definitely be a separate CL after this one, since you are enabling something that wasn\u0027t there before.",
+      "revId": "6e104cab7f121d8018947e1bf59b4f328112e46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9caa6719_b2be09a7",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8192_mali_kbase_runtime_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-03T10:41:43Z",
+      "side": 1,
+      "message": "Same here",
+      "parentUuid": "6942202e_aa394fea",
       "revId": "6e104cab7f121d8018947e1bf59b4f328112e46c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

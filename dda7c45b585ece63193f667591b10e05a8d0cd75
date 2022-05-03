@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac6052e_4f380824",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445620
+      },
+      "writtenOn": "2022-05-03T22:28:04Z",
+      "side": 1,
+      "message": "@Abhishek, we have created a bug and linked the issue to the bug with b:231209140, please help continue merging the patch.",
+      "revId": "dda7c45b585ece63193f667591b10e05a8d0cd75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

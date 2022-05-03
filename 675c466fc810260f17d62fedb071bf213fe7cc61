@@ -33,6 +33,24 @@
       "message": "Nit, you might want to change the variable name from `mfg` to `context` or `ctx` to match the structure name. Maybe do it in another CL at the end of the series as a cleanup.",
       "revId": "675c466fc810260f17d62fedb071bf213fe7cc61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66312726_dc54ba62",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-03T10:28:59Z",
+      "side": 1,
+      "message": "Yes that\u0027s what I\u0027m going to do in the cleanup.\n\nMost of the duplicated platform code will be removed later, so I prefer using the old name here to avoid unnecessary change.",
+      "parentUuid": "d95719b1_8a00ba39",
+      "revId": "675c466fc810260f17d62fedb071bf213fe7cc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

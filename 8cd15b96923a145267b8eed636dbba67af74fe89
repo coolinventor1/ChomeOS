@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54306a25_50e009ee",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-03T10:28:59Z",
+      "side": 1,
+      "message": "Just FYI that I renamed the prefix to `mtk_` to make it clearer.",
+      "revId": "8cd15b96923a145267b8eed636dbba67af74fe89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

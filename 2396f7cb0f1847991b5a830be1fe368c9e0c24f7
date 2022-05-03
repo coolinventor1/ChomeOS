@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "53318f0c_b82a6568",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-05-03T00:03:37Z",
+      "side": 1,
+      "message": "Also, can you link the bug that tracks the Rx degradation ?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 3
+      },
+      "revId": "2396f7cb0f1847991b5a830be1fe368c9e0c24f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ca381730_2706fb7e",

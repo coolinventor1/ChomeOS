@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5a46bf_8086c203",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-05-04T16:26:59Z",
+      "side": 1,
+      "message": "This LGTM, it more or less is just snd_dma_alloc_pages so we may want to just allow for overriding the gfp flags in the dma code if we plan to mail something upstream.",
+      "revId": "3ba6020122d199eefec356a408990b0ebd524f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8934d7ce_8a14481c",
+        "filename": "sound/soc/intel/skylake/skl-messages.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-05-04T16:26:59Z",
+      "side": 1,
+      "message": "-EINVAL is probably more appropriate, but I see snd_dma_alloc_pages does the same so please leave it as-is, but I wonder why.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 16
+      },
+      "revId": "3ba6020122d199eefec356a408990b0ebd524f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cbd65fa_8b2dc6a2",
+        "filename": "sound/soc/intel/skylake/skl-messages.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-05-04T16:26:59Z",
+      "side": 1,
+      "message": "I think this is wrong you should not need a compound page.",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 26
+      },
+      "revId": "3ba6020122d199eefec356a408990b0ebd524f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

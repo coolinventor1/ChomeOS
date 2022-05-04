@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "506eb694_422b5415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:46Z",
+      "side": 1,
+      "message": "I had a similar thought when looking at Matthew\u0027s patch series for the first time, but nobody on that series seemed to mention that. So I\u0027m following suit here for now. We can at least use this as a starting point to get overall buyin from upstream before going off and designing abstraction layers to separate out the TPM stuff.",
+      "parentUuid": "b88149e0_b4c6e749",
+      "revId": "b09012a5355b2ef5a690725af703671b401c3fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76bb9f97_307d7aca",
         "filename": "kernel/power/snapenc.c",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-28T00:48:24Z",
       "side": 1,
       "message": "why do you need to keep the key in the data? can\u0027t you just immediately pass necessary key to aead and get rid of it? In general, I am not sure why you need to involve keyrings at all.",
+      "range": {
+        "startLine": 566,
+        "startChar": 1,
+        "endLine": 566,
+        "endChar": 17
+      },
+      "revId": "b09012a5355b2ef5a690725af703671b401c3fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2552c3_981cde91",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:46Z",
+      "side": 1,
+      "message": "I keep it on the suspend side so that I can return the encrypted key blob to the user when they execute the ioctl(SNAPSHOT_ENABLE_ENCRYPTION) to ask for and store the kernel key blob. On the resume side, I keep it because the data portion is encrypted with a mix of the kernel key and user-provided key material (coming in the next CL).\n\nThe trusted key subsystem is involved because it gives us an easy way to get a tpm-backed key. Otherwise we\u0027d be duplicating all that sealing logic here.",
+      "parentUuid": "76bb9f97_307d7aca",
       "range": {
         "startLine": 566,
         "startChar": 1,
@@ -54,6 +96,30 @@
       "writtenOn": "2022-03-28T00:48:24Z",
       "side": 1,
       "message": "magic number :)",
+      "range": {
+        "startLine": 602,
+        "startChar": 21,
+        "endLine": 602,
+        "endChar": 24
+      },
+      "revId": "b09012a5355b2ef5a690725af703671b401c3fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6ecd1a_39f7ecc4",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f704e7b_177e373d",
       "range": {
         "startLine": 602,
         "startChar": 21,

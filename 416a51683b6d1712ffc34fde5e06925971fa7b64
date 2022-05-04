@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3dbaf39_e1c7f522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-05-04T13:13:54Z",
+      "side": 1,
+      "message": "\u003e These fixed events seem like pure event notifications from the HW to the kernel rather than interrupts where the kernel needs to quiesce the HW in some way. AFAICT the kernel always just clears the status bit / ACPI event and then immediately enables it again without any HW interactions.\n\nNot really. Fixed events actually work pretty much exactly like GPE events. Clearing the status bit is for quiescing the HW. Without clearing it, SCI interrupt will be fired again as soon as SCI is unmasked. The behavior wrt status \u0026 enable bits is explained in https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/04_ACPI_Hardware_Specification/ACPI_Hardware_Specification.html#acpi-register-model\n\nThis CL and CL:3599199, CL:3606870, CL:3602862 simply implement exactly the same mechanism for fixed events forwarding as we implemented earlier for GPE forwarding (i.e. SCI forwarding + status \u0026 enable bits read/write passthrough), only that for GPE we didn\u0027t need to add changes to ACPICA code, since ACPICA already happens to provide acpi_install_gpe_raw_handler().\n\nPrecisely speaking, the goals of adding acpi_install_fixed_event_raw_handler() are:\n1. Avoid clearing the status bit too early, in order to let the guest read this status and detect that the event has fired.\n2. (less important) Give the guest exclusive control of enable bits, mostly just for consistent values of DirectFixedEvent::enable in e.g. https://chromium-review.googlesource.com/c/chromiumos/platform/crosvm/+/3606870/4/devices/src/acpi.rs#597 (which in turn is just to avoid error messages; OTOH this exclusive control may also have other advantages we\u0027re not aware of yet).\n\nPerhaps we can implement a different mechanism for fixed events forwarding, with emulated status \u0026 enable bits instead (taking advantage of the fact that fixed events handling in kernel is simpler than GPE handling). Advantage: no need to modify ACPICA code. Disadvantage: IMHO it would be less clean (more assumptions about the details of fixed event handling in kernel, different mechanism from GPE while providing essentially the same behavior as for GPE, etc).\n\nIMO if a physical fixed event is assumed to be handled in the guest, the HW interactions for it should also be controlled by the guest.",
+      "parentUuid": "809b1377_bd495999",
+      "revId": "416a51683b6d1712ffc34fde5e06925971fa7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da66d8cc_ccc43d14",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "NVM didn\u0027t notice the wrapper function below that has that name now.. how about __acpi_install_fixed_event_handler() ? guess it doesn\u0027t really matter.",
       "parentUuid": "da66d8cc_ccc43d14",
+      "range": {
+        "startLine": 585,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 35
+      },
+      "revId": "416a51683b6d1712ffc34fde5e06925971fa7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc0ff5e_6e48df77",
+        "filename": "drivers/acpi/acpica/evxface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-05-04T13:13:54Z",
+      "side": 1,
+      "message": "It is named similarly to the existing acpi_ev_install_gpe_handler().",
+      "parentUuid": "100e4fcf_07cd60c7",
       "range": {
         "startLine": 585,
         "startChar": 0,

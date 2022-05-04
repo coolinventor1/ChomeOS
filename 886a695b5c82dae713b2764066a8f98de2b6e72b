@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b04dea9_b2727347",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right that the 50% is sort of an approximation given that the kernel still needs enough breathing room to go about its business. We can determine empirically if we need to actually ensure slightly more than 50% is available before initiating hibernation.\n\nThe tags are generated on the fly when each chunk of 16 pages get encrypted, so we\u0027re not storing a whole pile of them at once right now. I may have previously had an error in the size the kernel was returning that included the tags, but I believe I\u0027ve fixed that. The kernel also won\u0027t do the resume if you don\u0027t load in all its pages, so I get some validation by virtue of it working.",
+      "parentUuid": "72dbf490_527f5352",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d383817a_f2e1e8e7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-28T00:47:22Z",
       "side": 1,
       "message": "this line can be in common setup",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 20
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00fffe1_10943626",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d383817a_f2e1e8e7",
       "range": {
         "startLine": 31,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7881af1a_8a558cf4",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eb26780_1d636d5f",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e04cc86_42189b47",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-28T00:47:22Z",
       "side": 1,
       "message": "This works, but by accident. If instead of updating low you would have updated high, you would be re-using IVs, please make sure you are explicit about IV being 12 size everywhere to avoid accedental bugs. The same for decrypt",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "511c3266_3881767c",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "Ack. I still want the nonce in the usermode ABI (uswsusp_key_blob) to be 16 bytes, since those things get set in stone, and 12 is sort of an implementation quirk of our current choice of aes(gcm). It should be fine that we populate and don\u0027t use the extra 4 bytes of nonce_high. But to your point, to try and make it more clear I changed the local array here to be `u8 nonce[GCM_AES_IV_SIZE]` for snapshot_encrypt_refill() and snapshot_decrypt_drain(), and made these memcpys more careful (since the buffer is now smaller using GCM_AES_IV_SIZE).",
+      "parentUuid": "1e04cc86_42189b47",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2de2b7ed_0c26e334",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "I couldn\u0027t find any specifics on length extension attacks on AES-GCM, could you point me towards some more info? My knowledge of length extension attacks mostly centers around hash functions.\n\nI *think* I\u0027m safe here, since the first block of the encrypted data (which incidentally will always be a full chunk) specifies the expected length of both the metadata portion and the data portion. So even if someone pushed in a final chunk that somehow checked out for the key+nonce but was the wrong length, the kernel would refuse to accept it because it knows the length it\u0027s expecting, and this would be too long.",
+      "parentUuid": "f980ab19_b1b32c86",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c5d9117_54d0e705",
         "filename": "kernel/power/snapenc.c",
         "patchSetId": 1
@@ -129,6 +249,30 @@
       "writtenOn": "2022-03-28T00:47:22Z",
       "side": 1,
       "message": "how the rest of the stack handles a failure of a certain chunk? will it retry or will it just give up entirely? Do you want to make sure you log that the error was because of encryption or some other reason (the same for decrypt)",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e619a0b_27693211",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "Progress on this resume attempt would effectively be halted, since we don\u0027t clear out the bogus buffer. The caller could then need close their fd, we\u0027d clean up, and the system would continue.",
+      "parentUuid": "5c5d9117_54d0e705",
       "range": {
         "startLine": 64,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9682ced_8f5d44e8",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "943ec23c_f5d523ef",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 20
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b620bb0_49930574",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64cbf7f_8d1afbd2",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "Right, the striping means the page data gets offset by 16 bytes every 16 pages. I thought the same thing, and got sad at the idea that we\u0027d sometimes only be returning 16 bytes per syscall, so...\n\nThe snapshot_{read,write}_encrypted() functions operate in a loop. So they\u0027ll pack in as much data per syscall as you want, even way more than a page if you give it a large buffer. This is actually an improvement over the unencrypted case, where each syscall would return at most a page.",
+      "parentUuid": "8b620bb0_49930574",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 41
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "753dad70_4409befa",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-03-28T00:47:22Z",
       "side": 1,
       "message": "add data-\u003ecrypt_pages[i] \u003d NULL ?",
+      "range": {
+        "startLine": 319,
+        "startChar": 3,
+        "endLine": 319,
+        "endChar": 50
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f97633_d3d8f26d",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "Great idea, done.",
+      "parentUuid": "753dad70_4409befa",
       "range": {
         "startLine": 319,
         "startChar": 3,
@@ -233,6 +449,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a38e70ab_82066801",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "How come? I guess I could allow the algorithm to allocate memory, but it seems to work fine without it. Or is the concern that on non-Intel systems we might fail here because we can\u0027t find an algorithm that doesn\u0027t have this flag set? I think it should be ok since the generic gcm.c doesn\u0027t register with that in its .cra_flags.",
+      "parentUuid": "9e3a4819_b92fe098",
+      "range": {
+        "startLine": 335,
+        "startChar": 51,
+        "endLine": 335,
+        "endChar": 52
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca478174_d37db403",
         "filename": "kernel/power/snapenc.c",
         "patchSetId": 1
@@ -244,6 +484,30 @@
       "writtenOn": "2022-03-28T00:47:22Z",
       "side": 1,
       "message": "AES-GCM IV is 12 bytes and that is not configurable. I have one more comment about it, but in general, make sure you are properly dealing with that. Use GCM_AES_IV_SIZE constant",
+      "range": {
+        "startLine": 367,
+        "startChar": 1,
+        "endLine": 367,
+        "endChar": 14
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e731ca72_50ca76e0",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "Ack. I made a usermode ABI define USWSUSP_KEY_NONCE_SIZE set to 16 and used that here to indicate this is sized for that (rationale for keeping it 16 instead of 12 in the other comment on this CL).",
+      "parentUuid": "ca478174_d37db403",
       "range": {
         "startLine": 367,
         "startChar": 1,
@@ -277,6 +541,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b1596b_c1e9b726",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5cc2329_a82ef8e8",
+      "range": {
+        "startLine": 387,
+        "startChar": 46,
+        "endLine": 387,
+        "endChar": 62
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f12a0ec0_d2ad569f",
@@ -300,6 +588,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "617dff7b_5627c379",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f12a0ec0_d2ad569f",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 33
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0673d2ae_47dc38f6",
@@ -313,6 +625,30 @@
       "writtenOn": "2022-03-28T00:47:22Z",
       "side": 1,
       "message": "is 16 enough? may be better use 32? and use\nAES_KEYSIZE_* instead of a raw number (AES_KEYSIZE_128, AES_KEYSIZE_192 or AES_KEYSIZE_256)",
+      "range": {
+        "startLine": 3,
+        "startChar": 37,
+        "endLine": 3,
+        "endChar": 39
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd4c3cd_5c8d8679",
+        "filename": "kernel/power/user.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-05-04T23:29:30Z",
+      "side": 1,
+      "message": "My understanding is that AES128 is still considered a fine algorithm to use, and is often preferred as it tends to be slightly more performant than AES256. Someone can correct me if this is wrong. Changed the value of the define to AES_KEYSIZE_128.",
+      "parentUuid": "0673d2ae_47dc38f6",
       "range": {
         "startLine": 3,
         "startChar": 37,

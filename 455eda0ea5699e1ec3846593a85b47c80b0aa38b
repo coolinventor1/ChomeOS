@@ -51,6 +51,24 @@
       "message": "I would probably iterate in the work, not in the LID handler, although for practical purposes this does not make much difference.",
       "revId": "455eda0ea5699e1ec3846593a85b47c80b0aa38b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "109c1d08_e5c67f37",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-05-04T18:41:02Z",
+      "side": 1,
+      "message": "I can change that as well; for now Elan proposes adding delay to the last commit version.",
+      "parentUuid": "67f85a9c_703083ba",
+      "revId": "455eda0ea5699e1ec3846593a85b47c80b0aa38b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "For now I\u0027ve uploaded this with `--no-verify` because the following pre-upload checks fail, and fixing them would mean deviating from the existing coding style in ACPICA:\n```\n[FAILED] chromiumos/third_party/kernel: checkpatch_check\n    ./scripts/checkpatch.pl errors/warnings\n    \n    WARNING: Avoid multiple line dereference - prefer \u0027acpi_gbl_fixed_event_info[event].status_register_id\u0027\n    #69: FILE: drivers/acpi/acpica/evevent.c:244:\n    +\t\t(void)acpi_write_bit_register(acpi_gbl_fixed_event_info[event].\n    +\t\t\t\t\t      status_register_id, ACPI_CLEAR_STATUS);\n    \n    WARNING: EXPORT_SYMBOL(foo); should immediately follow its function/variable\n    #197: FILE: drivers/acpi/acpica/evxface.c:704:\n    +ACPI_EXPORT_SYMBOL(acpi_install_fixed_event_raw_handler)\n    \n    total: 0 errors, 2 warnings, 171 lines checked\n    \n    NOTE: For some of the reported defects, checkpatch may be able to\n          mechanically convert to the typical style using --fix or --fix-inplace.\n    \n    \"[PATCH] CHROMIUM: ACPICA: Add support for raw handlers for fixed\" has style problems, please review.\n    \n    NOTE: Ignored message types: FILE_PATH_CHANGES GERRIT_CHANGE_ID\n    \n    NOTE: If any of the errors are false positives, please report\n          them to the maintainer, see CHECKPATCH in MAINTAINERS.\n```",
       "revId": "98829b33b1796f3d80c07d6b3e8dbcc4e2f4f6df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8092a1c_0bcd53b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-05-04T14:04:50Z",
+      "side": 1,
+      "message": "As a side comment, upstreaming ACPICA related code need to go through https://github.com/acpica first, from where Linux kernel pulls.",
+      "parentUuid": "9d2d0be8_8c781e58",
+      "revId": "98829b33b1796f3d80c07d6b3e8dbcc4e2f4f6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

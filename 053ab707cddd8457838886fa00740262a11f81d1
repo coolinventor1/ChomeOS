@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb6f1d0_a359ca3f",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-05-04T19:09:20Z",
+      "side": 1,
+      "message": "Could you add a comment why we need this delay?",
+      "revId": "053ab707cddd8457838886fa00740262a11f81d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

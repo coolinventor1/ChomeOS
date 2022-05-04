@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7992922f_b4d55fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1231274
+      },
+      "writtenOn": "2022-05-04T20:17:59Z",
+      "side": 1,
+      "message": "I think it makes sense to land the code as is for now, I\u0027ll mark down the tradeoffs you mentioned in a doc for when we think about upstream.",
+      "parentUuid": "b3dbaf39_e1c7f522",
+      "revId": "416a51683b6d1712ffc34fde5e06925971fa7b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da66d8cc_ccc43d14",

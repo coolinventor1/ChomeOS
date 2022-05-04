@@ -2316,19 +2316,19 @@
 		thermal_zones: thermal-zones {
 			soc_max {
 				polling-delay = <1000>; /* milliseconds */
-				polling-delay-passive = <100>; /* milliseconds */
+				polling-delay-passive = <50>; /* milliseconds */
 				thermal-sensors = <&lvts 0>;
 				sustainable-power = <1500>;
 
 				trips {
 					threshold: trip-point@0 {
-						temperature = <68000>;
+						temperature = <53000>;
 						hysteresis = <2000>;
 						type = "passive";
 					};
 
 					target: target@1 {
-						temperature = <85000>;
+						temperature = <82000>;
 						hysteresis = <2000>;
 						type = "passive";
 					};
@@ -2361,7 +2361,7 @@
 								<&cpu5
 							THERMAL_NO_LIMIT
 							THERMAL_NO_LIMIT>;
-						contribution = <3072>;
+						contribution = <4096>;
 					};
 
 					map1 {

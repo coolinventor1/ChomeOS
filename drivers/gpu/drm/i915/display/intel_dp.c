@@ -1831,8 +1831,8 @@ intel_dp_compute_link_config_no_modeset_fallback(struct intel_crtc_state *crtc_s
 	    crtc_state->pipe_bpp == old_crtc_state->pipe_bpp &&
 	    crtc_state->dsc.compression_enable == old_crtc_state->dsc.compression_enable &&
 	    crtc_state->dsc.compressed_bpp == old_crtc_state->dsc.compressed_bpp &&
-	    crtc_state->dsc.slice_count == old_crtc_state->dsc.slice_count &&
-	    crtc_state->bigjoiner_pipes == old_crtc_state->bigjoiner_pipes)
+	    crtc_state->dsc.slice_count == old_crtc_state->dsc.slice_count)
+	    //crtc_state->bigjoiner_pipes == old_crtc_state->bigjoiner_pipes)
 		return 0;
 
 	/*
@@ -1840,7 +1840,7 @@ intel_dp_compute_link_config_no_modeset_fallback(struct intel_crtc_state *crtc_s
 	 * around it
 	 */
 	if (crtc_state->output_format != old_crtc_state->output_format ||
-	    crtc_state->bigjoiner_pipes != old_crtc_state->bigjoiner_pipes ||
+	    //crtc_state->bigjoiner_pipes != old_crtc_state->bigjoiner_pipes ||
 	    crtc_state->dsc.compression_enable != old_crtc_state->dsc.compression_enable)
 		return -EINVAL;
 

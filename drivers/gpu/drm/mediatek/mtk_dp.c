@@ -2556,6 +2556,8 @@ static int mtk_dp_poweron(struct mtk_dp *mtk_dp)
 {
 	int ret = 0;
 
+	dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
+
 	mutex_lock(&mtk_dp->dp_lock);
 
 	ret = clk_prepare_enable(mtk_dp->dp_tx_clk);
@@ -2577,6 +2579,8 @@ static int mtk_dp_poweron(struct mtk_dp *mtk_dp)
 	mtk_dp_init_port(mtk_dp);
 	mtk_dp_power_enable(mtk_dp);
 	mtk_dp_hwirq_enable(mtk_dp, true);
+
+dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 
 err_phy_config:
 	phy_exit(mtk_dp->phy);
@@ -2635,6 +2639,11 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 
+	if (mtk_dp_plug_state(mtk_dp)) {
+		drm_dp_dpcd_writeb(&mtk_dp->aux, DP_SET_POWER, DP_SET_POWER_D3);
+		usleep_range(2000, 3000);
+	}
+
 	mtk_dp_video_mute(mtk_dp, true);
 	mtk_dp_audio_mute(mtk_dp, true);
 	mtk_dp->state = MTK_DP_STATE_IDLE;
@@ -2642,6 +2651,7 @@ static void mtk_dp_bridge_atomic_disable(struct drm_bridge *bridge,
 
 	mtk_dp->enabled = false;
 	msleep(100);
+	dev_info(mtk_dp->dev, "%s\n", __func__);
 }
 
 static void mtk_dp_parse_drm_mode_timings(struct mtk_dp *mtk_dp,
@@ -2665,6 +2675,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 	struct drm_crtc_state *crtc_state;
 	int ret = 0;
 	int i;
+
+	dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 
 	conn = drm_atomic_get_new_connector_for_encoder(old_state->base.state,
 							bridge->encoder);
@@ -2725,8 +2737,11 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 	mtk_dp->enabled = true;
 	mtk_dp_update_plugged_status(mtk_dp);
 
-	dev_dbg(mtk_dp->dev, "DPTX calc pixel clock = %d MHz\n",
+	dev_info(mtk_dp->dev, "DPTX calc pixel clock = %d MHz\n",
 		mtk_dp_read(mtk_dp, 0x33c8) * mtk_dp->train_info.link_rate * 27 / 0x8000);
+
+	dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
+
 }
 
 static enum drm_mode_status
@@ -3090,6 +3105,8 @@ static int mtk_dp_suspend(struct device *dev)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 
+	dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
+
 	if (mtk_dp_plug_state(mtk_dp)) {
 		drm_dp_dpcd_writeb(&mtk_dp->aux, DP_SET_POWER, DP_SET_POWER_D3);
 		usleep_range(2000, 3000);
@@ -3099,6 +3116,7 @@ static int mtk_dp_suspend(struct device *dev)
 	mtk_dp_hwirq_enable(mtk_dp, false);
 
 	pm_runtime_put_sync(dev);
+	dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 
 	return 0;
 }
@@ -3107,11 +3125,14 @@ static int mtk_dp_resume(struct device *dev)
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 
+	dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
+
 	pm_runtime_get_sync(dev);
 
 	mtk_dp_init_port(mtk_dp);
 	mtk_dp_power_enable(mtk_dp);
 	mtk_dp_hwirq_enable(mtk_dp, true);
+	dev_info(mtk_dp->dev, "%s %d\n", __func__, __LINE__);
 
 	return 0;
 }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "683dda39_3cbc4833",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1305548
+      },
+      "writtenOn": "2022-05-05T06:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f11c8b9a_ce0089ad",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 71
+      },
+      "revId": "8978f4de6985fb54ae56fbda75abda4f60a78f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8235d77_df20de7e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-04T04:49:27Z",
       "side": 1,
       "message": "Entries in this file are sorted in alphabetical order. Please move it to right before `CONFIG_PINCTRL_BAYTRAIL\u003dy`.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 26
+      },
+      "revId": "8978f4de6985fb54ae56fbda75abda4f60a78f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68576261_1c431e43",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1305548
+      },
+      "writtenOn": "2022-05-05T06:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8235d77_df20de7e",
       "range": {
         "startLine": 56,
         "startChar": 0,

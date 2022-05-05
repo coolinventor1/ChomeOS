@@ -295,7 +295,8 @@ int gen12_emit_flush_xcs(struct i915_request *rq, u32 mode)
 		cmd += 2;
 
 		if (!HAS_FLAT_CCS(rq->engine->i915)) {
-			aux_inv = rq->engine->mask & ~BIT(BCS0);
+			aux_inv = rq->engine->mask & 
+				~GENMASK(_BCS(I915_MAX_BCS - 1), BCS0);
 			if (aux_inv)
 				cmd += 2 * hweight32(aux_inv) + 2;
 		}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24aac6c8_03ef2c39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2022-05-05T12:00:41Z",
+      "side": 1,
+      "message": "the fix is backported at https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3626753",
+      "revId": "0ce9a57899e4f4a524b4f7e9c014a07512662aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

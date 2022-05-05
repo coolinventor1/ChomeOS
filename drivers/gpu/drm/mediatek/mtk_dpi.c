@@ -745,6 +745,9 @@ static void mtk_dpi_bridge_disable(struct drm_bridge *bridge)
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
 
 	mtk_dpi_power_off(dpi);
+
+	dev_info(dpi->dev, "%s\n", __func__);
+
 }
 
 static void mtk_dpi_bridge_enable(struct drm_bridge *bridge)
@@ -753,6 +756,8 @@ static void mtk_dpi_bridge_enable(struct drm_bridge *bridge)
 
 	mtk_dpi_power_on(dpi);
 	mtk_dpi_set_display_mode(dpi, &dpi->mode);
+	
+	dev_info(dpi->dev, "%s\n", __func__);
 }
 
 static enum drm_mode_status

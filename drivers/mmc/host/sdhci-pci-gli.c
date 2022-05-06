@@ -1042,8 +1042,9 @@ static const struct sdhci_ops sdhci_gl9750_ops = {
 };
 
 const struct sdhci_pci_fixes sdhci_gl9750 = {
-	.quirks		= SDHCI_QUIRK_NO_ENDATTR_IN_NOPDESC,
-	.quirks2	= SDHCI_QUIRK2_BROKEN_DDR50,
+	.quirks		= SDHCI_QUIRK_NO_ENDATTR_IN_NOPDESC |
+	SDHCI_QUIRK_BROKEN_DMA | SDHCI_QUIRK_BROKEN_ADMA,
+	.quirks2	= SDHCI_QUIRK2_BROKEN_DDR50 | SDHCI_QUIRK2_BROKEN_64_BIT_DMA,
 	.probe_slot	= gli_probe_slot_gl9750,
 	.ops            = &sdhci_gl9750_ops,
 #ifdef CONFIG_PM_SLEEP

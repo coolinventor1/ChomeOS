@@ -16,6 +16,24 @@
       "message": "Thanks for the patch.\n\nIs there a plan to upstream this? If not, I don\u0027t think it is worth the overhead of carrying this in chrome os kernels if it\u0027s really only addressing a cosmetic issue (the actual lane limitation is implemented in firmware).\n\nIf there is a plan to upstream this, then I\u0027d think it is fine to grab it when that happens.",
       "revId": "21619ed8b3f2c2fa75ef317e845e98c39f9da07d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5c50bd_aeb58e17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1194619
+      },
+      "writtenOn": "2022-05-06T05:59:17Z",
+      "side": 1,
+      "message": "The ADL CPU side xHC does support 2x2 so adding a quirk to limit it is not recommended in kernel. We discussed this with Mathias and he is not considering it for upstream.\nYou are right that this change does not help to fix the issue. It is only needed to avoid the confusion where a user is not getting the 20Gbps speed for his compatible device even when the controller is advertising support for x2.\nIf we are okay to live with that then this patch is not needed. The FW patch is already merged.",
+      "parentUuid": "32765e3f_4240d715",
+      "revId": "21619ed8b3f2c2fa75ef317e845e98c39f9da07d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

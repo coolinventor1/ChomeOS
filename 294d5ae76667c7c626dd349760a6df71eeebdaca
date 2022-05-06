@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59cc442_a79747d8",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-05-06T16:33:42Z",
+      "side": 1,
+      "message": "Is there any other way to be sure that we won\u0027t try sending any messages before I2C controller has been resumed?\nUsing this completion guarantees that SET_POWER(ON) is sent before any surface switch etc. Elan observed some unknown message and it seems to me it was caused by overwriting buffers in i2c_hid_core. This should resolve this issue as well.",
+      "revId": "294d5ae76667c7c626dd349760a6df71eeebdaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

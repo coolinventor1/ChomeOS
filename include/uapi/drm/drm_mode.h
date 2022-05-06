@@ -914,11 +914,15 @@ struct drm_format_modifier {
 	__u64 modifier;
 };
 
+#define DRM_MODE_CREATE_BLOB_WRITE_ONLY                                        \
+	(1 << 0) /* data of the blob can't be read by user space */
+
 /**
  * struct drm_mode_create_blob - Create New block property
  * @data: Pointer to data to copy.
  * @length: Length of data to copy.
  * @blob_id: new property ID.
+ * @flags: Flags for special handling.
  * Create a new 'blob' data property, copying length bytes from data pointer,
  * and returning new blob ID.
  */
@@ -929,6 +933,9 @@ struct drm_mode_create_blob {
 	__u32 length;
 	/** Return: new property ID. */
 	__u32 blob_id;
+	/** Flags for special handling. */
+	__u32 flags;
+	__u32 pad;
 };
 
 /**

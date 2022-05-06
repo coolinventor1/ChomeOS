@@ -626,6 +626,14 @@ struct drm_connector_state {
 	unsigned int content_protection;
 
 	/**
+	 * @content_protection_key:
+	 *
+	 * Blob containing the key needed to enable content protection on drivers
+	 * requiring a key injected from user space.
+	 */
+	struct drm_property_blob *content_protection_key;
+
+	/**
 	 * @colorspace: State variable for Connector property to request
 	 * colorspace change on Sink. This is most commonly used to switch
 	 * to wider color gamuts like BT2020.

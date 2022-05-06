@@ -436,6 +436,14 @@ int dp_hdcp_attach(struct dp_hdcp *hdcp, struct drm_connector *connector)
 		return ret;
 	}
 
+	ret = drm_connector_attach_content_protection_key_property(connector);
+	if (ret) {
+		drm_err(dev,
+			"Failed to attach Content Protection Key prop %d\n",
+			ret);
+		return ret;
+	}
+
 	hdcp->dev = connector->dev;
 	hdcp->connector = connector;
 	hdcp->helper_data = helper_data;

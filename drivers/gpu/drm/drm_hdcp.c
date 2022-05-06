@@ -431,6 +431,27 @@ int drm_connector_attach_content_protection_property(
 }
 EXPORT_SYMBOL(drm_connector_attach_content_protection_property);
 
+int drm_connector_attach_content_protection_key_property(
+	struct drm_connector *connector)
+{
+	struct drm_device *dev = connector->dev;
+	struct drm_property *prop =
+		dev->mode_config.content_protection_key_property;
+
+	if (!prop)
+		prop = drm_property_create(dev, DRM_MODE_PROP_BLOB,
+					   "Content Protection Key", 0);
+	if (!prop) {
+		printk("Failed to create Content Protection Key property\n");
+		return -ENOMEM;
+	}
+	drm_object_attach_property(&connector->base, prop, 0);
+	dev->mode_config.content_protection_key_property = prop;
+
+	return 0;
+}
+EXPORT_SYMBOL(drm_connector_attach_content_protection_key_property);
+
 /**
  * drm_hdcp_update_content_protection - Updates the content protection state
  * of a connector

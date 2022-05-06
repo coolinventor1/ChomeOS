@@ -30,10 +30,12 @@
 };
 
 &max98390_l {
+	maxim,dsm_param_name = "dsm_param_L_Google_Dojo.bin";
 	status = "okay";
 };
 
 &max98390_r {
+	maxim,dsm_param_name = "dsm_param_R_Google_Dojo.bin";
 	status = "okay";
 };
 

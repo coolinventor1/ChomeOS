@@ -20,10 +20,6 @@ Optional properties:
 	       Vsram to fit SoC specific needs. When absent, the voltage scaling
 	       flow is handled by hardware, hence no software "voltage tracking" is
 	       needed.
-- cci: MediaTek Cache Coherent Interconnect uses software devfreq module for scaling
-       clock frequency and adjust voltage.
-       For details, please refer to
-       Documentation/devicetree/bindings/devfreq/mtk-cci.yaml
 - #cooling-cells:
 	For details, please refer to
 	Documentation/devicetree/bindings/thermal/thermal-cooling-devices.yaml

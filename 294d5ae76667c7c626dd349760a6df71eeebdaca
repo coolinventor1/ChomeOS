@@ -16,6 +16,24 @@
       "message": "Is there any other way to be sure that we won\u0027t try sending any messages before I2C controller has been resumed?\nUsing this completion guarantees that SET_POWER(ON) is sent before any surface switch etc. Elan observed some unknown message and it seems to me it was caused by overwriting buffers in i2c_hid_core. This should resolve this issue as well.",
       "revId": "294d5ae76667c7c626dd349760a6df71eeebdaca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f083857d_2b04e362",
+        "filename": "drivers/hid/hid-multitouch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-05-08T15:25:25Z",
+      "side": 1,
+      "message": "Maybe using freezable workqueue will ensure that we start processing new work instances only after we resume all devices?",
+      "parentUuid": "f59cc442_a79747d8",
+      "revId": "294d5ae76667c7c626dd349760a6df71eeebdaca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

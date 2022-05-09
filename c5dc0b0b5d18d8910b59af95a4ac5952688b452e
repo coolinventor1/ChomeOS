@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb719d01_94e60c2c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-05-09T01:17:42Z",
+      "side": 1,
+      "message": "Do we need to set this again?\nI thought we only need to change the status to okay here.",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 54
+      },
+      "revId": "c5dc0b0b5d18d8910b59af95a4ac5952688b452e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

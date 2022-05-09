@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b81061_993c00c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2022-05-09T16:01:55Z",
+      "side": 1,
+      "message": "The correct syntax for buganizer bugs is\n  BUG\u003db:12345\n\nmonorail (crbug.com) issues use the syntax\n  BUG\u003d12345\n\nI fixed up the BUG line accordingly thinking it would be quicker than waiting for Vikash to go back and fix it up, but then ended up becoming the Uploader and triggering the wrath of seanbot.  Should be fixed up now and I\u0027ll learn from my mistake.",
+      "revId": "9c582ff99804a45322df220dd927af99fba8bdec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

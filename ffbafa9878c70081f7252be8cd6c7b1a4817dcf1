@@ -52,6 +52,24 @@
       "parentUuid": "615d866d_d0bdd51a",
       "revId": "ffbafa9878c70081f7252be8cd6c7b1a4817dcf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26a44a2_b65a1399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2022-05-09T09:58:44Z",
+      "side": 1,
+      "message": "Thanks for your confirm. I will send it tomorrow.\n（sorry for reply late. I don\u0027t know why I don\u0027t get the reply in the mail.）",
+      "parentUuid": "a8882b0a_22e89740",
+      "revId": "ffbafa9878c70081f7252be8cd6c7b1a4817dcf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

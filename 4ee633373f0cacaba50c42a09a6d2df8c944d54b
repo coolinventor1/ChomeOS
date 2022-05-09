@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94930621_c0a8a9a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-05-09T22:59:47Z",
+      "side": 1,
+      "message": "mind looking at the \"reapply\"? I think the potential spec violation in the earlier version might be worth getting in soon",
+      "revId": "4ee633373f0cacaba50c42a09a6d2df8c944d54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

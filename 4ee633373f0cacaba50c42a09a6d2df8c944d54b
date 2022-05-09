@@ -16,6 +16,24 @@
       "message": "mind looking at the \"reapply\"? I think the potential spec violation in the earlier version might be worth getting in soon",
       "revId": "4ee633373f0cacaba50c42a09a6d2df8c944d54b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9166808_874eedd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-09T23:20:27Z",
+      "side": 1,
+      "message": "Looks good to me. Just a stupid nit about it being nice to have a circular dependency when we want patches to land together. ;-)",
+      "parentUuid": "94930621_c0a8a9a8",
+      "revId": "4ee633373f0cacaba50c42a09a6d2df8c944d54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

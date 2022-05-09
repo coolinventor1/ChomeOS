@@ -16,6 +16,24 @@
       "message": "This should be together with CL:3626990 right?",
       "revId": "a656f6ee902ddf227ccbe5e9a084104687f4d857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36cf07d4_ccc9f191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-05-09T02:23:41Z",
+      "side": 1,
+      "message": "CL:3626990 and this CL were implemented for different problems.\nFor b/189728484, YES, need these 2 CLs together to help check if ASIC is PLK.",
+      "parentUuid": "61538037_c500e736",
+      "revId": "a656f6ee902ddf227ccbe5e9a084104687f4d857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

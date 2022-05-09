@@ -3462,6 +3462,7 @@ struct wmi_start_scan_arg {
  * is trigger by HOST
  */
 #define ATH11K_SCAN_ID          0xA000
+#define ATH11K_SCAN_CHANNEL_SWITCH_WMI_EVT_OVERHEAD 10 /* msec */
 
 enum scan_cancel_req_type {
 	WLAN_SCAN_CANCEL_SINGLE = 1,

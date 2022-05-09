@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f275a2_73e02720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-05-09T10:25:23Z",
+      "side": 1,
+      "message": "This updates the hantro encoder changes to match what was merged upstream, if anyone cares.\n\nWe should probably wait until after the M103 branch point though.",
+      "revId": "23b94fec05e58886389abf2dcd0488b8655904c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

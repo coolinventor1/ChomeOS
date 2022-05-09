@@ -1320,10 +1320,12 @@ static void atom_get_vbios_name(struct atom_context *ctx)
 			*(unsigned short *)(p_rom + OFFSET_TO_GET_ATOMBIOS_STRING_START);
 
 		c_ptr = (unsigned char *)(p_rom + off_to_vbios_str);
+		DRM_INFO("VBIOS str offset");
 	} else {
 		/* do not know where to find name */
 		memcpy(ctx->name, na, 7);
 		ctx->name[7] = 0;
+		DRM_INFO("Do not know where to find the VBIOS name");
 		return;
 	}
 
@@ -1346,6 +1348,7 @@ static void atom_get_vbios_name(struct atom_context *ctx)
 	while ((*--back) == ' ')
 		;
 	*(back + 1) = '\0';
+	DRM_INFO("VBIOS name = %s", ctx->name);
 }
 
 static void atom_get_vbios_date(struct atom_context *ctx)
@@ -1496,6 +1499,7 @@ struct atom_context *amdgpu_atom_parse(struct card_info *card, void *bios)
 	ctx->data_table = CU16(base + ATOM_ROM_DATA_PTR);
 	atom_index_iio(ctx, CU16(ctx->data_table + ATOM_DATA_IIO_PTR) + 4);
 	if (!ctx->iio) {
+		pr_info("Invalid iio ptr\n");
 		amdgpu_atom_destroy(ctx);
 		return NULL;
 	}
@@ -1504,6 +1508,7 @@ struct atom_context *amdgpu_atom_parse(struct card_info *card, void *bios)
 	if (idx == 0)
 		idx = 0x80;
 
+	pr_info("Index for bios version %d\n",idx);
 	str = CSTR(idx);
 	if (*str != '\0') {
 		pr_info("ATOM BIOS: %s\n", str);
@@ -1525,6 +1530,8 @@ struct atom_context *amdgpu_atom_parse(struct card_info *card, void *bios)
 	atom_get_vbios_pn(ctx);
 	atom_get_vbios_date(ctx);
 	atom_get_vbios_version(ctx);
+
+	pr_info("amdgpu_atom_parse exit\n");
 
 	return ctx;
 }

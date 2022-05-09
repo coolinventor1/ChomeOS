@@ -74,7 +74,7 @@ static bool check_atom_bios(uint8_t *bios, size_t size)
 
 	if (!memcmp(bios + tmp, "ATOM", 4) ||
 	    !memcmp(bios + tmp, "MOTA", 4)) {
-		DRM_DEBUG("ATOMBIOS detected\n");
+		DRM_INFO("ATOMBIOS detected\n");
 		return true;
 	}
 
@@ -406,6 +406,7 @@ static bool amdgpu_acpi_vfct_bios(struct amdgpu_device *adev)
 				return false;
 			}
 			adev->bios_size = vhdr->ImageLength;
+			dev_info(adev->dev, "ACPI VFCT image present");
 			return true;
 		}
 	}

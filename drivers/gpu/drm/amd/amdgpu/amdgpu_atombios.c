@@ -1824,6 +1824,7 @@ int amdgpu_atombios_init(struct amdgpu_device *adev)
 {
 	struct card_info *atom_card_info =
 	    kzalloc(sizeof(struct card_info), GFP_KERNEL);
+	printk("amdgpu_atombios_init enter\n");
 
 	if (!atom_card_info)
 		return -ENOMEM;
@@ -1840,6 +1841,7 @@ int amdgpu_atombios_init(struct amdgpu_device *adev)
 	adev->mode_info.atom_context = amdgpu_atom_parse(atom_card_info, adev->bios);
 	if (!adev->mode_info.atom_context) {
 		amdgpu_atombios_fini(adev);
+		printk("ATOM BIOS parse failed\n");
 		return -ENOMEM;
 	}
 
@@ -1855,6 +1857,7 @@ int amdgpu_atombios_init(struct amdgpu_device *adev)
 		amdgpu_atombios_allocate_fb_scratch(adev);
 	}
 
+	printk("amdgpu_atombios_init exit\n");
 	return 0;
 }
 

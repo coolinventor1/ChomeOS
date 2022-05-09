@@ -2075,6 +2075,8 @@ static int amdgpu_device_ip_early_init(struct amdgpu_device *adev)
 	struct pci_dev *parent;
 	int i, r;
 
+	printk("amdgpu_device_ip_early_init enter\n");
+
 	amdgpu_device_enable_virtual_display(adev);
 
 	if (amdgpu_sriov_vf(adev)) {
@@ -2190,6 +2192,7 @@ static int amdgpu_device_ip_early_init(struct amdgpu_device *adev)
 
 			r = amdgpu_atombios_init(adev);
 			if (r) {
+				printk("amdgpu_device_ip_early_init: amdgpu_atombios_init failed\n");
 				dev_err(adev->dev, "amdgpu_atombios_init failed\n");
 				amdgpu_vf_error_put(adev, AMDGIM_ERROR_VF_ATOMBIOS_INIT_FAIL, 0, 0);
 				return r;
@@ -2205,6 +2208,7 @@ static int amdgpu_device_ip_early_init(struct amdgpu_device *adev)
 	adev->cg_flags &= amdgpu_cg_mask;
 	adev->pg_flags &= amdgpu_pg_mask;
 
+	printk("amdgpu_device_ip_early_init exit\n");
 	return 0;
 }
 
@@ -3559,8 +3563,10 @@ int amdgpu_device_init(struct amdgpu_device *adev,
 
 	/* early init functions */
 	r = amdgpu_device_ip_early_init(adev);
-	if (r)
+	if (r) {
+		printk("amdgpu_device_ip_early_init returned = %d", r);
 		return r;
+	}
 
 	/* enable PCIE atomic ops */
 	if (amdgpu_sriov_vf(adev))

@@ -16,6 +16,24 @@
       "message": "Note: my comment below is not a blocker for the integration.\n\nIf I\u0027m not mistaken, the original function - skl_alloc_dma_buf() - basically comes down to snd_malloc_dev_pages() which invokes dma_alloc_coherent() just like you do here but with different set of flags: (KERNEL | COMP | NOENTRY | NOWARN).\n\nIt is explicitly mentioned that NOENTRY is there to prevent OOM-killer from triggering. I find it weird that ORing said flag causes very unfortunate side effects which is why your patch is provided in the first place.\n\nHope I\u0027ll be able to find a moment to spare soon and catch you (during moment to spare  of yours :)) to understand the reasoning behind this one. For my own education that is.",
       "revId": "e06e6a999ab84ab2d88502eff2c9acdfeee97259",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff3bc7e_f68852a9",
+        "filename": "sound/soc/intel/skylake/skl-messages.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2022-05-09T21:40:51Z",
+      "side": 1,
+      "message": "You\u0027re correct that skl_alloc_dma_buff ultimately calls snd_malloc_dev_pages and that this function is almost identical to snd_malloc_dev_pages.\n\nMy understanding of GFP_NORETRY is that it limits the amount of time/effort the kernel will spend on a reclaim in addition to not calling OOM-killer. I think that flag makes sense for allocations for streaming audio where killing processes may not be worthwhile and waiting forever for pages to be reclaimed doesn\u0027t make sense. But in the case of the firmware load, waiting a little longer for a reclaim seems reasonable since we care about reliability over latency.",
+      "parentUuid": "0b0dfd25_abbafe81",
+      "revId": "e06e6a999ab84ab2d88502eff2c9acdfeee97259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

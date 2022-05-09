@@ -52,6 +52,24 @@
       "parentUuid": "d9166808_874eedd3",
       "revId": "4ee633373f0cacaba50c42a09a6d2df8c944d54b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "459007e3_65a8064f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-09T23:25:45Z",
+      "side": 1,
+      "message": "\u003e Thanks. I lazily skip them many times these days, because it\u0027s pretty unlikely CQ doesn\u0027t pick up both in the stack at the same time, and because that always means I have to upload twice (unless I use the Change-Id syntax which...I don\u0027t even know if that works any more).\n\u003e \n\u003e But fixed.\n\nYeah, it\u0027s kinda a pain, but I still like it partially because of the documentation factor, too... ;-)",
+      "parentUuid": "214d4d1f_98944fc6",
+      "revId": "4ee633373f0cacaba50c42a09a6d2df8c944d54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

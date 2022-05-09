@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa980bd_14cd66d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-05-09T10:53:58Z",
+      "side": 1,
+      "message": "Clean-up all warnings and check-patch issues",
+      "parentUuid": "92707ba5_f0f3c0d6",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d555573f_93deb584",
@@ -104,6 +122,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84af80e4_61afb075",
+        "filename": "drivers/media/platform/camx-gen3/cam_cpas/cpas_top/cam_cpastop_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-05-09T10:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9867ff66_177ef527",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a741ac_c4cd7059",
+        "filename": "drivers/media/platform/camx-gen3/cam_cpas/cpas_top/cam_cpastop_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-05-09T10:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5266c069_2bcbd92d",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11b302a4_b9800906",
@@ -117,6 +171,24 @@
       "writtenOn": "2022-03-08T12:14:36Z",
       "side": 1,
       "message": "This function is not needed for Gen3.",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24abc71f_6c563965",
+        "filename": "drivers/media/platform/camx-gen3/cam_cpas/cpas_top/cam_cpastop_hw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-05-09T10:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11b302a4_b9800906",
       "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "570903c3_6a9ebce4",
+        "filename": "drivers/media/platform/camx-gen3/cam_isp/isp_hw_mgr/cam_ife_hw_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4207,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-05-09T10:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "689db917_1c2dcd28",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3b0c0f2_38d9fb97",
@@ -155,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cdc3c93_4cded016",
+        "filename": "drivers/media/platform/camx-gen3/cam_sensor_module/cam_csiphy/cam_csiphy_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-05-09T10:53:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3b0c0f2_38d9fb97",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc33d706_69e72149",
@@ -168,6 +276,24 @@
       "writtenOn": "2022-03-08T12:14:36Z",
       "side": 1,
       "message": "is this change due to 32 bit compilation in chrome environment for kernel?",
+      "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9304d72_246cfd73",
+        "filename": "drivers/media/platform/camx-gen3/cam_utils/cam_common_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-05-09T10:53:58Z",
+      "side": 1,
+      "message": "Change removed",
+      "parentUuid": "dc33d706_69e72149",
       "revId": "c3d56d4b60912cf2b64550e8348f69ef5e6a3ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

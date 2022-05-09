@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba85a3ee_503b3250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-05-09T10:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f68a53f_a573982a",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3edcb51d_7cb09da3",
@@ -101,6 +119,30 @@
       "writtenOn": "2022-03-07T12:52:44Z",
       "side": 1,
       "message": "sync \u003d\u003d\u003e cam_sync to avoid confusion with generic sync driver?",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1dad1b2_d21889e5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-05-09T10:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3edcb51d_7cb09da3",
       "range": {
         "startLine": 7,
         "startChar": 12,
@@ -281,6 +323,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "139d45f6_0c4f93df",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-05-09T10:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "451a9d65_2604c052",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "158c5be3_d53d0229",
@@ -294,6 +354,24 @@
       "writtenOn": "2022-03-07T12:52:44Z",
       "side": 1,
       "message": "change iova region start and len values, same as IFE SMMU Values mentioned in the above comment.",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7eb014c_b744491c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-05-09T10:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "158c5be3_d53d0229",
       "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -346,6 +424,24 @@
       "writtenOn": "2022-03-07T12:52:44Z",
       "side": 1,
       "message": "same as above comment for start and len",
+      "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a60d32c_487083e6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-camera.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-05-09T10:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2883a64a_58ca7602",
       "revId": "254e9fd584a0bb881633f0748fe31c7661ca4b4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

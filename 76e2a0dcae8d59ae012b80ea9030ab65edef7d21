@@ -67,6 +67,23 @@
       "message": "This may and likely wil have impact on other code which relies on this patch. Dropping my absolute objection, but you have been warned.\n",
       "revId": "76e2a0dcae8d59ae012b80ea9030ab65edef7d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "646a28a4_01ca00ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-05-10T22:24:46Z",
+      "side": 1,
+      "message": "supposedly no longer needed",
+      "revId": "76e2a0dcae8d59ae012b80ea9030ab65edef7d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

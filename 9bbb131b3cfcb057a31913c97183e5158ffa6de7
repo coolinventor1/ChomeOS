@@ -16,6 +16,24 @@
       "message": "A nit for format without space, thanks.\nCHROMIUM: arm64: dts: mt8195:",
       "revId": "9bbb131b3cfcb057a31913c97183e5158ffa6de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd877118_975168e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1250954
+      },
+      "writtenOn": "2022-05-10T07:41:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70114701_090e8094",
+      "revId": "9bbb131b3cfcb057a31913c97183e5158ffa6de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

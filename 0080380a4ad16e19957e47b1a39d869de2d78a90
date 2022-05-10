@@ -16,6 +16,23 @@
       "message": "Please explain.",
       "revId": "0080380a4ad16e19957e47b1a39d869de2d78a90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a482de86_450e9df1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-05-10T22:24:22Z",
+      "side": 1,
+      "message": "supposedly no longer needed",
+      "revId": "0080380a4ad16e19957e47b1a39d869de2d78a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

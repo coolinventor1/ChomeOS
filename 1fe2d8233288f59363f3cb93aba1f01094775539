@@ -1,0 +1,988 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8406b1b9_95ebcf5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "I have mainly reviewed aie_53.c, still have not looked into aie_drv, but I beleive there are enough comments for you to start looking into them before proceed\n\n- Please test building with W\u003d1 C\u003d1\n- Also checkpatch.pl --strict produce useful output\n- Does the driver pass v4l2-compliance? Please attach the report to the commit message\n- the results are dma from the hw or memory copied by the driver?\n",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9279ada_d6d2a7b8",
+        "filename": "drivers/media/platform/mtk-aie/Kconfig",
+        "patchSetId": 43
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "why depends and not select?",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34cc1c99_fe2b6b34",
+        "filename": "drivers/media/platform/mtk-aie/Kconfig",
+        "patchSetId": 43
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "What is the difference between this and the mtk-isp/fd ?",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18abcd9e_fb35addd",
+        "filename": "drivers/media/platform/mtk-aie/Makefile",
+        "patchSetId": 43
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Please remove",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552968c4_daffabdc",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "This is already defined in:\ninclude/uapi/linux/videodev2.h\n\nNo need to redefine it here.\n\nI guess when you want to upstream that change you will have to describe the format.",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fe5d28_d125d7e4",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "You probably want to use the BIT macro",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a371f2_5125bc98",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Please use capital letters for defines.\n\n#define FD_RS_CONFI_SIZE 224",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50fb83f_dcf73330",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Are you sure that you do not prefer something like:\n\nstruct aie_static_info_element {\n    ...\n};\n\nstruct aie_static_info {\n     struct aie_static_info_element info[fd_loop_num]\n};",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5edf08d3_659e8df4",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Control uids are unique. You cannot reuse the ones from\n\ndrivers/media/platform/mtk-isp/fd/mtk_fd_40.c\n\nYou also need to add its name to v4l2_ctrl_get_name()",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39096d23_8e38dc81",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "You are only using 2 fields out of 14 fields, maybe you want to create a custom struct?",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b582c3f_261e58ca",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Please remove all ifdef MMDVFS code",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5270bf02_95ce8419",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "why not const?\n\nAlso, maybe you only want a list of strings, not struct mtk_aie_qos_path",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4cc17c_edea2811",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Please remove all MMDVFS code",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6124551b_159e0f82",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "If an error happens you should not return void, This would not work with deferred probing.",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95a0f2e_292b4c80",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Isnt the structure kzalloec?",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e81c7c1_66cff6e6",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "nit: Could you change the identation? It looks pretty weird a function with no arguments.\n\nThanks",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761fa316_1cce9314",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Error handling mising",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e277f4c1_52f41a7c",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "please embed this cde into the previous loop or make a function just for it.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 25
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99a066e_417e23da",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "I wont review the rest of \n\n#if MMDVFS\n\ncode, as it will be removed.\n;)",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633ae4a1_00fe1ddf",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "If there is an error you need to return it",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a1f269_71368f67",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "This is a bit weird. You have a control that it only applied on the first device running streamon. \n\nIs it possible to have 2 ctrl_handler, one shared by all the fds and then one per fd.",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a2c87a2_8cf5991d",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "If you keep a pointer to the control then you can avoid this function completely.",
+      "range": {
+        "startLine": 295,
+        "startChar": 1,
+        "endLine": 295,
+        "endChar": 51
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf226541_8ba90664",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "What about the sequence number?",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35728566_b047f905",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "this function is only called from mtk_aie_frame_done_worker, maybe yo want to merge them.",
+      "range": {
+        "startLine": 327,
+        "startChar": 2,
+        "endLine": 327,
+        "endChar": 9
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a79f6a_a42e665b",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "There is no need to protect this variable with a mutex, atomic...?\n\nCan we use the power manament function instead of having a separated count?",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d862be_8751ba41",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Same as previous function",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73522eea_12b31c8e",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Isnt this already checked during set_fmt?",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 3
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e21225_e8917b0c",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "No call to set_plane_payload?",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a0c190_88a32472",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Please follow: https://www.kernel.org/doc/html/v4.9/media/kapi/v4l2-videobuf2.html\n\n*num_buffers must be set,\n\nif num_planes !\u003d 0, you need to validate it.",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4da33b2_f0cd7cf3",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "warning: variable ‘size’ set but not used",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130c329d_55b80609",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "If size is !\u003d 0, you cannot",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c803782c_19196136",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "dev_error",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08a0270_77bf74cd",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "if/else",
+      "range": {
+        "startLine": 630,
+        "startChar": 2,
+        "endLine": 632,
+        "endChar": 45
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d29e739_3ac7b8ec",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "I am not sure upstream will allow an array control for this. You probably have to do like v4l2_ctrl_mpeg2_slice_params, v4l2_ctrl_vp8_frame....",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ecf22d6_86837af7",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8031c0ac_3a04a616",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "V4L2_CTRL_TYPE_INTEGER64",
+      "range": {
+        "startLine": 810,
+        "startChar": 10,
+        "endLine": 810,
+        "endChar": 28
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "256d1f39_2317ccb4",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "V4L2_CTRL_TYPE_INTEGER64",
+      "range": {
+        "startLine": 820,
+        "startChar": 10,
+        "endLine": 820,
+        "endChar": 28
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98543efa_18251843",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "If you keep a pointer to the control then you could simply memcpy(), if hw requires a specific layout then you could make a  helper function for that copy.",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c75bdce9_ed6e6d6f",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Please remove LARB_INIT code",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7bffdb3_e5b8999d",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "if you make a mtk_aie_video_device_register then you should also make a mtk_aie_video_device_unregister",
+      "range": {
+        "startLine": 1132,
+        "startChar": 7,
+        "endLine": 1132,
+        "endChar": 36
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa213db_d47388bc",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "media_device_register should be guarded by CONFIG_MEDIA_CONTROLLER or make it a dependency on Kconfig.\n\nvim2m.c is a good example.",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd80a09_b883a241",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "34? Maybe right, but please double check.",
+      "range": {
+        "startLine": 1210,
+        "startChar": 49,
+        "endLine": 1210,
+        "endChar": 51
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22cf0db_0b97f0b9",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "on error use dev_err",
+      "range": {
+        "startLine": 1218,
+        "startChar": 2,
+        "endLine": 1218,
+        "endChar": 10
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c089f8f6_1bfe4348",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "devm_platform_ioremap_resource()",
+      "range": {
+        "startLine": 1229,
+        "startChar": 7,
+        "endLine": 1230,
+        "endChar": 46
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3621b27f_2c343bfa",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "Please use: devm_clk_bulk",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c036c1d_514b8995",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "clk_bulk_unprepare",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49be0fdf_5cfccd04",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "What abot clk_bulk_prepare?",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a188ed6_c1735220",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_drv.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "drivers/media/platform/mtk-aie/mtk_aie_drv.c:247:27: warning: ‘attr_input_ch_pack’ defined but not used [-Wunused-const-variable\u003d]",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f9c382_21ed72f8",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_drv.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "drivers/media/platform/mtk-aie/mtk_aie_drv.c:324:26: warning: format ‘%llx’ expects argument of type ‘long long unsigned int’, but argument 6 has type ‘u64 *’ {aka ‘long long unsigned int *’} [-Wformat\u003d]\n  324 |         dev_dbg(fd-\u003edev, \"%s: vAddr(0x%p)(0x%llx), pAddr(0x%pad), size(%d)\\n\",",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79e1e06_476c3af9",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_drv.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "drivers/media/platform/mtk-aie/mtk_aie_drv.c:332:26: warning: format ‘%llx’ expects argument of type ‘long long unsigned int’, but argument 6 has type ‘u64 *’ {aka ‘long long unsigned int *’} [-Wformat\u003d]\n  332 |         dev_dbg(fd-\u003edev, \"%s: vAddr(0x%p)(0x%llx), pAddr(0x%p), size(%d)\\n\",",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49935cfe_b2ed49d7",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_drv.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "drivers/media/platform/mtk-aie/mtk_aie_drv.c:802:15: warning: variable ‘currentVA’ set but not used [-Wunused-but-set-variable]\n  802 |         void *currentVA \u003d NULL;",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09af71dd_e93a9599",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_drv.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "drivers/media/platform/mtk-aie/mtk_aie_drv.c:803:20: warning: variable ‘currentPA’ set but not used [-Wunused-but-set-variable]",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c45e0d6_33a8b5e1",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_drv.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 2585,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "drivers/media/platform/mtk-aie/mtk_aie_drv.c:2585:13: warning: variable ‘status’ set but not used [-Wunused-but-set-variable]\n 2585 |         int status;",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d4fa16_bbe70257",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_drv.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 2596,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-10T15:33:31Z",
+      "side": 1,
+      "message": "drivers/media/platform/mtk-aie/mtk_aie_drv.c:2596:15: warning: variable ‘fd_pym_result’ set but not used [-Wunused-but-set-variable]\n 2596 |         void *fd_pym_result[PYM_NUM];",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

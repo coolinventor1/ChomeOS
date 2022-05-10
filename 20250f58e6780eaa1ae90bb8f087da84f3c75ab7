@@ -16,6 +16,23 @@
       "message": "Looks fine to me, adding Dominik",
       "revId": "20250f58e6780eaa1ae90bb8f087da84f3c75ab7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08454f52_0dbd1614",
+        "filename": "drivers/gpu/drm/evdi/evdi_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2022-05-10T21:56:30Z",
+      "side": 1,
+      "message": "This whole section makes me sad.",
+      "revId": "20250f58e6780eaa1ae90bb8f087da84f3c75ab7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

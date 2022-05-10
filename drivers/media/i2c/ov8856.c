@@ -1449,6 +1449,9 @@ struct ov8856 {
 
 	/* True if the device has been identified */
 	bool identified;
+
+	/* True for skipping otp read */
+	bool acpi_skip_otp;
 };
 
 struct ov8856_lane_cfg {
@@ -1707,6 +1710,15 @@ static int ov8856_identify_module(struct ov8856 *ov8856)
 		dev_err(&client->dev, "chip id mismatch: %x!=%x",
 			OV8856_CHIP_ID, val);
 		return -ENXIO;
+	}
+
+	/* If enable ACPI D state, we need to skip OTP Read to avoid Streaming issue
+	 * Since OTP Read will impact MIPI data output
+	 * To skip OTP Read first before finding other solution
+	 */
+	if (ov8856->acpi_skip_otp) {
+		ov8856->identified = true;
+		return 0;
 	}
 
 	ret = ov8856_write_reg(ov8856, OV8856_REG_MODE_SELECT,
@@ -2488,6 +2500,8 @@ static int ov8856_probe(struct i2c_client *client)
 			dev_err(&client->dev, "failed to find sensor: %d", ret);
 			goto probe_power_off;
 		}
+	} else {
+		ov8856->acpi_skip_otp = true;
 	}
 
 	mutex_init(&ov8856->mutex);

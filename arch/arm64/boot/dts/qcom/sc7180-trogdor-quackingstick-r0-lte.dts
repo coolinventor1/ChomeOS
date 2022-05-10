@@ -16,6 +16,10 @@
 	compatible = "google,quackingstick-sku1536", "qcom,sc7180";
 };
 
+&wifi {
+	qcom,ath10k-calibration-variant = "GO_QUACKINGSTICK_LTE";
+};
+
 &ap_sar_sensor {
 	compatible = "semtech,sx9324";
 	semtech,ph0-pin = <3 1 3>;

@@ -2163,7 +2163,7 @@ void acpi_walk_dep_device_list(acpi_handle handle)
 {
 	struct acpi_dep_data *dep, *tmp;
 	struct acpi_device *adev;
-
+	
 	mutex_lock(&acpi_dep_list_lock);
 	list_for_each_entry_safe(dep, tmp, &acpi_dep_list, node) {
 		if (dep->master == handle) {
@@ -2336,6 +2336,9 @@ int __init acpi_scan_init(void)
 	acpi_watchdog_init();
 	acpi_pnp_init();
 	acpi_int340x_thermal_init();
+#ifdef 	CONFIG_ELAN0000
+	acpi_elan0000_init();
+#endif
 	acpi_amba_init();
 	acpi_init_lpit();
 

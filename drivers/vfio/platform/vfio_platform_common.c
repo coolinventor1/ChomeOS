@@ -16,7 +16,7 @@
 #include <linux/types.h>
 #include <linux/uaccess.h>
 #include <linux/vfio.h>
-
+#include <asm/ptrace.h>
 #include "vfio_platform_private.h"
 
 #define DRIVER_VERSION  "0.10"
@@ -230,7 +230,7 @@ static void vfio_platform_release(struct vfio_device *core_vdev)
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 
 	mutex_lock(&driver_lock);
-	pr_info("ramoops, vfio_platform_release");
+	pr_info("vfio_platform_release");
 	if (!(--vdev->refcnt)) {
 		const char *extra_dbg = NULL;
 		int ret;
@@ -310,6 +310,7 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 	unsigned long minsz;
 	if (cmd == VFIO_DEVICE_GET_INFO) {
 		struct vfio_device_info info;
+		pr_info("vfio_platform_ioctl, VFIO_DEVICE_GET_INFO");
 		minsz = offsetofend(struct vfio_device_info, num_irqs);
 
 		if (copy_from_user(&info, (void __user *)arg, minsz))
@@ -329,7 +330,7 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 
 	} else if (cmd == VFIO_DEVICE_GET_REGION_INFO) {
 		struct vfio_region_info info;
-		pr_info("ramoops, vfio_platform_ioctl, VFIO_DEVICE_GET_REGION_INFO");
+		pr_info("vfio_platform_ioctl, VFIO_DEVICE_GET_REGION_INFO");
 		minsz = offsetofend(struct vfio_region_info, offset);
 
 		if (copy_from_user(&info, (void __user *)arg, minsz))
@@ -346,7 +347,7 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 		info.size = vdev->regions[info.index].size;
 		info.flags = vdev->regions[info.index].flags;
 
-		pr_info("ramoops. vfio_platform ioctl, use is %px, kernel is %px, size is %d",(void __user *)arg, &info, minsz);
+		pr_info("vfio_platform ioctl, use is %px, kernel is %px, size is %d",(void __user *)arg, &info, minsz);
 
 		return copy_to_user((void __user *)arg, &info, minsz) ?
 			-EFAULT : 0;
@@ -367,6 +368,8 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 
 		info.flags = vdev->irqs[info.index].flags;
 		info.count = vdev->irqs[info.index].count;
+
+		pr_info("vfio_platform_ioctl, VFIO_DEVICE_GET_IRQ_INFO, irq index is %d", info.index);
 
 		return copy_to_user((void __user *)arg, &info, minsz) ?
 			-EFAULT : 0;
@@ -398,6 +401,7 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 
 		ret = vfio_platform_set_irqs_ioctl(vdev, hdr.flags, hdr.index,
 						   hdr.start, hdr.count, data);
+		pr_info("vfio_platform_ioctl, VFIO_DEVICE_SET_IRQS");
 		mutex_unlock(&vdev->igate);
 		kfree(data);
 
@@ -405,6 +409,18 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 
 	} else if (cmd == VFIO_DEVICE_RESET) {
 		return vfio_platform_call_reset(vdev, NULL);
+		
+	} else if (cmd == VFIO_DEVICE_GET_GSI_INFO) {
+		unsigned int gsi = 0;
+		struct vfio_platform_irq irq = vdev->irqs[0];
+
+		if (copy_from_user(&gsi, (void __user *)arg, 32))
+			return -EFAULT;
+
+		gsi = irq.hwirq;
+		pr_info("vfio_platform_ioctl, VFIO_DEVICE_GET_GSI_INFO, gsi is %d", gsi);
+		return copy_to_user((void __user *)arg, &gsi, 32) ?
+			-EFAULT : 0;
 	}
 
 	return -ENOTTY;

@@ -47,3 +47,7 @@ config DPTF_PCH_FIVR
 	  the module will be called dptf_pch_fivr.
 
 endif
+
+config ELAN0000
+	bool "allow create platform device"
+	default n

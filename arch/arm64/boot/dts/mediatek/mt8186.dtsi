@@ -224,6 +224,18 @@
 		clock-output-names = "clk32k";
 	};
 
+	pmu-a55 {
+		compatible = "arm,cortex-a55-pmu";
+		interrupt-parent = <&gic>;
+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster0>;
+	};
+
+	pmu-a76 {
+		compatible = "arm,cortex-a76-pmu";
+		interrupt-parent = <&gic>;
+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster1>;
+	};
+
 	psci {
 		compatible = "arm,psci-1.0";
 		method = "smc";
@@ -232,10 +244,10 @@
 	timer {
 		compatible = "arm,armv8-timer";
 		interrupt-parent = <&gic>;
-		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_LOW>,
-			     <GIC_PPI 14 IRQ_TYPE_LEVEL_LOW>,
-			     <GIC_PPI 11 IRQ_TYPE_LEVEL_LOW>,
-			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>;
+		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_LOW 0>,
+			     <GIC_PPI 14 IRQ_TYPE_LEVEL_LOW 0>,
+			     <GIC_PPI 11 IRQ_TYPE_LEVEL_LOW 0>,
+			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW 0>;
 	};
 
 	soc {
@@ -246,7 +258,7 @@
 
 		gic: interrupt-controller@c000000 {
 			compatible = "arm,gic-v3";
-			#interrupt-cells = <3>;
+			#interrupt-cells = <4>;
 			#address-cells = <2>;
 			#size-cells = <2>;
 			#redistributor-regions = <1>;
@@ -254,7 +266,7 @@
 			interrupt-controller;
 			reg = <0 0x0c000000 0 0x40000>,
 			      <0 0x0c040000 0 0x200000>;
-			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
 
 			ppi-partitions {
 				ppi_cluster0: interrupt-partition-0 {
@@ -306,7 +318,7 @@
 			#gpio-cells = <2>;
 			gpio-ranges = <&pio 0 0 185>;
 			interrupt-controller;
-			interrupts = <GIC_SPI 186 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 186 IRQ_TYPE_LEVEL_HIGH 0>;
 			#interrupt-cells = <2>;
 		};
 
@@ -517,7 +529,7 @@
 			compatible = "mediatek,mt8186-pwrap", "syscon";
 			reg = <0 0x1000d000 0 0x1000>;
 			reg-names = "pwrap";
-			interrupts = <GIC_SPI 194 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 194 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&infracfg_ao CLK_INFRA_AO_PMIC_AP>,
 				 <&infracfg_ao CLK_INFRA_AO_PMIC_TMR>;
 			clock-names = "spi", "wrap";
@@ -527,7 +539,7 @@
 			compatible = "mediatek,mt8186-timer",
 				     "mediatek,mt6765-timer";
 			reg = <0 0x10017000 0 0x1000>;
-			interrupts = <GIC_SPI 207 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 207 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk13m>;
 		};
 
@@ -536,7 +548,7 @@
 			reg = <0 0x10500000 0 0x40000>,
 			      <0 0x105c0000 0 0x19080>;
 			reg-names = "sram", "cfg";
-			interrupts = <GIC_SPI 205 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 205 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
 
 		nor_flash: spi@11000000 {
@@ -549,7 +561,7 @@
 			clock-names = "spi", "sf", "axi", "axi_s";
 			assigned-clocks = <&topckgen CLK_TOP_SPINOR>;
 			assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D3_D8>;
-			interrupts = <GIC_SPI 293 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 293 IRQ_TYPE_LEVEL_HIGH 0>;
 			status = "disabled";
 		};
 
@@ -565,7 +577,7 @@
 			compatible = "mediatek,mt8186-uart",
 				     "mediatek,mt6577-uart";
 			reg = <0 0x11002000 0 0x1000>;
-			interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>, <&infracfg_ao CLK_INFRA_AO_UART0>;
 			clock-names = "baud", "bus";
 			status = "disabled";
@@ -575,7 +587,7 @@
 			compatible = "mediatek,mt8186-uart",
 				     "mediatek,mt6577-uart";
 			reg = <0 0x11003000 0 0x1000>;
-			interrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>, <&infracfg_ao CLK_INFRA_AO_UART1>;
 			clock-names = "baud", "bus";
 			status = "disabled";
@@ -585,7 +597,7 @@
 			compatible = "mediatek,mt8186-i2c";
 			reg = <0 0x11007000 0 0x1000>,
 			      <0 0x10200100 0 0x100>;
-			interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&imp_iic_wrap CLK_IMP_IIC_WRAP_AP_CLOCK_I2C0>,
 				 <&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 			clock-names = "main", "dma";
@@ -597,7 +609,7 @@
 			compatible = "mediatek,mt8186-i2c";
 			reg = <0 0x11008000 0 0x1000>,
 			      <0 0x10200200 0 0x100>;
-			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&imp_iic_wrap CLK_IMP_IIC_WRAP_AP_CLOCK_I2C1>,
 				 <&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 			clock-names = "main", "dma";
@@ -609,7 +621,7 @@
 			compatible = "mediatek,mt8186-i2c";
 			reg = <0 0x11009000 0 0x1000>,
 			      <0 0x10200300 0 0x180>;
-			interrupts = <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&imp_iic_wrap CLK_IMP_IIC_WRAP_AP_CLOCK_I2C2>,
 				 <&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 			clock-names = "main", "dma";
@@ -621,7 +633,7 @@
 			compatible = "mediatek,mt8186-i2c";
 			reg = <0 0x1100f000 0 0x1000>,
 			      <0 0x10200480 0 0x100>;
-			interrupts = <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&imp_iic_wrap CLK_IMP_IIC_WRAP_AP_CLOCK_I2C3>,
 				 <&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 			clock-names = "main", "dma";
@@ -633,7 +645,7 @@
 			compatible = "mediatek,mt8186-i2c";
 			reg = <0 0x11011000 0 0x1000>,
 			      <0 0x10200580 0 0x180>;
-			interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&imp_iic_wrap CLK_IMP_IIC_WRAP_AP_CLOCK_I2C4>,
 				 <&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 			clock-names = "main", "dma";
@@ -645,7 +657,7 @@
 			compatible = "mediatek,mt8186-i2c";
 			reg = <0 0x11016000 0 0x1000>,
 			      <0 0x10200700 0 0x100>;
-			interrupts = <GIC_SPI 354 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 354 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&imp_iic_wrap CLK_IMP_IIC_WRAP_AP_CLOCK_I2C5>,
 				 <&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 			clock-names = "main", "dma";
@@ -657,7 +669,7 @@
 			compatible = "mediatek,mt8186-i2c";
 			reg = <0 0x1100d000 0 0x1000>,
 			      <0 0x10200800 0 0x100>;
-			interrupts = <GIC_SPI 355 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 355 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&imp_iic_wrap CLK_IMP_IIC_WRAP_AP_CLOCK_I2C6>,
 				 <&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 			clock-names = "main", "dma";
@@ -669,7 +681,7 @@
 			compatible = "mediatek,mt8186-i2c";
 			reg = <0 0x11004000 0 0x1000>,
 			      <0 0x10200900 0 0x180>;
-			interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&imp_iic_wrap CLK_IMP_IIC_WRAP_AP_CLOCK_I2C7>,
 				 <&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 			clock-names = "main", "dma";
@@ -681,7 +693,7 @@
 			compatible = "mediatek,mt8186-i2c";
 			reg = <0 0x11005000 0 0x1000>,
 			      <0 0x10200A80 0 0x180>;
-			interrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&imp_iic_wrap CLK_IMP_IIC_WRAP_AP_CLOCK_I2C8>,
 				 <&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 			clock-names = "main", "dma";
@@ -694,7 +706,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x1100a000 0 0x1000>;
-			interrupts = <GIC_SPI 138 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 138 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_MAINPLL_D5>,
 				 <&topckgen CLK_TOP_SPI>,
 				 <&infracfg_ao CLK_INFRA_AO_SPI0>;
@@ -705,7 +717,7 @@
 		pwm0: pwm@1100e000 {
 			compatible = "mediatek,mt8186-disp-pwm", "mediatek,mt8183-disp-pwm";
 			reg = <0 0x1100e000 0 0x1000>;
-			interrupts = <GIC_SPI 143 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 143 IRQ_TYPE_LEVEL_HIGH 0>;
 			#pwm-cells = <2>;
 			clocks = <&topckgen CLK_TOP_DISP_PWM>,
 				 <&infracfg_ao CLK_INFRA_AO_DISP_PWM>;
@@ -718,7 +730,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x11010000 0 0x1000>;
-			interrupts = <GIC_SPI 139 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 139 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_MAINPLL_D5>,
 				 <&topckgen CLK_TOP_SPI>,
 				 <&infracfg_ao CLK_INFRA_AO_SPI1>;
@@ -731,7 +743,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x11012000 0 0x1000>;
-			interrupts = <GIC_SPI 145 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 145 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_MAINPLL_D5>,
 				 <&topckgen CLK_TOP_SPI>,
 				 <&infracfg_ao CLK_INFRA_AO_SPI2>;
@@ -744,7 +756,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x11013000 0 0x1000>;
-			interrupts = <GIC_SPI 146 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 146 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_MAINPLL_D5>,
 				 <&topckgen CLK_TOP_SPI>,
 				 <&infracfg_ao CLK_INFRA_AO_SPI3>;
@@ -757,7 +769,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x11014000 0 0x1000>;
-			interrupts = <GIC_SPI 116 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 116 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_MAINPLL_D5>,
 				 <&topckgen CLK_TOP_SPI>,
 				 <&infracfg_ao CLK_INFRA_AO_SPI4>;
@@ -770,7 +782,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			reg = <0 0x11015000 0 0x1000>;
-			interrupts = <GIC_SPI 117 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 117 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_MAINPLL_D5>,
 				 <&topckgen CLK_TOP_SPI>,
 				 <&infracfg_ao CLK_INFRA_AO_SPI5>;
@@ -788,7 +800,7 @@
 			compatible = "mediatek,mt8186-uart",
 				     "mediatek,mt6577-uart";
 			reg = <0 0x11018000 0 0x1000>;
-			interrupts = <GIC_SPI 246 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 246 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>, <&infracfg_ao CLK_INFRA_AO_UART2>;
 			clock-names = "baud", "bus";
 			status = "disabled";
@@ -798,7 +810,7 @@
 			compatible = "mediatek,mt8186-i2c";
 			reg = <0 0x11019000 0 0x1000>,
 			      <0 0x10200c00 0 0x180>;
-			interrupts = <GIC_SPI 356 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 356 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&imp_iic_wrap CLK_IMP_IIC_WRAP_AP_CLOCK_I2C9>,
 				 <&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 			clock-names = "main", "dma";
@@ -812,7 +824,7 @@
 			reg = <0 0x11200000 0 0x1000>,
 			      <0 0x11203e00 0 0x0100>;
 			reg-names = "mac", "ippc";
-			interrupts = <GIC_SPI 294 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 294 IRQ_TYPE_LEVEL_HIGH 0>;
 			phys = <&u2port0 PHY_TYPE_USB2>;
 			clocks = <&topckgen CLK_TOP_USB_TOP>,
 				 <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_XHCI>,
@@ -831,7 +843,7 @@
 				     "mediatek,mt8183-mmc";
 			reg = <0 0x11230000 0 0x1000>,
 			      <0 0x11cd0000 0 0x1000>;
-			interrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_MSDC50_0>,
 				 <&infracfg_ao CLK_INFRA_AO_MSDC0>,
 				 <&infracfg_ao CLK_INFRA_AO_MSDC0_SRC>,
@@ -847,7 +859,7 @@
 				     "mediatek,mt8183-mmc";
 			reg = <0 0x11240000 0 0x1000>,
 			      <0 0x11c90000 0 0x1000>;
-			interrupts = <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&topckgen CLK_TOP_MSDC30_1>,
 				 <&infracfg_ao CLK_INFRA_AO_MSDC1>,
 				 <&infracfg_ao CLK_INFRA_AO_MSDC1_SRC>;
@@ -863,7 +875,7 @@
 			reg = <0 0x11280000 0 0x1000>,
 			      <0 0x11283e00 0 0x0100>;
 			reg-names = "mac", "ippc";
-			interrupts = <GIC_SPI 324 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_SPI 324 IRQ_TYPE_LEVEL_HIGH 0>;
 			phys = <&u2port1 PHY_TYPE_USB2>,
 			       <&u3port1 PHY_TYPE_USB3>;
 			clocks = <&infracfg_ao CLK_INFRA_AO_SSUSB_TOP_P1_SYS>,
@@ -943,7 +955,7 @@
 		dpi0: dpi@1400a000 {
 			compatible = "mediatek,mt8186-dpi";
 			reg = <0 0x1400a000 0 0x1000>;
-			interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_LOW>;
+			interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_LOW 0>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
 			clocks = <&topckgen CLK_TOP_DPI>,
 				 <&mmsys CLK_MM_DISP_DPI>,
@@ -953,6 +965,22 @@
 			assigned-clock-parents = <&topckgen CLK_TOP_TVDPLL_D2>;
 			status = "disabled";
 		};
+
+		dsi0: dsi@14013000 {
+			compatible = "mediatek,mt8186-dsi";
+			reg = <0 0x14013000 0 0x1000>;
+			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
+			interrupts = <GIC_SPI 311 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&mmsys CLK_MM_DSI0>,
+				 <&mmsys CLK_MM_DSI0_DSI_CK_DOMAIN>,
+				 <&mipi_tx0>;
+			clock-names = "engine", "digital", "hs";
+			resets = <&mmsys MT8186_MMSYS_SW0_RST_B_DISP_DSI0>;
+			phys = <&mipi_tx0>;
+			phy-names = "dphy";
+			status = "disabled";
+		};
+
 		wpesys: clock-controller@14020000 {
 			compatible = "mediatek,mt8186-wpesys";
 			reg = <0 0x14020000 0 0x1000>;

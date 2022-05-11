@@ -1,0 +1,820 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2022 Google LLC
+ */
+
+/dts-v1/;
+#include "mt8186-corsola.dtsi"
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/input/gpio-keys.h>
+
+/ {
+	dmic_codec: dmic-codec {
+		status = "okay";
+
+		compatible = "dmic-codec";
+		num-channels = <2>;
+		wakeup-delay-ms = <50>;
+	};
+
+	gpio_keys: gpio-keys {
+		status = "okay";
+
+		compatible = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pen_eject>;
+
+		pen_insert: pen-insert {
+			label = "Pen Insert";
+			/* Insert = low, eject = high */
+			gpios = <&pio 18 GPIO_ACTIVE_LOW>;
+			linux,code = <SW_PEN_INSERTED>;
+			linux,input-type = <EV_SW>;
+			wakeup-event-action = <EV_ACT_DEASSERTED>;
+			wakeup-source;
+		};
+	};
+
+	rt1019p: rt1019p {
+		status = "okay";
+
+		compatible = "realtek,rt1019p";
+		pinctrl-names = "default";
+		pinctrl-0 = <&rt1019p_pins_default>;
+		sdb-gpios = <&pio 150 GPIO_ACTIVE_HIGH>;
+		#sound-dai-cells = <0>;
+	};
+};
+
+&btsco {
+	status = "okay";
+};
+
+&cci {
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
+};
+
+&cros_ec {
+	typec {
+		compatible = "google,cros-ec-typec";
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		usb_c0: connector@0 {
+			compatible = "usb-c-connector";
+			reg = <0>;
+			label = "left";
+			power-role = "dual";
+			data-role = "host";
+			try-power-role = "source";
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@1 {
+					reg = <1>;
+
+					typec_port0: endpoint {
+						remote-endpoint = <&ite_typec0>;
+					};
+				};
+			};
+		};
+
+		usb_c1: connector@1 {
+			compatible = "usb-c-connector";
+			reg = <1>;
+			label = "right";
+			power-role = "dual";
+			data-role = "host";
+			try-power-role = "source";
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@1 {
+					reg = <1>;
+
+					typec_port1: endpoint {
+						remote-endpoint = <&ite_typec1>;
+					};
+				};
+			};
+		};
+	};
+};
+
+&cpu0 {
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
+};
+
+&cpu1 {
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
+};
+
+&cpu2 {
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
+};
+
+&cpu3 {
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
+};
+
+&cpu4 {
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
+};
+
+&cpu5 {
+	proc-supply = <&mt6366_vproc12_reg>;
+	sram-supply = <&mt6366_vsram_proc12_reg>;
+};
+
+&cpu6 {
+	proc-supply = <&mt6366_vproc11_reg>;
+	sram-supply = <&mt6366_vsram_proc11_reg>;
+};
+
+&cpu7 {
+	proc-supply = <&mt6366_vproc11_reg>;
+	sram-supply = <&mt6366_vsram_proc11_reg>;
+};
+
+&dpi0 {
+	pinctrl-names = "sleep", "default";
+	pinctrl-0 = <&dpi_pin_default>;
+	pinctrl-1 = <&dpi_pin_func>;
+};
+
+&dpi_out {
+	remote-endpoint = <&it6505_in>;
+};
+
+&dsi_out {
+	remote-endpoint = <&anx7625_in_>;
+};
+
+&i2c0 {
+	clock-frequency = <400000>;
+
+	anx_bridge: anx7625@58 {
+		compatible = "analogix,anx7625";
+		reg = <0x58>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&anx7625_pins>;
+		panel_flags = <1>;
+		enable-gpios = <&pio 96 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 98 GPIO_ACTIVE_HIGH>;
+		vdd10-supply = <&pp1000_edpbrdg>;
+		vdd18-supply = <&pp1800_edpbrdg_dx>;
+		vdd33-supply = <&pp3300_edp_dx>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+
+			anx7625_in_: endpoint {
+				remote-endpoint = <&dsi_out>;
+				data-lanes = <0 1 2 3>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+
+			anx7625_out: endpoint {
+				remote-endpoint = <&panel_in>;
+			};
+		};
+
+		aux-bus {
+			panel: panel {
+				compatible = "auo,b116xw03";
+				power-supply = <&pp3300_disp_x>;
+				backlight = <&backlight_lcd0>;
+
+				port {
+					panel_in: endpoint {
+						remote-endpoint = <&anx7625_out>;
+					};
+				};
+			};
+		};
+	};
+};
+
+&i2c1 {
+	touchscreen: touchscreen@5d {
+		compatible = "goodix,gt7375p";
+		reg = <0x5d>;
+		interrupt-parent = <&pio>;
+		interrupts = <12 IRQ_TYPE_EDGE_FALLING>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&touchscreen_pins>;
+		reset-gpios = <&pio 60 GPIO_ACTIVE_LOW>;
+		vdd-supply = <&pp3300_s3>;
+		status = "okay";
+	};
+};
+
+&i2c2 {
+	pinctrl-0 = <&i2c2_pins &trackpad_pins>;
+
+	touchpad@15 {
+		compatible = "elan,ekth3000";
+		reg = <0x15>;
+		interrupt-parent = <&pio>;
+		interrupts = <11 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		vcc-supply = <&pp3300_s3>;
+		wakeup-source;
+	};
+
+	touchpad@2c {
+		compatible = "hid-over-i2c";
+		reg = <0x2c>;
+		hid-descr-addr = <0x20>;
+		interrupts-extended = <&pio 11 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		vcc-supply = <&pp3300_s3>;
+		wakeup-source;
+	};
+};
+
+&i2c3 {
+	clock-frequency = <100000>;
+
+	it6505dptx: it6505dptx@5c {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		#sound-dai-cells = <0>;
+		compatible = "ite,it6505";
+		status = "okay";
+		interrupt-parent = <&pio>;
+		interrupts = <8 IRQ_TYPE_LEVEL_LOW 8 0>;
+		reg = <0x5c>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&it6505_pins>;
+		ovdd-supply = <&mt6366_vsim2_reg>;
+		pwr18-supply = <&pp1800_dpbrdg_dx>;
+		reset-gpios = <&pio 177 0>;
+		hpd-gpios = <&pio 10 0>;
+		no-laneswap;
+		max-lane-count = <2>;
+		max-dpi-pixel-clock = <150000>;
+
+		port {
+			it6505_in: endpoint {
+				remote-endpoint = <&dpi_out>;
+			};
+		};
+
+		ite_mux0 {
+			compatible = "typec-mode-switch";
+			reg = <0>;
+			accessory;
+
+			port {
+				ite_typec0: endpoint {
+					remote-endpoint = <&typec_port0>;
+				};
+			};
+		};
+
+		ite_mux1 {
+			compatible = "typec-mode-switch";
+			reg = <1>;
+			accessory;
+
+			port {
+				ite_typec1: endpoint {
+					remote-endpoint = <&typec_port1>;
+				};
+			};
+		};
+	};
+};
+
+&i2c5 {
+	rt5682s: rt5682s@1a {
+		compatible = "realtek,rt5682s";
+		reg = <0x1a>;
+		interrupt-parent = <&pio>;
+		interrupts = <17 IRQ_TYPE_EDGE_BOTH>;
+		realtek,jd-src = <1>;
+		AVDD-supply = <&mt6366_vio18_reg>;
+		MICVDD-supply = <&pp3300_z2>;
+		#sound-dai-cells = <0>;
+	};
+};
+
+&keyboard_controller {
+	function-row-physmap = <
+		MATRIX_KEY(0x00, 0x02, 0)	/* T1 */
+		MATRIX_KEY(0x03, 0x02, 0)	/* T2 */
+		MATRIX_KEY(0x02, 0x02, 0)	/* T3 */
+		MATRIX_KEY(0x01, 0x02, 0)	/* T4 */
+		MATRIX_KEY(0x03, 0x04, 0)	/* T5 */
+		MATRIX_KEY(0x02, 0x04, 0)	/* T6 */
+		MATRIX_KEY(0x01, 0x04, 0)	/* T7 */
+		MATRIX_KEY(0x02, 0x09, 0)	/* T8 */
+		MATRIX_KEY(0x01, 0x09, 0)	/* T9 */
+		MATRIX_KEY(0x00, 0x04, 0)	/* T10 */
+	>;
+
+	linux,keymap = <
+		MATRIX_KEY(0x00, 0x02, KEY_BACK)
+		MATRIX_KEY(0x03, 0x02, KEY_REFRESH)
+		MATRIX_KEY(0x02, 0x02, KEY_ZOOM)
+		MATRIX_KEY(0x01, 0x02, KEY_SCALE)
+		MATRIX_KEY(0x03, 0x04, KEY_BRIGHTNESSDOWN)
+		MATRIX_KEY(0x02, 0x04, KEY_BRIGHTNESSUP)
+		MATRIX_KEY(0x01, 0x04, KEY_MICMUTE)
+		MATRIX_KEY(0x02, 0x09, KEY_MUTE)
+		MATRIX_KEY(0x01, 0x09, KEY_VOLUMEDOWN)
+		MATRIX_KEY(0x00, 0x04, KEY_VOLUMEUP)
+		CROS_STD_MAIN_KEYMAP
+	>;
+};
+
+&mfg0 {
+	domain-supply = <&mt6366_vgpu_reg>;
+};
+
+&mmc0 {
+	vmmc-supply = <&mt6366_vemc_reg>;
+	vqmmc-supply = <&mt6366_vio18_reg>;
+};
+
+&mmc1_pins_default {
+	pins_clk {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+
+	pins_cmd_dat {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+};
+
+&mmc1_pins_uhs {
+	pins_clk {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+
+	pins_cmd_dat {
+		drive-strength = <MTK_DRIVE_8mA>;
+	};
+};
+
+&pio {
+	dpi_pin_default: dpi_pin_default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO103__FUNC_GPIO103>,
+				 <PINMUX_GPIO104__FUNC_GPIO104>,
+				 <PINMUX_GPIO105__FUNC_GPIO105>,
+				 <PINMUX_GPIO106__FUNC_GPIO106>,
+				 <PINMUX_GPIO107__FUNC_GPIO107>,
+				 <PINMUX_GPIO108__FUNC_GPIO108>,
+				 <PINMUX_GPIO109__FUNC_GPIO109>,
+				 <PINMUX_GPIO110__FUNC_GPIO110>,
+				 <PINMUX_GPIO111__FUNC_GPIO111>,
+				 <PINMUX_GPIO112__FUNC_GPIO112>,
+				 <PINMUX_GPIO113__FUNC_GPIO113>,
+				 <PINMUX_GPIO114__FUNC_GPIO114>,
+				 <PINMUX_GPIO101__FUNC_GPIO101>,
+				 <PINMUX_GPIO100__FUNC_GPIO100>,
+				 <PINMUX_GPIO102__FUNC_GPIO102>,
+				 <PINMUX_GPIO99__FUNC_GPIO99>;
+			drive-strength = <MTK_DRIVE_10mA>;
+			output-low;
+		};
+	};
+
+	dpi_pin_func: dpi_pin_func {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO103__FUNC_DPI_DATA0>,
+				 <PINMUX_GPIO104__FUNC_DPI_DATA1>,
+				 <PINMUX_GPIO105__FUNC_DPI_DATA2>,
+				 <PINMUX_GPIO106__FUNC_DPI_DATA3>,
+				 <PINMUX_GPIO107__FUNC_DPI_DATA4>,
+				 <PINMUX_GPIO108__FUNC_DPI_DATA5>,
+				 <PINMUX_GPIO109__FUNC_DPI_DATA6>,
+				 <PINMUX_GPIO110__FUNC_DPI_DATA7>,
+				 <PINMUX_GPIO111__FUNC_DPI_DATA8>,
+				 <PINMUX_GPIO112__FUNC_DPI_DATA9>,
+				 <PINMUX_GPIO113__FUNC_DPI_DATA10>,
+				 <PINMUX_GPIO114__FUNC_DPI_DATA11>,
+				 <PINMUX_GPIO101__FUNC_DPI_HSYNC>,
+				 <PINMUX_GPIO100__FUNC_DPI_VSYNC>,
+				 <PINMUX_GPIO102__FUNC_DPI_DE>,
+				 <PINMUX_GPIO99__FUNC_DPI_PCLK>;
+			drive-strength = <MTK_DRIVE_10mA>;
+		};
+	};
+
+	it6505_pins: it6505_pins {
+		pins_hpd {
+			pinmux = <PINMUX_GPIO10__FUNC_GPIO10>;
+			input-enable;
+			bias-pull-up;
+		};
+
+		pins_int {
+			pinmux = <PINMUX_GPIO8__FUNC_GPIO8>;
+			input-enable;
+			bias-pull-up;
+		};
+
+		pins_reset {
+			pinmux = <PINMUX_GPIO177__FUNC_GPIO177>;
+			output-low;
+			bias-pull-up;
+		};
+	};
+
+	pen_eject: peneject {
+		pen_eject {
+			pinmux = <PINMUX_GPIO18__FUNC_GPIO18>;
+			input-enable;
+			/* External pull-up. */
+			bias-disable;
+		};
+	};
+};
+
+&pmic {
+	mt6366regulator: mt6366regulator {
+		compatible = "mediatek,mt6366-regulator",
+			     "mediatek,mt6358-regulator";
+
+		mt6366_vdram1_reg: buck_vdram1 {
+			regulator-name = "vdram1";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <2087500>;
+			regulator-ramp-delay = <12500>;
+			regulator-enable-ramp-delay = <0>;
+			regulator-always-on;
+			regulator-allowed-modes = <0 1>;
+		};
+
+		mt6366_vcore_reg: buck_vcore {
+			regulator-name = "vcore";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <1293750>;
+			regulator-ramp-delay = <6250>;
+			regulator-enable-ramp-delay = <200>;
+			regulator-always-on;
+			regulator-allowed-modes = <0 1>;
+		};
+
+		mt6366_vpa_reg: buck_vpa {
+			regulator-name = "vpa";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <3650000>;
+			regulator-ramp-delay = <50000>;
+			regulator-enable-ramp-delay = <250>;
+			regulator-allowed-modes = <0 1>;
+		};
+
+		mt6366_vproc11_reg: buck_vproc11 {
+			regulator-name = "vproc11";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <1293750>;
+			regulator-ramp-delay = <6250>;
+			regulator-enable-ramp-delay = <200>;
+			regulator-always-on;
+			regulator-allowed-modes = <0 1>;
+		};
+
+		mt6366_vproc12_reg: buck_vproc12 {
+			regulator-name = "vproc12";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <1293750>;
+			regulator-ramp-delay = <6250>;
+			regulator-enable-ramp-delay = <200>;
+			regulator-always-on;
+			regulator-allowed-modes = <0 1>;
+		};
+
+		mt6366_vgpu_reg: buck_vgpu {
+			regulator-name = "vgpu";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <1293750>;
+			regulator-ramp-delay = <6250>;
+			regulator-enable-ramp-delay = <200>;
+			regulator-allowed-modes = <0 1>;
+		};
+
+		mt6366_vs2_reg: buck_vs2 {
+			regulator-name = "vs2";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <2087500>;
+			regulator-ramp-delay = <12500>;
+			regulator-enable-ramp-delay = <0>;
+			regulator-always-on;
+		};
+
+		mt6366_vmodem_reg: buck_vmodem {
+			regulator-name = "vmodem";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <1293750>;
+			regulator-ramp-delay = <6250>;
+			regulator-enable-ramp-delay = <900>;
+			regulator-always-on;
+			regulator-allowed-modes = <0 1>;
+		};
+
+		mt6366_vs1_reg: buck_vs1 {
+			regulator-name = "vs1";
+			regulator-min-microvolt = <1000000>;
+			regulator-max-microvolt = <2587500>;
+			regulator-ramp-delay = <12500>;
+			regulator-enable-ramp-delay = <0>;
+			regulator-always-on;
+		};
+
+		mt6366_vdram2_reg: ldo_vdram2 {
+			regulator-name = "vdram2";
+			regulator-min-microvolt = <600000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-enable-ramp-delay = <3300>;
+			regulator-always-on;
+		};
+
+		mt6366_vsim1_reg: ldo_vsim1 {
+			regulator-name = "vsim1";
+			regulator-min-microvolt = <1700000>;
+			regulator-max-microvolt = <3100000>;
+			regulator-enable-ramp-delay = <540>;
+		};
+
+		mt6366_vibr_reg: ldo_vibr {
+			regulator-name = "vibr";
+			regulator-min-microvolt = <1200000>;
+			regulator-max-microvolt = <3300000>;
+			regulator-enable-ramp-delay = <60>;
+		};
+
+		mt6366_vrf12_reg: ldo_vrf12 {
+			compatible = "regulator-fixed";
+			regulator-name = "vrf12";
+			regulator-min-microvolt = <1200000>;
+			regulator-max-microvolt = <1200000>;
+			regulator-enable-ramp-delay = <120>;
+		};
+
+		mt6366_vio18_reg: ldo_vio18 {
+			compatible = "regulator-fixed";
+			regulator-name = "vio18";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-enable-ramp-delay = <2700>;
+			regulator-always-on;
+		};
+
+		mt6366_vusb_reg: ldo_vusb {
+			regulator-name = "vusb";
+			regulator-min-microvolt = <3000000>;
+			regulator-max-microvolt = <3100000>;
+			regulator-enable-ramp-delay = <270>;
+			regulator-always-on;
+		};
+
+		mt6366_vcamio_reg: ldo_vcamio {
+			compatible = "regulator-fixed";
+			regulator-name = "vcamio";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-enable-ramp-delay = <325>;
+		};
+
+		mt6366_vcamd_reg: ldo_vcamd {
+			regulator-name = "vcamd";
+			regulator-min-microvolt = <900000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-enable-ramp-delay = <325>;
+		};
+
+		mt6366_vcn18_reg: ldo_vcn18 {
+			compatible = "regulator-fixed";
+			regulator-name = "vcn18";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-enable-ramp-delay = <270>;
+		};
+
+		mt6366_vfe28_reg: ldo_vfe28 {
+			compatible = "regulator-fixed";
+			regulator-name = "vfe28";
+			regulator-min-microvolt = <2800000>;
+			regulator-max-microvolt = <2800000>;
+			regulator-enable-ramp-delay = <270>;
+		};
+
+		mt6366_vsram_proc11_reg: ldo_vsram_proc11 {
+			regulator-name = "vsram_proc11";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <1293750>;
+			regulator-ramp-delay = <6250>;
+			regulator-enable-ramp-delay = <240>;
+			regulator-always-on;
+		};
+
+		mt6366_vcn28_reg: ldo_vcn28 {
+			compatible = "regulator-fixed";
+			regulator-name = "vcn28";
+			regulator-min-microvolt = <2800000>;
+			regulator-max-microvolt = <2800000>;
+			regulator-enable-ramp-delay = <270>;
+		};
+
+		mt6366_vsram_others_reg: ldo_vsram_others {
+			regulator-name = "vsram_others";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <1293750>;
+			regulator-ramp-delay = <6250>;
+			regulator-enable-ramp-delay = <240>;
+			regulator-always-on;
+		};
+
+		mt6366_vsram_gpu_reg: ldo_vsram_gpu {
+			regulator-name = "vsram_gpu";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <1293750>;
+			regulator-ramp-delay = <6250>;
+			regulator-enable-ramp-delay = <240>;
+		};
+
+		mt6366_vxo22_reg: ldo_vxo22 {
+			compatible = "regulator-fixed";
+			regulator-name = "vxo22";
+			regulator-min-microvolt = <2200000>;
+			regulator-max-microvolt = <2200000>;
+			regulator-enable-ramp-delay = <120>;
+			regulator-always-on;
+		};
+
+		mt6366_vefuse_reg: ldo_vefuse {
+			regulator-name = "vefuse";
+			regulator-min-microvolt = <1700000>;
+			regulator-max-microvolt = <1900000>;
+			regulator-enable-ramp-delay = <270>;
+		};
+
+		mt6366_vaux18_reg: ldo_vaux18 {
+			compatible = "regulator-fixed";
+			regulator-name = "vaux18";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-enable-ramp-delay = <270>;
+		};
+
+		mt6366_vmch_reg: ldo_vmch {
+			regulator-name = "vmch";
+			regulator-min-microvolt = <2900000>;
+			regulator-max-microvolt = <3300000>;
+			regulator-enable-ramp-delay = <60>;
+		};
+
+		mt6366_vbif28_reg: ldo_vbif28 {
+			compatible = "regulator-fixed";
+			regulator-name = "vbif28";
+			regulator-min-microvolt = <2800000>;
+			regulator-max-microvolt = <2800000>;
+			regulator-enable-ramp-delay = <270>;
+		};
+
+		mt6366_vsram_proc12_reg: ldo_vsram_proc12 {
+			regulator-name = "vsram_proc12";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <1293750>;
+			regulator-ramp-delay = <6250>;
+			regulator-enable-ramp-delay = <240>;
+			regulator-always-on;
+		};
+
+		mt6366_vcama1_reg: ldo_vcama1 {
+			regulator-name = "vcama1";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <3000000>;
+			regulator-enable-ramp-delay = <325>;
+		};
+
+		mt6366_vemc_reg: ldo_vemc {
+			regulator-name = "vemc";
+			regulator-min-microvolt = <2900000>;
+			regulator-max-microvolt = <3000000>;
+			regulator-enable-ramp-delay = <60>;
+		};
+
+		mt6366_vio28_reg: ldo_vio28 {
+			compatible = "regulator-fixed";
+			regulator-name = "vio28";
+			regulator-min-microvolt = <2800000>;
+			regulator-max-microvolt = <2800000>;
+			regulator-enable-ramp-delay = <270>;
+		};
+
+		mt6366_va12_reg: ldo_va12 {
+			compatible = "regulator-fixed";
+			regulator-name = "va12";
+			regulator-min-microvolt = <1200000>;
+			regulator-max-microvolt = <1200000>;
+			regulator-enable-ramp-delay = <270>;
+			regulator-always-on;
+		};
+
+		mt6366_vrf18_reg: ldo_vrf18 {
+			compatible = "regulator-fixed";
+			regulator-name = "vrf18";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-enable-ramp-delay = <120>;
+		};
+
+		mt6366_vcn33_bt_reg: ldo_vcn33_bt {
+			regulator-name = "vcn33_bt";
+			regulator-min-microvolt = <3300000>;
+			regulator-max-microvolt = <3500000>;
+			regulator-enable-ramp-delay = <270>;
+		};
+
+		mt6366_vcn33_wifi_reg: ldo_vcn33_wifi {
+			regulator-name = "vcn33_wifi";
+			regulator-min-microvolt = <3300000>;
+			regulator-max-microvolt = <3500000>;
+			regulator-enable-ramp-delay = <270>;
+		};
+
+		mt6366_vcama2_reg: ldo_vcama2 {
+			regulator-name = "vcama2";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <3000000>;
+			regulator-enable-ramp-delay = <325>;
+		};
+
+		mt6366_vmc_reg: ldo_vmc {
+			regulator-name = "vmc";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-enable-ramp-delay = <60>;
+		};
+
+		mt6366_vldo28_reg: ldo_vldo28 {
+			regulator-name = "vldo28";
+			regulator-min-microvolt = <2800000>;
+			regulator-max-microvolt = <3000000>;
+			regulator-enable-ramp-delay = <270>;
+		};
+
+		mt6366_vaud28_reg: ldo_vaud28 {
+			compatible = "regulator-fixed";
+			regulator-name = "vaud28";
+			regulator-min-microvolt = <2800000>;
+			regulator-max-microvolt = <2800000>;
+			regulator-enable-ramp-delay = <270>;
+		};
+
+		mt6366_vsim2_reg: ldo_vsim2 {
+			regulator-name = "vsim2";
+			regulator-min-microvolt = <2700000>;
+			regulator-max-microvolt = <2700000>;
+			regulator-enable-ramp-delay = <540>;
+		};
+
+		mt6366_vcore_sshub_reg: buck_vcore_sshub {
+			regulator-name = "vcore_sshub";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <1293750>;
+		};
+
+		mt6366_vsram_others_sshub_reg: ldo_vsram_others_sshub {
+			regulator-name = "vsram_others_sshub";
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <1293750>;
+		};
+	};
+};
+
+&sound {
+	status = "okay";
+
+	compatible = "mediatek,mt8186-mt6366-rt1019-rt5682s-sound";
+	mediatek,adsp = <&adsp>;
+
+	playback-codecs {
+		sound-dai = <&it6505dptx>,<&rt1019p>;
+	};
+
+	headset-codec {
+		sound-dai = <&rt5682s>;
+	};
+};

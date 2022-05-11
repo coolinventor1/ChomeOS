@@ -3131,10 +3131,14 @@ irqreturn_t xhci_irq(struct usb_hcd *hcd)
 		if (event_loop++ < TRBS_PER_SEGMENT / 2)
 			continue;
 		xhci_update_erst_dequeue(xhci, event_ring_deq);
+<<<<<<< HEAD   (2ee404 FROMGIT: drm/mediatek: Add lut diff flag for new gamma hardw)
 
 		/* ring is half-full, force isoc trbs to interrupt more often */
 		if (xhci->isoc_bei_interval > AVOID_BEI_INTERVAL_MIN)
 			xhci->isoc_bei_interval = xhci->isoc_bei_interval / 2;
+=======
+		event_ring_deq = xhci->event_ring->dequeue;
+>>>>>>> BRANCH (f40e35 Linux 5.10.114)
 
 		event_loop = 0;
 	}

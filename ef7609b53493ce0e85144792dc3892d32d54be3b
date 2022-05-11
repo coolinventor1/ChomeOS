@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecaf9532_971676f7",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-05-11T03:04:22Z",
+      "side": 1,
+      "message": "Just curious: any reason not to use 34?",
+      "range": {
+        "startLine": 898,
+        "startChar": 42,
+        "endLine": 898,
+        "endChar": 73
+      },
+      "revId": "ef7609b53493ce0e85144792dc3892d32d54be3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aacbd52_d17f947e",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-05-11T03:04:22Z",
+      "side": 1,
+      "message": "Ditto. 0x0103?",
+      "range": {
+        "startLine": 1736,
+        "startChar": 28,
+        "endLine": 1736,
+        "endChar": 35
+      },
+      "revId": "ef7609b53493ce0e85144792dc3892d32d54be3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

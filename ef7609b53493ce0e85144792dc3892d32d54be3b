@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae92dffd_889319c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-11T09:10:27Z",
+      "side": 1,
+      "message": "just sending a fast message as I go through my mail today.\n\n",
+      "revId": "ef7609b53493ce0e85144792dc3892d32d54be3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecaf9532_971676f7",
@@ -26,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba8da877_82aa0cf1",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-11T09:10:27Z",
+      "side": 1,
+      "message": "it is already used upstream:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/include/uapi/linux/v4l2-controls.h#n1009",
+      "parentUuid": "ecaf9532_971676f7",
+      "range": {
+        "startLine": 898,
+        "startChar": 42,
+        "endLine": 898,
+        "endChar": 73
+      },
+      "revId": "ef7609b53493ce0e85144792dc3892d32d54be3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7aacbd52_d17f947e",
         "filename": "include/uapi/linux/videodev2.h",
         "patchSetId": 1
@@ -37,6 +78,30 @@
       "writtenOn": "2022-05-11T03:04:22Z",
       "side": 1,
       "message": "Ditto. 0x0103?",
+      "range": {
+        "startLine": 1736,
+        "startChar": 28,
+        "endLine": 1736,
+        "endChar": 35
+      },
+      "revId": "ef7609b53493ce0e85144792dc3892d32d54be3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099cf491_6bec372a",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-11T09:10:27Z",
+      "side": 1,
+      "message": "0x103-\u003e0x105 are burnt somewhere else \n0x106 was used by a developer with excellent taste of shirts\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/include/uapi/linux/videodev2.h?id\u003dd1dc49370f8371b00e682ac409aa1987ce641e93",
+      "parentUuid": "7aacbd52_d17f947e",
       "range": {
         "startLine": 1736,
         "startChar": 28,

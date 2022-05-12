@@ -133,7 +133,7 @@
 
 		aux-bus {
 			panel: panel {
-				compatible = "innolux,n140hca-eac";
+				compatible = "edp-panel";
 				power-supply = <&pp3300_disp_x>;
 				backlight = <&backlight_lcd0>;
 

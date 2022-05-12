@@ -900,6 +900,10 @@ static void init_amd_zn(struct cpuinfo_x86 *c)
 	 */
 	if (!cpu_has(c, X86_FEATURE_HYPERVISOR) && !cpu_has(c, X86_FEATURE_CPB))
 		set_cpu_cap(c, X86_FEATURE_CPB);
+
+	if (c->x86 == 0x17 &&
+	    c->x86_model >= 0xa0 && c->x86_model < 0xb0)
+		set_cpu_cap(c, X86_FEATURE_CPPC);
 }
 
 static void init_amd(struct cpuinfo_x86 *c)

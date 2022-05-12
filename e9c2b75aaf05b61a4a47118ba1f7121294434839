@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76b69ab5_cd8a1ce7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-05-12T16:59:06Z",
+      "side": 1,
+      "message": "Merge notes for 5.4.193\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ninclude/sound/pcm.h\n\nIncoming patch 1:\na7f97ac4ce07 tiwai@suse.de             2022-05-10  ALSA: pcm: Fix potential AB/BA lock with buffer_mutex and mmap_lock\nIncoming patch 2:\n4797e5a07be4 tiwai@suse.de             2022-05-10  ALSA: pcm: Fix races among concurrent hw_params and hw_free calls\n\nconflicts with\na7320f2e4cfc tiwai@suse.de             2020-02-15  UPSTREAM: ALSA: pcm: Add the support for sync-stop operation\n\n\nBut they don\u0027t conflict other than be adjoining, so merge incoming stable with existing patch.\n\n\n\n\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nsound/core/pcm_native.c\n\nIncoming patch 1:\na7f97ac4ce07 tiwai@suse.de             2022-05-10  ALSA: pcm: Fix potential AB/BA lock with buffer_mutex and mmap_lock\npatch_analysis a7f97ac4ce07 sound/core/pcm_native.c 1\n\nIncoming patch 2:\ne92129afb72e tiwai@suse.de             2022-05-10  ALSA: pcm: Fix races among concurrent prepare and hw_params/hw_free calls\n\nIncoming patch 3:\n4797e5a07be4 tiwai@suse.de             2022-05-10  ALSA: pcm: Fix races among concurrent hw_params and hw_free calls\n\n\nfirst set conflicts with:\nb7b1480cdadf rafael.j.wysocki@intel... 2020-10-20  UPSTREAM: sound: Call cpu_latency_qos_*() instead of pm_qos_*()\nupstream and ours basically same just different function is called. upstream changes a return\nto set err\u003d0 and fall through, so let\u0027s do same on chromeos side.\n\n\nsecond set conflicts with:\n92f0efce7fcd tiwai@suse.de             2020-02-16  UPSTREAM: ALSA: pcm: Introduce managed buffer allocation mode\nbut it\u0027s the same code mostly except with addition of snd_pcm_lib_free_pages on our side. upstream stable\njust puts this error path in conditional, so do that with chromeos side as the resolution.\n\n\nthird set conflics with:\n989b6d07b789 tiwai@suse.de             2020-02-20  UPSTREAM: ALSA: pcm: Fix memory leak at closing a stream without hw_free\nincoming stable moves the atomic read further up, and then just checks the results here, so change\nour side to do the same. conflict arose because this mentioned conflicting patch changed the two lines\nthat are doing the free, but we\u0027ll leave those as-is.\n\n\nfourth set conflict with:\nb7b1480cdadf rafael.j.wysocki@intel... 2020-10-20  UPSTREAM: sound: Call cpu_latency_qos_*() instead of pm_qos_*()\nwhich just changed pm_qos_remove_request -\u003e cpu_latency_qos_remove_request\nand otherwise this section just adds in the unlock: section, so keep chromeOS and add in the same\ncode that incoming stable added.\n",
+      "revId": "e9c2b75aaf05b61a4a47118ba1f7121294434839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

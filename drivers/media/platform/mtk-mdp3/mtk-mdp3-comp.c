@@ -673,8 +673,8 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 	}
 
 	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
-		if (IS_ERR(comp->clks[i]))
-			break;
+		if (IS_ERR_OR_NULL(comp->clks[i]))
+			continue;
 		err = clk_prepare_enable(comp->clks[i]);
 		if (err)
 			dev_err(dev,
@@ -688,8 +688,8 @@ void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp)
 	int i;
 
 	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
-		if (IS_ERR(comp->clks[i]))
-			break;
+		if (IS_ERR_OR_NULL(comp->clks[i]))
+			continue;
 		clk_disable_unprepare(comp->clks[i]);
 	}
 
@@ -985,4 +985,3 @@ int mdp_comp_ctx_init(struct mdp_dev *mdp, struct mdp_comp_ctx *ctx,
 		ctx->outputs[i] = &frame->outputs[param->outputs[i]];
 	return 0;
 }
-

@@ -638,9 +638,9 @@ EXPORT_SYMBOL_GPL(mtk_mutex_enable);
 
 int mtk_mutex_enable_by_cmdq(struct mtk_mutex *mutex, void *pkt)
 {
-#if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
 						 mutex[mutex->id]);
+#if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	struct cmdq_pkt *cmdq_pkt = (struct cmdq_pkt *)pkt;
 
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);

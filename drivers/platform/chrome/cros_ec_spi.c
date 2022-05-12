@@ -12,6 +12,7 @@
 #include <linux/platform_device.h>
 #include <linux/slab.h>
 #include <linux/spi/spi.h>
+#include <linux/suspend.h>
 #include <uapi/linux/sched/types.h>
 
 #include "cros_ec.h"
@@ -797,15 +798,23 @@ static int cros_ec_spi_remove(struct spi_device *spi)
 static int cros_ec_spi_suspend(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_SUSPEND :
+		    HOST_SLEEP_EVENT_S0IX_SUSPEND;
 
-	return cros_ec_suspend(ec_dev);
+	return cros_ec_suspend(ec_dev, sleep_event);
 }
 
 static int cros_ec_spi_resume(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_RESUME :
+		    HOST_SLEEP_EVENT_S0IX_RESUME;
 
-	return cros_ec_resume(ec_dev);
+	return cros_ec_resume(ec_dev, sleep_event);
 }
 #endif
 

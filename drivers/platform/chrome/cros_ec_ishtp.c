@@ -10,6 +10,7 @@
 #include <linux/delay.h>
 #include <linux/module.h>
 #include <linux/pci.h>
+#include <linux/suspend.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/intel-ish-client-if.h>
@@ -747,8 +748,12 @@ static int __maybe_unused cros_ec_ishtp_suspend(struct device *device)
 	struct ishtp_cl_device *cl_device = ishtp_dev_to_cl_device(device);
 	struct ishtp_cl	*cros_ish_cl = ishtp_get_drvdata(cl_device);
 	struct ishtp_cl_data *client_data = ishtp_get_client_data(cros_ish_cl);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_SUSPEND :
+			HOST_SLEEP_EVENT_S0IX_SUSPEND;
 
-	return cros_ec_suspend(client_data->ec_dev);
+	return cros_ec_suspend(client_data->ec_dev, sleep_event);
 }
 
 /**
@@ -762,8 +767,12 @@ static int __maybe_unused cros_ec_ishtp_resume(struct device *device)
 	struct ishtp_cl_device *cl_device = ishtp_dev_to_cl_device(device);
 	struct ishtp_cl	*cros_ish_cl = ishtp_get_drvdata(cl_device);
 	struct ishtp_cl_data *client_data = ishtp_get_client_data(cros_ish_cl);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_RESUME :
+			HOST_SLEEP_EVENT_S0IX_RESUME;
 
-	return cros_ec_resume(client_data->ec_dev);
+	return cros_ec_resume(client_data->ec_dev, sleep_event);
 }
 
 static SIMPLE_DEV_PM_OPS(cros_ec_ishtp_pm_ops, cros_ec_ishtp_suspend,

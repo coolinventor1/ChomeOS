@@ -300,15 +300,11 @@ EXPORT_SYMBOL(cros_ec_unregister);
  *
  * Return: 0 on success or negative error code.
  */
-int cros_ec_suspend(struct cros_ec_device *ec_dev)
+int cros_ec_suspend(struct cros_ec_device *ec_dev,
+		    enum host_sleep_event sleep_event)
 {
 	struct device *dev = ec_dev->dev;
 	int ret;
-	u8 sleep_event;
-
-	sleep_event = (!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
-		      HOST_SLEEP_EVENT_S3_SUSPEND :
-		      HOST_SLEEP_EVENT_S0IX_SUSPEND;
 
 	ret = cros_ec_sleep_event(ec_dev, sleep_event);
 	if (ret < 0)
@@ -342,17 +338,13 @@ static void cros_ec_report_events_during_suspend(struct cros_ec_device *ec_dev)
  *
  * Return: 0 on success or negative error code.
  */
-int cros_ec_resume(struct cros_ec_device *ec_dev)
+int cros_ec_resume(struct cros_ec_device *ec_dev,
+		   enum host_sleep_event sleep_event)
 {
 	int ret;
-	u8 sleep_event;
 
 	ec_dev->suspended = false;
 	enable_irq(ec_dev->irq);
-
-	sleep_event = (!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
-		      HOST_SLEEP_EVENT_S3_RESUME :
-		      HOST_SLEEP_EVENT_S0IX_RESUME;
 
 	ret = cros_ec_sleep_event(ec_dev, sleep_event);
 	if (ret < 0)

@@ -72,7 +72,7 @@ static struct platform_device *__get_pdev_by_id(struct platform_device *pdev,
 	if (!pdev)
 		return NULL;
 
-	if ((id < MDP_INFRA_MMSYS) || (id >= MDP_INFRA_MAX)) {
+	if (id < MDP_INFRA_MMSYS || id >= MDP_INFRA_MAX) {
 		dev_err(&pdev->dev, "Illegal infra id %d\n", id);
 		return NULL;
 	}
@@ -285,6 +285,7 @@ static int mdp_probe(struct platform_device *pdev)
 		ret = PTR_ERR(mdp->cmdq_clt);
 		goto err_put_scp;
 	}
+	mdp->cmdq_clt->client.rx_callback = mdp_handle_cmdq_callback;
 
 	init_waitqueue_head(&mdp->callback_wq);
 	ida_init(&mdp->mdp_ida);

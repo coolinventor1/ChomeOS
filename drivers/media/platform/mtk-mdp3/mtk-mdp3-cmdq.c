@@ -9,7 +9,7 @@
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-m2m.h"
-
+#include <linux/mailbox_controller.h>
 #include "mtk-mdp3-debug.h"
 
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
@@ -325,20 +325,23 @@ static void mdp_auto_release_work(struct work_struct *work)
 
 	atomic_dec(&mdp->job_count);
 	wake_up(&mdp->callback_wq);
+	cmdq_pkt_destroy(cb_param->pkt);
 }
 
-static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
+void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 {
 	struct mdp_cmdq_cb_param *cb_param;
+	struct cmdq_cb_data *data;
 	struct mdp_dev *mdp;
 	struct device *dev;
 
-	if (!data.data) {
+	if (!mssg) {
 		pr_info("%s:no callback data\n", __func__);
 		return;
 	}
 
-	cb_param = (struct mdp_cmdq_cb_param *)data.data;
+	data = (struct cmdq_cb_data *)mssg;
+	cb_param = (struct mdp_cmdq_cb_param *)data->data;
 	mdp = cb_param->mdp;
 	dev = &mdp->pdev->dev;
 
@@ -346,7 +349,7 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 		mdp_m2m_job_finish(cb_param->mdp_ctx);
 
 #ifdef MDP_DEBUG
-		if (data.sta < 0) {
+		if (data->sta < 0) {
 				struct mdp_func_struct *p_func = mdp_get_func();
 
 				p_func->mdp_dump_mmsys_config();
@@ -357,12 +360,11 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	if (cb_param->user_cmdq_cb) {
 		struct cmdq_cb_data user_cb_data;
 
-		user_cb_data.sta = data.sta;
+		user_cb_data.sta = data->sta;
 		user_cb_data.data = cb_param->user_cb_data;
 		cb_param->user_cmdq_cb(user_cb_data);
 	}
 
-	cmdq_pkt_destroy(cb_param->pkt);
 	INIT_WORK(&cb_param->auto_release_work, mdp_auto_release_work);
 	if (!queue_work(mdp->clock_wq, &cb_param->auto_release_work)) {
 		dev_err(dev, "%s:queue_work fail!\n", __func__);
@@ -375,6 +377,7 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 
 		atomic_dec(&mdp->job_count);
 		wake_up(&mdp->callback_wq);
+		cmdq_pkt_destroy(cb_param->pkt);
 	}
 }
 
@@ -437,6 +440,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		dev_err(dev, "mdp_path_config error\n");
 		goto err_destroy_pkt;
 	}
+	cmdq_pkt_finalize(cmd.pkt);
 
 	cb_param = kzalloc(sizeof(*cb_param), GFP_KERNEL);
 	if (!cb_param) {
@@ -461,15 +465,18 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	cb_param->comps = comps;
 	cb_param->num_comps = param->config->num_components;
 	cb_param->mdp_ctx = param->mdp_ctx;
+	cmd.pkt->async_cb.data = (void *)cb_param;
 
-	cmdq_pkt_finalize(cmd.pkt);
-	ret = cmdq_pkt_flush_async(cmd.pkt,
-				   mdp_handle_cmdq_callback,
-				   (void *)cb_param);
-	if (ret) {
-		dev_err(dev, "cmdq_pkt_flush_async fail!\n");
+	dma_sync_single_for_device(mdp->cmdq_clt->chan->mbox->dev,
+				   cmd.pkt->pa_base, cmd.pkt->cmd_buf_size,
+				   DMA_TO_DEVICE);
+	ret = mbox_send_message(mdp->cmdq_clt->chan, cmd.pkt);
+	if (ret < 0) {
+		dev_err(dev, "mbox send message fail %d!\n", ret);
 		goto err_clock_off;
 	}
+	mbox_client_txdone(mdp->cmdq_clt->chan, 0);
+
 	kfree(path);
 	return 0;
 

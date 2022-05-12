@@ -519,20 +519,76 @@ MODULE_DEVICE_TABLE(dmi, cros_ec_lpc_dmi_table);
 static int cros_ec_lpc_suspend(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_SUSPEND :
+			HOST_SLEEP_EVENT_S0IX_SUSPEND;
 
-	return cros_ec_suspend(ec_dev);
+	return cros_ec_suspend(ec_dev, sleep_event);
+}
+
+static int cros_ec_lpc_prepare_suspend(struct device *dev)
+{
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_PREPARE_SUSPEND :
+			HOST_SLEEP_EVENT_S0IX_PREPARE_SUSPEND;
+
+	return cros_ec_suspend(ec_dev, sleep_event);
+}
+
+static int cros_ec_lpc_late_suspend(struct device *dev)
+{
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_LATE_SUSPEND :
+			HOST_SLEEP_EVENT_S0IX_LATE_SUSPEND;
+
+	return cros_ec_suspend(ec_dev, sleep_event);
 }
 
 static int cros_ec_lpc_resume(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_RESUME :
+			HOST_SLEEP_EVENT_S0IX_RESUME;
 
-	return cros_ec_resume(ec_dev);
+	return cros_ec_resume(ec_dev, sleep_event);
+}
+
+static int cros_ec_lpc_early_resume(struct device *dev)
+{
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_EARLY_RESUME :
+			HOST_SLEEP_EVENT_S0IX_EARLY_RESUME;
+
+	return cros_ec_resume(ec_dev, sleep_event);
+}
+
+static void cros_ec_lpc_complete_resume(struct device *dev)
+{
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_COMPLETE_RESUME :
+			HOST_SLEEP_EVENT_S0IX_COMPLETE_RESUME;
+
+	cros_ec_resume(ec_dev, sleep_event);
 }
 #endif
 
 static const struct dev_pm_ops cros_ec_lpc_pm_ops = {
 	SET_LATE_SYSTEM_SLEEP_PM_OPS(cros_ec_lpc_suspend, cros_ec_lpc_resume)
+	.prepare = cros_ec_lpc_prepare_suspend,
+	.suspend_late = cros_ec_lpc_late_suspend,
+	.resume_early = cros_ec_lpc_early_resume,
+	.complete = cros_ec_lpc_complete_resume
 };
 
 static struct platform_driver cros_ec_lpc_driver = {

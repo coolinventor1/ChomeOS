@@ -12,6 +12,7 @@
 #include <linux/platform_device.h>
 #include <linux/rpmsg.h>
 #include <linux/slab.h>
+#include <linux/suspend.h>
 
 #include "cros_ec.h"
 
@@ -274,15 +275,23 @@ static void cros_ec_rpmsg_remove(struct rpmsg_device *rpdev)
 static int cros_ec_rpmsg_suspend(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_SUSPEND :
+			HOST_SLEEP_EVENT_S0IX_SUSPEND;
 
-	return cros_ec_suspend(ec_dev);
+	return cros_ec_suspend(ec_dev, sleep_event);
 }
 
 static int cros_ec_rpmsg_resume(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_RESUME :
+			HOST_SLEEP_EVENT_S0IX_RESUME;
 
-	return cros_ec_resume(ec_dev);
+	return cros_ec_resume(ec_dev, sleep_event);
 }
 #endif
 

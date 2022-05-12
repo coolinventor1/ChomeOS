@@ -16,6 +16,7 @@
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/serdev.h>
 #include <linux/slab.h>
+#include <linux/suspend.h>
 #include <uapi/linux/sched/types.h>
 
 #include "cros_ec.h"
@@ -379,15 +380,23 @@ static void cros_ec_uart_remove(struct serdev_device *serdev)
 static int __maybe_unused cros_ec_uart_suspend(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_SUSPEND :
+			HOST_SLEEP_EVENT_S0IX_SUSPEND;
 
-	return cros_ec_suspend(ec_dev);
+	return cros_ec_suspend(ec_dev, sleep_event);
 }
 
 static int __maybe_unused cros_ec_uart_resume(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+	enum host_sleep_event sleep_event =
+		(!IS_ENABLED(CONFIG_ACPI) || pm_suspend_via_firmware()) ?
+			HOST_SLEEP_EVENT_S3_RESUME :
+			HOST_SLEEP_EVENT_S0IX_RESUME;
 
-	return cros_ec_resume(ec_dev);
+	return cros_ec_resume(ec_dev, sleep_event);
 }
 
 static SIMPLE_DEV_PM_OPS(cros_ec_uart_pm_ops, cros_ec_uart_suspend,

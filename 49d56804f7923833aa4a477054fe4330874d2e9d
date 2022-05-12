@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bcbd9e6_d4dd44bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2022-05-12T14:31:42Z",
+      "side": 1,
+      "message": "This needs to be BUG\u003db:190629171\n\nBUG\u003d123 associate the CL with crbug.com\nBUG\u003db:123 will associate the CL with buganizer\n\nMost of the browser teams still use crbug.com while most of the ChromeOS teams use buganizer.",
+      "revId": "49d56804f7923833aa4a477054fe4330874d2e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ee108729_1b1adcef",
@@ -14,6 +31,23 @@
       "writtenOn": "2022-05-12T08:23:51Z",
       "side": 1,
       "message": "Thanks. \nI think Fritz has tested the upstream CL on kernel-5.4. So Let\u0027s land.\nThough defer Fritz CR+2.",
+      "revId": "49d56804f7923833aa4a477054fe4330874d2e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "458e35c5_88fdcc1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2022-05-12T14:31:42Z",
+      "side": 1,
+      "message": "Fixup needed in the commit message, otherwise looks good",
       "revId": "49d56804f7923833aa4a477054fe4330874d2e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

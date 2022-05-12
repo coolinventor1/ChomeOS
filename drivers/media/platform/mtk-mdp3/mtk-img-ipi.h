@@ -28,8 +28,8 @@
 #define IMG_IPI_DEBUG   4
 
 struct img_timeval {
-	int32_t tv_sec;
-	int32_t tv_usec;
+	u32 tv_sec;
+	u32 tv_usec;
 } __packed;
 
 struct img_addr {

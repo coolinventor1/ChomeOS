@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee108729_1b1adcef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2022-05-12T08:23:51Z",
+      "side": 1,
+      "message": "Thanks. \nI think Fritz has tested the upstream CL on kernel-5.4. So Let\u0027s land.\nThough defer Fritz CR+2.",
+      "revId": "49d56804f7923833aa4a477054fe4330874d2e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

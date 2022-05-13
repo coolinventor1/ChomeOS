@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ffb7796_89910bdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-05-13T22:45:14Z",
+      "side": 1,
+      "message": "Should probably get the EC side changes and cq-dpend.",
+      "revId": "07ba2f535090151a24e6479dfc5cd46b9543c3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bc78835_f0ba6433",
         "filename": "drivers/platform/chrome/cros_ec.c",
         "patchSetId": 1
@@ -54,6 +71,30 @@
       "writtenOn": "2022-05-13T20:35:00Z",
       "side": 1,
       "message": "Hrmm, I would almost rather add new sleep events instead of adding a sub state to these. i.e., `HOST_SLEEP_EVENT_SUSPEND_BEGIN`.",
+      "range": {
+        "startLine": 314,
+        "startChar": 8,
+        "endLine": 314,
+        "endChar": 37
+      },
+      "revId": "07ba2f535090151a24e6479dfc5cd46b9543c3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0155cb95_469ae525",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-05-13T22:45:14Z",
+      "side": 1,
+      "message": "+1. e.g. HOST_SLEEP_EVENT_S3_SUSPEND_PREPARE, HOST_SLEEP_EVENT_S3_SUSPEND_COMPLETE, HOST_SLEEP_EVENT_S0IX_SUSPEND_PREPARE, HOST_SLEEP_EVENT_S0IX_SUSPEND_COMPLETE, \nHOST_SLEEP_EVENT_S3_RESUME_PREPARE, HOST_SLEEP_EVENT_S3_RESUME_COMPLETE, HOST_SLEEP_EVENT_S0IX_RESUME_PREPARE, HOST_SLEEP_EVENT_S0IX_RESUME_COMPLETE.",
+      "parentUuid": "867c92a2_e3ca85fd",
       "range": {
         "startLine": 314,
         "startChar": 8,

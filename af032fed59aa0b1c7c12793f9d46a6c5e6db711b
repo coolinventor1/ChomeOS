@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6a928d5_b35559f5",
+        "filename": "drivers/vfio/pci/vfio_pci_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1409379
+      },
+      "writtenOn": "2022-05-13T00:26:30Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this since we only want to passthrough _DSM.",
+      "range": {
+        "startLine": 1543,
+        "startChar": 0,
+        "endLine": 1636,
+        "endChar": 13
+      },
+      "revId": "af032fed59aa0b1c7c12793f9d46a6c5e6db711b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

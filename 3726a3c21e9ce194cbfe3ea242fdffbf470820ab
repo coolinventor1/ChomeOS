@@ -16,6 +16,24 @@
       "message": "I\u0027d prefer a more understandable name like: `gpu_volt_bin: volt-bin` or `gpu_opp_table_idx: opp-table-idx`, if this is not hardcoded in the efuse driver.",
       "revId": "3726a3c21e9ce194cbfe3ea242fdffbf470820ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1c312e_2afa9e6b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2022-05-13T02:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0119ffdb_384c45d9",
+      "revId": "3726a3c21e9ce194cbfe3ea242fdffbf470820ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

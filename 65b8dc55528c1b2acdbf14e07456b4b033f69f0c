@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa93fb4_fee0fa15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2022-05-13T22:56:13Z",
+      "side": 1,
+      "message": "nit: Reflow text please. Also the \"Conflicts\" section below.",
+      "range": {
+        "startLine": 13,
+        "startChar": 69,
+        "endLine": 13,
+        "endChar": 73
+      },
+      "revId": "65b8dc55528c1b2acdbf14e07456b4b033f69f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369ab5fb_1d63c564",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2022-05-13T22:56:13Z",
+      "side": 1,
+      "message": "Q: could we use IS_GEN9(dev_priv) (l.2579) ? Otherwise the way\nit\u0027s written seems like IS_SLK_GT{1,2} would not get this work\naround, right?",
+      "range": {
+        "startLine": 2653,
+        "startChar": 28,
+        "endLine": 2655,
+        "endChar": 23
+      },
+      "revId": "65b8dc55528c1b2acdbf14e07456b4b033f69f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebd4a845_17956a88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-05-13T22:50:59Z",
+      "side": 1,
+      "message": "EC changes are part of the same topic and available here:\nhttps://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/3646847",
+      "parentUuid": "3ffb7796_89910bdd",
+      "revId": "07ba2f535090151a24e6479dfc5cd46b9543c3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bc78835_f0ba6433",
         "filename": "drivers/platform/chrome/cros_ec.c",
         "patchSetId": 1

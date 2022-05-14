@@ -76,11 +76,7 @@ properties:
           - mediatek,mt8167-m4u  # generation two
           - mediatek,mt8173-m4u  # generation two
           - mediatek,mt8183-m4u  # generation two
-          - mediatek,mt8186-iommu-mm         # generation two
           - mediatek,mt8192-m4u  # generation two
-          - mediatek,mt8195-iommu-vdo        # generation two
-          - mediatek,mt8195-iommu-vpp        # generation two
-          - mediatek,mt8195-iommu-infra      # generation two
 
       - description: mt7623 generation one
         items:
@@ -121,9 +117,7 @@ properties:
       dt-binding/memory/mt8167-larb-port.h for mt8167,
       dt-binding/memory/mt8173-larb-port.h for mt8173,
       dt-binding/memory/mt8183-larb-port.h for mt8183,
-      dt-binding/memory/mt8186-memory-port.h for mt8186,
       dt-binding/memory/mt8192-larb-port.h for mt8192.
-      dt-binding/memory/mt8195-memory-port.h for mt8195.
 
   power-domains:
     maxItems: 1
@@ -132,6 +126,7 @@ required:
   - compatible
   - reg
   - interrupts
+  - mediatek,larbs
   - '#iommu-cells'
 
 allOf:
@@ -143,10 +138,7 @@ allOf:
               - mediatek,mt2701-m4u
               - mediatek,mt2712-m4u
               - mediatek,mt8173-m4u
-              - mediatek,mt8186-iommu-mm
               - mediatek,mt8192-m4u
-              - mediatek,mt8195-iommu-vdo
-              - mediatek,mt8195-iommu-vpp
 
     then:
       required:
@@ -156,25 +148,11 @@ allOf:
       properties:
         compatible:
           enum:
-            - mediatek,mt8186-iommu-mm
             - mediatek,mt8192-m4u
-            - mediatek,mt8195-iommu-vdo
-            - mediatek,mt8195-iommu-vpp
 
     then:
       required:
         - power-domains
-
-  - if: # The IOMMUs don't have larbs.
-      not:
-        properties:
-          compatible:
-            contains:
-              const: mediatek,mt8195-iommu-infra
-
-    then:
-      required:
-        - mediatek,larbs
 
 additionalProperties: false
 

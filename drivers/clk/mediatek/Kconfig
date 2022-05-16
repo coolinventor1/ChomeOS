@@ -610,4 +610,14 @@ config COMMON_CLK_MTK_FREQ_HOPPING
 	help
           This adds Frequency hopping support for MediaTek SoCs.
 
+config COMMON_CLK_MTK_FREQ_HOPPING_DEBUG
+	bool "Mediatek Frequency Hopping debug fs"
+	default y
+	depends on DEBUG_FS && COMMON_CLK_MTK_FREQ_HOPPING
+        help
+          This option is for debugging purpose
+          say Y to use debugfs interface to control
+          Freqhopping.
+          Otherwise, say N
+
 endmenu

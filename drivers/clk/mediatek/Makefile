@@ -98,3 +98,4 @@ obj-$(CONFIG_COMMON_CLK_MT8516) += clk-mt8516.o
 obj-$(CONFIG_COMMON_CLK_MT8516_AUDSYS) += clk-mt8516-aud.o
 obj-$(CONFIG_COMMON_CLK_MTK_FREQ_HOPPING) += clk-fhctl.o clk-fhctl-ap.o \
 					     clk-fhctl-pll.o
+obj-$(CONFIG_COMMON_CLK_MTK_FREQ_HOPPING_DEBUG) += clk-fhctl-debug.o

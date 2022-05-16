@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec10313_4cfac0f6",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-05-16T20:49:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bc78835_f0ba6433",
+      "range": {
+        "startLine": 90,
+        "startChar": 44,
+        "endLine": 92,
+        "endChar": 13
+      },
+      "revId": "07ba2f535090151a24e6479dfc5cd46b9543c3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867c92a2_e3ca85fd",
@@ -123,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3411934a_2171fbe6",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-05-16T20:49:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0155cb95_469ae525",
+      "range": {
+        "startLine": 314,
+        "startChar": 8,
+        "endLine": 314,
+        "endChar": 37
+      },
+      "revId": "07ba2f535090151a24e6479dfc5cd46b9543c3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "223c07d6_a1ba4c12",
@@ -136,6 +184,30 @@
       "writtenOn": "2022-05-13T20:35:00Z",
       "side": 1,
       "message": "I\u0027m assuming these get called when hibernating as well. Though I think the current suspend callbacks get called on hibernate as well, so maybe it\u0027s fine to just replace the suspend/resume callbacks with the prepare/complete callbacks? If we need to we can figure out how to tell if we are suspending or hibernating.",
+      "range": {
+        "startLine": 526,
+        "startChar": 11,
+        "endLine": 526,
+        "endChar": 38
+      },
+      "revId": "07ba2f535090151a24e6479dfc5cd46b9543c3cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6892a0_6f8abca9",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-05-16T20:49:22Z",
+      "side": 1,
+      "message": "Which power states are suspend vs hibernate?\n\nRegardless, it sounds like you want to combine these functions, rather than keeping the prepare/complete implementations separate.   However, if we do that, we lose the point of the bug which is to know when we have started/completed suspend/resume, which requires keeping those functions separate.   Unless you want to remove the macro `SET_LATE_SYSTEM_SLEEP_PM_OPS()` below, which felt like too large of a behavioral change.",
+      "parentUuid": "223c07d6_a1ba4c12",
       "range": {
         "startLine": 526,
         "startChar": 11,

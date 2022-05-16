@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2acd2e2a_a3671685",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-16T16:34:14Z",
+      "side": 1,
+      "message": "nit: maybe be more specific and name it -audio-rt5682",
+      "range": {
+        "startLine": 7,
+        "startChar": 53,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "33cd3e0e_93647465",
@@ -83,6 +106,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b6c3e5e_4ffcdcb9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-16T16:34:14Z",
+      "side": 1,
+      "message": "add empty line",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "693b115d_9080a9f6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-16T16:34:14Z",
+      "side": 1,
+      "message": "nit: add empty line between properties and nodes",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a444d35_46e946a4",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
         "patchSetId": 3
@@ -94,6 +151,46 @@
       "writtenOn": "2022-05-16T16:32:21Z",
       "side": 1,
       "message": "nit: blank line before here too?",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b09723_91d745b3",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-16T16:34:14Z",
+      "side": 1,
+      "message": "I think this should be ALC5682 (or \"Headset\"), analogous to the other dai-link. Also it\u0027s not only playback, but also capture from the headset DMIC.\n\nFor the WCD audio we are doing the same, link-name is either the codec DAI or something meaningful to a user, like \u0027DisplayPort\u0027.",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 37
+      },
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d6db5e_d63529ab",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-16T16:34:14Z",
+      "side": 1,
+      "message": "nit: add empty line between properties and nodes",
       "revId": "018adb134e5168504d9bd99843566c02b49a4022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

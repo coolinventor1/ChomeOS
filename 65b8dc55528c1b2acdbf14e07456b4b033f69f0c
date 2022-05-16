@@ -93,6 +93,30 @@
       },
       "revId": "65b8dc55528c1b2acdbf14e07456b4b033f69f0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d27a3d17_0d5c5b35",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1115680
+      },
+      "writtenOn": "2022-05-16T16:23:11Z",
+      "side": 1,
+      "message": "Two follow-up Qs 😊\n- If the WA is only for GT4, why also add GT3? (It might need a comment in code).\n- The original patch landed using INTEL_GEN()\u003d\u003d9, was that too broad a condition?",
+      "parentUuid": "cbc899ba_dbafe884",
+      "range": {
+        "startLine": 2653,
+        "startChar": 28,
+        "endLine": 2655,
+        "endChar": 23
+      },
+      "revId": "65b8dc55528c1b2acdbf14e07456b4b033f69f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

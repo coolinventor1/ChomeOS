@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33cd3e0e_93647465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-16T16:32:21Z",
+      "side": 1,
+      "message": "Should be posted upstream. Also note that I haven\u0027t compared this to the bindings--mostly just looking at general dts feedback...",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e9ebec_17a56b72",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-16T16:32:21Z",
+      "side": 1,
+      "message": "That\u0027s not what this is.",
+      "range": {
+        "startLine": 3,
+        "startChar": 2,
+        "endLine": 3,
+        "endChar": 48
+      },
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982c3cb2_98424c8e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-16T16:32:21Z",
+      "side": 1,
+      "message": "The file is just named `...-rt` though? Can you name the file `sc7280-herobrine-audio-rt5682.dtsi` instead?",
+      "range": {
+        "startLine": 5,
+        "startChar": 74,
+        "endLine": 5,
+        "endChar": 80
+      },
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0359ff6a_fb48693d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-16T16:32:21Z",
+      "side": 1,
+      "message": "nit: I think a blank line after the properties and before the first node would be nice.",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a444d35_46e946a4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-16T16:32:21Z",
+      "side": 1,
+      "message": "nit: blank line before here too?",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba64ebd_52fe56da",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-16T16:32:21Z",
+      "side": 1,
+      "message": "nit: blank line before here too?",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555bb732_6e51a03e",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-16T16:32:21Z",
+      "side": 1,
+      "message": "Why do you have `bias-disable` for `mi2s1` in CL:3650189 but not for `mi2s0` here?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 2
+      },
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507d0348_d06443a2",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-16T16:32:21Z",
+      "side": 1,
+      "message": "Could just put this in the main herobrine.dtsi file?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 2
+      },
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

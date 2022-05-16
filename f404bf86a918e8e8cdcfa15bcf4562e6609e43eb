@@ -16,6 +16,63 @@
       "message": "Hi Doug, Matthias,\nPlease hellp to review the patches. I will upstream these patches if they look good to you. Thanks!",
       "revId": "f404bf86a918e8e8cdcfa15bcf4562e6609e43eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08998337_f5c92038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-16T16:21:50Z",
+      "side": 1,
+      "message": "This should also be posted upstream and picked FROMLIST or FROMGIT depending on how urgent it is.",
+      "revId": "f404bf86a918e8e8cdcfa15bcf4562e6609e43eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95a70b7_99aefa04",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-16T16:21:50Z",
+      "side": 1,
+      "message": "It belongs here, `mi2s` is sorted between `dp` and `pcie`",
+      "revId": "f404bf86a918e8e8cdcfa15bcf4562e6609e43eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309a98e3_3883b7fd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-16T16:21:50Z",
+      "side": 1,
+      "message": "This is in the wrong section. See above.",
+      "range": {
+        "startLine": 715,
+        "startChar": 0,
+        "endLine": 727,
+        "endChar": 2
+      },
+      "revId": "f404bf86a918e8e8cdcfa15bcf4562e6609e43eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

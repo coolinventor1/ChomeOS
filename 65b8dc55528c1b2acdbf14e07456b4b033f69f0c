@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f537ffd_175c6333",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1529264
+      },
+      "writtenOn": "2022-05-16T10:54:10Z",
+      "side": 1,
+      "message": "Finish the modification, thanks for the reminder.",
+      "parentUuid": "8aa93fb4_fee0fa15",
+      "range": {
+        "startLine": 13,
+        "startChar": 69,
+        "endLine": 13,
+        "endChar": 73
+      },
+      "revId": "65b8dc55528c1b2acdbf14e07456b4b033f69f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "369ab5fb_1d63c564",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-13T22:56:13Z",
       "side": 1,
       "message": "Q: could we use IS_GEN9(dev_priv) (l.2579) ? Otherwise the way\nit\u0027s written seems like IS_SLK_GT{1,2} would not get this work\naround, right?",
+      "range": {
+        "startLine": 2653,
+        "startChar": 28,
+        "endLine": 2655,
+        "endChar": 23
+      },
+      "revId": "65b8dc55528c1b2acdbf14e07456b4b033f69f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc899ba_dbafe884",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1529264
+      },
+      "writtenOn": "2022-05-16T10:54:10Z",
+      "side": 1,
+      "message": "A: We have checked internal about this WA is for very specific skl gt4 sku.\nSo we would change IS_GEN9(dev_priv) here.",
+      "parentUuid": "369ab5fb_1d63c564",
       "range": {
         "startLine": 2653,
         "startChar": 28,

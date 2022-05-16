@@ -283,6 +283,9 @@
 	};
 };
 
+&i2c_tunnel {
+	google,remote-bus = <5>;
+};
 
 &mmc1_pins_default {
 	pins_clk {

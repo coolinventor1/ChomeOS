@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee02733_7bfcb641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-05-16T03:11:08Z",
+      "side": 1,
+      "message": "Per discussion upstream this can be solved via udev rule.",
+      "revId": "d105e884eeb7b95b49a86f9aeeaf9c767e2dbcd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

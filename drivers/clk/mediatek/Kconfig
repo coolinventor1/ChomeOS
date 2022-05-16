@@ -605,4 +605,9 @@ config COMMON_CLK_MT8516_AUDSYS
 	help
 	  This driver supports MediaTek MT8516 audsys clocks.
 
+config COMMON_CLK_MTK_FREQ_HOPPING
+	tristate "Mediatek Frequency Hopping driver"
+	help
+          This adds Frequency hopping support for MediaTek SoCs.
+
 endmenu

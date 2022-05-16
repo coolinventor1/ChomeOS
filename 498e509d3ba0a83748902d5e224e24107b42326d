@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d26c82f_4a372753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-16T14:32:43Z",
+      "side": 1,
+      "message": "Qcom will create sc7280-herobrine-audio-wcd.dtsi for the wcd sound nocde and lpass_cpu https://patchwork.kernel.org/project/linux-arm-msm/list/?series\u003d638274 after merged by the maintainers.",
+      "revId": "498e509d3ba0a83748902d5e224e24107b42326d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

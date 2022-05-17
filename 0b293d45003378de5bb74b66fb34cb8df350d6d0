@@ -33,6 +33,24 @@
       "message": "LGTM, but could you also provide a 5.15 version of this change (actually, if it applies on 5.4 that might be great too)?\n\nI want to make sure it gets in to all relevant kernels.\n\nUse the same Change-Id at the end (in this case: \"I65bcc182c9f6edf6b5bbfa68d1c6886870f1a080\") to ensure that Gerrit links all the patches together.",
       "revId": "0b293d45003378de5bb74b66fb34cb8df350d6d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5729ff47_36965e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393137
+      },
+      "writtenOn": "2022-05-17T18:01:07Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "16cc5700_6c35b8f4",
+      "revId": "0b293d45003378de5bb74b66fb34cb8df350d6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

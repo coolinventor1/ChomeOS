@@ -34,6 +34,24 @@
       "parentUuid": "41eebed2_54737f1b",
       "revId": "db0e7e77deff37a4aa7c0b2a9caf6391dc876e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f376e3_18678def",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2022-05-17T19:30:24Z",
+      "side": 1,
+      "message": "Re: \"Can we pleae enable retimer firmware updates only after all these CLs have landed?\"\n\nit depends as I said this patch just improves the error handling , so we should not wait enabling fwupd until this CL gets merged, However I agree we should do a full validation cycle enabling fwupd as discussed on other CL (crrev.com/c/3651214)",
+      "parentUuid": "cdf18d1a_2d19b938",
+      "revId": "db0e7e77deff37a4aa7c0b2a9caf6391dc876e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

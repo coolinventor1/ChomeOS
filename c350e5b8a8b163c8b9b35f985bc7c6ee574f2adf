@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf48ae81_b483b3b9",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-05-17T07:32:00Z",
+      "side": 1,
+      "message": "It should return false, and I fix the error handling after discussion with Roger.",
+      "parentUuid": "dfe0af86_dc4c2e5d",
+      "range": {
+        "startLine": 1737,
+        "startChar": 2,
+        "endLine": 1737,
+        "endChar": 9
+      },
+      "revId": "c350e5b8a8b163c8b9b35f985bc7c6ee574f2adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af0a4d67_82e8a132",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "480921b6_1bf5d76d",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-05-17T07:32:00Z",
+      "side": 1,
+      "message": "Yes, done.",
+      "parentUuid": "af0a4d67_82e8a132",
+      "range": {
+        "startLine": 2246,
+        "startChar": 1,
+        "endLine": 2250,
+        "endChar": 2
+      },
+      "revId": "c350e5b8a8b163c8b9b35f985bc7c6ee574f2adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9389be22_e21340c6",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-05-13T02:28:43Z",
       "side": 1,
       "message": "return dev_err_probe(svsp-\u003edev, -EINVAL,\n                       \"unknown sw_id: %u\\n\", svsb-\u003esw_id);",
+      "range": {
+        "startLine": 2270,
+        "startChar": 3,
+        "endLine": 2271,
+        "endChar": 18
+      },
+      "revId": "c350e5b8a8b163c8b9b35f985bc7c6ee574f2adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ef3a8e_d860d31c",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2271,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2022-05-17T07:32:00Z",
+      "side": 1,
+      "message": "No, no need to do that.\nIt should be done as MT8192 does, and I fix it after discussion with Roger.",
+      "parentUuid": "9389be22_e21340c6",
       "range": {
         "startLine": 2270,
         "startChar": 3,

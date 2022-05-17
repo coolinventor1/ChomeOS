@@ -52,6 +52,24 @@
       "parentUuid": "cdf18d1a_2d19b938",
       "revId": "db0e7e77deff37a4aa7c0b2a9caf6391dc876e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88797a1_9f93b883",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2022-05-17T19:41:52Z",
+      "side": 1,
+      "message": "Mika is going to post this patch upstream after 5.19-rc1 is released (~3 weeks from now).",
+      "parentUuid": "e3f376e3_18678def",
+      "revId": "db0e7e77deff37a4aa7c0b2a9caf6391dc876e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

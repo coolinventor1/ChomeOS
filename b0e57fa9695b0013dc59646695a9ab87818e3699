@@ -16,6 +16,24 @@
       "message": "This also doesn\u0027t match. Please pick the set of CLs as they were developed on ToT.",
       "revId": "b0e57fa9695b0013dc59646695a9ab87818e3699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e322fad5_b87c95da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-05-17T08:49:47Z",
+      "side": 1,
+      "message": "But we were told that we should cherry-pick to this branch.",
+      "parentUuid": "aaa4c868_84edcb34",
+      "revId": "b0e57fa9695b0013dc59646695a9ab87818e3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

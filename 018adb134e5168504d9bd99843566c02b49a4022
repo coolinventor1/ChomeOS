@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "67b53725_038bba86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T15:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2acd2e2a_a3671685",
+      "range": {
+        "startLine": 7,
+        "startChar": 53,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "33cd3e0e_93647465",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6694b804_cf8ba839",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T15:19:00Z",
+      "side": 1,
+      "message": "Done by removing this line.",
+      "parentUuid": "e7e9ebec_17a56b72",
+      "range": {
+        "startLine": 3,
+        "startChar": 2,
+        "endLine": 3,
+        "endChar": 48
+      },
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "982c3cb2_98424c8e",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-05-16T16:32:21Z",
       "side": 1,
       "message": "The file is just named `...-rt` though? Can you name the file `sc7280-herobrine-audio-rt5682.dtsi` instead?",
+      "range": {
+        "startLine": 5,
+        "startChar": 74,
+        "endLine": 5,
+        "endChar": 80
+      },
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771af0b4_1fff75ae",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T15:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "982c3cb2_98424c8e",
       "range": {
         "startLine": 5,
         "startChar": 74,
@@ -121,6 +193,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "221eac44_5f7a8d87",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T15:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b6c3e5e_4ffcdcb9",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4719c894_780c27ff",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T15:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0359ff6a_fb48693d",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "693b115d_9080a9f6",
@@ -138,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fcdba15_967336e7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T15:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "693b115d_9080a9f6",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a444d35_46e946a4",
@@ -151,6 +277,24 @@
       "writtenOn": "2022-05-16T16:32:21Z",
       "side": 1,
       "message": "nit: blank line before here too?",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94914269_c85c1028",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T15:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a444d35_46e946a4",
       "revId": "018adb134e5168504d9bd99843566c02b49a4022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +322,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad297701_60f8e858",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T15:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4b09723_91d745b3",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 37
+      },
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5d6db5e_d63529ab",
@@ -195,6 +363,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "975cad01_412a9b30",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T15:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5d6db5e_d63529ab",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ba64ebd_52fe56da",
@@ -208,6 +394,24 @@
       "writtenOn": "2022-05-16T16:32:21Z",
       "side": 1,
       "message": "nit: blank line before here too?",
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc81cd2_f3e73fda",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T15:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ba64ebd_52fe56da",
       "revId": "018adb134e5168504d9bd99843566c02b49a4022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -237,6 +441,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afb1ce4a_c86829ee",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T15:19:00Z",
+      "side": 1,
+      "message": "Hi Doug, I have no idea about how to determine the \"bias-disable\" for mis20, any suggestion?\n\nI reference the mi2s1 settings from: https://patchwork.kernel.org/project/linux-arm-msm/patch/1651763004-32533-3-git-send-email-quic_srivasam@quicinc.com/",
+      "parentUuid": "555bb732_6e51a03e",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 2
+      },
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "507d0348_d06443a2",
         "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
         "patchSetId": 3
@@ -248,6 +476,30 @@
       "writtenOn": "2022-05-16T16:32:21Z",
       "side": 1,
       "message": "Could just put this in the main herobrine.dtsi file?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 2
+      },
+      "revId": "018adb134e5168504d9bd99843566c02b49a4022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "690302e3_ccfadb67",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T15:19:00Z",
+      "side": 1,
+      "message": "We put mi2s1 in the main herobrine.dtsi as both sound cards use the mi2s1 for Max98360.\nOnly rt5682s use the i2s0. wcd5682 uses the SoundWire.",
+      "parentUuid": "507d0348_d06443a2",
       "range": {
         "startLine": 97,
         "startChar": 0,

@@ -16,6 +16,23 @@
       "message": "Hi Prashant,\n\nPlease review the patch and if you find it right then please gives the +2 votes.",
       "revId": "0b293d45003378de5bb74b66fb34cb8df350d6d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16cc5700_6c35b8f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-17T16:56:59Z",
+      "side": 1,
+      "message": "LGTM, but could you also provide a 5.15 version of this change (actually, if it applies on 5.4 that might be great too)?\n\nI want to make sure it gets in to all relevant kernels.\n\nUse the same Change-Id at the end (in this case: \"I65bcc182c9f6edf6b5bbfa68d1c6886870f1a080\") to ensure that Gerrit links all the patches together.",
+      "revId": "0b293d45003378de5bb74b66fb34cb8df350d6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

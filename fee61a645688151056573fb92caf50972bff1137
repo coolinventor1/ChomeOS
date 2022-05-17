@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "380b95f4_8879b071",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1533212
+      },
+      "writtenOn": "2022-05-17T04:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "381a9470_9e89e00c",
+      "revId": "fee61a645688151056573fb92caf50972bff1137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c19355c3_e15d2223",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-09T16:36:35Z",
       "side": 1,
       "message": "What bug is this fixing?\n\nChromeos commits need to have a bug number associated with them.",
+      "revId": "fee61a645688151056573fb92caf50972bff1137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d31553_9e16851e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533212
+      },
+      "writtenOn": "2022-05-17T04:49:19Z",
+      "side": 1,
+      "message": "This is the bug number 232027342.",
+      "parentUuid": "abb737cf_8afd316d",
       "revId": "fee61a645688151056573fb92caf50972bff1137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

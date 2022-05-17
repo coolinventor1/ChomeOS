@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99cd46e_0b7291a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533212
+      },
+      "writtenOn": "2022-05-17T04:49:19Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nPlease review the patch and if you find it right then please gives the +2 votes.",
+      "revId": "0b293d45003378de5bb74b66fb34cb8df350d6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

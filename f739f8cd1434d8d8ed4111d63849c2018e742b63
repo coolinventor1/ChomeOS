@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8020dee_091ab780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-05-17T18:26:46Z",
+      "side": 1,
+      "message": "Compile error: use of undeclared identifier \u0027SVGA_CAP2_EXTRA_REGS\u0027",
+      "revId": "f739f8cd1434d8d8ed4111d63849c2018e742b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

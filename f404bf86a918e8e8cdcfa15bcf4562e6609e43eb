@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ce8a77_0ac19d26",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T14:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c95a70b7_99aefa04",
+      "revId": "f404bf86a918e8e8cdcfa15bcf4562e6609e43eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "309a98e3_3883b7fd",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-05-16T16:21:50Z",
       "side": 1,
       "message": "This is in the wrong section. See above.",
+      "range": {
+        "startLine": 715,
+        "startChar": 0,
+        "endLine": 727,
+        "endChar": 2
+      },
+      "revId": "f404bf86a918e8e8cdcfa15bcf4562e6609e43eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75f47d4_3c7c3d7c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2022-05-17T14:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "309a98e3_3883b7fd",
       "range": {
         "startLine": 715,
         "startChar": 0,

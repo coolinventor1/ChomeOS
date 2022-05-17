@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b66b805_4652540f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt5682.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-17T15:50:18Z",
+      "side": 1,
+      "message": "As per the upstream discussion ([1], [2]) the reg property is bogus and not used by the driver. In this case it doesn\u0027t even match the \u0027address\u0027 of the node name:\n\n```\n#define MI2S_SECONDARY   1\n```\n\nI think ultimately \u0027reg\u0027 should be removed from the binding, for now I think the best thing to do is to use a literal that matches the \u0027address\u0027 in the node name.\n\n[1] https://patchwork.kernel.org/project/linux-arm-msm/patch/1650291252-30398-5-git-send-email-quic_srivasam@quicinc.com/\n[2] https://patchwork.kernel.org/project/linux-arm-msm/patch/1650291252-30398-5-git-send-email-quic_srivasam@quicinc.com/",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "89b63238bb928e7e857d98f791337fee187a662b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2adccdf_bf38de30",
+        "filename": "arch/arm64/boot/dts/qcom/sc7280-herobrine-audio-rt5682.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-17T15:50:18Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "89b63238bb928e7e857d98f791337fee187a662b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

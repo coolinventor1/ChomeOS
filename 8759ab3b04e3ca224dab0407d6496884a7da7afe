@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7176b604_9894512e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-05-18T09:50:11Z",
+      "side": 1,
+      "message": "Conflict:\narch/arm64/kernel/Makefile\n(stable) 9977bac4e8954 arm64: vdso: fix makefile dependency on vdso.so\nConflicts with\n(cros) 076a2602dd280 CHROMIUM: ARM64: Add alt-syscall support\nResolution: they are not related, keep both.\n",
+      "revId": "8759ab3b04e3ca224dab0407d6496884a7da7afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

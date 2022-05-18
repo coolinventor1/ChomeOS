@@ -16,6 +16,29 @@
       "message": "please add dt-binding for this",
       "revId": "d7491a94b9618acc30258cfef566d6132ac039ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1031daf_352392bf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T05:08:27Z",
+      "side": 1,
+      "message": "I don\u0027t know if it is a good idea for this.\nBut IMO, you should define them directly in drivers not in dts.\nthis could be challenged by devicetree maintainers.",
+      "range": {
+        "startLine": 922,
+        "startChar": 3,
+        "endLine": 922,
+        "endChar": 9
+      },
+      "revId": "d7491a94b9618acc30258cfef566d6132ac039ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

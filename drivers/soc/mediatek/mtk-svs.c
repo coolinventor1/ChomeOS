@@ -421,6 +421,7 @@ struct svs_bank {
 	u32 turn_pt;
 	u32 vbin_turn_pt;
 	u32 type;
+	u32 volt_bin;
 };
 
 static u32 percent(u32 numerator, u32 denominator)
@@ -1024,10 +1025,20 @@ static void svs_get_bank_volts_v2(struct svs_platform *svsp)
 	}
 
 	/* For voltage bin support */
-	if (svsb->opp_dfreq[0] > svsb->freq_base) {
-		svsb->volt[0] = svs_opp_volt_to_bank_volt(svsb->opp_dvolt[0],
+	if (svsb->sw_id == SVSB_GPU && svsb->opp_dfreq[0] > svsb->freq_base) {
+		if (svsb->volt_bin == 0x3)
+			svsb->volt[0] = 0x58;  /* 0.95V */
+		else if (svsb->volt_bin == 0x4)
+			svsb->volt[0] = 0x52;  /* 0.9125V */
+		else if (svsb->volt_bin == 0x5)
+			svsb->volt[0] = 0x4c;  /* 0.875V */
+		else
+			svsb->volt[0] =
+				svs_opp_volt_to_bank_volt(svsb->opp_dvolt[0],
 							  svsb->volt_step,
 							  svsb->volt_base);
+
+		dev_notice(svsb->dev, "volt bin = %u\n", svsb->volt_bin);
 
 		/* Find voltage bin turn point */
 		for (i = 0; i < svsb->opp_count; i++) {
@@ -1961,6 +1972,7 @@ static bool svs_mt8186_efuse_parsing(struct svs_platform *svsp)
 			svsb->mtdes = svsp->efuse[6] & GENMASK(7, 0);
 			svsb->dcmdet = (svsp->efuse[15] >> 8) & GENMASK(7, 0);
 			svsb->dcbdet = svsp->efuse[15] & GENMASK(7, 0);
+			svsb->volt_bin = svsp->efuse[19] & GENMASK(2, 0);
 			break;
 		default:
 			dev_err(svsb->dev, "unknown sw_id: %u\n", svsb->sw_id);

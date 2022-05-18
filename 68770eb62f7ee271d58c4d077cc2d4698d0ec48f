@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c235c23_ea79e745",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-05-18T13:17:59Z",
+      "side": 1,
+      "message": "same for 5.4, please check verified +1 if verified",
+      "revId": "68770eb62f7ee271d58c4d077cc2d4698d0ec48f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "hi, Please check verified +1 if you have verified this CL",
       "revId": "7173bd91f075d6d9731d91557c9d6cc7ea4d28b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f517b0bb_73f83bea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-05-18T15:19:31Z",
+      "side": 1,
+      "message": "Thanks Irui. LGTM.",
+      "revId": "7173bd91f075d6d9731d91557c9d6cc7ea4d28b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

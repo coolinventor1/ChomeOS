@@ -74,7 +74,13 @@ obj-$(CONFIG_ARM64_MTE)			+= mte.o
 obj-y					+= vdso-wrap.o
 obj-$(CONFIG_COMPAT_VDSO)		+= vdso32-wrap.o
 
+<<<<<<< HEAD   (a3a0de UPSTREAM: Kbuild: use -Wdeclaration-after-statement)
 obj-$(CONFIG_ALT_SYSCALL)		+= alt-syscall.o
+=======
+# Force dependency (vdso*-wrap.S includes vdso.so through incbin)
+$(obj)/vdso-wrap.o: $(obj)/vdso/vdso.so
+$(obj)/vdso32-wrap.o: $(obj)/vdso32/vdso.so
+>>>>>>> BRANCH (9f43e3 Linux 5.15.41)
 
 obj-y					+= probes/
 head-y					:= head.o

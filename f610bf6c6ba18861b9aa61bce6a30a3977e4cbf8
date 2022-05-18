@@ -16,6 +16,23 @@
       "message": "Merge approved : https://buganizer.corp.google.com/issues/223749281#comment13",
       "revId": "f610bf6c6ba18861b9aa61bce6a30a3977e4cbf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa43ef8_cf272ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532332
+      },
+      "writtenOn": "2022-05-18T05:35:28Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nI am commit-queue triggered votes had been reset, when I am trying to trigger.\nCan you please trigger commit queue votes to commit this patch ?\n\nRegards,\nMonish Kumar R",
+      "revId": "f610bf6c6ba18861b9aa61bce6a30a3977e4cbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

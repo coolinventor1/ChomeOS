@@ -70,6 +70,24 @@
       "parentUuid": "88d55f54_9fba456b",
       "revId": "b0e57fa9695b0013dc59646695a9ab87818e3699",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a06927_287d4674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-18T15:42:59Z",
+      "side": 1,
+      "message": "Cq-Depend is not necessary. You can rebase one CL on top of another.",
+      "parentUuid": "fe47245d_ecd46db8",
+      "revId": "b0e57fa9695b0013dc59646695a9ab87818e3699",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

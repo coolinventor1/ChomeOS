@@ -75,9 +75,17 @@ static int vfio_amba_probe(struct amba_device *adev, const struct amba_id *id)
 
 static void vfio_amba_remove(struct amba_device *adev)
 {
+<<<<<<< HEAD   (6ab58e CHROMIUM: Merge 'v5.10.109' into release-R96-14268.B-chromeo)
 	struct vfio_platform_device *vdev = dev_get_drvdata(&adev->dev);
+=======
+	struct vfio_platform_device *vdev =
+		vfio_platform_remove_common(&adev->dev);
+>>>>>>> BRANCH (07a4d3 Linux 5.10.116)
 
+<<<<<<< HEAD   (6ab58e CHROMIUM: Merge 'v5.10.109' into release-R96-14268.B-chromeo)
 	vfio_platform_remove_common(vdev);
+=======
+>>>>>>> BRANCH (07a4d3 Linux 5.10.116)
 	kfree(vdev->name);
 	kfree(vdev);
 }

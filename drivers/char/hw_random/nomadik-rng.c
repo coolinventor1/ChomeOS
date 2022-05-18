@@ -65,14 +65,18 @@ static int nmk_rng_probe(struct amba_device *dev, const struct amba_id *id)
 out_release:
 	amba_release_regions(dev);
 out_clk:
-	clk_disable(rng_clk);
+	clk_disable_unprepare(rng_clk);
 	return ret;
 }
 
 static void nmk_rng_remove(struct amba_device *dev)
 {
 	amba_release_regions(dev);
+<<<<<<< HEAD   (6ab58e CHROMIUM: Merge 'v5.10.109' into release-R96-14268.B-chromeo)
 	clk_disable(rng_clk);
+=======
+	clk_disable_unprepare(rng_clk);
+>>>>>>> BRANCH (07a4d3 Linux 5.10.116)
 }
 
 static const struct amba_id nmk_rng_ids[] = {

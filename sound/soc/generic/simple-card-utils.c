@@ -275,7 +275,11 @@ int asoc_simple_hw_params(struct snd_pcm_substream *substream,
 	struct asoc_simple_priv *priv = snd_soc_card_get_drvdata(rtd->card);
 	struct simple_dai_props *props = simple_priv_to_props(priv, rtd->num);
 	unsigned int mclk, mclk_fs = 0;
+<<<<<<< HEAD   (6ab58e CHROMIUM: Merge 'v5.10.109' into release-R96-14268.B-chromeo)
 	int i, ret;
+=======
+	int ret;
+>>>>>>> BRANCH (07a4d3 Linux 5.10.116)
 
 	if (props->mclk_fs)
 		mclk_fs = props->mclk_fs;

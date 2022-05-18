@@ -67,7 +67,12 @@
 #define out_8(addr, val)	(void)(val)
 #define in_le32(addr)		0
 #define out_le32(addr, val)	(void)(val)
+<<<<<<< HEAD   (6ab58e CHROMIUM: Merge 'v5.10.109' into release-R96-14268.B-chromeo)
+=======
+#ifndef pgprot_cached_wthru
+>>>>>>> BRANCH (07a4d3 Linux 5.10.116)
 #define pgprot_cached_wthru(prot) (prot)
+#endif
 #else
 static void invalid_vram_cache(void __force *addr)
 {

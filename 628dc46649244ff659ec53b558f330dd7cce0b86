@@ -1,0 +1,641 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb9c4c7_462f1ee2",
+        "filename": "drivers/clk/mediatek/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "s/Frequency/frequency/\ns/Mediatek/MediaTek/\n\nshould we need to explain more for Frequency Hopping?",
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a95156_7fb44a5e",
+        "filename": "drivers/clk/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "one line",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba89f963_b04900a5",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e6caf3_2a9f068c",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "no need to add v1, do we have another version?",
+      "range": {
+        "startLine": 29,
+        "startChar": 16,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514d665f_cce126f7",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e35350_2f281eae",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "we should improve function name and indentation",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6baca09e_40668d3c",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "one line",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 7
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e385d07b_68c3080b",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "one line",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 7
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e37a5f_969b89c5",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "should we use spin lock or mutex is alos fine?\nwhat is this spinlock for?",
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87e5eca_4b04be5f",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "remove 1.2.3..\nand the comment should be more clear?\nI think it\u0027s using too many abbreviations. If we can not explain, I think we can remove them",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 35
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb8d3d5_fd9060dd",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "I am not sure what is this for. please confirm this",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 15
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d84710_b579c91b",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "these are the same, I think we only need one.",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 2
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2368ef69_acb8d483",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "use for (i\u003d0;i\u003cARRAY_SIZE(..);i++)",
+      "range": {
+        "startLine": 368,
+        "startChar": 1,
+        "endLine": 368,
+        "endChar": 25
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7142a5a7_e8d31c45",
+        "filename": "drivers/clk/mediatek/clk-fhctl-pll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "please remove soc data which is not for 8186",
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea621617_0e18f9e2",
+        "filename": "drivers/clk/mediatek/clk-fhctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 53
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "313d1d7c_f0f515a3",
+        "filename": "drivers/clk/mediatek/clk-fhctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "imo, if we don\u0027t need this, we can remove. Therefore, don\u0027t wrap them with define",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5673c2cb_8c64d629",
+        "filename": "drivers/clk/mediatek/clk-fhctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a good idea we use global variable like this.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 60
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4b58a2_9ea77ef6",
+        "filename": "drivers/clk/mediatek/clk-fhctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "for the previous comment, I think this function should be re-writed.",
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e3f943_3ac32551",
+        "filename": "drivers/clk/mediatek/clk-fhctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "not use static global variable",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6871b45_b6b4e279",
+        "filename": "drivers/clk/mediatek/clk-fhctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "I don\u0027t thinks it\u0027s a good idea using driver define logs.\njust use dev_*",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72269734_efdf4c62",
+        "filename": "drivers/clk/mediatek/clk-fhctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4389e54b_9b5ac895",
+        "filename": "drivers/clk/mediatek/clk-fhctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "just mt8186",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 42
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2af15af_e35d2e9b",
+        "filename": "drivers/clk/mediatek/clk-fhctl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "2022",
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda49782_5f593517",
+        "filename": "drivers/clk/mediatek/clk-fhctl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "I think no need to add author.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 53
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350a9aaf_3f664025",
+        "filename": "drivers/clk/mediatek/clk-fhctl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "indentation and others are the same.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 3
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba12f4a_6bb0d430",
+        "filename": "drivers/clk/mediatek/clk-fhctl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "one blank line below",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42c9d3e_f3c09872",
+        "filename": "drivers/clk/mediatek/clk-fhctl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "one blank line",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 6
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81f944f_ad762a34",
+        "filename": "drivers/clk/mediatek/clk-pll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "why here..?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d69908_54dc2857",
+        "filename": "drivers/clk/mediatek/clk-pll.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-05-18T03:59:27Z",
+      "side": 1,
+      "message": "do it two steps",
+      "range": {
+        "startLine": 211,
+        "startChar": 1,
+        "endLine": 212,
+        "endChar": 43
+      },
+      "revId": "628dc46649244ff659ec53b558f330dd7cce0b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -86,6 +86,10 @@ properties:
   aux-bus:
     $ref: /schemas/display/dp-aux-bus.yaml#
 
+  mode-switch:
+    description: Allow alt mode switching for connected USB Type-C
+      connectors.
+
   ports:
     $ref: /schemas/graph.yaml#/properties/ports
 
@@ -116,9 +120,47 @@ properties:
         description:
           Video port for panel or connector.
 
+      port@2:
+        $ref: /schemas/graph.yaml#/properties/port
+        description:
+          Port for switches controlling USB Type-C SS data lanes. There
+          is 1 endpoint for every Type-C switch.
+        unevaluatedProperties: false
+
+        properties:
+          '#address-cells':
+            const: 1
+
+          '#size-cells':
+            const: 0
+
+        patternProperties:
+          '^endpoint@[01]$':
+            $ref: /schemas/graph.yaml#/$defs/endpoint-base
+            additionalProperties: false
+
+            properties:
+              reg:
+                maxItems: 1
+
+              remote-endpoint: true
+
+            required:
+              - reg
+              - remote-endpoint
+
+        required:
+          - endpoint@0
+          - endpoint@1
+
     required:
       - port@0
-      - port@1
+
+    oneOf:
+      - required:
+          - port@1
+      - required:
+          - port@2
 
 required:
   - compatible
@@ -181,6 +223,59 @@ examples:
                         panel_in: endpoint {
                             remote-endpoint = <&anx7625_out>;
                         };
+                    };
+                };
+            };
+        };
+    };
+
+
+  # Example with 2 USB Type-C connectors connected to output.
+  - |
+    #include <dt-bindings/gpio/gpio.h>
+
+    i2c1 {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        encoder@58 {
+            compatible = "analogix,anx7625";
+            reg = <0x58>;
+            enable-gpios = <&pio 45 GPIO_ACTIVE_HIGH>;
+            reset-gpios = <&pio 73 GPIO_ACTIVE_HIGH>;
+            vdd10-supply = <&pp1000_mipibrdg>;
+            vdd18-supply = <&pp1800_mipibrdg>;
+            vdd33-supply = <&pp3300_mipibrdg>;
+            analogix,audio-enable;
+            analogix,lane0-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
+            analogix,lane1-swing = /bits/ 8 <0x14 0x54 0x64 0x74>;
+            mode-switch;
+
+            ports {
+                #address-cells = <1>;
+                #size-cells = <0>;
+
+                mipi2dp_bridge_in2: port@0 {
+                    reg = <0>;
+                    anx7625_in2: endpoint {
+                        remote-endpoint = <&mipi_dsi>;
+                        bus-type = <7>;
+                        data-lanes = <0 1 2 3>;
+                    };
+                };
+
+                typec_switches: port@2 {
+                    #address-cells = <1>;
+                    #size-cells = <0>;
+                    reg = <2>;
+
+                    endpoint@0 {
+                        reg = <0>;
+                        remote-endpoint = <&typec_port0>;
+                    };
+                    endpoint@1 {
+                        reg = <1>;
+                        remote-endpoint = <&typec_port1>;
                     };
                 };
             };

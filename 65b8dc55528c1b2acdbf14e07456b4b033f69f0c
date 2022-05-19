@@ -117,6 +117,30 @@
       },
       "revId": "65b8dc55528c1b2acdbf14e07456b4b033f69f0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b3c62ea_d6c33ef0",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2655,
+      "author": {
+        "id": 1529264
+      },
+      "writtenOn": "2022-05-19T11:15:26Z",
+      "side": 1,
+      "message": "A: Yes, sorry for confusing you. As the code is written, the WA is originally for CNL, and SKL(GT3, GT4).\nAnd we will not need to keep the power gating disabled for all INTEL_GEN() \u003d\u003d 9.\nYou can refer to comment #29.\nHope this clarifies.",
+      "parentUuid": "d27a3d17_0d5c5b35",
+      "range": {
+        "startLine": 2653,
+        "startChar": 28,
+        "endLine": 2655,
+        "endChar": 23
+      },
+      "revId": "65b8dc55528c1b2acdbf14e07456b4b033f69f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

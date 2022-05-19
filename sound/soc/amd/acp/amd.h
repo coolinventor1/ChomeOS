@@ -75,6 +75,14 @@
 
 #define ACP_MAX_STREAM			6
 
+#define SLOT_WIDTH_8	0x08
+#define SLOT_WIDTH_16	0x10
+#define SLOT_WIDTH_24	0x18
+#define SLOT_WIDTH_32	0x20
+
+#define NORMAL_I2S_MODE	0
+#define I2S_TDM_MODE	1
+
 struct acp_chip_info {
 	char *name;		/* Platform name */
 	unsigned int acp_rev;	/* ACP Revision id */
@@ -86,11 +94,18 @@ struct acp_stream {
 	struct snd_pcm_substream *substream;
 	int irq_bit;
 	int dai_id;
+	int dir;
 	int id;
 	u64 bytescount;
 	u32 reg_offset;
 	u32 pte_offset;
 	u32 fifo_offset;
+	int daifmt;
+	int ch;
+	int bitdepth;
+	int mode;
+	int rx_mask;
+	int tx_mask;
 };
 
 struct acp_dev_data {

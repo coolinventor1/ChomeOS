@@ -25,14 +25,105 @@
 
 #define DRV_NAME "acp_i2s_playcap"
 
+static int acp_i2s_set_tdm_slot(struct snd_soc_dai *dai, u32 tx_mask, u32 rx_mask,
+				int slots, int slot_width)
+{
+        struct device *dev = dai->component->dev;
+        struct acp_dev_data *adata = snd_soc_dai_get_drvdata(dai);
+        struct acp_stream *stream;
+        int slot_len, frmt_reg;
+        int found = 0;
+
+	if (slots > 8) {
+		dev_err(dev, "Unsupported channel slot %d\n", slots);
+		return -EINVAL;
+	}
+
+        /* These values are as per Hardware Spec */
+        switch (slot_width) {
+        case SLOT_WIDTH_8:
+                slot_len = 8;
+                break;
+        case SLOT_WIDTH_16:
+                slot_len = 16;
+                break;
+        case SLOT_WIDTH_24:
+                slot_len = 24;
+                break;
+        case SLOT_WIDTH_32:
+                slot_len = 0;
+                break;
+        default:
+		dev_err(dev, "Unsupported bitdepth %d\n", slot_width);
+                return -EINVAL;
+        }
+
+	list_for_each_entry(stream, &adata->stream_list, list) {
+                /* Set dai fmt for all pcm stream with dai id */
+                if (stream->active || (stream->dai_id != dai->driver->id))
+                        continue;
+
+                found = 1;
+		stream->mode = I2S_TDM_MODE;
+                if (tx_mask && (stream->dir == SNDRV_PCM_STREAM_PLAYBACK)) {
+			stream->ch = slots;
+			stream->bitdepth = slot_len;
+			stream->tx_mask = tx_mask;
+		}
+
+		if (rx_mask && (stream->dir == SNDRV_PCM_STREAM_CAPTURE)) {
+                        stream->ch = slots;
+                        stream->bitdepth = slot_len;
+                        stream->rx_mask = rx_mask;
+                }
+
+		if (stream->dir == SNDRV_PCM_STREAM_PLAYBACK) {
+			switch (dai->driver->id) {
+			case I2S_BT_INSTANCE:
+				frmt_reg = ACP_BTTDM_TXFRMT;
+				break;
+			case I2S_SP_INSTANCE:
+				frmt_reg = ACP_I2STDM_TXFRMT;
+				break;
+			default:
+				dev_err(dev, "Invalid dai id %x\n", dai->driver->id);
+				return -EINVAL;
+			}
+		} else {
+			switch (dai->driver->id) {
+			case I2S_BT_INSTANCE:
+				frmt_reg = ACP_BTTDM_RXFRMT;
+				break;
+			case I2S_SP_INSTANCE:
+				frmt_reg = ACP_I2STDM_RXFRMT;
+				break;
+			default:
+				dev_err(dev, "Invalid dai id %x\n", dai->driver->id);
+				return -EINVAL;
+			}
+		}	
+
+		writel(FRM_LEN | (stream->ch << 15) | (stream->bitdepth << 18), 
+		       adata->acp_base + frmt_reg);
+        }
+        
+	if (!found) {
+                dev_err(dev, "No active stream for dai_id %d\n", dai->driver->id);
+                return -EINVAL;
+        }
+
+        return 0;
+}
+
 static int acp_i2s_hwparams(struct snd_pcm_substream *substream, struct snd_pcm_hw_params *params,
 			    struct snd_soc_dai *dai)
 {
 	struct device *dev = dai->component->dev;
+	struct acp_stream *stream = substream->runtime->private_data;
 	struct acp_dev_data *adata;
-	u32 val;
+	u32 val, tdm_fmt;
 	u32 xfer_resolution;
-	u32 reg_val;
+	u32 reg_val, frmt_reg;
 
 	adata = snd_soc_dai_get_drvdata(dai);
 
@@ -80,6 +171,11 @@ static int acp_i2s_hwparams(struct snd_pcm_substream *substream, struct snd_pcm_
 			return -EINVAL;
 		}
 	}
+
+	if (stream->mode == I2S_TDM_MODE) {
+		val = readl(adata->acp_base + reg_val);
+                writel(val | 0x2, adata->acp_base + reg_val);
+        }
 
 	val = readl(adata->acp_base + reg_val);
 	val &= ~ACP3x_ITER_IRER_SAMP_LEN_MASK;
@@ -303,6 +399,11 @@ static int acp_i2s_startup(struct snd_pcm_substream *substream, struct snd_soc_d
 	stream->id = dai->driver->id + dir;
 	stream->dai_id = dai->driver->id;
 	stream->irq_bit = irq_bit;
+	stream->dir = dir;
+	/* Set default hw configuration for stream */
+	stream->mode = NORMAL_I2S_MODE;
+	stream->ch = 2;
+	stream->bitdepth = 16;	
 
 	return 0;
 }
@@ -312,6 +413,8 @@ const struct snd_soc_dai_ops asoc_acp_cpu_dai_ops = {
 	.hw_params = acp_i2s_hwparams,
 	.prepare = acp_i2s_prepare,
 	.trigger = acp_i2s_trigger,
+	.set_fmt = acp_i2s_set_fmt,
+	.set_tdm_slot = acp_i2s_set_tdm_slot,
 };
 EXPORT_SYMBOL_NS_GPL(asoc_acp_cpu_dai_ops, SND_SOC_ACP_COMMON);
 

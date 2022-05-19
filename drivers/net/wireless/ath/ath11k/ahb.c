@@ -848,6 +848,8 @@ static int ath11k_ahb_setup_msi_resources(struct ath11k_base *ab)
 static int ath11k_ahb_setup_smp2p_handle(struct ath11k_base *ab)
 {
 	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
+	struct platform_device *pdev = ab->pdev;
+	int ret;
 
 	if (!ab->hw_params.smp2p_wow_exit)
 		return 0;
@@ -859,6 +861,16 @@ static int ath11k_ahb_setup_smp2p_handle(struct ath11k_base *ab)
 		ath11k_err(ab, "failed to fetch smem state: %ld\n",
 			   PTR_ERR(ab_ahb->smp2p_info.smem_state));
 		return PTR_ERR(ab_ahb->smp2p_info.smem_state);
+	}
+
+	ret = device_property_read_u32(&pdev->dev, "xo-cal-data",
+					   &ab->xo_cal_data);
+	if (ret) {
+		ath11k_dbg(ab, ATH11K_DBG_AHB, "failed to get xo-cal-data property\n");
+		ret = 0;
+	}else {
+		ab->xo_cal_supported = true;
+		ath11k_info(ab, "xo cal data 0x%x\n", ab->xo_cal_data);
 	}
 
 	return 0;

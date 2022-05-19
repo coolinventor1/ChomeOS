@@ -20,6 +20,7 @@
 #define MFG_SYS_TIMER 0x130
 
 const struct mtk_hw_config mt8183_hw_config = {
+	.num_pm_domains = 3,
 	.vgpu_min_microvolt = 625000,
 	.vgpu_max_microvolt = 825000,
 	.vsram_gpu_min_microvolt = 850000,

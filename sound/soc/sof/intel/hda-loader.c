@@ -47,13 +47,14 @@ static struct hdac_ext_stream *cl_stream_prepare(struct snd_sof_dev *sdev, unsig
 	ret = snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV_SG, &pci->dev, size, dmab);
 	if (ret < 0) {
 		dev_err(sdev->dev, "error: memory alloc failed: %x\n", ret);
-		goto error;
+		goto out_put;
 	}
 
 	hstream->period_bytes = 0;/* initialize period_bytes */
 	hstream->format_val = format;
 	hstream->bufsize = size;
 
+<<<<<<< HEAD   (3358c5 CHROMIUM: Merge 'v5.4.188' into release-R96-14268.B-chromeos)
 	if (direction == SNDRV_PCM_STREAM_CAPTURE) {
 		ret = hda_dsp_iccmax_stream_hw_params(sdev, dsp_stream, dmab, NULL);
 		if (ret < 0) {
@@ -67,14 +68,25 @@ static struct hdac_ext_stream *cl_stream_prepare(struct snd_sof_dev *sdev, unsig
 			goto error;
 		}
 		hda_dsp_stream_spib_config(sdev, dsp_stream, HDA_DSP_SPIB_ENABLE, size);
+=======
+	ret = hda_dsp_stream_hw_params(sdev, dsp_stream, dmab, NULL);
+	if (ret < 0) {
+		dev_err(sdev->dev, "error: hdac prepare failed: %x\n", ret);
+		goto out_free;
+>>>>>>> BRANCH (018730 Linux 5.4.195)
 	}
 
 	return dsp_stream;
 
-error:
-	hda_dsp_stream_put(sdev, direction, hstream->stream_tag);
+out_free:
 	snd_dma_free_pages(dmab);
+<<<<<<< HEAD   (3358c5 CHROMIUM: Merge 'v5.4.188' into release-R96-14268.B-chromeos)
 	return ERR_PTR(ret);
+=======
+out_put:
+	hda_dsp_stream_put(sdev, direction, hstream->stream_tag);
+	return ret;
+>>>>>>> BRANCH (018730 Linux 5.4.195)
 }
 
 /*

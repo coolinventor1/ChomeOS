@@ -396,7 +396,12 @@ struct snd_pcm_runtime {
 	wait_queue_head_t sleep;	/* poll sleep */
 	wait_queue_head_t tsleep;	/* transfer sleep */
 	struct fasync_struct *fasync;
+<<<<<<< HEAD   (3358c5 CHROMIUM: Merge 'v5.4.188' into release-R96-14268.B-chromeos)
 	bool stop_operating;		/* sync_stop will be called */
+=======
+	struct mutex buffer_mutex;	/* protect for buffer changes */
+	atomic_t buffer_accessing;	/* >0: in r/w operation, <0: blocked */
+>>>>>>> BRANCH (018730 Linux 5.4.195)
 
 	/* -- private section -- */
 	void *private_data;

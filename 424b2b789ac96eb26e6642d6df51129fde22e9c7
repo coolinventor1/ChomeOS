@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50bc33fb_276278ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-05-19T17:12:04Z",
+      "side": 1,
+      "message": "Hi, there seems to be an issue with the way the patch has been backported.\n\nCould you replace this CL with this one and resubmit https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3649894?\n\nThanks!",
+      "revId": "424b2b789ac96eb26e6642d6df51129fde22e9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

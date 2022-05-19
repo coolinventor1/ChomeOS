@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56d1425_0f15d7cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-05-19T15:29:47Z",
+      "side": 1,
+      "message": "we need to move these UPSTREAM patches below than CL:3646905, otherwise bisection will fail when this stack was bisected.",
+      "revId": "53e6c06211b024e380e801a7112e2ca5bdb2cf0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

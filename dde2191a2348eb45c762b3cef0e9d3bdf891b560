@@ -16,6 +16,24 @@
       "message": "As mentioned in the other CL, please add `bits` here.",
       "revId": "dde2191a2348eb45c762b3cef0e9d3bdf891b560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696e125f_e020339a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2022-05-20T08:39:29Z",
+      "side": 1,
+      "message": "As previous discussion, the bits property of nvmem did not work properly.\nbits should be set to bits \u003d \u003c0 3\u003e;\nIt required further debugging for the nvmem bit property usage.",
+      "parentUuid": "e6dbdddb_9721a8b5",
+      "revId": "dde2191a2348eb45c762b3cef0e9d3bdf891b560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

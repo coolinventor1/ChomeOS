@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b584633b_488082bf",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-20T19:42:36Z",
+      "side": 1,
+      "message": "I guess so. The hardware can include another port joining the two (anx7625_out to switch@0)\n\nBut it doesn\u0027t need to be in the typec-switch binding. It\u0027s a anx7625 specific thing (if their driver cares about describing a connection)",
+      "parentUuid": "1789faff_b4e54ef3",
+      "range": {
+        "startLine": 170,
+        "startChar": 20,
+        "endLine": 170,
+        "endChar": 31
+      },
+      "revId": "3ede4868b5295e922e6729f9c68c44d6bc664106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b4920ff_11b34cd0",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-20T18:14:01Z",
       "side": 1,
       "message": "This node is for eDP. It wouldn\u0027t be here with a type-c DP connection, so at the least we would need to have two examples, one for DP and one for eDP. \n\nAlthough now I wonder if an analog mux could be on the output of this bridge chip allowing us to mux the DP signal to either internal eDP panel or an external DP altmode.",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "3ede4868b5295e922e6729f9c68c44d6bc664106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97fbc8bc_afd4c75f",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-20T19:42:36Z",
+      "side": 1,
+      "message": "\u003e This node is for eDP. It wouldn\u0027t be here with a type-c DP connection, so at the least we would need to have two examples, one for DP and one for eDP. \n\nI\u0027m just adding on top of the existing example for illustrative purposes; I don\u0027t think YAML examples are ever meant to represent real DT nodes. What happens downstream (or rather, on the other side of the Type-C switch, the first side being where the USB Type-C connector is), doesn\u0027t need to be in the typec-switch *binding*.",
+      "parentUuid": "8b4920ff_11b34cd0",
       "range": {
         "startLine": 176,
         "startChar": 12,

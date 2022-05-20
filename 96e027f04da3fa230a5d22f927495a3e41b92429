@@ -16,6 +16,24 @@
       "message": "This is too permissive. This check allows any devices that advertise Revision ID \u003d\u003d 2 in their PCIe header but are listed as AQ_HWREV_ANY in the hw_atl_boards table.",
       "revId": "96e027f04da3fa230a5d22f927495a3e41b92429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "273d80a1_3fb14eb0",
+        "filename": "drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2022-05-20T22:59:24Z",
+      "side": 1,
+      "message": "It also fails open because there are no rules really that vendors must follow for Revision ID.\n\nI think the best thing to do is to compare *ops \u003d\u003d \u0026hw_atl_ops_b0 after the search below.",
+      "parentUuid": "a82d102c_f9ababf3",
+      "revId": "96e027f04da3fa230a5d22f927495a3e41b92429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

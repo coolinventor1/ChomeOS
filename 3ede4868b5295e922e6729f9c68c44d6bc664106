@@ -93,6 +93,30 @@
       },
       "revId": "3ede4868b5295e922e6729f9c68c44d6bc664106",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce14066_18a8c999",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-20T20:07:59Z",
+      "side": 1,
+      "message": "I\u0027m trying to say that putting the two next to each other is confusing because it would never happen.",
+      "parentUuid": "97fbc8bc_afd4c75f",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "3ede4868b5295e922e6729f9c68c44d6bc664106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

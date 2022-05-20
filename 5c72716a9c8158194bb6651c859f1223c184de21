@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c8953dd_35c093f0",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4195,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-05-20T23:28:57Z",
+      "side": 1,
+      "message": "I\u0027m a little weary of coupling the EC to pm.h. We should probably document the contract here independent of pm.h in case pm.h ever changes or EC is used with non-linux OS.",
+      "revId": "5c72716a9c8158194bb6651c859f1223c184de21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b61825_268c81e4",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4196,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-05-20T23:28:57Z",
+      "side": 1,
+      "message": "nit: Can we keep name ordering consistent. Either HOST_SLEEP_EVENT_S3_PREPARE_SUSPEND and HOST_SLEEP_EVENT_S3_COMPLETE_RESUME OR HOST_SLEEP_EVENT_S3_SUSPEND_PREPARE and HOST_SLEEP_EVENT_S3_RESUME_COMPLETE.",
+      "revId": "5c72716a9c8158194bb6651c859f1223c184de21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c07ada2_e5d62d44",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4199,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-05-20T23:28:57Z",
+      "side": 1,
+      "message": "Why not add SUSPEND_LATE and RESUME_EARLY while we are at it?",
+      "revId": "5c72716a9c8158194bb6651c859f1223c184de21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

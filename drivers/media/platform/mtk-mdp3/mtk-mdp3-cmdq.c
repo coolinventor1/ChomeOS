@@ -4,12 +4,12 @@
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
+#include <linux/mailbox_controller.h>
 #include <linux/platform_device.h>
 #include "mtk-mdp3-cmdq.h"
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-m2m.h"
-#include <linux/mailbox_controller.h>
 #include "mtk-mdp3-debug.h"
 
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
@@ -320,15 +320,15 @@ static void mdp_auto_release_work(struct work_struct *work)
 	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
 			    cb_param->num_comps);
 
-	kfree(cb_param->comps);
-	kfree(cb_param);
-
 	atomic_dec(&mdp->job_count);
 	wake_up(&mdp->callback_wq);
+
 	cmdq_pkt_destroy(cb_param->pkt);
+	kfree(cb_param->comps);
+	kfree(cb_param);
 }
 
-void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
+static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 {
 	struct mdp_cmdq_cb_param *cb_param;
 	struct cmdq_cb_data *data;
@@ -372,12 +372,12 @@ void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
 				    cb_param->num_comps);
 
-		kfree(cb_param->comps);
-		kfree(cb_param);
-
 		atomic_dec(&mdp->job_count);
 		wake_up(&mdp->callback_wq);
+
 		cmdq_pkt_destroy(cb_param->pkt);
+		kfree(cb_param->comps);
+		kfree(cb_param);
 	}
 }
 
@@ -391,24 +391,34 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	int i, ret;
 
 	atomic_inc(&mdp->job_count);
-
 	if (atomic_read(&mdp->suspended)) {
 		atomic_dec(&mdp->job_count);
 		return -ECANCELED;
 	}
 
+	cb_param = kzalloc(sizeof(*cb_param), GFP_KERNEL);
+	if (!cb_param) {
+		ret = -ENOMEM;
+		goto err_cmdq_data;
+	}
+
 	cmd.pkt = cmdq_pkt_create(mdp->cmdq_clt, SZ_16K);
 	if (IS_ERR(cmd.pkt)) {
-		atomic_dec(&mdp->job_count);
-		wake_up(&mdp->callback_wq);
-		return PTR_ERR(cmd.pkt);
+		ret = PTR_ERR(cmd.pkt);
+		goto err_cmdq_data;
 	}
-	cmd.event = &mdp->event[0];
+
+	comps = kcalloc(param->config->num_components, sizeof(*comps),
+			GFP_KERNEL);
+	if (!comps) {
+		ret = -ENOMEM;
+		goto err_cmdq_data;
+	}
 
 	path = kzalloc(sizeof(*path), GFP_KERNEL);
 	if (!path) {
 		ret = -ENOMEM;
-		goto err_destroy_pkt;
+		goto err_cmdq_data;
 	}
 
 	path->mdp_dev = mdp;
@@ -428,36 +438,21 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	ret = mdp_path_ctx_init(mdp, path);
 	if (ret) {
 		dev_err(dev, "mdp_path_ctx_init error\n");
-		goto err_destroy_pkt;
+		goto err_cmdq_data;
 	}
 
-	mtk_mutex_prepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
-	for (i = 0; i < param->config->num_components; i++)
-		mdp_comp_clock_on(&mdp->pdev->dev, path->comps[i].comp);
-
+	cmd.event = &mdp->event[0];
 	ret = mdp_path_config(mdp, &cmd, path);
 	if (ret) {
 		dev_err(dev, "mdp_path_config error\n");
-		goto err_destroy_pkt;
+		goto err_cmdq_data;
 	}
 	cmdq_pkt_finalize(cmd.pkt);
-
-	cb_param = kzalloc(sizeof(*cb_param), GFP_KERNEL);
-	if (!cb_param) {
-		ret = -ENOMEM;
-		goto err_destroy_pkt;
-	}
-
-	comps = kcalloc(param->config->num_components, sizeof(*comps),
-			GFP_KERNEL);
-	if (!comps) {
-		ret = -ENOMEM;
-		goto err_destroy_pkt;
-	}
 
 	for (i = 0; i < param->config->num_components; i++)
 		memcpy(&comps[i], path->comps[i].comp,
 		       sizeof(struct mdp_comp));
+
 	cb_param->mdp = mdp;
 	cb_param->user_cmdq_cb = param->cmdq_cb;
 	cb_param->user_cb_data = param->cb_data;
@@ -465,7 +460,13 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	cb_param->comps = comps;
 	cb_param->num_comps = param->config->num_components;
 	cb_param->mdp_ctx = param->mdp_ctx;
+
 	cmd.pkt->async_cb.data = (void *)cb_param;
+	mdp->cmdq_clt->client.rx_callback = mdp_handle_cmdq_callback;
+
+	mtk_mutex_prepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
+	for (i = 0; i < param->config->num_components; i++)
+		mdp_comp_clock_on(&mdp->pdev->dev, path->comps[i].comp);
 
 	dma_sync_single_for_device(mdp->cmdq_clt->chan->mbox->dev,
 				   cmd.pkt->pa_base, cmd.pkt->cmd_buf_size,
@@ -484,13 +485,13 @@ err_clock_off:
 	mtk_mutex_unprepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
 	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
 			    cb_param->num_comps);
-err_destroy_pkt:
-	cmdq_pkt_destroy(cmd.pkt);
+err_cmdq_data:
+	kfree(path);
 	atomic_dec(&mdp->job_count);
 	wake_up(&mdp->callback_wq);
+	if (cmd.pkt)
+		cmdq_pkt_destroy(cmd.pkt);
 	kfree(comps);
 	kfree(cb_param);
-	kfree(path);
-
 	return ret;
 }

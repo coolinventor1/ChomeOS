@@ -725,16 +725,6 @@ int hci_setup_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance)
 		adv = NULL;
 	}
 
-	/* Updating parameters of an active instance will return a
-	 * Command Disallowed error, so we must first disable the
-	 * instance if it is active.
-	 */
-	if (adv && !adv->pending) {
-		err = hci_disable_ext_adv_instance_sync(hdev, instance);
-		if (err)
-			return err;
-	}
-
 	flags = hci_adv_instance_flags(hdev, instance);
 
 	/* If the "connectable" instance flag was not set, then choose between
@@ -4477,10 +4467,6 @@ static int hci_power_off_sync(struct hci_dev *hdev)
 		if (err)
 			return err;
 	}
-
-	err = hci_clear_adv_sync(hdev, NULL, false);
-	if (err)
-		return err;
 
 	err = hci_stop_discovery_sync(hdev);
 	if (err)

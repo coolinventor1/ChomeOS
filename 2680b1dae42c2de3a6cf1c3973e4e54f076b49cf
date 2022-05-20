@@ -33,6 +33,24 @@
       "message": "Can you explain why brya-factory-shim works without this CL as stated in https://buganizer.corp.google.com/issues/233021124#comment8?",
       "revId": "2680b1dae42c2de3a6cf1c3973e4e54f076b49cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "addc90e9_99b4a3aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2022-05-20T04:38:31Z",
+      "side": 1,
+      "message": "I put my comment in the b/233021124, let\u0027s switch to the bug for the discussion 😊",
+      "parentUuid": "73f2b544_50f333bd",
+      "revId": "2680b1dae42c2de3a6cf1c3973e4e54f076b49cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

@@ -16,6 +16,75 @@
       "message": "I\u0027ve \"started\" the review on this, since Stephen mentioned my comment responses weren\u0027t generating emails for him (my guess is it was because it was WIP).\n\nThat said, I have no intention of merging these changes, hence the self -2.",
       "revId": "6b62025fab051c45c8ccb4ae39301705cf25e2f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c88e32_f11a6cf1",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-20T22:27:38Z",
+      "side": 1,
+      "message": "I\u0027d remove all these properties.",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 30
+      },
+      "revId": "6b62025fab051c45c8ccb4ae39301705cf25e2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929d4389_df3eef25",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-20T22:27:38Z",
+      "side": 1,
+      "message": "Move this property up to be a property of encoder node.",
+      "range": {
+        "startLine": 195,
+        "startChar": 20,
+        "endLine": 195,
+        "endChar": 31
+      },
+      "revId": "6b62025fab051c45c8ccb4ae39301705cf25e2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c80221f_3767f1eb",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-20T22:27:38Z",
+      "side": 1,
+      "message": "Move this to be the mipi2dp_bridge_out port, i.e. no addition.\n\nThe end result would be that the \u0027mode-switch\u0027 property is optional and if present then the usb-c-connector would find it by looking at the parent node of the mipi2dp_bridge_out port.",
+      "range": {
+        "startLine": 197,
+        "startChar": 20,
+        "endLine": 201,
+        "endChar": 22
+      },
+      "revId": "6b62025fab051c45c8ccb4ae39301705cf25e2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

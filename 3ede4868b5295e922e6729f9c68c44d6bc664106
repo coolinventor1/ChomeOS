@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d36d3ed_f1123955",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-20T22:27:38Z",
+      "side": 1,
+      "message": "I think this port should be connected to the usb-c-connector and replace your anx_typec1 endpoint entirely.",
+      "parentUuid": "b584633b_488082bf",
+      "range": {
+        "startLine": 170,
+        "startChar": 20,
+        "endLine": 170,
+        "endChar": 31
+      },
+      "revId": "3ede4868b5295e922e6729f9c68c44d6bc664106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b4920ff_11b34cd0",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 1

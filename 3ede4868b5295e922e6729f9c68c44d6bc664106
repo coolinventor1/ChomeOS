@@ -117,6 +117,30 @@
       },
       "revId": "3ede4868b5295e922e6729f9c68c44d6bc664106",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd5ea7b_13e9c544",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-20T20:56:13Z",
+      "side": 1,
+      "message": "Got it. \n\nI can move it around a bit if it gets upstreamed, or just come up with another example. But let\u0027s tackle that if there is some agreement to move forward with this approach.",
+      "parentUuid": "cce14066_18a8c999",
+      "range": {
+        "startLine": 176,
+        "startChar": 12,
+        "endLine": 177,
+        "endChar": 23
+      },
+      "revId": "3ede4868b5295e922e6729f9c68c44d6bc664106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

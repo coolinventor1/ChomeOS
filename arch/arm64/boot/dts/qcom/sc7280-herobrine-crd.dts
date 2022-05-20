@@ -102,6 +102,18 @@ ap_ts_pen_1v8: &i2c13 {
 	};
 };
 
+&lpass_rx_macro {
+	status = "okay";
+};
+
+&lpass_tx_macro {
+	status = "okay";
+};
+
+&lpass_va_macro {
+	status = "okay";
+};
+
 &mdss_edp {
 	status = "okay";
 };
@@ -143,6 +155,14 @@ ap_ts_pen_1v8: &i2c13 {
  */
 &ts_rst_conn {
 	bias-pull-up;
+};
+
+&swr0 {
+	status = "okay";
+};
+
+&swr1 {
+	status = "okay";
 };
 
 /* PINCTRL - BOARD-SPECIFIC */

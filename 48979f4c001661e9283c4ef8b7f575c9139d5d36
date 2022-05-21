@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e14780_54ad0170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-05-21T13:13:16Z",
+      "side": 1,
+      "message": "This one had been merged in gerrit.",
+      "revId": "48979f4c001661e9283c4ef8b7f575c9139d5d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

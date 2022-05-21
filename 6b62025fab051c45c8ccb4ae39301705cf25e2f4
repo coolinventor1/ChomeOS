@@ -85,6 +85,30 @@
       },
       "revId": "6b62025fab051c45c8ccb4ae39301705cf25e2f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d6f9c9_ecc01538",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-21T21:46:06Z",
+      "side": 1,
+      "message": "That won\u0027t work. If there are other |ports| (e.g mipi2dp_bridge_in in this case) all of them would get switches too (if there is a |mode-switch| property present in the parent mode).\n\nI much prefer containing everything within a dedicated |typec-switch| node. If connections between the |switch| and other device ports are required by the driver, more |port|s can be added to the |switch| to connect them (only |port@0| of the |switch| should have Type C switches associated with it).",
+      "parentUuid": "6c80221f_3767f1eb",
+      "range": {
+        "startLine": 197,
+        "startChar": 20,
+        "endLine": 201,
+        "endChar": 22
+      },
+      "revId": "6b62025fab051c45c8ccb4ae39301705cf25e2f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

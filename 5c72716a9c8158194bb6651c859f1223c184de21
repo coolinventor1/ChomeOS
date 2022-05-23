@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ba7ad0c_711b20fc",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4195,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-05-23T23:44:04Z",
+      "side": 1,
+      "message": "Done.\n\nI\u0027ve updated the comment to remove the reference to `pm.h`. It does describe how prepare/complete are called by linux today, so it may need updating if it\u0027s used with other OSes in the future. Let me know what you think.",
+      "parentUuid": "9c8953dd_35c093f0",
+      "revId": "5c72716a9c8158194bb6651c859f1223c184de21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6b61825_268c81e4",
         "filename": "include/linux/platform_data/cros_ec_commands.h",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-20T23:28:57Z",
       "side": 1,
       "message": "nit: Can we keep name ordering consistent. Either HOST_SLEEP_EVENT_S3_PREPARE_SUSPEND and HOST_SLEEP_EVENT_S3_COMPLETE_RESUME OR HOST_SLEEP_EVENT_S3_SUSPEND_PREPARE and HOST_SLEEP_EVENT_S3_RESUME_COMPLETE.",
+      "revId": "5c72716a9c8158194bb6651c859f1223c184de21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "601f4208_434052d5",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4196,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-05-23T23:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6b61825_268c81e4",
       "revId": "5c72716a9c8158194bb6651c859f1223c184de21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2022-05-20T23:28:57Z",
       "side": 1,
       "message": "Why not add SUSPEND_LATE and RESUME_EARLY while we are at it?",
+      "revId": "5c72716a9c8158194bb6651c859f1223c184de21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609c8641_faee1706",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4199,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-05-23T23:44:04Z",
+      "side": 1,
+      "message": "Done\n\nThis does couple things closer to linux though, since those stages only make sense based on what\u0027s described in `pm.h`.",
+      "parentUuid": "7c07ada2_e5d62d44",
       "revId": "5c72716a9c8158194bb6651c859f1223c184de21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -83,7 +83,7 @@ static void amdgpu_bo_vm_destroy(struct ttm_buffer_object *tbo)
 
 	vmbo = to_amdgpu_bo_vm(bo);
 	/* in case amdgpu_device_recover_vram got NULL of bo->parent */
-	if (!list_empty(&vmbo->shadow_list)) {
+	if (vmbo->list_initialized && !list_empty(&vmbo->shadow_list)) {
 		mutex_lock(&adev->shadow_list_lock);
 		list_del_init(&vmbo->shadow_list);
 		mutex_unlock(&adev->shadow_list_lock);
@@ -691,6 +691,7 @@ int amdgpu_bo_create_vm(struct amdgpu_device *adev,
 
 	*vmbo_ptr = to_amdgpu_bo_vm(bo_ptr);
 	INIT_LIST_HEAD(&(*vmbo_ptr)->shadow_list);
+	(*vmbo_ptr)->list_initialized = true;
 	return r;
 }
 

@@ -16,6 +16,23 @@
       "message": "Wonder if I shouldn\u0027t just revert the bad CL and redo the whole backport, so Seanbot can have a good look?",
       "revId": "b95caa4d88b7d57561963846aded840fec6e872d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19a9910_56d7da90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-05-23T23:42:11Z",
+      "side": 1,
+      "message": "LGTM! Thank you for the change.",
+      "revId": "b95caa4d88b7d57561963846aded840fec6e872d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

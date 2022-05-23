@@ -16,6 +16,24 @@
       "message": "The conflict is not reoslved.",
       "revId": "2393828dfd114e3792b302b93005f0ffa90d616e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9a7494_c3befd44",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-05-23T03:17:01Z",
+      "side": 1,
+      "message": "Oops sorry for not catching that. Looks like it is depended on crrev/c/3371447 and crrev/c/3474413. But it seems fine if you just resolve the commit with adding the cs4242 driver.",
+      "parentUuid": "1a3e259b_d348cef7",
+      "revId": "2393828dfd114e3792b302b93005f0ffa90d616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

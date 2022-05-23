@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac394b3_3b28a915",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-23T08:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e877500_34006025",
+      "revId": "3d2eeb8c2a325aeb3fa8bb90475b0a9731c6c3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bbeada4_d11117bf",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-23T07:47:45Z",
       "side": 1,
       "message": "For devres, you don\u0027t need to manually call the release side, unless you need to sequence them with non-devres release calls.",
+      "revId": "3d2eeb8c2a325aeb3fa8bb90475b0a9731c6c3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4063cdb_99e7aed6",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-23T08:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bbeada4_d11117bf",
       "revId": "3d2eeb8c2a325aeb3fa8bb90475b0a9731c6c3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

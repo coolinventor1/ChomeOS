@@ -70,6 +70,24 @@
       "parentUuid": "39e275e3_1082d837",
       "revId": "2393828dfd114e3792b302b93005f0ffa90d616e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a923c6ef_c687d2c3",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1407289
+      },
+      "writtenOn": "2022-05-23T05:34:23Z",
+      "side": 1,
+      "message": "Hi Terry, I can reland the CL only for this patch. So I reland the CL as following.Please help to review, thanks.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3656995",
+      "parentUuid": "51e09647_f2ffdd9e",
+      "revId": "2393828dfd114e3792b302b93005f0ffa90d616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

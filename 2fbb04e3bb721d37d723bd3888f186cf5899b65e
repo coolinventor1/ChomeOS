@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb729fb6_f23ea13b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-23T11:05:23Z",
+      "side": 0,
+      "message": "Note that MTK SVS has a hard-coded device link to mali_gpu_core2. We need to check with MTK what to do with it.",
+      "revId": "2fbb04e3bb721d37d723bd3888f186cf5899b65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

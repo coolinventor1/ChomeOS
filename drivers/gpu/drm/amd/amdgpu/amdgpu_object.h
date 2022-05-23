@@ -123,6 +123,7 @@ struct amdgpu_bo_user {
 struct amdgpu_bo_vm {
 	struct amdgpu_bo		bo;
 	struct amdgpu_bo		*shadow;
+	bool				list_initialized;
 	struct list_head		shadow_list;
 	struct amdgpu_vm_bo_base        entries[];
 };

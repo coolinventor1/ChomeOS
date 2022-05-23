@@ -52,6 +52,24 @@
       "parentUuid": "0f9a7494_c3befd44",
       "revId": "2393828dfd114e3792b302b93005f0ffa90d616e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e09647_f2ffdd9e",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-05-23T04:29:04Z",
+      "side": 1,
+      "message": "Hi Terry, I am leaning towards resolving the conflict here, as other changes will introduce extra dependencies. Any thoughts?",
+      "parentUuid": "39e275e3_1082d837",
+      "revId": "2393828dfd114e3792b302b93005f0ffa90d616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

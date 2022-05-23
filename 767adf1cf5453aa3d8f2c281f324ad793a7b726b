@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3261e7_54691ff2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-05-23T10:05:34Z",
+      "side": 1,
+      "message": "Tested on Vell EVT with OS version 14852.0.0. Together with upstream sof firmware, topology and updated UCM config.",
+      "revId": "767adf1cf5453aa3d8f2c281f324ad793a7b726b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

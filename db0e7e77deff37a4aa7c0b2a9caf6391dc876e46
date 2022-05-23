@@ -70,6 +70,23 @@
       "parentUuid": "e3f376e3_18678def",
       "revId": "db0e7e77deff37a4aa7c0b2a9caf6391dc876e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bdb0c07_5090dd36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2022-05-23T17:05:55Z",
+      "side": 1,
+      "message": "This is verified not be working as expected \n1) -EBUSY not issued from kernel error code \n2) issuing echo 0 \u003e offline ( in less than 5 secs after nvm_authenticate) should result in safe recovery of the port.\n\nAs Mika this cannot be fixed in kernel and should be fixed in CB or EC , Am currently working with Li and John for resolution of this issue.",
+      "revId": "db0e7e77deff37a4aa7c0b2a9caf6391dc876e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

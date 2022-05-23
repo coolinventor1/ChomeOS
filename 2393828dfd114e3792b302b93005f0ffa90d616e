@@ -34,6 +34,24 @@
       "parentUuid": "1a3e259b_d348cef7",
       "revId": "2393828dfd114e3792b302b93005f0ffa90d616e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e275e3_1082d837",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1407289
+      },
+      "writtenOn": "2022-05-23T03:21:32Z",
+      "side": 1,
+      "message": "Hi Terry/Yueh, Sorry for this conflict. Now, should we need cherry-pick in  another change or just resolve the conflict in this CL?",
+      "parentUuid": "0f9a7494_c3befd44",
+      "revId": "2393828dfd114e3792b302b93005f0ffa90d616e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

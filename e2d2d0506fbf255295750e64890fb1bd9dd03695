@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75e604c_0de579cb",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-05-23T08:51:20Z",
+      "side": 1,
+      "message": "Seems that we don\u0027t have to setup status here since it is already enabled in mt8195-dojo.dtsi.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3583414/8/arch/arm64/boot/dts/mediatek/mt8195-dojo.dtsi#112\n\nPlease setup these only in dojo.dtsi if the same config works on all dojo SKUs \u0026 REVs.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "e2d2d0506fbf255295750e64890fb1bd9dd03695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

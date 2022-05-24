@@ -492,9 +492,12 @@ static void a6xx_get_dbgahb_cluster(struct msm_gpu *gpu,
 	if (a6xx_crashdumper_run(gpu, dumper))
 		return;
 
-	obj->handle = dbgahb;
 	obj->data = state_kmemdup(a6xx_state, dumper->ptr + A6XX_CD_DATA_OFFSET,
 		datasize);
+	if (!obj->data)
+		return;
+
+	obj->handle = dbgahb;
 }
 
 static void a6xx_get_dbgahb_clusters(struct msm_gpu *gpu,
@@ -563,9 +566,12 @@ static void a6xx_get_cluster(struct msm_gpu *gpu,
 	if (a6xx_crashdumper_run(gpu, dumper))
 		return;
 
-	obj->handle = cluster;
 	obj->data = state_kmemdup(a6xx_state, dumper->ptr + A6XX_CD_DATA_OFFSET,
 		datasize);
+	if (!obj->data)
+		return;
+
+	obj->handle = cluster;
 }
 
 static void a6xx_get_clusters(struct msm_gpu *gpu,
@@ -614,9 +620,12 @@ static void a6xx_get_shader_block(struct msm_gpu *gpu,
 	if (a6xx_crashdumper_run(gpu, dumper))
 		return;
 
-	obj->handle = block;
 	obj->data = state_kmemdup(a6xx_state, dumper->ptr + A6XX_CD_DATA_OFFSET,
 		datasize);
+	if (!obj->data)
+		return;
+
+	obj->handle = block;
 }
 
 static void a6xx_get_shaders(struct msm_gpu *gpu,
@@ -915,10 +924,11 @@ static void a6xx_get_indexed_regs(struct msm_gpu *gpu,
 {
 	int i;
 
-	obj->handle = (const void *) indexed;
 	obj->data = state_kcalloc(a6xx_state, indexed->count, sizeof(u32));
 	if (!obj->data)
 		return;
+
+	obj->handle = (const void *) indexed;
 
 	/* All the indexed banks start at address 0 */
 	gpu_write(gpu, indexed->addr, 0);
@@ -1089,6 +1099,9 @@ static void print_ascii85(struct drm_printer *p, size_t len, u32 *data)
 	char out[ASCII85_BUFSZ];
 	long i, l, datalen = 0;
 
+	if (WARN_ON(!data))
+		return;
+
 	for (i = 0; i < len >> 2; i++) {
 		if (data[i])
 			datalen = (i + 1) << 2;
@@ -1143,6 +1156,9 @@ static void a6xx_show_cluster_data(const u32 *registers, int size, u32 *data,
 		struct drm_printer *p)
 {
 	int ctx, index = 0;
+
+	if (!data)
+		return;
 
 	for (ctx = 0; ctx < A6XX_NUM_CONTEXTS; ctx++) {
 		int j;

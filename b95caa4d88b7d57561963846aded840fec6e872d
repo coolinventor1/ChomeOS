@@ -50,6 +50,24 @@
       "message": "https://chromium.googlesource.com/chromiumos/docs/+/refs/heads/stabilize-12441.B/kernel_faq.md#upstream_backport_fromlist_and-you\n\nChen-Yu, these tags are still confusing to me. Please educate me. 😊\n\n\"BACKPORT: FROMLIST: or BACKPORT: FROMGIT: follow the same rules as FROMLIST or FROMGIT, except that if you have to make changes to the patch, you should also label it with BACKPORT (in addition to FROMLIST/FROMGIT) and document what you had to change.\"\n\n- If this change is without changes to the patch (which I think is the case), then should we remove \"BACKPORT\" tag?\n\n- If this change is indeed with the changes to the patch, then we should also describe what has to be changed here?\n",
       "revId": "b95caa4d88b7d57561963846aded840fec6e872d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5630a0a3_156adeb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-05-24T03:58:28Z",
+      "side": 1,
+      "message": "Your understanding is correct. FROMLIST or FROMGIT applies based on where the patch was picked from, and then if there were additional changes, BACKPORT should be tagged as well.\n\nFor comparison, when a patch is picked from Linus\u0027s tree (upstream), UPSTREAM tag is used; but if changes were made, BACKPORT tag without UPSTREAM tag is used.\n\nThe changes were described in the commit log:\n```\nChanges to v4l2-ctrls-{core,defs}.c were accidentally dropped in the\noriginal backport CL. Backport them into the unsplit v4l2-ctrls.c .\n```",
+      "parentUuid": "2c75016b_745e0f4b",
+      "revId": "b95caa4d88b7d57561963846aded840fec6e872d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59dfc9b0_dfce9833",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1136209
+      },
+      "writtenOn": "2022-05-24T18:38:16Z",
+      "side": 1,
+      "message": "Can you point to the original CL in the commit message",
+      "revId": "631daa82d8ac74eb26107f56bcb27380e34691c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

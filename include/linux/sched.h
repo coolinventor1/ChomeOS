@@ -2329,4 +2329,6 @@ static inline void sched_core_free(struct task_struct *tsk) { }
 static inline void sched_core_fork(struct task_struct *p) { }
 #endif
 
+extern bool sched_smt_siblings_idle(int cpu);
+
 #endif

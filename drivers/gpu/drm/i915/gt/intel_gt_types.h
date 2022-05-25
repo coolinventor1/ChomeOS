@@ -221,6 +221,9 @@ struct intel_gt {
 	struct {
 		u8 uc_index;
 	} mocs;
+
+	/* gt/gtN sysfs */
+	struct kobject sysfs_gt;
 };
 
 enum intel_gt_scratch_field {

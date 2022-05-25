@@ -274,6 +274,5 @@ void i915_teardown_sysfs(struct drm_i915_private *dev_priv)
 	device_remove_bin_file(kdev,  &dpf_attrs_1);
 	device_remove_bin_file(kdev,  &dpf_attrs);
 
-	if (dev_priv->clients.root)
-		kobject_put(dev_priv->clients.root);
+	kobject_put(dev_priv->sysfs_gt);
 }

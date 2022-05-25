@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebdecce_c730f85d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-25T15:12:07Z",
+      "side": 1,
+      "message": "CL glitching. Chumping. b/233392072",
+      "revId": "c3233bd3ad67ec0815b0c0629d7f4c80bb8b4af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

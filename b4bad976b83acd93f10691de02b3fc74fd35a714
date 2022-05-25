@@ -124,6 +124,24 @@
       "parentUuid": "058e6f39_0fc5cafd",
       "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100201b1_2e843f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-05-25T09:14:22Z",
+      "side": 1,
+      "message": "This is backported in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3659894/1. But if they are already UPSTREAM, please refresh those FROMGIT to UPSTREAM.",
+      "parentUuid": "78925a9b_7e0ec325",
+      "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

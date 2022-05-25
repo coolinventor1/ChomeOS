@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80db2073_661f2238",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-05-25T23:25:03Z",
+      "side": 1,
+      "message": "Seems like this is already upstreamed so this should not be FROMGIT but rather with UPSTREAM tag.",
+      "revId": "814e5979ac7322b2bfda3c5308f7f80c43619ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

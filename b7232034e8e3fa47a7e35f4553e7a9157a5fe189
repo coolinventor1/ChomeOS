@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92fae057_17e2ea1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-05-25T06:01:49Z",
+      "side": 1,
+      "message": "we still have errors:\n\nchromeos-kernel-5_15-5.15.41-r453: \u001b[1m/build/ghost/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.41-r453/work/chromeos-kernel-5_15-5.15.41/drivers/iommu/intel/iommu.c:4984:14: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1muse of undeclared identifier \u0027IOMMU_DEV_FEAT_AUX\u0027; did you mean \u0027IOMMU_DEV_FEAT_SVA\u0027?\u001b[0m\nchromeos-kernel-5_15-5.15.41-r453:         if (feat \u003d\u003d IOMMU_DEV_FEAT_AUX) {\nchromeos-kernel-5_15-5.15.41-r453: \u001b[0;1;32m                    ^~~~~~~~~~~~~~~~~~\nchromeos-kernel-5_15-5.15.41-r453: \u001b[0m\u001b[0;32m                    IOMMU_DEV_FEAT_SVA\nchromeos-kernel-5_15-5.15.41-r453: \u001b[0m\u001b[1m/build/ghost/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.41-r453/work/chromeos-kernel-5_15-5.15.41/include/linux/iommu.h:160:2: \u001b[0m\u001b[0;1;30mnote: \u001b[0m\u0027IOMMU_DEV_FEAT_SVA\u0027 declared here\u001b[0m\nchromeos-kernel-5_15-5.15.41-r453:         IOMMU_DEV_FEAT_SVA,\nchromeos-kernel-5_15-5.15.41-r453: \u001b[0;1;32m        ^\nchromeos-kernel-5_15-5.15.41-r453: \u001b[0m1 error generated.\nchromeos-kernel-5_15-5.15.41-r453: make[4]: *** [/build/ghost/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.41-r453/work/chromeos-kernel-5_15-5.15.41/scripts/Makefile.build:288: drivers/iommu/intel/iommu.o] Error 1\n\n",
+      "revId": "b7232034e8e3fa47a7e35f4553e7a9157a5fe189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

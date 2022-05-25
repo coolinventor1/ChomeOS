@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba752aee_b6ed7225",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2505,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-05-25T14:21:58Z",
+      "side": 0,
+      "message": "How come you had to remove this?",
+      "range": {
+        "startLine": 2505,
+        "startChar": 0,
+        "endLine": 2505,
+        "endChar": 71
+      },
+      "revId": "73b769b3f5477a88a09a90a6f8bb64161d3d8a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

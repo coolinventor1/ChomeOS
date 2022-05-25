@@ -16,6 +16,23 @@
       "message": "Unresolved Conflicts:\ninclude/uapi/linux/dma-buf.h\n(stable) 3ca5919beebfb dma-buf: fix use of DMA_BUF_SET_NAME_{A,B} in userspace\nconflicts\n(cros) b05387e2f608f BACKPORT: FROMLIST: dma-buf: Add an API for exporting sync files (v12)\nResolution: They are independent, keep both.\n\nkernel/dma/swiotlb.c\n(stable)5549cc5ac1ea5 Reinstate some of \"swiotlb: rework \"fix info leak with DMA_FROM_DEVICE\"\"\n(stable)631392830fb4c Revert \"swiotlb: fix info leak with DMA_FROM_DEVICE\"\nconflict with \n(cros)be5355e4ebdf0 UPSTREAM: swiotlb: move orig addr and size validation into swiotlb_bounce\n(cros)b91b70d6ba96c UPSTREAM: swiotlb: dynamically allocate io_tlb_default_mem\nResolution: Keep all by referencing v5.18\n",
       "revId": "3cb907a909a55a6f672af1ac3c05edab333775e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2328eb98_027c0810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-05-25T14:37:06Z",
+      "side": 1,
+      "message": "This is probably hopeless (the CL reverting the broken config change is stuck in CQ), but let\u0027s keep trying to show the retries in the CQ statistics.",
+      "revId": "3cb907a909a55a6f672af1ac3c05edab333775e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

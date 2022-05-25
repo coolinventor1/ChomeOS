@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ae695d_488d6413",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-05-25T13:08:53Z",
+      "side": 1,
+      "message": "Reverted the following commit in stable release as part of the merge.\n2b4e308d39afb mt76: mt7921e: fix possible probe failure after reboot\nThe patch with the same fix in cros branch appears to be newer than that in stable release, so revert the patch in stable release to avoid conflicts. \n\nUnresolved conflict:\ninclude/uapi/linux/dma-buf.h\n(stable) 6a4c06e265eaf dma-buf: fix use of DMA_BUF_SET_NAME_{A,B} in userspace\nconflicts with\n718ce84e0101b BACKPORT: FROMLIST: dma-buf: Add an API for exporting sync files (v12)\nSolution: keep both",
+      "revId": "226a9783e7673f8ddaa948f252c0588ef155e6f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34a4bcf_ec080bc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2022-05-25T06:40:59Z",
+      "side": 1,
+      "message": "Sorry. The CQ kept failing. Hence rebasing and repushing again. No code change",
+      "revId": "bd03b74ad677d444f52231e032430adf0379eafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

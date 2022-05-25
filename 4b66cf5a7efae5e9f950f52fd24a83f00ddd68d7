@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba13f1b5_0c717cbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-05-25T23:19:48Z",
+      "side": 1,
+      "message": "The order of the patches seems to be incorrect, this is supposed to be fixed by https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3654355/7 , but this comes later in the chain.",
+      "revId": "4b66cf5a7efae5e9f950f52fd24a83f00ddd68d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

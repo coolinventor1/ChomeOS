@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32864eff_600e25fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-05-25T15:26:15Z",
+      "side": 1,
+      "message": "\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nkernel/dma/swiotlb.c\n\nIncoming patch 1:\na570b8303b2c torvalds@linux-foundati.. 2022-05-23  Reinstate some of \"swiotlb: rework \"fix info leak with DMA_FROM_DEVICE\"\"\n\nconflict is caused by unrelated line above the conflict area that is changed on Chrome OS side. Keep that adjacent mod, and accept\nthe rest of the patch as-is.\n",
+      "revId": "7401680b30b10d12b7433c531fe4e2582f8f570b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

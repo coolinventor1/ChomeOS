@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4715095b_49ae61cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-05-25T20:18:56Z",
+      "side": 1,
+      "message": "there is no way something that is reverting a FROMGIT is UPSTREAM",
+      "revId": "1a48c7d622f4a96e5b9105d288302665034f1f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

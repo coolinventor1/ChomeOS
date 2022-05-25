@@ -14,6 +14,8 @@
 
 #define MDP_MAX_CTRLS	10
 
+#define MDP_TIME_TEST
+
 enum {
 	MDP_M2M_SRC = 0,
 	MDP_M2M_DST = 1,

@@ -12,6 +12,8 @@
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include "mtk-img-ipi.h"
 
+#define MDP_TIME_TEST
+
 struct platform_device *mdp_get_plat_device(struct platform_device *pdev);
 
 int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *config,
@@ -41,6 +43,7 @@ struct mdp_cmdq_cb_param {
 	u32 cmdq_user;
 	bool finalize;
 	bool dualpipe;
+	u32 frame_index; 
 };
 
 struct mdp_dev;

@@ -16,6 +16,24 @@
       "message": "Can you point to the original CL in the commit message",
       "revId": "631daa82d8ac74eb26107f56bcb27380e34691c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55317e3c_79f8126d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1255967
+      },
+      "writtenOn": "2022-05-25T01:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59dfc9b0_dfce9833",
+      "revId": "631daa82d8ac74eb26107f56bcb27380e34691c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

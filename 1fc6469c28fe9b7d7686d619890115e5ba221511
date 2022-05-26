@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ecc8b3_0fa1a9bc",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 4190,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-05-26T20:59:38Z",
+      "side": 1,
+      "message": "LATE_SUSPEND and EARLY_RESUME explanation also needed.",
+      "revId": "1fc6469c28fe9b7d7686d619890115e5ba221511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

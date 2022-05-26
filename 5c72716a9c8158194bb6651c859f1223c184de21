@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35e9e31_353a05dc",
+        "filename": "include/linux/platform_data/cros_ec_commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4195,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2022-05-26T20:59:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5ba7ad0c_711b20fc",
+      "revId": "5c72716a9c8158194bb6651c859f1223c184de21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6b61825_268c81e4",

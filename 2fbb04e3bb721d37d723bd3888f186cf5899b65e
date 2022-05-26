@@ -16,6 +16,24 @@
       "message": "Note that MTK SVS has a hard-coded device link to mali_gpu_core2. We need to check with MTK what to do with it.",
       "revId": "2fbb04e3bb721d37d723bd3888f186cf5899b65e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f50732a_73609291",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-05-26T08:23:58Z",
+      "side": 0,
+      "message": "The upstream patches have changed this in v25 to follow upstream binding.\n\nhttps://lore.kernel.org/linux-mediatek/20220516004311.18358-1-roger.lu@mediatek.com/\n\nFor now I think we can just change `mali_gpu_core2` in the SVS driver to `gpu`.",
+      "parentUuid": "eb729fb6_f23ea13b",
+      "revId": "2fbb04e3bb721d37d723bd3888f186cf5899b65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

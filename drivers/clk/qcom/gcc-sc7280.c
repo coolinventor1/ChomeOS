@@ -3468,7 +3468,7 @@ MODULE_DEVICE_TABLE(of, gcc_sc7280_match_table);
 static int gcc_sc7280_probe(struct platform_device *pdev)
 {
 	struct regmap *regmap;
-	int ret;
+	int ret, val;
 
 	regmap = qcom_cc_map(pdev, &gcc_sc7280_desc);
 	if (IS_ERR(regmap))
@@ -3486,6 +3486,10 @@ static int gcc_sc7280_probe(struct platform_device *pdev)
 	regmap_update_bits(regmap, 0x28004, BIT(0), BIT(0));
 	regmap_update_bits(regmap, 0x28014, BIT(0), BIT(0));
 	regmap_update_bits(regmap, 0x71004, BIT(0), BIT(0));
+	regmap_read(regmap, 0x7100C, &val);
+	val = val | 0x00002000;
+	regmap_write(regmap, 0x7100C, val);
+	//regmap_update_bits(regmap, 0x7100C, BIT(13), 1);
 
 	ret = qcom_cc_register_rcg_dfs(regmap, gcc_dfs_clocks,
 			ARRAY_SIZE(gcc_dfs_clocks));

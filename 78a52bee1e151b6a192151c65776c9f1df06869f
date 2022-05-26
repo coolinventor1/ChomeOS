@@ -34,6 +34,24 @@
       "parentUuid": "8f3c6b71_4281dfcc",
       "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ceaaa6c_48cf7ff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-05-26T14:15:09Z",
+      "side": 1,
+      "message": "I double checked, this is the correct patch to revert.\n\nThe patch being reverted upstream is not merged into our tree. Additionally, I also tried to cherry-pick the original patch just out of curiosity, it just totally wrecks whatever small functionality left in bluetooth.",
+      "parentUuid": "f951dfd0_ac4e128e",
+      "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

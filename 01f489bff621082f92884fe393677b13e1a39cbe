@@ -16,6 +16,24 @@
       "message": "s/trim/drop/\ns/hollow/empty/",
       "revId": "01f489bff621082f92884fe393677b13e1a39cbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a63e652_21ff7bb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-26T10:15:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dca215c_f0c260a2",
+      "revId": "01f489bff621082f92884fe393677b13e1a39cbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

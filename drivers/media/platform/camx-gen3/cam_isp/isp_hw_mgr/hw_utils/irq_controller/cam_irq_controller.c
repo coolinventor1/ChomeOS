@@ -235,6 +235,47 @@ reg_alloc_error:
 	return rc;
 }
 
+static int _cam_subscribe_irq(struct cam_irq_controller *irq_controller,
+			      struct cam_irq_evt_handler *evt_handler,
+			      uint32_t *evt_bit_mask_arr)
+{
+	uint32_t i, irq_mask;
+
+	for (i = 0; i < irq_controller->num_registers; i++) {
+		irq_controller->irq_register_arr[i].top_half_enable_mask[evt_handler->priority]
+			|= evt_bit_mask_arr[i];
+
+		irq_controller->irq_register_arr[i].pclear_mask |= evt_bit_mask_arr[i];
+
+		irq_mask = cam_io_r_mb(irq_controller->mem_base +
+				       irq_controller->irq_register_arr[i].mask_reg_offset);
+		irq_mask |= evt_bit_mask_arr[i];
+
+		cam_io_w_mb(irq_mask, irq_controller->mem_base +
+			    irq_controller->irq_register_arr[i].mask_reg_offset);
+	}
+
+	list_add_tail(&evt_handler->list_node, &irq_controller->evt_handler_list_head);
+	list_add_tail(&evt_handler->th_list_node,
+		      &irq_controller->th_list_head[evt_handler->priority]);
+
+	return 0;
+}
+
+static int _cam_subscribe_irq_locked(struct cam_irq_controller *irq_controller,
+				     struct cam_irq_evt_handler *evt_handler,
+				     uint32_t *evt_bit_mask_arr)
+{
+	unsigned long flags;
+	int rc;
+
+	spin_lock_irqsave(&irq_controller->lock, flags);
+	rc = _cam_subscribe_irq(irq_controller, evt_handler, evt_bit_mask_arr);
+	spin_unlock_irqrestore(&irq_controller->lock, flags);
+
+	return rc;
+}
+
 int cam_irq_controller_subscribe_irq(void *irq_controller,
 	enum cam_irq_priority_level        priority,
 	uint32_t                          *evt_bit_mask_arr,
@@ -248,9 +289,6 @@ int cam_irq_controller_subscribe_irq(void *irq_controller,
 	struct cam_irq_evt_handler *evt_handler = NULL;
 	int                         i;
 	int                         rc = 0;
-	uint32_t                    irq_mask;
-	unsigned long               flags = 0;
-	bool                        need_lock;
 
 	if (!controller || !handler_priv || !evt_bit_mask_arr) {
 		CAM_ERR(CAM_IRQ_CTRL,
@@ -326,33 +364,15 @@ int cam_irq_controller_subscribe_irq(void *irq_controller,
 	if (controller->hdl_idx > 0x3FFFFFFF)
 		controller->hdl_idx = 1;
 
-	need_lock = !in_irq();
-	if (need_lock)
-		spin_lock_irqsave(&controller->lock, flags);
-	for (i = 0; i < controller->num_registers; i++) {
-		controller->irq_register_arr[i].top_half_enable_mask[priority]
-			|= evt_bit_mask_arr[i];
+	if (in_irq())
+		rc = _cam_subscribe_irq(irq_controller, evt_handler, evt_bit_mask_arr);
+	else
+		rc = _cam_subscribe_irq_locked(irq_controller, evt_handler, evt_bit_mask_arr);
 
-		controller->irq_register_arr[i].pclear_mask
-			|= evt_bit_mask_arr[i];
+	if (!rc)
+		return evt_handler->index;
 
-		irq_mask = cam_io_r_mb(controller->mem_base +
-			controller->irq_register_arr[i].mask_reg_offset);
-		irq_mask |= evt_bit_mask_arr[i];
-
-		cam_io_w_mb(irq_mask, controller->mem_base +
-			controller->irq_register_arr[i].mask_reg_offset);
-	}
-
-	list_add_tail(&evt_handler->list_node,
-		&controller->evt_handler_list_head);
-	list_add_tail(&evt_handler->th_list_node,
-		&controller->th_list_head[priority]);
-
-	if (need_lock)
-		spin_unlock_irqrestore(&controller->lock, flags);
-
-	return evt_handler->index;
+	CAM_ERR(CAM_IRQ_CTRL, "Subscribe IRQ failed");
 
 free_evt_handler:
 	kfree(evt_handler);
@@ -361,195 +381,197 @@ free_evt_handler:
 	return rc;
 }
 
-int cam_irq_controller_enable_irq(void *irq_controller, uint32_t handle)
+static int _cam_enable_irq(struct cam_irq_controller *irq_controller, uint32_t handle)
 {
-	struct cam_irq_controller   *controller  = irq_controller;
-	struct cam_irq_evt_handler  *evt_handler = NULL;
-	struct cam_irq_evt_handler  *evt_handler_temp;
-	struct cam_irq_register_obj *irq_register = NULL;
-	enum cam_irq_priority_level priority;
-	unsigned long               flags = 0;
-	unsigned int                i;
-	uint32_t                    irq_mask;
-	uint32_t                    found = 0;
-	int                         rc = -EINVAL;
-	bool                        need_lock;
-
-	if (!controller)
-		return rc;
-
-	need_lock = !in_irq();
-	if (need_lock)
-		spin_lock_irqsave(&controller->lock, flags);
+	struct cam_irq_evt_handler *evt_handler_temp, *evt_handler = NULL;
+	struct cam_irq_register_obj *irq_register;
+	uint32_t i, irq_mask;
 
 	list_for_each_entry_safe(evt_handler, evt_handler_temp,
-		&controller->evt_handler_list_head, list_node) {
+		&irq_controller->evt_handler_list_head, list_node) {
 		if (evt_handler->index == handle) {
-			CAM_DBG(CAM_IRQ_CTRL, "enable item %d", handle);
-			found = 1;
-			rc = 0;
-			break;
+			for (i = 0; i < irq_controller->num_registers; i++) {
+				irq_register = &irq_controller->irq_register_arr[i];
+				irq_register->top_half_enable_mask[evt_handler->priority] |=
+					evt_handler->evt_bit_mask_arr[i];
+
+				irq_mask = cam_io_r_mb(irq_controller->mem_base +
+						       irq_register->mask_reg_offset);
+				irq_mask |= evt_handler->evt_bit_mask_arr[i];
+
+				cam_io_w_mb(irq_mask, irq_controller->mem_base +
+					    irq_controller->irq_register_arr[i].mask_reg_offset);
+			}
+			return 0;
 		}
 	}
 
-	if (!found) {
-		if (need_lock)
-			spin_unlock_irqrestore(&controller->lock, flags);
+	CAM_ERR(CAM_IRQ_CTRL, "Enable IRQ failed");
+
+	return -EINVAL;
+}
+
+static int _cam_enable_irq_locked(struct cam_irq_controller *irq_controller, uint32_t handle)
+{
+	unsigned long flags;
+	int rc;
+
+	spin_lock_irqsave(&irq_controller->lock, flags);
+	rc = _cam_enable_irq(irq_controller, handle);
+	spin_unlock_irqrestore(&irq_controller->lock, flags);
+
+	return rc;
+}
+
+int cam_irq_controller_enable_irq(void *irq_controller, uint32_t handle)
+{
+	int rc = -EINVAL;
+
+	if (!irq_controller)
 		return rc;
+
+	if (in_irq())
+		rc = _cam_enable_irq(irq_controller, handle);
+	else
+		rc = _cam_enable_irq_locked(irq_controller, handle);
+
+	return rc;
+}
+
+static int _cam_disable_irq(struct cam_irq_controller *irq_controller, uint32_t handle)
+{
+	struct cam_irq_evt_handler *evt_handler_temp, *evt_handler = NULL;
+	struct cam_irq_register_obj *irq_register;
+	uint32_t i, irq_mask;
+
+	list_for_each_entry_safe(evt_handler, evt_handler_temp,
+		&irq_controller->evt_handler_list_head, list_node) {
+		if (evt_handler->index == handle) {
+			CAM_DBG(CAM_IRQ_CTRL, "disable item %d", handle);
+			for (i = 0; i < irq_controller->num_registers; i++) {
+				irq_register = &irq_controller->irq_register_arr[i];
+				irq_register->top_half_enable_mask[evt_handler->priority] &=
+					~(evt_handler->evt_bit_mask_arr[i]);
+
+				irq_mask = cam_io_r_mb(irq_controller->mem_base +
+					irq_register->mask_reg_offset);
+				irq_mask &= ~(evt_handler->evt_bit_mask_arr[i]);
+
+				cam_io_w_mb(irq_mask, irq_controller->mem_base +
+					irq_register->mask_reg_offset);
+
+				cam_io_w_mb(evt_handler->evt_bit_mask_arr[i],
+					irq_controller->mem_base +
+					irq_register->clear_reg_offset);
+
+				if (irq_controller->global_clear_offset)
+					cam_io_w_mb(irq_controller->global_clear_bitmask,
+						    irq_controller->mem_base +
+						    irq_controller->global_clear_offset);
+			}
+			return 0;
+		}
 	}
 
-	priority = evt_handler->priority;
-	for (i = 0; i < controller->num_registers; i++) {
-		irq_register = &controller->irq_register_arr[i];
-		irq_register->top_half_enable_mask[priority] |=
-			evt_handler->evt_bit_mask_arr[i];
+	CAM_ERR(CAM_IRQ_CTRL, "Disable IRQ failed");
 
-		irq_mask = cam_io_r_mb(controller->mem_base +
-			irq_register->mask_reg_offset);
-		irq_mask |= evt_handler->evt_bit_mask_arr[i];
+	return -EINVAL;
+}
 
-		cam_io_w_mb(irq_mask, controller->mem_base +
-		controller->irq_register_arr[i].mask_reg_offset);
-	}
-	if (need_lock)
-		spin_unlock_irqrestore(&controller->lock, flags);
+static int _cam_disable_irq_locked(struct cam_irq_controller *irq_controller, uint32_t handle)
+{
+	unsigned long flags;
+	int rc;
+
+	spin_lock_irqsave(&irq_controller->lock, flags);
+	rc = _cam_disable_irq(irq_controller, handle);
+	spin_unlock_irqrestore(&irq_controller->lock, flags);
 
 	return rc;
 }
 
 int cam_irq_controller_disable_irq(void *irq_controller, uint32_t handle)
 {
-	struct cam_irq_controller   *controller  = irq_controller;
-	struct cam_irq_evt_handler  *evt_handler = NULL;
-	struct cam_irq_evt_handler  *evt_handler_temp;
-	struct cam_irq_register_obj *irq_register;
-	enum cam_irq_priority_level priority;
-	unsigned long               flags = 0;
-	unsigned int                i;
-	uint32_t                    irq_mask;
-	uint32_t                    found = 0;
-	int                         rc = -EINVAL;
-	bool                        need_lock;
+	int rc = -EINVAL;
 
-	if (!controller)
+	if (!irq_controller)
 		return rc;
 
-	need_lock = !in_irq();
-	if (need_lock)
-		spin_lock_irqsave(&controller->lock, flags);
-
-	list_for_each_entry_safe(evt_handler, evt_handler_temp,
-		&controller->evt_handler_list_head, list_node) {
-		if (evt_handler->index == handle) {
-			CAM_DBG(CAM_IRQ_CTRL, "disable item %d", handle);
-			found = 1;
-			rc = 0;
-			break;
-		}
+	if (in_irq()) {
+		rc = _cam_disable_irq(irq_controller, handle);
+	} else {
+		rc = _cam_disable_irq_locked(irq_controller, handle);
 	}
-
-	if (!found) {
-		if (need_lock)
-			spin_unlock_irqrestore(&controller->lock, flags);
-		return rc;
-	}
-
-	priority = evt_handler->priority;
-	for (i = 0; i < controller->num_registers; i++) {
-		irq_register = &controller->irq_register_arr[i];
-		irq_register->top_half_enable_mask[priority] &=
-			~(evt_handler->evt_bit_mask_arr[i]);
-
-		irq_mask = cam_io_r_mb(controller->mem_base +
-			irq_register->mask_reg_offset);
-		CAM_DBG(CAM_IRQ_CTRL, "irq_mask 0x%x before disable 0x%x",
-			irq_register->mask_reg_offset, irq_mask);
-		irq_mask &= ~(evt_handler->evt_bit_mask_arr[i]);
-
-		cam_io_w_mb(irq_mask, controller->mem_base +
-			irq_register->mask_reg_offset);
-		CAM_DBG(CAM_IRQ_CTRL, "irq_mask 0x%x after disable 0x%x",
-			irq_register->mask_reg_offset, irq_mask);
-
-		/* Clear the IRQ bits of this handler */
-		cam_io_w_mb(evt_handler->evt_bit_mask_arr[i],
-			controller->mem_base +
-			irq_register->clear_reg_offset);
-
-		if (controller->global_clear_offset)
-			cam_io_w_mb(
-				controller->global_clear_bitmask,
-				controller->mem_base +
-				controller->global_clear_offset);
-	}
-	if (need_lock)
-		spin_unlock_irqrestore(&controller->lock, flags);
 
 	return rc;
 }
 
-int cam_irq_controller_unsubscribe_irq(void *irq_controller,
-	uint32_t handle)
+static int _cam_unsubscribe_irq(struct cam_irq_controller *irq_controller, uint32_t handle)
 {
-	struct cam_irq_controller   *controller  = irq_controller;
-	struct cam_irq_evt_handler  *evt_handler = NULL;
-	struct cam_irq_evt_handler  *evt_handler_temp;
+	struct cam_irq_evt_handler *evt_handler_temp, *evt_handler = NULL;
 	struct cam_irq_register_obj *irq_register;
-	enum cam_irq_priority_level priority;
-	uint32_t                    i;
-	uint32_t                    found = 0;
-	uint32_t                    irq_mask;
-	unsigned long               flags = 0;
-	int                         rc = -EINVAL;
-	bool                        need_lock;
-
-	need_lock = !in_irq();
-	if (need_lock)
-		spin_lock_irqsave(&controller->lock, flags);
+	uint32_t irq_mask, i;
 
 	list_for_each_entry_safe(evt_handler, evt_handler_temp,
-		&controller->evt_handler_list_head, list_node) {
+		&irq_controller->evt_handler_list_head, list_node) {
 		if (evt_handler->index == handle) {
 			CAM_DBG(CAM_IRQ_CTRL, "unsubscribe item %d", handle);
 			list_del_init(&evt_handler->list_node);
 			list_del_init(&evt_handler->th_list_node);
-			found = 1;
-			rc = 0;
-			break;
+			for (i = 0; i < irq_controller->num_registers; i++) {
+				irq_register = &irq_controller->irq_register_arr[i];
+				irq_register->top_half_enable_mask[evt_handler->priority] &=
+					~(evt_handler->evt_bit_mask_arr[i]);
+
+				irq_mask = cam_io_r_mb(irq_controller->mem_base +
+						       irq_register->mask_reg_offset);
+				irq_mask &= ~(evt_handler->evt_bit_mask_arr[i]);
+
+				cam_io_w_mb(irq_mask, irq_controller->mem_base +
+					    irq_register->mask_reg_offset);
+
+				/* Clear the IRQ bits of this handler */
+				cam_io_w_mb(evt_handler->evt_bit_mask_arr[i],
+					    irq_controller->mem_base +
+					    irq_register->clear_reg_offset);
+				if (irq_controller->global_clear_offset)
+					cam_io_w_mb(irq_controller->global_clear_bitmask,
+						    irq_controller->mem_base +
+						    irq_controller->global_clear_offset);
+			}
+
+			kfree(evt_handler->evt_bit_mask_arr);
+			kfree(evt_handler);
+
+			return 0;
 		}
 	}
 
-	if (found) {
-		priority = evt_handler->priority;
-		for (i = 0; i < controller->num_registers; i++) {
-			irq_register = &controller->irq_register_arr[i];
-			irq_register->top_half_enable_mask[priority] &=
-				~(evt_handler->evt_bit_mask_arr[i]);
+	CAM_ERR(CAM_IRQ_CTRL, "Unsubscribe IRQ failed");
 
-			irq_mask = cam_io_r_mb(controller->mem_base +
-				irq_register->mask_reg_offset);
-			irq_mask &= ~(evt_handler->evt_bit_mask_arr[i]);
+	return -EINVAL;
+}
 
-			cam_io_w_mb(irq_mask, controller->mem_base +
-				irq_register->mask_reg_offset);
+static int _cam_unsubscribe_irq_locked(struct cam_irq_controller *irq_controller, uint32_t handle)
+{
+	unsigned long flags;
+	int rc;
 
-			/* Clear the IRQ bits of this handler */
-			cam_io_w_mb(evt_handler->evt_bit_mask_arr[i],
-				controller->mem_base +
-				irq_register->clear_reg_offset);
-			if (controller->global_clear_offset)
-				cam_io_w_mb(
-					controller->global_clear_bitmask,
-					controller->mem_base +
-					controller->global_clear_offset);
-		}
+	spin_lock_irqsave(&irq_controller->lock, flags);
+	rc = _cam_unsubscribe_irq(irq_controller, handle);
+	spin_unlock_irqrestore(&irq_controller->lock, flags);
 
-		kfree(evt_handler->evt_bit_mask_arr);
-		kfree(evt_handler);
-	}
+	return rc;
+}
 
-	if (need_lock)
-		spin_unlock_irqrestore(&controller->lock, flags);
+int cam_irq_controller_unsubscribe_irq(void *irq_controller, uint32_t handle)
+{
+	int rc;
+
+	if (in_irq())
+		rc = _cam_unsubscribe_irq(irq_controller, handle);
+	else
+		rc = _cam_unsubscribe_irq_locked(irq_controller, handle);
 
 	return rc;
 }

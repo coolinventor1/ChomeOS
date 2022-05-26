@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3c6b71_4281dfcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-05-26T12:33:37Z",
+      "side": 1,
+      "message": "Per https://buganizer.corp.google.com/issues/233653650#comment29\n\nWe can cherry pick the revert FROMGIT:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git/commit/?h\u003dtty-next\u0026id\u003df0136f65285bcfb7e8f90d1013723076a35acd51",
+      "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

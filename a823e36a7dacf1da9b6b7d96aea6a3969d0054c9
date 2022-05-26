@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9cb319_ef29521b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2022-05-26T09:42:28Z",
+      "side": 1,
+      "message": "Do we need to prepend CHROMIUM: here?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "a823e36a7dacf1da9b6b7d96aea6a3969d0054c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8d6866_93180f79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2022-05-26T09:42:28Z",
+      "side": 1,
+      "message": "Append the sentence you wrote in the CL comment:\n\n, which got merged via crrev/c/3650889 which is a kernel merge to v5.10.117.",
+      "revId": "a823e36a7dacf1da9b6b7d96aea6a3969d0054c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "02974d8e_b5e03778",
@@ -32,6 +72,23 @@
       "side": 1,
       "message": "Btw this got merged via crrev/c/3650889 which is a kernel merge to v5.10.117.\nTherefore the commit hash in the commit message doesn\u0027t show anything on gerrit when clicked.",
       "parentUuid": "02974d8e_b5e03778",
+      "revId": "a823e36a7dacf1da9b6b7d96aea6a3969d0054c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c6a25e_a71a24c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2022-05-26T09:42:28Z",
+      "side": 1,
+      "message": "Two nits",
       "revId": "a823e36a7dacf1da9b6b7d96aea6a3969d0054c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

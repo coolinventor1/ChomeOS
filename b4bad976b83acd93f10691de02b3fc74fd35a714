@@ -142,6 +142,24 @@
       "parentUuid": "78925a9b_7e0ec325",
       "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67b7700_bf12fcd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-05-26T18:07:54Z",
+      "side": 1,
+      "message": "Thanks Chen-Yu and Hsin-Yi. \n\nI also wrote a short doc before as many MTK developers were continually confused with when they can use CHROMIUM, FROMLIST changes. \n\ntinyurl.com/guideline-chromium-fromlist",
+      "parentUuid": "100201b1_2e843f80",
+      "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

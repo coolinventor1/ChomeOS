@@ -108,15 +108,15 @@ ts_i2c: &i2c13 {
 	status = "okay";
 };
 
-/* For nvme */
-&pcie1 {
-	status = "okay";
-};
-
-/* For nvme */
-&pcie1_phy {
-	status = "okay";
-};
+// /* For nvme */
+// &pcie1 {
+// 	status = "okay";
+// };
+// 
+// /* For nvme */
+// &pcie1_phy {
+// 	status = "okay";
+// };
 
 /* For eMMC */
 &sdhc_1 {

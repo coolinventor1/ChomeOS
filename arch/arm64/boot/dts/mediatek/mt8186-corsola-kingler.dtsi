@@ -264,10 +264,6 @@
 	};
 };
 
-&i2c_tunnel {
-	google,remote-bus = <5>;
-};
-
 &mmc1_pins_uhs {
 	pins_clk {
 		drive-strength = <MTK_DRIVE_8mA>;

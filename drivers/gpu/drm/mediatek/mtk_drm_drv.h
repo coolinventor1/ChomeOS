@@ -22,6 +22,7 @@ struct regmap;
 
 struct mtk_drm_route {
 	unsigned int route_len;
+	unsigned int crtc_id;
 	const enum mtk_ddp_comp_id *route_ddp;
 };
 
@@ -30,8 +31,8 @@ struct mtk_mmsys_driver_data {
 	unsigned int main_len;
 	const enum mtk_ddp_comp_id *ext_path;
 	unsigned int ext_len;
-	const struct mtk_drm_route *ext_conn_routes;
-	unsigned int ext_conn_routes_num;
+	const struct mtk_drm_route *conn_routes;
+	unsigned int conn_routes_num;
 	const enum mtk_ddp_comp_id *third_path;
 	unsigned int third_len;
 

@@ -93,6 +93,11 @@ config MTK_T7XX
 
 	  If unsure, say N.
 
+config FIBOCOM_WWAN
+	tristate "Fibocom WWAN FM101 driver"
+	help
+	  Controls the powering sequence of Fibocom WWAN FM101 module on MTK platform.
+
 endif # WWAN
 
 endmenu

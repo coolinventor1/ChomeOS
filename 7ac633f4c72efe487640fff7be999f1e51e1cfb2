@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44881b0d_5ef49881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-05-27T16:07:02Z",
+      "side": 1,
+      "message": "LGTM. Thank you Chen-Yu for the follow up.",
+      "revId": "7ac633f4c72efe487640fff7be999f1e51e1cfb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

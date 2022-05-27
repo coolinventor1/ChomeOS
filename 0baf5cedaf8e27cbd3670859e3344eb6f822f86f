@@ -52,6 +52,24 @@
       "parentUuid": "2f2bbda8_b78386d4",
       "revId": "0baf5cedaf8e27cbd3670859e3344eb6f822f86f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1472ad_ab5b2be0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-05-27T05:36:04Z",
+      "side": 1,
+      "message": "What I originally meant was, do we need to put the register offsets and values into the platform config, if the values are the same across all platforms?\n\nLooking again, I see MT8183 has different offsets. Sorry for the noise.",
+      "parentUuid": "63b973c2_4e8fa286",
+      "revId": "0baf5cedaf8e27cbd3670859e3344eb6f822f86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

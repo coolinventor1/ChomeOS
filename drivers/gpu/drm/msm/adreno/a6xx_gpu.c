@@ -15,6 +15,9 @@
 
 #define GPU_PAS_ID 13
 
+/* global adreno_gpu variable added for gpu issues debugging purpose*/
+void *g_adreno_gpu = 0;
+
 static inline bool _a6xx_check_idle(struct msm_gpu *gpu)
 {
 	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
@@ -1981,6 +1984,7 @@ struct msm_gpu *a6xx_gpu_init(struct drm_device *dev)
 		return ERR_PTR(-ENOMEM);
 
 	adreno_gpu = &a6xx_gpu->base;
+	g_adreno_gpu = &a6xx_gpu->base;
 	gpu = &adreno_gpu->base;
 
 	adreno_gpu->registers = NULL;

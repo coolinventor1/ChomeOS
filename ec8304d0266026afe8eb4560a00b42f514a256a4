@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419bea55_9179a13c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-05-27T05:29:37Z",
+      "side": 1,
+      "message": "FYI you could also add headers that are missing, like `linux/printk.h` for `dev_warn()` and co., and `linux/minmax.h` for `min()`. Maybe do it in a separate patch.",
+      "revId": "ec8304d0266026afe8eb4560a00b42f514a256a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31458d9_771cd27b",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8183_mali_kbase_runtime_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-05-27T05:29:37Z",
+      "side": 1,
+      "message": "You can drop this as well. I believe it was for `of_match_device()`.",
+      "revId": "ec8304d0266026afe8eb4560a00b42f514a256a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

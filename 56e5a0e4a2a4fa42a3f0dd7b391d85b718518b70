@@ -16,6 +16,24 @@
       "message": "This one you need to keep, for `regulator_set_voltage()`.",
       "revId": "56e5a0e4a2a4fa42a3f0dd7b391d85b718518b70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37647194_5a17fe6d",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8183_mali_kbase_runtime_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-27T07:40:48Z",
+      "side": 0,
+      "message": "Done, thanks for catching this.",
+      "parentUuid": "81297536_fda42b7b",
+      "revId": "56e5a0e4a2a4fa42a3f0dd7b391d85b718518b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

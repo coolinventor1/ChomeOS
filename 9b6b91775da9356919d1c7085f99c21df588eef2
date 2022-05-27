@@ -16,6 +16,24 @@
       "message": "You mean `set_voltages()`?\n\nFor that part I think we can generalize it (since AFACT MT8186 also has the same restrictions) later, but we can also simplify it, so it doesn\u0027t have to step through all OPPs, but simply make a few voltage jumps that keep within the bias constraint.",
       "revId": "9b6b91775da9356919d1c7085f99c21df588eef2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "021fb0e7_83aeedde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-27T07:40:48Z",
+      "side": 1,
+      "message": "(I forgot to send it out yesterday...)\n\nAccording to the OPP tables, MT8183 and MT8186 requires sram_volt - gpu_volt \u003e\u003d 100000 uv, but for MT8192 and MT8195 they are fine as long as sram_volt \u003e\u003d gpu_volt. Agree that we can / should somehow generalize this set_voltages().\n\nBut by \"doesn\u0027t have to step through all OPPs\" you mean, for example, do a big leap from OPP-entry-1 to OPP-entry-5 directly instead of stepping through 2, 3, 4, 5?\n\nMy understanding is that the devfreq (or Mali) core selects the adjacent OPP table entry when it want a higher/lower freq, then Mali calls the platform set_voltages() (if exist) to set target voltages without violating the restriction, finally devfreq repeats the process until system is staying on a suitable freq.\n\nThat means it\u0027s core\u0027s job to select the correct target OPP table entry to make fewer jumps, and this platform-wise set_voltages() only cares about how to jump to the target voltages with the given rules and it should already work even if the core asks for a longer jump.\n\nI could have misunderstood something so please let me know if that\u0027s the case.",
+      "parentUuid": "a6b77bcb_5f4026d3",
+      "revId": "9b6b91775da9356919d1c7085f99c21df588eef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

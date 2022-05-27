@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6db1b017_06df9251",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-27T07:40:48Z",
+      "side": 1,
+      "message": "Didn\u0027t see this until now. I\u0027ll check.",
+      "parentUuid": "419bea55_9179a13c",
+      "revId": "ec8304d0266026afe8eb4560a00b42f514a256a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d31458d9_771cd27b",
         "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8183_mali_kbase_runtime_pm.c",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-27T05:29:37Z",
       "side": 1,
       "message": "You can drop this as well. I believe it was for `of_match_device()`.",
+      "revId": "ec8304d0266026afe8eb4560a00b42f514a256a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b9febe_172e1bc1",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8183_mali_kbase_runtime_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-27T07:40:48Z",
+      "side": 1,
+      "message": "Yes, and for `of_device_id` in `mali_kbase_config_platform.h`.\nI made CL:3671013 separately given this is a general change across platforms.",
+      "parentUuid": "d31458d9_771cd27b",
       "revId": "ec8304d0266026afe8eb4560a00b42f514a256a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

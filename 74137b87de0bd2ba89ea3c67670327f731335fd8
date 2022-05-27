@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7de0da1_baafe657",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-27T15:52:53Z",
+      "side": 1,
+      "message": "This omits part of the commit message and tags, i.e.:\n\n```\nAdd LPASS LPI pinctrl node required for Audio functionality on sc7280 based platforms.\n\nSigned-off-by: Srinivasa Rao Mandadapu \u003cquic_srivasam@quicinc.com\u003e\nCo-developed-by: Venkata Prasad Potturu \u003cquic_potturu@quicinc.com\u003e\nSigned-off-by: Venkata Prasad Potturu \u003cquic_potturu@quicinc.com\u003e\nReviewed-by: Stephen Boyd \u003cswboyd@chromium.org\u003e\nReviewed-by: Matthias Kaehlcke \u003cmka@chromium.org\u003e\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 79
+      },
+      "revId": "74137b87de0bd2ba89ea3c67670327f731335fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

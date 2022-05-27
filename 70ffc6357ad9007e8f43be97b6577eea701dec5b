@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "011e1d16_b3e50e06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-27T16:03:33Z",
+      "side": 1,
+      "message": "nit: it wouldn\u0027t hurt to be a bit more specific, since this series doesn\u0027t just do \u0027internal\u0027 stuff, but allows actual testing.\n\nIf could be something like: \"Audio playback and capture works on the CRD 3.1\" (or IDP, herobrine rev0, if a patch is specific to that board).\n\nAlso applicable to other patches.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 53
+      },
+      "revId": "70ffc6357ad9007e8f43be97b6577eea701dec5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

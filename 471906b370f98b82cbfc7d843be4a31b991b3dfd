@@ -34,6 +34,24 @@
       "parentUuid": "8f0c4c64_2d85b038",
       "revId": "471906b370f98b82cbfc7d843be4a31b991b3dfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f96529_b1462e76",
+        "filename": "drivers/acpi/x86/s2idle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-05-27T23:16:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1f440fa7_43e59bf9",
+      "revId": "471906b370f98b82cbfc7d843be4a31b991b3dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

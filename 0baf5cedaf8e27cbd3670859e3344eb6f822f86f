@@ -34,6 +34,24 @@
       "parentUuid": "7e76bd7a_29011276",
       "revId": "0baf5cedaf8e27cbd3670859e3344eb6f822f86f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b973c2_4e8fa286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2022-05-27T05:25:42Z",
+      "side": 1,
+      "message": "It is always safer and better to have bus idle check before power down for GPU.\nAlthough it seems did not cause any issue on MT8183 so far, on GPU DE\u0027s perspective it is still required by design.",
+      "parentUuid": "2f2bbda8_b78386d4",
+      "revId": "0baf5cedaf8e27cbd3670859e3344eb6f822f86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

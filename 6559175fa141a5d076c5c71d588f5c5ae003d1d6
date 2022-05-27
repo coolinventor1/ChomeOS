@@ -22,6 +22,30 @@
       },
       "revId": "6559175fa141a5d076c5c71d588f5c5ae003d1d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09fc7438_6b048032",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1136699
+      },
+      "writtenOn": "2022-05-27T20:32:08Z",
+      "side": 0,
+      "message": "I just followed the prompt in error how to resolve it.\nPlease see https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8813070419647579409/+/u/kernelconfig_checkconfig/stdout\n\nfor kernelconfig",
+      "parentUuid": "ee5422b1_8d7473b1",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 24
+      },
+      "revId": "6559175fa141a5d076c5c71d588f5c5ae003d1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

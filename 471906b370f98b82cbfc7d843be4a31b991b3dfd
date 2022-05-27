@@ -16,6 +16,24 @@
       "message": "Don\u0027t know exactly what your use case is, but if this guest kernel is working with a VMM that is not aware of KVM_SYSTEM_EVENT_CRASH (QEMU for example), receiving this event could make the VM stop working.\n\nSo if this is for upstream, or for a generic project, should we consider giving the guest kernel a chance to choose whether issue this hypercall?",
       "revId": "471906b370f98b82cbfc7d843be4a31b991b3dfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f440fa7_43e59bf9",
+        "filename": "drivers/acpi/x86/s2idle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-05-27T17:53:51Z",
+      "side": 1,
+      "message": "Good catch. I can hide it under module parameter, which will be by default set to false and therefore not break/confuse VMMs which are not aware of this new hypercall.\n\nBTW I assume you meant KVM_HC_SYSTEM_S2IDLE and not KVM_SYSTEM_EVENT_CRASH.",
+      "parentUuid": "8f0c4c64_2d85b038",
+      "revId": "471906b370f98b82cbfc7d843be4a31b991b3dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

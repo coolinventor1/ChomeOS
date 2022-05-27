@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2833d033_e676fe6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525898
+      },
+      "writtenOn": "2022-05-27T02:48:12Z",
+      "side": 1,
+      "message": "yueherngl@chromium.org",
+      "revId": "c7df0506433d807a19a6534cb422fdfc1f4546ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -450,6 +450,7 @@ MODULE_DEVICE_TABLE(of, gpu_cc_sc7280_match_table);
 static int gpu_cc_sc7280_probe(struct platform_device *pdev)
 {
 	struct regmap *regmap;
+	int val;
 
 	regmap = qcom_cc_map(pdev, &gpu_cc_sc7280_desc);
 	if (IS_ERR(regmap))
@@ -463,6 +464,9 @@ static int gpu_cc_sc7280_probe(struct platform_device *pdev)
 	 */
 	regmap_update_bits(regmap, 0x1170, BIT(0), BIT(0));
 	regmap_update_bits(regmap, 0x1098, BIT(0), BIT(0));
+	regmap_read(regmap, 0x1098, &val);
+	val = val | 0x00002000;
+	regmap_write(regmap, 0x1098, val);
 
 	return qcom_cc_really_probe(pdev, &gpu_cc_sc7280_desc, regmap);
 }

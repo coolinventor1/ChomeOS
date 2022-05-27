@@ -142,6 +142,24 @@
       "parentUuid": "8284c167_954fa27b",
       "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beed6e2c_a5c5ebfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-05-27T05:29:50Z",
+      "side": 1,
+      "message": "Ah, that\u0027s correct. I was looking at a spreadsheet that is not updated in some time.\n\nHowever, it\u0027s worth to point out that pico6 is using SDIO transport, while the other Jacuzzi+Kukui devices are using UART transport, which this patch changes.",
+      "parentUuid": "f3a7daa5_66f2e580",
+      "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

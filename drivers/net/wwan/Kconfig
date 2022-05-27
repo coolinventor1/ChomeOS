@@ -93,6 +93,12 @@ config MTK_T7XX
 
 	  If unsure, say N.
 
+config FIBOCOM_WWAN
+	tristate "ChromeOS support fibocom wwan"
+	help
+	  This driver provides the support needed for fibocom wwan power on,
+	  that is present on  ChromeOS depend on MTK platform devices.
+
 endif # WWAN
 
 endmenu

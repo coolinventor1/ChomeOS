@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc85a12b_2cce6140",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-05-27T23:26:13Z",
+      "side": 1,
+      "message": "did you at least run \u0027update_chroot\u0027? I wonder if you don\u0027t have the up-to-date toolchains, which means you generated this (incorrect) change",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "b345a8e2992dc6f387189e7fa432b01ac94cb566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bfbdd8c0_d391b95f",

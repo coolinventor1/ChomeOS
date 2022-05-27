@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee5422b1_8d7473b1",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000303
+      },
+      "writtenOn": "2022-05-27T20:11:52Z",
+      "side": 0,
+      "message": "So.. those two configs will only be enabled for x86_64? (and will be disabled for ARM 32/64?) Is that okay?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 24
+      },
+      "revId": "6559175fa141a5d076c5c71d588f5c5ae003d1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

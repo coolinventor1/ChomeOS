@@ -160,6 +160,24 @@
       "parentUuid": "f3a7daa5_66f2e580",
       "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace7e673_73239d85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-05-27T13:51:46Z",
+      "side": 1,
+      "message": "Unfortunately, \"pico6 is using SDIO transport, while the other Jacuzzi+Kukui devices are using UART transport\" doesn\u0027t mean anything to the un-initiated. UART transport for what ? Also, does it use the UART driver, or is there a separate driver accessing the same hardware ?",
+      "parentUuid": "beed6e2c_a5c5ebfa",
+      "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

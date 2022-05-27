@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d610d32d_0c6a1101",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-27T11:18:22Z",
+      "side": 1,
+      "message": "There\u0027s no rush, but could you +2 this again? Thanks!",
+      "revId": "ea57f2f3fba459357d0c497a16972265315d3c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

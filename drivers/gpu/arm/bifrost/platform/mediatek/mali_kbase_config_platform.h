@@ -19,6 +19,8 @@
  *
  */
 
+#include <linux/of_device.h>
+
 /**
  * Power management configuration
  *

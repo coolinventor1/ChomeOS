@@ -124,6 +124,24 @@
       "parentUuid": "343ea325_35bb1cbe",
       "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3a7daa5_66f2e580",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-05-27T05:23:12Z",
+      "side": 1,
+      "message": "pico6 is MT8183+MTK BT chip, and it seems that they didn\u0027t have the regression with this patch. The only board that was affected seems to be only MT8183 + QCA6174A-3",
+      "parentUuid": "8284c167_954fa27b",
+      "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

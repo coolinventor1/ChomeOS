@@ -160,6 +160,24 @@
       "parentUuid": "100201b1_2e843f80",
       "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "487e4083_9e39fcfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-05-27T01:46:58Z",
+      "side": 1,
+      "message": "Hi steve,\n\nFor these patches are not accepted when I try to sync the patches. So add FROMLIST, if they are in media_tree, I will refresh them from FROMLIST to FROMGIT or UPSTREAM.\n\n@Chen-Yu I already sync these patches from FROMLIST to FROMLIST several days before. https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3659908/2",
+      "parentUuid": "c67b7700_bf12fcd7",
+      "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -52,6 +52,24 @@
       "parentUuid": "021fb0e7_83aeedde",
       "revId": "9b6b91775da9356919d1c7085f99c21df588eef2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c8a9a6_cf4cf4fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-27T07:58:50Z",
+      "side": 1,
+      "message": "I see. that is fixed in the updated comment, and I\u0027ll rework `set_voltage()` in the upcoming CLs.",
+      "parentUuid": "412d8483_44163193",
+      "revId": "9b6b91775da9356919d1c7085f99c21df588eef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

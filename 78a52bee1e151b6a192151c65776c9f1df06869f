@@ -106,6 +106,24 @@
       "parentUuid": "37a3c49f_b42a970c",
       "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8284c167_954fa27b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-05-27T03:34:39Z",
+      "side": 1,
+      "message": "I don\u0027t think we have enough information as well, because the current broken combo is MT8183 + QCA6174A-3. We don\u0027t have any other MT8183 + other BT chip, or other SoC + QCA6174-3.\n\nHowever I believe the stakeholders, MTK, QCA, and the author of the patch to be reverted, are all cc\u0027ed into the bug.",
+      "parentUuid": "343ea325_35bb1cbe",
+      "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

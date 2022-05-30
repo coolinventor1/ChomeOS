@@ -16,6 +16,24 @@
       "message": "The change looks good. However, it doesn\u0027t appear to fix b/189500115 for Trogdor. Are you able to mark the CL as verified?",
       "revId": "b61672291f042bf1ba8dad31de946fa3bda0e888",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46c7607_f5242329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269265
+      },
+      "writtenOn": "2022-05-30T09:33:41Z",
+      "side": 1,
+      "message": "As we discussed in the bug, at our setup we could see that MD5 checksum match for Herobrine. If you can confirm it works for Herobrine, we can check the same for Trogdor as well",
+      "parentUuid": "193e533d_ac0ebca1",
+      "revId": "b61672291f042bf1ba8dad31de946fa3bda0e888",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -148,6 +148,7 @@ config VIRTIO_WL
 	 If unsure, say 'N'.
 
 config VIRTIO_PVCLOCK
+	default y
 	tristate "Virtio pvclock driver"
 	depends on VIRTIO
 	depends on X86 && HYPERVISOR_GUEST

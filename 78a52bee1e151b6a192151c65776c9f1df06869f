@@ -178,6 +178,24 @@
       "parentUuid": "beed6e2c_a5c5ebfa",
       "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe33d53_ea4bcc5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-05-30T04:44:06Z",
+      "side": 1,
+      "message": "The controller and the host communicates using UART. \nSorry I don\u0027t get the next question. I believe [1] is the corresponding driver. I am not familiar with the mtk driver in the CL.\n\n[1] https://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.10/drivers/bluetooth/hci_qca.c",
+      "parentUuid": "ace7e673_73239d85",
+      "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

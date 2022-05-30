@@ -96,16 +96,19 @@ struct acp_stream {
 	int dai_id;
 	int dir;
 	int id;
+	int pcm_id;
 	u64 bytescount;
 	u32 reg_offset;
 	u32 pte_offset;
 	u32 fifo_offset;
+	bool active;
 	int daifmt;
 	int ch;
 	int bitdepth;
 	int mode;
 	int rx_mask;
 	int tx_mask;
+	int tdm_map;
 };
 
 struct acp_dev_data {
@@ -122,6 +125,8 @@ struct acp_dev_data {
 
 	struct snd_soc_acpi_mach *machines;
 	struct platform_device *mach_dev;
+
+	struct snd_dma_buffer map_buf;
 };
 
 extern const struct snd_soc_dai_ops asoc_acp_cpu_dai_ops;

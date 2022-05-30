@@ -25,6 +25,29 @@
 
 #define DRV_NAME "acp_i2s_playcap"
 
+static int alloc = 0;
+
+static int alloc_tdm_buf(struct snd_soc_dai *dai, struct acp_stream *stream)
+{
+	struct device *dev = dai->component->dev;
+	struct acp_dev_data *adata = dev_get_drvdata(dev);
+	int ret;
+
+	stream->tdm_map = 2;
+
+	if (alloc == 0) {
+	ret = snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV, dev->parent, PAGE_SIZE *16*2 ,
+				  &adata->map_buf);
+	if (!ret) {
+		dev_err(dev, "Failed to allocate tdm buffer: %x\n", ret);
+		return -EINVAL;
+	}
+	alloc = 1;
+	}
+
+	return 0;
+}
+
 static int acp_i2s_set_tdm_slot(struct snd_soc_dai *dai, u32 tx_mask, u32 rx_mask,
 				int slots, int slot_width)
 {
@@ -121,12 +144,21 @@ static int acp_i2s_hwparams(struct snd_pcm_substream *substream, struct snd_pcm_
 	struct device *dev = dai->component->dev;
 	struct acp_stream *stream = substream->runtime->private_data;
 	struct acp_dev_data *adata;
+        struct acp_stream *s;
 	u32 val, tdm_fmt;
 	u32 xfer_resolution;
 	u32 reg_val, frmt_reg;
+	int ch = params_channels(params);
 
 	adata = snd_soc_dai_get_drvdata(dai);
-
+	stream->tdm_map = 2;
+	
+	/* Do not trigger if stream with same dai is already running and active*/
+        list_for_each_entry(s, &adata->stream_list, list) {
+                if (s->id == stream->id && s->pcm_id != stream->pcm_id)
+                        return 0;
+        }
+	
 	/* These values are as per Hardware Spec */
 	switch (params_format(params)) {
 	case SNDRV_PCM_FORMAT_U8:
@@ -175,7 +207,10 @@ static int acp_i2s_hwparams(struct snd_pcm_substream *substream, struct snd_pcm_
 	if (stream->mode == I2S_TDM_MODE) {
 		val = readl(adata->acp_base + reg_val);
                 writel(val | 0x2, adata->acp_base + reg_val);
+		if (ch != stream->ch)
+			alloc_tdm_buf(dai, stream);
         }
+
 
 	val = readl(adata->acp_base + reg_val);
 	val &= ~ACP3x_ITER_IRER_SAMP_LEN_MASK;
@@ -188,12 +223,22 @@ static int acp_i2s_hwparams(struct snd_pcm_substream *substream, struct snd_pcm_
 static int acp_i2s_trigger(struct snd_pcm_substream *substream, int cmd, struct snd_soc_dai *dai)
 {
 	struct acp_stream *stream = substream->runtime->private_data;
+	struct acp_stream *s;
 	struct device *dev = dai->component->dev;
 	struct acp_dev_data *adata = dev_get_drvdata(dev);
 	u32 val, period_bytes, reg_val, ier_val, water_val, buf_size, buf_reg;
 
 	period_bytes = frames_to_bytes(substream->runtime, substream->runtime->period_size);
 	buf_size = frames_to_bytes(substream->runtime, substream->runtime->buffer_size);
+
+	/* Do not trigger if stream with same dai is already running and active*/
+	list_for_each_entry(s, &adata->stream_list, list) {
+		if (s->id == stream->id && s->pcm_id != stream->pcm_id)
+			return 0;
+        }
+	
+	if (stream->tdm_map)
+		buf_size = buf_size * 2;
 
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_START:
@@ -243,6 +288,7 @@ static int acp_i2s_trigger(struct snd_pcm_substream *substream, int cmd, struct 
 		val = val | BIT(0);
 		writel(val, adata->acp_base + reg_val);
 		writel(1, adata->acp_base + ier_val);
+		stream->active = 1;
 		return 0;
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
@@ -283,6 +329,7 @@ static int acp_i2s_trigger(struct snd_pcm_substream *substream, int cmd, struct 
 		if (!(readl(adata->acp_base + ACP_I2STDM_ITER) & BIT(0)) &&
 		    !(readl(adata->acp_base + ACP_I2STDM_IRER) & BIT(0)))
 			writel(0, adata->acp_base + ACP_I2STDM_IER);
+		stream->active = 0;
 		return 0;
 	default:
 		return -EINVAL;
@@ -299,6 +346,13 @@ static int acp_i2s_prepare(struct snd_pcm_substream *substream, struct snd_soc_d
 	u32 reg_dma_size = 0, reg_fifo_size = 0, reg_fifo_addr = 0;
 	u32 phy_addr = 0, acp_fifo_addr = 0, ext_int_ctrl;
 	unsigned int dir = substream->stream;
+	struct acp_stream *s;
+
+	/* Do not trigger if stream with same dai is already running and active*/
+        list_for_each_entry(s, &adata->stream_list, list) {
+                if (s->id == stream->id && s->pcm_id != stream->pcm_id)
+                        return 0;
+        }
 
 	switch (dai->driver->id) {
 	case I2S_SP_INSTANCE:
@@ -413,7 +467,6 @@ const struct snd_soc_dai_ops asoc_acp_cpu_dai_ops = {
 	.hw_params = acp_i2s_hwparams,
 	.prepare = acp_i2s_prepare,
 	.trigger = acp_i2s_trigger,
-	.set_fmt = acp_i2s_set_fmt,
 	.set_tdm_slot = acp_i2s_set_tdm_slot,
 };
 EXPORT_SYMBOL_NS_GPL(asoc_acp_cpu_dai_ops, SND_SOC_ACP_COMMON);

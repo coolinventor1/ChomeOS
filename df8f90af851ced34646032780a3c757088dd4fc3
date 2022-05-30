@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d64c0435_eb5f7836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-05-30T11:48:40Z",
+      "side": 1,
+      "message": "patch upstream:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/kvalo/ath.git/commit/?id\u003d8723750e2753868591ba86a57b0041c5e38047ad",
+      "revId": "df8f90af851ced34646032780a3c757088dd4fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

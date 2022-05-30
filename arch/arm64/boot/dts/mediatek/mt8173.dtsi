@@ -799,7 +799,7 @@
 			assigned-clock-parents = <&clk26m>;
 			clocks = <&pericfg CLK_PERI_SPI>,
 				 <&topckgen CLK_TOP_SPINFI_IFR_SEL>,
-				 <&topckgen CLK_TOP_AXI_SEL>;
+				 <&pericfg CLK_PERI_NFI>;
 			clock-names = "spi", "sf", "axi";
 			#address-cells = <1>;
 			#size-cells = <0>;

@@ -196,6 +196,24 @@
       "parentUuid": "ace7e673_73239d85",
       "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf07b9b0_1c8455ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2022-05-30T08:02:40Z",
+      "side": 1,
+      "message": "Guenter, do we still have concern reverting the CL in 5.10 branch? The issue currently affects all Chromebooks with MTK MT8183 SoC + Qcomm QCA6174A-3 Bluetooth chip. On the affected devices, Bluetooth is dead.",
+      "parentUuid": "abe33d53_ea4bcc5b",
+      "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

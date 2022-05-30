@@ -194,6 +194,7 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 		#sound-dai-cells = <0>;
+		mode-switch;
 
 		ports {
 			#address-cells = <1>;
@@ -205,27 +206,19 @@
 					remote-endpoint = <&dpi_out>;
 				};
 			};
-		};
 
-		anx_mux0 {
-			compatible = "typec-mode-switch";
-			reg = <0>;
-			accessory;
+			typec_switches: port@2 {
+				compatible = "typec-switch";
+				#adderss-cells = <1>;
+				#size-cells = <0>;
+				reg = <2>;
 
-			port {
-				anx_typec0: endpoint {
+				anx_typec0: endpoint@0 {
+					reg = <0>;
 					remote-endpoint = <&typec_port0>;
 				};
-			};
-		};
-
-		anx_mux1 {
-			compatible = "typec-mode-switch";
-			reg = <1>;
-			accessory;
-
-			port {
-				anx_typec1: endpoint {
+				anx_typec1: endpoint@1 {
+					reg = <1>;
 					remote-endpoint = <&typec_port1>;
 				};
 			};

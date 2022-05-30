@@ -2154,8 +2154,6 @@ drm_dp_has_quirk(const struct drm_dp_desc *desc, enum drm_dp_quirk quirk)
  * @max: The maximum backlight level that may be set
  * @lsb_reg_used: Do we also write values to the DP_EDP_BACKLIGHT_BRIGHTNESS_LSB register?
  * @aux_enable: Does the panel support the AUX enable cap?
- * @dbc_supported: Does the panel support Dynamic backlight control?
- * @use_dbc: Should dynamic backlight control be used?
  *
  * This structure contains various data about an eDP backlight, which can be populated by using
  * drm_edp_backlight_init().
@@ -2167,8 +2165,6 @@ struct drm_edp_backlight_info {
 
 	bool lsb_reg_used : 1;
 	bool aux_enable : 1;
-	bool dbc_supported : 1;
-	bool use_dbc : 1;
 };
 
 int

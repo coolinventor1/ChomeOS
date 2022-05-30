@@ -3221,24 +3221,6 @@ drm_edp_backlight_set_enable(struct drm_dp_aux *aux, const struct drm_edp_backli
 	return 0;
 }
 
-/*
- * Set minimum / maximum dynamic brightness percentage. This value is expressed
- * as the percentage of normal brightness in 5% increments.
- */
-static bool
-drm_edp_set_dynamic_backlight_percent(struct drm_dp_aux *aux, u32 min, u32 max)
-{
-	u8 dbc[] = { DIV_ROUND_CLOSEST(min, 5), DIV_ROUND_CLOSEST(max, 5) };
-
-	if (drm_dp_dpcd_write(aux, DP_EDP_DBC_MINIMUM_BRIGHTNESS_SET, dbc,
-			      sizeof(dbc)) < 0) {
-		drm_dbg_kms(aux->drm_dev,
-			    "Failed to write aux DBC brightness level\n");
-		return false;
-	}
-	return true;
-}
-
 /**
  * drm_edp_backlight_enable() - Enable an eDP panel's backlight using DPCD
  * @aux: The DP AUX channel to use
@@ -3280,14 +3262,6 @@ int drm_edp_backlight_enable(struct drm_dp_aux *aux, const struct drm_edp_backli
 		if (ret != 1)
 			drm_dbg_kms(aux->drm_dev, "%s: Failed to write aux pwmgen bit count: %d\n",
 				    aux->name, ret);
-	}
-
-	if (bl->use_dbc && bl->dbc_supported) {
-		if (drm_edp_set_dynamic_backlight_percent(aux, 0, 100)) {
-			new_dpcd_buf |= DP_EDP_DYNAMIC_BACKLIGHT_ENABLE;
-			drm_dbg_kms(aux->drm_dev,
-				    "Enable dynamic brightness.\n");
-		}
 	}
 
 	if (bl->pwm_freq_pre_divider) {
@@ -3506,8 +3480,6 @@ drm_edp_backlight_init(struct drm_dp_aux *aux, struct drm_edp_backlight_info *bl
 		bl->aux_enable = true;
 	if (edp_dpcd[2] & DP_EDP_BACKLIGHT_BRIGHTNESS_BYTE_COUNT)
 		bl->lsb_reg_used = true;
-	if (edp_dpcd[2] & DP_EDP_DYNAMIC_BACKLIGHT_CAP)
-		bl->dbc_supported = true;
 
 	ret = drm_edp_backlight_probe_max(aux, bl, driver_pwm_freq_hz, edp_dpcd);
 	if (ret < 0)

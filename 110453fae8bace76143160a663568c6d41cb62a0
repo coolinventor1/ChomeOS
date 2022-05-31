@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc88d945_a5cf3f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-05-31T16:23:10Z",
+      "side": 1,
+      "message": "we might need to cherry-pick [1] as it fixes crrevc/3568692\nhttps://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id\u003dc9f73a2178c12fb24d2807634209559d6a836e08 ",
+      "revId": "110453fae8bace76143160a663568c6d41cb62a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

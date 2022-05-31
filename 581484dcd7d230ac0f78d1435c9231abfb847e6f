@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6a6f2d_589cde3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-05-31T19:38:12Z",
+      "side": 1,
+      "message": "Looks like hci_core.c changes are missing as compared to the upstream patch https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id\u003d302975cba1a4244d84e645773c82edbcfae1875f",
+      "revId": "581484dcd7d230ac0f78d1435c9231abfb847e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

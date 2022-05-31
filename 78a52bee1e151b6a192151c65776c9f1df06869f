@@ -232,6 +232,24 @@
       "parentUuid": "bf07b9b0_1c8455ce",
       "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1379c7b2_5de4cbb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001853
+      },
+      "writtenOn": "2022-05-31T00:53:26Z",
+      "side": 1,
+      "message": "Thank you for pinging the author.\n\nAs I commented in http://b/233653650#comment42, we shall revert the CL ASAP as it causes CQ failures to refrain certain CLs from being merged.",
+      "parentUuid": "0de83143_3fe9be2c",
+      "revId": "78a52bee1e151b6a192151c65776c9f1df06869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

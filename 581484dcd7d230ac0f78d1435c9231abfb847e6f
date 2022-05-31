@@ -16,6 +16,24 @@
       "message": "Looks like hci_core.c changes are missing as compared to the upstream patch https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id\u003d302975cba1a4244d84e645773c82edbcfae1875f",
       "revId": "581484dcd7d230ac0f78d1435c9231abfb847e6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53d48e3_6ce0469a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-05-31T21:29:03Z",
+      "side": 1,
+      "message": "The change has been included by a previous patch with BACKPORT. 693b88b7113983bf8551151fe87f846c16d2f9b2 BACKPORT:UPSTREAM:Bluetooth: Add debug setting for changing minimum encryption key size",
+      "parentUuid": "ea6a6f2d_589cde3f",
+      "revId": "581484dcd7d230ac0f78d1435c9231abfb847e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

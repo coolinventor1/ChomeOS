@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63961725_2df96e92",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-krabby.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2022-05-31T12:26:15Z",
+      "side": 1,
+      "message": "maybe not match with the driver compatible? `fibocom,wwan_fm101`",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "f43fa104f8efd92a902f2f212fab8cc238ad2eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

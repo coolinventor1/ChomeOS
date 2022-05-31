@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a55e488_e3774797",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-05-31T22:03:45Z",
+      "side": 1,
+      "message": "this is not adding, you did not resolve the merge properly and just overwrite anoter config.",
+      "revId": "955c7ed6f57db19c3aea6963107a84b4f29ed494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55be4235_abfaeddc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-05-31T21:55:34Z",
+      "side": 1,
+      "message": "missing fixes commit 1c7f0e349aa5f ALSA: hda: Skip codec shutdown in case the codec is not registered, please explain why it should not be included or include it\n\nalso why are we not cherry picking 3099406ef4832 to make this apply cleanly?\n",
+      "revId": "d3b449afe783b3e27e2996b11f635e0996435b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

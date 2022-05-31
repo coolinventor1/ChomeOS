@@ -2239,7 +2239,7 @@
 			required-opps = <&rpmhpd_opp_nom>;
 
 			clocks = <&lpass_aon LPASS_AON_CC_AUDIO_HM_H_CLK>,
-				 <&lpass_audiocc LPASS_AUDIO_CC_EXT_MCLK0_CLK>,
+				 <&lpasscore LPASS_CORE_CC_EXT_MCLK0_CLK>,
 				 <&lpasscore LPASS_CORE_CC_SYSNOC_MPORT_CORE_CLK>,
 				 <&lpasscore LPASS_CORE_CC_EXT_IF0_IBIT_CLK>,
 				 <&lpasscore LPASS_CORE_CC_EXT_IF1_IBIT_CLK>,

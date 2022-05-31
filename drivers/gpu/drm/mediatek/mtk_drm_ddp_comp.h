@@ -23,14 +23,11 @@ enum mtk_ddp_comp_type {
 	MTK_DISP_CCORR,
 	MTK_DISP_COLOR,
 	MTK_DISP_DITHER,
-	MTK_DISP_DSC,
 	MTK_DISP_GAMMA,
-	MTK_DISP_MERGE,
 	MTK_DISP_MUTEX,
 	MTK_DISP_OD,
 	MTK_DISP_OVL,
 	MTK_DISP_OVL_2L,
-	MTK_DISP_OVL_ADAPTOR,
 	MTK_DISP_POSTMASK,
 	MTK_DISP_PWM,
 	MTK_DISP_RDMA,
@@ -69,7 +66,6 @@ struct mtk_ddp_comp_funcs {
 	void (*bgclr_in_off)(struct device *dev);
 	void (*ctm_set)(struct device *dev,
 			struct drm_crtc_state *state);
-	struct device * (*dma_dev_get)(struct device *dev);
 };
 
 struct mtk_ddp_comp {
@@ -187,13 +183,6 @@ static inline void mtk_ddp_ctm_set(struct mtk_ddp_comp *comp,
 {
 	if (comp->funcs && comp->funcs->ctm_set)
 		comp->funcs->ctm_set(comp->dev, state);
-}
-
-static inline struct device *mtk_ddp_comp_dma_dev_get(struct mtk_ddp_comp *comp)
-{
-	if (comp->funcs && comp->funcs->dma_dev_get)
-		return comp->funcs->dma_dev_get(comp->dev);
-	return comp->dev;
 }
 
 int mtk_ddp_comp_get_id(struct device_node *node,

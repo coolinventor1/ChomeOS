@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1774e89_415a4713",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-31T22:58:44Z",
+      "side": 1,
+      "message": "upstream tracking bug: b/234503189",
+      "revId": "55fabb3b530ec6b8514c5fcc4f9a1cc4f35ce94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

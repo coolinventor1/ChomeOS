@@ -1709,7 +1709,8 @@
 		};
 
 		dpi0: dpi@1400a000 {
-			compatible = "mediatek,mt8186-dpi";
+			compatible = "mediatek,mt8186-dpi",
+				     "mediatek,mt8192-dpi";
 			reg = <0 0x1400a000 0 0x1000>;
 			interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_LOW>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;

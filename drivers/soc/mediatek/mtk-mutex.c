@@ -230,7 +230,6 @@ struct mtk_mutex_data {
 	const unsigned int mutex_mod_reg;
 	const unsigned int mutex_sof_reg;
 	const unsigned int *mutex_table_mod;
-	const unsigned int *mutex_table_sof;
 	const bool no_clk;
 };
 
@@ -321,15 +320,15 @@ static const unsigned long mt8183_mutex_mod[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_WDMA0] = MT8183_MUTEX_MOD_DISP_WDMA0,
 };
 
-static const unsigned int mt8183_mutex_table_mod[MUTEX_TABLE_IDX_MAX] = {
-	[MUTEX_TABLE_IDX_MDP_RDMA0] = MT8183_MUTEX_MOD_MDP_RDMA0,
-	[MUTEX_TABLE_IDX_MDP_RSZ0] = MT8183_MUTEX_MOD_MDP_RSZ0,
-	[MUTEX_TABLE_IDX_MDP_RSZ1] = MT8183_MUTEX_MOD_MDP_RSZ1,
-	[MUTEX_TABLE_IDX_MDP_TDSHP0] = MT8183_MUTEX_MOD_MDP_TDSHP0,
-	[MUTEX_TABLE_IDX_MDP_WROT0] = MT8183_MUTEX_MOD_MDP_WROT0,
-	[MUTEX_TABLE_IDX_MDP_WDMA] = MT8183_MUTEX_MOD_MDP_WDMA,
-	[MUTEX_TABLE_IDX_MDP_AAL0] = MT8183_MUTEX_MOD_MDP_AAL0,
-	[MUTEX_TABLE_IDX_MDP_CCORR0] = MT8183_MUTEX_MOD_MDP_CCORR0,
+static const unsigned int mt8183_mutex_table_mod[MUTEX_MOD_IDX_MAX] = {
+	[MUTEX_MOD_IDX_MDP_RDMA0] = MT8183_MUTEX_MOD_MDP_RDMA0,
+	[MUTEX_MOD_IDX_MDP_RSZ0] = MT8183_MUTEX_MOD_MDP_RSZ0,
+	[MUTEX_MOD_IDX_MDP_RSZ1] = MT8183_MUTEX_MOD_MDP_RSZ1,
+	[MUTEX_MOD_IDX_MDP_TDSHP0] = MT8183_MUTEX_MOD_MDP_TDSHP0,
+	[MUTEX_MOD_IDX_MDP_WROT0] = MT8183_MUTEX_MOD_MDP_WROT0,
+	[MUTEX_MOD_IDX_MDP_WDMA] = MT8183_MUTEX_MOD_MDP_WDMA,
+	[MUTEX_MOD_IDX_MDP_AAL0] = MT8183_MUTEX_MOD_MDP_AAL0,
+	[MUTEX_MOD_IDX_MDP_CCORR0] = MT8183_MUTEX_MOD_MDP_CCORR0,
 };
 
 static const unsigned long mt8192_mutex_mod[DDP_COMPONENT_ID_MAX] = {
@@ -407,17 +406,6 @@ static const unsigned int mt8183_mutex_sof[DDP_MUTEX_SOF_MAX] = {
 	[MUTEX_SOF_DPI0] = MT8183_MUTEX_SOF_DPI0 | MT8183_MUTEX_EOF_DPI0,
 };
 
-static const unsigned int mt8183_mutex_table_sof[MUTEX_TABLE_IDX_MAX] = {
-	[MUTEX_TABLE_IDX_MDP_RDMA0] = MUTEX_SOF_SINGLE_MODE,
-	[MUTEX_TABLE_IDX_MDP_RSZ0] = MUTEX_SOF_SINGLE_MODE,
-	[MUTEX_TABLE_IDX_MDP_RSZ1] = MUTEX_SOF_SINGLE_MODE,
-	[MUTEX_TABLE_IDX_MDP_TDSHP0] = MUTEX_SOF_SINGLE_MODE,
-	[MUTEX_TABLE_IDX_MDP_WROT0] = MUTEX_SOF_SINGLE_MODE,
-	[MUTEX_TABLE_IDX_MDP_WDMA] = MUTEX_SOF_SINGLE_MODE,
-	[MUTEX_TABLE_IDX_MDP_AAL0] = MUTEX_SOF_SINGLE_MODE,
-	[MUTEX_TABLE_IDX_MDP_CCORR0] = MUTEX_SOF_SINGLE_MODE,
-};
-
 static const unsigned int mt8195_mutex_sof[DDP_MUTEX_SOF_MAX] = {
 	[MUTEX_SOF_SINGLE_MODE] = MUTEX_SOF_SINGLE_MODE,
 	[MUTEX_SOF_DSI0] = MT8195_MUTEX_SOF_DSI0 | MT8195_MUTEX_EOF_DSI0,
@@ -465,7 +453,6 @@ static const struct mtk_mutex_data mt8183_mutex_driver_data = {
 	.mutex_mod_reg = MT8183_MUTEX0_MOD0,
 	.mutex_sof_reg = MT8183_MUTEX0_SOF0,
 	.mutex_table_mod = mt8183_mutex_table_mod,
-	.mutex_table_sof = mt8183_mutex_table_sof,
 	.no_clk = true,
 };
 
@@ -645,8 +632,8 @@ int mtk_mutex_enable_by_cmdq(struct mtk_mutex *mutex, void *pkt)
 
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
-	if (!mtx->has_gce_client_reg) {
-		dev_err(mtx->dev, "mediatek,gce-client-reg hasn't been set in dts");
+	if (!mtx->cmdq_reg.size) {
+		dev_err(mtx->dev, "mediatek,gce-client-reg hasn't been set");
 		return -EINVAL;
 	}
 
@@ -694,8 +681,8 @@ void mtk_mutex_release(struct mtk_mutex *mutex)
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_release);
 
-static int mtk_mutex_write_mod(struct mtk_mutex *mutex,
-			       enum mtk_mutex_table_index idx, bool clear)
+int mtk_mutex_write_mod(struct mtk_mutex *mutex,
+			enum mtk_mutex_mod_index idx, bool clear)
 {
 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
 						 mutex[mutex->id]);
@@ -704,8 +691,8 @@ static int mtk_mutex_write_mod(struct mtk_mutex *mutex,
 
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
-	if (idx < MUTEX_TABLE_IDX_MDP_RDMA0 ||
-	    idx >= MUTEX_TABLE_IDX_MAX) {
+	if (idx < MUTEX_MOD_IDX_MDP_RDMA0 ||
+	    idx >= MUTEX_MOD_IDX_MAX) {
 		dev_err(mtx->dev, "Not supported MOD table index : %d", idx);
 		return -EINVAL;
 	}
@@ -723,62 +710,34 @@ static int mtk_mutex_write_mod(struct mtk_mutex *mutex,
 
 	return 0;
 }
-
-int mtk_mutex_set_mod(struct mtk_mutex *mutex,
-		      enum mtk_mutex_table_index idx)
-{
-	return mtk_mutex_write_mod(mutex, idx, false);
-}
-EXPORT_SYMBOL_GPL(mtk_mutex_set_mod);
-
-int mtk_mutex_clear_mod(struct mtk_mutex *mutex,
-			enum mtk_mutex_table_index idx)
-{
-	return mtk_mutex_write_mod(mutex, idx, true);
-}
-EXPORT_SYMBOL_GPL(mtk_mutex_clear_mod);
+EXPORT_SYMBOL_GPL(mtk_mutex_write_mod);
 
 int mtk_mutex_write_sof(struct mtk_mutex *mutex,
-			enum mtk_mutex_table_index idx, bool clear)
+			enum mtk_mutex_sof_index idx, bool clear)
 {
 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
 						 mutex[mutex->id]);
-	unsigned int sof_id, val;
+	unsigned int val;
 
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
-	if (idx < MUTEX_TABLE_IDX_MDP_RDMA0 ||
-	    idx >= MUTEX_TABLE_IDX_MAX) {
-		dev_err(mtx->dev, "Not supported SOF table index : %d", idx);
+	if (idx < MUTEX_SOF_IDX_SINGLE_MOD ||
+	    idx >= MUTEX_SOF_IDX_MAX) {
+		dev_err(mtx->dev, "Not supported SOF index : %d", idx);
 		return -EINVAL;
 	}
-
-	sof_id = mtx->data->mutex_table_sof[idx];
 
 	if (clear)
 		val = MUTEX_SOF_SINGLE_MODE;
 	else
-		val = mtx->data->mutex_sof[sof_id];
+		val = idx;
 
 	writel_relaxed(val, mtx->regs +
 		       DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg, mutex->id));
 
 	return 0;
 }
-
-int mtk_mutex_set_sof(struct mtk_mutex *mutex,
-		      enum mtk_mutex_table_index idx)
-{
-	return mtk_mutex_write_sof(mutex, idx, false);
-}
-EXPORT_SYMBOL_GPL(mtk_mutex_set_sof);
-
-int mtk_mutex_clear_sof(struct mtk_mutex *mutex,
-			enum mtk_mutex_table_index idx)
-{
-	return mtk_mutex_write_sof(mutex, idx, true);
-}
-EXPORT_SYMBOL_GPL(mtk_mutex_clear_sof);
+EXPORT_SYMBOL_GPL(mtk_mutex_write_sof);
 
 static int mtk_mutex_probe(struct platform_device *pdev)
 {
@@ -812,17 +771,16 @@ static int mtk_mutex_probe(struct platform_device *pdev)
 		}
 	}
 
-	if (of_address_to_resource(dev->of_node, 0, &addr) < 0)
-		mtx->addr = 0L;
-	else
-		mtx->addr = addr.start;
+	if (of_address_to_resource(dev->of_node, 0, &addr) < 0) {
+		dev_err(dev, "Failed to get addr\n");
+		return -EINVAL;
+	}
+	mtx->addr = addr.start;
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	ret = cmdq_dev_get_client_reg(dev, &mtx->cmdq_reg, 0);
 	if (ret)
 		dev_dbg(dev, "No mediatek,gce-client-reg!\n");
-	else
-		mtx->has_gce_client_reg = true;
 #endif
 
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95db8a7f_d5c2cc0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-05-31T19:39:38Z",
+      "side": 1,
+      "message": "mgmt.h changes are missing. Maybe crrev/c/3568356 revert had a conflict?",
+      "revId": "6ce38dd7727cbd715a5a5037019408775f2aba4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

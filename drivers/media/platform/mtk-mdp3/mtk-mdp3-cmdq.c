@@ -84,7 +84,8 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		if (is_output_disable(ctx->param, count))
 			continue;
 		id = ctx->comp->id;
-		mtk_mutex_set_mod(mutex[mutex_id], data->mdp_mutex_table_idx[id]);
+		mtk_mutex_write_mod(mutex[mutex_id],
+				    data->mdp_mutex_table_idx[id], false);
 	}
 
 	/* Set SOF */
@@ -100,14 +101,14 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		case MDP_COMP_RSZ1:
 		case MDP_COMP_RSZ0:
 		case MDP_COMP_RDMA0:
-			mtk_mutex_set_sof(mutex[mutex_id],
-					  data->mdp_mutex_table_idx[id]);
 			subfrm->sofs[subfrm->num_sofs++] = id;
 			break;
 		default:
 			break;
 		}
 	}
+	mtk_mutex_write_sof(mutex[mutex_id],
+			    MUTEX_SOF_IDX_SINGLE_MOD, false);
 
 	return 0;
 }

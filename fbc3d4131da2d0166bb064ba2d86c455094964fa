@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36190cc_b82b9aa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-05-31T19:39:43Z",
+      "side": 1,
+      "message": "IMO we should land these to unblock the uprev, but these need to be driven upstream too.",
+      "revId": "fbc3d4131da2d0166bb064ba2d86c455094964fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

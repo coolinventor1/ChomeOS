@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2892cff_f5e2719d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-06-01T15:11:29Z",
+      "side": 1,
+      "message": "remove the extra line at 288\n\nOK, after we verify the function, we will mark verify+1",
+      "revId": "cc2c3e3d769904a208cddedf0bb4c9d8d0f613b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

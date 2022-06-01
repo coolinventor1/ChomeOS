@@ -217,4 +217,8 @@
 
 #define EDGE_SEL_EN			BIT(5)
 #define H_FRE_2N			BIT(25)
+
+#define MT8186_DPI_RGB888_DDR_MASK	0x1
+#define MT8186_DPI_FORMAT_RGB888_CON	0
+
 #endif /* __MTK_DPI_REGS_H */

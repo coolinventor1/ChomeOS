@@ -16,6 +16,23 @@
       "message": "rebase to TOT latest",
       "revId": "deda60bce722dca568f1660d8e0eda9395196468",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4debf392_a7346196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-06-01T10:06:35Z",
+      "side": 1,
+      "message": "1.add elan touchpad\n2.Add fibocom gpio control\n\nThis is our latest status, please help @Hsin to review, if there is no problem, we will see if we can cherry-pick to corsola TOT kernel_5_15\n",
+      "revId": "deda60bce722dca568f1660d8e0eda9395196468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

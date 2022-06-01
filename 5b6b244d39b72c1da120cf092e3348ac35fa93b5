@@ -34,6 +34,24 @@
       "parentUuid": "162c5ea8_2220e124",
       "revId": "5b6b244d39b72c1da120cf092e3348ac35fa93b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eeeb0ca_eedcec99",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-01T21:52:33Z",
+      "side": 1,
+      "message": "(BTW Sorry if some of the queries are basic; I\u0027m not familiar with OF graph details...)",
+      "parentUuid": "2decde15_94a469e3",
+      "revId": "5b6b244d39b72c1da120cf092e3348ac35fa93b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

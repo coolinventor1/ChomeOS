@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20d68f7_c008a503",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-01T13:55:11Z",
+      "side": 1,
+      "message": "not used",
+      "range": {
+        "startLine": 2139,
+        "startChar": 11,
+        "endLine": 2139,
+        "endChar": 35
+      },
+      "revId": "49550799495c001f7411a2caa4ba54bdb3129d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91e33bd_ac81b7db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-01T13:55:11Z",
+      "side": 1,
+      "message": "git grep \u0027This patch\u0027 Documentation/process/",
+      "revId": "290d2a12994ed4260c0074e88fb2d238ea330c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "946e670c_4368c363",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-01T13:55:11Z",
+      "side": 1,
+      "message": "Please split this into adding the infrastructure and then implementing\nthe x86 side of it.",
+      "revId": "290d2a12994ed4260c0074e88fb2d238ea330c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f8f688_765e19a5",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 12421,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-01T13:55:11Z",
+      "side": 1,
+      "message": "This is invoked from with timekeeper_lock held with interrupts\ndisabled. How is a mutex_lock() supposed to work here?",
+      "revId": "290d2a12994ed4260c0074e88fb2d238ea330c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "764d95c4_5319aad3",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-01T13:55:11Z",
+      "side": 1,
+      "message": "which get\u0027s rid of these ugly ifdefs.\n\nAlso this is the wrong place because sleep time can be injected from\nother places as well. This should be in __timekeeping_inject_sleeptime()\nif at all.\n\nThanks,",
+      "revId": "290d2a12994ed4260c0074e88fb2d238ea330c57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

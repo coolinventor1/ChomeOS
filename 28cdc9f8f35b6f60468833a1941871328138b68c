@@ -87,6 +87,23 @@
       "parentUuid": "8de53d24_bb40c69e",
       "revId": "28cdc9f8f35b6f60468833a1941871328138b68c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f1ce4cc_03a41a65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-01T19:23:24Z",
+      "side": 1,
+      "message": "I expect to see UPSTEAM:, BACKPORT, or at the very very very least FROMLIST: for such patches (in that case plus a serious discussion with Intel about upstreaming).",
+      "revId": "28cdc9f8f35b6f60468833a1941871328138b68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

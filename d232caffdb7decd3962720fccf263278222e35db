@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98f3c90_25bce821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-01T12:08:27Z",
+      "side": 1,
+      "message": "hi, Since I don\u0027t have a steelix hardware, I can\u0027t verify this. If this is verified, please click verified +1 then Allen will pick this into ToT.",
+      "revId": "d232caffdb7decd3962720fccf263278222e35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5d7093_80c79977",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-01T12:08:27Z",
+      "side": 1,
+      "message": "can you put this into touchpad?\n\n\ttouchpad@15 {\n\t\t...\n\t\tpinctrl-names \u003d \"default\";\n\t\tpinctrl-0 \u003d \u003c\u0026trackpad_pins\u003e;\n\t\t...\n\t};",
+      "range": {
+        "startLine": 201,
+        "startChar": 26,
+        "endLine": 201,
+        "endChar": 39
+      },
+      "revId": "d232caffdb7decd3962720fccf263278222e35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392d70e8_b01ffd2e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-01T12:08:27Z",
+      "side": 1,
+      "message": "new line after this.",
+      "revId": "d232caffdb7decd3962720fccf263278222e35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27baaa7_600ad4c0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-01T12:08:27Z",
+      "side": 1,
+      "message": "this can be in one line.",
+      "range": {
+        "startLine": 399,
+        "startChar": 2,
+        "endLine": 400,
+        "endChar": 18
+      },
+      "revId": "d232caffdb7decd3962720fccf263278222e35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

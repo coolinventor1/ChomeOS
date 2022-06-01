@@ -636,6 +636,8 @@ static int mtk_drm_bind(struct device *dev)
 	struct drm_device *drm;
 	int ret, i;
 
+	DDP_FUNC(1);
+
 	if (!iommu_present(&platform_bus_type))
 		return -EPROBE_DEFER;
 
@@ -672,6 +674,8 @@ static int mtk_drm_bind(struct device *dev)
 		goto err_deinit;
 
 	drm_fbdev_generic_setup(drm, 32);
+
+	DDP_FUNC(0);
 
 	return 0;
 
@@ -847,6 +851,8 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	int ret;
 	int i;
 
+	DDP_FUNC(1);
+
 	private = devm_kzalloc(dev, sizeof(*private), GFP_KERNEL);
 	if (!private)
 		return -ENOMEM;
@@ -977,6 +983,8 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	if (ret)
 		goto err_pm;
 
+	DDP_FUNC(0);
+
 	return 0;
 
 err_pm:
@@ -1058,12 +1066,16 @@ static struct platform_driver * const mtk_drm_drivers[] = {
 
 static int __init mtk_drm_init(void)
 {
+	DDP_FUNC(1);
+
 	return platform_register_drivers(mtk_drm_drivers,
 					 ARRAY_SIZE(mtk_drm_drivers));
 }
 
 static void __exit mtk_drm_exit(void)
 {
+	DDP_FUNC(1);
+
 	platform_unregister_drivers(mtk_drm_drivers,
 				    ARRAY_SIZE(mtk_drm_drivers));
 }

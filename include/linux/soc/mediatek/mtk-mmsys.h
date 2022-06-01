@@ -92,4 +92,6 @@ void mtk_mmsys_mixer_in_channel_swap(struct device *dev, int idx, bool channel_s
 void mtk_mmsys_ddp_dpi_confing(struct device *dev, u32 mask, u32 val,
 			   struct cmdq_pkt *cmdq_pkt);
 
+#define DDP_FUNC(val)	pr_err("func| ddp %s %s\n", __func__, (val) ? "+" : "-")
+
 #endif /* __MTK_MMSYS_H */

@@ -34,6 +34,24 @@
       "parentUuid": "c0199672_b3f4b008",
       "revId": "1cf5536ed5e42523f0325662c9a1dc33146ecea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da17a55_d793125c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-06-01T15:36:34Z",
+      "side": 1,
+      "message": "Next time please post proactively, this includes dependencies like the clk patches this series depends on. A series that is posted upstream should work, and not depend on undisclosed hacks.  Postponing sending these dependencies upstream can significantly delay landing patches in both the maintainer tree (as we have seen with the clock patches) and the CrOS tree.",
+      "parentUuid": "4ff7765f_acb71404",
+      "revId": "1cf5536ed5e42523f0325662c9a1dc33146ecea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

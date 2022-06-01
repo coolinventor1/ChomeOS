@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b3066b_cee26887",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-06-01T12:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de5d7093_80c79977",
+      "range": {
+        "startLine": 201,
+        "startChar": 26,
+        "endLine": 201,
+        "endChar": 39
+      },
+      "revId": "d232caffdb7decd3962720fccf263278222e35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "392d70e8_b01ffd2e",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4a0dde_d04d6db2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-06-01T12:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "392d70e8_b01ffd2e",
+      "revId": "d232caffdb7decd3962720fccf263278222e35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e27baaa7_600ad4c0",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-06-01T12:08:27Z",
       "side": 1,
       "message": "this can be in one line.",
+      "range": {
+        "startLine": 399,
+        "startChar": 2,
+        "endLine": 400,
+        "endChar": 18
+      },
+      "revId": "d232caffdb7decd3962720fccf263278222e35db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6485b89d_43a6e988",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-06-01T12:59:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e27baaa7_600ad4c0",
       "range": {
         "startLine": 399,
         "startChar": 2,

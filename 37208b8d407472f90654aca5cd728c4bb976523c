@@ -16,6 +16,24 @@
       "message": "What are these BACKPORTs a result of? Would we be able to revert some changes we landed earlier to make these UPSTREAM instead?",
       "revId": "37208b8d407472f90654aca5cd728c4bb976523c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ab503a_459da2b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-06-01T03:09:15Z",
+      "side": 1,
+      "message": "It\u0027s because `rtw89: packet offload handler to avoid warning ... [A]` was merged ahead to prevent lots of warning for 52AE AVL.\nAnd, just the presence of rtw89_mac_c2h_pkt_ofld_rsp() causes this contextual conflict.\n\nDo you really want to revert `[A]` first and then re-land it just for correct commit order?",
+      "parentUuid": "d6db77ec_b51e8c0b",
+      "revId": "37208b8d407472f90654aca5cd728c4bb976523c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

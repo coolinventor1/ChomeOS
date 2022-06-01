@@ -69,6 +69,24 @@
       "message": "adding Guenter in case he feels differently, but I doubt that 😊",
       "revId": "28cdc9f8f35b6f60468833a1941871328138b68c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "204c11a5_f2faff7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-06-01T18:12:39Z",
+      "side": 1,
+      "message": "Ok. Let me backport the dependencies. thanks",
+      "parentUuid": "8de53d24_bb40c69e",
+      "revId": "28cdc9f8f35b6f60468833a1941871328138b68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

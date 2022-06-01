@@ -981,6 +981,14 @@ static int irq_wait_for_interrupt(struct irqaction *action)
 static void irq_finalize_oneshot(struct irq_desc *desc,
 				 struct irqaction *action)
 {
+	if (desc->irq_data.irq == 100) {
+		pr_err("%s: irq=%d, chip_name=%s, IRQS_ONESHOT=%s, IRQCHIP_EOI_THREADED=%s, threads_oneshot=0x%lx\n",
+		__func__, desc->irq_data.irq, desc->irq_data.chip->name,
+		desc->istate & IRQS_ONESHOT ? "true":"false",
+		desc->irq_data.chip->flags & IRQCHIP_EOI_THREADED ? "true" : "false",
+		desc->threads_oneshot | action->thread_mask);
+	}
+
 	if (!(desc->istate & IRQS_ONESHOT) ||
 	    action->handler == irq_forced_secondary_handler)
 		return;

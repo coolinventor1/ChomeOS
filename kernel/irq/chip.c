@@ -44,6 +44,8 @@ int irq_set_chip(unsigned int irq, struct irq_chip *chip)
 	unsigned long flags;
 	struct irq_desc *desc = irq_get_desc_lock(irq, &flags, 0);
 
+	//printk(KERN_INFO "%s: irq=%d, chip_name=%s\n", __func__, irq, chip->name);
+
 	if (!desc)
 		return -EINVAL;
 
@@ -444,6 +446,14 @@ void unmask_irq(struct irq_desc *desc)
 void unmask_threaded_irq(struct irq_desc *desc)
 {
 	struct irq_chip *chip = desc->irq_data.chip;
+
+	if (desc->irq_data.irq == 100) {
+		pr_err("%s, irq=%d, IRQS_ONESHOT=%s, IRQCHIP_EOI_THREADED=%s, threads_oneshot=0x%lx\n",
+		__func__, desc->irq_data.irq,
+		desc->istate & IRQS_ONESHOT ? "true":"false",
+		chip->flags & IRQCHIP_EOI_THREADED ? "true" : "false",
+		desc->threads_oneshot | desc->action->thread_mask);
+	}
 
 	if (chip->flags & IRQCHIP_EOI_THREADED)
 		chip->irq_eoi(&desc->irq_data);

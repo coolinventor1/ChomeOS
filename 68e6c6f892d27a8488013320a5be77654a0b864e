@@ -16,6 +16,23 @@
       "message": "Please send upstream, no reason to submit through chromium.",
       "revId": "68e6c6f892d27a8488013320a5be77654a0b864e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d70ec5_ebc3b479",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-01T19:25:37Z",
+      "side": 1,
+      "message": "same comment as with other patches of the series.",
+      "revId": "68e6c6f892d27a8488013320a5be77654a0b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

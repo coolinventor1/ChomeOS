@@ -361,6 +361,7 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	struct resource *res;
 	int ret;
 
+	DDP_FUNC(1);
 	mmsys = devm_kzalloc(dev, sizeof(*mmsys), GFP_KERNEL);
 	if (!mmsys)
 		return -ENOMEM;
@@ -424,6 +425,8 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 		platform_device_unregister(clks);
 		return PTR_ERR(drm);
 	}
+
+	DDP_FUNC(0);
 
 	return 0;
 }

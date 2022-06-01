@@ -712,6 +712,7 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 	struct mtk_drm_private * priv = drm_dev->dev_private;
 	int ret;
 
+	DDP_FUNC(1);
 
 	dpi->mmsys_dev = priv->mmsys_dev;
 	ret = drm_simple_encoder_init(drm_dev, &dpi->encoder,
@@ -735,6 +736,8 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 		goto err_cleanup;
 	}
 	drm_connector_attach_encoder(dpi->connector, &dpi->encoder);
+
+	DDP_FUNC(0);
 
 	return 0;
 
@@ -837,6 +840,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	struct resource *mem;
 	int ret;
 
+	DDP_FUNC(1);
+
 	dpi = devm_kzalloc(dev, sizeof(*dpi), GFP_KERNEL);
 	if (!dpi)
 		return -ENOMEM;
@@ -925,6 +930,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 		return ret;
 	}
+
+	DDP_FUNC(0);
 
 	return 0;
 }

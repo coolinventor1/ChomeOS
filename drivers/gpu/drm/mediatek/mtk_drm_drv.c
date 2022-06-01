@@ -636,6 +636,8 @@ static int mtk_drm_bind(struct device *dev)
 	struct drm_device *drm;
 	int ret, i;
 
+	DDP_FUNC(1);
+
 	if (!iommu_present(&platform_bus_type))
 		return -EPROBE_DEFER;
 
@@ -672,6 +674,8 @@ static int mtk_drm_bind(struct device *dev)
 		goto err_deinit;
 
 	drm_fbdev_generic_setup(drm, 32);
+
+	DDP_FUNC(0);
 
 	return 0;
 
@@ -847,6 +851,8 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	int ret;
 	int i;
 
+	DDP_FUNC(1);
+
 	private = devm_kzalloc(dev, sizeof(*private), GFP_KERNEL);
 	if (!private)
 		return -ENOMEM;
@@ -976,6 +982,8 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	ret = component_master_add_with_match(dev, &mtk_drm_ops, match);
 	if (ret)
 		goto err_pm;
+
+	DDP_FUNC(0);
 
 	return 0;
 

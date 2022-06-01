@@ -99,6 +99,8 @@ static int mtk_disp_color_probe(struct platform_device *pdev)
 	struct resource *res;
 	int ret;
 
+	DDP_FUNC(1);
+
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
 		return -ENOMEM;
@@ -127,6 +129,8 @@ static int mtk_disp_color_probe(struct platform_device *pdev)
 	ret = component_add(dev, &mtk_disp_color_component_ops);
 	if (ret)
 		dev_err(dev, "Failed to add component: %d\n", ret);
+
+	DDP_FUNC(0);
 
 	return ret;
 }

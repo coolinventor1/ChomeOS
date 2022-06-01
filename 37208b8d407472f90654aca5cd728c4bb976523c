@@ -34,6 +34,24 @@
       "parentUuid": "d6db77ec_b51e8c0b",
       "revId": "37208b8d407472f90654aca5cd728c4bb976523c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e60d5f_8413ae84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-06-01T21:25:54Z",
+      "side": 1,
+      "message": "You already did that in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3672616. It\u0027s not a big deal, but it helps the reviewer have confidence that everything was cherry-picked correctly.",
+      "parentUuid": "45ab503a_459da2b5",
+      "revId": "37208b8d407472f90654aca5cd728c4bb976523c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

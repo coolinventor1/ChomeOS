@@ -16,6 +16,24 @@
       "message": "A compatible string is needed here, otherwise the anx7625 driver never probes. Adding the details below to record my findings.\n\nWhen the driver core builds the device links in `drivers/of/property.c`, it only adds links on nodes with a compatible string for `remote-endpoint` nodes[1].\nWithout the compatible string, the links becomes:\n\n\u003e anx7625 \u003c--\u003e connector@0/1 \u003c-- cros-ec-typec\n(A --\u003e B means A is a supplier of B)\n\nHowever, cros-ec-typec never probes successfully without the type-c mux drivers registered by anx7625, so the probing becomes a deadlock.\n\n[1]: https://elixir.bootlin.com/linux/latest/source/drivers/of/property.c#L1390",
       "revId": "5b6b244d39b72c1da120cf092e3348ac35fa93b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2decde15_94a469e3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-01T21:43:29Z",
+      "side": 1,
+      "message": "\u003e A compatible string is needed here, otherwise the anx7625 driver never probes. Adding the details below to record my findings.\n\u003e \n\u003e When the driver core builds the device links in `drivers/of/property.c`, it only adds links on nodes with a compatible string for `remote-endpoint` nodes[1].\n\nI\u0027ve added the compatible because we need it while defining the binding, but I\u0027m not sure I follow this.\n\n\u003e Without the compatible string, the links becomes:\n\u003e \n\u003e \u003e anx7625 \u003c--\u003e connector@0/1 \u003c-- cros-ec-typec\n\u003e (A --\u003e B means A is a supplier of B)\n\nI don\u0027t understand the \"supplier\" terminology, do you have some link/context to explain this better?\n\nDo you mean to say that if we don\u0027t add the compatible to the switch, there is no *directional* dependency created between the connector and the anx7625, so cros-ec-typec never probes successfully?\n\n\n\u003e \n\u003e However, cros-ec-typec never probes successfully without the type-c mux drivers registered by anx7625, so the probing becomes a deadlock.\n\u003e \n\u003e [1]: https://elixir.bootlin.com/linux/latest/source/drivers/of/property.c#L1390",
+      "parentUuid": "162c5ea8_2220e124",
+      "revId": "5b6b244d39b72c1da120cf092e3348ac35fa93b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

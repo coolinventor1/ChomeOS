@@ -34,6 +34,24 @@
       "parentUuid": "fe7d9df0_bf2440f4",
       "revId": "28cdc9f8f35b6f60468833a1941871328138b68c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de53d24_bb40c69e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2022-06-01T18:09:04Z",
+      "side": 1,
+      "message": "This is a backport conflict you can resolve. the solution must not be a downstream patch.",
+      "parentUuid": "d79d1fba_a0eae17c",
+      "revId": "28cdc9f8f35b6f60468833a1941871328138b68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

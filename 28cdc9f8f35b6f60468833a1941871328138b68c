@@ -16,6 +16,24 @@
       "message": "Why Chromium? why not sent upstream?",
       "revId": "28cdc9f8f35b6f60468833a1941871328138b68c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79d1fba_a0eae17c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-06-01T18:06:46Z",
+      "side": 1,
+      "message": "in upstream kernel the code path has changed to drivers/platform/x86/intel/pmc/core.c but in 5.10 its still drivers/platform/x86/intel_pmc_core.c",
+      "parentUuid": "fe7d9df0_bf2440f4",
+      "revId": "28cdc9f8f35b6f60468833a1941871328138b68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

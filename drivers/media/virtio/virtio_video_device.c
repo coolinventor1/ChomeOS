@@ -980,7 +980,9 @@ static void virtio_video_worker(struct work_struct *work)
 		ret = virtio_video_cmd_resource_queue
 			(vv, stream->stream_id, virtio_vb, data_size,
 			 vb2_buf->num_planes, VIRTIO_VIDEO_QUEUE_TYPE_OUTPUT);
-		if (ret) {
+		if (ret == -EAGAIN) {
+			break;
+		} else if (ret) {
 			v4l2_err(&vv->v4l2_dev,
 				  "failed to queue a dst buffer\n");
 			v4l2_m2m_job_finish(vvd->m2m_dev, stream->fh.m2m_ctx);
@@ -1012,7 +1014,9 @@ static void virtio_video_worker(struct work_struct *work)
 		ret = virtio_video_cmd_resource_queue
 			(vv, stream->stream_id, virtio_vb, data_size,
 			 vb2_buf->num_planes, VIRTIO_VIDEO_QUEUE_TYPE_INPUT);
-		if (ret) {
+		if (ret == -EAGAIN) {
+			break;
+		} else if (ret) {
 			v4l2_err(&vv->v4l2_dev,
 				  "failed to queue an src buffer\n");
 			v4l2_m2m_job_finish(vvd->m2m_dev, stream->fh.m2m_ctx);

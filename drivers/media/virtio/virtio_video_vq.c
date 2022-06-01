@@ -22,6 +22,7 @@
 
 #include "virtio_video.h"
 
+#define CMD_MARGIN 16
 #define MAX_INLINE_CMD_SIZE   298
 #define MAX_INLINE_RESP_SIZE  298
 #define VBUFFER_SIZE          (sizeof(struct virtio_video_vbuffer) \
@@ -277,7 +278,8 @@ void virtio_video_dequeue_event_func(struct work_struct *work)
 
 static int
 virtio_video_queue_cmd_buffer_locked(struct virtio_video *vv,
-				      struct virtio_video_vbuffer *vbuf)
+				      struct virtio_video_vbuffer *vbuf,
+				      bool blocking)
 {
 	struct virtqueue *vq = vv->commandq.vq;
 	struct scatterlist *sgs[3], vreq, vout, vresp;
@@ -304,8 +306,26 @@ virtio_video_queue_cmd_buffer_locked(struct virtio_video *vv,
 	}
 
 retry:
+	if (!blocking && vq->num_free <= CMD_MARGIN) {
+		v4l2_warn(&vv->v4l2_dev, "Missing command buffers descriptors for non blocking command\n");
+		sgl_free(&vreq);
+		if (vbuf->data_size)
+			sgl_free(&vout);
+		if (vbuf->resp_size)
+			sgl_free(&vresp);
+		return -EAGAIN;
+	}
+
 	ret = virtqueue_add_sgs(vq, sgs, outcnt, incnt, vbuf, GFP_ATOMIC);
 	if (ret == -ENOSPC) {
+		if (!blocking) {
+			sgl_free(&vreq);
+			if (vbuf->data_size)
+				sgl_free(&vout);
+			if (vbuf->resp_size)
+				sgl_free(&vresp);
+			return -EAGAIN;
+		}
 		spin_unlock(&vv->commandq.qlock);
 		wait_event(vv->commandq.ack_queue, vq->num_free);
 		spin_lock(&vv->commandq.qlock);
@@ -318,12 +338,13 @@ retry:
 }
 
 static int virtio_video_queue_cmd_buffer(struct virtio_video *vv,
-					  struct virtio_video_vbuffer *vbuf)
+					  struct virtio_video_vbuffer *vbuf,
+					  bool blocking)
 {
 	int ret;
 
 	spin_lock(&vv->commandq.qlock);
-	ret = virtio_video_queue_cmd_buffer_locked(vv, vbuf);
+	ret = virtio_video_queue_cmd_buffer_locked(vv, vbuf, blocking);
 	spin_unlock(&vv->commandq.qlock);
 
 	return ret;
@@ -450,7 +471,7 @@ int virtio_video_cmd_stream_create(struct virtio_video *vv, uint32_t stream_id,
 	strncpy(req_p->tag, tag, sizeof(req_p->tag) - 1);
 	req_p->tag[sizeof(req_p->tag) - 1] = 0;
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, true);
 }
 
 int virtio_video_cmd_stream_destroy(struct virtio_video *vv, uint32_t stream_id)
@@ -465,7 +486,7 @@ int virtio_video_cmd_stream_destroy(struct virtio_video *vv, uint32_t stream_id)
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_STREAM_DESTROY);
 	req_p->hdr.stream_id = cpu_to_le32(stream_id);
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, true);
 }
 
 int virtio_video_cmd_stream_drain(struct virtio_video *vv, uint32_t stream_id)
@@ -480,7 +501,7 @@ int virtio_video_cmd_stream_drain(struct virtio_video *vv, uint32_t stream_id)
 	req_p->hdr.type = cpu_to_le32(VIRTIO_VIDEO_CMD_STREAM_DRAIN);
 	req_p->hdr.stream_id = cpu_to_le32(stream_id);
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, true);
 }
 
 static void virtio_video_cmd_resource_create_core(
@@ -523,7 +544,7 @@ int virtio_video_cmd_resource_create_page(
 	vbuf->data_buf = ents;
 	vbuf->data_size = sizeof(*ents) * nents;
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, true);
 }
 
 int virtio_video_cmd_resource_create_object(
@@ -552,7 +573,7 @@ int virtio_video_cmd_resource_create_object(
 	vbuf->data_buf = ents;
 	vbuf->data_size = sizeof(*ents);
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, true);
 }
 
 static void
@@ -599,7 +620,7 @@ int virtio_video_cmd_resource_destroy_all(struct virtio_video *vv,
 
 	vbuf->priv = stream;
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, true);
 }
 
 static void
@@ -653,7 +674,7 @@ int virtio_video_cmd_resource_queue(struct virtio_video *vv, uint32_t stream_id,
 
 	vbuf->priv = virtio_vb;
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, false);
 }
 
 static void
@@ -692,7 +713,7 @@ int virtio_video_cmd_queue_clear(struct virtio_video *vv,
 
 	vbuf->priv = stream;
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, true);
 }
 
 static void
@@ -724,7 +745,7 @@ int virtio_video_query_capability(struct virtio_video *vv, void *resp_buf,
 
 	vbuf->priv = &vv->got_caps;
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, true);
 }
 
 int virtio_video_query_control_level(struct virtio_video *vv, void *resp_buf,
@@ -755,7 +776,7 @@ int virtio_video_query_control_level(struct virtio_video *vv, void *resp_buf,
 
 	vbuf->priv = &vv->got_control;
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, true);
 }
 
 int virtio_video_query_control_profile(struct virtio_video *vv, void *resp_buf,
@@ -786,7 +807,7 @@ int virtio_video_query_control_profile(struct virtio_video *vv, void *resp_buf,
 
 	vbuf->priv = &vv->got_control;
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, true);
 }
 
 static void
@@ -877,7 +898,7 @@ int virtio_video_cmd_get_params(struct virtio_video *vv,
 	format_info->is_updated = false;
 
 	vbuf->priv = stream;
-	ret = virtio_video_queue_cmd_buffer(vv, vbuf);
+	ret = virtio_video_queue_cmd_buffer(vv, vbuf, true);
 	if (ret)
 		return ret;
 
@@ -927,7 +948,7 @@ virtio_video_cmd_set_params(struct virtio_video *vv,
 		plane_formats->stride = cpu_to_le32(plane_format->stride);
 	}
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, true);
 }
 
 static void
@@ -1116,7 +1137,7 @@ int virtio_video_cmd_get_control(struct virtio_video *vv,
 	stream->control.is_updated = false;
 
 	vbuf->priv = stream;
-	ret = virtio_video_queue_cmd_buffer(vv, vbuf);
+	ret = virtio_video_queue_cmd_buffer(vv, vbuf, true);
 	if (ret)
 		return ret;
 
@@ -1214,5 +1235,5 @@ int virtio_video_cmd_set_control(struct virtio_video *vv, uint32_t stream_id,
 		break;
 	}
 
-	return virtio_video_queue_cmd_buffer(vv, vbuf);
+	return virtio_video_queue_cmd_buffer(vv, vbuf, true);
 }

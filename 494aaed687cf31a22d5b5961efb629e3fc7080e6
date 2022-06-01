@@ -33,6 +33,24 @@
       "message": "No need for a CHROMIUM patch, send a patch upstream instead that disables \u0027lpasscc\u0027 by default",
       "revId": "494aaed687cf31a22d5b5961efb629e3fc7080e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d831b4_3bed7a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1446860
+      },
+      "writtenOn": "2022-06-01T05:30:41Z",
+      "side": 1,
+      "message": "Actually this change already upstreamed by Clock team. https://patchwork.kernel.org/project/linux-arm-msm/patch/20220523100058.26241-1-quic_tdas@quicinc.com/\n\nBut it has conflict(lpasscore changed to lpass_core) with current version of Audio dtsi patch set. Once clock team patch accepts, will repost Audio dtsi patches with resolving conflict. When we are moving to UPSTREAM, will resolve all these conflicts in chromium tip.",
+      "parentUuid": "78a0d72a_186525f5",
+      "revId": "494aaed687cf31a22d5b5961efb629e3fc7080e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

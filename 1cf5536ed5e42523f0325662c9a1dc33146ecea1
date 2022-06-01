@@ -16,6 +16,24 @@
       "message": "Why a CHROMIUM patch? What is the upstream plan for this?",
       "revId": "1cf5536ed5e42523f0325662c9a1dc33146ecea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff7765f_acb71404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1446860
+      },
+      "writtenOn": "2022-06-01T05:31:57Z",
+      "side": 1,
+      "message": "Need to post dt bindings and this dts change. Will post, once current patches are picked by maintainer.",
+      "parentUuid": "c0199672_b3f4b008",
+      "revId": "1cf5536ed5e42523f0325662c9a1dc33146ecea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

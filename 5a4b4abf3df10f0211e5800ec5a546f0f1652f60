@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55dff355_9cd62a02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-06-01T21:31:06Z",
+      "side": 1,
+      "message": "This patch is removed and re-applied due to hci_sync rework.",
+      "revId": "5a4b4abf3df10f0211e5800ec5a546f0f1652f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "Hi Archie, Could you please review this re-applied patch? The patch has been modified to fit to upstream rework.",
       "revId": "2569e800d693716000c5d49e96d3add7884392d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e4395d_8742f289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-06-01T03:32:27Z",
+      "side": 1,
+      "message": "Hi Zhengping, this as a standalone patch LGTM, but IIRC Manish said that this patch is not necessary after we merged in hci_sync changes. Please confirm.",
+      "revId": "2569e800d693716000c5d49e96d3add7884392d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

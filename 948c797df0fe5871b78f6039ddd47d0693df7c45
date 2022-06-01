@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92332847_0783b2a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329118
+      },
+      "writtenOn": "2022-06-01T07:08:09Z",
+      "side": 1,
+      "message": "Hi Zhuohao, can you help to CQ+2 for this CL?",
+      "revId": "948c797df0fe5871b78f6039ddd47d0693df7c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "1f440fa7_43e59bf9",
       "revId": "471906b370f98b82cbfc7d843be4a31b991b3dfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "575704ef_a0450c7a",
+        "filename": "drivers/acpi/x86/s2idle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-06-01T17:10:02Z",
+      "side": 1,
+      "message": "I\u0027ve actually got to conclusion that instead of hiding it under module parameter it will be better to hide it under KVM capability. Mentioned change is done in CL:3666998 and WIP crosvm counterpart: https://chromium-review.googlesource.com/c/chromiumos/platform/crosvm/+/3683831",
+      "parentUuid": "b7f96529_b1462e76",
+      "revId": "471906b370f98b82cbfc7d843be4a31b991b3dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

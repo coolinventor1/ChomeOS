@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t we define this in `/include/uapi/linux/vfio.h`? Otherwise, users cannot use this value.",
       "revId": "002c11eb006ef99d7a31288ce8e4495dc7d2e854",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a910632_4442e7b6",
+        "filename": "drivers/vfio/vfio_iommu_type1.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-06-01T04:39:15Z",
+      "side": 1,
+      "message": "The Linux headers which ChromeOS builds against don\u0027t come from the kernel source trees. We can still use this as long as we manually define the constant wherever it\u0027s used.",
+      "parentUuid": "e18002f1_4e9b1c78",
+      "revId": "002c11eb006ef99d7a31288ce8e4495dc7d2e854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

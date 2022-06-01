@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f38d516_4fe07957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2022-06-01T18:02:59Z",
+      "side": 1,
+      "message": "Please send upstream, no reason to submit through chromium.",
+      "revId": "68e6c6f892d27a8488013320a5be77654a0b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

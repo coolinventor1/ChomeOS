@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b80519_8940afa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-06-02T11:54:30Z",
+      "side": 1,
+      "message": "We will probably abandon this review due another one is about to merge\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3597907",
+      "revId": "dbea396e4960eb1cfcb16542ab9aafa871e44fbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

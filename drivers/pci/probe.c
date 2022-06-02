@@ -44,6 +44,17 @@ struct pci_domain_busn_res {
 	int domain_nr;
 };
 
+#ifdef CONFIG_PCI_RESCAN_EXCEPTIONS
+static LIST_HEAD(pci_rescan_exceptions_list);
+
+struct pci_rescan_exception {
+	int			domain_nr;
+	int			bus_nr;
+	int			devfn;
+	struct list_head	list;
+};
+#endif
+
 static struct resource *get_pci_domain_busn_res(int domain_nr)
 {
 	struct pci_domain_busn_res *r;
@@ -2823,6 +2834,63 @@ void __weak pcibios_fixup_bus(struct pci_bus *bus)
        /* nothing to do, expected to be removed in the future */
 }
 
+#ifdef CONFIG_PCI_RESCAN_EXCEPTIONS
+/**
+ * pci_register_rescan_exception() - register device for rescan exceptions.
+ * @domain_nr: domain number of the exception device
+ * @bus: bus number of the exception device
+ * @devfn: function number of the exception device
+ *
+ * Registered functions will be rescanned for after the first pass over a bus.
+ * That intendeds to catch multifunction devices where zero-function is missing
+ * or disabled.
+ */
+void pci_register_rescan_exception(int domain_nr, int bus_nr, int devfn)
+{
+	struct pci_rescan_exception *entry;
+
+	entry = kzalloc(sizeof(struct pci_rescan_exception), GFP_KERNEL);
+	if (!entry) {
+		printk(KERN_DEBUG "Failed to add PCI rescen exception.");
+		return;
+	}
+
+	entry->domain_nr = domain_nr;
+	entry->bus_nr = bus_nr;
+	entry->devfn = devfn;
+	list_add_tail(&entry->list, &pci_rescan_exceptions_list);
+}
+EXPORT_SYMBOL_GPL(pci_register_rescan_exception);
+
+/**
+ * pci_rescan_exceptions() - rescans the registered exceptions.
+ * @bus: Bus to scan for devices
+ */
+static void pci_rescan_exceptions(struct pci_bus *bus)
+{
+	struct pci_rescan_exception *entry;
+	struct pci_dev *dev;
+
+	list_for_each_entry(entry, &pci_rescan_exceptions_list, list) {
+		if (pci_domain_nr(bus) != entry->domain_nr)
+			continue;
+
+		if (bus->number != entry->bus_nr)
+			continue;
+
+		dev = pci_get_slot(bus, entry->devfn);
+		if (dev != NULL) {
+			pci_dev_put(dev);
+			continue;
+		}
+
+		dev = pci_scan_single_device(bus, entry->devfn);
+		if (dev)
+			dev->multifunction = 1;
+	}
+}
+#endif
+
 /**
  * pci_scan_child_bus_extend() - Scan devices below a bus
  * @bus: Bus to scan for devices
@@ -2863,6 +2931,10 @@ static unsigned int pci_scan_child_bus_extend(struct pci_bus *bus,
 			}
 		}
 	}
+
+#ifdef CONFIG_PCI_RESCAN_EXCEPTIONS
+	pci_rescan_exceptions(bus);
+#endif
 
 	/* Reserve buses for SR-IOV capability */
 	used_buses = pci_iov_bus_range(bus);

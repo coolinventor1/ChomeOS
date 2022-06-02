@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9164fe88_45f275e2",
+        "filename": "sound/soc/soc-ops.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2022-06-02T05:01:05Z",
+      "side": 1,
+      "message": "Always false.",
+      "range": {
+        "startLine": 324,
+        "startChar": 5,
+        "endLine": 324,
+        "endChar": 12
+      },
+      "revId": "c3fdd808270ab6e2067a61d3e06de61d17f7dd0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad14b15b_7728b762",
+        "filename": "sound/soc/soc-ops.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2022-06-02T05:01:05Z",
+      "side": 1,
+      "message": "Always false.",
+      "range": {
+        "startLine": 337,
+        "startChar": 6,
+        "endLine": 337,
+        "endChar": 14
+      },
+      "revId": "c3fdd808270ab6e2067a61d3e06de61d17f7dd0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da4ec03_106b47d3",
+        "filename": "sound/soc/soc-ops.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1350966
+      },
+      "writtenOn": "2022-06-02T05:01:05Z",
+      "side": 1,
+      "message": "Looks like $min should be used here but I don\u0027t know the context.",
+      "range": {
+        "startLine": 433,
+        "startChar": 25,
+        "endLine": 433,
+        "endChar": 47
+      },
+      "revId": "c3fdd808270ab6e2067a61d3e06de61d17f7dd0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

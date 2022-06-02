@@ -190,6 +190,16 @@ config PCI_HYPERV
 	  The PCI device frontend driver allows the kernel to import arbitrary
 	  PCI devices from a PCI backend to support PCI driver domains.
 
+config PCI_RESCAN_EXCEPTIONS
+	bool "PCI support of non-compliant multifuntion devices"
+	depends on PCI
+	help
+	  PCI specification requires multifuntion devices to have function 0.
+	  Kernel ignores any slot where function 0 is not defined. This config
+	  enables an ability to scan for functions which do not have  function 0
+	  in the corresponding slots. The function must be explicitly registered
+	  by a module before it is allowed to be scanned for.
+
 choice
 	prompt "PCI Express hierarchy optimization setting"
 	default PCIE_BUS_DEFAULT

@@ -1247,6 +1247,10 @@ static inline int pci_is_managed(struct pci_dev *pdev)
 
 void pci_disable_device(struct pci_dev *dev);
 
+#ifdef CONFIG_PCI_RESCAN_EXCEPTIONS
+void pci_register_rescan_exception(int domain_nr, int bus_nr, int devfn);
+#endif
+
 extern unsigned int pcibios_max_latency;
 void pci_set_master(struct pci_dev *dev);
 void pci_clear_master(struct pci_dev *dev);

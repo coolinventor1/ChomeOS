@@ -34,6 +34,24 @@
       "parentUuid": "a82d102c_f9ababf3",
       "revId": "96e027f04da3fa230a5d22f927495a3e41b92429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b79effc_73d56f98",
+        "filename": "drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-02T23:49:25Z",
+      "side": 1,
+      "message": "ACK.\nThe CableMatters unit I have at my desk matches on:\n        { AQ_DEVICE_ID_AQC107,  AQ_HWREV_ANY,   \u0026hw_atl_ops_b1, \u0026hw_atl_b0_caps_aqc107, },\n\nCan you re-run the fuzz testing with a CableMatters Model 107017?\nhttps://www.cablematters.com/images/Product/files/107017/Manual/107017%20Thunderbolt%203%20to%2010%20Gbps%20Ethernet%20User%20Manual.pdf\n\nI can provide this unit - it\u0027s sitting on my desk one floor above your desk. 😊\n\nI can\u0027t test b0 but will update this CL to check ops as you suggested.",
+      "parentUuid": "273d80a1_3fb14eb0",
+      "revId": "96e027f04da3fa230a5d22f927495a3e41b92429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

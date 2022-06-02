@@ -52,6 +52,24 @@
       "parentUuid": "45ab503a_459da2b5",
       "revId": "37208b8d407472f90654aca5cd728c4bb976523c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b56194_b447f784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-06-02T03:06:20Z",
+      "side": 1,
+      "message": "To me, they are different cases.\nThe content (code flow) of `BACKPORT: FROMGIT: rtw89: ser: fix CAM leaks occurring in L2 reset` was changed (I described it in commit message) to fit code at the time.\nSo, I now need to replace it with formal one for complete flow after code base is updated.\n\nHowever, the code flows of both `BACKPORT: rtw89: add C2H handle of BCN_CNT` and `rtw89: packet offload handler to avoid warning` are no different from upstream.\n\n-------------\nStill, I will do it as you wish.",
+      "parentUuid": "b3e60d5f_8413ae84",
+      "revId": "37208b8d407472f90654aca5cd728c4bb976523c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

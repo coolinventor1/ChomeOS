@@ -680,6 +680,7 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
 	int ret;
 
+	printk("[%s][%d] 0x%x, 0x%x \n",__FUNCTION__,__LINE__,readl(hcd->regs + 0x430),readl(hcd->regs + 0x420));
 	xhci_dbg(xhci, "%s: stop port polling\n", __func__);
 	clear_bit(HCD_FLAG_POLL_RH, &hcd->flags);
 	del_timer_sync(&hcd->rh_timer);

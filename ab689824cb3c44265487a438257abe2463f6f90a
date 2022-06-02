@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81d4406_dfab073e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-02T17:32:43Z",
+      "side": 1,
+      "message": "I don\u0027t love this, but I\u0027m convinced it leaves us in a better state than the revert and the full pick of all the patches upstream would be much riskier.",
+      "revId": "ab689824cb3c44265487a438257abe2463f6f90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

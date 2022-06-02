@@ -33,6 +33,24 @@
       "message": "same comment as with other patches of the series.",
       "revId": "68e6c6f892d27a8488013320a5be77654a0b864e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b560ec34_81e4fa8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-06-02T15:45:38Z",
+      "side": 1,
+      "message": "The patch have been pushed to mailing list and are under review.",
+      "parentUuid": "d5d70ec5_ebc3b479",
+      "revId": "68e6c6f892d27a8488013320a5be77654a0b864e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

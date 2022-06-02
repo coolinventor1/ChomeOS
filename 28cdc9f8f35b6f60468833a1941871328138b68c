@@ -122,6 +122,24 @@
       "parentUuid": "1f1ce4cc_03a41a65",
       "revId": "28cdc9f8f35b6f60468833a1941871328138b68c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55c4d81_6c10d7f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-06-02T15:45:13Z",
+      "side": 1,
+      "message": "The patches have been pushed to mailing list and are under review.",
+      "parentUuid": "ab7cb73e_313c4f76",
+      "revId": "28cdc9f8f35b6f60468833a1941871328138b68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

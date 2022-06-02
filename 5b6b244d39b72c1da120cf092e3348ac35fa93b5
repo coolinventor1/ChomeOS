@@ -52,6 +52,24 @@
       "parentUuid": "2decde15_94a469e3",
       "revId": "5b6b244d39b72c1da120cf092e3348ac35fa93b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48008763_a2d33e12",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-asurada.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-06-02T04:53:00Z",
+      "side": 1,
+      "message": "\u003e (BTW Sorry if some of the queries are basic; I\u0027m not familiar with OF graph details...)\nIt\u0027s okay. Actually I had no idea what they are before I dug into this, and I\u0027m not sure if I understand them correctly.\n\nThe \"supplier\" I mentioned is the supplier/consumer in device link[1] structure, which makes sure that the supplier device is registered before the consumer devices. This ensures the order for dependencies like clocks or pinctrl[2].\n\n--\n\nIn our case, `cros-ec-typec` won\u0027t probe successfully until `anx7625` registers the muxes, and this is not described by the device links.\n\n*With* the compatible string, the link graph would be the following and everything works.\n```\nanx7625 --\u003e switch@0/1 \u003c--\u003e connector@0/1 \u003c-- cros-ec-typec\n```\n\nWithout the compatible string, the resulting device link graph make `cros-ec-typec` a supplier of `anx7625`, which leads to a deadlock.\n\nThe behavior above is related to the `node_not_dev` flag[3] for `remote-endpoint`\u0027s. It\u0027s documented at [4], but I haven\u0027t figured out the rationale behind it.\n\n[1]: https://www.kernel.org/doc/html/latest/driver-api/device_link.html\n[2]: https://elixir.bootlin.com/linux/latest/source/drivers/of/property.c#L1280\n[3]: https://elixir.bootlin.com/linux/latest/source/drivers/of/property.c#L1390\n[4]: https://elixir.bootlin.com/linux/latest/source/drivers/of/property.c#L1263",
+      "parentUuid": "2eeeb0ca_eedcec99",
+      "revId": "5b6b244d39b72c1da120cf092e3348ac35fa93b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

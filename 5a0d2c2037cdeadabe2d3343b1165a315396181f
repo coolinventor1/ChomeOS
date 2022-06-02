@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9031934b_49ade8e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-02T18:26:15Z",
+      "side": 1,
+      "message": "I don\u0027t think this series was tested. Neither intel/Kconfig nor intel/Makefile are included from anywhere, meaning INTEL_PMC_CORE won\u0027t be enabled or built. Plus, the file include other files which don\u0027t exist, which would result in additional failures.\n",
+      "revId": "5a0d2c2037cdeadabe2d3343b1165a315396181f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

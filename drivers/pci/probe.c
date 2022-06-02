@@ -2823,6 +2823,43 @@ void __weak pcibios_fixup_bus(struct pci_bus *bus)
        /* nothing to do, expected to be removed in the future */
 }
 
+#ifdef CONFIG_PCI_RESCAN_EXCEPTIONS
+struct pci_zero_func_exception {
+	unsigned short		vendor;
+	unsigned short		device;
+	unsigned int		devfn;
+};
+
+static const struct pci_zero_func_exception pci_zero_func_exceptions[] = {
+	{
+		.vendor = PCI_VENDOR_ID_INTEL,
+		.device = 0x461B,
+		.devfn = PCI_DEVFN(0x12, 0x7)
+	},
+	{ }
+};
+
+/**
+ * pci_rescan_exceptions() - rescans slots with known exceptions.
+ * @bus: Bus to scan for devices
+ */
+static void pci_rescan_exceptions(struct pci_bus *bus)
+{
+	struct pci_zero_func_exception *e;
+	struct pci_dev *dev;
+
+	for (e = pci_zero_func_exceptions, e->vendor | e->device, e++) {
+		if (bus->dev->vendor != e->vendor ||
+		    bus->dev->device != e->device)
+			continue;
+
+		dev = pci_scan_single_device(bus, entry->devfn);
+		if (dev)
+			dev->multifunction = 1;
+	}
+}
+#endif
+
 /**
  * pci_scan_child_bus_extend() - Scan devices below a bus
  * @bus: Bus to scan for devices
@@ -2863,6 +2900,10 @@ static unsigned int pci_scan_child_bus_extend(struct pci_bus *bus,
 			}
 		}
 	}
+
+#ifdef CONFIG_PCI_RESCAN_EXCEPTIONS
+	pci_rescan_exceptions(bus);
+#endif
 
 	/* Reserve buses for SR-IOV capability */
 	used_buses = pci_iov_bus_range(bus);

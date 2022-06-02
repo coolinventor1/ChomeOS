@@ -16,6 +16,24 @@
       "message": "I don\u0027t think this series was tested. Neither intel/Kconfig nor intel/Makefile are included from anywhere, meaning INTEL_PMC_CORE won\u0027t be enabled or built. Plus, the file include other files which don\u0027t exist, which would result in additional failures.\n",
       "revId": "5a0d2c2037cdeadabe2d3343b1165a315396181f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa4b967_14686fb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-06-02T18:48:15Z",
+      "side": 1,
+      "message": "you are right. It is a concern. We are still working on validing this internally to verify that it doesn\u0027t break anything. Unfortunately, this will take time.\n\nSince its a major change that might require me pulling in even more dependencies, is it possible for us to merge the RPL PMC PCI id change as chromium patch that will be reverted later after proper validation is done? we could track the revert of the chromium patch on crosbug?\n\nam open to any suggestions",
+      "parentUuid": "9031934b_49ade8e1",
+      "revId": "5a0d2c2037cdeadabe2d3343b1165a315396181f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

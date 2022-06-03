@@ -52,6 +52,24 @@
       "parentUuid": "273d80a1_3fb14eb0",
       "revId": "96e027f04da3fa230a5d22f927495a3e41b92429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5750c45c_ba9a0dce",
+        "filename": "drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2022-06-03T21:17:08Z",
+      "side": 1,
+      "message": "That\u0027s exactly what we used for fuzzing! Mystery solved...\n\nhw_atl_b0.h:34 #define hw_atl_ops_b1 hw_atl_ops_b0\n\nI think I was too focused on the symbols appearing in backtraces and didn\u0027t pay enough attention to the table :D",
+      "parentUuid": "4b79effc_73d56f98",
+      "revId": "96e027f04da3fa230a5d22f927495a3e41b92429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

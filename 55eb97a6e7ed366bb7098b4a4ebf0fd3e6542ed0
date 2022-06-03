@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb35805b_d1f37b82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-06-03T03:20:53Z",
+      "side": 1,
+      "message": "I found that the ARCVM arm64 kernel boot involved the raid6 algorithm benchmark which took ~1sec, and it was required for Btrfs support. However, the Btrfs has been disabled on x86-64. Let\u0027s disable it on arm64 too.",
+      "revId": "55eb97a6e7ed366bb7098b4a4ebf0fd3e6542ed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

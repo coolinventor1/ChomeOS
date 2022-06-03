@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6bd4e0b_62e8371e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532332
+      },
+      "writtenOn": "2022-06-03T06:16:06Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nRegarding this defect fix, the Dell USB-C Gen2 device was not enumerated properly followed by mount was happened in Port 1 of Gimble DVT R1. Observed this enumeration and mount issue for all 10 hotplug iterations only in Port 1. Port 0 device enumeration was fine as expected.\n\nTested with WD (MY PASSPORT) SSD in both ports 0 \u00261 of Gimble DVT R1.\nWorking fine as expected.\n\nRoot cause:\nThe usb request message sent by host to Dell device that allows device to initiate U2 link power save state fails for some reason. When this fails host decides to disable link power management for this device, but those requests fail as well.\n\nFix:\nAdding quirk fix specific to Dell usb gen 2 device to disable LPM.\nDell usb gen 2 device was mounted after connected to Gimble Port 1.\n\nVerified this following fix with Mathias. Currently, pulled this patch from\nupstream kernel as FROMLIST patch.\n\ndrivers/usb/core/quirks.c\n        /*DELL USB GEN2 */\n        { USB_DEVICE(0x413c, 0xb062), .driver_info \u003d USB_QUIRK_NO_LPM |\n          USB_QUIRK_RESET_RESUME },\n\nPlease review this CL.\nRegards,\nMonish Kumar R",
+      "revId": "65d7b7c8b00bb290fe872ed18802581cac10083f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

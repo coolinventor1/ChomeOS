@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b903805_ab31f70d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-06-03T07:18:17Z",
+      "side": 1,
+      "message": "For context - rescan in exceptions file is necessary because PCI scan happens before init_module\u0027s are called",
+      "revId": "1373476b51fe45f7bffba944afa08f417dd4011d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

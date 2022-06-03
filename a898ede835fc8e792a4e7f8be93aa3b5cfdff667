@@ -22,6 +22,30 @@
       },
       "revId": "a898ede835fc8e792a4e7f8be93aa3b5cfdff667",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11aaf828_4d070da6",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-03T19:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a8d7fc_2634e863",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 22
+      },
+      "revId": "a898ede835fc8e792a4e7f8be93aa3b5cfdff667",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

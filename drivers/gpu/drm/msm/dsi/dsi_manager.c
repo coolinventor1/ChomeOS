@@ -407,6 +407,8 @@ static void dsi_mgr_bridge_pre_enable(struct drm_bridge *bridge)
 	bool is_bonded_dsi = IS_BONDED_DSI();
 	int ret;
 
+	pr_info("DOUG: %s\n", __func__);
+
 	DBG("id=%d", id);
 	if (!msm_dsi_device_connected(msm_dsi))
 		return;
@@ -477,6 +479,7 @@ static void dsi_mgr_bridge_enable(struct drm_bridge *bridge)
 	bool is_bonded_dsi = IS_BONDED_DSI();
 	int ret;
 
+	pr_info("DOUG: %s\n", __func__);
 	DBG("id=%d", id);
 	if (!msm_dsi_device_connected(msm_dsi))
 		return;
@@ -501,6 +504,8 @@ static void dsi_mgr_bridge_disable(struct drm_bridge *bridge)
 	struct drm_panel *panel = msm_dsi->panel;
 	bool is_bonded_dsi = IS_BONDED_DSI();
 	int ret;
+
+	pr_info("DOUG: %s\n", __func__);
 
 	DBG("id=%d", id);
 	if (!msm_dsi_device_connected(msm_dsi))
@@ -529,6 +534,8 @@ static void dsi_mgr_bridge_post_disable(struct drm_bridge *bridge)
 	int ret;
 
 	DBG("id=%d", id);
+
+	pr_info("DOUG: %s\n", __func__);
 
 	if (!msm_dsi_device_connected(msm_dsi))
 		return;

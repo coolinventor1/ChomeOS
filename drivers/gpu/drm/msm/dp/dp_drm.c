@@ -27,6 +27,8 @@ static enum drm_connector_status dp_bridge_detect(struct drm_bridge *bridge)
 	drm_dbg_dp(dp->drm_dev, "is_connected = %s\n",
 		(dp->is_connected) ? "true" : "false");
 
+	pr_info("DOUG: %s, %s is_connected = %d\n", __func__, dp->is_edp ? "edp" : "dp", dp->is_connected);
+	dump_stack();
 	return (dp->is_connected) ? connector_status_connected :
 					connector_status_disconnected;
 }
@@ -70,6 +72,15 @@ static const struct drm_bridge_funcs dp_bridge_ops = {
 	.detect       = dp_bridge_detect,
 };
 
+/*
+static const struct drm_bridge_funcs edp_bridge_ops = {
+	.enable       = dp_bridge_enable,
+	.disable      = dp_bridge_disable,
+	.post_disable = dp_bridge_post_disable,
+	.mode_set     = dp_bridge_mode_set,
+};
+*/
+
 struct drm_bridge *dp_bridge_init(struct msm_dp *dp_display, struct drm_device *dev,
 			struct drm_encoder *encoder)
 {
@@ -103,6 +114,8 @@ struct drm_bridge *dp_bridge_init(struct msm_dp *dp_display, struct drm_device *
 			DRM_BRIDGE_OP_DETECT |
 			DRM_BRIDGE_OP_HPD |
 			DRM_BRIDGE_OP_MODES;
+	} else {
+		//bridge->funcs = &edp_bridge_ops;
 	}
 
 	drm_bridge_add(bridge);
@@ -137,6 +150,11 @@ struct drm_connector *dp_drm_connector_init(struct msm_dp *dp_display)
 	connector = drm_bridge_connector_init(dp_display->drm_dev, dp_display->encoder);
 	if (IS_ERR(connector))
 		return connector;
+
+//	if (dp_display->is_edp) {
+//		pr_info("DOUG: polled\n");
+//		connector->polled = DRM_CONNECTOR_POLL_HPD;
+//	}
 
 	drm_connector_attach_encoder(connector, dp_display->encoder);
 

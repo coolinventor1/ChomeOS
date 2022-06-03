@@ -161,6 +161,7 @@ int drm_panel_enable(struct drm_panel *panel)
 			return ret;
 	}
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	ret = backlight_enable(panel->backlight);
 	if (ret < 0)
 		DRM_DEV_INFO(panel->dev, "failed to enable backlight: %d\n",
@@ -187,6 +188,7 @@ int drm_panel_disable(struct drm_panel *panel)
 	if (!panel)
 		return -EINVAL;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	ret = backlight_disable(panel->backlight);
 	if (ret < 0)
 		DRM_DEV_INFO(panel->dev, "failed to disable backlight: %d\n",

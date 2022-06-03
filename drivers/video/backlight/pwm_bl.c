@@ -44,6 +44,7 @@ static void pwm_backlight_power_on(struct pwm_bl_data *pb)
 	struct pwm_state state;
 	int err;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	pwm_get_state(pb->pwm, &state);
 	if (pb->enabled)
 		return;
@@ -68,6 +69,7 @@ static void pwm_backlight_power_off(struct pwm_bl_data *pb)
 {
 	struct pwm_state state;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	pwm_get_state(pb->pwm, &state);
 	if (!pb->enabled)
 		return;

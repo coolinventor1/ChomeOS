@@ -360,6 +360,7 @@ static int panel_edp_disable(struct drm_panel *panel)
 {
 	struct panel_edp *p = to_panel_edp(panel);
 
+	pr_info("DOUG: %s\n", __func__);
 	if (!p->enabled)
 		return 0;
 
@@ -387,6 +388,7 @@ static int panel_edp_unprepare(struct drm_panel *panel)
 	struct panel_edp *p = to_panel_edp(panel);
 	int ret;
 
+	pr_info("DOUG: %s\n", __func__);
 	/* Unpreparing when already unprepared is a no-op */
 	if (!p->prepared)
 		return 0;
@@ -504,6 +506,7 @@ static int panel_edp_prepare(struct drm_panel *panel)
 	struct panel_edp *p = to_panel_edp(panel);
 	int ret;
 
+	pr_info("DOUG: %s\n", __func__);
 	/* Preparing when already prepared is a no-op */
 	if (p->prepared)
 		return 0;
@@ -524,6 +527,7 @@ static int panel_edp_enable(struct drm_panel *panel)
 	struct panel_edp *p = to_panel_edp(panel);
 	unsigned int delay;
 
+	pr_info("DOUG: %s\n", __func__);
 	if (p->enabled)
 		return 0;
 

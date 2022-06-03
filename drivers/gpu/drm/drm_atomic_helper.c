@@ -1064,6 +1064,16 @@ disable_outputs(struct drm_device *dev, struct drm_atomic_state *old_state)
 		    !drm_atomic_crtc_needs_modeset(old_conn_state->crtc->state))
 			continue;
 
+		pr_info("DOUG: crtc_needs_disable=%d, drm_atomic_crtc_needs_modeset=%d\n",
+		        crtc_needs_disable(old_crtc_state, new_crtc_state),
+			drm_atomic_crtc_needs_modeset(old_conn_state->crtc->state)
+			);
+		pr_info("DOUG: %d %d %d\n",
+		        old_conn_state->crtc->state->mode_changed,
+		        old_conn_state->crtc->state->active_changed,
+		        old_conn_state->crtc->state->connectors_changed
+			);
+
 		encoder = old_conn_state->best_encoder;
 
 		/* We shouldn't get this far if we didn't previously have

@@ -978,20 +978,27 @@ bool drm_helper_hpd_irq_event(struct drm_device *dev)
 	drm_connector_list_iter_begin(dev, &conn_iter);
 	drm_for_each_connector_iter(connector, &conn_iter) {
 		/* Only handle HPD capable connectors. */
-		if (!(connector->polled & DRM_CONNECTOR_POLL_HPD))
+		if (!(connector->polled & DRM_CONNECTOR_POLL_HPD)) {
+			pr_info("DOUG: connector not polled type=%d\n", connector->connector_type);
 			continue;
+		}
 
 		if (check_connector_changed(connector)) {
+			pr_info("DOUG: connector changed type=%d\n", connector->connector_type);
 			if (!first_changed_connector) {
 				drm_connector_get(connector);
 				first_changed_connector = connector;
 			}
 
 			changed++;
+		} else {
+			pr_info("DOUG: connector not changed type=%d\n", connector->connector_type);
 		}
 	}
 	drm_connector_list_iter_end(&conn_iter);
 	mutex_unlock(&dev->mode_config.mutex);
+
+	drm_info(dev, "DOUG: changed=%d\n", changed);
 
 	if (changed == 1)
 		drm_kms_helper_connector_hotplug_event(first_changed_connector);

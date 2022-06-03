@@ -351,6 +351,7 @@ static void dp_display_send_hpd_event(struct msm_dp *dp_display)
 	dp = container_of(dp_display, struct dp_display_private, dp_display);
 
 	connector = dp->dp_display.connector;
+	drm_info(connector->dev, "DOUG: %s, %s\n", __func__, dp->dp_display.is_edp ? "edp" : "dp");
 	drm_helper_hpd_irq_event(connector->dev);
 }
 
@@ -364,6 +365,8 @@ static int dp_display_send_hpd_notification(struct dp_display_private *dp,
 				(hpd ? "on" : "off"));
 		return 0;
 	}
+
+	pr_info("DOUG: %s, %s\n", __func__, dp->dp_display.is_edp ? "edp" : "dp");
 
 	/* reset video pattern flag on disconnect */
 	if (!hpd)
@@ -382,6 +385,8 @@ static int dp_display_process_hpd_high(struct dp_display_private *dp)
 {
 	int rc = 0;
 	struct edid *edid;
+
+	pr_info("DOUG: %s, %s\n", __func__, dp->dp_display.is_edp ? "edp" : "dp");
 
 	dp->panel->max_dp_lanes = dp->parser->max_dp_lanes;
 
@@ -483,6 +488,8 @@ static int dp_display_notify_disconnect(struct device *dev)
 {
 	struct dp_display_private *dp = dev_get_dp_display_private(dev);
 
+	pr_info("DOUG: %s, %s\n", __func__, dp->dp_display.is_edp ? "edp" : "dp");
+
 	dp_add_event(dp, EV_USER_NOTIFICATION, false, 0);
 
 	return 0;
@@ -499,6 +506,8 @@ static void dp_display_handle_video_request(struct dp_display_private *dp)
 static int dp_display_handle_port_ststus_changed(struct dp_display_private *dp)
 {
 	int rc = 0;
+
+	pr_info("DOUG: %s, %s\n", __func__, dp->dp_display.is_edp ? "edp" : "dp");
 
 	if (dp_display_is_sink_count_zero(dp)) {
 		drm_dbg_dp(dp->drm_dev, "sink count is zero, nothing to do\n");
@@ -521,6 +530,8 @@ static int dp_display_handle_port_ststus_changed(struct dp_display_private *dp)
 static int dp_display_handle_irq_hpd(struct dp_display_private *dp)
 {
 	u32 sink_request = dp->link->sink_request;
+
+	pr_info("DOUG: %s, %s\n", __func__, dp->dp_display.is_edp ? "edp" : "dp");
 
 	drm_dbg_dp(dp->drm_dev, "%d\n", sink_request);
 	if (dp->hpd_state == ST_DISCONNECTED) {
@@ -546,6 +557,8 @@ static int dp_display_usbpd_attention_cb(struct device *dev)
 	u32 sink_request;
 	struct dp_display_private *dp = dev_get_dp_display_private(dev);
 
+	pr_info("DOUG: %s, %s\n", __func__, dp->dp_display.is_edp ? "edp" : "dp");
+
 	/* check for any test request issued by sink */
 	rc = dp_link_process_request(dp->link);
 	if (!rc) {
@@ -566,6 +579,8 @@ static int dp_hpd_plug_handle(struct dp_display_private *dp, u32 data)
 	struct dp_usbpd *hpd = dp->usbpd;
 	u32 state;
 	int ret;
+
+	pr_info("DOUG: %s, %s\n", __func__, dp->dp_display.is_edp ? "edp" : "dp");
 
 	if (!hpd)
 		return 0;
@@ -620,6 +635,8 @@ static void dp_display_handle_plugged_change(struct msm_dp *dp_display,
 {
 	struct dp_display_private *dp;
 
+	pr_info("DOUG: %s, %s\n", __func__, dp_display->is_edp ? "edp" : "dp");
+
 	dp = container_of(dp_display,
 			struct dp_display_private, dp_display);
 
@@ -633,6 +650,8 @@ static int dp_hpd_unplug_handle(struct dp_display_private *dp, u32 data)
 {
 	struct dp_usbpd *hpd = dp->usbpd;
 	u32 state;
+
+	pr_info("DOUG: %s, %s\n", __func__, dp->dp_display.is_edp ? "edp" : "dp");
 
 	if (!hpd)
 		return 0;
@@ -704,6 +723,8 @@ static int dp_hpd_unplug_handle(struct dp_display_private *dp, u32 data)
 static int dp_irq_hpd_handle(struct dp_display_private *dp, u32 data)
 {
 	u32 state;
+
+	pr_info("DOUG: %s, %s\n", __func__, dp->dp_display.is_edp ? "edp" : "dp");
 
 	mutex_lock(&dp->event_mutex);
 
@@ -1665,6 +1686,8 @@ void dp_bridge_enable(struct drm_bridge *drm_bridge)
 	struct dp_display_private *dp_display;
 	u32 state;
 
+	pr_info("DOUG: %s, %s\n", __func__, dp->is_edp ? "edp" : "dp");
+
 	dp_display = container_of(dp, struct dp_display_private, dp_display);
 	if (!dp_display->dp_mode.drm_mode.clock) {
 		DRM_ERROR("invalid params\n");
@@ -1727,9 +1750,15 @@ void dp_bridge_disable(struct drm_bridge *drm_bridge)
 	struct msm_dp *dp = dp_bridge->dp_display;
 	struct dp_display_private *dp_display;
 
+	pr_info("DOUG: %s, %s, %d\n", __func__, dp->is_edp ? "edp" : "dp", __LINE__);
+	dump_stack();
+	msleep(2000);
+	pr_info("DOUG: %s, %s, %d\n", __func__, dp->is_edp ? "edp" : "dp", __LINE__);
 	dp_display = container_of(dp, struct dp_display_private, dp_display);
 
 	dp_ctrl_push_idle(dp_display->ctrl);
+	msleep(2000);
+	pr_info("DOUG: %s, %s, %d\n", __func__, dp->is_edp ? "edp" : "dp", __LINE__);
 }
 
 void dp_bridge_post_disable(struct drm_bridge *drm_bridge)
@@ -1740,6 +1769,8 @@ void dp_bridge_post_disable(struct drm_bridge *drm_bridge)
 	u32 state;
 	struct dp_display_private *dp_display;
 
+	pr_info("DOUG: %s, %s, %d\n", __func__, dp->is_edp ? "edp" : "dp", __LINE__);
+	msleep(2000);
 	dp_display = container_of(dp, struct dp_display_private, dp_display);
 
 	if (dp->is_edp)
@@ -1753,8 +1784,12 @@ void dp_bridge_post_disable(struct drm_bridge *drm_bridge)
 		return;
 	}
 
+	pr_info("DOUG: %s, %s, %d\n", __func__, dp->is_edp ? "edp" : "dp", __LINE__);
+	msleep(2000);
 	dp_display_disable(dp_display, 0);
 
+	pr_info("DOUG: %s, %s, %d\n", __func__, dp->is_edp ? "edp" : "dp", __LINE__);
+	msleep(2000);
 	rc = dp_display_unprepare(dp);
 	if (rc)
 		DRM_ERROR("DP display unprepare failed, rc=%d\n", rc);
@@ -1767,6 +1802,8 @@ void dp_bridge_post_disable(struct drm_bridge *drm_bridge)
 		dp_display->hpd_state = ST_DISPLAY_OFF;
 	}
 
+	pr_info("DOUG: %s, %s, %d\n", __func__, dp->is_edp ? "edp" : "dp", __LINE__);
+	msleep(2000);
 	drm_dbg_dp(dp->drm_dev, "type=%d Done\n", dp->connector_type);
 	mutex_unlock(&dp_display->event_mutex);
 }
@@ -1779,6 +1816,8 @@ void dp_bridge_mode_set(struct drm_bridge *drm_bridge,
 	struct msm_dp *dp = dp_bridge->dp_display;
 	struct dp_display_private *dp_display;
 
+	pr_info("DOUG: %s, %s, %d\n", __func__, dp->is_edp ? "edp" : "dp", __LINE__);
+	msleep(2000);
 	dp_display = container_of(dp, struct dp_display_private, dp_display);
 
 	memset(&dp_display->dp_mode, 0x0, sizeof(struct dp_display_mode));
@@ -1798,4 +1837,5 @@ void dp_bridge_mode_set(struct drm_bridge *drm_bridge,
 
 	dp_display->dp_mode.h_active_low =
 		!!(dp_display->dp_mode.drm_mode.flags & DRM_MODE_FLAG_NHSYNC);
+	pr_info("DOUG: %s, %s, %d\n", __func__, dp->is_edp ? "edp" : "dp", __LINE__);
 }

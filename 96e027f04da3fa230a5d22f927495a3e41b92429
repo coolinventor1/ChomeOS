@@ -70,6 +70,24 @@
       "parentUuid": "4b79effc_73d56f98",
       "revId": "96e027f04da3fa230a5d22f927495a3e41b92429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a760e6_16162dfb",
+        "filename": "drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-04T07:00:44Z",
+      "side": 1,
+      "message": "Ok. :) I\u0027m just as surprised as you are. Looking at the symbols is the right thing to do. I don\u0027t understand why the authors/maintainers are aliasing the HW version ops tables. This will _always_ lead to confusion. *sigh*\n\nBut that now leads to the question is this really the test you want?\nSince it effectively allows all B0 and B1 version chips to be enabled.",
+      "parentUuid": "5750c45c_ba9a0dce",
+      "revId": "96e027f04da3fa230a5d22f927495a3e41b92429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

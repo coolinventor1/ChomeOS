@@ -315,6 +315,7 @@ static int dm_blk_open(struct block_device *bdev, fmode_t mode)
 		goto out;
 
 	if (test_bit(DMF_FREEING, &md->flags) ||
+	    test_bit(DMF_DISALLOW_OPEN, &md->flags) ||
 	    dm_deleting_md(md)) {
 		md = NULL;
 		goto out;
@@ -389,6 +390,12 @@ int dm_cancel_deferred_remove(struct mapped_device *md)
 	spin_unlock(&_minor_lock);
 
 	return r;
+}
+
+int dm_disallow_open(struct mapped_device *md)
+{
+	set_bit(DMF_DISALLOW_OPEN, &md->flags);
+	return 0;
 }
 
 static void do_deferred_remove(struct work_struct *w)
@@ -2808,6 +2815,11 @@ int dm_suspended_internally_md(struct mapped_device *md)
 int dm_test_deferred_remove_flag(struct mapped_device *md)
 {
 	return test_bit(DMF_DEFERRED_REMOVE, &md->flags);
+}
+
+int dm_test_disallow_open_flag(struct mapped_device *md)
+{
+	return test_bit(DMF_DISALLOW_OPEN, &md->flags);
 }
 
 int dm_suspended(struct dm_target *ti)

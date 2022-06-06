@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e68caf_cf2dcf7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2022-06-06T15:36:06Z",
+      "side": 1,
+      "message": "Cherry picked to 102 per b:234767256",
+      "revId": "97e8fb2347d5dc95c7146ab54afbf2aebf1e1878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

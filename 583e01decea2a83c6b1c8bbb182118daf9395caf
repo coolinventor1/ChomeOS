@@ -33,6 +33,23 @@
       "message": "patchet 1 conflics:\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\narch/x86/kvm/hyperv.c   from 4.19.238\n\nIncoming patch 1:\n2f4835b5188f vkuznets@redhat.com       2022-04-15  KVM: x86: Forbid VMM to set SYNIC/STIMER MSRs when SynIC wasn\u0027t activated\n\nconflicts with chromeos side patch:\n66f39395dde0 vkuznets@redhat.com       2020-02-07  BACKPORT: x86/kvm/hyper-v: direct mode for synthetic timers\n\nthese two are not releated, cat them together.\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/gpu/drm/amd/amdgpu/amdgpu.h   from 4.19.238\n\nIncoming patch 1:\nf08fb393786d bas@basnieuwenhuizen.nl   2022-04-15  drm/amdgpu: Check if fd really is an amdgpu fd.\n\nIncoming stable patch adds a one line simple declaration: amdgpu_file_to_fpriv\nbut it creates a large diff because of removed code.\n\nPlacing the added line just ahead of the definition:\n int amdgpu_ib_get(struct amdgpu_device *adev, struct amdgpu_vm *vm,\n\nas it is doing in the incoming patch.\n\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/usb/host/xhci.c   from 4.19.238\n\nIncoming patch 2:\n1c713660c51f mathias.nyman@linux.int.. 2022-04-15  xhci: make xhci_handshake timeout for xhci_reset() adjustable\n\nconflicts with chromeos side patch:\n7a5b9680c97c jagadish.krishnamoorthy.. 2018-10-22  CHROMIUM: HACK: xhci: Increase the reset handshake timeout\n\nwhich modifies the timeout from 10 to 20s.\n\nas suggested by Guenter in https://crrev.com/c/3577954, 5.x conflict will take this patch over ours,\nbut in 4.19, due to the issue it was attempting to fix, we\u0027ll want to propagate our chromeos 10 to 20\nto its now location, which is now in:\n\ndrivers/usb/host/xhci.h\n\n#define XHCI_RESET_LONG_USEC           (10 * 1000 * 1000)\nto\n#define XHCI_RESET_LONG_USEC           (20 * 1000 * 1000)\n",
       "revId": "583e01decea2a83c6b1c8bbb182118daf9395caf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "237ee1cc_5788f81e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-06-06T14:57:06Z",
+      "side": 1,
+      "message": "sorry, off by 1 error when uploading these notes.  Ignore the 4.19 of course.",
+      "revId": "583e01decea2a83c6b1c8bbb182118daf9395caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

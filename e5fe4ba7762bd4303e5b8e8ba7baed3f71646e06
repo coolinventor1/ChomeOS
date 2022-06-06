@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7162d8e7_22813022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-06-06T05:39:36Z",
+      "side": 1,
+      "message": "POsted some minor comments however. I strongly suggest we don\u0027t try to do this because (1) PCIe spec mandates availability of function 0 on a MFD, and (2) You may likely (painfully, and later in the program) discover that some other kernel code will make this implicit assumption because it is the spec. E.g some (required) capabilities may only be implemented in the function 0:\n\n/*\n * The L1 PM substate capability is only implemented in function 0 in a\n * multi function device.\n */\n\n",
+      "revId": "e5fe4ba7762bd4303e5b8e8ba7baed3f71646e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1450184_6fb5830b",
+        "filename": "drivers/platform/chrome/chromeos_laptop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-06-06T05:39:36Z",
+      "side": 1,
+      "message": "You don\u0027t need to hold the lock for looking up the PCI bus AFAICT. You need it only when actually doing the rescan.",
+      "range": {
+        "startLine": 251,
+        "startChar": 1,
+        "endLine": 251,
+        "endChar": 23
+      },
+      "revId": "e5fe4ba7762bd4303e5b8e8ba7baed3f71646e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6d3656_c37bc5a4",
+        "filename": "drivers/platform/chrome/chromeos_laptop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-06-06T05:39:36Z",
+      "side": 1,
+      "message": "You can just do pci_find_bus(0, 0) instead of this loop?",
+      "range": {
+        "startLine": 252,
+        "startChar": 1,
+        "endLine": 254,
+        "endChar": 12
+      },
+      "revId": "e5fe4ba7762bd4303e5b8e8ba7baed3f71646e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2069244e_f1996e6c",
+        "filename": "drivers/platform/chrome/chromeos_laptop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-06-06T05:39:36Z",
+      "side": 1,
+      "message": "Are you using this anywhere?",
+      "range": {
+        "startLine": 681,
+        "startChar": 26,
+        "endLine": 681,
+        "endChar": 39
+      },
+      "revId": "e5fe4ba7762bd4303e5b8e8ba7baed3f71646e06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -178,6 +178,24 @@
       "parentUuid": "c67b7700_bf12fcd7",
       "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4f7029_c0bcccfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-06T03:07:00Z",
+      "side": 1,
+      "message": "OK. Since the new UPSTREAM ones were merged, can you abandon this string of FROMLIST CLs? Thanks",
+      "parentUuid": "487e4083_9e39fcfa",
+      "revId": "b4bad976b83acd93f10691de02b3fc74fd35a714",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

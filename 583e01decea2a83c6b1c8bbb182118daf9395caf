@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44b83a8a_33c2c98d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-06-06T14:38:00Z",
+      "side": 1,
+      "message": "Patchset 1 conflicts uploaded:\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/char/tpm/tpm.h     from 4.14.276\n\nIncoming patch 1:\n473a66f99cb8 LinoSanfilippo@gmx.de     2022-04-20  tpm: fix reference counting for struct tpm_chip\nfrom v4.14.276 see https://crrev.com/c/3597015\n\nconflicts with chromos:\nf8290d5ddcae tweek@google.com          2018-04-03  UPSTREAM: tpm: move tpm_eventlog.h outside of drivers folder\n\nstable is just adding two new unrelated declarations, and not related to chromeos side, so cat both\nsides together.\n~                                                                                                        ",
+      "revId": "583e01decea2a83c6b1c8bbb182118daf9395caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

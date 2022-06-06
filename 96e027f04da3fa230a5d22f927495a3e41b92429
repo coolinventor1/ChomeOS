@@ -88,6 +88,24 @@
       "parentUuid": "5750c45c_ba9a0dce",
       "revId": "96e027f04da3fa230a5d22f927495a3e41b92429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4434a2_73524780",
+        "filename": "drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2022-06-06T16:36:53Z",
+      "side": 1,
+      "message": "Yeah, this is okay. I don\u0027t remember there being any major forks in logic within the ops based on revision.",
+      "parentUuid": "56a760e6_16162dfb",
+      "revId": "96e027f04da3fa230a5d22f927495a3e41b92429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

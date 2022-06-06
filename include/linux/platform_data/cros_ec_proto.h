@@ -241,7 +241,12 @@ int cros_ec_check_features(struct cros_ec_dev *ec, int feature);
 
 int cros_ec_get_sensor_count(struct cros_ec_dev *ec);
 
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 bool cros_ec_handle_event(struct cros_ec_device *ec_dev);
+=======
+int cros_ec_cmd(struct cros_ec_device *ec_dev, unsigned int version, int command, void *outdata,
+		    int outsize, void *indata, int insize);
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 
 /**
  * cros_ec_get_time_ns() - Return time in ns.

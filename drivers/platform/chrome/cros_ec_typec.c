@@ -549,8 +549,13 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 	/* Sending Acknowledgment to EC */
 	mux_ack.port = port_num;
 
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	if (cros_typec_ec_command(typec, 0, EC_CMD_USB_PD_MUX_ACK, &mux_ack,
 				  sizeof(mux_ack), NULL, 0) < 0)
+=======
+	if (cros_ec_cmd(typec->ec, 0, EC_CMD_USB_PD_MUX_ACK, &mux_ack,
+			sizeof(mux_ack), NULL, 0) < 0)
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 		dev_warn(typec->dev,
 			 "Failed to send Mux ACK to EC for port: %d\n",
 			 port_num);
@@ -622,8 +627,13 @@ static int cros_typec_get_mux_info(struct cros_typec_data *typec, int port_num,
 		.port = port_num,
 	};
 
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	return cros_typec_ec_command(typec, 0, EC_CMD_USB_PD_MUX_INFO, &req,
 				     sizeof(req), resp, sizeof(*resp));
+=======
+	return cros_ec_cmd(typec->ec, 0, EC_CMD_USB_PD_MUX_INFO, &req,
+			   sizeof(req), resp, sizeof(*resp));
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 }
 
 static int cros_typec_register_altmodes(struct cros_typec_data *typec, int port_num)
@@ -672,7 +682,87 @@ err_cleanup:
 static int cros_typec_handle_sop_disc(struct cros_typec_data *typec, int port_num)
 {
 	struct cros_typec_port *port = typec->ports[port_num];
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	struct ec_response_typec_discovery *sop_disc = port->sop_disc;
+=======
+	struct ec_response_typec_discovery *disc = port->disc_data;
+	struct typec_cable_desc c_desc = {};
+	struct typec_plug_desc p_desc;
+	struct ec_params_typec_discovery req = {
+		.port = port_num,
+		.partner_type = TYPEC_PARTNER_SOP_PRIME,
+	};
+	u32 cable_plug_type;
+	int ret = 0;
+
+	memset(disc, 0, EC_PROTO2_MAX_RESPONSE_SIZE);
+	ret = cros_ec_cmd(typec->ec, 0, EC_CMD_TYPEC_DISCOVERY, &req, sizeof(req),
+			  disc, EC_PROTO2_MAX_RESPONSE_SIZE);
+	if (ret < 0) {
+		dev_err(typec->dev, "Failed to get SOP' discovery data for port: %d\n", port_num);
+		goto sop_prime_disc_exit;
+	}
+
+	/* Parse the PD identity data, even if only 0s were returned. */
+	cros_typec_parse_pd_identity(&port->c_identity, disc);
+
+	if (disc->identity_count != 0) {
+		cable_plug_type = VDO_TYPEC_CABLE_TYPE(port->c_identity.vdo[0]);
+		switch (cable_plug_type) {
+		case CABLE_ATYPE:
+			c_desc.type = USB_PLUG_TYPE_A;
+			break;
+		case CABLE_BTYPE:
+			c_desc.type = USB_PLUG_TYPE_B;
+			break;
+		case CABLE_CTYPE:
+			c_desc.type = USB_PLUG_TYPE_C;
+			break;
+		case CABLE_CAPTIVE:
+			c_desc.type = USB_PLUG_CAPTIVE;
+			break;
+		default:
+			c_desc.type = USB_PLUG_NONE;
+		}
+		c_desc.active = PD_IDH_PTYPE(port->c_identity.id_header) == IDH_PTYPE_ACABLE;
+	}
+
+	c_desc.identity = &port->c_identity;
+	c_desc.pd_revision = pd_revision;
+
+	port->cable = typec_register_cable(port->port, &c_desc);
+	if (IS_ERR(port->cable)) {
+		ret = PTR_ERR(port->cable);
+		port->cable = NULL;
+		goto sop_prime_disc_exit;
+	}
+
+	p_desc.index = TYPEC_PLUG_SOP_P;
+	port->plug = typec_register_plug(port->cable, &p_desc);
+	if (IS_ERR(port->plug)) {
+		ret = PTR_ERR(port->plug);
+		port->plug = NULL;
+		goto sop_prime_disc_exit;
+	}
+
+	ret = cros_typec_register_altmodes(typec, port_num, false);
+	if (ret < 0) {
+		dev_err(typec->dev, "Failed to register plug altmodes, port: %d\n", port_num);
+		goto sop_prime_disc_exit;
+	}
+
+	return 0;
+
+sop_prime_disc_exit:
+	cros_typec_remove_cable(typec, port_num);
+	return ret;
+}
+
+static int cros_typec_handle_sop_disc(struct cros_typec_data *typec, int port_num, u16 pd_revision)
+{
+	struct cros_typec_port *port = typec->ports[port_num];
+	struct ec_response_typec_discovery *sop_disc = port->disc_data;
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 	struct ec_params_typec_discovery req = {
 		.port = port_num,
 		.partner_type = TYPEC_PARTNER_SOP,
@@ -689,8 +779,13 @@ static int cros_typec_handle_sop_disc(struct cros_typec_data *typec, int port_nu
 	}
 
 	memset(sop_disc, 0, EC_PROTO2_MAX_RESPONSE_SIZE);
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	ret = cros_typec_ec_command(typec, 0, EC_CMD_TYPEC_DISCOVERY, &req, sizeof(req),
 				    sop_disc, EC_PROTO2_MAX_RESPONSE_SIZE);
+=======
+	ret = cros_ec_cmd(typec->ec, 0, EC_CMD_TYPEC_DISCOVERY, &req, sizeof(req),
+			  sop_disc, EC_PROTO2_MAX_RESPONSE_SIZE);
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 	if (ret < 0) {
 		dev_err(typec->dev, "Failed to get SOP discovery data for port: %d\n", port_num);
 		goto disc_exit;
@@ -724,6 +819,21 @@ disc_exit:
 	return ret;
 }
 
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
+=======
+static int cros_typec_send_clear_event(struct cros_typec_data *typec, int port_num, u32 events_mask)
+{
+	struct ec_params_typec_control req = {
+		.port = port_num,
+		.command = TYPEC_CONTROL_COMMAND_CLEAR_EVENTS,
+		.clear_events_mask = events_mask,
+	};
+
+	return cros_ec_cmd(typec->ec, 0, EC_CMD_TYPEC_CONTROL, &req,
+			   sizeof(req), NULL, 0);
+}
+
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 static void cros_typec_handle_status(struct cros_typec_data *typec, int port_num)
 {
 	struct ec_response_typec_status resp;
@@ -732,8 +842,13 @@ static void cros_typec_handle_status(struct cros_typec_data *typec, int port_num
 	};
 	int ret;
 
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	ret = cros_typec_ec_command(typec, 0, EC_CMD_TYPEC_STATUS, &req, sizeof(req),
 				    &resp, sizeof(resp));
+=======
+	ret = cros_ec_cmd(typec->ec, 0, EC_CMD_TYPEC_STATUS, &req, sizeof(req),
+			  &resp, sizeof(resp));
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 	if (ret < 0) {
 		dev_warn(typec->dev, "EC_CMD_TYPEC_STATUS failed for port: %d\n", port_num);
 		return;
@@ -772,9 +887,15 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 	req.mux = USB_PD_CTRL_MUX_NO_CHANGE;
 	req.swap = USB_PD_CTRL_SWAP_NONE;
 
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	ret = cros_typec_ec_command(typec, typec->pd_ctrl_ver,
 				    EC_CMD_USB_PD_CONTROL, &req, sizeof(req),
 				    &resp, sizeof(resp));
+=======
+	ret = cros_ec_cmd(typec->ec, typec->pd_ctrl_ver,
+			  EC_CMD_USB_PD_CONTROL, &req, sizeof(req),
+			  &resp, sizeof(resp));
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 	if (ret < 0)
 		return ret;
 
@@ -822,9 +943,14 @@ static int cros_typec_get_cmd_version(struct cros_typec_data *typec)
 
 	/* We're interested in the PD control command version. */
 	req_v1.cmd = EC_CMD_USB_PD_CONTROL;
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	ret = cros_typec_ec_command(typec, 1, EC_CMD_GET_CMD_VERSIONS,
 				    &req_v1, sizeof(req_v1), &resp,
 				    sizeof(resp));
+=======
+	ret = cros_ec_cmd(typec->ec, 1, EC_CMD_GET_CMD_VERSIONS,
+			  &req_v1, sizeof(req_v1), &resp, sizeof(resp));
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 	if (ret < 0)
 		return ret;
 
@@ -923,8 +1049,13 @@ static int cros_typec_probe(struct platform_device *pdev)
 	typec->needs_mux_ack = !!cros_typec_feature_supported(typec,
 					EC_FEATURE_TYPEC_MUX_REQUIRE_AP_ACK);
 
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	ret = cros_typec_ec_command(typec, 0, EC_CMD_USB_PD_PORTS, NULL, 0,
 				    &resp, sizeof(resp));
+=======
+	ret = cros_ec_cmd(typec->ec, 0, EC_CMD_USB_PD_PORTS, NULL, 0,
+			  &resp, sizeof(resp));
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 	if (ret < 0)
 		return ret;
 

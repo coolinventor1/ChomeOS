@@ -61,7 +61,11 @@ static int cros_ec_regulator_enable(struct regulator_dev *dev)
 	};
 
 	return cros_ec_cmd(data->ec_dev, 0, EC_CMD_REGULATOR_ENABLE, &cmd,
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 			  sizeof(cmd), NULL, 0);
+=======
+			   sizeof(cmd), NULL, 0);
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 }
 
 static int cros_ec_regulator_disable(struct regulator_dev *dev)
@@ -73,7 +77,11 @@ static int cros_ec_regulator_disable(struct regulator_dev *dev)
 	};
 
 	return cros_ec_cmd(data->ec_dev, 0, EC_CMD_REGULATOR_ENABLE, &cmd,
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 			  sizeof(cmd), NULL, 0);
+=======
+			   sizeof(cmd), NULL, 0);
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 }
 
 static int cros_ec_regulator_is_enabled(struct regulator_dev *dev)
@@ -161,7 +169,11 @@ static int cros_ec_regulator_init_info(struct device *dev,
 	int ret;
 
 	ret = cros_ec_cmd(data->ec_dev, 0, EC_CMD_REGULATOR_GET_INFO, &cmd,
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 			   sizeof(cmd), &resp, sizeof(resp));
+=======
+			  sizeof(cmd), &resp, sizeof(resp));
+>>>>>>> CHANGE (73a505 BACKPORT: platform/chrome: cros_ec_proto: Rename cros_ec_com)
 	if (ret < 0)
 		return ret;
 

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1fc005_858468e2",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-06-06T22:38:56Z",
+      "side": 0,
+      "message": "It\u0027s a bit sad to see this snippet sprayed so far and wide across the driver. If we\u0027re going this route, let\u0027s at least macro-ize it or factor it into a helper function so the logic is in one place.",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 38
+      },
+      "revId": "3d67620aa902b08eaedf6bd5f321f4381ebdbc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

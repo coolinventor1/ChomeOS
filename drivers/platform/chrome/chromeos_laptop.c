@@ -243,6 +243,25 @@ static int chromeos_laptop_i2c_notifier_call(struct notifier_block *nb,
 	return 0;
 }
 
+static int chromeos_adl_pci_quirk(const struct dmi_system_id *dmi_id)
+{
+	struct pci_dev *dev;
+	struct pci_bus *b = NULL;
+
+	pci_lock_rescan_remove();
+	while ((b = pci_find_next_bus(b)) != NULL) {
+		if (b->number != 0)
+			continue;
+		dev = pci_scan_single_device(b, PCI_DEVFN(0x12, 0x7));
+		if (dev)
+			dev->multifunction = 1;
+		pci_rescan_bus(b);
+	}
+	pci_unlock_rescan_remove();
+
+	return 0;
+}
+
 static struct notifier_block chromeos_laptop_i2c_notifier = {
 	.notifier_call = chromeos_laptop_i2c_notifier_call,
 };
@@ -653,6 +672,15 @@ static const struct dmi_system_id chromeos_laptop_dmi_table[] __initconst = {
 		.driver_data = (void *)&samus,
 	},
 	{
+		.ident = "Intel ADL RVP",
+		.matches = {
+			DMI_MATCH(DMI_SYS_VENDOR, "Intel Corporation"),
+			DMI_MATCH(DMI_PRODUCT_NAME, "Alder Lake Client Platform"),
+		},
+		.callback = chromeos_adl_pci_quirk,
+		.driver_data = (void *)&generic_atmel,
+	},
+	{
 		/*
 		 * Other Chromebooks with Atmel touch controllers:
 		 * - Winky (touchpad)
@@ -910,6 +938,12 @@ static int __init chromeos_laptop_init(void)
 	}
 
 	pr_debug("DMI Matched %s\n", dmi_id->ident);
+
+	if (dmi_id->callback) {
+		error = dmi_id->callback(dmi_id);
+		if (error)
+			pr_debug("DMI failed callback %d\n", error);
+	}
 
 	cros_laptop = chromeos_laptop_prepare((void *)dmi_id->driver_data);
 	if (IS_ERR(cros_laptop))

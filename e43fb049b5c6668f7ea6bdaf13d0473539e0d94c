@@ -16,6 +16,24 @@
       "message": "These patches merge into for-next in broonie\u0027s branch now. Maybe we can relabel these as FROMGITS. But we are merging those as a big merge request so it should be fine.",
       "revId": "e43fb049b5c6668f7ea6bdaf13d0473539e0d94c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887d7390_5139c9dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2022-06-07T07:15:39Z",
+      "side": 1,
+      "message": "Yes, exactly. As I\u0027ve mentioned in the bug - all these patches will land in the upstream and in the end there will be no CHROMIUM/FROMLIST/FROMGIT code here, but before the upstrem review will be done, we need this changes for AML for working audio.",
+      "parentUuid": "47fa9695_52ee6ecc",
+      "revId": "e43fb049b5c6668f7ea6bdaf13d0473539e0d94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

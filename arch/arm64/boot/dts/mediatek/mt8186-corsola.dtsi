@@ -1391,7 +1391,7 @@
 	spi_pins_2: spi2@0 {
 		pins_spi {
 			pinmux = <PINMUX_GPIO44__FUNC_SPI2_CLK_A>,
-				 <PINMUX_GPIO45__FUNC_SPI2_CSB_A>,
+				 <PINMUX_GPIO45__FUNC_SPI2_GPIO45>,
 				 <PINMUX_GPIO46__FUNC_SPI2_MO_A>,
 				 <PINMUX_GPIO47__FUNC_SPI2_MI_A>;
 			bias-disable;
@@ -1531,6 +1531,7 @@
 &spi2 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&spi_pins_2>;
+	cs-gpios = <&pio 45 GPIO_ACTIVE_LOW>;
 	mediatek,pad-select = <0>;
 	status = "okay";
 

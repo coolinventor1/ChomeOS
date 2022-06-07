@@ -22,6 +22,30 @@
       },
       "revId": "3d67620aa902b08eaedf6bd5f321f4381ebdbc24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5250a6e3_662d42eb",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-06-07T23:18:55Z",
+      "side": 0,
+      "message": "Coincidentally, a new bug b/235273169 showed up today that may take aim towards changing this logic. Hopefully that serves as additional motivation to keep this logic in a single place :)",
+      "parentUuid": "4f1fc005_858468e2",
+      "range": {
+        "startLine": 309,
+        "startChar": 1,
+        "endLine": 311,
+        "endChar": 38
+      },
+      "revId": "3d67620aa902b08eaedf6bd5f321f4381ebdbc24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

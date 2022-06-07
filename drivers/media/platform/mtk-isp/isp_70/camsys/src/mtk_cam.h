@@ -23,7 +23,6 @@
 #include "mtk_cam-seninf-drv.h"
 #include "mtk_cam-seninf-if.h"
 #include "mtk_cam-ctrl.h"
-#include "mtk_cam-debug.h"
 #include "mtk_cam-hsf-def.h"
 #include "mtk_cam-plat-util.h"
 
@@ -215,8 +214,6 @@ struct mtk_cam_request_stream_data {
 	struct mtk_cam_req_feature feature;
 	struct mtk_cam_tg_flash_config tg_flash_config;
 	struct mtk_cam_shutter_gain mtk_cam_exposure;
-	struct mtk_cam_req_dbg_work dbg_work;
-	struct mtk_cam_req_dbg_work dbg_exception_work;
 	struct list_head deque_list_node;
 	struct list_head cleanup_list_node;
 	atomic_t first_setting_check;
@@ -444,11 +441,6 @@ struct mtk_cam_device {
 	unsigned int running_job_count;
 	spinlock_t running_job_lock;
 	struct mtk_camsys_ctrl camsys_ctrl;
-
-	struct mtk_cam_debug_fs *debug_fs;
-	struct workqueue_struct *debug_wq;
-	struct workqueue_struct *debug_exception_wq;
-	wait_queue_head_t debug_exception_waitq;
 };
 static inline struct mtk_cam_request_stream_data*
 mtk_cam_ctrl_state_to_req_s_data(struct mtk_camsys_ctrl_state *state)
@@ -675,12 +667,6 @@ mtk_cam_sensor_work_to_s_data(struct kthread_work *work)
 {
 	return container_of(work, struct mtk_cam_request_stream_data,
 			    sensor_work.work);
-}
-
-static inline struct mtk_cam_seninf_dump_work*
-to_mtk_cam_seninf_dump_work(struct work_struct *work)
-{
-	return container_of(work, struct mtk_cam_seninf_dump_work, work);
 }
 
 static inline struct mtk_cam_request *

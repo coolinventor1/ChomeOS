@@ -32,9 +32,6 @@
 #include "mtk_cam-tg-flash.h"
 #include "mtk_camera-v4l2-controls.h"
 
-#include "mtk_cam-dmadbg.h"
-#include "mtk_cam-raw_debug.h"
-
 #include "mtk_cam-hsf.h"
 
 static unsigned int debug_raw;
@@ -1371,85 +1368,6 @@ static void reset_reg(struct mtk_raw_device *dev)
 			 readl_relaxed(dev->base + REG_CTL_SW_PASS1_DONE));
 }
 
-void dump_aa_info(struct mtk_cam_ctx *ctx,
-					struct mtk_ae_debug_data *ae_info)
-{
-	struct mtk_raw_device *raw_dev = NULL;
-	struct mtk_raw_pipeline *pipe = ctx->pipe;
-	int i;
-
-	for (i = 0; i < ctx->cam->num_raw_drivers; i++) {
-		if (pipe->enabled_raw & (1 << i)) {
-			struct device *dev = ctx->cam->raw.devs[i];
-
-			raw_dev = dev_get_drvdata(dev);
-			ae_info->OBC_R1_Sum[0] +=
-				((u64)readl(raw_dev->base + OFFSET_OBC_R1_R_SUM_H) << 32) |
-				readl(raw_dev->base + OFFSET_OBC_R1_R_SUM_L);
-			ae_info->OBC_R2_Sum[0] +=
-				((u64)readl(raw_dev->base + OFFSET_OBC_R2_R_SUM_H) << 32) |
-				readl(raw_dev->base + OFFSET_OBC_R2_R_SUM_L);
-			ae_info->OBC_R3_Sum[0] +=
-				((u64)readl(raw_dev->base + OFFSET_OBC_R3_R_SUM_H) << 32) |
-				readl(raw_dev->base + OFFSET_OBC_R3_R_SUM_L);
-			ae_info->LTM_Sum[0] +=
-				((u64)readl(raw_dev->base + REG_LTM_AE_DEBUG_R_MSB) << 32) |
-				readl(raw_dev->base + REG_LTM_AE_DEBUG_R_LSB);
-			ae_info->AA_Sum[0] +=
-				((u64)readl(raw_dev->base + REG_AA_R_SUM_H) << 32) |
-				readl(raw_dev->base + REG_AA_R_SUM_L);
-
-			ae_info->OBC_R1_Sum[1] +=
-				((u64)readl(raw_dev->base + OFFSET_OBC_R1_B_SUM_H) << 32) |
-				readl(raw_dev->base + OFFSET_OBC_R1_B_SUM_L);
-			ae_info->OBC_R2_Sum[1] +=
-				((u64)readl(raw_dev->base + OFFSET_OBC_R2_B_SUM_H) << 32) |
-				readl(raw_dev->base + OFFSET_OBC_R2_B_SUM_L);
-			ae_info->OBC_R3_Sum[1] +=
-				((u64)readl(raw_dev->base + OFFSET_OBC_R3_B_SUM_H) << 32) |
-				readl(raw_dev->base + OFFSET_OBC_R3_B_SUM_L);
-			ae_info->LTM_Sum[1] +=
-				((u64)readl(raw_dev->base + REG_LTM_AE_DEBUG_B_MSB) << 32) |
-				readl(raw_dev->base + REG_LTM_AE_DEBUG_B_LSB);
-			ae_info->AA_Sum[1] +=
-				((u64)readl(raw_dev->base + REG_AA_B_SUM_H) << 32) |
-				readl(raw_dev->base + REG_AA_B_SUM_L);
-
-			ae_info->OBC_R1_Sum[2] +=
-				((u64)readl(raw_dev->base + OFFSET_OBC_R1_GR_SUM_H) << 32) |
-				readl(raw_dev->base + OFFSET_OBC_R1_GR_SUM_L);
-			ae_info->OBC_R2_Sum[2] +=
-				((u64)readl(raw_dev->base + OFFSET_OBC_R2_GR_SUM_H) << 32) |
-				readl(raw_dev->base + OFFSET_OBC_R2_GR_SUM_L);
-			ae_info->OBC_R3_Sum[2] +=
-				((u64)readl(raw_dev->base + OFFSET_OBC_R3_GR_SUM_H) << 32) |
-				readl(raw_dev->base + OFFSET_OBC_R3_GR_SUM_L);
-			ae_info->LTM_Sum[2] +=
-				((u64)readl(raw_dev->base + REG_LTM_AE_DEBUG_GR_MSB) << 32) |
-				readl(raw_dev->base + REG_LTM_AE_DEBUG_GR_LSB);
-			ae_info->AA_Sum[2] +=
-				((u64)readl(raw_dev->base + REG_AA_GR_SUM_H) << 32) |
-				readl(raw_dev->base + REG_AA_GR_SUM_L);
-
-			ae_info->OBC_R1_Sum[3] +=
-				((u64)readl(raw_dev->base + OFFSET_OBC_R1_GB_SUM_H) << 32) |
-				readl(raw_dev->base + OFFSET_OBC_R1_GB_SUM_L);
-			ae_info->OBC_R2_Sum[3] +=
-				((u64)readl(raw_dev->base + OFFSET_OBC_R2_GB_SUM_H) << 32) |
-				readl(raw_dev->base + OFFSET_OBC_R2_GB_SUM_L);
-			ae_info->OBC_R3_Sum[3] +=
-				((u64)readl(raw_dev->base + OFFSET_OBC_R3_GB_SUM_H) << 32) |
-				readl(raw_dev->base + OFFSET_OBC_R3_GB_SUM_L);
-			ae_info->LTM_Sum[3] +=
-				((u64)readl(raw_dev->base + REG_LTM_AE_DEBUG_GB_MSB) << 32) |
-				readl(raw_dev->base + REG_LTM_AE_DEBUG_GB_LSB);
-			ae_info->AA_Sum[3] +=
-				((u64)readl(raw_dev->base + REG_AA_GB_SUM_H) << 32) |
-				readl(raw_dev->base + REG_AA_GB_SUM_L);
-		}
-	}
-}
-
 static int reset_msgfifo(struct mtk_raw_device *dev)
 {
 	atomic_set(&dev->is_fifo_overflow, 0);
@@ -1912,9 +1830,6 @@ void stream_on(struct mtk_raw_device *dev, int on)
 			wmb(); /* TBC */
 #endif
 
-			mtk_cam_set_topdebug_rdyreq(dev->dev, dev->base, dev->yuv_base,
-				TG_OVERRUN);
-			dev->overrun_debug_dump_cnt = 0;
 			if (feature & MTK_CAM_FEATURE_TIMESHARE_MASK ||
 				feature & MTK_CAM_FEATURE_OFFLINE_M2M_MASK) {
 				dev_info(dev->dev, "[%s] M2M view finder disable\n", __func__);
@@ -2025,47 +1940,6 @@ static int mtk_raw_pixelmode_calc(int rawpxl, int b_twin, bool b_bin,
 		TGO_MAX_PXLMODE : pixelmode;
 
 	return pixelmode;
-}
-
-static void mtk_raw_update_debug_param(struct mtk_cam_device *cam,
-				       struct mtk_cam_resource_config *res,
-				       int *clk_idx)
-{
-	struct mtk_camsys_dvfs *clk = &cam->camsys_ctrl.dvfs_info;
-
-	/* skip if debug is not enabled */
-	if (!debug_raw)
-		return;
-
-	dev_dbg(cam->dev, "%s:before:BIN/FRZ/HWN/CLK/pxl=%d/%d(%d)/%d/%d/%d, clk:%d\n",
-		__func__, res->bin_enable, res->frz_enable, res->frz_ratio,
-		res->raw_num_used, *clk_idx, res->tgo_pxl_mode,
-		res->clk_target);
-
-	if (debug_raw_num > 0) {
-		dev_info(cam->dev, "DEBUG: force raw_num_used: %d\n",
-			 debug_raw_num);
-		res->raw_num_used = debug_raw_num;
-	}
-
-	if (debug_pixel_mode >= 0) {
-		dev_info(cam->dev, "DEBUG: force debug_pixel_mode (log2): %d\n",
-			 debug_pixel_mode);
-		res->tgo_pxl_mode = debug_pixel_mode;
-	}
-
-	if (debug_clk_idx >= 0) {
-		dev_info(cam->dev, "DEBUG: force debug_clk_idx: %d\n",
-			 debug_clk_idx);
-		*clk_idx = debug_clk_idx;
-		res->clk_target = clk->clklv[debug_clk_idx];
-	}
-
-	dev_dbg(cam->dev, "%s:after:BIN/FRZ/HWN/CLK/pxl=%d/%d(%d)/%d/%d/%d, clk:%d\n",
-		__func__, res->bin_enable, res->frz_enable, res->frz_ratio,
-		res->raw_num_used, *clk_idx, res->tgo_pxl_mode,
-		res->clk_target);
-
 }
 
 static bool is_cbn_en(int bin_flag)
@@ -2227,8 +2101,6 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 		break;
 	}
 
-	mtk_raw_update_debug_param(cam, res, &clk_res);
-
 	eq_throughput = ((u64)(1 << res->tgo_pxl_mode)) * res->clk_target;
 	if (res_found) {
 		dev_info(cam->dev, "Res-end:%d BIN/FRZ/HWN/CLK/pxl=%d/%d(%d)/%d/%d/%d:%10llu, clk:%d\n",
@@ -2267,41 +2139,14 @@ static void raw_handle_error(struct mtk_raw_device *raw_dev,
 	int frame_idx_inner = data->frame_idx_inner;
 
 	/* Show DMA errors in detail */
-	if (err_status & DMA_ERR_ST) {
-
-		/*
-		 * mtk_cam_dump_topdebug_rdyreq(dev,
-		 *                              raw_dev->base, raw_dev->yuv_base);
-		 */
-
+	if (err_status & DMA_ERR_ST)
 		raw_irq_handle_dma_err(raw_dev);
-
-		/*
-		 * mtk_cam_dump_req_rdy_status(raw_dev->dev, raw_dev->base,
-		 *		    raw_dev->yuv_base);
-		 */
-
-		/*
-		 * mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->base + CAMDMATOP_BASE,
-		 *                        "IMGO_R1",
-		 *                        dbg_IMGO_R1, ARRAY_SIZE(dbg_IMGO_R1));
-		 */
-	}
 	/* Show TG register for more error detail*/
 	if (err_status & TG_GBERR_ST)
 		raw_irq_handle_tg_grab_err(raw_dev, frame_idx_inner);
 
-	if (err_status & TG_OVRUN_ST) {
-		if (raw_dev->overrun_debug_dump_cnt < 4) {
-			mtk_cam_dump_topdebug_rdyreq(raw_dev->dev,
-				raw_dev->base, raw_dev->yuv_base);
-			raw_dev->overrun_debug_dump_cnt++;
-		} else {
-			dev_dbg(raw_dev->dev, "%s: TG_OVRUN_ST repeated skip dump raw_id:%d\n",
-				__func__, raw_dev->id);
-		}
+	if (err_status & TG_OVRUN_ST)
 		raw_irq_handle_tg_overrun_err(raw_dev, frame_idx_inner);
-	}
 }
 
 static bool is_sub_sample_sensor_timing(struct mtk_raw_device *dev)
@@ -2362,10 +2207,9 @@ static irqreturn_t mtk_irq_raw(int irq, void *data)
 		/* enable AFO_DONE_EN at backend manually */
 
 	/* Frame done */
-	if (irq_status & SW_PASS1_DON_ST) {
+	if (irq_status & SW_PASS1_DON_ST)
 		irq_info.irq_type |= 1 << CAMSYS_IRQ_FRAME_DONE;
-		raw_dev->overrun_debug_dump_cnt = 0;
-	}
+
 	/* Frame start */
 	if (irq_status & SOF_INT_ST) {
 		irq_info.irq_type |= 1 << CAMSYS_IRQ_FRAME_START;
@@ -2406,10 +2250,6 @@ static irqreturn_t mtk_irq_raw(int irq, void *data)
 		if (push_msgfifo(raw_dev, &err_info) == 0)
 			wake_thread = 1;
 	}
-
-	/* enable to debug fbc related */
-	if (debug_raw && debug_dump_fbc && (irq_status & SOF_INT_ST))
-		mtk_cam_raw_dump_fbc(raw_dev->dev, raw_dev->base, raw_dev->yuv_base);
 
 ctx_not_found:
 
@@ -2455,10 +2295,8 @@ static irqreturn_t mtk_thread_irq_raw(int irq, void *data)
 void raw_irq_handle_tg_grab_err(struct mtk_raw_device *raw_dev,
 					int dequeued_frame_seq_no)
 {
-	struct mtk_cam_ctx *ctx;
-	struct mtk_cam_request_stream_data *s_data;
 	int val, val2;
-	unsigned int inner_val, tg_full_sel;
+	unsigned int inner_val;
 
 	val = readl_relaxed(raw_dev->base + REG_TG_PATH_CFG);
 	inner_val = readl_relaxed(raw_dev->base_inner + REG_TG_PATH_CFG);
@@ -2489,41 +2327,10 @@ void raw_irq_handle_tg_grab_err(struct mtk_raw_device *raw_dev,
 		readl_relaxed(raw_dev->base_inner + REG_TG_FRMSIZE_ST_R),
 		readl_relaxed(raw_dev->base_inner + REG_TG_SEN_GRAB_PXL),
 		readl_relaxed(raw_dev->base_inner + REG_TG_SEN_GRAB_LIN));
-
-	ctx = mtk_cam_find_ctx(raw_dev->cam, &raw_dev->pipeline->subdev.entity);
-	if (!ctx) {
-		dev_info(raw_dev->dev, "%s: cannot find ctx\n", __func__);
-		return;
-	}
-
-	s_data = mtk_cam_get_req_s_data(ctx, ctx->stream_id, dequeued_frame_seq_no);
-	if (s_data) {
-		mtk_cam_debug_seninf_dump(s_data);
-		tg_full_sel = ((inner_val & TG_FULLSEL_BIT_MASK) >> 15);
-
-		if (tg_full_sel == 1)
-			mtk_cam_req_dump(s_data, MTK_CAM_REQ_DUMP_CHK_DEQUEUE_FAILED,
-					"TG Grab Err", false);
-		else
-			dev_info(raw_dev->dev, "tg_full_sel 0x%x\n", __func__, tg_full_sel);
-	} else {
-		dev_info(raw_dev->dev,
-			"%s: req(%d) can't be found for seninf dump\n",
-			__func__, dequeued_frame_seq_no);
-	}
-
 }
 
 void raw_irq_handle_dma_err(struct mtk_raw_device *raw_dev)
 {
-	mtk_cam_raw_dump_dma_err_st(raw_dev->dev, raw_dev->base);
-	mtk_cam_yuv_dump_dma_err_st(raw_dev->dev, raw_dev->yuv_base);
-
-	if (raw_dev->pipeline->feature_active)
-		mtk_cam_dump_dma_debug(raw_dev->dev,
-				       raw_dev->base + CAMDMATOP_BASE,
-				       "RAWI_R2",
-				       dbg_RAWI_R2, ARRAY_SIZE(dbg_RAWI_R2));
 
 	if (raw_dev->pipeline->pde_config.pde_info.pd_table_offset) {
 		dev_dbg_ratelimited(raw_dev->dev,
@@ -2537,24 +2344,14 @@ void raw_irq_handle_dma_err(struct mtk_raw_device *raw_dev)
 				readl_relaxed(raw_dev->base + 0x0738),
 				readl_relaxed(raw_dev->base + 0x076c)
 				);
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->base + CAMDMATOP_BASE,
-				"PDO_R1", dbg_PDO_R1, ARRAY_SIZE(dbg_PDO_R1));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->base + CAMDMATOP_BASE,
-				"PDI_R1", dbg_PDI_R1, ARRAY_SIZE(dbg_PDI_R1));
 	}
-	/*
-	 * mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->base + CAMDMATOP_BASE,
-	 *                        "IMGO_R1", dbg_IMGO_R1, ARRAY_SIZE(dbg_IMGO_R1));
-	 */
 }
 
 static void raw_irq_handle_tg_overrun_err(struct mtk_raw_device *raw_dev,
 					  int dequeued_frame_seq_no)
 {
-	struct mtk_cam_ctx *ctx;
-	struct mtk_cam_request_stream_data *s_data;
 	int val, val2;
-	unsigned int inner_val, tg_full_sel;
+	unsigned int inner_val;
 
 	val = readl_relaxed(raw_dev->base + REG_TG_PATH_CFG);
 	inner_val = readl_relaxed(raw_dev->base_inner + REG_TG_PATH_CFG);
@@ -2614,37 +2411,6 @@ static void raw_irq_handle_tg_overrun_err(struct mtk_raw_device *raw_dev,
 			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD3_RDY_STAT),
 			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD4_RDY_STAT),
 			 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD5_RDY_STAT));
-
-	ctx = mtk_cam_find_ctx(raw_dev->cam, &raw_dev->pipeline->subdev.entity);
-	if (!ctx) {
-		dev_info(raw_dev->dev, "%s: cannot find ctx\n", __func__);
-		return;
-	}
-
-	/* TODO: check if we tried recover the error before we dump */
-
-	s_data = mtk_cam_get_req_s_data(ctx, ctx->stream_id, dequeued_frame_seq_no);
-	if (s_data) {
-		/**
-		 * Enable the dump manually if needed.
-		 * mtk_cam_req_dump() already call mtk_cam_seninf_dump()
-		 * in a delayed work if no P1 done comes.
-		 */
-		if (0 && raw_dev->sof_count > 3)
-			mtk_cam_debug_seninf_dump(s_data);
-
-		tg_full_sel = ((inner_val & TG_FULLSEL_BIT_MASK) >> 15);
-		if (tg_full_sel == 1)
-			mtk_cam_req_dump(s_data, MTK_CAM_REQ_DUMP_CHK_DEQUEUE_FAILED,
-					"TG Overrun Err", true);
-		else
-			dev_info(raw_dev->dev, "tg_full_sel 0x%x:\n", __func__, tg_full_sel);
-	} else {
-		dev_info(raw_dev->dev, "%s: req(%d) can't be found for dump\n",
-			__func__, dequeued_frame_seq_no);
-		if (0 && raw_dev->sof_count > 3 && ctx->seninf)
-			mtk_cam_seninf_dump(ctx->seninf);
-	}
 }
 
 static int mtk_raw_pm_suspend_prepare(struct mtk_raw_device *dev)
@@ -2843,8 +2609,6 @@ static int mtk_raw_sd_subscribe_event(struct v4l2_subdev *subdev,
 	case V4L2_EVENT_REQUEST_DRAINED:
 		return v4l2_event_subscribe(fh, sub, 0, NULL);
 	case V4L2_EVENT_EOS:
-		return v4l2_event_subscribe(fh, sub, 0, NULL);
-	case V4L2_EVENT_REQUEST_DUMPED:
 		return v4l2_event_subscribe(fh, sub, 0, NULL);
 
 	default:
@@ -6247,224 +6011,6 @@ static int mtk_yuv_runtime_resume(struct device *dev)
 
 	return 0;
 }
-
-#ifdef CAMSYS_TF_DUMP_71_1
-int mtk_cam_translation_fault_callback(int port, dma_addr_t mva, void *data)
-{
-	struct mtk_raw_device *raw_dev = (struct mtk_raw_device *)data;
-	struct device *dev = raw_dev->dev;
-	struct mtk_cam_ctx *ctx;
-	struct mtk_cam_request_stream_data *s_data;
-
-	unsigned int dequeued_frame_seq_no_inner;
-	unsigned int rawi_inner_addr, rawi_inner_addr_msb;
-	unsigned int inner_addr, inner_addr_msb, size;
-
-	dequeued_frame_seq_no_inner =
-		readl_relaxed(raw_dev->base_inner + REG_FRAME_SEQ_NUM);
-
-	if (atomic_read(&raw_dev->vf_en) == 0)
-		dequeued_frame_seq_no_inner = 1;
-
-	ctx = mtk_cam_find_ctx(raw_dev->cam, &raw_dev->pipeline->subdev.entity);
-	s_data = mtk_cam_get_req_s_data(ctx, ctx->stream_id, dequeued_frame_seq_no_inner);
-
-	dev_info(dev, "=================== [CAMSYS M4U] Dump Begin ==================\n");
-
-	dev_info(dev, "M4U TF port %d iova %pad frame_seq_no %d raw id %d vf %d\n",
-		port, &mva, dequeued_frame_seq_no_inner, raw_dev->id, atomic_read(&raw_dev->vf_en));
-
-	mtk_cam_raw_dump_fbc(raw_dev->dev, raw_dev->base, raw_dev->yuv_base);
-
-	dev_info(raw_dev->dev,
-		 "[Outter] TG PATHCFG/SENMODE FRMSIZE/R GRABPXL/LIN:%x/%x %x/%x %x/%x\n",
-		 readl_relaxed(raw_dev->base + REG_TG_PATH_CFG),
-		 readl_relaxed(raw_dev->base + REG_TG_SEN_MODE),
-		 readl_relaxed(raw_dev->base + REG_TG_FRMSIZE_ST),
-		 readl_relaxed(raw_dev->base + REG_TG_FRMSIZE_ST_R),
-		 readl_relaxed(raw_dev->base + REG_TG_SEN_GRAB_PXL),
-		 readl_relaxed(raw_dev->base + REG_TG_SEN_GRAB_LIN));
-	dev_info(raw_dev->dev,
-		 "[Inner] TG PATHCFG/SENMODE FRMSIZE/R GRABPXL/LIN:%x/%x %x/%x %x/%x\n",
-		 readl_relaxed(raw_dev->base_inner + REG_TG_PATH_CFG),
-		 readl_relaxed(raw_dev->base_inner + REG_TG_SEN_MODE),
-		 readl_relaxed(raw_dev->base_inner + REG_TG_FRMSIZE_ST),
-		 readl_relaxed(raw_dev->base_inner + REG_TG_FRMSIZE_ST_R),
-		 readl_relaxed(raw_dev->base_inner + REG_TG_SEN_GRAB_PXL),
-		 readl_relaxed(raw_dev->base_inner + REG_TG_SEN_GRAB_LIN));
-	dev_info(raw_dev->dev,
-		 "REQ RAW/2/3 DMA/2:%08x/%08x/%08x/%08x/%08x\n",
-		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD_REQ_STAT),
-		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD2_REQ_STAT),
-		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD3_REQ_STAT),
-		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD5_REQ_STAT),
-		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD6_REQ_STAT));
-	dev_info(raw_dev->dev,
-		 "RDY RAW/2/3 DMA/2:%08x/%08x/%08x/%08x/%08x\n",
-		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD_RDY_STAT),
-		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD2_RDY_STAT),
-		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD3_RDY_STAT),
-		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD5_RDY_STAT),
-		 readl_relaxed(raw_dev->base + REG_CTL_RAW_MOD6_RDY_STAT));
-	dev_info(raw_dev->dev,
-		 "REQ YUV/2/3/4 WDMA:%08x/%08x/%08x/%08x/%08x\n",
-		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD_REQ_STAT),
-		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD2_REQ_STAT),
-		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD3_REQ_STAT),
-		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD4_REQ_STAT),
-		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD5_REQ_STAT));
-	dev_info(raw_dev->dev,
-		 "RDY YUV/2/3/4 WDMA:%08x/%08x/%08x/%08x/%08x\n",
-		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD_RDY_STAT),
-		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD2_RDY_STAT),
-		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD3_RDY_STAT),
-		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD4_RDY_STAT),
-		 readl_relaxed(raw_dev->yuv_base + REG_CTL_RAW_MOD5_RDY_STAT));
-
-	switch (port) {
-	case M4U_PORT_L16_CAM2_CQI_R1:
-	case M4U_PORT_L27_CAM2_CQI_R1:
-	case M4U_PORT_L28_CAM2_CQI_R1:
-	case M4U_PORT_L16_CAM2_CQI_R2:
-	case M4U_PORT_L27_CAM2_CQI_R2:
-	case M4U_PORT_L28_CAM2_CQI_R2:
-		// M4U_PORT CAM2_CQI_R1 + CAM2_CQI_R2
-		inner_addr =
-				readl_relaxed(raw_dev->base_inner + REG_CQ_THR0_BASEADDR);
-		inner_addr_msb =
-				readl_relaxed(raw_dev->base_inner + REG_CQ_THR0_BASEADDR_MSB);
-		size = readl_relaxed(raw_dev->base_inner + REG_CQ_THR0_DESC_SIZE);
-		dev_info(raw_dev->dev,
-			 "CQ_THR0_inner_addr_msb:%d, CQ_THR0_inner_addr:%08x, size:0x%x\n",
-			inner_addr_msb, inner_addr, size);
-
-		inner_addr =
-				readl_relaxed(raw_dev->base_inner + REG_CQ_SUB_THR0_BASEADDR_2);
-		inner_addr_msb =
-				readl_relaxed(raw_dev->base_inner + REG_CQ_SUB_THR0_BASEADDR_MSB_2);
-		size = readl_relaxed(raw_dev->base_inner + REG_CQ_SUB_THR0_DESC_SIZE_2);
-		dev_info(raw_dev->dev,
-			 "CQ_SUB_THR0_2_inner_addr_msb:%d, CQ_SUB_THR0_2_inner_addr:%08x, size:0x%x\n",
-			inner_addr_msb, inner_addr, size);
-		break;
-	case M4U_PORT_L16_CAM2_RAWI_R2:
-	case M4U_PORT_L27_CAM2_RAWI_R2:
-	case M4U_PORT_L28_CAM2_RAWI_R2:
-		// M4U_PORT CAM2_RAWI_R2
-		rawi_inner_addr =
-				readl_relaxed(raw_dev->base_inner + REG_RAWI_R2_BASE);
-		rawi_inner_addr_msb =
-				readl_relaxed(raw_dev->base_inner + REG_RAWI_R2_BASE_MSB);
-		dev_info(raw_dev->dev,
-			 "rawi_r2_inner_addr_msb:%d, rawi_r2_inner_addr:%08x\n",
-			rawi_inner_addr_msb, rawi_inner_addr);
-
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->base + CAMDMATOP_BASE,
-				"RAWI_R2", dbg_RAWI_R2, ARRAY_SIZE(dbg_RAWI_R2));
-		break;
-	case M4U_PORT_L16_CAM2_RAWI_R3:
-	case M4U_PORT_L27_CAM2_RAWI_R3:
-	case M4U_PORT_L28_CAM2_RAWI_R3:
-		// M4U_PORT CAM2_RAWI_R2
-		rawi_inner_addr =
-				readl_relaxed(raw_dev->base_inner + REG_RAWI_R3_BASE);
-		rawi_inner_addr_msb =
-				readl_relaxed(raw_dev->base_inner + REG_RAWI_R3_BASE_MSB);
-		dev_info(raw_dev->dev,
-			 "rawi_r3_inner_addr_msb:%d, rawi_r3_inner_addr:%08x\n",
-			 rawi_inner_addr_msb, rawi_inner_addr);
-
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->base + CAMDMATOP_BASE,
-				"RAWI_R3", dbg_RAWI_R3, ARRAY_SIZE(dbg_RAWI_R3));
-		break;
-	case M4U_PORT_L17_CAM3_YUVO_R1:
-	case M4U_PORT_L29_CAM3_YUVO_R1:
-	case M4U_PORT_L30_CAM3_YUVO_R1:
-		// M4U_PORT CAM3_YUVO_R1 : yuvo_r1 + yuvbo_r1
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"YUVO_R1", dbg_YUVO_R1, ARRAY_SIZE(dbg_YUVO_R1));
-		break;
-	case M4U_PORT_L17_CAM3_YUVO_R3:
-	case M4U_PORT_L29_CAM3_YUVO_R3:
-	case M4U_PORT_L30_CAM3_YUVO_R3:
-		// M4U_PORT CAM3_YUVO_R3 : yuvo_r3 + yuvbo_r3
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"YUVO_R3", dbg_YUVO_R3, ARRAY_SIZE(dbg_YUVO_R3));
-		break;
-	case M4U_PORT_L17_CAM3_YUVCO_R1:
-	case M4U_PORT_L29_CAM3_YUVCO_R1:
-	case M4U_PORT_L30_CAM3_YUVCO_R1:
-		// M4U_PORT CAM3_YUVCO_R1 : yuvco_r1 + yuvdo_r1 + yuvco_r3 + yuvdo_r3
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"YUVCO_R1", dbg_YUVCO_R1, ARRAY_SIZE(dbg_YUVCO_R1));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"YUVCO_R3", dbg_YUVCO_R3, ARRAY_SIZE(dbg_YUVCO_R3));
-		break;
-	case M4U_PORT_L17_CAM3_YUVO_R2:
-	case M4U_PORT_L29_CAM3_YUVO_R2:
-	case M4U_PORT_L30_CAM3_YUVO_R2:
-		// M4U_PORT CAM3_YUVO_R2 : yuvo_r2 + yuvbo_r2 + yuvo_r4 + yuvbo_r4
-		//                           + yuvo_r5 + yuvbo_r5
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"YUVO_R2", dbg_YUVO_R2, ARRAY_SIZE(dbg_YUVO_R2));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"YUVO_R4", dbg_YUVO_R4, ARRAY_SIZE(dbg_YUVO_R4));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"YUVO_R5", dbg_YUVO_R5, ARRAY_SIZE(dbg_YUVO_R5));
-		break;
-	case M4U_PORT_L17_CAM3_RZH1N2TO_R1:
-	case M4U_PORT_L29_CAM3_RZH1N2TO_R1:
-	case M4U_PORT_L30_CAM3_RZH1N2TO_R1:
-		// M4U_PORT CAM3_RZH1N2TO_R1 : rzh1n2to_r1 + rzh1n2tbo_r1 + rzh1n2to_r2
-		//                               + rzh1n2to_r3 + rzh1n2tbo_r3
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"RZH1N2TO_R1", dbg_RZH1N2TO_R1, ARRAY_SIZE(dbg_RZH1N2TO_R1));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"RZH1N2TO_R2", dbg_RZH1N2TO_R2, ARRAY_SIZE(dbg_RZH1N2TO_R2));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"RZH1N2TO_R3", dbg_RZH1N2TO_R3, ARRAY_SIZE(dbg_RZH1N2TO_R3));
-		break;
-	case M4U_PORT_L17_CAM3_DRZS4NO_R1:
-	case M4U_PORT_L29_CAM3_DRZS4NO_R1:
-	case M4U_PORT_L30_CAM3_DRZS4NO_R1:
-		// M4U_PORT CAM3_DRZS4NO_R1 : drzs4no_r1 + drzs4no_r2 + drzs4no_r3
-		//                               + lmvo_r1 + actso_r1
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"DRZS4NO_R1", dbg_DRZS4NO_R1, ARRAY_SIZE(dbg_DRZS4NO_R1));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"DRZS4NO_R2", dbg_DRZS4NO_R2, ARRAY_SIZE(dbg_DRZS4NO_R2));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"DRZS4NO_R3", dbg_DRZS4NO_R3, ARRAY_SIZE(dbg_DRZS4NO_R3));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"LMVO_R1", dbg_LMVO_R1, ARRAY_SIZE(dbg_LMVO_R1));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"ACTSO_R1", dbg_ACTSO_R1, ARRAY_SIZE(dbg_ACTSO_R1));
-		break;
-	case M4U_PORT_L17_CAM3_TNCSO_R1:
-	case M4U_PORT_L29_CAM3_TNCSO_R1:
-	case M4U_PORT_L30_CAM3_TNCSO_R1:
-		// M4U_PORT CAM3_TNCSO_R1 : tncso_r1 + tncsbo_r1 + tncsho_r1 + tncsyo_r1
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"TNCSO_R1", dbg_TNCSO_R1, ARRAY_SIZE(dbg_TNCSO_R1));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"TNCSBO_R1", dbg_TNCSBO_R1, ARRAY_SIZE(dbg_TNCSBO_R1));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"TNCSHO_R1", dbg_TNCSHO_R1, ARRAY_SIZE(dbg_TNCSHO_R1));
-		mtk_cam_dump_dma_debug(raw_dev->dev, raw_dev->yuv_base + CAMDMATOP_BASE,
-				"TNCSYO_R1", dbg_TNCSYO_R1, ARRAY_SIZE(dbg_TNCSYO_R1));
-		break;
-	default:
-		break;
-	}
-	dev_info(dev, "=================== [CAMSYS M4U] Dump End ====================\n");
-	if (s_data)
-		mtk_cam_req_dump(s_data, MTK_CAM_REQ_DUMP_DEQUEUE_FAILED, "M4U TF", false);
-	else
-		dev_info(raw_dev->dev, "s_data is null\n");
-
-	return 0;
-}
-#endif
 
 static const struct dev_pm_ops mtk_yuv_pm_ops = {
 	SET_RUNTIME_PM_OPS(mtk_yuv_runtime_suspend, mtk_yuv_runtime_resume,

@@ -10,9 +10,7 @@ mtk-cam-isp-objs := mtk_cam.o mtk_cam-raw.o mtk_cam-pool.o mtk_cam_pm.o \
 		    mtk_cam-ctrl.o \
 		    mtk_cam-seninf-route.o mtk_cam-seninf-drv.o \
 		    mtk_cam-dvfs_qos.o \
-		    mtk_cam-debug.o \
 		    mtk_cam-sv.o \
-		    mtk_cam-raw_debug.o \
 		    mtk_cam-tg-flash.o \
 		    mtk_cam-feature.o mtk_cam-timesync.o
 

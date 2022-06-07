@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02de6d5_8b3265d3",
+        "filename": "drivers/platform/x86/intel/pmc/core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2022-06-07T17:10:29Z",
+      "side": 1,
+      "message": "I don\u0027t like this approach of adding changes for every platform. But I will +2 since this is already upstreamed.",
+      "revId": "2490e1e30be2553891bf266a2eff31bd15e20f41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

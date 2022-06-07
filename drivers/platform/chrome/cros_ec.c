@@ -139,7 +139,10 @@ static int cros_ec_sleep_event(struct cros_ec_device *ec_dev, u8 sleep_event)
 
 	/* For now, report failure to transition to S0ix with a warning. */
 	if (ret >= 0 && ec_dev->host_sleep_v1 &&
-	    (sleep_event == HOST_SLEEP_EVENT_S0IX_RESUME)) {
+	    (sleep_event == HOST_SLEEP_EVENT_S0IX_RESUME ||
+	     (pm_suspend_no_platform() &&
+	      sleep_event == HOST_SLEEP_EVENT_S3_RESUME))) {
+
 		ec_dev->last_resume_result =
 			buf.u.resp1.resume_response.sleep_transitions;
 

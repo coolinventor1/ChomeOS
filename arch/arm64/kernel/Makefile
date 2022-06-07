@@ -74,7 +74,13 @@ obj-$(CONFIG_ARM64_MTE)			+= mte.o
 obj-y					+= vdso-wrap.o
 obj-$(CONFIG_COMPAT_VDSO)		+= vdso32-wrap.o
 
+<<<<<<< HEAD   (f947a3 CHROMIUM: media/ipu6: fix kbuf double free)
 obj-$(CONFIG_ALT_SYSCALL)		+= alt-syscall.o
+=======
+# Force dependency (vdso*-wrap.S includes vdso.so through incbin)
+$(obj)/vdso-wrap.o: $(obj)/vdso/vdso.so
+$(obj)/vdso32-wrap.o: $(obj)/vdso32/vdso.so
+>>>>>>> BRANCH (28457f Revert "mt76: mt7921e: fix possible probe failure after rebo)
 
 obj-y					+= probes/
 head-y					:= head.o

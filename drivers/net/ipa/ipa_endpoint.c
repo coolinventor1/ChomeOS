@@ -737,7 +737,11 @@ static void ipa_endpoint_init_aggr(struct ipa_endpoint *endpoint)
 
 	if (endpoint->data->aggregation) {
 		if (!endpoint->toward_ipa) {
+<<<<<<< HEAD   (f947a3 CHROMIUM: media/ipu6: fix kbuf double free)
 			const struct ipa_endpoint_rx_data *rx_data;
+=======
+			u32 buffer_size;
+>>>>>>> BRANCH (28457f Revert "mt76: mt7921e: fix possible probe failure after rebo)
 			bool close_eof;
 			u32 limit;
 
@@ -745,7 +749,12 @@ static void ipa_endpoint_init_aggr(struct ipa_endpoint *endpoint)
 			val |= u32_encode_bits(IPA_ENABLE_AGGR, AGGR_EN_FMASK);
 			val |= u32_encode_bits(IPA_GENERIC, AGGR_TYPE_FMASK);
 
+<<<<<<< HEAD   (f947a3 CHROMIUM: media/ipu6: fix kbuf double free)
 			limit = ipa_aggr_size_kb(rx_data->buffer_size);
+=======
+			buffer_size = IPA_RX_BUFFER_SIZE - NET_SKB_PAD;
+			limit = ipa_aggr_size_kb(buffer_size);
+>>>>>>> BRANCH (28457f Revert "mt76: mt7921e: fix possible probe failure after rebo)
 			val |= aggr_byte_limit_encoded(version, limit);
 
 			limit = IPA_AGGR_TIME_LIMIT;

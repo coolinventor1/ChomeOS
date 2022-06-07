@@ -205,16 +205,6 @@ enum {
 };
 
 enum {
-	MT_LMAC_AC00,
-	MT_LMAC_AC01,
-	MT_LMAC_AC02,
-	MT_LMAC_AC03,
-	MT_LMAC_ALTX0 = 0x10,
-	MT_LMAC_BMC0,
-	MT_LMAC_BCN0,
-};
-
-enum {
 	MT_RX_SEL0,
 	MT_RX_SEL1,
 };

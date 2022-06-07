@@ -52,6 +52,24 @@
       "parentUuid": "887d7390_5139c9dd",
       "revId": "e43fb049b5c6668f7ea6bdaf13d0473539e0d94c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e417d96d_0436292b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-06-07T16:23:46Z",
+      "side": 1,
+      "message": "And by fine I mean, leave and not bother reverting",
+      "parentUuid": "98528e8f_6f49f415",
+      "revId": "e43fb049b5c6668f7ea6bdaf13d0473539e0d94c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

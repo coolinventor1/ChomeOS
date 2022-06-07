@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28564edd_68960121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2022-06-07T11:45:36Z",
+      "side": 1,
+      "message": "I imagine we\u0027ll have to cq-depend this with a CL removing the local patch for this.",
+      "revId": "6aecbb582018eae55a9729b8b3a3d60c7938180e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

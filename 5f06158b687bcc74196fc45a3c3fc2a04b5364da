@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "414c12b7_13f4e383",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2022-06-07T19:02:17Z",
+      "side": 1,
+      "message": "We discussed about this patch in the sync today and decided to pull in all the dependent upstream patches and hence avoid manual functional changes to the upstream patch in the gerrit.",
+      "revId": "5f06158b687bcc74196fc45a3c3fc2a04b5364da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

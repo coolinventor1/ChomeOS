@@ -51,6 +51,23 @@
       "parentUuid": "61baec06_78503b40",
       "revId": "0412472f84578e99afbfcb8ec664814599d69c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4feb2b12_8ba192f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1251287
+      },
+      "writtenOn": "2022-06-08T08:15:13Z",
+      "side": 1,
+      "message": "Hi Curtis sir,\n\nAccording to the comments at https://bugzilla.kernel.org/show_bug.cgi?id\u003d215297, there is no clear L/T solution for SOC and Kernel reviewer, can you give us some advice on this?",
+      "revId": "0412472f84578e99afbfcb8ec664814599d69c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

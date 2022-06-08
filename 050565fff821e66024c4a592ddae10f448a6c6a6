@@ -16,6 +16,24 @@
       "message": "does it make sense to make it more generic? e.g. hypervisor_notify?",
       "revId": "050565fff821e66024c4a592ddae10f448a6c6a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959e5530_74492c8b",
+        "filename": "drivers/acpi/x86/s2idle.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-06-08T08:32:58Z",
+      "side": 1,
+      "message": "sure I will s/kvm_notify/hypervisor_notify",
+      "parentUuid": "0ad3bcb7_ea61894d",
+      "revId": "050565fff821e66024c4a592ddae10f448a6c6a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

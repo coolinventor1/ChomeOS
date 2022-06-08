@@ -9,7 +9,10 @@
 #include <linux/acpi.h>
 #include <linux/module.h>
 #include <linux/platform_data/cros_ec_commands.h>
+#include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_device.h>
+#include <linux/usb/typec_altmode.h>
+#include <linux/usb/typec_dp.h>
 #include <linux/usb/typec_mux.h>
 #include <linux/usb/typec_retimer.h>
 
@@ -30,18 +33,76 @@ struct cros_typec_mux_data {
 	struct cros_typec_port *ports[EC_USB_PD_MAX_PORTS];
 };
 
-static int
-cros_typec_mux_set(struct typec_mux *mux, struct typec_mux_state *state)
+static int cros_typec_cmd_mux_set(struct cros_typec_mux_data *mdata, int port_num, u8 index,
+				  u8 state)
 {
-	/* TODO(pmalani): Fill in with calls to the EC. */
-	return 0;
+	struct typec_usb_mux_set params = {
+		.mux_index = index,
+		.mux_flags = state,
+	};
+
+	struct ec_params_typec_control req = {
+		.port = port_num,
+		.command = TYPEC_CONTROL_COMMAND_USB_MUX_SET,
+		.mux_params = params,
+	};
+
+	return cros_ec_command(mdata->ec, 0, EC_CMD_TYPEC_CONTROL, &req,
+			       sizeof(req), NULL, 0);
+}
+
+static int cros_typec_get_mux_state(unsigned long mode, struct typec_altmode *alt)
+{
+	int ret = -EOPNOTSUPP;
+
+	if (mode == TYPEC_STATE_SAFE)
+		ret = USB_PD_MUX_SAFE_MODE;
+	else if (mode == TYPEC_STATE_USB)
+		ret = USB_PD_MUX_USB_ENABLED;
+	else if (alt && alt->svid == USB_TYPEC_DP_SID)
+		ret = USB_PD_MUX_DP_ENABLED;
+
+	return ret;
+}
+
+/*
+ * The Chrome EC treats both mode-switches and retimers as "muxes" for the purposes of the
+ * host command API. This common function configures and verifies the retimer/mode-switch
+ * according to the provided setting.
+ */
+static int cros_typec_configure_mux(struct cros_typec_mux_data *mdata, int port_num, int index,
+				    unsigned long mode, struct typec_altmode *alt)
+{
+	u8 mux_state;
+	int ret;
+
+	ret = cros_typec_get_mux_state(mode, alt);
+	if (ret < 0)
+		return ret;
+	mux_state = (u8)ret;
+
+	/* Send the event */
+	return cros_typec_cmd_mux_set(mdata, port_num, index, mux_state);
 }
 
 static int
-cros_typec_retimer_set(struct typec_retimer *mux, struct typec_retimer_state *state)
+cros_typec_mux_set(struct typec_mux *mux, struct typec_mux_state *state)
 {
-	/* TODO(pmalani): Fill in with calls to the EC. */
-	return 0;
+	struct cros_typec_port *port = typec_mux_get_drvdata(mux);
+	struct cros_typec_mux_data *mdata = port->mdata;
+
+	/* TODO(pmalani): Get the actual mode-switch index, don't assume it is 0. */
+	return cros_typec_configure_mux(mdata, port->port_num, 0, state->mode, state->alt);
+}
+
+static int
+cros_typec_retimer_set(struct typec_retimer *retimer, struct typec_retimer_state *state)
+{
+	struct cros_typec_port *port = typec_retimer_get_drvdata(retimer);
+	struct cros_typec_mux_data *mdata = port->mdata;
+
+	/* TODO(pmalani): Get the actual retimer index, don't assume it is 1. */
+	return cros_typec_configure_mux(mdata, port->port_num, 1, state->mode, state->alt);
 }
 
 void cros_typec_unregister_switches(struct cros_typec_mux_data *mdata)
@@ -107,6 +168,8 @@ static int cros_typec_register_muxes(struct cros_typec_mux_data *mdata)
 		port->mdata = mdata;
 		port->port_num = index;
 		mdata->ports[index] = port;
+
+		/* TODO(pmalani): Get the index of the retimer and mux. */
 
 		mux_desc.fwnode = fwnode;
 		mux_desc.drvdata = port;

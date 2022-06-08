@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3feaaa14_040bdba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-08T17:04:00Z",
+      "side": 1,
+      "message": "Also, patches which are being applied to 5.10 also need to be applied to 5.15 (don\u0027t forget to use the same Change-Id, so Gerrit is aware it is the same patch)",
+      "revId": "166584b29771462e6368b1588260f0bb6e5905e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

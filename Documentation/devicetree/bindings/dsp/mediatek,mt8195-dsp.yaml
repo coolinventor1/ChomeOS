@@ -16,7 +16,6 @@ description: |
 properties:
   compatible:
     const: mediatek,mt8195-dsp
-    const: mediatek,mt8186-dsp
 
   reg:
     items:

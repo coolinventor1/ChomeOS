@@ -2439,6 +2439,11 @@ event_create_dir(struct dentry *parent, struct trace_event_file *file)
 				  file, &event_trigger_fops);
 	}
 
+	if (strcmp(name, "funcgraph_exit") == 0) {
+		trace_create_file("trigger", TRACE_MODE_WRITE, file->dir,
+					file, &event_trigger_fops);
+	}
+
 #ifdef CONFIG_HIST_TRIGGERS
 	trace_create_file("hist", TRACE_MODE_READ, file->dir, file,
 			  &event_hist_fops);

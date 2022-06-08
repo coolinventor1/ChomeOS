@@ -68,6 +68,24 @@
       "message": "Hi Curtis sir,\n\nAccording to the comments at https://bugzilla.kernel.org/show_bug.cgi?id\u003d215297, there is no clear L/T solution for SOC and Kernel reviewer, can you give us some advice on this?",
       "revId": "0412472f84578e99afbfcb8ec664814599d69c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee84003_2c6d00fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-06-08T22:08:26Z",
+      "side": 1,
+      "message": "I have pinged the maintainers directly. If we don\u0027t get a response, then I recommend we send a revert upstream to revive this topic.",
+      "parentUuid": "4feb2b12_8ba192f2",
+      "revId": "0412472f84578e99afbfcb8ec664814599d69c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

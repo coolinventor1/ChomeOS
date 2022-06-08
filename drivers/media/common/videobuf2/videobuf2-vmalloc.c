@@ -160,6 +160,13 @@ static void *vb2_vmalloc_vaddr(void *buf_priv)
 	return buf->vaddr;
 }
 
+static unsigned int vb2_vmalloc_size(void *buf_priv)
+{
+	struct vb2_vmalloc_buf *buf = buf_priv;
+
+	return buf->size;
+}
+
 static unsigned int vb2_vmalloc_num_users(void *buf_priv)
 {
 	struct vb2_vmalloc_buf *buf = buf_priv;
@@ -442,6 +449,7 @@ const struct vb2_mem_ops vb2_vmalloc_memops = {
 	.vaddr		= vb2_vmalloc_vaddr,
 	.mmap		= vb2_vmalloc_mmap,
 	.num_users	= vb2_vmalloc_num_users,
+	.size		= vb2_vmalloc_size,
 };
 EXPORT_SYMBOL_GPL(vb2_vmalloc_memops);
 

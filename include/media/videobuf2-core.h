@@ -101,6 +101,7 @@ struct vb2_threadio_data;
  *		it) is the only user.
  * @mmap:	setup a userspace mapping for a given memory buffer under
  *		the provided virtual memory region.
+ * @size:	return the size of the allocated buffer.
  *
  * Those operations are used by the videobuf2 core to implement the memory
  * handling/memory allocators for each type of supported streaming I/O method.
@@ -145,6 +146,8 @@ struct vb2_mem_ops {
 	unsigned int	(*num_users)(void *buf_priv);
 
 	int		(*mmap)(void *buf_priv, struct vm_area_struct *vma);
+
+	unsigned int	(*size)(void *buf_priv);
 };
 
 /**

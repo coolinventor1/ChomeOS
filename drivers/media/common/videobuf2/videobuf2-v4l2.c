@@ -56,6 +56,10 @@ module_param(debug, int, 0644);
 				 V4L2_BUF_FLAG_TIMECODE | \
 				 V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF)
 
+#define call_memop(vb, op, args...)					\
+	((vb)->vb2_queue->mem_ops->op ?					\
+		(vb)->vb2_queue->mem_ops->op(args) : 0)
+
 /*
  * __verify_planes_array() - verify that the planes array passed in struct
  * v4l2_buffer from userspace can be safely used
@@ -94,6 +98,7 @@ static int __verify_length(struct vb2_buffer *vb, const struct v4l2_buffer *b)
 	unsigned int length;
 	unsigned int bytesused;
 	unsigned int plane;
+	unsigned int alloc_size;
 
 	if (V4L2_TYPE_IS_CAPTURE(b->type))
 		return 0;
@@ -108,6 +113,12 @@ static int __verify_length(struct vb2_buffer *vb, const struct v4l2_buffer *b)
 				  ? b->m.planes[plane].bytesused : length;
 
 			if (b->m.planes[plane].bytesused > length)
+				return -EINVAL;
+
+			alloc_size = call_memop(vb, 
+						size,
+						vb->planes[plane].mem_priv);
+			if (alloc_size && length > alloc_size)
 				return -EINVAL;
 
 			if (b->m.planes[plane].data_offset > 0 &&

@@ -197,9 +197,9 @@ static int acp_card_hs_startup(struct snd_pcm_substream *substream)
 
 static void acp_card_shutdown(struct snd_pcm_substream *substream)
 {
-	struct snd_soc_pcm_runtime *rtd = asoc_substream_to_rtd(substream);
-	struct snd_soc_card *card = rtd->card;
-	struct acp_card_drvdata *drvdata = card->drvdata;
+	//struct snd_soc_pcm_runtime *rtd = asoc_substream_to_rtd(substream);
+	//struct snd_soc_card *card = rtd->card;
+	//struct acp_card_drvdata *drvdata = card->drvdata;
 
 	//clk_disable_unprepare(drvdata->wclk);
 }

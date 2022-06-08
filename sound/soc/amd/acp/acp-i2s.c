@@ -145,9 +145,9 @@ static int acp_i2s_hwparams(struct snd_pcm_substream *substream, struct snd_pcm_
 	struct acp_stream *stream = substream->runtime->private_data;
 	struct acp_dev_data *adata;
         struct acp_stream *s;
-	u32 val, tdm_fmt;
+	u32 val;//, tdm_fmt;
 	u32 xfer_resolution;
-	u32 reg_val, frmt_reg;
+	u32 reg_val;//, frmt_reg;
 	int ch = params_channels(params);
 
 	adata = snd_soc_dai_get_drvdata(dai);

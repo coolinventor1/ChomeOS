@@ -310,8 +310,8 @@ static int acp_dma_mmap(struct snd_soc_component *component,
 static int acp_dma_close(struct snd_soc_component *component,
 			 struct snd_pcm_substream *substream)
 {
-	struct device *dev = component->dev;
-	struct acp_dev_data *adata = dev_get_drvdata(dev);
+	//struct device *dev = component->dev;
+	//struct acp_dev_data *adata = dev_get_drvdata(dev);
 	struct acp_stream *stream = substream->runtime->private_data;
 
 	//stream->active = 0;

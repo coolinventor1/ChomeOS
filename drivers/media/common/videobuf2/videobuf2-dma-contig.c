@@ -83,6 +83,13 @@ static void *vb2_dc_vaddr(void *buf_priv)
 	return buf->vaddr;
 }
 
+static unsigned int vb2_dc_size(void *buf_priv)
+{
+	struct vb2_dc_buf *buf = buf_priv;
+
+	return buf->size;
+}
+
 static unsigned int vb2_dc_num_users(void *buf_priv)
 {
 	struct vb2_dc_buf *buf = buf_priv;
@@ -704,6 +711,7 @@ const struct vb2_mem_ops vb2_dma_contig_memops = {
 	.attach_dmabuf	= vb2_dc_attach_dmabuf,
 	.detach_dmabuf	= vb2_dc_detach_dmabuf,
 	.num_users	= vb2_dc_num_users,
+	.size		= vb2_dc_size,
 };
 EXPORT_SYMBOL_GPL(vb2_dma_contig_memops);
 

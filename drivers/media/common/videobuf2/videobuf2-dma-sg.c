@@ -317,6 +317,13 @@ static void *vb2_dma_sg_vaddr(void *buf_priv)
 	return buf->vaddr ? buf->vaddr + buf->offset : NULL;
 }
 
+static unsigned int vb2_dma_sg_size(void *buf_priv)
+{
+	struct vb2_dma_sg_buf *buf = buf_priv;
+
+	return buf->size;
+}
+
 static unsigned int vb2_dma_sg_num_users(void *buf_priv)
 {
 	struct vb2_dma_sg_buf *buf = buf_priv;
@@ -649,6 +656,7 @@ const struct vb2_mem_ops vb2_dma_sg_memops = {
 	.attach_dmabuf	= vb2_dma_sg_attach_dmabuf,
 	.detach_dmabuf	= vb2_dma_sg_detach_dmabuf,
 	.cookie		= vb2_dma_sg_cookie,
+	.size		= vb2_dma_sg_size,
 };
 EXPORT_SYMBOL_GPL(vb2_dma_sg_memops);
 

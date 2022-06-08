@@ -142,6 +142,7 @@ struct mapped_device {
 #define DMF_POST_SUSPENDING 8
 #define DMF_EMULATE_ZONE_APPEND 9
 #define DMF_DISALLOW_OPEN 10
+#define DMF_FINALIZED 11
 
 void disable_discard(struct mapped_device *md);
 void disable_write_same(struct mapped_device *md);

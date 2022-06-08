@@ -178,6 +178,16 @@ int dm_test_disallow_open_flag(struct mapped_device *md);
 int dm_disallow_open(struct mapped_device *md);
 
 /*
+ * Test if the device is reloadable.
+ */
+int dm_test_finalized_flag(struct mapped_device *md);
+
+/*
+ * Make device immutable.
+ */
+int dm_finalize(struct mapped_device *md);
+
+/*
  * The device-mapper can be driven through one of two interfaces;
  * ioctl or filesystem, depending which patch you have applied.
  */

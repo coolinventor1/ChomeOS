@@ -818,6 +818,9 @@ static void __dev_status(struct mapped_device *md, struct dm_ioctl *param)
 	if (dm_test_disallow_open_flag(md))
 		param->flags |= DM_DISALLOWED_OPEN;
 
+	if (dm_test_finalized_flag(md))
+		param->flags |= DM_FINALIZED;
+
 	param->dev = huge_encode_dev(disk_devt(disk));
 
 	/*
@@ -1454,6 +1457,12 @@ static int table_load(struct file *filp, struct dm_ioctl *param, size_t param_si
 		goto err_unlock_md_type;
 	}
 
+	if (dm_test_finalized_flag(md)) {
+		DMWARN("can't replace finalized target");
+		r = -EINVAL;
+		goto err_unlock_md_type;
+	}
+
 	if (dm_get_md_type(md) == DM_TYPE_NONE) {
 		/* setup md->queue to reflect md's type (may block) */
 		r = dm_setup_md_queue(md, t);
@@ -1659,6 +1668,13 @@ static int message_for_md(struct mapped_device *md, unsigned argc, char **argv,
 			return -EINVAL;
 		}
 		return dm_disallow_open(md);
+	}
+	if (!strcasecmp(argv[0], "@finalize")) {
+		if (argc != 1) {
+			DMERR("Invalid arguments for @finalize");
+			return -EINVAL;
+		}
+		return dm_finalize(md);
 	}
 
 	r = dm_stats_message(md, argc, argv, result, maxlen);

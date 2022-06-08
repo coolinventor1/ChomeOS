@@ -387,4 +387,9 @@ enum {
  */
 #define DM_DISALLOWED_OPEN	(1 << 20) /* Out */
 
+/*
+ * If set, the device can not be reloaded
+ */
+#define DM_FINALIZED	(1 << 20) /* Out */
+
 #endif				/* _LINUX_DM_IOCTL_H */

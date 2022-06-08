@@ -398,6 +398,12 @@ int dm_disallow_open(struct mapped_device *md)
 	return 0;
 }
 
+int dm_finalize(struct mapped_device *md)
+{
+	set_bit(DMF_FINALIZED, &md->flags);
+	return 0;
+}
+
 static void do_deferred_remove(struct work_struct *w)
 {
 	dm_deferred_remove();
@@ -2820,6 +2826,11 @@ int dm_test_deferred_remove_flag(struct mapped_device *md)
 int dm_test_disallow_open_flag(struct mapped_device *md)
 {
 	return test_bit(DMF_DISALLOW_OPEN, &md->flags);
+}
+
+int dm_test_finalized_flag(struct mapped_device *md)
+{
+	return test_bit(DMF_FINALIZED, &md->flags);
 }
 
 int dm_suspended(struct dm_target *ti)

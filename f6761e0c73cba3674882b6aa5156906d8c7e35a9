@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b69d844_8d093951",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 2935,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-08T06:41:13Z",
+      "side": 1,
+      "message": "Underscores (_) should not be used in device node names. Use hyphens (-) instead.\n\nAlso, the device node name should be as generic as possible, so please use \"video-codec\".",
+      "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e9ab16_ac8be15a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 2938,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-08T06:41:13Z",
+      "side": 1,
+      "message": "Align with \"\u003c\" on previous line. Same for the other lines.",
+      "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27677f21_9a41087a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-08T06:41:13Z",
+      "side": 1,
+      "message": "You should only need \"vdec-soc-vdec\" and \"vdec-soc-lat\". The other two are parents of these two, so you don\u0027t need to reference or manage them directly.",
+      "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521847a1_0f06d9b4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 2955,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-08T06:41:13Z",
+      "side": 1,
+      "message": "Wrong indentation.",
+      "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb17a34d_cbd17977",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 2956,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-08T06:41:13Z",
+      "side": 1,
+      "message": "For multiple consumers setting the same assigned-clocks*, this should be moved to the clk provider node (topckgen).",
+      "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

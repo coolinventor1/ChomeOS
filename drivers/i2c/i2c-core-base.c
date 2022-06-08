@@ -40,6 +40,7 @@
 #include <linux/property.h>
 #include <linux/rwsem.h>
 #include <linux/slab.h>
+#include <linux/manatee.h>
 
 #include "i2c-core.h"
 
@@ -721,6 +722,25 @@ static struct attribute *i2c_dev_attrs[] = {
 };
 ATTRIBUTE_GROUPS(i2c_dev);
 
+static ssize_t
+address_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+	int ret = -EINVAL;
+
+	if (client)
+		ret = sysfs_emit(buf, "%u\n", client->addr);
+
+	return ret;
+}
+static DEVICE_ATTR_RO(address);
+
+static struct attribute *i2c_manatee_attrs[] = {
+	&dev_attr_address.attr,
+	NULL,
+};
+ATTRIBUTE_GROUPS(i2c_manatee);
+
 struct bus_type i2c_bus_type = {
 	.name		= "i2c",
 	.match		= i2c_device_match,
@@ -1019,11 +1039,19 @@ i2c_new_client_device(struct i2c_adapter *adap, struct i2c_board_info const *inf
 	if (status)
 		goto out_free_props;
 
+	if (manatee_hyp_domain()) {
+		status = device_add_groups(&client->dev, i2c_manatee_groups);
+		if (status)
+			goto out_unregister_device;
+	}
+
 	dev_dbg(&adap->dev, "client [%s] registered with bus id %s\n",
 		client->name, dev_name(&client->dev));
 
 	return client;
 
+out_unregister_device:
+	device_unregister(&client->dev);
 out_free_props:
 	if (info->properties)
 		device_remove_properties(&client->dev);

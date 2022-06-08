@@ -33,7 +33,18 @@
 #include "mtk_camera-v4l2-controls.h"
 #include "mtk_cam-hsf.h"
 #include "mtk_cam-ufbc-def.h"
+#if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
+#include <aee.h>
+#endif
 #include "mtk_cam-timesync.h"
+
+#ifdef CONFIG_VIDEO_MTK_ISP_CAMSYS_DUBUG
+static unsigned int debug_ae = 1;
+#else
+static unsigned int debug_ae;
+#endif
+module_param(debug_ae, uint, 0644);
+MODULE_PARM_DESC(debug_ae, "activates debug ae info");
 
 /* FIXME for CIO pad id */
 #define MTK_CAM_CIO_PAD_SRC		PAD_SRC_RAW0
@@ -52,6 +63,159 @@ static const struct of_device_id mtk_cam_of_ids[] = {
 };
 
 MODULE_DEVICE_TABLE(of, mtk_cam_of_ids);
+
+static void mtk_cam_register_iommu_tf_callback(struct mtk_raw_device *raw)
+{
+#ifdef CAMSYS_TF_DUMP_71_1
+	dev_dbg(raw->dev, "%s : raw->id:%d\n", __func__, raw->id);
+
+	if (raw->id == RAW_A) {
+		mtk_iommu_register_fault_callback(M4U_PORT_L16_CAM2_IMGP_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L16_CAM2_CQI_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L16_CAM2_CQI_R2,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L16_CAM2_FHO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L16_CAM2_AAO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L16_CAM2_TSFSO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L16_CAM2_FLKO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L16_CAM2_RAWI_R2,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L16_CAM2_RAWI_R3,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L17_CAM3_YUVO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L17_CAM3_YUVO_R3,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L17_CAM3_YUVCO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L17_CAM3_YUVO_R2,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L17_CAM3_RZH1N2TO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L17_CAM3_DRZS4NO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L17_CAM3_TNCSO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+	} else if (raw->id == RAW_B) {
+		mtk_iommu_register_fault_callback(M4U_PORT_L27_CAM2_IMGP_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L27_CAM2_CQI_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L27_CAM2_CQI_R2,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L27_CAM2_FHO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L27_CAM2_AAO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L27_CAM2_TSFSO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L27_CAM2_FLKO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L27_CAM2_RAWI_R2,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L27_CAM2_RAWI_R3,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L29_CAM3_YUVO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L29_CAM3_YUVO_R3,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L29_CAM3_YUVCO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L29_CAM3_YUVO_R2,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L29_CAM3_RZH1N2TO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L29_CAM3_DRZS4NO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L29_CAM3_TNCSO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+	} else if (raw->id == RAW_C) {
+		mtk_iommu_register_fault_callback(M4U_PORT_L28_CAM2_IMGP_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L28_CAM2_CQI_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L28_CAM2_CQI_R2,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L28_CAM2_FHO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L28_CAM2_AAO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L28_CAM2_TSFSO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L28_CAM2_FLKO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L28_CAM2_RAWI_R2,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L28_CAM2_RAWI_R3,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L30_CAM3_YUVO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L30_CAM3_YUVO_R3,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L30_CAM3_YUVCO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L30_CAM3_YUVO_R2,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L30_CAM3_RZH1N2TO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L30_CAM3_DRZS4NO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+
+		mtk_iommu_register_fault_callback(M4U_PORT_L30_CAM3_TNCSO_R1,
+			mtk_cam_translation_fault_callback, (void *)raw, false);
+	}
+#endif
+}
 
 /**
  * All member of mtk_cam_request which may be used after
@@ -249,6 +413,14 @@ struct mtk_cam_request *mtk_cam_get_req(struct mtk_cam_ctx *ctx,
 	return req_stream_data->req;
 }
 
+bool watchdog_scenario(struct mtk_cam_ctx *ctx)
+{
+	if (ctx->sensor && !mtk_cam_is_m2m(ctx) && ctx->used_raw_num)
+		return true;
+	else
+		return false;
+}
+
 static bool finish_cq_buf(struct mtk_cam_request_stream_data *req_stream_data)
 {
 	bool result = false;
@@ -411,40 +583,7 @@ static void mtk_cam_req_works_clean(struct mtk_cam_request_stream_data *s_data)
 	}
 }
 
-void *mtk_cam_get_vbuf_va(struct mtk_cam_ctx *ctx,
-		struct mtk_cam_request_stream_data *s_data, int node_id)
-{
-	struct mtk_cam_buffer *buf;
-	struct vb2_buffer *vb;
-	void *vaddr;
-
-	buf = mtk_cam_s_data_get_vbuf(s_data, node_id);
-	if (!buf) {
-		dev_info(ctx->cam->dev,
-			 "ctx(%d): can't get MTK_RAW_META_OUT_0 buf from req(%d)\n",
-			 ctx->stream_id, s_data->frame_seq_no);
-		return NULL;
-	}
-
-	vb = &buf->vbb.vb2_buf;
-	if (!vb) {
-		dev_info(ctx->cam->dev,
-			 "%s:ctx(%d): can't get vb2 buf\n",
-			 __func__, ctx->stream_id);
-		return NULL;
-	}
-
-	vaddr = vb2_plane_vaddr(&buf->vbb.vb2_buf, 0);
-	if (!vaddr) {
-		dev_info(ctx->cam->dev,
-			 "%s:ctx(%d): can't get plane_vadd\n",
-			 __func__, ctx->stream_id);
-		return NULL;
-	}
-	return vaddr;
-}
-
-void mtk_cam_get_timestamp(struct mtk_cam_ctx *ctx,
+static void mtk_cam_get_timestamp(struct mtk_cam_ctx *ctx,
 		struct mtk_cam_request_stream_data *s_data)
 {
 	struct mtk_cam_buffer *buf;
@@ -517,13 +656,14 @@ int mtk_cam_dequeue_req_frame(struct mtk_cam_ctx *ctx,
 	struct mtk_cam_request *req, *req_prev;
 	struct mtk_cam_request_stream_data *s_data, *s_data_pipe, *s_data_mstream;
 	struct mtk_cam_request_stream_data *deq_s_data[18];
+	struct mtk_raw_pipeline *pipe = ctx->pipe;
 	/* consider running_job_list depth and mstream(2 s_data): 3*3*2 */
 	struct mtk_camsys_sensor_ctrl *sensor_ctrl = &ctx->sensor_ctrl;
 	int feature, buf_state;
 	int dequeue_cnt, s_data_cnt, handled_cnt;
 	bool del_job, del_req;
 	bool unreliable = false;
-	void *vaddr = NULL;
+	struct mtk_ae_debug_data ae_data;
 
 	dequeue_cnt = 0;
 	s_data_cnt = 0;
@@ -594,9 +734,27 @@ STOP_SCAN:
 					   MTK_CAM_REQ_STATE_DELETING))
 				del_req = true;
 		}
-		if (is_raw_subdev(pipe_id))
-			vaddr = mtk_cam_get_vbuf_va(ctx, s_data, MTK_RAW_META_OUT_0);
 
+		if (is_raw_subdev(pipe_id) && debug_ae) {
+			dump_aa_info(ctx, &ae_data);
+			dev_info(ctx->cam->dev,
+				"%s:%s:ctx(%d):pipe(%d):de-queue seq(%d):handle seq(%d),done(0x%x),pipes(req:0x%x,ctx:0x%x,all:0x%x),del_job(%d),del_req(%d),metaout,size(%d,%d),AA(0x%llx,0x%llx,0x%llx,0x%llx)(0x%llx,0x%llx,0x%llx,0x%llx)(0x%llx,0x%llx,0x%llx,0x%llx)(0x%llx,0x%llx,0x%llx,0x%llx)(0x%llx,0x%llx,0x%llx,0x%llx)\n",
+				__func__, req->req.debug_str, ctx->stream_id, pipe_id,
+				dequeued_frame_seq_no, s_data->frame_seq_no, req->done_status,
+				req->pipe_used, ctx->streaming_pipe, ctx->cam->streaming_pipe,
+				del_job, del_req,
+				pipe->res_config.sink_fmt.width, pipe->res_config.sink_fmt.height,
+				ae_data.OBC_R1_Sum[0], ae_data.OBC_R1_Sum[1],
+				ae_data.OBC_R1_Sum[2], ae_data.OBC_R1_Sum[3],
+				ae_data.OBC_R2_Sum[0], ae_data.OBC_R2_Sum[1],
+				ae_data.OBC_R2_Sum[2], ae_data.OBC_R2_Sum[3],
+				ae_data.OBC_R3_Sum[0], ae_data.OBC_R3_Sum[1],
+				ae_data.OBC_R3_Sum[2], ae_data.OBC_R3_Sum[3],
+				ae_data.AA_Sum[0], ae_data.AA_Sum[1],
+				ae_data.AA_Sum[2], ae_data.AA_Sum[3],
+				ae_data.LTM_Sum[0], ae_data.LTM_Sum[1],
+				ae_data.LTM_Sum[2], ae_data.LTM_Sum[3]);
+		} else
 			dev_info(ctx->cam->dev,
 				"%s:%s:ctx(%d):pipe(%d):de-queue seq(%d):handle seq(%d),done(0x%x),pipes(req:0x%x,ctx:0x%x,all:0x%x),del_job(%d),del_req(%d),metaout va(0x%llx)\n",
 			__func__, req->req.debug_str, ctx->stream_id, pipe_id,
@@ -613,10 +771,13 @@ STOP_SCAN:
 
 		if (is_raw_subdev(pipe_id)) {
 			mtk_cam_get_timestamp(ctx, s_data);
+			mtk_cam_req_dbg_works_clean(s_data);
 			mtk_cam_req_works_clean(s_data);
 
-			if (s_data_mstream)
+			if (s_data_mstream) {
+				mtk_cam_req_dbg_works_clean(s_data_mstream);
 				mtk_cam_req_works_clean(s_data_mstream);
+			}
 		}
 
 		if (del_job) {
@@ -842,6 +1003,29 @@ STOP_SCAN:
 				 s_data->frame_seq_no);
 		}
 		atomic_set(&s_data->frame_done_work.is_queued, 1);
+
+		if (atomic_read(&s_data->dbg_exception_work.state) ==
+			MTK_CAM_REQ_DBGWORK_S_PREPARED) {
+			atomic_set(&s_data->dbg_exception_work.state, MTK_CAM_REQ_DBGWORK_S_CANCEL);
+			mtk_cam_debug_wakeup(&ctx->cam->debug_exception_waitq);
+			cancel_work_sync(&s_data->dbg_exception_work.work);
+			dev_info(cam->dev,
+				 "%s:%s:pipe(%d):seq(%d): cancel dbg_exception_work\n",
+				 __func__, req->req.debug_str, pipe_id,
+				 s_data->frame_seq_no);
+		}
+		atomic_set(&s_data->dbg_exception_work.state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
+
+		if (atomic_read(&s_data->dbg_work.state) ==
+			MTK_CAM_REQ_DBGWORK_S_PREPARED) {
+			cancel_work_sync(&s_data->dbg_work.work);
+			dev_info(cam->dev,
+				 "%s:%s:pipe(%d):seq(%d): cancel dbg_work\n",
+				 __func__, req->req.debug_str, pipe_id,
+				 s_data->frame_seq_no);
+		}
+		atomic_set(&s_data->dbg_work.state, MTK_CAM_REQ_DBGWORK_S_FINISHED);
+
 		spin_lock(&req->done_status_lock);
 		dev_dbg(cam->dev,
 			"%s:%s:pipe(%d):seq(%d):req staus before clean:done(0x%x),pipe_used(0x%x)\n",
@@ -1843,7 +2027,7 @@ static void mtk_cam_update_s_data_exp(struct mtk_cam_ctx *ctx,
 		req_stream_data_2nd->mtk_cam_exposure.gain);
 }
 
-int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
+static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 						const struct v4l2_format *f, dma_addr_t daddr)
 {
 	u32 pixelformat = f->fmt.pix_mp.pixelformat;
@@ -1942,7 +2126,7 @@ int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 	return 0;
 }
 
-void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
+static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 				unsigned int pipe_id, int feature,
 				unsigned int desc_id,
 				int buf_plane_idx,
@@ -2229,7 +2413,7 @@ void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 	}
 }
 
-int mtk_cam_hdr_buf_update(struct vb2_buffer *vb,
+static int mtk_cam_hdr_buf_update(struct vb2_buffer *vb,
 		enum hdr_scenario_id scenario,
 			   struct mtk_cam_request *req,
 			   unsigned int pipe_id,
@@ -2321,12 +2505,10 @@ static void mtk_cam_config_raw_path(struct mtk_cam_request_stream_data *s_data,
 	struct mtk_cam_video_device *node;
 	struct mtk_raw_pipeline *raw_pipline;
 	struct mtkcam_ipi_frame_param *frame_param;
-	struct vb2_buffer *vb;
 
 	ctx = mtk_cam_s_data_get_ctx(s_data);
 	cam = ctx->cam;
 	frame_param = &s_data->frame_params;
-	vb = &buf->vbb.vb2_buf;
 	node = mtk_cam_vbq_to_vdev(buf->vbb.vb2_buf.vb2_queue);
 	raw_pipline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
 
@@ -2545,7 +2727,6 @@ mtk_cam_config_raw_img_fmt(struct mtk_cam_request_stream_data *s_data,
 	struct mtk_cam_video_device *node;
 	struct mtkcam_ipi_frame_param *frame_param;
 	struct mtkcam_ipi_img_output *img_out;
-	struct vb2_buffer *vb;
 	int feature;
 	struct v4l2_mbus_framefmt *pfmt;
 	int sd_width, sd_height, ret;
@@ -2557,7 +2738,6 @@ mtk_cam_config_raw_img_fmt(struct mtk_cam_request_stream_data *s_data,
 	feature = s_data->feature.raw_feature;
 	req = mtk_cam_s_data_get_req(s_data);
 	frame_param = &s_data->frame_params;
-	vb = &buf->vbb.vb2_buf;
 	node = mtk_cam_vbq_to_vdev(buf->vbb.vb2_buf.vb2_queue);
 
 	/* TODO: support sub-sampling multi-plane buffer */
@@ -2724,6 +2904,10 @@ static int mtk_cam_req_update(struct mtk_cam_device *cam,
 		req_stream_data->ctx = ctx;
 		req_stream_data->no_frame_done_cnt = 0;
 		atomic_set(&req_stream_data->sensor_work.is_queued, 0);
+		atomic_set(&req_stream_data->dbg_work.state, MTK_CAM_REQ_DBGWORK_S_INIT);
+		req_stream_data->dbg_work.dump_flags = 0;
+		atomic_set(&req_stream_data->dbg_exception_work.state, MTK_CAM_REQ_DBGWORK_S_INIT);
+		req_stream_data->dbg_exception_work.dump_flags = 0;
 		atomic_set(&req_stream_data->frame_done_work.is_queued, 0);
 		req->sync_id = (ctx->used_raw_num) ? ctx->pipe->sync_id : 0;
 
@@ -2882,6 +3066,12 @@ static void fill_mstream_s_data(struct mtk_cam_ctx *ctx,
 	req_stream_data_mstream->ctx = ctx;
 	req_stream_data_mstream->no_frame_done_cnt = 0;
 	atomic_set(&req_stream_data_mstream->sensor_work.is_queued, 0);
+	atomic_set(&req_stream_data_mstream->dbg_work.state,
+			MTK_CAM_REQ_DBGWORK_S_INIT);
+	req_stream_data_mstream->dbg_work.dump_flags = 0;
+	atomic_set(&req_stream_data_mstream->dbg_exception_work.state,
+			MTK_CAM_REQ_DBGWORK_S_INIT);
+	req_stream_data_mstream->dbg_exception_work.dump_flags = 0;
 	atomic_set(&req_stream_data_mstream->frame_done_work.is_queued, 0);
 
 	frame_work = &req_stream_data_mstream->frame_work;
@@ -3780,6 +3970,7 @@ static int isp_composer_handle_ack(struct mtk_cam_device *cam,
 	struct mtk_cam_working_buf_entry *buf_entry;
 	struct mtk_cam_request_stream_data *s_data;
 	struct mtk_cam_request *req;
+	bool is_m2m_apply_cq = false;
 	bool is_mux_change_with_apply_cq = false;
 	struct mtk_raw_device *raw_dev;
 	ctx = &cam->ctxs[ipi_msg->cookie.session_id];
@@ -3848,15 +4039,48 @@ static int isp_composer_handle_ack(struct mtk_cam_device *cam,
 	buf_entry->sub_cq_desc_size =
 		ipi_msg->ack_data.frame_result.sub_cq_desc_size;
 
+	/* Do nothing if the user doesn't enable force dump */
+	if (mtk_cam_feature_is_mstream(s_data->feature.raw_feature) ||
+			mtk_cam_feature_is_mstream_m2m(s_data->feature.raw_feature)) {
+		struct mtk_cam_request_stream_data *mstream_s_data;
+
+		mstream_s_data = mtk_cam_req_get_s_data(
+							s_data->req, ctx->stream_id, 0);
+		if (s_data->frame_seq_no ==
+		    mstream_s_data->frame_seq_no) {
+			mtk_cam_req_dump(s_data,
+					 MTK_CAM_REQ_DUMP_FORCE,
+					 "Camsys Force Dump", false);
+		}
+	} else {
+		mtk_cam_req_dump(s_data,
+				 MTK_CAM_REQ_DUMP_FORCE,
+				 "Camsys Force Dump", false);
+	}
+
+	if (ipi_msg->ack_data.ret) {
+		mtk_cam_req_dump(s_data,
+			MTK_CAM_REQ_DUMP_DEQUEUE_FAILED,
+			"Camsys compose error", false);
+	}
 	if (mtk_cam_is_m2m(ctx)) {
 		spin_lock(&ctx->composed_buffer_list.lock);
 		dev_dbg(dev, "%s ctx->composed_buffer_list.cnt %d\n", __func__,
 			ctx->composed_buffer_list.cnt);
+
+		if (ctx->composed_buffer_list.cnt == 0)
+			is_m2m_apply_cq = true;
+
 		spin_unlock(&ctx->composed_buffer_list.lock);
+
+		spin_lock(&ctx->processing_buffer_list.lock);
+		dev_dbg(dev, "%s ctx->processing_buffer_list.cnt %d\n", __func__,
+			ctx->processing_buffer_list.cnt);
+		spin_unlock(&ctx->processing_buffer_list.lock);
 	}
 
 	if ((ctx->composed_frame_seq_no == 1 && !mtk_cam_is_time_shared(ctx)) ||
-	    is_mux_change_with_apply_cq) {
+	    is_m2m_apply_cq || is_mux_change_with_apply_cq) {
 		struct device *dev;
 		/* apply raw CQ */
 		spin_lock(&ctx->processing_buffer_list.lock);
@@ -3904,12 +4128,13 @@ static int isp_composer_handle_ack(struct mtk_cam_device *cam,
 	}
 
 	spin_lock(&ctx->composed_buffer_list.lock);
-	list_add_tail(&buf_entry->list_entry, &ctx->composed_buffer_list.list);
+	list_add_tail(&buf_entry->list_entry,
+		      &ctx->composed_buffer_list.list);
 	ctx->composed_buffer_list.cnt++;
-	if (mtk_cam_is_m2m(ctx))
+	if (mtk_cam_is_m2m(ctx)) {
 		dev_dbg(dev, "%s M2M composed_buffer_list.cnt %d\n",
 			__func__, ctx->composed_buffer_list.cnt);
-
+	}
 	spin_unlock(&ctx->composed_buffer_list.lock);
 	spin_unlock(&ctx->using_buffer_list.lock);
 
@@ -4140,7 +4365,7 @@ static void isp_tx_frame_worker(struct work_struct *work)
 	}
 }
 
-bool mtk_cam_sv_req_enqueue(struct mtk_cam_ctx *ctx,
+static bool mtk_cam_sv_req_enqueue(struct mtk_cam_ctx *ctx,
 	struct mtk_cam_request *req, unsigned int idx)
 {
 	unsigned int i, pipe_id;
@@ -4165,6 +4390,7 @@ bool mtk_cam_sv_req_enqueue(struct mtk_cam_ctx *ctx,
 		pipe_stream_data->ctx = ctx;
 		buf_entry->ts_raw = 0;
 		buf_entry->ts_sv = 0;
+		mtk_cam_req_dump_work_init(pipe_stream_data);
 		mtk_cam_req_work_init(&pipe_stream_data->sv_work, pipe_stream_data);
 		INIT_WORK(&pipe_stream_data->sv_work.work, mtk_cam_sv_work);
 		mtk_cam_sv_wbuf_set_s_data(buf_entry, pipe_stream_data);
@@ -4188,7 +4414,7 @@ bool mtk_cam_sv_req_enqueue(struct mtk_cam_ctx *ctx,
 	return ret;
 }
 
-void mtk_cam_sensor_switch_stop_reinit_hw(struct mtk_cam_ctx *ctx,
+static void mtk_cam_sensor_switch_stop_reinit_hw(struct mtk_cam_ctx *ctx,
 					  struct mtk_cam_request_stream_data *s_data,
 					  int stream_id)
 {
@@ -4338,7 +4564,7 @@ void mtk_cam_sensor_switch_stop_reinit_hw(struct mtk_cam_ctx *ctx,
 	}
 }
 
-void handle_immediate_switch(struct mtk_cam_ctx *ctx,
+static void handle_immediate_switch(struct mtk_cam_ctx *ctx,
 			     struct mtk_cam_request_stream_data *s_data,
 			     int stream_id)
 {
@@ -4484,6 +4710,7 @@ void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 						mtk_cam_sv_req_enqueue(ctx, req, 0);
 					}
 					frame_work = &req_stream_data->frame_work;
+					mtk_cam_req_dump_work_init(req_stream_data);
 					INIT_WORK(&frame_work->work,
 						isp_tx_frame_worker);
 					queue_work(ctx->composer_wq,
@@ -4491,6 +4718,7 @@ void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 				}
 			} else {
 				mtk_cam_sv_req_enqueue(ctx, req, 0);
+				mtk_cam_req_dump_work_init(req_stream_data);
 				INIT_WORK(&frame_work->work, isp_tx_frame_worker);
 				queue_work(ctx->composer_wq, &frame_work->work);
 			}
@@ -4563,6 +4791,11 @@ isp_composer_hw_config(struct mtk_cam_device *cam,
 	dev_dbg(cam->dev, "%s sw_feature:%d\n", __func__, config->sw_feature);
 	rpmsg_send(ctx->rpmsg_dev->rpdev.ept, &event, sizeof(event));
 	dev_dbg(cam->dev, "rpmsg_send id: %d\n", event.cmd_id);
+
+	/* For debug dump file */
+	memcpy(&ctx->config_params, config_param, sizeof(*config_param));
+	dev_dbg(cam->dev, "%s:ctx(%d): save config_param to ctx, sz:%ld\n",
+		__func__, ctx->stream_id, sizeof(*config_param));
 }
 
 struct mtk_raw_pipeline*
@@ -4681,7 +4914,6 @@ void mtk_cam_apply_pending_dev_config(struct mtk_cam_request_stream_data *s_data
 int mtk_cam_s_data_dev_config(struct mtk_cam_request_stream_data *s_data,
 	bool streaming, bool config_pipe)
 {
-	struct mtk_cam_request *req;
 	struct mtk_cam_req_raw_pipe_data *s_raw_pipe_data;
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_device *cam;
@@ -4699,7 +4931,6 @@ int mtk_cam_s_data_dev_config(struct mtk_cam_request_stream_data *s_data,
 	u32 mf_code;
 	int feature;
 
-	req = mtk_cam_s_data_get_req(s_data);
 	ctx = mtk_cam_s_data_get_ctx(s_data);
 	cam = ctx->cam;
 	dev = cam->dev;
@@ -4828,7 +5059,6 @@ int mtk_cam_s_data_dev_config(struct mtk_cam_request_stream_data *s_data,
 
 int mtk_cam_s_data_sv_dev_config(struct mtk_cam_request_stream_data *s_data)
 {
-	struct mtk_cam_request *req;
 	struct mtk_cam_req_raw_pipe_data *s_raw_pipe_data;
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_device *cam;
@@ -4836,7 +5066,6 @@ int mtk_cam_s_data_sv_dev_config(struct mtk_cam_request_stream_data *s_data)
 	unsigned int hw_scen;
 	bool bDcif;
 
-	req = mtk_cam_s_data_get_req(s_data);
 	ctx = mtk_cam_s_data_get_ctx(s_data);
 	cam = ctx->cam;
 	s_raw_pipe_data = mtk_cam_s_data_get_raw_pipe_data(s_data);
@@ -5012,11 +5241,6 @@ int mtk_cam_dev_config(struct mtk_cam_ctx *ctx, bool streaming, bool config_pipe
 				hw_scen, req_amount);
 			return -EINVAL;
 		}
-	} else if (config_pipe && mtk_cam_is_stagger_m2m(ctx)) {
-		int hw_scen, req_amount;
-
-		hw_scen = (1 << MTKCAM_IPI_HW_PATH_OFFLINE_STAGGER);
-		req_amount = (mtk_cam_feature_is_3_exposure(feature_active)) ? 3 : 2;
 	} else if (mtk_cam_is_with_w_channel(ctx)) {
 		int master, hw_scen, req_amount, idle_pipes;
 
@@ -5239,6 +5463,10 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 				goto fail_rproc_put;
 			}
 		}
+
+		/* To catch camsys exception and trigger dump */
+		if (cam->debug_fs)
+			cam->debug_fs->ops->exp_reinit(cam->debug_fs);
 	}
 
 #if CCD_READY
@@ -5543,6 +5771,7 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx)
 	struct mtk_camsv_device *camsv_dev;
 	int i, j, ret;
 	int tgo_pxl_mode;
+	bool need_dump_mem = false;
 	int feature_active = 0;	/* Used to know max exposure num */
 	int feature_first_req = 0;	/* Used to know first frame's exposure num */
 
@@ -5821,6 +6050,20 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx)
 			}
 		}
 	}
+	/* TODO */
+	spin_lock(&ctx->streaming_lock);
+	if (!cam->streaming_ctx && cam->debug_fs)
+		need_dump_mem = true;
+	else
+		dev_dbg(cam->dev,
+			"No need to alloc mem for ctx: streaming_ctx(0x%x), debug_fs(%p)\n",
+			cam->streaming_ctx, cam->debug_fs);
+	ctx->streaming = true;
+	cam->streaming_ctx |= 1 << ctx->stream_id;
+
+	spin_unlock(&ctx->streaming_lock);
+	if (need_dump_mem)
+		cam->debug_fs->ops->reinit(cam->debug_fs, ctx->stream_id);
 	/* update dvfs/qos */
 	if (ctx->used_raw_num)
 		mtk_cam_dvfs_update_clk(ctx->cam);
@@ -5843,7 +6086,13 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx)
 		}
 	}
 
+	if (watchdog_scenario(ctx))
+		mtk_ctx_watchdog_start(ctx, 4);
+
 	dev_dbg(cam->dev, "streamed on camsys ctx:%d\n", ctx->stream_id);
+
+	if (raw_dev)
+		mtk_cam_register_iommu_tf_callback(raw_dev);
 
 	return 0;
 
@@ -5927,6 +6176,9 @@ int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx)
 
 	if (ctx->pipe)
 		feature = ctx->pipe->feature_active;
+
+	if (watchdog_scenario(ctx))
+		mtk_ctx_watchdog_stop(ctx);
 
 	dev_info(cam->dev, "%s: ctx-%d:  composer_cnt:%d, streaming_pipe:0x%x\n",
 		__func__, ctx->stream_id, cam->composer_cnt, ctx->streaming_pipe);
@@ -6339,6 +6591,222 @@ static const struct component_master_ops mtk_cam_master_ops = {
 	.unbind = mtk_cam_master_unbind,
 };
 
+static void mtk_cam_ctx_watchdog_worker(struct work_struct *work)
+{
+	struct mtk_cam_ctx *ctx;
+	struct v4l2_subdev *seninf;
+	struct mtk_raw_device *raw;
+	u64 watchdog_cnt;
+#if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
+	u64 watchdog_dump_cnt, watchdog_timeout_cnt;
+#endif
+	int timeout;
+	static u64 last_vsync_count;
+	bool is_abnormal_vsync = false;
+#if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
+	unsigned int int_en;
+#endif
+	ctx = container_of(work, struct mtk_cam_ctx, watchdog_work);
+	seninf = ctx->seninf;
+	if (!seninf) {
+		dev_info(ctx->cam->dev,
+			 "%s:ctx(%d):stop watchdog task for no seninf\n",
+			 __func__, ctx->stream_id);
+		return;
+	}
+	raw = get_master_raw_dev(ctx->cam, ctx->pipe);
+	watchdog_cnt = atomic_read(&ctx->watchdog_cnt);
+	timeout = mtk_cam_seninf_check_timeout(seninf,
+		watchdog_cnt * MTK_CAM_CTX_WATCHDOG_INTERVAL * 1000000);
+	if (last_vsync_count == raw->vsync_count)
+		is_abnormal_vsync = true;
+	last_vsync_count = raw->vsync_count;
+	/**
+	 * Current we just call seninf dump, but it is better to check
+	 * and restart the stream in the future.
+	 */
+	if (atomic_read(&ctx->watchdog_dumped)) {
+		dev_info(ctx->cam->dev,
+			 "%s:ctx(%d):skip redundant seninf dump for no sof\n",
+			 __func__, ctx->stream_id);
+	} else {
+		if (timeout) {
+			dev_info(ctx->cam->dev, "%s:ctx(%d): timeout, VF(%d) vsync count(%lld) sof count(%lld) start dump (%lldx100ms)\n",
+				__func__, ctx->stream_id, atomic_read(&raw->vf_en),
+				raw->vsync_count, raw->sof_count, watchdog_cnt);
+			if (is_abnormal_vsync)
+				dev_info(ctx->cam->dev, "%s:abnormal vsync\n", __func__);
+			atomic_set(&ctx->watchdog_dumped, 1); // fixme
+			atomic_set(&ctx->watchdog_cnt, 0);
+			mtk_cam_seninf_dump(seninf);
+			atomic_set(&ctx->watchdog_cnt, 0);
+			atomic_inc(&ctx->watchdog_dump_cnt);
+			atomic_set(&ctx->watchdog_dumped, 0);
+#if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
+			watchdog_dump_cnt = atomic_read(&ctx->watchdog_dump_cnt);
+			watchdog_timeout_cnt = atomic_read(&ctx->watchdog_timeout_cnt);
+			if (watchdog_dump_cnt == watchdog_timeout_cnt) {
+				int_en = readl_relaxed(raw->base + REG_CTL_RAW_INT_EN);
+				if (raw->vsync_count == 0) {
+					dev_info(ctx->cam->dev,
+						"vsync count(%d), VF(%d), INT_EN(0x%x)\n",
+						raw->vsync_count,
+						atomic_read(&raw->vf_en),
+						int_en);
+					if (int_en == 0)
+						aee_kernel_warning_api(
+							__FILE__, __LINE__, DB_OPT_DEFAULT,
+							"Camsys: Request release timeout",
+							"watchdog timeout");
+					else
+						aee_kernel_warning_api(
+							__FILE__, __LINE__, DB_OPT_DEFAULT,
+							"Camsys: Vsync timeout",
+							"watchdog timeout");
+
+				} else if (atomic_read(&raw->vf_en) == 0) {
+					dev_info(ctx->cam->dev,
+						"vsync count(%d), frame inner index(%d) INT_EN(0x%x)\n",
+						raw->vsync_count,
+						readl_relaxed(raw->base_inner + REG_FRAME_SEQ_NUM),
+						readl_relaxed(raw->base + REG_CTL_RAW_INT_EN));
+
+					aee_kernel_warning_api(
+						__FILE__, __LINE__, DB_OPT_DEFAULT,
+						"Camsys: VF timeout", "watchdog timeout");
+
+				} else if (atomic_read(&raw->vf_en) == 1) {
+					dev_info(ctx->cam->dev,
+						"[Outer] TG PATHCFG/SENMODE/DCIF_CTL:0x%x/0x%x/0x%x\n",
+						readl_relaxed(raw->base + REG_TG_PATH_CFG),
+						readl_relaxed(raw->base + REG_TG_SEN_MODE),
+						readl_relaxed(raw->base + REG_TG_DCIF_CTL));
+
+					dev_info(ctx->cam->dev,
+						"REQ RAW/2/3 DMA/2:%08x/%08x/%08x/%08x/%08x\n",
+						readl_relaxed(raw->base +
+							REG_CTL_RAW_MOD_REQ_STAT),
+						readl_relaxed(raw->base +
+							REG_CTL_RAW_MOD2_REQ_STAT),
+						readl_relaxed(raw->base +
+							REG_CTL_RAW_MOD3_REQ_STAT),
+						readl_relaxed(raw->base +
+							REG_CTL_RAW_MOD5_REQ_STAT),
+						readl_relaxed(raw->base +
+							REG_CTL_RAW_MOD6_REQ_STAT));
+					dev_info(ctx->cam->dev,
+						"RDY RAW/2/3 DMA/2:%08x/%08x/%08x/%08x/%08x\n",
+						readl_relaxed(raw->base +
+							REG_CTL_RAW_MOD_RDY_STAT),
+						readl_relaxed(raw->base +
+							REG_CTL_RAW_MOD2_RDY_STAT),
+						readl_relaxed(raw->base +
+							REG_CTL_RAW_MOD3_RDY_STAT),
+						readl_relaxed(raw->base +
+							REG_CTL_RAW_MOD5_RDY_STAT),
+						readl_relaxed(raw->base +
+							REG_CTL_RAW_MOD6_RDY_STAT));
+
+					aee_kernel_warning_api(
+						__FILE__, __LINE__, DB_OPT_DEFAULT,
+						"Camsys: SOF timeout", "watchdog timeout");
+				}
+			}
+#endif
+		} else {
+			dev_info(ctx->cam->dev, "%s:ctx(%d): not timeout, for long exp (%lldx100ms)\n",
+				__func__, ctx->stream_id, watchdog_cnt);
+		}
+	}
+}
+
+static void mtk_ctx_watchdog(struct timer_list *t)
+{
+	struct mtk_cam_ctx *ctx = from_timer(ctx, t, watchdog_timer);
+	struct mtk_raw_device *raw;
+	int watchdog_cnt;
+	int watchdog_dump_cnt;
+
+	if (!ctx->streaming)
+		return;
+
+	raw = get_master_raw_dev(ctx->cam, ctx->pipe);
+	if (!raw) {
+		dev_info(ctx->cam->dev,
+			 "%s:ctx(%d):stop watchdog task for no raw ctx\n",
+			 __func__, ctx->stream_id);
+		return;
+	}
+
+	watchdog_cnt = atomic_inc_return(&ctx->watchdog_cnt);
+	watchdog_dump_cnt = atomic_read(&ctx->watchdog_dump_cnt);
+
+	if (atomic_read(&ctx->watchdog_dumped)) {
+		dev_dbg(ctx->cam->dev,
+			 "%s:ctx(%d):skip watchdog worker (worker is ongoing)\n",
+			 __func__, ctx->stream_id);
+	} else if (watchdog_cnt >= atomic_read(&ctx->watchdog_timeout_cnt)) {
+		/**
+		 * No raw's sof interrupts were generated by hw for the
+		 * Nth time of running the watchdog timer.
+		 */
+		if (watchdog_dump_cnt < 4) {
+			dev_info_ratelimited(ctx->cam->dev, "%s:ctx(%d): timeout! VF(%d) vsync count(%lld) sof count(%lld) watcgdog_cnt(%d)(+%dms)\n",
+				__func__, ctx->stream_id, atomic_read(&raw->vf_en),
+				raw->vsync_count, raw->sof_count, watchdog_cnt,
+				watchdog_cnt * MTK_CAM_CTX_WATCHDOG_INTERVAL);
+
+			schedule_work(&ctx->watchdog_work);
+		} else {
+			dev_info_ratelimited(ctx->cam->dev, "%s:ctx(%d): dump > 3! watchdog_dump_cnt(%d)(+%dms)\n",
+				__func__, ctx->stream_id, watchdog_dump_cnt,
+				watchdog_cnt * MTK_CAM_CTX_WATCHDOG_INTERVAL);
+		}
+	}
+
+	ctx->watchdog_timer.expires = jiffies +
+				msecs_to_jiffies(MTK_CAM_CTX_WATCHDOG_INTERVAL);
+	dev_dbg(ctx->cam->dev, "%s:check ctx(%d): dog_cnt(%d), dog_time:%dms\n",
+				__func__, ctx->stream_id, watchdog_cnt,
+				watchdog_cnt * MTK_CAM_CTX_WATCHDOG_INTERVAL);
+	add_timer(&ctx->watchdog_timer);
+}
+
+void mtk_ctx_watchdog_kick(struct mtk_cam_ctx *ctx)
+{
+	dev_dbg(ctx->cam->dev, "%s:ctx(%d): watchdog_cnt(%d)\n",
+		__func__, ctx->stream_id, atomic_read(&ctx->watchdog_cnt));
+	atomic_set(&ctx->watchdog_cnt, 0);
+	atomic_set(&ctx->watchdog_dump_cnt, 0);
+}
+
+static void mtk_ctx_watchdog_init(struct mtk_cam_ctx *ctx)
+{
+	INIT_WORK(&ctx->watchdog_work, mtk_cam_ctx_watchdog_worker);
+	timer_setup(&ctx->watchdog_timer, mtk_ctx_watchdog, 0);
+}
+
+void mtk_ctx_watchdog_start(struct mtk_cam_ctx *ctx, int timeout_cnt)
+{
+	dev_info(ctx->cam->dev, "%s:ctx(%d):start the watchdog, timeout setting(%d)\n",
+		__func__, ctx->stream_id, MTK_CAM_CTX_WATCHDOG_INTERVAL * timeout_cnt);
+
+	atomic_set(&ctx->watchdog_timeout_cnt, timeout_cnt);
+	atomic_set(&ctx->watchdog_cnt, 0);
+	atomic_set(&ctx->watchdog_dumped, 0);
+	atomic_set(&ctx->watchdog_dump_cnt, 0);
+	ctx->watchdog_timer.expires = jiffies +
+				msecs_to_jiffies(MTK_CAM_CTX_WATCHDOG_INTERVAL);
+	add_timer(&ctx->watchdog_timer);
+}
+
+void mtk_ctx_watchdog_stop(struct mtk_cam_ctx *ctx)
+{
+	dev_info(ctx->cam->dev, "%s:ctx(%d):stop the watchdog\n",
+		__func__, ctx->stream_id);
+	del_timer_sync(&ctx->watchdog_timer);
+}
+
 static void mtk_cam_ctx_init(struct mtk_cam_ctx *ctx,
 			     struct mtk_cam_device *cam,
 			     unsigned int stream_id)
@@ -6388,6 +6856,8 @@ static void mtk_cam_ctx_init(struct mtk_cam_ctx *ctx,
 	spin_lock_init(&ctx->streaming_lock);
 	spin_lock_init(&ctx->first_cq_lock);
 	spin_lock_init(&ctx->processing_img_buffer_list.lock);
+
+	mtk_ctx_watchdog_init(ctx);
 }
 
 static int mtk_cam_v4l2_subdev_link_validate(struct v4l2_subdev *sd,
@@ -6451,6 +6921,52 @@ int mtk_cam_link_validate(struct v4l2_subdev *sd,
 			 sink_fmt->format.width, sink_fmt->format.height);
 
 	return ret;
+}
+
+static int mtk_cam_debug_fs_init(struct mtk_cam_device *cam)
+{
+	/**
+	 * The dump buffer size depdends on the meta buffer size
+	 * which is variable among devices using different type of sensors
+	 * , e.g. PD's statistic buffers.
+	 */
+	int dump_mem_size = MTK_CAM_DEBUG_DUMP_HEADER_MAX_SIZE +
+			    CQ_BUF_SIZE +
+			    mtk_cam_get_meta_size(MTKCAM_IPI_RAW_META_STATS_CFG) +
+			    RAW_STATS_CFG_VARIOUS_SIZE +
+			    sizeof(struct mtkcam_ipi_frame_param) +
+			    sizeof(struct mtkcam_ipi_config_param) *
+			    RAW_PIPELINE_NUM;
+
+	cam->debug_fs = mtk_cam_get_debugfs();
+	if (!cam->debug_fs)
+		return 0;
+
+	cam->debug_fs->ops->init(cam->debug_fs, cam, dump_mem_size);
+	cam->debug_wq = alloc_ordered_workqueue(dev_name(cam->dev),
+						__WQ_LEGACY | WQ_MEM_RECLAIM |
+						WQ_FREEZABLE);
+	cam->debug_exception_wq = alloc_ordered_workqueue(dev_name(cam->dev),
+						__WQ_LEGACY | WQ_MEM_RECLAIM |
+						WQ_FREEZABLE);
+	init_waitqueue_head(&cam->debug_exception_waitq);
+
+	if (!cam->debug_wq || !cam->debug_exception_wq)
+		return -EINVAL;
+
+	return 0;
+}
+
+static void mtk_cam_debug_fs_deinit(struct mtk_cam_device *cam)
+{
+
+	drain_workqueue(cam->debug_wq);
+	destroy_workqueue(cam->debug_wq);
+	drain_workqueue(cam->debug_exception_wq);
+	destroy_workqueue(cam->debug_exception_wq);
+
+	if (cam->debug_fs)
+		cam->debug_fs->ops->deinit(cam->debug_fs);
 }
 
 static int register_sub_drivers(struct device *dev)
@@ -6618,7 +7134,14 @@ static int mtk_cam_probe(struct platform_device *pdev)
 		goto fail_match_remove;
 	}
 
+	ret = mtk_cam_debug_fs_init(cam_dev);
+	if (ret < 0)
+		goto fail_uninit_link_change_wq;
+
 	return 0;
+
+fail_uninit_link_change_wq:
+	destroy_workqueue(cam_dev->link_change_wq);
 
 fail_match_remove:
 	mtk_cam_match_remove(dev);
@@ -6640,6 +7163,7 @@ static int mtk_cam_remove(struct platform_device *pdev)
 	mtk_cam_match_remove(dev);
 
 	mutex_destroy(&cam_dev->queue_lock);
+		mtk_cam_debug_fs_deinit(cam_dev);
 
 	destroy_workqueue(cam_dev->link_change_wq);
 	platform_driver_unregister(&mtk_cam_sv_driver);

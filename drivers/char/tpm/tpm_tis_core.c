@@ -1052,9 +1052,6 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
 		 (chip->flags & TPM_CHIP_FLAG_TPM2) ? "2.0" : "1.2",
 		 vendor >> 16, rid);
 
-	/* Expose the DID_VID information to userspace */
-	chip->groups[chip->groups_cnt++] = &tpm_tis_group;
-
 	probe = probe_itpm(chip);
 	if (probe < 0) {
 		rc = -ENODEV;
@@ -1128,6 +1125,9 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
 	rc = tpm_chip_register(chip);
 	if (rc)
 		goto out_err;
+
+	/* Expose the DID_VID information to userspace */
+	chip->groups[chip->groups_cnt++] = &tpm_tis_group;
 
 	if (chip->ops->clk_enable != NULL)
 		chip->ops->clk_enable(chip, false);

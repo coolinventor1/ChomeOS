@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5112beb7_612e3c74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-06-09T12:34:05Z",
+      "side": 1,
+      "message": "Test procedure is no more than what is described.\nI have only tried with Dewatt (RTL8852 - verify no change) and Zork (RTL8822 - verify suspend quickly).\n\nI will try with an intel device tomorrow.",
+      "parentUuid": "4c3d2896_842311e7",
+      "revId": "abf4a0d3a1ec6d00b616291a4aff64751bf02f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3e8eb136_91475ce1",

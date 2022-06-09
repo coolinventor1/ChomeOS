@@ -367,6 +367,8 @@ enum req_opf {
 	/* Driver private requests */
 	REQ_OP_DRV_IN		= 34,
 	REQ_OP_DRV_OUT		= 35,
+	/* Request device to provision block */
+	REQ_OP_PROVISION        = 36,
 
 	REQ_OP_LAST,
 };

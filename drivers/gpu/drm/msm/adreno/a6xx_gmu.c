@@ -899,6 +899,9 @@ static void a6xx_gmu_set_initial_bw(struct msm_gpu *gpu, struct a6xx_gmu *gmu)
 	dev_pm_opp_put(gpu_opp);
 }
 
+int doug;
+module_param(doug, int, 0644);
+
 int a6xx_gmu_resume(struct a6xx_gpu *a6xx_gpu)
 {
 	struct adreno_gpu *adreno_gpu = &a6xx_gpu->base;
@@ -914,6 +917,14 @@ int a6xx_gmu_resume(struct a6xx_gpu *a6xx_gpu)
 	/* Turn on the resources */
 	pm_runtime_get_sync(gmu->dev);
 
+	if (doug & 0x1) {
+		pr_info("DOUG: %s %d: %#x\n", __func__, __LINE__, doug);
+		doug = 0;
+		gmu_read64(&a6xx_gpu->gmu,
+				REG_A6XX_GMU_CX_GMU_POWER_COUNTER_XOCLK_0_L,
+				REG_A6XX_GMU_CX_GMU_POWER_COUNTER_XOCLK_0_H);
+	}
+
 	/*
 	 * "enable" the GX power domain which won't actually do anything but it
 	 * will make sure that the refcounting is correct in case we need to
@@ -921,6 +932,14 @@ int a6xx_gmu_resume(struct a6xx_gpu *a6xx_gpu)
 	 */
 	if (!IS_ERR_OR_NULL(gmu->gxpd))
 		pm_runtime_get_sync(gmu->gxpd);
+
+	if (doug & 0x2) {
+		pr_info("DOUG: %s %d: %#x\n", __func__, __LINE__, doug);
+		doug = 0;
+		gmu_read64(&a6xx_gpu->gmu,
+				REG_A6XX_GMU_CX_GMU_POWER_COUNTER_XOCLK_0_L,
+				REG_A6XX_GMU_CX_GMU_POWER_COUNTER_XOCLK_0_H);
+	}
 
 	/* Use a known rate to bring up the GMU */
 	clk_set_rate(gmu->core_clk, 200000000);
@@ -931,8 +950,24 @@ int a6xx_gmu_resume(struct a6xx_gpu *a6xx_gpu)
 		return ret;
 	}
 
+	if (doug & 0x4) {
+		pr_info("DOUG: %s %d: %#x\n", __func__, __LINE__, doug);
+		doug = 0;
+		gmu_read64(&a6xx_gpu->gmu,
+				REG_A6XX_GMU_CX_GMU_POWER_COUNTER_XOCLK_0_L,
+				REG_A6XX_GMU_CX_GMU_POWER_COUNTER_XOCLK_0_H);
+	}
+
 	/* Set the bus quota to a reasonable value for boot */
 	a6xx_gmu_set_initial_bw(gpu, gmu);
+
+	if (doug & 0x8) {
+		pr_info("DOUG: %s %d: %#x\n", __func__, __LINE__, doug);
+		doug = 0;
+		gmu_read64(&a6xx_gpu->gmu,
+				REG_A6XX_GMU_CX_GMU_POWER_COUNTER_XOCLK_0_L,
+				REG_A6XX_GMU_CX_GMU_POWER_COUNTER_XOCLK_0_H);
+	}
 
 	/* Enable the GMU interrupt */
 	gmu_write(gmu, REG_A6XX_GMU_AO_HOST_INTERRUPT_CLR, ~0);

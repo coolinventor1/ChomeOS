@@ -48,7 +48,6 @@ int mtk_mutex_write_mod(struct mtk_mutex *mutex,
 			enum mtk_mutex_mod_index idx,
 			bool clear);
 int mtk_mutex_write_sof(struct mtk_mutex *mutex,
-			enum mtk_mutex_sof_index idx,
-			bool clear);
+			enum mtk_mutex_sof_index idx);
 
 #endif /* MTK_MUTEX_H */

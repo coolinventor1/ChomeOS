@@ -713,11 +713,10 @@ int mtk_mutex_write_mod(struct mtk_mutex *mutex,
 EXPORT_SYMBOL_GPL(mtk_mutex_write_mod);
 
 int mtk_mutex_write_sof(struct mtk_mutex *mutex,
-			enum mtk_mutex_sof_index idx, bool clear)
+			enum mtk_mutex_sof_index idx)
 {
 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
 						 mutex[mutex->id]);
-	unsigned int val;
 
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
@@ -727,12 +726,7 @@ int mtk_mutex_write_sof(struct mtk_mutex *mutex,
 		return -EINVAL;
 	}
 
-	if (clear)
-		val = MUTEX_SOF_SINGLE_MODE;
-	else
-		val = idx;
-
-	writel_relaxed(val, mtx->regs +
+	writel_relaxed(idx, mtx->regs +
 		       DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg, mutex->id));
 
 	return 0;

@@ -370,6 +370,9 @@ enum req_opf {
 	REQ_OP_DRV_IN		= 34,
 	REQ_OP_DRV_OUT		= 35,
 
+	/* request device to provision block */
+	REQ_OP_PROVISION        = 37,
+
 	REQ_OP_LAST,
 };
 

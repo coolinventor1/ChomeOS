@@ -46,6 +46,30 @@
       },
       "revId": "3846ce21d7656f11cea01b4b30c4bad5f3f83006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe0eb2c_9c9967c0",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-06-09T08:20:23Z",
+      "side": 0,
+      "message": "And just a soft hint , below the part \"rt5682 codec only\" which I want to cherry-pick from soc-acpi-intel-adl-match.c , I found it was merged by erry_chen@wistron.  He only merged this part only, but does not merged the rest part from sof_rt5682.c.\n\n+       {\n+               .comp_ids \u003d \u0026adl_rt5682_rt5682s_hp,\n+               .drv_name \u003d \"adl_rt5682\",\n+               .sof_fw_filename \u003d \"sof-adl.ri\",\n+               .sof_tplg_filename \u003d \"sof-adl-rt5682.tplg\",",
+      "parentUuid": "99d2aeea_e8be9a0f",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 3
+      },
+      "revId": "3846ce21d7656f11cea01b4b30c4bad5f3f83006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

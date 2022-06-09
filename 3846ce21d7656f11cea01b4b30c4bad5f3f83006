@@ -22,6 +22,30 @@
       },
       "revId": "3846ce21d7656f11cea01b4b30c4bad5f3f83006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d2aeea_e8be9a0f",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-06-09T08:10:50Z",
+      "side": 0,
+      "message": "The amp-only or the codec-only , actually, should put at the end of the list to prevent miss-match happen, that is why I move it to appropriate position.",
+      "parentUuid": "012b9eff_586aae70",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 3
+      },
+      "revId": "3846ce21d7656f11cea01b4b30c4bad5f3f83006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

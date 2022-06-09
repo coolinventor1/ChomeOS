@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3d2896_842311e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-06-09T12:18:53Z",
+      "side": 1,
+      "message": "Thanks Archie for looking into the issue and submit the patch!\n\nCould you please add the test procedure and what platforms you have verified with?",
+      "revId": "abf4a0d3a1ec6d00b616291a4aff64751bf02f8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3e8eb136_91475ce1",

@@ -3540,7 +3540,7 @@
 			         <&iommu_vpp M4U_PORT_L16_CAM_TSFSO_R1>,
 			         <&iommu_vpp M4U_PORT_L16_CAM_FLKO_R1>;
 			msg_dev {
-				mtk,rpmsg-name = "mtk_ccd_msgdev";
+				mediatek,rpmsg-name = "mtk_ccd_msgdev";
 			};
                 };
 

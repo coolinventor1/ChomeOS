@@ -128,6 +128,15 @@ struct drm_panel_funcs {
 	 * Turn off panel_power.
 	 */
 	int (*unprepare_power)(struct drm_panel *panel);
+	 
+	/**
+	 * @get_orientation:
+	 *
+	 * Return the panel orientation set by device tree or EDID.
+	 *
+	 * This function is optional.
+	 */
+	enum drm_panel_orientation (*get_orientation)(struct drm_panel *panel);
 
 	/**
 	 * @get_timings:

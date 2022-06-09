@@ -134,6 +134,20 @@ static struct bio *blk_bio_write_same_split(struct request_queue *q,
 	return bio_split(bio, q->limits.max_write_same_sectors, GFP_NOIO, bs);
 }
 
+static struct bio *blk_bio_provision_split(struct request_queue *q,
+		struct bio *bio, struct bio_set *bs, unsigned *nsegs)
+{
+	*nsegs = 0;
+
+	if (!q->limits.max_provision_sectors)
+		return NULL;
+
+	if (bio_sectors(bio) <= q->limits.max_provision_sectors)
+		return NULL;
+
+	return bio_split(bio, q->limits.max_provision_sectors, GFP_NOIO, bs);
+}
+
 /*
  * Return the maximum number of sectors from the start of a bio that may be
  * submitted as a single request to a block device. If enough sectors remain,
@@ -312,6 +326,10 @@ void __blk_queue_split(struct bio **bio, unsigned int *nr_segs)
 		break;
 	case REQ_OP_WRITE_SAME:
 		split = blk_bio_write_same_split(q, *bio, &q->bio_split,
+			 nr_segs);
+		break;
+	case REQ_OP_PROVISION:
+		split = blk_bio_provision_split(q, *bio, &q->bio_split,
 				nr_segs);
 		break;
 	default:

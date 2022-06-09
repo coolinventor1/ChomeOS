@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81563e3_5b1882e3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 2935,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-09T07:16:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b69d844_8d093951",
+      "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34e9ab16_ac8be15a",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-08T06:41:13Z",
       "side": 1,
       "message": "Align with \"\u003c\" on previous line. Same for the other lines.",
+      "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d68430_097de9d9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 2938,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-09T07:16:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34e9ab16_ac8be15a",
       "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f88317_d9e28215",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 2954,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-09T07:16:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27677f21_9a41087a",
+      "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "521847a1_0f06d9b4",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-06-08T06:41:13Z",
       "side": 1,
       "message": "Wrong indentation.",
+      "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc61ed6_0128fc00",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 2955,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-09T07:16:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "521847a1_0f06d9b4",
       "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ad6972_cfaa5af3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-09T07:00:32Z",
+      "side": 1,
+      "message": "From this patch down to the first CHROMIUM patch seems to be merged in upstream: https://lore.kernel.org/lkml/87fskx4zq4.wl-tiwai@suse.de/.",
+      "revId": "6524094b7169110916d110e8fde5a1dbeb2c61c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

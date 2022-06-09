@@ -40,6 +40,7 @@
 #define VIRTIO_BLK_F_MQ		12	/* support more than one vq */
 #define VIRTIO_BLK_F_DISCARD	13	/* DISCARD is supported */
 #define VIRTIO_BLK_F_WRITE_ZEROES	14	/* WRITE ZEROES is supported */
+#define VIRTIO_BLK_F_PROVISION	15	/* provision is supported */
 
 /* Legacy feature bits */
 #ifndef VIRTIO_BLK_NO_LEGACY
@@ -120,6 +121,11 @@ struct virtio_blk_config {
 	 */
 	__u8 write_zeroes_may_unmap;
 
+	/*
+	 * The maximum number of sectors in a provision request.
+	 */
+	__virtio32 max_provision_sectors
+
 	__u8 unused1[3];
 } __attribute__((packed));
 
@@ -154,6 +160,9 @@ struct virtio_blk_config {
 
 /* Write zeroes command */
 #define VIRTIO_BLK_T_WRITE_ZEROES	13
+
+/* Provision command */
+#define VIRTIO_BLK_T_PROVISION	14
 
 #ifndef VIRTIO_BLK_NO_LEGACY
 /* Barrier before this op. */

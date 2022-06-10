@@ -262,6 +262,12 @@ struct vfio_region_info {
 };
 #define VFIO_DEVICE_GET_REGION_INFO	_IO(VFIO_TYPE, VFIO_BASE + 8)
 
+struct vfio_region_info_ex {
+	__u32	index;		/* Region index */
+	__u64	hwaddr;
+};
+#define VFIO_DEVICE_GET_REGION_INFO_EX	_IO(VFIO_TYPE, VFIO_BASE + 22)
+
 /*
  * The sparse mmap capability allows finer granularity of specifying areas
  * within a region with mmap support.  When specified, the user should only

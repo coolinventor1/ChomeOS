@@ -16,6 +16,23 @@
       "message": "Based on comemnt#5, verify pass.",
       "revId": "c74daa565996bab2e9769632ca56f9436ed519d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e17d057f_74e6ed63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-06-10T07:06:17Z",
+      "side": 1,
+      "message": "Hi Ricky,\n\nCould you trigger the merge? thanks",
+      "revId": "c74daa565996bab2e9769632ca56f9436ed519d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "LGTM,\nHi HsinYi, are we able to pick this to corsola tot ?",
       "revId": "176bf2cc361f9304eb9a03d8399e0cc6506019e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065155a2_d376c2b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-10T06:36:44Z",
+      "side": 1,
+      "message": "This is already squashed into CL:3641808. This CL can be closed.",
+      "revId": "176bf2cc361f9304eb9a03d8399e0cc6506019e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

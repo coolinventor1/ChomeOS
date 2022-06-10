@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa99e42_dd0989e6",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-10T22:25:44Z",
+      "side": 1,
+      "message": "given we\u0027ve overridden i2s0_8ch_bus for scarlet, do we also need to override i2s0_8ch_bus_bclk_off? I know you didn\u0027t on 4.4, but it seems like the right thing to do, I think?\n\nUpstream also has a rk3399-roc-pc-plus.dts that overrides this, in case that matters.",
+      "range": {
+        "startLine": 776,
+        "startChar": 1,
+        "endLine": 776,
+        "endChar": 13
+      },
+      "revId": "e5055d862786e69933634c269b5dbd610ba71862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc973a0b_35674d40",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 2353,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-10T22:25:44Z",
+      "side": 1,
+      "message": "RK_PD0\n\nsimilar for all the rest (A0\u003d0, B0\u003d8, ..., D0\u003d24, D1\u003d25, ...)",
+      "range": {
+        "startLine": 2353,
+        "startChar": 8,
+        "endLine": 2353,
+        "endChar": 10
+      },
+      "revId": "e5055d862786e69933634c269b5dbd610ba71862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ec5776_3dbb3f57",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-10T22:25:44Z",
+      "side": 1,
+      "message": "RK_FUNC_1 is gone now, so this probably doesn\u0027t compile:\n\nhttps://git.kernel.org/linus/d083ce427947bbf10358e4c12bf20f288ee6b3df\nhttps://git.kernel.org/linus/d09855bdd8c4d4eb6e58b8546318ebb5859a513c\n\nI believe you just be using a bare \"1\" now.",
+      "range": {
+        "startLine": 2354,
+        "startChar": 11,
+        "endLine": 2354,
+        "endChar": 20
+      },
+      "revId": "e5055d862786e69933634c269b5dbd610ba71862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

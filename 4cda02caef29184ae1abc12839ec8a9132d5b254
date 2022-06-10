@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "974e621b_c06f6431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2022-06-10T05:07:38Z",
+      "side": 1,
+      "message": "Thanks for adding the validation.\nNote that we have done the validation in chrome. https://source.chromium.org/chromium/chromium/src/+/main:ash/components/arc/video_accelerator/arc_video_accelerator_util.cc;l\u003d118;drc\u003d4b4140834645851c0e9989d00420379573aa1cce.\n",
+      "revId": "4cda02caef29184ae1abc12839ec8a9132d5b254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

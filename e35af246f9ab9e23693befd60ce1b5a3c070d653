@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711bcf3c_48c917f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-06-10T16:49:01Z",
+      "side": 1,
+      "message": "Alex\u0027s -2 on the previous patchset seems to be preventing CL.\n@Alex, let me know if you comments are addressed with the latest patchset",
+      "revId": "e35af246f9ab9e23693befd60ce1b5a3c070d653",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

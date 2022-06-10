@@ -345,6 +345,20 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 		return copy_to_user((void __user *)arg, &info, minsz) ?
 			-EFAULT : 0;
 
+	} else if (cmd == VFIO_DEVICE_GET_REGION_INFO_EX) {
+		struct vfio_region_info_ex info;
+
+		if (copy_from_user(&info, (void __user *)arg, sizeof(info)))
+			return -EFAULT;
+
+		if (info.index >= vdev->num_regions)
+			return -EINVAL;
+
+		info.hwaddr = vdev->regions[info.index].addr;
+
+		return copy_to_user((void __user *)arg, &info, sizeof(info)) ?
+			-EFAULT : 0;
+
 	} else if (cmd == VFIO_DEVICE_GET_IRQ_INFO) {
 		struct vfio_irq_info info;
 

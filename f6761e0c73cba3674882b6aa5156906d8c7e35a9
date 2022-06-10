@@ -156,6 +156,24 @@
       "message": "For multiple consumers setting the same assigned-clocks*, this should be moved to the clk provider node (topckgen).",
       "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a5b9c2_d1cda82f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 2956,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-10T04:49:16Z",
+      "side": 1,
+      "message": "As discussed, moved to vcodec-dec for now.",
+      "parentUuid": "cb17a34d_cbd17977",
+      "revId": "f6761e0c73cba3674882b6aa5156906d8c7e35a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "149d81bb_c50606c3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2945,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-10T04:49:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51c64dc0_bc2a9657",
+      "revId": "f6efb5f4d1ed00c17283d1f0ce03c67ed9256537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cd74208_ab1bcad4",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-09T07:16:02Z",
       "side": 1,
       "message": "There is an extra \u0027\"\u0027 at the end. This will not build.",
+      "revId": "f6efb5f4d1ed00c17283d1f0ce03c67ed9256537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e8c29e_02e900b0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 2990,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-10T04:49:16Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "5cd74208_ab1bcad4",
       "revId": "f6efb5f4d1ed00c17283d1f0ce03c67ed9256537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

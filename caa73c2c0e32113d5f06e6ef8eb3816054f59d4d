@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25aca9df_ccf4f6c2",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-10T03:25:05Z",
+      "side": 1,
+      "message": "domain is possible to be NULL according to how get_fh_domain() is implemented.",
+      "range": {
+        "startLine": 209,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 28
+      },
+      "revId": "caa73c2c0e32113d5f06e6ef8eb3816054f59d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03bfc429_0884f87e",
+        "filename": "drivers/clk/mediatek/clk-fhctl-ap.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-10T03:25:05Z",
+      "side": 1,
+      "message": "tab indent",
+      "revId": "caa73c2c0e32113d5f06e6ef8eb3816054f59d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

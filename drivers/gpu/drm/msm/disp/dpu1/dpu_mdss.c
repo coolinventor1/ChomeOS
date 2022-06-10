@@ -185,6 +185,8 @@ static int dpu_mdss_enable(struct msm_mdss *mdss)
 	struct dss_module_power *mp = &dpu_mdss->mp;
 	int ret;
 
+	pr_info("DOUG: %s\n", __func__);
+
 	/*
 	 * Several components have AXI clocks that can only be turned on if
 	 * the interconnect is enabled (non-zero bandwidth). Let's make sure
@@ -234,6 +236,8 @@ static int dpu_mdss_disable(struct msm_mdss *mdss)
 	if (ret)
 		DPU_ERROR("clock disable failed, ret:%d\n", ret);
 
+	pr_info("DOUG: %s\n", __func__);
+
 	dpu_mdss_icc_request_bw(dpu_mdss, 0);
 
 	return ret;
@@ -246,6 +250,8 @@ static void dpu_mdss_destroy(struct drm_device *dev)
 	struct dpu_mdss *dpu_mdss = to_dpu_mdss(priv->mdss);
 	struct dss_module_power *mp = &dpu_mdss->mp;
 	int irq;
+
+	pr_info("DOUG: %s (drops interconnect votes)\n", __func__);
 
 	pm_runtime_suspend(dev->dev);
 	pm_runtime_disable(dev->dev);
@@ -292,6 +298,8 @@ int dpu_mdss_init(struct drm_device *dev)
 	ret = devm_add_action_or_reset(&pdev->dev, dpu_mdss_put_icc_path, dpu_mdss);
 	if (ret)
 		return ret;
+
+	pr_info("DOUG: %s\n", __func__);
 
 	/* Request right away to avoid broken pm_runtime setup downstream */
 	dpu_mdss_icc_request_bw(dpu_mdss, MIN_IB_BW);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56be9f98_eeaf1f53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-06-10T03:18:16Z",
+      "side": 1,
+      "message": "The new config was generated with:\n$ chromeos/scripts/kernelconfig olddefconfig",
+      "revId": "70dcf34e7739a1a9ef38b51f5dddf8b7a398aaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

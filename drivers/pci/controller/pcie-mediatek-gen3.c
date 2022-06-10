@@ -287,6 +287,8 @@ static int mtk_pcie_startup_port(struct mtk_pcie_port *port)
 	/* Set as RC mode */
 	val = readl_relaxed(port->base + PCIE_SETTING_REG);
 	val |= PCIE_RC_MODE;
+	/* Force to Gen1 */
+	val &= ~GENMASK(14, 12);
 	writel_relaxed(val, port->base + PCIE_SETTING_REG);
 
 	/* Set class code */

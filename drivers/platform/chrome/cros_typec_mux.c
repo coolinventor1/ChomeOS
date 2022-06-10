@@ -7,6 +7,8 @@
  */
 
 #include <linux/acpi.h>
+#include <linux/delay.h>
+#include <linux/jiffies.h>
 #include <linux/module.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
@@ -65,6 +67,40 @@ static int cros_typec_get_mux_state(unsigned long mode, struct typec_altmode *al
 	return ret;
 }
 
+static int cros_typec_send_clear_event(struct cros_typec_mux_data *mdata, int port_num,
+				       u32 events_mask)
+{
+	struct ec_params_typec_control req = {
+		.port = port_num,
+		.command = TYPEC_CONTROL_COMMAND_CLEAR_EVENTS,
+		.clear_events_mask = events_mask,
+	};
+
+	return cros_ec_command(mdata->ec, 0, EC_CMD_TYPEC_CONTROL, &req,
+			       sizeof(req), NULL, 0);
+}
+
+bool cros_typec_check_event(struct cros_typec_mux_data *mdata, int port_num, u32 mask)
+{
+	struct ec_response_typec_status resp;
+	struct ec_params_typec_status req = {
+		.port = port_num,
+	};
+	int ret;
+
+	ret = cros_ec_command(mdata->ec, 0, EC_CMD_TYPEC_STATUS, &req, sizeof(req),
+			      &resp, sizeof(resp));
+	if (ret < 0) {
+		dev_warn(mdata->dev, "EC_CMD_TYPEC_STATUS failed for port: %d\n", port_num);
+		return false;
+	}
+
+	if (resp.events & mask)
+		return true;
+
+	return false;
+}
+
 /*
  * The Chrome EC treats both mode-switches and retimers as "muxes" for the purposes of the
  * host command API. This common function configures and verifies the retimer/mode-switch
@@ -73,6 +109,8 @@ static int cros_typec_get_mux_state(unsigned long mode, struct typec_altmode *al
 static int cros_typec_configure_mux(struct cros_typec_mux_data *mdata, int port_num, int index,
 				    unsigned long mode, struct typec_altmode *alt)
 {
+	unsigned long end;
+	u32 event_mask;
 	u8 mux_state;
 	int ret;
 
@@ -81,8 +119,32 @@ static int cros_typec_configure_mux(struct cros_typec_mux_data *mdata, int port_
 		return ret;
 	mux_state = (u8)ret;
 
+	/* Clear any old mux set done event. */
+	if (index == 0)
+		event_mask = PD_STATUS_EVENT_MUX_0_SET_DONE;
+	else
+		event_mask = PD_STATUS_EVENT_MUX_1_SET_DONE;
+	ret = cros_typec_send_clear_event(mdata, port_num, event_mask);
+	if (ret < 0)
+		return ret;
+
 	/* Send the event */
-	return cros_typec_cmd_mux_set(mdata, port_num, index, mux_state);
+	ret = cros_typec_cmd_mux_set(mdata, port_num, index, mux_state);
+	if (ret < 0)
+		return ret;
+
+	/* Check for the mux set done event. */
+	end = jiffies + msecs_to_jiffies(200);
+	do {
+		if (cros_typec_check_event(mdata, port_num, event_mask))
+			return 0;
+
+		usleep_range(50, 100);
+	} while (time_before(jiffies, end));
+
+	dev_err(mdata->dev, "Timed out waiting for mux set done from EC.\n");
+
+	return -ETIMEDOUT;
 }
 
 static int

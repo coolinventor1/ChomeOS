@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952cbb2e_048f4684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-06-13T23:28:33Z",
+      "side": 1,
+      "message": "This bug has been on 5.15 for some time so I\u0027m inclined to wait for this to land FROMGIT.",
+      "revId": "3daa44b4833fd54518fe36f627522f82e25a14ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

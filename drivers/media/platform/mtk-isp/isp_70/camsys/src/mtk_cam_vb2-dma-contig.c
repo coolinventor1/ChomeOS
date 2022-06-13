@@ -267,5 +267,16 @@ void mtk_cam_vb2_sync_for_cpu(void *buf_priv)
 	dma_sync_sgtable_for_cpu(buf->dev, sgt, buf->dma_dir);
 }
 
+dma_addr_t mtk_cam_vb2_get_phy(void *buf_priv)
+{
+	struct mtk_cam_vb2_buf *buf = buf_priv;
+	struct sg_table *sgt = buf->dma_sgt;
+
+	if (!sgt)
+		return -1;
+
+	return sg_phys(sgt->sgl);
+}
+
 MODULE_DESCRIPTION("DMA-contig memory handling routines for mtk-cam videobuf2");
 MODULE_LICENSE("GPL");

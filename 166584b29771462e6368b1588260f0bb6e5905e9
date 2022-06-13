@@ -16,6 +16,24 @@
       "message": "Also, patches which are being applied to 5.10 also need to be applied to 5.15 (don\u0027t forget to use the same Change-Id, so Gerrit is aware it is the same patch)",
       "revId": "166584b29771462e6368b1588260f0bb6e5905e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a34d39f_80d30f5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-06-13T15:50:10Z",
+      "side": 1,
+      "message": "Sure. The 5.15 patch is here: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3703597",
+      "parentUuid": "3feaaa14_040bdba2",
+      "revId": "166584b29771462e6368b1588260f0bb6e5905e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

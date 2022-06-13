@@ -92,6 +92,8 @@ int cam_ringbuffer_init(struct cam_ringbuffer *rb,
 		return -EINVAL;
 	if (!entry_size || buffer_size / entry_size <= 1)
 		return -EINVAL;
+	if (buffer_size % entry_size)
+		return -EINVAL;
 
 	rb->head = 0;
 	rb->tail = 0;

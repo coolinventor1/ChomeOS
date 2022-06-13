@@ -18,6 +18,10 @@ static void ringbuffer_alloc(struct kunit *test)
 	ret = cam_ringbuffer_init(rb, PAGE_SIZE, PAGE_SIZE);
 	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
 
+	/* Buffer size is not a multiple of entry's */
+	ret = cam_ringbuffer_init(rb, 64 + 32, PAGE_SIZE);
+	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
+
 	ret = cam_ringbuffer_init(rb, 128, PAGE_SIZE);
 	KUNIT_EXPECT_EQ(test, ret, 0);
 

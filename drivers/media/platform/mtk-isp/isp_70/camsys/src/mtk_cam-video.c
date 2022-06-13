@@ -136,9 +136,7 @@ static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 static int mtk_cam_vb2_buf_init(struct vb2_buffer *vb)
 {
 	struct mtk_cam_video_device *node = mtk_cam_vbq_to_vdev(vb->vb2_queue);
-	struct device *dev = vb->vb2_queue->dev;
 	struct mtk_cam_buffer *buf;
-	dma_addr_t addr;
 
 	buf = mtk_cam_vb2_buf_to_dev_buf(vb);
 	buf->daddr = vb2_dma_contig_plane_dma_addr(vb, 0);
@@ -148,16 +146,7 @@ static int mtk_cam_vb2_buf_init(struct vb2_buffer *vb)
 	if (!node->desc.smem_alloc)
 		return 0;
 
-	buf = mtk_cam_vb2_buf_to_dev_buf(vb);
-	/* Use coherent address to get iova address */
-	addr = dma_map_resource(dev, buf->daddr, vb->planes[0].length,
-				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
-	if (dma_mapping_error(dev, addr)) {
-		dev_info(dev, "failed to map meta addr:%pad\n", &buf->daddr);
-		return -EFAULT;
-	}
-	buf->scp_addr = buf->daddr;
-	buf->daddr = addr;
+	buf->scp_addr = mtk_cam_vb2_get_phy(vb->planes[0].mem_priv);
 
 	return 0;
 }
@@ -275,7 +264,7 @@ static int mtk_cam_vb2_start_streaming(struct vb2_queue *vq,
 		return 0;
 
 	/* all enabled nodes are streaming, enable all subdevs */
-	ret = mtk_cam_ctx_stream_on(ctx);
+	ret = mtk_cam_ctx_stream_on(ctx, node);
 	if (ret)
 		goto fail_destroy_session;
 
@@ -289,7 +278,7 @@ fail_stop_ctx:
 	ctx->streaming_pipe &= ~(1 << node->uid.pipe_id);
 	cam->streaming_pipe &= ~(1 << node->uid.pipe_id);
 	mtk_cam_dev_req_cleanup(ctx, node->uid.pipe_id, VB2_BUF_STATE_QUEUED);
-	mtk_cam_stop_ctx(ctx, entity);
+	mtk_cam_stop_ctx(ctx, node);
 fail_return_buffer:
 	/* relese bufs by request */
 	return ret;
@@ -314,7 +303,7 @@ static void mtk_cam_vb2_stop_streaming(struct vb2_queue *vq)
 		node->desc.name, ctx->stream_id, node->desc.id, ctx->streaming_node_cnt);
 
 	if (ctx->streaming_node_cnt == ctx->enabled_node_cnt)
-		mtk_cam_ctx_stream_off(ctx);
+		mtk_cam_ctx_stream_off(ctx, node);
 
 	if (cam->streaming_pipe & (1 << node->uid.pipe_id)) {
 		/* NOTE: take multi-pipelines case into consideration     */
@@ -332,7 +321,7 @@ static void mtk_cam_vb2_stop_streaming(struct vb2_queue *vq)
 	if (ctx->streaming_node_cnt)
 		return;
 
-	mtk_cam_stop_ctx(ctx, &node->vdev.entity);
+	mtk_cam_stop_ctx(ctx, node);
 }
 
 int is_mtk_format(u32 pixelformat)
@@ -601,10 +590,11 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	case MTKCAM_IPI_RAW_META_STATS_CFG:
 		desc_id = node->desc.id-MTK_RAW_SINK_NUM;
 		meta_in = &frame_param->meta_inputs[desc_id];
-		meta_in->buf.ccd_fd = vb->planes[0].m.fd;
+		meta_in->buf.fd = vb->planes[0].m.fd;
 		/* vb->planes[0].bytesused; todo: vb2_q byteused is zero before stream on */
 		meta_in->buf.size = node->active_fmt.fmt.meta.buffersize;
 		meta_in->buf.iova = buf->daddr;
+		meta_in->buf.scp_addr = buf->scp_addr;
 		meta_in->uid.id = dma_port;
 		vaddr = vb2_plane_vaddr(vb, 0);
 		break;
@@ -614,9 +604,10 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 		pde_cfg = &cam->raw.pipelines[node->uid.pipe_id].pde_config;
 		desc_id = node->desc.id-MTK_RAW_META_OUT_BEGIN;
 		meta_out = &frame_param->meta_outputs[desc_id];
-		meta_out->buf.ccd_fd = vb->planes[0].m.fd;
+		meta_out->buf.fd = vb->planes[0].m.fd;
 		meta_out->buf.size = node->active_fmt.fmt.meta.buffersize;
 		meta_out->buf.iova = buf->daddr;
+		meta_out->buf.scp_addr = buf->scp_addr;
 		meta_out->uid.id = dma_port;
 		vaddr = vb2_plane_vaddr(vb, 0);
 		mtk_cam_set_meta_stats_info(dma_port, vaddr, pde_cfg);
@@ -647,22 +638,6 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 		break;
 	}
 
-}
-
-static void mtk_cam_vb2_buf_cleanup(struct vb2_buffer *vb)
-{
-	struct mtk_cam_video_device *node = mtk_cam_vbq_to_vdev(vb->vb2_queue);
-	struct mtk_cam_buffer *buf;
-	struct device *dev = vb->vb2_queue->dev;
-
-	if (!node->desc.smem_alloc)
-		return;
-
-	buf = mtk_cam_vb2_buf_to_dev_buf(vb);
-	dma_unmap_page_attrs(dev, buf->daddr,
-			     vb->planes[0].length,
-			     DMA_BIDIRECTIONAL,
-			     DMA_ATTR_SKIP_CPU_SYNC);
 }
 
 static void mtk_cam_vb2_request_complete(struct vb2_buffer *vb)
@@ -699,7 +674,6 @@ static const struct vb2_ops mtk_cam_vb2_ops = {
 	.buf_init = mtk_cam_vb2_buf_init,
 	.buf_prepare = mtk_cam_vb2_buf_prepare,
 	.buf_finish = mtk_cam_vb2_buf_finish,
-	.buf_cleanup = mtk_cam_vb2_buf_cleanup,
 
 	.start_streaming = mtk_cam_vb2_start_streaming,
 	.stop_streaming = mtk_cam_vb2_stop_streaming,
@@ -1388,50 +1362,48 @@ int mtk_cam_video_register(struct mtk_cam_video_device *video,
 
 	if (video->desc.smem_alloc) {
 		q->bidirectional = 1;
-		/* q->dev = cam->smem_dev; FIXME impl for real SCP */
-		q->dev = cam->dev;
-	} else {
-		if (video->uid.pipe_id >= MTKCAM_SUBDEV_CAMSV_START &&
-			video->uid.pipe_id < MTKCAM_SUBDEV_CAMSV_END) {
-			switch (video->uid.pipe_id) {
-			case MTKCAM_SUBDEV_CAMSV_0:
-			case MTKCAM_SUBDEV_CAMSV_1:
-			case MTKCAM_SUBDEV_CAMSV_4:
+	}
+
+	if (video->uid.pipe_id >= MTKCAM_SUBDEV_CAMSV_START &&
+		video->uid.pipe_id < MTKCAM_SUBDEV_CAMSV_END) {
+		switch (video->uid.pipe_id) {
+		case MTKCAM_SUBDEV_CAMSV_0:
+		case MTKCAM_SUBDEV_CAMSV_1:
+		case MTKCAM_SUBDEV_CAMSV_4:
 #ifdef ISP7_1
-			case MTKCAM_SUBDEV_CAMSV_5:
-		/*TODO: workaround for kernel panic
-			case MTKCAM_SUBDEV_CAMSV_8:
-			case MTKCAM_SUBDEV_CAMSV_9:
-			case MTKCAM_SUBDEV_CAMSV_12:
-			case MTKCAM_SUBDEV_CAMSV_13:
-		*/
+		case MTKCAM_SUBDEV_CAMSV_5:
+	/*TODO: workaround for kernel panic
+		case MTKCAM_SUBDEV_CAMSV_8:
+		case MTKCAM_SUBDEV_CAMSV_9:
+		case MTKCAM_SUBDEV_CAMSV_12:
+		case MTKCAM_SUBDEV_CAMSV_13:
+	*/
 #endif
-				q->dev = find_larb(&cam->larb, 13);
-				break;
-			default:
-				q->dev = find_larb(&cam->larb, 14);
-				break;
-			}
-		} else {
-			switch (video->desc.id) {
-			case MTK_RAW_YUVO_1_OUT:
-			case MTK_RAW_YUVO_2_OUT:
-			case MTK_RAW_YUVO_3_OUT:
-			case MTK_RAW_YUVO_4_OUT:
-			case MTK_RAW_YUVO_5_OUT:
-			case MTK_RAW_DRZS4NO_1_OUT:
-			case MTK_RAW_DRZS4NO_2_OUT:
-			case MTK_RAW_DRZS4NO_3_OUT:
-			case MTK_RAW_RZH1N2TO_1_OUT:
-			case MTK_RAW_RZH1N2TO_2_OUT:
-			case MTK_RAW_RZH1N2TO_3_OUT:
-				/* should have a better implementation here */
-				q->dev = cam->raw.yuvs[0];
-				break;
-			default:
-				q->dev = cam->raw.devs[0];
-				break;
-			}
+			q->dev = find_larb(&cam->larb, 13);
+			break;
+		default:
+			q->dev = find_larb(&cam->larb, 14);
+			break;
+		}
+	} else {
+		switch (video->desc.id) {
+		case MTK_RAW_YUVO_1_OUT:
+		case MTK_RAW_YUVO_2_OUT:
+		case MTK_RAW_YUVO_3_OUT:
+		case MTK_RAW_YUVO_4_OUT:
+		case MTK_RAW_YUVO_5_OUT:
+		case MTK_RAW_DRZS4NO_1_OUT:
+		case MTK_RAW_DRZS4NO_2_OUT:
+		case MTK_RAW_DRZS4NO_3_OUT:
+		case MTK_RAW_RZH1N2TO_1_OUT:
+		case MTK_RAW_RZH1N2TO_2_OUT:
+		case MTK_RAW_RZH1N2TO_3_OUT:
+			/* should have a better implementation here */
+			q->dev = cam->raw.yuvs[0];
+			break;
+		default:
+			q->dev = cam->raw.devs[0];
+			break;
 		}
 	}
 

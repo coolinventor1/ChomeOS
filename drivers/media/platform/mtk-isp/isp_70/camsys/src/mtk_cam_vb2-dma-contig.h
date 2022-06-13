@@ -12,5 +12,6 @@ extern const struct vb2_mem_ops mtk_cam_dma_contig_memops;
 
 void mtk_cam_vb2_sync_for_device(void *buf_priv);
 void mtk_cam_vb2_sync_for_cpu(void *buf_priv);
+dma_addr_t mtk_cam_vb2_get_phy(void *buf_priv);
 
 #endif /*__MTK_CAM_VB2_DMA_CONTIG_H*/

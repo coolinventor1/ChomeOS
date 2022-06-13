@@ -68,6 +68,24 @@
       "parentUuid": "35ad881c_c3aecbd7",
       "revId": "2f824b570303d7879ba49fa4cd48ec34fcbb936a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf29aa1_08b12683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-06-13T15:45:31Z",
+      "side": 1,
+      "message": "Ah thanks. I see there\u0027s even a v3 here:\nhttps://patchwork.freedesktop.org/patch/489255/?series\u003d104541\u0026rev\u003d4\n\nIt looks like v2 got an Acked-by from Wayne, though you didn\u0027t pick it up for v3. Can we update this CL to be the latest version?",
+      "parentUuid": "edc615b1_063bf1bb",
+      "revId": "2f824b570303d7879ba49fa4cd48ec34fcbb936a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c58399_3f466457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2022-06-13T21:45:12Z",
+      "side": 1,
+      "message": "Do you have a way to test that the bug is fixed? Did the bug come with a reproduction case?",
+      "revId": "d84ef034b63aea210b39a5f7c631355c1fd2981d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

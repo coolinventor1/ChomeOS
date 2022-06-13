@@ -50,6 +50,24 @@
       "message": "It seemed like there were changes requested by upstream. William, are you planning to send another spin of this? ",
       "revId": "2f824b570303d7879ba49fa4cd48ec34fcbb936a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc615b1_063bf1bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431657
+      },
+      "writtenOn": "2022-06-13T04:39:31Z",
+      "side": 1,
+      "message": "Hi Evan  Yes.  I just made the changes to the patch and submitted the revised version to upstream for review.  Here is the link for your reference.\n\nhttps://patchwork.freedesktop.org/series/104541/#rev3",
+      "parentUuid": "35ad881c_c3aecbd7",
+      "revId": "2f824b570303d7879ba49fa4cd48ec34fcbb936a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

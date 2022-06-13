@@ -136,7 +136,8 @@ static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 static int mtk_cam_vb2_buf_init(struct vb2_buffer *vb)
 {
 	struct mtk_cam_video_device *node = mtk_cam_vbq_to_vdev(vb->vb2_queue);
-	struct device *dev = vb->vb2_queue->dev;
+	struct mtk_cam_device *cam = vb2_get_drv_priv(vb->vb2_queue);
+	struct device *dev;
 	struct mtk_cam_buffer *buf;
 	dma_addr_t addr;
 
@@ -147,6 +148,42 @@ static int mtk_cam_vb2_buf_init(struct vb2_buffer *vb)
 	/* SCP address is only valid for meta input buffer */
 	if (!node->desc.smem_alloc)
 		return 0;
+	if (node->uid.pipe_id >= MTKCAM_SUBDEV_CAMSV_START &&
+		node->uid.pipe_id < MTKCAM_SUBDEV_CAMSV_END) {
+		switch (node->uid.pipe_id) {
+		case MTKCAM_SUBDEV_CAMSV_0:
+		case MTKCAM_SUBDEV_CAMSV_1:
+		case MTKCAM_SUBDEV_CAMSV_4:
+#ifdef ISP7_1
+		case MTKCAM_SUBDEV_CAMSV_5:
+#endif
+			dev = find_larb(&cam->larb, 13);
+			break;
+		default:
+			dev = find_larb(&cam->larb, 14);
+			break;
+		}
+	} else {
+		switch (node->desc.id) {
+		case MTK_RAW_YUVO_1_OUT:
+		case MTK_RAW_YUVO_2_OUT:
+		case MTK_RAW_YUVO_3_OUT:
+		case MTK_RAW_YUVO_4_OUT:
+		case MTK_RAW_YUVO_5_OUT:
+		case MTK_RAW_DRZS4NO_1_OUT:
+		case MTK_RAW_DRZS4NO_2_OUT:
+		case MTK_RAW_DRZS4NO_3_OUT:
+		case MTK_RAW_RZH1N2TO_1_OUT:
+		case MTK_RAW_RZH1N2TO_2_OUT:
+		case MTK_RAW_RZH1N2TO_3_OUT:
+			/* should have a better implementation here */
+			dev = cam->raw.yuvs[0];
+			break;
+		default:
+			dev = cam->raw.devs[0];
+			break;
+		}
+	}
 
 	buf = mtk_cam_vb2_buf_to_dev_buf(vb);
 	/* Use coherent address to get iova address */
@@ -289,7 +326,7 @@ fail_stop_ctx:
 	ctx->streaming_pipe &= ~(1 << node->uid.pipe_id);
 	cam->streaming_pipe &= ~(1 << node->uid.pipe_id);
 	mtk_cam_dev_req_cleanup(ctx, node->uid.pipe_id, VB2_BUF_STATE_QUEUED);
-	mtk_cam_stop_ctx(ctx, entity);
+	mtk_cam_stop_ctx(ctx, node);
 fail_return_buffer:
 	/* relese bufs by request */
 	return ret;
@@ -332,7 +369,7 @@ static void mtk_cam_vb2_stop_streaming(struct vb2_queue *vq)
 	if (ctx->streaming_node_cnt)
 		return;
 
-	mtk_cam_stop_ctx(ctx, &node->vdev.entity);
+	mtk_cam_stop_ctx(ctx, node);
 }
 
 int is_mtk_format(u32 pixelformat)
@@ -601,7 +638,7 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	case MTKCAM_IPI_RAW_META_STATS_CFG:
 		desc_id = node->desc.id-MTK_RAW_SINK_NUM;
 		meta_in = &frame_param->meta_inputs[desc_id];
-		meta_in->buf.ccd_fd = vb->planes[0].m.fd;
+		meta_in->buf.fd = vb->planes[0].m.fd;
 		/* vb->planes[0].bytesused; todo: vb2_q byteused is zero before stream on */
 		meta_in->buf.size = node->active_fmt.fmt.meta.buffersize;
 		meta_in->buf.iova = buf->daddr;
@@ -614,7 +651,7 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 		pde_cfg = &cam->raw.pipelines[node->uid.pipe_id].pde_config;
 		desc_id = node->desc.id-MTK_RAW_META_OUT_BEGIN;
 		meta_out = &frame_param->meta_outputs[desc_id];
-		meta_out->buf.ccd_fd = vb->planes[0].m.fd;
+		meta_out->buf.fd = vb->planes[0].m.fd;
 		meta_out->buf.size = node->active_fmt.fmt.meta.buffersize;
 		meta_out->buf.iova = buf->daddr;
 		meta_out->uid.id = dma_port;
@@ -1388,8 +1425,7 @@ int mtk_cam_video_register(struct mtk_cam_video_device *video,
 
 	if (video->desc.smem_alloc) {
 		q->bidirectional = 1;
-		/* q->dev = cam->smem_dev; FIXME impl for real SCP */
-		q->dev = cam->dev;
+		q->dev = cam->smem_dev;
 	} else {
 		if (video->uid.pipe_id >= MTKCAM_SUBDEV_CAMSV_START &&
 			video->uid.pipe_id < MTKCAM_SUBDEV_CAMSV_END) {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c0cffe_b0739e19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2022-06-13T16:39:18Z",
+      "side": 1,
+      "message": "Could you add a message what the reland changes are? I see that the formula is changed, but it\u0027d be useful to describe why the previous one didn\u0027t work and why the new one works better.",
+      "revId": "af3c000631d2802a28b19cec8bae779580eba617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

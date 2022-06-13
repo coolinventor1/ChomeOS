@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "16de488d_832a335a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-13T14:43:17Z",
+      "side": 1,
+      "message": "Yes, this CL needs to be ported to all kernel versions. I\u0027ll update the description to reflect that.",
+      "parentUuid": "dd16dc0c_5698a2c4",
+      "range": {
+        "startLine": 18,
+        "startChar": 31,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "4cda02caef29184ae1abc12839ec8a9132d5b254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "974e621b_c06f6431",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

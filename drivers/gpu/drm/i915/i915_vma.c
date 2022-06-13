@@ -471,8 +471,7 @@ void __iomem *i915_vma_pin_iomap(struct i915_vma *vma)
 						vma->node.size);
 		else {
 			ptr = (void __iomem *)
-				i915_gem_object_pin_map_unlocked(vma->obj,
-								I915_MAP_WC);
+				i915_gem_object_pin_map(vma->obj, I915_MAP_WC);
 			if (IS_ERR(ptr)) {
 				err = PTR_ERR(ptr);
 				goto err;

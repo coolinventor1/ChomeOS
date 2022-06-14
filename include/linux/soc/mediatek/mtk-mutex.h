@@ -20,6 +20,8 @@ enum mtk_mutex_mod_index {
 	MUTEX_MOD_IDX_MDP_WDMA,
 	MUTEX_MOD_IDX_MDP_AAL0,
 	MUTEX_MOD_IDX_MDP_CCORR0,
+	MUTEX_MOD_IDX_MDP_HDR0,
+	MUTEX_MOD_IDX_MDP_COLOR0,
 
 	MUTEX_MOD_IDX_MAX		/* ALWAYS keep at the end */
 };
@@ -48,7 +50,6 @@ int mtk_mutex_write_mod(struct mtk_mutex *mutex,
 			enum mtk_mutex_mod_index idx,
 			bool clear);
 int mtk_mutex_write_sof(struct mtk_mutex *mutex,
-			enum mtk_mutex_sof_index idx,
-			bool clear);
+			enum mtk_mutex_sof_index idx);
 
 #endif /* MTK_MUTEX_H */

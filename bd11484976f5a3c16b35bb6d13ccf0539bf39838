@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b971c75b_b3f75f9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-06-14T09:50:44Z",
+      "side": 1,
+      "message": "Hi Google, could you trigger the merge if you think the CL is ok to go, thanks",
+      "revId": "bd11484976f5a3c16b35bb6d13ccf0539bf39838",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

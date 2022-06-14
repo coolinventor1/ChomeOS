@@ -16,6 +16,24 @@
       "message": "Do you have a way to test that the bug is fixed? Did the bug come with a reproduction case?",
       "revId": "d84ef034b63aea210b39a5f7c631355c1fd2981d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d964108b_c84ede69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-06-14T16:07:46Z",
+      "side": 1,
+      "message": "This bug didn\u0027t come from a production case, but the decoder especially is easy to test using a CL like this: https://chromium-review.googlesource.com/c/chromium/src/+/3702951\n\nThe expected behavior is the ioctl call fails with EINVAL, but what we see before this change is that the decoding occurs as normal. The buffer overrun is only on the encoder side, because the decoder doesn\u0027t respect |data_offset| yet, but we can see that the ioctl call succeeds when it shouldn\u0027t.",
+      "parentUuid": "f7c58399_3f466457",
+      "revId": "d84ef034b63aea210b39a5f7c631355c1fd2981d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

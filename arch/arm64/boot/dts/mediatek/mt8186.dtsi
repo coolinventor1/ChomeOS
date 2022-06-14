@@ -2163,6 +2163,15 @@
 				     <&gce 0x14020000 SUBSYS_1402XXXX>,
 				     <&gce 0x15020000 SUBSYS_1502XXXX>,
 				     <&gce 0x1b003000 SUBSYS_1B00XXXX>;
+			mediatek,gce-events = <CMDQ_EVENT_MDP_RDMA0_SOF>,
+					 <CMDQ_EVENT_MDP_RDMA0_FRAME_DONE>,
+					 <CMDQ_EVENT_MDP_RSZ0_SOF>,
+					 <CMDQ_EVENT_MDP_RSZ1_SOF>,
+					 <CMDQ_EVENT_MDP_TDSHP0_SOF>,
+					 <CMDQ_EVENT_MDP_WROT0_SOF>,
+					 <CMDQ_EVENT_MDP_WROT0_FRAME_DONE>,
+					 <CMDQ_EVENT_MDP_WROT1_SOF>,
+					 <CMDQ_EVENT_MDP_WROT1_FRAME_DONE>;
 			gce-event-names = "rdma0_sof",
 					  "rdma1_sof",
 					  "rsz0_sof",

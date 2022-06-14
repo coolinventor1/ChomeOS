@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2ede0f_9d9f77f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-14T14:21:53Z",
+      "side": 1,
+      "message": "Is this patch going to be sent upstream ? If not, what is the reason ?\n",
+      "revId": "94ab7a1ab65e28715bc98d9a811ba0e1d8438159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

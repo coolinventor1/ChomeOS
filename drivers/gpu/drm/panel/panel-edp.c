@@ -913,6 +913,9 @@ static void panel_edp_shutdown(struct device *dev)
 
 	drm_panel_disable(&panel->base);
 	drm_panel_unprepare(&panel->base);
+
+	/* make sure gpio and regulator and turned off */
+	pm_runtime_force_suspend(dev);
 }
 
 static const struct display_timing auo_b101ean01_timing = {

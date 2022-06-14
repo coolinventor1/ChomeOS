@@ -711,7 +711,14 @@ static int dwc3_qcom_of_register_core(struct platform_device *pdev)
 	}
 
 	qcom->dwc3 = of_find_device_by_node(dwc3_np);
-	if (!qcom->dwc3) {
+	if (qcom->dwc3) {
+		device_link_add(dev, &qcom->dwc3->dev,
+				DL_FLAG_AUTOREMOVE_CONSUMER | DL_FLAG_AUTOPROBE_CONSUMER);
+		if (qcom->dwc3->dev.links.status != DL_DEV_DRIVER_BOUND) {
+			dev_err(dev, "DBG: dwc3 core not probed yet, DEFERRING!!!\n");
+			ret = -EPROBE_DEFER;
+		}
+	} else {
 		ret = -ENODEV;
 		dev_err(dev, "failed to get dwc3 platform device\n");
 	}

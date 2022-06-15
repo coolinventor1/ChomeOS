@@ -16,6 +16,24 @@
       "message": "I am not sure but this may create memory leak. Ref: https://manpages.debian.org/testing/linux-manual-4.8/kobject_add.9.en.html\n\nThere are many of such `kfree` after `kobject_init_and_add` failed in this file.",
       "revId": "974736c0e271d3d2e673fd05df32a753eb704c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0fa6442_c0a6e28a",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2022-06-15T09:47:16Z",
+      "side": 1,
+      "message": "Uploaded fixed version, although that required to update some further CLs due to conflicts and thus CR+1 was removed from them.",
+      "parentUuid": "ff0bef5e_b3306533",
+      "revId": "974736c0e271d3d2e673fd05df32a753eb704c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

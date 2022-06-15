@@ -34,6 +34,24 @@
       "parentUuid": "ff0bef5e_b3306533",
       "revId": "974736c0e271d3d2e673fd05df32a753eb704c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b914d5ae_b3707ee5",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-06-15T11:35:23Z",
+      "side": 1,
+      "message": "You\u0027re right, Terry. And there are 3 occurrences of problems here - one per mod, ppl and path. In every case kobject_put() should have been used in favor of kfree().\n\nProvided v2 to Lukasz to address the problem.",
+      "parentUuid": "ff0bef5e_b3306533",
+      "revId": "974736c0e271d3d2e673fd05df32a753eb704c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

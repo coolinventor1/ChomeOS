@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec22d18_34842414",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-15T12:51:56Z",
+      "side": 1,
+      "message": "nit: move the \"Only supports\" comment here..",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1198b506_5b14d975",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-15T12:51:56Z",
+      "side": 1,
+      "message": "\u0026\u0026 !next_compound",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f636e9_47d04e3a",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-15T12:51:56Z",
+      "side": 1,
+      "message": "just realised that you always set -\u003eget_array with the def if unset, so no need to check here.",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f57aacbd_948824c4",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-15T12:51:56Z",
+      "side": 1,
+      "message": "WARN if size % 8",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8035fa8_c1a12a6b",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-15T12:51:56Z",
+      "side": 1,
+      "message": "you need to handle the compound controls here specially....",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10f2c00_77621d89",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-15T12:51:56Z",
+      "side": 1,
+      "message": "handle the case here for compound. I think you simply return a 0 in val",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d07e52e4_bc537bcb",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-15T12:51:56Z",
+      "side": 1,
+      "message": "ditto:",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e182412a_1c250a6a",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-15T12:51:56Z",
+      "side": 1,
+      "message": "Just realised this is always set, because we set the default implementation if none is provided. so we can remove this",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0439bd_8fb02be0",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-15T12:51:56Z",
+      "side": 1,
+      "message": "Upsy, I think there is a bug here.... (not in your code, but upstream).\n\nThis does not support entity controls... will follow up.",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b71dc0_bffdcdf7",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2394,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-15T12:51:56Z",
+      "side": 1,
+      "message": "only set get/set for standard and get_array/set_array for compound.\n\nAlso check at the end that get/set is not set for compound and that get_arrary/set_array is not set for standard.",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

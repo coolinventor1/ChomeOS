@@ -16,6 +16,23 @@
       "message": "Results in regression on NVME devices",
       "revId": "f9072679c1fa31dac3f6f2ee284312688e621a5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e03a8da6_981b5d66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-15T20:46:41Z",
+      "side": 1,
+      "message": "v4.14.y is not affected by the problem with NVME",
+      "revId": "f9072679c1fa31dac3f6f2ee284312688e621a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4d12d6_1d66f8bf",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam-pool.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2022-06-15T03:17:02Z",
+      "side": 1,
+      "message": "/* Test the addr if it is the reserved one. */\n{\nstruct iommu_domain *dom \u003d iommu_get_domain_for_dev(dev);\nphys_addr_t pa;\n\nif (!dom) {\ndev_err(dev, \"Not attach to iommu\\n\");\nreturn 0;\n}\npa \u003d iommu_iova_to_phys(dom, addr);\ndev_info(dev, \"iommu get pa %pa\\n\", \u0026pa); // the pa must be the one you reserved.\n}",
+      "revId": "63c43a053e4f11ea64be0edd9e39deabb61c90e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12f536a_70f555b0",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam-pool.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2022-06-15T03:17:02Z",
+      "side": 1,
+      "message": "Why do you need this?\n\nthe \"addr\" in line 42 is already dma_addr_t（iova).",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "63c43a053e4f11ea64be0edd9e39deabb61c90e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -46,6 +46,13 @@
 static struct vfsmount *balloon_mnt;
 #endif
 
+u64 STEP2_ELAPSED_TIME;
+u64 STEP3_ELAPSED_TIME;
+u64 STEP5_ELAPSED_TIME;
+u64 STEP6_ELAPSED_TIME;
+int NUM_PAGES;
+char* OPERATION;
+
 enum virtio_balloon_vq {
 	VIRTIO_BALLOON_VQ_INFLATE,
 	VIRTIO_BALLOON_VQ_DEFLATE,
@@ -214,6 +221,9 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 	unsigned num_pfns;
 	struct page *page;
 	LIST_HEAD(pages);
+	u64 start, end;
+
+	start = ktime_get_boottime_ns();
 
 	/* We can only do one array worth at a time. */
 	num = min(num, ARRAY_SIZE(vb->pfns));
@@ -249,6 +259,9 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 		vb->num_pfns += VIRTIO_BALLOON_PAGES_PER_PAGE;
 	}
 
+	end = ktime_get_boottime_ns();
+	STEP3_ELAPSED_TIME = end - start;
+
 	num_allocated_pages = vb->num_pfns;
 	/* Did we get any? */
 	if (vb->num_pfns != 0)
@@ -278,7 +291,9 @@ static unsigned leak_balloon(struct virtio_balloon *vb, size_t num)
 	struct page *page;
 	struct balloon_dev_info *vb_dev_info = &vb->vb_dev_info;
 	LIST_HEAD(pages);
-
+	u64 start, end;
+	start = ktime_get_boottime_ns();
+	
 	/* We can only do one array worth at a time. */
 	num = min(num, ARRAY_SIZE(vb->pfns));
 
@@ -295,6 +310,9 @@ static unsigned leak_balloon(struct virtio_balloon *vb, size_t num)
 		vb->num_pages -= VIRTIO_BALLOON_PAGES_PER_PAGE;
 	}
 
+	end = ktime_get_boottime_ns();
+	STEP3_ELAPSED_TIME = end - start;
+
 	num_freed_pages = vb->num_pfns;
 	/*
 	 * Note that if
@@ -303,8 +321,12 @@ static unsigned leak_balloon(struct virtio_balloon *vb, size_t num)
 	 */
 	if (vb->num_pfns != 0)
 		tell_host(vb, vb->deflate_vq);
+	start = ktime_get_boottime_ns();
 	release_pages_balloon(vb, &pages);
 	mutex_unlock(&vb->balloon_lock);
+	end = ktime_get_boottime_ns();
+	STEP5_ELAPSED_TIME = end - start;
+
 	return num_freed_pages;
 }
 
@@ -325,7 +347,6 @@ static unsigned int update_balloon_stats(struct virtio_balloon *vb)
 	unsigned int idx = 0;
 	long available;
 	unsigned long caches;
-
 	all_vm_events(events);
 	si_meminfo(&i);
 
@@ -358,6 +379,15 @@ static unsigned int update_balloon_stats(struct virtio_balloon *vb)
 	return idx;
 }
 
+void print_measurements(void) {
+	printk("%s: %d pages", OPERATION, NUM_PAGES);
+	printk("step2: %lluns", STEP2_ELAPSED_TIME);
+	printk("step3: %lluns", STEP3_ELAPSED_TIME);
+	printk("step5: %lluns", STEP5_ELAPSED_TIME);
+	printk("step6: %lluns", STEP6_ELAPSED_TIME);
+	printk("=====================");
+}
+
 /*
  * While most virtqueues communicate guest-initiated requests to the hypervisor,
  * the stats queue operates in reverse.  The driver initializes the virtqueue
@@ -375,6 +405,7 @@ static void stats_request(struct virtqueue *vq)
 	if (!vb->stop_update)
 		queue_work(system_freezable_wq, &vb->update_balloon_stats_work);
 	spin_unlock(&vb->stop_update_lock);
+	print_measurements();
 }
 
 static void stats_handle_request(struct virtio_balloon *vb)
@@ -403,6 +434,7 @@ static inline s64 towards_target(struct virtio_balloon *vb)
 			&num_pages);
 
 	target = num_pages;
+
 	return target - vb->num_pages;
 }
 
@@ -476,19 +508,35 @@ static void update_balloon_size_func(struct work_struct *work)
 {
 	struct virtio_balloon *vb;
 	s64 diff;
+	u64 start, end;
 
+	start = ktime_get_boottime_ns();
 	vb = container_of(work, struct virtio_balloon,
 			  update_balloon_size_work);
 	diff = towards_target(vb);
 
-	if (!diff)
+	if (!diff) {
+		printk("diff is zero");
 		return;
+	}
+	end = ktime_get_boottime_ns();
+	STEP2_ELAPSED_TIME = end - start;
 
-	if (diff > 0)
+	if (diff > 0) {
+		NUM_PAGES = diff;
+		OPERATION = "inflate";
 		diff -= fill_balloon(vb, diff);
-	else
+	}
+	else {
+		NUM_PAGES = -diff;
+		OPERATION = "deflate";
 		diff += leak_balloon(vb, -diff);
+	}
+
+	start = ktime_get_boottime_ns();
 	update_balloon_size(vb);
+	end = ktime_get_boottime_ns();
+	STEP6_ELAPSED_TIME = ktime_get_boottime_ns();
 
 	if (diff)
 		queue_work(system_freezable_wq, work);

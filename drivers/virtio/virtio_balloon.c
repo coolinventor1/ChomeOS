@@ -46,6 +46,13 @@
 static struct vfsmount *balloon_mnt;
 #endif
 
+u64 STEP2_ELAPSED_TIME;
+u64 STEP3_ELAPSED_TIME;
+u64 STEP5_ELAPSED_TIME;
+u64 STEP6_ELAPSED_TIME;
+int NUM_PAGES;
+int TIMES;
+
 enum virtio_balloon_vq {
 	VIRTIO_BALLOON_VQ_INFLATE,
 	VIRTIO_BALLOON_VQ_DEFLATE,
@@ -272,6 +279,9 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 	struct page *page;
 	bool out_of_puff = false;
 	LIST_HEAD(pages);
+	u64 start;
+
+	start = ktime_get_boottime_ns();
 
 	/* We can only do one array worth at a time. */
 	num = min(num, ARRAY_SIZE(vb->pfns));
@@ -301,6 +311,8 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 			adjust_managed_page_count(page, -1);
 		vb->num_pfns += VIRTIO_BALLOON_PAGES_PER_PAGE;
 	}
+
+	STEP3_ELAPSED_TIME += ktime_get_boottime_ns() - start;
 
 	num_allocated_pages = vb->num_pfns;
 	/* Did we get any? */
@@ -352,6 +364,7 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 	size_t num;
 	s64 diff;
 	LIST_HEAD(pages);
+	u64 start;
 
 	switch (reason) {
 	case LEAK_REASON_REMOVE:
@@ -368,6 +381,8 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 		break;
 	}
 
+	start = ktime_get_boottime_ns();
+
 	/* We can only do one array worth at a time. */
 	num = min(num, ARRAY_SIZE(vb->pfns));
 	/* We can't release more pages than taken */
@@ -383,6 +398,8 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 		vb->num_pages -= VIRTIO_BALLOON_PAGES_PER_PAGE;
 	}
 
+	STEP3_ELAPSED_TIME += ktime_get_boottime_ns() - start;
+
 	num_freed_pages = vb->num_pfns;
 	/*
 	 * Note that if
@@ -391,8 +408,10 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 	 */
 	if (vb->num_pfns != 0)
 		tell_host_pfns(vb, vb->deflate_vq);
+	start = ktime_get_boottime_ns();
 	update_balloon_size(vb);
 	release_pages_balloon(vb, &pages);
+	STEP5_ELAPSED_TIME += ktime_get_boottime_ns() - start;
 	return num_freed_pages;
 }
 
@@ -456,6 +475,26 @@ static unsigned int update_balloon_stats(struct virtio_balloon *vb,
 				pages_to_bytes(available));
 	update_stat(vb, stats, idx++, VIRTIO_BALLOON_S_CACHES,
 				pages_to_bytes(caches));
+
+	update_stat(vb, stats, idx++, VIRTIO_BALLOON_MEASUREMENT_PAGES,
+				NUM_PAGES);
+	update_stat(vb, stats, idx++, VIRTIO_BALLOON_MEASUREMENT_TIMES,
+				TIMES);
+	update_stat(vb, stats, idx++, VIRTIO_BALLOON_MEASUREMENT_STEP2,
+				STEP2_ELAPSED_TIME);
+	update_stat(vb, stats, idx++, VIRTIO_BALLOON_MEASUREMENT_STEP3,
+				STEP3_ELAPSED_TIME);
+	update_stat(vb, stats, idx++, VIRTIO_BALLOON_MEASUREMENT_STEP5,
+				STEP5_ELAPSED_TIME);
+	update_stat(vb, stats, idx++, VIRTIO_BALLOON_MEASUREMENT_STEP6,
+				STEP6_ELAPSED_TIME);
+	
+	NUM_PAGES = 0;
+	TIMES = 0;
+	STEP2_ELAPSED_TIME = 0;
+	STEP3_ELAPSED_TIME = 0;
+	STEP5_ELAPSED_TIME = 0;
+	STEP6_ELAPSED_TIME = 0;
 
 	return idx;
 }
@@ -570,18 +609,31 @@ static void update_balloon_size_func(struct work_struct *work)
 {
 	struct virtio_balloon *vb;
 	s64 diff;
+	u64 start;
 
+	TIMES++;
+	start = ktime_get_boottime_ns();
 	vb = container_of(work, struct virtio_balloon,
 			  update_balloon_size_work);
 	diff = towards_target(vb);
 
-	if (!diff)
+	if (!diff) {
 		return;
+	}
+	STEP2_ELAPSED_TIME += ktime_get_boottime_ns() - start;
 
-	if (diff > 0)
+	if (diff > 0) {
+		NUM_PAGES += diff;
 		diff -= fill_balloon(vb, diff);
-	else
+	}
+	else {
+		NUM_PAGES += -diff;
 		diff += leak_balloon(vb, LEAK_REASON_DEFLATE);
+	}
+
+	start = ktime_get_boottime_ns();
+	update_balloon_size(vb);
+	STEP6_ELAPSED_TIME += ktime_get_boottime_ns() - start;
 
 	if (diff)
 		queue_work(system_freezable_wq, work);

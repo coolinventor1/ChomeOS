@@ -64,7 +64,7 @@
  * 1 cycle = 6.41ns
  * instruction time out 2^22*2*6.41ns = 53ms
  */
-#define CMDQ_INSTN_TIMEOUT_CYCLES	22
+#define CMDQ_INSTN_TIMEOUT_CYCLES	27
 
 struct cmdq_thread {
 	struct mbox_chan	*chan;

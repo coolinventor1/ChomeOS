@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7accb18_4c32daf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-06-15T08:42:21Z",
+      "side": 1,
+      "message": "Sync patch from linux/master about snd_soc_card_jack_new().",
+      "revId": "8a7aea5b947f7140b4f66903c2e7463aaa0007a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

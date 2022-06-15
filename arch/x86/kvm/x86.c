@@ -2208,6 +2208,7 @@ static bool kvm_get_walltime_and_clockread(struct timespec64 *ts,
 }
 #endif
 
+// hikalium: !!!!!!
 /*
  *
  * Assuming a stable TSC across physical CPUS, and a stable TSC
@@ -2216,7 +2217,7 @@ static bool kvm_get_walltime_and_clockread(struct timespec64 *ts,
  * CPUs at the next numbered event.
  *
  * "timespecX" represents host monotonic time. "tscX" represents
- * RDTSC value.
+ * host's RDTSC value.
  *
  * 		VCPU0 on CPU0		|	VCPU1 on CPU1
  *
@@ -2263,6 +2264,9 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
 	 * If the host uses TSC clock, then passthrough TSC as stable
 	 * to the guest.
 	 */
+	// hikalium: ah, so if TSC goes back, TSC is not considered as "master"...
+	// read out master clock values
+	// host_tsc_clocksource will be true if the host uses tsc as a clocksource. -> 
 	host_tsc_clocksource = kvm_get_time_and_clockread(
 					&ka->master_kernel_ns,
 					&ka->master_cycle_now);
@@ -2270,6 +2274,8 @@ static void pvclock_update_vm_gtod_copy(struct kvm *kvm)
 	ka->use_master_clock = host_tsc_clocksource && vcpus_matched
 				&& !ka->backwards_tsc_observed
 				&& !ka->boot_vcpu_runs_old_kvmclock;
+
+	//pr_notice("hikalium: ka->use_master_clock = %d\n", ka->use_master_clock);
 
 	if (ka->use_master_clock)
 		atomic_set(&kvm_guest_has_master_clock, 1);
@@ -2353,6 +2359,7 @@ u64 get_kvmclock_ns(struct kvm *kvm)
 	return ret;
 }
 
+// hikalium: this is the update
 static void kvm_setup_pvclock_page(struct kvm_vcpu *v)
 {
 	struct kvm_vcpu_arch *vcpu = &v->arch;
@@ -2410,6 +2417,7 @@ static void kvm_setup_pvclock_page(struct kvm_vcpu *v)
 				sizeof(vcpu->hv_clock.version));
 }
 
+// hikalium
 static int kvm_guest_time_update(struct kvm_vcpu *v)
 {
 	unsigned long flags, tgt_tsc_khz;
@@ -2422,6 +2430,8 @@ static int kvm_guest_time_update(struct kvm_vcpu *v)
 
 	kernel_ns = 0;
 	host_tsc = 0;
+
+	//pr_notice("hikalium: kvm_guest_time_update\n");
 
 	/*
 	 * If the host uses TSC clock, then passthrough TSC as stable
@@ -2489,6 +2499,7 @@ static int kvm_guest_time_update(struct kvm_vcpu *v)
 
 	/* If the host uses TSC clocksource, then it is stable */
 	pvclock_flags = 0;
+	// hikalium: so PVCLOCK_TSC_STABLE_BIT is not set in eve
 	if (use_master_clock)
 		pvclock_flags |= PVCLOCK_TSC_STABLE_BIT;
 
@@ -2496,6 +2507,7 @@ static int kvm_guest_time_update(struct kvm_vcpu *v)
 
 	if (vcpu->pv_time_enabled)
 		kvm_setup_pvclock_page(v);
+	// hikalium: this is hyper-v specific so can be ignored
 	if (v == kvm_get_vcpu(v->kvm, 0))
 		kvm_hv_setup_tsc_page(v->kvm, &vcpu->hv_clock);
 	return 0;
@@ -3584,6 +3596,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
 		kvm_make_request(KVM_REQ_CLOCK_UPDATE, vcpu);
 	}
 
+	// hikalium: TSC related thing in kvm_arch_vcpu_load!!!
 	if (unlikely(vcpu->cpu != cpu) || kvm_check_tsc_unstable()) {
 		s64 tsc_delta = !vcpu->arch.last_host_tsc ? 0 :
 				rdtsc() - vcpu->arch.last_host_tsc;
@@ -3605,6 +3618,9 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
 		 * kvmclock on vcpu->cpu migration
 		 */
 		if (!vcpu->kvm->arch.use_master_clock || vcpu->cpu == -1)
+			// HERE!!!!
+			// this will be used when backwards TSC...
+			// hikalium: this will invoke KVM_REQ_CLOCK_UPDATE
 			kvm_make_request(KVM_REQ_GLOBAL_CLOCK_UPDATE, vcpu);
 		if (vcpu->cpu != cpu)
 			kvm_make_request(KVM_REQ_MIGRATE_TIMER, vcpu);
@@ -8190,7 +8206,8 @@ bool virt_suspend_time_enabled(struct kvm *kvm)
  * Do per-vcpu suspend time adjustment (tsc) and
  * make an interrupt to notify it.
  */
-static void vcpu_do_suspend_time_adjustment(struct kvm_vcpu *vcpu,
+// hikalium
+void vcpu_do_suspend_time_adjustment(struct kvm_vcpu *vcpu,
 					    u64 total_ns)
 {
 	struct kvm_lapic_irq irq = {
@@ -8198,7 +8215,7 @@ static void vcpu_do_suspend_time_adjustment(struct kvm_vcpu *vcpu,
 		.vector = HYPERVISOR_CALLBACK_VECTOR
 	};
 	u64 last_suspend_duration = 0;
-	s64 adj;
+	// tsc adjustment is already done in enable_hardware
 
 	spin_lock(&vcpu->suspend_time_ns_lock);
 	if (total_ns > vcpu->suspend_time_ns) {
@@ -8212,10 +8229,15 @@ static void vcpu_do_suspend_time_adjustment(struct kvm_vcpu *vcpu,
 		kvm_make_request(KVM_REQ_SUSPEND_TIME_ADJ, vcpu);
 		return;
 	}
+	pr_notice("hikalium: vcpu_do_suspend_time_adjustment: last_suspend_duration = %llu\n", last_suspend_duration);
 
-	adj = get_cpu_tsc_khz() *
-		div_u64(last_suspend_duration, 1000000);
-	adjust_tsc_offset_host(vcpu, -adj);
+	{
+		u64 host_tsc = rdtsc();
+		u64 guest_tsc = kvm_read_l1_tsc(vcpu, host_tsc);
+		pr_notice("hikalium: %s: vcpu%d: "
+				"host_tsc=%llu guest_tsc=%llu\n",
+				__func__, vcpu->vcpu_idx, host_tsc, guest_tsc);
+	}
 	/*
 	 * This request should be processed before
 	 * the first vmenter after resume to avoid
@@ -8230,6 +8252,7 @@ static void vcpu_do_suspend_time_adjustment(struct kvm_vcpu *vcpu,
 /*
  * Do kvm-wide suspend time adjustment (kvm-clock).
  */
+// hikalium
 static void kvm_do_suspend_time_adjustment(struct kvm *kvm, u64 total_ns)
 {
 	spin_lock(&kvm->suspend_time_ns_lock);
@@ -8253,9 +8276,11 @@ static void kvm_do_suspend_time_adjustment(struct kvm *kvm, u64 total_ns)
 	spin_unlock(&kvm->suspend_time_ns_lock);
 }
 
+// hikalium
 static void kvm_adjust_suspend_time(struct kvm_vcpu *vcpu)
 {
 	u64 total_ns = kvm_total_suspend_time(vcpu->kvm);
+	pr_notice("hikalium: kvm_adjust_suspend_time: total_ns = %llu\n", total_ns);
 	/* Do kvm-wide adjustment (kvm-clock) */
 	kvm_do_suspend_time_adjustment(vcpu->kvm, total_ns);
 	/* Do per-vcpu adjustment (tsc) */
@@ -8500,6 +8525,7 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 		set_debugreg(0, 7);
 	}
 
+	// hikalium: run the vcpu!!!
 	kvm_x86_ops->run(vcpu);
 
 	/*
@@ -8527,6 +8553,7 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 	if (hw_breakpoint_active())
 		hw_breakpoint_restore();
 
+	// hikalium: last guest tsc is recorded here!
 	vcpu->arch.last_guest_tsc = kvm_read_l1_tsc(vcpu, rdtsc());
 
 	vcpu->mode = OUTSIDE_GUEST_MODE;
@@ -8841,6 +8868,8 @@ static void kvm_put_guest_fpu(struct kvm_vcpu *vcpu)
 	trace_kvm_fpu(0);
 }
 
+// hikalium: core part of vcpu
+// kvm_arch_vcpu_ioctl_run -> vcpu_run -> vcpu_enter_guest
 int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu, struct kvm_run *kvm_run)
 {
 	int r;
@@ -9583,83 +9612,73 @@ void kvm_vcpu_deliver_sipi_vector(struct kvm_vcpu *vcpu, u8 vector)
 	kvm_rip_write(vcpu, 0);
 }
 
+// hikalium: when???
+// last_guest_tsc[i]
+// last_host_tsc[i]
+// for kvm in kvms:
+// 	if (virt_suspend_time_enabled(kvm)):
+//		u64 max_tsc = max()
+//		u64 delta_cyc = max_tsc - local_tsc;
+//		
 int kvm_arch_hardware_enable(void)
 {
-	struct kvm *kvm;
 	struct kvm_vcpu *vcpu;
-	int i;
-	int ret;
+	bool backwards_tsc;
+	struct kvm *kvm;
+	u64 delta_cyc;
 	u64 local_tsc;
-	u64 max_tsc = 0;
-	bool stable, backwards_tsc = false;
+	u64 max_tsc;
+	int ret;
+	int i;
 
 	kvm_shared_msr_cpu_online();
 	ret = kvm_x86_ops->hardware_enable();
 	if (ret != 0)
 		return ret;
 
-	local_tsc = rdtsc();
-	stable = !kvm_check_tsc_unstable();
-	list_for_each_entry(kvm, &vm_list, vm_list) {
-		kvm_for_each_vcpu(i, vcpu, kvm) {
-			if (!stable && vcpu->cpu == smp_processor_id())
-				kvm_make_request(KVM_REQ_CLOCK_UPDATE, vcpu);
-			if (stable && vcpu->arch.last_host_tsc > local_tsc) {
-				backwards_tsc = true;
-				if (vcpu->arch.last_host_tsc > max_tsc)
-					max_tsc = vcpu->arch.last_host_tsc;
-			}
-		}
+	//
+	// Do TSC Adjustment to compensate TSC jumps / rewinds around suspends.
+	//
+	if (kvm_check_tsc_unstable()) {
+		// We don't have anything meaningful that can be done
+		// if host's TSC is unstable so just request
+		// the CLOCK update.
+		// KVM_REQ_CLOCK_UPDATE is only needed per VM,
+		// so let's choose the one.
+		list_for_each_entry(kvm, &vm_list, vm_list)
+			kvm_for_each_vcpu(i, vcpu, kvm)
+				if (vcpu->cpu == smp_processor_id())
+					kvm_make_request(KVM_REQ_CLOCK_UPDATE, vcpu);
+		return 0;
 	}
-
-	/*
-	 * Sometimes, even reliable TSCs go backwards.  This happens on
-	 * platforms that reset TSC during suspend or hibernate actions, but
-	 * maintain synchronization.  We must compensate.  Fortunately, we can
-	 * detect that condition here, which happens early in CPU bringup,
-	 * before any KVM threads can be running.  Unfortunately, we can't
-	 * bring the TSCs fully up to date with real time, as we aren't yet far
-	 * enough into CPU bringup that we know how much real time has actually
-	 * elapsed; our helper function, ktime_get_boottime_ns() will be using boot
-	 * variables that haven't been updated yet.
-	 *
-	 * So we simply find the maximum observed TSC above, then record the
-	 * adjustment to TSC in each VCPU.  When the VCPU later gets loaded,
-	 * the adjustment will be applied.  Note that we accumulate
-	 * adjustments, in case multiple suspend cycles happen before some VCPU
-	 * gets a chance to run again.  In the event that no KVM threads get a
-	 * chance to run, we will miss the entire elapsed period, as we'll have
-	 * reset last_host_tsc, so VCPUs will not have the TSC adjusted and may
-	 * loose cycle time.  This isn't too big a deal, since the loss will be
-	 * uniform across all VCPUs (not to mention the scenario is extremely
-	 * unlikely). It is possible that a second hibernate recovery happens
-	 * much faster than a first, causing the observed TSC here to be
-	 * smaller; this would require additional padding adjustment, which is
-	 * why we set last_host_tsc to the local tsc observed here.
-	 *
-	 * N.B. - this code below runs only on platforms with reliable TSC,
-	 * as that is the only way backwards_tsc is set above.  Also note
-	 * that this runs for ALL vcpus, which is not a bug; all VCPUs should
-	 * have the same delta_cyc adjustment applied if backwards_tsc
-	 * is detected.  Note further, this adjustment is only done once,
-	 * as we reset last_host_tsc on all VCPUs to stop this from being
-	 * called multiple times (one for each physical CPU bringup).
-	 *
-	 * Platforms with unreliable TSCs don't have to deal with this, they
-	 * will be compensated by the logic in vcpu_load, which sets the TSC to
-	 * catchup mode.  This will catchup all VCPUs to real time, but cannot
-	 * guarantee that they stay in perfect synchronization.
-	 */
-	if (backwards_tsc) {
-		u64 delta_cyc = max_tsc - local_tsc;
-		list_for_each_entry(kvm, &vm_list, vm_list) {
+	// Now, TSC is stable so we can do some adjustments.
+	local_tsc = rdtsc();
+	list_for_each_entry(kvm, &vm_list, vm_list) {
+		// First, check if any tsc values are rewinded and
+		// record the maximum observed host's TSC value.
+		backwards_tsc = false;
+		max_tsc = 0;
+		kvm_for_each_vcpu(i, vcpu, kvm) {
+			if (vcpu->arch.last_host_tsc > local_tsc)
+				backwards_tsc = true;
+			if (vcpu->arch.last_host_tsc > max_tsc)
+				max_tsc = vcpu->arch.last_host_tsc;
+		}
+		if (backwards_tsc || virt_suspend_time_enabled(kvm)) {
+			// When virt suspend time is enabled,
+			// TSC observed by the guest shoud be
+			// constant and non-stop
+			// (but stops during the host's suspendion).
+			// So recover the last observed value .
 			kvm->arch.backwards_tsc_observed = true;
+			delta_cyc = max_tsc - local_tsc;
+			pr_notice("hikalium:  delta_cyc = %llu\n",
+				delta_cyc);
 			kvm_for_each_vcpu(i, vcpu, kvm) {
 				vcpu->arch.tsc_offset_adjustment += delta_cyc;
 				vcpu->arch.last_host_tsc = local_tsc;
 				kvm_make_request(KVM_REQ_MASTERCLOCK_UPDATE, vcpu);
 			}
-
 			/*
 			 * We have to disable TSC offset matching.. if you were
 			 * booting a VM while issuing an S4 host suspend....
@@ -9669,7 +9688,6 @@ int kvm_arch_hardware_enable(void)
 			kvm->arch.last_tsc_nsec = 0;
 			kvm->arch.last_tsc_write = 0;
 		}
-
 	}
 	return 0;
 }
@@ -9750,6 +9768,7 @@ int kvm_arch_vcpu_init(struct kvm_vcpu *vcpu)
 	}
 	vcpu->arch.pio_data = page_address(page);
 
+	// hikalium: TSC
 	kvm_set_tsc_khz(vcpu, max_tsc_khz ? : tsc_khz);
 
 	r = kvm_mmu_create(vcpu);

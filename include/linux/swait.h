@@ -9,7 +9,7 @@
 #include <asm/current.h>
 
 /*
- * BROKEN wait-queues.
+ * BROKEN wait-queues. < hikalium: haha...
  *
  * These "simple" wait-queues are broken garbage, and should never be
  * used. The comments below claim that they are "similar" to regular

@@ -617,12 +617,23 @@ static int kvm_suspend_notifier(struct kvm *kvm)
 		return NOTIFY_DONE;
 
 	mutex_lock(&kvm->lock);
-	kvm_for_each_vcpu(i, vcpu, kvm)
+	kvm_for_each_vcpu(i, vcpu, kvm) {
+		{
+			u64 host_tsc = rdtsc();
+			u64 guest_tsc = kvm_read_l1_tsc(vcpu, host_tsc);
+			pr_notice("hikalium: %s: vcpu%d: "
+					"host_tsc=%llu guest_tsc=%llu\n",
+					__func__, i, host_tsc, guest_tsc);
+		}
 		kvm_make_request(KVM_REQ_SUSPEND_TIME_ADJ, vcpu);
+	}
 	mutex_unlock(&kvm->lock);
 
 	return NOTIFY_DONE;
 }
+
+void vcpu_do_suspend_time_adjustment(struct kvm_vcpu *vcpu,
+					    u64 total_ns);
 
 static int kvm_resume_notifier(struct kvm *kvm)
 {
@@ -634,6 +645,13 @@ static int kvm_resume_notifier(struct kvm *kvm)
 
 	mutex_lock(&kvm->lock);
 	kvm_for_each_vcpu(i, vcpu, kvm) {
+		{
+			u64 host_tsc = rdtsc();
+			u64 guest_tsc = kvm_read_l1_tsc(vcpu, host_tsc);
+			pr_notice("hikalium: %s: vcpu%d: "
+					"host_tsc=%llu guest_tsc=%llu\n",
+					__func__, i, host_tsc, guest_tsc);
+		}
 		/*
 		 * Clear KVM_REQ_SUSPEND_TIME_ADJ if the suspend injection is
 		 * not needed (e.g. suspend failure)
@@ -3190,6 +3208,7 @@ static long kvm_vcpu_ioctl(struct file *filp,
 		return -EINTR;
 	switch (ioctl) {
 	case KVM_RUN: {
+		// hikalium vcpu thread created by a hypervisor will call this to run vcpu.
 		struct pid *oldpid;
 		r = -EINVAL;
 		if (arg)
@@ -3649,6 +3668,7 @@ static long kvm_vm_ioctl(struct file *filp,
 		return -EIO;
 	switch (ioctl) {
 	case KVM_CREATE_VCPU:
+		// hikalium: KVM_CREATE_VCPU creates VCPU thread
 		r = kvm_vm_ioctl_create_vcpu(kvm, arg);
 		break;
 	case KVM_ENABLE_CAP: {

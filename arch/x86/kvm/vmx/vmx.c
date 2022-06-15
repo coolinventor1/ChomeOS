@@ -1294,6 +1294,7 @@ after_clear_sn:
 void vmx_vcpu_load_vmcs(struct kvm_vcpu *vcpu, int cpu,
 			struct loaded_vmcs *buddy)
 {
+	// hikalium: Load vmcs for the vcpu into VMPTR (VMPTRLD)
 	struct vcpu_vmx *vmx = to_vmx(vcpu);
 	bool already_loaded = vmx->loaded_vmcs->cpu == cpu;
 	struct vmcs *prev;

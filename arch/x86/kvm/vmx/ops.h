@@ -240,6 +240,7 @@ static inline void vmcs_clear(struct vmcs *vmcs)
 
 static inline void vmcs_load(struct vmcs *vmcs)
 {
+	// hikalium: VMPTRLD!
 	u64 phys_addr = __pa(vmcs);
 
 	if (static_branch_unlikely(&enable_evmcs))

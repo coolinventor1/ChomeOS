@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "676ad5d3_e920bda7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-06-16T13:16:01Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\narch/x86/kernel/cpu/bugs.c\n\n\nIncoming patch 4:\n36a4b84a9456 pawan.kumar.gupta@linux.. 2022-06-14  x86/speculation/mmio: Enable CPU Fill buffer clearing on idle\n\nconflicts with:\ncf83470463d4 joelaf@google.com         2020-09-29  CHROMIUM: arch/x86: Prevent buffer flushing for trusted tasks\n\nKeep our side\u0027s extra CONFIG_SCHED_CORE disabled check, and just add the brace.\n\n\n\nnext set on conflicts just accept sables addition of cpu_show_mmio_stale_data.\nit comes from:\n\nab61d26c2adb pawan.kumar.gupta@linux.. 2022-06-14  x86/speculation/mmio: Add sysfs reporting for Processor MMIO Stale Data\n\nconflict because the function prior has some minor differences.\n",
+      "revId": "3ec804e6698569c548768d765c2d5a172c7c9e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

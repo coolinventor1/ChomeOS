@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd5394d_c5854639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-06-16T08:13:17Z",
+      "side": 1,
+      "message": "It\u0027s not ideal here to create another CHROMIUM patch to fix the BACKPORT issue.\n\nThere are two ways to fix it.\n1. Cherry-pick https://lore.kernel.org/all/20220408041114.6024-1-akihiko.odaki@gmail.com into 5.15\n2. Merge it into the previous patch and replace UPSTREAM with BACKPORT\n\nI prefer the first one. If they are too many conflicts needed to resolve, you can do the second method. Thanks. ",
+      "revId": "440a928477d259546e7dd8683ad247fe60c5804c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

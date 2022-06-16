@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40cc21c_6fd77e72",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-16T02:38:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ec22d18_34842414",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1198b506_5b14d975",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-15T12:51:56Z",
       "side": 1,
       "message": "\u0026\u0026 !next_compound",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b973eb7a_87ef5554",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-16T02:38:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1198b506_5b14d975",
       "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd3cb9b_f1e8c0d5",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-16T02:38:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5f636e9_47d04e3a",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f57aacbd_948824c4",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-06-15T12:51:56Z",
       "side": 1,
       "message": "WARN if size % 8",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f93cad_49401dba",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-16T02:38:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f57aacbd_948824c4",
       "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ae6acfd_ad91d154",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-16T02:38:30Z",
+      "side": 1,
+      "message": "I returned early in \"if (v4l2_ctrl-\u003etype \u003e\u003d V4L2_CTRL_COMPOUND_TYPES)\".\nIt seems default/min/max/step should be all 0 according to compliance test.\n\nI should probably move the return after the master_manual handling though. Because compound control can be a \"slave\".",
+      "parentUuid": "c8035fa8_c1a12a6b",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a10f2c00_77621d89",
         "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
         "patchSetId": 1
@@ -105,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52f08d94_71ee5215",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-16T02:38:30Z",
+      "side": 1,
+      "message": "Sure, thanks for catching this.\n\nJust to confirm my understanding. Can a compound control be \"master\"? I guess not because v4l2_ctrl_auto_cluster has a u8 manual_val.",
+      "parentUuid": "a10f2c00_77621d89",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d07e52e4_bc537bcb",
         "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
         "patchSetId": 1
@@ -116,6 +224,24 @@
       "writtenOn": "2022-06-15T12:51:56Z",
       "side": 1,
       "message": "ditto:",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10fb0b31_d856407d",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-16T02:38:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d07e52e4_bc537bcb",
       "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

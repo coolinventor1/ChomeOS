@@ -16,6 +16,24 @@
       "message": "I believe it shoud be\n\nif (if pix_mp-\u003eplane_fmt[i].sizeimage \u003e vb_plane_size(vb, i) - vb-\u003eplanes[i].data_offset)",
       "revId": "efc581d2360d2c00537b76321c7ca283c23de744",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6d944c_e20a7482",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-16T19:35:43Z",
+      "side": 1,
+      "message": "And you need to cast the substraction or add a second check. both vb_plane_size and data_offset are unsigned. they underflow to a big number not to a negative number.",
+      "parentUuid": "6bf46220_22e81e68",
+      "revId": "efc581d2360d2c00537b76321c7ca283c23de744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

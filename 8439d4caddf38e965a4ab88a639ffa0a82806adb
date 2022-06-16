@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97fa7fe8_f92151e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-16T16:49:13Z",
+      "side": 1,
+      "message": "Try again. The failing tests should have been marked informational.\n",
+      "revId": "8439d4caddf38e965a4ab88a639ffa0a82806adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

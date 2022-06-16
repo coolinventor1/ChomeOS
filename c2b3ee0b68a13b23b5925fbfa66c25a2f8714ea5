@@ -213,6 +213,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "992d6713_af3aeda4",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-16T04:15:30Z",
+      "side": 1,
+      "message": "I **think** that the v4l2 control framework does not support it, probably because there has been no need for it by any hardware....\nbut we do not use the control framework in uvc :(",
+      "parentUuid": "52f08d94_71ee5215",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d07e52e4_bc537bcb",
         "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
         "patchSetId": 1

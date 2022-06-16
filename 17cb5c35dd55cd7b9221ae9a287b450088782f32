@@ -16,6 +16,24 @@
       "message": "I think this is a bit more complicated.\n\nfor standard controls you need to factor out the code from: __uvc_query_v4l2_ctrl()\n\nfor compound controls: call the callback",
       "revId": "17cb5c35dd55cd7b9221ae9a287b450088782f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2142d10c_aed6a2b5",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-16T03:47:01Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m not following.\nWhich parts in __uvc_query_v4l2_ctrl() is needed here?",
+      "parentUuid": "e4ad16da_9dea90e7",
+      "revId": "17cb5c35dd55cd7b9221ae9a287b450088782f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

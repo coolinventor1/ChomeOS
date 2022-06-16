@@ -16,6 +16,24 @@
       "message": "The name should be UPSTREAM: Revert: \"XXXXXX\". Please fix it.",
       "revId": "3e47b0cba9c3d135502d372b6e58055cff357805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "837af28f_0970458d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-06-16T08:24:16Z",
+      "side": 1,
+      "message": "Sorry just found the upstreamed patch doesn\u0027t have Revert",
+      "parentUuid": "041b8c1d_521c5e51",
+      "revId": "3e47b0cba9c3d135502d372b6e58055cff357805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

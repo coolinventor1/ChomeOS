@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a19b024f_ab35ce2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-06-17T15:29:33Z",
+      "side": 1,
+      "message": "In addition to what Shou-Chieh said, if you want to land this FROMLIST, rather than waiting for it to be FROMGIT or UPSTREAM, can you also create a bug to remember to check back on this patch in a couple months and either revert it if this patch never landed, or reconcile any difference between what we landed and what upstream landed.",
+      "parentUuid": "913be0be_aed6c3dc",
+      "revId": "2f824b570303d7879ba49fa4cd48ec34fcbb936a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9a193b7f_86a26403",

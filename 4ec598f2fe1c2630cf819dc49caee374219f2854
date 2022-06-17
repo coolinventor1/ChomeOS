@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea30ea8d_2645d723",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-06-17T00:45:03Z",
+      "side": 1,
+      "message": "merges look good. I didn\u0027t +2 since the previous update is still working in CQ.",
+      "revId": "4ec598f2fe1c2630cf819dc49caee374219f2854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

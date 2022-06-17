@@ -215,6 +215,8 @@ static int vb2_fill_vb2_v4l2_buffer(struct vb2_buffer *vb, struct v4l2_buffer *b
 			break;
 		case VB2_MEMORY_DMABUF:
 			for (plane = 0; plane < vb->num_planes; ++plane) {
+				unsigned int bytesused;
+
 				planes[plane].m.fd =
 					b->m.planes[plane].m.fd;
 				planes[plane].length =
@@ -230,6 +232,15 @@ static int vb2_fill_vb2_v4l2_buffer(struct vb2_buffer *vb, struct v4l2_buffer *b
 				 */
 				planes[plane].data_offset =
 					b->m.planes[plane].data_offset;
+
+				bytesused = vb->planes[plane].min_length +
+					    planes[plane].data_offset;
+
+				if (bytesused < vb->planes[plane].min_length ||
+				    planes[plane].length < bytesused) {
+					dprintk(q, 1, "invalid use of data_offset parameter\n");
+					return -EINVAL;
+				}
 			}
 			break;
 		default:

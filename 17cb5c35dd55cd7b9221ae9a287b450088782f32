@@ -70,6 +70,24 @@
       "parentUuid": "ed6e3fac_581af293",
       "revId": "17cb5c35dd55cd7b9221ae9a287b450088782f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6517a8_51ffbcd2",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-17T09:11:07Z",
+      "side": 1,
+      "message": "Then it does not make sense to do: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3704231/\n\nIt might be good idea to revert it and create: uvc_ctrl_get_fixed_compound instead",
+      "parentUuid": "d155a7a1_d9c0ff29",
+      "revId": "17cb5c35dd55cd7b9221ae9a287b450088782f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

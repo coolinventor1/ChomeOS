@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47021313_1cc39fcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-06-17T04:43:59Z",
+      "side": 1,
+      "message": "Hi Ying, the patch LGTM but I have some questions.\n\n1. I think we should upstream this, wdyt?\n2. QCA implemented hdev-\u003ewakeup using qca_wakeup instead of implementing hu-\u003eproto-\u003ewakeup. I wonder whether this is what upstream expected each vendor to do. If this is the case, then we should make RTK implement this as well. As a side note, QCA fixes the wakeup issue in 2072cdccd70be28111581d08f63e95305de12872.",
+      "revId": "63f968331997fbe1f5a0286e6da370c3b45ee514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

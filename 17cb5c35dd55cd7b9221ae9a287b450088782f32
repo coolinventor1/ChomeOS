@@ -52,6 +52,24 @@
       "parentUuid": "2142d10c_aed6a2b5",
       "revId": "17cb5c35dd55cd7b9221ae9a287b450088782f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d155a7a1_d9c0ff29",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-17T07:07:34Z",
+      "side": 1,
+      "message": "Thanks. I found it really hard to do it cleanly.\nI\u0027m thinking it\u0027s easier to just call __uvc_query_v4l2_ctrl here for non compound ctrls...",
+      "parentUuid": "ed6e3fac_581af293",
+      "revId": "17cb5c35dd55cd7b9221ae9a287b450088782f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

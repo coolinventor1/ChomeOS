@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "751e37f7_8402acba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547107
+      },
+      "writtenOn": "2022-06-17T16:07:25Z",
+      "side": 1,
+      "message": "This fix is rather limited in scope as it only validate DMABuf importation. As we are chasing vulnerability, we expect an attacker to already have reached code execution stage. So it looks like too easy to just switch to USERPTR and move one. Perhaps I\u0027m missing something ?\n\nHave you considerd to extend the check we have for OUTPUT queue to both queues and add the min_size check support in there instead ? That would cover more cases.",
+      "revId": "d144525c6dfcf863223d6af9c4c15ff5b5a71ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cddaea53_e3e1b08a",
+        "filename": "drivers/media/common/videobuf2/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1547107
+      },
+      "writtenOn": "2022-06-17T16:07:25Z",
+      "side": 1,
+      "message": "Perhaps rename bytes-used to something else, like payload_size or something. Anyone that is familiar will v4l2 know and assume that bytesuse includes the data_offset.",
+      "revId": "d144525c6dfcf863223d6af9c4c15ff5b5a71ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

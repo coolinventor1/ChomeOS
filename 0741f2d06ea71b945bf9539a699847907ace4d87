@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f83854_1b240265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-06-17T18:29:12Z",
+      "side": 1,
+      "message": "Hi, Please review this patch which is re-applied after hci_sync rework.",
+      "revId": "0741f2d06ea71b945bf9539a699847907ace4d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

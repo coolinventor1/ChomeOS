@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5a0110_1433934f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-06-17T03:31:02Z",
+      "side": 1,
+      "message": "Hi HsinYi,\n\nCould you help check for this ?\n\nThanks.",
+      "revId": "15d5927145ff77215081048cf1984d936b5b6a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

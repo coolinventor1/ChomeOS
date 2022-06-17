@@ -33,6 +33,24 @@
       "message": "Perhaps rename bytes-used to something else, like payload_size or something. Anyone that is familiar will v4l2 know and assume that bytesuse includes the data_offset.",
       "revId": "d144525c6dfcf863223d6af9c4c15ff5b5a71ed4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e869bde9_a33409a9",
+        "filename": "drivers/media/common/videobuf2/videobuf2-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-17T16:28:51Z",
+      "side": 1,
+      "message": "not sure if I understand your comment. bytes_used here represent the size of the image (min_length) + the offset. which is byteused in vb2 terms",
+      "parentUuid": "cddaea53_e3e1b08a",
+      "revId": "d144525c6dfcf863223d6af9c4c15ff5b5a71ed4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

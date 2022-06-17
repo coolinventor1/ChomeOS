@@ -34,6 +34,24 @@
       "parentUuid": "47021313_1cc39fcf",
       "revId": "63f968331997fbe1f5a0286e6da370c3b45ee514",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6610b5_184f519c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-06-17T06:15:34Z",
+      "side": 1,
+      "message": "Thanks for the information. As QCA\u0027s fix is upstreamed, I prefer abandoning this patch and backporting theirs.",
+      "parentUuid": "54fb62e5_5e015623",
+      "revId": "63f968331997fbe1f5a0286e6da370c3b45ee514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

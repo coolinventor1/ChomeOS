@@ -2626,25 +2626,64 @@ void intel_dp_compute_psr_vsc_sdp(struct intel_dp *intel_dp,
 	}
 }
 
+static void intel_dp_hack_infoframe(struct hdmi_drm_infoframe *frame)
+{
+	int err;
+
+	err = hdmi_drm_infoframe_init(frame);
+	if (err < 0) {
+		DRM_ERROR("Failed to init infoframe, err=%d\n", err);
+		return;
+	}
+
+	/*
+	 * EOTF
+	 *	0   - Traditional GAMMA SDR
+	 *	1   - Traditional GAMMA HDR
+	 *	2   - SMPTE ST 2084
+	 *	3   - HLG
+	 *	4-7 - Reserved
+	 */
+	frame->eotf = 2;
+
+	/*
+	 * Metadata type
+	 *	0   - Static Metadata Type 1
+	 *	1-7 - Reserved
+	 */
+	frame->metadata_type = 0;
+
+	frame->display_primaries[0].x = 33980;
+	frame->display_primaries[0].y = 15670;
+	frame->display_primaries[1].x = 13375;
+	frame->display_primaries[1].y = 34225;
+	frame->display_primaries[2].x = 7565;
+	frame->display_primaries[2].y = 2730;
+
+	frame->white_point.x = 15670;
+	frame->white_point.y = 16455;
+
+	/*
+	 * These values are coded as unsigned 16-bit values in units of 1 cd/m2
+	 * where 0x0001 represents 1 cd/m2 and 0xFFFF represents 65535 cd/m2
+	 */
+	frame->max_display_mastering_luminance = 0x7777;
+	frame->min_display_mastering_luminance = 1;
+	/* Maximum Frame-Average Light Level (MaxFALL) */
+	frame->max_fall = 0x7777;
+	/* Maximum Content Light Level (MaxCLL) */
+	frame->max_cll = 0x7777;
+}
+
 static void
 intel_dp_compute_hdr_metadata_infoframe_sdp(struct intel_dp *intel_dp,
 					    struct intel_crtc_state *crtc_state,
 					    const struct drm_connector_state *conn_state)
 {
-	int ret;
-	struct drm_i915_private *dev_priv = dp_to_i915(intel_dp);
 	struct hdmi_drm_infoframe *drm_infoframe = &crtc_state->infoframes.drm.drm;
 
-	if (!conn_state->hdr_output_metadata)
-		return;
-
-	ret = drm_hdmi_infoframe_set_hdr_metadata(drm_infoframe, conn_state);
-
-	if (ret) {
-		drm_dbg_kms(&dev_priv->drm, "couldn't set HDR metadata in infoframe\n");
-		return;
-	}
-
+	DRM_ERROR("Hacking HDR infoframe, next stop: Profit!\n");
+	intel_dp_hack_infoframe(drm_infoframe);
 	crtc_state->infoframes.enable |=
 		intel_hdmi_infoframe_enable(HDMI_PACKET_TYPE_GAMUT_METADATA);
 }

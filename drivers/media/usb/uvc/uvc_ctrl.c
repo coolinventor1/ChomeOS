@@ -1989,11 +1989,7 @@ int uvc_ctrl_set(struct uvc_fh *handle,
 			memset(uvc_ctrl_data(ctrl, UVC_CTRL_DATA_CURRENT),
 				0, ctrl->info.size);
 		} else {
-			ret = uvc_query_ctrl(chain->dev, UVC_GET_CUR,
-				ctrl->entity->id, chain->dev->intfnum,
-				ctrl->info.selector,
-				uvc_ctrl_data(ctrl, UVC_CTRL_DATA_CURRENT),
-				ctrl->info.size);
+			ret = __uvc_ctrl_load_cur(chain, ctrl);
 			if (ret < 0)
 				return ret;
 		}

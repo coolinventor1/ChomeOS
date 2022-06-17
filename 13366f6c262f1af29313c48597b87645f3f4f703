@@ -33,6 +33,24 @@
       "message": "Does this need to be inside the lock too? Or is it not possible to have other threads running at this time?",
       "revId": "13366f6c262f1af29313c48597b87645f3f4f703",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3665b312_7c22664c",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-06-17T01:03:40Z",
+      "side": 1,
+      "message": "Ah, good catch, I think this does need locking.",
+      "parentUuid": "1d495e33_007ae8cd",
+      "revId": "13366f6c262f1af29313c48597b87645f3f4f703",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

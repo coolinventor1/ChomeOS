@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db8162d_2b23eb79",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix-sku131072.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-06-17T03:12:35Z",
+      "side": 1,
+      "message": "indent",
+      "revId": "dc7fe6b11bc4742064c2186c877bbc2b953790b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

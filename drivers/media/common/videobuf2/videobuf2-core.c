@@ -1210,6 +1210,7 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 
 	for (plane = 0; plane < vb->num_planes; ++plane) {
 		struct dma_buf *dbuf = dma_buf_get(planes[plane].m.fd);
+		unsigned int bytesused;
 
 		if (IS_ERR_OR_NULL(dbuf)) {
 			dprintk(q, 1, "invalid dmabuf fd for plane %d\n",
@@ -1226,6 +1227,29 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 			dprintk(q, 1, "invalid dmabuf length %u for plane %d, minimum length %u\n",
 				planes[plane].length, plane,
 				vb->planes[plane].min_length);
+			dma_buf_put(dbuf);
+			ret = -EINVAL;
+			goto err;
+		}
+
+		/*
+		 * HACK(crbug/901264): This allows users to use
+		 * data_offset to pass an offset when importing
+		 * a DMA-buf that contains all color planes of
+		 * a multiplanar format.
+		 *
+		 * TODO(b/149113276): Remove this hack once
+		 * v4l2_buffer_ext API is supported.
+		 */
+		bytesused = vb->planes[plane].min_length +
+			    vb->planes[plane].data_offset;
+		if (bytesused < vb->planes[plane].min_length ||
+		    planes[plane].length < bytesused) {
+			dprintk(q, 1,
+				"invalid dmabuf length %u for plane %d, minimum length %u, data_offset %u\n",
+				planes[plane].length, plane,
+				vb->planes[plane].min_length,
+				vb->planes[plane].data_offset);
 			dma_buf_put(dbuf);
 			ret = -EINVAL;
 			goto err;

@@ -16,6 +16,23 @@
       "message": "Hi Chen-Yu,\n\nCould you please help to add review +1 and verify +1 again. Thanks",
       "revId": "69cc98f91acfd4512b2156f2cb31813ebd2c744e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e63a34_5e38e6fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-17T07:24:22Z",
+      "side": 1,
+      "message": "Patch should have fixes tag",
+      "revId": "69cc98f91acfd4512b2156f2cb31813ebd2c744e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

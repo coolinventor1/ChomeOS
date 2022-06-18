@@ -22,6 +22,30 @@
       },
       "revId": "e3da20b92230c90cdb47e05af87feacec25804c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893e7966_aec6ec22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 133
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-18T05:07:53Z",
+      "side": 1,
+      "message": "CONFIG_TYPEC\u003dm\n\nchromeos/config/arm64/chromiumos-mediatek.flavour.config is wrong. Should be chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+      "parentUuid": "fe2ae3c9_078398b3",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "e3da20b92230c90cdb47e05af87feacec25804c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

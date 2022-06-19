@@ -16,6 +16,23 @@
       "message": "Looks like despite assurance otherwise, the failing tests were _not_ marked informational or disabled. Presumably one will have to wait until at least after 9:30am PDT today before a CL has a chance to succeed. Marking CQ+2 to record the repeated failure in statistics; we do _not_ want this to fly under the radar.\n",
       "revId": "b2c62dd30cf1a86675724e297548b593e96a838b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de50d8a9_eca590e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-19T03:11:12Z",
+      "side": 1,
+      "message": "And again ...",
+      "revId": "b2c62dd30cf1a86675724e297548b593e96a838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

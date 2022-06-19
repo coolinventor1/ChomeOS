@@ -33,6 +33,23 @@
       "message": "And again ...",
       "revId": "b2c62dd30cf1a86675724e297548b593e96a838b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f8fed7a_2f114400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-19T20:38:26Z",
+      "side": 1,
+      "message": "CQ+2 ... rinse ... repeat. Making CQ statistics more real.\n",
+      "revId": "b2c62dd30cf1a86675724e297548b593e96a838b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

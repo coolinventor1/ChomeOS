@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8f86d9_391a24c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-06-20T09:31:26Z",
+      "side": 1,
+      "message": "Can we wait to avoid \"CHROMIUM\" patch if possible?",
+      "revId": "6755012cf105243b02fcd51c78d6197d2df0dbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a74036_847580c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-06-20T09:31:26Z",
+      "side": 1,
+      "message": "nit: maybe querymenu() and s_ctrl() if they are functions",
+      "revId": "6755012cf105243b02fcd51c78d6197d2df0dbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06fc70d3_11c234c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-06-20T09:31:26Z",
+      "side": 1,
+      "message": "nit: can we also mention VBR here as well?",
+      "revId": "6755012cf105243b02fcd51c78d6197d2df0dbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292317d3_4f973053",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-06-20T09:31:26Z",
+      "side": 1,
+      "message": "What is this part trying to do? I see it\u0027s usually set up as 0.",
+      "revId": "6755012cf105243b02fcd51c78d6197d2df0dbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

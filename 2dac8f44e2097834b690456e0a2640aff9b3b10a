@@ -39,6 +39,23 @@
       "message": "This allows the guybrush debug kernel to boot with a working display.\n\nIs this safe to land?",
       "revId": "2dac8f44e2097834b690456e0a2640aff9b3b10a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e9f89c_23937c34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-06-20T04:10:29Z",
+      "side": 1,
+      "message": "@Raul/@Tim: Can you please help to share the Error log ?\nIs it infrastructure failure or something genuine ?",
+      "revId": "2dac8f44e2097834b690456e0a2640aff9b3b10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

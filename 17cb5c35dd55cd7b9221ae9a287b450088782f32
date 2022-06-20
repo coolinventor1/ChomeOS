@@ -88,6 +88,24 @@
       "parentUuid": "d155a7a1_d9c0ff29",
       "revId": "17cb5c35dd55cd7b9221ae9a287b450088782f32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1abab84_afeaf3ed",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1922,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-20T05:16:36Z",
+      "side": 1,
+      "message": "I kept the uvc_ctrl_get_fixed because I still think its a little bit cleaner. Let\u0027s discuss in the new patchset.",
+      "parentUuid": "fc6517a8_51ffbcd2",
+      "revId": "17cb5c35dd55cd7b9221ae9a287b450088782f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

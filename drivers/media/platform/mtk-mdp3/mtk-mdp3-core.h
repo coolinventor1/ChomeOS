@@ -120,6 +120,9 @@ struct mdp_dev {
 	atomic_t				cmdq_count[MDP_CMDQ_NUM];
 	struct mdp_framechange_param		prev_image;
 	u32	stage_flag[MDP_CMDQ_NUM];
+	void			*fg;
+	dma_addr_t		fg_addr;
+	size_t			fg_size;
 };
 
 struct mdp_pipe_info {

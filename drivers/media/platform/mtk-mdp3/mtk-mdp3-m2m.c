@@ -420,6 +420,19 @@ static int mdp_m2m_streamon(struct file *file, void *fh,
 			return -EINVAL;
 		}
 		mdp_m2m_ctx_set_state(ctx, MDP_VPU_INIT);
+
+		if (ctx->mdp_dev->mdp_data->mdp_cfg->mdp_version_8195) {
+			/* Allocate Film Grain Memory */
+			ctx->mdp_dev->fg_size = 0x38988;
+			if (!ctx->mdp_dev->fg) {
+				ctx->mdp_dev->fg = dma_alloc_wc(&ctx->mdp_dev->pdev->dev,
+								ctx->mdp_dev->fg_size,
+								&ctx->mdp_dev->fg_addr,
+								GFP_KERNEL);
+				if (!ctx->mdp_dev->fg)
+					return -ENOMEM;
+			}
+		}
 	}
 
 	return v4l2_m2m_streamon(file, ctx->m2m_ctx, type);

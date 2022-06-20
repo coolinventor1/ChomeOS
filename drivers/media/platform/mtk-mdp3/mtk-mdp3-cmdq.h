@@ -11,6 +11,7 @@
 #include <linux/videodev2.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include "mtk-img-ipi.h"
+#include "mtk-mdp3-filmgrain.h"
 
 struct platform_device *mdp_get_plat_device(struct platform_device *pdev);
 

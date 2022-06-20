@@ -838,6 +838,8 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	struct mdp_comp *comps[MDP_DUAL_PIPE] = {NULL};
 	struct device *dev = &mdp->pdev->dev;
 
+	struct film_grain_params fg_param = {0};
+
 	enum mdp_stream_type scenario = param->param->type;
 	int i, j, ret;
 
@@ -918,6 +920,12 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		ret = mdp_hyfbc_config(mdp, &cmd[0], paths[0], param);
 		if (ret) {
 			dev_err(dev, "%s mdp_hyfbc_config error\n", __func__);
+			goto err_clock_off;
+		}
+
+		ret = mdp_filmgrain_config(mdp, &fg_param);
+		if (ret) {
+			dev_err(dev, "%s mdp_filmgrain_config error\n", __func__);
 			goto err_clock_off;
 		}
 	}

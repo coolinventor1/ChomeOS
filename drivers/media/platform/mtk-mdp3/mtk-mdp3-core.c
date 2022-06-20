@@ -1142,6 +1142,10 @@ void mdp_video_device_release(struct video_device *vdev)
 
 	pm_runtime_disable(&mdp->pdev->dev);
 
+	if (mdp->fg && mdp->fg_addr)
+		dma_free_wc(&mdp->pdev->dev, mdp->fg_size,
+			    mdp->fg, mdp->fg_addr);
+
 	vb2_dma_contig_clear_max_seg_size(&mdp->pdev->dev);
 	mdp_component_deinit(mdp);
 

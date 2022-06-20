@@ -420,12 +420,54 @@ static int config_fg_frame(struct mdp_comp_ctx *ctx,
 			   struct mmsys_cmdq_cmd *cmd,
 			   const struct v4l2_rect *compose)
 {
-	const struct mdp_fg_data *fg = &ctx->param->fg;
+	//const struct mdp_fg_data *fg = &ctx->param->fg;
 	phys_addr_t base = ctx->comp->reg_base;
 	u16 subsys_id = ctx->comp->subsys_id;
+	u16 width = ctx->input->buffer.format.width;
+	u16 height = ctx->input->buffer.format.width;
+	u32 fg_addr = ctx->comp->mdp_dev->fg_addr;
+	u32 blk_size = 0x2EC4;
 
+	struct film_grain_params fg_param = {0};
+	param_init(&fg_param);
+#if 0
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_FG_CTRL_0, fg->ctrl_0, 0x1);
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_FG_CK_EN, fg->ck_en, 0x7);
+#else
+printk("@@@@@@@@@@@ ROY CHECK! \n");
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_FG_CTRL_0, (0x0), 0x1);
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_FG_CK_EN, 0xF, 0xF);
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_BACK_DOOR_0, 0x10, 0x10);
+
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_PIC_INFO_0, 0xA, 0x1F);
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_PIC_INFO_1,
+		     (width) + (height << 16), 0xFFFFFFFF);
+
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_LUMA_TBL_BASE, fg_addr, 0xFFFFFFFF);
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_CB_TBL_BASE, (fg_addr+blk_size), 0xFFFFFFFF);
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_CR_TBL_BASE, (fg_addr+blk_size*2), 0xFFFFFFFF);
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_LUT_BASE, (fg_addr+blk_size*3), 0xFFFFFFFF);
+
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_PPS_0, (fg_param.grain_seed) +
+	                                (fg_param.chroma_scaling_from_luma << 16) +
+	                                (fg_param.overlap_flag << 24) +
+	                                (fg_param.clip_to_restricted_range << 28), 0x1FFFFFFF);
+
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_PPS_1, (fg_param.cb_mult) +
+	                                (fg_param.cb_luma_mult) +
+	                                (fg_param.cb_offset), 0x1FFFFFF);
+
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_PPS_2, (fg_param.cr_mult) +
+	                                (fg_param.cr_luma_mult) +
+	                                (fg_param.cr_offset), 0x1FFFFFF);
+
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_PPS_3, fg_param.grain_scale_shift +
+	                                (fg_param.num_y_points << 12) +
+	                                (fg_param.num_cb_points << 16) +
+	                                (fg_param.num_cr_points << 20), 0xFFFFFF);
+
+	MM_REG_WRITE(cmd, subsys_id, base, MDP_FG_TRIGGER, 0x2, 0x2);
+#endif
 	return 0;
 }
 
@@ -2146,6 +2188,33 @@ int mdp_comp_ctx_init(struct mdp_dev *mdp, struct mdp_comp_ctx *ctx,
 	for (i = 0; i < param->num_outputs; i++)
 		ctx->outputs[i] = &frame->outputs[param->outputs[i]];
 	return 0;
+}
+
+int mdp_filmgrain_config(struct mdp_dev *mdp, struct film_grain_params *p)
+{
+	u16 grain_blk_size = 0x2EC4;
+	u32 lut_size = 0x400;
+	u16 *luma_grain_blk = mdp->fg;
+	u16 *cb_grain_blk = (u16 *)((void *)luma_grain_blk + grain_blk_size);
+	u16 *cr_grain_blk = (u16 *)((void *)cb_grain_blk + grain_blk_size);
+	u32 *scaling_lut_y = (u32 *)((void *)cr_grain_blk + grain_blk_size);
+	u32 *scaling_lut_cb = (u32 *)((void *)scaling_lut_y + lut_size);
+	u32 *scaling_lut_cr = (u32 *)((void *)scaling_lut_cb + lut_size);
+
+	param_init(p);
+
+printk("####### ROY luma 0x%llx, cb 0x%llx, cr 0x%llx \n",
+	luma_grain_blk,
+	cb_grain_blk,
+	cr_grain_blk);
+
+printk("####### ROY lut_y 0x%llx, cb 0x%llx, cr 0x%llx \n",
+	scaling_lut_y,
+	scaling_lut_cb,
+	scaling_lut_cr);
+
+	return film_grain_run(p, luma_grain_blk, cb_grain_blk, cr_grain_blk,
+			      scaling_lut_y, scaling_lut_cb, scaling_lut_cr, 1, 1);
 }
 
 int mdp_hyfbc_patch(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,

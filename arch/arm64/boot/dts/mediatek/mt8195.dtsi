@@ -2331,6 +2331,7 @@
 						"TOP_CFG_VPP1",
 						"TOP_CFG_26M_VPP1";
 			iommus = <&iommu_vdo M4U_PORT_L5_SVPP2_MDP_RDMA>,
+				 <&iommu_vdo M4U_PORT_L5_SVPP2_MDP_FG>,
 				 <&iommu_vdo M4U_PORT_L5_SVPP2_MDP_WROT>;
 			#address-cells = <2>;
 			#size-cells = <2>;
@@ -2352,6 +2353,7 @@
 						"TOP_CFG_VPP1",
 						"TOP_CFG_26M_VPP1";
 			iommus = <&iommu_vpp M4U_PORT_L6_SVPP3_MDP_RDMA>,
+				 <&iommu_vpp M4U_PORT_L6_SVPP3_MDP_FG>,
 				 <&iommu_vpp M4U_PORT_L6_SVPP3_MDP_WROT>;
 			#address-cells = <2>;
 			#size-cells = <2>;

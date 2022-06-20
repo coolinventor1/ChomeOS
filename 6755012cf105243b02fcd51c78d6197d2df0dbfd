@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb14ab28_83c1ac78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2022-06-20T13:57:07Z",
+      "side": 1,
+      "message": "I will drop CHROMIUM once I confirm no other bitrate mode than CBR is supported by the driver and upstream the patch.\nCan you ask a mediatek person about the supported bitrate mode?",
+      "parentUuid": "ff8f86d9_391a24c4",
+      "revId": "6755012cf105243b02fcd51c78d6197d2df0dbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25a74036_847580c5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

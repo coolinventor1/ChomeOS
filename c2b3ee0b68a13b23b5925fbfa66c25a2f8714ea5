@@ -176,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5ae583f_8f40a0f2",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-20T05:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae6acfd_ad91d154",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a10f2c00_77621d89",
@@ -225,6 +243,24 @@
       "side": 1,
       "message": "I **think** that the v4l2 control framework does not support it, probably because there has been no need for it by any hardware....\nbut we do not use the control framework in uvc :(",
       "parentUuid": "52f08d94_71ee5215",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f0cbc7_080ece45",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1482,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-20T05:15:32Z",
+      "side": 1,
+      "message": "Ack. Thanks :). I\u0027m simply returning 0 here.",
+      "parentUuid": "992d6713_af3aeda4",
       "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -281,6 +317,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5f4710_ca502814",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-20T05:15:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e182412a_1c250a6a",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd0439bd_8fb02be0",
@@ -298,6 +352,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84bec3f8_ffa70b18",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-20T05:15:32Z",
+      "side": 1,
+      "message": "Added a patch to fix it by calling load_cur().",
+      "parentUuid": "bd0439bd_8fb02be0",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32b71dc0_bffdcdf7",
@@ -311,6 +383,24 @@
       "writtenOn": "2022-06-15T12:51:56Z",
       "side": 1,
       "message": "only set get/set for standard and get_array/set_array for compound.\n\nAlso check at the end that get/set is not set for compound and that get_arrary/set_array is not set for standard.",
+      "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e87403_1f844e77",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2394,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-20T05:15:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "32b71dc0_bffdcdf7",
       "revId": "c2b3ee0b68a13b23b5925fbfa66c25a2f8714ea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8781ac_e4be8df9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-06-21T06:11:38Z",
+      "side": 1,
+      "message": "In kukui case, QCA fix does set hdev-\u003ewakeup to qca_wakeup, so it\u0027s allowed to wake up the system. However, the return value of qca_wakeup() depends on its parent driver and it returns 0 (false) on kukui. \n\nI will also upstream this patch unless there\u0027s any objection. I believe mfsun@ and mcchou@ have been following up QCA\u0027s patch based on b/231341894.",
+      "parentUuid": "e54b74cd_42a2a7a7",
+      "revId": "653cb7b82ee11e0d5552b6311368a357b8995614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd1d2efe_0dbd8097",
@@ -49,6 +67,30 @@
       "writtenOn": "2022-06-21T03:52:09Z",
       "side": 1,
       "message": "nit: don\u0027t realign the assignments",
+      "range": {
+        "startLine": 349,
+        "startChar": 13,
+        "endLine": 349,
+        "endChar": 14
+      },
+      "revId": "653cb7b82ee11e0d5552b6311368a357b8995614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0965c9ef_f3779c9a",
+        "filename": "drivers/bluetooth/hci_serdev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-06-21T06:11:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd1d2efe_0dbd8097",
       "range": {
         "startLine": 349,
         "startChar": 13,

@@ -74,6 +74,24 @@
       "parentUuid": "49e9f89c_23937c34",
       "revId": "2dac8f44e2097834b690456e0a2640aff9b3b10a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99bc462_c601f4c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-06-21T17:32:21Z",
+      "side": 1,
+      "message": "The build is failing for the following:\n\nhttps://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8810735259853694289/+/u/install_packages/call_chromite.api.SysrootService_InstallPackages/call_response:_chromeos-kernel-5_10/sys-kernel_chromeos-kernel-5_10_log\n```\n  CC [M]  drivers/thunderbolt/dma_test.o\n\u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.123-r2018/work/chromeos-kernel-5_10-5.10.123/drivers/gpu/drm/amd/amdgpu/../display/dc/dml/dcn30/display_mode_vba_30.c:3642:6: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mstack frame size (2104) exceeds limit (2048) in \u0027dml30_ModeSupportAndSystemConfigurationFull\u0027 [-Werror,-Wframe-larger-than]\u001b[0m\nvoid dml30_ModeSupportAndSystemConfigurationFull(struct display_mode_lib *mode_lib)\n\u001b[0;1;32m     ^\n\u001b[0m1 error generated.\nmake[5]: *** [/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.123-r2018/work/chromeos-kernel-5_10-5.10.123/scripts/Makefile.build:280: drivers/gpu/drm/amd/amdgpu/../display/dc/dml/dcn30/display_mode_vba_30.o] Error 1\n...\nhttps://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8810735259853694289/+/u/install_packages/call_chromite.api.SysrootService_InstallPackages/call_response:_chromeos-kernel-5_10/sys-kernel_chromeos-kernel-5_10_log\n```",
+      "parentUuid": "b1a54e7a_40cf5126",
+      "revId": "2dac8f44e2097834b690456e0a2640aff9b3b10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -161,6 +161,9 @@ static void config_acp_dma(struct acp_dev_data *adata, struct acp_stream *stream
 	}
 }
 
+static int stream1_active;
+static int stream2_active;
+
 static int acp_dma_open(struct snd_soc_component *component, struct snd_pcm_substream *substream)
 {
 	struct snd_pcm_runtime *runtime = substream->runtime;
@@ -176,6 +179,11 @@ static int acp_dma_open(struct snd_soc_component *component, struct snd_pcm_subs
 	stream->substream = substream;
 	//stream->active = 1;
 	stream->pcm_id = substream->pcm->device;
+
+	if (!stream->pcm_id)
+		stream1_active = 1;
+	else if(stream->pcm_id == 1)
+		stream2_active = 1;
 
 	list_add_tail(&stream->list, &adata->stream_list);
 
@@ -228,31 +236,47 @@ static int copy_to_tdmbuf(struct acp_dev_data *adata, struct snd_pcm_substream *
 	int i = 0, j = 0;
 	unsigned int ch0 = 0, ch1 = 0, ch2 = 0, ch3 = 0;
 
-	if (stream->tx_mask == 3)
+	if (!stream->pcm_id)
 		ch0 = ch1 = 1;
 
-	if (stream->tx_mask == 12)
+	if (stream->pcm_id)
 		ch2 = ch3 = 1;
 
 	for (i=0; i <= (bytes) || j <= (bytes*2); ) {
 		if (ch0) {
-                                dmab_temp->area[j] = runtime->dma_area[i];
-                                dmab_temp->area[j+1] = runtime->dma_area[i+1];
+			dmab_temp->area[j] = runtime->dma_area[i];
+			dmab_temp->area[j+1] = runtime->dma_area[i+1];
+			if (!stream2_active) {	//speaker
+				dmab_temp->area[j+4] = 0;
+				dmab_temp->area[j+5] = 0;
+			}
 		}
                 
 		if (ch2) {
-                                dmab_temp->area[j+4] = runtime->dma_area[i];
-                                dmab_temp->area[j+5] = runtime->dma_area[i+1];
+			dmab_temp->area[j+4] = runtime->dma_area[i];
+			dmab_temp->area[j+5] = runtime->dma_area[i+1];
+			if (!stream1_active) {	// headset
+				dmab_temp->area[j] = 0;
+				dmab_temp->area[j+1] = 0;
+			}
 		}
                 
 		if (ch1) {
-                        dmab_temp->area[j+2] = runtime->dma_area[i+2];
-                        dmab_temp->area[j+3] = runtime->dma_area[i+3];
+			dmab_temp->area[j+2] = runtime->dma_area[i+2];
+			dmab_temp->area[j+3] = runtime->dma_area[i+3];
+			if (!stream2_active) {	//speaker
+				dmab_temp->area[j+6] = 0;
+				dmab_temp->area[j+7] = 0;
+			}
 		}
                 
 		if (ch3) {
-                                dmab_temp->area[j+6] = runtime->dma_area[i+2];
-                                dmab_temp->area[j+7] = runtime->dma_area[i+3];
+			dmab_temp->area[j+6] = runtime->dma_area[i+2];
+			dmab_temp->area[j+7] = runtime->dma_area[i+3];
+			if (!stream1_active) {	// headset
+				dmab_temp->area[j+2] = 0;
+				dmab_temp->area[j+3] = 0;
+			}
 		}
 
 		i = i+4;
@@ -313,6 +337,11 @@ static int acp_dma_close(struct snd_soc_component *component,
 	//struct device *dev = component->dev;
 	//struct acp_dev_data *adata = dev_get_drvdata(dev);
 	struct acp_stream *stream = substream->runtime->private_data;
+
+	if (!stream->pcm_id)
+		stream1_active = 0;
+	else if(stream->pcm_id == 1)
+		stream2_active = 0;
 
 	//stream->active = 0;
 	/* Remove entry from list */

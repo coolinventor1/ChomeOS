@@ -38,7 +38,7 @@ static int alloc_tdm_buf(struct snd_soc_dai *dai, struct acp_stream *stream)
 	if (alloc == 0) {
 	ret = snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV, dev->parent, PAGE_SIZE *16*2 ,
 				  &adata->map_buf);
-	if (!ret) {
+	if (ret) {
 		dev_err(dev, "Failed to allocate tdm buffer: %x\n", ret);
 		return -EINVAL;
 	}

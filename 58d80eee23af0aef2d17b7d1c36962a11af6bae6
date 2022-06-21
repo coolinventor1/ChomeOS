@@ -241,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a6a0e6_c5bf62a1",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9638,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-21T05:17:59Z",
+      "side": 1,
+      "message": "That\u0027s right... updated to set it only if backwards_tsc is true. Thanks!",
+      "parentUuid": "dee841a3_b43ab04e",
+      "range": {
+        "startLine": 9638,
+        "startChar": 3,
+        "endLine": 9638,
+        "endChar": 43
+      },
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70281ccf_acfcf0da",

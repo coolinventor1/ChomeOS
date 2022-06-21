@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f650c3b1_07b4247a",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9622,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-06-21T05:06:09Z",
+      "side": 1,
+      "message": "I *personally* would prefer to avoid having changes in the CL that do not directly fix the issue at hand.\n\nThe \"do not sync tsc across all vcpus\" looks a little like a potentially breaking change. IMHO.",
+      "parentUuid": "224b4ade_8effc274",
+      "range": {
+        "startLine": 9616,
+        "startChar": 0,
+        "endLine": 9622,
+        "endChar": 14
+      },
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0312c76a_a948190b",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1

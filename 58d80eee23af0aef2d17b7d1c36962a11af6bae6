@@ -198,6 +198,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7b3908b_fad06ebf",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9622,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-06-21T05:34:53Z",
+      "side": 1,
+      "message": "\u003e how do you feel about this?\n\nI can only express my personal preference: \"one CL - one atomic change\". Independent changes better be in separate CLs. IMO.",
+      "parentUuid": "f3322d58_6b86e73f",
+      "range": {
+        "startLine": 9616,
+        "startChar": 0,
+        "endLine": 9622,
+        "endChar": 14
+      },
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0312c76a_a948190b",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1

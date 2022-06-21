@@ -76,6 +76,7 @@
 #include "intel_tc.h"
 #include "intel_vdsc.h"
 #include "intel_vrr.h"
+#include "intel_global_hist.h"
 
 /* DP DSC throughput values used for slice count calculations KPixels/s */
 #define DP_DSC_PEAK_PIXEL_RATE			2720000
@@ -5415,12 +5416,37 @@ intel_dp_init_connector(struct intel_digital_port *dig_port,
 
 	intel_psr_init(intel_dp);
 
+	/* Initialize the GLOBAL_HIST */
+	if (intel_dp_is_port_edp(dev_priv, port))
+		intel_global_hist_init(dev_priv);
+
 	return true;
 
 fail:
 	drm_connector_cleanup(connector);
 
 	return false;
+}
+
+void intel_dp_remove(struct drm_i915_private *dev_priv)
+{
+	struct intel_encoder *encoder;
+
+	if (!HAS_DISPLAY(dev_priv))
+		return;
+
+	for_each_intel_encoder(&dev_priv->drm, encoder) {
+		struct intel_dp *intel_dp;
+		enum port port = encoder->port;
+
+		if (encoder->type != INTEL_OUTPUT_DDI)
+			continue;
+
+		intel_dp = enc_to_intel_dp(encoder);
+		/* De-initialize the GLOBAL_HIST */
+		if (intel_dp_is_port_edp(dev_priv, port))
+			intel_global_hist_deinit(dev_priv);
+	}
 }
 
 void intel_dp_mst_suspend(struct drm_i915_private *dev_priv)

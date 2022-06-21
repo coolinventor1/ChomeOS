@@ -18,6 +18,7 @@
 #include "intel_crtc_state_dump.h"
 #include "intel_ddi.h"
 #include "intel_de.h"
+#include "intel_dp.h"
 #include "intel_display.h"
 #include "intel_display_power.h"
 #include "intel_display_types.h"
@@ -25,6 +26,7 @@
 #include "intel_pch_display.h"
 #include "intel_pm.h"
 #include "skl_watermark.h"
+#include "intel_global_hist.h"
 
 static void intel_crtc_disable_noatomic(struct intel_crtc *crtc,
 					struct drm_modeset_acquire_ctx *ctx)
@@ -325,6 +327,7 @@ static void intel_sanitize_encoder(struct intel_encoder *encoder)
 	struct intel_crtc *crtc = to_intel_crtc(encoder->base.crtc);
 	struct intel_crtc_state *crtc_state = crtc ?
 		to_intel_crtc_state(crtc->base.state) : NULL;
+	struct intel_panel *panel;
 
 	/*
 	 * We need to check both for a crtc link (meaning that the encoder is
@@ -392,6 +395,22 @@ static void intel_sanitize_encoder(struct intel_encoder *encoder)
 
 	if (HAS_DDI(i915))
 		intel_ddi_sanitize_encoder_pll_mapping(encoder);
+
+	if (intel_dp_is_port_edp(i915, encoder->port)) {
+		if (i915->global_hist[crtc->pipe]->pipe == crtc->pipe) {
+			drm_dbg_kms(&i915->drm,
+					"pipe %d already assigned to GLOBAL_HIST\n",
+					crtc->pipe);
+			return;
+		}
+		drm_dbg_kms(&i915->drm,
+				"assigning global_hist to pipe%d\n", crtc->pipe);
+		i915->global_hist[crtc->pipe]->pipe = crtc->pipe;
+		panel = &connector->panel;
+		if (panel->backlight.present == true)
+			i915->global_hist[crtc->pipe]->has_pwm = true;
+	}
+
 }
 
 /* FIXME read out full plane state for all planes */

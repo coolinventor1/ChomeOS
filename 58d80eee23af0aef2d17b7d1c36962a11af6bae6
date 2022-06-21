@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7bb0a91_c9ad6581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-21T03:40:21Z",
+      "side": 1,
+      "message": "This fixes the guest kernel crashes after suspend/resume. Please take a look!\n(for now, the issue is mainly affecting eve boards so just submitting this for 5.4 is enough.)",
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

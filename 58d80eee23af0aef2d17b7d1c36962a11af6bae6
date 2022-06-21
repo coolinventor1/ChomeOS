@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f31384_0e6f42b8",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8201,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-21T05:01:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca61d802_3322f7f7",
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c23436e2_d9276493",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-06-21T03:59:21Z",
       "side": 1,
       "message": "This changes the behavior quite a lot. Previously all VMs would get backward_tsc_observed set if at least one VM had arch.last_host_tsc ahead of local tsc. Now we turn this is from global to per-VM thing.",
+      "range": {
+        "startLine": 9616,
+        "startChar": 0,
+        "endLine": 9622,
+        "endChar": 14
+      },
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "224b4ade_8effc274",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9622,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-21T05:01:32Z",
+      "side": 1,
+      "message": "Yes, I\u0027m aware of that. As far as I understand, the original intention was keep the vcpu tscs are synced among them, and I believe that keeping sync among all the vcpus are overkill and we can relax the restriction. What do you think?",
+      "parentUuid": "c23436e2_d9276493",
       "range": {
         "startLine": 9616,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6cdbe75_a8c56f15",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9634,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-21T05:01:32Z",
+      "side": 1,
+      "message": "Done 🙏",
+      "parentUuid": "0312c76a_a948190b",
+      "range": {
+        "startLine": 9634,
+        "startChar": 35,
+        "endLine": 9634,
+        "endChar": 45
+      },
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d03fe937_d69af6f0",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-06-21T03:58:07Z",
       "side": 1,
       "message": "Shouldn\u0027t it be \"to avoid time jumping backwards\"?",
+      "range": {
+        "startLine": 9636,
+        "startChar": 17,
+        "endLine": 9636,
+        "endChar": 24
+      },
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c91301_6fce9e89",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9636,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-21T05:01:32Z",
+      "side": 1,
+      "message": "Right... thanks!",
+      "parentUuid": "d03fe937_d69af6f0",
       "range": {
         "startLine": 9636,
         "startChar": 17,
@@ -144,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ee03f1_6600940b",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9640,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-21T05:01:32Z",
+      "side": 1,
+      "message": "Removed!",
+      "parentUuid": "70281ccf_acfcf0da",
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b691fb7_086abd51",
@@ -157,6 +265,24 @@
       "writtenOn": "2022-06-21T03:58:07Z",
       "side": 1,
       "message": "Did you mean to keep this and the one below?",
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94b4a9e_e925bd34",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-21T05:01:32Z",
+      "side": 1,
+      "message": "I want to keep them for a while just in case something went wrong after the CL... what do you think? (maybe I should change the prefix to vsti: or something...)",
+      "parentUuid": "3b691fb7_086abd51",
       "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

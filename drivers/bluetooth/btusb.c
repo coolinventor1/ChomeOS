@@ -31,7 +31,7 @@
 static bool disable_scofix;
 static bool force_scofix;
 static bool enable_autosuspend = IS_ENABLED(CONFIG_BT_HCIBTUSB_AUTOSUSPEND);
-static bool enable_interval = IS_ENABLED(CONFIG_BT_HCIBTUSB_INTERVAL);
+
 static bool reset = true;
 
 static struct usb_driver btusb_driver;
@@ -588,10 +588,6 @@ struct btusb_data {
 
 	struct work_struct work;
 	struct work_struct waker;
-	struct delayed_work rx_work;
-
-	struct sk_buff_head acl_q;
-	struct sk_buff_head evt_q;
 
 	struct usb_anchor deferred;
 	struct usb_anchor tx_anchor;
@@ -628,7 +624,7 @@ struct btusb_data {
 	int isoc_altsetting;
 	int suspend_count;
 
-	int (*recv_event)(struct btusb_data *data, struct sk_buff *skb);
+	int (*recv_event)(struct hci_dev *hdev, struct sk_buff *skb);
 	int (*recv_acl)(struct hci_dev *hdev, struct sk_buff *skb);
 	int (*recv_bulk)(struct btusb_data *data, void *buffer, int count);
 
@@ -779,7 +775,7 @@ static int btusb_recv_intr(struct btusb_data *data, void *buffer, int count)
 
 		if (!hci_skb_expect(skb)) {
 			/* Complete frame */
-			data->recv_event(data, skb);
+			data->recv_event(data->hdev, skb);
 			skb = NULL;
 		}
 	}
@@ -788,25 +784,6 @@ static int btusb_recv_intr(struct btusb_data *data, void *buffer, int count)
 	spin_unlock_irqrestore(&data->rxlock, flags);
 
 	return err;
-}
-
-static int btusb_rx_queue(struct btusb_data *data, struct sk_buff *skb,
-			  struct sk_buff_head *queue, unsigned int interval)
-{
-	skb_queue_tail(queue, skb);
-
-	schedule_delayed_work(&data->rx_work, interval);
-
-	return 0;
-}
-
-static int btusb_recv_acl(struct btusb_data *data, struct sk_buff *skb)
-{
-	if (!enable_interval)
-		return hci_recv_frame(data->hdev, skb);
-
-	/* TODO: Calculate polling interval based on endpoint bInterval? */
-	return btusb_rx_queue(data, skb, &data->acl_q, msecs_to_jiffies(1));
 }
 
 static int btusb_recv_bulk(struct btusb_data *data, void *buffer, int count)
@@ -856,7 +833,7 @@ static int btusb_recv_bulk(struct btusb_data *data, void *buffer, int count)
 
 		if (!hci_skb_expect(skb)) {
 			/* Complete frame */
-			btusb_recv_acl(data, skb);
+			data->recv_acl(data->hdev, skb);
 			skb = NULL;
 		}
 	}
@@ -1467,12 +1444,8 @@ static int btusb_close(struct hci_dev *hdev)
 
 	BT_DBG("%s", hdev->name);
 
-	cancel_delayed_work(&data->rx_work);
 	cancel_work_sync(&data->work);
 	cancel_work_sync(&data->waker);
-
-	skb_queue_purge(&data->acl_q);
-	skb_queue_purge(&data->evt_q);
 
 	clear_bit(BTUSB_ISOC_RUNNING, &data->flags);
 	clear_bit(BTUSB_BULK_RUNNING, &data->flags);
@@ -1504,11 +1477,6 @@ static int btusb_flush(struct hci_dev *hdev)
 	struct btusb_data *data = hci_get_drvdata(hdev);
 
 	BT_DBG("%s", hdev->name);
-
-	cancel_delayed_work(&data->rx_work);
-
-	skb_queue_purge(&data->acl_q);
-	skb_queue_purge(&data->evt_q);
 
 	usb_kill_anchored_urbs(&data->tx_anchor);
 	btusb_free_frags(data);
@@ -1873,25 +1841,6 @@ static void btusb_waker(struct work_struct *work)
 	usb_autopm_put_interface(data->intf);
 }
 
-static void btusb_rx_dequeue(struct btusb_data *data,
-			     struct sk_buff_head *queue)
-{
-	struct sk_buff *skb;
-
-	while ((skb = skb_dequeue(queue)))
-		hci_recv_frame(data->hdev, skb);
-}
-
-static void btusb_rx_work(struct work_struct *work)
-{
-	struct btusb_data *data = container_of(work, struct btusb_data,
-					       rx_work.work);
-
-	/* Process HCI event packets so states changes are synchronized first */
-	btusb_rx_dequeue(data, &data->evt_q);
-	btusb_rx_dequeue(data, &data->acl_q);
-}
-
 static int btusb_setup_bcm92035(struct hci_dev *hdev)
 {
 	struct sk_buff *skb;
@@ -2093,10 +2042,8 @@ static int btusb_recv_bulk_intel(struct btusb_data *data, void *buffer,
 	return btusb_recv_bulk(data, buffer, count);
 }
 
-static int btusb_recv_event_intel(struct btusb_data *data, struct sk_buff *skb)
+static int btusb_recv_event_intel(struct hci_dev *hdev, struct sk_buff *skb)
 {
-	struct hci_dev *hdev = data->hdev;
-
 	if (btintel_test_flag(hdev, INTEL_BOOTLOADER)) {
 		struct hci_event_hdr *hdr = (void *)skb->data;
 
@@ -3424,15 +3371,6 @@ static bool btusb_wakeup(struct hci_dev *hdev)
 	return device_may_wakeup(&data->udev->dev);
 }
 
-static int btusb_recv_evt(struct btusb_data *data, struct sk_buff *skb)
-{
-	if (!enable_interval)
-		return hci_recv_frame(data->hdev, skb);
-
-	/* Don't delay event processing */
-	return btusb_rx_queue(data, skb, &data->evt_q, 0);
-}
-
 static int btusb_shutdown_qca(struct hci_dev *hdev)
 {
 	struct sk_buff *skb;
@@ -3530,11 +3468,6 @@ static int btusb_probe(struct usb_interface *intf,
 
 	INIT_WORK(&data->work, btusb_work);
 	INIT_WORK(&data->waker, btusb_waker);
-	INIT_DELAYED_WORK(&data->rx_work, btusb_rx_work);
-
-	skb_queue_head_init(&data->acl_q);
-	skb_queue_head_init(&data->evt_q);
-
 	init_usb_anchor(&data->deferred);
 	init_usb_anchor(&data->tx_anchor);
 	spin_lock_init(&data->txlock);
@@ -3548,7 +3481,7 @@ static int btusb_probe(struct usb_interface *intf,
 
 	priv_size = 0;
 
-	data->recv_event = btusb_recv_evt;
+	data->recv_event = hci_recv_frame;
 	data->recv_bulk = btusb_recv_bulk;
 
 	if (id->driver_info & BTUSB_INTEL_COMBINED) {
@@ -4035,9 +3968,6 @@ MODULE_PARM_DESC(force_scofix, "Force fixup of wrong SCO buffers size");
 
 module_param(enable_autosuspend, bool, 0644);
 MODULE_PARM_DESC(enable_autosuspend, "Enable USB autosuspend by default");
-
-module_param(enable_interval, bool, 0644);
-MODULE_PARM_DESC(enable_interval, "Enable USB polling interval by default");
 
 module_param(reset, bool, 0644);
 MODULE_PARM_DESC(reset, "Send HCI reset command on initialization");

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bdc1fcc_547c5e86",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9616,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-06-21T05:26:59Z",
+      "side": 0,
+      "message": "revived the comments with some modifications.",
+      "parentUuid": "abae6744_da850146",
+      "range": {
+        "startLine": 9615,
+        "startChar": 0,
+        "endLine": 9616,
+        "endChar": 64
+      },
+      "revId": "b102b20906ebbd3bc8975eb8c4e38e96fd616382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05c6e44b_d09ccf78",

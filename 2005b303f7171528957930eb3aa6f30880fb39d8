@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13428d47_bb7d24d1",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-06-21T19:35:00Z",
+      "side": 1,
+      "message": "I don\u0027t believe so. kobject_put() performs -\u003erelease() on the final kref-- (when it reaches 0). For struct avs_path_module, the -\u003erelease() function is avs_path_module_release() found above so kfree() is assured.",
+      "parentUuid": "f335c7b5_88341c8a",
+      "revId": "2005b303f7171528957930eb3aa6f30880fb39d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf2827d3_754ec76b",
         "filename": "sound/soc/intel/avs/path.c",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-21T06:42:11Z",
       "side": 1,
       "message": "Do we need to `kfree(mod)` after freeing the `kobject` here too?",
+      "revId": "2005b303f7171528957930eb3aa6f30880fb39d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b5c51d_790533b1",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-06-21T19:35:00Z",
+      "side": 1,
+      "message": "Same as above - I believe it\u0027s done automatically for us. See kref_put() in kobject_put() (lib/kobject.c). The overloaded -\u003erelease() found above will do the kfree() once kobj-\u003ekref is decremented for the one last time.",
+      "parentUuid": "cf2827d3_754ec76b",
       "revId": "2005b303f7171528957930eb3aa6f30880fb39d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

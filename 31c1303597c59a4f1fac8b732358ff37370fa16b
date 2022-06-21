@@ -16,6 +16,24 @@
       "message": "This way is effective. But if we consider upstream, we can use trubo_boost_max_3 driver to enable ITMT on hypervisor. We just need add ADL into its white list. And this can upstream easier. Now this driver is enabled for hypervisor but it doesn\u0027t work. Of course, using one way for hy \u0026 CrOS to enable ITMT is better.",
       "revId": "31c1303597c59a4f1fac8b732358ff37370fa16b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68c06ec_b5469994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524867
+      },
+      "writtenOn": "2022-06-21T09:19:39Z",
+      "side": 1,
+      "message": "Sorry, trubo_max_3 driver: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3611122",
+      "parentUuid": "44fb3235_24999243",
+      "revId": "31c1303597c59a4f1fac8b732358ff37370fa16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

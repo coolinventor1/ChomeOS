@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f335c7b5_88341c8a",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-21T06:42:11Z",
+      "side": 1,
+      "message": "Do we need to to `kfree(mod)` again here? As far as I can see in line 616 there is a `kzalloc` for mod?",
+      "revId": "2005b303f7171528957930eb3aa6f30880fb39d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf2827d3_754ec76b",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-21T06:42:11Z",
+      "side": 1,
+      "message": "Do we need to `kfree(mod)` after freeing the `kobject` here too?",
+      "revId": "2005b303f7171528957930eb3aa6f30880fb39d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

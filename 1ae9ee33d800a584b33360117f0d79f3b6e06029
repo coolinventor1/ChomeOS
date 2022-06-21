@@ -70,6 +70,30 @@
       },
       "revId": "1ae9ee33d800a584b33360117f0d79f3b6e06029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8861627_92b43780",
+        "filename": "drivers/gpu/drm/i915/display/intel_crtc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-06-21T17:16:55Z",
+      "side": 1,
+      "message": "Do we need to bring in the changes that introduce \"do_async_flip\"? The upstream for this patch is just moving `intel_psr(un)lock` function calls around. Can you revert the renaming to `new_crtc_state-\u003edo_async_flip` and leave it as `new_crtc_state-\u003euapi.async_flip`?",
+      "parentUuid": "f880e362_303810e4",
+      "range": {
+        "startLine": 544,
+        "startChar": 21,
+        "endLine": 544,
+        "endChar": 34
+      },
+      "revId": "1ae9ee33d800a584b33360117f0d79f3b6e06029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

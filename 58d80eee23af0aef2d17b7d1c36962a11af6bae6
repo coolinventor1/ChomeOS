@@ -37,6 +37,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c23436e2_d9276493",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9622,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-06-21T03:59:21Z",
+      "side": 1,
+      "message": "This changes the behavior quite a lot. Previously all VMs would get backward_tsc_observed set if at least one VM had arch.last_host_tsc ahead of local tsc. Now we turn this is from global to per-VM thing.",
+      "range": {
+        "startLine": 9616,
+        "startChar": 0,
+        "endLine": 9622,
+        "endChar": 14
+      },
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0312c76a_a948190b",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9634,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-06-21T03:59:21Z",
+      "side": 1,
+      "message": "a nit. spelling",
+      "range": {
+        "startLine": 9634,
+        "startChar": 35,
+        "endLine": 9634,
+        "endChar": 45
+      },
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d03fe937_d69af6f0",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1
@@ -53,6 +99,29 @@
         "startChar": 17,
         "endLine": 9636,
         "endChar": 24
+      },
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee841a3_b43ab04e",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9638,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-06-21T03:59:21Z",
+      "side": 1,
+      "message": "Hmm. This is not always true. The branch condition is `backward_tsc || virt_suspend_time_enabled()`. So we always enter it, because we always use virt_suspend_time(). But then on some DUTs we also have backward tsc?",
+      "range": {
+        "startLine": 9638,
+        "startChar": 3,
+        "endLine": 9638,
+        "endChar": 43
       },
       "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

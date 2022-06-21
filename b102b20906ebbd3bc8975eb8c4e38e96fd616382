@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c6e44b_d09ccf78",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9672,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-06-21T03:59:21Z",
+      "side": 0,
+      "message": "a silly nit. maybe we want to keep these lines, because this is what upstream has.",
+      "revId": "b102b20906ebbd3bc8975eb8c4e38e96fd616382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

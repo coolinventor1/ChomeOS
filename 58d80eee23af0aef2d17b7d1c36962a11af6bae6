@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80024f8a_bbb24fdd",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9622,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-06-21T05:26:38Z",
+      "side": 1,
+      "message": "Can the fix be reduced to something like this?\n\n```\ndiff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c\nindex 149afe8b16a8..b158b46c8cbe 100644\n--- a/arch/x86/kvm/x86.c\n+++ b/arch/x86/kvm/x86.c\n@@ -8954,7 +8954,6 @@ static void vcpu_do_suspend_time_adjustment(struct kvm_vcpu *vcpu,\n                .vector \u003d HYPERVISOR_CALLBACK_VECTOR\n        };\n        u64 last_suspend_duration \u003d 0;\n-       s64 adj;\n \n        spin_lock(\u0026vcpu-\u003esuspend_time_ns_lock);\n        if (total_ns \u003e vcpu-\u003esuspend_time_ns) {\n@@ -8969,9 +8968,6 @@ static void vcpu_do_suspend_time_adjustment(struct kvm_vcpu *vcpu,\n                return;\n        }\n \n-       adj \u003d get_cpu_tsc_khz() *\n-               div_u64(last_suspend_duration, 1000000);\n-       adjust_tsc_offset_host(vcpu, -adj);\n        /*\n         * This request should be processed before\n         * the first vmenter after resume to avoid\n@@ -10451,10 +10447,10 @@ int kvm_arch_hardware_enable(void)\n         * catchup mode.  This will catchup all VCPUs to real time, but cannot\n         * guarantee that they stay in perfect synchronization.\n         */\n-       if (backwards_tsc) {\n+       if (backwards_tsc || virt_suspend_time_enabled(kvm)) {\n                u64 delta_cyc \u003d max_tsc - local_tsc;\n                list_for_each_entry(kvm, \u0026vm_list, vm_list) {\n-                       kvm-\u003earch.backwards_tsc_observed \u003d true;\n+                       kvm-\u003earch.backwards_tsc_observed \u003d backwards_tsc;\n                        kvm_for_each_vcpu(i, vcpu, kvm) {\n                                vcpu-\u003earch.tsc_offset_adjustment +\u003d delta_cyc;\n                                vcpu-\u003earch.last_host_tsc \u003d local_tsc;\n```",
+      "parentUuid": "f650c3b1_07b4247a",
+      "range": {
+        "startLine": 9616,
+        "startChar": 0,
+        "endLine": 9622,
+        "endChar": 14
+      },
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0312c76a_a948190b",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 1

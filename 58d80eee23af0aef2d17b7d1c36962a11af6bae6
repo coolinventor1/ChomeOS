@@ -16,6 +16,80 @@
       "message": "This fixes the guest kernel crashes after suspend/resume. Please take a look!\n(for now, the issue is mainly affecting eve boards so just submitting this for 5.4 is enough.)",
       "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca61d802_3322f7f7",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8201,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-06-21T03:58:07Z",
+      "side": 1,
+      "message": "/* */",
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03fe937_d69af6f0",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9636,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-06-21T03:58:07Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be \"to avoid time jumping backwards\"?",
+      "range": {
+        "startLine": 9636,
+        "startChar": 17,
+        "endLine": 9636,
+        "endChar": 24
+      },
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70281ccf_acfcf0da",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9640,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-06-21T03:58:07Z",
+      "side": 1,
+      "message": "Did you mean to keep this?",
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b691fb7_086abd51",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-06-21T03:58:07Z",
+      "side": 1,
+      "message": "Did you mean to keep this and the one below?",
+      "revId": "58d80eee23af0aef2d17b7d1c36962a11af6bae6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

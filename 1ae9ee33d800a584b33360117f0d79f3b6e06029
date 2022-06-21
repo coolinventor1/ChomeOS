@@ -46,6 +46,30 @@
       },
       "revId": "1ae9ee33d800a584b33360117f0d79f3b6e06029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f880e362_303810e4",
+        "filename": "drivers/gpu/drm/i915/display/intel_crtc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1515364
+      },
+      "writtenOn": "2022-06-21T17:06:45Z",
+      "side": 1,
+      "message": "I have declared \"bool do_async_flip\" in below chromium patch to fix the build errors.                                                                             https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3707684/\n\nI have abandon chromium patch 3707684, but declaring variable \"bool do_async_flip\" in drivers/gpu/drm/i915/display/intel_display_types.h file is required to fix build errors. Otherwise I need to pull in more than 70 odd upstream patches fix possible build error. Hope this is fine.",
+      "parentUuid": "c4d43c57_edd3cbef",
+      "range": {
+        "startLine": 544,
+        "startChar": 21,
+        "endLine": 544,
+        "endChar": 34
+      },
+      "revId": "1ae9ee33d800a584b33360117f0d79f3b6e06029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

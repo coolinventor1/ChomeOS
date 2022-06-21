@@ -8,6 +8,15 @@
 
 #include <linux/bitops.h>
 #include <linux/device.h>
+#include <linux/arm-smccc.h>
+#include <linux/soc/mediatek/mtk_sip_svc.h>
+
+/* IOMMU & SMI ATF CMD */
+
+enum IOMMU_ATF_CMD {
+	IOMMU_ATF_CMD_CONFIG_SMI_LARB,		/* For mm master to en/disable iommu */
+	IOMMU_ATF_CMD_COUNT,
+};
 
 #if IS_ENABLED(CONFIG_MTK_SMI)
 

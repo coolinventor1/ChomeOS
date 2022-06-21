@@ -92,6 +92,24 @@
       "parentUuid": "b1a54e7a_40cf5126",
       "revId": "2dac8f44e2097834b690456e0a2640aff9b3b10a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3304215_a2dd1f15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-06-21T18:12:18Z",
+      "side": 1,
+      "message": "Thanks for the info.\nLooks like chromeos-kernel-5_10 build is failing due to stack frame size error: \"stack frame size (2104) exceeds limit (2048) in \u0027dml30_ModeSupportAndSystemConfigurationFull\u0027\"\n\nI did not observe this error when trying local build with command:\nUSE\u003d\"debug kcov\" emerge-guybrush  sys-kernel/chromeos-kernel-5_10\n\nI think the stack frame size increased due to debug build with code coverage enabled. How do I reproduce the issue ?\nI will need to try few options to identify the fix.",
+      "parentUuid": "e99bc462_c601f4c2",
+      "revId": "2dac8f44e2097834b690456e0a2640aff9b3b10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

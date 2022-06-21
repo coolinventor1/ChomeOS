@@ -59,6 +59,8 @@ static DEFINE_PER_CPU(u8, saved_epb);
 #define EPB_SAVED	0x10ULL
 #define MAX_EPB		EPB_MASK
 
+#define EPB_NORMAL_FOR_HYBRID_CPU	7
+
 enum energy_perf_value_index {
 	EPB_INDEX_PERFORMANCE,
 	EPB_INDEX_BALANCE_PERFORMANCE,
@@ -203,21 +205,16 @@ static int intel_epb_offline(unsigned int cpu)
 	return 0;
 }
 
-static const struct x86_cpu_id intel_epb_normal[] = {
-	X86_MATCH_INTEL_FAM6_MODEL(ALDERLAKE_L, 7),
-	{}
-};
-
 static __init int intel_epb_init(void)
 {
-	const struct x86_cpu_id *id = x86_match_cpu(intel_epb_normal);
 	int ret;
 
 	if (!boot_cpu_has(X86_FEATURE_EPB))
 		return -ENODEV;
 
-	if (id)
-		energ_perf_values[EPB_INDEX_NORMAL] = id->driver_data;
+	if (cpu_feature_enabled(X86_FEATURE_HYBRID_CPU))
+		energ_perf_values[EPB_INDEX_NORMAL] =
+			ENERGY_PERF_BIAS_NORMAL_HYBRID_CPU;
 
 	ret = cpuhp_setup_state(CPUHP_AP_X86_INTEL_EPB_ONLINE,
 				"x86/intel/epb:online", intel_epb_online,

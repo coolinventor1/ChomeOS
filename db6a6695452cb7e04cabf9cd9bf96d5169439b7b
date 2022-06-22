@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea46573a_df7fd07e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dpi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-06-22T06:44:04Z",
+      "side": 1,
+      "message": "struct mtk_drm_private * priv  should be \"struct mtk_drm_private *priv \"",
+      "range": {
+        "startLine": 712,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 54
+      },
+      "revId": "db6a6695452cb7e04cabf9cd9bf96d5169439b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce5bb13_91d350dd",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-06-22T06:44:04Z",
+      "side": 1,
+      "message": "should align to a function open parenthesis",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 32
+      },
+      "revId": "db6a6695452cb7e04cabf9cd9bf96d5169439b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba54b467_1fcdb0f1",
+        "filename": "include/linux/soc/mediatek/mtk-mmsys.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-06-22T06:44:04Z",
+      "side": 1,
+      "message": "should align to a function open parenthesis",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 33
+      },
+      "revId": "db6a6695452cb7e04cabf9cd9bf96d5169439b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

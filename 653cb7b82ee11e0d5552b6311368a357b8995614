@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5573c37_1db581da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-06-22T10:21:04Z",
+      "side": 1,
+      "message": "QCA sets up hdev-\u003ewakeup after hci_uart_register_device(), so, it\u0027ll override hci_uart_wakeup() in this patch. As commit 2072cdccd70b didn\u0027t work as expected and has been reverted by abps@, we should be good to have this patch merged.\n\nNo matter whether vendors override the wakeup callback before or after hci_uart_register_device(), they can decide their wakeup behavior.",
+      "parentUuid": "febe5f30_6779dbea",
+      "revId": "653cb7b82ee11e0d5552b6311368a357b8995614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd1d2efe_0dbd8097",

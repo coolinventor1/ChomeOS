@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45511fbb_0d9653d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-22T14:43:02Z",
+      "side": 1,
+      "message": "Configuration file change again.\nAlso needs comments describing conflict resolution choices.",
+      "revId": "01dcafc8c1f2389f725dc788cad0c079e2e99a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b95de53b_8dd1ab4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-06-22T15:42:43Z",
+      "side": 1,
+      "message": "Thanks Kiego",
+      "parentUuid": "c4db7b02_eb0b29ad",
+      "revId": "2f824b570303d7879ba49fa4cd48ec34fcbb936a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9a193b7f_86a26403",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c35a13_cfe2632d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-06-22T10:25:00Z",
+      "side": 1,
+      "message": "Hi Chen-Yu, as we discussed in the chat, should we target this to be UPSTREAM or FROMGIT as well?\n\nOr do you think there is urgent need for this change?",
+      "revId": "d136b02f5d968786847a4fd70992122b09d92d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

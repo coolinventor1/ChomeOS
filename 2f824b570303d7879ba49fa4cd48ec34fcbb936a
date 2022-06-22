@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4db7b02_eb0b29ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1251287
+      },
+      "writtenOn": "2022-06-22T08:09:07Z",
+      "side": 1,
+      "message": "Dear Evan,\n\nthanks for your suggestion, we have open a process for tracking.\n\nProject Cret: track status for FROMLIST:\"drm/edid: ignore the CEA modes not defined in CEA-861-D\"(https://partnerissuetracker.corp.google.com/issues/236781087).",
+      "parentUuid": "a19b024f_ab35ce2f",
+      "revId": "2f824b570303d7879ba49fa4cd48ec34fcbb936a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9a193b7f_86a26403",

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612cf22f_ea7e6c14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547107
+      },
+      "writtenOn": "2022-06-22T12:43:19Z",
+      "side": 1,
+      "message": "The changes seems to fix all my comments (unless I forgot one myself), so thanks for this work. I think it improve the code in general too.\n\nThere is one comment around bytesperline from user handling. The tricky part of that is that malicious userpsace can pick a large bytesperline to force you `si \u003d` calculation to overflow. You would endup with a small si, that you will catch later, but you leave the bytesperline to a very large value, which could make things overflow anyway. Please have a close look, I may not have seen all the possible side effect of a maliciou bytesperline.",
+      "revId": "e51571af1c74eb760ffa152fe5bb0ba60d65cfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d72116e5_0eb50702",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1547107
+      },
+      "writtenOn": "2022-06-22T12:43:19Z",
+      "side": 1,
+      "message": "If we don\u0027t use SI (this would happen if user provided bpl causes an u32 overflow), the bpl needs to also be reset to min_bpl here.",
+      "revId": "e51571af1c74eb760ffa152fe5bb0ba60d65cfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

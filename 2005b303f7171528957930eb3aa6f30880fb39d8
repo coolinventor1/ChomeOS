@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a95cb2d0_1475f827",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-22T03:51:58Z",
+      "side": 1,
+      "message": "Got it. Thanks a lot Cezary.",
+      "parentUuid": "13428d47_bb7d24d1",
+      "revId": "2005b303f7171528957930eb3aa6f30880fb39d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf2827d3_754ec76b",
         "filename": "sound/soc/intel/avs/path.c",
         "patchSetId": 2

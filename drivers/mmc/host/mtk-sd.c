@@ -25,6 +25,8 @@
 #include <linux/spinlock.h>
 #include <linux/interrupt.h>
 #include <linux/reset.h>
+#include <linux/arm-smccc.h>
+#include <linux/soc/mediatek/mtk_sip_svc.h>
 
 #include <linux/mmc/card.h>
 #include <linux/mmc/core.h>
@@ -321,6 +323,10 @@
 #define DEFAULT_DEBOUNCE	(8)	/* 8 cycles CD debounce */
 
 #define PAD_DELAY_MAX	32 /* PAD delay cells */
+
+/* eMMC related SMC call  */
+#define MTK_SIP_KERNEL_HW_FDE_MSDC_CTL \
+	MTK_SIP_SMC_CMD(0X273)
 /*--------------------------------------------------------------------------*/
 /* Descriptor Structure                                                     */
 /*--------------------------------------------------------------------------*/
@@ -2529,6 +2535,7 @@ static int msdc_of_clock_parse(struct platform_device *pdev,
 
 static int msdc_drv_probe(struct platform_device *pdev)
 {
+	struct arm_smccc_res smccc_res;
 	struct mmc_host *mmc;
 	struct msdc_host *host;
 	struct resource *res;
@@ -2577,6 +2584,7 @@ static int msdc_drv_probe(struct platform_device *pdev)
 		goto host_free;
 	}
 
+#ifdef CONFIG_MMC_CRYPTO
 	/* only eMMC has crypto property */
 	if ((mmc->caps2 & MMC_CAP2_NO_SD) && (mmc->caps2 & MMC_CAP2_NO_SDIO)) {
 		host->crypto_clk = devm_clk_get(&pdev->dev, "crypto");
@@ -2585,6 +2593,11 @@ static int msdc_drv_probe(struct platform_device *pdev)
 		else
 			mmc->caps2 |= MMC_CAP2_CRYPTO;
 	}
+
+	if (mmc->caps2 & MMC_CAP2_CRYPTO)
+		arm_smccc_smc(MTK_SIP_KERNEL_HW_FDE_MSDC_CTL,
+			      1, 4, 1, 0, 0, 0, 0, &smccc_res);
+#endif
 
 	host->irq = platform_get_irq(pdev, 0);
 	if (host->irq < 0) {
@@ -2874,6 +2887,8 @@ static int __maybe_unused msdc_runtime_suspend(struct device *dev)
 
 static int __maybe_unused msdc_runtime_resume(struct device *dev)
 {
+	struct arm_smccc_res smccc_res;
+	struct cqhci_host *cq_host = mmc->cqe_private;
 	struct mmc_host *mmc = dev_get_drvdata(dev);
 	struct msdc_host *host = mmc_priv(mmc);
 	unsigned long flags;
@@ -2884,6 +2899,14 @@ static int __maybe_unused msdc_runtime_resume(struct device *dev)
 		return ret;
 
 	msdc_restore_reg(host);
+
+	if (mmc->caps2 & MMC_CAP2_CRYPTO) {
+		arm_smccc_smc(MTK_SIP_KERNEL_HW_FDE_MSDC_CTL,
+			      1, 4, 1, 0, 0, 0, 0, &smccc_res);
+		if (!(cqhci_readl(cq_host, CQHCI_CFG) &
+		    CQHCI_CRYPTO_GENERAL_ENABLE))
+			dev_err(host->dev, "Set cqhci crypto enable fail!!\n");
+	}
 
 	if (host->sdio_eint_ready) {
 		spin_lock_irqsave(&host->lock, flags);

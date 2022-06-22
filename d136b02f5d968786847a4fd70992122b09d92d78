@@ -34,6 +34,24 @@
       "parentUuid": "23c35a13_cfe2632d",
       "revId": "d136b02f5d968786847a4fd70992122b09d92d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d068415_495d58df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-06-22T11:34:43Z",
+      "side": 1,
+      "message": "Thank you Chen-Yu. I trust your decision, so feel free to use FROMLIST if there is need.",
+      "parentUuid": "60de0b1a_2a3b62fc",
+      "revId": "d136b02f5d968786847a4fd70992122b09d92d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

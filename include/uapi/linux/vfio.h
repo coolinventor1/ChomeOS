@@ -722,6 +722,12 @@ struct vfio_irq_info {
 };
 #define VFIO_DEVICE_GET_IRQ_INFO	_IO(VFIO_TYPE, VFIO_BASE + 9)
 
+struct vfio_irq_info_ex {
+	__u32	index;		/* IRQ index */
+	__u32	hwirq;
+};
+#define VFIO_DEVICE_GET_IRQ_INFO_EX	_IO(VFIO_TYPE, VFIO_BASE + 23)
+
 /**
  * VFIO_DEVICE_SET_IRQS - _IOW(VFIO_TYPE, VFIO_BASE + 10, struct vfio_irq_set)
  *

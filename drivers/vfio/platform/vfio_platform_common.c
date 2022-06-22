@@ -379,6 +379,20 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 		return copy_to_user((void __user *)arg, &info, minsz) ?
 			-EFAULT : 0;
 
+	} else if (cmd == VFIO_DEVICE_GET_IRQ_INFO_EX) {
+		struct vfio_irq_info_ex info;
+
+		if (copy_from_user(&info, (void __user *)arg, sizeof(info)))
+			return -EFAULT;
+
+		if (info.index >= vdev->num_irqs)
+			return -EINVAL;
+
+		info.hwirq = vdev->irqs[info.index].hwirq;
+
+		return copy_to_user((void __user *)arg, &info, sizeof(info)) ?
+			-EFAULT : 0;
+
 	} else if (cmd == VFIO_DEVICE_SET_IRQS) {
 		struct vfio_irq_set hdr;
 		u8 *data = NULL;

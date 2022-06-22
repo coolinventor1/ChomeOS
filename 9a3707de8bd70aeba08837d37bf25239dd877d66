@@ -212,6 +212,23 @@
       "parentUuid": "f4d8574d_ef758603",
       "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7255011a_22d89202",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524022
+      },
+      "writtenOn": "2022-06-22T23:24:27Z",
+      "side": 1,
+      "message": "Can you run ./chromeos/scripts/kernelconfig olddefconfig to fix the checkconfig errors?\n\nThanks",
+      "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

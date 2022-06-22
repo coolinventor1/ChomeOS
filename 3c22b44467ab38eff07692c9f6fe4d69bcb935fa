@@ -52,6 +52,24 @@
       "parentUuid": "44b0b73e_2d8ff3b2",
       "revId": "3c22b44467ab38eff07692c9f6fe4d69bcb935fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3d66bb_3ff7ec10",
+        "filename": "Documentation/devicetree/bindings/display/bridge/ite,it6505.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-06-22T09:11:56Z",
+      "side": 0,
+      "message": "I\u0027ve updated the bindings accordingly. The `oneOf` statement seems to be the right approach for this.",
+      "parentUuid": "fe73fb64_8d1fb6d2",
+      "revId": "3c22b44467ab38eff07692c9f6fe4d69bcb935fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

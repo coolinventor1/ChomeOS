@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "febe5f30_6779dbea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-06-22T04:43:27Z",
+      "side": 1,
+      "message": "So, does your patch override QCA\u0027s settings even though you have `if (!hdev-\u003ewakeup)` ?",
+      "parentUuid": "6a8781ac_e4be8df9",
+      "revId": "653cb7b82ee11e0d5552b6311368a357b8995614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd1d2efe_0dbd8097",
         "filename": "drivers/bluetooth/hci_serdev.c",
         "patchSetId": 2

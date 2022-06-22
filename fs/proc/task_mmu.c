@@ -2021,6 +2021,41 @@ regular_page:
 	return 0;
 }
 
+/*
+ * page_same_filled will return 0 if a page is same filled and it will
+ * set the paramter element to the value. If it's not, it will return
+ * the number of comparisons we performed in order to determine the
+ * page was NOT same filled. An optional target value can be specified
+ * which will contain the target value we're looking for. That is,
+ * the search will stop if a non-target value word is found.
+ */
+static int page_same_filled(void *ptr, unsigned long *element,
+		unsigned int target_value)
+{
+	if (target_value < 0 || target_value > 255)
+		target_value = -1;
+
+	unsigned long *page;
+	unsigned long val;
+	unsigned int pos, last_pos = PAGE_SIZE / sizeof(*page) - 1;
+
+	page = (unsigned long *)ptr;
+	val = page[0];
+
+	if (target_value >= 0 && val != target_val)
+		return 1;
+
+	if (val != page[last_pos])
+		return 1;
+
+	for (pos = 1; pos < last_pos; pos++) {
+		if (val != page[pos])
+			return pos;
+	}
+
+	*element = val;
+	return 0;
+}
 
 static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 				unsigned long end, struct mm_walk *walk)
@@ -2143,6 +2178,40 @@ regular_page:
 
 		isolated++;
 		data->nr_to_try--;
+
+		if (vma_is_anonymous(vma)) {
+			void *mem;
+			unsigned int comparisons = 0;
+			unsigned long value = 0;
+
+			/* Now that the page is isolated, scan the contents */
+			mem = kmap_atomic(page);
+			comparisons = page_same_filled(mem, &value, 0);
+			kunmap_atomic(mem);
+			if (unlikely(!comparisons && !value)) {
+				/*
+				 * At this point, here is what we know:
+				 * - Page is an anonymous page.
+				 * - Page is a single 4K page.
+				 * - Page has a mapcount of 1.
+				 * - The contents of page are all zeros.
+				 * - The page has been isolated from the LRU.
+				 * - The page is currently locked.
+				 * - The pte is currently locked.
+				 */
+
+				/*
+				 * By zapping the page rage we're just going to
+				 * drop the page and clear the PTE, but since
+				 * this page is anonymous we'll get back the
+				 * zeros on the next fault.
+				 */
+				zap_vma_ptes(vma, addr, PAGE_SIZE);
+			}
+
+			continue;
+		}
+
 		list_add(&page->lru, &page_list);
 		/* Clear all the references to make sure it gets reclaimed */
 		ptep_test_and_clear_young(vma, addr, pte);
@@ -2243,7 +2312,8 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 			if (vma->vm_flags & VM_LOCKED)
 				continue;
 
-			if (type == RECLAIM_ANON && !vma_is_anonymous(vma))
+			if (type == RECLAIM_ANON
+					&& !vma_is_anonymous(vma))
 				continue;
 			if ((type == RECLAIM_FILE || type == RECLAIM_SHMEM)
 					&& vma_is_anonymous(vma)) {

@@ -34,6 +34,24 @@
       "parentUuid": "44fb3235_24999243",
       "revId": "31c1303597c59a4f1fac8b732358ff37370fa16b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dab7006_9f245901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365044
+      },
+      "writtenOn": "2022-06-23T05:35:02Z",
+      "side": 1,
+      "message": "But using turbo_max_3 driver to enable ITMT is not good as well, since pretending ADL doesn\u0027t support HWP makes the driver not clean.\n\nAnother approach is to add a new bootargs.\n\nI think we can keep this issue float until we have a final decision of whether ITMT is needed in hypervisor or not.",
+      "parentUuid": "e68c06ec_b5469994",
+      "revId": "31c1303597c59a4f1fac8b732358ff37370fa16b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

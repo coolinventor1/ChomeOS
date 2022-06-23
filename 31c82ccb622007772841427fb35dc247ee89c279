@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b073740_029f8831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2022-06-23T21:55:39Z",
+      "side": 1,
+      "message": " !!  10317dda79325 ABI: sysfs-platform-intel-pmc: add blank lines to make it valid for ReST\n !!  3cb1feadbffd5 ABI: sysfs-platform-intel-pmc: add blank lines to make it valid for ReST\n \n Can you please check if these can be ported to this patch set?",
+      "revId": "31c82ccb622007772841427fb35dc247ee89c279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

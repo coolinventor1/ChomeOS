@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a368b259_3d684247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2022-06-23T21:59:27Z",
+      "side": 1,
+      "message": "To the Commit messages, please add details of the upstream commit that are part of this patchset that will ensure that reverting this patch will not break any existing functionality in chromeos? This comment applies to all the revert patches in this patch set.",
+      "revId": "73cc307bc2e0b77ef94647de61caa76112ea3e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

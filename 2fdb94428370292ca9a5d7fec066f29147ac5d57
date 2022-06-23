@@ -16,6 +16,23 @@
       "message": "Have updated cros kernel config, retry.",
       "revId": "2fdb94428370292ca9a5d7fec066f29147ac5d57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80daf805_8c5b6361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-06-23T00:51:49Z",
+      "side": 1,
+      "message": "Unresolved conflicts:\nsound/pci/hda/patch_realtek.c\n\"ae746f464bf3a ALSA: hda/realtek: fix right sounds and mute/micmute LEDs for HP machine\" in stable release conflicts with:\n\"4c3f29924b4b6 BACKPORT: UPSTREAM: ALSA: hda/realtek: Enable mute/micmute LEDs and limit mic boost on EliteBook 845 G8\"\n\nResolution: they are unrelated, pick both.\n",
+      "revId": "2fdb94428370292ca9a5d7fec066f29147ac5d57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a6aac6_366d95da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-23T21:06:38Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure no one\u0027s actually using this kernel branch + driver, but I guess it doesn\u0027t hurt anything",
+      "revId": "c24e40157c6947ca45784bdce734508e425db316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

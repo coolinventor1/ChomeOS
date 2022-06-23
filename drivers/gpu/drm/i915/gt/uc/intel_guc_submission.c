@@ -1325,6 +1325,10 @@ static void __update_guc_busyness_stats(struct intel_guc *guc)
 	enum intel_engine_id id;
 	ktime_t unused;
 
+	guc->timestamp.last_stat_jiffies = jiffies;
+
+	spin_lock_irqsave(&guc->timestamp.lock, flags);
+
 	guc_update_pm_timestamp(guc, &unused);
 	for_each_engine(engine, gt, id)
 		guc_update_engine_gt_clks(engine);
@@ -1402,6 +1406,16 @@ void intel_guc_busyness_park(struct intel_gt *gt)
 	cancel_delayed_work(&guc->timestamp.work);
 
 	spin_lock_irqsave(&guc->timestamp.lock, flags);
+	/*
+	 * Before parking, we should sample engine busyness stats if we need to.
+	 * We can skip it if we are less than half a ping from the last time we
+	 * sampled the busyness stats.
+	 */
+	if (guc->timestamp.last_stat_jiffies &&
+	    !time_after(jiffies, guc->timestamp.last_stat_jiffies +
+			(guc->timestamp.ping_delay / 2)))
+		return;
+
 	__update_guc_busyness_stats(guc);
 	spin_unlock_irqrestore(&guc->timestamp.lock, flags);
 }

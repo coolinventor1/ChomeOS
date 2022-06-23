@@ -52,6 +52,24 @@
       "parentUuid": "60de0b1a_2a3b62fc",
       "revId": "d136b02f5d968786847a4fd70992122b09d92d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a878abcb_5e1e38a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-23T03:45:46Z",
+      "side": 1,
+      "message": "Hans has picked it up for testing and merging. Will update to FROMGIT once the PR is picked up by Mauro.",
+      "parentUuid": "0d068415_495d58df",
+      "revId": "d136b02f5d968786847a4fd70992122b09d92d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

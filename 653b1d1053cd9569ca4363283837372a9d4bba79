@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae80a45c_09730a5e",
+        "filename": "include/crypto/blake2s.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-06-23T04:20:06Z",
+      "side": 0,
+      "message": "Here kept the changes introduced in the stable branch, as it had an updated include guard names \"_CRYPTO_BLAKE2S_H\", introduced in 8786841bc2020f7 upstream.",
+      "revId": "653b1d1053cd9569ca4363283837372a9d4bba79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7dbb0f_7c845e44",
+        "filename": "include/crypto/internal/blake2s.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-06-23T04:20:06Z",
+      "side": 0,
+      "message": "kept this struct in the cros branch, which had been backported from 7f9b0880925f1f9d upstream.",
+      "revId": "653b1d1053cd9569ca4363283837372a9d4bba79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d4e741d_c50c3178",
+        "filename": "lib/crypto/blake2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-06-23T04:20:06Z",
+      "side": 0,
+      "message": "while backporting blake2s changes to the stable/linux-5.4.y, check for ARCH specific library (CONFIG_CRYPTO_ARCH_HAVE_LIB_BLAKE2S) had been dropped, so kept the stable version. Also keeping this check was causing linking errors.",
+      "revId": "653b1d1053cd9569ca4363283837372a9d4bba79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

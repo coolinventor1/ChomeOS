@@ -16,6 +16,23 @@
       "message": "Configuration file change again.\nAlso needs comments describing conflict resolution choices.",
       "revId": "01dcafc8c1f2389f725dc788cad0c079e2e99a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e36b2f_b88dd5f8",
+        "filename": "include/crypto/internal/blake2s.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-06-23T04:20:06Z",
+      "side": 1,
+      "message": "Kept the updated include guard name, introduced by 8786841bc2020f upstream.",
+      "revId": "01dcafc8c1f2389f725dc788cad0c079e2e99a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

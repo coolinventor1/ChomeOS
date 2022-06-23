@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43c6e9f_f010c107",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2022-06-23T01:59:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25a74036_847580c5",
+      "revId": "6755012cf105243b02fcd51c78d6197d2df0dbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06fc70d3_11c234c0",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f91af72_68098d94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2022-06-23T01:59:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06fc70d3_11c234c0",
+      "revId": "6755012cf105243b02fcd51c78d6197d2df0dbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "292317d3_4f973053",
@@ -83,6 +119,24 @@
       "writtenOn": "2022-06-20T09:31:26Z",
       "side": 1,
       "message": "What is this part trying to do? I see it\u0027s usually set up as 0.",
+      "revId": "6755012cf105243b02fcd51c78d6197d2df0dbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "134f0541_f19f9268",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1421,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2022-06-23T01:59:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "292317d3_4f973053",
       "revId": "6755012cf105243b02fcd51c78d6197d2df0dbfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

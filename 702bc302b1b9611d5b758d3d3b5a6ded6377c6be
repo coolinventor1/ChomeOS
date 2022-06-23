@@ -16,6 +16,24 @@
       "message": "Hiro, I saw your upstream review. So our plan is to do upstream first and do \"UPSTREAM\" or \"FROMGIT\" later for this CL?",
       "revId": "702bc302b1b9611d5b758d3d3b5a6ded6377c6be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a34724b_f6def9da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2022-06-23T01:59:48Z",
+      "side": 1,
+      "message": "Yeah.\nAs it is not merged to a maintainer tree, I think it is to be FROMLIST.\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream-development",
+      "parentUuid": "ed43ee35_dad55b33",
+      "revId": "702bc302b1b9611d5b758d3d3b5a6ded6377c6be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

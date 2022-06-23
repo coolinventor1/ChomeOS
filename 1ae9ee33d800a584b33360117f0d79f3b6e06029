@@ -94,6 +94,30 @@
       },
       "revId": "1ae9ee33d800a584b33360117f0d79f3b6e06029",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e73c76_32293ae3",
+        "filename": "drivers/gpu/drm/i915/display/intel_crtc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1515364
+      },
+      "writtenOn": "2022-06-23T23:39:26Z",
+      "side": 1,
+      "message": "Thanks Drew for your suggestion. I have made that change and its works great!!.\nPlease review the change.",
+      "parentUuid": "a8861627_92b43780",
+      "range": {
+        "startLine": 544,
+        "startChar": 21,
+        "endLine": 544,
+        "endChar": 34
+      },
+      "revId": "1ae9ee33d800a584b33360117f0d79f3b6e06029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

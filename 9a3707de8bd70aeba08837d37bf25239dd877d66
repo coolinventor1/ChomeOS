@@ -229,6 +229,23 @@
       "message": "Can you run ./chromeos/scripts/kernelconfig olddefconfig to fix the checkconfig errors?\n\nThanks",
       "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08800671_cdbb4050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-06-23T15:58:46Z",
+      "side": 1,
+      "message": "Let us wait a bit before merging, Intel (Rushikesh) is seeing power regressions with 250Hz and NO_CB.",
+      "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

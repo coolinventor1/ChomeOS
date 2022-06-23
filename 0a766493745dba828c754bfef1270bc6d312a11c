@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c30d09_aa41083c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-06-23T01:06:10Z",
+      "side": 1,
+      "message": "Unresolved conflicts:\ndrivers/gpu/drm/amd/display/dc/dcn31/dcn31_resource.c\nCaused by\n6141943581513 Revert \"drm/amd/display: Fix DCN3 B0 DP Alt Mapping\"\n\nThe same commit has already existed in cros branch but with a different commit subject -- \"6f54fe93e3016 UPSTREAM: drm/amd/display: DIG mapping change is causing a blocker\"\nResolution: keep the version in cros branch as it is.\n",
+      "revId": "0a766493745dba828c754bfef1270bc6d312a11c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

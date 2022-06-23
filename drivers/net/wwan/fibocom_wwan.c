@@ -99,6 +99,23 @@ static int fm101_platform_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static void fm101_platform_shutdown(struct platform_device *pdev)
+{
+	struct fm101_priv *priv = platform_get_drvdata(pdev);
+	if (priv->lte_w_disable && !IS_ERR(priv->lte_w_disable))
+		gpiod_set_value(priv->lte_w_disable, 0);
+	if (priv->sar_detect && !IS_ERR(priv->sar_detect))
+		gpiod_set_value(priv->sar_detect, 0);
+	if (priv->reset && !IS_ERR(priv->reset))
+		gpiod_set_value(priv->reset, 0);
+	msleep(300);
+	if (priv->poweroff && !IS_ERR(priv->poweroff))
+		gpiod_set_value(priv->poweroff, 0);
+	msleep(100);
+	if (priv->m2_power && !IS_ERR(priv->m2_power))
+		gpiod_set_value(priv->m2_power, 0);
+}
+
 #ifdef CONFIG_OF
 static const struct of_device_id fm101_device_id[] = {
 	{ .compatible = "fibocom,wwan-fm101" },
@@ -159,6 +176,7 @@ static struct platform_driver fm101_platform_driver = {
 	},
 	.probe   = fm101_platform_probe,
 	.remove  = fm101_platform_remove,
+	.shutdown = fm101_platform_shutdown,
 };
 module_platform_driver(fm101_platform_driver);
 

@@ -34,6 +34,23 @@
       "parentUuid": "2e349e80_1db5a426",
       "revId": "99bf9e557c0dbf87c09d49aa896a40fa169af143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84402236_765f38a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-06-23T23:44:32Z",
+      "side": 1,
+      "message": "Assuming this is not already UPSTREAM: Please update the commit message to indicate how this is different from previous \"MAC address passthrough\" commits.\n\nThen, please submit it upstream.\n\ngit log --oneline drivers/net/usb/r8152.c  | fgrep MAC\n2ebd467ea758 UPSTREAM: r8152: Add MAC passthrough support to new device\n...\nc286909fe545 r8152: Fix an error on RTL8153-BD MAC Address Passthrough support\n8e29d23e28ee r8152: Add support for MAC address pass through on RTL8153-BD\n9c27369f4a13 r8152: Add support for MAC address pass through on RTL8153-BND\n...\n34ee32c9a569 r8152: Add support for setting pass through MAC address on RTL8153-AD\n\n",
+      "revId": "99bf9e557c0dbf87c09d49aa896a40fa169af143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": " !!  10317dda79325 ABI: sysfs-platform-intel-pmc: add blank lines to make it valid for ReST\n !!  3cb1feadbffd5 ABI: sysfs-platform-intel-pmc: add blank lines to make it valid for ReST\n \n Can you please check if these can be ported to this patch set?",
       "revId": "31c82ccb622007772841427fb35dc247ee89c279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be218cd_d4cb3a1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-06-23T22:05:38Z",
+      "side": 1,
+      "message": "These changes just adds blank lines to the doc.\nits more of a cosmetic change than functional.\n\nIts not needed but if you would like me to add them, let me know. thanks",
+      "parentUuid": "8b073740_029f8831",
+      "revId": "31c82ccb622007772841427fb35dc247ee89c279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

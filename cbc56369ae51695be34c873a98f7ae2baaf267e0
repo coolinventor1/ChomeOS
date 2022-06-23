@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db81aecc_094acde1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2022-06-23T22:13:50Z",
+      "side": 1,
+      "message": "As per sean-bot, please check if these two patches are needed in the patch set.\n !!  660c619b9d7cc gpiolib: acpi: Convert ACPI value of debounce to microseconds\n !!  cef0d022f5536 gpiolib: acpi: Make set-debounce-timeout failures non fatal",
+      "revId": "cbc56369ae51695be34c873a98f7ae2baaf267e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "8ece1bad_e65f4a3e",
       "revId": "cbc56369ae51695be34c873a98f7ae2baaf267e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf7c675d_a08cab27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-06-24T19:55:29Z",
+      "side": 1,
+      "message": "I have added these patches to the series\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3723172/1\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3723173/1",
+      "parentUuid": "cc47cf04_c520a7e2",
+      "revId": "cbc56369ae51695be34c873a98f7ae2baaf267e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

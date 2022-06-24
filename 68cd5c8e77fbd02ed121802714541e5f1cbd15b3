@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d9f073_6d1d60e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 62
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-24T10:37:52Z",
+      "side": 1,
+      "message": "Can we refresh this CL to its latest FROMLIST? ",
+      "revId": "68cd5c8e77fbd02ed121802714541e5f1cbd15b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

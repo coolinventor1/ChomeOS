@@ -561,6 +561,8 @@ static void adreno_unbind(struct device *dev, struct device *master,
 	gpu->funcs->destroy(gpu);
 
 	priv->gpu_pdev = NULL;
+
+	dev_set_drvdata(dev,NULL);
 }
 
 static const struct component_ops a3xx_ops = {
@@ -672,6 +674,9 @@ static int adreno_system_suspend(struct device *dev)
 {
 	struct msm_gpu *gpu = dev_to_gpu(dev);
 	int remaining, ret;
+
+	if (!gpu)
+		return -EFAULT;
 
 	suspend_scheduler(gpu);
 

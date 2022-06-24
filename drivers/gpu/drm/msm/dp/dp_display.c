@@ -1643,7 +1643,7 @@ error:
 }
 
 int msm_dp_modeset_init(struct msm_dp *dp_display, struct drm_device *dev,
-			struct drm_encoder *encoder)
+			struct drm_encoder *encoder, bool partone)
 {
 	struct msm_drm_private *priv;
 	struct dp_display_private *dp_priv;
@@ -1653,9 +1653,10 @@ int msm_dp_modeset_init(struct msm_dp *dp_display, struct drm_device *dev,
 		return -EINVAL;
 
 	priv = dev->dev_private;
-	dp_display->drm_dev = dev;
-
 	dp_priv = container_of(dp_display, struct dp_display_private, dp_display);
+
+if (partone) {
+	dp_display->drm_dev = dev;
 
 	ret = dp_display_request_irq(dp_display);
 	if (ret) {
@@ -1669,6 +1670,7 @@ int msm_dp_modeset_init(struct msm_dp *dp_display, struct drm_device *dev,
 	if (ret)
 		return ret;
 
+	// works if "else" is here
 	dp_display->bridge = dp_bridge_init(dp_display, dev, encoder);
 	if (IS_ERR(dp_display->bridge)) {
 		ret = PTR_ERR(dp_display->bridge);
@@ -1680,6 +1682,7 @@ int msm_dp_modeset_init(struct msm_dp *dp_display, struct drm_device *dev,
 
 	priv->bridges[priv->num_bridges++] = dp_display->bridge;
 
+	// works if "else" is here
 	dp_display->connector = dp_drm_connector_init(dp_display);
 	if (IS_ERR(dp_display->connector)) {
 		ret = PTR_ERR(dp_display->connector);
@@ -1689,7 +1692,11 @@ int msm_dp_modeset_init(struct msm_dp *dp_display, struct drm_device *dev,
 		return ret;
 	}
 
+	// doesn't work if "else" is here, AKA if dp_drm_connector_init is part
+	// of the first (backward) loop.
+} else {
 	dp_priv->panel->connector = dp_display->connector;
+}
 
 	return 0;
 }

@@ -608,41 +608,57 @@ static int _dpu_kms_initialize_displayport(struct drm_device *dev,
 					    struct msm_drm_private *priv,
 					    struct dpu_kms *dpu_kms)
 {
-	struct drm_encoder *encoder = NULL;
-	struct msm_display_info *info;
+	struct drm_encoder *encoders[ARRAY_SIZE(priv->dp)] = {};
+	struct msm_display_info *infos[ARRAY_SIZE(priv->dp)];
 	int rc;
 	int i;
 
-	for (i = 0; i < ARRAY_SIZE(priv->dp); i++) {
+	for (i = ARRAY_SIZE(priv->dp) - 1; i >= 0; i--) {
 		if (!priv->dp[i])
 			continue;
 
-		encoder = dpu_encoder_init(dev, DRM_MODE_ENCODER_TMDS);
-		if (IS_ERR(encoder)) {
+		encoders[i] = dpu_encoder_init(dev, DRM_MODE_ENCODER_TMDS);
+		pr_info("DOUG: encoder[%d] = %#px\n", i, encoders[i]);
+		if (IS_ERR(encoders[i])) {
 			DPU_ERROR("encoder init failed for dsi display\n");
-			return PTR_ERR(encoder);
+			return PTR_ERR(encoders[i]);
 		}
 
-		memset(&info, 0, sizeof(info));
-		rc = msm_dp_modeset_init(priv->dp[i], dev, encoder);
+		memset(&infos[i], 0, sizeof(infos[i]));
+		rc = msm_dp_modeset_init(priv->dp[i], dev, encoders[i], true);
 		if (rc) {
 			DPU_ERROR("modeset_init failed for DP, rc = %d\n", rc);
-			drm_encoder_cleanup(encoder);
+			drm_encoder_cleanup(encoders[i]);
 			return rc;
 		}
-
-		info = &priv->info[i];
-		info->intf_type = encoder->encoder_type;
 		/*
 		 * info->capabilities, info->num_of_h_tiles and
 		 * info->h_tile_instance are populated at
 		 * dp_display_bind()
 		 */
+	}
 
-		rc = dpu_encoder_setup(dev, encoder, info);
+	for (i = 0; i < ARRAY_SIZE(priv->dp); i++) {
+		if (!priv->dp[i])
+			continue;
+
+		pr_info("DOUG: encoder[%d] = %#px\n", i, encoders[i]);
+
+		rc = msm_dp_modeset_init(priv->dp[i], dev, encoders[i], false);
+		if (rc) {
+			DPU_ERROR("modeset_init failed for DP, rc = %d\n", rc);
+			drm_encoder_cleanup(encoders[i]);
+			return rc;
+		}
+
+		infos[i] = &priv->info[i];
+		infos[i]->intf_type = encoders[i]->encoder_type;
+
+///
+		rc = dpu_encoder_setup(dev, encoders[i], infos[i]);
 		if (rc) {
 			DPU_ERROR("failed to setup DPU encoder %d: rc:%d\n",
-				  encoder->base.id, rc);
+				  encoders[i]->base.id, rc);
 			return rc;
 		}
 	}

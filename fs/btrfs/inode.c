@@ -9887,6 +9887,13 @@ next:
 			btrfs_inode_safe_disk_i_size_write(inode, 0);
 		}
 
+		if (mode & FALLOC_FL_PROVISION) {
+			ret = sb_issue_provision(inode->i_sb, ins.objectid,
+						 ins.offset, GFP_NOFS);
+			if (ret)
+				break;
+		}
+
 		ret = btrfs_update_inode(trans, root, inode);
 
 		if (ret) {

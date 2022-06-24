@@ -23,6 +23,10 @@ void *__cam_output_next_entry(struct cam_koutput *output, size_t sz)
 	ptr = output->base;
 	output->base += sz;
 
+	/* test */
+	if (clear_user(output->base, sz))
+		return NULL;
+
 	return ptr;
 }
 ALLOW_ERROR_INJECTION(__cam_output_next_entry, NULL);

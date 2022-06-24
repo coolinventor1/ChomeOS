@@ -3613,6 +3613,196 @@ static int stmmac_napi_poll(struct napi_struct *napi, int budget)
 	return work_done;
 }
 
+static void display_ring(void *head, int size, int extend_desc)
+{
+	int i;
+	struct dma_extended_desc *ep = (struct dma_extended_desc *)head;
+	struct dma_desc *p = (struct dma_desc *)head;
+
+	for (i = 0; i < size; i++) {
+		if (extend_desc) {
+			pr_err("%d [0x%x]: 0x%x 0x%x 0x%x 0x%x\n",
+			       i, (unsigned int)virt_to_phys(ep),
+				 le32_to_cpu(ep->basic.des0),
+				 le32_to_cpu(ep->basic.des1),
+				 le32_to_cpu(ep->basic.des2),
+				 le32_to_cpu(ep->basic.des3));
+			ep++;
+		} else {
+			pr_err("%d [0x%x]: 0x%x 0x%x 0x%x 0x%x\n",
+			       i, (unsigned int)virt_to_phys(p),
+				   le32_to_cpu(p->des0), le32_to_cpu(p->des1),
+				   le32_to_cpu(p->des2), le32_to_cpu(p->des3));
+			p++;
+		}
+		pr_err("\n");
+	}
+}
+
+static void read_desc(struct stmmac_priv *priv)
+{
+	u32 rx_count = priv->plat->rx_queues_to_use;
+	u32 tx_count = priv->plat->tx_queues_to_use;
+	u32 queue;
+
+	for (queue = 0; queue < rx_count; queue++) {
+		struct stmmac_rx_queue *rx_q = &priv->rx_queue[queue];
+
+		pr_err("RX Queue %d:\n", queue);
+
+		if (priv->extend_desc) {
+			pr_err("Extended descriptor ring:\n");
+			display_ring((void *)rx_q->dma_erx,
+				     DMA_RX_SIZE, 1);
+		} else {
+			pr_err("Descriptor ring:\n");
+			display_ring((void *)rx_q->dma_rx,
+				     DMA_RX_SIZE, 0);
+		}
+	}
+
+	for (queue = 0; queue < tx_count; queue++) {
+		struct stmmac_tx_queue *tx_q = &priv->tx_queue[queue];
+
+		pr_err("TX Queue %d:\n", queue);
+
+		if (priv->extend_desc) {
+			pr_err("Extended descriptor ring:\n");
+			display_ring((void *)tx_q->dma_etx,
+				     DMA_TX_SIZE, 1);
+		} else {
+			pr_err("Descriptor ring:\n");
+			display_ring((void *)tx_q->dma_tx,
+				     DMA_TX_SIZE, 0);
+		}
+	}
+}
+
+static int dump_mac_registers(struct stmmac_priv *priv)
+{
+	u32 read_value;
+
+	read_value = (u32)readl(priv->ioaddr + MAC_CONFIGURATION);
+	 pr_err("MAC_CONFIGURATION(0x%x) = %#x\n",
+		MAC_CONFIGURATION, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_EXT_CONFIGURATION);
+	 pr_err("MAC_EXT_CONFIGURATION (0x%x) = %#x\n",
+		MAC_EXT_CONFIGURATION, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_PACKET_FILTER);
+	 pr_err("MAC_PACKET_FILTER(0x%x) = %#x\n",
+		MAC_PACKET_FILTER, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_WATCHDOG_TIMEOUT);
+	 pr_err("MAC_WATCHDOG_TIMEOUT (0x%x) = %#x\n",
+		MAC_WATCHDOG_TIMEOUT, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_HASH_TABLE_REG);
+	 pr_err("MAC_HASH_TABLE_REG (0x%x) = %#x\n",
+		MAC_HASH_TABLE_REG, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_VLAN_TAG_CTRL);
+	 pr_err("MAC_VLAN_TAG_CTRL (0x%x) = %#x\n",
+		MAC_VLAN_TAG_CTRL, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_VLAN_TAG_DATA);
+	 pr_err("MAC_VLAN_TAG_DATA (0x%x) = %#x\n",
+		MAC_VLAN_TAG_DATA, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_VLAN_HASH_TABLE);
+	 pr_err("MAC_VLAN_HASH_TABLE (0x%x) = %#x\n",
+		MAC_VLAN_HASH_TABLE, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_VLAN_INCL);
+	 pr_err("MAC_VLAN_INCL (0x%x = %#x\n", MAC_VLAN_INCL, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_INNER_VLAN_INCL);
+	 pr_err("MAC_INNER_VLAN_INCL (0x%x) = %#x\n",
+		MAC_INNER_VLAN_INCL, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_Q_TX_FLOW_CTRL);
+	 pr_err("MAC_Q_TX_FLOW_CTRL (0x%x) = %#x\n",
+		MAC_Q_TX_FLOW_CTRL, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_RX_FLOW_CTRL);
+	 pr_err("MAC_RX_FLOW_CTRL (0x%x) = %#x\n",
+		MAC_RX_FLOW_CTRL, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_RXQ_CTRL4);
+	pr_err("MAC_RXQ_CTRL4 (0x%x) = %#x\n", MAC_RXQ_CTRL4, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_RXQ_CTRL0);
+	pr_err("MAC_RXQ_CTRL0 (0x%x) = %#x\n", MAC_RXQ_CTRL0, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_RXQ_CTRL1);
+	pr_err("MAC_RXQ_CTRL1 (0x%x) = %#x\n", MAC_RXQ_CTRL1, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_RXQ_CTRL2);
+	pr_err("MAC_RXQ_CTRL2 (0x%x) = %#x\n", MAC_RXQ_CTRL2, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_INTERRUPT_STATUS_ENABLE);
+	 pr_err("MAC_INTERRUPT_STATUS_ENABLE (0x%x) = %#x\n",
+		MAC_INTERRUPT_STATUS_ENABLE, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_RX_TX_STATUS);
+	 pr_err("MAC_RX_TX_STATUS (0x%x) = %#x\n",
+		MAC_RX_TX_STATUS, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_LPI_CONTROL_STATUS);
+	 pr_err("MAC_LPI_CONTROL_STATUS (0x%x) = %#x\n",
+		MAC_LPI_CONTROL_STATUS, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_LPI_TIMERS_CONTROL);
+	 pr_err("MAC_LPI_TIMERS_CONTROL (0x%x) = %#x\n",
+		MAC_LPI_TIMERS_CONTROL, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_LPI_ENTRY_TIMER);
+	 pr_err("MAC_LPI_ENTRY_TIMER (0x%x) = %#x\n",
+		MAC_LPI_ENTRY_TIMER, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_1US_TIC_COUNTER);
+	 pr_err("MAC_1US_TIC_COUNTER (0x%x) = %#x\n",
+		MAC_1US_TIC_COUNTER, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_VERSION);
+	pr_err("MAC_VERSION (0x%x) = %#x\n", MAC_VERSION, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_DEBUG);
+	pr_err("MAC_DEBUG (0x%x) = %#x\n", MAC_DEBUG, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_HW_FEATURE0);
+	pr_err("MAC_HW_FEATURE0 (0x%x) = %#x\n", MAC_HW_FEATURE0, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_HW_FEATURE1);
+	pr_err("MAC_HW_FEATURE1 (0x%x) = %#x\n", MAC_HW_FEATURE1, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_HW_FEATURE2);
+	pr_err("MAC_HW_FEATURE2 (0x%x) = %#x\n", MAC_HW_FEATURE2, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_HW_FEATURE3);
+	pr_err("MAC_HW_FEATURE3 (0x%x) = %#x\n", MAC_HW_FEATURE3, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_MDIO_ADDRESS);
+	 pr_err("MAC_MDIO_ADDRESS (0x%x) = %#x\n",
+		MAC_MDIO_ADDRESS, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_MDIO_DATA);
+	pr_err("MAC_MDIO_DATA (0x%x) = %#x\n", MAC_MDIO_DATA, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_ARP_ADDRESS);
+	pr_err("MAC_ARP_ADDRESS (0x%x) = %#x\n", MAC_ARP_ADDRESS, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_CSR_SW_CTRL);
+	pr_err("MAC_CSR_SW_CTRL (0x%x) = %#x\n", MAC_CSR_SW_CTRL, read_value);
+
+	read_value = (u32)readl(priv->ioaddr + MAC_L3_L4_CONTROL0);
+	 pr_err("MAC_L3_L4_CONTROL0 (0x%x) = %#x\n",
+		MAC_L3_L4_CONTROL0, read_value);
+
+	return 0;
+}
+
 /**
  *  stmmac_tx_timeout
  *  @dev : Pointer to net device structure
@@ -3624,6 +3814,10 @@ static int stmmac_napi_poll(struct napi_struct *napi, int budget)
 static void stmmac_tx_timeout(struct net_device *dev)
 {
 	struct stmmac_priv *priv = netdev_priv(dev);
+
+	dump_mac_registers(priv);
+
+	read_desc(priv);
 
 	stmmac_global_err(priv);
 }

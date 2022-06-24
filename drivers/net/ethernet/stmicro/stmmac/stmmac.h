@@ -30,6 +30,74 @@
 #include <linux/ptp_clock_kernel.h>
 #include <linux/reset.h>
 
+#define MAC_CONFIGURATION 0x0
+
+#define MAC_EXT_CONFIGURATION 0x4
+
+#define MAC_PACKET_FILTER 0x8
+
+#define MAC_WATCHDOG_TIMEOUT 0xC
+
+#define MAC_HASH_TABLE_REG 0x10
+
+#define MAC_VLAN_TAG_CTRL 0x50
+
+#define MAC_VLAN_TAG_DATA 0x54
+
+#define MAC_VLAN_HASH_TABLE 0x58
+
+#define MAC_VLAN_INCL 0x60
+
+#define MAC_INNER_VLAN_INCL 0x64
+
+#define MAC_Q_TX_FLOW_CTRL 0x70
+
+#define MAC_RX_FLOW_CTRL 0x90
+
+#define MAC_RXQ_CTRL4 0x94
+
+#define MAC_RXQ_CTRL0 0xA0
+
+#define MAC_RXQ_CTRL1 0xA4
+
+#define MAC_RXQ_CTRL2 0xA8
+
+#define MAC_INTERRUPT_STATUS_ENABLE 0xB4
+
+#define MAC_RX_TX_STATUS 0xB8
+
+#define MAC_LPI_CONTROL_STATUS 0xD0
+
+#define MAC_LPI_TIMERS_CONTROL 0xD4
+
+#define MAC_LPI_ENTRY_TIMER 0xD8
+
+#define MAC_1US_TIC_COUNTER 0xDC
+
+#define MAC_VERSION 0x110
+
+#define MAC_DEBUG 0x114
+
+#define MAC_HW_FEATURE0 0x11C
+
+#define MAC_HW_FEATURE1 0x120
+
+#define MAC_HW_FEATURE2 0x124
+
+#define MAC_HW_FEATURE3 0x128
+
+#define MAC_MDIO_ADDRESS 0x200
+
+#define MAC_MDIO_DATA 0x204
+
+#define MAC_GPIO_CONTROL_AND_STATUS 0x208
+
+#define MAC_ARP_ADDRESS 0x210
+
+#define MAC_CSR_SW_CTRL 0x230
+
+#define MAC_L3_L4_CONTROL0 0x900
+
 struct stmmac_resources {
 	void __iomem *addr;
 	const char *mac;

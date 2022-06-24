@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13699179_d693341a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-06-24T18:04:11Z",
+      "side": 1,
+      "message": "Fixed grunt reboot issue by adding 26c2dbdca8a8 (\"UPSTREAM: drm/amd/pm: avoid duplicate powergate/ungate setting\")",
+      "revId": "e1d64bbb88e2912bfdbb208fe8563f0aa9fb254c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

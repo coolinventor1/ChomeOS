@@ -1099,9 +1099,14 @@ static const char *config_cmdline = "";
 int __init early_init_dt_scan_chosen(unsigned long node, const char *uname,
 				     int depth, void *data)
 {
+<<<<<<< HEAD   (367b70 FIXUP: BACKPORT: UPSTREAM: Bluetooth: hci_sync: Rework hci_s)
 	int l = 0;
 	const char *p = NULL;
 	char *cmdline = data;
+=======
+	int l;
+	const char *p;
+>>>>>>> BRANCH (6a10ec Linux 4.19.249)
 	const void *rng_seed;
 
 	pr_debug("search \"chosen\", depth: %d, uname: %s\n", depth, uname);
@@ -1143,10 +1148,13 @@ int __init early_init_dt_scan_chosen(unsigned long node, const char *uname,
 
 		/* try to clear seed so it won't be found. */
 		fdt_nop_property(initial_boot_params, node, "rng-seed");
+<<<<<<< HEAD   (367b70 FIXUP: BACKPORT: UPSTREAM: Bluetooth: hci_sync: Rework hci_s)
 
 		/* update CRC check value */
 		of_fdt_crc32 = crc32_be(~0, initial_boot_params,
 				fdt_totalsize(initial_boot_params));
+=======
+>>>>>>> BRANCH (6a10ec Linux 4.19.249)
 	}
 
 	/* break now */
@@ -1251,8 +1259,6 @@ bool __init early_init_dt_verify(void *params)
 
 	/* Setup flat device-tree pointer */
 	initial_boot_params = params;
-	of_fdt_crc32 = crc32_be(~0, initial_boot_params,
-				fdt_totalsize(initial_boot_params));
 	return true;
 }
 
@@ -1278,6 +1284,8 @@ bool __init early_init_dt_scan(void *params)
 		return false;
 
 	early_init_dt_scan_nodes();
+	of_fdt_crc32 = crc32_be(~0, initial_boot_params,
+				fdt_totalsize(initial_boot_params));
 	return true;
 }
 

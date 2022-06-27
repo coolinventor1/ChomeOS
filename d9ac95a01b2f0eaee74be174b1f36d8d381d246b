@@ -16,6 +16,24 @@
       "message": "Hi Daniel\nCould you help CR+2?\n\nThanks",
       "revId": "d9ac95a01b2f0eaee74be174b1f36d8d381d246b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cb7f55_e69d3149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297223
+      },
+      "writtenOn": "2022-06-27T17:40:32Z",
+      "side": 1,
+      "message": "Release TPMs do not typically do the code reviews for changes. We only review the requests in crbug/ and b/. \n\nSomeone familiar with the code should really be the one to +2 on Code Review.\n\nThanks",
+      "parentUuid": "b5d96214_4727afa7",
+      "revId": "d9ac95a01b2f0eaee74be174b1f36d8d381d246b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

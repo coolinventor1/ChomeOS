@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a142c210_6801baa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-06-27T04:15:29Z",
+      "side": 1,
+      "message": "Before merging, make sure you get the approval from the TPM release to do so.",
+      "revId": "944ecd19abd202a00dfb54e57a9be636379687ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

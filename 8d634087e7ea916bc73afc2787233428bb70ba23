@@ -33,6 +33,23 @@
       "message": "Dear Parth and Daniil, \nCould you help to take a look why we can do CQ+2 ? thank you~",
       "revId": "8d634087e7ea916bc73afc2787233428bb70ba23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f44111_196271d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513493
+      },
+      "writtenOn": "2022-06-27T15:35:19Z",
+      "side": 1,
+      "message": "Merge request approved - https://b.corp.google.com/issues/232905326#comment14",
+      "revId": "8d634087e7ea916bc73afc2787233428bb70ba23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

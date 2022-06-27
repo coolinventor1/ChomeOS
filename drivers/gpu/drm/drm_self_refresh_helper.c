@@ -120,7 +120,7 @@ retry:
 	 * drm_atomic_get_crtc_state() doesn't really expect this (and may
 	 * throw a WARN_ON()), so just short circuit here.
 	 */
-	if (!crtc->state && !enable)
+	if (!crtc->state)
 		goto out;
 
 	crtc_state = drm_atomic_get_crtc_state(state, crtc);

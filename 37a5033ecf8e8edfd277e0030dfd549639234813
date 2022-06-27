@@ -51,6 +51,24 @@
       "message": "hmm, I think smatch is mostly wrong here.\n\ndrm_atomic_get_crtc_state() will usually (depending on the duplicate_state() implementation) error out on null -\u003estate, and usually with a WARNing. I intentionally expected enable\u003d\u003dtrue cases to hit the warning, because we don\u0027t expect that. (It\u0027s worse to _think_ we\u0027re entering PSR when we\u0027re not.)\n\nIf we really want to satisfy smatch (and also make it so we don\u0027t depend on each CRTC getting the duplicate_state() stuff right), then can we preserve the WARNing somehow?",
       "revId": "37a5033ecf8e8edfd277e0030dfd549639234813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5f35ef_16dfb4a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-27T17:24:09Z",
+      "side": 1,
+      "message": "Maybe we could make the warning explicit and not rely on drm_atomic_get_crtc_state().\n```\n   if (!crtc-\u003estate) {\n       WARN(enable, \"drm_self_refresh_transition enable call with NULL crtc-\u003estate\\n\");\n       goto out;\n   }\n```",
+      "parentUuid": "ac659244_fa322390",
+      "revId": "37a5033ecf8e8edfd277e0030dfd549639234813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

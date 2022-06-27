@@ -17,6 +17,7 @@
 #include <linux/msi.h>
 #include <linux/pci.h>
 #include <linux/phy/phy.h>
+#include <linux/pinctrl/consumer.h>
 #include <linux/platform_device.h>
 #include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
@@ -986,6 +987,7 @@ static int __maybe_unused mtk_pcie_suspend_noirq(struct device *dev)
 	dev_dbg(port->dev, "entered L2 states successfully");
 
 	mtk_pcie_irq_save(port);
+	pinctrl_pm_select_sleep_state(dev);
 	mtk_pcie_power_down(port);
 
 	return 0;
@@ -999,6 +1001,12 @@ static int __maybe_unused mtk_pcie_resume_noirq(struct device *dev)
 	err = mtk_pcie_power_up(port);
 	if (err)
 		return err;
+
+	err = pinctrl_pm_select_default_state(dev);
+	if (err) {
+		dev_err(dev, "failed to select pins default state\n");
+		return err;
+	}
 
 	err = mtk_pcie_startup_port(port);
 	if (err) {

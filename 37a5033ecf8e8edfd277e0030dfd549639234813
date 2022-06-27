@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f7f0e3_5c5d3f68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-06-27T14:15:21Z",
+      "side": 1,
+      "message": "Here on line 132, we dereference crtc-\u003estate, `crtc-\u003estate-\u003eself_refresh_active` which may cause a SEGFAULT if `crtc-\u003estate \u003d\u003d NULL and enable \u003d\u003d true`. \n\nAlso we can make a check if crtc-\u003estate is NULL on line 132 itself before dereferencing it. Not sure of the right approach here!",
+      "revId": "37a5033ecf8e8edfd277e0030dfd549639234813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

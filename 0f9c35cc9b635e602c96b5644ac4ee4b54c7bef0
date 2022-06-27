@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a77388_08679cd5",
+        "filename": "sound/soc/intel/avs/trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-27T02:45:27Z",
+      "side": 1,
+      "message": "If we have a case where both `_TRACE_INTEL_AVS_H` and `TRACE_HEADER_MULTI_READ` are defined, will we have a redefinition here? Or we should never encounter such cases?",
+      "revId": "0f9c35cc9b635e602c96b5644ac4ee4b54c7bef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

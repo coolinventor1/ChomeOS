@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d96214_4727afa7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544537
+      },
+      "writtenOn": "2022-06-27T02:15:32Z",
+      "side": 1,
+      "message": "Hi Daniel\nCould you help CR+2?\n\nThanks",
+      "revId": "d9ac95a01b2f0eaee74be174b1f36d8d381d246b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

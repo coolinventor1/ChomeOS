@@ -17,7 +17,10 @@ struct font_desc {
     int idx;
     const char *name;
     unsigned int width, height;
+<<<<<<< HEAD   (e5740b FROMGIT: drm/i915/dmc: Update DMC to v2.16 on ADL-P)
     unsigned int charcount;
+=======
+>>>>>>> BRANCH (6a7c3b Linux 5.10.125)
     const void *data;
     int pref;
 };

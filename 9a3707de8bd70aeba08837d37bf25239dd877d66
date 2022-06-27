@@ -246,6 +246,23 @@
       "message": "Let us wait a bit before merging, Intel (Rushikesh) is seeing power regressions with 250Hz and NO_CB.",
       "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d8ede6_4de32f77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-06-27T16:08:33Z",
+      "side": 1,
+      "message": "I just confirmed with Rafael and Intel that 250HZ will give worse power results because idle governor runs less often. So 250HZ stays in shallower idle much longer due to the tick. This is confirmed by power data from Intel which shows power regressing with 250HZ. So let us keep it at 1000HZ to not hurt power.\n\nThe flip side is if issues such as \"keep the tick on due to RCU\" turn up in the future Intel products, then 1000HZ will give worse power (without debugging/tuning) as the idle CPU is disturbed more. So we need some automation to detect such issues. Perhaps we can add something to tast to detect these issues. I will look more into that.\n",
+      "revId": "9a3707de8bd70aeba08837d37bf25239dd877d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

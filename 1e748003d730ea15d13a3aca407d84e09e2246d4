@@ -141,6 +141,24 @@
       "parentUuid": "4d24174d_ee7163cb",
       "revId": "1e748003d730ea15d13a3aca407d84e09e2246d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7004982e_1b327309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-28T03:41:41Z",
+      "side": 1,
+      "message": "I think Mauro lets patches cook there for a week or two, then moves them to media_tree.git. I just consider them queued for the next release.\n\nThe catch is that if something in the queue doesn\u0027t work, He may rebase and remove the offending patch, and the git commit hashes would change.\n\nI don\u0027t think we care that much about the hashes matching. We want FROMGIT because it guarantees to some degree that the patch will land and there won\u0027t be any more changes to it.",
+      "parentUuid": "f4af4dda_b2126227",
+      "revId": "1e748003d730ea15d13a3aca407d84e09e2246d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

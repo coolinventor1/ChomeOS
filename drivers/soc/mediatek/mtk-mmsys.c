@@ -19,6 +19,7 @@
 #include "mt8192-mmsys.h"
 #include "mt8195-mmsys.h"
 #include "mt8365-mmsys.h"
+#include "mt8188-mmsys.h"
 
 #define MMSYS_SW_RESET_PER_REG 32
 
@@ -177,6 +178,20 @@ static const struct mtk_mmsys_match_data mt8365_mmsys_match_data = {
 	.num_drv_data = 1,
 	.drv_data = {
 		&mt8365_mmsys_driver_data,
+	},
+};
+
+static const struct mtk_mmsys_driver_data mt8188_vdosys0_driver_data = {
+	.io_start = 0x1c01d000,
+	.clk_driver = "clk-mt8188-vdo0",
+	.routes = mmsys_mt8188_routing_table,
+	.num_routes = ARRAY_SIZE(mmsys_mt8188_routing_table),
+};
+
+static const struct mtk_mmsys_match_data mt8188_mmsys_match_data = {
+	.num_drv_data = 1,
+	.drv_data = {
+		&mt8188_vdosys0_driver_data,
 	},
 };
 
@@ -465,6 +480,10 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 	{
 		.compatible = "mediatek,mt8365-mmsys",
 		.data = &mt8365_mmsys_match_data,
+	},
+	{
+		.compatible = "mediatek,mt8188-mmsys",
+		.data = &mt8188_mmsys_match_data,
 	},
 	{ }
 };

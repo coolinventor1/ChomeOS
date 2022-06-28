@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b332218b_f7a7805c",
+        "filename": "sound/soc/rockchip/rockchip_i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-28T21:54:58Z",
+      "side": 1,
+      "message": "nit: I failed to mention: the pinctrl property is optional, right? So this probably shouldn\u0027t be an ERROR-level string.\n\nif you fix this, it\u0027d be a new patch upstream.",
+      "range": {
+        "startLine": 721,
+        "startChar": 0,
+        "endLine": 721,
+        "endChar": 54
+      },
+      "revId": "c022faab1d284474a616b21d1be8c37fa3796541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a513c28_1395443a",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-28T22:29:43Z",
+      "side": 1,
+      "message": "retimer state needs to be adapted from mux state, we can\u0027t use the same data structure.",
+      "range": {
+        "startLine": 399,
+        "startChar": 1,
+        "endLine": 402,
+        "endChar": 0
+      },
+      "revId": "4e7ea7bacbf0e6e3e9f9d4c18cf1f1f41be5e76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

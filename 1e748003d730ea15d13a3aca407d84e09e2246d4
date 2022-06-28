@@ -177,6 +177,24 @@
       "parentUuid": "7004982e_1b327309",
       "revId": "1e748003d730ea15d13a3aca407d84e09e2246d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3d6a0c_cad99c06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-28T06:12:32Z",
+      "side": 1,
+      "message": "What I meant is that you can do FROMGIT, but use `media_stage.git` as the source, instead of `media_tree.git`",
+      "parentUuid": "58eb7127_59d70671",
+      "revId": "1e748003d730ea15d13a3aca407d84e09e2246d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

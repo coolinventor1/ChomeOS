@@ -34,6 +34,24 @@
       "parentUuid": "791c9209_42e5d661",
       "revId": "d23cc71e76b64ccc35f2f3f8205f61da4b39063c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec6368f_ffabfa8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-28T16:32:53Z",
+      "side": 1,
+      "message": "I am not entirely sure if this is correct. Upstream uses the same mix of spin_lock() and spin_lock_bh() for base_lock.\n```\ndrivers/net/wireless/ath/ath11k/wmi.c:\tspin_lock_bh(\u0026ab-\u003ebase_lock);\ndrivers/net/wireless/ath/ath11k/wmi.c:\tspin_lock(\u0026ab-\u003ebase_lock);\ndrivers/net/wireless/ath/ath11k/wmi.c:\tspin_lock(\u0026ab-\u003ebase_lock);\ndrivers/net/wireless/ath/ath11k/wmi.c:\tspin_lock_bh(\u0026ab-\u003ebase_lock);\ndrivers/net/wireless/ath/ath11k/wmi.c:\tspin_lock_bh(\u0026ab-\u003ebase_lock);\n```\nI\u0027ll drop my objection, but I can only hope that what you are saying is correct.",
+      "parentUuid": "28a1ab98_aa702a42",
+      "revId": "d23cc71e76b64ccc35f2f3f8205f61da4b39063c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed4bb236_c5ef3a16",
+        "filename": "include/uapi/linux/virtio_ids.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2022-06-28T09:24:52Z",
+      "side": 1,
+      "message": "I think the current order is fine. We define ChromeOS-specific device IDs by descending order as `63-i`.",
+      "parentUuid": "55bd5323_978ab7f1",
+      "revId": "c12b2a96e2399bf545f0d77120148fa89a1aa49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49f8ab35_9b18c3ff",
         "filename": "include/uapi/linux/virtio_ids.h",
         "patchSetId": 1

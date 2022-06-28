@@ -212,6 +212,24 @@
       "message": "BTW, requirement for UPSTREAM or FROMGIT is from gfx team. So you will need to ask mcasas@",
       "revId": "1e748003d730ea15d13a3aca407d84e09e2246d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1eb7da_ceee7dfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2022-06-28T14:57:12Z",
+      "side": 1,
+      "message": "As a blanket rule, is discouraged, but for exceptional cases it can\nbe allowed as per ChromiumOS developer judgment, with the understanding\nthat:\na) The final fromgit patch is not expected to diverge greatly from the \nfromlist one.\nb) The developer vouches their immortal soul to follow up the patch \nuntil it\u0027s landed upstream.\n\nIOW it\u0027s a trade-off of speed versus future maintenance drag. But\nagain, it should always be an exception, not a rule.",
+      "parentUuid": "70194c05_60c18473",
+      "revId": "1e748003d730ea15d13a3aca407d84e09e2246d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

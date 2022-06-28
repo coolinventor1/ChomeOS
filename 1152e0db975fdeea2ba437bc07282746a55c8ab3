@@ -122,6 +122,24 @@
       "parentUuid": "82048a1f_a586e90c",
       "revId": "1152e0db975fdeea2ba437bc07282746a55c8ab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd86f5d_86b52c41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-28T20:59:09Z",
+      "side": 1,
+      "message": "I\u0027m realizing I was looking at this wrong. I wasn\u0027t parsing Gerrit right (nor was I reading each CL right) -- I thought you *only* had CLs for rockchip on kernel 4.4. But this CL is for kernel 5.10...\n\n...sorry if I added any confusion there :( Everything looks good.\n\n(I may also have been distracted by the kernel-5.10 CL for MTK in the same topic, and the differing encoder drivers names -- rockchip-vpu vs. hantro.)",
+      "parentUuid": "b1cfbfc3_d91d5d72",
+      "revId": "1152e0db975fdeea2ba437bc07282746a55c8ab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

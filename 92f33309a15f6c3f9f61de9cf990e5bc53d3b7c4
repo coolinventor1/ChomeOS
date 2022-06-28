@@ -16,6 +16,23 @@
       "message": "Dmitry/Junichi/Dmytro, could you please review/approve this?\nThere is a kernel crash from audio driver upon shutdown when some audio is playing. This fixes the issues. \nThis is part of bigger series on the upstream. Jairaij cherry-picked relevant one for manaTEE at this time. He will work on bringing entire patch series to main branch first and then we can revert this merge the entire patch series.",
       "revId": "92f33309a15f6c3f9f61de9cf990e5bc53d3b7c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138a94fe_864b30bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2022-06-28T00:16:59Z",
+      "side": 1,
+      "message": "does it make sense on chromeos-5.10 branch too?\n",
+      "revId": "92f33309a15f6c3f9f61de9cf990e5bc53d3b7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

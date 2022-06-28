@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99477636_b9de87cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2022-06-28T13:02:25Z",
+      "side": 1,
+      "message": "Had to resolve conflicts for\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3691305\n",
+      "revId": "eef0069b7ce64acf8413ed02add3e6a7e1808b0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

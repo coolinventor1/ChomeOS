@@ -16,6 +16,24 @@
       "message": "Sure, why not. 3 patch series. I don\u0027t think we particularly need them, right? We don\u0027t enable the new driver nor use the new binding...but keeps future patches easier to pick.",
       "revId": "1547377cbd46d4bfa1a786992b69a9ccd6dc2965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de80531_7eb2a674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-06-28T00:02:14Z",
+      "side": 1,
+      "message": "Right, we don\u0027t need them, except for avoiding conflicts.",
+      "parentUuid": "1756efc7_7496afeb",
+      "revId": "1547377cbd46d4bfa1a786992b69a9ccd6dc2965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

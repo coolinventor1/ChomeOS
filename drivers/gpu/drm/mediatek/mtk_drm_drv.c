@@ -1015,21 +1015,25 @@ static int mtk_drm_sys_suspend(struct device *dev)
 	return ret;
 }
 
-static int mtk_drm_sys_resume(struct device *dev)
+static void mtk_drm_sys_resume(struct device *dev)
 {
 	struct mtk_drm_private *private = dev_get_drvdata(dev);
 	struct drm_device *drm = private->drm;
 	int ret = 0;
 
-	if (private->drm_master)
+	if (private->drm_master) {
 		ret = drm_mode_config_helper_resume(drm);
+		if (!ret)
+			dev_err(dev, "Failed to resume\n");
+	}
 
-	return ret;
 }
 #endif
 
-static SIMPLE_DEV_PM_OPS(mtk_drm_pm_ops, mtk_drm_sys_suspend,
-			 mtk_drm_sys_resume);
+static const struct dev_pm_ops mtk_drm_pm_ops = {
+	.prepare = mtk_drm_sys_suspend,
+	.complete = mtk_drm_sys_resume,
+};
 
 static struct platform_driver mtk_drm_platform_driver = {
 	.probe	= mtk_drm_probe,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ef5241_b4cd4321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-28T07:05:12Z",
+      "side": 1,
+      "message": "Blind CR+2, since this was all reviewed during the refactoring.",
+      "revId": "c39f58dff94c3548e511c6defb23d0cf4cf4c34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -28,13 +28,16 @@ static void mt7921s_txrx_worker(struct mt76_worker *w)
 	struct mt76_dev *mdev = container_of(sdio, struct mt76_dev, sdio);
 	struct mt7921_dev *dev = container_of(mdev, struct mt7921_dev, mt76);
 
+	if (mdev->enable_debug) dev_info(mdev->dev, "[Debug] %s +", __func__);
 	if (!mt76_connac_pm_ref(&dev->mphy, &dev->pm)) {
+		if (mdev->enable_debug) dev_info(mdev->dev, "[Debug] %s 1-", __func__);
 		queue_work(mdev->wq, &dev->pm.wake_work);
 		return;
 	}
 
 	mt76s_txrx_worker(sdio);
 	mt76_connac_pm_unref(&dev->mphy, &dev->pm);
+	if (mdev->enable_debug) dev_info(mdev->dev, "[Debug] %s 2-", __func__);
 }
 
 static void mt7921s_unregister_device(struct mt7921_dev *dev)
@@ -199,6 +202,7 @@ static int mt7921s_suspend(struct device *__dev)
 	struct mt76_dev *mdev = &dev->mt76;
 	int err;
 
+	mdev->enable_debug = true;
 	dev_info(dev->mt76.dev, "[Debug] %s +", __func__); //Debug
 	pm->suspended = true;
 	set_bit(MT76_STATE_SUSPEND, &mdev->phy.state);
@@ -223,12 +227,15 @@ static int mt7921s_suspend(struct device *__dev)
 	clear_bit(MT76_READING_STATS, &dev->mphy.state);
 	mt76_tx_status_check(mdev, true);
 
+	if (mdev->enable_debug) dev_info(mdev->dev, "[Debug] %s txrx_sched", __func__);
 	mt76_worker_schedule(&mdev->sdio.txrx_worker);
 	wait_event_timeout(dev->mt76.sdio.wait,
 			   mt76s_txqs_empty(&dev->mt76), 5 * HZ);
 
 	/* It is supposed that SDIO bus is idle at the point */
+	dev_info(mdev->dev, "[Debug] %s hif cmd +", __func__);
 	err = mt76_connac_mcu_set_hif_suspend(mdev, true);
+	dev_info(mdev->dev, "[Debug] %s hif cmd -", __func__);
 	if (err)
 		goto restore_worker;
 
@@ -242,6 +249,7 @@ static int mt7921s_suspend(struct device *__dev)
 	sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
 
 	dev_info(dev->mt76.dev, "[Debug] %s -", __func__); //Debug
+	mdev->enable_debug = false;
 	return 0;
 
 restore_txrx_worker:
@@ -261,6 +269,7 @@ restore_suspend:
 	pm->suspended = false;
 
 	dev_info(dev->mt76.dev, "[Debug] %s - err=%d", __func__, err); //Debug
+	mdev->enable_debug = false;
 	return err;
 }
 

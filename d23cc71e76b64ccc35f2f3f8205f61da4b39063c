@@ -16,6 +16,24 @@
       "message": "As far as I can see, this problem exists in the upstream kernel and in all upstream stable releases. The patch to fix it should really be sent upstream.\n",
       "revId": "d23cc71e76b64ccc35f2f3f8205f61da4b39063c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a1ab98_aa702a42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-06-28T07:09:13Z",
+      "side": 1,
+      "message": "yes. I should upstream.\nBut now patch \"ath11k: update regulatory rules when interface added\"(https://patchwork.kernel.org/project/linux-wireless/patch/20211224085236.9064-7-quic_wgong@quicinc.com/) is not upstream now. So the issue not exist in upstream, only exist in Chromium which include https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3466997.",
+      "parentUuid": "791c9209_42e5d661",
+      "revId": "d23cc71e76b64ccc35f2f3f8205f61da4b39063c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33abe222_44e5507d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-06-29T08:41:10Z",
+      "side": 1,
+      "message": "Unresolved conflicts:\ndrivers/gpu/drm/msm/dp/dp_ctrl.c\nThe following new commit in the stable release modified this file:\n0e9033e13e8d8 drm/msm/dp: deinitialize mainlink if link training failed\nthe same patch is already in the cros branch:\n0d677be155a0e FROMGIT: drm/msm/dp: deinitialize mainlink if link training failed\n\nResolution: keep the cros version.\n\n\ndrivers/gpu/drm/msm/dp/dp_display.c\nThe following new commits in the stable release modified this file:\n459a13f6da6f4 drm/msm/dp: fix connect/disconnect handled at irq_hpd\nf918f6678270f drm/msm/dp: promote irq_hpd handle to handle link training correctly\n0e9033e13e8d8 drm/msm/dp: deinitialize mainlink if link training failed\n4d3de83c53742 drm/msm/dp: fixes wrong connection state caused by failure of link train\n199e2f8c1419e drm/msm/dp: check core_initialized before disable interrupts at dp_display_unbind()\nin which the following patches are already in the cros branch:\n677af27c1be3d UPSTREAM: drm/msm/dp: fix connect/disconnect handled at irq_hpd\n120aab261cb9b FROMGIT: drm/msm/dp: promote irq_hpd handle to handle link training correctly\n0d677be155a0e FROMGIT: drm/msm/dp: deinitialize mainlink if link training failed\n0413145cf660e FROMLIST: drm/msm/dp: fixes wrong connection state caused by failure of link train\nResolution:\nBased on current cros version, merge in 199e2f8c1419e\n\ndrivers/usb/host/xhci.c\nThe following commit in the stable release modified this file:\n33926d1b6f299 xhci: turn off port power in shutdown\nAnd the following same patch is already in the cros branch:\n(cros) a8cbfc58ba441 FROMGIT: xhci: turn off port power in shutdown\n\nResolutioion:\nThese two patches are with different versions, apply the one from the stable release.",
+      "revId": "04d9ffd72b11c1bacf3ccba210c601c8c949c87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

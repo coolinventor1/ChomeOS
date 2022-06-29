@@ -52,6 +52,24 @@
       "parentUuid": "28a1ab98_aa702a42",
       "revId": "d23cc71e76b64ccc35f2f3f8205f61da4b39063c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e41b4b6d_f91a8784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-06-29T00:55:24Z",
+      "side": 1,
+      "message": "for all the ab-\u003ebase_lock, it should use spin_lock_bh to avoid potential bug.",
+      "parentUuid": "8ec6368f_ffabfa8e",
+      "revId": "d23cc71e76b64ccc35f2f3f8205f61da4b39063c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

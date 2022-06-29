@@ -9513,6 +9513,8 @@ void mgmt_set_class_of_dev_complete(struct hci_dev *hdev, u8 *dev_class,
 		ext_info_changed(hdev, NULL);
 	}
 
+	new_settings(hdev, match.sk);
+
 	if (match.sk)
 		sock_put(match.sk);
 }

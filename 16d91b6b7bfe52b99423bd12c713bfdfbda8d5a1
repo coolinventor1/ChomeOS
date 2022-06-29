@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ba87d6_402b532e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305548
+      },
+      "writtenOn": "2022-06-29T18:56:54Z",
+      "side": 1,
+      "message": "Daniel Kurtz",
+      "revId": "16d91b6b7bfe52b99423bd12c713bfdfbda8d5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -24,10 +24,9 @@ struct mdp_path {
 	struct v4l2_rect	bounds[IMG_MAX_HW_OUTPUTS];
 };
 
-#define has_op(ctx, op) \
-	((ctx)->comp->ops && (ctx)->comp->ops->op)
 #define call_op(ctx, op, ...) \
-	(has_op(ctx, op) ? (ctx)->comp->ops->op(ctx, ##__VA_ARGS__) : 0)
+	(((ctx)->comp->ops && (ctx)->comp->ops->op) ?	\
+	(ctx)->comp->ops->op(ctx, ##__VA_ARGS__) : 0)
 
 struct mdp_path_subfrm {
 	s32	mutex_id;
@@ -198,8 +197,8 @@ static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 
 	for (index = 0; index < config->num_components; index++) {
 		ret = mdp_comp_ctx_config(mdp, &path->comps[index],
-					&config->components[index],
-					path->param);
+					  &config->components[index],
+					  path->param);
 		if (ret)
 			return ret;
 	}
@@ -535,3 +534,4 @@ err_cmdq_data:
 	kfree(cmd);
 	return ret;
 }
+EXPORT_SYMBOL_GPL(mdp_cmdq_send);

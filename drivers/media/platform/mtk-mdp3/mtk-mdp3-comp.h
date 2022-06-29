@@ -13,30 +13,53 @@
 #define MM_REG_WRITE_MASK(cmd, id, base, ofst, val, mask, ...) \
 	cmdq_pkt_write_mask(&((cmd)->pkt), id, \
 		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
+
 #define MM_REG_WRITE(cmd, id, base, ofst, val, mask, ...) \
-	MM_REG_WRITE_MASK(cmd, id, base, ofst, val, \
-		(((mask) & (ofst##_MASK)) == (ofst##_MASK)) ? \
-			(0xffffffff) : (mask), ##__VA_ARGS__)
+do {								\
+	typeof(mask) (m) = (mask);				\
+	MM_REG_WRITE_MASK(cmd, id, base, ofst, val,		\
+		(((m) & (ofst##_MASK)) == (ofst##_MASK)) ?	\
+			(0xffffffff) : (m), ##__VA_ARGS__);	\
+} while (0)
 
-#define MM_REG_WAIT(cmd, evt) \
-	cmdq_pkt_wfe(&((cmd)->pkt), (cmd)->event[(evt)], true)
+#define MM_REG_WAIT(cmd, evt)					\
+do {								\
+	typeof(cmd) (c) = (cmd);				\
+	cmdq_pkt_wfe(&((c)->pkt), (c)->event[(evt)], true);	\
+} while (0)
 
-#define MM_REG_WAIT_NO_CLEAR(cmd, evt) \
-	cmdq_pkt_wfe(&((cmd)->pkt), (cmd)->event[(evt)], false)
+#define MM_REG_WAIT_NO_CLEAR(cmd, evt)				\
+do {								\
+	typeof(cmd) (c) = (cmd);				\
+	cmdq_pkt_wfe(&((c)->pkt), (c)->event[(evt)], false);	\
+} while (0)
 
-#define MM_REG_CLEAR(cmd, evt) \
-	cmdq_pkt_clear_event(&((cmd)->pkt), (cmd)->event[(evt)])
+#define MM_REG_CLEAR(cmd, evt)					\
+do {								\
+	typeof(cmd) (c) = (cmd);				\
+	cmdq_pkt_clear_event(&((c)->pkt), (c)->event[(evt)]);	\
+} while (0)
 
-#define MM_REG_SET_EVENT(cmd, evt) \
-	cmdq_pkt_set_event(&((cmd)->pkt), (cmd)->event[(evt)])
+#define MM_REG_SET_EVENT(cmd, evt)				\
+do {								\
+	typeof(cmd) (c) = (cmd);				\
+	cmdq_pkt_set_event(&((c)->pkt), (c)->event[(evt)]);	\
+} while (0)
 
-#define MM_REG_POLL_MASK(cmd, id, base, ofst, val, mask, ...) \
-	cmdq_pkt_poll_mask(&((cmd)->pkt), id, \
-		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
-#define MM_REG_POLL(cmd, id, base, ofst, val, mask, ...) \
-	MM_REG_POLL_MASK((cmd), id, base, ofst, val, \
-		(((mask) & (ofst##_MASK)) == (ofst##_MASK)) ? \
-			(0xffffffff) : (mask), ##__VA_ARGS__)
+#define MM_REG_POLL_MASK(cmd, id, base, ofst, val, _mask, ...)	\
+do {								\
+	typeof(_mask) (_m) = (_mask);				\
+	cmdq_pkt_poll_mask(&((cmd)->pkt), id,			\
+		(base) + (ofst), (val), (_m), ##__VA_ARGS__);	\
+} while (0)
+
+#define MM_REG_POLL(cmd, id, base, ofst, val, mask, ...)	\
+do {								\
+	typeof(mask) (m) = (mask);				\
+	MM_REG_POLL_MASK((cmd), id, base, ofst, val,		\
+		(((m) & (ofst##_MASK)) == (ofst##_MASK)) ?	\
+			(0xffffffff) : (m), ##__VA_ARGS__);	\
+} while (0)
 
 enum mtk_mdp_comp_id {
 	MDP_COMP_NONE = -1,	/* Invalid engine */

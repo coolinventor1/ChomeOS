@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af692a1_7f18667d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-06-29T22:48:05Z",
+      "side": 1,
+      "message": "I put this on a device and poked around on an Android game and it seemed to work. Since it\u0027s a fix and upstream, I say we send it in.",
+      "revId": "372c92440808b3c8fc1c90973b4e719fa5c2d2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -85,6 +85,23 @@
       "message": "Author/approver, can you add to CQ?\nWhen I added to CQ, it rejected.",
       "revId": "92f33309a15f6c3f9f61de9cf990e5bc53d3b7c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "102a96df_c12a960d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1240648
+      },
+      "writtenOn": "2022-06-29T02:19:51Z",
+      "side": 1,
+      "message": "@Junichi Uekawa and others,\nDoes this volteer-manatee-cq.hw.bvt-tast-cq test failure can be ignored?",
+      "revId": "92f33309a15f6c3f9f61de9cf990e5bc53d3b7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -102,6 +102,23 @@
       "message": "@Junichi Uekawa and others,\nDoes this volteer-manatee-cq.hw.bvt-tast-cq test failure can be ignored?",
       "revId": "92f33309a15f6c3f9f61de9cf990e5bc53d3b7c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7456ba25_0d735b6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2022-06-29T09:14:49Z",
+      "side": 1,
+      "message": "error message\n\n\n```\n2022-06-28T22:46:21.098742Z [22:46:20.860] Error at processes_test_internal.go:85: Process [12253 u:r:minijailed:s0 \"/usr/sbin/rgbkbd\"] has context \"u:r:minijailed:s0\"; want anything except \"minijailed\"; every daemon must have its own domain. Please follow steps 1~3 of https://chromium.googlesource.com/chromiumos/docs/+/main/security/selinux.md#Practice-in-Examples to create a permissive domain for your daemon.\n```\n\n\n",
+      "revId": "92f33309a15f6c3f9f61de9cf990e5bc53d3b7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -19,6 +19,7 @@
 #include <sound/soc.h>
 #include <sound/soc-dai.h>
 #include <linux/dma-mapping.h>
+#include <linux/pci.h>
 
 #include "amd.h"
 
@@ -40,6 +41,45 @@
 #define ACP_ERROR_MASK				0x20000000
 #define ACP_EXT_INTR_STAT_CLEAR_MASK		0xFFFFFFFF
 
+#define MP1_C2PMSG_69 0x3B10A14
+#define MP1_C2PMSG_85 0x3B10A54
+#define MP1_C2PMSG_93 0x3B10A74
+
+static int smn_write(struct pci_dev *dev, u32 smn_addr, u32 data)
+{
+        pci_write_config_dword(dev, 0x60, smn_addr);
+        pci_write_config_dword(dev, 0x64, data);
+
+        return 0;
+}
+
+static int smn_read(struct pci_dev *dev, u32 smn_addr, u32 *data)
+{
+        pci_write_config_dword(dev, 0x60, smn_addr);
+        pci_read_config_dword(dev, 0x64, data);
+
+        return 0;
+}
+
+void master_clock_generate(struct pci_dev *smn_dev)
+{
+       int data;
+       pr_err("%s sujith start\n",__func__);
+       smn_write(smn_dev, MP1_C2PMSG_93,0);
+       smn_write(smn_dev, MP1_C2PMSG_85, 0xC4);
+       smn_write(smn_dev, MP1_C2PMSG_69, 0x4);
+
+       while(1) {
+               smn_read(smn_dev, MP1_C2PMSG_93, &data);
+               pr_err("%s sujith1 val=%d\n",__func__,data);
+               if (data == 1){
+	               pr_err("%s sujith2 val=%d\n",__func__,data);
+			return;
+               }
+               else
+               continue;
+       }
+}
 static struct acp_resource rsrc = {
 	.offset = 0,
 	.no_of_ctrls = 2,
@@ -312,6 +352,7 @@ static int rembrandt_audio_probe(struct platform_device *pdev)
 	struct acp_chip_info *chip;
 	struct acp_dev_data *adata;
 	struct resource *res;
+	struct pci_dev *smn_dev;
 
 	chip = dev_get_platdata(&pdev->dev);
 	if (!chip || !chip->base) {
@@ -346,6 +387,12 @@ static int rembrandt_audio_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
+	smn_dev = pci_get_device(PCI_VENDOR_ID_AMD, 0x14B5, NULL);
+        if (!smn_dev) {
+                dev_err(&pdev->dev, "sujith Failed to get host bridge device\n");
+                return -ENODEV;
+        }
+
 	adata->i2s_irq = res->start;
 	adata->dev = dev;
 	adata->dai_driver = acp_rmb_dai;
@@ -357,6 +404,7 @@ static int rembrandt_audio_probe(struct platform_device *pdev)
 
 	dev_set_drvdata(dev, adata);
 	acp6x_enable_interrupts(adata);
+	master_clock_generate(smn_dev);
 	acp_platform_register(dev);
 
 	return 0;

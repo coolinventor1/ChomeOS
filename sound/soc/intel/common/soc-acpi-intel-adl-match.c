@@ -280,10 +280,6 @@ static const struct snd_soc_acpi_codecs adl_max98357a_amp = {
 	.codecs = {"MX98357A"}
 };
 
-static const struct snd_soc_acpi_codecs adl_max98390_amp = {
-	.num_codecs = 1,
-	.codecs = {"MX98390"}
-};
 
 static const struct snd_soc_acpi_codecs adl_max98360a_amp = {
 	.num_codecs = 1,

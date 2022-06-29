@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1082b7d_8bc99c74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-06-29T08:38:41Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/gpu/drm/msm/dp/dp_ctrl.c\nThis file is modified by the following commits -\nc14e2f8cbd0eb drm/msm/dp: Always clear mask bits to disable interrupts at dp_ctrl_reset_irq_ctrl()\n1a409ea9921fc drm/msm/dp: force link training for display resolution change\nb7013ddd34846 drm/msm/dp: do not initialize phy until plugin interrupt received\namong which the following commits are already in the cros branch:\n(cros same as c14e2f8cbd0eb) 44903c0c1ee49 UPSTREAM: drm/msm/dp: Always clear mask bits to disable interrupts at dp_ctrl_reset_irq_ctrl()\n(cros same as b7013ddd34846) ba0a422be723c FROMGIT: drm/msm/dp: do not initialize phy until plugin interrupt received\nResolution:\nBased on cros version, merge in 1a409ea9921fc\n\ndrivers/gpu/drm/msm/dp/dp_ctrl.h\nThis file is modified by the following commits:\n1a409ea9921fc drm/msm/dp: force link training for display resolution change\nb7013ddd34846 drm/msm/dp: do not initialize phy until plugin interrupt received\namong which the following commit is already in the cros branch.\nba0a422be723c FROMGIT: drm/msm/dp: do not initialize phy until plugin interrupt received\nResolution:\nBased on the cros version, merge in 1a409ea9921fc\n\ndrivers/gpu/drm/msm/dp/dp_display.c\nThis file is modified by the following commits:\n1a409ea9921fc drm/msm/dp: force link training for display resolution change\nb7013ddd34846 drm/msm/dp: do not initialize phy until plugin interrupt received\n5a8305904ad2f drm/msm/dp: dp_link_parse_sink_count() return immediately if aux read failed\ne50716c662c3b drm/msm/dp: Drop now unused hpd_high member\n7cf564aeb9ef2 drm/msm/dp: check core_initialized before disable interrupts at dp_display_unbind()\namong which  the following commits are already in the cros branch:\nba0a422be723c FROMGIT: drm/msm/dp: do not initialize phy until plugin interrupt received\nba05e66b0c0ad UPSTREAM: drm/msm/dp: dp_link_parse_sink_count() return immediately if aux read failed\n0987787b31815 UPSTREAM: drm/msm/dp: Drop now unused hpd_high member\nffbc01f1436a7 UPSTREAM: drm/msm/dp: check core_initialized before disable interrupts at dp_display_unbind()\nResolution:\nBased on the cros version, merge in 1a409ea9921fc by referencing the version in v5.18\n\ndrivers/usb/host/xhci.c\nResolution:\nPick the change from the stable release.",
+      "revId": "b2f84c371b926aceeb7da9427db6e50078f04354",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

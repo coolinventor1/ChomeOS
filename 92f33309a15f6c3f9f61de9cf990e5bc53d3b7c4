@@ -137,6 +137,24 @@
       "parentUuid": "7456ba25_0d735b6f",
       "revId": "92f33309a15f6c3f9f61de9cf990e5bc53d3b7c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c23c17_f724079e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1292589
+      },
+      "writtenOn": "2022-06-29T18:04:16Z",
+      "side": 1,
+      "message": "Sure Junichi. To be unblocked, can you pls help to follow up with the respective team to resolve it ? Thanks.",
+      "parentUuid": "95230deb_f2cbe298",
+      "revId": "92f33309a15f6c3f9f61de9cf990e5bc53d3b7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -40,8 +40,6 @@
 
 #define MDP_COLOR_IS_RGB(c)		(MDP_COLOR_GET_GROUP(c) == 0)
 #define MDP_COLOR_IS_YUV(c)		(MDP_COLOR_GET_GROUP(c) == 1)
-#define MDP_COLOR_IS_UV_COPLANE(c)	((MDP_COLOR_GET_PLANE_COUNT(c) == 2) &&\
-					 MDP_COLOR_IS_YUV(c))
 
 enum mdp_color {
 	MDP_COLOR_UNKNOWN	= 0,
@@ -185,6 +183,11 @@ enum mdp_color {
 	MDP_COLOR_YV12_10L	= MDP_COLOR(0, 1, 0, 3, 1, 1, 10,  1, 1, 8),
 	MDP_COLOR_I420_10L	= MDP_COLOR(0, 1, 0, 3, 1, 1, 10,  1, 0, 8),
 };
+
+static inline bool MDP_COLOR_IS_UV_COPLANE(enum mdp_color c)
+{
+	return (MDP_COLOR_GET_PLANE_COUNT(c) == 2 && MDP_COLOR_IS_YUV(c));
+}
 
 /* Minimum Y stride that is accepted by MDP HW */
 static inline u32 mdp_color_get_min_y_stride(enum mdp_color c, u32 width)

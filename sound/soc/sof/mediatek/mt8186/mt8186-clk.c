@@ -48,12 +48,16 @@ static int adsp_enable_all_clock(struct snd_sof_dev *sdev)
 	struct device *dev = sdev->dev;
 	int ret;
 
+	dev_err(dev, "adsp_enable_all_clock\n");
+
 	ret = clk_prepare_enable(priv->clk[CLK_TOP_AUDIODSP]);
 	if (ret) {
 		dev_err(dev, "%s clk_prepare_enable(audiodsp) fail %d\n",
 			__func__, ret);
 		return ret;
 	}
+
+	dev_err(dev, "clk_prepare_enable(audiodsp) %d\n", ret);
 
 	ret = clk_prepare_enable(priv->clk[CLK_TOP_ADSP_BUS]);
 	if (ret) {
@@ -62,6 +66,8 @@ static int adsp_enable_all_clock(struct snd_sof_dev *sdev)
 		clk_disable_unprepare(priv->clk[CLK_TOP_AUDIODSP]);
 		return ret;
 	}
+
+	dev_err(dev, "clk_prepare_enable(adsp_bus) %d\n", ret);
 
 	return 0;
 }
@@ -94,6 +100,11 @@ int mt8186_adsp_clock_on(struct snd_sof_dev *sdev)
 
 void mt8186_adsp_clock_off(struct snd_sof_dev *sdev)
 {
+	/* TODO: test SR */
+	return;
+
+	dev_err(sdev->dev, "mt8186_adsp_clock_off\n");
+
 	snd_sof_dsp_write(sdev, DSP_REG_BAR, ADSP_CK_EN, 0);
 	snd_sof_dsp_write(sdev, DSP_REG_BAR, ADSP_UART_CTRL, 0);
 	adsp_disable_all_clock(sdev);

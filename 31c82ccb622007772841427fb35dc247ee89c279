@@ -34,6 +34,24 @@
       "parentUuid": "8b073740_029f8831",
       "revId": "31c82ccb622007772841427fb35dc247ee89c279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c845f7ed_ca234cb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2022-06-29T00:35:47Z",
+      "side": 1,
+      "message": "Please add the dependency to this patch-set. If we don\u0027t add it now, bots will identify and automatically create the dependent patches which needs to be reviewed and submitted by another team and we don\u0027t want to burden them with that effort.",
+      "parentUuid": "4be218cd_d4cb3a1a",
+      "revId": "31c82ccb622007772841427fb35dc247ee89c279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

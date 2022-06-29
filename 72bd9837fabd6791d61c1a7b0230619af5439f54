@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b0e796_3bc72627",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-29T14:00:18Z",
+      "side": 1,
+      "message": "Please update your git configuration to include your full name here.",
+      "revId": "72bd9837fabd6791d61c1a7b0230619af5439f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "57d4d0a0_660cb616",

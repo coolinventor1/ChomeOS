@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3696587f_16a897c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2022-06-29T00:25:53Z",
+      "side": 1,
+      "message": "Dependency suggested by sean-bot is part of this patch set.",
+      "revId": "ebb85730f261d9c072612b992fe265e2b4c070e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

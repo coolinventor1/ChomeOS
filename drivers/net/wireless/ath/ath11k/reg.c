@@ -293,7 +293,7 @@ int ath11k_regd_update(struct ath11k *ar)
 	if (ret)
 		goto err;
 
-	if (ar->state == ATH11K_STATE_ON) {
+	if (ar->state == ATH11K_STATE_ON && ar->state_11d == ATH11K_11D_IDLE) {
 		ret = ath11k_reg_update_chan_list(ar, true);
 		if (ret)
 			goto err;

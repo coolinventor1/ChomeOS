@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ba8f1d_b89b0bb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-06-29T03:22:10Z",
+      "side": 1,
+      "message": "Hi Stéphane, thanks for your help to review this CLs. I\u0027m sorry that we\u0027ve another series that already included all of these CLs and merged into cros kernel 5.10.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3599946/4",
+      "revId": "ffa1ea7deb993a9e05c76d9cfde63c95acef7063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

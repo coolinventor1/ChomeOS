@@ -22,6 +22,30 @@
       },
       "revId": "dd04e927ac7a3637e375c92b3a6b4ceb3fc8e867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c7e2632_5660d6d4",
+        "filename": "drivers/gpu/arm/bifrost/mali_kbase_core_linux.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-06-30T10:27:58Z",
+      "side": 0,
+      "message": "It should be fine for now, at least I haven\u0027t seen issues on Corsola with this.\n\nI actually didn\u0027t find a good alternative for the flags with this approach (irq_to_desc() doesn\u0027t work on these IRQs), but Chen-Yu has an impression that the IRQ trigger type is resolved and stored somewhere and request_irq() should be able to see that.",
+      "parentUuid": "65609099_08ef7906",
+      "range": {
+        "startLine": 447,
+        "startChar": 2,
+        "endLine": 447,
+        "endChar": 65
+      },
+      "revId": "dd04e927ac7a3637e375c92b3a6b4ceb3fc8e867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

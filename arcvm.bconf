@@ -1,0 +1,36 @@
+ftrace.instance.boot {
+	buffer_size = "8MB";
+	tracer = "function";
+	event.kprobes {
+		start_event {
+			probes = "pci_proc_init";
+			actions = "traceon";
+		}
+		end_event {
+			probes = "pci_proc_init%return";
+			actions = "traceoff";
+		}
+	}
+}
+ftrace.instance.initcall.event {
+      synthetic.initcall_latency {
+              fields = "unsigned long func", "u64 lat"
+              hist {
+                      keys = func.sym, lat
+                      values = lat
+                      sort = lat
+              }
+      }
+      initcall.initcall_start.hist {
+              keys = func
+              var.ts0 = common_timestamp.usecs
+      }
+      initcall.initcall_finish.hist {
+              keys = func
+              var.lat = common_timestamp.usecs - $ts0
+              onmatch {
+                      event = initcall.initcall_start
+                      trace = initcall_latency, func, $lat
+              }
+      }
+}

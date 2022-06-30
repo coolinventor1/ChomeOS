@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16d687f_9a538348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2022-06-30T00:05:34Z",
+      "side": 1,
+      "message": "Not sure why I was added as a reviewer... but I checked out of curiosity. You might want to consider backporting this patch instead.\nhttps://chromium.git.corp.google.com/chromiumos/third_party/kernel/+/034263a3b9a9d02de81ebafe40e77c6cde80d23f",
+      "revId": "8fa2dad7a567a8ab782e0ce3d013bf297c3355dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

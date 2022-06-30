@@ -145,6 +145,18 @@
 			reg = <0 0x60D80000 0 0x0100000>;
 			no-map;
 		};
+
+		adsp_mem_reserved: adsp_mem_region {
+			compatible = "mediatek,adsp-reserved-memory";
+			reg = <0 0x60000000 0 0xD80000>;
+			no-map;
+		};
+
+		adsp_dma_mem_reserved: adsp_dma_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x60E80000 0 0x280000>;
+			no-map;
+		};
 	};
 
 	rt1019p: rt1019p {
@@ -1309,6 +1321,8 @@
 };
 
 &adsp {
+	memory-region = <&adsp_dma_mem_reserved>,
+			<&adsp_mem_reserved>;
 	status = "okay";
 };
 

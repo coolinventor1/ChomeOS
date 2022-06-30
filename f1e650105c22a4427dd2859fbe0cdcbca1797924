@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dcf0191_6d5fa079",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-06-30T19:30:12Z",
+      "side": 1,
+      "message": "I guess this had to be updated in the FW right, was this rolled out already ?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "f1e650105c22a4427dd2859fbe0cdcbca1797924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

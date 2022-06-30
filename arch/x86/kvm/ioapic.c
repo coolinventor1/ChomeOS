@@ -367,8 +367,31 @@ static void ioapic_write_indirect(struct kvm_ioapic *ioapic, u32 val)
 			e->fields.remote_irr = 0;
 
 		mask_after = e->fields.mask;
-		if (mask_before != mask_after)
+		if (mask_before != mask_after) {
 			kvm_fire_mask_notifiers(ioapic->kvm, KVM_IRQCHIP_IOAPIC, index, mask_after);
+			if (!mask_after) {
+				/*
+				 * Notify ack listeners when the interrupt is unmasked,
+				 * in addition to notifying them at EOI in
+				 * kvm_ioapic_update_eoi_one().
+				 *
+				 * 1. For proper emulation of threaded oneshot interrupts for
+				 *    Linux guests, for such interrupts we avoid notifying
+				 *    listeners at EOI in kvm_ioapic_update_eoi_one(),
+				 *    when the interrupt is not really acked yet, so we
+				 *    instead rely on doing it here, at unmask.
+				 *
+				 * 2. Listener may use these notifications also for detecting
+				 *    when the guest unmasks an interrupt for the first time.
+				 *
+				 * 3. If neither of the above cases applies and the listener
+				 *    doesn't expect this notification, it may just ignore it.
+				 */
+				spin_unlock(&ioapic->lock);
+				kvm_notify_acked_irq(ioapic->kvm, KVM_IRQCHIP_IOAPIC, index);
+				spin_lock(&ioapic->lock);
+			}
+		}
 		if (e->fields.trig_mode == IOAPIC_LEVEL_TRIG
 		    && ioapic->irr & (1 << index))
 			ioapic_service(ioapic, index, false);
@@ -507,6 +530,15 @@ static void kvm_ioapic_update_eoi_one(struct kvm_vcpu *vcpu,
 	struct kvm_lapic *apic = vcpu->arch.apic;
 	union kvm_ioapic_redirect_entry *ent = &ioapic->redirtbl[pin];
 
+	/* If we get an EOI while the interrupt is masked, this is likely
+	 * a Linux guest's threaded oneshot interrupt which is not really
+	 * acked yet at the moment of EOI. It is expected to be acked
+	 * later, before unmasking it. So postpone calling ack notifiers
+	 * until the guest unmasks the interrupt.
+	 */
+	if (ent->fields.mask)
+		goto skip_notify;
+
 	/*
 	 * We are dropping lock while calling ack notifiers because ack
 	 * notifier callbacks for assigned devices call into IOAPIC
@@ -519,6 +551,7 @@ static void kvm_ioapic_update_eoi_one(struct kvm_vcpu *vcpu,
 	kvm_notify_acked_irq(ioapic->kvm, KVM_IRQCHIP_IOAPIC, pin);
 	spin_lock(&ioapic->lock);
 
+skip_notify:
 	if (trigger_mode != IOAPIC_LEVEL_TRIG ||
 	    kvm_lapic_get_reg(apic, APIC_SPIV) & APIC_SPIV_DIRECTED_EOI)
 		return;

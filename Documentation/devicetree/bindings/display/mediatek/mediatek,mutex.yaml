@@ -30,13 +30,19 @@ properties:
       - mediatek,mt8173-disp-mutex
       - mediatek,mt8183-disp-mutex
       - mediatek,mt8186-disp-mutex
+      - mediatek,mt8186-mdp3-mutex
       - mediatek,mt8192-disp-mutex
       - mediatek,mt8195-disp-mutex
 
   reg:
     maxItems: 1
 
-  interrupts:
+  mediatek,gce-client-reg:
+    description: The register of client driver can be configured by gce with
+      4 arguments defined in this property, such as phandle of gce, subsys id,
+      register offset and size. Each GCE subsys id is mapping to a client
+      defined in the header include/dt-bindings/gce/<chip>-gce.h.
+    $ref: /schemas/types.yaml#/definitions/phandle-array
     maxItems: 1
 
   power-domains:
@@ -48,6 +54,10 @@ properties:
     items:
       - description: MUTEX Clock
 
+  clock-names:
+    items:
+      - description: MUTEX clock name
+
   mediatek,gce-events:
     description:
       The event id which is mapping to the specific hardware event signal
@@ -58,7 +68,7 @@ properties:
 required:
   - compatible
   - reg
-  - interrupts
+  - gce-client-reg
   - power-domains
   - clocks
 
@@ -67,21 +77,29 @@ additionalProperties: false
 examples:
   - |
     #include <dt-bindings/interrupt-controller/arm-gic.h>
-    #include <dt-bindings/clock/mt8173-clk.h>
-    #include <dt-bindings/power/mt8173-power.h>
-    #include <dt-bindings/gce/mt8173-gce.h>
+    #include <dt-bindings/clock/mt8186-clk.h>
+    #include <dt-bindings/power/mt8186-power.h>
+    #include <dt-bindings/gce/mt8186-gce.h>
 
     soc {
         #address-cells = <2>;
         #size-cells = <2>;
 
-        mutex: mutex@14020000 {
-            compatible = "mediatek,mt8173-disp-mutex";
-            reg = <0 0x14020000 0 0x1000>;
-            interrupts = <GIC_SPI 169 IRQ_TYPE_LEVEL_LOW>;
-            power-domains = <&spm MT8173_POWER_DOMAIN_MM>;
-            clocks = <&mmsys CLK_MM_MUTEX_32K>;
-            mediatek,gce-events = <CMDQ_EVENT_MUTEX0_STREAM_EOF>,
-                                  <CMDQ_EVENT_MUTEX1_STREAM_EOF>;
+        mdp3_mutex0: mdp3-mutex@1b001000 {
+            compatible = "mediatek,mt8186-mdp3-mutex";
+            mediatek,mdp3-id = <0>;
+            reg = <0 0x1b001000 0 0x1000>;
+            mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0x1000 0x1000>;
+            clocks = <&mdpsys CLK_MDP_MUTEX0>;
+            clock-names = "MDP_MUTEX0";
+            mediatek,gce-events = <CMDQ_EVENT_MDP_RDMA0_SOF>,
+                                  <CMDQ_EVENT_MDP_RDMA0_FRAME_DONE>,
+                                  <CMDQ_EVENT_MDP_RSZ0_SOF>,
+                                  <CMDQ_EVENT_MDP_RSZ1_SOF>,
+                                  <CMDQ_EVENT_MDP_TDSHP0_SOF>,
+                                  <CMDQ_EVENT_MDP_WROT0_SOF>,
+                                  <CMDQ_EVENT_MDP_WROT0_FRAME_DONE>,
+                                  <CMDQ_EVENT_MDP_WROT1_SOF>,
+                                  <CMDQ_EVENT_MDP_WROT1_FRAME_DONE>;
         };
     };

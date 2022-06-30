@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "76000392_61f2187d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1534417
+      },
+      "writtenOn": "2022-06-30T03:54:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66b0e796_3bc72627",
+      "revId": "72bd9837fabd6791d61c1a7b0230619af5439f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "57d4d0a0_660cb616",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2022-06-29T13:58:43Z",
       "side": 1,
       "message": "Hint: You can re-use previous Change-IDs when submitting a new version of a merge. See merge-kernel.sh option -l. That avoids having to abandon older CLs.",
+      "revId": "72bd9837fabd6791d61c1a7b0230619af5439f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae90b18_5bc352ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534417
+      },
+      "writtenOn": "2022-06-30T03:54:24Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, noted for future work",
+      "parentUuid": "ea93e86a_b3083425",
       "revId": "72bd9837fabd6791d61c1a7b0230619af5439f54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

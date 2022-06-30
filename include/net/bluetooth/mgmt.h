@@ -842,7 +842,7 @@ struct mgmt_cp_add_adv_patterns_monitor_rssi {
 #define MGMT_OP_GET_SCO_CODEC_CAPABILITIES	0x0057
 #define MGMT_SCO_CODEC_CVSD			0x1
 #define MGMT_SCO_CODEC_MSBC_TRANSPARENT		0x2
-#define MGMT_SCO_CODEC_MSBC			0x3
+#define MGMT_SCO_CODEC_MSBC			0x5
 
 struct mgmt_bt_codec {
 	__u8	codec;

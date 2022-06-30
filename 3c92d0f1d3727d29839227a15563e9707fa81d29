@@ -87,6 +87,23 @@
       "parentUuid": "e14a0b6f_75e29047",
       "revId": "3c92d0f1d3727d29839227a15563e9707fa81d29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba4b81f_a6ecdde2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-06-30T03:10:05Z",
+      "side": 1,
+      "message": "Clarification from Yunfei: this needs update SCP firmware blob.",
+      "revId": "3c92d0f1d3727d29839227a15563e9707fa81d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

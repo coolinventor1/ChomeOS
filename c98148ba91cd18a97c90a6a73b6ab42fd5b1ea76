@@ -16,6 +16,24 @@
       "message": "Please ensure the backport is prefixed correctly per the documentation in https://chromium.googlesource.com/chromiumos/docs/+/f2572a7cbbb4ca5e67a665430d73cce0553aa6ff/kernel_development.md#upstream_backport_fromlist_and-you\n\nLooks like Aashay has also pointed out a candidate to try backporting, rather than applying a downstream fix.",
       "revId": "c98148ba91cd18a97c90a6a73b6ab42fd5b1ea76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11449b02_78930446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1457772
+      },
+      "writtenOn": "2022-06-30T22:03:25Z",
+      "side": 1,
+      "message": "\u003e Please ensure the backport is prefixed correctly per the documentation in https://chromium.googlesource.com/chromiumos/docs/+/f2572a7cbbb4ca5e67a665430d73cce0553aa6ff/kernel_development.md#upstream_backport_fromlist_and-you\n\nDone.\n\n\u003e Looks like Aashay has also pointed out a candidate to try backporting, rather than applying a downstream fix.\n\nThe relevant sections have been applied: the remainder doesn\u0027t seem to have a v4.4 mapping.",
+      "parentUuid": "b4763ef7_c5c28333",
+      "revId": "c98148ba91cd18a97c90a6a73b6ab42fd5b1ea76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1f2570_e9721baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2022-06-30T16:58:53Z",
+      "side": 1,
+      "message": "`mgmt_power_on` is a layer above the hci_sync and should be command/cause for the HCI to start initialize not the other way around. This patch assumes there is approach to initialize HCI prior to initialize the MGMT layer, and that is wrong. ",
+      "revId": "817ae98805930c1830555fdbaa431fa3379477c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

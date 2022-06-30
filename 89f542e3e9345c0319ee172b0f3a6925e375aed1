@@ -46,6 +46,30 @@
       },
       "revId": "89f542e3e9345c0319ee172b0f3a6925e375aed1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58dd98e3_2e237c9b",
+        "filename": "drivers/gpu/drm/drm_modes.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-30T16:52:52Z",
+      "side": 1,
+      "message": "Needs https://github.com/torvalds/linux/commit/e52340de11d8bca3ba35e5a72fea4f2a5b6abbbb, but this will have conflict, will ended up in more not related backports... Or we will have to use BACKPORT: UPSTREAM.\n\nI think I\u0027ll try upstream errno.h instead.",
+      "parentUuid": "62ecd6f1_0acb24f8",
+      "range": {
+        "startLine": 38,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "89f542e3e9345c0319ee172b0f3a6925e375aed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

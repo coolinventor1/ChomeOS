@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "650d7a54_fbcf60cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-06-30T22:08:41Z",
+      "side": 1,
+      "message": "Thanks. Please add the signed-off-by tag (per the bot\u0027s comments) and this should be good to go.",
+      "revId": "47394b4b5733951e55787ff782ab5f8463a35af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

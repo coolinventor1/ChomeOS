@@ -16,6 +16,23 @@
       "message": "Updated the patch!",
       "revId": "8156d1e31c0626f04d2a6cfb79ad9464a18b7107",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f529bcf2_a4996758",
+        "filename": "drivers/gpu/drm/drm_self_refresh_helper.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-06-30T12:27:28Z",
+      "side": 1,
+      "message": "WARN already generates a backtrace, so there is no need to include the function name in the message.",
+      "revId": "8156d1e31c0626f04d2a6cfb79ad9464a18b7107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48babdd6_79b034fa",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5470,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-06-30T16:43:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4589a2c6_a3cc225c",
+      "revId": "10f4e4587e2211ee90817397f1536dbf4b14010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "160375de_10060b03",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf828b2_279ad025",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5484,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-06-30T16:43:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "160375de_10060b03",
+      "range": {
+        "startLine": 5484,
+        "startChar": 5,
+        "endLine": 5484,
+        "endChar": 24
+      },
+      "revId": "10f4e4587e2211ee90817397f1536dbf4b14010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3406dbf_25b12e12",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-06-30T10:06:59Z",
       "side": 1,
       "message": "hci_vendor_evt",
+      "range": {
+        "startLine": 6899,
+        "startChar": 26,
+        "endLine": 6899,
+        "endChar": 45
+      },
+      "revId": "10f4e4587e2211ee90817397f1536dbf4b14010f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "130fce11_ec74591d",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6899,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-06-30T16:43:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3406dbf_25b12e12",
       "range": {
         "startLine": 6899,
         "startChar": 26,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b16354_dc0fd74e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 81
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384774
+      },
+      "writtenOn": "2022-06-30T02:11:58Z",
+      "side": 1,
+      "message": "@Tomasz @Ricardo\nAll the build warnning from CAMSYS driver pacth was already fixed up, please review it when you are free, thanks.",
+      "revId": "3a1803651b59fdf823459760cbf7eb2877b74f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

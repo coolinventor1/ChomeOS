@@ -22,6 +22,30 @@
       },
       "revId": "89f542e3e9345c0319ee172b0f3a6925e375aed1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ecd6f1_0acb24f8",
+        "filename": "drivers/gpu/drm/drm_modes.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-06-30T08:38:15Z",
+      "side": 1,
+      "message": "kernel/upstream seems fine. On 5.15, we can also be fixed by cherry pick these patches:\n- d2a8ebbf8192b84b11f1b204c4f7c602df32aeac kernel.h: split out container_of() and typeof_member() macros\n- cd7187e112c91186185c0553b1f9d033ed399d3a include/linux/list.h: replace kernel.h with the necessary inclusions\n\nDo we still want to include errno.h in the header?",
+      "parentUuid": "a4ebdf49_a3edce81",
+      "range": {
+        "startLine": 38,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "89f542e3e9345c0319ee172b0f3a6925e375aed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

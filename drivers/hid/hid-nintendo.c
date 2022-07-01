@@ -94,6 +94,7 @@
 #define JC_USB_RESET			 0x06
 #define JC_USB_PRE_HANDSHAKE		 0x91
 #define JC_USB_SEND_UART		 0x92
+<<<<<<< HEAD   (3c83e9 CHROMIUM: Merge 'nintendo-hid-fix' into chromeos-4.19)
 
 /* Magic value denoting presence of user calibration */
 #define JC_CAL_USR_MAGIC_0		 0xB2
@@ -108,11 +109,20 @@
 #define JC_CAL_USR_RIGHT_DATA_ADDR	 0x801D
 #define JC_CAL_STICK_DATA_SIZE \
 	(JC_CAL_USR_LEFT_DATA_END - JC_CAL_USR_LEFT_DATA_ADDR + 1)
+=======
+>>>>>>> BRANCH (f4eada UPSTREAM: HID: nintendo: check the return value of alloc_wor)
 
 /* SPI storage addresses of factory calibration data */
+<<<<<<< HEAD   (3c83e9 CHROMIUM: Merge 'nintendo-hid-fix' into chromeos-4.19)
 #define JC_CAL_FCT_DATA_LEFT_ADDR	 0x603d
 #define JC_CAL_FCT_DATA_RIGHT_ADDR	 0x6046
+=======
+#define JC_CAL_DATA_START	0x603d
+#define JC_CAL_DATA_END		0x604e
+#define JC_CAL_DATA_SIZE	(JC_CAL_DATA_END - JC_CAL_DATA_START + 1)
+>>>>>>> BRANCH (f4eada UPSTREAM: HID: nintendo: check the return value of alloc_wor)
 
+<<<<<<< HEAD   (3c83e9 CHROMIUM: Merge 'nintendo-hid-fix' into chromeos-4.19)
 /* SPI storage addresses of IMU factory calibration data */
 #define JC_IMU_CAL_FCT_DATA_ADDR	 0x6020
 #define JC_IMU_CAL_FCT_DATA_END	 0x6037
@@ -122,6 +132,8 @@
 #define JC_IMU_CAL_USR_MAGIC_ADDR	 0x8026
 #define JC_IMU_CAL_USR_DATA_ADDR	 0x8028
 
+=======
+>>>>>>> BRANCH (f4eada UPSTREAM: HID: nintendo: check the return value of alloc_wor)
 /* The raw analog joystick values will be mapped in terms of this magnitude */
 #define JC_MAX_STICK_MAG		 32767
 #define JC_STICK_FUZZ			 250
@@ -606,6 +618,7 @@ static int joycon_send_subcmd(struct joycon_ctlr *ctlr,
 	return ret;
 }
 
+<<<<<<< HEAD   (3c83e9 CHROMIUM: Merge 'nintendo-hid-fix' into chromeos-4.19)
 /* Supply nibbles for flash and on. Ones correspond to active */
 static int joycon_set_player_leds(struct joycon_ctlr *ctlr, u8 flash, u8 on)
 {
@@ -620,6 +633,8 @@ static int joycon_set_player_leds(struct joycon_ctlr *ctlr, u8 flash, u8 on)
 	return joycon_send_subcmd(ctlr, req, 1, HZ/4);
 }
 
+=======
+>>>>>>> BRANCH (f4eada UPSTREAM: HID: nintendo: check the return value of alloc_wor)
 static const u16 DFLT_STICK_CAL_CEN = 2000;
 static const u16 DFLT_STICK_CAL_MAX = 3500;
 static const u16 DFLT_STICK_CAL_MIN = 500;
@@ -1149,7 +1164,6 @@ static DEFINE_MUTEX(joycon_input_num_mutex);
 static int joycon_input_create(struct joycon_ctlr *ctlr)
 {
 	struct hid_device *hdev;
-	static int input_num = 1;
 	const char *name;
 	int ret;
 	int i;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2aee5b_46dc2427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534417
+      },
+      "writtenOn": "2022-07-01T06:35:42Z",
+      "side": 1,
+      "message": "This merge includes upstreaming original nintendo switch controller driver commit\nhttps://github.com/torvalds/linux/commit/2af16c1f846bd60240745bbd3afa13d5f040c61a\n\nPreviously the driver was added via unsubmitted patchwork (FROMLIST)\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2355804",
+      "revId": "774de0f6a926cbda06e0e0091db78a338b7e2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

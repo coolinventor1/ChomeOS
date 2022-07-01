@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da133ac_1a9d741a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2022-07-01T21:35:28Z",
+      "side": 1,
+      "message": "Please run stress tests on firmware flash and recovery to ensure this does not cause any kind of regression.",
+      "revId": "b8ae9bd2fc75f0148c59a502506881e02fe8c819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1efd546_f27a69ac",
+        "filename": "drivers/net/wwan/t7xx/t7xx_port_devlink.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2022-07-01T21:35:28Z",
+      "side": 1,
+      "message": "I requested the reason for this delay in my original review (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3443160), and I remember somebody told me that it was necessary. Do we know why it was here in the first place?\n\nAnd if we decide to remove it, let\u0027s delete it rather than comment it out.",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 16
+      },
+      "revId": "b8ae9bd2fc75f0148c59a502506881e02fe8c819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

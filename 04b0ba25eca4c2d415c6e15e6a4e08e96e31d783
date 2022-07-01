@@ -87,6 +87,47 @@
       "parentUuid": "32a8c095_81b0dc14",
       "revId": "04b0ba25eca4c2d415c6e15e6a4e08e96e31d783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae032683_00a97d06",
+        "filename": "drivers/net/wireless/ath/ath11k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3515,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-07-01T03:31:50Z",
+      "side": 1,
+      "message": "\u003e the sequence is: not that. The hw scan started flag will still be set when firmware start the hw scan. hw scan and 11d scan is 2 different scan with different scan id to distinguish them.\n\nI meant the same, and what I trying to mention was, since the hw scan started flag will be set by FW, it won\u0027t be occur right away if there is an 11d scan already running(but not completed). The scan started will be set by FW when 11d scan is completed.\n\nSecond question I have is, with this change, hw scan won\u0027t be blocked for 10 secs, but we will still run cancel_work_sync(\u0026ar-\u003eregd_update_work) when mac_op_stop is called, so what is the the chance that a deadlock can still happen(though the rate might have reduced significantly) ?",
+      "parentUuid": "3be7800d_757f2825",
+      "revId": "04b0ba25eca4c2d415c6e15e6a4e08e96e31d783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c21885e_5f164dc2",
+        "filename": "drivers/net/wireless/ath/ath11k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3518,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-07-01T03:31:50Z",
+      "side": 1,
+      "message": "Comment on your answer3, I think, In addition to ATH11K_11D_PREPARING for ATH11K_11D_IDLE as well, the timeout of 5 is not needed, but since it won\u0027t be harming, lets keep it and have this discussion on removal for future.",
+      "range": {
+        "startLine": 3517,
+        "startChar": 2,
+        "endLine": 3518,
+        "endChar": 21
+      },
+      "revId": "04b0ba25eca4c2d415c6e15e6a4e08e96e31d783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

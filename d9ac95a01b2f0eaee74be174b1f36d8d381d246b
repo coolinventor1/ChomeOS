@@ -52,6 +52,23 @@
       "parentUuid": "d3cb7f55_e69d3149",
       "revId": "d9ac95a01b2f0eaee74be174b1f36d8d381d246b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf4eab1_c39458de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544537
+      },
+      "writtenOn": "2022-07-01T16:45:39Z",
+      "side": 1,
+      "message": "\u003e Patch Set 2: Code-Review+2\n\u003e \n\u003e By voting Code-Review+2 the following files are now code-owner approved by \u003cGERRIT_ACCOUNT_1404997\u003e:\n\u003e * drivers/mmc/host/sdhci-pci-gli.c\n\u003e \n\nCould you help CQ+2, I have no permission to do that. Thanks.",
+      "revId": "d9ac95a01b2f0eaee74be174b1f36d8d381d246b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

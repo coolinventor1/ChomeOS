@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f534073f_9326c0eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-07-01T22:49:08Z",
+      "side": 1,
+      "message": "Please pull in the pathces listed by the Sean bot.\n\nAlso can you pull in the delayed release patches as well?",
+      "revId": "c634cb5063c7789d277edd868d5346ebd9393e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

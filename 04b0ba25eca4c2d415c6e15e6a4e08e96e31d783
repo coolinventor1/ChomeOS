@@ -178,6 +178,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "739ee8b7_20752394",
+        "filename": "drivers/net/wireless/ath/ath11k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3515,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-07-01T21:12:29Z",
+      "side": 1,
+      "message": "I think we have good enough understanding of the problem and the fixes, marking as resolved.",
+      "parentUuid": "99dc13fe_2c312f9a",
+      "revId": "04b0ba25eca4c2d415c6e15e6a4e08e96e31d783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c21885e_5f164dc2",
@@ -215,6 +233,30 @@
       "side": 1,
       "message": "yes, lets keep it and have this discussion on removal for future.",
       "parentUuid": "5c21885e_5f164dc2",
+      "range": {
+        "startLine": 3517,
+        "startChar": 2,
+        "endLine": 3518,
+        "endChar": 21
+      },
+      "revId": "04b0ba25eca4c2d415c6e15e6a4e08e96e31d783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03bcf360_36ad82b9",
+        "filename": "drivers/net/wireless/ath/ath11k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3518,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-07-01T21:12:29Z",
+      "side": 1,
+      "message": "Making as resolved.",
+      "parentUuid": "c98e80fa_c8784f01",
       "range": {
         "startLine": 3517,
         "startChar": 2,

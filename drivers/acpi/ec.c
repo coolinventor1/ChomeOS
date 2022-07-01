@@ -28,13 +28,21 @@
 #include <linux/suspend.h>
 #include <linux/acpi.h>
 #include <linux/dmi.h>
-#include <linux/manatee.h>
 #include <asm/io.h>
 
 #include "internal.h"
+#include "acpica/accommon.h"
+#include "acpica/acnamesp.h"
 
 #define ACPI_EC_CLASS			"embedded_controller"
 #define ACPI_EC_DEVICE_NAME		"Embedded Controller"
+
+/* True if we are the host OS and passing the EC through to the guest OS. */
+#ifdef CONFIG_ACPI_EC_HYPERVISOR_PASSTHROUGH
+#define ec_hypervisor_passthrough	(1)
+#else
+#define ec_hypervisor_passthrough	(0)
+#endif /* CONFIG_ACPI_EC_HYPERVISOR_PASSTHROUGH */
 
 /* EC status register */
 #define ACPI_EC_FLAG_OBF	0x01	/* Output buffer full */
@@ -178,6 +186,7 @@ static void acpi_ec_event_processor(struct work_struct *work);
 struct acpi_ec *first_ec;
 EXPORT_SYMBOL(first_ec);
 
+static struct acpi_device *first_ec_device;
 static struct acpi_ec *boot_ec;
 static bool boot_ec_is_ecdt = false;
 static struct workqueue_struct *ec_wq;
@@ -348,6 +357,8 @@ static inline bool acpi_ec_is_gpe_raised(struct acpi_ec *ec)
 
 static inline void acpi_ec_enable_gpe(struct acpi_ec *ec, bool open)
 {
+	if (ec_hypervisor_passthrough)
+		return;		/* Hypervisor OS does not take control of EC GPE. */
 	if (open)
 		acpi_enable_gpe(NULL, ec->gpe);
 	else {
@@ -367,6 +378,8 @@ static inline void acpi_ec_enable_gpe(struct acpi_ec *ec, bool open)
 
 static inline void acpi_ec_disable_gpe(struct acpi_ec *ec, bool close)
 {
+	if (ec_hypervisor_passthrough)
+		return;		/* Hypervisor OS does not take control of EC GPE. */
 	if (close)
 		acpi_disable_gpe(NULL, ec->gpe);
 	else {
@@ -560,7 +573,7 @@ static void acpi_ec_disable_event(struct acpi_ec *ec)
 void acpi_ec_flush_work(void)
 {
 	/* Without ec_wq there is nothing to flush. */
-	if (!ec_wq)
+	if (!ec_wq || ec_hypervisor_passthrough)
 		return;
 
 	__acpi_ec_flush_work();
@@ -822,6 +835,8 @@ static int acpi_ec_transaction(struct acpi_ec *ec, struct transaction *t)
 	int status;
 	u32 glk;
 
+	if (ec_hypervisor_passthrough)
+		return -ENODEV;
 	if (!ec || (!t) || (t->wlen && !t->wdata) || (t->rlen && !t->rdata))
 		return -EINVAL;
 	if (t->rdata)
@@ -1346,10 +1361,18 @@ ec_parse_io_ports(struct acpi_resource *resource, void *context);
 
 static void acpi_ec_free(struct acpi_ec *ec)
 {
-	if (first_ec == ec)
+	struct list_head *lp;
+
+	if (first_ec == ec) {
 		first_ec = NULL;
+		first_ec_device = NULL;
+	}
 	if (boot_ec == ec)
 		boot_ec = NULL;
+	while ((lp = ec->op_regions.next) && lp != &ec->op_regions) {
+		list_del(lp);
+		kfree(list_entry(lp, struct acpi_ec_op_region, list));
+	}
 	kfree(ec);
 }
 
@@ -1362,6 +1385,7 @@ static struct acpi_ec *acpi_ec_alloc(void)
 	mutex_init(&ec->mutex);
 	init_waitqueue_head(&ec->wait);
 	INIT_LIST_HEAD(&ec->list);
+	INIT_LIST_HEAD(&ec->op_regions);
 	spin_lock_init(&ec->lock);
 	INIT_WORK(&ec->work, acpi_ec_event_handler);
 	ec->timestamp = jiffies;
@@ -1476,7 +1500,7 @@ static int ec_install_handlers(struct acpi_ec *ec, struct acpi_device *device)
 
 	acpi_ec_start(ec, false);
 
-	if (!test_bit(EC_FLAGS_EC_HANDLER_INSTALLED, &ec->flags)) {
+	if (!test_bit(EC_FLAGS_EC_HANDLER_INSTALLED, &ec->flags) && !ec_hypervisor_passthrough) {
 		acpi_ec_enter_noirq(ec);
 		status = acpi_install_address_space_handler(ec->handle,
 							    ACPI_ADR_SPACE_EC,
@@ -1492,7 +1516,7 @@ static int ec_install_handlers(struct acpi_ec *ec, struct acpi_device *device)
 	if (!device)
 		return 0;
 
-	if (ec->gpe < 0) {
+	if (ec->gpe < 0 && !ec_hypervisor_passthrough) {
 		/* ACPI reduced hardware platforms use a GpioInt from _CRS. */
 		int irq = acpi_dev_gpio_irq_get(device, 0);
 		/*
@@ -1512,7 +1536,7 @@ static int ec_install_handlers(struct acpi_ec *ec, struct acpi_device *device)
 				    NULL, ec, NULL);
 		set_bit(EC_FLAGS_QUERY_METHODS_INSTALLED, &ec->flags);
 	}
-	if (!test_bit(EC_FLAGS_EVENT_HANDLER_INSTALLED, &ec->flags)) {
+	if (!test_bit(EC_FLAGS_EVENT_HANDLER_INSTALLED, &ec->flags) && !ec_hypervisor_passthrough) {
 		bool ready = false;
 
 		if (ec->gpe >= 0)
@@ -1529,8 +1553,8 @@ static int ec_install_handlers(struct acpi_ec *ec, struct acpi_device *device)
 		 * the EC can be polled for events.
 		 */
 	}
-	/* EC is fully operational, allow queries */
-	acpi_ec_enable_event(ec);
+	if (!ec_hypervisor_passthrough)
+		acpi_ec_enable_event(ec);	/* EC is fully operational, allow queries */
 
 	return 0;
 }
@@ -1585,6 +1609,8 @@ static int acpi_ec_setup(struct acpi_ec *ec, struct acpi_device *device)
 	/* First EC capable of handling transactions */
 	if (!first_ec)
 		first_ec = ec;
+	if (device && !first_ec_device)
+		first_ec_device = device;
 
 	pr_info("EC_CMD/EC_SC=0x%lx, EC_DATA=0x%lx\n", ec->command_addr,
 		ec->data_addr);
@@ -1654,13 +1680,15 @@ static int acpi_ec_add(struct acpi_device *device)
 
 	device->driver_data = ec;
 
-	ret = !!request_region(ec->data_addr, 1, "EC data");
-	WARN(!ret, "Could not request EC data io port 0x%lx", ec->data_addr);
-	ret = !!request_region(ec->command_addr, 1, "EC cmd");
-	WARN(!ret, "Could not request EC cmd io port 0x%lx", ec->command_addr);
+	if (!ec_hypervisor_passthrough) {
+		ret = !!request_region(ec->data_addr, 1, "EC data");
+		WARN(!ret, "Could not request EC data io port 0x%lx", ec->data_addr);
+		ret = !!request_region(ec->command_addr, 1, "EC cmd");
+		WARN(!ret, "Could not request EC cmd io port 0x%lx", ec->command_addr);
 
-	/* Reprobe devices depending on the EC */
-	acpi_walk_dep_device_list(ec->handle);
+		/* Reprobe devices depending on the EC */
+		acpi_walk_dep_device_list(ec->handle);
+	}
 
 	acpi_handle_debug(ec->handle, "enumerated.\n");
 	return 0;
@@ -1680,8 +1708,10 @@ static int acpi_ec_remove(struct acpi_device *device)
 		return -EINVAL;
 
 	ec = acpi_driver_data(device);
-	release_region(ec->data_addr, 1);
-	release_region(ec->command_addr, 1);
+	if (!ec_hypervisor_passthrough) {
+		release_region(ec->data_addr, 1);
+		release_region(ec->command_addr, 1);
+	}
 	device->driver_data = NULL;
 	if (ec != boot_ec) {
 		ec_remove_handlers(ec);
@@ -1729,10 +1759,6 @@ void __init acpi_ec_dsdt_probe(void)
 	struct acpi_ec *ec;
 	acpi_status status;
 	int ret;
-
-	/* ManaTEE hypervisor does not take control over EC driver */
-	if (manatee_hyp_domain())
-		return;
 
 	/*
 	 * If a platform has ECDT, there is no need to proceed as the
@@ -1935,10 +1961,6 @@ void __init acpi_ec_ecdt_probe(void)
 	struct acpi_ec *ec;
 	acpi_status status;
 	int ret;
-
-	/* ManaTEE hypervisor does not take control over EC driver */
-	if (manatee_hyp_domain())
-		return;
 
 	/* Generate a boot ec context. */
 	dmi_check_system(ec_dmi_table);
@@ -2206,17 +2228,181 @@ static const struct dmi_system_id acpi_ec_no_wakeup[] = {
 	{ },
 };
 
+/* --------------------------------------------------------------------------
+ *                           Sysfs Attributes
+ * --------------------------------------------------------------------------
+ */
+/*
+ * While the ACPI manual Table 12-349 says that EC0._CRS can return either port
+ * I/O or memory mapped I/O addresses, ec_parse_io_ports() assumes they will
+ * always be port I/O.  So shall we, for now.
+ */
+
+static ssize_t acpi_ec_cmd_addr_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	struct acpi_ec *ec = first_ec;
+
+	if (!ec)
+		return -ENODEV;
+	return sprintf(buf, "%lu\n", ec->command_addr);
+}
+static DEVICE_ATTR_RO(acpi_ec_cmd_addr);
+
+static ssize_t acpi_ec_data_addr_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	struct acpi_ec *ec = first_ec;
+
+	if (!ec)
+		return -ENODEV;
+	return sprintf(buf, "%lu\n", ec->data_addr);
+}
+static DEVICE_ATTR_RO(acpi_ec_data_addr);
+
+static ssize_t acpi_ec_gpe_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	struct acpi_ec *ec = first_ec;
+
+	if (!ec)
+		return -ENODEV;
+	return sprintf(buf, "%d\n", ec->gpe);
+}
+static DEVICE_ATTR_RO(acpi_ec_gpe);
+
+static ssize_t acpi_ec_irq_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	struct acpi_ec *ec = first_ec;
+
+	if (!ec)
+		return -ENODEV;
+	return sprintf(buf, "%d\n", ec->irq);
+}
+static DEVICE_ATTR_RO(acpi_ec_irq);
+
+static ssize_t acpi_ec_global_lock_show(struct device *dev, struct device_attribute *attr,
+					char *buf)
+{
+	struct acpi_ec *ec = first_ec;
+
+	if (!ec)
+		return -ENODEV;
+	return sprintf(buf, "%d\n", ec->global_lock);
+}
+static DEVICE_ATTR_RO(acpi_ec_global_lock);
+
+static struct device_attribute *dev_acpi_ec_attrs[] = {
+	&dev_attr_acpi_ec_cmd_addr,
+	&dev_attr_acpi_ec_data_addr,
+	&dev_attr_acpi_ec_gpe,
+	&dev_attr_acpi_ec_irq,
+	&dev_attr_acpi_ec_global_lock,
+	NULL
+};
+
+static ssize_t acpi_ec_op_region_show(struct device *dev, struct device_attribute *attr,
+					char *buf)
+{
+	struct acpi_ec_op_region *opr;
+
+	if (!attr)
+		return -ENODEV;
+	opr = container_of(attr, struct acpi_ec_op_region, dattr);
+	return sprintf(buf, "0x%X\n0x%lX\n0x%X\n", opr->space_id, opr->address, opr->length);
+}
+
+static acpi_status
+acpi_ec_find_op_regions(acpi_handle handle, u32 level,
+			       void *context, void **return_value)
+{
+	struct acpi_ec *ec = context;
+	struct acpi_namespace_node *ns;
+	struct acpi_ec_op_region *opr;
+	union acpi_operand_object *opo;
+	u16 *retp = (u16 *)return_value;
+	acpi_status status;
+	char node_name[5];
+	struct acpi_buffer buffer = { sizeof(node_name), node_name };
+
+	status = acpi_get_name(handle, ACPI_SINGLE_NAME, &buffer);
+	if (!ACPI_SUCCESS(status)) {
+		pr_err("Region has no name!  lvl=%u\n", level);
+		return AE_OK;
+	}
+	ns = acpi_ns_validate_handle(handle);
+	if (!ns) {
+		pr_err("Bad handle!  lvl=%u, name=%s, h=0x%lX\n", level, node_name, handle);
+		return AE_OK;
+	}
+	opo = ns->object;
+	if (!opo) {
+		pr_err("Bad opo=0x%lX!  lvl=%u, name=%s\n", opo, level, node_name);
+		return AE_OK;
+	}
+	opr = kzalloc(sizeof(*opr), GFP_KERNEL);
+	if (opr) {
+		opr->space_id = opo->region.space_id;
+		opr->address  = opo->region.address;
+		opr->length   = opo->region.length;
+		opr->num      = *retp;
+		*retp += 1;
+		strncpy(opr->name, node_name, sizeof(node_name));
+		list_add_tail(&opr->list, &ec->op_regions);
+	}
+	return AE_OK;
+}
+
+static int acpi_ec_dev_create_files(struct acpi_device *ec_dev, struct device_attribute **ptr)
+{
+	struct device *dev;
+	struct acpi_ec *ec = first_ec;
+	struct acpi_ec_op_region *opr;
+	int err, i;
+	u16 op_region_count;
+	char filename[24];
+
+	if (unlikely(!ptr || !ec_dev || !ec))
+		return -ENODEV;
+	dev = &ec_dev->dev;
+
+	for (i = 0; ptr[i]; i++) {
+		err = device_create_file(dev, ptr[i]);
+		if (err)
+			break;
+	}
+	if (unlikely(err)) {
+		pr_err("Can't create ACPI EC sysfs entries: err=%d.\n", err);
+		while (--i >= 0)
+			device_remove_file(dev, ptr[i]);
+		return err;
+	}
+	op_region_count = 0;
+	acpi_walk_namespace(ACPI_TYPE_REGION, ec->handle, 4,
+			    acpi_ec_find_op_regions,
+			    NULL, ec, (void **)&op_region_count);
+	list_for_each_entry(opr, &ec->op_regions, list) {
+		snprintf(filename, sizeof(filename), "acpi_ec_opreg_%02X-%.4s",
+				opr->num, opr->name);
+		opr->dattr.attr.name = filename;
+		opr->dattr.attr.mode = 0444;
+		opr->dattr.show = acpi_ec_op_region_show;
+		err = device_create_file(dev, &opr->dattr);
+		if (unlikely(err))
+			pr_err("Can't make ACPI EC op region sysfs entry: name=%s, err=%d.\n",
+				opr->name, err);
+		opr->dattr.attr.name = opr->name;	/* filename is temp, unlike name */
+	}
+	return err;
+}
+
 void __init acpi_ec_init(void)
 {
 	int result;
 
-	/* ManaTEE hypervisor does not take control over EC driver */
-	if (manatee_hyp_domain())
-		return;
-
-	result = acpi_ec_init_workqueues();
-	if (result)
-		return;
+	/* Hypervisor kernel does not control the EC, so no workqueues. */
+	if (!ec_hypervisor_passthrough) {
+		result = acpi_ec_init_workqueues();
+		if (result)
+			return;
+	}
 
 	/*
 	 * Disable EC wakeup on following systems to prevent periodic
@@ -2231,6 +2417,10 @@ void __init acpi_ec_init(void)
 	acpi_bus_register_driver(&acpi_ec_driver);
 
 	acpi_ec_ecdt_start();
+
+	result = acpi_ec_dev_create_files(first_ec_device, dev_acpi_ec_attrs);
+	if (result < 0)
+		pr_debug("Can't create EC I/O sysfs entries.\n");
 }
 
 /* EC driver currently not unloadable */

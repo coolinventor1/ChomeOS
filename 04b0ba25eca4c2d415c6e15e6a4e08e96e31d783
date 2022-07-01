@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "829fa9d8_620e240d",
+        "filename": "drivers/net/wireless/ath/ath11k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3515,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-07-01T06:08:33Z",
+      "side": 1,
+      "message": "Ok , I did some experiments and can see deadlock won;t happen because before suspend the 11d scan gets cleanly stopped.",
+      "parentUuid": "70a4465b_f53af088",
+      "revId": "04b0ba25eca4c2d415c6e15e6a4e08e96e31d783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c21885e_5f164dc2",
         "filename": "drivers/net/wireless/ath/ath11k/mac.c",
         "patchSetId": 1

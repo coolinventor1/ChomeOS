@@ -34,6 +34,24 @@
       "parentUuid": "e607cafd_a16d6f22",
       "revId": "04b0ba25eca4c2d415c6e15e6a4e08e96e31d783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a8c095_81b0dc14",
+        "filename": "drivers/net/wireless/ath/ath11k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3515,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-07-01T02:31:17Z",
+      "side": 1,
+      "message": "Wen, we need not wait for the 11d scan to complete because the hw scan won\u0027t be cancelled in the FW. But still the newly requested hw scan will only run when the 11d scan is completed correct and so the scan.started flag won\u0027t be set and we will get scan.started timeout, correct ?\n\nAlso with the change crrev/c/3603271 the order in which 11d scan and hw scan is triggered is changed, the hw scan now happens first and 11d scan happens later, so there is no option for the first scan to fail. Correct me if I am wrong.\n\ngiven that hw scan happens first, do we even have to have previous timeouts of 10 secs because if the 11d state is IDLE then scan.start will happen right away in few 100 ms , isn\u0027t it ?",
+      "parentUuid": "aba8a6a6_f4a08faf",
+      "revId": "04b0ba25eca4c2d415c6e15e6a4e08e96e31d783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

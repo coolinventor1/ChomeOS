@@ -69,6 +69,24 @@
       "parentUuid": "aba8a6a6_f4a08faf",
       "revId": "04b0ba25eca4c2d415c6e15e6a4e08e96e31d783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be7800d_757f2825",
+        "filename": "drivers/net/wireless/ath/ath11k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3515,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-07-01T02:55:08Z",
+      "side": 1,
+      "message": "Hi Abhishek Kumar,\nQ1:the sequence is: not that. The hw scan started flag will still be set when firmware start the hw scan. hw scan and 11d scan is 2 different scan with different scan id to distinguish them.\n\nQ2:\nyes, the 1st scan will not fail now.\n\nQ3:\nThe ar-\u003estate_11d is set to ATH11K_11D_PREPARING in ath11k_mac_op_add_interface(), so it is ATH11K_11D_PREPARING when the 1st hw scan arrive here, then this timeout set to 1s here with this patch, and scan.start will happen right away in few 100- ms as you said.",
+      "parentUuid": "32a8c095_81b0dc14",
+      "revId": "04b0ba25eca4c2d415c6e15e6a4e08e96e31d783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

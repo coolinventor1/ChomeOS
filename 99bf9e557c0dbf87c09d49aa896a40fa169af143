@@ -68,6 +68,24 @@
       "message": "BTW, in the not too distant future I\u0027m going to have to backport more upstream changes to r8152 - including:\n00fcf8c7dd56 Revert \"net: usb: r8152: Add MAC passthrough support for more Lenovo Docks\"\nf77b83b5bbab net: usb: r8152: Add MAC passthrough support for more Lenovo Docks\n4b5dc1a94d4f Revert \"r8152: adjust the settings about MAC clock speed down for RTL8153\"\nb9b40ee4db6c r8152: Use MAC address from correct device tree node\nacb6d3771a03 r8152: Use MAC address from device tree if available\n\n\nSo you might want to take a look if any of those help you (or not).",
       "revId": "99bf9e557c0dbf87c09d49aa896a40fa169af143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd23e0b_2df0332d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528587
+      },
+      "writtenOn": "2022-07-01T01:43:08Z",
+      "side": 1,
+      "message": "Thank you for your mentions,\nbut I may need read mac address from VPD,\ncurrently I\u0027m trying read VPD by Coreboot driver and generate ACPI.",
+      "parentUuid": "eeeb7788_9af95dec",
+      "revId": "99bf9e557c0dbf87c09d49aa896a40fa169af143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

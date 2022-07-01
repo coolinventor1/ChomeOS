@@ -16,6 +16,24 @@
       "message": "`mgmt_power_on` is a layer above the hci_sync and should be command/cause for the HCI to start initialize not the other way around. This patch assumes there is approach to initialize HCI prior to initialize the MGMT layer, and that is wrong. ",
       "revId": "817ae98805930c1830555fdbaa431fa3379477c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c22d83_bf682772",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-07-01T02:31:03Z",
+      "side": 1,
+      "message": "Hi Michael, could you pleaes check my patchset3? I refer https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/tree/net/bluetooth/hci_core.c#n966, it shows mgmt_power_on() is invoked from hci_power_on() in hci_core.c. Actually, my patchset3 is essentially equal to patchset4.\n\nBecause this issue was caused from date 6/7 chrome gerrit build, the big change of a lot of revert and reland CLs in bluez kernel. \nAnd I also check the older version (before date 6/6) , please refer https://gitlab.arm.com/linux-arm/linux-jg/-/blob/master/net/bluetooth/hci_core.c#L1608, it shows mgmt_power_on() is called from\nhci_dev_do_open() in hci_core.c to inform buletoothd settings_changed. \nThose contents in hci_dev_do_open() is wrapped as hci_dev_open_sync() in hci_sync.c as new code style,  please refer https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/tree/net/bluetooth/hci_sync.c#n4056.\n\nThis is the reason why I do this modification.\n\nPatchset1, just call new_settings() from mgmt.c to inform bluetoothd settings_changed. Those patchsets are all worksable. please check and give us some suggestions. thanks",
+      "parentUuid": "5b1f2570_e9721baa",
+      "revId": "817ae98805930c1830555fdbaa431fa3379477c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

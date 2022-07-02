@@ -16,6 +16,24 @@
       "message": "Please pull in the pathces listed by the Sean bot.\n\nAlso can you pull in the delayed release patches as well?",
       "revId": "c634cb5063c7789d277edd868d5346ebd9393e8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848f9033_1fabe3d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-07-02T01:09:12Z",
+      "side": 1,
+      "message": "\u003e Please pull in the pathces listed by the Sean bot.\n\nDone: https://crrev.com/c/3741340/\n\nSean bot is still complaining it\u0027s not being backported.   This is the ordering of the patches, which matches what I have here (I don\u0027t have everything though):\n\n```\n27071b5cbca5 i2c: designware: Use standard optional ref clock implementation\ne17daa3b58ed i2c: designware: Sort timing parameter ACPI method calls by the speed\nbe18ce150a43 i2c: designware: Modify timing parameters for amdpsp mailbox\n3364c0ef8732 i2c: designware: Remove code duplication\nd0583229bcf5 i2c: designware: Mark dw_i2c_plat_{suspend,resume}() as __maybe_unused\n80704a84a9f8 i2c: designware: Use the i2c_mark_adapter_suspended/resumed() helpers\nc57813b8b288 i2c: designware: Lock the adapter while setting the suspended flag\n17ba1e87fca9 i2c: designware: Fix improper usage of readl\n1e4fe5430bd7 i2c: designware: remove unneeded semicolon\n531310dd5d9f i2c: designware-pci: Switch to use i2c_new_ccgx_ucsi()\n78d5e9e299e3 i2c: designware: Add AMD PSP I2C bus support\n6960331dee17 i2c: designware: Add missing locks\n```\n\nAny ideas?\n\n\u003e Also can you pull in the delayed release patches as well?\n\nWhich patches are you referring to?",
+      "parentUuid": "f534073f_9326c0eb",
+      "revId": "c634cb5063c7789d277edd868d5346ebd9393e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da2f1db_5155c2a9",
+        "filename": "arch/x86/kvm/ioapic.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-07-03T21:02:44Z",
+      "side": 1,
+      "message": "Doing it here is probably racy (unlike in kvm_ioapic_update_eoi_one() where it is copied from).",
+      "revId": "9d3b7f50301400368c8e18c5a47aa7510986c407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

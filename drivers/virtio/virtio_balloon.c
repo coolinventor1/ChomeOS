@@ -66,6 +66,11 @@ enum virtio_balloon_config_read {
 	VIRTIO_BALLOON_CONFIG_READ_CMD_ID = 0,
 };
 
+struct pfn_range {
+	__virtio32 offset;
+	__virtio32 length;
+};
+
 struct virtio_balloon {
 	struct virtio_device *vdev;
 	struct virtqueue *inflate_vq, *deflate_vq, *stats_vq, *free_page_vq;
@@ -121,6 +126,10 @@ struct virtio_balloon {
 	unsigned int num_pfns;
 	__virtio32 pfns[VIRTIO_BALLOON_ARRAY_PFNS_MAX];
 
+	/* The array of pfn ranges we tell the Host about. */
+	unsigned int num_ranges;
+	struct pfn_range ranges[VIRTIO_BALLOON_ARRAY_PFNS_MAX];
+
 	/* Memory statistics */
 	struct virtio_balloon_stat stats[VIRTIO_BALLOON_S_NR];
 
@@ -160,8 +169,7 @@ static void tell_host(struct virtio_balloon *vb, struct virtqueue *vq)
 {
 	struct scatterlist sg;
 	unsigned int len;
-
-	sg_init_one(&sg, vb->pfns, sizeof(vb->pfns[0]) * vb->num_pfns);
+	sg_init_one(&sg, vb->ranges, sizeof(vb->ranges[0]) * vb->num_ranges);
 
 	/* We should always be able to add one buffer to an empty queue. */
 	virtqueue_add_outbuf(vq, &sg, 1, vb, GFP_KERNEL);
@@ -215,6 +223,31 @@ static void set_page_pfns(struct virtio_balloon *vb,
 					  page_to_balloon_pfn(page) + i);
 }
 
+static void set_pfn_range(struct virtio_balloon *vb, struct page *page)
+{
+	struct pfn_range *range;
+	__virtio32 pfn;
+
+	range = &vb->ranges[vb->num_ranges];
+
+	pfn = cpu_to_virtio32(vb->vdev,
+					  page_to_balloon_pfn(page));
+
+	if (range->offset + range->length == pfn) {
+		range->length++;
+	} else if (range->offset == pfn + VIRTIO_BALLOON_PAGES_PER_PAGE) {
+		range->offset = pfn;
+		range->length++;
+	} else {
+		if (range->length != 0) {
+			vb->num_ranges++;
+			range = &vb->ranges[vb->num_ranges];
+		}
+		range->offset = pfn;
+		range->length = VIRTIO_BALLOON_PAGES_PER_PAGE;
+	}
+}
+
 static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 {
 	unsigned num_allocated_pages;
@@ -247,24 +280,32 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 	mutex_lock(&vb->balloon_lock);
 
 	vb->num_pfns = 0;
+	vb->num_ranges = 0;
+	vb->ranges[0].length = 0;
 
 	while ((page = balloon_page_pop(&pages))) {
 		balloon_page_enqueue(&vb->vb_dev_info, page);
 
-		set_page_pfns(vb, vb->pfns + vb->num_pfns, page);
+		set_pfn_range(vb, page);
 		vb->num_pages += VIRTIO_BALLOON_PAGES_PER_PAGE;
+		vb->num_pfns += VIRTIO_BALLOON_PAGES_PER_PAGE;
 		if (!virtio_has_feature(vb->vdev,
 					VIRTIO_BALLOON_F_DEFLATE_ON_OOM))
 			adjust_managed_page_count(page, -1);
-		vb->num_pfns += VIRTIO_BALLOON_PAGES_PER_PAGE;
+	}
+
+	if (vb->ranges[vb->num_ranges].length != 0) {
+		vb->num_ranges++;
 	}
 
 	STEP3_ELAPSED_TIME += ktime_get_boottime_ns() - start;
 
+
 	num_allocated_pages = vb->num_pfns;
 	/* Did we get any? */
-	if (vb->num_pfns != 0)
+	if (vb->num_pfns != 0) {
 		tell_host(vb, vb->inflate_vq);
+	}
 	mutex_unlock(&vb->balloon_lock);
 
 	return num_allocated_pages;
@@ -297,6 +338,10 @@ static unsigned leak_balloon(struct virtio_balloon *vb, size_t num)
 	num = min(num, ARRAY_SIZE(vb->pfns));
 
 	mutex_lock(&vb->balloon_lock);
+
+	vb->num_ranges = 0;
+	vb->ranges[0].length = 0;
+
 	/* We can't release more pages than taken */
 	num = min(num, (size_t)vb->num_pages);
 	for (vb->num_pfns = 0; vb->num_pfns < num;
@@ -304,9 +349,13 @@ static unsigned leak_balloon(struct virtio_balloon *vb, size_t num)
 		page = balloon_page_dequeue(vb_dev_info);
 		if (!page)
 			break;
-		set_page_pfns(vb, vb->pfns + vb->num_pfns, page);
+		set_pfn_range(vb, page);
 		list_add(&page->lru, &pages);
 		vb->num_pages -= VIRTIO_BALLOON_PAGES_PER_PAGE;
+	}
+
+	if (vb->ranges[vb->num_ranges].length != 0) {
+		vb->num_ranges++;
 	}
 
 	STEP3_ELAPSED_TIME += ktime_get_boottime_ns() - start;
@@ -386,7 +435,7 @@ static unsigned int update_balloon_stats(struct virtio_balloon *vb)
 				STEP5_ELAPSED_TIME);
 	update_stat(vb, idx++, VIRTIO_BALLOON_MEASUREMENT_STEP6,
 				STEP6_ELAPSED_TIME);
-	
+
 	NUM_PAGES = 0;
 	TIMES = 0;
 	STEP2_ELAPSED_TIME = 0;

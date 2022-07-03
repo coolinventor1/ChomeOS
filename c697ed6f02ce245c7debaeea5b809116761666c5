@@ -16,6 +16,24 @@
       "message": "do we need this(https://lore.kernel.org/all/20220529141250.1979827-1-u.kleine-koenig@pengutronix.de/) as well?",
       "revId": "c697ed6f02ce245c7debaeea5b809116761666c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4686da6b_49d00511",
+        "filename": "sound/soc/intel/avs/board_selection.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-03T17:12:35Z",
+      "side": 1,
+      "message": "Yes, while the current code revealed some problems arc, m68k and sparc specific definitions, the flaw should be workarounded until proper fixes land into mainline. Patch you linked has been already reviewed by me and integrated by Mark.\n\nActual fix for arc, m68k and sparc definitions is being addressed separately by Amadeusz Slawinski.",
+      "parentUuid": "da85cb13_a980059d",
+      "revId": "c697ed6f02ce245c7debaeea5b809116761666c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

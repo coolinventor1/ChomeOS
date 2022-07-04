@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc67066f_b25a4c71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-07-04T09:34:37Z",
+      "side": 1,
+      "message": "Because you re-uploaded my patch, you will need to add your Signed-off-by.",
+      "revId": "1313e5b734296d145c3fc9530b65c7efdf9578ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

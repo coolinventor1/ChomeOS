@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d7d70b_93e41363",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-07-04T06:22:17Z",
+      "side": 1,
+      "message": "Please fix up the format to make Sean bot happy.",
+      "revId": "fd66aae7578c942d6b246df3ff409a5fd630ccfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d2a84b_9fe15959",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-07-04T06:22:17Z",
+      "side": 1,
+      "message": "Typo in `vidoe_...`",
+      "revId": "fd66aae7578c942d6b246df3ff409a5fd630ccfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549699dc_2f4780ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-07-04T06:22:17Z",
+      "side": 1,
+      "message": "Please ",
+      "revId": "fd66aae7578c942d6b246df3ff409a5fd630ccfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

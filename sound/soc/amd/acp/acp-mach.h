@@ -29,6 +29,7 @@ enum cpu_endpoints {
 	I2S_SP,
 	I2S_BT,
 	DMIC,
+	I2S_SP1,
 };
 
 enum codec_endpoints {

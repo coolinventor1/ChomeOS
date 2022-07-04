@@ -22,6 +22,7 @@
 #define I2S_BT_INSTANCE		0
 #define I2S_SP_INSTANCE		1
 #define PDM_DMIC_INSTANCE	2
+#define I2S_SP1_INSTANCE        3
 
 #define I2S_MODE		0x04
 
@@ -105,6 +106,22 @@ static struct snd_soc_dai_driver renoir_sof_dai[] = {
 			.rate_max = 48000,
 		},
 	},
+
+       [I2S_SP1_INSTANCE] = {
+               .id = I2S_SP1_INSTANCE,
+               .name = "acp-sof-sp1",
+               .playback = {
+                       .rates = SNDRV_PCM_RATE_8000_96000,
+                       .formats = SNDRV_PCM_FMTBIT_S16_LE | SNDRV_PCM_FMTBIT_S8 |
+                                  SNDRV_PCM_FMTBIT_U8 | SNDRV_PCM_FMTBIT_S32_LE,
+                       .channels_min = 2,
+                       .channels_max = 8,
+                       .rate_min = 8000,
+                       .rate_max = 96000,
+              },
+               .probe = &renoir_dai_probe,
+       },
+	
 };
 
 static struct snd_soc_acpi_mach *amd_sof_machine_select(struct snd_sof_dev *sdev)

@@ -22,7 +22,7 @@
 
 static struct acp_card_drvdata sof_rt5682_rt1019_data = {
 	.hs_cpu_id = I2S_SP,
-	.amp_cpu_id = I2S_SP,
+	.amp_cpu_id = I2S_SP1,
 	.dmic_cpu_id = DMIC,
 	.hs_codec_id = RT5682,
 	.amp_codec_id = RT1019,
@@ -31,7 +31,7 @@ static struct acp_card_drvdata sof_rt5682_rt1019_data = {
 
 static struct acp_card_drvdata sof_rt5682s_rt1019_data = {
 	.hs_cpu_id = I2S_SP,
-	.amp_cpu_id = I2S_SP,
+	.amp_cpu_id = I2S_SP1,
 	.dmic_cpu_id = DMIC,
 	.hs_codec_id = RT5682S,
 	.amp_codec_id = RT1019,
@@ -40,7 +40,7 @@ static struct acp_card_drvdata sof_rt5682s_rt1019_data = {
 
 static struct acp_card_drvdata sof_rt5682_max_data = {
 	.hs_cpu_id = I2S_SP,
-	.amp_cpu_id = I2S_SP,
+	.amp_cpu_id = I2S_SP1,
 	.dmic_cpu_id = DMIC,
 	.hs_codec_id = RT5682,
 	.amp_codec_id = MAX98360A,
@@ -49,7 +49,7 @@ static struct acp_card_drvdata sof_rt5682_max_data = {
 
 static struct acp_card_drvdata sof_rt5682s_max_data = {
 	.hs_cpu_id = I2S_SP,
-	.amp_cpu_id = I2S_SP,
+	.amp_cpu_id = I2S_SP1,
 	.dmic_cpu_id = DMIC,
 	.hs_codec_id = RT5682S,
 	.amp_codec_id = MAX98360A,

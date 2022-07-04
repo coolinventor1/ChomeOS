@@ -857,6 +857,18 @@ int sof_pcm_dai_link_fixup(struct snd_soc_pcm_runtime *rtd, struct snd_pcm_hw_pa
 			"AMD_SP channels_min: %d channels_max: %d\n",
 			channels->min, channels->max);
 		break;
+       case SOF_DAI_AMD_SP1:
+               rate->min = dai->dai_config->acpsp1.fsync_rate;
+               rate->max = dai->dai_config->acpsp1.fsync_rate;
+               channels->min = dai->dai_config->acpsp1.tdm_slots;
+               channels->max = dai->dai_config->acpsp1.tdm_slots;
+
+               dev_dbg(component->dev,
+                       "AMD_SP1 rate_min: %d rate_max: %d\n", rate->min, rate->max);
+               dev_dbg(component->dev,
+                       "AMD_SP1 channels_min: %d channels_max: %d\n",
+                       channels->min, channels->max);
+               break;
 	case SOF_DAI_AMD_DMIC:
 		rate->min = dai->dai_config->acpdmic.pdm_rate;
 		rate->max = dai->dai_config->acpdmic.pdm_rate;

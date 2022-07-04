@@ -379,6 +379,7 @@ static const struct sof_dai_types sof_dais[] = {
 	{"ESAI", SOF_DAI_IMX_ESAI},
 	{"ACP", SOF_DAI_AMD_BT},
 	{"ACPSP", SOF_DAI_AMD_SP},
+	{"ACPSP1", SOF_DAI_AMD_SP1},
 	{"ACPDMIC", SOF_DAI_AMD_DMIC},
 	{"AFE", SOF_DAI_MEDIATEK_AFE},
 };
@@ -3122,7 +3123,40 @@ static int sof_link_acp_sp_load(struct snd_soc_component *scomp, int index,
 		dev_err(scomp->dev, "ACP_SP failed to save DAI config for ACP%d\n",
 			config->dai_index);
 	return ret;
+
 }
+static int sof_link_acp_sp1_load(struct snd_soc_component *scomp, int index,
+                               struct snd_soc_dai_link *link,
+                               struct snd_soc_tplg_link_config *cfg,
+                               struct snd_soc_tplg_hw_config *hw_config,
+                               struct sof_ipc_dai_config *config)
+{
+       struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(scomp);
+       u32 size = sizeof(*config);
+       int ret;
+
+       /* handle master/slave and inverted clocks */
+       sof_dai_set_format(hw_config, config);
+
+       /* init IPC */
+       memset(&config->acpsp1, 0, sizeof(struct sof_ipc_dai_acp_params));
+       config->hdr.size = size;
+
+       config->acpsp1.fsync_rate = le32_to_cpu(hw_config->fsync_rate);
+       config->acpsp1.tdm_slots = le32_to_cpu(hw_config->tdm_slots);
+
+       dev_info(scomp->dev, "ACP_SP1 config ACP%d channel %d rate %d\n",
+                config->dai_index, config->acpsp1.tdm_slots,
+                config->acpsp1.fsync_rate);
+
+       /* set config for all DAI's with name matching the link name */
+       ret = sof_set_dai_config(sdev, size, link, config);
+       if (ret < 0)
+               dev_err(scomp->dev, "ACP_SP1 failed to save DAI config for ACP%d\n",
+                       config->dai_index);
+       return ret;
+}
+
 
 static int sof_link_afe_load(struct snd_soc_component *scomp, int index,
 			     struct snd_soc_dai_link *link,
@@ -3456,6 +3490,9 @@ static int sof_link_load(struct snd_soc_component *scomp, int index,
 		break;
 	case SOF_DAI_AMD_SP:
 		ret = sof_link_acp_sp_load(scomp, index, link, cfg, hw_config + curr_conf, config);
+		break;
+	case SOF_DAI_AMD_SP1:
+		ret = sof_link_acp_sp1_load(scomp, index, link, cfg, hw_config + curr_conf, config);
 		break;
 	case SOF_DAI_AMD_DMIC:
 		ret = sof_link_acp_dmic_load(scomp, index, link, cfg, hw_config + curr_conf,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4347072_71966775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-07-04T00:03:40Z",
+      "side": 1,
+      "message": "LUCI setting goes wrong? The log said that the `/etc/lsb-release` is different from the expected one.\n\nhttps://source.corp.google.com/chromium_infra/go/src/infra/cros/tlslib/provision_state.go;rcl\u003da331e29ba2a166b62894308d1c2f3d967c94166d;l\u003d191\n",
+      "revId": "6ce459e7bba41f45ca53b340a01609e296e0c39b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

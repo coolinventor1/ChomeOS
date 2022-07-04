@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb04d3ad_d018c1a5",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-07-04T02:06:35Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be num_ranges + 1? num_ranges is 0 indexed.",
+      "range": {
+        "startLine": 172,
+        "startChar": 58,
+        "endLine": 172,
+        "endChar": 68
+      },
+      "revId": "9f6cc7269771772a0b769f4d7cfd27d9d8d4f0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

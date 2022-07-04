@@ -7817,10 +7817,8 @@ static bool intel_edp_init_connector(struct intel_dp *intel_dp,
 	}
 	intel_connector->edid = edid;
 
-	intel_panel_add_edid_fixed_mode(intel_connector);
-	if (intel_panel_preferred_fixed_mode(intel_connector) &&
-	    intel_edp_has_drrs(intel_dp))
-		intel_drrs_init(intel_connector);
+	intel_panel_add_edid_fixed_modes(intel_connector,
+		intel_edp_has_drrs(intel_dp));
 
 	/* fallback to VBT if available for eDP */
 	if (!intel_panel_preferred_fixed_mode(intel_connector))

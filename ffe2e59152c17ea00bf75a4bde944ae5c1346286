@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90a13aa_39291736",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-07-04T12:50:02Z",
+      "side": 1,
+      "message": "I\u0027ve noticed a strange issue when using vfio-platform instead of plat-irq-forward: when waking up via touchpad or keyboard, the guest kernel reports the touchscreen interrupt as a wakeup cause (\"Resume caused by IRQ 117, ELAN9050:00\") in additional to the actual wakeup cause. E.g. when waking up via touchpad:\n\n```\n[  129.001675] Resume caused by IRQ 100, ELAN0000:00\n[  129.001966] Resume caused by IRQ 117, ELAN9050:00\n```\n\neven though according to /proc/interrupts there was no new touchscreen interrupt received.",
+      "revId": "ffe2e59152c17ea00bf75a4bde944ae5c1346286",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

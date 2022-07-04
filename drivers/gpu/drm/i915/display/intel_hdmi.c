@@ -2393,7 +2393,7 @@ static int intel_hdmi_port_clock(int clock, int bpc)
 	 *  1.5x for 12bpc
 	 *  1.25x for 10bpc
 	 */
-	return clock * bpc / 8;
+	return DIV_ROUND_CLOSEST(clock * bpc, 8);
 }
 
 static int intel_hdmi_compute_bpc(struct intel_encoder *encoder,

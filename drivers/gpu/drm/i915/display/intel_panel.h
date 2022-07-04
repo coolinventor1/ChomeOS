@@ -10,6 +10,7 @@
 
 #include "intel_display.h"
 
+enum drrs_type;
 struct drm_connector;
 struct drm_connector_state;
 struct drm_display_mode;
@@ -31,6 +32,7 @@ intel_panel_detect(struct drm_connector *connector, bool force);
 int intel_panel_compute_config(struct intel_connector *connector,
 			       struct drm_display_mode *adjusted_mode);
 
+enum drrs_type intel_panel_drrs_type(struct intel_connector *connector);
 const struct drm_display_mode *
 intel_panel_preferred_fixed_mode(struct intel_connector *connector);
 const struct drm_display_mode *

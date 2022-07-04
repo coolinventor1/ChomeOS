@@ -34,6 +34,24 @@
       "parentUuid": "f534073f_9326c0eb",
       "revId": "c634cb5063c7789d277edd868d5346ebd9393e8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98ebfdc_90df2200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-04T06:39:23Z",
+      "side": 1,
+      "message": "\u003e Any ideas?\n\nI believe everything is in place, since you backported patch mentioned by Sean bot. Maybe there is a need to somehow mark a dependency between the two?\n\n\u003e\u003e Also can you pull in the delayed release patches as well?\n\u003e Which patches are you referring to?\n\nThis is about https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3647863. BTW, I need to take care of upstreaming this patch, don\u0027t see a reason why I haven\u0027t already done this..",
+      "parentUuid": "848f9033_1fabe3d7",
+      "revId": "c634cb5063c7789d277edd868d5346ebd9393e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

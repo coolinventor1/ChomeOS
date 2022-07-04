@@ -2098,7 +2098,7 @@ static int intel_dp_mode_clock(const struct intel_crtc_state *crtc_state,
 	struct drm_i915_private *dev_priv = to_i915(dev);
 
 	/* FIXME a bit of a mess wrt clock vs. crtc_clock */
-	if (dev_priv->drrs.type == SEAMLESS_DRRS_SUPPORT)
+	if (dev_priv->vbt.drrs_type == SEAMLESS_DRRS_SUPPORT)
 		return intel_panel_highest_mode(intel_connector, adjusted_mode)->clock;
 	else
 		return adjusted_mode->crtc_clock;
@@ -2753,7 +2753,7 @@ intel_dp_compute_config(struct intel_encoder *encoder,
 			       pipe_config->fec_enable);
 
 	if (intel_connector->panel.downclock_mode != NULL &&
-		dev_priv->drrs.type == SEAMLESS_DRRS_SUPPORT) {
+		dev_priv->vbt.drrs_type == SEAMLESS_DRRS_SUPPORT) {
 			pipe_config->has_drrs = true;
 			if (INTEL_GEN(dev_priv) >= 9 || IS_BROADWELL(dev_priv))
 				pipe_config->seamless_m_n = true;
@@ -7410,7 +7410,7 @@ static void intel_dp_set_drrs_state(struct drm_i915_private *dev_priv,
 		return;
 	}
 
-	if (dev_priv->drrs.type < SEAMLESS_DRRS_SUPPORT) {
+	if (dev_priv->vbt.drrs_type < SEAMLESS_DRRS_SUPPORT) {
 		drm_dbg_kms(&dev_priv->drm, "Only Seamless DRRS supported.\n");
 		return;
 	}
@@ -7584,7 +7584,7 @@ void intel_edp_drrs_invalidate(struct drm_i915_private *dev_priv,
 	struct drm_crtc *crtc;
 	enum pipe pipe;
 
-	if (dev_priv->drrs.type == DRRS_NOT_SUPPORTED)
+	if (dev_priv->vbt.drrs_type == DRRS_NOT_SUPPORTED)
 		return;
 
 	cancel_delayed_work(&dev_priv->drrs.work);
@@ -7627,7 +7627,7 @@ void intel_edp_drrs_flush(struct drm_i915_private *dev_priv,
 	struct drm_crtc *crtc;
 	enum pipe pipe;
 
-	if (dev_priv->drrs.type == DRRS_NOT_SUPPORTED)
+	if (dev_priv->vbt.drrs_type == DRRS_NOT_SUPPORTED)
 		return;
 
 	cancel_delayed_work(&dev_priv->drrs.work);
@@ -7736,8 +7736,6 @@ intel_dp_drrs_init(struct intel_connector *connector,
 			    "Downclock mode is not found. DRRS not supported\n");
 		return NULL;
 	}
-
-	dev_priv->drrs.type = dev_priv->vbt.drrs_type;
 
 	dev_priv->drrs.refresh_rate_type = DRRS_HIGH_RR;
 	drm_dbg_kms(&dev_priv->drm,

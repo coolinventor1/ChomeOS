@@ -7897,7 +7897,7 @@ retry:
 	pipe_config->fdi_lanes = lane;
 
 	intel_link_compute_m_n(pipe_config->pipe_bpp, lane, fdi_dotclock,
-			       link_bw, &pipe_config->fdi_m_n, false, false);
+			       link_bw, &pipe_config->fdi_m_n, false);
 
 	ret = ilk_check_fdi_lanes(dev, intel_crtc->pipe, pipe_config);
 	if (ret == -EDEADLK)
@@ -8148,7 +8148,7 @@ intel_link_compute_m_n(u16 bits_per_pixel, int nlanes,
 		data_clock = intel_dp_mode_to_fec_clock(data_clock);
 
 	m_n->tu = 64;
-	compute_m_n(&m_n->data_m, &m_n->data_n,
+	compute_m_n(&m_n->gmch_m, &m_n->gmch_n,
 		    data_clock, link_clock * nlanes * 8, 0x8000000);
 	compute_m_n(&m_n->link_m, &m_n->link_n,
 		    pixel_clock, link_clock, 0x80000);
@@ -13497,8 +13497,8 @@ intel_compare_link_m_n(const struct intel_link_m_n *m_n,
 		       const struct intel_link_m_n *m2_n2)
 {
 	return m_n->tu == m2_n2->tu &&
-		m_n->data_m == m2_n2->data_m &&
-		m_n->data_n == m2_n2->data_n &&
+		m_n->gmch_m == m2_n2->gmch_m &&
+		m_n->gmch_n == m2_n2->gmch_n &&
 		m_n->link_m == m2_n2->link_m &&
 		m_n->link_n == m2_n2->link_n;
 }
@@ -14932,7 +14932,7 @@ static int intel_atomic_check(struct drm_device *dev,
 			continue;
 
 		if (new_crtc_state->hw.enable) {
-			ret = intel_modeset_pipe_config_late(state, crtc);
+			ret = intel_modeset_pipe_config_late(new_crtc_state);
 			if (ret)
 				goto fail;
 		}
@@ -15161,7 +15161,7 @@ static void intel_pipe_fastset(const struct intel_crtc_state *old_crtc_state,
 		hsw_set_linetime_wm(new_crtc_state);
 
 	if (new_crtc_state->seamless_m_n)
-		intel_cpu_transcoder_set_m_n(crtc_state, &new_crtc_state->dp_m_n, &new_crtc_state->dp_m2_n2);
+		intel_cpu_transcoder_set_m_n(new_crtc_state, &new_crtc_state->dp_m_n, &new_crtc_state->dp_m2_n2);
 
 	if (INTEL_GEN(dev_priv) >= 11)
 		icl_set_pipe_chicken(crtc);

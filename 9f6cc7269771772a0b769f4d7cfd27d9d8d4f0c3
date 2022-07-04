@@ -22,6 +22,30 @@
       },
       "revId": "9f6cc7269771772a0b769f4d7cfd27d9d8d4f0c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9c68345_77afac8f",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1546597
+      },
+      "writtenOn": "2022-07-04T06:24:54Z",
+      "side": 1,
+      "message": "num_ranges exactly represents the number of ranges.\nThe value is refined by L297 - L299.\nIf num_ranges is the index of the last range, it increments.",
+      "parentUuid": "fb04d3ad_d018c1a5",
+      "range": {
+        "startLine": 172,
+        "startChar": 58,
+        "endLine": 172,
+        "endChar": 68
+      },
+      "revId": "9f6cc7269771772a0b769f4d7cfd27d9d8d4f0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

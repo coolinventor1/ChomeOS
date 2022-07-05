@@ -18,8 +18,6 @@
 #define MT2701_MUTEX0_SOF0			0x30
 #define MT8183_MUTEX0_MOD0			0x30
 #define MT8183_MUTEX0_SOF0			0x2c
-#define MT8186_MUTEX0_MOD0			0x30
-#define MT8186_MUTEX0_SOF0			0x2c
 
 #define DISP_REG_MUTEX_EN(n)			(0x20 + 0x20 * (n))
 #define DISP_REG_MUTEX(n)			(0x24 + 0x20 * (n))
@@ -478,27 +476,18 @@ static const struct mtk_mutex_data mt8173_mutex_driver_data = {
 };
 
 static const struct mtk_mutex_data mt8183_mutex_driver_data = {
-	.mutex_mod = mt8183_mutex_mod,
-	.mutex_sof = mt8183_mutex_sof,
+	.mutex_mod = mt8186_mutex_mod,
+	.mutex_sof = mt8186_mutex_sof,
 	.mutex_mod_reg = MT8183_MUTEX0_MOD0,
 	.mutex_sof_reg = MT8183_MUTEX0_SOF0,
-	.mutex_table_mod = mt8183_mutex_table_mod,
-	.no_clk = true,
+	.mutex_table_mod = mt8186_mutex_table_mod,
 };
 
 static const struct mtk_mutex_data mt8186_mutex_driver_data = {
 	.mutex_mod = mt8186_mutex_mod,
 	.mutex_sof = mt8186_mutex_sof,
-	.mutex_mod_reg = MT8186_MUTEX0_MOD0,
-	.mutex_sof_reg = MT8186_MUTEX0_SOF0,
-};
-
-static const struct mtk_mutex_data mt8186_mdp_mutex_driver_data = {
-	.mutex_mod = mt8186_mutex_mod,
-	.mutex_sof = mt8186_mutex_sof,
-	.mutex_mod_reg = MT8186_MUTEX0_MOD0,
-	.mutex_sof_reg = MT8186_MUTEX0_SOF0,
-	.mutex_table_mod = mt8186_mutex_table_mod,
+	.mutex_mod_reg = MT8183_MUTEX0_MOD0,
+	.mutex_sof_reg = MT8183_MUTEX0_SOF0,
 };
 
 static const struct mtk_mutex_data mt8192_mutex_driver_data = {
@@ -848,8 +837,6 @@ static const struct of_device_id mutex_driver_dt_match[] = {
 	  .data = &mt8183_mutex_driver_data},
 	{ .compatible = "mediatek,mt8186-disp-mutex",
 	  .data = &mt8186_mutex_driver_data},
-	{ .compatible = "mediatek,mt8186-mdp3-mutex",
-	  .data = &mt8186_mdp_mutex_driver_data},
 	{ .compatible = "mediatek,mt8192-disp-mutex",
 	  .data = &mt8192_mutex_driver_data},
 	{ .compatible = "mediatek,mt8195-disp-mutex",

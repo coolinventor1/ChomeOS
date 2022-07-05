@@ -2093,11 +2093,9 @@
 
 		mdp3_mutex0: mdp3-mutex@1b001000 {
 			compatible = "mediatek,mt8186-mdp3-mutex";
-			mediatek,mdp3-id = <0>;
 			reg = <0 0x1b001000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0x1000 0x1000>;
 			clocks = <&mdpsys CLK_MDP_MUTEX0>;
-			clock-names = "MDP_MUTEX0";
 			mediatek,gce-events = <CMDQ_EVENT_MDP_RDMA0_SOF>,
 					      <CMDQ_EVENT_MDP_RDMA0_FRAME_DONE>,
 					      <CMDQ_EVENT_MDP_RSZ0_SOF>,

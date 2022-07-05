@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b430ae28_2ae7519f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442602
+      },
+      "writtenOn": "2022-07-05T06:39:16Z",
+      "side": 1,
+      "message": "Patches mentioned by Sean bot are present in this patchset:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3743605/1\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3743604/1",
+      "revId": "73124d131d167121e69805d1d946cd426c5f5ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

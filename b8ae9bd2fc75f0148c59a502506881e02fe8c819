@@ -63,6 +63,30 @@
       },
       "revId": "b8ae9bd2fc75f0148c59a502506881e02fe8c819",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153d7750_d1c8fd0e",
+        "filename": "drivers/net/wwan/t7xx/t7xx_port_devlink.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1492217
+      },
+      "writtenOn": "2022-07-05T02:58:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89fd7984_e98f7dc0",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 278,
+        "endChar": 16
+      },
+      "revId": "b8ae9bd2fc75f0148c59a502506881e02fe8c819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

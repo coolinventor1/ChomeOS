@@ -898,7 +898,8 @@ static int mdp_comp_sub_create(struct mdp_dev *mdp)
 		if (!of_id)
 			continue;
 		if (!of_device_is_available(node)) {
-			dev_dbg(dev, "Skipping disabled sub comp. %pOF\n", node);
+			dev_dbg(dev, "Skipping disabled sub comp. %pOF\n",
+				node);
 			continue;
 		}
 
@@ -957,7 +958,8 @@ int mdp_comp_config(struct mdp_dev *mdp)
 			continue;
 
 		if (!of_device_is_available(node)) {
-			dev_dbg(dev, "Skipping disabled component %pOF\n", node);
+			dev_dbg(dev, "Skipping disabled component %pOF\n",
+				node);
 			continue;
 		}
 

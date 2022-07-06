@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6604faec_773c7677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-07-06T14:12:45Z",
+      "side": 1,
+      "message": "What\u0027s the relation between these downstream pxp patches and upstream work on pxp?\n\nIf I\u0027m understanding the commit message correctly, upstream has made a change that is not compatible with the downstream pxp work that was merged to 5.10 and is being cherry-picked here. Does this indicate that the downstream pxp patches from 5.10 need to be reworked in some way to made compatible with newer kernels?",
+      "revId": "c9a0e5c0b482c858bdc2bdbe3ce9804c896bc46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843e4058_825baa9b",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-06T23:18:28Z",
+      "side": 1,
+      "message": "should we be using a sized version of this to make sure we don\u0027t shoot of the end of the buffer? e.g. snprintf?",
+      "revId": "b3065fbef1669965efd3f5ee0e7075bd324b9944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c39abaa_20916cca",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-06T23:18:28Z",
+      "side": 1,
+      "message": "same here?",
+      "revId": "b3065fbef1669965efd3f5ee0e7075bd324b9944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574a8da2_05923dcf",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-06T23:18:28Z",
+      "side": 1,
+      "message": "why not just point to a static string? or memcpy one?",
+      "revId": "b3065fbef1669965efd3f5ee0e7075bd324b9944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

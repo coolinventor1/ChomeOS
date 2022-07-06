@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8f8c41_ee24d0f4",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-06T23:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a95cb2d0_1475f827",
+      "revId": "2005b303f7171528957930eb3aa6f30880fb39d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2827d3_754ec76b",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Same as above - I believe it\u0027s done automatically for us. See kref_put() in kobject_put() (lib/kobject.c). The overloaded -\u003erelease() found above will do the kfree() once kobj-\u003ekref is decremented for the one last time.",
       "parentUuid": "cf2827d3_754ec76b",
+      "revId": "2005b303f7171528957930eb3aa6f30880fb39d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a2056c_ba207507",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-06T23:18:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35b5c51d_790533b1",
       "revId": "2005b303f7171528957930eb3aa6f30880fb39d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

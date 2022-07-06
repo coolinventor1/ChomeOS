@@ -16,6 +16,24 @@
       "message": "What\u0027s the relation between these downstream pxp patches and upstream work on pxp?\n\nIf I\u0027m understanding the commit message correctly, upstream has made a change that is not compatible with the downstream pxp work that was merged to 5.10 and is being cherry-picked here. Does this indicate that the downstream pxp patches from 5.10 need to be reworked in some way to made compatible with newer kernels?",
       "revId": "c9a0e5c0b482c858bdc2bdbe3ce9804c896bc46d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a5f65e_22310147",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311397
+      },
+      "writtenOn": "2022-07-06T17:48:28Z",
+      "side": 1,
+      "message": "Upstream has proto ctx which wasn\u0027t in 5.10 or 5.4 and was too large to backport.\nWe also just don\u0027t use the protected context with our 5.10 and 5.4 kernels.\n\nThus,when PXP was backported to 5.10 and 5.4, we removed the protected context tracking.\n\n\n5.15 included upstream PXP and proto ctx so this patch is to remove protected context tracking to match 5.10 and 5.4 behavior.\n\nThe alternative would be to enable protected contexts in minigbm but that would require reworking 5.10 and 5.4 to be compatible.",
+      "parentUuid": "6604faec_773c7677",
+      "revId": "c9a0e5c0b482c858bdc2bdbe3ce9804c896bc46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

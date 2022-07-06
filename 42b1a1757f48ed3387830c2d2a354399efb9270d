@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4100e9_b08110dc",
+        "filename": "drivers/misc/mei/pxp/mei_pxp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-07-06T13:56:16Z",
+      "side": 1,
+      "message": "Remove extra blank line.",
+      "revId": "42b1a1757f48ed3387830c2d2a354399efb9270d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

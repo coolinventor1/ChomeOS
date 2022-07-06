@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f195ab12_6d8c6b9c",
+        "filename": "drivers/thermal/intel/int340x_thermal/processor_thermal_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2022-07-06T22:01:00Z",
+      "side": 1,
+      "message": "This should still check for if (tcc_offset_save \u003e\u003d0)",
+      "revId": "82eeca218f36c6d6451350c202e3364b2ded6a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

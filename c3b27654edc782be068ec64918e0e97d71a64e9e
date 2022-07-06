@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd21828_ec7653b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-07-06T13:29:15Z",
+      "side": 1,
+      "message": "Hi Hsin \u0026\u0026 Knox，\n",
+      "revId": "c3b27654edc782be068ec64918e0e97d71a64e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7796d208_cda1b2b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2022-07-06T17:44:07Z",
+      "side": 1,
+      "message": "Is sean-bot not running on this?\nI see some difference in terms of the number of lines changed between this revert and the original commit\n",
+      "revId": "2ce26bb997678afcb214a0e1b8f89b16524ba847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

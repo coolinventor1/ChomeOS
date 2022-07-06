@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e9fb0a_3e7bbaf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-07-06T01:13:47Z",
+      "side": 1,
+      "message": "Similar fix as get_conn_info.",
+      "revId": "4753ee2bac1f8bdf49e1b24cbe7871438ef408ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

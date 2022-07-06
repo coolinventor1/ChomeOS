@@ -16,6 +16,29 @@
       "message": "Daniel Kurtz",
       "revId": "16d91b6b7bfe52b99423bd12c713bfdfbda8d5a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23144d1a_87692f67",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-07-06T14:00:19Z",
+      "side": 1,
+      "message": "Parameters should be aligned with `struct intel_pxp *pxp`",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 43
+      },
+      "revId": "16d91b6b7bfe52b99423bd12c713bfdfbda8d5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Tomasz and Sergey,\n\nI am trying to make IPU DMA working with VT-d enabled case, so I made a draft change and the full validation is on the way.\n\nCould you help review firstly and give some comments?\n\nThanks!",
       "revId": "1a798105e110e3eab0ff76d43848f0f617687ced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8161a1a_d9e65361",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-07-06T10:12:55Z",
+      "side": 1,
+      "message": "\u003e TEST\u003dSanity checked basic camera functions\n\n\nCan we please be more specific here. On what device?",
+      "revId": "1a798105e110e3eab0ff76d43848f0f617687ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

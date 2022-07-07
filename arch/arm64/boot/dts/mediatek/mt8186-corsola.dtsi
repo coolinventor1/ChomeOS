@@ -999,7 +999,7 @@
 	edp_panel_fixed_pins: edp-panel-fixed-pins {
 		pins1 {
 			pinmux = <PINMUX_GPIO153__FUNC_GPIO153>;
-			output-low;
+			output-high;
 		};
 	};
 

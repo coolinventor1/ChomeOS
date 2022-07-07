@@ -34,6 +34,23 @@
       "parentUuid": "9588d1f2_e7c07cb4",
       "revId": "d74591c0826a30ae6c1f5662d176c462a4829922",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8d3cbc_d05e0015",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-07T23:55:00Z",
+      "side": 1,
+      "message": "finally completed basic testing on v5.4 kernel.",
+      "revId": "d74591c0826a30ae6c1f5662d176c462a4829922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

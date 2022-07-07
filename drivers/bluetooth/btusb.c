@@ -548,7 +548,6 @@ static const struct dmi_system_id btusb_needs_reset_resume_table[] = {
 #define BTUSB_WAKEUP_AUTOSUSPEND	14
 #define BTUSB_USE_ALT3_FOR_WBS	15
 
-
 /* Per core spec 5, vol 4, part B, table 2.1,
  * list the hci packet payload sizes for various ALT settings.
  * This is used to set the packet length for the wideband sppech.
@@ -883,6 +882,11 @@ static int btusb_recv_isoc(struct btusb_data *data, void *buffer, int count)
 	struct sk_buff *skb;
 	unsigned long flags;
 	int err = 0;
+	static u8 hci_hdr[HCI_SCO_HDR_SIZE];
+	static u16 pos = 0;
+	u8 *p;
+	u8 *prev;;
+
 
 	spin_lock_irqsave(&data->rxlock, flags);
 	skb = data->sco_skb;
@@ -899,6 +903,30 @@ static int btusb_recv_isoc(struct btusb_data *data, void *buffer, int count)
 
 			hci_skb_pkt_type(skb) = HCI_SCODATA_PKT;
 			hci_skb_expect(skb) = HCI_SCO_HDR_SIZE;
+			memset(hci_hdr, 0, sizeof(hci_hdr));
+			pos = 0;
+		}
+
+		if (data->isoc_altsetting == 3 &&
+		    pos >= data->isoc_rx_ep->wMaxPacketSize &&
+		    count == data->isoc_rx_ep->wMaxPacketSize &&
+		    !(pos % data->isoc_rx_ep->wMaxPacketSize)) {
+			prev = skb->data + (pos - data->isoc_rx_ep->wMaxPacketSize);
+			p = (u8 *)buffer;
+			if (p[0] == hci_hdr[0] && p[1] == hci_hdr[1]) {
+				if (!memcmp(p + 2, prev + 2, 8)) {
+					err = -EILSEQ;
+					break;
+				}
+				if (p[2] == prev[6] && p[3] == prev[7] &&
+				    p[4] == prev[4] && p[5] == prev[5] &&
+				    p[6] == prev[10] && p[7] == prev[11] &&
+				    p[8] == prev[8] && p[9] == prev[9]) {
+					err = -EILSEQ;
+					break;
+				}
+
+			}
 		}
 
 		len = min_t(uint, hci_skb_expect(skb), count);
@@ -906,9 +934,11 @@ static int btusb_recv_isoc(struct btusb_data *data, void *buffer, int count)
 
 		count -= len;
 		buffer += len;
+		pos += len;
 		hci_skb_expect(skb) -= len;
 
 		if (skb->len == HCI_SCO_HDR_SIZE) {
+			memcpy(hci_hdr, skb->data, HCI_SCO_HDR_SIZE);
 			/* Complete SCO header */
 			hci_skb_expect(skb) = hci_sco_hdr(skb)->dlen;
 

@@ -64,6 +64,7 @@ static struct cpuidle_driver intel_idle_driver = {
 /* intel_idle.max_cstate=0 disables driver */
 static int max_cstate = CPUIDLE_STATE_MAX - 1;
 static unsigned int disabled_states_mask;
+static unsigned int preferred_states_mask;
 
 static struct cpuidle_device __percpu *intel_idle_cpuidle_devices;
 
@@ -87,6 +88,8 @@ static const struct idle_cpu *icpu __initdata;
 static struct cpuidle_state *cpuidle_state_table __initdata;
 
 static unsigned int mwait_substates __initdata;
+
+static void c1e_promotion_enable(void);
 
 /*
  * Enable this state by default even if the ACPI _CST does not list it.
@@ -752,6 +755,106 @@ static struct cpuidle_state icx_cstates[] __initdata = {
 		.enter = NULL }
 };
 
+/*
+ * On AlderLake C1 has to be disabled if C1E is enabled, and vice versa.
+ * C1E is enabled only if "C1E promotion" bit is set in MSR_IA32_POWER_CTL.
+ * But in this case there is effectively no C1, because C1 requests are
+ * promoted to C1E. If the "C1E promotion" bit is cleared, then both C1
+ * and C1E requests end up with C1, so there is effectively no C1E.
+ *
+ * By default we enable C1E and disable C1 by marking it with
+ * 'CPUIDLE_FLAG_UNUSABLE'.
+ */
+static struct cpuidle_state adl_cstates[] __initdata = {
+	{
+		.name = "C1",
+		.desc = "MWAIT 0x00",
+		.flags = MWAIT2flg(0x00) | CPUIDLE_FLAG_UNUSABLE,
+		.exit_latency = 1,
+		.target_residency = 1,
+		.enter = &intel_idle,
+		.enter_s2idle = intel_idle_s2idle, },
+	{
+		.name = "C1E",
+		.desc = "MWAIT 0x01",
+		.flags = MWAIT2flg(0x01) | CPUIDLE_FLAG_ALWAYS_ENABLE,
+		.exit_latency = 2,
+		.target_residency = 4,
+		.enter = &intel_idle,
+		.enter_s2idle = intel_idle_s2idle, },
+	{
+		.name = "C6",
+		.desc = "MWAIT 0x20",
+		.flags = MWAIT2flg(0x20) | CPUIDLE_FLAG_TLB_FLUSHED,
+		.exit_latency = 220,
+		.target_residency = 600,
+		.enter = &intel_idle,
+		.enter_s2idle = intel_idle_s2idle, },
+	{
+		.name = "C8",
+		.desc = "MWAIT 0x40",
+		.flags = MWAIT2flg(0x40) | CPUIDLE_FLAG_TLB_FLUSHED,
+		.exit_latency = 280,
+		.target_residency = 800,
+		.enter = &intel_idle,
+		.enter_s2idle = intel_idle_s2idle, },
+	{
+		.name = "C10",
+		.desc = "MWAIT 0x60",
+		.flags = MWAIT2flg(0x60) | CPUIDLE_FLAG_TLB_FLUSHED,
+		.exit_latency = 680,
+		.target_residency = 2000,
+		.enter = &intel_idle,
+		.enter_s2idle = intel_idle_s2idle, },
+	{
+		.enter = NULL }
+};
+
+static struct cpuidle_state adl_l_cstates[] __initdata = {
+	{
+		.name = "C1",
+		.desc = "MWAIT 0x00",
+		.flags = MWAIT2flg(0x00) | CPUIDLE_FLAG_UNUSABLE,
+		.exit_latency = 1,
+		.target_residency = 1,
+		.enter = &intel_idle,
+		.enter_s2idle = intel_idle_s2idle, },
+	{
+		.name = "C1E",
+		.desc = "MWAIT 0x01",
+		.flags = MWAIT2flg(0x01) | CPUIDLE_FLAG_ALWAYS_ENABLE,
+		.exit_latency = 2,
+		.target_residency = 4,
+		.enter = &intel_idle,
+		.enter_s2idle = intel_idle_s2idle, },
+	{
+		.name = "C6",
+		.desc = "MWAIT 0x20",
+		.flags = MWAIT2flg(0x20) | CPUIDLE_FLAG_TLB_FLUSHED,
+		.exit_latency = 170,
+		.target_residency = 500,
+		.enter = &intel_idle,
+		.enter_s2idle = intel_idle_s2idle, },
+	{
+		.name = "C8",
+		.desc = "MWAIT 0x40",
+		.flags = MWAIT2flg(0x40) | CPUIDLE_FLAG_TLB_FLUSHED,
+		.exit_latency = 200,
+		.target_residency = 600,
+		.enter = &intel_idle,
+		.enter_s2idle = intel_idle_s2idle, },
+	{
+		.name = "C10",
+		.desc = "MWAIT 0x60",
+		.flags = MWAIT2flg(0x60) | CPUIDLE_FLAG_TLB_FLUSHED,
+		.exit_latency = 230,
+		.target_residency = 700,
+		.enter = &intel_idle,
+		.enter_s2idle = intel_idle_s2idle, },
+	{
+		.enter = NULL }
+};
+
 static struct cpuidle_state atom_cstates[] __initdata = {
 	{
 		.name = "C1E",
@@ -1062,6 +1165,13 @@ static const struct idle_cpu idle_cpu_icx __initconst = {
 	.use_acpi = true,
 };
 
+static const struct idle_cpu idle_cpu_adl __initconst = {
+	.state_table = adl_cstates,
+};
+
+static const struct idle_cpu idle_cpu_adl_l __initconst = {
+	.state_table = adl_l_cstates,
+};
 static const struct idle_cpu idle_cpu_avn __initconst = {
 	.state_table = avn_cstates,
 	.disable_promotion_to_c1e = true,
@@ -1117,6 +1227,8 @@ static const struct x86_cpu_id intel_idle_ids[] __initconst = {
 	X86_MATCH_INTEL_FAM6_MODEL(KABYLAKE,		&idle_cpu_skl),
 	X86_MATCH_INTEL_FAM6_MODEL(SKYLAKE_X,		&idle_cpu_skx),
 	X86_MATCH_INTEL_FAM6_MODEL(ICELAKE_X,		&idle_cpu_icx),
+	X86_MATCH_INTEL_FAM6_MODEL(ALDERLAKE,		&idle_cpu_adl),
+	X86_MATCH_INTEL_FAM6_MODEL(ALDERLAKE_L,		&idle_cpu_adl_l),
 	X86_MATCH_INTEL_FAM6_MODEL(XEON_PHI_KNL,	&idle_cpu_knl),
 	X86_MATCH_INTEL_FAM6_MODEL(XEON_PHI_KNM,	&idle_cpu_knl),
 	X86_MATCH_INTEL_FAM6_MODEL(ATOM_GOLDMONT,	&idle_cpu_bxt),
@@ -1195,6 +1307,7 @@ static bool __init intel_idle_acpi_cst_extract(void)
 	unsigned int cpu;
 
 	if (no_acpi) {
+		trace_printk("mwait_idle: intel_idle_acpi_cst_extract no_acpi \n");
 		pr_debug("Not allowed to use ACPI _CST\n");
 		return false;
 	}
@@ -1203,22 +1316,36 @@ static bool __init intel_idle_acpi_cst_extract(void)
 		struct acpi_processor *pr = per_cpu(processors, cpu);
 
 		if (!pr)
+		{
+			trace_printk("mwait_idle: intel_idle_acpi_cst_extract acpi_processor is NULL\n");	
 			continue;
+		}
 
 		if (acpi_processor_evaluate_cst(pr->handle, cpu, &acpi_state_table))
+		{
+			trace_printk("mwait_idle: intel_idle_acpi_cst_extract acpi_processor_evaluate_cst failed \n");
 			continue;
+		}
 
 		acpi_state_table.count++;
 
 		if (!intel_idle_cst_usable())
+		{
+			trace_printk("mwait_idle: intel_idle_acpi_cst_extract intel_idle_cst_usable NOT USABLE acpi_state_table.count %d\n", acpi_state_table.count);
 			continue;
+		}
 
 		if (!acpi_processor_claim_cst_control())
+		{
+			trace_printk("mwait_idle: intel_idle_acpi_cst_extract laim_cst_control FAILED\n");
 			break;
+		}
+		trace_printk("mwait_idle: intel_idle_acpi_cst_extract acpi_state_table.count %d\n", acpi_state_table.count);
 
 		return true;
 	}
 
+	trace_printk("ACPI _CST not found or not usable\n");
 	acpi_state_table.count = 0;
 	pr_debug("ACPI _CST not found or not usable\n");
 	return false;
@@ -1444,6 +1571,32 @@ static void __init sklh_idle_state_table_update(void)
 	skl_cstates[6].flags |= CPUIDLE_FLAG_UNUSABLE;	/* C9-SKL */
 }
 
+/**
+ * adl_idle_state_table_update - Adjust AlderLake idle states table.
+ */
+static void __init adl_idle_state_table_update(void)
+{
+	/* Check if user prefers C1 over C1E. */
+	if (preferred_states_mask & BIT(1)) {
+		if(preferred_states_mask & BIT(2)) {
+			/* Both can't be enabled, stick to the defaults. */
+                        goto end;
+		}
+		cpuidle_state_table[0].flags &= ~CPUIDLE_FLAG_UNUSABLE;
+		cpuidle_state_table[1].flags |= CPUIDLE_FLAG_UNUSABLE;
+
+		/* Disable C1E by clearing the "C1E promotion" bit. */
+		disable_promotion_to_c1e = true;
+		trace_printk("mwait_idle: adl_idle_state_table_update Disable C1E prefer c1 %d \n", disable_promotion_to_c1e);
+		return;
+	}
+
+end:
+	/* Make sure C1E is enabled by default */
+	c1e_promotion_enable();
+	trace_printk("mwait_idle: adl_idle_state_table_update C1E is enabled by default %d \n", disable_promotion_to_c1e);
+}
+
 static bool __init intel_idle_verify_cstate(unsigned int mwait_hint)
 {
 	unsigned int mwait_cstate = MWAIT_HINT2CSTATE(mwait_hint) + 1;
@@ -1474,6 +1627,10 @@ static void __init intel_idle_init_cstates_icpu(struct cpuidle_driver *drv)
 		break;
 	case INTEL_FAM6_SKYLAKE:
 		sklh_idle_state_table_update();
+		break;
+	case INTEL_FAM6_ALDERLAKE:
+	case INTEL_FAM6_ALDERLAKE_L:
+		adl_idle_state_table_update();
 		break;
 	}
 
@@ -1546,6 +1703,16 @@ static void auto_demotion_disable(void)
 	msr_bits &= ~auto_demotion_disable_flags;
 	wrmsrl(MSR_PKG_CST_CONFIG_CONTROL, msr_bits);
 }
+
+static void c1e_promotion_enable(void)
+{
+        unsigned long long msr_bits;
+
+        rdmsrl(MSR_IA32_POWER_CTL, msr_bits);
+        msr_bits |= 0x2;
+        wrmsrl(MSR_IA32_POWER_CTL, msr_bits);
+}
+
 
 static void c1e_promotion_disable(void)
 {
@@ -1620,6 +1787,7 @@ static int __init intel_idle_init(void)
 	unsigned int eax, ebx, ecx;
 	int retval;
 
+	trace_printk("mwait_idle: intel_idle Entering boot_option_idle_override : %d \n", boot_option_idle_override);
 	/* Do not load intel_idle at all for now if idle= is passed */
 	if (boot_option_idle_override != IDLE_NO_OVERRIDE)
 		return -ENODEV;
@@ -1630,27 +1798,40 @@ static int __init intel_idle_init(void)
 	}
 
 	id = x86_match_cpu(intel_idle_ids);
+	trace_printk("mwait_idle: intel_idle id : %x \n", id);
 	if (id) {
 		if (!boot_cpu_has(X86_FEATURE_MWAIT)) {
 			pr_debug("Please enable MWAIT in BIOS SETUP\n");
+			trace_printk("mwait_idle: intel_idle id !boot_cpu_has(X86_FEATURE_MWAIT)\n");
 			return -ENODEV;
 		}
 	} else {
 		id = x86_match_cpu(intel_mwait_ids);
+		trace_printk("mwait_idle: intel_idle intel_mwait_ids \n");
 		if (!id)
+		{
+			trace_printk("mwait_idle: intel_idle !intel_mwait_ids \n");
 			return -ENODEV;
+		}
 	}
 
 	if (boot_cpu_data.cpuid_level < CPUID_MWAIT_LEAF)
+	{
+		trace_printk("mwait_idle: intel_idle cpuid_level < CPUID_MWAIT_LEAF\n");
 		return -ENODEV;
+	}
 
 	cpuid(CPUID_MWAIT_LEAF, &eax, &ebx, &ecx, &mwait_substates);
 
 	if (!(ecx & CPUID5_ECX_EXTENSIONS_SUPPORTED) ||
 	    !(ecx & CPUID5_ECX_INTERRUPT_BREAK) ||
 	    !mwait_substates)
-			return -ENODEV;
+	{
+		trace_printk("mwait_idle: intel_idle CPUID5_ECX_EXTENSIONS_SUPPORTED: %d, CPUID5_ECX_INTERRUPT_BREAK: %d, mwait_substates: %d\n", !(ecx & CPUID5_ECX_EXTENSIONS_SUPPORTED), !(ecx & CPUID5_ECX_INTERRUPT_BREAK), !mwait_substates); 	
+		return -ENODEV;
+	}
 
+	trace_printk("mwait_idle: intel_idle MWAIT substates: 0x%x\n", mwait_substates);
 	pr_debug("MWAIT substates: 0x%x\n", mwait_substates);
 
 	icpu = (const struct idle_cpu *)id->driver_data;
@@ -1658,12 +1839,15 @@ static int __init intel_idle_init(void)
 		cpuidle_state_table = icpu->state_table;
 		auto_demotion_disable_flags = icpu->auto_demotion_disable_flags;
 		disable_promotion_to_c1e = icpu->disable_promotion_to_c1e;
+		trace_printk("mwait_idle: intel_idle icpu->use_acpi: %d, force_use_acpi: %d, disable_promotion_to_c1e: %d \n", icpu->use_acpi, force_use_acpi, icpu->disable_promotion_to_c1e);
 		if (icpu->use_acpi || force_use_acpi)
 			intel_idle_acpi_cst_extract();
 	} else if (!intel_idle_acpi_cst_extract()) {
+		trace_printk("mwait_idle: intel_idle !intel_idle_acpi_cst_extract\n");
 		return -ENODEV;
 	}
 
+	trace_printk("mwait_idle: INTEL_IDLE_VERSION model 0x%X\n",boot_cpu_data.x86_model);
 	pr_debug("v" INTEL_IDLE_VERSION " model 0x%X\n",
 		 boot_cpu_data.x86_model);
 
@@ -1678,6 +1862,7 @@ static int __init intel_idle_init(void)
 		struct cpuidle_driver *drv = cpuidle_get_driver();
 		printk(KERN_DEBUG pr_fmt("intel_idle yielding to %s\n"),
 		       drv ? drv->name : "none");
+		trace_printk("mwait_idle: intel_idle failed to register driver\n");
 		goto init_driver_fail;
 	}
 
@@ -1716,3 +1901,14 @@ module_param(max_cstate, int, 0444);
  */
 module_param_named(states_off, disabled_states_mask, uint, 0444);
 MODULE_PARM_DESC(states_off, "Mask of disabled idle states");
+/*
+ * Some platforms come with mutually exclusive C-states, so that if one is
+ * enabled, the other C-states must not be used. Example: C1 and C1E on
+ * Sapphire Rapids platform. This parameter allows for selecting the
+ * preferred C-states among the groups of mutually exclusive C-states - the
+ * selected C-states will be registered, the other C-states from the mutually
+ * exclusive group won't be registered. If the platform has no mutually
+ * exclusive C-states, this parameter has no effect.
+ */
+module_param_named(preferred_cstates, preferred_states_mask, uint, 0444);
+MODULE_PARM_DESC(preferred_cstates, "Mask of preferred idle states");

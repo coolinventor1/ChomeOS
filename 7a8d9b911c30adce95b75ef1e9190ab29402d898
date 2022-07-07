@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e31bdc0e_15851cdb",
+        "filename": "sound/soc/intel/avs/boards/max98357a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-07T21:09:06Z",
+      "side": 1,
+      "message": "just an fyi in our tree there are currently two names for this function in files\n\navs_create_dai_link\n\nand\n\navs_create_dai_links\n\nnot important, just an FYI",
+      "revId": "7a8d9b911c30adce95b75ef1e9190ab29402d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

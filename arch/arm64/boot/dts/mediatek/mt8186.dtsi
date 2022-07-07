@@ -2091,8 +2091,8 @@
 				      "MDP_APB_BUS";
 		};
 
-		mdp3_mutex0: mdp3-mutex@1b001000 {
-			compatible = "mediatek,mt8186-mdp3-mutex";
+		mdp3_mutex0: mutex@1b001000 {
+			compatible = "mediatek,mt8186-disp-mutex";
 			reg = <0 0x1b001000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0x1000 0x1000>;
 			clocks = <&mdpsys CLK_MDP_MUTEX0>;

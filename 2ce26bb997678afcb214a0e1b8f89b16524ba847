@@ -34,6 +34,24 @@
       "parentUuid": "7796d208_cda1b2b3",
       "revId": "2ce26bb997678afcb214a0e1b8f89b16524ba847",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23adbd68_e63bc4af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-07-07T16:21:12Z",
+      "side": 1,
+      "message": "This was a clean revert. Git didn\u0027t give me any merge conflicts when i ran this command.\n\ngit revert 56b1ae7a3350a7f42e90c36845be793e591f5c15",
+      "parentUuid": "0642b7df_8ae17a62",
+      "revId": "2ce26bb997678afcb214a0e1b8f89b16524ba847",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

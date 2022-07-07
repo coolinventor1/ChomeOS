@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8efa2ee_462c3ac2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-07-07T10:15:30Z",
+      "side": 1,
+      "message": "Hi Lukasz, I think we can modify the parameter name from `link_mask` to `i2s_link_mask` to make this an UPSTREAM patch?",
+      "revId": "d6832afb5a9ac4f0d9f39a136e8145cc10001027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "02bb8ce2_467c082d",
       "revId": "82eeca218f36c6d6451350c202e3364b2ded6a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2127a18_b8dd6f6a",
+        "filename": "drivers/thermal/intel/int340x_thermal/processor_thermal_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-07-07T19:28:36Z",
+      "side": 1,
+      "message": "ok. Done",
+      "parentUuid": "ec145445_c83aadc4",
+      "revId": "82eeca218f36c6d6451350c202e3364b2ded6a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

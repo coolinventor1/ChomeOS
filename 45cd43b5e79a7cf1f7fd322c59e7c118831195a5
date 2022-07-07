@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82ca625_eff86830",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-07-07T17:10:15Z",
+      "side": 1,
+      "message": "I would try CQ+2 again. The failures look like flakes.",
+      "revId": "45cd43b5e79a7cf1f7fd322c59e7c118831195a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

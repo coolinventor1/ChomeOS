@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57bbec21_e2753e85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-07-07T17:40:57Z",
+      "side": 1,
+      "message": "Can you update this with what you saw? e.g. wifi_perf had the same results, or there was a slight improvement.",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 42
+      },
+      "revId": "1685f77ef3b8ee5ee3158912c0ca05a82501f82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

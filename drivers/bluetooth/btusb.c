@@ -901,6 +901,16 @@ static int btusb_recv_isoc(struct btusb_data *data, void *buffer, int count)
 			hci_skb_expect(skb) = HCI_SCO_HDR_SIZE;
 		}
 
+		if (test_bit(BTUSB_USE_ALT3_FOR_WBS, &data->flags)) {
+			u16 wMaxPacketSize = le16_to_cpu(
+					data->isoc_rx_ep->wMaxPacketSize);
+
+			err = btrtl_usb_recv_isoc(skb->len, skb->data, buffer,
+							count, wMaxPacketSize);
+			if (err)
+				break;
+		}
+
 		len = min_t(uint, hci_skb_expect(skb), count);
 		skb_put_data(skb, buffer, len);
 

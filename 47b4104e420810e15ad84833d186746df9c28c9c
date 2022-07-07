@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d54db3c_910bfb57",
+        "filename": "sound/soc/codecs/hda.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-07T00:02:04Z",
+      "side": 1,
+      "message": "this block is duplicated below, recommend extracting into a separate function",
+      "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6436d685_35a1ab13",
+        "filename": "sound/soc/codecs/hda.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-07T00:02:04Z",
+      "side": 1,
+      "message": "if this expectation is not met shouldn\u0027t we bail out?",
+      "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36ec258_965c2496",
+        "filename": "sound/soc/codecs/hda.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-07T00:02:04Z",
+      "side": 1,
+      "message": "why is this a question?",
+      "range": {
+        "startLine": 217,
+        "startChar": 41,
+        "endLine": 217,
+        "endChar": 43
+      },
+      "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

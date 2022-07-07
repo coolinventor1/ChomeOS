@@ -34,6 +34,24 @@
       "parentUuid": "6604faec_773c7677",
       "revId": "c9a0e5c0b482c858bdc2bdbe3ce9804c896bc46d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19bb6e23_84b5b0cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-07-07T20:38:32Z",
+      "side": 1,
+      "message": "Is it possible to update minigbm to support all of 5.15, 5.10, and 5.4? For example, the amdgpu backend queries the drm version and takes different paths based on that. Perhaps something similar can be done in the i915 minigbm backend.\n\nIt\u0027s not sustainable to add downstream patches in kernel A to work around differences vs kernel B.",
+      "parentUuid": "66a5f65e_22310147",
+      "revId": "c9a0e5c0b482c858bdc2bdbe3ce9804c896bc46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

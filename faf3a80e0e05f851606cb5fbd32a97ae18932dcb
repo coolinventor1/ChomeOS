@@ -16,6 +16,24 @@
       "message": "The comment says that we need to keep track of the requested regions to detect and potentially refuse clashing allocations. So maybe you do not want to skip everything for Manatee, but rather skip call to pci_iomap() (we are not dealing with io ports here, right?).",
       "revId": "faf3a80e0e05f851606cb5fbd32a97ae18932dcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b0c037_2391860e",
+        "filename": "drivers/vfio/pci/vfio_pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-07-08T07:57:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5c0baad_ed21e744",
+      "revId": "faf3a80e0e05f851606cb5fbd32a97ae18932dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

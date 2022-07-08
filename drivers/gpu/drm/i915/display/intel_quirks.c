@@ -69,6 +69,12 @@ static void quirk_no_pps_backlight_power_hook(struct drm_i915_private *i915)
 	drm_info(&i915->drm, "Applying no pps backlight power quirk\n");
 }
 
+static void quirk_disabled_fixed_mode_hook(struct drm_i915_private *i915)
+{
+	i915->quirks |= QUIRK_DISABLED_FIXED_MODE;
+	drm_info(&i915->drm, "Applying disabled fixed mode quirk\n");
+}
+
 struct intel_quirk {
 	int device;
 	int subsystem_vendor;
@@ -93,6 +99,13 @@ static int intel_dmi_no_pps_backlight(const struct dmi_system_id *id)
 	DRM_INFO("No pps backlight support on %s\n", id->ident);
 	return 1;
 }
+
+static int disabled_fixed_mode(const struct dmi_system_id *id)
+{
+	DRM_INFO("Disabled fixed mode %s\n", id->ident);
+	return 1;
+}
+
 
 static const struct intel_dmi_quirk intel_dmi_quirks[] = {
 	{
@@ -139,6 +152,90 @@ static const struct intel_dmi_quirk intel_dmi_quirks[] = {
 			{ }
 		},
 		.hook = quirk_no_pps_backlight_power_hook,
+	},
+    {
+        .dmi_id_list = &(const struct dmi_system_id[]) {
+            {
+                .callback = disabled_fixed_mode,
+                .ident = "Google Brya",
+                .matches = {DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "Google"),
+                        DMI_EXACT_MATCH(DMI_BOARD_NAME, "Taniks"),
+                        DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "sku589824"),
+                },
+			},
+			{ }
+		},
+		.hook = quirk_disabled_fixed_mode_hook,
+	},
+	{
+        .dmi_id_list = &(const struct dmi_system_id[]) {
+            {
+                .callback = disabled_fixed_mode,
+                .ident = "Google Brya",
+                .matches = {DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "Google"),
+                        DMI_EXACT_MATCH(DMI_BOARD_NAME, "Taniks"),
+                        DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "sku589825"),
+                },
+            },
+            { }
+        },
+        .hook = quirk_disabled_fixed_mode_hook,
+    },
+    {
+        .dmi_id_list = &(const struct dmi_system_id[]) {
+            {
+                .callback = disabled_fixed_mode,
+                .ident = "Google Brya",
+                .matches = {DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "Google"),
+                        DMI_EXACT_MATCH(DMI_BOARD_NAME, "Taeko"),
+                        DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "sku917504"),
+                },
+            },
+            { }
+        },
+        .hook = quirk_disabled_fixed_mode_hook,
+    },
+    {
+        .dmi_id_list = &(const struct dmi_system_id[]) {
+            {
+                .callback = disabled_fixed_mode,
+                .ident = "Google Brya",
+                .matches = {DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "Google"),
+                        DMI_EXACT_MATCH(DMI_BOARD_NAME, "Taeko"),
+                        DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "sku917505"),
+                },
+            },
+            { }
+        },
+        .hook = quirk_disabled_fixed_mode_hook,
+    },
+    {
+        .dmi_id_list = &(const struct dmi_system_id[]) {
+            {
+                .callback = disabled_fixed_mode,
+                .ident = "Google Brya",
+                .matches = {DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "Google"),
+                        DMI_EXACT_MATCH(DMI_BOARD_NAME, "Taeko"),
+                        DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "sku917506"),
+                },
+            },
+            { }
+        },
+        .hook = quirk_disabled_fixed_mode_hook,
+    },
+	{
+        .dmi_id_list = &(const struct dmi_system_id[]) {
+            {
+                .callback = disabled_fixed_mode,
+                .ident = "Google Brya",
+                .matches = {DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "Google"),
+                        DMI_EXACT_MATCH(DMI_BOARD_NAME, "Taeko"),
+                        DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "sku917507"),
+                },
+            },
+            { }
+		},
+		.hook = quirk_disabled_fixed_mode_hook,
 	},
 };
 

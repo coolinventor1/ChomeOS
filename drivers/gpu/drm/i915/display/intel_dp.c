@@ -1653,8 +1653,10 @@ intel_dp_compute_config(struct intel_encoder *encoder,
 		pipe_config->has_audio = intel_conn_state->force_audio == HDMI_AUDIO_ON;
 
 	if (intel_dp_is_edp(intel_dp) && intel_connector->panel.fixed_mode) {
-		intel_fixed_panel_mode(intel_connector->panel.fixed_mode,
-				       adjusted_mode);
+		if (!(dev_priv->quirks & QUIRK_DISABLED_FIXED_MODE)) {
+			intel_fixed_panel_mode(intel_connector->panel.fixed_mode,
+						adjusted_mode);
+		}
 
 		if (HAS_GMCH(dev_priv))
 			ret = intel_gmch_panel_fitting(pipe_config, conn_state);

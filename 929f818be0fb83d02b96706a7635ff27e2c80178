@@ -16,6 +16,24 @@
       "message": "Assuming you need to reorder the stack",
       "revId": "929f818be0fb83d02b96706a7635ff27e2c80178",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48bc6c37_7584baf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-07-08T16:54:22Z",
+      "side": 1,
+      "message": "Done. Thanks for noticing",
+      "parentUuid": "0b8bc97e_f7c042b0",
+      "revId": "929f818be0fb83d02b96706a7635ff27e2c80178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

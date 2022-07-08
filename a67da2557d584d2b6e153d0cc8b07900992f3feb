@@ -16,6 +16,24 @@
       "message": "Could you please add verification on volteer board with tests: bluetooth_AdapterSRHealth.sr_peer_wake_le_hid and bluetooth_AdapterCLHealth.cl_adapter_pairing_suspend_resume_test? Also for v4.19.",
       "revId": "a67da2557d584d2b6e153d0cc8b07900992f3feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190e2290_8d34fc7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-07-08T02:05:52Z",
+      "side": 1,
+      "message": "No, I would prefer bluetooth team takes over of the CLs if further tests are required.\n\nThese are UPSTREAM patches.  You would need to fix if they break anything anyway.",
+      "parentUuid": "c59b8c89_f1c2fbd0",
+      "revId": "a67da2557d584d2b6e153d0cc8b07900992f3feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e45cc49e_b07e175f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 14
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-07-08T07:06:46Z",
+      "side": 1,
+      "message": "why do we need this here? -board.dtsi will add this. Same for below dsi0",
+      "range": {
+        "startLine": 1005,
+        "startChar": 3,
+        "endLine": 1006,
+        "endChar": 8
+      },
+      "revId": "d7406dedbe20dea232b4a813709e3ca407369913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

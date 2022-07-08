@@ -22,6 +22,30 @@
       },
       "revId": "1685f77ef3b8ee5ee3158912c0ca05a82501f82d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174e8e11_142beaaf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-07-08T07:16:16Z",
+      "side": 1,
+      "message": "Same result as before.\nThere is still a bottleneck on Gale AP when we TX as mentioned in b:215472526.",
+      "parentUuid": "57bbec21_e2753e85",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 42
+      },
+      "revId": "1685f77ef3b8ee5ee3158912c0ca05a82501f82d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

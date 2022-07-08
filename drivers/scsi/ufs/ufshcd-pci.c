@@ -118,6 +118,7 @@ static int ufs_intel_link_startup_notify(struct ufs_hba *hba,
 	switch (status) {
 	case PRE_CHANGE:
 		err = ufs_intel_disable_lcc(hba);
+		hba->dev_ref_clk_freq = REF_CLK_FREQ_19_2_MHZ;
 		break;
 	case POST_CHANGE:
 		break;

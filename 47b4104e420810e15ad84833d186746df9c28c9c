@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd74e289_8c418333",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-08T07:21:21Z",
+      "side": 1,
+      "message": "On top of my comments above:\n\nPlease note patch, along with most of avs-driver, is already upstream so any possible updates will be directly sent to upstream rather than passed internally here.",
+      "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d54db3c_910bfb57",
@@ -14,6 +31,24 @@
       "writtenOn": "2022-07-07T00:02:04Z",
       "side": 1,
       "message": "this block is duplicated below, recommend extracting into a separate function",
+      "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a26f9d_89c087bc",
+        "filename": "sound/soc/codecs/hda.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-08T07:21:21Z",
+      "side": 1,
+      "message": "Number of lines saved in this particular case is low, but I\u0027ll definitely verify the approach.",
+      "parentUuid": "6d54db3c_910bfb57",
       "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -37,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68085257_127496de",
+        "filename": "sound/soc/codecs/hda.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-08T07:21:21Z",
+      "side": 1,
+      "message": "Everything about \"expectations\" i.e. WARN_ON() usage, comment, values expected, not bailing out is done on purpose.\n\nBoth probe() and remove() are basically a net for all the HDAudio codec bugs. We were aware of them for a very long time but skylake-driver had problems on top that \u0027shielded\u0027 upstream users from them.\n\navs-driver touches code in fashion that has never been done on upstream. We believe no HDAudio users ever enlisted chaos-tests before too. Round of fixes is already on the mailing list [1]. And.. there are many issues yet to be addressed :)\n\n\n[1]: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3746259",
+      "parentUuid": "6436d685_35a1ab13",
+      "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f36ec258_965c2496",
         "filename": "sound/soc/codecs/hda.c",
         "patchSetId": 6
@@ -48,6 +101,30 @@
       "writtenOn": "2022-07-07T00:02:04Z",
       "side": 1,
       "message": "why is this a question?",
+      "range": {
+        "startLine": 217,
+        "startChar": 41,
+        "endLine": 217,
+        "endChar": 43
+      },
+      "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b312fed2_ea441dc8",
+        "filename": "sound/soc/codecs/hda.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-08T07:21:21Z",
+      "side": 1,
+      "message": "Well, that\u0027s a good question. Frankly, I\u0027m not sure the error-out is even needed here. Will re-check with sound/pci/hda code.",
+      "parentUuid": "f36ec258_965c2496",
       "range": {
         "startLine": 217,
         "startChar": 41,

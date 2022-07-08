@@ -745,6 +745,7 @@ int mdp_m2m_device_register(struct mdp_dev *mdp)
 
 	v4l2_info(&mdp->v4l2_dev, "Driver registered as /dev/video%d",
 		  mdp->m2m_vdev->num);
+
 	return 0;
 
 err_video_register:

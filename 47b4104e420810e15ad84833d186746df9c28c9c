@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c32313_0fedef9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-08T22:49:05Z",
+      "side": 1,
+      "message": "c ",
+      "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d54db3c_910bfb57",
@@ -102,6 +119,24 @@
       "side": 1,
       "message": "The link I meant to provide is: https://lore.kernel.org/alsa-devel/20220706120230.427296-1-cezary.rojewski@intel.com/T/#t.",
       "parentUuid": "68085257_127496de",
+      "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec45a972_ab3a4781",
+        "filename": "sound/soc/codecs/hda.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-08T22:49:05Z",
+      "side": 1,
+      "message": "ack, so we can force a way through if its not true",
+      "parentUuid": "01e02baf_897db3e4",
       "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

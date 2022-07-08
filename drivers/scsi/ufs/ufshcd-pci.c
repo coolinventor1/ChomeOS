@@ -425,6 +425,7 @@ static int ufs_intel_adl_init(struct ufs_hba *hba)
 {
 	hba->nop_out_timeout = 200;
 	hba->quirks |= UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8;
+	hba->dev_ref_clk_freq = REF_CLK_FREQ_19_2_MHZ;
 	return ufs_intel_common_init(hba);
 }
 

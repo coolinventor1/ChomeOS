@@ -52,6 +52,24 @@
       "parentUuid": "848f9033_1fabe3d7",
       "revId": "c634cb5063c7789d277edd868d5346ebd9393e8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ed8cdc_ba003a5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-07-08T21:34:10Z",
+      "side": 1,
+      "message": "Done:\nhttps://crrev.com/c/3752049/1\n\nI\u0027m still not sure why Seanbot can\u0027t see the connection. I can try creating a new CL chain if you guys think it\u0027s worth it.",
+      "parentUuid": "c98ebfdc_90df2200",
+      "revId": "c634cb5063c7789d277edd868d5346ebd9393e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "isn\u0027t this a kconfig in SOF? just curious why you opted for a module param here instead",
       "revId": "4eb0d5128f612f2b9fc8c7a2b03cdcd318ebb61a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e7dd44f_f382e8ba",
+        "filename": "sound/soc/intel/avs/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-09T08:16:38Z",
+      "side": 1,
+      "message": "I believe it\u0027s incorrect to have PGCTL, CGCTL and L1SEN as a compile time. These parameters proven very volatile over the years with each OEM choosing a different configuration that suited them the best.\n\nWhile one could assume that every OEM spends enough time to have every recommended flow verified with their specific configuration, in practice that\u0027s usually not the case and ability to address such recommended flows on the fly proves useful.",
+      "parentUuid": "ee9e41ad_193771bc",
+      "revId": "4eb0d5128f612f2b9fc8c7a2b03cdcd318ebb61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

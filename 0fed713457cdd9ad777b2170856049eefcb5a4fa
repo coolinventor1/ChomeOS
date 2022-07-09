@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a63b9c7_5011e289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-07-09T04:38:54Z",
+      "side": 1,
+      "message": "please do not force submit your changes. you broke the tree for everybody. we use the commit queue to prevent this:\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#Send-your-changes-to-the-Commit-Queue\n\nif you have issues, contact oncalls/sheriffs via go/cros-oncall-weekly",
+      "revId": "0fed713457cdd9ad777b2170856049eefcb5a4fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

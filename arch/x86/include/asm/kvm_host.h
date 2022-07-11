@@ -76,6 +76,7 @@
 #define KVM_REQ_HV_STIMER		KVM_ARCH_REQ(22)
 #define KVM_REQ_LOAD_EOI_EXITMAP	KVM_ARCH_REQ(23)
 #define KVM_REQ_GET_VMCS12_PAGES	KVM_ARCH_REQ(24)
+#define KVM_REQ_TSC_COMPENSATION	KVM_ARCH_REQ(31)
 
 #define CR0_RESERVED_BITS                                               \
 	(~(unsigned long)(X86_CR0_PE | X86_CR0_MP | X86_CR0_EM | X86_CR0_TS \
@@ -764,6 +765,10 @@ struct kvm_vcpu_arch {
 		int boost;
 		struct gfn_to_hva_cache data;
 	} preempt_count;
+#endif
+
+#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
+	bool waiting_for_suspend_time_adjustment;
 #endif
 
 	/*

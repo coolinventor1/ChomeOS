@@ -18,3 +18,8 @@
 &mt6366codec {
 	mediatek,dmic-mode = <1>; /* one-wire */
 };
+
+&dsi_out {
+        remote-endpoint = <&ps8640_in>;
+};
+

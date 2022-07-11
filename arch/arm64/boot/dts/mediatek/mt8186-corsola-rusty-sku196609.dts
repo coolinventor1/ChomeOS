@@ -22,3 +22,8 @@
 &touchscreen {
 	status = "disabled";
 };
+
+&dsi_out {
+        remote-endpoint = <&ps8640_in>;
+};
+

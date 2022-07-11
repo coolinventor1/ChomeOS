@@ -120,7 +120,7 @@
 };
 
 &dsi_out {
-	remote-endpoint = <&ps8640_in>;
+       remote-endpoint = <&ps8640_in>;
 };
 
 &i2c0 {
@@ -135,6 +135,7 @@
 		pinctrl-0 = <&ps8640_pins>;
 		vdd12-supply = <&mt6366_vrf12_reg>;
 		vdd33-supply = <&mt6366_vcn33_bt_reg>;
+		status = "okay";
 
 		ports {
 			#address-cells = <1>;
@@ -152,7 +153,7 @@
 				reg = <1>;
 
 				ps8640_out: endpoint {
-					remote-endpoint = <&panel_in>;
+					remote-endpoint = <&panel1_in>;
 				};
 			};
 		};
@@ -164,7 +165,7 @@
 				backlight = <&backlight_lcd0>;
 
 				port {
-					panel_in: endpoint {
+					panel1_in: endpoint {
 						remote-endpoint = <&ps8640_out>;
 					};
 				};

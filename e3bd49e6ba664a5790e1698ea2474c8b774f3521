@@ -16,6 +16,24 @@
       "message": "If we leave vdev-\u003ebarmap[index] as NULL we will never release the reserved regions in vfio_pci_core_disable(). Also that function also needs to be adjusted to release but not unmap in our case.",
       "revId": "e3bd49e6ba664a5790e1698ea2474c8b774f3521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0903227c_e83352f0",
+        "filename": "drivers/vfio/pci/vfio_pci.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-07-11T08:27:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8514b7a2_4aee032a",
+      "revId": "e3bd49e6ba664a5790e1698ea2474c8b774f3521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

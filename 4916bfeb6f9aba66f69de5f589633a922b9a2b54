@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7223ba8_ea847e71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1322832
+      },
+      "writtenOn": "2022-07-11T01:21:26Z",
+      "side": 1,
+      "message": "This patch is new to kernel v5.4, not a cherry-pick.",
+      "parentUuid": "1227ecf7_7011fdf3",
+      "revId": "4916bfeb6f9aba66f69de5f589633a922b9a2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "690d661d_513ff6bd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64a77b69_6bb722b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1322832
+      },
+      "writtenOn": "2022-07-11T01:21:26Z",
+      "side": 1,
+      "message": "The channel of audio source is 2 but the requested channel number of HDMI is 6.",
+      "parentUuid": "690d661d_513ff6bd",
+      "revId": "4916bfeb6f9aba66f69de5f589633a922b9a2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a56dec5a_56db4bd8",
         "filename": "sound/soc/intel/skylake/skl-pcm.c",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2022-07-08T06:11:35Z",
       "side": 1,
       "message": "Hi Gareth, can this problem also happen in upstream driver? If the answer is yes, I would prefer you upstream this patch first.",
+      "revId": "4916bfeb6f9aba66f69de5f589633a922b9a2b54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d096e7_d8e0b49a",
+        "filename": "sound/soc/intel/skylake/skl-pcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322832
+      },
+      "writtenOn": "2022-07-11T01:21:26Z",
+      "side": 1,
+      "message": "Yes, this issue happens in Kaby Lake with kernel V5.4.",
+      "parentUuid": "a56dec5a_56db4bd8",
       "revId": "4916bfeb6f9aba66f69de5f589633a922b9a2b54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

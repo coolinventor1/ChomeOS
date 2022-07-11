@@ -4,7 +4,7 @@
  */
 
 /dts-v1/;
-#include "mt8186-corsola-krabby.dtsi"
+#include "mt8186-corsola-tentacruel.dtsi"
 
 / {
 	model = "Google Tentacruel board";

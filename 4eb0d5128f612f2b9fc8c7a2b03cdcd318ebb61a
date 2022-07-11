@@ -34,6 +34,24 @@
       "parentUuid": "ee9e41ad_193771bc",
       "revId": "4eb0d5128f612f2b9fc8c7a2b03cdcd318ebb61a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcdfefbc_2a288a74",
+        "filename": "sound/soc/intel/avs/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-11T21:41:24Z",
+      "side": 1,
+      "message": "Ack, but that doesn\u0027t answer the question of a build vs runtime config",
+      "parentUuid": "0e7dd44f_f382e8ba",
+      "revId": "4eb0d5128f612f2b9fc8c7a2b03cdcd318ebb61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

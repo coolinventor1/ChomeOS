@@ -5,6 +5,7 @@
 
 /dts-v1/;
 #include "mt8186-corsola-magneton.dtsi"
+#include "mt8186-corsola-ps8640.dtsi"
 
 / {
 	model = "Google Magneton sku393217 board";

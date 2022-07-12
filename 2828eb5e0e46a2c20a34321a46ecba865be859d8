@@ -22,6 +22,30 @@
       },
       "revId": "2828eb5e0e46a2c20a34321a46ecba865be859d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09437ddd_ea9cf065",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-07-12T20:35:51Z",
+      "side": 1,
+      "message": "that means we don\u0027t change the logic in the origin patch and we just add the code in the current context.",
+      "parentUuid": "50002684_d8154b4a",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "2828eb5e0e46a2c20a34321a46ecba865be859d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

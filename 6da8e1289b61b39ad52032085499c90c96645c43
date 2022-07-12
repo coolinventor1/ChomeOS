@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81dccac_be33cdf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-07-12T21:55:57Z",
+      "side": 1,
+      "message": "Postponing should be done not for the entire kvm_notify_acked_irq() (since that affects KVM internal state) but \nonly for eventfd_signal() on resamplefd in irqfd_resampler_ack()\n\nA more correct version: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3757850",
+      "revId": "6da8e1289b61b39ad52032085499c90c96645c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

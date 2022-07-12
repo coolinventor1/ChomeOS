@@ -74,7 +74,7 @@
 #define CAPTURE_MAX_PERIOD_SIZE		8192
 #define CAPTURE_MIN_PERIOD_SIZE		1024
 
-#define MAX_BUFFER			65536
+#define MAX_BUFFER			16*2*1024
 #define MIN_BUFFER			MAX_BUFFER
 #define FIFO_SIZE			0x100
 #define DMA_SIZE			0x40
@@ -92,6 +92,9 @@
 #define SLOT_WIDTH_24	0x18
 #define SLOT_WIDTH_32	0x20
 
+#define NO_OF_CHANNELS_MAPPING 0x4
+#define MAX_TDM_CHANNELS 0x8
+
 struct acp_chip_info {
 	char *name;		/* Platform name */
 	unsigned int acp_rev;	/* ACP Revision id */
@@ -105,10 +108,16 @@ struct acp_stream {
 	int dai_id;
 	int id;
 	int dir;
+	int pcm_id;
+	bool active;
 	u64 bytescount;
 	u32 reg_offset;
 	u32 pte_offset;
 	u32 fifo_offset;
+	int tdm_map;
+	int channel_mask;
+	int mask;
+	int ch[3];
 };
 
 struct acp_resource {
@@ -140,9 +149,14 @@ struct acp_dev_data {
 	struct snd_soc_acpi_mach *machines;
 	struct platform_device *mach_dev;
 
+	struct snd_dma_buffer map_buf;
+	struct snd_dma_buffer map_buf_cap;
+
 	u32 bclk_div;
 	u32 lrclk_div;
 
+	int hs_active;
+	int spk_active;
 	struct acp_resource *rsrc;
 	u32 tdm_tx_fmt[3];
 	u32 tdm_rx_fmt[3];
@@ -243,7 +257,10 @@ static inline void acp_set_i2s_clk(struct acp_dev_data *adata, int dai_id)
 	}
 
 	mclkgen.bits.i2stdm_master_mode = 0x1;
-	mclkgen.bits.i2stdm_format_mode = 0x00;
+	if (adata->tdm_mode)
+		mclkgen.bits.i2stdm_format_mode = 0x01;
+	else
+		mclkgen.bits.i2stdm_format_mode = 0x00;
 
 	mclkgen.bits.i2stdm_bclk_div_val = adata->bclk_div;
 	mclkgen.bits.i2stdm_lrclk_div_val = adata->lrclk_div;

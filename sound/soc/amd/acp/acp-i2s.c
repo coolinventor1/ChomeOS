@@ -25,6 +25,28 @@
 
 #define DRV_NAME "acp_i2s_playcap"
 
+static int alloc_tdm_buf(struct snd_soc_dai *dai, struct acp_stream *stream)
+{
+	struct device *dev = dai->component->dev;
+	struct acp_dev_data *adata = dev_get_drvdata(dev);
+	int ret;
+
+	stream->tdm_map = 1;
+	if (!stream->dir) {
+		ret = snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV, dev->parent, PAGE_SIZE *16*NO_OF_CHANNELS_MAPPING,
+				  &adata->map_buf);
+	} else {
+		ret = snd_dma_alloc_pages(SNDRV_DMA_TYPE_DEV, dev->parent, PAGE_SIZE *16*NO_OF_CHANNELS_MAPPING,
+				  &adata->map_buf_cap);
+	}
+	if (ret) {
+		dev_err(dev, "Failed to allocate tdm buffer: %x\n", ret);
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 static int acp_i2s_set_fmt(struct snd_soc_dai *cpu_dai,
 			   unsigned int fmt)
 {
@@ -51,7 +73,7 @@ static int acp_i2s_set_tdm_slot(struct snd_soc_dai *dai, u32 tx_mask, u32 rx_mas
 	struct device *dev = dai->component->dev;
 	struct acp_dev_data *adata = snd_soc_dai_get_drvdata(dai);
 	struct acp_stream *stream;
-	int slot_len;
+	int slot_len, no_of_slots;
 
 	switch (slot_width) {
 	case SLOT_WIDTH_8:
@@ -71,14 +93,31 @@ static int acp_i2s_set_tdm_slot(struct snd_soc_dai *dai, u32 tx_mask, u32 rx_mas
 		return -EINVAL;
 	}
 
+	switch (slots) {
+	case 1 ... 7:
+		no_of_slots = slots;
+		break;
+	case 8:
+		no_of_slots = 0;
+		break;
+	default:
+		dev_err(dev, "Unsupported slots %d\n", slots);
+		return -EINVAL;
+	}
+
+	slots = no_of_slots;
+
 	spin_lock_irq(&adata->acp_lock);
 	list_for_each_entry(stream, &adata->stream_list, list) {
-		if (tx_mask && stream->dir == SNDRV_PCM_STREAM_PLAYBACK)
+		if (tx_mask && stream->dir == SNDRV_PCM_STREAM_PLAYBACK) {
 			adata->tdm_tx_fmt[stream->dai_id - 1] =
 					FRM_LEN | (slots << 15) | (slot_len << 18);
-		else if (rx_mask && stream->dir == SNDRV_PCM_STREAM_CAPTURE)
+			stream->mask = tx_mask;
+		} else if (rx_mask && stream->dir == SNDRV_PCM_STREAM_CAPTURE) {
 			adata->tdm_rx_fmt[stream->dai_id - 1] =
 					FRM_LEN | (slots << 15) | (slot_len << 18);
+			stream->mask = rx_mask;
+		}
 	}
 	spin_unlock_irq(&adata->acp_lock);
 	return 0;
@@ -90,6 +129,8 @@ static int acp_i2s_hwparams(struct snd_pcm_substream *substream, struct snd_pcm_
 	struct device *dev = dai->component->dev;
 	struct acp_dev_data *adata;
 	struct acp_resource *rsrc;
+	struct acp_stream *stream = substream->runtime->private_data;
+	struct acp_stream *s;
 	u32 val;
 	u32 xfer_resolution;
 	u32 reg_val, fmt_reg, tdm_fmt;
@@ -97,6 +138,19 @@ static int acp_i2s_hwparams(struct snd_pcm_substream *substream, struct snd_pcm_
 
 	adata = snd_soc_dai_get_drvdata(dai);
 	rsrc = adata->rsrc;
+
+	/* Do not trigger if stream with same dai is already running and active*/
+	spin_lock_irq(&adata->acp_lock);
+	list_for_each_entry(s, &adata->stream_list, list) {
+		if (s->id == stream->id && s->pcm_id != stream->pcm_id) {
+			if (s->pcm_id == 2)
+				continue;
+			spin_unlock_irq(&adata->acp_lock);
+			stream->tdm_map = 1;
+			return 0;
+		}
+	}
+	spin_unlock_irq(&adata->acp_lock);
 
 	/* These values are as per Hardware Spec */
 	switch (params_format(params)) {
@@ -168,6 +222,8 @@ static int acp_i2s_hwparams(struct snd_pcm_substream *substream, struct snd_pcm_
 		else
 			tdm_fmt = adata->tdm_rx_fmt[dai->driver->id - 1];
 		writel(tdm_fmt, adata->acp_base + fmt_reg);
+
+		alloc_tdm_buf(dai, stream);
 	}
 
 	if (rsrc->soc_mclk) {
@@ -235,6 +291,18 @@ static int acp_i2s_hwparams(struct snd_pcm_substream *substream, struct snd_pcm_
 		default:
 			return -EINVAL;
 		}
+		if (adata->tdm_mode) {
+			switch (params_channels(params)) {
+			case 2:
+			case 4:
+			case 8:
+				bclk_div_val = 32;
+				lrclk_div_val = 128;
+				break;
+			default:
+				return -EINVAL;
+			}
+		}
 		adata->lrclk_div = lrclk_div_val;
 		adata->bclk_div = bclk_div_val;
 	}
@@ -247,10 +315,23 @@ static int acp_i2s_trigger(struct snd_pcm_substream *substream, int cmd, struct 
 	struct device *dev = dai->component->dev;
 	struct acp_dev_data *adata = dev_get_drvdata(dev);
 	struct acp_resource *rsrc = adata->rsrc;
+	struct acp_stream *s;
 	u32 val, period_bytes, reg_val, ier_val, water_val, buf_size, buf_reg;
 
 	period_bytes = frames_to_bytes(substream->runtime, substream->runtime->period_size);
 	buf_size = frames_to_bytes(substream->runtime, substream->runtime->buffer_size);
+
+	/* Do not trigger if stream with same dai is already running and active*/
+	list_for_each_entry(s, &adata->stream_list, list) {
+		if (s->id == stream->id && s->pcm_id != stream->pcm_id) {
+			if (s->pcm_id == 2)
+				continue;
+			return 0;
+		}
+	}
+
+	if (adata->tdm_mode && stream->tdm_map)
+		buf_size = buf_size * NO_OF_CHANNELS_MAPPING;
 
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_START:
@@ -377,9 +458,22 @@ static int acp_i2s_prepare(struct snd_pcm_substream *substream, struct snd_soc_d
 	struct acp_dev_data *adata = dev_get_drvdata(dev);
 	struct acp_resource *rsrc = adata->rsrc;
 	struct acp_stream *stream = substream->runtime->private_data;
+	struct acp_stream *s;
 	u32 reg_dma_size = 0, reg_fifo_size = 0, reg_fifo_addr = 0;
 	u32 phy_addr = 0, acp_fifo_addr = 0, ext_int_ctrl;
 	unsigned int dir = substream->stream;
+
+	/* Do not trigger if stream with same dai is already running and active*/
+	spin_lock_irq(&adata->acp_lock);
+	list_for_each_entry(s, &adata->stream_list, list) {
+		if (s->id == stream->id && s->pcm_id != stream->pcm_id) {
+			if (s->pcm_id == 2)
+				continue;
+			spin_unlock_irq(&adata->acp_lock);
+			return 0;
+		}
+	}
+	spin_unlock_irq(&adata->acp_lock);
 
 	switch (dai->driver->id) {
 	case I2S_SP_INSTANCE:

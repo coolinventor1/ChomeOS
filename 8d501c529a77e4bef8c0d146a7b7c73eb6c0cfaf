@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70ca38d0_cd3a6d70",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8627,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-07-12T04:15:31Z",
+      "side": 1,
+      "message": "A little confusion here -- I thought we wanted offloaded codecs here (i.e. c-\u003etransport !\u003d 0x01)... Shouldn\u0027t we continue if transport \u003d\u003d 0x01?",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6185c351_11ce9ffa",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 1
@@ -14,6 +31,75 @@
       "writtenOn": "2022-07-05T15:42:23Z",
       "side": 1,
       "message": "@abhishek - I think better to change \"MGMT_SCO_CODEC_MSBC\" to \"MGMT_BT_OFFLOAD_CODEC\" this shall fetch all the offload supported codecs.",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7490e66_f4a54ac5",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8671,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-07-12T04:15:31Z",
+      "side": 1,
+      "message": "SGTM but we now need a better way to distinguish each codec.",
+      "parentUuid": "6185c351_11ce9ffa",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d3b33b_580d0b77",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8682,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-07-12T04:15:31Z",
+      "side": 1,
+      "message": "What does codec negotiation use to identify a codec? Is it a string? We should add that to the data structure here and on the Floss side.",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52dd0056_72e7e37d",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8686,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-07-12T04:15:31Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right for mgmt (I\u0027m guessing this was copied from setsockopt). The full mgmt buffer will be copied to userspace eventually but right now you can just treat it as in-kernel buffer.\n\nInstead, you should just `memcpy(rc-\u003edata, c-\u003ecaps, c-\u003ecaps-\u003elen)`",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa09be0_bce02a57",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8689,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-07-12T04:15:31Z",
+      "side": 1,
+      "message": "This check probably needs to exist outside the `list_for_each_entry` -- we shouldn\u0027t even be doing the inner loop if we don\u0027t support `get_data_path_id`.",
       "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

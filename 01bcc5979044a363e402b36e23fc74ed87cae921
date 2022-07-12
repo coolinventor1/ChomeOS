@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6bf155b_eae37354",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-12T18:48:28Z",
+      "side": 1,
+      "message": "Does it ? I don\u0027t see how the missing cmpd and cmpf symbols would be handled. I still get\n\nERROR: modpost: \"__sanitizer_cov_trace_cmpf\" [drivers/gpu/drm/amd/amdgpu/amdgpu.ko] undefined!\nERROR: modpost: \"__sanitizer_cov_trace_cmpd\" [drivers/gpu/drm/amd/amdgpu/amdgpu.ko] undefined!",
+      "revId": "01bcc5979044a363e402b36e23fc74ed87cae921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d283843_2e614ea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-12T18:48:28Z",
+      "side": 1,
+      "message": "I would suggest the following less invasive patch instead (build tested only).\n\nNote: The diff is based on the upstream kernel but works for chromeos-5.10 as well.\n\ndiff --git a/drivers/gpu/drm/amd/display/Kconfig b/drivers/gpu/drm/amd/display/Kconfig\nindex b4029c0d5d8c..96cbc87f7b6b 100644\n--- a/drivers/gpu/drm/amd/display/Kconfig\n+++ b/drivers/gpu/drm/amd/display/Kconfig\n@@ -6,7 +6,7 @@ config DRM_AMD_DC\n        bool \"AMD DC - Enable new display engine\"\n        default y\n        select SND_HDA_COMPONENT if SND_HDA_CORE\n-       select DRM_AMD_DC_DCN if (X86 || PPC64) \u0026\u0026 !(KCOV_INSTRUMENT_ALL \u0026\u0026 KCOV_ENABLE_COMPARISONS)\n+       select DRM_AMD_DC_DCN if (X86 || PPC64)\n        help\n          Choose this option if you want to use the new display engine\n          support for AMDGPU. This adds required support for Vega and\ndiff --git a/drivers/gpu/drm/amd/display/dc/Makefile b/drivers/gpu/drm/amd/display/dc/Makefile\nindex b4eca0236435..dc7bceaa727d 100644\n--- a/drivers/gpu/drm/amd/display/dc/Makefile\n+++ b/drivers/gpu/drm/amd/display/dc/Makefile\n@@ -23,6 +23,8 @@\n # Makefile for Display Core (dc) component.\n #\n \n+KCOV_INSTRUMENT :\u003d n\n+\n DC_LIBS \u003d basics bios dml clk_mgr dce gpio irq link virtual\n \n ifdef CONFIG_DRM_AMD_DC_DCN\n\n\n",
+      "revId": "01bcc5979044a363e402b36e23fc74ed87cae921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f4b5bb_79524080",
+        "filename": "drivers/gpu/drm/amd/display/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-12T18:48:28Z",
+      "side": 1,
+      "message": "Defaults should not be changed against the upstream kernel. Just remove the \"\u0026\u0026 !(KCOV_INSTRUMENT_ALL \u0026\u0026 KCOV_ENABLE_COMPARISONS\" above instead.",
+      "revId": "01bcc5979044a363e402b36e23fc74ed87cae921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d22f7c39_86baf9a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-07-12T19:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38e0d8cc_effbfd81",
+      "revId": "2c5ca13fb8486ccdce064fb8e7fab393751a9f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c424143_365db593",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-01T23:38:52Z",
       "side": 1,
       "message": "The old default was `true`. That means we\u0027ll regress things until \u003chttps://crrev.com/c/3741445\u003e which adds the property back in, right? So probably want a Cq-Depend?",
+      "range": {
+        "startLine": 391,
+        "startChar": 1,
+        "endLine": 391,
+        "endChar": 76
+      },
+      "revId": "2c5ca13fb8486ccdce064fb8e7fab393751a9f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acff2af6_66489d96",
+        "filename": "drivers/pinctrl/qcom/pinctrl-lpass-lpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-07-12T19:27:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c424143_365db593",
       "range": {
         "startLine": 391,
         "startChar": 1,

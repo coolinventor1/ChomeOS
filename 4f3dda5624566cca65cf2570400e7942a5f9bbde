@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebeddcfc_366e31a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-12T23:15:28Z",
+      "side": 1,
+      "message": "I hate Gerrit :-(. It didn\u0027t tell me there are conflicts.",
+      "revId": "4f3dda5624566cca65cf2570400e7942a5f9bbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

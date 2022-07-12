@@ -105,10 +105,13 @@ struct acp_stream {
 	int dai_id;
 	int id;
 	int dir;
+	int pcm_id;
+	bool active;
 	u64 bytescount;
 	u32 reg_offset;
 	u32 pte_offset;
 	u32 fifo_offset;
+	int tdm_map;
 };
 
 struct acp_resource {
@@ -140,6 +143,8 @@ struct acp_dev_data {
 
 	struct snd_soc_acpi_mach *machines;
 	struct platform_device *mach_dev;
+
+	struct snd_dma_buffer map_buf;
 
 	u32 bclk_div;
 	u32 lrclk_div;

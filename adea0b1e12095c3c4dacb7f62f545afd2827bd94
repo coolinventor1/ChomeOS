@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30fa222_932d9dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-07-12T21:53:09Z",
+      "side": 1,
+      "message": "Is there an upstream patch that this is backported from? If so please follow the instructions in https://chromium.googlesource.com/chromiumos/docs/+/85fd36b8b4c3a4f61e882db1bd29ef4fc7cce10f/kernel_development.md to ensure the commit message is formatted correctly.",
+      "revId": "adea0b1e12095c3c4dacb7f62f545afd2827bd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

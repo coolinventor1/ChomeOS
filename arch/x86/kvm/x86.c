@@ -3743,6 +3743,11 @@ out:
 
 static inline bool kvm_can_mwait_in_guest(void)
 {
+	printk(KERN_INFO "kvm_can_mwait_in_guest: mwait support: %d, cpu_has_bug monitor: %d, ARAT support: %d",
+                           boot_cpu_has(X86_FEATURE_MWAIT),
+                           !boot_cpu_has_bug(X86_BUG_MONITOR),
+                           boot_cpu_has(X86_FEATURE_ARAT));
+
 	return boot_cpu_has(X86_FEATURE_MWAIT) &&
 		!boot_cpu_has_bug(X86_BUG_MONITOR) &&
 		boot_cpu_has(X86_FEATURE_ARAT);
@@ -3877,6 +3882,10 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
 	case KVM_CAP_STEAL_TIME:
 		r = sched_info_on();
 		break;
+        case KVM_CAP_X86_GUEST_MWAIT:
+                r = kvm_can_mwait_in_guest();
+		printk(KERN_INFO "KVM_CAP_X86_GUEST_MWAIT: cability value :%d", r);
+                break;
 	default:
 		break;
 	}

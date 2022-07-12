@@ -2460,6 +2460,12 @@ static __init int setup_vmcs_config(struct vmcs_config *vmcs_conf,
 	      CPU_BASED_INVLPG_EXITING |
 	      CPU_BASED_RDPMC_EXITING;
 
+        /* To disable exiting ****
+        if (!boot_cpu_has(X86_FEATURE_MWAIT)) {
+	      min |= CPU_BASED_MWAIT_EXITING |
+	      CPU_BASED_MONITOR_EXITING;
+        }
+	*/
 	opt = CPU_BASED_TPR_SHADOW |
 	      CPU_BASED_USE_MSR_BITMAPS |
 	      CPU_BASED_ACTIVATE_SECONDARY_CONTROLS;
@@ -5589,16 +5595,54 @@ static int handle_pause(struct kvm_vcpu *vcpu)
 	return kvm_skip_emulated_instruction(vcpu);
 }
 
-static int handle_nop(struct kvm_vcpu *vcpu)
+/* static int handle_nop(struct kvm_vcpu *vcpu)
 {
 	return kvm_skip_emulated_instruction(vcpu);
+}*/
+
+static int do_host_mwait(struct kvm_vcpu *vcpu, u32 *eax, u32 *ecx)
+{
+	int cpu;
+
+	
+	cpu = get_cpu();
+	vmx_vcpu_load(vcpu, cpu);
+	vcpu->cpu = cpu;
+	
+	__mwait(*eax, *ecx);
+
+	vmx_vcpu_put(vcpu);
+	put_cpu();
+
+	return 1;
 }
 
-static int handle_mwait(struct kvm_vcpu *vcpu)
+int kvm_emulate_mwait(struct kvm_vcpu *vcpu)
 {
-	printk_once(KERN_WARNING "kvm: MWAIT instruction emulated as NOP!\n");
-	return handle_nop(vcpu);
+	u32 eax, ecx;
+
+	eax = kvm_rax_read(vcpu);
+	ecx = kvm_rcx_read(vcpu);
+	
+	printk_once(KERN_WARNING "kvm:vmx: Emulate MWAIT instruction, eax = %x , ecx = %x\n", eax, ecx);
+	do_host_mwait(vcpu, &eax, &ecx);
+
+	kvm_rax_write(vcpu, eax);
+	kvm_rcx_write(vcpu, ecx);
+
+	printk_once(KERN_WARNING "kvm:vmx: sti MWAIT done, eax = %x , ecx = %x\n", eax, ecx);
+
+	// skipping emulated instruction puts all guest vcpus in 100% cpu activity
+	return kvm_skip_emulated_instruction(vcpu); // return 1 here reduces guest vcpu activity but doesn't unblock
+	
 }
+EXPORT_SYMBOL_GPL(kvm_emulate_mwait);
+
+/* static int handle_mwait(struct kvm_vcpu *vcpu)
+{
+	printk_once(KERN_WARNING "kvm:vmx: MWAIT instruction emulated as NOP!\n");
+	return handle_nop(vcpu);
+}*/
 
 static int handle_invalid_op(struct kvm_vcpu *vcpu)
 {
@@ -5611,11 +5655,49 @@ static int handle_monitor_trap(struct kvm_vcpu *vcpu)
 	return 1;
 }
 
-static int handle_monitor(struct kvm_vcpu *vcpu)
+static int do_host_monitor(struct kvm_vcpu *vcpu, u32 *eax, u32 *ecx, u32 *edx)
 {
-	printk_once(KERN_WARNING "kvm: MONITOR instruction emulated as NOP!\n");
+	int cpu;
+
+	printk_once(KERN_WARNING "kvm:vmx: Emulate MONITOR instruction with thrd flags = %x, eax = %x , ecx = %x, edx = %x\n", current_thread_info()->flags, *eax, *ecx, *edx);
+
+	cpu = get_cpu();
+	vmx_vcpu_load(vcpu, cpu);
+	vcpu->cpu = cpu;
+	
+	__monitor((void *)&current_thread_info()->flags, *ecx, *edx);
+
+	vmx_vcpu_put(vcpu);
+	put_cpu();
+
+	return 1;
+}
+
+int kvm_emulate_monitor(struct kvm_vcpu *vcpu)
+{
+	u32 eax, ecx, edx;
+
+	eax = kvm_rax_read(vcpu);
+	ecx = kvm_rcx_read(vcpu);
+	edx = kvm_rcx_read(vcpu);
+	
+	do_host_monitor(vcpu, &eax, &ecx, &edx);
+
+	kvm_rax_write(vcpu, eax);
+	kvm_rcx_write(vcpu, ecx);
+	kvm_rdx_write(vcpu, edx);
+
+        // skipping emulated instruction puts all guest vcpus in 100% cpu activity
+	return kvm_skip_emulated_instruction(vcpu); // return 1 here reduces guest vcpu activity but doesn't unblock
+}
+EXPORT_SYMBOL_GPL(kvm_emulate_monitor);
+
+/* static int handle_monitor(struct kvm_vcpu *vcpu)
+{
+	printk_once(KERN_WARNING "kvm:vmx: MONITOR instruction emulated as NOP!\n");
 	return handle_nop(vcpu);
 }
+*/
 
 static int handle_invpcid(struct kvm_vcpu *vcpu)
 {
@@ -5760,9 +5842,9 @@ static int (*kvm_vmx_exit_handlers[])(struct kvm_vcpu *vcpu) = {
 	[EXIT_REASON_EPT_VIOLATION]	      = handle_ept_violation,
 	[EXIT_REASON_EPT_MISCONFIG]           = handle_ept_misconfig,
 	[EXIT_REASON_PAUSE_INSTRUCTION]       = handle_pause,
-	[EXIT_REASON_MWAIT_INSTRUCTION]	      = handle_mwait,
+	[EXIT_REASON_MWAIT_INSTRUCTION]	      = kvm_emulate_mwait,
 	[EXIT_REASON_MONITOR_TRAP_FLAG]       = handle_monitor_trap,
-	[EXIT_REASON_MONITOR_INSTRUCTION]     = handle_monitor,
+	[EXIT_REASON_MONITOR_INSTRUCTION]     = kvm_emulate_monitor,
 	[EXIT_REASON_INVEPT]                  = handle_vmx_instruction,
 	[EXIT_REASON_INVVPID]                 = handle_vmx_instruction,
 	[EXIT_REASON_RDRAND]                  = handle_invalid_op,

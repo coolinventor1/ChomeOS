@@ -113,6 +113,22 @@ properties:
       - items:
           - const: renesas,r1ex24128
           - const: atmel,24c128
+      - items:
+          - const: atmel,24c00
+          - const: atmel,24cs01
+          - const: atmel,24cs02
+          - const: atmel,24mac402
+          - const: atmel,24mac602
+          - const: atmel,spd
+          - const: atmel,24c04
+          - const: atmel,24cs04
+          - const: atmel,24cs08
+          - const: atmel,24cs16
+          - const: atmel,24cs32
+          - const: atmel,24c64
+          - const: atmel,24cs64
+          - const: atmel,24c1024
+          - const: atmel,24c2048
 
   label:
     description: Descriptive name of the EEPROM.

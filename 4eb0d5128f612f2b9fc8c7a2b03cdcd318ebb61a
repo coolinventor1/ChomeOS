@@ -52,6 +52,24 @@
       "parentUuid": "0e7dd44f_f382e8ba",
       "revId": "4eb0d5128f612f2b9fc8c7a2b03cdcd318ebb61a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a18e41b_81b3fab2",
+        "filename": "sound/soc/intel/avs/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-12T18:28:35Z",
+      "side": 1,
+      "message": "Perhaps I wasn\u0027t precise enough. There is no known golden config that works for every OEM. Except for disabling power and clock gating entirely during code loading procedure, that is.\n\nBecause of that, some flexibility during runtime is preferred. Otherwise you end up with several dozens of images, each compiled using different PGCTL/CGCTL combination.",
+      "parentUuid": "dcdfefbc_2a288a74",
+      "revId": "4eb0d5128f612f2b9fc8c7a2b03cdcd318ebb61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

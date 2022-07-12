@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8040f9_0ce46658",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-12T16:53:11Z",
+      "side": 1,
+      "message": "ignore bot, but why are we revering an upstream change?",
+      "revId": "574b317130d6370b9e1a713fdef946fc53b7563b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

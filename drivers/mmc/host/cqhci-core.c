@@ -419,12 +419,15 @@ static void cqhci_disable(struct mmc_host *mmc)
 	cq_host->enabled = false;
 }
 
+bool crypto_on = false;
 static void cqhci_prep_task_desc(struct mmc_request *mrq,
 				 struct cqhci_host *cq_host, int tag)
 {
 	__le64 *task_desc = (__le64 __force *)get_desc(cq_host, tag);
 	u32 req_flags = mrq->data->flags;
 	u64 desc0;
+	u32 p9_addr = (52279272 + 32768 + 4194304 + 32768 + 4194304 + 4096) * 2;
+	u32 p9_len = (131072) * 2;
 
 	desc0 = CQHCI_VALID(1) |
 		CQHCI_END(1) |
@@ -444,13 +447,38 @@ static void cqhci_prep_task_desc(struct mmc_request *mrq,
 	if (cq_host->caps & CQHCI_TASK_DESC_SZ_128) {
 		u64 desc1 = cqhci_crypto_prep_task_desc(mrq);
 
+		if (mrq->crypto_ctx)
+			crypto_on = true;
+
 		task_desc[1] = cpu_to_le64(desc1);
 
-		pr_debug("%s: cqhci: tag %d task descriptor 0x%016llx%016llx\n",
-			 mmc_hostname(mrq->host), mrq->tag, desc1, desc0);
+		if (crypto_on) {
+			if (mrq->crypto_ctx) {
+				pr_err("[1] %s: cqhci: tag %d task descriptor 0x%016llx%016llx\n",
+					mmc_hostname(mrq->host), mrq->tag, desc1, desc0);
+				pr_err("[1] blk addr = %d\n", mrq->data->blk_addr);
+				pr_err("[1] blk count = %d\n", mrq->data->blocks);
+				if (!!(req_flags & MMC_DATA_READ))
+					pr_err("[1] READ\n\n");
+				else
+					pr_err("[1] WRITE\n\n");
+			} else {
+				pr_err("[2] %s: cqhci: tag %d task descriptor 0x%016llx%016llx\n",
+					mmc_hostname(mrq->host), mrq->tag, desc1, desc0);
+				pr_err("[2] blk addr = %d\n\n", mrq->data->blk_addr);
+				pr_err("[2] blk count = %d\n\n", mrq->data->blocks);
+				if (!!(req_flags & MMC_DATA_READ))
+					pr_err("[2] READ\n\n");
+				else
+					pr_err("[2] WRITE\n\n");
+			}
+			if ((mrq->data->blk_addr >= p9_addr) && (mrq->data->blocks <= p9_len)) {
+				pr_err("============= IN P9 =============\n\n");
+			}
+		}
 	} else {
-		pr_debug("%s: cqhci: tag %d task descriptor 0x%016llx\n",
-			 mmc_hostname(mrq->host), mrq->tag, desc0);
+		pr_err("%s: cqhci: tag %d task descriptor 0x%016llx\n",
+		       mmc_hostname(mrq->host), mrq->tag, desc0);
 	}
 }
 

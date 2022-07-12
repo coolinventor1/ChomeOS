@@ -6,6 +6,7 @@
 #include <asm/hypervisor.h>
 
 enum manatee_domain_type __ro_after_init manatee_domain_type = MANATEE_NATIVE;
+EXPORT_SYMBOL_GPL(manatee_domain_type);
 
 static int __init manatee_detect_mode(void)
 {

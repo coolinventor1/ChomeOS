@@ -16,6 +16,24 @@
       "message": "just an fyi in our tree there are currently two names for this function in files\n\navs_create_dai_link\n\nand\n\navs_create_dai_links\n\nnot important, just an FYI",
       "revId": "7a8d9b911c30adce95b75ef1e9190ab29402d898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e81418_f0fc437f",
+        "filename": "sound/soc/intel/avs/boards/max98357a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-13T14:32:00Z",
+      "side": 1,
+      "message": "Keen eye. It is done on purpose though! hdaudio board creates a range of DAI_LINKS, whereas all other boards (mainly I2S ones) represent single (SSP) port and populate just one DAI_LINK per port.",
+      "parentUuid": "e31bdc0e_15851cdb",
+      "revId": "7a8d9b911c30adce95b75ef1e9190ab29402d898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -206,6 +206,7 @@ static int virtblk_setup_cmd(struct virtio_device *vdev, struct request *req,
 {
 	bool unmap = false;
 	u32 type;
+	struct virtio_blk *vblk = container_of(&vdev, struct virtio_blk, vdev);
 
 	vbr->out_hdr.sector = 0;
 
@@ -237,6 +238,10 @@ static int virtblk_setup_cmd(struct virtio_device *vdev, struct request *req,
 		WARN_ON_ONCE(1);
 		return BLK_STS_IOERR;
 	}
+
+	BUG_ON(type != VIRTIO_BLK_T_DISCARD &&
+	       type != VIRTIO_BLK_T_WRITE_ZEROES &&
+	       (req->nr_phys_segments + 2 > vblk->sg_elems));
 
 	vbr->out_hdr.type = cpu_to_virtio32(vdev, type);
 	vbr->out_hdr.ioprio = cpu_to_virtio32(vdev, req_get_ioprio(req));

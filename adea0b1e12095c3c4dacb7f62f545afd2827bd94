@@ -34,6 +34,24 @@
       "parentUuid": "b30fa222_932d9dd7",
       "revId": "adea0b1e12095c3c4dacb7f62f545afd2827bd94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e968bad7_96818582",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-07-13T20:55:01Z",
+      "side": 1,
+      "message": "Yes, it sounds like this should be marked CHROMIUM. I\u0027m not sure this is the correct solution though. Why is it that we need to disable fixed mode for this panel? Is there a bug in the fixed mode logic, or is the EDID malformed somehow?",
+      "parentUuid": "e604ce6b_039d9cae",
+      "revId": "adea0b1e12095c3c4dacb7f62f545afd2827bd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

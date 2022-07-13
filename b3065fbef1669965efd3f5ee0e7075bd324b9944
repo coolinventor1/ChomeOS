@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ecc3d26_2c176e0a",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-13T14:38:49Z",
+      "side": 1,
+      "message": "Right now sysfs_kf_seq_show() guarantees that the \u0027buf\u0027 is at least PAGE_SIZE wide. We could make a use of snprintf() here but then we are relying on PAGE_SIZE (as length) in avs code which is not directly tied to the sysfs one. If sysfs logic changes, then our code may assume incorrect buffer length.\n\n-\u003emodule_id is u32 so it won\u0027t get larger than 10 chars or so.",
+      "parentUuid": "843e4058_825baa9b",
+      "revId": "b3065fbef1669965efd3f5ee0e7075bd324b9944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c39abaa_20916cca",
         "filename": "sound/soc/intel/avs/path.c",
         "patchSetId": 6
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8822a295_222e4481",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-13T14:38:49Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "9c39abaa_20916cca",
+      "revId": "b3065fbef1669965efd3f5ee0e7075bd324b9944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "574a8da2_05923dcf",
         "filename": "sound/soc/intel/avs/path.c",
         "patchSetId": 6
@@ -48,6 +84,24 @@
       "writtenOn": "2022-07-06T23:18:28Z",
       "side": 1,
       "message": "why not just point to a static string? or memcpy one?",
+      "revId": "b3065fbef1669965efd3f5ee0e7075bd324b9944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52eba896_f1cd83ef",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-13T14:38:49Z",
+      "side": 1,
+      "message": "I agree that these strings could be moved to a static array. Will update.",
+      "parentUuid": "574a8da2_05923dcf",
       "revId": "b3065fbef1669965efd3f5ee0e7075bd324b9944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

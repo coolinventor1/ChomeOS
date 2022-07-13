@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd01df8f_c0053e11",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-13T22:48:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ecc3d26_2c176e0a",
+      "revId": "b3065fbef1669965efd3f5ee0e7075bd324b9944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c39abaa_20916cca",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Ditto.",
       "parentUuid": "9c39abaa_20916cca",
+      "revId": "b3065fbef1669965efd3f5ee0e7075bd324b9944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7b89233_f04abd03",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-13T22:48:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8822a295_222e4481",
       "revId": "b3065fbef1669965efd3f5ee0e7075bd324b9944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

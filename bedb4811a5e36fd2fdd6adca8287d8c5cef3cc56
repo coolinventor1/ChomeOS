@@ -16,6 +16,23 @@
       "message": "Aashay, I need your +2 on this one again. Sorry.",
       "revId": "bedb4811a5e36fd2fdd6adca8287d8c5cef3cc56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97614d64_40b661de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-13T22:01:25Z",
+      "side": 1,
+      "message": "the HW for this driver isn\u0027t deployed in the test lab. resubmitting.",
+      "revId": "bedb4811a5e36fd2fdd6adca8287d8c5cef3cc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

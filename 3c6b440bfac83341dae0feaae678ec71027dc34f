@@ -39,6 +39,30 @@
       },
       "revId": "3c6b440bfac83341dae0feaae678ec71027dc34f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558dee27_4c31956b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-tentacruel.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1276007
+      },
+      "writtenOn": "2022-07-14T08:52:20Z",
+      "side": 1,
+      "message": "Done, thanks for your suggestion, i modify keyboard_controller to tentacruel.dts.",
+      "parentUuid": "1718ac8b_3eab17ef",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "3c6b440bfac83341dae0feaae678ec71027dc34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

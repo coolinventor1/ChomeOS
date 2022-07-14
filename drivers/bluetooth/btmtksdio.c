@@ -397,7 +397,11 @@ static int btmtksdio_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
 	if (err < 0)
 		goto err_free_skb;
 
+<<<<<<< HEAD   (e91dbb UPSTREAM: drm/msm/dpu: Bind pingpong block to intf on active)
 	if (evt == HCI_EV_WMT) {
+=======
+	if (evt == HCI_EV_VENDOR) {
+>>>>>>> BRANCH (843dae Linux 5.15.54)
 		if (test_and_clear_bit(BTMTKSDIO_TX_WAIT_VND_EVT,
 				       &bdev->tx_state)) {
 			/* Barrier to sync with other CPUs */

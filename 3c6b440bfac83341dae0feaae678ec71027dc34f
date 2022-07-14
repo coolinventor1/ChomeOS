@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c4da936_b1d27a8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-07-14T08:11:14Z",
+      "side": 1,
+      "message": "Hi Allen,\nPlease help to include this CL into MT8186 Corsola ToT - Kernel 5.15.",
+      "revId": "3c6b440bfac83341dae0feaae678ec71027dc34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

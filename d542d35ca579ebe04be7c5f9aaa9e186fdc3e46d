@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26b7fd8_f1b6add4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-07-14T06:50:11Z",
+      "side": 1,
+      "message": "This CL is the change in kernel side.",
+      "revId": "d542d35ca579ebe04be7c5f9aaa9e186fdc3e46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "this should be moved to the patch that adds this code",
       "revId": "d6c85e6b143325b6aec8c4f5875cba0df76ca6f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179be4d7_0c014c24",
+        "filename": "sound/soc/intel/avs/topology.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1549342
+      },
+      "writtenOn": "2022-07-14T09:51:23Z",
+      "side": 1,
+      "message": "Yes, you are right.",
+      "parentUuid": "4bc12bf6_f8d5e2b8",
+      "revId": "d6c85e6b143325b6aec8c4f5875cba0df76ca6f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

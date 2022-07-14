@@ -19,6 +19,9 @@
 #include <linux/acpi.h>
 #include <linux/gpio/consumer.h>
 
+#define IS_DSM_FUNCTION_SUPPORTED(host, fn) \
+	((fn) < 32 && fn >= 0 && ((host)->dsm_fns * (1 << (fn))))
+
 struct ufs_host {
 	void (*late_init)(struct ufs_hba *hba);
 };
@@ -70,7 +73,7 @@ out:
 static int intel_dsm(struct intel_host *intel_host, struct device *dev,
 		     unsigned int fn, u32 *result)
 {
-	if (fn > 31 || !(intel_host->dsm_fns & (1 << fn)))
+	if (!IS_DSM_FUNCTION_SUPPORTED(intel_host, fn))
 		return -EOPNOTSUPP;
 
 	return __intel_dsm(intel_host, dev, fn, result);
@@ -299,7 +302,7 @@ static int ufs_intel_device_reset(struct ufs_hba *hba)
 {
 	struct intel_host *host = ufshcd_get_variant(hba);
 
-	if (host->dsm_fns & INTEL_DSM_RESET) {
+	if (IS_DSM_FUNCTION_SUPPORTED(host, INTEL_DSM_RESET)) {
 		u32 result = 0;
 		int err;
 
@@ -341,7 +344,7 @@ static int ufs_intel_common_init(struct ufs_hba *hba)
 		return -ENOMEM;
 	ufshcd_set_variant(hba, host);
 	intel_dsm_init(host, hba->dev);
-	if (host->dsm_fns & INTEL_DSM_RESET) {
+	if (IS_DSM_FUNCTION_SUPPORTED(host, INTEL_DSM_RESET)) {
 		if (hba->vops->device_reset)
 			hba->caps |= UFSHCD_CAP_DEEPSLEEP;
 	} else {

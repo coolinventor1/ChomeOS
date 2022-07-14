@@ -218,8 +218,8 @@ static void set_page_pfns(struct virtio_balloon *vb,
 static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 {
 	unsigned num_allocated_pages;
-	unsigned num_pfns;
 	struct page *page;
+	unsigned int order, i;
 	LIST_HEAD(pages);
 	u64 start;
 
@@ -228,9 +228,16 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 	/* We can only do one array worth at a time. */
 	num = min(num, ARRAY_SIZE(vb->pfns));
 
-	for (num_pfns = 0; num_pfns < num;
-	     num_pfns += VIRTIO_BALLOON_PAGES_PER_PAGE) {
-		struct page *page = balloon_page_alloc();
+	while(num > 0) {
+		for (order = __ilog2_u64(num);
+			 order >= 0; order--) {
+			page = balloon_pages_alloc(order);
+			if (page || order == 0) {
+				break;
+			}
+		}
+
+		num -= (1<<order);
 
 		if (!page) {
 			dev_info_ratelimited(&vb->vdev->dev,
@@ -241,7 +248,9 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 			break;
 		}
 
-		balloon_page_push(&pages, page);
+		for (i = 0; i < (1<<order); i++) {
+			balloon_page_push(&pages, page++);
+		}
 	}
 
 	mutex_lock(&vb->balloon_lock);

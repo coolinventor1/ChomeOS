@@ -11,10 +11,226 @@
 #include "mtk-mdp3-regs.h"
 #include "mtk-mdp3-m2m.h"
 
-#define FHD (1920 * 1080)
-
-static const struct mdp_format *mdp_formats;
-static u32 format_len;
+static const struct mdp_format mdp_formats[] = {
+	{
+		.pixelformat	= V4L2_PIX_FMT_GREY,
+		.mdp_color	= MDP_COLOR_GREY,
+		.depth		= { 8 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_RGB565X,
+		.mdp_color	= MDP_COLOR_RGB565,
+		.depth		= { 16 },
+		.row_depth	= { 16 },
+		.num_planes	= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_RGB565,
+		.mdp_color	= MDP_COLOR_RGB565,
+		.depth		= { 16 },
+		.row_depth	= { 16 },
+		.num_planes	= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_RGB24,
+		.mdp_color	= MDP_COLOR_RGB888,
+		.depth		= { 24 },
+		.row_depth	= { 24 },
+		.num_planes	= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_BGR24,
+		.mdp_color	= MDP_COLOR_BGR888,
+		.depth		= { 24 },
+		.row_depth	= { 24 },
+		.num_planes	= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_ABGR32,
+		.mdp_color	= MDP_COLOR_BGRA8888,
+		.depth		= { 32 },
+		.row_depth	= { 32 },
+		.num_planes	= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_ARGB32,
+		.mdp_color	= MDP_COLOR_ARGB8888,
+		.depth		= { 32 },
+		.row_depth	= { 32 },
+		.num_planes	= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_UYVY,
+		.mdp_color	= MDP_COLOR_UYVY,
+		.depth		= { 16 },
+		.row_depth	= { 16 },
+		.num_planes	= 1,
+		.walign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_VYUY,
+		.mdp_color	= MDP_COLOR_VYUY,
+		.depth		= { 16 },
+		.row_depth	= { 16 },
+		.num_planes	= 1,
+		.walign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_YUYV,
+		.mdp_color	= MDP_COLOR_YUYV,
+		.depth		= { 16 },
+		.row_depth	= { 16 },
+		.num_planes	= 1,
+		.walign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_YVYU,
+		.mdp_color	= MDP_COLOR_YVYU,
+		.depth		= { 16 },
+		.row_depth	= { 16 },
+		.num_planes	= 1,
+		.walign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_YUV420,
+		.mdp_color	= MDP_COLOR_I420,
+		.depth		= { 12 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.walign		= 1,
+		.halign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_YVU420,
+		.mdp_color	= MDP_COLOR_YV12,
+		.depth		= { 12 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.walign		= 1,
+		.halign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_NV12,
+		.mdp_color	= MDP_COLOR_NV12,
+		.depth		= { 12 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.walign		= 1,
+		.halign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_NV21,
+		.mdp_color	= MDP_COLOR_NV21,
+		.depth		= { 12 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.walign		= 1,
+		.halign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_NV16,
+		.mdp_color	= MDP_COLOR_NV16,
+		.depth		= { 16 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.walign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_NV61,
+		.mdp_color	= MDP_COLOR_NV61,
+		.depth		= { 16 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.walign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_NV24,
+		.mdp_color	= MDP_COLOR_NV24,
+		.depth		= { 24 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_NV42,
+		.mdp_color	= MDP_COLOR_NV42,
+		.depth		= { 24 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_MT21C,
+		.mdp_color	= MDP_COLOR_420_BLK_UFO,
+		.depth		= { 8, 4 },
+		.row_depth	= { 8, 8 },
+		.num_planes	= 2,
+		.walign		= 4,
+		.halign		= 5,
+		.flags		= MDP_FMT_FLAG_OUTPUT,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_MM21,
+		.mdp_color	= MDP_COLOR_420_BLK,
+		.depth		= { 8, 4 },
+		.row_depth	= { 8, 8 },
+		.num_planes	= 2,
+		.walign		= 4,
+		.halign		= 5,
+		.flags		= MDP_FMT_FLAG_OUTPUT,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_NV12M,
+		.mdp_color	= MDP_COLOR_NV12,
+		.depth		= { 8, 4 },
+		.row_depth	= { 8, 8 },
+		.num_planes	= 2,
+		.walign		= 1,
+		.halign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_NV21M,
+		.mdp_color	= MDP_COLOR_NV21,
+		.depth		= { 8, 4 },
+		.row_depth	= { 8, 8 },
+		.num_planes	= 2,
+		.walign		= 1,
+		.halign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_NV16M,
+		.mdp_color	= MDP_COLOR_NV16,
+		.depth		= { 8, 8 },
+		.row_depth	= { 8, 8 },
+		.num_planes	= 2,
+		.walign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_NV61M,
+		.mdp_color	= MDP_COLOR_NV61,
+		.depth		= { 8, 8 },
+		.row_depth	= { 8, 8 },
+		.num_planes	= 2,
+		.walign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_YUV420M,
+		.mdp_color	= MDP_COLOR_I420,
+		.depth		= { 8, 2, 2 },
+		.row_depth	= { 8, 4, 4 },
+		.num_planes	= 3,
+		.walign		= 1,
+		.halign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}, {
+		.pixelformat	= V4L2_PIX_FMT_YVU420M,
+		.mdp_color	= MDP_COLOR_YV12,
+		.depth		= { 8, 2, 2 },
+		.row_depth	= { 8, 4, 4 },
+		.num_planes	= 3,
+		.walign		= 1,
+		.halign		= 1,
+		.flags		= MDP_FMT_FLAG_OUTPUT | MDP_FMT_FLAG_CAPTURE,
+	}
+};
 
 static const struct mdp_limit mdp_def_limit = {
 	.out_limit = {
@@ -41,7 +257,7 @@ static const struct mdp_format *mdp_find_fmt(u32 pixelformat, u32 type)
 
 	flag = V4L2_TYPE_IS_OUTPUT(type) ? MDP_FMT_FLAG_OUTPUT :
 					MDP_FMT_FLAG_CAPTURE;
-	for (i = 0; i < format_len; ++i) {
+	for (i = 0; i < ARRAY_SIZE(mdp_formats); ++i) {
 		if (!(mdp_formats[i].flags & flag))
 			continue;
 		if (mdp_formats[i].pixelformat == pixelformat)
@@ -56,7 +272,7 @@ static const struct mdp_format *mdp_find_fmt_by_index(u32 index, u32 type)
 
 	flag = V4L2_TYPE_IS_OUTPUT(type) ? MDP_FMT_FLAG_OUTPUT :
 					MDP_FMT_FLAG_CAPTURE;
-	for (i = 0; i < format_len; ++i) {
+	for (i = 0; i < ARRAY_SIZE(mdp_formats); ++i) {
 		if (!(mdp_formats[i].flags & flag))
 			continue;
 		if (index == num)
@@ -149,49 +365,6 @@ int mdp_enum_fmt_mplane(struct v4l2_fmtdesc *f)
 	return 0;
 }
 
-static u32 mdp_fmt_get_hyfbc_plane_size(u32 width,
-					u32 height, u32 color, unsigned int plane)
-{
-	u32 y_data_size = 0;
-	u32 c_data_size = 0;
-	u32 y_header_size = 0;
-	u32 c_header_size = 0;
-	u32 y_data_ofst = 0;
-	u32 y_header_ofst = 0;
-	u32 c_data_ofst = 0;
-	u32 c_header_ofst = 0;
-
-	y_data_size = (((width + 63) >> 6) << 6) * (((height + 63) >> 6) << 6);
-	y_header_size = y_data_size >> 6;
-	if (MDP_COLOR_IS_10BIT_PACKED(color))
-		y_data_size = (y_data_size * 6) >> 2;
-
-	c_data_size = y_data_size >> 1;
-	c_header_size = (((y_header_size >> 1) + 63) >> 6) << 6;
-
-	// Setup source buffer base
-	y_data_ofst = ((y_header_size + 4095) >> 12) << 12; // align 4k
-	y_header_ofst = y_data_ofst - y_header_size;
-	c_data_ofst = ((y_data_ofst + y_data_size + c_header_size + 4095) >> 12) << 12; // align 4k
-	c_header_ofst = c_data_ofst - c_header_size;
-
-	if (plane == 0)
-		return c_header_ofst;
-	else
-		return (c_data_ofst + c_data_size);
-}
-
-static u32 mdp_fmt_get_afbc_plane_size(u32 width, u32 height, u32 color)
-{
-	u32 align_w = ((width + 31) >> 5) << 5;
-	u32 align_h = ((height + 31) >> 5) << 5;
-
-	if (MDP_COLOR_IS_10BIT_PACKED(color))
-		return ((align_w >> 4) * (align_h >> 4) * (16 + 512));
-	else
-		return ((align_w >> 4) * (align_h >> 4) * (16 + 384));
-}
-
 const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 					    struct mdp_frameparam *param,
 					    u32 ctx_id)
@@ -256,17 +429,11 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 			bpl = min_bpl;
 		si = (bpl * pix_mp->height * fmt->depth[i]) / fmt->row_depth[i];
 
-		if (MDP_COLOR_IS_HYFBC_COMPRESS(fmt->mdp_color)) {
-			si = mdp_fmt_get_hyfbc_plane_size(pix_mp->width,
-							  pix_mp->height, fmt->mdp_color, i);
-		} else if (MDP_COLOR_IS_COMPRESS(fmt->mdp_color)) {
-			si = mdp_fmt_get_afbc_plane_size(pix_mp->width,
-							 pix_mp->height, fmt->mdp_color);
-		}
-
 		pix_mp->plane_fmt[i].bytesperline = bpl;
 		if (pix_mp->plane_fmt[i].sizeimage < si)
 			pix_mp->plane_fmt[i].sizeimage = si;
+		dev_dbg(dev, "%d: p%u, bpl:%u (%u), sizeimage:%u (%u)", ctx_id,
+			i, bpl, min_bpl, pix_mp->plane_fmt[i].sizeimage, si);
 	}
 
 	return fmt;
@@ -375,14 +542,8 @@ static u32 mdp_fmt_get_stride(const struct mdp_format *fmt,
 	enum mdp_color c = fmt->mdp_color;
 	u32 stride;
 
-	if (MDP_COLOR_IS_COMPRESS(c)) {
-		bytesperline = ((bytesperline + 31) >> 5) << 5;
-		stride = (bytesperline * MDP_COLOR_BITS_PER_PIXEL(c))
-			/ fmt->row_depth[0];
-	} else {
-		stride = (bytesperline * MDP_COLOR_BITS_PER_PIXEL(c))
-			/ fmt->row_depth[0];
-	}
+	stride = (bytesperline * MDP_COLOR_BITS_PER_PIXEL(c))
+		/ fmt->row_depth[0];
 	if (plane == 0)
 		return stride;
 	if (plane < MDP_COLOR_GET_PLANE_COUNT(c)) {
@@ -431,41 +592,6 @@ static u32 mdp_fmt_get_plane_size(const struct mdp_format *fmt,
 	return 0;
 }
 
-bool mdp_is_framechange(struct mdp_framechange_param *prev,
-			struct mdp_framechange_param *cur)
-{
-	if (cur->frame_count == 0 ||
-	    prev->scenario != cur->scenario ||
-	    prev->in.buffer.format.colorformat != cur->in.buffer.format.colorformat ||
-	    prev->in.buffer.format.width != cur->in.buffer.format.width ||
-	    prev->in.buffer.format.height != cur->in.buffer.format.height ||
-	    prev->out.buffer.format.width != cur->out.buffer.format.width ||
-	    prev->out.buffer.format.height != cur->out.buffer.format.height ||
-	    prev->out.crop.left != cur->out.crop.left ||
-	    prev->out.crop.top != cur->out.crop.top ||
-	    prev->out.crop.width != cur->out.crop.width ||
-	    prev->out.crop.height != cur->out.crop.height)
-		return true;
-
-	return false;
-}
-
-void mdp_set_scenario(struct mdp_dev *mdp,
-		      struct img_ipi_frameparam *param,
-		      struct mdp_frame *frame)
-{
-	u32 width = frame->format.fmt.pix_mp.width;
-	u32 height = frame->format.fmt.pix_mp.height;
-
-	if (!mdp)
-		return;
-
-	if (mdp->mdp_data->mdp_cfg->support_dual_pipe) {
-		if ((width * height) >= FHD)
-			param->type = MDP_STREAM_TYPE_DUAL_BITBLT;
-	}
-}
-
 static void mdp_prepare_buffer(struct img_image_buffer *b,
 			       struct mdp_frame *frame, struct vb2_buffer *vb)
 {
@@ -490,19 +616,6 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 			mdp_fmt_get_plane_size(frame->mdp_fmt, stride,
 					       pix_mp->height, i) -
 					       vb->planes[i].data_offset;
-
-		if (MDP_COLOR_IS_HYFBC_COMPRESS(b->format.colorformat)) {
-			b->format.plane_fmt[i].size =
-				mdp_fmt_get_hyfbc_plane_size(pix_mp->width,
-							     pix_mp->height,
-							     b->format.colorformat, i);
-		} else if (MDP_COLOR_IS_COMPRESS(b->format.colorformat)) {
-			b->format.plane_fmt[i].size =
-				mdp_fmt_get_afbc_plane_size(pix_mp->width,
-							    pix_mp->height,
-							    b->format.colorformat);
-		}
-
 		b->iova[i] = vb2_dma_contig_plane_dma_addr(vb, i) +
 			     vb->planes[i].data_offset;
 	}
@@ -514,18 +627,6 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 		b->format.plane_fmt[i].size =
 			mdp_fmt_get_plane_size(frame->mdp_fmt, stride,
 					       pix_mp->height, i);
-
-		if (MDP_COLOR_IS_HYFBC_COMPRESS(b->format.colorformat)) {
-			b->format.plane_fmt[i].size =
-				mdp_fmt_get_hyfbc_plane_size(pix_mp->width,
-							     pix_mp->height,
-							     b->format.colorformat, i);
-		} else if (MDP_COLOR_IS_COMPRESS(b->format.colorformat)) {
-			b->format.plane_fmt[i].size =
-				mdp_fmt_get_afbc_plane_size(pix_mp->width,
-							    pix_mp->height,
-							    b->format.colorformat);
-		}
 		b->iova[i] = b->iova[i - 1] + b->format.plane_fmt[i - 1].size;
 	}
 	b->usage = frame->usage;
@@ -634,10 +735,3 @@ int mdp_frameparam_init(struct mdp_frameparam *param)
 
 	return 0;
 }
-
-void mdp_format_init(const struct mdp_format *format, u32 length)
-{
-	mdp_formats = format;
-	format_len = length;
-}
-

@@ -628,7 +628,7 @@ cros_ec_sensor_ring_spread_add(struct cros_ec_sensorhub *sensorhub,
 
 			/* Can we calculate period? */
 			if (sensorhub->batch_state[id].last_len == 0) {
-				dev_warn(sensorhub->dev, "Sensor %d: lost %d samples when spreading\n",
+				dev_dbg(sensorhub->dev, "Sensor %d: lost %d samples when spreading\n",
 					 id, batch_len - 1);
 				goto done_with_this_batch;
 				/*

@@ -41,7 +41,7 @@ static int skl_alloc_dsp_loader_buf(struct device *dev,
 	dmab->bytes = 0;
 
 	dmab->area = dma_alloc_coherent(dmab->dev.dev, size, &dmab->addr,
-			GFP_KERNEL);
+			GFP_KERNEL | __GFP_DIRECT_RECLAIM);
 
 	if (!dmab->area)
 		return -ENOMEM;

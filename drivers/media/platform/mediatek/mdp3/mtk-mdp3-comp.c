@@ -61,7 +61,7 @@ static int init_rdma(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 	/* Reset RDMA */
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_RDMA_RESET, BIT(0), BIT(0));
 	MM_REG_POLL(cmd, subsys_id, base, MDP_RDMA_MON_STA_1,
-                    BIT(8) | BIT(21) | BIT(22), BIT(8) | BIT(21) | BIT(22));
+                    BIT(8), BIT(8));
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_RDMA_RESET, 0x0, BIT(0));
 	return 0;
 }
@@ -761,7 +761,6 @@ static int config_wrot_subfrm(struct mdp_comp_ctx *ctx,
 		     subfrm->main_buf, 0x1FFF7F00);
 
 	/* Enable WROT */
-	MM_REG_WRITE(cmd, subsys_id, base, VIDO_INT, 0x01, 0x00000007);
 	MM_REG_WRITE(cmd, subsys_id, base, VIDO_ROT_EN, BIT(0), BIT(0));
 
 	return 0;

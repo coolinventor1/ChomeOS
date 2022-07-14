@@ -29,18 +29,14 @@ static inline struct mdp_frame *ctx_get_frame(struct mdp_m2m_ctx *ctx,
 		return &ctx->curr_param.captures[0];
 }
 
-static void mdp_m2m_ctx_set_state(struct mdp_m2m_ctx *ctx, u32 state)
+static inline void mdp_m2m_ctx_set_state(struct mdp_m2m_ctx *ctx, u32 state)
 {
 	atomic_or(state, &ctx->curr_param.state);
 }
 
-static bool mdp_m2m_ctx_is_state_set(struct mdp_m2m_ctx *ctx, u32 mask)
+static inline bool mdp_m2m_ctx_is_state_set(struct mdp_m2m_ctx *ctx, u32 mask)
 {
-	bool ret;
-
-	ret = ((atomic_read(&ctx->curr_param.state) & mask) == mask);
-
-	return ret;
+	return ((atomic_read(&ctx->curr_param.state) & mask) == mask);
 }
 
 static void mdp_m2m_process_done(void *priv, int vb_state)
@@ -67,8 +63,8 @@ static void mdp_m2m_device_run(void *priv)
 	struct mdp_m2m_ctx *ctx = priv;
 	struct mdp_frame *frame;
 	struct vb2_v4l2_buffer *src_vb, *dst_vb;
-	struct img_ipi_frameparam param = {0};
-	struct mdp_cmdq_param task = {0};
+	struct img_ipi_frameparam param = {};
+	struct mdp_cmdq_param task = {};
 	enum vb2_buffer_state vb_state = VB2_BUF_STATE_ERROR;
 	int ret;
 
@@ -121,9 +117,51 @@ worker_end:
 static int mdp_m2m_start_streaming(struct vb2_queue *q, unsigned int count)
 {
 	struct mdp_m2m_ctx *ctx = vb2_get_drv_priv(q);
+	struct mdp_frame *capture;
+	struct vb2_queue *vq;
+	int ret;
+	bool out_streaming, cap_streaming;
 
-	ctx->frame_count[MDP_M2M_SRC] = 0;
-	ctx->frame_count[MDP_M2M_DST] = 0;
+	if (V4L2_TYPE_IS_OUTPUT(q->type))
+		ctx->frame_count[MDP_M2M_SRC] = 0;
+
+	if (V4L2_TYPE_IS_CAPTURE(q->type))
+		ctx->frame_count[MDP_M2M_DST] = 0;
+
+	capture = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+	vq = v4l2_m2m_get_src_vq(ctx->m2m_ctx);
+	out_streaming = vb2_is_streaming(vq);
+	vq = v4l2_m2m_get_dst_vq(ctx->m2m_ctx);
+	cap_streaming = vb2_is_streaming(vq);
+
+	/* Check to see if scaling ratio is within supported range */
+	if ((V4L2_TYPE_IS_OUTPUT(q->type) && cap_streaming) ||
+	    (V4L2_TYPE_IS_CAPTURE(q->type) && out_streaming)) {
+		ret = mdp_check_scaling_ratio(&capture->crop.c,
+					      &capture->compose,
+					      capture->rotation,
+					      ctx->curr_param.limit);
+		if (ret) {
+			dev_err(&ctx->mdp_dev->pdev->dev,
+				"Out of scaling range\n");
+			return ret;
+		}
+	}
+
+	if (!mdp_m2m_ctx_is_state_set(ctx, MDP_VPU_INIT)) {
+		ret = mdp_vpu_get_locked(ctx->mdp_dev);
+		if (ret)
+			return ret;
+
+		ret = mdp_vpu_ctx_init(&ctx->vpu, &ctx->mdp_dev->vpu,
+				       MDP_DEV_M2M);
+		if (ret) {
+			dev_err(&ctx->mdp_dev->pdev->dev,
+				"VPU init failed %d\n", ret);
+			return -EINVAL;
+		}
+		mdp_m2m_ctx_set_state(ctx, MDP_VPU_INIT);
+	}
 
 	return 0;
 }
@@ -158,7 +196,6 @@ static int mdp_m2m_queue_setup(struct vb2_queue *q,
 {
 	struct mdp_m2m_ctx *ctx = vb2_get_drv_priv(q);
 	struct v4l2_pix_format_mplane *pix_mp;
-	struct device *dev = &ctx->mdp_dev->pdev->dev;
 	u32 i;
 
 	pix_mp = &ctx_get_frame(ctx, q->type)->format.fmt.pix_mp;
@@ -176,9 +213,6 @@ static int mdp_m2m_queue_setup(struct vb2_queue *q,
 			sizes[i] = pix_mp->plane_fmt[i].sizeimage;
 	}
 
-	dev_info(dev, "[%d] type:%d, planes:%u, buffers:%u, size:%u,%u,%u",
-		 ctx->id, q->type, *num_planes, *num_buffers,
-		 sizes[0], sizes[1], sizes[2]);
 	return 0;
 }
 
@@ -191,7 +225,7 @@ static int mdp_m2m_buf_prepare(struct vb2_buffer *vb)
 
 	v4l2_buf->field = V4L2_FIELD_NONE;
 
-	if (!V4L2_TYPE_IS_OUTPUT(vb->type)) {
+	if (V4L2_TYPE_IS_CAPTURE(vb->type)) {
 		pix_mp = &ctx_get_frame(ctx, vb->type)->format.fmt.pix_mp;
 		for (i = 0; i < pix_mp->num_planes; ++i) {
 			vb2_set_plane_payload(vb, i,
@@ -234,10 +268,13 @@ static const struct vb2_ops mdp_m2m_qops = {
 static int mdp_m2m_querycap(struct file *file, void *fh,
 			    struct v4l2_capability *cap)
 {
-	struct mdp_m2m_ctx *ctx = fh_to_ctx(fh);
-
 	strscpy(cap->driver, MDP_MODULE_NAME, sizeof(cap->driver));
-	strscpy(cap->card, ctx->mdp_dev->pdev->name, sizeof(cap->card));
+	strscpy(cap->card, MDP_DEVICE_NAME, sizeof(cap->card));
+	/*
+	 * TODO : The element "bus_info" will be handled by the V4L2 core in the
+	 * new kernel vesion, please note that the following override should be removed
+	 * in the upstream version.
+	 */
 	strscpy(cap->bus_info, "platform:mtk-mdp3", sizeof(cap->bus_info));
 
 	return 0;
@@ -255,7 +292,6 @@ static int mdp_m2m_g_fmt_mplane(struct file *file, void *fh,
 	struct mdp_m2m_ctx *ctx = fh_to_ctx(fh);
 	struct mdp_frame *frame;
 	struct v4l2_pix_format_mplane *pix_mp;
-	struct device *dev = &ctx->mdp_dev->pdev->dev;
 
 	frame = ctx_get_frame(ctx, f->type);
 	*f = frame->format;
@@ -265,9 +301,6 @@ static int mdp_m2m_g_fmt_mplane(struct file *file, void *fh,
 	pix_mp->ycbcr_enc = ctx->curr_param.ycbcr_enc;
 	pix_mp->quantization = ctx->curr_param.quant;
 
-	dev_info(dev, "[%d] type:%d, frame:%ux%u colorspace=%d", ctx->id, f->type,
-		 f->fmt.pix_mp.width, f->fmt.pix_mp.height,
-		 f->fmt.pix_mp.colorspace);
 	return 0;
 }
 
@@ -279,21 +312,14 @@ static int mdp_m2m_s_fmt_mplane(struct file *file, void *fh,
 	struct mdp_frame *capture;
 	const struct mdp_format *fmt;
 	struct vb2_queue *vq;
-	struct device *dev = &ctx->mdp_dev->pdev->dev;
-
-	dev_info(dev, "[%d] type:%d", ctx->id, f->type);
 
 	fmt = mdp_try_fmt_mplane(f, &ctx->curr_param, ctx->id);
-	if (!fmt) {
-		dev_info(dev, "[%d] try_fmt failed, type:%d", ctx->id, f->type);
+	if (!fmt)
 		return -EINVAL;
-	}
 
 	vq = v4l2_m2m_get_vq(ctx->m2m_ctx, f->type);
-	if (vb2_is_streaming(vq)) {
-		dev_info(&ctx->mdp_dev->pdev->dev, "Queue %d busy\n", f->type);
+	if (vb2_is_busy(vq))
 		return -EBUSY;
-	}
 
 	frame->format = *f;
 	frame->mdp_fmt = fmt;
@@ -318,11 +344,6 @@ static int mdp_m2m_s_fmt_mplane(struct file *file, void *fh,
 		capture->compose.height = f->fmt.pix_mp.height;
 	}
 
-	ctx->frame_count[MDP_M2M_SRC] = 0;
-	ctx->frame_count[MDP_M2M_DST] = 0;
-
-	dev_info(dev, "[%d] type:%d, frame:%ux%u", ctx->id, f->type,
-		 f->fmt.pix_mp.width, f->fmt.pix_mp.height);
 	return 0;
 }
 
@@ -337,56 +358,11 @@ static int mdp_m2m_try_fmt_mplane(struct file *file, void *fh,
 	return 0;
 }
 
-static int mdp_m2m_streamon(struct file *file, void *fh,
-			    enum v4l2_buf_type type)
-{
-	struct mdp_m2m_ctx *ctx = fh_to_ctx(fh);
-	struct mdp_frame *capture;
-	int ret;
-	bool out_streaming, cap_streaming;
-
-	capture = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-	out_streaming = ctx->m2m_ctx->out_q_ctx.q.streaming;
-	cap_streaming = ctx->m2m_ctx->cap_q_ctx.q.streaming;
-
-	/* Check to see if scaling ratio is within supported range */
-	if ((V4L2_TYPE_IS_OUTPUT(type) && cap_streaming) ||
-	    (!V4L2_TYPE_IS_OUTPUT(type) && out_streaming)) {
-		ret = mdp_check_scaling_ratio(&capture->crop.c,
-					      &capture->compose,
-					      capture->rotation,
-					      ctx->curr_param.limit);
-		if (ret) {
-			dev_info(&ctx->mdp_dev->pdev->dev,
-				 "Out of scaling range\n");
-			return ret;
-		}
-	}
-
-	if (!mdp_m2m_ctx_is_state_set(ctx, MDP_VPU_INIT)) {
-		ret = mdp_vpu_get_locked(ctx->mdp_dev);
-		if (ret)
-			return ret;
-
-		ret = mdp_vpu_ctx_init(&ctx->vpu, &ctx->mdp_dev->vpu,
-				       MDP_DEV_M2M);
-		if (ret) {
-			dev_err(&ctx->mdp_dev->pdev->dev,
-				"VPU init failed %d\n", ret);
-			return -EINVAL;
-		}
-		mdp_m2m_ctx_set_state(ctx, MDP_VPU_INIT);
-	}
-
-	return v4l2_m2m_streamon(file, ctx->m2m_ctx, type);
-}
-
 static int mdp_m2m_g_selection(struct file *file, void *fh,
 			       struct v4l2_selection *s)
 {
 	struct mdp_m2m_ctx *ctx = fh_to_ctx(fh);
 	struct mdp_frame *frame;
-	struct device *dev = &ctx->mdp_dev->pdev->dev;
 	bool valid = false;
 
 	if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT)
@@ -394,49 +370,42 @@ static int mdp_m2m_g_selection(struct file *file, void *fh,
 	else if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE)
 		valid = mdp_target_is_compose(s->target);
 
-	if (!valid) {
-		dev_err(dev, "[%s:%d] invalid type:%u target:%u", __func__, ctx->id,
-			s->type, s->target);
+	if (!valid)
 		return -EINVAL;
-	}
 
 	switch (s->target) {
 	case V4L2_SEL_TGT_CROP:
-		if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT) {
-			frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-			s->r = frame->crop.c;
-			return 0;
-		}
-		break;
+		if (s->type != V4L2_BUF_TYPE_VIDEO_OUTPUT)
+			return -EINVAL;
+		frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+		s->r = frame->crop.c;
+		return 0;
 	case V4L2_SEL_TGT_COMPOSE:
-		if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE) {
-			frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-			s->r = frame->compose;
-			return 0;
-		}
-		break;
+		if (s->type != V4L2_BUF_TYPE_VIDEO_CAPTURE)
+			return -EINVAL;
+		frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+		s->r = frame->compose;
+		return 0;
 	case V4L2_SEL_TGT_CROP_DEFAULT:
 	case V4L2_SEL_TGT_CROP_BOUNDS:
-		if (s->type == V4L2_BUF_TYPE_VIDEO_OUTPUT) {
-			frame = ctx_get_frame(ctx, s->type);
-			s->r.left = 0;
-			s->r.top = 0;
-			s->r.width = frame->format.fmt.pix_mp.width;
-			s->r.height = frame->format.fmt.pix_mp.height;
-			return 0;
-		}
-		break;
+		if (s->type != V4L2_BUF_TYPE_VIDEO_OUTPUT)
+			return -EINVAL;
+		frame = ctx_get_frame(ctx, s->type);
+		s->r.left = 0;
+		s->r.top = 0;
+		s->r.width = frame->format.fmt.pix_mp.width;
+		s->r.height = frame->format.fmt.pix_mp.height;
+		return 0;
 	case V4L2_SEL_TGT_COMPOSE_DEFAULT:
 	case V4L2_SEL_TGT_COMPOSE_BOUNDS:
-		if (s->type == V4L2_BUF_TYPE_VIDEO_CAPTURE) {
-			frame = ctx_get_frame(ctx, s->type);
-			s->r.left = 0;
-			s->r.top = 0;
-			s->r.width = frame->format.fmt.pix_mp.width;
-			s->r.height = frame->format.fmt.pix_mp.height;
-			return 0;
-		}
-		break;
+		if (s->type != V4L2_BUF_TYPE_VIDEO_CAPTURE)
+			return -EINVAL;
+		frame = ctx_get_frame(ctx, s->type);
+		s->r.left = 0;
+		s->r.top = 0;
+		s->r.width = frame->format.fmt.pix_mp.width;
+		s->r.height = frame->format.fmt.pix_mp.height;
+		return 0;
 	}
 	return -EINVAL;
 }
@@ -474,10 +443,7 @@ static int mdp_m2m_s_selection(struct file *file, void *fh,
 		capture->compose = r;
 
 	s->r = r;
-	memset(s->reserved, 0, sizeof(s->reserved));
 
-	ctx->frame_count[MDP_M2M_SRC] = 0;
-	ctx->frame_count[MDP_M2M_DST] = 0;
 	return 0;
 }
 
@@ -497,7 +463,7 @@ static const struct v4l2_ioctl_ops mdp_m2m_ioctl_ops = {
 	.vidioc_expbuf			= v4l2_m2m_ioctl_expbuf,
 	.vidioc_dqbuf			= v4l2_m2m_ioctl_dqbuf,
 	.vidioc_create_bufs		= v4l2_m2m_ioctl_create_bufs,
-	.vidioc_streamon		= mdp_m2m_streamon,
+	.vidioc_streamon		= v4l2_m2m_ioctl_streamon,
 	.vidioc_streamoff		= v4l2_m2m_ioctl_streamoff,
 	.vidioc_g_selection		= mdp_m2m_g_selection,
 	.vidioc_s_selection		= mdp_m2m_s_selection,
@@ -543,9 +509,6 @@ static int mdp_m2m_s_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct mdp_m2m_ctx *ctx = ctrl_to_ctx(ctrl);
 	struct mdp_frame *capture;
-
-	if (ctrl->flags & V4L2_CTRL_FLAG_INACTIVE)
-		return 0;
 
 	capture = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 	switch (ctrl->id) {
@@ -598,7 +561,7 @@ static int mdp_m2m_open(struct file *file)
 	struct mdp_m2m_ctx *ctx;
 	struct device *dev = &mdp->pdev->dev;
 	int ret;
-	struct v4l2_format default_format;
+	struct v4l2_format default_format = {};
 
 	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
 	if (!ctx)
@@ -613,7 +576,6 @@ static int mdp_m2m_open(struct file *file)
 	ctx->mdp_dev = mdp;
 
 	v4l2_fh_init(&ctx->fh, vdev);
-	vdev->device_caps = V4L2_CAP_VIDEO_M2M_MPLANE | V4L2_CAP_STREAMING;
 	file->private_data = &ctx->fh;
 	ret = mdp_m2m_ctrls_create(ctx);
 	if (ret)
@@ -642,7 +604,6 @@ static int mdp_m2m_open(struct file *file)
 	mutex_unlock(&mdp->m2m_lock);
 
 	/* Default format */
-	memset(&default_format, 0, sizeof(default_format));
 	default_format.type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
 	default_format.fmt.pix_mp.width = 32;
 	default_format.fmt.pix_mp.height = 32;
@@ -737,7 +698,7 @@ int mdp_m2m_device_register(struct mdp_dev *mdp)
 		goto err_m2m_init;
 	}
 
-	ret = video_register_device(mdp->m2m_vdev, VFL_TYPE_VIDEO, 2);
+	ret = video_register_device(mdp->m2m_vdev, VFL_TYPE_VIDEO, -1);
 	if (ret) {
 		dev_err(dev, "Failed to register video device\n");
 		goto err_video_register;

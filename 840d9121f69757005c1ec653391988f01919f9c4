@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a910e3_2f8c21cd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-tentacruel.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-07-14T07:15:53Z",
+      "side": 1,
+      "message": "mt8186-corsola-krabby.dtsi\n\nTentacruel mostly follows Krabby reference board. It would be clearer to include krabby.dtsi and list the differences here.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "840d9121f69757005c1ec653391988f01919f9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -77,6 +77,7 @@ static void mdp_vpu_ipi_handle_frame_ack(void *data, unsigned int len,
 
 		dev_err(&mdp->pdev->dev, "VPU MDP failure:%d\n", param->state);
 	}
+	ctx->vpu_dev->status = param->state;
 	complete(&ctx->vpu_dev->ipi_acked);
 }
 

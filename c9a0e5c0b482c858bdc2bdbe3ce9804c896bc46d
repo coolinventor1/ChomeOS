@@ -52,6 +52,24 @@
       "parentUuid": "66a5f65e_22310147",
       "revId": "c9a0e5c0b482c858bdc2bdbe3ce9804c896bc46d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1a9cc6_f39e8918",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305548
+      },
+      "writtenOn": "2022-07-14T01:29:58Z",
+      "side": 1,
+      "message": "Hi Drew,\n\nBased on the internal discussion apparently there is some complexity involved in using the protected context interface.\n\nThis (protected context interfaces) was explored mainly for protected 3D rendering and recommended not use as it impacts across the stack (mesa, media driver,browser and i915) at the time for playback.\n\nAdditionally as Juston indicated ,it wont be feasible without impacting other kernel versions. We might have to go through validation in the previous platforms to make it compatible in 5.4 , 5.10 . Even with minigbm modification on 5.15 will possibly need some effort to ensure no new issues might surface as this interface was previously untested on chrome\n\nLet me know if we can go ahead with change and if needed we can track this up on as a separate activity/bug.",
+      "parentUuid": "19bb6e23_84b5b0cf",
+      "revId": "c9a0e5c0b482c858bdc2bdbe3ce9804c896bc46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

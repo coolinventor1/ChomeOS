@@ -16,6 +16,29 @@
       "message": "Hi Allen,\nPlease help to include this CL into MT8186 Corsola ToT - Kernel 5.15.",
       "revId": "3c6b440bfac83341dae0feaae678ec71027dc34f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1718ac8b_3eab17ef",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-tentacruel.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-07-14T08:14:20Z",
+      "side": 1,
+      "message": "you can put this into tentacruel.dts, so you don\u0027t need tentacruel.dtsi. Or is there future boards/skus that will also include this?",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "3c6b440bfac83341dae0feaae678ec71027dc34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

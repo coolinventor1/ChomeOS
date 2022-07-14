@@ -7754,7 +7754,7 @@ static struct ufs_ref_clk ufs_ref_clk_freqs[] = {
 	{0, REF_CLK_FREQ_INVAL},
 };
 
-static enum ufs_ref_clk_freq
+enum ufs_ref_clk_freq
 ufs_get_bref_clk_from_hz(unsigned long freq)
 {
 	int i;

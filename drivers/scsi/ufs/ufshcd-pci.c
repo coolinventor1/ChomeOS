@@ -27,8 +27,9 @@ struct ufs_host {
 };
 
 enum {
-	INTEL_DSM_FNS		=  0,
-	INTEL_DSM_RESET		=  1,
+	INTEL_DSM_FNS			=  0,
+	INTEL_DSM_RESET			=  1,
+	INTEL_DSM_GET_REF_CLK_FREQ	=  2,
 };
 
 struct intel_host {
@@ -327,6 +328,25 @@ static int ufs_intel_device_reset(struct ufs_hba *hba)
 	return 0;
 }
 
+static enum ufs_ref_clk_freq ufs_intel_get_ref_clk_freq(struct ufs_hba *hba)
+{
+	struct intel_host *host = ufshcd_get_variant(hba);
+	u32 freq = 0;
+	int err;
+
+	if (!IS_DSM_FUNCTION_SUPPORTED(host, INTEL_DSM_GET_REF_CLK_FREQ))
+		return REF_CLK_FREQ_INVAL;
+
+	err = intel_dsm(host, hba->dev, INTEL_DSM_GET_REF_CLK_FREQ, &freq);
+	if (err) {
+		dev_err(hba->dev, "%s: DSM error %d result %u\n",
+			__func__, err, freq);
+		return REF_CLK_FREQ_INVAL;
+	}
+
+	return ufs_get_bref_clk_from_hz(freq);
+}
+
 static struct gpio_desc *ufs_intel_get_reset_gpio(struct device *dev)
 {
 	/* GPIO in _DSD has active low setting */
@@ -344,6 +364,7 @@ static int ufs_intel_common_init(struct ufs_hba *hba)
 		return -ENOMEM;
 	ufshcd_set_variant(hba, host);
 	intel_dsm_init(host, hba->dev);
+	hba->dev_ref_clk_freq = ufs_intel_get_ref_clk_freq(hba);
 	if (IS_DSM_FUNCTION_SUPPORTED(host, INTEL_DSM_RESET)) {
 		if (hba->vops->device_reset)
 			hba->caps |= UFSHCD_CAP_DEEPSLEEP;

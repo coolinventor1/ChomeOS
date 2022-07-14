@@ -642,4 +642,6 @@ static inline bool ufs_is_valid_unit_desc_lun(struct ufs_dev_info *dev_info,
 	return lun == UFS_UPIU_RPMB_WLUN || (lun < dev_info->max_lu_supported);
 }
 
+enum ufs_ref_clk_freq ufs_get_bref_clk_from_hz(unsigned long freq);
+
 #endif /* End of Header */

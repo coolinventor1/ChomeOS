@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d0b05a_42b6281d",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-07-14T23:01:57Z",
+      "side": 1,
+      "message": "this is hitting a WARN() in v4l2_ctrl_new_custom()\n\neither this shouldn\u0027t be a MENU control, or it shouldn\u0027t have a non-zero step:\n\n        is_menu \u003d (type \u003d\u003d V4L2_CTRL_TYPE_MENU ||\n                   type \u003d\u003d V4L2_CTRL_TYPE_INTEGER_MENU);\n        if (is_menu)\n                WARN_ON(step);\n                \nhttp://shortn/_QzdFmeV8iX\n\nIs this right? I haven\u0027t done any tests other than to see it squelch the warning:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3763752",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 610,
+        "endChar": 13
+      },
+      "revId": "67c25ac518784bce0435083b9a40c2472ffda784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

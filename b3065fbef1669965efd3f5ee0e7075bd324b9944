@@ -140,6 +140,24 @@
       "parentUuid": "574a8da2_05923dcf",
       "revId": "b3065fbef1669965efd3f5ee0e7075bd324b9944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "623b6690_42a6b7d8",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-14T16:02:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52eba896_f1cd83ef",
+      "revId": "b3065fbef1669965efd3f5ee0e7075bd324b9944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

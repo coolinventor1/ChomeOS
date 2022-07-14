@@ -275,9 +275,9 @@ static bool needs_adjust_managed_page_count(struct virtio_balloon *vb)
 static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 {
 	unsigned num_allocated_pages;
-	unsigned num_pfns;
 	struct page *page;
 	bool out_of_puff = false;
+	int order, i;
 	LIST_HEAD(pages);
 	u64 start;
 
@@ -286,16 +286,29 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 	/* We can only do one array worth at a time. */
 	num = min(num, ARRAY_SIZE(vb->pfns));
 
-	for (num_pfns = 0; num_pfns < num;
-	     num_pfns += VIRTIO_BALLOON_PAGES_PER_PAGE) {
-		struct page *page = balloon_page_alloc();
+	printk("num: %ld, log(num): %d", num, __ilog2_u64(num));
+
+	while(num > 0) {
+		for (order = __ilog2_u64(num);
+			 order >= 0; order--) {
+			printk("try to allocate order %d", order);
+			page = balloon_pages_alloc(order);
+			if (page) {
+				break;
+			}
+		}
 
 		if (!page) {
 			out_of_puff = true;
 			break;
 		}
 
-		balloon_page_push(&pages, page);
+		num -= (1<<order);
+		printk("allocation: %d, log(allocation): %d", (1<<order), __ilog2_u64(1<<order));
+
+		for (i = 0; i < (1<<order); i++) {
+			balloon_page_push(&pages, nth_page(page, i));
+		}
 	}
 
 	mutex_lock(&vb->balloon_lock);
@@ -315,6 +328,7 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 	STEP3_ELAPSED_TIME += ktime_get_boottime_ns() - start;
 
 	num_allocated_pages = vb->num_pfns;
+	printk("sum_allocation: %d, log(sum_allocation): %d", num_allocated_pages, __ilog2_u64(num_allocated_pages));
 	/* Did we get any? */
 	if (vb->num_pfns != 0)
 		tell_host_pfns(vb, vb->inflate_vq);
@@ -385,6 +399,9 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 
 	/* We can only do one array worth at a time. */
 	num = min(num, ARRAY_SIZE(vb->pfns));
+
+	printk("deflate %ld pages", num);
+
 	/* We can't release more pages than taken */
 	num = min(num, (size_t)vb->num_pages);
 
@@ -412,6 +429,9 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 	update_balloon_size(vb);
 	release_pages_balloon(vb, &pages);
 	STEP5_ELAPSED_TIME += ktime_get_boottime_ns() - start;
+
+	printk("----");
+
 	return num_freed_pages;
 }
 

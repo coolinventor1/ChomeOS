@@ -2640,7 +2640,10 @@ int drm_mode_getconnector(struct drm_device *dev, void *data,
 	out_resp->count_encoders = encoders_count;
 
 	out_resp->connector_id = connector->base.id;
-	out_resp->connector_type = connector->connector_type;
+	if (connector->connector_type == DRM_MODE_CONNECTOR_eDP)
+		out_resp->connector_type = DRM_MODE_CONNECTOR_DisplayPort;
+	else
+		out_resp->connector_type = connector->connector_type;
 	out_resp->connector_type_id = connector->connector_type_id;
 
 	is_current_master = drm_is_current_master(file_priv);

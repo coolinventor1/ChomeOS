@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff92c7e_941d1a99",
+        "filename": "sound/soc/codecs/hda.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-14T15:59:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16a26f9d_89c087bc",
+      "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6436d685_35a1ab13",
@@ -178,6 +196,30 @@
       "side": 1,
       "message": "Well, that\u0027s a good question. Frankly, I\u0027m not sure the error-out is even needed here. Will re-check with sound/pci/hda code.",
       "parentUuid": "f36ec258_965c2496",
+      "range": {
+        "startLine": 217,
+        "startChar": 41,
+        "endLine": 217,
+        "endChar": 43
+      },
+      "revId": "47b4104e420810e15ad84833d186746df9c28c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5af0297_d1f1de1f",
+        "filename": "sound/soc/codecs/hda.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-14T15:59:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b312fed2_ea441dc8",
       "range": {
         "startLine": 217,
         "startChar": 41,

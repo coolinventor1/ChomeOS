@@ -16,6 +16,24 @@
       "message": "If we have a case where both `_TRACE_INTEL_AVS_H` and `TRACE_HEADER_MULTI_READ` are defined, will we have a redefinition here? Or we should never encounter such cases?",
       "revId": "0f9c35cc9b635e602c96b5644ac4ee4b54c7bef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ba595e_5bc9b119",
+        "filename": "sound/soc/intel/avs/trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-15T11:18:40Z",
+      "side": 1,
+      "message": "That\u0027s the standard trace declaration procedure. Documentation/trace/tracepoints.rst provides an example and everyone does 1:1 without questioning, really.\n\nGiven what\u0027s written in include/trace/define_trace.h, it seems that it takes part in forcing the trace declarations for specific driver to be re-read by the preprocessor so the old context is not interfering.",
+      "parentUuid": "58a77388_08679cd5",
+      "revId": "0f9c35cc9b635e602c96b5644ac4ee4b54c7bef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

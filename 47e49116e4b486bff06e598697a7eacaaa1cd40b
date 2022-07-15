@@ -16,6 +16,24 @@
       "message": "Suggest adding an error message since this is abnormal",
       "revId": "47e49116e4b486bff06e598697a7eacaaa1cd40b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4824856c_2480351b",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-07-15T04:27:06Z",
+      "side": 1,
+      "message": "Updated, thanks for suggestion.",
+      "parentUuid": "0b5a4605_dbb83b25",
+      "revId": "47e49116e4b486bff06e598697a7eacaaa1cd40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

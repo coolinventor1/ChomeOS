@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5a4605_dbb83b25",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1512777
+      },
+      "writtenOn": "2022-07-15T04:15:59Z",
+      "side": 1,
+      "message": "Suggest adding an error message since this is abnormal",
+      "revId": "47e49116e4b486bff06e598697a7eacaaa1cd40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

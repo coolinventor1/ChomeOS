@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f93852_1510234e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-07-15T20:58:53Z",
+      "side": 1,
+      "message": "LGTM!, for Sean paul -1 due to missing SOB, either remvove Sean Paul with a comment or feel free to edit the commit message from gerrit UI to add your SOB, either way should be OK.",
+      "revId": "9b2a0e3be79419e2f10a15aa8b095015b795e873",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

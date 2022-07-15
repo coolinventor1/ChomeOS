@@ -16,6 +16,24 @@
       "message": "ignore bot, but why are we revering an upstream change?",
       "revId": "574b317130d6370b9e1a713fdef946fc53b7563b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f03d693_deebdcff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546417
+      },
+      "writtenOn": "2022-07-15T05:48:54Z",
+      "side": 1,
+      "message": "With Patchset 9 we have explained the reason for revert and also we have re-added the commit in sequence later in the series.",
+      "parentUuid": "fb8040f9_0ce46658",
+      "revId": "574b317130d6370b9e1a713fdef946fc53b7563b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

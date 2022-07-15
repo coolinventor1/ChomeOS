@@ -16,6 +16,24 @@
       "message": "no backport label",
       "revId": "1efcd4a2a9da77ef2b1c165bf85c7fd80e1a8790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d905cee3_db69d7ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546417
+      },
+      "writtenOn": "2022-07-15T12:03:45Z",
+      "side": 1,
+      "message": "Backport label is removed from Reverted patchlist with patchlist 6",
+      "parentUuid": "d6ddc461_117dfb6e",
+      "revId": "1efcd4a2a9da77ef2b1c165bf85c7fd80e1a8790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

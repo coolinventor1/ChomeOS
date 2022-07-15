@@ -34,6 +34,24 @@
       "parentUuid": "da85cb13_a980059d",
       "revId": "c697ed6f02ce245c7debaeea5b809116761666c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a2b5a3_c3869d05",
+        "filename": "sound/soc/intel/avs/board_selection.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-07-15T11:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4686da6b_49d00511",
+      "revId": "c697ed6f02ce245c7debaeea5b809116761666c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

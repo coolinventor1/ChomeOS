@@ -34,6 +34,24 @@
       "parentUuid": "742cd8c4_d23415d5",
       "revId": "f9107c9d8a1f7b7ca4d2473eada83bf481f7a2ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0bf021_d821b97c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1546417
+      },
+      "writtenOn": "2022-07-15T12:06:23Z",
+      "side": 1,
+      "message": "Addressed the bot comments and have added the below with Patchset 10:\n(cherry picked from commit 8253aa4700b37cef1ca3bbda0d986349357608d3)",
+      "parentUuid": "c92b76da_a889c0ce",
+      "revId": "f9107c9d8a1f7b7ca4d2473eada83bf481f7a2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

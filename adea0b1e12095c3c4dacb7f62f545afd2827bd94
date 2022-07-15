@@ -52,6 +52,24 @@
       "parentUuid": "e604ce6b_039d9cae",
       "revId": "adea0b1e12095c3c4dacb7f62f545afd2827bd94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b585ace_41e4efcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544537
+      },
+      "writtenOn": "2022-07-15T05:21:00Z",
+      "side": 1,
+      "message": "Sorry for late reply.\nBecause our product spec must have @120Hz refresh rate support. The EDID of BOE panel saved @60Hz mode in first block, so only this panel is fixed at @60Hz.\nIt should be a limitaion for current kernel functionality because i915 does not allow ChromeOS to change settings.\n\nWhy we prefer go CHROMIUM instead of UPSTREAM? Because for now, Intel DRRS series are being merged to cros kernel to enable and support refresh rate can be adjusted by ChromeOS or end user in R105. The code base has huge differenet between R104 and R105. Temporary solution uses CHROMIUM should be faster and more simple. That is our reason hope we can get your aggrement.\n\nThanks",
+      "parentUuid": "e968bad7_96818582",
+      "revId": "adea0b1e12095c3c4dacb7f62f545afd2827bd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

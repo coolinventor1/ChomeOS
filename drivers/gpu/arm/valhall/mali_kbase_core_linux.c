@@ -98,6 +98,7 @@
 #include <linux/clk-provider.h>
 #include <linux/delay.h>
 #include <linux/log2.h>
+#include <linux/irq.h>
 
 #include <mali_kbase_config.h>
 
@@ -412,39 +413,26 @@ int assign_irqs(struct kbase_device *kbdev)
 {
 	struct platform_device *pdev;
 	int i;
+	struct irq_desc *desc;
 
 	if (!kbdev)
 		return -ENODEV;
 
 	pdev = to_platform_device(kbdev->dev);
+
 	/* 3 IRQ resources */
 	for (i = 0; i < 3; i++) {
-		struct resource *irq_res;
-		int irqtag;
-
-		irq_res = platform_get_resource(pdev, IORESOURCE_IRQ, i);
-		if (!irq_res) {
+		kbdev->irqs[i].irq = platform_get_irq(pdev, i);
+		if (kbdev->irqs[i].irq < 0) {
 			dev_err(kbdev->dev, "No IRQ resource at index %d\n", i);
-			return -ENOENT;
+			return kbdev->irqs[i].irq;
 		}
-
-#if IS_ENABLED(CONFIG_OF)
-		if (!strncasecmp(irq_res->name, "JOB", 4)) {
-			irqtag = JOB_IRQ_TAG;
-		} else if (!strncasecmp(irq_res->name, "MMU", 4)) {
-			irqtag = MMU_IRQ_TAG;
-		} else if (!strncasecmp(irq_res->name, "GPU", 4)) {
-			irqtag = GPU_IRQ_TAG;
-		} else {
-			dev_err(&pdev->dev, "Invalid irq res name: '%s'\n",
-				irq_res->name);
+		desc = irq_to_desc(kbdev->irqs[i].irq);
+		if (!desc) {
+			dev_err(kbdev->dev, "IRQ desc fail at index %d\n", i);
 			return -EINVAL;
 		}
-#else
-		irqtag = i;
-#endif /* CONFIG_OF */
-		kbdev->irqs[irqtag].irq = irq_res->start;
-		kbdev->irqs[irqtag].flags = irq_res->flags & IRQF_TRIGGER_MASK;
+		kbdev->irqs[i].flags = irqd_get_trigger_type(&desc->irq_data) & IRQF_TRIGGER_MASK;
 	}
 
 	return 0;

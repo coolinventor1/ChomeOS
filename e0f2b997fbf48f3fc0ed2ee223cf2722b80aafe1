@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe7593b_cdedefd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-07-16T01:03:48Z",
+      "side": 1,
+      "message": "Redone patchset, using \u0027repo start \u003cbranchname\u003e\u0027 and \u0027repo upload . --cbr\u0027.",
+      "revId": "e0f2b997fbf48f3fc0ed2ee223cf2722b80aafe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

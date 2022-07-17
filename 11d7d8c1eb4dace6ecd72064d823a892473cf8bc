@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e344af99_28783f6f",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1328,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-17T05:55:14Z",
+      "side": 1,
+      "message": "Rather than this, is is possible to tell the driver to not",
+      "revId": "11d7d8c1eb4dace6ecd72064d823a892473cf8bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

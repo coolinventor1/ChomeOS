@@ -16,6 +16,24 @@
       "message": "It looks to me that this patch and \"CHROMIUM: Input: Inactive slots in input_dev_release_keys()\" as modified by you resolves the issue.\nI will ask Elan to confirm this as well.",
       "revId": "875f6254be5cb9e0b1c0bf9b82d4822d9518aaa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5d5a1c_f123d04d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-07-17T04:38:51Z",
+      "side": 1,
+      "message": "Mind replying with your reviewed-by on the mailing list so I can apply it upstream? And please post your patch upstream as well once you get confirmation from Elan. Thanks!",
+      "parentUuid": "4c525bd1_8ebf2d56",
+      "revId": "875f6254be5cb9e0b1c0bf9b82d4822d9518aaa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

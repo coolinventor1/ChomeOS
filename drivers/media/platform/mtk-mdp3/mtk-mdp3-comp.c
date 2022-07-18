@@ -20,7 +20,8 @@
 
 u32 mdp_comp_alias_id[MDP_COMP_TYPE_COUNT];
 
-static const struct mdp_platform_config *__get_plat_cfg(const struct mdp_comp_ctx *ctx)
+static inline const struct mdp_platform_config *
+__get_plat_cfg(const struct mdp_comp_ctx *ctx)
 {
 	if (!ctx)
 		return NULL;
@@ -649,14 +650,14 @@ static const struct mdp_comp_info mdp_comp_dt_info[MDP_MAX_COMP_COUNT] = {
 	[MDP_COMP_CCORR0]	= {1, 0, 0},
 };
 
-static bool is_dma_capable(const enum mdp_comp_type type)
+static inline bool is_dma_capable(const enum mdp_comp_type type)
 {
 	return (type == MDP_COMP_TYPE_RDMA ||
 		type == MDP_COMP_TYPE_WROT ||
 		type == MDP_COMP_TYPE_WDMA);
 }
 
-static bool is_bypass_gce_event(const enum mdp_comp_type type)
+static inline bool is_bypass_gce_event(const enum mdp_comp_type type)
 {
 	/*
 	 * Subcomponent PATH is only used for the direction of data flow and
@@ -874,7 +875,7 @@ static struct mdp_comp *mdp_comp_create(struct mdp_dev *mdp,
 	mdp->comp[id] = comp;
 	mdp->comp[id]->mdp_dev = mdp;
 
-	dev_info(dev, "%s type:%d alias:%d id:%d base:%#x regs:%p\n",
+	dev_dbg(dev, "%s type:%d alias:%d id:%d base:%#x regs:%p\n",
 		 dev->of_node->name, comp->type, comp->alias_id, id,
 		 (u32)comp->reg_base, comp->regs);
 	return comp;
@@ -897,7 +898,7 @@ static int mdp_comp_sub_create(struct mdp_dev *mdp)
 		if (!of_id)
 			continue;
 		if (!of_device_is_available(node)) {
-			dev_info(dev, "Skipping disabled sub comp. %pOF\n", node);
+			dev_dbg(dev, "Skipping disabled sub comp. %pOF\n", node);
 			continue;
 		}
 
@@ -956,7 +957,7 @@ int mdp_comp_config(struct mdp_dev *mdp)
 			continue;
 
 		if (!of_device_is_available(node)) {
-			dev_info(dev, "Skipping disabled component %pOF\n", node);
+			dev_dbg(dev, "Skipping disabled component %pOF\n", node);
 			continue;
 		}
 

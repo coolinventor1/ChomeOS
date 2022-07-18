@@ -34,6 +34,24 @@
       "parentUuid": "2ee0353a_5b1a98fe",
       "revId": "6b017f4a8703ad28e87d9ed46f27062ed9e21b05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97af9f0c_0b77843f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-07-18T09:24:13Z",
+      "side": 1,
+      "message": "Ack. Guess the reland can wait for it to be upstreamed as skylake devices are not using 5.15 in a near future.",
+      "parentUuid": "bcd5cbe6_e36d0cd4",
+      "revId": "6b017f4a8703ad28e87d9ed46f27062ed9e21b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

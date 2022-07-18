@@ -70,6 +70,24 @@
       "parentUuid": "19bb6e23_84b5b0cf",
       "revId": "c9a0e5c0b482c858bdc2bdbe3ce9804c896bc46d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "728d39a0_b2119ba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-07-18T23:28:30Z",
+      "side": 1,
+      "message": "While we have a plan for Intel to maintain downstream pxp patches for a period of time, adding additional downstream patches outside of the pxp directory is not a good long term strategy. This will be a potential source of conflicts for future backports. Are we sure that we will not need protected contexts down the road? If so, this change could be problematic.\n\nI recommend scoping out the necessary work to make necessary modifications to the downstream pxp patches and/or minigbm to support protected playback across multiple kernel versions. In general, the downstream pxp patches will need to be modified to accommodate upstream changes in newer kernel versions, not the other way around.",
+      "parentUuid": "3f1a9cc6_f39e8918",
+      "revId": "c9a0e5c0b482c858bdc2bdbe3ce9804c896bc46d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

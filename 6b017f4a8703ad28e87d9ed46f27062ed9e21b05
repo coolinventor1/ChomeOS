@@ -16,6 +16,24 @@
       "message": "Hi, do we have a upstream patch later in the chain that address on the same issue?",
       "revId": "6b017f4a8703ad28e87d9ed46f27062ed9e21b05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd5cbe6_e36d0cd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381907
+      },
+      "writtenOn": "2022-07-18T07:23:16Z",
+      "side": 1,
+      "message": "Hi Terry,\n\nThis patch hasnt made into upstream,and we dont have any other patch in upstream which address the issue. This patch is not compatible with upstream code, hence reverting.",
+      "parentUuid": "2ee0353a_5b1a98fe",
+      "revId": "6b017f4a8703ad28e87d9ed46f27062ed9e21b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

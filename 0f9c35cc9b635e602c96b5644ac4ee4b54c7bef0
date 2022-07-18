@@ -34,6 +34,24 @@
       "parentUuid": "58a77388_08679cd5",
       "revId": "0f9c35cc9b635e602c96b5644ac4ee4b54c7bef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05acdf79_70d504fa",
+        "filename": "sound/soc/intel/avs/trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-07-18T05:57:37Z",
+      "side": 1,
+      "message": "Ack. Thanks for answering my (noob) questions.",
+      "parentUuid": "e7ba595e_5bc9b119",
+      "revId": "0f9c35cc9b635e602c96b5644ac4ee4b54c7bef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

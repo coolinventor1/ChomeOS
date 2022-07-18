@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e201f26_2753e70e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-07-18T16:27:21Z",
+      "side": 1,
+      "message": "any thoughts on my \"max98357a\" comment on the upstream post? I\u0027m not sure myself.\n\nAnyway, LGTM",
+      "revId": "686785e0f51bdb5c18dff3078ed9be4c2aaeef6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

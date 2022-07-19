@@ -22,6 +22,30 @@
       },
       "revId": "67c25ac518784bce0435083b9a40c2472ffda784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b85bab9_e8c6cde5",
+        "filename": "drivers/staging/media/hantro/hantro_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2022-07-19T01:54:39Z",
+      "side": 1,
+      "message": "Thanks. I didn\u0027t know this.",
+      "parentUuid": "15d0b05a_42b6281d",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 610,
+        "endChar": 13
+      },
+      "revId": "67c25ac518784bce0435083b9a40c2472ffda784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

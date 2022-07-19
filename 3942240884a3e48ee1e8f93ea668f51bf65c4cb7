@@ -46,6 +46,30 @@
       },
       "revId": "3942240884a3e48ee1e8f93ea668f51bf65c4cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7ea105_4853c08f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-07-19T00:35:21Z",
+      "side": 1,
+      "message": "To give more details -- I updated the kernel on my lazor, verified it was running that kernel with uname -a, and then used youtube to make sure I could stream videos to bluetooth audio output whether I was using wifi or LTE (ATT) for networking.",
+      "parentUuid": "5bb01c58_113639ca",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "3942240884a3e48ee1e8f93ea668f51bf65c4cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

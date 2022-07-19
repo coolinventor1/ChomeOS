@@ -1280,7 +1280,7 @@
 		};
 
 		lvts: lvts@1100b000 {
-			compatible = "mediatek,mt8169-lvts";
+			compatible = "mediatek,mt8186-lvts";
 			#thermal-sensor-cells = <1>;
 			reg = <0 0x1100b000 0 0x1000>;
 			interrupts = <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH 0>;

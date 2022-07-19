@@ -15,6 +15,7 @@
 #include <media/videobuf2-v4l2.h>
 
 #include "mtk_cam-ipi.h"
+#include "mtk_camera-videodev2.h"
 
 #define MAX_PLANE_NUM 3
 #define MAX_SUBSAMPLE_PLANE_NUM 8

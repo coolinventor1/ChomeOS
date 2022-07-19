@@ -25,6 +25,7 @@
 #include "mtk_cam-sv-regs-mt8195.h"
 #endif
 #include "mtk_cam-tg-flash.h"
+#include "mtk_camera-videodev2.h"
 #include "mtk_camera-v4l2-controls.h"
 #include "imgsys/mtk_imgsys-cmdq-ext.h"
 #include "frame_sync_camsys.h"

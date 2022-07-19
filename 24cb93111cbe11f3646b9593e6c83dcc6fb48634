@@ -16,6 +16,24 @@
       "message": "Echoing the upstream reviewer\u0027s comment, will this change make it so a device that currently supports displays about 4K@60 will no longer be able to?",
       "revId": "24cb93111cbe11f3646b9593e6c83dcc6fb48634",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546a1b0a_4e9466f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-07-19T01:05:08Z",
+      "side": 1,
+      "message": "Due to our soc did not support HDMI 2.1 FRL so far. This CL will not allow to support pixel clock above 600MHz on current platform. 4k@60Hz\u0027s pixel clock was 594MHz and this resolution would not be impact by this change.",
+      "parentUuid": "a5098418_7f77edd2",
+      "revId": "24cb93111cbe11f3646b9593e6c83dcc6fb48634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

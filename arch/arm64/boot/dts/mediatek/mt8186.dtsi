@@ -1627,7 +1627,7 @@
 			interrupts = <GIC_SPI 274 IRQ_TYPE_LEVEL_HIGH 0>,
 				     <GIC_SPI 275 IRQ_TYPE_LEVEL_HIGH 0>,
 				     <GIC_SPI 276 IRQ_TYPE_LEVEL_HIGH 0>;
-			interrupt-names = "GPU", "MMU", "JOB";
+			interrupt-names = "gpu", "mmu", "job";
 			clocks = <&topckgen CLK_TOP_MFG>,
 				 <&apmixedsys CLK_APMIXED_MFGPLL>,
 				 <&apmixedsys CLK_APMIXED_MFGPLL>,

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1041b1_58e7989c",
+        "filename": "net/bluetooth/coredump.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-07-19T22:50:24Z",
+      "side": 1,
+      "message": "Refactor this to an inline static and remove the supported flag entirely (no longer useful since you depend on the enabled function call).\n\n```\nstatic bool hci_devcoredump_enabled(struct hci_dev* hdev)\n{\n    return hdev-\u003edump.enabled \u0026\u0026 hdev-\u003edump.enabled(hdev);\n}\n```",
+      "revId": "34b6ba2c3ea9befc291474eb269a42cad9ba9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b27f5d_2b1dbdd1",
+        "filename": "net/bluetooth/coredump.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-07-19T22:50:24Z",
+      "side": 1,
+      "message": "nit: replace with hci_devcoredump_enabled static func mentioned above. Same comment to all instances of this `if` statement",
+      "revId": "34b6ba2c3ea9befc291474eb269a42cad9ba9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

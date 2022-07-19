@@ -10,6 +10,7 @@
 #include <linux/videodev2.h>
 #include <media/videobuf2-core.h>
 #include "mtk-img-ipi.h"
+#include "mtk-mdp3-cmdq.h"
 
 /*
  * MDP native color code
@@ -420,6 +421,8 @@ int mdp_check_scaling_ratio(const struct v4l2_rect *crop,
 	const struct mdp_limit *limit);
 bool mdp_is_framechange(struct mdp_framechange_param *prev,
 			struct mdp_framechange_param *cur);
+void mdp_set_scenario(struct mdp_dev *mdp,
+		      struct img_ipi_frameparam *param);
 void mdp_set_src_config(struct img_input *in,
 			struct mdp_frame *frame, struct vb2_buffer *vb);
 void mdp_set_dst_config(struct img_output *out,

@@ -127,6 +127,32 @@ struct typec_altmode_desc {
 	enum typec_port_data	roles;
 };
 
+/**
+ * for_each_typec_endpoint_of_node - iterate over every Type-C connected endpoint in a device node.
+ * @parent: parent device node containing ports and endpoints
+ * @child: loop variable pointing to the current type-c connected endpoint node
+ *
+ * When breaking out of the loop, of_node_put(child) has to be called manually.
+ */
+#define for_each_typec_endpoint_of_node(parent, child) \
+	for (child = of_graph_get_next_typec_endpoint(parent, NULL); child != NULL; \
+	     child = of_graph_get_next_typec_endpoint(parent, child))
+
+#ifdef CONFIG_OF
+
+struct device_node *of_graph_get_next_typec_endpoint(const struct device_node *parent,
+						     struct device_node *prev);
+
+#else
+
+static inline struct device_node *of_graph_get_next_typec_endpoint(const struct device_node *parent,
+						     struct device_node *prev)
+{
+	return NULL;
+}
+
+#endif /* CONFIG_OF */
+
 void typec_partner_set_pd_revision(struct typec_partner *partner, u16 pd_revision);
 int typec_partner_set_num_altmodes(struct typec_partner *partner, int num_altmodes);
 struct typec_altmode

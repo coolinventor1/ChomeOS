@@ -36,6 +36,8 @@ struct mdp_path_subfrm {
 	((ctx)->comp->ops && (ctx)->comp->ops->op)
 #define call_op(ctx, op, ...) \
 	(has_op(ctx, op) ? (ctx)->comp->ops->op(ctx, ##__VA_ARGS__) : 0)
+#define get_pipe_num(scenario) \
+	((scenario) == MDP_STREAM_TYPE_DUAL_BITBLT ? 2 : 1)
 
 static bool is_output_disabled(const struct img_compparam *param, u32 count)
 {
@@ -485,20 +487,29 @@ static void mdp_auto_release_work(struct work_struct *work)
 	struct mdp_cmdq_cmd *cmd;
 	struct mdp_dev *mdp;
 	int i;
+	bool finalize;
+	u32 mutex_id;
 
 	cmd = container_of(work, struct mdp_cmdq_cmd, auto_release_work);
 	mdp = cmd->mdp;
+	finalize = cmd->finalize;
 
-	i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA0);
-	mtk_mutex_unprepare(mdp->mdp_mutex[mdp->mdp_data->pipe_info[i].mutex_id]);
-	i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA1);
-	if (i >= 0)
-		mtk_mutex_unprepare(mdp->mdp_mutex2[mdp->mdp_data->pipe_info[i].mutex_id]);
+	if (finalize) {
+		i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA0);
+		mutex_id = mdp->mdp_data->pipe_info[i].mutex_id;
+		mtk_mutex_unprepare(mdp->mdp_mutex[mutex_id]);
+		i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA1);
+		if (i >= 0) {
+			mutex_id = mdp->mdp_data->pipe_info[i].mutex_id;
+			mtk_mutex_unprepare(mdp->mdp_mutex2[mutex_id]);
+		}
+	}
 	mdp_comp_clocks_off(&mdp->pdev->dev, cmd->comps,
 			    cmd->num_comps);
-
-	atomic_dec(&mdp->job_count);
-	wake_up(&mdp->callback_wq);
+	if (finalize) {
+		atomic_dec(&mdp->job_count);
+		wake_up(&mdp->callback_wq);
+	}
 
 	mdp_cmdq_pkt_destroy(&cmd->pkt);
 	kfree(cmd->comps);
@@ -525,7 +536,13 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 	mdp = cmd->mdp;
 	dev = &mdp->pdev->dev;
 
-	if (cmd->mdp_ctx)
+	if (cmd->dualpipe)
+		cmd->finalize =
+			(atomic_dec_and_test(&mdp->cmdq_count));
+	else
+		cmd->finalize = true;
+
+	if (cmd->finalize && cmd->mdp_ctx)
 		mdp_m2m_job_finish(cmd->mdp_ctx);
 
 #ifdef MDP_DEBUG
@@ -569,11 +586,13 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 {
-	struct mdp_path *path = NULL;
-	struct mdp_cmdq_cmd *cmd = NULL;
-	struct mdp_comp *comps = NULL;
+	struct mdp_path *paths[MDP_DUAL_PIPE] = {NULL};
+	struct mdp_cmdq_cmd *cmds[MDP_DUAL_PIPE] = {NULL};
+	struct mdp_comp *comps[MDP_DUAL_PIPE] = {NULL};
 	struct device *dev = &mdp->pdev->dev;
-	int i, ret;
+	enum mdp_stream_type scenario = param->param->type;
+	int i, j, ret, mutex_id;
+	s32 inner_id;
 
 	atomic_inc(&mdp->job_count);
 	if (atomic_read(&mdp->suspended)) {
@@ -581,49 +600,61 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		return -ECANCELED;
 	}
 
-	cmd = kzalloc(sizeof(*cmd), GFP_KERNEL);
-	if (!cmd) {
-		ret = -ENOMEM;
-		goto err_cmdq_data;
+	/* Prepare cmdq cmd */
+	for (i = 0; i < get_pipe_num(scenario); i++) {
+		cmds[i] = kzalloc(sizeof(*cmds[i]), GFP_KERNEL);
+		if (!cmds[i]) {
+			ret = -ENOMEM;
+			goto err_cmdq_data;
+		}
 	}
 
-	if (mdp_cmdq_pkt_create(mdp->cmdq_clt, &cmd->pkt, SZ_16K)) {
-		ret = -ENOMEM;
-		goto err_cmdq_data;
+	/* Prepare cmdq pkt */
+	for (i = 0; i < get_pipe_num(scenario); i++) {
+		if (mdp_cmdq_pkt_create(mdp->cmdq_clt[i], &cmds[i]->pkt, SZ_16K)) {
+			ret = -ENOMEM;
+			goto err_cmdq_data;
+		}
 	}
 
-	comps = kcalloc(param->config->num_components, sizeof(*comps),
-			GFP_KERNEL);
-	if (!comps) {
-		ret = -ENOMEM;
-		goto err_cmdq_data;
+	/* Prepare comps info */
+	for (i = 0; i < get_pipe_num(scenario); i++) {
+		comps[i] = kcalloc(param->config[i].num_components,
+				   sizeof(struct mdp_comp), GFP_KERNEL);
+		if (!comps[i]) {
+			ret = -ENOMEM;
+			goto err_cmdq_data;
+		}
 	}
 
-	path = kzalloc(sizeof(*path), GFP_KERNEL);
-	if (!path) {
-		ret = -ENOMEM;
-		goto err_cmdq_data;
+	/* Prepare path info */
+	for (i = 0; i < get_pipe_num(scenario); i++) {
+		paths[i] = kzalloc(sizeof(*paths[i]), GFP_KERNEL);
+		if (!paths[i]) {
+			ret = -ENOMEM;
+			goto err_cmdq_data;
+		}
+		paths[i]->mdp_dev = mdp;
+		paths[i]->config = &param->config[i];
+		paths[i]->param = param->param;
+		for (j = 0; j < param->param->num_outputs; j++) {
+			paths[i]->bounds[j].left = 0;
+			paths[i]->bounds[j].top = 0;
+			paths[i]->bounds[j].width =
+				param->param->outputs[j].buffer.format.width;
+			paths[i]->bounds[j].height =
+				param->param->outputs[j].buffer.format.height;
+			paths[i]->composes[j] = param->composes[j] ?
+				param->composes[j] : &paths[i]->bounds[j];
+		}
+
+		ret = mdp_path_ctx_init(mdp, paths[i]);
+		if (ret) {
+			dev_err(dev, "%s mdp_path_ctx_init error at path %d\n", __func__, i);
+			goto err_cmdq_data;
+		}
 	}
 
-	path->mdp_dev = mdp;
-	path->config = param->config;
-	path->param = param->param;
-	for (i = 0; i < param->param->num_outputs; i++) {
-		path->bounds[i].left = 0;
-		path->bounds[i].top = 0;
-		path->bounds[i].width =
-			param->param->outputs[i].buffer.format.width;
-		path->bounds[i].height =
-			param->param->outputs[i].buffer.format.height;
-		path->composes[i] = param->composes[i] ?
-			param->composes[i] : &path->bounds[i];
-	}
-
-	ret = mdp_path_ctx_init(mdp, path);
-	if (ret) {
-		dev_err(dev, "mdp_path_ctx_init error\n");
-		goto err_cmdq_data;
-	}
 	i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA0);
 	mtk_mutex_prepare(mdp->mdp_mutex[mdp->mdp_data->pipe_info[i].mutex_id]);
 	i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA1);
@@ -631,69 +662,95 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		mtk_mutex_prepare(mdp->mdp_mutex2[mdp->mdp_data->pipe_info[i].mutex_id]);
 
 	if (mdp->mdp_data->mdp_cfg->mdp_version_8195) {
-		ret = mdp_hyfbc_config(mdp, cmd, path, param);
+		ret = mdp_hyfbc_config(mdp, cmds[0], paths[0], param);
 		if (ret)
 			goto err_cmdq_data;
 	}
 
-	ret = mdp_path_config(mdp, cmd, path);
-	if (ret) {
-		dev_err(dev, "mdp_path_config error\n");
-		goto err_cmdq_data;
+	/* Prepare cmdq callback info */
+	for (i = 0; i < get_pipe_num(scenario); i++) {
+		ret = mdp_path_config(mdp, cmds[i], paths[i]);
+		if (ret) {
+			dev_err(dev, "path %d mdp_path_config error\n", i);
+			goto err_cmdq_data;
+		}
+		cmdq_pkt_finalize(&cmds[i]->pkt);
+
+		for (j = 0; j < param->config[i].num_components; j++) {
+			inner_id = paths[i]->config->components[j].type;
+			if (is_dummy_engine(mdp, inner_id))
+				continue;
+
+			memcpy(&comps[i][j], paths[i]->comps[j].comp,
+			       sizeof(struct mdp_comp));
+		}
+
+		mdp->cmdq_clt[i]->client.rx_callback = mdp_handle_cmdq_callback;
+		cmds[i]->mdp = mdp;
+		cmds[i]->user_cmdq_cb = param->cmdq_cb;
+		cmds[i]->user_cb_data = param->cb_data;
+		cmds[i]->comps = comps[i];
+		cmds[i]->num_comps = param->config[i].num_components;
+		cmds[i]->mdp_ctx = param->mdp_ctx;
+		cmds[i]->dualpipe = (get_pipe_num(scenario) > 1);
+
+		ret = mdp_comp_clocks_on(&mdp->pdev->dev,
+					 cmds[i]->comps,
+					 cmds[i]->num_comps);
+		if (ret) {
+			dev_err(dev, "comp %d failed to enable clock!\n", ret);
+			goto err_clock_off;
+		}
+        }
+
+	if (atomic_read(&mdp->cmdq_count))
+		dev_dbg(dev, "%s: Warning: cmdq_count:%d !\n", __func__,
+			atomic_read(&mdp->cmdq_count));
+	atomic_set(&mdp->cmdq_count, get_pipe_num(scenario));
+
+	/* Flush cmdq */
+	for (i = 0; i < get_pipe_num(scenario); i++) {
+		dma_sync_single_for_device(mdp->cmdq_clt[i]->chan->mbox->dev,
+					   cmds[i]->pkt.pa_base,
+					   cmds[i]->pkt.cmd_buf_size,
+					   DMA_TO_DEVICE);
+		ret = mbox_send_message(mdp->cmdq_clt[i]->chan, &cmds[i]->pkt);
+		if (ret < 0) {
+			dev_err(dev, "mbox send message fail %d!\n", ret);
+			goto err_clock_off;
+		}
+		mbox_client_txdone(mdp->cmdq_clt[i]->chan, 0);
+		kfree(paths[i]);
 	}
-	cmdq_pkt_finalize(&cmd->pkt);
-
-	for (i = 0; i < param->config->num_components; i++) {
-		if (is_dummy_engine(mdp, path->config->components[i].type))
-			continue;
-
-		memcpy(&comps[i], path->comps[i].comp,
-		       sizeof(struct mdp_comp));
-	}
-
-	mdp->cmdq_clt->client.rx_callback = mdp_handle_cmdq_callback;
-	cmd->mdp = mdp;
-	cmd->user_cmdq_cb = param->cmdq_cb;
-	cmd->user_cb_data = param->cb_data;
-	cmd->comps = comps;
-	cmd->num_comps = param->config->num_components;
-	cmd->mdp_ctx = param->mdp_ctx;
-
-	ret = mdp_comp_clocks_on(&mdp->pdev->dev, cmd->comps, cmd->num_comps);
-	if (ret) {
-		dev_err(dev, "comp %d failed to enable clock!\n", ret);
-		goto err_clock_off;
-	}
-
-	dma_sync_single_for_device(mdp->cmdq_clt->chan->mbox->dev,
-				   cmd->pkt.pa_base, cmd->pkt.cmd_buf_size,
-				   DMA_TO_DEVICE);
-	ret = mbox_send_message(mdp->cmdq_clt->chan, &cmd->pkt);
-	if (ret < 0) {
-		dev_err(dev, "mbox send message fail %d!\n", ret);
-		goto err_clock_off;
-	}
-	mbox_client_txdone(mdp->cmdq_clt->chan, 0);
-
-	kfree(path);
 	return 0;
 
 err_clock_off:
 	i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA0);
-	mtk_mutex_unprepare(mdp->mdp_mutex[mdp->mdp_data->pipe_info[i].mutex_id]);
+	mutex_id = mdp->mdp_data->pipe_info[i].mutex_id;
+	mtk_mutex_unprepare(mdp->mdp_mutex[mutex_id]);
 	i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA1);
-	if (i >= 0)
-		mtk_mutex_unprepare(mdp->mdp_mutex2[mdp->mdp_data->pipe_info[i].mutex_id]);
-	mdp_comp_clocks_off(&mdp->pdev->dev, cmd->comps,
-			    cmd->num_comps);
+	if (i >= 0) {
+		mutex_id = mdp->mdp_data->pipe_info[i].mutex_id;
+		mtk_mutex_unprepare(mdp->mdp_mutex2[mutex_id]);
+	}
+
+	for (i = 0; i < get_pipe_num(scenario); i++) {
+		mdp_comp_clocks_off(&mdp->pdev->dev, cmds[i]->comps,
+				    cmds[i]->num_comps);
+	}
 err_cmdq_data:
-	kfree(path);
+	for (i = 0; i < get_pipe_num(scenario); i++) {
+		kfree(paths[i]);
+	}
+	atomic_set(&mdp->cmdq_count, 0);
 	atomic_dec(&mdp->job_count);
 	wake_up(&mdp->callback_wq);
-	if (cmd->pkt.buf_size > 0)
-		mdp_cmdq_pkt_destroy(&cmd->pkt);
-	kfree(comps);
-	kfree(cmd);
+	for (i = 0; i < get_pipe_num(scenario); i++) {
+		if (cmds[i]->pkt.buf_size > 0)
+			mdp_cmdq_pkt_destroy(&cmds[i]->pkt);
+		kfree(comps[i]);
+		kfree(cmds[i]);
+	}
 	return ret;
 }
 EXPORT_SYMBOL_GPL(mdp_cmdq_send);

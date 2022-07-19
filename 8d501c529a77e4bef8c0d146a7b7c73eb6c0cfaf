@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b89b89e_1276a749",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-07-19T10:21:54Z",
+      "side": 1,
+      "message": "Will modify the patch accordingly ",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70ca38d0_cd3a6d70",
@@ -14,6 +31,24 @@
       "writtenOn": "2022-07-12T04:15:31Z",
       "side": 1,
       "message": "A little confusion here -- I thought we wanted offloaded codecs here (i.e. c-\u003etransport !\u003d 0x01)... Shouldn\u0027t we continue if transport \u003d\u003d 0x01?",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aed6f25_8cec062f",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8627,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-07-19T10:21:54Z",
+      "side": 1,
+      "message": "Actually, driver shall read the local supported codecs using BT SIG HCI command and its capabilities from the controller which is stored during the driver initialization. \n\nPlease refer to the below section from the BT core specification \nBLUETOOTH CORE SPECIFICATION Version 5.3 | Vol 4, Part E page 2125 | 7.4.8 Read Local Supported Codecs command\nBLUETOOTH CORE SPECIFICATION Version 5.3 | Vol 4, Part E page 2130 | BLUETOOTH CORE SPECIFICATION Version 5.3 | Vol 4, Part E page 2130\n\nAs per the specification the \"Logical_Transport_Type\" parameter value 0x00 and 0x01 denotes BR/EDR ACL and BR/EDR SCO or eSCO respectively. To be more specific \"0x01\" to be used here to fetch the codec capabitlies.",
+      "parentUuid": "70ca38d0_cd3a6d70",
       "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -55,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1693f97c_7198faf3",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8671,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-07-19T10:21:54Z",
+      "side": 1,
+      "message": "I had short discuss with Luiz on these changes; Intel recommends 2 approach\n1. As all the offload/local supported codec and its capabilities shall be fetched using BT SIG HCI commands as mentioned above. Why don\u0027t FLOSS send the BT SIG HCI commands through HCI user mode channel to fetch all the codec details. - This approach shall not introduce any new code in the Kernel and recommended by Open source as well.\n\n2. MGMT socket IOCTL interface shall be used to fetch the offload codec details. - This approach shall introduce code in the kernel to handle the IOCTL on MGMT socket.",
+      "parentUuid": "c7490e66_f4a54ac5",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1d3b33b_580d0b77",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 1
@@ -66,6 +119,24 @@
       "writtenOn": "2022-07-12T04:15:31Z",
       "side": 1,
       "message": "What does codec negotiation use to identify a codec? Is it a string? We should add that to the data structure here and on the Floss side.",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8045948_7f25b820",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8682,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-07-19T10:21:54Z",
+      "side": 1,
+      "message": "Codec ID shall be used to identify the codec. \n\nPlease refer to the Assigned number document - https://btprodspecificationrefs.blob.core.windows.net/assigned-numbers/Assigned%20Number%20Types/Host%20Controller%20Interface.pdf",
+      "parentUuid": "b1d3b33b_580d0b77",
       "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c585bef_974e4e99",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8686,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-07-19T10:21:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52dd0056_72e7e37d",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aa09be0_bce02a57",
@@ -100,6 +189,24 @@
       "writtenOn": "2022-07-12T04:15:31Z",
       "side": 1,
       "message": "This check probably needs to exist outside the `list_for_each_entry` -- we shouldn\u0027t even be doing the inner loop if we don\u0027t support `get_data_path_id`.",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d060217c_e190e516",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8689,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-07-19T10:21:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0aa09be0_bce02a57",
       "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

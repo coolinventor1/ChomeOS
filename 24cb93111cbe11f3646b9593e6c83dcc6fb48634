@@ -34,6 +34,24 @@
       "parentUuid": "a5098418_7f77edd2",
       "revId": "24cb93111cbe11f3646b9593e6c83dcc6fb48634",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2273759_3b497743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-07-19T22:10:38Z",
+      "side": 1,
+      "message": "I still echo the same concerns as before about this ending up being a regression from the user\u0027s point of view. I would feel better about bringing this in FROMGIT after it\u0027s been reviewed and accepted upstream. Let\u0027s move the upstream review along before landing this here.",
+      "parentUuid": "546a1b0a_4e9466f2",
+      "revId": "24cb93111cbe11f3646b9593e6c83dcc6fb48634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

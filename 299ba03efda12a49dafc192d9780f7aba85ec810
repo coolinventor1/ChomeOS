@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "055dc36a_dcee1d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-07-19T22:44:29Z",
+      "side": 1,
+      "message": "With this description, I think you should also be modifying `dev_coredumpm` to abort the coredump when it is disabled on the device.\n\nThe condition here should be changed: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/next/drivers/base/devcoredump.c;l\u003d262?q\u003ddevcoredump.c\n\n```\nif (devcd_disabled || !dev-\u003eenable_coredump)\n    goto free;\n```",
+      "revId": "299ba03efda12a49dafc192d9780f7aba85ec810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

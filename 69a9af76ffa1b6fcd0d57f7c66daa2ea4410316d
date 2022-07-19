@@ -16,6 +16,23 @@
       "message": "Added groeck@ patch on missing array termination",
       "revId": "69a9af76ffa1b6fcd0d57f7c66daa2ea4410316d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb21337_9b38c915",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-19T14:55:43Z",
+      "side": 1,
+      "message": "Did you upload the CLs in this merge individually into Gerrit ?\n",
+      "revId": "69a9af76ffa1b6fcd0d57f7c66daa2ea4410316d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

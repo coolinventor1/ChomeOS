@@ -3,7 +3,7 @@ VERSION = 5
 PATCHLEVEL = 4
 SUBLEVEL = 206
 EXTRAVERSION =
-NAME = Kleptomaniac Octopus
+NAME = Testing Tester zzz
 
 # *DOCUMENTATION*
 # To see a list of typical targets execute "make help"

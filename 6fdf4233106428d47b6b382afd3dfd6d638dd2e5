@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bd4f1f_779d5ab6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2022-07-20T00:39:59Z",
+      "side": 1,
+      "message": "I imagine this will need a corresponding change to [cros-kernel2.eclass](https://source.chromium.org/chromium/chromiumos/overlays/chromiumos-overlay/+/main:eclass/cros-kernel2.eclass;l\u003d1405-1408;drc\u003da3bb8d691d02eb1a4b870b632b3160a45c4e131c) modifying the builtin GuC FW accordingly.",
+      "revId": "6fdf4233106428d47b6b382afd3dfd6d638dd2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

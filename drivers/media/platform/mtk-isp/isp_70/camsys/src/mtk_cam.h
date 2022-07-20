@@ -783,6 +783,9 @@ int mtk_cam_req_save_link_change(struct mtk_raw_pipeline *pipe,
 int mtk_cam_req_save_raw_vfmts(struct mtk_raw_pipeline *pipe,
 			       struct mtk_cam_request *cam_req,
 			       struct mtk_cam_request_stream_data *s_data);
+int mtk_cam_req_save_raw_vsels(struct mtk_raw_pipeline *pipe,
+			       struct mtk_cam_request *cam_req,
+			       struct mtk_cam_request_stream_data *s_data);
 struct mtk_cam_request *mtk_cam_get_req(struct mtk_cam_ctx *ctx,
 					unsigned int frame_seq_no);
 void mtk_cam_req_update_seq(struct mtk_cam_ctx *ctx, struct mtk_cam_request *req,

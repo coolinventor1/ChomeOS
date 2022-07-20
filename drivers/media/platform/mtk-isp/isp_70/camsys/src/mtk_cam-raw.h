@@ -280,6 +280,7 @@ struct mtk_raw_pipeline {
 	unsigned int req_vfmt_update;
 	unsigned int req_pfmt_update;
 	unsigned int req_psel_update;
+	unsigned int req_vsel_update;
 	struct v4l2_subdev_selection req_psel[MTK_RAW_PIPELINE_PADS_NUM];
 };
 

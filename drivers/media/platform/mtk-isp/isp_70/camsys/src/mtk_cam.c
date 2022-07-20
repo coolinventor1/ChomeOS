@@ -3535,9 +3535,6 @@ int mtk_cam_req_save_raw_vfmts(struct mtk_raw_pipeline *pipe,
 	struct mtk_cam_video_device *node;
 	struct v4l2_format *vfmt;
 
-	if (!pipe->req_vfmt_update)
-		return 0;
-
 	for (i = MTK_RAW_SINK_NUM + 1; i < MTK_RAW_META_OUT_BEGIN; i++) {
 		if (!(pipe->req_vfmt_update & 1 << i))
 			continue;
@@ -3549,6 +3546,41 @@ int mtk_cam_req_save_raw_vfmts(struct mtk_raw_pipeline *pipe,
 	}
 
 	pipe->req_vfmt_update = 0;
+
+	return 0;
+}
+
+int mtk_cam_req_save_raw_vsels(struct mtk_raw_pipeline *pipe,
+			       struct mtk_cam_request *cam_req,
+			       struct mtk_cam_request_stream_data *s_data)
+{
+	struct mtk_cam_video_device *node;
+	struct v4l2_selection *s;
+	int i;
+
+	s_data->vdev_selection_update = pipe->req_vsel_update;
+
+	/* force update format to every video device before re-streamon */
+	for (i = MTK_RAW_SINK_NUM + 1; i < MTK_RAW_META_OUT_BEGIN; i++) {
+		node = &pipe->vdev_nodes[i - MTK_RAW_SINK_NUM];
+		s = mtk_cam_s_data_get_vsel(s_data, node->desc.id);
+		if (!s) {
+			dev_info(pipe->subdev.v4l2_dev->dev,
+				 "%s:%s:%s:%s: can't find the vsel field to save\n",
+				 __func__, pipe->subdev.name,
+				 cam_req->req.debug_str, node->desc.name);
+			continue;
+		}
+
+		*s = node->pending_crop;
+		if (s_data->vdev_selection_update & (1 << node->desc.id))
+			dev_dbg(pipe->subdev.v4l2_dev->dev,
+				"%s:%s:%s:%s: update selection (%d,%d,%d,%d)\n",
+				__func__, pipe->subdev.name,
+				cam_req->req.debug_str, node->desc.name,
+				s->r.left, s->r.top,
+				s->r.width, s->r.height);
+	}
 
 	return 0;
 }
@@ -3600,6 +3632,7 @@ static void mtk_cam_req_queue(struct media_request *req)
 		if (cam_req->pipe_used & 1 << i) {
 			raw_pipeline = &cam->raw.pipelines[i - MTKCAM_SUBDEV_RAW_0];
 			s_data = mtk_cam_req_get_s_data_no_chk(cam_req, i, 0);
+			mtk_cam_req_save_raw_vsels(raw_pipeline, cam_req, s_data);
 			mtk_cam_req_save_raw_psel(raw_pipeline, cam_req, s_data);
 		}
 	}

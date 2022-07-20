@@ -559,6 +559,10 @@ void kvm_ioapic_update_eoi(struct kvm_vcpu *vcpu, int vector, int trigger_mode)
 
 		if (ent->fields.vector != vector)
 			continue;
+		if (!kvm_apic_match_dest(vcpu, NULL, APIC_DEST_NOSHORT,
+					 ent->fields.dest_id,
+					 kvm_lapic_irq_dest_mode(!!ent->fields.dest_mode)))
+			continue;
 		kvm_ioapic_update_eoi_one(vcpu, ioapic, trigger_mode, i);
 	}
 	spin_unlock(&ioapic->lock);

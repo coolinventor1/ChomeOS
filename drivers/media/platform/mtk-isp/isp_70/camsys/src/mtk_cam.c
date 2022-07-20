@@ -3564,6 +3564,86 @@ static void mtk_cam_req_queue(struct media_request *req)
 	mutex_unlock(&cam->queue_lock);
 }
 
+
+/* to save the link change information in request */
+static int mtk_cam_collect_link_change(struct mtk_raw_pipeline *pipe,
+				       struct v4l2_subdev *req_sensor_new,
+				       struct v4l2_subdev *req_seninf_old,
+				       struct v4l2_subdev *req_seninf_new)
+{
+	char warn_desc[48];
+
+	snprintf(warn_desc, 48, "prev: sensor_new(%p)/seninf_old(%p)/seninf_new(%p)",
+		 pipe->subdev.name, pipe->req_sensor_new,
+		 pipe->req_seninf_old, pipe->req_seninf_new);
+
+	if (!pipe->req_sensor_new || !pipe->req_seninf_old || !pipe->req_seninf_new) {
+		dev_info(pipe->subdev.v4l2_dev->dev,
+			 "%s:%s:the prev link change has not been queued. %s\n",
+			 __func__, pipe->subdev.name, warn_desc);
+#if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
+		aee_kernel_warning_api(__FILE__, __LINE__, DB_OPT_DEFAULT,
+				       "the prev link change has not been queued",
+				       warn_desc);
+#else
+		WARN_ON(1);
+#endif
+		return -EINVAL;
+	}
+
+	pipe->req_sensor_new = req_sensor_new;
+	pipe->req_seninf_old = req_seninf_old;
+	pipe->req_seninf_new = req_seninf_new;
+
+	return 0;
+}
+
+int mtk_cam_req_save_link_change(struct mtk_raw_pipeline *pipe,
+				 struct mtk_cam_request *cam_req,
+				 struct mtk_cam_request_stream_data *s_data) {
+	char warn_desc[48];
+
+	if (pipe->req_sensor_new || pipe->req_seninf_old || pipe->req_seninf_new) {
+		if (pipe->req_sensor_new && pipe->req_seninf_old && pipe->req_seninf_new) {
+			s_data->seninf_old = pipe->req_seninf_old;
+			s_data->seninf_new = pipe->req_seninf_new;
+			s_data->sensor = pipe->req_sensor_new;
+			cam_req->ctx_link_update |= 1 << pipe->id;
+			dev_info(pipe->subdev.v4l2_dev->dev,
+				 "%s:%s:%s: queued link setup: senor_n:%s,seninf_n:%s), seninf_o:%s\n",
+				 __func__, pipe->subdev.name, cam_req->req.debug_str,
+				 s_data->sensor, s_data->seninf_old->name,
+				 s_data->seninf_new->name);
+			/* clear the setting after it is alrady saved in request */
+			pipe->req_sensor_new = NULL;
+			pipe->req_seninf_old = NULL;
+			pipe->req_seninf_new = NULL;
+
+			return 0;
+		} else {
+			snprintf(warn_desc, 48,
+				 "%s:%s:param's can't be null:sensor_n(%p)/seninf_o(%p)/seninf_n(%p)",
+				 pipe->subdev.name, cam_req->req.debug_str,
+				 pipe->req_sensor_new, pipe->req_seninf_old,
+				 pipe->req_seninf_new);
+			dev_info(pipe->subdev.v4l2_dev->dev,
+				 "%s:%s\n", __func__, warn_desc);
+#if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
+			aee_kernel_warning_api(__FILE__, __LINE__, DB_OPT_DEFAULT,
+					       "invalid link setup param",
+					       warn_desc);
+#else
+			WARN_ON(1);
+#endif
+			return -EINVAL;
+		}
+
+	}
+	/* not link setup need to be handled*/
+	return 0;
+
+}
+
 static int mtk_cam_link_notify(struct media_link *link, u32 flags,
 							unsigned int notification)
 {
@@ -3572,10 +3652,8 @@ static int mtk_cam_link_notify(struct media_link *link, u32 flags,
 	struct v4l2_subdev *subdev;
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_device *cam;
-	int request_fd = link->request_fd;
-	struct media_request *req;
-	struct mtk_cam_request *cam_req;
-	struct mtk_cam_request_stream_data *stream_data;
+	struct mtk_raw_pipeline *pipe;
+	struct v4l2_subdev *req_sensor_new, *req_seninf_old, *req_seninf_new;
 
 	if (source->function != MEDIA_ENT_F_VID_IF_BRIDGE ||
 		notification != MEDIA_DEV_NOTIFY_POST_LINK_CH)
@@ -3588,24 +3666,14 @@ static int mtk_cam_link_notify(struct media_link *link, u32 flags,
 	if (!ctx || !ctx->streaming || !(flags & MEDIA_LNK_FL_ENABLED))
 		return v4l2_pipeline_link_notify(link, flags, notification);
 
-	req = media_request_get_by_fd(&cam->media_dev, request_fd);
-	if (IS_ERR(req)) {
-		dev_info(cam->dev, "%s:req fd(%d) is invalid\n", __func__, request_fd);
-		return v4l2_pipeline_link_notify(link, flags, notification);
-	}
+	pipe = container_of(subdev, struct mtk_raw_pipeline, subdev);
+	req_seninf_old = ctx->seninf;
+	req_seninf_new = media_entity_to_v4l2_subdev(source);
+	req_sensor_new = mtk_cam_find_sensor(ctx, &req_seninf_new->entity);
+	mtk_cam_collect_link_change(pipe, req_sensor_new, req_seninf_old, req_seninf_new);
 
-	cam_req = to_mtk_cam_req(req);
-	stream_data = mtk_cam_req_get_s_data_no_chk(cam_req, ctx->stream_id, 0);
-	stream_data->seninf_old = ctx->seninf;
-	stream_data->seninf_new = media_entity_to_v4l2_subdev(source);
-	stream_data->sensor = mtk_cam_find_sensor(ctx, &stream_data->seninf_new->entity);
-	cam_req->ctx_link_update |= 1 << ctx->stream_id;
-	media_request_put(req);
-
-	dev_dbg(cam->dev, "link_change ctx:%d, req:%s, old seninf:%s, new seninf:%s\n",
-		ctx->stream_id, req->debug_str,
-		stream_data->seninf_old->name,
-		stream_data->seninf_new->name);
+	dev_dbg(cam->dev, "link_change ctx:%d, old seninf:%s, new seninf:%s\n",
+		ctx->stream_id, req_seninf_old,	req_seninf_new);
 
 	return v4l2_pipeline_link_notify(link, flags, notification);
 }

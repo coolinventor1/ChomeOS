@@ -233,8 +233,16 @@ struct mtk_raw_pad_config {
  *		     to avoid the CTRL value change tming issue.
  * @feature_active: The active feature during streaming. It can't be changed
  *		    during streaming and can only be used after streaming on.
- *
+ * @req_seninf_old: It is used to keep the request-based link setup parameters.
+ *		    The req_seninf_old stores the original seninf in mtk_cam_link_notify()
+ *		    and it should be clean (set to NULL) after mtk_cam_req_queue()
+ *		    is called.
+ * @req_seninf_new: It is used to keep the request-based link setup parameters.
+ *		    The req_seninf_new stores the original seninf in mtk_cam_link_notify()
+ *		    and it should be clean (set to NULL) after mtk_cam_req_queue()
+ *		    is called.
  */
+
 struct mtk_raw_pipeline {
 	unsigned int id;
 	struct v4l2_subdev subdev;
@@ -266,6 +274,9 @@ struct mtk_raw_pipeline {
 	/* pde module */
 	struct mtk_raw_pde_config pde_config;
 	s64 hw_mode;
+	struct v4l2_subdev *req_sensor_new;
+	struct v4l2_subdev *req_seninf_old;
+	struct v4l2_subdev *req_seninf_new;
 };
 
 struct mtk_raw_device {

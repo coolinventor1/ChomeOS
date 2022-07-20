@@ -589,12 +589,17 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	struct mtkcam_ipi_meta_input *meta_in;
 	struct mtkcam_ipi_meta_output *meta_out;
 	struct mtk_camsv_frame_params *sv_frame_params;
+	struct mtk_raw_pipeline *raw_pipline;
 
 	dma_port = node->desc.dma_port;
 	pipe_id = node->uid.pipe_id;
 	req_stream_data = mtk_cam_req_get_s_data(req, pipe_id, 0);
 	frame_param = &req_stream_data->frame_params;
 	sv_frame_params = &req_stream_data->sv_frame_params;
+	raw_pipline = mtk_cam_dev_get_raw_pipeline(cam, pipe_id);
+	if (raw_pipline)
+		mtk_cam_req_save_link_change(raw_pipline, req,
+					     req_stream_data);
 	mtk_cam_s_data_set_vbuf(req_stream_data, buf, node->desc.id);
 
 	/* update buffer internal address */

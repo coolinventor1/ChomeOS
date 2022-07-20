@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7183e17f_0a88e819",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-07-20T18:11:18Z",
+      "side": 1,
+      "message": "Should this be \u0027HACK\u0027 or \u0027CHROMIUM: HACK\u0027 to indicate that this is a temporary solution?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "b70829ea4a458d8fd36f21a23a770e380c1cfc18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6edc988_f95fbc23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-07-20T18:11:18Z",
+      "side": 1,
+      "message": "Usually this should be two patches, one for the .dtsi and one for the codec. Since this is a temporary solution I guess it\u0027s ok to have a single (small) patch.\n",
+      "revId": "b70829ea4a458d8fd36f21a23a770e380c1cfc18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "546a1b0a_4e9466f2",
       "revId": "24cb93111cbe11f3646b9593e6c83dcc6fb48634",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d14b51f_5e006e72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-07-20T02:15:31Z",
+      "side": 1,
+      "message": "Let me try to push upstream team to review or give more comment on this patch. Thanks!",
+      "parentUuid": "d2273759_3b497743",
+      "revId": "24cb93111cbe11f3646b9593e6c83dcc6fb48634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

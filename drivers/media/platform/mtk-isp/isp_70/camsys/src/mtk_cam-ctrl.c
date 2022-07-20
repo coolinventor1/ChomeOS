@@ -4237,7 +4237,6 @@ int mtk_camsys_ctrl_start(struct mtk_cam_ctx *ctx)
 
 	if (ctx->used_raw_num) {
 		fi.pad = 0;
-		fi.which = V4L2_SUBDEV_FORMAT_ACTIVE;
 		v4l2_subdev_call(ctx->sensor, video, g_frame_interval, &fi);
 		fps_factor = (fi.interval.numerator > 0) ?
 				(fi.interval.denominator / fi.interval.numerator / 30) : 1;
@@ -4298,7 +4297,6 @@ void mtk_camsys_ctrl_update(struct mtk_cam_ctx *ctx)
 
 	if (ctx->used_raw_num) {
 		fi.pad = 0;
-		fi.which = V4L2_SUBDEV_FORMAT_ACTIVE;
 		v4l2_subdev_call(ctx->sensor, video, g_frame_interval, &fi);
 		fps_factor = (fi.interval.numerator > 0) ?
 				(fi.interval.denominator / fi.interval.numerator / 30) : 1;

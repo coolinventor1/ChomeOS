@@ -757,10 +757,7 @@ static int imgsensor_get_frame_interval(struct v4l2_subdev *sd,
 	mutex_lock(&ctx->mutex);
 	fi->interval.numerator = 10;
 
-	if (fi->which == V4L2_SUBDEV_FORMAT_TRY)
-		fi->interval.denominator = ctx->try_format_mode->max_framerate;
-	else
-		fi->interval.denominator = ctx->cur_mode->max_framerate;
+	fi->interval.denominator = ctx->cur_mode->max_framerate;
 
 	mutex_unlock(&ctx->mutex);
 

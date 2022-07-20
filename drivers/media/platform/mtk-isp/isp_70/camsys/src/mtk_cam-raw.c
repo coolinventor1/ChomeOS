@@ -3919,6 +3919,10 @@ mtk_cam_get_link_enabled_raw(struct v4l2_subdev *seninf)
 	return NULL;
 }
 
+/**
+ * We didn't support request-based mtk_raw_s_frame_interval, please
+ * use V4L2_CID_MTK_CAM_RAW_RESOURCE_CALC if needed.
+ */
 static int
 mtk_raw_s_frame_interval(struct v4l2_subdev *sd,
 			 struct v4l2_subdev_frame_interval *interval)
@@ -3927,19 +3931,11 @@ mtk_raw_s_frame_interval(struct v4l2_subdev *sd,
 		container_of(sd, struct mtk_raw_pipeline, subdev);
 	struct mtk_raw *raw = pipe->raw;
 
-	if (interval->which == V4L2_SUBDEV_FORMAT_TRY) {
-		dev_dbg(raw->cam_dev, "%s:pipe(%d):try res: fps = %d/%d",
-			__func__, pipe->id,
-			interval->interval.numerator,
-			interval->interval.denominator);
-		pipe->try_res_config.interval = interval->interval;
-	} else {
-		dev_dbg(raw->cam_dev, "%s:pipe(%d):current res: fps = %d/%d",
-			__func__, pipe->id,
-			interval->interval.numerator,
-			interval->interval.denominator);
-		pipe->res_config.interval = interval->interval;
-	}
+	dev_dbg(raw->cam_dev, "%s:pipe(%d):current res: fps = %d/%d",
+		__func__, pipe->id,
+		interval->interval.numerator,
+		interval->interval.denominator);
+	pipe->res_config.interval = interval->interval;
 
 	return 0;
 }

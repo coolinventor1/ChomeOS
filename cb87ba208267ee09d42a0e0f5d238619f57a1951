@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df4e53c_8c418daf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-07-20T17:50:02Z",
+      "side": 1,
+      "message": "Verification pending for this. This could not go through upstream due to lack of PCI data when it was initially rolled out. Hopefully I will start a thread with upstream with PCI data based on other upreved devices. Until then may be we should have this in 5.15 for trogdor uprev.",
+      "revId": "cb87ba208267ee09d42a0e0f5d238619f57a1951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

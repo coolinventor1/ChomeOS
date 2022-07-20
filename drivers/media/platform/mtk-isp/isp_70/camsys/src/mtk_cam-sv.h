@@ -189,6 +189,8 @@ struct mtk_camsv_pipeline {
 	unsigned int master_pipe_id;
 	unsigned int exp_order;
 	unsigned int is_occupied;
+	unsigned int req_pfmt_update;
+	struct v4l2_subdev_format req_pad_fmt[MTK_RAW_PIPELINE_PADS_NUM];
 };
 
 struct mtk_camsv_device {

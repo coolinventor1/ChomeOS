@@ -279,6 +279,8 @@ struct mtk_raw_pipeline {
 	struct v4l2_subdev *req_seninf_new;
 	unsigned int req_vfmt_update;
 	unsigned int req_pfmt_update;
+	unsigned int req_psel_update;
+	struct v4l2_subdev_selection req_psel[MTK_RAW_PIPELINE_PADS_NUM];
 };
 
 struct mtk_raw_device {

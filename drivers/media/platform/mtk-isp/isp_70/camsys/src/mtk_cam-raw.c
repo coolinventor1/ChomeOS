@@ -3365,6 +3365,21 @@ mtk_raw_get_sink_pad_framefmt(struct v4l2_subdev *sd,
 	return sink_fmt;
 }
 
+int mtk_cam_collect_psel(struct mtk_raw_pipeline *pipe,
+			 struct v4l2_subdev_selection *sel)
+{
+	pipe->req_psel_update |= 1 << sel->pad;
+	pipe->req_psel[sel->pad] = *sel;
+
+	dev_info(pipe->subdev.v4l2_dev->dev,
+		 "%s:%s:pad(%d), pending s_selection, l/t/w/h=(%d,%d,%d,%d)\n",
+		 __func__, pipe->subdev.name, sel->pad,
+		 sel->r.left, sel->r.top,
+		 sel->r.width,sel->r.height);
+
+	return 0;
+}
+
 static int mtk_raw_set_pad_selection(struct v4l2_subdev *sd,
 				struct v4l2_subdev_pad_config *cfg,
 				struct v4l2_subdev_selection *sel)
@@ -3380,6 +3395,13 @@ static int mtk_raw_set_pad_selection(struct v4l2_subdev *sd,
 		return -EINVAL;
 
 	pipe = container_of(sd, struct mtk_raw_pipeline, subdev);
+
+	/* if the pipeline is streaming, pending the change */
+	if (sel->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
+	    !sd->entity.stream_count) {
+		mtk_cam_collect_psel(pipe, sel);
+		return 0;
+	}
 
 	/*
 	 * Find the sink pad fmt, there must be one eanbled sink pad at least

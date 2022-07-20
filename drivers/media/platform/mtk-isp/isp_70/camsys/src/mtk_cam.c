@@ -3553,11 +3553,38 @@ int mtk_cam_req_save_raw_vfmts(struct mtk_raw_pipeline *pipe,
 	return 0;
 }
 
+int mtk_cam_req_save_raw_psel(struct mtk_raw_pipeline *pipe,
+			      struct mtk_cam_request *cam_req,
+			      struct mtk_cam_request_stream_data *s_data)
+{
+	int pad;
+
+	s_data->pad_selection_update = pipe->req_psel_update;
+	/* save MEDIA_PAD_FL_SINK pad's selection to request */
+	for (pad = MTK_RAW_SINK_BEGIN; pad < MTK_RAW_SOURCE_BEGIN; pad++) {
+		if (s_data->pad_selection_update & 1 << pad)
+			 s_data->pad_selection[pad] = pipe->req_psel[pad].r;
+	}
+
+	/* save MEDIA_PAD_FL_SOURCE pad's selection to request */
+	for (pad = MTK_RAW_SOURCE_BEGIN; pad < MTK_RAW_PIPELINE_PADS_NUM; pad++) {
+		if (s_data->pad_selection_update & 1 << pad)
+			 s_data->pad_selection[pad] = pipe->req_psel[pad].r;
+	}
+
+	pipe->req_psel_update = 0;
+
+	return 0;
+}
+
 static void mtk_cam_req_queue(struct media_request *req)
 {
+	int i;
 	struct mtk_cam_request *cam_req = to_mtk_cam_req(req);
 	struct mtk_cam_device *cam =
 		container_of(req->mdev, struct mtk_cam_device, media_dev);
+	struct mtk_raw_pipeline *raw_pipeline;
+	struct mtk_cam_request_stream_data *s_data;
 
 	/* reset done status */
 	cam_req->done_status = 0;
@@ -3568,6 +3595,14 @@ static void mtk_cam_req_queue(struct media_request *req)
 
 	/* update frame_params's dma_bufs in mtk_cam_vb2_buf_queue */
 	vb2_request_queue(req);
+
+	for (i = MTKCAM_SUBDEV_RAW_0; i < MTKCAM_SUBDEV_RAW_END; i++) {
+		if (cam_req->pipe_used & 1 << i) {
+			raw_pipeline = &cam->raw.pipelines[i - MTKCAM_SUBDEV_RAW_0];
+			s_data = mtk_cam_req_get_s_data_no_chk(cam_req, i, 0);
+			mtk_cam_req_save_raw_psel(raw_pipeline, cam_req, s_data);
+		}
+	}
 
 	/* add to pending job list */
 	spin_lock(&cam->pending_job_lock);

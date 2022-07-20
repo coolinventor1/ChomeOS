@@ -3252,7 +3252,7 @@ bool mtk_raw_fmt_get_res(struct v4l2_subdev *sd,
 	void *user_ptr;
 	u64 addr;
 
-	addr = ((u64)fmt->addr[0] << 32) | fmt->addr[1];
+	addr = ((u64)fmt->reserved[0] << 32) | fmt->reserved[1];
 	user_ptr = (void *)addr;
 	if (!user_ptr) {
 		dev_info(sd->v4l2_dev->dev, "%s: mtk_cam_resource is null\n",

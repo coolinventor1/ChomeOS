@@ -3609,6 +3609,30 @@ int mtk_cam_req_save_raw_psel(struct mtk_raw_pipeline *pipe,
 	return 0;
 }
 
+int mtk_cam_req_save_raw_pfmt(struct mtk_raw_pipeline *pipe,
+			      struct mtk_cam_request *cam_req,
+			      struct mtk_cam_request_stream_data *s_data)
+{
+	int pad;
+
+	s_data->pad_fmt_update = pipe->req_pfmt_update;
+	/* save MEDIA_PAD_FL_SINK pad's fmt to request */
+	for (pad = MTK_RAW_SINK_BEGIN; pad < MTK_RAW_SOURCE_BEGIN; pad++) {
+		if (s_data->pad_fmt_update & 1 << pad)
+			 s_data->pad_fmt[pad] = pipe->req_pad_fmt[pad];
+	}
+
+	/* save MEDIA_PAD_FL_SOURCE pad's fmt to request */
+	for (pad = MTK_RAW_SOURCE_BEGIN; pad < MTK_RAW_PIPELINE_PADS_NUM; pad++) {
+		if (s_data->pad_fmt_update & 1 << pad)
+			 s_data->pad_fmt[pad] = pipe->req_pad_fmt[pad];
+	}
+
+	pipe->req_pfmt_update = 0;
+
+	return 0;
+}
+
 static void mtk_cam_req_queue(struct media_request *req)
 {
 	int i;
@@ -3634,6 +3658,7 @@ static void mtk_cam_req_queue(struct media_request *req)
 			s_data = mtk_cam_req_get_s_data_no_chk(cam_req, i, 0);
 			mtk_cam_req_save_raw_vsels(raw_pipeline, cam_req, s_data);
 			mtk_cam_req_save_raw_psel(raw_pipeline, cam_req, s_data);
+			mtk_cam_req_save_raw_pfmt(raw_pipeline, cam_req, s_data);
 		}
 	}
 

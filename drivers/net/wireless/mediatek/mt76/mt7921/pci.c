@@ -461,7 +461,11 @@ restore_suspend:
 	pm->suspended = false;
 
 	if (err < 0)
+<<<<<<< HEAD   (697cad FROMGIT: arm64: dts: qcom: sc7180: Switch pompom to the gene)
 		mt792x_reset(&dev->mt76);
+=======
+		mt7921_reset(&dev->mt76);
+>>>>>>> CHANGE (e658d6 FROMLIST: mt76: mt7921e: fix race issue between reset and su)
 
 	return err;
 }
@@ -511,7 +515,11 @@ failed:
 	pm->suspended = false;
 
 	if (err < 0)
+<<<<<<< HEAD   (697cad FROMGIT: arm64: dts: qcom: sc7180: Switch pompom to the gene)
 		mt792x_reset(&dev->mt76);
+=======
+		mt7921_reset(&dev->mt76);
+>>>>>>> CHANGE (e658d6 FROMLIST: mt76: mt7921e: fix race issue between reset and su)
 
 	return err;
 }

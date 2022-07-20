@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80292586_8f5fcb7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-07-20T00:33:34Z",
+      "side": 1,
+      "message": "Aashay, sorry... checkconfig didn\u0027t like part of this change and I\u0027ve removed the offending bit. But needs your +2 again.",
+      "revId": "1f5b224aa5a6115ad6da9f562670f81c42c2b3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

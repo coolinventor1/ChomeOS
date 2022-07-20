@@ -277,6 +277,8 @@ struct mtk_raw_pipeline {
 	struct v4l2_subdev *req_sensor_new;
 	struct v4l2_subdev *req_seninf_old;
 	struct v4l2_subdev *req_seninf_new;
+	unsigned int req_vfmt_update;
+	unsigned int req_pfmt_update;
 };
 
 struct mtk_raw_device {

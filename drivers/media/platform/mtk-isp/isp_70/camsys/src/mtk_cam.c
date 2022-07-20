@@ -3527,6 +3527,32 @@ static unsigned int mtk_cam_req_get_pipe_used(struct media_request *req)
 	return pipe_used;
 }
 
+int mtk_cam_req_save_raw_vfmts(struct mtk_raw_pipeline *pipe,
+			       struct mtk_cam_request *cam_req,
+			       struct mtk_cam_request_stream_data *s_data)
+{
+	int i;
+	struct mtk_cam_video_device *node;
+	struct v4l2_format *vfmt;
+
+	if (!pipe->req_vfmt_update)
+		return 0;
+
+	for (i = MTK_RAW_SINK_NUM + 1; i < MTK_RAW_META_OUT_BEGIN; i++) {
+		if (!(pipe->req_vfmt_update & 1 << i))
+			continue;
+
+		node = &pipe->vdev_nodes[i - MTK_RAW_SINK_NUM];
+		s_data->vdev_fmt_update |= (1 << node->desc.id);
+		vfmt = mtk_cam_s_data_get_vfmt(s_data, node->desc.id);
+		*vfmt = node->pending_fmt;
+	}
+
+	pipe->req_vfmt_update = 0;
+
+	return 0;
+}
+
 static void mtk_cam_req_queue(struct media_request *req)
 {
 	struct mtk_cam_request *cam_req = to_mtk_cam_req(req);

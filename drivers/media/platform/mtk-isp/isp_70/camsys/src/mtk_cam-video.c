@@ -597,9 +597,12 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	frame_param = &req_stream_data->frame_params;
 	sv_frame_params = &req_stream_data->sv_frame_params;
 	raw_pipline = mtk_cam_dev_get_raw_pipeline(cam, pipe_id);
-	if (raw_pipline)
+	if (raw_pipline) {
 		mtk_cam_req_save_link_change(raw_pipline, req,
 					     req_stream_data);
+		mtk_cam_req_save_raw_vfmts(raw_pipline, req,
+					   req_stream_data);
+	}
 	mtk_cam_s_data_set_vbuf(req_stream_data, buf, node->desc.id);
 
 	/* update buffer internal address */
@@ -1589,22 +1592,26 @@ int mtk_cam_vidioc_g_fmt(struct file *file, void *fh,
 	return 0;
 }
 
-int mtk_cam_vidioc_s_fmt(struct file *file, void *fh,
+int mtk_cam_collect_vfmt(struct mtk_raw_pipeline *pipe,
+			 struct mtk_cam_video_device *node,
 			 struct v4l2_format *f)
+{
+	pipe->req_vfmt_update |= (1 << node->desc.id);
+	node->pending_fmt = *f;
+
+	return 0;
+}
+
+int mtk_cam_vidioc_s_fmt(struct file *file, void *fh, struct v4l2_format *f)
 {
 	struct mtk_cam_device *cam = video_drvdata(file);
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
-	struct mtk_cam_request *cam_req;
-	struct media_request *req;
-	struct v4l2_format *vfmt;
-	struct mtk_cam_request_stream_data *stream_data;
-	s32 fd;
 	struct mtk_raw_pipeline *raw_pipeline;
 	int raw_feature = 0;
+	raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
 
 	if (!vb2_is_busy(node->vdev.queue)) {
 		/* Get the valid format */
-		raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
 		if (raw_pipeline)
 			raw_feature = raw_pipeline->user_res.raw_res.feature;
 
@@ -1615,50 +1622,102 @@ int mtk_cam_vidioc_s_fmt(struct file *file, void *fh,
 		return 0;
 	}
 
-	fd = f->fmt.pix_mp.request_fd;
-	if (fd < 0)
-		return -EINVAL;
 
-	req = media_request_get_by_fd(&cam->media_dev, fd);
-	if (IS_ERR(req)) {
-		dev_info(cam->dev,
-			"%s:pipe(%d):%s:invalid request_fd:%d\n",
-			__func__, node->uid.pipe_id, node->desc.name, fd);
+	if (raw_pipeline)
+		mtk_cam_collect_vfmt(raw_pipeline, node, f);
+	/* TODO: collect mraw and camsv's request-based s_fmt */
 
-		return -EINVAL;
-	}
-
-	cam_req = to_mtk_cam_req(req);
 	dev_dbg(cam->dev,
-		"%s:%s:pipe(%d):%s:pending s_fmt: pixelfmt(0x%x), w(%d), h(%d)\n",
-		__func__, cam_req->req.debug_str, node->uid.pipe_id, node->desc.name,
+		"%s:pipe(%d):%s:pending s_fmt: pixelfmt(0x%x), w(%d), h(%d)\n",
+		__func__, node->uid.pipe_id, node->desc.name,
 		f->fmt.pix_mp.pixelformat,  f->fmt.pix_mp.width, f->fmt.pix_mp.height);
-
-	stream_data = mtk_cam_req_get_s_data_no_chk(cam_req, node->uid.pipe_id, 0);
-	stream_data->vdev_fmt_update |= (1 << node->desc.id);
-	vfmt = mtk_cam_s_data_get_vfmt(stream_data, node->desc.id);
-	*vfmt = *f;
-	media_request_put(req);
 
 	return 0;
 }
 
-int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format *f, int raw_feature)
+int mtk_cam_video_s_fmt_chk_feature(struct mtk_cam_video_device *node,
+				    struct v4l2_format *f, int raw_feature)
+{
+	struct mtk_cam_device *cam = video_get_drvdata(&node->vdev);
+	bool is_hdr = false, is_hdr_m2m = false;
+	int num_planes = 0;
+	int ret = 0;
+
+	num_planes = 1;
+
+	if (raw_feature & MTK_CAM_FEATURE_HDR_MASK) {
+		if (raw_feature & MTK_CAM_FEATURE_OFFLINE_M2M_MASK)
+			is_hdr_m2m = true;
+		else
+			is_hdr = true;
+	}
+
+	/* support 1/2/3 plane */
+	/* Note: vhdr m2m main stream is implicitly multiple plane */
+	/* but not nego through try format */
+	if ((node->desc.id == MTK_RAW_MAIN_STREAM_OUT && is_hdr) ||
+	    (node->desc.id == MTK_RAW_RAWI_2_IN && is_hdr_m2m)) {
+		switch (raw_feature & MTK_CAM_FEATURE_HDR_MASK) {
+		case STAGGER_2_EXPOSURE_LE_SE:
+		case STAGGER_2_EXPOSURE_SE_LE:
+		case MSTREAM_NE_SE:
+		case MSTREAM_SE_NE:
+			num_planes = 2;
+			break;
+		case STAGGER_3_EXPOSURE_LE_NE_SE:
+		case STAGGER_3_EXPOSURE_SE_NE_LE:
+			num_planes = 3;
+			break;
+		default:
+			num_planes = 1;
+		}
+	}
+
+	/* subsample */
+	if (node->desc.id >= MTK_RAW_MAIN_STREAM_OUT &&
+		node->desc.id < MTK_RAW_RZH1N2TO_1_OUT &&
+		(raw_feature & MTK_CAM_FEATURE_SUBSAMPLE_MASK)) {
+		switch (raw_feature) {
+		case HIGHFPS_2_SUBSAMPLE:
+			num_planes = 2;
+			break;
+		case HIGHFPS_4_SUBSAMPLE:
+			num_planes = 4;
+			break;
+		case HIGHFPS_8_SUBSAMPLE:
+			num_planes = 8;
+			break;
+		case HIGHFPS_16_SUBSAMPLE:
+			num_planes =
+				MAX_SUBSAMPLE_PLANE_NUM;
+			break;
+		default:
+			num_planes = 1;
+		}
+	}
+
+	if (num_planes < f->fmt.pix_mp.num_planes) {
+		dev_info(cam->dev,
+			 "%s:node(%d):num_planes chk failed, raw_feature:0x%x, num_planes:(%d,%d)\n",
+			 __func__, node->desc.id, raw_feature, num_planes,
+			 f->fmt.pix_mp.num_planes);
+		ret = -EINVAL;
+	}
+
+	return ret;
+}
+
+int mtk_cam_video_s_fmt(struct mtk_cam_video_device *node, struct v4l2_format *f)
 {
 	struct mtk_cam_device *cam = video_get_drvdata(&node->vdev);
 	const struct v4l2_format *dev_fmt;
 	struct v4l2_format try_fmt;
-	s32 request_fd, i;
+	int i;
 	u32 bytesperline, sizeimage;
-	u32 is_hdr = 0, is_hdr_m2m = 0;
 
-	dev_dbg(cam->dev,
-			"%s:pipe(%d):%s:feature(0x%x)\n",
-			__func__, node->uid.pipe_id, node->desc.name, raw_feature);
-
-	request_fd = f->fmt.pix_mp.request_fd;
 	memset(&try_fmt, 0, sizeof(try_fmt));
 	try_fmt.type = f->type;
+	try_fmt.fmt.pix_mp.num_planes = f->fmt.pix_mp.num_planes;
 
 	/* Validate pixelformat */
 	dev_fmt = mtk_cam_dev_find_fmt(&node->desc, f->fmt.pix_mp.pixelformat);
@@ -1667,6 +1726,7 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 			f->fmt.pix_mp.pixelformat);
 		dev_fmt = &node->desc.fmts[node->desc.default_fmt_idx].vfmt;
 	}
+
 	try_fmt.fmt.pix_mp.pixelformat = dev_fmt->fmt.pix_mp.pixelformat;
 
 	/* Validate image width & height range */
@@ -1677,40 +1737,15 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	/* 4 bytes alignment for width */
 	/* Todo: width and stride should align bus_size */
 	try_fmt.fmt.pix_mp.width = ALIGN(try_fmt.fmt.pix_mp.width, IMG_PIX_ALIGN);
-	try_fmt.fmt.pix_mp.num_planes = 1;
 
-	if (raw_feature & MTK_CAM_FEATURE_HDR_MASK) {
-		if (raw_feature & MTK_CAM_FEATURE_OFFLINE_M2M_MASK)
-			is_hdr_m2m = 1;
-		else
-			is_hdr = 1;
+	for (i = 0 ; i < try_fmt.fmt.pix_mp.num_planes ; i++) {
+		bytesperline = try_fmt.fmt.pix_mp.plane_fmt[0].bytesperline;
+		sizeimage = try_fmt.fmt.pix_mp.plane_fmt[0].sizeimage;
+		try_fmt.fmt.pix_mp.plane_fmt[i].bytesperline = bytesperline;
+		try_fmt.fmt.pix_mp.plane_fmt[i].sizeimage = sizeimage;
+		dev_info(cam->dev, "%s:id:%d: plane:%d, stride:%d size:%d\n",
+			 __func__, node->desc.id, i, bytesperline, sizeimage);
 	}
-
-	/* support 1/2/3 plane */
-	/* Note: vhdr m2m main stream is implicitly multiple plane */
-	/* but not nego through try format */
-	if ((node->desc.id == MTK_RAW_MAIN_STREAM_OUT && is_hdr) ||
-		(node->desc.id == MTK_RAW_RAWI_2_IN && is_hdr_m2m)) {
-
-		switch (raw_feature & MTK_CAM_FEATURE_HDR_MASK) {
-		case STAGGER_2_EXPOSURE_LE_SE:
-		case STAGGER_2_EXPOSURE_SE_LE:
-		case MSTREAM_NE_SE:
-		case MSTREAM_SE_NE:
-			try_fmt.fmt.pix_mp.num_planes = 2;
-			break;
-		case STAGGER_3_EXPOSURE_LE_NE_SE:
-		case STAGGER_3_EXPOSURE_SE_NE_LE:
-			try_fmt.fmt.pix_mp.num_planes = 3;
-			break;
-		default:
-			try_fmt.fmt.pix_mp.num_planes = 1;
-		}
-	}
-
-	for (i = 0 ; i < try_fmt.fmt.pix_mp.num_planes ; i++)
-		try_fmt.fmt.pix_mp.plane_fmt[i].bytesperline =
-				f->fmt.pix_mp.plane_fmt[i].bytesperline;
 
 	/* bytesperline & sizeimage calculation */
 	if (node->desc.dma_port == MTKCAM_IPI_CAMSV_MAIN_OUT)
@@ -1718,39 +1753,6 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	else
 		cal_image_pix_mp(node->desc.id, &try_fmt.fmt.pix_mp, 0);
 
-	/* subsample */
-	if (node->desc.id >= MTK_RAW_MAIN_STREAM_OUT &&
-		node->desc.id < MTK_RAW_RZH1N2TO_1_OUT &&
-		(raw_feature & MTK_CAM_FEATURE_SUBSAMPLE_MASK)) {
-		switch (raw_feature) {
-		case HIGHFPS_2_SUBSAMPLE:
-			try_fmt.fmt.pix_mp.num_planes = 2;
-			break;
-		case HIGHFPS_4_SUBSAMPLE:
-			try_fmt.fmt.pix_mp.num_planes = 4;
-			break;
-		case HIGHFPS_8_SUBSAMPLE:
-			try_fmt.fmt.pix_mp.num_planes = 8;
-			break;
-		case HIGHFPS_16_SUBSAMPLE:
-			try_fmt.fmt.pix_mp.num_planes =
-				MAX_SUBSAMPLE_PLANE_NUM;
-			break;
-		default:
-			try_fmt.fmt.pix_mp.num_planes = 1;
-		}
-		bytesperline = try_fmt.fmt.pix_mp.plane_fmt[0].bytesperline;
-		sizeimage = try_fmt.fmt.pix_mp.plane_fmt[0].sizeimage;
-		for (i = 0 ; i < try_fmt.fmt.pix_mp.num_planes ; i++) {
-			try_fmt.fmt.pix_mp.plane_fmt[i].bytesperline =
-				bytesperline;
-			try_fmt.fmt.pix_mp.plane_fmt[i].sizeimage =
-				sizeimage;
-		}
-		dev_info(cam->dev, "%s id:%d raw_feature:0x%x stride:%d size:%d\n",
-			__func__, node->desc.id, raw_feature,
-			bytesperline, sizeimage);
-	}
 	/* TODO: support camsv meta header */
 #if PDAF_READY
 	/* add header size for vc channel */
@@ -1768,21 +1770,23 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	try_fmt.fmt.pix_mp.xfer_func = V4L2_XFER_FUNC_SRGB;
 
 	*f = try_fmt;
-	f->fmt.pix_mp.request_fd = request_fd;
 
 	return 0;
+}
+
+int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node,
+			  struct v4l2_format *f, int feature)
+{
+	mtk_cam_video_s_fmt(node, f);
+	return mtk_cam_video_s_fmt_chk_feature(node, f, feature);
 }
 
 int mtk_cam_vidioc_try_fmt(struct file *file, void *fh,
 			   struct v4l2_format *f)
 {
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
-	int raw_feature = 0;
 
-	if (is_raw_subdev(node->uid.pipe_id))
-		raw_feature = f->fmt.pix_mp.feature;
-
-	mtk_cam_video_set_fmt(node, f, raw_feature);
+	mtk_cam_video_s_fmt(node, f);
 
 	return 0;
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee568e47_37039b1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-07-20T11:23:56Z",
+      "side": 1,
+      "message": "OTOH, for such a workaround it might too intrusive wrt changing the overall system behavior and timings. Maybe limit it to prefer MMCFG over 0xCF8 not all the time but only during suspend/resume?",
+      "revId": "921a901e6a074d4e321fef21a4c32fc54f23ae4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

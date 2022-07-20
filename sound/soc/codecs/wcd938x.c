@@ -26,7 +26,7 @@
 #include "wcd938x.h"
 
 #define WCD938X_MAX_MICBIAS		(4)
-#define WCD938X_MAX_SUPPLY		(4)
+#define WCD938X_MAX_SUPPLY		(5)
 #define WCD938X_MBHC_MAX_BUTTONS	(8)
 #define TX_ADC_MAX			(4)
 #define WCD938X_TX_MAX_SWR_PORTS	(5)
@@ -4244,6 +4244,7 @@ static int wcd938x_populate_dt_data(struct wcd938x_priv *wcd938x, struct device 
 	wcd938x->supplies[1].supply = "vdd-io";
 	wcd938x->supplies[2].supply = "vdd-buck";
 	wcd938x->supplies[3].supply = "vdd-mic-bias";
+	wcd938x->supplies[4].supply = "vdd-dmic-bias";
 
 	ret = regulator_bulk_get(dev, WCD938X_MAX_SUPPLY, wcd938x->supplies);
 	if (ret) {

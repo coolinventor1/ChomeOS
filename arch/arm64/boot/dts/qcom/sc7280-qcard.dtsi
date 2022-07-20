@@ -46,6 +46,7 @@
 		vdd-io-supply = <&vreg_l18b_1p8>;
 		vdd-buck-supply = <&vreg_l17b_1p8>;
 		vdd-mic-bias-supply = <&vreg_bob>;
+		vdd-dmic-bias-supply = <&pp1800_l2c>;
 
 		qcom,micbias1-microvolt = <1800000>;
 		qcom,micbias2-microvolt = <1800000>;

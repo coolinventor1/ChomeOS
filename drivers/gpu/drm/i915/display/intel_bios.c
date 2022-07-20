@@ -133,7 +133,7 @@ static u32 block_offset(const void *bdb, enum bdb_block_id section_id)
 }
 
 /* size of the block excluding the header */
-static u32 block_size(const void *bdb, enum bdb_block_id section_id)
+static u32 _block_size(const void *bdb, enum bdb_block_id section_id)
 {
 	const void *block;
 
@@ -230,7 +230,7 @@ static bool validate_lfp_data_ptrs(const void *bdb,
 	int data_block_size, lfp_data_size;
 	int i;
 
-	data_block_size = block_size(bdb, BDB_LVDS_LFP_DATA);
+	data_block_size = _block_size(bdb, BDB_LVDS_LFP_DATA);
 	if (data_block_size == 0)
 		return false;
 
@@ -1279,10 +1279,10 @@ parse_panel_driver_features(struct drm_i915_private *i915,
 		 */
 		if (!driver->drrs_enabled && panel->vbt.drrs_type != DRRS_TYPE_NONE) {
 			/*
-			 * FIXME Should DMRRS perhaps be treated as seamless
+			 * FIXME Should DRRS perhaps be treated as seamless
 			 * but without the automatic downclocking?
 			 */
-			if (driver->dmrrs_enabled)
+			if (driver->drrs_enabled)
 				panel->vbt.drrs_type = DRRS_TYPE_STATIC;
 			else
 				panel->vbt.drrs_type = DRRS_TYPE_NONE;
@@ -1318,10 +1318,10 @@ parse_power_conservation_features(struct drm_i915_private *i915,
 	 */
 	if (!(power->drrs & BIT(panel_type)) && panel->vbt.drrs_type != DRRS_TYPE_NONE) {
 		/*
-		 * FIXME Should DMRRS perhaps be treated as seamless
+		 * FIXME Should DRRS perhaps be treated as seamless
 		 * but without the automatic downclocking?
 		 */
-		if (power->dmrrs & BIT(panel_type))
+		if (power->drrs & BIT(panel_type))
 			panel->vbt.drrs_type = DRRS_TYPE_STATIC;
 		else
 			panel->vbt.drrs_type = DRRS_TYPE_NONE;

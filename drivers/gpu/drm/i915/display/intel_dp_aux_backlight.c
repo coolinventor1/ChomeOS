@@ -342,7 +342,6 @@ static int intel_dp_aux_vesa_setup_backlight(struct intel_connector *connector, 
 {
 	struct intel_dp *intel_dp = intel_attached_dp(connector);
 	struct intel_panel *panel = &connector->panel;
-	struct drm_i915_private *i915 = dp_to_i915(intel_dp);
 	u16 current_level;
 	u8 current_mode;
 	int ret;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3839b55e_7e835df2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-07-21T16:36:08Z",
+      "side": 1,
+      "message": "`drivers/gpu/drm/i915/i915_drv.c` was renamed",
+      "revId": "ff60f517a105a2f6536aced2c7e9c804307b41a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

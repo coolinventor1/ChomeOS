@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb13906_23e418d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-07-21T16:36:41Z",
+      "side": 1,
+      "message": "`drivers/gpu/drm/i915/gt/debugfs_gt_pm.c` was renamed",
+      "revId": "232ac7bcd7951c91f45d06aaa6888c8b8ebb7678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

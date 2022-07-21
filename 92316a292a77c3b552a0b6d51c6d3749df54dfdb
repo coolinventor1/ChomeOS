@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7a3392_db0df6eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-07-21T14:01:18Z",
+      "side": 1,
+      "message": "PTAL :)",
+      "revId": "92316a292a77c3b552a0b6d51c6d3749df54dfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb94f3a3_84950713",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-07-21T14:01:18Z",
+      "side": 1,
+      "message": "For the current version I think I should stick with existing profile and levels enums, but in the future we could switch to separate enums if needed.",
+      "range": {
+        "startLine": 245,
+        "startChar": 20,
+        "endLine": 245,
+        "endChar": 46
+      },
+      "revId": "92316a292a77c3b552a0b6d51c6d3749df54dfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d859b58a_bdf4ac42",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-07-21T14:01:18Z",
+      "side": 1,
+      "message": "Additional fields, missing in the v5 spec.",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 25
+      },
+      "revId": "92316a292a77c3b552a0b6d51c6d3749df54dfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "I still don\u0027t really understand the diff from seanbot:\n\n--- a/drivers/net/ipa/ipa_endpoint.c\n  +++ b/drivers/net/ipa/ipa_endpoint.c\n  - -\t\t\tu32 buffer_size \u003d endpoint-\u003edata-\u003erx.buffer_size;\n  - +\t\t\tu32 buffer_size \u003d endpoint-\u003econfig-\u003erx.buffer_size;\n  \n The s/data/config/ is part of the patch, so I see nothing wrong with it.",
       "revId": "154ce19e9b81fd9a6a690f2bd2b7ce030f690f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63cf1889_8c11844b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-07-21T21:13:26Z",
+      "side": 1,
+      "message": "For both BACKPORTs, the conflict I had to resolve was:\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n                if (page)\n                        put_page(page);\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n                if (page) {\n                        u32 buffer_size \u003d endpoint-\u003econfig-\u003erx.buffer_size;\n\n                        __free_pages(page, get_order(buffer_size));\n                }\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e cf4e73a1667e (net: ipa: rename a few endpoint config data types)\n\nPreviously, I had accidentally left the buffer_size initialization in, and that caused Seanbot to complain. This time, I didn\u0027t... but I still had to resolve the conflict twice, in the same way, by retaining the single line put_page(page).",
+      "parentUuid": "39628813_fa6fc254",
+      "revId": "154ce19e9b81fd9a6a690f2bd2b7ce030f690f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

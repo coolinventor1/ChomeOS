@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d021ffa_20ab3f36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-07-21T02:59:01Z",
+      "side": 1,
+      "message": "\u003e  !!  bf9719f8c89ad drm/i915: Remove bogus LPT iCLKIP WARN\n\nSkipping this patch since the WARN is re-introduced in a later patch",
+      "revId": "94bef7473f7eaadc693b96859b66078d27bbfe7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

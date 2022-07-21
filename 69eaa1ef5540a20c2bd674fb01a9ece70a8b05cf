@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2cc191_2590afce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-21T14:16:58Z",
+      "side": 1,
+      "message": "Any chance I can convince you to change the order for your conflict resolution? The `tx_credit_limit` and `delay_unmap_buffer` are supposed to be landing upstream and it looks like they\u0027re landing _after_ this one.\n\nIn other words `hw_restart_disconnect` should be immediately after `dynamic_sar_support`. Then the \"new\" (tx credit / delay unmap) properties come after that.\n\nJust to make it concrete, you resolved as:\n```\n\t\t.tx_credit_limit \u003d false,\n\t\t.delay_unmap_buffer \u003d false,\n\t\t.hw_restart_disconnect \u003d false,\n```\n\nI\u0027m proposing to resolve as:\n\n```\n\t\t.hw_restart_disconnect \u003d false,\n\t\t.tx_credit_limit \u003d false,\n\t\t.delay_unmap_buffer \u003d false,\n```\n\nSide note not related to this patch: the system used here is problematic for a number of reasons and make conflicts common and backporting a pain. Ideally upstream should:\n* Adopt the model of the rest of Linux and assume that things default to 0/NULL/false. Then all of the `\u003d false` initializations can drop by the wayside.\n* Properties like this should be sorted in some way which makes it less likely that two people adding new properties will add them at the same place, which reduces merge conflicts when picking patches.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "69eaa1ef5540a20c2bd674fb01a9ece70a8b05cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e24891_7ffdc1ff",
+        "filename": "drivers/net/wireless/ath/ath10k/hw.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-21T14:16:58Z",
+      "side": 1,
+      "message": "blank line before?",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 1
+      },
+      "revId": "69eaa1ef5540a20c2bd674fb01a9ece70a8b05cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

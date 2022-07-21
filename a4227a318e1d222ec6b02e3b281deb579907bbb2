@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "781e3736_d642584a",
+        "filename": "drivers/usb/host/xhci.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-21T19:22:53Z",
+      "side": 1,
+      "message": "We need XHCI_RESET_LONG_USEC set to 20 * 1000 * 1000. See SHA 103220cac99ec for similar change in chromeos-4.19.",
+      "revId": "a4227a318e1d222ec6b02e3b281deb579907bbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

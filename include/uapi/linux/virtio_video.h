@@ -240,11 +240,103 @@ struct virtio_video_format_desc {
 	/* Followed by struct virtio_video_format_frame frames[] */
 };
 
+/* Stuff from v5 spec */
+enum virtio_video_codec_h264_profile {
+	VIRTIO_VIDEO_CODEC_H264_PROFILE_BASELINE = 1,
+	VIRTIO_VIDEO_CODEC_H264_PROFILE_MAIN,
+	VIRTIO_VIDEO_CODEC_H264_PROFILE_EXTENDED,
+	VIRTIO_VIDEO_CODEC_H264_PROFILE_HIGH,
+	VIRTIO_VIDEO_CODEC_H264_PROFILE_HIGH10PROFILE,
+	VIRTIO_VIDEO_CODEC_H264_PROFILE_HIGH422PROFILE,
+	VIRTIO_VIDEO_CODEC_H264_PROFILE_HIGH444PREDICTIVEPROFILE,
+	VIRTIO_VIDEO_CODEC_H264_PROFILE_SCALABLEBASELINE,
+	VIRTIO_VIDEO_CODEC_H264_PROFILE_SCALABLEHIGH,
+	VIRTIO_VIDEO_CODEC_H264_PROFILE_STEREOHIGH,
+	VIRTIO_VIDEO_CODEC_H264_PROFILE_MULTIVIEWHIGH,
+};
+
+enum virtio_video_codec_h264_level {
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_1_0 = 1,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_1_1,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_1_2,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_1_3,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_2_0,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_2_1,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_2_2,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_3_0,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_3_1,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_3_2,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_4_0,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_4_1,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_4_2,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_5_0,
+	VIRTIO_VIDEO_CODEC_H264_LEVEL_5_1,
+};
+
+struct virtio_video_codec_h264 {
+	__le32 profile; /* VIRTIO_VIDEO_CODEC_H264_PROFILE_* */
+	__le32 level; /* VIRTIO_VIDEO_CODEC_H264_LEVEL_* */
+};
+
+enum virtio_video_codec_hevc_profile {
+	VIRTIO_VIDEO_CODEC_HEVC_PROFILE_MAIN = 1,
+	VIRTIO_VIDEO_CODEC_HEVC_PROFILE_MAIN10,
+	VIRTIO_VIDEO_CODEC_HEVC_PROFILE_MAIN_STILL_PICTURE,
+};
+
+struct virtio_video_codec_hevc {
+	__le32 profile; /* VIRTIO_VIDEO_CODEC_HEVC_PROFILE_* */
+};
+
+enum virtio_video_codec_vp8_profile {
+	VIRTIO_VIDEO_CODEC_VP8_PROFILE_0 = 1,
+	VIRTIO_VIDEO_CODEC_VP8_PROFILE_1,
+	VIRTIO_VIDEO_CODEC_VP8_PROFILE_2,
+	VIRTIO_VIDEO_CODEC_VP8_PROFILE_3,
+};
+
+struct virtio_video_codec_vp8 {
+	__le32 profile; /* VIRTIO_VIDEO_CODEC_VP8_PROFILE_* */
+};
+
+enum virtio_video_codec_vp9_profile {
+	VIRTIO_VIDEO_CODEC_VP9_PROFILE_0 = 1,
+	VIRTIO_VIDEO_CODEC_VP9_PROFILE_1,
+	VIRTIO_VIDEO_CODEC_VP9_PROFILE_2,
+	VIRTIO_VIDEO_CODEC_VP9_PROFILE_3,
+};
+
+struct virtio_video_codec_vp9 {
+	__le32 profile; /* VIRTIO_VIDEO_CODEC_VP9_PROFILE_* */
+};
+
+enum virtio_video_codec {
+	VIRTIO_VIDEO_CODEC_MPEG2 = 1, /* MPEG-2 Part 2 */
+	VIRTIO_VIDEO_CODEC_MPEG4, /* MPEG-4 Part 2 */
+	VIRTIO_VIDEO_CODEC_H264, /* H.264 */
+	VIRTIO_VIDEO_CODEC_HEVC, /* HEVC aka H.265*/
+	VIRTIO_VIDEO_CODEC_VP8, /* VP8 */
+	VIRTIO_VIDEO_CODEC_VP9, /* VP9 */
+};
+
+union virtio_video_codec_params {
+	struct virtio_video_codec_h264 h264;
+	struct virtio_video_codec_hevc hevc;
+	struct virtio_video_codec_vp8 vp8;
+	struct virtio_video_codec_vp9 vp9;
+};
+
+struct virtio_video_bitstream_format {
+	__le32 codec; /* VIRTIO_VIDEO_CODEC_* */
+	union virtio_video_codec_params params;
+};
+
 struct virtio_video_query_capability_resp {
 	struct virtio_video_cmd_hdr hdr;
 	__le32 num_descs;
-	__u8 padding[4];
+	__le32 num_formats;
 	/* Followed by struct virtio_video_format_desc descs[] */
+	/* Followed by struct virtio_video_bitstream_format formats[] */
 };
 
 /* VIRTIO_VIDEO_CMD_STREAM_CREATE */

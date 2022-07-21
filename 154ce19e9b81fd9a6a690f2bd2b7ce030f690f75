@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39628813_fa6fc254",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-07-21T21:02:31Z",
+      "side": 1,
+      "message": "I still don\u0027t really understand the diff from seanbot:\n\n--- a/drivers/net/ipa/ipa_endpoint.c\n  +++ b/drivers/net/ipa/ipa_endpoint.c\n  - -\t\t\tu32 buffer_size \u003d endpoint-\u003edata-\u003erx.buffer_size;\n  - +\t\t\tu32 buffer_size \u003d endpoint-\u003econfig-\u003erx.buffer_size;\n  \n The s/data/config/ is part of the patch, so I see nothing wrong with it.",
+      "revId": "154ce19e9b81fd9a6a690f2bd2b7ce030f690f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

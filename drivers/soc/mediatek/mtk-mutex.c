@@ -223,6 +223,38 @@
 #define MT2701_MUTEX_MOD_DISP_RDMA0		BIT(10)
 #define MT2701_MUTEX_MOD_DISP_RDMA1		BIT(12)
 
+#define MT8188_MUTEX_MOD_MDP_RDMA0             0
+#define MT8188_MUTEX_MOD_MDP_FG0               1
+#define MT8188_MUTEX_MOD_MDP_HDR0              3
+#define MT8188_MUTEX_MOD_MDP_AAL0              4
+#define MT8188_MUTEX_MOD_MDP_RSZ0              5
+#define MT8188_MUTEX_MOD_MDP_TDSHP0            6
+#define MT8188_MUTEX_MOD_MDP_COLOR0            7
+#define MT8188_MUTEX_MOD_MDP_OVL0              8
+#define MT8188_MUTEX_MOD_MDP_PAD0              9
+#define MT8188_MUTEX_MOD_MDP_WROT0             11
+
+#define MT8188_MUTEX_MOD_MDP_RDMA2             5
+#define MT8188_MUTEX_MOD_MDP_RDMA3             6
+#define MT8188_MUTEX_MOD_MDP_FG2               8
+#define MT8188_MUTEX_MOD_MDP_FG3               9
+#define MT8188_MUTEX_MOD_MDP_HDR2              11
+#define MT8188_MUTEX_MOD_MDP_HDR3              12
+#define MT8188_MUTEX_MOD_MDP_AAL2              14
+#define MT8188_MUTEX_MOD_MDP_AAL3              15
+#define MT8188_MUTEX_MOD_MDP_RSZ2              17
+#define MT8188_MUTEX_MOD_MDP_RSZ3              18
+#define MT8188_MUTEX_MOD_MDP_TDSHP2            20
+#define MT8188_MUTEX_MOD_MDP_TDSHP3            21
+#define MT8188_MUTEX_MOD_MDP_MERGE2            22
+#define MT8188_MUTEX_MOD_MDP_MERGE3            23
+#define MT8188_MUTEX_MOD_MDP_COLOR2            25
+#define MT8188_MUTEX_MOD_MDP_COLOR3            26
+#define MT8188_MUTEX_MOD_MDP_PAD2              29
+#define MT8188_MUTEX_MOD_MDP_PAD3              30
+#define MT8188_MUTEX_MOD_MDP_WROT2             32
+#define MT8188_MUTEX_MOD_MDP_WROT3             33
+
 #define MT2712_MUTEX_SOF_SINGLE_MODE		0
 #define MT2712_MUTEX_SOF_DSI0			1
 #define MT2712_MUTEX_SOF_DSI1			2
@@ -474,6 +506,39 @@ static const unsigned int mt8195_mutex_table_mod[MUTEX_MOD_IDX_MAX] = {
        [MUTEX_MOD_IDX_MDP_WROT3] = MT8195_MUTEX_MOD_MDP_WROT3,
 };
 
+static const unsigned int mt8188_mutex_table_mod[MUTEX_MOD_IDX_MAX] = {
+       [MUTEX_MOD_IDX_MDP_RDMA0] = MT8188_MUTEX_MOD_MDP_RDMA0,
+       [MUTEX_MOD_IDX_MDP_RDMA2] = MT8188_MUTEX_MOD_MDP_RDMA2,
+       [MUTEX_MOD_IDX_MDP_RDMA3] = MT8188_MUTEX_MOD_MDP_RDMA3,
+       [MUTEX_MOD_IDX_MDP_FG0] = MT8188_MUTEX_MOD_MDP_FG0,
+       [MUTEX_MOD_IDX_MDP_FG2] = MT8188_MUTEX_MOD_MDP_FG2,
+       [MUTEX_MOD_IDX_MDP_FG3] = MT8188_MUTEX_MOD_MDP_FG3,
+       [MUTEX_MOD_IDX_MDP_HDR0] = MT8188_MUTEX_MOD_MDP_HDR0,
+       [MUTEX_MOD_IDX_MDP_HDR2] = MT8188_MUTEX_MOD_MDP_HDR2,
+       [MUTEX_MOD_IDX_MDP_HDR3] = MT8188_MUTEX_MOD_MDP_HDR3,
+       [MUTEX_MOD_IDX_MDP_AAL0] = MT8188_MUTEX_MOD_MDP_AAL0,
+       [MUTEX_MOD_IDX_MDP_AAL2] = MT8188_MUTEX_MOD_MDP_AAL2,
+       [MUTEX_MOD_IDX_MDP_AAL3] = MT8188_MUTEX_MOD_MDP_AAL3,
+       [MUTEX_MOD_IDX_MDP_RSZ0] = MT8188_MUTEX_MOD_MDP_RSZ0,
+       [MUTEX_MOD_IDX_MDP_RSZ2] = MT8188_MUTEX_MOD_MDP_RSZ2,
+       [MUTEX_MOD_IDX_MDP_RSZ3] = MT8188_MUTEX_MOD_MDP_RSZ3,
+       [MUTEX_MOD_IDX_MDP_MERGE2] = MT8188_MUTEX_MOD_MDP_MERGE2,
+       [MUTEX_MOD_IDX_MDP_MERGE3] = MT8188_MUTEX_MOD_MDP_MERGE3,
+       [MUTEX_MOD_IDX_MDP_TDSHP0] = MT8188_MUTEX_MOD_MDP_TDSHP0,
+       [MUTEX_MOD_IDX_MDP_TDSHP2] = MT8188_MUTEX_MOD_MDP_TDSHP2,
+       [MUTEX_MOD_IDX_MDP_TDSHP3] = MT8188_MUTEX_MOD_MDP_TDSHP3,
+       [MUTEX_MOD_IDX_MDP_COLOR0] = MT8188_MUTEX_MOD_MDP_COLOR0,
+       [MUTEX_MOD_IDX_MDP_COLOR2] = MT8188_MUTEX_MOD_MDP_COLOR2,
+       [MUTEX_MOD_IDX_MDP_COLOR3] = MT8188_MUTEX_MOD_MDP_COLOR3,
+       [MUTEX_MOD_IDX_MDP_OVL0] = MT8188_MUTEX_MOD_MDP_OVL0,
+       [MUTEX_MOD_IDX_MDP_PAD0] = MT8188_MUTEX_MOD_MDP_PAD0,
+       [MUTEX_MOD_IDX_MDP_PAD2] = MT8188_MUTEX_MOD_MDP_PAD2,
+       [MUTEX_MOD_IDX_MDP_PAD3] = MT8188_MUTEX_MOD_MDP_PAD3,
+       [MUTEX_MOD_IDX_MDP_WROT0] = MT8188_MUTEX_MOD_MDP_WROT0,
+       [MUTEX_MOD_IDX_MDP_WROT2] = MT8188_MUTEX_MOD_MDP_WROT2,
+       [MUTEX_MOD_IDX_MDP_WROT3] = MT8188_MUTEX_MOD_MDP_WROT3,
+};
+
 static const unsigned int mt2712_mutex_sof[DDP_MUTEX_SOF_MAX] = {
 	[MUTEX_SOF_SINGLE_MODE] = MUTEX_SOF_SINGLE_MODE,
 	[MUTEX_SOF_DSI0] = MUTEX_SOF_DSI0,
@@ -567,6 +632,13 @@ static const struct mtk_mutex_data mt8195_vpp_mutex_driver_data = {
 	.mutex_mod_reg = MT8195_DISP_MUTEX0_MOD0,
 	.mutex_sof_reg = MT8195_DISP_MUTEX0_SOF,
 	.mutex_table_mod = mt8195_mutex_table_mod,
+};
+
+static const struct mtk_mutex_data mt8188_vpp_mutex_driver_data = {
+	//.mutex_sof = mt8188_mutex_sof,
+	//.mutex_mod_reg = MT8188_DISP_MUTEX0_MOD0,
+	//.mutex_sof_reg = MT8188_DISP_MUTEX0_SOF,
+	.mutex_table_mod = mt8188_mutex_table_mod,
 };
 
 struct mtk_mutex *mtk_mutex_get(struct device *dev)
@@ -920,6 +992,8 @@ static const struct of_device_id mutex_driver_dt_match[] = {
 	  .data = &mt8195_mutex_driver_data},
 	{ .compatible = "mediatek,mt8195-vpp-mutex",
 	  .data = &mt8195_vpp_mutex_driver_data},
+	{ .compatible = "mediatek,mt8188-vpp-mutex",
+	  .data = &mt8188_vpp_mutex_driver_data},
 	{},
 };
 MODULE_DEVICE_TABLE(of, mutex_driver_dt_match);

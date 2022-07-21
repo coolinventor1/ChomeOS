@@ -126,6 +126,27 @@
 	};
 };
 
+&lpasscc {
+	reg = <0 0x03c04000 0 0x4>,
+		<0 0x032a9000 0 0x1000>;
+	reg-names = "top_cc", "reset-cgcr";
+	#reset-cells = <1>;
+	status = "okay";
+};
+
+&lpass_core {
+	status = "disabled";
+};
+
+&lpass_aon {
+	status = "disabled";
+};
+
+&lpass_audiocc {
+	status = "disabled";
+};
+
+
 &soc {
 	qcom,lpass@3000000 {
 		compatible = "qcom,sc7280-adsp-pil";

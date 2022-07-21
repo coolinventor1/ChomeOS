@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e578c31d_1c6044bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-21T14:16:50Z",
+      "side": 1,
+      "message": "Instead of needing to resolve the conflict, should we pick a patch before this one?\n\n`13dee10b30c0 mac80211: do drv_reconfig_complete() before restarting all\n`\n\nThat patch is in the middle of a series, but without being an expert in it it looks like it should be able to come alone.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "652cf1d94c8edd322e6885c8e2fcb3a8c09fe038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd4677d_7833694c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-21T14:16:50Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:3774687",
+      "revId": "652cf1d94c8edd322e6885c8e2fcb3a8c09fe038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

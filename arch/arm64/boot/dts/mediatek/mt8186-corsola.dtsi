@@ -527,20 +527,20 @@
 
 &mmc1 {
 	status = "okay";
-	pinctrl-names = "default", "state_uhs", "state_eint", "state_dat1";
+	interrupt-names = "msdc", "sdio_wakeup";
+	interrupts-extended = <&gic GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH 0>,
+			      <&pio 87 IRQ_TYPE_LEVEL_LOW>
+	pinctrl-names = "default", "state_uhs", "state_eint";
 	pinctrl-0 = <&mmc1_pins_default>;
 	pinctrl-1 = <&mmc1_pins_uhs>;
 	pinctrl-2 = <&mmc1_pins_eint>;
-	pinctrl-3 = <&mmc1_pins_dat1>;
-	eint-gpios = <&pio 87 0>;
 	bus-width = <4>;
 	max-frequency = <200000000>;
 	cap-sd-highspeed;
 	sd-uhs-sdr104;
 	sd-uhs-sdr50;
 	keep-power-in-suspend;
-	enable-sdio-wakeup;
-	cap-sdio-async-irq;
+	wakeup-source;
 	cap-sdio-irq;
 	no-mmc;
 	no-sd;
@@ -1263,14 +1263,6 @@
 	mmc1_pins_eint: mmc1eint {
 		pins_dat1 {
 			pinmux = <PINMUX_GPIO87__FUNC_GPIO87>;
-			input-enable;
-			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
-		};
-	};
-
-	mmc1_pins_dat1: mmc1dat1 {
-		pins_dat1 {
-			pinmux = <PINMUX_GPIO87__FUNC_MSDC1_DAT1>;
 			input-enable;
 			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
 		};

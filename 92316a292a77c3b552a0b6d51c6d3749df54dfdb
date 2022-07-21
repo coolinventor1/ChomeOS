@@ -62,6 +62,23 @@
       },
       "revId": "92316a292a77c3b552a0b6d51c6d3749df54dfdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5fc500f_0006ee33",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-07-21T15:14:48Z",
+      "side": 1,
+      "message": "Do you have any suggestions what fields should I add, while I am already modifying the protocol? I was considering colorspaces.",
+      "revId": "92316a292a77c3b552a0b6d51c6d3749df54dfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

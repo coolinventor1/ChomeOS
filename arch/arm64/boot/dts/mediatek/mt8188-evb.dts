@@ -351,8 +351,8 @@
 
 	adsp_uart_pin: adsp_uart_pin {
 		adsp_uart_pins {
-			pinmux = <PINMUX_GPIO35__FUNC_O_ADSP_UTXD0>,
-				 <PINMUX_GPIO36__FUNC_I1_ADSP_URXD0>;
+			pinmux = <PINMUX_GPIO33__FUNC_O_ADSP_UTXD0>,
+				 <PINMUX_GPIO34__FUNC_I1_ADSP_URXD0>;
 		};
 	};
 

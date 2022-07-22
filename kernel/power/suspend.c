@@ -614,6 +614,11 @@ static int enter_state(suspend_state_t state)
 	events_check_enabled = false;
 	pm_pr_dbg("Finishing wakeup.\n");
 	suspend_finish();
+#if defined(CONFIG_X86)
+	if (static_cpu_has(X86_FEATURE_HYPERVISOR))
+		kvm_hypercall0(KVM_HC_SYSTEM_RESUME_COMPLETE);
+#endif
+
  Unlock:
 	mutex_unlock(&system_transition_mutex);
 	return error;

@@ -31,6 +31,7 @@
 #define KVM_HC_SCHED_YIELD		11
 #define KVM_HC_SYSTEM_S2IDLE		12
 #define KVM_HC_SYSTEM_WAKE_IRQ		13
+#define KVM_HC_SYSTEM_RESUME_COMPLETE   14
 
 /*
  * hypercalls use architecture specific

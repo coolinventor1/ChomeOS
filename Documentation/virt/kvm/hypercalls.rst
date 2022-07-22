@@ -175,4 +175,8 @@ a0: destination APIC ID
 
 :Architecture: x86
 :Status: active
-:Purpose: Notify the hypervisor that the guest is entering s2idle state.
+:Purpose: Notify the hypervisor that the guest is entering or exiting
+          s2idle state.
+
+- a0: 0 - guest enter s2idle state
+      1 - guest exit s2idle state

@@ -8324,7 +8324,12 @@ int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 		ret = 0;
 		break;
 	case KVM_HC_SYSTEM_S2IDLE:
-		kvm_make_request(KVM_REQ_HV_S2IDLE, vcpu);
+		if (a0 == 0) {
+			manatee_guest_enter_s2idle();
+			kvm_make_request(KVM_REQ_HV_S2IDLE, vcpu);
+		} else {
+			manatee_guest_exit_s2idle();
+		}
 		ret = 0;
 		break;
 	case KVM_HC_SYSTEM_WAKE_IRQ:

@@ -18,4 +18,7 @@ extern enum manatee_domain_type manatee_domain_type;
 #define manatee_hyp_domain()		(manatee_domain_type == MANATEE_HYP)
 #define manatee_chromeos_domain()	(manatee_domain_type == MANATEE_CHROMEOS)
 
+extern void manatee_guest_enter_s2idle(void);
+extern void manatee_guest_exit_s2idle(void);
+
 #endif	/* _MANATEE_H */

@@ -1066,7 +1066,9 @@ static struct device_node *of_get_compat_node(struct device_node *np)
 			np = NULL;
 		}
 
-		if (of_find_property(np, "compatible", NULL))
+		/* Type-C connectors don't have device structs */
+		if (of_find_property(np, "compatible", NULL) &&
+		    !of_device_is_compatible(np, "usb-c-connector"))
 			break;
 
 		np = of_get_next_parent(np);

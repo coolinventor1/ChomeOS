@@ -16,6 +16,24 @@
       "message": "Fei,\n\nI have just verified the fix on pico6. It works fine.\n\nThanks,\nLukasz",
       "revId": "84f470f7106955ecb2d9a526baefe41dac21276b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c637c5_262914d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-07-22T09:42:45Z",
+      "side": 1,
+      "message": "Thanks for verifying!",
+      "parentUuid": "3e7f42b1_a4fc0fb4",
+      "revId": "84f470f7106955ecb2d9a526baefe41dac21276b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

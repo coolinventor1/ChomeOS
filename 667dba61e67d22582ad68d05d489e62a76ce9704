@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca42f683_ea4dc276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-07-22T21:33:43Z",
+      "side": 1,
+      "message": "Hi, I\u0027ll remove all the Change-Ids before sending upstream\n\nLeaving them here so Gerrit knows to update the patchsets correctly.",
+      "revId": "667dba61e67d22582ad68d05d489e62a76ce9704",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

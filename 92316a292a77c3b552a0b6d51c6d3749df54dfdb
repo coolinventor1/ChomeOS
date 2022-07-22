@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "454f80a1_5bcca924",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-07-22T08:03:08Z",
+      "side": 1,
+      "message": "Also maybe `virtio_video_format_range` would be better for holding those values",
+      "parentUuid": "d859b58a_bdf4ac42",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 25
+      },
+      "revId": "92316a292a77c3b552a0b6d51c6d3749df54dfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5fc500f_0006ee33",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 3

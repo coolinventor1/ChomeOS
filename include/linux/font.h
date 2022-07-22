@@ -17,7 +17,10 @@ struct font_desc {
     int idx;
     const char *name;
     unsigned int width, height;
+<<<<<<< HEAD   (b133e2 CHROMIUM: Merge 'v5.10.118' into release-R96-14268.B-chromeo)
     unsigned int charcount;
+=======
+>>>>>>> BRANCH (774809 Linux 5.10.132)
     const void *data;
     int pref;
 };

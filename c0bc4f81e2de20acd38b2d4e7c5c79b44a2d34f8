@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ecdf579_5565d35f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-07-22T19:10:35Z",
+      "side": 1,
+      "message": "This merge set covers 4.14.282 through 4.14.289\n\n4.14.284\n    arch/x86/include/asm/intel-family.h\n           Don\u0027t take the upstream comment change. Aashish did this in main, and Guenter confirmed\n           that is how it is upstream.\n\n           verfied this file martches chromeos-4.14\n\n4.14.285\n        drivers/char/Kconfig\n                Accept uptream changes. The conflict only arose because we had previously\n                already pulled in RANDOM_TRUST_CPU\n\n        drivers/char/random.c\n                Take upstream side which removes a big chuck of code to handle\n                CRNG using CHACHA20, and then just adds in  EXPORT_SYMBOL(wait_for_random_bytes);\n\n        verfied both files match chromeos-4.14\n\n        requires another CL because of config change:\n        chromeos/config/x86_64/common.config\n                        creates added CL that just does this:\n                        removes line:\n                        CONFIG_RTW88_REGD_USER_REG_HINTS\u003dy\n\n        which will be uploaded next.\n\n4.14.286\n        drivers/gpu/drm/drm_fb_helper.c\n        merge markers highly confused, due to chromeos side only code at the end of the file on our side.\n        The upstream change was simply to remove\n        drm_fb_helper_modinit  from commit:\n        Incoming patch 1:\n        580bd75f91c3 hch@lst.de                2022-07-02  drm: remove drm_fb_helper_modinit\n\n        resolution:  keep our side, and incoming side (which removes this function).\n\n        verified both files match chromeos-4.14\n\n\n4.14.289\n        drivers/usb/host/xhci.c\n\n        Incoming patch 1:\n        f4a5311dfd1c mathias.nyman@linux.int.. 2022-07-21  xhci: make xhci_handshake timeout for xhci_reset() adjustable\n\n        same resolution as was made in 4.19.238, see notes there. But in summary, it means accepting\n        upstream change, and moving our local change off to\n        drivers/usb/host/xhci.h\n\n        drivers/usb/host/xhci.h\n\n        #define XHCI_RESET_LONG_USEC           (10 * 1000 * 1000)\n        to\n        #define XHCI_RESET_LONG_USEC           (20 * 1000 * 1000)\n\n\n        verified both files match chromeos-4.14\n\n        requires using merge-kernel -a\n",
+      "revId": "c0bc4f81e2de20acd38b2d4e7c5c79b44a2d34f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

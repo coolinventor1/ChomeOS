@@ -342,3 +342,12 @@
 		};
 	};
 };
+
+&swr0 {
+       resets = <&lpasscc LPASS_AUDIO_SWR_RX_CGCR>;
+};
+
+&swr1 {
+       resets = <&lpasscc LPASS_AUDIO_SWR_TX_CGCR>;
+};
+

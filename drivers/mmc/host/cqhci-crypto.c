@@ -5,11 +5,17 @@
  * Copyright 2020 Google LLC
  */
 
+#include <linux/arm-smccc.h>
 #include <linux/blk-crypto.h>
 #include <linux/keyslot-manager.h>
 #include <linux/mmc/host.h>
+#include <linux/soc/mediatek/mtk_sip_svc.h>
 
 #include "cqhci-crypto.h"
+
+/* eMMC related SMC call  */
+#define MTK_SIP_KERNEL_HW_FDE_MSDC_CTL \
+	MTK_SIP_SMC_CMD(0X273)
 
 /* Map from blk-crypto modes to CQHCI crypto algorithm IDs and key sizes */
 static const struct cqhci_crypto_alg_entry {
@@ -36,6 +42,16 @@ static int cqhci_crypto_program_key(struct cqhci_host *cq_host,
 {
 	u32 slot_offset = cq_host->crypto_cfg_register + slot * sizeof(*cfg);
 	int i;
+	struct arm_smccc_res smccc_res;
+
+
+	if (!(cqhci_readl(cq_host, CQHCI_CFG) & CQHCI_CRYPTO_GENERAL_ENABLE)) {
+		arm_smccc_smc(MTK_SIP_KERNEL_HW_FDE_MSDC_CTL,
+			      1, 4, 1, 0, 0, 0, 0, &smccc_res);
+		if (!(cqhci_readl(cq_host, CQHCI_CFG) & CQHCI_CRYPTO_GENERAL_ENABLE)) {
+			pr_err("Cannot enable eMMC crypto in atf!\n");
+		}
+	}
 
 	if (cq_host->ops->program_key)
 		return cq_host->ops->program_key(cq_host, cfg, slot);

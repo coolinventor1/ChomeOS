@@ -25,8 +25,6 @@
 #include <linux/spinlock.h>
 #include <linux/interrupt.h>
 #include <linux/reset.h>
-#include <linux/arm-smccc.h>
-#include <linux/soc/mediatek/mtk_sip_svc.h>
 
 #include <linux/mmc/card.h>
 #include <linux/mmc/core.h>
@@ -324,9 +322,6 @@
 
 #define PAD_DELAY_MAX	32 /* PAD delay cells */
 
-/* eMMC related SMC call  */
-#define MTK_SIP_KERNEL_HW_FDE_MSDC_CTL \
-	MTK_SIP_SMC_CMD(0X273)
 /*--------------------------------------------------------------------------*/
 /* Descriptor Structure                                                     */
 /*--------------------------------------------------------------------------*/
@@ -2517,7 +2512,6 @@ static int msdc_of_clock_parse(struct platform_device *pdev,
 
 static int msdc_drv_probe(struct platform_device *pdev)
 {
-	struct arm_smccc_res smccc_res;
 	struct mmc_host *mmc;
 	struct msdc_host *host;
 	struct resource *res;
@@ -2575,10 +2569,6 @@ static int msdc_drv_probe(struct platform_device *pdev)
 		else
 			mmc->caps2 |= MMC_CAP2_CRYPTO;
 	}
-
-	if (mmc->caps2 & MMC_CAP2_CRYPTO)
-		arm_smccc_smc(MTK_SIP_KERNEL_HW_FDE_MSDC_CTL,
-			      1, 4, 1, 0, 0, 0, 0, &smccc_res);
 #endif
 
 	host->irq = platform_get_irq(pdev, 0);
@@ -2849,25 +2839,15 @@ static int __maybe_unused msdc_runtime_suspend(struct device *dev)
 
 static int __maybe_unused msdc_runtime_resume(struct device *dev)
 {
-	struct arm_smccc_res smccc_res;
 	struct mmc_host *mmc = dev_get_drvdata(dev);
 	struct msdc_host *host = mmc_priv(mmc);
 	int ret;
-	struct cqhci_host *cq_host = mmc->cqe_private;
 
 	ret = msdc_ungate_clock(host);
 	if (ret)
 		return ret;
 
 	msdc_restore_reg(host);
-
-	if (mmc->caps2 & MMC_CAP2_CRYPTO) {
-		arm_smccc_smc(MTK_SIP_KERNEL_HW_FDE_MSDC_CTL,
-			      1, 4, 1, 0, 0, 0, 0, &smccc_res);
-		if (!(cqhci_readl(cq_host, CQHCI_CFG) &
-		    CQHCI_CRYPTO_GENERAL_ENABLE))
-			dev_err(host->dev, "Set cqhci crypto enable fail!!\n");
-	}
 
 	if (host->pins_eint) {
 		pinctrl_select_state(host->pinctrl, host->pins_uhs);

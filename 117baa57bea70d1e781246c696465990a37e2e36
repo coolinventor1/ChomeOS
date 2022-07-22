@@ -22,6 +22,30 @@
       },
       "revId": "117baa57bea70d1e781246c696465990a37e2e36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "852db7c6_3e1c8e09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1264066
+      },
+      "writtenOn": "2022-07-22T08:55:06Z",
+      "side": 1,
+      "message": "Here shares issue bug ID.\nhttps://issuetracker.google.com/239902759 Project Vell: Spk Lch \u0026 Rch sound is swapped",
+      "parentUuid": "1898570d_2d51798e",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "117baa57bea70d1e781246c696465990a37e2e36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

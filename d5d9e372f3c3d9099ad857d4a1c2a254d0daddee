@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2af4946_8b886f30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-07-22T00:05:27Z",
+      "side": 1,
+      "message": "conflict:\ndrivers/gpu/drm/i915/gt/uc/intel_uc_fw.c\nCaused by the following patch in stable release.\n53d1eb5f6f54d drm/i915/uc: correctly track uc_fw init failure\nThe same patch from upstream is already in cros branch as below: \n8e4b948c32356 UPSTREAM: drm/i915/uc: correctly track uc_fw init failure\n\nResolution:\nKeep using the cros version.",
+      "revId": "d5d9e372f3c3d9099ad857d4a1c2a254d0daddee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

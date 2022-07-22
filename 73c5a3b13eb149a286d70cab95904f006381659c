@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a905a730_62df7484",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-07-22T21:24:44Z",
+      "side": 1,
+      "message": "The cherry-pick (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3781712) squashes the merge into a single commit which I would rather not do since the fixes bot won\u0027t be able to identify potential fixes in the release branch. I also don\u0027t want to spin up a new merge branch without the stable patches since that won\u0027t be as well tested as trunk. So I think the right course of action is to pick up the bottom 5 patches along with this merge, especially since 4 of them are for drm anyways.\n\nddavenport@ for the merge of drm-dual-refresh-v2\ngroeck@ since the merge brings in 5 stable merge patches to the release branch",
+      "revId": "73c5a3b13eb149a286d70cab95904f006381659c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

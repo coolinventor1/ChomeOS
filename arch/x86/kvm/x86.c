@@ -8326,6 +8326,7 @@ int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 		ret = 0;
 		break;
 	case KVM_HC_SYSTEM_S2IDLE:
+		manatee_guest_set_suspended(true);
 		kvm_make_request(KVM_REQ_HV_S2IDLE, vcpu);
 		ret = 0;
 		break;
@@ -8335,6 +8336,10 @@ int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 			ret = plat_irq_forward_set_irq_wake(a0, a1);
 #endif
 		}
+		break;
+	case KVM_HC_SYSTEM_RESUME_COMPLETE:
+		manatee_guest_set_suspended(false);
+		ret = 0;
 		break;
 	default:
 		ret = -KVM_ENOSYS;

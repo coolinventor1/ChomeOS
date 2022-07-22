@@ -176,3 +176,10 @@ a0: destination APIC ID
 :Architecture: x86
 :Status: active
 :Purpose: Notify the hypervisor that the guest is entering s2idle state.
+
+9. KVM_HC_SYSTEM_RESUME_COMPLETE
+------------------------
+
+:Architecture: x86
+:Status: active
+:Purpose: Notify the hypervisor that the guest has finished system resume.

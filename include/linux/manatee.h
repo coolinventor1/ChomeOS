@@ -30,4 +30,15 @@ extern enum manatee_domain_type manatee_domain_type;
 #define PM_OP_CALL_RPM_RESUME		9
 #define PM_OP_CALL_RPM_IDLE		10
 
+#ifdef CONFIG_MANATEE
+extern void manatee_guest_set_suspended(bool suspended);
+extern bool manatee_guest_is_suspended(void);
+#else
+static inline void manatee_guest_set_suspended(bool suspended) { }
+static inline bool manatee_guest_is_suspended(void)
+{
+	return false;
+}
+#endif
+
 #endif	/* _MANATEE_H */

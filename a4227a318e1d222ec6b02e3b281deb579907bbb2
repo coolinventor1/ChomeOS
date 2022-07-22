@@ -16,6 +16,24 @@
       "message": "We need XHCI_RESET_LONG_USEC set to 20 * 1000 * 1000. See SHA 103220cac99ec for similar change in chromeos-4.19.",
       "revId": "a4227a318e1d222ec6b02e3b281deb579907bbb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b16fc1_86326a8c",
+        "filename": "drivers/usb/host/xhci.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-07-22T02:36:47Z",
+      "side": 1,
+      "message": "Increase the timeout value from 10*1000*1000 to 20*1000*1000 usec to be consistent with the change in \u0027083e18ee71123 CHROMIUM: HACK: xhci: Increase the reset handshake timeout\u0027.",
+      "parentUuid": "781e3736_d642584a",
+      "revId": "a4227a318e1d222ec6b02e3b281deb579907bbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

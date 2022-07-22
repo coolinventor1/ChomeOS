@@ -351,3 +351,8 @@
        resets = <&lpasscc LPASS_AUDIO_SWR_TX_CGCR>;
 };
 
+&lpass_tlmm {
+	reg = <0 0x033c0000 0x0 0x20000>,
+		<0 0x03550000 0x0 0xa100>;
+};
+

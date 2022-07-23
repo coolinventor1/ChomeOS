@@ -70,6 +70,23 @@
       "parentUuid": "e968bad7_96818582",
       "revId": "adea0b1e12095c3c4dacb7f62f545afd2827bd94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657bc57b_bdb50346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-07-23T20:15:51Z",
+      "side": 1,
+      "message": "Please verify the panel behavior on M106 (14996.0.0 or later). There have been some changes merged to the kernel which should address the issue.",
+      "revId": "adea0b1e12095c3c4dacb7f62f545afd2827bd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

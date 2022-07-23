@@ -33,6 +33,7 @@
 #include <linux/sysfs.h>
 #include <linux/debugfs.h>
 #include <linux/cpuhotplug.h>
+#include <linux/sched/task.h>
 
 #include "zram_drv.h"
 
@@ -610,30 +611,27 @@ static void free_block_bdev(struct zram *zram, unsigned long blk_idx)
 static void zram_page_end_io(struct bio *bio)
 {
 	struct page *page = bio_first_page_all(bio);
+	struct task_struct *waiter = bio->bi_private;
 
 	page_endio(page, op_is_write(bio_op(bio)),
 			blk_status_to_errno(bio->bi_status));
+	WRITE_ONCE(bio->bi_private, NULL);
 	bio_put(bio);
+	if (waiter) {
+		blk_wake_io_task(waiter);
+		put_task_struct(waiter);
+	}
+
 }
 
-/*
- * Returns 1 if the submission is successful.
- */
-static int read_from_bdev_async(struct zram *zram, struct bio_vec *bvec,
-			unsigned long entry, struct bio *parent)
+static int
+__read_from_bdev_async(struct zram *zram, struct bio *bio,
+    struct bio_vec *bvec, unsigned long entry, struct bio *parent)
 {
-	struct bio *bio;
-
-	bio = bio_alloc(GFP_ATOMIC, 1);
-	if (!bio)
-		return -ENOMEM;
-
 	bio->bi_iter.bi_sector = entry * (PAGE_SIZE >> 9);
 	bio_set_dev(bio, zram->bdev);
-	if (!bio_add_page(bio, bvec->bv_page, bvec->bv_len, bvec->bv_offset)) {
-		bio_put(bio);
+	if (!bio_add_page(bio, bvec->bv_page, bvec->bv_len, bvec->bv_offset))
 		return -EIO;
-	}
 
 	if (!parent) {
 		bio->bi_opf = REQ_OP_READ;
@@ -643,7 +641,29 @@ static int read_from_bdev_async(struct zram *zram, struct bio_vec *bvec,
 		bio_chain(bio, parent);
 	}
 
+	return 0;
+}
+
+/*
+ * Returns 1 if the submission is successful.
+ */
+static int
+read_from_bdev_async(struct zram *zram, struct bio_vec *bvec,
+    unsigned long entry, struct bio *parent)
+{
+	struct bio *bio;
+	int ret;
+
+	bio = bio_alloc(GFP_ATOMIC, 1);
+	if (!bio)
+		return -ENOMEM;
+
+	if ((ret = __read_from_bdev_async(zram, bio, bvec, entry, parent))) {
+		bio_put(bio);
+		return ret;
+	}
 	submit_bio(bio);
+
 	return 1;
 }
 
@@ -735,7 +755,7 @@ static ssize_t writeback_store(struct device *dev,
 		/* Need for hugepage writeback racing */
 		zram_set_flag(zram, index, ZRAM_IDLE);
 		zram_slot_unlock(zram, index);
-		if (zram_bvec_read(zram, &bvec, index, 0, NULL)) {
+		if ((err = zram_bvec_read(zram, &bvec, index, 0, NULL))) {
 			zram_slot_lock(zram, index);
 			zram_clear_flag(zram, index, ZRAM_UNDER_WB);
 			zram_clear_flag(zram, index, ZRAM_IDLE);
@@ -833,8 +853,9 @@ static void zram_sync_read(struct work_struct *work)
  * so if we use chained IO with parent IO in same context,
  * it's a deadlock. To avoid, it, it uses worker thread context.
  */
-static int read_from_bdev_sync(struct zram *zram, struct bio_vec *bvec,
-				unsigned long entry, struct bio *bio)
+static int
+read_from_bdev_sync(struct zram *zram, struct bio_vec *bvec,
+    unsigned long entry, struct bio *bio)
 {
 	struct zram_work work;
 
@@ -851,11 +872,41 @@ static int read_from_bdev_sync(struct zram *zram, struct bio_vec *bvec,
 	return 1;
 }
 #else
-static int read_from_bdev_sync(struct zram *zram, struct bio_vec *bvec,
-				unsigned long entry, struct bio *bio)
+static int
+read_from_bdev_sync(struct zram *zram, struct bio_vec *bvec,
+    unsigned long entry, struct bio *parent)
 {
-	WARN_ON(1);
-	return -EIO;
+	blk_qc_t qc;
+	struct bio *bio;
+	int ret;
+
+	BUG_ON(parent);
+
+	bio = bio_alloc(GFP_ATOMIC, 1);
+	if (!bio)
+		return -ENOMEM;
+
+	if ((ret = __read_from_bdev_async(zram, bio, bvec, entry, parent))) {
+		bio_put(bio);
+		return ret;
+	}
+	bio_get(bio);
+	bio->bi_opf |= REQ_HIPRI;
+	get_task_struct(current);
+	bio->bi_private = current;
+
+	qc = submit_bio(bio);
+	while (1) {
+		set_current_state(TASK_UNINTERRUPTIBLE);
+		if (!READ_ONCE(bio->bi_private))
+			break;
+		if (!blk_poll(zram->disk->queue, qc, true))
+			io_schedule();
+	}
+	__set_current_state(TASK_RUNNING);
+	bio_put(bio);
+
+	return 1;
 }
 #endif
 
@@ -863,7 +914,7 @@ static int read_from_bdev(struct zram *zram, struct bio_vec *bvec,
 			unsigned long entry, struct bio *parent, bool sync)
 {
 	atomic64_inc(&zram->stats.bd_reads);
-	if (sync)
+	if (sync || !parent)
 		return read_from_bdev_sync(zram, bvec, entry, parent);
 	else
 		return read_from_bdev_async(zram, bvec, entry, parent);

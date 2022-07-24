@@ -16,6 +16,24 @@
       "message": "LGTM, a few nits:\nThe Cq-Depend part needs to be updated. \nAlso, if possible please assign CL 3779925 as the child of this CL. ",
       "revId": "36e64e020e41360dc9fab892578b4edf06d69784",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d2cea3_7b5e7ced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-07-24T04:19:16Z",
+      "side": 1,
+      "message": "Done. Cq-Depend is removed. Arrange proper parent child patch relation chain. Thanks.",
+      "parentUuid": "dd60bbfc_784f3132",
+      "revId": "36e64e020e41360dc9fab892578b4edf06d69784",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

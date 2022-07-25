@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340bc2e9_529a9df5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-25T21:47:27Z",
+      "side": 1,
+      "message": "Now that I\u0027m the uploader, you\u0027ve got to review.",
+      "revId": "74c580c48c4cebbd7ad1ddc94a6e66e15bfbd848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

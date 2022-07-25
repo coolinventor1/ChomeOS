@@ -2,6 +2,8 @@
 #ifndef _MANATEE_H
 #define _MANATEE_H
 
+#include <linux/notifier.h>
+
 enum manatee_domain_type {
 	MANATEE_NATIVE,		/* default, no ManaTEE */
 	MANATEE_HYP,		/* running as hypervisor      */
@@ -20,5 +22,10 @@ extern enum manatee_domain_type manatee_domain_type;
 
 extern void manatee_guest_set_suspended(bool suspended);
 extern bool manatee_guest_is_suspended(void);
+
+#define MANATEE_GUEST_ENTER_SUSPEND     1
+#define MANATEE_GUEST_EXIT_SUSPEND      2
+extern int register_manatee_guest_suspend_notifier(struct notifier_block *nb);
+extern int unregister_manatee_guest_suspend_notifier(struct notifier_block *nb);
 
 #endif	/* _MANATEE_H */

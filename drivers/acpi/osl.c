@@ -28,6 +28,7 @@
 #include <linux/jiffies.h>
 #include <linux/semaphore.h>
 #include <linux/security.h>
+#include <linux/manatee.h>
 
 #include <asm/io.h>
 #include <linux/uaccess.h>
@@ -1207,7 +1208,58 @@ struct acpi_hp_work {
 	struct work_struct work;
 	struct acpi_device *adev;
 	u32 src;
+	struct list_head list;
 };
+
+struct acpi_guest_suspend_notifier {
+	struct notifier_block nb;
+	spinlock_t list_lock;
+	struct list_head notifier_list;
+};
+
+static struct acpi_guest_suspend_notifier *acpi_guest_suspend;
+
+static int acpi_hotplug_guest_suspend_notify(struct notifier_block *nb,
+					    unsigned long action, void *data)
+{
+	struct acpi_hp_work *hpw, *tmp;
+	unsigned long flags;
+
+	if (action == MANATEE_GUEST_EXIT_SUSPEND) {
+		spin_lock_irqsave(&acpi_guest_suspend->list_lock, flags);
+		list_for_each_entry_safe(hpw, tmp, &acpi_guest_suspend->notifier_list, list) {
+			list_del(&hpw->list);
+			if (!queue_work(kacpi_hotplug_wq, &hpw->work))
+				kfree(hpw);
+		}
+		spin_unlock_irqrestore(&acpi_guest_suspend->list_lock, flags);
+	}
+
+	return NOTIFY_OK;
+}
+
+static acpi_status acpi_guest_suspend_notifier_init(void)
+{
+	acpi_guest_suspend = kmalloc(sizeof(*acpi_guest_suspend), GFP_KERNEL);
+	if (!acpi_guest_suspend)
+		return AE_NO_MEMORY;
+
+	spin_lock_init(&acpi_guest_suspend->list_lock);
+	INIT_LIST_HEAD(&acpi_guest_suspend->notifier_list);
+	acpi_guest_suspend->nb.notifier_call = acpi_hotplug_guest_suspend_notify;
+	if (register_manatee_guest_suspend_notifier(&acpi_guest_suspend->nb)) {
+		kfree(acpi_guest_suspend);
+		return AE_ERROR;
+	}
+
+	return AE_OK;
+}
+
+static void acpi_guest_suspend_notifier_destroy(void)
+{
+	unregister_manatee_guest_suspend_notifier(&acpi_guest_suspend->nb);
+	kfree(acpi_guest_suspend);
+}
 
 static void acpi_hotplug_work_fn(struct work_struct *work)
 {
@@ -1233,16 +1285,27 @@ acpi_status acpi_hotplug_schedule(struct acpi_device *adev, u32 src)
 	INIT_WORK(&hpw->work, acpi_hotplug_work_fn);
 	hpw->adev = adev;
 	hpw->src = src;
+	INIT_LIST_HEAD(&hpw->list);
+
 	/*
 	 * We can't run hotplug code in kacpid_wq/kacpid_notify_wq etc., because
 	 * the hotplug code may call driver .remove() functions, which may
 	 * invoke flush_scheduled_work()/acpi_os_wait_events_complete() to flush
 	 * these workqueues.
 	 */
-	if (!queue_work(kacpi_hotplug_wq, &hpw->work)) {
-		kfree(hpw);
-		return AE_ERROR;
+	if (!manatee_guest_is_suspended()) {
+		if (!queue_work(kacpi_hotplug_wq, &hpw->work)) {
+			kfree(hpw);
+			return AE_ERROR;
+		}
+	} else {
+		unsigned long flags;
+
+		spin_lock_irqsave(&acpi_guest_suspend->list_lock, flags);
+		list_add_tail(&hpw->list, &acpi_guest_suspend->notifier_list);
+		spin_unlock_irqrestore(&acpi_guest_suspend->list_lock, flags);
 	}
+
 	return AE_OK;
 }
 
@@ -1831,6 +1894,7 @@ acpi_status __init acpi_os_initialize1(void)
 	BUG_ON(!kacpid_wq);
 	BUG_ON(!kacpi_notify_wq);
 	BUG_ON(!kacpi_hotplug_wq);
+	acpi_guest_suspend_notifier_init();
 	acpi_osi_init();
 	return AE_OK;
 }
@@ -1853,6 +1917,7 @@ acpi_status acpi_os_terminate(void)
 	if (acpi_gbl_FADT.flags & ACPI_FADT_RESET_REGISTER)
 		acpi_os_unmap_generic_address(&acpi_gbl_FADT.reset_register);
 
+	acpi_guest_suspend_notifier_destroy();
 	destroy_workqueue(kacpid_wq);
 	destroy_workqueue(kacpi_notify_wq);
 	destroy_workqueue(kacpi_hotplug_wq);

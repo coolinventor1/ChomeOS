@@ -16,6 +16,24 @@
       "message": "Jan, has this patch been sent upstream yet?",
       "revId": "892ff1d12d9c25f31c3fccb11f2d585acd1d5268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97dd3007_24af0852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-25T08:30:32Z",
+      "side": 1,
+      "message": "I\u0027ve done this just today.\n\nI wonder what should be next steps to perform on chromeos-5.10 branch:\n1. Revert _this_ \"CHROMIUM\" patch;\n2. Apply \"UPSTREAM\" coding style [modification](https://www.spinics.net/lists/linux-i2c/msg55735.html) which isn\u0027t backported yet. This will help apply next commit cleanly;\n3. Apply \"FROMLIST\" with a version of _this_ patch I\u0027ve sent upstream today. Will do this after some review comments.\n\nRegarding chromeos-5.15 branch I\u0027m thinking right now - do we want to merge _this_ CL as is and then perform steps I described above? Or rather do only 2. and 3.?\n\nThen next question - should I modify some release branches?",
+      "parentUuid": "17c0a67a_d1b12f3e",
+      "revId": "892ff1d12d9c25f31c3fccb11f2d585acd1d5268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3b4094_9c64c8bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-25T21:48:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb2cc191_2590afce",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "69eaa1ef5540a20c2bd674fb01a9ece70a8b05cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60e24891_7ffdc1ff",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-21T14:16:58Z",
       "side": 1,
       "message": "blank line before?",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 639,
+        "endChar": 1
+      },
+      "revId": "69eaa1ef5540a20c2bd674fb01a9ece70a8b05cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dabe4d7_1fc83299",
+        "filename": "drivers/net/wireless/ath/ath10k/hw.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-25T21:48:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e24891_7ffdc1ff",
       "range": {
         "startLine": 639,
         "startChar": 0,

@@ -16,6 +16,24 @@
       "message": "Please fix this patch according to bot comment. Most probably this is because this [revert patch](crrev/c/3717769) has not reverted the code change on `sound/soc/sof/intel/hda.c`.",
       "revId": "3b9fed743f8a9e83fc217f15825047e37ddac6aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4bda5cd_810b31d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-07-25T06:30:34Z",
+      "side": 1,
+      "message": "the revert patch should be crrev.com/c/3717769/5",
+      "parentUuid": "96980722_bdfbba51",
+      "revId": "3b9fed743f8a9e83fc217f15825047e37ddac6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

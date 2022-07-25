@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2c1856_d7cc7f66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-07-25T08:27:29Z",
+      "side": 1,
+      "message": "Looks ok to me, especially as this seems to be backward-compatible and thus should not introduce breakage, even temporary.",
+      "revId": "29517d5139a17093c410a7ae89873619960fbfa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -443,7 +443,7 @@ KBUILD_HOSTLDFLAGS  := $(HOST_LFS_LDFLAGS) $(HOSTLDFLAGS)
 KBUILD_HOSTLDLIBS   := $(HOST_LFS_LIBS) $(HOSTLDLIBS)
 
 # Make variables (CC, etc...)
-CPP		= $(CC) -E
+CPP		= $(CC) -E -dD
 ifneq ($(LLVM),)
 CC		= clang
 LD		= ld.lld

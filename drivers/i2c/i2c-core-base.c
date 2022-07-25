@@ -40,6 +40,7 @@
 #include <linux/property.h>
 #include <linux/rwsem.h>
 #include <linux/slab.h>
+#include <linux/manatee.h>
 
 #include "i2c-core.h"
 
@@ -721,6 +722,25 @@ static struct attribute *i2c_dev_attrs[] = {
 };
 ATTRIBUTE_GROUPS(i2c_dev);
 
+static ssize_t
+address_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+	int ret = -EINVAL;
+
+	if (client)
+		ret = sysfs_emit(buf, "%u\n", client->addr);
+
+	return ret;
+}
+static DEVICE_ATTR_RO(address);
+
+static struct attribute *i2c_manatee_attrs[] = {
+	&dev_attr_address.attr,
+	NULL,
+};
+ATTRIBUTE_GROUPS(i2c_manatee);
+
 struct bus_type i2c_bus_type = {
 	.name		= "i2c",
 	.match		= i2c_device_match,
@@ -1019,11 +1039,19 @@ i2c_new_client_device(struct i2c_adapter *adap, struct i2c_board_info const *inf
 	if (status)
 		goto out_free_props;
 
+	if (manatee_hyp_domain()) {
+		status = device_add_groups(&client->dev, i2c_manatee_groups);
+		if (status)
+			goto out_unregister_device;
+	}
+
 	dev_dbg(&adap->dev, "client [%s] registered with bus id %s\n",
 		client->name, dev_name(&client->dev));
 
 	return client;
 
+out_unregister_device:
+	device_unregister(&client->dev);
 out_free_props:
 	if (info->properties)
 		device_remove_properties(&client->dev);
@@ -2556,6 +2584,173 @@ void i2c_put_dma_safe_msg_buf(u8 *buf, struct i2c_msg *msg, bool xferred)
 	kfree(buf);
 }
 EXPORT_SYMBOL_GPL(i2c_put_dma_safe_msg_buf);
+
+static int i2c_pm_op_hyp_call(struct i2c_client *client, u8 id)
+{
+	struct i2c_adapter *adap = client->adapter;
+
+	if (!adap || !adap->algo)
+		return -EINVAL;
+
+	if (!adap->algo->pm_op_hyp_call) {
+		dev_err(&adap->dev, "PM op calls not supported\n");
+		return -EOPNOTSUPP;
+	}
+
+	id |= device_can_wakeup(&client->dev) << 7;
+	id |= device_may_wakeup(&client->dev) << 6;
+	adap->algo->pm_op_hyp_call(adap, client, id);
+	return 0;
+}
+
+int i2c_pm_prepare(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	if (!client)
+		return -EINVAL;
+
+	if (!manatee_chromeos_domain())
+		return 0;
+
+	return i2c_pm_op_hyp_call(client, PM_OP_CALL_PREPARE);
+}
+EXPORT_SYMBOL_GPL(i2c_pm_prepare);
+
+void i2c_pm_complete(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	if (manatee_chromeos_domain() && client)
+		i2c_pm_op_hyp_call(client, PM_OP_CALL_COMPLETE);
+}
+EXPORT_SYMBOL_GPL(i2c_pm_complete);
+
+int i2c_pm_suspend(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	if (!client)
+		return -EINVAL;
+
+	if (!manatee_chromeos_domain())
+		return 0;
+
+	return i2c_pm_op_hyp_call(client, PM_OP_CALL_SUSPEND);
+}
+EXPORT_SYMBOL_GPL(i2c_pm_suspend);
+
+int i2c_pm_resume(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	if (!client)
+		return -EINVAL;
+
+	if (!manatee_chromeos_domain())
+		return 0;
+
+	return i2c_pm_op_hyp_call(client, PM_OP_CALL_RESUME);
+}
+EXPORT_SYMBOL_GPL(i2c_pm_resume);
+
+int i2c_pm_suspend_late(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	if (!client)
+		return -EINVAL;
+
+	if (!manatee_chromeos_domain())
+		return 0;
+
+	return i2c_pm_op_hyp_call(client, PM_OP_CALL_SUSPEND_LATE);
+}
+EXPORT_SYMBOL_GPL(i2c_pm_suspend_late);
+
+int i2c_pm_resume_early(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	if (!client)
+		return -EINVAL;
+
+	if (!manatee_chromeos_domain())
+		return 0;
+
+	return i2c_pm_op_hyp_call(client, PM_OP_CALL_RESUME_EARLY);
+}
+EXPORT_SYMBOL_GPL(i2c_pm_resume_early);
+
+int i2c_pm_suspend_noirq(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	if (!client)
+		return -EINVAL;
+
+	if (!manatee_chromeos_domain())
+		return 0;
+
+	return i2c_pm_op_hyp_call(client, PM_OP_CALL_SUSPEND_NOIRQ);
+}
+EXPORT_SYMBOL_GPL(i2c_pm_suspend_noirq);
+
+int i2c_pm_resume_noirq(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	if (!client)
+		return -EINVAL;
+
+	if (!manatee_chromeos_domain())
+		return 0;
+
+	return i2c_pm_op_hyp_call(client, PM_OP_CALL_RESUME_NOIRQ);
+}
+EXPORT_SYMBOL_GPL(i2c_pm_resume_noirq);
+
+int i2c_pm_runtime_suspend(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	if (!client)
+		return -EINVAL;
+
+	if (!manatee_chromeos_domain())
+		return 0;
+
+	return i2c_pm_op_hyp_call(client, PM_OP_CALL_RPM_SUSPEND);
+}
+EXPORT_SYMBOL_GPL(i2c_pm_runtime_suspend);
+
+int i2c_pm_runtime_resume(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	if (!client)
+		return -EINVAL;
+
+	if (!manatee_chromeos_domain())
+		return 0;
+
+	return i2c_pm_op_hyp_call(client, PM_OP_CALL_RPM_RESUME);
+}
+EXPORT_SYMBOL_GPL(i2c_pm_runtime_resume);
+
+int i2c_pm_runtime_idle(struct device *dev)
+{
+	struct i2c_client *client = i2c_verify_client(dev);
+
+	if (!client)
+		return -EINVAL;
+
+	if (!manatee_chromeos_domain())
+		return 0;
+
+	return i2c_pm_op_hyp_call(client, PM_OP_CALL_RPM_IDLE);
+}
+EXPORT_SYMBOL_GPL(i2c_pm_runtime_idle);
 
 MODULE_AUTHOR("Simon G. Vogl <simon@tk.uni-linz.ac.at>");
 MODULE_DESCRIPTION("I2C-Bus main module");

@@ -38,6 +38,9 @@
 #define LPSS_IDMA64_OFFSET	0x800
 #define LPSS_IDMA64_SIZE	0x800
 
+#define LPSS_MANATEE_OFFSET	0x400
+#define LPSS_MANATEE_SIZE	0x400
+
 /* Offsets from lpss->priv */
 #define LPSS_PRIV_RESETS		0x04
 #define LPSS_PRIV_RESETS_IDMA		BIT(2)
@@ -89,6 +92,7 @@ static const struct resource intel_lpss_dev_resources[] = {
 	DEFINE_RES_MEM_NAMED(LPSS_DEV_OFFSET, LPSS_DEV_SIZE, "lpss_dev"),
 	DEFINE_RES_MEM_NAMED(LPSS_PRIV_OFFSET, LPSS_PRIV_SIZE, "lpss_priv"),
 	DEFINE_RES_IRQ(0),
+	DEFINE_RES_MEM_NAMED(LPSS_MANATEE_OFFSET, LPSS_MANATEE_SIZE, "lpss_manatee"),
 };
 
 static const struct resource intel_lpss_idma64_resources[] = {
@@ -445,6 +449,48 @@ err_clk_register:
 	return ret;
 }
 EXPORT_SYMBOL_GPL(intel_lpss_probe);
+
+int intel_lpss_assign_cell(struct device *dev,
+			   struct intel_lpss_platform_info *info,
+			   struct mfd_cell **cell)
+{
+	struct intel_lpss *lpss;
+	int ret;
+
+	if (!info || !info->mem || !cell)
+		return -EINVAL;
+
+	lpss = kzalloc(sizeof(*lpss), GFP_KERNEL);
+	if (!lpss)
+		return -ENOMEM;
+
+	lpss->priv = devm_ioremap_uc(dev, info->mem->start + LPSS_PRIV_OFFSET,
+				  LPSS_PRIV_SIZE);
+	if (!lpss->priv) {
+		dev_err(dev, "devm_ioremap_uc failed\n");
+		ret = -ENOMEM;
+		goto out_free;
+	}
+
+	lpss->dev = dev;
+	lpss->caps = readl(lpss->priv + LPSS_PRIV_CAPS);
+
+	ret = intel_lpss_assign_devs(lpss);
+	if (ret) {
+		dev_err(dev, "intel_lpss_assign_devs failed: %d\n", ret);
+		goto out;
+	}
+
+	lpss->cell->properties = info->properties;
+	*cell = lpss->cell;
+
+out:
+	devm_iounmap(dev, lpss->priv);
+out_free:
+	kfree(lpss);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(intel_lpss_assign_cell);
 
 void intel_lpss_remove(struct device *dev)
 {

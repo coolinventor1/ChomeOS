@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bada9e23_17350397",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-07-25T22:18:08Z",
+      "side": 1,
+      "message": "Should we have Cq-Depend to create circular dependency on 3774686 , as you suggested in other patch ?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 6
+      },
+      "revId": "f71bda2255c9e281387eec507ab92f4165e07b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

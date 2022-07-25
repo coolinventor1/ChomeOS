@@ -33,6 +33,24 @@
       "message": "Adding authors and reviewers which gave + for cl/3624822\nAll remain on CC\nWe need to merge this in this week in order to catch M106",
       "revId": "ad3e6d126aa70a1173e1001d1d60a1678de20e2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242b88e1_71474bb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-07-25T16:06:14Z",
+      "side": 1,
+      "message": "Currently seems we have Samus and Brya that still use this param:\n```\n./overlay-samus/scripts/build_kernel_image.sh:  echo \"i915.enable_psr\u003d1\" \u003e\u003e \"$1\"\n./baseboard-brya/scripts/build_kernel_image.sh:  echo \"i915.enable_psr\u003d1\" \u003e\u003e \"$1\"\n```\n\nWe first need to make sure those need to be removed in order to preserve the situation that happen after removal of this param.",
+      "parentUuid": "a0c1e713_b2b1271b",
+      "revId": "ad3e6d126aa70a1173e1001d1d60a1678de20e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

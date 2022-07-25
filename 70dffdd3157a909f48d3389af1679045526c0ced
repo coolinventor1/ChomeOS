@@ -16,6 +16,23 @@
       "message": "Remove myself as reviewer.",
       "revId": "70dffdd3157a909f48d3389af1679045526c0ced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b5834a3_1417fda5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-07-25T01:59:11Z",
+      "side": 1,
+      "message": "This patch needs to be reverted after an upstream patch is landed. ",
+      "revId": "70dffdd3157a909f48d3389af1679045526c0ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

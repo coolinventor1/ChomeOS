@@ -542,3 +542,12 @@ config X86_PM_TIMER
 
 	  You should nearly always say Y here because many modern
 	  systems require this timer.
+
+config ACPI_EC_HYPERVISOR_PASSTHROUGH
+	bool "ACPI EC hypervisor passthrough to VM"
+	depends on KVM
+	default n
+	help
+	  If Y, pass control of the ACPI Embedded Controller (EC) through to a
+	  virtual machine.  Unless you are doing EC VM work, say N to this.
+	  (Must be Y only in hypervisor OS, not the VM OS.)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba0f417d_db60976f",
+        "filename": "tools/objtool/elf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-25T14:34:43Z",
+      "side": 0,
+      "message": "I don\u0027t find an explanation for dropping this code.",
+      "revId": "808c7c537b950a88912e087410e7918432bd2a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

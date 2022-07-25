@@ -17,6 +17,7 @@
 #define MDP_MODULE_NAME		"mtk-mdp3"
 #define MDP_DEVICE_NAME		"MediaTek MDP3"
 #define MDP_PHANDLE_NAME	"mediatek,mdp3"
+#define MDP_DUAL_PIPE		2
 
 enum mdp_infra_id {
 	MDP_INFRA_MMSYS,
@@ -50,6 +51,7 @@ struct mdp_platform_config {
 	bool	mdp_version_6885;
 	bool	mdp_version_8195;
 	u8	tdshp_dyn_contrast_version;
+	bool	support_dual_pipe;
 };
 
 /* indicate which mutex is used by each pipepline */
@@ -100,7 +102,7 @@ struct mdp_dev {
 	s32					vpu_count;
 	u32					id_count;
 	struct ida				mdp_ida;
-	struct cmdq_client			*cmdq_clt;
+	struct cmdq_client			*cmdq_clt[MDP_DUAL_PIPE];
 	wait_queue_head_t			callback_wq;
 
 	struct v4l2_device			v4l2_dev;
@@ -110,6 +112,7 @@ struct mdp_dev {
 	struct mutex				m2m_lock;
 	atomic_t				suspended;
 	atomic_t				job_count;
+	atomic_t				cmdq_count;
 };
 
 struct mdp_pipe_info {

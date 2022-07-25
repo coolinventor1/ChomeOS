@@ -139,6 +139,24 @@
       "parentUuid": "dcf489a9_aeedecbf",
       "revId": "92316a292a77c3b552a0b6d51c6d3749df54dfdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4232df21_ecbac395",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-07-25T08:37:10Z",
+      "side": 1,
+      "message": "I\u0027m actually making progress on a daily basis this time, so ETA within 2 weeks maybe?",
+      "parentUuid": "98c19c99_3cf2c196",
+      "revId": "92316a292a77c3b552a0b6d51c6d3749df54dfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

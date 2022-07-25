@@ -46,6 +46,30 @@
       },
       "revId": "f71bda2255c9e281387eec507ab92f4165e07b0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522895e4_a156a702",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-07-25T22:34:50Z",
+      "side": 1,
+      "message": "I see you have already added a Cq-depend in \"UPSTREAM: mac80211: Add support to trigger sta disconnect on hardware restart\", so all good.",
+      "parentUuid": "45adbfa4_708c7e00",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 6
+      },
+      "revId": "f71bda2255c9e281387eec507ab92f4165e07b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

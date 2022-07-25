@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68a8983_31a220be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-07-25T09:13:30Z",
+      "side": 1,
+      "message": "Conflicts:\narch/x86/include/asm/cpufeatures.h\n“12a13570054fc x86/cpu/amd: Enumerate BTC_NO” in v5.15.57\nconflicts with\n“49250789925fb UPSTREAM: x86/cpufeatures: Add AMD Collaborative Processor Performance Control feature flag” in cros branch.\nResolution: keep both, they are unrelated.\n\narch/x86/kernel/cpu/bugs.c\n“66b37dccbc252 x86/speculation: Remove x86_spec_ctrl_mask” in cros v5.15.57\nconflicts with\n“1db1119a45c1a FROMLIST: sched: Add a coresched command line option” in cros branch\nResolution: Apply both changes, they are unrelated.\n",
+      "revId": "578d51d51c3ddf5df684db7ad4f63c1d7c2fc936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

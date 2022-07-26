@@ -38,6 +38,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3560a6a4_9b80a3fc",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-26T16:14:39Z",
+      "side": 1,
+      "message": "Should also take care of this.",
+      "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1873f3bf_daa32d0c",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-26T16:14:39Z",
+      "side": 1,
+      "message": "As above.",
+      "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a69fe688_92535228",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 3

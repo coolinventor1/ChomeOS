@@ -53,11 +53,10 @@ static int snapshot_use_user_key(struct snapshot_data *data)
 	/*
 	 * Hash the kernel key and the user key together. This folds in the user
 	 * key, but not in a way that gives the user mode predictable control
-	 * over the key bits. Hash in all 32 bytes of the key even though only 16
-	 * are in active use as extra salt.
+	 * over the key bits.
 	 */
 	payload = data->key->payload.data[0];
-	crypto_shash_update(desc, payload->key, MIN_KEY_SIZE);
+	crypto_shash_update(desc, payload->key, SNAPSHOT_ENCRYPTION_KEY_SIZE);
 	crypto_shash_update(desc, data->user_key, sizeof(data->user_key));
 	crypto_shash_final(desc, digest);
 	ret = crypto_aead_setkey(data->aead_tfm,

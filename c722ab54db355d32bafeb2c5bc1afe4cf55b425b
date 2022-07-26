@@ -16,6 +16,23 @@
       "message": "test modified",
       "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c65d2a2_83229b5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-07-26T16:24:09Z",
+      "side": 1,
+      "message": "Hummm .... I see seanpaul\u0027s bot didn\u0027t fire automatically. Can you please upload again, this time using the chromeos script src/platform/dev/contrib/fromupstream.py/fromupstream.py? ",
+      "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

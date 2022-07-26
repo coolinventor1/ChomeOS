@@ -171,6 +171,23 @@
       "message": "Merge approved: https://buganizer.corp.google.com/issues/223749281#comment13",
       "revId": "695e1a2ff1ce30932077fbaaf11b4d252c4195c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ecbc224_2d185642",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-07-26T19:27:20Z",
+      "side": 1,
+      "message": "Can this be abandoned now that 101 is obselete?",
+      "revId": "695e1a2ff1ce30932077fbaaf11b4d252c4195c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -618,6 +618,7 @@ static int enter_state(suspend_state_t state)
 	if (static_cpu_has(X86_FEATURE_HYPERVISOR))
 		kvm_hypercall0(KVM_HC_SYSTEM_RESUME_COMPLETE);
 #endif
+	dpm_enable_runtime();
 
  Unlock:
 	mutex_unlock(&system_transition_mutex);

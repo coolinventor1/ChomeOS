@@ -35,6 +35,7 @@
 #include <linux/devfreq.h>
 #include <linux/timer.h>
 #include <linux/wakeup_reason.h>
+#include <linux/manatee.h>
 
 #include "../base.h"
 #include "power.h"
@@ -1085,7 +1086,8 @@ static void device_complete(struct device *dev, pm_message_t state)
 	device_unlock(dev);
 
 out:
-	pm_runtime_put(dev);
+	if (!manatee_chromeos_domain())
+		pm_runtime_put(dev);
 }
 
 /**
@@ -1141,6 +1143,18 @@ void dpm_resume_end(pm_message_t state)
 }
 EXPORT_SYMBOL_GPL(dpm_resume_end);
 
+void dpm_enable_runtime(void)
+{
+	if (manatee_chromeos_domain()) {
+		struct device *dev;
+
+		device_pm_lock();
+		list_for_each_entry(dev, &dpm_list, power.entry)
+			pm_runtime_put(dev);
+		device_pm_unlock();
+	}
+}
+EXPORT_SYMBOL_GPL(dpm_enable_runtime);
 
 /*------------------------- Suspend routines -------------------------*/
 

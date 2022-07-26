@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1682ae8d_b927d468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2022-07-26T06:40:30Z",
+      "side": 1,
+      "message": "Thanks for the feedback. \nIn fact I did fixed all of them in my latest patch which i was testing locally.",
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3dd2b03_74fe98f2",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-07-26T05:21:29Z",
       "side": 1,
       "message": "This may be unnecessary if we are going to use `num_rp_codecs`",
+      "range": {
+        "startLine": 8628,
+        "startChar": 3,
+        "endLine": 8628,
+        "endChar": 13
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a020bba_926bab69",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8628,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2022-07-26T06:40:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f3dd2b03_74fe98f2",
       "range": {
         "startLine": 8628,
         "startChar": 3,
@@ -66,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13435ac6_2c2f7c24",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8634,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2022-07-26T06:40:30Z",
+      "side": 1,
+      "message": "Yes,\n\nWe are looking for the \"0x01 - BR/EDR SCO or eSCO\" and \"0x05 - mSBC\"\nPlease refer to \n1. BLUETOOTH CORE SPECIFICATION Version 5.3 | Vol 4, Part E page 2130 | 7.4.10 Read Local Supported Codec Capabilities command | Logical_Transport_Type\n\n2. https://btprodspecificationrefs.blob.core.windows.net/assigned-numbers/Assigned%20Number%20Types/Host%20Controller%20Interface.pdf | page 2",
+      "parentUuid": "4673a7bb_06849395",
+      "range": {
+        "startLine": 8634,
+        "startChar": 31,
+        "endLine": 8634,
+        "endChar": 32
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db4248a3_44919325",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 2
@@ -77,6 +142,30 @@
       "writtenOn": "2022-07-26T05:21:29Z",
       "side": 1,
       "message": "We need another variable for iteration if it\u0027s intended to go over the loop in L8618",
+      "range": {
+        "startLine": 8637,
+        "startChar": 9,
+        "endLine": 8637,
+        "endChar": 10
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e598c33_36654497",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8637,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2022-07-26T06:40:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db4248a3_44919325",
       "range": {
         "startLine": 8637,
         "startChar": 9,
@@ -110,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a58a20_bef5b306",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8645,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2022-07-26T06:40:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a1fcd843_3747205d",
+      "range": {
+        "startLine": 8645,
+        "startChar": 3,
+        "endLine": 8645,
+        "endChar": 13
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d370fb41_a1a57c34",
@@ -123,6 +236,30 @@
       "writtenOn": "2022-07-26T05:21:29Z",
       "side": 1,
       "message": "Do we need a `break` here?",
+      "range": {
+        "startLine": 8677,
+        "startChar": 2,
+        "endLine": 8677,
+        "endChar": 3
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5edd1baf_967c3444",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8677,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2022-07-26T06:40:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d370fb41_a1a57c34",
       "range": {
         "startLine": 8677,
         "startChar": 2,
@@ -156,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a0ecdf_f94bbe75",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8682,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2022-07-26T06:40:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "065fbad4_33ff00a3",
+      "range": {
+        "startLine": 8682,
+        "startChar": 20,
+        "endLine": 8682,
+        "endChar": 30
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffb275ca_6b507c5a",
@@ -169,6 +330,24 @@
       "writtenOn": "2022-07-26T05:21:29Z",
       "side": 1,
       "message": "Is the corresponding `hci_dev_unlock` missing?",
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce2747a_20663e9c",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8684,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2022-07-26T06:40:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ffb275ca_6b507c5a",
       "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -198,6 +377,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3cf76c7_2ce2cace",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8686,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2022-07-26T06:40:30Z",
+      "side": 1,
+      "message": "We are looking for the \"0x01 - BR/EDR SCO or eSCO\" and \"0x05 - mSBC\"\nPlease refer to \n1. BLUETOOTH CORE SPECIFICATION Version 5.3 | Vol 4, Part E page 2130 | 7.4.10 Read Local Supported Codec Capabilities command | Logical_Transport_Type\n\n2. https://btprodspecificationrefs.blob.core.windows.net/assigned-numbers/Assigned%20Number%20Types/Host%20Controller%20Interface.pdf | page 2",
+      "parentUuid": "da2ff194_940f29ff",
+      "range": {
+        "startLine": 8686,
+        "startChar": 29,
+        "endLine": 8686,
+        "endChar": 30
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df3fd4ef_9179d5a8",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 2
@@ -209,6 +412,30 @@
       "writtenOn": "2022-07-26T05:21:29Z",
       "side": 1,
       "message": "`memcpy` returns the first argument, so it seems a little strange to check this",
+      "range": {
+        "startLine": 8693,
+        "startChar": 4,
+        "endLine": 8693,
+        "endChar": 6
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04839c6_54f5d602",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8693,
+      "author": {
+        "id": 1265808
+      },
+      "writtenOn": "2022-07-26T06:40:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df3fd4ef_9179d5a8",
       "range": {
         "startLine": 8693,
         "startChar": 4,

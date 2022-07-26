@@ -1689,6 +1689,16 @@ pci_release_mem_regions(struct pci_dev *pdev)
 			    pci_select_bars(pdev, IORESOURCE_MEM));
 }
 
+#ifdef CONFIG_PCI_PM_COORDINATED_HYP
+int pci_pm_coord_probe_hyp(struct device *dev, struct pci_driver *drv);
+int pci_pm_coord_register_allowed_drv(struct pci_driver *pci_drv);
+void pci_pm_coord_unregister_allowed_drv(struct pci_driver *pci_drv);
+#else
+static inline int pci_pm_coord_probe_hyp(struct device *dev, struct pci_driver *drv) { return 0; }
+static inline int pci_pm_coord_register_allowed_drv(struct pci_driver *pci_drv)
+{ return -ENXIO; }
+static inline void pci_pm_coord_unregister_allowed_drv(struct pci_driver *pci_drv) {}
+#endif
 int pci_enter_coordinated_pm(struct pci_dev *pdev);
 int pci_exit_coordinated_pm(struct pci_dev *pdev);
 int pci_pm_op_call(struct pci_dev *pdev, u8 id);

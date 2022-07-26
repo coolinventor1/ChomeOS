@@ -1432,7 +1432,6 @@ int virtio_video_device_init(struct virtio_video *vv,
 	if (ret) {
 		v4l2_err(&vv->v4l2_dev, "failed to parse a function\n");
 		virtio_video_device_destroy(vvd);
-		ret = -EINVAL;
 		goto failed;
 	}
 

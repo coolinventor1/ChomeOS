@@ -68,7 +68,7 @@ static void assign_format_range(struct virtio_video_format_range *d_range,
 	d_range->step = le32_to_cpu(s_range->step);
 }
 
-static size_t
+static ssize_t
 virtio_video_parse_virtio_frame_rate(struct virtio_video_device *vvd,
 				     struct virtio_video_format_range *f_rate,
 				     void *buf)
@@ -77,14 +77,14 @@ virtio_video_parse_virtio_frame_rate(struct virtio_video_device *vvd,
 	size_t frame_rate_size = sizeof(struct virtio_video_format_range);
 
 	if (!f_rate || !buf || !vvd)
-		return 0;
+		return -EINVAL;
 
 	virtio_frame_rate = buf;
 	assign_format_range(f_rate, virtio_frame_rate);
 	return frame_rate_size;
 }
 
-static size_t virtio_video_parse_virtio_frame(struct virtio_video_device *vvd,
+static ssize_t virtio_video_parse_virtio_frame(struct virtio_video_device *vvd,
 					      struct video_format_frame *frm,
 					      void *buf)
 {
@@ -93,10 +93,10 @@ static size_t virtio_video_parse_virtio_frame(struct virtio_video_device *vvd,
 	struct virtio_video_format_frame *frame = &frm->frame;
 	struct virtio_video_format_range *rate = NULL;
 	size_t idx, offset = 0;
-	size_t extra_size = 0;
+	ssize_t extra_size = 0;
 
 	if (!frame || !buf || !vvd)
-		return 0;
+		return -EINVAL;
 
 	vv = vvd->vv;
 	virtio_frame = buf;
@@ -115,10 +115,10 @@ static size_t virtio_video_parse_virtio_frame(struct virtio_video_device *vvd,
 		extra_size =
 			virtio_video_parse_virtio_frame_rate(vvd, rate,
 							     buf + offset);
-		if (extra_size == 0) {
+		if (extra_size < 0) {
 			kfree(frm->frame_rates);
 			v4l2_err(&vv->v4l2_dev, "failed to parse frame rate\n");
-			return 0;
+			return extra_size;
 		}
 		offset += extra_size;
 	}
@@ -126,18 +126,18 @@ static size_t virtio_video_parse_virtio_frame(struct virtio_video_device *vvd,
 	return offset;
 }
 
-static size_t virtio_video_parse_virtio_fmt(struct virtio_video_device *vvd,
-					    struct video_format *fmt, void *buf)
+static ssize_t virtio_video_parse_virtio_fmt(struct virtio_video_device *vvd,
+					     struct video_format *fmt, void *buf)
 {
 	struct virtio_video *vv = NULL;
 	struct virtio_video_format_desc *virtio_fmt_desc = NULL;
 	struct virtio_video_format_desc *fmt_desc = NULL;
 	struct video_format_frame *frame = NULL;
 	size_t idx, offset = 0;
-	size_t extra_size = 0;
+	ssize_t extra_size = 0;
 
 	if (!fmt || !buf || !vvd)
-		return 0;
+		return -EINVAL;
 
 	vv = vvd->vv;
 	virtio_fmt_desc = buf;
@@ -160,10 +160,10 @@ static size_t virtio_video_parse_virtio_fmt(struct virtio_video_device *vvd,
 		extra_size =
 			virtio_video_parse_virtio_frame(vvd, frame,
 							buf + offset);
-		if (extra_size == 0) {
+		if (extra_size < 0) {
 			kfree(fmt->frames);
 			v4l2_err(&vv->v4l2_dev, "failed to parse frame\n");
-			return 0;
+			return extra_size;
 		}
 		offset += extra_size;
 	}
@@ -182,35 +182,35 @@ int virtio_video_parse_virtio_capability(struct virtio_video_device *vvd,
 	struct video_format *fmt = NULL;
 
 	if (!input_buf || !output_buf || !vvd)
-		return -1;
+		return -EINVAL;
 
 	vv = vvd->vv;
 
 	if (le32_to_cpu(input_resp->num_descs) <= 0 ||
 	    le32_to_cpu(output_resp->num_descs) <= 0) {
 		v4l2_err(&vv->v4l2_dev, "invalid capability response\n");
-		return -1;
+		return -EINVAL;
 	}
 
 	vvd->num_input_fmts = le32_to_cpu(input_resp->num_descs);
 	offset = sizeof(struct virtio_video_query_capability_resp);
 
 	for (fmt_idx = 0; fmt_idx < vvd->num_input_fmts; fmt_idx++) {
-		size_t fmt_size = 0;
+		ssize_t fmt_size = 0;
 
 		fmt = kzalloc(sizeof(*fmt), GFP_KERNEL);
 		if (!fmt) {
 			virtio_video_free_fmts(vvd);
-			return -1;
+			return -ENOMEM;
 		}
 
 		fmt_size = virtio_video_parse_virtio_fmt(vvd, fmt,
 							 input_buf + offset);
-		if (fmt_size == 0) {
+		if (fmt_size < 0) {
 			v4l2_err(&vv->v4l2_dev, "failed to parse input fmt\n");
 			virtio_video_free_fmts(vvd);
 			kfree(fmt);
-			return -1;
+			return fmt_size;
 		}
 		offset += fmt_size;
 		list_add(&fmt->formats_list_entry, &vvd->input_fmt_list);
@@ -220,21 +220,21 @@ int virtio_video_parse_virtio_capability(struct virtio_video_device *vvd,
 	offset = sizeof(struct virtio_video_query_capability_resp);
 
 	for (fmt_idx = 0; fmt_idx < vvd->num_output_fmts; fmt_idx++) {
-		size_t fmt_size = 0;
+		ssize_t fmt_size = 0;
 
 		fmt = kzalloc(sizeof(*fmt), GFP_KERNEL);
 		if (!fmt) {
 			virtio_video_free_fmts(vvd);
-			return -1;
+			return -ENOMEM;
 		}
 
 		fmt_size = virtio_video_parse_virtio_fmt(vvd, fmt,
 							 output_buf + offset);
-		if (fmt_size == 0) {
+		if (fmt_size < 0) {
 			v4l2_err(&vv->v4l2_dev, "failed to parse output fmt\n");
 			virtio_video_free_fmts(vvd);
 			kfree(fmt);
-			return -1;
+			return fmt_size;
 		}
 		offset += fmt_size;
 		list_add(&fmt->formats_list_entry, &vvd->output_fmt_list);
@@ -462,7 +462,7 @@ int virtio_video_parse_virtio_control(struct virtio_video_device *vvd)
 		c_fmt = kzalloc(sizeof(*c_fmt), GFP_KERNEL);
 		if (!c_fmt) {
 			virtio_video_free_control_formats(vvd);
-			return -1;
+			return -ENOMEM;
 		}
 
 		c_fmt->format = fmt->desc.format;

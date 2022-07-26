@@ -360,6 +360,11 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
 
 	/* creation PCR */
 	if (options->creation_pcrs) {
+		/*
+		 * Use the old format until the new one can encode creation
+		 * tickets.
+		 */
+		payload->old_format = 1;
 		/* One bank */
 		tpm_buf_append_u32(&buf, 1);
 		/* Which bank to use */
@@ -402,11 +407,17 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
 		goto out;
 	}
 
-	blob_len = tpm2_key_encode(payload, options,
-				   &buf.data[offset],
-				   blob_len);
+	if (payload->old_format) {
+		memcpy(payload->blob, &buf.data[TPM_HEADER_SIZE + 4], blob_len);
+		payload->blob_len = blob_len;
+		rc = tpm2_unpack_blob(payload);
 
-	rc = tpm2_unpack_blob(payload);
+	} else {
+		blob_len = tpm2_key_encode(payload, options,
+					   &buf.data[offset],
+					   blob_len);
+	}
+
 out:
 	tpm_buf_destroy(&buf);
 

@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f375d46_7f7e8961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1538462
+      },
+      "writtenOn": "2022-07-26T05:21:29Z",
+      "side": 1,
+      "message": "Thanks for the updates. \n\nAt first try it seems to crash, and I think the main reason is the double loop sharing the same iterable.\n\nI\u0027ve made a few changes locally (and put data to `ptr` only via `memcpy` because I\u0027m not sure about `sizeof(*rc)`), fixed the mapping in Floss (should be [`mc-\u003ecodec - 1`](https://cs.android.com/android/platform/superproject/+/master:packages/modules/Bluetooth/system/stack/btm/btm_sco_hfp_hal_linux.cc;drc\u003d1667430ddb1756d56cfbf09f8dae24ccd3ce7865;l\u003d97)?), to clear the crashes.\n\nIt seems we are currently focusing on getting mSBC working, so I\u0027ll update the CRAS patch to verify WBS instead of NBS later.\n\nFeel free to do anything with the comments because I\u0027m not familiar with this and may be totally wrong, thanks!",
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3dd2b03_74fe98f2",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8628,
+      "author": {
+        "id": 1538462
+      },
+      "writtenOn": "2022-07-26T05:21:29Z",
+      "side": 1,
+      "message": "This may be unnecessary if we are going to use `num_rp_codecs`",
+      "range": {
+        "startLine": 8628,
+        "startChar": 3,
+        "endLine": 8628,
+        "endChar": 13
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4673a7bb_06849395",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8634,
+      "author": {
+        "id": 1538462
+      },
+      "writtenOn": "2022-07-26T05:21:29Z",
+      "side": 1,
+      "message": "Is this intended to be `!(c-\u003etransport \u003d\u003d 0x01 \u0026\u0026 c-\u003eid \u003d\u003d 0x05)`?",
+      "range": {
+        "startLine": 8634,
+        "startChar": 31,
+        "endLine": 8634,
+        "endChar": 32
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4248a3_44919325",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8637,
+      "author": {
+        "id": 1538462
+      },
+      "writtenOn": "2022-07-26T05:21:29Z",
+      "side": 1,
+      "message": "We need another variable for iteration if it\u0027s intended to go over the loop in L8618",
+      "range": {
+        "startLine": 8637,
+        "startChar": 9,
+        "endLine": 8637,
+        "endChar": 10
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1fcd843_3747205d",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8645,
+      "author": {
+        "id": 1538462
+      },
+      "writtenOn": "2022-07-26T05:21:29Z",
+      "side": 1,
+      "message": "This seems to be counted in L8592?",
+      "range": {
+        "startLine": 8645,
+        "startChar": 3,
+        "endLine": 8645,
+        "endChar": 13
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d370fb41_a1a57c34",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8677,
+      "author": {
+        "id": 1538462
+      },
+      "writtenOn": "2022-07-26T05:21:29Z",
+      "side": 1,
+      "message": "Do we need a `break` here?",
+      "range": {
+        "startLine": 8677,
+        "startChar": 2,
+        "endLine": 8677,
+        "endChar": 3
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065fbad4_33ff00a3",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8682,
+      "author": {
+        "id": 1538462
+      },
+      "writtenOn": "2022-07-26T05:21:29Z",
+      "side": 1,
+      "message": "We can just leave this for `num_rp_codecs`",
+      "range": {
+        "startLine": 8682,
+        "startChar": 20,
+        "endLine": 8682,
+        "endChar": 30
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb275ca_6b507c5a",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8684,
+      "author": {
+        "id": 1538462
+      },
+      "writtenOn": "2022-07-26T05:21:29Z",
+      "side": 1,
+      "message": "Is the corresponding `hci_dev_unlock` missing?",
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2ff194_940f29ff",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8686,
+      "author": {
+        "id": 1538462
+      },
+      "writtenOn": "2022-07-26T05:21:29Z",
+      "side": 1,
+      "message": "`||`",
+      "range": {
+        "startLine": 8686,
+        "startChar": 29,
+        "endLine": 8686,
+        "endChar": 30
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3fd4ef_9179d5a8",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8693,
+      "author": {
+        "id": 1538462
+      },
+      "writtenOn": "2022-07-26T05:21:29Z",
+      "side": 1,
+      "message": "`memcpy` returns the first argument, so it seems a little strange to check this",
+      "range": {
+        "startLine": 8693,
+        "startChar": 4,
+        "endLine": 8693,
+        "endChar": 6
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

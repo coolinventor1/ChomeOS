@@ -108,6 +108,7 @@ static void mfd_assert_has_seals(int fd, unsigned int seals)
 {
 	unsigned int s;
 
+	seals |= F_SEAL_EXEC;
 	s = mfd_assert_get_seals(fd);
 	if (s != seals) {
 		printf("%u != %u = GET_SEALS(%d)\n", seals, s, fd);
@@ -605,6 +606,7 @@ static void mfd_fail_grow_write(int fd)
 static void mfd_assert_mode(int fd, int mode)
 {
 	struct stat st;
+	mode &= ~0111;
 
 	if (fstat(fd, &st) < 0) {
 		printf("fstat(%d) failed: %m\n", fd);

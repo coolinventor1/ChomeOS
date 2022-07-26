@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88d42373_c08eec2c",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-26T16:11:44Z",
+      "side": 1,
+      "message": "Yes definitely should fix this.",
+      "parentUuid": "a0b2b64b_deefb814",
+      "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a69fe688_92535228",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-26T16:05:00Z",
       "side": 1,
       "message": "Should `release_locality()` (`cr50_i2c_unlock_bus()`) be called before returning, or is the bus meant to be remain locked?",
+      "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d51e30_7557b89d",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-26T16:11:44Z",
+      "side": 1,
+      "message": "Actually `release_locality()` was never called here and this is unrelated to my change. `request_locality()` and `release_locality()` are called within cr50 callbacks, so after `tpm_chip_register()` returns, we should be in a good state.",
+      "parentUuid": "a69fe688_92535228",
       "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,23 @@
       "message": "Dikshita, are you able to mark this as Verified+1? Thanks!",
       "revId": "6783507c3f45d28086cb132aa33e6ede04a3944e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b93f972_73449f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2022-07-26T20:03:00Z",
+      "side": 1,
+      "message": "Can you mark this as verified+1? This is a requirement for merging. Thanks!",
+      "revId": "6783507c3f45d28086cb132aa33e6ede04a3944e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

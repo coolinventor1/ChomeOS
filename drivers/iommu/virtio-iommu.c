@@ -753,6 +753,18 @@ static int viommu_map(struct iommu_domain *domain, unsigned long iova,
 	return ret;
 }
 
+static int viommu_map_pages(struct iommu_domain *domain,
+							unsigned long iova, phys_addr_t paddr,
+							size_t pgsize, size_t pgcount,
+							int prot, gfp_t gfp, size_t *mapped)
+{
+	u64 size = pgsize * pgcount;
+	int ret = viommu_map(domain, iova, paddr, size, prot, gfp);
+	if (!ret && mapped)
+		*mapped = size;
+	return ret;
+}
+
 static size_t viommu_unmap(struct iommu_domain *domain, unsigned long iova,
 			   size_t size, struct iommu_iotlb_gather *gather)
 {
@@ -778,6 +790,15 @@ static size_t viommu_unmap(struct iommu_domain *domain, unsigned long iova,
 
 	ret = viommu_add_req(vdomain->viommu, &unmap, sizeof(unmap));
 	return ret ? 0 : unmapped;
+}
+
+static size_t viommu_unmap_pages(struct iommu_domain *domain,
+								 unsigned long iova,
+								 size_t pgsize, size_t pgcount,
+								 struct iommu_iotlb_gather *gather)
+{
+	u64 size = pgsize * pgcount;
+	return viommu_unmap(domain, iova, size, gather);
 }
 
 static phys_addr_t viommu_iova_to_phys(struct iommu_domain *domain,
@@ -945,7 +966,9 @@ static struct iommu_ops viommu_ops = {
 	.default_domain_ops = &(const struct iommu_domain_ops) {
 		.attach_dev		= viommu_attach_dev,
 		.map			= viommu_map,
+		.map_pages		= viommu_map_pages,
 		.unmap			= viommu_unmap,
+		.unmap_pages	= viommu_unmap_pages,
 		.iova_to_phys		= viommu_iova_to_phys,
 		.iotlb_sync		= viommu_iotlb_sync,
 		.free			= viommu_domain_free,

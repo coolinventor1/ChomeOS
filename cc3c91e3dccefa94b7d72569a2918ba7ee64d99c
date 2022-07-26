@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368db6dd_03432b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-07-26T22:28:29Z",
+      "side": 1,
+      "message": "patchset 2 covers 4.19.249 through 4.19.253\n\nv4.19.249\n        drivers/char/Kconfig\n        conflict due to cherry pick of\n        Incoming patch 3:\n        caf26ece1ff1 hsinyi@chromium.org       2022-06-25  fdt: add support for \n           rng-seed which came in also through this stable update but along with \n           others that also ended up reorganizing it.\n        resolution: accept incoming side.\n\n        verified matches chromeos-4.19\n\n        drivers/char/random.c\n        wireguard eng has 139 patches to this file in this update along so it\u0027s a \n        little harder to untangle and list here.\n        2 huge chunks.\n\n        chunk1\n        the first one is 578 lines long and was deleted from incoming, and\n        it only differs in 2 definition lines, which is meaningless.\n        resolution: accept incoming removal of the entire chunk.\n\n        chunk2\n        another large ~150 line section only differeing by chromeos having \n        add_bootloader_randomness\n        but that was added in by another incoming patch in this series and then \n        rehacked, so in effect this entire chunk can go.\n        resolution: accept incoming deletion of entire chunk.\n\n        verified matches chromeos-4.19\n\n        drivers/of/fdt.c\n        incoming adds const void *rng_seed; but chromeos already has that. diff was \n        caused by nearby lines being chromeos only.\n        resolution: just keep chromeos side only as-is.\n\n        verified matches chromeos-4.19\n\n\n        include/linux/random.h\n        chunk1\n        incoming changes removes a couple externs and adds another declartion to a \n        function chromeos already has, also removing extern.\n        resolution: accept incoming side instead of chromeos side.\n\n        chunk2\n        the chunk is being removed from incoming, however, chromeos side has:\n        extern int __init rand_initialize(void);\n        upstream patches in this set bring this patch in, but then end up removing\n        this line in 94a51ffecb5ac random: handle latent entropy and command line \n        from random_init()\n        resolution: accept incoming\u0027s removal of this chunk.\n\n        verified matches chromeos-4.19\n\n\n        init/main.c got auto-mismerged like in ToT and needs manual resolution:\n        lines reorganized by these incoming patches:\n        94a51ffecb5a Jason@zx2c4.com           2022-06-25  random: handle latent \n            entropy and command line from random_init()\n        c5c0040fbb61 Jason@zx2c4.com           2022-06-25  init: call time_init() \n            before rand_initialize()\n        d7b3bc8b4fa5 keescook@chromium.org     2022-06-25  random: move \n            rand_initialize() earlier\n\n        verified matches chromeos-4.19\n\n",
+      "revId": "cc3c91e3dccefa94b7d72569a2918ba7ee64d99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

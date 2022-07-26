@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38dbb1f_6695991d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-07-26T16:23:13Z",
+      "side": 1,
+      "message": "Hummm .... I see seanpaul\u0027s bot didn\u0027t fire automatically. Can you please upload again, this time using the chromeos script src/platform/dev/contrib/fromupstream.py/fromupstream.py? ",
+      "revId": "bbe9970c7af2cade96d63e39e2f871a108c62e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

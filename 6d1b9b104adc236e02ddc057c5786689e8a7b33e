@@ -103,6 +103,24 @@
       "parentUuid": "a69fe688_92535228",
       "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce9f48a_3aa97e6b",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-07-26T18:44:18Z",
+      "side": 1,
+      "message": "We should be releasing locality before calling tpm_chip_register. Otherwise it will try and request_locality again: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/drivers/char/tpm/tpm-chip.c;l\u003d107",
+      "parentUuid": "e0d51e30_7557b89d",
+      "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

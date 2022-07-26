@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096ca70a_25570c8e",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-07-26T18:44:18Z",
+      "side": 1,
+      "message": "Hrmm, should we instead put the `i2c_lock_bus(client-\u003eadapter, I2C_LOCK_SEGMENT);` here? That will clean up your init code.",
+      "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a1010b_79135862",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-07-26T18:44:18Z",
+      "side": 1,
+      "message": "I think we should remove this since we now implement the request_locality callback.",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 12
+      },
+      "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb21d71_f5bc1d60",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-07-26T18:44:18Z",
+      "side": 1,
+      "message": "I really wish this returned an error code 😞",
+      "range": {
+        "startLine": 553,
+        "startChar": 1,
+        "endLine": 553,
+        "endChar": 13
+      },
+      "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab0769d_cee1af10",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-07-26T18:44:18Z",
+      "side": 1,
+      "message": "Should we be calling `request_locality(chip, loc)` here? Or maybe set `.request_locality \u003d \u0026request_locality` instead? Or does the PSP use the same locality as the x86?",
+      "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

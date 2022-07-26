@@ -2458,9 +2458,12 @@ put_devs:
 
 static void __exit vfio_pci_cleanup(void)
 {
+	pci_pm_coord_unregister_allowed_drv(&vfio_pci_driver);
 	pci_unregister_driver(&vfio_pci_driver);
-	if (manatee_hyp_domain())
+	if (manatee_hyp_domain()) {
+		pci_pm_coord_unregister_allowed_drv(&vfio_pci_driver_pm);
 		pci_unregister_driver(&vfio_pci_driver_pm);
+	}
 	vfio_pci_uninit_perm_bits();
 }
 
@@ -2533,10 +2536,14 @@ static int __init vfio_pci_init(void)
 	if (ret)
 		goto out_driver;
 
+	pci_pm_coord_register_allowed_drv(&vfio_pci_driver);
+
 	if (manatee_hyp_domain()) {
 		ret = pci_register_driver(&vfio_pci_driver_pm);
 		if (ret)
 			goto out_driver_pm;
+
+		pci_pm_coord_register_allowed_drv(&vfio_pci_driver_pm);
 	}
 
 	vfio_pci_fill_ids();

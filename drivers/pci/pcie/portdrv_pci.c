@@ -265,6 +265,7 @@ static int __init pcie_portdrv_init(void)
 
 	pcie_init_services();
 	dmi_check_system(pcie_portdrv_dmi_table);
+	pci_pm_coord_register_allowed_drv(&pcie_portdriver);
 
 	return pci_register_driver(&pcie_portdriver);
 }

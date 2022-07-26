@@ -16,6 +16,23 @@
       "message": "Hummm .... I see seanpaul\u0027s bot didn\u0027t fire automatically. Can you please upload again, this time using the chromeos script src/platform/dev/contrib/fromupstream.py/fromupstream.py? ",
       "revId": "bbe9970c7af2cade96d63e39e2f871a108c62e0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4a0812_8adcea57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2022-07-26T21:32:28Z",
+      "side": 1,
+      "message": "probably because the am isn\u0027t pointing to a specific patch, which is required by the script ",
+      "revId": "bbe9970c7af2cade96d63e39e2f871a108c62e0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -99,6 +99,15 @@ struct video_control_info {
 	bool is_updated;
 };
 
+struct video_bitstream_format {
+	struct list_head formats_list_entry;
+	uint32_t codec;
+	uint32_t bitrate_mode;
+	struct virtio_video_format_range bitrate;
+	struct virtio_video_format_range bitrate_peak;
+	union virtio_video_codec_params params;
+};
+
 struct virtio_video;
 struct virtio_video_vbuffer;
 
@@ -176,6 +185,9 @@ struct virtio_video_device {
 
 	uint32_t num_output_fmts;
 	struct list_head output_fmt_list;
+
+	uint32_t num_bitstream_caps;
+	struct list_head bitstream_caps_list;
 
 	struct list_head controls_fmt_list;
 };

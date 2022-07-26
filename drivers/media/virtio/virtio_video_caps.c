@@ -60,6 +60,18 @@ static void virtio_video_free_fmts(struct virtio_video_device *vvd)
 	virtio_video_free_fmt(&vvd->output_fmt_list);
 }
 
+static void virtio_video_free_bitstream_formats(struct virtio_video_device *vvd)
+{
+	struct video_bitstream_format *fmt = NULL;
+	struct video_bitstream_format *tmp = NULL;
+
+	list_for_each_entry_safe(fmt, tmp, &vvd->bitstream_caps_list,
+				 formats_list_entry) {
+		list_del(&fmt->formats_list_entry);
+		kfree(fmt);
+	}
+}
+
 static void assign_format_range(struct virtio_video_format_range *d_range,
 				struct virtio_video_format_range *s_range)
 {
@@ -171,6 +183,129 @@ static ssize_t virtio_video_parse_virtio_fmt(struct virtio_video_device *vvd,
 	return offset;
 }
 
+static int
+virtio_video_parse_codec_params(struct virtio_video_device *vvd,
+				struct virtio_video_bitstream_format *vbfmt,
+				struct video_bitstream_format *bfmt)
+{
+	struct virtio_video *vv = NULL;
+
+	if (!vvd)
+		return -EINVAL;
+
+	vv = vvd->vv;
+
+	switch (le32_to_cpu(vbfmt->codec)) {
+	case VIRTIO_VIDEO_CODEC_H264:
+		bfmt->codec = VIRTIO_VIDEO_CODEC_H264;
+		bfmt->params.h264.profile =
+			le32_to_cpu(vbfmt->params.h264.profile);
+		bfmt->params.h264.level =
+			le32_to_cpu(vbfmt->params.h264.level);
+		break;
+	case VIRTIO_VIDEO_CODEC_HEVC:
+		bfmt->codec = VIRTIO_VIDEO_CODEC_HEVC;
+		bfmt->params.hevc.profile =
+			le32_to_cpu(vbfmt->params.hevc.profile);
+		break;
+	case VIRTIO_VIDEO_CODEC_VP8:
+		bfmt->codec = VIRTIO_VIDEO_CODEC_VP8;
+		bfmt->params.vp8.profile =
+			le32_to_cpu(vbfmt->params.vp8.profile);
+		break;
+	case VIRTIO_VIDEO_CODEC_VP9:
+		bfmt->codec = VIRTIO_VIDEO_CODEC_VP9;
+		bfmt->params.vp9.profile =
+			le32_to_cpu(vbfmt->params.vp9.profile);
+		break;
+	default:
+		v4l2_err(&vv->v4l2_dev, "unsupported codec");
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+static int virtio_video_parse_bitstream_fmts(struct virtio_video_device *vvd,
+					     void *buf)
+{
+	struct virtio_video_bitstream_format *virtio_bitstream_fmt = buf;
+	struct video_bitstream_format *bitstream_fmt = NULL;
+	struct virtio_video *vv = NULL;
+	size_t idx, offset = 0;
+
+	if (!buf || !vvd)
+		return -EINVAL;
+
+	vv = vvd->vv;
+
+	for (idx = 0; idx < vvd->num_bitstream_caps; idx++) {
+		bitstream_fmt = kzalloc(sizeof(struct video_bitstream_format),
+				GFP_KERNEL);
+		if (!bitstream_fmt)
+			return -ENOMEM;
+
+		bitstream_fmt->codec =
+			le32_to_cpu(virtio_bitstream_fmt->codec);
+		bitstream_fmt->bitrate_mode =
+			le32_to_cpu(virtio_bitstream_fmt->bitrate_mode);
+		assign_format_range(&bitstream_fmt->bitrate,
+				    &virtio_bitstream_fmt->bitrate);
+		assign_format_range(&bitstream_fmt->bitrate_peak,
+				    &virtio_bitstream_fmt->bitrate_peak);
+
+		virtio_video_parse_codec_params(vvd,
+						virtio_bitstream_fmt,
+						bitstream_fmt);
+
+		// TODO(bgrzesik): remove debug logs before submitting for review
+		v4l2_err(&vv->v4l2_dev, "BAG [%d] codec = %d", idx,
+			 bitstream_fmt->codec);
+		v4l2_err(&vv->v4l2_dev, "BAG [%d] bitrate_mode = %d", idx,
+			 bitstream_fmt->bitrate_mode);
+
+		v4l2_err(&vv->v4l2_dev, "BAG [%d] bitrate.min = %d", idx,
+			 bitstream_fmt->bitrate.min);
+		v4l2_err(&vv->v4l2_dev, "BAG [%d] bitrate.max = %d", idx,
+			 bitstream_fmt->bitrate.max);
+		v4l2_err(&vv->v4l2_dev, "BAG [%d] bitrate.step = %d", idx,
+			 bitstream_fmt->bitrate.step);
+
+		v4l2_err(&vv->v4l2_dev, "BAG [%d] bitrate_peak.min = %d", idx,
+			 bitstream_fmt->bitrate_peak.min);
+		v4l2_err(&vv->v4l2_dev, "BAG [%d] bitrate_peak.max = %d", idx,
+			 bitstream_fmt->bitrate_peak.max);
+		v4l2_err(&vv->v4l2_dev, "BAG [%d] bitrate_peak.step = %d", idx,
+			 bitstream_fmt->bitrate_peak.step);
+
+		switch (bitstream_fmt->codec) {
+		case VIRTIO_VIDEO_CODEC_H264:
+			v4l2_err(&vv->v4l2_dev, "BAG [%d] h264 %d/%d", idx,
+				 bitstream_fmt->params.h264.profile,
+				 bitstream_fmt->params.h264.level);
+			break;
+		case VIRTIO_VIDEO_CODEC_HEVC:
+			v4l2_err(&vv->v4l2_dev, "BAG [%d] hevc %d", idx,
+				 bitstream_fmt->params.hevc.profile);
+			break;
+		case VIRTIO_VIDEO_CODEC_VP8:
+			v4l2_err(&vv->v4l2_dev, "BAG [%d] vp8 %d", idx,
+				 bitstream_fmt->params.vp8.profile);
+			break;
+		case VIRTIO_VIDEO_CODEC_VP9:
+			v4l2_err(&vv->v4l2_dev, "BAG [%d] vp9 %d", idx,
+				 bitstream_fmt->params.vp9.profile);
+			break;
+		}
+
+		list_add(&bitstream_fmt->formats_list_entry,
+			 &vvd->bitstream_caps_list);
+		offset += sizeof(struct virtio_video_bitstream_format);
+	}
+
+	return 0;
+}
+
 int virtio_video_parse_virtio_capability(struct virtio_video_device *vvd,
 					    void *input_buf, void *output_buf)
 {
@@ -190,6 +325,12 @@ int virtio_video_parse_virtio_capability(struct virtio_video_device *vvd,
 	    le32_to_cpu(output_resp->num_descs) <= 0) {
 		v4l2_err(&vv->v4l2_dev, "invalid capability response\n");
 		return -EINVAL;
+	}
+
+	if (le32_to_cpu(input_resp->num_formats) != 0 &&
+	    le32_to_cpu(output_resp->num_formats) != 0) {
+		v4l2_err(&vv->v4l2_dev, "invalid bitstream capability");
+		return -EIO;
 	}
 
 	vvd->num_input_fmts = le32_to_cpu(input_resp->num_descs);
@@ -216,6 +357,16 @@ int virtio_video_parse_virtio_capability(struct virtio_video_device *vvd,
 		list_add(&fmt->formats_list_entry, &vvd->input_fmt_list);
 	}
 
+	if (le32_to_cpu(input_resp->num_formats) != 0) {
+		ssize_t fmt_size;
+
+		vvd->num_bitstream_caps = le32_to_cpu(input_resp->num_formats);
+		fmt_size =
+			virtio_video_parse_bitstream_fmts(vvd,
+							  input_buf + offset);
+		offset += fmt_size;
+	}
+
 	vvd->num_output_fmts = le32_to_cpu(output_resp->num_descs);
 	offset = sizeof(struct virtio_video_query_capability_resp);
 
@@ -239,6 +390,17 @@ int virtio_video_parse_virtio_capability(struct virtio_video_device *vvd,
 		offset += fmt_size;
 		list_add(&fmt->formats_list_entry, &vvd->output_fmt_list);
 	}
+
+	if (le32_to_cpu(output_resp->num_formats) != 0) {
+		ssize_t fmt_size;
+
+		vvd->num_bitstream_caps = le32_to_cpu(output_resp->num_formats);
+		fmt_size =
+			virtio_video_parse_bitstream_fmts(vvd,
+							  output_buf + offset);
+		offset += fmt_size;
+	}
+
 	return 0;
 }
 
@@ -247,6 +409,7 @@ void virtio_video_clean_capability(struct virtio_video_device *vvd)
 	if (!vvd)
 		return;
 	virtio_video_free_fmts(vvd);
+	virtio_video_free_bitstream_formats(vvd);
 }
 
 static void

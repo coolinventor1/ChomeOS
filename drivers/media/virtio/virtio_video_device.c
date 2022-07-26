@@ -1378,10 +1378,12 @@ virtio_video_device_create(struct virtio_video *vv)
 
 	INIT_LIST_HEAD(&vvd->input_fmt_list);
 	INIT_LIST_HEAD(&vvd->output_fmt_list);
+	INIT_LIST_HEAD(&vvd->bitstream_caps_list);
 	INIT_LIST_HEAD(&vvd->controls_fmt_list);
 
 	vvd->num_output_fmts = 0;
 	vvd->num_input_fmts = 0;
+	vvd->num_bitstream_caps = 0;
 
 	switch (vv->vdev->id.device) {
 	case VIRTIO_ID_VIDEO_ENC:

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b2b64b_deefb814",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-07-26T16:05:00Z",
+      "side": 1,
+      "message": "`i2c_unlock_bus()` won\u0027t be called before returning. Is that a problem?",
+      "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69fe688_92535228",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-07-26T16:05:00Z",
+      "side": 1,
+      "message": "Should `release_locality()` (`cr50_i2c_unlock_bus()`) be called before returning, or is the bus meant to be remain locked?",
+      "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

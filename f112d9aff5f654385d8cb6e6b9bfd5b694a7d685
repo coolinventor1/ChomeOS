@@ -16,6 +16,23 @@
       "message": "Verified image on Atlas device.\nVerified builds (to satisfy COMPILE_TEST): arm-generic, arm64-generic",
       "revId": "f112d9aff5f654385d8cb6e6b9bfd5b694a7d685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "486fe742_e2cca8ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-07-26T12:06:22Z",
+      "side": 1,
+      "message": "V3 fixed arm-generic COMPILE_TEST and support for peakvol",
+      "revId": "f112d9aff5f654385d8cb6e6b9bfd5b694a7d685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

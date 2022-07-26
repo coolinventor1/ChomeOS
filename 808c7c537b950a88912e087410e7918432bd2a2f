@@ -16,6 +16,24 @@
       "message": "I don\u0027t find an explanation for dropping this code.",
       "revId": "808c7c537b950a88912e087410e7918432bd2a2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef03ebd_cef7de6d",
+        "filename": "tools/objtool/elf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-07-26T07:39:44Z",
+      "side": 0,
+      "message": "From tzungbi@\u0027s comments in b/238834662:\n\ntools/objtool/elf.c\nUPSTREAM commit 8ba6186bf46e (\"UPSTREAM: rbtree: Add generic add and find helpers\") is already in v5.10; however, linux-stable-rc didn\u0027t pick 8ba6186bf46e.\n\nStable-rc commit 1a5ade2970ba (\"objtool: Extract elf_symbol_add()\") / UPSTREAM commit 9a7827b7789c (\"objtool: Extract elf_symbol_add()\") removes the code block anyway.\n\nDisposition: remove the code block.\n\nAnother compile error because of 8ba6186bf46e: rb_add() prototype changed.\n\nUPSTREAM:\n\nrb_add(\u0026sym-\u003enode, \u0026sym-\u003esec-\u003esymbol_tree, symbol_to_offset);\nLinux-stable-rc:\n\nrb_add(\u0026sym-\u003esec-\u003esymbol_tree, \u0026sym-\u003enode, symbol_to_offset);\nDisposition: keep using upstream version.",
+      "parentUuid": "ba0f417d_db60976f",
+      "revId": "808c7c537b950a88912e087410e7918432bd2a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3334f6d9_03ecd4bc",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2022-07-26T20:57:02Z",
+      "side": 1,
+      "message": "let\u0027s use request_locality callback in ops if we have it now. need to test how it works ofc, too easy to do it wrong when moving from layer to layer.",
+      "parentUuid": "00832a67_45bc488b",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 12
+      },
+      "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1cb21d71_f5bc1d60",

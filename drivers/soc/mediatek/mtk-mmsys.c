@@ -211,11 +211,25 @@ static const struct mtk_mmsys_driver_data mt8188_vdosys1_driver_data = {
 	.num_resets = 96,
 };
 
+static const struct mtk_mmsys_driver_data mt8188_vppsys0_driver_data = {
+	.io_start = 0x14000000,
+	.clk_driver = "clk-mt8188-vpp0",
+	.vppsys = true,
+};
+
+static const struct mtk_mmsys_driver_data mt8188_vppsys1_driver_data = {
+	.io_start = 0x14f00000,
+	.clk_driver = "clk-mt8188-vpp1",
+	.vppsys = true,
+};
+
 static const struct mtk_mmsys_match_data mt8188_mmsys_match_data = {
-	.num_drv_data = 2,
+	.num_drv_data = 4,
 	.drv_data = {
 		&mt8188_vdosys0_driver_data,
 		&mt8188_vdosys1_driver_data,
+		&mt8188_vppsys0_driver_data,
+		&mt8188_vppsys1_driver_data,
 	},
 };
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "434d3036_50228436",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-07-26T22:37:49Z",
+      "side": 1,
+      "message": "BTW, looks like Saravana doesn\u0027t agree with this approach.\n\nI\u0027ve cc-ed you on the email thread I have going with him.",
+      "revId": "af43ba1f361f324439cf6daa285d90a5c4c0727d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

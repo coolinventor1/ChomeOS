@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e878cc10_c2e0c458",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-07-26T19:58:00Z",
+      "side": 1,
+      "message": "This was never landed. Should we just abandon it now since we are at the last month of the LTR-96, or shyould still try to get this in?",
+      "revId": "0ebb42637dfdae7ee66a5562421d5e64651e0d91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "parentUuid": "ba0f417d_db60976f",
       "revId": "808c7c537b950a88912e087410e7918432bd2a2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0d04e0_1717ca9a",
+        "filename": "tools/objtool/elf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-07-26T10:05:19Z",
+      "side": 0,
+      "message": "They moved to elf_add_symbol().",
+      "parentUuid": "9ef03ebd_cef7de6d",
+      "revId": "808c7c537b950a88912e087410e7918432bd2a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

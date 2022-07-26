@@ -121,6 +121,24 @@
       "parentUuid": "e0d51e30_7557b89d",
       "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6537d9b_7ffa37df",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-26T20:13:02Z",
+      "side": 1,
+      "message": "But actually https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/drivers/char/tpm/tpm-chip.c;l\u003d107 is a no-op for cr50 driver, correct?",
+      "parentUuid": "9ce9f48a_3aa97e6b",
+      "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

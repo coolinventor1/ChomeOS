@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f5bc807_23a9f620",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-26T20:13:02Z",
+      "side": 1,
+      "message": "Then it will be necessary to move `request_locality()` call out of `cr50_i2c_tis_send()` function to avoid taking i2c mutex twice.",
+      "parentUuid": "096ca70a_25570c8e",
+      "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5a1010b_79135862",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-26T18:44:18Z",
       "side": 1,
       "message": "I think we should remove this since we now implement the request_locality callback.",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 12
+      },
+      "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00832a67_45bc488b",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-26T20:13:02Z",
+      "side": 1,
+      "message": "We need to move `request_locality` to `.request_locality` callback. And this change will have big impact on how the driver works (and I would like to keep the \"logical diff\" as small as possible).\n\n`.request_locality` callback is invoked every time that tpm_start() is called not only before generic tpm stack calls `chip-\u003eops-\u003esend`, but also for other callbacks. Not sure if this is fine from cr50 point of view.",
+      "parentUuid": "a5a1010b_79135862",
       "range": {
         "startLine": 460,
         "startChar": 0,
@@ -77,6 +119,24 @@
       "writtenOn": "2022-07-26T18:44:18Z",
       "side": 1,
       "message": "Should we be calling `request_locality(chip, loc)` here? Or maybe set `.request_locality \u003d \u0026request_locality` instead? Or does the PSP use the same locality as the x86?",
+      "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53d918f_54011b2a",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-26T20:13:02Z",
+      "side": 1,
+      "message": "I shared my doubts above. AFAIK PSP uses the same locality as x86.",
+      "parentUuid": "0ab0769d_cee1af10",
       "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

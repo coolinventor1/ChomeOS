@@ -33,6 +33,23 @@
       "message": "reven failures are common. Not worth looking into unless it is persistent.\n",
       "revId": "c9517b1947f646ad05550594c9357dba8b3f41c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9f3aa2_a015a9dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-26T21:15:06Z",
+      "side": 1,
+      "message": "alerted infra oncall about the failure. There is nothing we can do if the kernel partition is too small.",
+      "revId": "c9517b1947f646ad05550594c9357dba8b3f41c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

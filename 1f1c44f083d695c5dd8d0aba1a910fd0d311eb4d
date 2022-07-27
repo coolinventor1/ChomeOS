@@ -164,6 +164,24 @@
       "parentUuid": "5c838b40_953a71d0",
       "revId": "1f1c44f083d695c5dd8d0aba1a910fd0d311eb4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b40fd4e_fb84d661",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 8736,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-07-27T06:39:31Z",
+      "side": 1,
+      "message": "In this case I have to ask a question. It might be pointless and wrong, but still, just to make sure we are not missing anything:\n\n- Ideally, I think, vcpu_block() and vcpu_kick() should be balanced. What if VCPU is already blocked (in vcpu_block()) by the time we suspend the host. Then kvm_vcpu_kick() in resume path will wake up VCPU prematurely, because that is not vcpu_kick() that VCPU is waiting for in vcpu_block(), it\u0027s blocked on something else and normally that something else wakes up VCPU when the time comes. Can this \"extra\" wake up source cause problems? Should resume, somehow, wake up VCPU only if it has put VCPU into sleep in the first place?",
+      "parentUuid": "980815f8_35261fbc",
+      "revId": "1f1c44f083d695c5dd8d0aba1a910fd0d311eb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

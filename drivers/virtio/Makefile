@@ -11,3 +11,4 @@ obj-$(CONFIG_VIRTIO_MEM) += virtio_mem.o
 obj-$(CONFIG_VIRTIO_DMA_SHARED_BUFFER) += virtio_dma_buf.o
 obj-$(CONFIG_VIRTIO_WL) += virtio_wl.o
 obj-$(CONFIG_VIRTIO_PIPE) += virtio_pipe.o
+obj-$(CONFIG_VIRTIO_PM_COORDINATED) += virtio_pm_coordinated.o

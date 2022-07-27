@@ -147,6 +147,16 @@ config VIRTIO_WL
 
 	 If unsure, say 'N'.
 
+config VIRTIO_PM_COORDINATED
+	bool "Virtio PM coordinated driver"
+	depends on PM && MANATEE
+	select VIRTIO
+	select VIRTIO_PIPE
+	help
+	  Para-virtualised PM coordinated driver over virtio medium.
+
+	  If unsure, say 'N'.
+
 config VIRTIO_PIPE
 	bool
 	depends on VIRTIO

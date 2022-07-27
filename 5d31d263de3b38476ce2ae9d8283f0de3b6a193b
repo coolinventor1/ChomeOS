@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7442b04_9c13b3bd",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8634,
+      "author": {
+        "id": 1538462
+      },
+      "writtenOn": "2022-07-27T03:13:01Z",
+      "side": 1,
+      "message": "I see. If I understand correctly, we want to skip what isn\u0027t (0x01, 0x05), and so it should either be `!(c-\u003etransport \u003d\u003d 0x01 \u0026\u0026 c-\u003eid \u003d\u003d 0x05)` or `c-\u003etransport !\u003d 0x01 || c-\u003eid !\u003d 0x05` just to be precise?",
+      "parentUuid": "13435ac6_2c2f7c24",
+      "range": {
+        "startLine": 8634,
+        "startChar": 31,
+        "endLine": 8634,
+        "endChar": 32
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db4248a3_44919325",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 2

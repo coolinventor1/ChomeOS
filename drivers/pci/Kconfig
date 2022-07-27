@@ -121,6 +121,7 @@ config XEN_PCIDEV_FRONTEND
 config PCI_PM_COORDINATED_HYP
 	bool "Hypervisor PCI PM coordinated"
 	depends on PM && MANATEE
+	select VHOST_PIPE
 	default y
 	help
 	  The PCI PM to perform coordinated PM operations on hypervisor side.

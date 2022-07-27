@@ -50,6 +50,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6a2ff48_1018f089",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 8734,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-07-27T02:08:41Z",
+      "side": 1,
+      "message": "Can we use `mp_state` instead of `KVM_REQ_TSC_COMPENSATION`? There are a number of MP states which suspend can set and resume can clear (after tsc adjustment). arm64, for instance, sets `KVM_MP_STATE_SUSPENDED` in `kvm_arm_vcpu_suspend()` so maybe x86 can start doing the same. And then we don\u0027t need to touch things like `kvm_vcpu_running()`, because the needed `mp_state` test is already there.",
+      "range": {
+        "startLine": 8734,
+        "startChar": 9,
+        "endLine": 8734,
+        "endChar": 53
+      },
+      "revId": "1f1c44f083d695c5dd8d0aba1a910fd0d311eb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "427dce3a_36b04f19",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 8

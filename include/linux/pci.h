@@ -1689,6 +1689,13 @@ pci_release_mem_regions(struct pci_dev *pdev)
 			    pci_select_bars(pdev, IORESOURCE_MEM));
 }
 
+#ifdef CONFIG_PCI_PM_COORDINATED_CHROMEOS
+int pci_pm_coord_probe_chromeos(struct device *dev, struct pci_driver *drv);
+#else
+static inline int pci_pm_coord_probe_chromeos(struct device *dev, struct pci_driver *drv)
+{ return 0; }
+#endif
+
 #ifdef CONFIG_PCI_PM_COORDINATED_HYP
 int pci_pm_coord_probe_hyp(struct device *dev, struct pci_driver *drv);
 int pci_pm_coord_register_allowed_drv(struct pci_driver *pci_drv);

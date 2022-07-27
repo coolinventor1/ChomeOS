@@ -33,6 +33,24 @@
       "message": "Hummm .... I see seanpaul\u0027s bot didn\u0027t fire automatically. Can you please upload again, this time using the chromeos script src/platform/dev/contrib/fromupstream.py/fromupstream.py? ",
       "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4b5b97_43228d5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307440
+      },
+      "writtenOn": "2022-07-27T03:27:28Z",
+      "side": 1,
+      "message": "Hi Rajat,  fromupstream.py was not working for lore kernel mailing list so we did manually .Below are the commands we were trying  . Can you also give a try  1)\tcd src/third_party/kernel/v5.15\n2)\t../../../platform/dev/contrib/fromupstream.py --bug 0000 --test boot msgid://20220630123858.74300-1-andriy.shevchenko@linux.intel.com",
+      "parentUuid": "0c65d2a2_83229b5e",
+      "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

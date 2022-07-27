@@ -153,4 +153,11 @@ struct vhost_vdpa_iova_range {
 /* vhost-net should add virtio_net_hdr for RX, and strip for TX packets. */
 #define VHOST_NET_F_VIRTIO_NET_HDR 27
 
+struct vhost_pipe_dev_info {
+	__u32	backend_type;
+	__u32	uid;
+	__u32	idx;
+	__u32	add;
+};
+
 #endif

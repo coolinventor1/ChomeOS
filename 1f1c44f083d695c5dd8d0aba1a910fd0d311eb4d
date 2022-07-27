@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb0e27a9_a39bbd91",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 8734,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-07-27T03:31:52Z",
+      "side": 1,
+      "message": "I added KVM_REQ_TSC_COMPENSATION to ensure that only the TSC compensation logic can unblock the vcpu by clearing it. I think it is difficult to ensure that by using mp_state since it is used by other logic as well and can be overwritten. Let me check how mp_state is used and think about it.",
+      "parentUuid": "d6a2ff48_1018f089",
+      "range": {
+        "startLine": 8734,
+        "startChar": 9,
+        "endLine": 8734,
+        "endChar": 53
+      },
+      "revId": "1f1c44f083d695c5dd8d0aba1a910fd0d311eb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "427dce3a_36b04f19",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 8
@@ -120,6 +144,24 @@
       "side": 1,
       "message": "But from what I can tell clearing KVM_REQ_TSC_COMPENSATION does not signal anything to wake up, so what\u0027s waking the blocked VCPU up?",
       "parentUuid": "69e06e76_23a624e4",
+      "revId": "1f1c44f083d695c5dd8d0aba1a910fd0d311eb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "980815f8_35261fbc",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 8736,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2022-07-27T03:31:52Z",
+      "side": 1,
+      "message": "Currently it\u0027s relying on the normal scheduling logic (e.g. external interrupt I guess) and it\u0027s working, but I think kvm_vcpu_kick(vcpu) should be added. Let me try.",
+      "parentUuid": "5c838b40_953a71d0",
       "revId": "1f1c44f083d695c5dd8d0aba1a910fd0d311eb4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

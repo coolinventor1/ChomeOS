@@ -53,6 +53,7 @@
 #define VIRTIO_ID_VIDEO_DEC    31 /* virtio video decoder */
 
 /* Chrome OS-specific devices */
+#define VIRTIO_ID_PM_COORDINATED 64 /* virtio coordinated PM*/
 #define VIRTIO_ID_WL           63 /* virtio wayland */
 #define VIRTIO_ID_TPM          62 /* virtio tpm */
 #define VIRTIO_ID_VHOST_USER   61 /* virtio vhost-user */

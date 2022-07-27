@@ -335,6 +335,13 @@ SYSCALL_DEFINE2(memfd_create,
 		*file_seals &= ~F_SEAL_SEAL;
 	}
 
+#ifdef CONFIG_MFD_NOEXEC
+	/*
+	 * Force MDF_NOEXEC flag on memfd_create syscall.
+	 */
+	flags |= MFD_NOEXEC;
+#endif
+
 	if (flags & MFD_NOEXEC) {
 		struct inode *inode = file_inode(file);
 

@@ -1699,10 +1699,14 @@ static inline int pci_pm_coord_probe_chromeos(struct device *dev, struct pci_dri
 #ifdef CONFIG_PCI_PM_COORDINATED_HYP
 int pci_pm_coord_probe_hyp(struct device *dev, struct pci_driver *drv);
 int pci_pm_coord_register_allowed_drv(struct pci_driver *pci_drv);
+int pci_pm_coord_enable(struct pci_dev *pdev);
+void pci_pm_coord_disable(struct pci_dev *pdev);
 #else
 static inline int pci_pm_coord_probe_hyp(struct device *dev, struct pci_driver *drv) { return 0; }
 static inline int pci_pm_coord_register_allowed_drv(struct pci_driver *pci_drv)
 { return -ENXIO; }
+static inline int pci_pm_coord_enable(struct pci_dev *pdev) { return -ENXIO; }
+static inline void pci_pm_coord_disable(struct pci_dev *pdev) {}
 #endif
 int pci_enter_coordinated_pm(struct pci_dev *pdev);
 int pci_exit_coordinated_pm(struct pci_dev *pdev);

@@ -2820,6 +2820,7 @@ int drm_fb_helper_hotplug_event(struct drm_fb_helper *fb_helper)
 	return 0;
 }
 EXPORT_SYMBOL(drm_fb_helper_hotplug_event);
+<<<<<<< HEAD   (577a87 CHROMIUM: Bluetooth: let HCI_QUALITY_REPORT persist over ada)
 
 /**
  * drm_fb_helper_fbdev_setup() - Setup fbdev emulation
@@ -3307,3 +3308,5 @@ int __init drm_fb_helper_modinit(void)
 	return 0;
 }
 EXPORT_SYMBOL(drm_fb_helper_modinit);
+=======
+>>>>>>> BRANCH (9c3bf9 Linux 4.14.289)

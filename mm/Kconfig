@@ -332,6 +332,14 @@ config DEFAULT_MMAP_MIN_ADDR
 	  This value can be changed after boot using the
 	  /proc/sys/vm/mmap_min_addr tunable.
 
+config MFD_NOEXEC
+	bool "Enforce MFD_NOEXEC flag to memfd_create syscall" 
+	default n
+	depends on MEMFD_CREATE
+	help 
+	  This is a config that enforce MFD_NOEXEC flag on memfd_create.
+	  When true, all memfds will be created with MFD_NOEXEC flag.
+
 config MMAP_NOEXEC_TAINT
 	int "Turns on tainting of mmap()d files from noexec mountpoints"
 	default 1 if MMU

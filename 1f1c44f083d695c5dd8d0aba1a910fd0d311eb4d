@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b94ced2_fbf8bc90",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4994,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-07-27T01:53:11Z",
+      "side": 1,
+      "message": "If VCPU doesn\u0027t enter guest as long as it has `KVM_REQ_TSC_COMPENSATION`  set then does kvm_set_guest_paused() later in this loop still work?",
+      "range": {
+        "startLine": 4993,
+        "startChar": 0,
+        "endLine": 4994,
+        "endChar": 51
+      },
+      "revId": "1f1c44f083d695c5dd8d0aba1a910fd0d311eb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "427dce3a_36b04f19",
         "filename": "arch/x86/kvm/x86.c",
         "patchSetId": 8
@@ -14,6 +37,24 @@
       "writtenOn": "2022-07-26T22:47:17Z",
       "side": 1,
       "message": "What happens when this triggers?\nHow long do we end up blocking for? What signals it to unblock?",
+      "revId": "1f1c44f083d695c5dd8d0aba1a910fd0d311eb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e06e76_23a624e4",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 8736,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-07-27T01:53:11Z",
+      "side": 1,
+      "message": "IIUC VCPU is blocked until KVM resume adjusts tsc and clears `KVM_REQ_TSC_COMPENSATION` for it.",
+      "parentUuid": "427dce3a_36b04f19",
       "revId": "1f1c44f083d695c5dd8d0aba1a910fd0d311eb4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

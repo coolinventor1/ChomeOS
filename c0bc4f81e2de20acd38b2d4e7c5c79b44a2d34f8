@@ -50,6 +50,24 @@
       "message": "Do we need to create a CL for cros kernel config sync-up?",
       "revId": "c0bc4f81e2de20acd38b2d4e7c5c79b44a2d34f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc976340_b07bbd39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-07-27T16:59:40Z",
+      "side": 1,
+      "message": "no",
+      "parentUuid": "6875d568_61728a17",
+      "revId": "c0bc4f81e2de20acd38b2d4e7c5c79b44a2d34f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

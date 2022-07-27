@@ -104,6 +104,24 @@
       "parentUuid": "427dce3a_36b04f19",
       "revId": "1f1c44f083d695c5dd8d0aba1a910fd0d311eb4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c838b40_953a71d0",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 8736,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-07-27T02:23:19Z",
+      "side": 1,
+      "message": "But from what I can tell clearing KVM_REQ_TSC_COMPENSATION does not signal anything to wake up, so what\u0027s waking the blocked VCPU up?",
+      "parentUuid": "69e06e76_23a624e4",
+      "revId": "1f1c44f083d695c5dd8d0aba1a910fd0d311eb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

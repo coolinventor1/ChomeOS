@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dba610a2_4f6243e0",
+        "filename": "drivers/manatee/manatee.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-07-27T23:16:07Z",
+      "side": 1,
+      "message": "include/linux/manatee.h uses `manatee_domain_type` so it needs to be exported to other modules",
+      "parentUuid": "2d99eb71_40826e32",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "d6c9697d519e7a5b24657141fbc04a40893e51ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71d9a5c1_faa56cef",
         "filename": "drivers/manatee/manatee_i2c_adap.c",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2022-07-27T09:06:46Z",
       "side": 1,
       "message": "nit: add new empty line before return",
+      "revId": "d6c9697d519e7a5b24657141fbc04a40893e51ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc391e5_e9fb3ecd",
+        "filename": "drivers/manatee/manatee_i2c_adap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-07-27T23:16:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71d9a5c1_faa56cef",
       "revId": "d6c9697d519e7a5b24657141fbc04a40893e51ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,24 @@
       "writtenOn": "2022-07-27T09:06:46Z",
       "side": 1,
       "message": "nit: add new empty line before return",
+      "revId": "d6c9697d519e7a5b24657141fbc04a40893e51ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aebe67ef_e96fcc0d",
+        "filename": "drivers/manatee/manatee_i2c_adap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-07-27T23:16:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2b43d5a4_1d26be83",
       "revId": "d6c9697d519e7a5b24657141fbc04a40893e51ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

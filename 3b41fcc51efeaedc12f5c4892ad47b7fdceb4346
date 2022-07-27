@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27bcc127_89735fd9",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-27T14:30:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f5bc807_23a9f620",
+      "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5a1010b_79135862",
@@ -109,6 +127,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6bee5ec7_988c2a4e",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-27T14:30:11Z",
+      "side": 1,
+      "message": "Right so I implemented this and run couple of tests using `tpm-manager` and key generation via `trunks_client`. Do we have some suite which can be used to ensure TPM behaves correctly?",
+      "parentUuid": "3334f6d9_03ecd4bc",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 462,
+        "endChar": 12
+      },
+      "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1cb21d71_f5bc1d60",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 4
@@ -161,6 +203,24 @@
       "side": 1,
       "message": "I shared my doubts above. AFAIK PSP uses the same locality as x86.",
       "parentUuid": "0ab0769d_cee1af10",
+      "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4299682_efb5f260",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-27T14:30:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e53d918f_54011b2a",
       "revId": "3b41fcc51efeaedc12f5c4892ad47b7fdceb4346",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

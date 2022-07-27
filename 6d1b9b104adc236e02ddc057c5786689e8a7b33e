@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a730655_38876f8d",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-27T14:30:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88d42373_c08eec2c",
+      "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3560a6a4_9b80a3fc",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6244006a_d68c9d8d",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-27T14:30:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3560a6a4_9b80a3fc",
+      "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1873f3bf_daa32d0c",
@@ -66,6 +102,24 @@
       "writtenOn": "2022-07-26T16:14:39Z",
       "side": 1,
       "message": "As above.",
+      "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a7e559_1c125323",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-27T14:30:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1873f3bf_daa32d0c",
       "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +191,24 @@
       "side": 1,
       "message": "But actually https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/drivers/char/tpm/tpm-chip.c;l\u003d107 is a no-op for cr50 driver, correct?",
       "parentUuid": "9ce9f48a_3aa97e6b",
+      "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b298c8_28328946",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-27T14:30:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6537d9b_7ffa37df",
       "revId": "6d1b9b104adc236e02ddc057c5786689e8a7b33e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

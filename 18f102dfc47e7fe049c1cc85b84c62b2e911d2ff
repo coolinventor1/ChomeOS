@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38cecc6c_fa3fab98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-07-27T01:53:29Z",
+      "side": 1,
+      "message": "Just being curious, this is tagged as BACKPORT solely because the diff in Kconfig file compute another equivalent patch as the UPSTREAM one right?\n\nIs there a way we can change that and retag this as an UPSTREAM?",
+      "revId": "18f102dfc47e7fe049c1cc85b84c62b2e911d2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

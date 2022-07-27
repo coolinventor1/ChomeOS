@@ -147,4 +147,10 @@ config VIRTIO_WL
 
 	 If unsure, say 'N'.
 
+config VIRTIO_PIPE
+	bool
+	depends on VIRTIO
+	help
+	  Virtio based transport layer library.
+
 endif # VIRTIO_MENU

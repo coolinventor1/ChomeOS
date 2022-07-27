@@ -56,6 +56,7 @@
 #define VIRTIO_ID_WL           63 /* virtio wayland */
 #define VIRTIO_ID_TPM          62 /* virtio tpm */
 #define VIRTIO_ID_VHOST_USER   61 /* virtio vhost-user */
+#define VIRTIO_ID_PM_COORDINATED 60 /* virtio coordinated PM */
 
 /* Derive PCI device ID from Virtio ID */
 #define VIRTIO_PCI_MODERN_RANGE		0x1040

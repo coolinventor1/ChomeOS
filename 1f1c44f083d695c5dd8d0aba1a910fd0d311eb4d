@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "028cbf64_f0ce7ba8",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4994,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-07-27T01:58:44Z",
+      "side": 1,
+      "message": "Never mind.",
+      "parentUuid": "2b94ced2_fbf8bc90",
+      "range": {
+        "startLine": 4993,
+        "startChar": 0,
+        "endLine": 4994,
+        "endChar": 51
+      },
+      "revId": "1f1c44f083d695c5dd8d0aba1a910fd0d311eb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "427dce3a_36b04f19",

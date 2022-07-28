@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c304f942_7572e5c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-07-28T20:55:55Z",
+      "side": 1,
+      "message": "A little history:\n3300fdd630d4 (\"platform/chrome: cros_ec: handle MKBP more events flag\")\nfixes an issue in \n\nHandling change in version between RO and RW is taken care of by \n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1903814, upstream as commit 42cd0ab476e2 (\"platform/chrome: cros_ec: Query EC protocol version if EC transitions between RO/RW\"). The upstream version does not contain the code to check for invalid version because it was already port of the kernel (7e94c8b974db2d (\"mfd: cros-ec: Increase maximum mkbp event size\"). However that patch uses a static and assumed only one EC in the device, which is not true.\nThe patch that fixes that 3300fdd630d4 (\"platform/chrome: cros_ec: handle MKBP more events flag\") remove the code and assumed the we could get the events no matter what.\n\nThe code in the CL will only be invoked when rebooting the EC to get the event, before calling the ec_dev-\u003eevent_notifier registered functions, for instance in cros_ec_lpc_acpi_notify(). \n\n",
+      "revId": "c4040869e1f11f8e57d2ca46fce1a16bbe3e6dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

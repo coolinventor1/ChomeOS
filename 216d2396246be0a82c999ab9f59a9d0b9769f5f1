@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9ea02e_a36c699c",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-07-28T20:36:35Z",
+      "side": 1,
+      "message": "Should these `return loc` lines be `goto unlock_out` instead, since the bus is locked at this point?",
+      "revId": "216d2396246be0a82c999ab9f59a9d0b9769f5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300e89f3_51b8b719",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-07-28T20:36:35Z",
+      "side": 1,
+      "message": "This can be simplified to remove a call to `release_locality()`:\n\n```\n    vendor \u003d le32_to_cpup((__le32 *)buf);\n\n    if (release_locality(chip, 0))\n        dev_err(dev, \"Could not release locality\\n\");\n\n    if (vendor !\u003d CR50_I2C_DID_VID \u0026\u0026 vendor !\u003d TI50_I2C_DID_VID) {\n        dev_err(dev, \"Vendor ID did not match! ID was %08x\\n\", vendor);\n        return -ENODEV;\n    }\n\n    dev_info(dev, \"%s TPM 2.0 (i2c 0x%02x irq %d id 0x%x)\\n\",\n         vendor \u003d\u003d TI50_I2C_DID_VID ? \"ti50\" : \"cr50\",\n         client-\u003eaddr, client-\u003eirq, vendor \u003e\u003e 16);\n```\n\nIt loses knowing what the value of `vendor` is if it doesn\u0027t match, but I don\u0027t think we care too much if `release_locality()` is failing anyway.",
+      "range": {
+        "startLine": 620,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 44
+      },
+      "revId": "216d2396246be0a82c999ab9f59a9d0b9769f5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

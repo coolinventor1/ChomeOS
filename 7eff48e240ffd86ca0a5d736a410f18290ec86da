@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887e308e_239f4358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-07-28T00:28:59Z",
+      "side": 1,
+      "message": "When checkpatch messes up just ignore it (via \"repo upload --no-verify...\"). Checkpatch often trips on changes coming from upstream.",
+      "revId": "7eff48e240ffd86ca0a5d736a410f18290ec86da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

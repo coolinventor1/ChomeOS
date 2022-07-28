@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6250cc_65272566",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-quackingstick.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-07-28T04:39:23Z",
+      "side": 1,
+      "message": "I didn\u0027t move this around so that it matches directly with 5.4",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "e6da8d9bc7b8ec8a5f7b44986d8f802d7710095b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

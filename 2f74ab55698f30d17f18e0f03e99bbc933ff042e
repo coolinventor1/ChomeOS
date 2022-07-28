@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7df560d2_127fd7ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-07-28T16:54:44Z",
+      "side": 1,
+      "message": "I just wonder if it would be possible to trigger PM op calls directly from guest drivers/acpi/device_pm.c instead (from each function modified in \"MANATEE: HACK: ACPI: PM: Add coordinated PM framework\")? It will prevent us from hacking each individual i2c client driver for the guest and have everything in one place making this solution more generic and probably useful for other cases?\n\nEven with your current approach focusing only on i2c, re-using most of the patches from this set till this one. In mentioned solution double execution will be prevented, since even all (not only i2c related) acpi-related devices will trigger pm op call, host will only make the real execution for devices for which pm coordinated is enabled.\n\nThis will probably also mean that \"MANATEE: HACK: ACPI/PM: Remove power-related ACPI calls for ManaTEE guest\" should be reverted.\nAdditionally instead of trapping on \"lpss_manatee\" region, probably hypercall based solution could be used or maybe something similar to pci vcfg could be use.\n\nThe problem which will arise is how to determine adev \"id\", since in your solution it is kind of retrieved from i2c address. I didn\u0027t check very precisely but probably the node name could be used instead for passing it from guest to host? not sure..\n\nEven if it is not easy or possible, maybe temporary for i2c purpose in drivers/acpi/device_pm.c we could probably check if this i2c device (i2c_verify_client) and then retrieve the i2c client address as you already did but in different place (so we could re-use your current api), for all other cases just ignore generating pm ops?\n\nI am not saying that it has to be implemented at this moment but rather treating it as a general thoughts.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "2f74ab55698f30d17f18e0f03e99bbc933ff042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5c4ab10_fdeca40c",
         "filename": "drivers/i2c/i2c-core-base.c",
         "patchSetId": 2

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c4ab10_fdeca40c",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-07-28T09:56:02Z",
+      "side": 1,
+      "message": "nit: new line before return",
+      "revId": "2f74ab55698f30d17f18e0f03e99bbc933ff042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ce6af2_22d34241",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2753,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-07-28T09:56:02Z",
+      "side": 1,
+      "message": "Do we need this at all? The PM_OP_CALL_RPM_IDLE does nothing in drivers/acpi/device_pm.c maybe it will be ok to simply not implement it and not hook anything to dev_pm_ops\u0027s runtime_idle in further i2c clients related patches? Runtime idle seems to be valid only for pci pm.",
+      "range": {
+        "startLine": 2740,
+        "startChar": 0,
+        "endLine": 2753,
+        "endChar": 39
+      },
+      "revId": "2f74ab55698f30d17f18e0f03e99bbc933ff042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

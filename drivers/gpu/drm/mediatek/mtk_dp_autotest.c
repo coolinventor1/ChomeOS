@@ -1922,6 +1922,8 @@ bool mdrv_DPTx_PHY_AutoTest(struct dp_cts_auto_req *mtk_dp, u8 ubDPCD_201)
 	u8 ubTEST_LINK_RATE;   // DPCD_219
 	u8 ubTEST_LANE_COUNT;  // DPCD_220
 
+	pr_info("%s\n", __func__);
+
 	memset(ubTempBuffer, 0x0, sizeof(ubTempBuffer));
 	pr_info("PHY_AutoTest Start\n");
 	pr_info("DPCD 201 = 0x%x\n", ubDPCD_201);
@@ -2095,6 +2097,8 @@ void mtk_dp_checksinkesi(struct dp_cts_auto_req *mtk_dp)
 	u8 ubDPCD2002[2];
 	u8 bTempBuffer[0x10];
 
+	pr_info("%s\n", __func__);
+
 	memset(ubDPCD20x, 0x0, sizeof(ubDPCD20x));
 	memset(ubDPCD2002, 0x0, sizeof(ubDPCD2002));
 
@@ -2113,6 +2117,8 @@ void mtk_dp_checksinkesi(struct dp_cts_auto_req *mtk_dp)
 	mtk_dp->rx_cap[0xe] &= 0x7F;
 
 	memcpy(mtk_dp->rx_cap, bTempBuffer, 0x10);
+
+	pr_info("%s  ubDPCD20x[0x1] = 0x%x, ubDPCD2002[0x1] = 0x%x \n", __func__, ubDPCD20x[0x1], ubDPCD2002[0x1]);
 
 	if ((ubDPCD20x[0x1]&BIT(1)) || (ubDPCD2002[0x1]&BIT(1))) {
 		if (!mdrv_DPTx_PHY_AutoTest(mtk_dp,

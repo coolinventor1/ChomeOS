@@ -1595,6 +1595,8 @@ static void mtk_dp_hpd_sink_event(struct mtk_dp *mtk_dp)
 	sink_count_reg = DP_SINK_COUNT_ESI;
 	link_status_reg = DP_LANE0_1_STATUS;
 
+	dev_info(mtk_dp->dev, "%s start\n", __func__);
+
 	ret = drm_dp_dpcd_readb(&mtk_dp->aux, sink_count_reg, &sink_count);
 	if (ret < 0) {
 		drm_info(mtk_dp->drm_dev, "Read sink count failed: %ld\n", ret);
@@ -1619,6 +1621,8 @@ static void mtk_dp_hpd_sink_event(struct mtk_dp *mtk_dp)
 	locked = drm_dp_channel_eq_ok(link_status,
 				      mtk_dp->train_info.lane_count);
 	dev_dbg(mtk_dp->dev, "Read link status locked: 0x%x\n", locked);
+
+	dev_info(mtk_dp->dev, "%s before mtk_dp_checksinkesi\n", __func__);
 
 	mtk_dp_checksinkesi(&mtk_dp->cts_req);
 
@@ -2243,6 +2247,8 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 	int event;
 	u8 buf[DP_RECEIVER_CAP_SIZE] = {};
 
+	dev_info(mtk_dp->dev, "%s\n", __func__);
+
 	event = mtk_dp_plug_state(mtk_dp) ? connector_status_connected :
 						  connector_status_disconnected;
 
@@ -2294,6 +2300,7 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 	if (mtk_dp->train_info.irq_status & MTK_DP_HPD_INTERRUPT) {
 		dev_info(mtk_dp->dev, "MTK_DP_HPD_INTERRUPT\n");
 		mtk_dp->train_info.irq_status &= ~MTK_DP_HPD_INTERRUPT;
+		dev_info(mtk_dp->dev, "%s before mtk_dp_hpd_sink_event\n", __func__);
 		mtk_dp_hpd_sink_event(mtk_dp);
 	}
 

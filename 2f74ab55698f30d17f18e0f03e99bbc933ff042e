@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "378a483f_53e4b823",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-07-28T23:03:11Z",
+      "side": 1,
+      "message": "yes, and this is also in line with dtor\u0027s suggestion to just use ACPI companions for PM ops\nhow about we revisit after TF exit? I have plans to simplify this and remove the need to hack into i2c drivers\none benefit of using i2c as the PM op issuer is that lpss-based i2c adapters can be hacked for PM op calls, and it\u0027s a bit more challenging to do this on the ACPI level (unless we use a custom _DSM or something?)\nI had hopes that vpipe might be able to take care of op calls altogether eventually - if we can accomplish that then it will make moving PM ops to the ACPI level much easier",
+      "parentUuid": "7df560d2_127fd7ae",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "2f74ab55698f30d17f18e0f03e99bbc933ff042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5c4ab10_fdeca40c",
         "filename": "drivers/i2c/i2c-core-base.c",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2022-07-28T09:56:02Z",
       "side": 1,
       "message": "nit: new line before return",
+      "revId": "2f74ab55698f30d17f18e0f03e99bbc933ff042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8a25d4_0a144f8d",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-07-28T23:03:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5c4ab10_fdeca40c",
       "revId": "2f74ab55698f30d17f18e0f03e99bbc933ff042e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2022-07-28T09:56:02Z",
       "side": 1,
       "message": "Do we need this at all? The PM_OP_CALL_RPM_IDLE does nothing in drivers/acpi/device_pm.c maybe it will be ok to simply not implement it and not hook anything to dev_pm_ops\u0027s runtime_idle in further i2c clients related patches? Runtime idle seems to be valid only for pci pm.",
+      "range": {
+        "startLine": 2740,
+        "startChar": 0,
+        "endLine": 2753,
+        "endChar": 39
+      },
+      "revId": "2f74ab55698f30d17f18e0f03e99bbc933ff042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38f4347_e6f18fa9",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2753,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-07-28T23:03:11Z",
+      "side": 1,
+      "message": "yeah I did consider that, but kept it mostly for symmetry\nmy concern is i2c clients don\u0027t always attach to the ACPI PM domain, so is it always safe to not issue rpm_idle?",
+      "parentUuid": "14ce6af2_22d34241",
       "range": {
         "startLine": 2740,
         "startChar": 0,

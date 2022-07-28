@@ -1436,6 +1436,7 @@
 	wifi_pins_pwrseq: wifipwrseq {
 		pins_wifi_enable {
 			pinmux = <PINMUX_GPIO54__FUNC_GPIO54>;
+			output-low;
 		};
 	};
 };

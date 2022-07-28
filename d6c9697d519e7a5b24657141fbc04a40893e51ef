@@ -150,6 +150,24 @@
       "message": "Why does this need to be subsys_initcall? The original designware driver might have it to reduce probing deferrals (or even have it from before we had deferrals support), but this driver does not enable probing any additional devices, so it should be able to use the standard module_platform_driver() macro to instantiate manatee_i2c_driver.",
       "revId": "d6c9697d519e7a5b24657141fbc04a40893e51ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "934f8b97_3531d3b7",
+        "filename": "drivers/manatee/manatee_i2c_adap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-07-28T22:43:58Z",
+      "side": 1,
+      "message": "will change to module_platform_driver()",
+      "parentUuid": "0b6f74a5_a9aa22c6",
+      "revId": "d6c9697d519e7a5b24657141fbc04a40893e51ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

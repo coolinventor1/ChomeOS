@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8af9da8_6cd594b4",
+        "filename": "drivers/manatee/manatee.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-07-29T12:56:01Z",
+      "side": 1,
+      "message": "Yeah but manatee.h (and manatee_domain_type) is not used in introduced drivers/manatee/manatee_i2c_adap.c (even after applying entire set) either in this entire patch. Most likely you need it for other patches and it just slipped over?",
+      "parentUuid": "dba610a2_4f6243e0",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "d6c9697d519e7a5b24657141fbc04a40893e51ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "681e3e26_50ca83d1",

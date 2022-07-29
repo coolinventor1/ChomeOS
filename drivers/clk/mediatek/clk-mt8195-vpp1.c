@@ -90,6 +90,7 @@ static int clk_mt8195_vpp1_probe(struct platform_device *pdev)
 	struct device_node *node = dev->parent->of_node;
 	struct clk_onecell_data *clk_data;
 	int r;
+	printk("[%s][%d] Allen   \n",__FUNCTION__,__LINE__);
 
 	clk_data = mtk_alloc_clk_data(CLK_VPP1_NR_CLK);
 	if (!clk_data)

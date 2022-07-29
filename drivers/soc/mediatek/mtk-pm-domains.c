@@ -388,6 +388,8 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 
 	for (i = 0; i < pd->num_clks; i++) {
 		clk = of_clk_get(node, i);
+		dev_err(scpsys->dev,
+			      "%pOF: failed to get clk at index %d: %d\n", node, i, ret);
 		if (IS_ERR(clk)) {
 			ret = PTR_ERR(clk);
 			dev_err_probe(scpsys->dev, ret,
@@ -400,6 +402,7 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 
 	for (i = 0; i < pd->num_subsys_clks; i++) {
 		clk = of_clk_get(node, i + clk_ind);
+		dev_err_probe(scpsys->dev,"%pOF: failed to get clk at index %d: %d\n", node,i + clk_ind, ret);
 		if (IS_ERR(clk)) {
 			ret = PTR_ERR(clk);
 			dev_err_probe(scpsys->dev, ret,

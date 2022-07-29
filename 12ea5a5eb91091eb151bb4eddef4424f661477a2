@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9a526b_b6156922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2022-07-29T08:52:26Z",
+      "side": 1,
+      "message": "Tomasz and Sergey,\n\nWe are verifying this change on more platforms, could you help review the code and give comments?\n",
+      "revId": "12ea5a5eb91091eb151bb4eddef4424f661477a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

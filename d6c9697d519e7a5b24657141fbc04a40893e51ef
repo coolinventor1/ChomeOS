@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "93586f79_f3eee535",
+        "filename": "drivers/manatee/manatee.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-07-29T18:07:14Z",
+      "side": 1,
+      "message": "you\u0027re right, I dropped some of the changes in this patchset and this is no longer needed\nI\u0027ll drop this change then, thanks for catching this!",
+      "parentUuid": "d8af9da8_6cd594b4",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "d6c9697d519e7a5b24657141fbc04a40893e51ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "681e3e26_50ca83d1",

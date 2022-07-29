@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "057dd420_9335bbe3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-07-29T10:50:26Z",
+      "side": 1,
+      "message": "Agree, I think we can go with current implementation for TF exit and rework it later and think of integration with vipipe and taking into account above suggestion.",
+      "parentUuid": "378a483f_53e4b823",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "2f74ab55698f30d17f18e0f03e99bbc933ff042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5c4ab10_fdeca40c",
         "filename": "drivers/i2c/i2c-core-base.c",
         "patchSetId": 2
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "yeah I did consider that, but kept it mostly for symmetry\nmy concern is i2c clients don\u0027t always attach to the ACPI PM domain, so is it always safe to not issue rpm_idle?",
       "parentUuid": "14ce6af2_22d34241",
+      "range": {
+        "startLine": 2740,
+        "startChar": 0,
+        "endLine": 2753,
+        "endChar": 39
+      },
+      "revId": "2f74ab55698f30d17f18e0f03e99bbc933ff042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d86c28_62f38bb9",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2753,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-07-29T10:50:26Z",
+      "side": 1,
+      "message": "But if it is not attached to the ACPI PM domain it will not do anything anyway with current patchset, right? (we will issue i2c_pm_op_hyp_call, trap to VMM, and trigger acpi_subsys_pm_op_call from op_call_store, since it is i2c_verify_client) or I am missing something?\n\nNevertheless I think it is ok for keeping it due to symmetry, especially that we agree that this approach will be reworked after TF anyway.",
+      "parentUuid": "a38f4347_e6f18fa9",
       "range": {
         "startLine": 2740,
         "startChar": 0,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21515d0d_ba4dbd98",
+        "filename": "drivers/vfio/pci/vfio_pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2499,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-07-29T15:27:41Z",
+      "side": 1,
+      "message": "Unregister in vfio_pci_cleanup()?",
+      "revId": "c098e1839b40e89bc5b631f42706b06c2a49439a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

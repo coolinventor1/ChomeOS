@@ -1437,6 +1437,7 @@ void dp_ctrl_set_psr(struct dp_ctrl *dp_ctrl, bool enter)
 	 * 2. Send the PSR exit SDP
 	 */
 	if (enter) {
+		trace_printk("DOUG: enter psr start\n");
 		reinit_completion(&ctrl->psr_op_comp);
 		dp_catalog_ctrl_set_psr(ctrl->catalog, true);
 
@@ -1450,10 +1451,13 @@ void dp_ctrl_set_psr(struct dp_ctrl *dp_ctrl, bool enter)
 		dp_catalog_ctrl_state_ctrl(ctrl->catalog, 0);
 
 		dp_catalog_ctrl_psr_mainlink_enable(ctrl->catalog, false);
+		trace_printk("DOUG: enter psr end\n");
 	} else {
+		trace_printk("DOUG: exit psr start\n");
 		dp_catalog_ctrl_psr_mainlink_enable(ctrl->catalog, true);
 
 		dp_catalog_ctrl_set_psr(ctrl->catalog, false);
+		trace_printk("DOUG: exit psr end\n");
 	}
 }
 
@@ -2086,6 +2090,9 @@ void dp_ctrl_isr(struct dp_ctrl *dp_ctrl)
 
 		if (isr)
 			complete(&ctrl->psr_op_comp);
+
+		if (isr & (PSR_UPDATE_ERROR_INT | PSR_WAKE_ERROR_INT))
+			pr_info("DOUG: psr fail %#010x\n", isr);
 
 		if (isr & PSR_EXIT_INT)
 			drm_dbg_dp(ctrl->drm_dev, "PSR exit done\n");

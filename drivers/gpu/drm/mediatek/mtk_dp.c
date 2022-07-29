@@ -147,6 +147,7 @@ struct mtk_dp {
 	u8 rx_cap[DP_RECEIVER_CAP_SIZE];
 
 	struct mtk_dp_info info;
+	struct drm_display_mode mode;
 
 	struct mtk_dp_train_info train_info;
 	enum mtk_dp_train_state train_state;
@@ -2626,6 +2627,15 @@ static void mtk_dp_parse_drm_mode_timings(struct mtk_dp *mtk_dp,
 	timings->frame_rate = drm_mode_vrefresh(mode);
 }
 
+static void mtk_dp_bridge_mode_set(struct drm_bridge *bridge,
+				const struct drm_display_mode *mode,
+				const struct drm_display_mode *adjusted_mode)
+{
+	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
+
+	drm_mode_copy(&mtk_dp->mode, adjusted_mode);
+}
+
 static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 					struct drm_bridge_state *old_state)
 {
@@ -2647,6 +2657,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 		drm_err(mtk_dp->drm_dev, "Can't parse capabilities\n");
 		return;
 	}
+
+	mtk_dp_parse_drm_mode_timings(mtk_dp, &mtk_dp->mode);
 
 	/* Training */
 	if (mtk_dp_training(mtk_dp)) {
@@ -2796,6 +2808,7 @@ static const struct drm_bridge_funcs mtk_dp_bridge_funcs = {
 	.detach = mtk_dp_bridge_detach,
 	.atomic_enable = mtk_dp_bridge_atomic_enable,
 	.atomic_disable = mtk_dp_bridge_atomic_disable,
+	.mode_set = mtk_dp_bridge_mode_set,
 	.mode_valid = mtk_dp_bridge_mode_valid,
 	.get_edid = mtk_dp_get_edid,
 	.detect = mtk_dp_bdg_detect,

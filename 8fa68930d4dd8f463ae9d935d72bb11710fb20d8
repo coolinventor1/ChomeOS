@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa7b8c1_23661f8b",
+        "filename": "drivers/acpi/device_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-07-29T16:03:54Z",
+      "side": 1,
+      "message": "Just thinking aloud, is `device_lock(dev)/device_unlock(dev)` enough to make sure transition to different PM mode is safe? For instance, `dev_pm_domain_set()` worn that PM ops are being changed while device is already bound to the driver. Here the device also is bound to the driver and the PM ops behaviour is changed in runtime. Thoughts?",
+      "range": {
+        "startLine": 956,
+        "startChar": 0,
+        "endLine": 971,
+        "endChar": 1
+      },
+      "revId": "8fa68930d4dd8f463ae9d935d72bb11710fb20d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

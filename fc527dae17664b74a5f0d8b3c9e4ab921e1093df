@@ -16,6 +16,24 @@
       "message": "Should we also add \"CONFIG_RD_XZ is not set\" to disable XZ?",
       "revId": "fc527dae17664b74a5f0d8b3c9e4ab921e1093df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ace71f7_c3aad618",
+        "filename": "chromeos/config/manatee/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-07-29T14:57:28Z",
+      "side": 1,
+      "message": "You are right. This will not hurt the functionality, but removing it might save some kernel code. Removing it",
+      "parentUuid": "6e09cbdf_37986d94",
+      "revId": "fc527dae17664b74a5f0d8b3c9e4ab921e1093df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7f4f56_d7fd0f64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-29T13:22:52Z",
+      "side": 1,
+      "message": "... class and revision in ...\n\nbut the code itself is fine. Don\u0027t resend the upstream patch unless Greg asks for it.",
+      "revId": "22500e37dbf1e85ec8840972f538b5f73d85151e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

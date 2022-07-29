@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89da9c3f_881070e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-07-29T18:07:30Z",
+      "side": 1,
+      "message": "I had the resolution correct in my workspace. I wonder if rerere messed up with all of us modifying the same file or what.  Anyway, I corrected it within Gerrit UI. Please review now.",
+      "revId": "70202cf0868b09be0e29f883f9c9a40f7486677f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

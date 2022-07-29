@@ -549,14 +549,17 @@ static void wait_for_freeze(void)
  *
  * Caller disables interrupt before call and enables interrupt after return.
  */
-static void __cpuidle acpi_idle_do_entry(struct acpi_processor_cx *cx)
+static void __cpuidle acpi_idle_do_entry(struct acpi_processor_cx *cx, unsigned int cpu, const char *caller)
 {
 	if (cx->entry_method == ACPI_CSTATE_FFH) {
 		/* Call into architectural FFH based C-state */
+		pr_info("RX: %s: CPU: %u: caller: %s: ffh\n", __func__, cpu, caller);
 		acpi_processor_ffh_cstate_enter(cx);
 	} else if (cx->entry_method == ACPI_CSTATE_HALT) {
+		pr_info("RX: %s: CPU: %u: caller: %s: hlt\n", __func__, cpu, caller);
 		acpi_safe_halt();
 	} else {
+		pr_info("RX: %s: CPU: %u: caller: %s: inb %#x\n", __func__, cpu, caller, cx->address);
 		/* IO port based C-state */
 		inb(cx->address);
 		wait_for_freeze();
@@ -651,7 +654,7 @@ static int acpi_idle_enter_bm(struct cpuidle_driver *drv,
 
 	rcu_idle_enter();
 
-	acpi_idle_do_entry(cx);
+	acpi_idle_do_entry(cx, pr->id, __func__);
 
 	rcu_idle_exit();
 
@@ -690,7 +693,7 @@ static int acpi_idle_enter(struct cpuidle_device *dev,
 	if (cx->type == ACPI_STATE_C3)
 		ACPI_FLUSH_CPU_CACHE();
 
-	acpi_idle_do_entry(cx);
+	acpi_idle_do_entry(cx, dev->cpu, __func__);
 
 	return index;
 }
@@ -719,7 +722,8 @@ static int acpi_idle_enter_s2idle(struct cpuidle_device *dev,
 			ACPI_FLUSH_CPU_CACHE();
 		}
 	}
-	acpi_idle_do_entry(cx);
+
+	acpi_idle_do_entry(cx, dev->cpu, __func__);
 
 	return 0;
 }

@@ -141,6 +141,30 @@
       },
       "revId": "216d2396246be0a82c999ab9f59a9d0b9769f5f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6af541_70b19aa2",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-29T21:38:09Z",
+      "side": 1,
+      "message": "So actually as Raul proposed in another comment, in next version I\u0027m really returning when `release_locality` failed - so your first comment in this thread is valid..:)",
+      "parentUuid": "388e3110_dcd53f17",
+      "range": {
+        "startLine": 620,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 44
+      },
+      "revId": "216d2396246be0a82c999ab9f59a9d0b9769f5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

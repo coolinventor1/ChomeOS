@@ -46,6 +46,30 @@
       },
       "revId": "bb787aca808190e2f1aefb36bff4b879c661ae43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae184461_f56d51f8",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-07-29T21:38:09Z",
+      "side": 1,
+      "message": "I\u0027m doing this in next patchset. Also - I move `vendor` calculation below the `release_locality` block - in my opinion it makes code cleaner, since we are verifying `vendor` variable right below its assignment.",
+      "parentUuid": "f7c48272_133d43d6",
+      "range": {
+        "startLine": 618,
+        "startChar": 5,
+        "endLine": 618,
+        "endChar": 21
+      },
+      "revId": "bb787aca808190e2f1aefb36bff4b879c661ae43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

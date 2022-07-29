@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cb5dc4_c1615d40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-07-29T14:20:27Z",
+      "side": 1,
+      "message": "+Miao-chen CC just in case there are any Bluetooth interactions with these two patches. I tried them together on trogdor and herobrine and I could detect BT devices but I didn\u0027t stress test.",
+      "revId": "02b1fd0f205ac7a8e5f8b2eac81b1b6a35538b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

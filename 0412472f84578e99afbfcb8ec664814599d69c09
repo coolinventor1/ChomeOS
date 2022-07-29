@@ -103,6 +103,24 @@
       "message": "Hi Curtis,\n\nSeems this issue still needs collaboration and debug with upstream people with unconfirmed fix date. We might not able to meet target fix R106 (Branch point: 8/18) as customer request.\nTherefore, can you please reconsider feasibility to cherry pick the short term solution in kernel v4.19 to v5.10?\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3645620/",
       "revId": "0412472f84578e99afbfcb8ec664814599d69c09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18280b2c_903548d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-07-29T19:21:56Z",
+      "side": 1,
+      "message": "This bug needs to be fixed in upstream, I\u0027ll accept the revert this time, but if this is not fixed by the next uprev I will not cherry pick again. My recommendation is that work continues so we do not end up in the same situation in a few years.",
+      "parentUuid": "a84cda20_e8e491d2",
+      "revId": "0412472f84578e99afbfcb8ec664814599d69c09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

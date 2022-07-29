@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8abbeeab_27adc90b",
+        "filename": "drivers/manatee/manatee.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-07-29T18:07:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93586f79_f3eee535",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 39
+      },
+      "revId": "d6c9697d519e7a5b24657141fbc04a40893e51ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "681e3e26_50ca83d1",
         "filename": "drivers/manatee/manatee_i2c_adap.c",
         "patchSetId": 2

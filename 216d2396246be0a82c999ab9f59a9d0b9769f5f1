@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5185d30a_dd8767c5",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-07-29T14:46:50Z",
+      "side": 1,
+      "message": "Ack\n\nI\u0027m certainly not an expert in this area, so I\u0027m fine with a single CL if it all makes sense together. Raul may have an opinion though.",
+      "parentUuid": "dadaec53_6cf4e50b",
+      "revId": "216d2396246be0a82c999ab9f59a9d0b9769f5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "300e89f3_51b8b719",
         "filename": "drivers/char/tpm/cr50_i2c.c",
         "patchSetId": 6
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "I think that your proposal makes sense. However I don\u0027t get why we may lose the value of `vendor`? if `release_locality` is failing, we continue normal operation, there is only print about error.",
       "parentUuid": "300e89f3_51b8b719",
+      "range": {
+        "startLine": 620,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 44
+      },
+      "revId": "216d2396246be0a82c999ab9f59a9d0b9769f5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388e3110_dcd53f17",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-07-29T14:46:50Z",
+      "side": 1,
+      "message": "Ah, yup, for some reason I had it in my head that we\u0027d return at `dev_err(dev, \"Could not release locality\\n\")`, which we (obviously) don\u0027t and still log the bad `vendor` value.",
+      "parentUuid": "3f0e7c15_ab4ccb7f",
       "range": {
         "startLine": 620,
         "startChar": 0,

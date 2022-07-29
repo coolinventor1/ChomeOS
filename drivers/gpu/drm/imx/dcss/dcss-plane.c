@@ -272,7 +272,11 @@ static void dcss_plane_atomic_update(struct drm_plane *plane,
 									   plane);
 	struct dcss_plane *dcss_plane = to_dcss_plane(plane);
 	struct dcss_dev *dcss = plane->dev->dev_private;
+<<<<<<< HEAD   (909d51 FROMLIST: platform/chrome: cros_ec_proto: Update version on )
 	struct drm_framebuffer *fb = new_state->fb;
+=======
+	struct drm_framebuffer *fb = state->fb;
+>>>>>>> BRANCH (7a62a4 Linux 5.10.134)
 	struct drm_crtc_state *crtc_state;
 	bool modifiers_present;
 	u32 src_w, src_h, dst_w, dst_h;
@@ -283,7 +287,11 @@ static void dcss_plane_atomic_update(struct drm_plane *plane,
 	if (!fb || !new_state->crtc || !new_state->visible)
 		return;
 
+<<<<<<< HEAD   (909d51 FROMLIST: platform/chrome: cros_ec_proto: Update version on )
 	crtc_state = new_state->crtc->state;
+=======
+	crtc_state = state->crtc->state;
+>>>>>>> BRANCH (7a62a4 Linux 5.10.134)
 	modifiers_present = !!(fb->flags & DRM_MODE_FB_MODIFIERS);
 
 	if (old_state->fb && !drm_atomic_crtc_needs_modeset(crtc_state) &&

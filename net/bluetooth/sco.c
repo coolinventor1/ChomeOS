@@ -742,7 +742,11 @@ static int sco_sock_sendmsg(struct socket *sock, struct msghdr *msg,
 		return -EOPNOTSUPP;
 
 	skb = bt_skb_sendmsg(sk, msg, len, len, 0, 0);
+<<<<<<< HEAD   (909d51 FROMLIST: platform/chrome: cros_ec_proto: Update version on )
 	if (IS_ERR_OR_NULL(skb))
+=======
+	if (IS_ERR(skb))
+>>>>>>> BRANCH (7a62a4 Linux 5.10.134)
 		return PTR_ERR(skb);
 
 	lock_sock(sk);

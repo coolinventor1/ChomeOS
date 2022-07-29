@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7987304e_7882cfd2",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-07-29T15:08:07Z",
+      "side": 1,
+      "message": "I would return the `rc` code if we failed to release the locality. Otherwise we are in an unknown state and IMO we shouldn\u0027t bind the driver.",
+      "range": {
+        "startLine": 618,
+        "startChar": 5,
+        "endLine": 618,
+        "endChar": 21
+      },
+      "revId": "bb787aca808190e2f1aefb36bff4b879c661ae43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

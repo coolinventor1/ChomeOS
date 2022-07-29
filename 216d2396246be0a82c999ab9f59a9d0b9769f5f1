@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d0e4b44_068c0c77",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-07-29T15:08:07Z",
+      "side": 1,
+      "message": "Splitting makes sense. It will be a bit easier to review the logical changes.",
+      "parentUuid": "5185d30a_dd8767c5",
+      "revId": "216d2396246be0a82c999ab9f59a9d0b9769f5f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "300e89f3_51b8b719",

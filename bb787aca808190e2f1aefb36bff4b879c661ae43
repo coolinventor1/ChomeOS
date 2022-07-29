@@ -22,6 +22,30 @@
       },
       "revId": "bb787aca808190e2f1aefb36bff4b879c661ae43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c48272_133d43d6",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1259838
+      },
+      "writtenOn": "2022-07-29T16:11:57Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "7987304e_7882cfd2",
+      "range": {
+        "startLine": 618,
+        "startChar": 5,
+        "endLine": 618,
+        "endChar": 21
+      },
+      "revId": "bb787aca808190e2f1aefb36bff4b879c661ae43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -467,7 +467,11 @@ static inline struct sk_buff *bt_skb_sendmmsg(struct sock *sk,
 		struct sk_buff *tmp;
 
 		tmp = bt_skb_sendmsg(sk, msg, len, mtu, headroom, tailroom);
+<<<<<<< HEAD   (9c153e UPSTREAM: ASoC: ops: Check for negative values before readin)
 		if (IS_ERR_OR_NULL(tmp)) {
+=======
+		if (IS_ERR(tmp)) {
+>>>>>>> BRANCH (b64124 Linux 4.14.290)
 			return skb;
 		}
 

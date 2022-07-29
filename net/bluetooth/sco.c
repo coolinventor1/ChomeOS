@@ -737,7 +737,11 @@ static int sco_sock_sendmsg(struct socket *sock, struct msghdr *msg,
 		return -EOPNOTSUPP;
 
 	skb = bt_skb_sendmsg(sk, msg, len, len, 0, 0);
+<<<<<<< HEAD   (9c153e UPSTREAM: ASoC: ops: Check for negative values before readin)
 	if (IS_ERR_OR_NULL(skb))
+=======
+	if (IS_ERR(skb))
+>>>>>>> BRANCH (b64124 Linux 4.14.290)
 		return PTR_ERR(skb);
 
 	lock_sock(sk);

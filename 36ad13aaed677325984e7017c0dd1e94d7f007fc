@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37683ade_7b391103",
+        "filename": "drivers/i2c/busses/i2c-designware-master.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-07-29T13:41:23Z",
+      "side": 1,
+      "message": "Is there a specific reason to use `*_uc`?",
+      "range": {
+        "startLine": 800,
+        "startChar": 19,
+        "endLine": 800,
+        "endChar": 34
+      },
+      "revId": "36ad13aaed677325984e7017c0dd1e94d7f007fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

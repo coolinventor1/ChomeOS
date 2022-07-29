@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3cd5fa_1363e96c",
+        "filename": "drivers/acpi/device_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-07-29T13:34:44Z",
+      "side": 1,
+      "message": "Would it be possible to ask hypervisor about the state? Similarly to what we do for PCI coordinated PM?",
+      "range": {
+        "startLine": 1631,
+        "startChar": 0,
+        "endLine": 1631,
+        "endChar": 15
+      },
+      "revId": "6a1c8e155555922bb0d292fd6966db778425e68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

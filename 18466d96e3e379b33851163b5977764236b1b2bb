@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc2ffbe_a24d0e0c",
+        "filename": "include/net/bluetooth/bluetooth.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-29T22:30:12Z",
+      "side": 1,
+      "message": "bt_skb_sendmsg() never returns NULL.",
+      "revId": "18466d96e3e379b33851163b5977764236b1b2bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

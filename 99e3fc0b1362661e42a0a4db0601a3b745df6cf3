@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b212f0d_19c77075",
+        "filename": "net/bluetooth/sco.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-07-29T22:30:12Z",
+      "side": 0,
+      "message": "one change from IS_ERR_OR_NULL to IS_ERR, the other change does the opposite. That is inconsistent. bt_skb_sendmsg never returns NULL.",
+      "revId": "99e3fc0b1362661e42a0a4db0601a3b745df6cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -770,7 +770,7 @@ static SOC_ENUM_SINGLE_DECL(rx_macro_rx5_enum, SND_SOC_NOPM, 0, rx_macro_mux_tex
 
 static const struct snd_kcontrol_new rx_mix_tx1_mux =
 		SOC_DAPM_ENUM("RX MIX TX1_MUX Mux", rx_mix_tx1_mux_enum);
-static const struct snd_kcontrol_new rx_mix_tx2_mux = 
+static const struct snd_kcontrol_new rx_mix_tx2_mux =
 		SOC_DAPM_ENUM("RX MIX TX2_MUX Mux", rx_mix_tx2_mux_enum);
 static const struct snd_kcontrol_new rx_int0_2_mux =
 		SOC_DAPM_ENUM("rx_int0_2", rx_int0_2_enum);
@@ -3462,7 +3462,7 @@ static void swclk_gate_disable(struct clk_hw *hw)
 {
 	struct rx_macro *rx = to_rx_macro(hw);
 
-	regmap_update_bits(rx->regmap, CDC_RX_CLK_RST_CTRL_SWR_CONTROL, 
+	regmap_update_bits(rx->regmap, CDC_RX_CLK_RST_CTRL_SWR_CONTROL,
 			   CDC_RX_SWR_CLK_EN_MASK, 0);
 
 	rx_macro_mclk_enable(rx, false);
@@ -3583,7 +3583,7 @@ static int rx_macro_probe(struct platform_device *pdev)
 	rx->dev = dev;
 
 	/* set MCLK and NPL rates */
-	clk_set_rate(rx->mclk, MCLK_FREQ);
+	clk_set_rate(rx->mclk, 2 * MCLK_FREQ);
 	clk_set_rate(rx->npl, 2 * MCLK_FREQ);
 
 	ret = clk_prepare_enable(rx->macro);

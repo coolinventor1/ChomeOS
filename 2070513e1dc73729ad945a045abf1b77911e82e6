@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afd3dfd_a0fe14cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2022-07-30T03:55:08Z",
+      "side": 1,
+      "message": "It looks like it made it upstream \ncommit 2b2c651baf1c24414be4f76b152de80fae7c7786\nAuthor: Abhishek Sahu \u003cabhsahu@nvidia.com\u003e\nDate:   Wed May 18 16:46:09 2022 +0530\n\n    vfio/pci: Invalidate mmaps and block the access in D3hot power state\n\nplease update with cherry-pick and UPSTREAM/BACKPORT tag",
+      "revId": "2070513e1dc73729ad945a045abf1b77911e82e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

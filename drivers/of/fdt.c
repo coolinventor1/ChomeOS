@@ -1099,9 +1099,14 @@ static const char *config_cmdline = "";
 int __init early_init_dt_scan_chosen(unsigned long node, const char *uname,
 				     int depth, void *data)
 {
+<<<<<<< HEAD   (5e1548 CHROMIUM: img-rogue/1.13: fix refcount overflow in DevmemInt)
 	int l = 0;
 	const char *p = NULL;
 	char *cmdline = data;
+=======
+	int l;
+	const char *p;
+>>>>>>> BRANCH (b275bf Linux 4.19.254)
 	const void *rng_seed;
 
 	pr_debug("search \"chosen\", depth: %d, uname: %s\n", depth, uname);

@@ -467,7 +467,11 @@ static inline struct sk_buff *bt_skb_sendmmsg(struct sock *sk,
 		struct sk_buff *tmp;
 
 		tmp = bt_skb_sendmsg(sk, msg, len, mtu, headroom, tailroom);
+<<<<<<< HEAD   (5e1548 CHROMIUM: img-rogue/1.13: fix refcount overflow in DevmemInt)
 		if (IS_ERR_OR_NULL(tmp)) {
+=======
+		if (IS_ERR(tmp)) {
+>>>>>>> BRANCH (b275bf Linux 4.19.254)
 			return skb;
 		}
 

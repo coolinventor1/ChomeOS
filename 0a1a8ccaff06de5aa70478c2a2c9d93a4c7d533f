@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec294de_5a8d8f3f",
+        "filename": "drivers/pci/pci-pm-coordinated-hyp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-07-31T09:10:48Z",
+      "side": 1,
+      "message": "What does DMA aliasing have to do with PM?",
+      "revId": "0a1a8ccaff06de5aa70478c2a2c9d93a4c7d533f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

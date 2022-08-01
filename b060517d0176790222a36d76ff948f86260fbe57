@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a59a62_ce023930",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-01T03:46:22Z",
+      "side": 1,
+      "message": "A nit: there a macro for it `iova_size()`.",
+      "range": {
+        "startLine": 356,
+        "startChar": 1,
+        "endLine": 356,
+        "endChar": 44
+      },
+      "revId": "b060517d0176790222a36d76ff948f86260fbe57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,29 @@
       "message": "Tomasz and Sergey,\n\nWe are verifying this change on more platforms, could you help review the code and give comments?\n",
       "revId": "12ea5a5eb91091eb151bb4eddef4424f661477a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67913571_37de382b",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-01T03:46:22Z",
+      "side": 1,
+      "message": "Under what circumstances does this happen?",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 9
+      },
+      "revId": "12ea5a5eb91091eb151bb4eddef4424f661477a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

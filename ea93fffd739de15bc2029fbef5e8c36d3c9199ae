@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1646cf_a4a46f0d",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2022-08-01T23:11:17Z",
+      "side": 1,
+      "message": "nit: the other way around: \"Session type \u003d policy\".",
+      "range": {
+        "startLine": 522,
+        "startChar": 1,
+        "endLine": 522,
+        "endChar": 28
+      },
+      "revId": "ea93fffd739de15bc2029fbef5e8c36d3c9199ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "234bfcbb_d25851ec",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2022-08-01T23:11:17Z",
+      "side": 1,
+      "message": "nit: in theory, we could save some time (and avoid any conflicts with parallel use of sessions from userland - e.g. unlike trunksd we don\u0027t handle any transient errors here like gap in session numbers, they are very unlikely but theoretically possible) by just calculating the policy digest based on our knowledge of what was extended into PCR23 on line 691 above. we know that this session is just PolicyPCR, so we can calculate sha256(0..0 | CC_Policy_PCR | pcr_mask | digest) - see section 23.7.1 in https://trustedcomputinggroup.org/wp-content/uploads/TPM-Rev-2.0-Part-3-Commands-01.38.pdf and keep in mind that policyDigest_old is zeroes as there were no previous commands.",
+      "range": {
+        "startLine": 701,
+        "startChar": 1,
+        "endLine": 715,
+        "endChar": 2
+      },
+      "revId": "ea93fffd739de15bc2029fbef5e8c36d3c9199ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb17af09_c083b396",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2022-08-01T23:11:17Z",
+      "side": 1,
+      "message": "nit: could add `\u003d NULL` to `struct key *key` above and jump to `out` w/o adding a new label.\n\nsame for `snapshot_create_kernel_key()` above.",
+      "range": {
+        "startLine": 863,
+        "startChar": 7,
+        "endLine": 863,
+        "endChar": 12
+      },
+      "revId": "ea93fffd739de15bc2029fbef5e8c36d3c9199ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

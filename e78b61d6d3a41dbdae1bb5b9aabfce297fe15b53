@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb2e4f2_70b7f8ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-08-01T18:18:22Z",
+      "side": 1,
+      "message": "This doesn\u0027t explain what you are actually testing, please explain what symptom you are checking for.",
+      "revId": "e78b61d6d3a41dbdae1bb5b9aabfce297fe15b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

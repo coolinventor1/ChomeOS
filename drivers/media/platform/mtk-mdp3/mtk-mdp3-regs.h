@@ -404,6 +404,9 @@ struct mdp_framechange_param {
 	struct img_output out;
 };
 
+void mdp_find_frmsizelimit(struct v4l2_frmsize_stepwise *frm);
+const struct mdp_format *mdp_find_fmt(u32 pixelformat, u32 type);
+
 int mdp_enum_fmt_mplane(struct v4l2_fmtdesc *f);
 const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 					    struct mdp_frameparam *param,

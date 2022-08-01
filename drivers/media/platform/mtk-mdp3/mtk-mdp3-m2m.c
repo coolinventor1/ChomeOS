@@ -525,6 +525,19 @@ static int mdp_m2m_s_selection(struct file *file, void *fh,
 	return 0;
 }
 
+
+static int mdp_m2m_ioctl_querysizes(struct file *file, void *fh,struct v4l2_frmsizeenum *frm)
+{
+	const struct mdp_format *fmt;
+	frm->type = V4L2_FRMSIZE_TYPE_CONTINUOUS;
+	fmt = mdp_find_fmt(frm->pixel_format,  V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+	if (!fmt || frm->index!=0) {
+		return -1;
+	}
+	mdp_find_frmsizelimit(&frm->stepwise);
+	return 0;
+}
+
 static const struct v4l2_ioctl_ops mdp_m2m_ioctl_ops = {
 	.vidioc_querycap		= mdp_m2m_querycap,
 	.vidioc_enum_fmt_vid_cap	= mdp_m2m_enum_fmt_mplane,
@@ -547,6 +560,7 @@ static const struct v4l2_ioctl_ops mdp_m2m_ioctl_ops = {
 	.vidioc_s_selection		= mdp_m2m_s_selection,
 	.vidioc_subscribe_event		= v4l2_ctrl_subscribe_event,
 	.vidioc_unsubscribe_event	= v4l2_event_unsubscribe,
+	.vidioc_enum_framesizes		= mdp_m2m_ioctl_querysizes,
 };
 
 static int mdp_m2m_queue_init(void *priv,

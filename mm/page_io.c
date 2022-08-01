@@ -342,7 +342,15 @@ int swap_readpage(struct page *page, bool synchronous)
 
 	if (sis->flags & SWP_SYNCHRONOUS_IO) {
 		ret = bdev_read_page(sis->bdev, swap_page_sector(page), page);
-		if (!ret) {
+		if (ret == -EOPNOTSUPP) {
+			/*
+			 * bdev_read_page can return -EOPNOTSUPP if rw_page is not
+			 * available, in this case we should not have SWP_SYNCHRONOUS_IO
+			 * set at all, clear the flag and continue to do an asynchronous
+			 * read.
+			 */
+			sis->flags &= ~SWP_SYNCHRONOUS_IO;
+		} else if (!ret) {
 			count_vm_event(PSWPIN);
 			goto out;
 		}

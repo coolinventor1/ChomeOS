@@ -1476,7 +1476,7 @@ static void mtk_dp_initialize_priv_data(struct mtk_dp *mtk_dp)
 {
 	mtk_dp->train_info.link_rate = MTK_DP_LINKRATE_HBR2;
 	mtk_dp->train_info.lane_count = mtk_dp->max_lanes;
-	mtk_dp->train_info.cable_plugged_in = false;
+	mtk_dp->train_info.cable_plugged_in = true;
 	mtk_dp->train_info.cable_state_change = false;
 	memset(&mtk_dp->train_info.irq_sta, 0, sizeof(struct mtk_dp_irq_sta));
 
@@ -2180,7 +2180,7 @@ static int mtk_dp_training(struct mtk_dp *mtk_dp)
 			 */
 			break;
 		}
-	} while (!training_done || --max_retry);
+	} while (!training_done && --max_retry);
 
 	return ret;
 }
@@ -2348,10 +2348,12 @@ static int mtk_dp_dt_parse(struct mtk_dp *mtk_dp,
 	ret = device_property_read_u8(dev, "max-lanes", &mtk_dp->max_lanes);
 	if (ret)
 		return ret;
+	mtk_dp->max_lanes = 4;
 
 	ret = device_property_read_u16(dev, "max-linkrate", &linkrate);
 	if (ret)
 		return ret;
+	linkrate = 8100;
 
 	switch (linkrate) {
 	case 8100: /* 8.1G */

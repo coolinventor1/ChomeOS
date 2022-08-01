@@ -16,6 +16,23 @@
       "message": "This never was submitted. Should it have been?  R102 stable one now is over, but it\u0027s a upcoming LTS release, so if this patch still matters, please request LTS review on the bug so it can be included. ",
       "revId": "ef07744eb212f5de636fe58e99854e6991c497f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa29660_c967be02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-08-01T15:58:55Z",
+      "side": 1,
+      "message": "I got the versions wrong, but otherwise the result is the same, we can safely abandon this. But for 5.10, this will be picked up in the next R102 kernel merge from v5.10.127 patch update, in this cl: https://crrev.com/c/3640825",
+      "revId": "ef07744eb212f5de636fe58e99854e6991c497f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

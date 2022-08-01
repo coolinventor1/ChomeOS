@@ -51,6 +51,23 @@
       "parentUuid": "0c65d2a2_83229b5e",
       "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad2769f_08cc6208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-08-01T20:01:48Z",
+      "side": 1,
+      "message": "Please get this FROMGIT from https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git/commit/?h\u003dfor-5.20\u0026id\u003d3f977c574dfd344bea562e9d28a17de90c46e95a",
+      "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

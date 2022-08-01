@@ -39,6 +39,30 @@
       },
       "revId": "12ea5a5eb91091eb151bb4eddef4424f661477a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32af54bd_edef7a1b",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2022-08-01T04:05:27Z",
+      "side": 1,
+      "message": "Yes, you are right. As the count was got from the loop above, so the check here is redundant.",
+      "parentUuid": "67913571_37de382b",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 9
+      },
+      "revId": "12ea5a5eb91091eb151bb4eddef4424f661477a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

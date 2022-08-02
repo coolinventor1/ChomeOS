@@ -247,6 +247,7 @@ static inline s64 towards_target(struct virtio_balloon *vb)
 			&num_pages);
 
 	target = num_pages;
+	printk("target: %lld, current: %u", target, vb->num_pages);
 	return target - vb->num_pages;
 }
 
@@ -318,9 +319,11 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 			break;
 		}
 
+		printk("enqueued: order=%u", order);
+
 		num -= (1<<order);
 
-		balloon_page_enqueue(&vb->vb_dev_info, page);
+		balloon_page_enqueue(&vb->vb_dev_info, page, order);
 		for (i = 0; i < (1<<order); i++) {
 
 			vb->num_pages += VIRTIO_BALLOON_PAGES_PER_PAGE;
@@ -337,7 +340,6 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 	}
 
 	STEP3_ELAPSED_TIME += ktime_get_boottime_ns() - start;
-
 
 	num_allocated_pages = vb->num_pfns;
 	/* Did we get any? */
@@ -361,19 +363,19 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 	return num_allocated_pages;
 }
 
-static void release_pages_balloon(struct virtio_balloon *vb,
-				 struct list_head *pages)
-{
-	struct page *page, *next;
-
-	list_for_each_entry_safe(page, next, pages, lru) {
-		if (needs_adjust_managed_page_count(vb))
-			adjust_managed_page_count(page, 1);
-		list_del(&page->lru);
-		put_page(page); /* balloon reference */
-		__free_pages(page, 0);
-	}
-}
+// static void release_pages_balloon(struct virtio_balloon *vb,
+// 				 struct list_head *pages)
+// {
+// 	struct page *page, *next;
+// 
+// 	list_for_each_entry_safe(page, next, pages, lru) {
+// 		if (needs_adjust_managed_page_count(vb))
+// 			adjust_managed_page_count(page, 1);
+// 		list_del(&page->lru);
+// 		put_page(page); /* balloon reference */
+// 		__free_pages(page, 8);
+// 	}
+// }
 
 enum leak_reason {
 	LEAK_REASON_DEFLATE,
@@ -389,6 +391,7 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 	struct balloon_dev_info *vb_dev_info = &vb->vb_dev_info;
 	size_t num;
 	s64 diff;
+	unsigned int order;
 	LIST_HEAD(pages);
 	u64 start;
 
@@ -404,6 +407,7 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 		if (diff >= 0)
 			return 0;
 		num = -diff;
+		printk("num=%lu", num);
 		break;
 	}
 
@@ -414,21 +418,35 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 
 	vb->num_ranges = 0;
 	vb->ranges[0].length = 0;
+	vb->num_pfns = 0;
 
 	/* We can't release more pages than taken */
 	num = min(num, (size_t)vb->num_pages);
 
-	for (vb->num_pfns = 0; vb->num_pfns < num;
-	     vb->num_pfns += VIRTIO_BALLOON_PAGES_PER_PAGE * 256) {
-		page = balloon_page_dequeue(vb_dev_info);
+	while(num > 0) {
+		for (order = __ilog2_u64(num);
+			 order >= 0; order--) {
+			printk("num: %lu, order: %u", num, order);
+			page = balloon_page_dequeue(vb_dev_info, order);
+			if (page) {
+				break;
+			}
+		}
+
 		if (!page)
 			break;
+		
+		num -= (1 << order) * VIRTIO_BALLOON_PAGES_PER_PAGE;
+
 		vb->ranges[vb->num_ranges].offset = cpu_to_virtio32(vb->vdev,
 					  page_to_balloon_pfn(page));
-		vb->ranges[vb->num_ranges].length = 256 * VIRTIO_BALLOON_PAGES_PER_PAGE;
+		vb->ranges[vb->num_ranges].length = (1 << order) * VIRTIO_BALLOON_PAGES_PER_PAGE;
 		vb->num_ranges++;
 		list_add(&page->lru, &pages);
-		vb->num_pages -= 256 * VIRTIO_BALLOON_PAGES_PER_PAGE;
+		vb->num_pages -= (1 << order) * VIRTIO_BALLOON_PAGES_PER_PAGE;
+		vb->num_pfns += (1 << order) * VIRTIO_BALLOON_PAGES_PER_PAGE;
+
+		__free_pages(page, order);
 	}
 
 	STEP3_ELAPSED_TIME += ktime_get_boottime_ns() - start;
@@ -443,7 +461,7 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 		tell_host_pfns(vb, vb->deflate_vq);
 	start = ktime_get_boottime_ns();
 	update_balloon_size(vb);
-	release_pages_balloon(vb, &pages);
+	// release_pages_balloon(vb, &pages);
 	STEP5_ELAPSED_TIME += ktime_get_boottime_ns() - start;
 	return num_freed_pages;
 }
@@ -969,7 +987,7 @@ static int virtballoon_migratepage(struct balloon_dev_info *vb_dev_info,
 
 	/* balloon's page migration 1st step  -- inflate "newpage" */
 	spin_lock_irqsave(&vb_dev_info->pages_lock, flags);
-	balloon_page_insert(vb_dev_info, newpage);
+	balloon_page_insert(vb_dev_info, newpage, 0);
 	vb_dev_info->isolated_pages--;
 	__count_vm_event(BALLOON_MIGRATE);
 	spin_unlock_irqrestore(&vb_dev_info->pages_lock, flags);

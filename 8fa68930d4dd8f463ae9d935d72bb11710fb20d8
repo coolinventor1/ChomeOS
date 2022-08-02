@@ -22,6 +22,30 @@
       },
       "revId": "8fa68930d4dd8f463ae9d935d72bb11710fb20d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48c39092_b223bc04",
+        "filename": "drivers/acpi/device_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-08-02T09:12:11Z",
+      "side": 1,
+      "message": "that\u0027s a really good question, dtor and I had some discussions regarding this before TF entry\nmy response is I\u0027m not really sure but so far it seems to be okay\nthe reason is we isolate devices that are coordinated from the host\u0027s PM process via `skip_pci_pm` or `skip_acpi_pm`, and therefore from a high-level standpoint there shouldn\u0027t be interference from the host\nthis is far from being a solid solution though, as dpm_* in the host are completely unaware of what\u0027s going on with these devices",
+      "parentUuid": "7aa7b8c1_23661f8b",
+      "range": {
+        "startLine": 956,
+        "startChar": 0,
+        "endLine": 971,
+        "endChar": 1
+      },
+      "revId": "8fa68930d4dd8f463ae9d935d72bb11710fb20d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

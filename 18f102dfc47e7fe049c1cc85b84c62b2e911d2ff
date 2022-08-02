@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7a557c0_706e845c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-08-02T02:40:27Z",
+      "side": 1,
+      "message": "UPSTREAM",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "18f102dfc47e7fe049c1cc85b84c62b2e911d2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "38cecc6c_fa3fab98",
@@ -14,6 +37,46 @@
       "writtenOn": "2022-07-27T01:53:29Z",
       "side": 1,
       "message": "Just being curious, this is tagged as BACKPORT solely because the diff in Kconfig file compute another equivalent patch as the UPSTREAM one right?\n\nIs there a way we can change that and retag this as an UPSTREAM?",
+      "revId": "18f102dfc47e7fe049c1cc85b84c62b2e911d2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3535df7_f4ef260d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-08-02T02:40:27Z",
+      "side": 1,
+      "message": "Hi Madhulika, I think this patch can be submitted as an upstream patch. Would you mind changing these lines?",
+      "revId": "18f102dfc47e7fe049c1cc85b84c62b2e911d2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b595340_a0860d07",
+        "filename": "sound/soc/intel/boards/Kconfig",
+        "patchSetId": 13
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-08-02T02:40:27Z",
+      "side": 1,
+      "message": "Changing this 1 tab and 3 spaces.",
+      "range": {
+        "startLine": 540,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 11
+      },
       "revId": "18f102dfc47e7fe049c1cc85b84c62b2e911d2ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

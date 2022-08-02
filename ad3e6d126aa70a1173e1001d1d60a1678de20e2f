@@ -137,6 +137,24 @@
       "message": "Please make this review CQ dependent from https://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/3802725\nOtherwise Brya will be broken",
       "revId": "ad3e6d126aa70a1173e1001d1d60a1678de20e2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21aecd27_6f25d3f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-08-02T14:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd745f94_aa89e940",
+      "revId": "ad3e6d126aa70a1173e1001d1d60a1678de20e2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

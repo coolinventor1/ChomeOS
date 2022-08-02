@@ -276,6 +276,8 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 
 	if (list_empty(&thread->task_busy_list)) {
 		cmdq_thread_disable(cmdq, thread);
+		if (cmdq->control_by_sw)
+			writel(0x7, cmdq->base + GCE_GCTL_VALUE);
 		clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 	}
 }
@@ -308,6 +310,8 @@ static int cmdq_suspend(struct device *dev)
 	int i;
 	bool task_running = false;
 
+	dev_info(dev, "%s\n", __func__);
+
 	cmdq->suspended = true;
 
 	for (i = 0; i < cmdq->thread_nr; i++) {
@@ -329,6 +333,8 @@ static int cmdq_suspend(struct device *dev)
 static int cmdq_resume(struct device *dev)
 {
 	struct cmdq *cmdq = dev_get_drvdata(dev);
+
+	dev_info(dev, "%s\n", __func__);
 
 	WARN_ON(clk_bulk_prepare(cmdq->gce_num, cmdq->clocks));
 	cmdq->suspended = false;
@@ -366,6 +372,9 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 
 	if (list_empty(&thread->task_busy_list)) {
 		WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
+
+		if (cmdq->control_by_sw)
+			writel((0x7 << 16) + 0x7, cmdq->base + GCE_GCTL_VALUE);
 
 		/*
 		 * The thread reset will clear thread related register to 0,
@@ -439,6 +448,9 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 	}
 
 	cmdq_thread_disable(cmdq, thread);
+
+	if (cmdq->control_by_sw)
+		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
 	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 
 done:
@@ -479,6 +491,8 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 
 	cmdq_thread_resume(thread);
 	cmdq_thread_disable(cmdq, thread);
+	if (cmdq->control_by_sw)
+		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
 	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 
 out:

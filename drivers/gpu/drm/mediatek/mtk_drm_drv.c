@@ -1010,6 +1010,8 @@ static int mtk_drm_sys_prepare(struct device *dev)
 	struct drm_device *drm = private->drm;
 	int ret = 0;
 
+	dev_info(dev, "%s drm_master %d\n", __func__, private->drm_master);
+
 	if (private->drm_master)
 		ret = drm_mode_config_helper_suspend(drm);
 
@@ -1021,6 +1023,8 @@ static void mtk_drm_sys_complete(struct device *dev)
 	struct mtk_drm_private *private = dev_get_drvdata(dev);
 	struct drm_device *drm = private->drm;
 	int ret = 0;
+
+	dev_info(dev, "%s drm_master %d\n", __func__, private->drm_master);
 
 	if (private->drm_master)
 		ret = drm_mode_config_helper_resume(drm);

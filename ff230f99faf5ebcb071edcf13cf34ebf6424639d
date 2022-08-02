@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d04b7ea_9e0e10cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2022-08-02T14:14:03Z",
+      "side": 1,
+      "message": "LGTM, but looks like the review-o-matic would like you to change this to UPSTREAM:",
+      "revId": "ff230f99faf5ebcb071edcf13cf34ebf6424639d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

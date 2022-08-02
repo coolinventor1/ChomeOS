@@ -16,6 +16,24 @@
       "message": "This doesn\u0027t explain what you are actually testing, please explain what symptom you are checking for.",
       "revId": "e78b61d6d3a41dbdae1bb5b9aabfce297fe15b53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa2cca8_5dfb888d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-08-02T04:45:27Z",
+      "side": 1,
+      "message": "Inbox and outbox memory changes according to memory window information  from firmware",
+      "parentUuid": "0eb2e4f2_70b7f8ef",
+      "revId": "e78b61d6d3a41dbdae1bb5b9aabfce297fe15b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

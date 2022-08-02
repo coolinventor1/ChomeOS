@@ -276,6 +276,8 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 
 	if (list_empty(&thread->task_busy_list)) {
 		cmdq_thread_disable(cmdq, thread);
+		if (cmdq->control_by_sw)
+			writel(0x7, cmdq->base + GCE_GCTL_VALUE);
 		clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 	}
 }
@@ -367,6 +369,9 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	if (list_empty(&thread->task_busy_list)) {
 		WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
 
+		if (cmdq->control_by_sw)
+			writel((0x7 << 16) + 0x7, cmdq->base + GCE_GCTL_VALUE);
+
 		/*
 		 * The thread reset will clear thread related register to 0,
 		 * including pc, end, priority, irq, suspend and enable. Thus
@@ -439,6 +444,9 @@ static void cmdq_mbox_shutdown(struct mbox_chan *chan)
 	}
 
 	cmdq_thread_disable(cmdq, thread);
+
+	if (cmdq->control_by_sw)
+		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
 	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 
 done:
@@ -479,6 +487,8 @@ static int cmdq_mbox_flush(struct mbox_chan *chan, unsigned long timeout)
 
 	cmdq_thread_resume(thread);
 	cmdq_thread_disable(cmdq, thread);
+	if (cmdq->control_by_sw)
+		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
 	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 
 out:

@@ -16,6 +16,23 @@
       "message": "Test with Crota EVT system with ADL-P Celeron + Hynix DDR5 8GB + ELAN Touchscreen, before switch this driver to LKM, booting to login screen time approximately 60 seconds, and MRC Cache test failed. After switch to LKM, booting to login screen time reduce to 27seconds, and MRC Cache can pass.\n\nI don\u0027t know why, it\u0027s amazing...",
       "revId": "4fab28ad9a8a1bd358a1fbee1e3d4231ac86f26b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "447a4f7a_c985b3cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-08-03T07:38:59Z",
+      "side": 1,
+      "message": "I don\u0027t work on x86 platforms, and have no idea what impact this has or why the driver takes so long to probe.",
+      "revId": "4fab28ad9a8a1bd358a1fbee1e3d4231ac86f26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

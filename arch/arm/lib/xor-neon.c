@@ -21,6 +21,17 @@ MODULE_LICENSE("GPL");
  */
 #ifdef CONFIG_CC_IS_GCC
 #pragma GCC optimize "tree-vectorize"
+<<<<<<< HEAD   (41478d UPSTREAM: drm/i915/guc: Workaround reset G2H is received aft)
+=======
+#else
+/*
+ * While older versions of GCC do not generate incorrect code, they fail to
+ * recognize the parallel nature of these functions, and emit plain ARM code,
+ * which is known to be slower than the optimized ARM code in asm-arm/xor.h.
+ *
+ * #warning This code requires at least version 4.6 of GCC
+ */
+>>>>>>> BRANCH (4fd9cb Linux 5.10.135)
 #endif
 
 #pragma GCC diagnostic ignored "-Wunused-variable"

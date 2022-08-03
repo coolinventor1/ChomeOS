@@ -33,6 +33,23 @@
       "message": "The file is also modified as part of the merge:\ndrivers/pci/controller/pci-hyperv.c\nThe change is to fix a compiling error caused by the following commit in cros branch.\n“dbf4ba3860eb7 UPSTREAM: genirq/msi, treewide: Use a named struct for PCI/MSI attributes”\nThe commit modified include/linux/msi.h and changes the C structure inside.\n",
       "revId": "e1fb25fb20b273bd5e82a88ce50c87b83c2047a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6177120_8aafa72f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-08-03T02:14:13Z",
+      "side": 1,
+      "message": "Looks like trogdor board does not boot",
+      "revId": "e1fb25fb20b273bd5e82a88ce50c87b83c2047a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

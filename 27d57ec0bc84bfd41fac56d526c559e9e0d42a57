@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65f0dee_04abd746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-08-03T04:47:55Z",
+      "side": 1,
+      "message": "I would just keep the change to `V4L2_CID_MPEG_VIDEO_BITRATE_MODE` and drop the rest. If you want you could split those changes into a new CL for \"cleanup\" purposes, possibly with a big warning comment above stating that `.minimum` is ignored for `V4L2_CTRL_TYPE_MENU` and `.skip_mask` should be used instead.",
+      "revId": "27d57ec0bc84bfd41fac56d526c559e9e0d42a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

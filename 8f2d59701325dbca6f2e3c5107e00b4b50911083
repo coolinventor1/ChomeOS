@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ccf006_31085c1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-08-03T18:42:46Z",
+      "side": 1,
+      "message": "It seems to me that kernel doesn\u0027t really ensure that this thread will not run before resume finishes. (It would be ensured if kacpi_hotplug_wq was created with WQ_FREEZABLE flag, but it isn\u0027t.) Am I right?\n\nSo do we really understand what\u0027s going on?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

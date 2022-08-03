@@ -39,6 +39,30 @@
       },
       "revId": "fa4ec911e2ee231b44b5f72cd7d1c0a5f0429a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f78a0e9_2e327917",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1978,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2022-08-03T10:23:52Z",
+      "side": 1,
+      "message": "Done.\nNice catch!!",
+      "parentUuid": "647a8fd7_0d606afd",
+      "range": {
+        "startLine": 1978,
+        "startChar": 1,
+        "endLine": 1978,
+        "endChar": 32
+      },
+      "revId": "fa4ec911e2ee231b44b5f72cd7d1c0a5f0429a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

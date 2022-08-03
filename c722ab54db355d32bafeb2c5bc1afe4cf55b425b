@@ -102,6 +102,24 @@
       "message": "broonie tree patch is based on 5.20 kernel. Here in 5.15 we don\u0027t have file. Hence we are adding MTL id alone.",
       "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd404eb9_dadbbcca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-08-03T16:21:04Z",
+      "side": 1,
+      "message": "Ack. In this case, please use \"BACKPORT: FROMLIST: spi: intel: Add support for Intel Meteor Lake-P SPI serial flash\". The \"BACKPORT\" indicates that there were some changes needed due to conflicts when cherrypicking the patch.",
+      "parentUuid": "f4c065a8_f07d50f5",
+      "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

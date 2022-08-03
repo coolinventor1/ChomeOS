@@ -16,6 +16,142 @@
       "message": "Here is the latest iteration of the EC sysfs patches.",
       "revId": "986408bd626f781d605d096a28b948e282bef75e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e928e76_d88ae052",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-03T22:18:39Z",
+      "side": 1,
+      "message": "You should use list_for_each_entry_safe() here.",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c403545b_0037d581",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-03T22:18:39Z",
+      "side": 1,
+      "message": "I do not think we should be checking this. Instead we should simply skip creating sysfs attributes when we do not have \"first_ec\" instance.",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd2f45b_91750a17",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-03T22:18:39Z",
+      "side": 1,
+      "message": "sysfs_emit() here and elsewhere.",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0073d55e_72a91206",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-03T22:18:39Z",
+      "side": 1,
+      "message": "Should this be \"char node_name[ACPI_PATH_SEGMENT_LENGTH];\" ?",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a06459_24b16cca",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2378,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-03T22:18:39Z",
+      "side": 1,
+      "message": "This should be put into attribute group and sysfs will take care of creating individual attributes.",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c8abf09_c7c11cea",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-03T22:18:39Z",
+      "side": 1,
+      "message": "Wonder why this (creation of attributes) can\u0027t be done as part of acpi_ec_find_op_regions()?",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6e357a_9632d5fe",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-03T22:18:39Z",
+      "side": 1,
+      "message": "You need sysfs_attr_init() here.",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c701039c_581ee3c3",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2394,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-03T22:18:39Z",
+      "side": 1,
+      "message": "kasprintf()",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

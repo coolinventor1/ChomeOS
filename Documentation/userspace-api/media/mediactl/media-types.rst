@@ -250,6 +250,10 @@ Types and flags used to represent the media graph elements
     *  -  ``MEDIA_ENT_FL_CONNECTOR``
        -  The entity represents a connector.
 
+    *  -  ``MEDIA_ENT_FL_MULTI_INSTANCE``
+       -  Multiple instances of this entity can be opened. Each of the instances
+	  can have its local state.
+
 
 ..  tabularcolumns:: |p{6.5cm}|p{6.0cm}|p{4.8cm}|
 
@@ -410,6 +414,10 @@ must be set for every pad.
     *  -  ``MEDIA_LNK_FL_DYNAMIC``
        -  The link enabled state can be modified during streaming. This flag
 	  is set by drivers and is read-only for applications.
+
+    *  -  ``MEDIA_LNK_FL_MULTI_INSTANCE``
+       -  The link enabled state can be modified separately for each instance.
+	  This flag is set by drivers and is read-only for applications.
 
     *  -  ``MEDIA_LNK_FL_LINK_TYPE``
        -  This is a bitmask that defines the type of the link. The following

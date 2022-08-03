@@ -51,6 +51,24 @@
       "message": "The policy asking for FROMGIT/UPSTREAM is from the Graphics/Video team, not us.\n\nFrom my perspective it is OK for this change, since it is a one-liner, and is the correct thing to do. I\u0027d ask you to check with your teammates and follow up on it when it is accepted (do a revert + FROMGIT).",
       "revId": "74c9bf46cb1ed79bd56603b16bbb17cb325dbfc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639a2236_d41e7bcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2022-08-03T10:32:08Z",
+      "side": 1,
+      "message": "Steve, is it ok to land this CL as FROMLIST?",
+      "parentUuid": "7a702dde_6cf8b7a3",
+      "revId": "74c9bf46cb1ed79bd56603b16bbb17cb325dbfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

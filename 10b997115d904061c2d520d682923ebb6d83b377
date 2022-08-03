@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c49faf_0fdd08de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-08-03T04:41:05Z",
+      "side": 1,
+      "message": "Mentioned on upstream ML, this should have a Fixes tag, but codewise looks OK.",
+      "revId": "10b997115d904061c2d520d682923ebb6d83b377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

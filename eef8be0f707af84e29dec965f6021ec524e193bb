@@ -50,6 +50,24 @@
       "message": "Please cherry-pick this as UPSTREAM and this should be good to go:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d2755714656d0f2f41adfe231f3865e72da2cbe39",
       "revId": "eef8be0f707af84e29dec965f6021ec524e193bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3fa4f7d_83afa85d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386300
+      },
+      "writtenOn": "2022-08-03T05:25:12Z",
+      "side": 1,
+      "message": "As per my analysis, this submitted patch is based on https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dae0dc7ed1a7c713ee9ba563a328d3b4d59223d7c \n\nSo, updating commit message accordingly.",
+      "parentUuid": "597db6e6_841bc076",
+      "revId": "eef8be0f707af84e29dec965f6021ec524e193bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

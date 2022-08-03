@@ -16,6 +16,23 @@
       "message": "Mentioned on upstream ML, this should have a Fixes tag, but codewise looks OK.",
       "revId": "10b997115d904061c2d520d682923ebb6d83b377",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3575a7b5_30cc5e01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-08-03T04:42:52Z",
+      "side": 1,
+      "message": "Also it might make sense to reupload the CLs for the other branches with the same Change-Id, so that Gerrit knows that these are essentially the same cherry-pick. You\u0027d have to abandon the existing CLs though.",
+      "revId": "10b997115d904061c2d520d682923ebb6d83b377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

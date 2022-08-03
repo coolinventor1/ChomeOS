@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "644eac20_5229b8eb",
+        "filename": "drivers/acpi/acpica/evxface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-08-03T09:09:48Z",
+      "side": 1,
+      "message": "any reason for using u8 instead of bool?",
+      "range": {
+        "startLine": 586,
+        "startChar": 8,
+        "endLine": 586,
+        "endChar": 10
+      },
+      "revId": "3373c56c5a2e461bffe844e86a27c23a6ac32d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36e29c0_123b17d1",
+        "filename": "drivers/acpi/acpica/evxface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-08-03T09:09:48Z",
+      "side": 1,
+      "message": "nit: s/ev/acpi_ev/ ?",
+      "range": {
+        "startLine": 591,
+        "startChar": 21,
+        "endLine": 591,
+        "endChar": 23
+      },
+      "revId": "3373c56c5a2e461bffe844e86a27c23a6ac32d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

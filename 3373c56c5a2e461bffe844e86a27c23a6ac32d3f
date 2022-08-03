@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bf0b99c_027c1b9f",
+        "filename": "drivers/acpi/acpica/evxface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-08-03T10:06:12Z",
+      "side": 1,
+      "message": "Just following the style used in acpi_ev_install_gpe_handler().\nAFAICS bool is not used in the entire ACPICA code.",
+      "parentUuid": "644eac20_5229b8eb",
+      "range": {
+        "startLine": 586,
+        "startChar": 8,
+        "endLine": 586,
+        "endChar": 10
+      },
+      "revId": "3373c56c5a2e461bffe844e86a27c23a6ac32d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a36e29c0_123b17d1",
         "filename": "drivers/acpi/acpica/evxface.c",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-03T09:09:48Z",
       "side": 1,
       "message": "nit: s/ev/acpi_ev/ ?",
+      "range": {
+        "startLine": 591,
+        "startChar": 21,
+        "endLine": 591,
+        "endChar": 23
+      },
+      "revId": "3373c56c5a2e461bffe844e86a27c23a6ac32d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98f5cac_42fdf475",
+        "filename": "drivers/acpi/acpica/evxface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-08-03T10:06:12Z",
+      "side": 1,
+      "message": "Just following `ACPI_FUNCTION_TRACE(ev_install_gpe_handler)` in acpi_ev_install_gpe_handler().\n\nThroughout this file ACPI_FUNCTION_TRACE is used with `acpi_` prefix for function names (acpi_ev_install_gpe_handler() is the exception), but throughout the rest of ACPICA code it is used mostly without `acpi_` prefix. So I\u0027m not sure which style is the recommended one.",
+      "parentUuid": "a36e29c0_123b17d1",
       "range": {
         "startLine": 591,
         "startChar": 21,

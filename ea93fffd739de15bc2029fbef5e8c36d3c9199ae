@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95c2f39c_3855d111",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-08-03T19:21:48Z",
+      "side": 1,
+      "message": "Will fix.",
+      "parentUuid": "bb1646cf_a4a46f0d",
+      "range": {
+        "startLine": 522,
+        "startChar": 1,
+        "endLine": 522,
+        "endChar": 28
+      },
+      "revId": "ea93fffd739de15bc2029fbef5e8c36d3c9199ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "234bfcbb_d25851ec",
         "filename": "kernel/power/snapenc.c",
         "patchSetId": 4
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bce50de_2421fd44",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-08-03T19:21:48Z",
+      "side": 1,
+      "message": "Thank you for the link, my own copy of that document is a different revision so the section number did not line up.\n\nBy this point in the process, I think we are at least safe from the rest of usermode. Powerd\u0027s SuspendImminent has gone out and finished, so trunksd has flushed its context out of the TPM. Hiberman has also frozen all other userspace already (which is not technically a requirement at this point, but seemed prudent in our implementation). \n\nI had to go read about the gap thing to follow that comment. IIRC you\u0027re pointing out that we\u0027re not resilient to return codes like TPM_RC_CONTEXT_GAP, and would instead just fail. From what I understand, that return code indicates the TPM wanted to roll over its internal sessionCounter and create a new nonce for the new generation, but there was still an active session from the previous rollover, which would then become invalid if the rollover were allowed to proceed. Yes, I suppose that would be a failure condition in this implementation. In our case, doesn\u0027t trunksd\u0027s flushing help ensure there won\u0027t be an ancient session (or any session really) still active?\n\nThe reason I\u0027d hesitate about just computing the policy hash myself is that there\u0027s still a CL I need on top of all this. I need to add PCR0 to this policy as well so that someone from developer mode can\u0027t generate valid images we\u0027d resume to from verified mode. If I compute the hash without the TPM, I\u0027ll also have to hardcode the value of PCR0. I guess alternatively I can go read it, but I was hoping the additional CL could be a relatively small change that manipulates the bitmasks used here to select PCR23. I\u0027m hoping that might make it more upstream friendly (eg the ability to add a compile-time bitmask of additional PCRs at whatever their current value is into the policy).",
+      "parentUuid": "234bfcbb_d25851ec",
+      "range": {
+        "startLine": 701,
+        "startChar": 1,
+        "endLine": 715,
+        "endChar": 2
+      },
+      "revId": "ea93fffd739de15bc2029fbef5e8c36d3c9199ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb17af09_c083b396",
         "filename": "kernel/power/snapenc.c",
         "patchSetId": 4
@@ -60,6 +108,30 @@
       "writtenOn": "2022-08-01T23:11:17Z",
       "side": 1,
       "message": "nit: could add `\u003d NULL` to `struct key *key` above and jump to `out` w/o adding a new label.\n\nsame for `snapshot_create_kernel_key()` above.",
+      "range": {
+        "startLine": 863,
+        "startChar": 7,
+        "endLine": 863,
+        "endChar": 12
+      },
+      "revId": "ea93fffd739de15bc2029fbef5e8c36d3c9199ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d652d56_9b81e608",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-08-03T19:21:48Z",
+      "side": 1,
+      "message": "Nice, will fix.",
+      "parentUuid": "eb17af09_c083b396",
       "range": {
         "startLine": 863,
         "startChar": 7,

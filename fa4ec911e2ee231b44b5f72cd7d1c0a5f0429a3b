@@ -16,6 +16,29 @@
       "message": "Hi, could you review this and the same patch in other kernel branches?",
       "revId": "fa4ec911e2ee231b44b5f72cd7d1c0a5f0429a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647a8fd7_0d606afd",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1978,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-08-03T10:18:37Z",
+      "side": 1,
+      "message": "forgot to remove debug",
+      "range": {
+        "startLine": 1978,
+        "startChar": 1,
+        "endLine": 1978,
+        "endChar": 32
+      },
+      "revId": "fa4ec911e2ee231b44b5f72cd7d1c0a5f0429a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

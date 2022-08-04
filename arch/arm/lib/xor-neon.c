@@ -21,6 +21,17 @@ MODULE_LICENSE("GPL");
  */
 #ifdef CONFIG_CC_IS_GCC
 #pragma GCC optimize "tree-vectorize"
+<<<<<<< HEAD   (bda0fc Merge "CHROMIUM: Merge 'v5.15.58' into chromeos-5.15" into c)
+=======
+#else
+/*
+ * While older versions of GCC do not generate incorrect code, they fail to
+ * recognize the parallel nature of these functions, and emit plain ARM code,
+ * which is known to be slower than the optimized ARM code in asm-arm/xor.h.
+ *
+ * #warning This code requires at least version 4.6 of GCC
+ */
+>>>>>>> BRANCH (d676d6 Linux 5.15.59)
 #endif
 
 #pragma GCC diagnostic ignored "-Wunused-variable"

@@ -70,6 +70,30 @@
       },
       "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed4f448f_03ac9d8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-08-04T10:22:23Z",
+      "side": 1,
+      "message": "I didn\u0027t see this issue on native,\n1) From dmesg, the acpi bus check handler hotplug_event() is scheduled at the end of s2idle resume, and it interrupts thaw_processes().\n[  121.716549] usb 3-9: usb_dev_resume+0x0/0x14 returned 0 after 413929 usecs\n[  121.735109] mei_hdcp 0000:00:16.0-b638ab7e-94e2-4ea2-a552-d1c54b627f04: bound 0000:00:02.0 (ops 0xffffffff860c10d8)\n[  121.744012] mei_pxp 0000:00:16.0-fbf6fcf1-96cf-4e2e-a6a6-1bab8cbe36b1: bound 0000:00:02.0 (ops 0xffffffff860cd1a0)\n[  123.728062] asix 3-9:1.0 eth0: link up, 100Mbps, full-duplex, lpa 0x41E1\n[  136.063925] OOM killer enabled.\n[  136.063926] Bus check in hotplug_event()\n[  136.067444] Restarting tasks ... done.\n[  136.080276] Resume caused by IRQ 9, acpi\n2) acpiphp_check_bridge() judge children device\u0027s existence through trim_stale_devices() which access children device\u0027s vendor id , and for each bridge, it call pm_runtime_get_sync(\u0026dev-\u003edev), this will wake up all the children devices under it on native.\nBut ManaTEE\u0027s L0 couldn\u0027t wake up a device through runtime PM call.",
+      "parentUuid": "3930a195_62bcee6f",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

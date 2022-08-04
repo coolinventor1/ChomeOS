@@ -34,6 +34,24 @@
       "parentUuid": "787294af_53ed169c",
       "revId": "886f951fa4ec64405d7945575ef337b3016104ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3da58f_c37db9a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-08-04T16:30:17Z",
+      "side": 1,
+      "message": "Thanks for confirming. I will vote to merge the fix to `!wakeup` and also this one for now.",
+      "parentUuid": "fade7804_7ee0aa6b",
+      "revId": "886f951fa4ec64405d7945575ef337b3016104ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

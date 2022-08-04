@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de15a30c_3b10a527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-08-04T23:49:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the merge conflict here. Gerrit may be getting confused, since these all applied cleanly for me locally.",
+      "revId": "4534cb9dae537a079dc2098abe358d573a65b207",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

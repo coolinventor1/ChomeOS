@@ -69,6 +69,24 @@
       "parentUuid": "7a702dde_6cf8b7a3",
       "revId": "74c9bf46cb1ed79bd56603b16bbb17cb325dbfc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25aac332_6a4b4834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-08-04T00:36:52Z",
+      "side": 1,
+      "message": "Thank you Chen-Yu about explaining the policy here. \n\nIf it is to fix urgent issue, then yes, it needs to land right away with FROMLIST change. \n\nI think it ultimately your call considering the cost/benefit of landing this now. \n\nIf you do decide to do so, then we generally ask/recommend to create a bug to revert/land again later once it actually gets upstreamed.",
+      "parentUuid": "639a2236_d41e7bcd",
+      "revId": "74c9bf46cb1ed79bd56603b16bbb17cb325dbfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

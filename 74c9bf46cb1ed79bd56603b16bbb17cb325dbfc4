@@ -87,6 +87,23 @@
       "parentUuid": "639a2236_d41e7bcd",
       "revId": "74c9bf46cb1ed79bd56603b16bbb17cb325dbfc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf66bd6_0a245ddb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-08-04T00:40:06Z",
+      "side": 1,
+      "message": "That being said, I am approving this change. Hiro, it is up to your decision considering the benefit / cost for this change whether it justifies to land it as FROMLIST. ",
+      "revId": "74c9bf46cb1ed79bd56603b16bbb17cb325dbfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

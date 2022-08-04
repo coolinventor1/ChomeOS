@@ -46,6 +46,30 @@
       },
       "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3930a195_62bcee6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-08-04T08:46:44Z",
+      "side": 1,
+      "message": "AFAICT most kernel threads still may run after freeze_kernel_threads(), since by default kernel threads have PF_NOFREEZE flag set.\n\nFrom `Documentation/power/freezing-of-tasks.rst`:\n```\nKernel threads are not freezable by default.  However, a kernel thread may clear\nPF_NOFREEZE for itself by calling set_freezable() (the resetting of PF_NOFREEZE\ndirectly is not allowed).  From this point it is regarded as freezable\nand must call try_to_freeze() in a suitable place.\n```\n\nDuring suspend, freeze_kernel_threads() skips threads with PF_NOFREEZE flag set, so they are not frozen.\n\nIn particular, kworker threads are not frozen. Although kernel also allows freezing individual workqueues (even though the thread itself is not frozen), but that is used only for workqueues with WQ_FREEZABLE flag set. `kacpi_hotplug_wq` doesn\u0027t have WQ_FREEZABLE flag, so I think it is not prevented from running during resume.\n\nSo assuming that your explanation of the issue is correct, seems like it may potentially occur on native as well?",
+      "parentUuid": "bebca71d_cc959b32",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

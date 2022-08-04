@@ -22,6 +22,30 @@
       },
       "revId": "6a1c8e155555922bb0d292fd6966db778425e68a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecdcfa47_bc24ccee",
+        "filename": "drivers/acpi/device_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1631,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-08-04T23:50:54Z",
+      "side": 1,
+      "message": "It would, but since we\u0027re potentially changing the underlying framework to something like vpipe, I wonder if making this a bigger kludge would be a good idea?\nMaybe we can revisit after TF exit?",
+      "parentUuid": "7d3cd5fa_1363e96c",
+      "range": {
+        "startLine": 1631,
+        "startChar": 0,
+        "endLine": 1631,
+        "endChar": 15
+      },
+      "revId": "6a1c8e155555922bb0d292fd6966db778425e68a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

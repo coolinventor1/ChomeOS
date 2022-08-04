@@ -16,6 +16,24 @@
       "message": "Don\u0027t we also need te other patch I pointed out?",
       "revId": "4bb6ab15f64d9b4a9a2dd2e6b3dea5e2a636cf47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27928443_f32ca631",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386300
+      },
+      "writtenOn": "2022-08-04T07:34:03Z",
+      "side": 1,
+      "message": "Let me check and if required will backport it. Thanks",
+      "parentUuid": "ff977572_0473aff8",
+      "revId": "4bb6ab15f64d9b4a9a2dd2e6b3dea5e2a636cf47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

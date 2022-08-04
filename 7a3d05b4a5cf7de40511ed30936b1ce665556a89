@@ -16,6 +16,24 @@
       "message": "Reverted 829baf398f2c9 xhci: Set HCD flag to defer primary roothub registration,\nwhich kept trogdor rebooting constantly.",
       "revId": "7a3d05b4a5cf7de40511ed30936b1ce665556a89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "932780f9_f3c7c606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-08-04T05:21:59Z",
+      "side": 1,
+      "message": "Is that an upstream regression that is going to bite us later ? If so, should we report it upstream ?",
+      "parentUuid": "29b53a18_560fd00d",
+      "revId": "7a3d05b4a5cf7de40511ed30936b1ce665556a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

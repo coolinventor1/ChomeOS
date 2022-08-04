@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "787294af_53ed169c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-08-04T05:37:08Z",
+      "side": 1,
+      "message": "Is it necessary to revert \"UPSTREAM: Bluetooth: hci_qca: Add device_may_wakeup support\" before applying this?",
+      "revId": "886f951fa4ec64405d7945575ef337b3016104ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

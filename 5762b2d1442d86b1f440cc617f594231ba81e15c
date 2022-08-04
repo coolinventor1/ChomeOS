@@ -16,6 +16,23 @@
       "message": "dunno if I should tag b/238655078, b/238655078, or just \u0027none\u0027\n\nI also ran platform.BootPerf in the lab, and IIUC it doesn\u0027t have an appreciable difference on boot time for dedede, zork, volteer. (There may be something on the order of a few hundred ms, but I didn\u0027t get very good comparisons.)",
       "revId": "5762b2d1442d86b1f440cc617f594231ba81e15c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b53ee06_45cfc5b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2022-08-04T18:43:15Z",
+      "side": 1,
+      "message": "I think Intel have preference that some platforms should use TEO.\n\n",
+      "revId": "5762b2d1442d86b1f440cc617f594231ba81e15c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

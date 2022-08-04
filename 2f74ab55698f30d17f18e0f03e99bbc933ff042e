@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c106f0ad_9fe1bea3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-08-04T20:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "057dd420_9335bbe3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "2f74ab55698f30d17f18e0f03e99bbc933ff042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5c4ab10_fdeca40c",
@@ -168,6 +192,30 @@
       "side": 1,
       "message": "But if it is not attached to the ACPI PM domain it will not do anything anyway with current patchset, right? (we will issue i2c_pm_op_hyp_call, trap to VMM, and trigger acpi_subsys_pm_op_call from op_call_store, since it is i2c_verify_client) or I am missing something?\n\nNevertheless I think it is ok for keeping it due to symmetry, especially that we agree that this approach will be reworked after TF anyway.",
       "parentUuid": "a38f4347_e6f18fa9",
+      "range": {
+        "startLine": 2740,
+        "startChar": 0,
+        "endLine": 2753,
+        "endChar": 39
+      },
+      "revId": "2f74ab55698f30d17f18e0f03e99bbc933ff042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac95897_f4a2fd7d",
+        "filename": "drivers/i2c/i2c-core-base.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2753,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-08-04T20:54:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13d86c28_62f38bb9",
       "range": {
         "startLine": 2740,
         "startChar": 0,

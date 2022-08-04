@@ -122,6 +122,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c99e8d0e_770a70b3",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1527882
+      },
+      "writtenOn": "2022-08-04T23:33:27Z",
+      "side": 1,
+      "message": "I wanted to minimize system stack usage, otherwise it would be cleaner to do it there.  I\u0027ll try it in acpi_ec_find_op_regions().",
+      "parentUuid": "1c8abf09_c7c11cea",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be6e357a_9632d5fe",
         "filename": "drivers/acpi/ec.c",
         "patchSetId": 1

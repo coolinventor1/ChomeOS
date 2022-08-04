@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff977572_0473aff8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-08-04T06:56:47Z",
+      "side": 1,
+      "message": "Don\u0027t we also need te other patch I pointed out?",
+      "revId": "4bb6ab15f64d9b4a9a2dd2e6b3dea5e2a636cf47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

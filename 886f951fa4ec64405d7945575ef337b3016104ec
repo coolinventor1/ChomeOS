@@ -16,6 +16,24 @@
       "message": "Is it necessary to revert \"UPSTREAM: Bluetooth: hci_qca: Add device_may_wakeup support\" before applying this?",
       "revId": "886f951fa4ec64405d7945575ef337b3016104ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fade7804_7ee0aa6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2022-08-04T15:08:55Z",
+      "side": 1,
+      "message": "Current qca_wakeup() on kernel 4.19 returns `!wakeup`, which seems to be wrong no matter if this patch is backported or not. I\u0027m fine to revert or forward fix on qca_wakeup. Anyway, I think it\u0027s safe to merge this change.",
+      "parentUuid": "787294af_53ed169c",
+      "revId": "886f951fa4ec64405d7945575ef337b3016104ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

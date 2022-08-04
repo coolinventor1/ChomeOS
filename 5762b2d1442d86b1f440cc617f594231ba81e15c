@@ -33,6 +33,24 @@
       "message": "I think Intel have preference that some platforms should use TEO.\n\n",
       "revId": "5762b2d1442d86b1f440cc617f594231ba81e15c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd99057_68d024e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-08-04T18:47:07Z",
+      "side": 1,
+      "message": "Do we have a reference for that? And how is that supposed to work? We can\u0027t just fork by kernel version, as we\u0027re actively uprev\u0027ing all platforms. So any platform that moves to 5.10 is going to use menu, unless it specifies the \u0027cpuidle.governor\u003dteo\u0027 command line.\n\nI\u0027m just trying to make things consistent, so we can also test those expectations consistently. So anything that helps me understand and enforce those expectations is appreciated :)",
+      "parentUuid": "4b53ee06_45cfc5b3",
+      "revId": "5762b2d1442d86b1f440cc617f594231ba81e15c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

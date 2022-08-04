@@ -68,6 +68,23 @@
       "message": "This seems like more of a kludge and less like a fix. Did anyone try to identify _why_ having this driver built as module decreases boot time ?",
       "revId": "4fab28ad9a8a1bd358a1fbee1e3d4231ac86f26b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ccad23_7ac721e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-08-04T06:07:27Z",
+      "side": 1,
+      "message": "Also, did anyone try to identify _why_ this driver is built into the kernel ? Is there a guarantee that building it as module doesn\u0027t break some other hardware, ie that no existing board needs this driver early during boot when modules are not yet available ?\n",
+      "revId": "4fab28ad9a8a1bd358a1fbee1e3d4231ac86f26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

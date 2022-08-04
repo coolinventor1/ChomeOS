@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68301368_9dbfae1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196199
+      },
+      "writtenOn": "2022-08-04T02:09:19Z",
+      "side": 1,
+      "message": "Chen-Yu, may I ask you to mark CR+2 and submit for CQ?",
+      "revId": "2335038db86cfd889547d6d4effc5dad666a2813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

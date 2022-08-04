@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522fefca_f5c3ee87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-08-04T20:12:37Z",
+      "side": 1,
+      "message": "I\u0027ve picked the fix CL too (see CL:3811480) so the Sean-bot message can be ignored.",
+      "revId": "e45c756dbf92a5d8e5d95e4a6754ff5d6b630007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

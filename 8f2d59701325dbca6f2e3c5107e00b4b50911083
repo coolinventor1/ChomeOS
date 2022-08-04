@@ -22,6 +22,30 @@
       },
       "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bebca71d_cc959b32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-08-04T01:31:14Z",
+      "side": 1,
+      "message": "I am not familiar with kernel scheduler, but from function\u0027s name, I guess kernel thread\u0027s schedule process is:\n1) At the early of S2idle enter, suspend_prepare() call suspend_freeze_processes() which calls freeze_kernel_threads(). I think kernel thread couldn\u0027t run from this point.\n2) At the late of S2idle exit,  suspend_finish() call suspend_thaw_processes() which calls thaw_processes(). I think kernel thread could run again from this point.\n\nSo here my \"after s2idle resume\" comment is wrong, it should at the end of s2idle resume.",
+      "parentUuid": "f1ccf006_31085c1f",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

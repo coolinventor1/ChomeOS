@@ -8,7 +8,9 @@
 
 struct mtk_mdp_rdma_cfg {
 	unsigned int	pitch;
+	unsigned int	pitch1;
 	unsigned int	addr0;
+	unsigned int	addr1;
 	unsigned int	width;
 	unsigned int	height;
 	unsigned int	x_left;

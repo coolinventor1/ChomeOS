@@ -16,6 +16,8 @@ struct mtk_plane_pending_state {
 	dma_addr_t			addr;
 	unsigned int			pitch;
 	unsigned int			format;
+	unsigned int			pitch1;
+	unsigned int			offset1;
 	unsigned int			x;
 	unsigned int			y;
 	unsigned int			width;

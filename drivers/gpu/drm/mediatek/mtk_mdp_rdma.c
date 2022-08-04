@@ -51,13 +51,21 @@
 #define MDP_RDMA_MF_CLIP_SIZE		0x078
 #define FLD_MF_CLIP_H				GENMASK(30, 16)
 #define FLD_MF_CLIP_W				GENMASK(14, 0)
+#define MDP_RDMA_SF_BKGD_SIZE_IN_BYTE	0x090
+#define FLD_SF_BKGD_WB				GENMASK(22, 0)
 #define MDP_RDMA_SRC_OFFSET_0		0x118
 #define FLD_SRC_OFFSET_0			GENMASK(31, 0)
+#define MDP_RDMA_SRC_OFFSET_1		0x120
+#define FLD_SRC_OFFSET_1			GENMASK(31, 0)
+#define MDP_RDMA_SRC_OFFSET_2		0x128
+#define FLD_SRC_OFFSET_2			GENMASK(31, 0)
 #define MDP_RDMA_TRANSFORM_0		0x200
 #define FLD_INT_MATRIX_SEL			GENMASK(27, 23)
 #define FLD_TRANS_EN				BIT(16)
 #define MDP_RDMA_SRC_BASE_0		0xf00
 #define FLD_SRC_BASE_0				GENMASK(31, 0)
+#define MDP_RDMA_SRC_BASE_1		0xf08
+#define FLD_SRC_BASE_1				GENMASK(31, 0)
 
 #define RDMA_CSC_FULL709_TO_RGB			5
 #define RDMA_CSC_BT601_TO_RGB			6
@@ -119,6 +127,8 @@ static unsigned int rdma_fmt_convert(unsigned int fmt)
 		return RDMA_INPUT_FORMAT_UYVY;
 	case DRM_FORMAT_YUYV:
 		return RDMA_INPUT_FORMAT_YUY2;
+	case DRM_FORMAT_NV12:
+		return RDMA_INPUT_FORMAT_NV12;
 	}
 }
 
@@ -163,6 +173,7 @@ void mtk_mdp_rdma_stop(struct device *dev, struct cmdq_pkt *cmdq_pkt)
 	mtk_ddp_write(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs, MDP_RDMA_RESET);
 }
 
+
 void mtk_mdp_rdma_config(struct device *dev, struct mtk_mdp_rdma_cfg *cfg,
 			 struct cmdq_pkt *cmdq_pkt)
 {
@@ -170,7 +181,10 @@ void mtk_mdp_rdma_config(struct device *dev, struct mtk_mdp_rdma_cfg *cfg,
 	const struct drm_format_info *fmt_info = drm_format_info(cfg->fmt);
 	bool csc_enable = fmt_info->is_yuv ? true : false;
 	unsigned int src_pitch_y = cfg->pitch;
+	unsigned int src_pitch_uv = cfg->pitch1;
 	unsigned int offset_y = 0;
+	unsigned int offset_u = 0;
+	unsigned int offset_v = 0;
 
 	mtk_mdp_rdma_fifo_config(dev, cmdq_pkt);
 
@@ -188,9 +202,13 @@ void mtk_mdp_rdma_config(struct device *dev, struct mtk_mdp_rdma_cfg *cfg,
 
 	mtk_ddp_write_mask(cmdq_pkt, cfg->addr0, &priv->cmdq_reg, priv->regs,
 			   MDP_RDMA_SRC_BASE_0, FLD_SRC_BASE_0);
+	mtk_ddp_write_mask(cmdq_pkt, cfg->addr1, &priv->cmdq_reg, priv->regs,
+			   MDP_RDMA_SRC_BASE_1, FLD_SRC_BASE_1);
 
 	mtk_ddp_write_mask(cmdq_pkt, src_pitch_y, &priv->cmdq_reg, priv->regs,
 			   MDP_RDMA_MF_BKGD_SIZE_IN_BYTE, FLD_MF_BKGD_WB);
+	mtk_ddp_write_mask(cmdq_pkt, src_pitch_uv, &priv->cmdq_reg, priv->regs,
+			   MDP_RDMA_SF_BKGD_SIZE_IN_BYTE, FLD_SF_BKGD_WB);
 
 	mtk_ddp_write_mask(cmdq_pkt, 0, &priv->cmdq_reg, priv->regs, MDP_RDMA_COMP_CON,
 			   FLD_AFBC_YUV_TRANSFORM | FLD_UFBDC_EN | FLD_AFBC_EN);
@@ -206,9 +224,15 @@ void mtk_mdp_rdma_config(struct device *dev, struct mtk_mdp_rdma_cfg *cfg,
 			   MDP_RDMA_TRANSFORM_0, FLD_TRANS_EN);
 
 	offset_y  = cfg->x_left * fmt_info->cpp[0] + cfg->y_top * src_pitch_y;
-
+	offset_u  = ((cfg->x_left >> 1) * fmt_info->cpp[1]) + (cfg->y_top >> 2) * src_pitch_uv;
+	offset_v  = ((cfg->x_left >> 1) * fmt_info->cpp[1]) + (cfg->y_top >> 2) * src_pitch_uv;
 	mtk_ddp_write_mask(cmdq_pkt, offset_y, &priv->cmdq_reg, priv->regs,
 			   MDP_RDMA_SRC_OFFSET_0, FLD_SRC_OFFSET_0);
+	mtk_ddp_write_mask(cmdq_pkt, offset_u, &priv->cmdq_reg, priv->regs,
+			   MDP_RDMA_SRC_OFFSET_1, FLD_SRC_OFFSET_1);
+	mtk_ddp_write_mask(cmdq_pkt, offset_v, &priv->cmdq_reg, priv->regs,
+			   MDP_RDMA_SRC_OFFSET_2, FLD_SRC_OFFSET_2);
+
 	mtk_ddp_write_mask(cmdq_pkt, cfg->width, &priv->cmdq_reg, priv->regs,
 			   MDP_RDMA_MF_SRC_SIZE, FLD_MF_SRC_W);
 	mtk_ddp_write_mask(cmdq_pkt, cfg->height << 16, &priv->cmdq_reg, priv->regs,

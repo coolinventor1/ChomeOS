@@ -321,7 +321,7 @@
 };
 
 &dp_intf0 {
-	status = "okay";
+	status = "disabled";
 	ports {
 		port {
 			dp_intf0_out: endpoint {

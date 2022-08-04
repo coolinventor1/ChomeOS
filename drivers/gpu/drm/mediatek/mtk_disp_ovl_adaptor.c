@@ -136,14 +136,18 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 
 	rdma_config.width = l_w;
 	rdma_config.height = pending->height;
+	rdma_config.x_left = pending->x;
+	rdma_config.y_top = pending->y;
 	rdma_config.addr0 = pending->addr;
+	rdma_config.addr1 = pending->addr + pending->offset1;
 	rdma_config.pitch = pending->pitch;
+	rdma_config.pitch1 = pending->pitch1;
 	rdma_config.fmt = pending->format;
 	rdma_config.color_encoding = pending->color_encoding;
 	mtk_mdp_rdma_config(rdma_l, &rdma_config, cmdq_pkt);
 
 	if (use_dual_pipe) {
-		rdma_config.x_left = l_w;
+		rdma_config.x_left = pending->x + l_w;
 		rdma_config.width = r_w;
 		mtk_mdp_rdma_config(rdma_r, &rdma_config, cmdq_pkt);
 	}

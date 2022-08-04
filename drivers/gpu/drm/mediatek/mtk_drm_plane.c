@@ -29,6 +29,7 @@ static const u32 formats[] = {
 	DRM_FORMAT_RGB565,
 	DRM_FORMAT_UYVY,
 	DRM_FORMAT_YUYV,
+	DRM_FORMAT_NV12,
 };
 
 static void mtk_plane_reset(struct drm_plane *plane)
@@ -131,6 +132,8 @@ static void mtk_plane_update_new_state(struct drm_plane_state *new_state,
 
 	mtk_plane_state->pending.enable = true;
 	mtk_plane_state->pending.pitch = pitch;
+	mtk_plane_state->pending.pitch1 = fb->pitches[1];
+	mtk_plane_state->pending.offset1 = fb->offsets[1];
 	mtk_plane_state->pending.format = format;
 	mtk_plane_state->pending.addr = addr;
 	mtk_plane_state->pending.x = new_state->dst.x1;

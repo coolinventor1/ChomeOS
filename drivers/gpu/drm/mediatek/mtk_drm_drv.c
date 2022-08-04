@@ -48,7 +48,7 @@ mtk_drm_mode_fb_create(struct drm_device *dev,
 {
 	const struct drm_format_info *info = drm_get_format_info(dev, cmd);
 
-	if (info->num_planes != 1)
+	if (!info || info->num_planes <= 0)
 		return ERR_PTR(-EINVAL);
 
 	return drm_gem_fb_create(dev, file, cmd);
@@ -189,7 +189,7 @@ static const enum mtk_ddp_comp_id mt8195_mtk_ddp_main[] = {
 	DDP_COMPONENT_DITHER,
 	DDP_COMPONENT_DSC0,
 	DDP_COMPONENT_MERGE0,
-	DDP_COMPONENT_DP_INTF0,
+	//DDP_COMPONENT_DP_INTF0,
 };
 
 static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext[] = {

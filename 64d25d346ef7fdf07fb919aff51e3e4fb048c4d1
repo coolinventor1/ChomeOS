@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4b1e41_4e702fd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-08-05T19:41:39Z",
+      "side": 1,
+      "message": "I\u0027d defer the review of the patch to seanpaul@ who put it in initially",
+      "revId": "64d25d346ef7fdf07fb919aff51e3e4fb048c4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

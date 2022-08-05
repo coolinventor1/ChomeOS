@@ -34,6 +34,46 @@
       "parentUuid": "61538037_c500e736",
       "revId": "a656f6ee902ddf227ccbe5e9a084104687f4d857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4e4b28_dc9d9697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-08-05T11:42:54Z",
+      "side": 1,
+      "message": "Hi Louis,\n\nCurrent get_highest_allowed_voltage_level() in v5.4 Chrome kernel is only checking for DALI variant. I believe the change should be added for Pollock as well.\n\"For dali \u0026 pollock, the highest voltage level we want is 0\"",
+      "revId": "a656f6ee902ddf227ccbe5e9a084104687f4d857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f22edb_ee7854a6",
+        "filename": "drivers/gpu/drm/amd/display/include/dal_asic_id.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-08-05T11:42:54Z",
+      "side": 1,
+      "message": "These won\u0027t be impacted, if ASICREV_IS_PICASSO() is not considered.\nASICREV_IS_DALI() only covers from 0xE3 to 0xF0.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "a656f6ee902ddf227ccbe5e9a084104687f4d857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

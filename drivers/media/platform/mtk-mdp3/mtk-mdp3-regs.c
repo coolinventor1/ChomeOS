@@ -36,12 +36,14 @@ static const struct mdp_limit mdp_def_limit = {
 };
 
 
-void mdp_find_frmsizelimit(struct v4l2_frmsize_stepwise *frm) 
+void mdp_find_frmsizelimit(struct v4l2_frmsize_stepwise *frm)
 {
-	frm->max_width = min( mdp_def_limit.out_limit.wmax,mdp_def_limit.cap_limit.wmax);
-	frm->max_height = min(mdp_def_limit.out_limit.hmax,mdp_def_limit.cap_limit.hmax);
-	frm->min_width = max( mdp_def_limit.out_limit.wmin,mdp_def_limit.cap_limit.wmin);
-	frm->min_height = max(mdp_def_limit.out_limit.hmin,mdp_def_limit.cap_limit.hmin);
+	frm->max_width = min(mdp_def_limit.out_limit.wmax, mdp_def_limit.cap_limit.wmax);
+	frm->max_height = min(mdp_def_limit.out_limit.hmax, mdp_def_limit.cap_limit.hmax);
+	frm->step_width = 1;
+	frm->min_width = max(mdp_def_limit.out_limit.wmin, mdp_def_limit.cap_limit.wmin);
+	frm->min_height = max(mdp_def_limit.out_limit.hmin, mdp_def_limit.cap_limit.hmin);
+	frm->step_height = 1;
 }
 
 const struct mdp_format *mdp_find_fmt(u32 pixelformat, u32 type)

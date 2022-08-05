@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f559f29_19034a39",
+        "filename": "arch/x86/configs/chromiumos-borealis-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000227
+      },
+      "writtenOn": "2022-08-05T20:49:51Z",
+      "side": 1,
+      "message": "Should this be\n# CONFIG_BOOTPARAM_HUNG_TASK_PANIC is not set\n?",
+      "revId": "362678e0b1b4e73541ab42d3e05d1f7e18eaa71e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

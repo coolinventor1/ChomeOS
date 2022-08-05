@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d974a27_502efc07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-08-05T14:09:01Z",
+      "side": 1,
+      "message": "Patchset 1 updates only v4.19.254, and has the same 3 conflicts found in chromeos-4.19 branch, which were simple enough: change IS_ERR_OR_NULL -\u003e IS_ERR.",
+      "revId": "10267cf0113e198fa934c5067da498defeae9287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

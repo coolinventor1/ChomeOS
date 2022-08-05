@@ -467,7 +467,11 @@ static inline struct sk_buff *bt_skb_sendmmsg(struct sock *sk,
 		struct sk_buff *tmp;
 
 		tmp = bt_skb_sendmsg(sk, msg, len, mtu, headroom, tailroom);
+<<<<<<< HEAD   (559eb5 CHROMIUM: Merge 'v4.19.253' into release-R102-14695.B-chrome)
 		if (IS_ERR_OR_NULL(tmp)) {
+=======
+		if (IS_ERR(tmp)) {
+>>>>>>> BRANCH (b275bf Linux 4.19.254)
 			return skb;
 		}
 

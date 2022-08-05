@@ -1419,9 +1419,45 @@ static int nau8825_set_dai_fmt(struct snd_soc_dai *codec_dai, unsigned int fmt)
 	return 0;
 }
 
+ /**
+ * nau8825_set_tdm_slot - Configures a DAI for TDM operation.
+ * @dai: DAI
+ * @tx_mask: Bits [1:0] representing active TX slots.
+ *           00=CH0, 01=CH1, 10=CH2, 11=CH3. Ex.
+ *           Set Bits[1:0] as 0x2 for ADC selecting TDM slot 2.
+ * @rx_mask: Bits [1:0] representing active DACR RX slots.
+ *           Bits [3:2] representing active DACL RX slots.
+ *           00=CH0, 01=CH1, 10=CH2, 11=CH3. Ex.
+ *           Set Bits[3:0] as 0x1(0001'b) for DACL selecting TDM slot 0 and
+ *           DACR selecting TDM slot 1.
+ *
+ * Return zero for success or negative error code.
+ */
+static int nau8825_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mask,
+				unsigned int rx_mask, int slots, int slot_width)
+{
+	struct snd_soc_component *component = dai->component;
+	struct nau8825 *nau8825 = snd_soc_component_get_drvdata(component);
+	unsigned int ctrl_val = 0;
+
+	if ((tx_mask & 0xfffc) || (rx_mask & 0xfff0))
+		return -EINVAL;
+
+	ctrl_val |= NAU8825_TDM_MODE;
+	ctrl_val |= tx_mask | (rx_mask << NAU8825_TDM_DACR_RX_SFT);
+
+	regmap_update_bits(nau8825->regmap, NAU8825_REG_TDM_CTRL,
+			   NAU8825_TDM_MODE | NAU8825_TDM_DACL_RX_MASK |
+			   NAU8825_TDM_DACR_RX_MASK | NAU8825_TDM_TX_MASK,
+			   ctrl_val);
+
+	return 0;
+}
+
 static const struct snd_soc_dai_ops nau8825_dai_ops = {
 	.hw_params	= nau8825_hw_params,
 	.set_fmt	= nau8825_set_dai_fmt,
+	.set_tdm_slot	= nau8825_set_tdm_slot,
 };
 
 #define NAU8825_RATES	SNDRV_PCM_RATE_8000_192000

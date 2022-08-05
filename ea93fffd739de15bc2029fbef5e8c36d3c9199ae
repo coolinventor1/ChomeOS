@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3147d01_90a8599e",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-08-05T18:21:11Z",
+      "side": 1,
+      "message": "Oh interesting, I wasn\u0027t aware of that bug. Though in theory this wouldn\u0027t affect newer platforms, right? Especially those that use S0ix for suspend since they don\u0027t go through coreboot on resume. I\u0027m open to alternate ideas as well.\n\nIn a world with GSC RO verification, will the GSC measure RO AP firmware into a PCR? Or will there be some equivalent TPM-standard way we can know this was Google-signed verified mode?",
+      "parentUuid": "2313198d_cb1fa191",
+      "range": {
+        "startLine": 701,
+        "startChar": 1,
+        "endLine": 715,
+        "endChar": 2
+      },
+      "revId": "ea93fffd739de15bc2029fbef5e8c36d3c9199ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb17af09_c083b396",
         "filename": "kernel/power/snapenc.c",
         "patchSetId": 4

@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2313198d_cb1fa191",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2022-08-05T00:47:29Z",
+      "side": 1,
+      "message": "\u003e  I need to add PCR0 to this policy as well so that someone from developer mode can\u0027t generate valid images we\u0027d resume to from verified mode.\n\nthat might be a problem due to http://b/179548408#comment2. let\u0027s not use PCR0 in code that might run after suspend-resume.",
+      "parentUuid": "2bce50de_2421fd44",
+      "range": {
+        "startLine": 701,
+        "startChar": 1,
+        "endLine": 715,
+        "endChar": 2
+      },
+      "revId": "ea93fffd739de15bc2029fbef5e8c36d3c9199ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb17af09_c083b396",
         "filename": "kernel/power/snapenc.c",
         "patchSetId": 4

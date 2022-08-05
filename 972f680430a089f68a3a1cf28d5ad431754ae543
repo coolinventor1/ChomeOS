@@ -33,6 +33,24 @@
       "message": "I\u0027m guessing that the version of this LTS R102 kernel is longer than the prior version, and I believe that is causing firmware to fail to build for brya variants adlrvp_m_ext_ec variant because it bloats the read-only firmware ID beyond the maximum 64 characters.  The kernel version is used in the creation of the RO firmware ID.\n\nI believe that this is what is causing the CQ failure.",
       "revId": "972f680430a089f68a3a1cf28d5ad431754ae543",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d405ca6_94938add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-08-05T00:40:07Z",
+      "side": 1,
+      "message": "Thanks for figuring out the issue here. But what do you mean by \u0027the version of this LTS R102 kernel\u0027, is it \u0027v5.10.133\u0027 or something else? thanks.",
+      "parentUuid": "e3453bdb_e8699ca7",
+      "revId": "972f680430a089f68a3a1cf28d5ad431754ae543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

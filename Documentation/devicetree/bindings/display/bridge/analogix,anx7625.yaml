@@ -114,7 +114,26 @@ properties:
       port@1:
         $ref: /schemas/graph.yaml#/properties/port
         description:
-          Video port for panel or connector.
+          Video port for panel or connector. endpoint@0 and endpoint@1 refers to
+          the SSTRX1 and the SSTRX2 pair, respectively.
+
+        properties:
+          endpoint:
+            $ref: /schemas/graph.yaml#/$defs/endpoint-base
+            type: object
+            additionalProperties: false
+
+            properties:
+              remote-endpoint: true
+
+              mode-switch:
+                type: boolean
+                description: Register this node as a Type-C mode switch or not.
+
+      port@2:
+        $ref: /schemas/graph.yaml#/properties/port
+        description:
+          USB input port.
 
     required:
       - port@0

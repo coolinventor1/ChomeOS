@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82a673bb_8d756d44",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2022-08-06T21:50:10Z",
+      "side": 1,
+      "message": "right. it was fixed on newer platforms. but generally should be careful with PCR-binding, esp if the feature needs to be backported.",
+      "parentUuid": "b3147d01_90a8599e",
+      "range": {
+        "startLine": 701,
+        "startChar": 1,
+        "endLine": 715,
+        "endChar": 2
+      },
+      "revId": "ea93fffd739de15bc2029fbef5e8c36d3c9199ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb17af09_c083b396",
         "filename": "kernel/power/snapenc.c",
         "patchSetId": 4

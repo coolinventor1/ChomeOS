@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e9f5c0_e27c6ec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1271411
+      },
+      "writtenOn": "2022-08-08T08:31:56Z",
+      "side": 1,
+      "message": "Verify +1 from Validation side. Rex type -2 Image with boots fine GPIO pins listed fine",
+      "revId": "52898351838c2b55a2fda4b78bcdde017e3a6614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

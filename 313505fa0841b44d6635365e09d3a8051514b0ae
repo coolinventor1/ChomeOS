@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7086914c_a98b87d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-08-08T18:53:23Z",
+      "side": 1,
+      "message": "Fix part of forklift: https://crrev.com/c/3786802/5",
+      "revId": "313505fa0841b44d6635365e09d3a8051514b0ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

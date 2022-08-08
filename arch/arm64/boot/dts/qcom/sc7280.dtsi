@@ -149,6 +149,11 @@
 			no-map;
 		};
 
+		doug_test: memory@89000000 {
+			reg = <0x0 0x89000000 0x0 0x10000>;
+			no-map;
+		};
+
 		rmtfs_mem: memory@9c900000 {
 			compatible = "qcom,rmtfs-mem";
 			reg = <0x0 0x9c900000 0x0 0x280000>;
@@ -157,6 +162,27 @@
 			qcom,client-id = <1>;
 			qcom,vmid = <15>;
 		};
+	};
+
+	clock_1: sysclock@89000000 {
+		compatible = "mmio-clock";
+		reg = <0x0 0x89000000 0x0 0x4>;
+		#clock-cells = <0>;
+	};
+	clock_2: sysclock@89000004 {
+		compatible = "mmio-clock";
+		reg = <0x0 0x89000004 0x0 0x4>;
+		#clock-cells = <0>;
+	};
+	clock_3: sysclock@89000008 {
+		compatible = "mmio-clock";
+		reg = <0x0 0x89000008 0x0 0x4>;
+		#clock-cells = <0>;
+	};
+	clock_4: sysclock@8900000c {
+		compatible = "mmio-clock";
+		reg = <0x0 0x8900000c 0x0 0x4>;
+		#clock-cells = <0>;
 	};
 
 	cpus {
@@ -5067,8 +5093,8 @@
 			reg = <0 0x18591000 0 0x1000>,
 			      <0 0x18592000 0 0x1000>,
 			      <0 0x18593000 0 0x1000>;
-			clocks = <&rpmhcc RPMH_CXO_CLK>, <&gcc GCC_GPLL0>;
-			clock-names = "xo", "alternate";
+			clocks = <&rpmhcc RPMH_CXO_CLK>, <&gcc GCC_GPLL0>, <&clock_1>, <&clock_2>, <&clock_3>;
+			clock-names = "xo", "alternate", "test1", "test2", "test3";
 			#freq-domain-cells = <1>;
 		};
 	};

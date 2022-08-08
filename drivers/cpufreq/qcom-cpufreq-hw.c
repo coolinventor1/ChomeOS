@@ -3,6 +3,7 @@
  * Copyright (c) 2018, The Linux Foundation. All rights reserved.
  */
 
+#include "linux/clk.h"
 #include <linux/bitfield.h>
 #include <linux/cpufreq.h>
 #include <linux/init.h>
@@ -43,6 +44,8 @@ struct qcom_cpufreq_data {
 	void __iomem *base;
 	struct resource *res;
 	const struct qcom_cpufreq_soc_data *soc_data;
+
+	struct clk *test_clk;
 
 	/*
 	 * Mutex to synchronize between de-init sequence and re-starting LMh
@@ -107,6 +110,8 @@ static int qcom_cpufreq_hw_target_index(struct cpufreq_policy *policy,
 	unsigned long freq = policy->freq_table[index].frequency;
 
 	writel_relaxed(index, data->base + soc_data->reg_perf_state);
+
+	clk_set_rate(data->test_clk, freq);
 
 	if (icc_scaling_enabled)
 		qcom_cpufreq_set_bw(policy, freq);
@@ -484,6 +489,13 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 		ret = -ENOMEM;
 		goto unmap_base;
 	}
+
+	if (index == 0)
+		data->test_clk = devm_clk_get_optional(dev, "test1");
+	else if (index == 1)
+		data->test_clk = devm_clk_get_optional(dev, "test2");
+	else if (index == 2)
+		data->test_clk = devm_clk_get_optional(dev, "test3");
 
 	data->soc_data = of_device_get_match_data(&pdev->dev);
 	data->base = base;

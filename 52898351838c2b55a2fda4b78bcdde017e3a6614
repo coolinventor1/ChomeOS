@@ -16,6 +16,23 @@
       "message": "Verify +1 from Validation side. Rex type -2 Image with boots fine GPIO pins listed fine",
       "revId": "52898351838c2b55a2fda4b78bcdde017e3a6614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ea9cb7_6d01ad1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-08-08T16:00:05Z",
+      "side": 1,
+      "message": "You will have to rebase this on top of https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3763561/3",
+      "revId": "52898351838c2b55a2fda4b78bcdde017e3a6614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

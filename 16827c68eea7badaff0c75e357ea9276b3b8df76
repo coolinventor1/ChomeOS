@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb037fde_d8346341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1271411
+      },
+      "writtenOn": "2022-08-08T08:42:44Z",
+      "side": 1,
+      "message": "Verify +1 from Validation side. Rex type -2 Image with boots fine Console Login success ",
+      "revId": "16827c68eea7badaff0c75e357ea9276b3b8df76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

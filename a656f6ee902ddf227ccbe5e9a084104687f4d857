@@ -74,6 +74,30 @@
       },
       "revId": "a656f6ee902ddf227ccbe5e9a084104687f4d857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6267473c_9ca2dc84",
+        "filename": "drivers/gpu/drm/amd/display/include/dal_asic_id.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-08-08T04:07:26Z",
+      "side": 1,
+      "message": "They are referenced by c:3632258. So these PRID defines are necessary.\nPlz set resolved if no other question.",
+      "parentUuid": "c3f22edb_ee7854a6",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "a656f6ee902ddf227ccbe5e9a084104687f4d857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

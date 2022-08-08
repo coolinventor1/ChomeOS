@@ -16,6 +16,29 @@
       "message": "Hi niwa@-san, would you mind taking a look before I send this to the kernel team? Thanks!",
       "revId": "e8a9f90e25bcec33adc7a79574a0b01282eb40eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9cfe41f_a517d928",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1256179
+      },
+      "writtenOn": "2022-08-08T13:41:44Z",
+      "side": 1,
+      "message": "CONFIG_UNICODE should come before CONFIG_UNIX ?",
+      "range": {
+        "startLine": 439,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 16
+      },
+      "revId": "e8a9f90e25bcec33adc7a79574a0b01282eb40eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

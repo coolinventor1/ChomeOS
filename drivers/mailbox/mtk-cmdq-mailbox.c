@@ -40,6 +40,8 @@
 
 #define GCE_GCTL_VALUE			0x48
 
+#define GCE_DEBUG_START_ADDR		0x1104
+
 #define CMDQ_THR_ACTIVE_SLOT_CYCLES	0x3200
 #define CMDQ_THR_ENABLED		0x1
 #define CMDQ_THR_DISABLED		0x0
@@ -166,6 +168,10 @@ static void cmdq_thread_disable(struct cmdq *cmdq, struct cmdq_thread *thread)
 {
 	cmdq_thread_reset(cmdq, thread);
 	writel(CMDQ_THR_DISABLED, thread->base + CMDQ_THR_ENABLE_TASK);
+
+	if (cmdq->control_by_sw)
+		writel(readl(cmdq->base + GCE_DEBUG_START_ADDR) - 1,
+			     cmdq->base + GCE_DEBUG_START_ADDR);
 }
 
 /* notify GCE to re-fetch commands by setting GCE thread PC */
@@ -370,8 +376,11 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	if (list_empty(&thread->task_busy_list)) {
 		WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
 
-		if (cmdq->control_by_sw)
+		if (cmdq->control_by_sw) {
 			writel((0x7 << 16) + 0x7, cmdq->base + GCE_GCTL_VALUE);
+
+			writel(0, cmdq->base + GCE_DEBUG_START_ADDR);
+		}
 
 		/*
 		 * The thread reset will clear thread related register to 0,
@@ -380,6 +389,10 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		 * thread and make it running.
 		 */
 		WARN_ON(cmdq_thread_reset(cmdq, thread) < 0);
+
+		if (cmdq->control_by_sw)
+			writel(readl(cmdq->base + GCE_DEBUG_START_ADDR) + 1,
+				     cmdq->base + GCE_DEBUG_START_ADDR);
 
 		writel(task->pa_base >> cmdq->shift_pa,
 		       thread->base + CMDQ_THR_CURR_ADDR);
@@ -504,8 +517,12 @@ wait:
 	spin_unlock_irqrestore(&thread->chan->lock, flags);
 	if (readl_poll_timeout_atomic(thread->base + CMDQ_THR_ENABLE_TASK,
 				      enable, enable == 0, 1, timeout)) {
-		dev_err(cmdq->mbox.dev, "Fail to wait GCE thread 0x%x done\n",
-			(u32)(thread->base - cmdq->base));
+		dev_err(cmdq->mbox.dev,
+			"Fail to wait GCE thread 0x%x done enable 0x%X wait 0x%X ctrl 0x%X\n",
+			(u32)(thread->base - cmdq->base),
+			readl(thread->base + CMDQ_THR_ENABLE_TASK),
+			readl(thread->base + CMDQ_THR_WAIT_TOKEN),
+			readl(cmdq->base + GCE_GCTL_VALUE));
 
 		return -EFAULT;
 	}
@@ -640,6 +657,8 @@ static int cmdq_probe(struct platform_device *pdev)
 	WARN_ON(clk_bulk_prepare(cmdq->gce_num, cmdq->clocks));
 
 	cmdq_init(cmdq);
+
+	dev_info(dev, "cmdq gce_num: %d control_by_sw %d\n", cmdq->gce_num, cmdq->control_by_sw);
 
 	return 0;
 }

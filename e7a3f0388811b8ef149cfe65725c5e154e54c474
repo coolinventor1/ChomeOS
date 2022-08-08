@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d527fe85_94156d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-08-08T12:29:52Z",
+      "side": 1,
+      "message": "This patch was wrongly reverted during the powerline revert. ",
+      "revId": "e7a3f0388811b8ef149cfe65725c5e154e54c474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

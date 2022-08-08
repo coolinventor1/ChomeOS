@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19be9ede_2b6a0c7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-08-08T09:41:46Z",
+      "side": 1,
+      "message": "nit: maybe it would be useful to provide similar description as for PCI coordintated PM which was:\n```\nIn this design, individual PCI PM ops need to have the ability to be skipped   \n    during host PM and called during guest PM:\n\n    - the host only manages devices not passed-thru to the guest\n    - the host skips guest-owned devices during host PM\n    - the guest performs driver-specific PM operations in the guest during\n      guest PM\n    - the guest performs standardized PCI/ACPI PM operations in the host\n      during guest PM via PM op calls\n\n    Add two interfaces to make that happen:\n\n    - skip_pci_pm: tells the host to skip this PCI device during host PM\n    - pci_pm_op_call: calls a specific PCI PM op in the host during guest PM\n```\nafter aligning it to I2C/ACPI PM use case?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 64
+      },
+      "revId": "1f7f48b34dc19a2e4e03bc0868e4d925bdff2f69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

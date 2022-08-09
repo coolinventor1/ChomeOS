@@ -25,6 +25,7 @@ struct virtio_vpipe_req_hdr {
 	__le32				index;
 	__le32				req_len;
 	__le32				resp_len;
+	char				dev_name[20];
 } __attribute__((packed));
 
 struct virtio_pipe_resp_status {
@@ -34,6 +35,7 @@ struct virtio_pipe_resp_status {
 
 /* PCI PM coordinated backend type */
 #define VIRTIO_PIPE_PCI_PM_COORDINATED		(0x00)
+#define VIRTIO_PIPE_ACPI_PM_COORDINATED		(0x01)
 
 struct virtio_pipe_pm_coord_hdr {
 	__le32				req_type;

@@ -39,6 +39,30 @@
       },
       "revId": "e8a9f90e25bcec33adc7a79574a0b01282eb40eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9eafee_9a71eb1b",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1541210
+      },
+      "writtenOn": "2022-08-09T01:37:24Z",
+      "side": 1,
+      "message": "Right... thanks for pointing out!",
+      "parentUuid": "a9cfe41f_a517d928",
+      "range": {
+        "startLine": 439,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 16
+      },
+      "revId": "e8a9f90e25bcec33adc7a79574a0b01282eb40eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

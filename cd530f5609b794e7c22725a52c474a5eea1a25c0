@@ -16,6 +16,23 @@
       "message": "patch now goto public:\nhttps://patchwork.kernel.org/project/linux-wireless/patch/20220801104322.3954-1-\nquic_wgong@quicinc.com/",
       "revId": "cd530f5609b794e7c22725a52c474a5eea1a25c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55e1fb1_829f19bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530723
+      },
+      "writtenOn": "2022-08-09T06:58:20Z",
+      "side": 1,
+      "message": "upstream now:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/kvalo/ath.git/commit/?id\u003df020d9570a04df0762a2ac5c50cf1d8c511c9164",
+      "revId": "cd530f5609b794e7c22725a52c474a5eea1a25c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

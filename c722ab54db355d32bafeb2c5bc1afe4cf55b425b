@@ -120,6 +120,24 @@
       "parentUuid": "f4c065a8_f07d50f5",
       "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee067b6_d5add2ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-08-09T19:47:00Z",
+      "side": 1,
+      "message": "Gentle ping.",
+      "parentUuid": "cd404eb9_dadbbcca",
+      "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

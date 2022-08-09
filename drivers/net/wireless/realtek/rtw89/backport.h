@@ -26,4 +26,22 @@
 
 #endif /* LINUX_VERSION_CODE < KERNEL_VERSION(5, 13, 0) */
 
+#if (LINUX_VERSION_CODE < KERNEL_VERSION(5, 10, 0))
+
+static inline
+int request_partial_firmware_into_buf(const struct firmware **firmware_p,
+				      const char *name, struct device *device,
+				      void *buf, size_t size, size_t offset)
+{
+	int ret = request_firmware(firmware_p, name, device);
+
+	if (ret)
+		return ret;
+
+	memcpy(buf, (*firmware_p)->data + offset, size);
+	return 0;
+}
+
+#endif /* LINUX_VERSION_CODE < KERNEL_VERSION(5, 10, 0) */
+
 #endif

@@ -24,6 +24,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b85bd5c_9225e248",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-09T02:07:39Z",
+      "side": 1,
+      "message": "I left some questions here, thank you jason",
+      "revId": "e7c6ecbec539fe88ffbfdcdd1ef611f88254da69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "380cc980_729cae94",
@@ -371,6 +388,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab84d889_d2bb6f5c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-09T02:07:39Z",
+      "side": 1,
+      "message": "But, only if this function called, we entered gamma_set_common() then make use of now_lut_size, would this be a problem?",
+      "parentUuid": "680131ba_61d1eb6f",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 38
+      },
+      "revId": "e7c6ecbec539fe88ffbfdcdd1ef611f88254da69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de718aa0_a347a45f",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
         "patchSetId": 1
@@ -382,6 +423,30 @@
       "writtenOn": "2022-08-09T01:15:52Z",
       "side": 1,
       "message": "If state is NULL, then it will crash here.",
+      "range": {
+        "startLine": 149,
+        "startChar": 5,
+        "endLine": 149,
+        "endChar": 21
+      },
+      "revId": "e7c6ecbec539fe88ffbfdcdd1ef611f88254da69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7646615_9b1a9e91",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-09T02:07:39Z",
+      "side": 1,
+      "message": "Cause the gamma_set_common() would check once again, so we directly call gamma_set_common() and let it do the work?",
+      "parentUuid": "de718aa0_a347a45f",
       "range": {
         "startLine": 149,
         "startChar": 5,
@@ -417,6 +482,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8c1febb_375069d1",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-09T02:07:39Z",
+      "side": 1,
+      "message": "This is not modified by me, so I leave it here.",
+      "parentUuid": "96fed5c4_9e11dcdc",
+      "range": {
+        "startLine": 159,
+        "startChar": 25,
+        "endLine": 159,
+        "endChar": 36
+      },
+      "revId": "e7c6ecbec539fe88ffbfdcdd1ef611f88254da69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a14fcac8_ec69efd9",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
         "patchSetId": 1
@@ -440,6 +529,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e01e849_7fd9eae5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-09T02:07:39Z",
+      "side": 1,
+      "message": "However, when I debug, this .has_dither has to be true to show the correct result, I wonder if I really need to delete  \".has_dither\u003dture.\"\n\nSame problem, not sure if needed to add \".lut_diff\u003dtrue\", since when I test it with debugfs, \".lut_diff\u003dtrue\" is not added and still work normally with:\n  \".has_dither\u003dture.\" and \".lut_size\u003d1024\".\n  \nOne more to ask, are the magic numbers here needed to be changed?",
+      "parentUuid": "a14fcac8_ec69efd9",
+      "range": {
+        "startLine": 253,
+        "startChar": 1,
+        "endLine": 253,
+        "endChar": 20
+      },
+      "revId": "e7c6ecbec539fe88ffbfdcdd1ef611f88254da69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bbb577f_e38998b8",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
         "patchSetId": 1
@@ -451,6 +564,30 @@
       "writtenOn": "2022-08-09T01:15:52Z",
       "side": 1,
       "message": "You should modify the dts and dt-binding to change or add this compatible.",
+      "range": {
+        "startLine": 262,
+        "startChar": 3,
+        "endLine": 262,
+        "endChar": 46
+      },
+      "revId": "e7c6ecbec539fe88ffbfdcdd1ef611f88254da69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b82856_6fb349a3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-09T02:07:39Z",
+      "side": 1,
+      "message": "That means to delete the 8173 part in mt8195, gamma0, right?",
+      "parentUuid": "1bbb577f_e38998b8",
       "range": {
         "startLine": 262,
         "startChar": 3,

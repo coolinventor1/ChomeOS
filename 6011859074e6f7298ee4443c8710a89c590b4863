@@ -16,6 +16,23 @@
       "message": "Missing 24f6fe3226c6f drm/vkms: check plane_composer-\u003emap[0] before using it\n\n?",
       "revId": "6011859074e6f7298ee4443c8710a89c590b4863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140752b0_ec2510db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-08-09T16:22:23Z",
+      "side": 1,
+      "message": "Applied the missing fix from upstream to the top of the stack of patches.",
+      "revId": "6011859074e6f7298ee4443c8710a89c590b4863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

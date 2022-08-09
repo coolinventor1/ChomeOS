@@ -33,6 +33,24 @@
       "message": "upstream now:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/kvalo/ath.git/commit/?id\u003df020d9570a04df0762a2ac5c50cf1d8c511c9164",
       "revId": "cd530f5609b794e7c22725a52c474a5eea1a25c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "834993ac_bd7475c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-08-09T15:18:46Z",
+      "side": 1,
+      "message": "Great, can you pull the patch in as FROMGIT?",
+      "parentUuid": "b55e1fb1_829f19bd",
+      "revId": "cd530f5609b794e7c22725a52c474a5eea1a25c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

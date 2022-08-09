@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93779a4e_cfaa22f7",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2022-08-09T01:15:52Z",
+      "side": 0,
+      "message": "Please rollback the modification of this file.",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 532,
+        "endChar": 0
+      },
+      "revId": "123de23deaa50fe60e759ee01bb01f75a1edb27a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

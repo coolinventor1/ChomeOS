@@ -98,6 +98,30 @@
       },
       "revId": "a656f6ee902ddf227ccbe5e9a084104687f4d857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392760c6_118a61c0",
+        "filename": "drivers/gpu/drm/amd/display/include/dal_asic_id.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-08-09T03:24:48Z",
+      "side": 1,
+      "message": "In that case, suggest to add ASICREV_IS_PICASSO() check along with ASICREV_IS_DALI() in v5.4/drivers/gpu/drm/amd/display/dc/calcs/dcn_calcs.c#712",
+      "parentUuid": "6267473c_9ca2dc84",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "a656f6ee902ddf227ccbe5e9a084104687f4d857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

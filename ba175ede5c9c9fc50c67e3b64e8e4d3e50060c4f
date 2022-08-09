@@ -16,6 +16,23 @@
       "message": "This cherry-pick is from v4.4 vanilla Linux kernel is adding usb3 lpm permit sysfs parameter to disable u1/u2 power state. It is used by DisplayLink driver for some of USB3 devices.\n\n",
       "revId": "ba175ede5c9c9fc50c67e3b64e8e4d3e50060c4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "935beae1_4fc749eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2022-08-09T09:56:06Z",
+      "side": 1,
+      "message": "Dominik, please review.",
+      "revId": "ba175ede5c9c9fc50c67e3b64e8e4d3e50060c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

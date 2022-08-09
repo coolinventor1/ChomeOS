@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c036a37_2a4c2fbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-08-09T13:53:46Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure how [\"drm/amdgpu: Rename amdgpu_device_gpu_recover_imp back to\namdgpu_device_gpu_recover\"](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit?id\u003dcf727044144d47c3e8482b9a7775bd3f04a87341) got into the kernel when it was sent up by Alex and Dave for [5.20](https://lore.kernel.org/dri-devel/CAPM\u003d9twFEv8AcRQG-WXg5owy_Xhxy3DqnvVCFHgtd4TYCcKWEQ@mail.gmail.com/)",
+      "revId": "2e075260571bd361b1974f50222fa55b138090be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

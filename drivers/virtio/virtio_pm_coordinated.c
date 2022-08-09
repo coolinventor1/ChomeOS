@@ -72,6 +72,37 @@ int virtio_pci_pm_coord_get_current_state(int dev_id, pci_power_t *state)
 	return WARN_ON(ret);
 }
 
+#define INIT_REQ_BASE_ACPI(rtype, reqlen, resplen) {				\
+	.hdr.backend_type = VIRTIO_PIPE_ACPI_PM_COORDINATED,			\
+	.hdr.index = 0,								\
+	.hdr.req_len = (reqlen) + sizeof(struct virtio_pipe_pm_coord_hdr),	\
+	.hdr.resp_len = (resplen) + sizeof(struct virtio_pipe_resp_status),	\
+	.hdr_pm.req_type = (rtype),						\
+}
+
+int virtio_acpi_pm_coord_send_op(const char *d_name, int op_code, bool can_wakeup, bool may_wakeup)
+{
+	struct virtio_pipe_pm_op msg = INIT_REQ_BASE_ACPI(VIRTIO_PIPE_PCI_PM_COORDINATED_OPS,
+						     sizeof(op_code) + sizeof(uint32_t),
+						     0);
+	int ret;
+
+	if (!pipe) {
+		pr_err("Virtio PM not instantiated!\n");
+		return -ENODEV;
+	}
+
+	strscpy(msg.hdr.dev_name, d_name, sizeof(msg.hdr.dev_name));
+
+	msg.op = op_code;
+	msg.flags |= can_wakeup ? VIRTIO_PIPE_PCI_PM_FLAG_CAN_WAKEUP : 0;
+	msg.flags |= may_wakeup ? VIRTIO_PIPE_PCI_PM_FLAG_MAY_WAKEUP : 0;
+
+	ret = virtio_pipe_send_req_sync(pipe->vpipe, &msg, sizeof(msg));
+
+	return WARN_ON(ret != -ENODEV ? ret : 0);
+}
+
 static int virtio_pm_coordinated_probe(struct virtio_device *vdev)
 {
 	struct device *dev = &vdev->dev;

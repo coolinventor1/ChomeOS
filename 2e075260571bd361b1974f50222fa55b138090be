@@ -16,6 +16,24 @@
       "message": "I\u0027m not entirely sure how [\"drm/amdgpu: Rename amdgpu_device_gpu_recover_imp back to\namdgpu_device_gpu_recover\"](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit?id\u003dcf727044144d47c3e8482b9a7775bd3f04a87341) got into the kernel when it was sent up by Alex and Dave for [5.20](https://lore.kernel.org/dri-devel/CAPM\u003d9twFEv8AcRQG-WXg5owy_Xhxy3DqnvVCFHgtd4TYCcKWEQ@mail.gmail.com/)",
       "revId": "2e075260571bd361b1974f50222fa55b138090be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c047ba_3eddaa3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-08-09T14:08:15Z",
+      "side": 1,
+      "message": "Looks like Dave resolved the conflict by hand in \n\n```\ncommit 54f43c17d681f6d9523fcfaeefc9df77993802e1\nMerge: 7f44571b53fd f915686bd97a\nAuthor: Dave Airlie \u003cairlied@redhat.com\u003e\nDate:   Fri Feb 25 05:30:17 2022 +1000\n\n    Merge tag \u0027drm-misc-next-2022-02-23\u0027 of git://anongit.freedesktop.org/drm/drm-misc into drm-next\n    \n    drm-misc-next for v5.18:\n```",
+      "parentUuid": "0c036a37_2a4c2fbc",
+      "revId": "2e075260571bd361b1974f50222fa55b138090be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

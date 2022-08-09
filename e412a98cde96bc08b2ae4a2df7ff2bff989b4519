@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b13695_ad2d5ee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-08-09T16:14:24Z",
+      "side": 1,
+      "message": "The patch is part of a series with miscellaneous fixes that don\u0027t seem to be interrelated, so it\u0027s ok to just pick this patch.",
+      "revId": "e412a98cde96bc08b2ae4a2df7ff2bff989b4519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1498,7 +1498,7 @@ int acpi_subsys_pm_op_call(struct device *dev, u8 id)
 EXPORT_SYMBOL_GPL(acpi_subsys_pm_op_call);
 #endif /* CONFIG_PM_SLEEP */
 
-static struct dev_pm_domain acpi_general_pm_domain = {
+struct dev_pm_domain acpi_general_pm_domain = {
 	.ops = {
 		.runtime_suspend = acpi_subsys_runtime_suspend,
 		.runtime_resume = acpi_subsys_runtime_resume,
@@ -1519,6 +1519,7 @@ static struct dev_pm_domain acpi_general_pm_domain = {
 #endif
 	},
 };
+EXPORT_SYMBOL(acpi_general_pm_domain);
 
 /**
  * acpi_dev_pm_detach - Remove ACPI power management from the device.

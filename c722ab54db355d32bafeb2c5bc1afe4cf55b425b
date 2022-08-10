@@ -172,6 +172,23 @@
       "message": "OK",
       "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65ec75e_4eb6c799",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-08-10T16:58:12Z",
+      "side": 1,
+      "message": "Is there a concern with the device ID patches we already landed too?\nEg: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3778008",
+      "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

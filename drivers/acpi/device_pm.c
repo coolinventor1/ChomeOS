@@ -1596,7 +1596,13 @@ int acpi_dev_pm_attach(struct device *dev, bool power_on)
 		return 0;
 
 	acpi_add_pm_notifier(adev, dev, acpi_pm_notify_work_func);
-	dev_pm_domain_set(dev, &acpi_general_pm_domain);
+
+	if (manatee_chromeos_domain()) {
+		WARN_ONCE(acpi_pm_coord_probe_chromeos(dev),
+			  "failed to set manatee pm domain\n");
+	} else
+		dev_pm_domain_set(dev, &acpi_general_pm_domain);
+
 	if (power_on) {
 		acpi_dev_pm_full_power(adev);
 		acpi_device_wakeup_disable(adev);

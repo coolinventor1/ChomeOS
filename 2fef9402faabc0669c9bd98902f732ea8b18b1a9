@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f75834f_3c38aad6",
+        "filename": "drivers/iommu/io-bounce-buffers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-10T19:04:10Z",
+      "side": 1,
+      "message": "This seems gratuitous change...",
+      "revId": "2fef9402faabc0669c9bd98902f732ea8b18b1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd8883d_b404ac6d",
+        "filename": "drivers/iommu/io-buffer-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-10T19:04:10Z",
+      "side": 1,
+      "message": "For my education - why do we reduce the number of pools?",
+      "revId": "2fef9402faabc0669c9bd98902f732ea8b18b1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

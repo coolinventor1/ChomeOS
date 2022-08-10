@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eedaa1d7_82b8343b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2022-08-10T01:53:03Z",
+      "side": 1,
+      "message": "Somehow my primus shuts down on boot. maybe some local patches on my end.\n\n```\n[    3.121388] pci 0000:00:1f.0: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.129853] vfio-pci-pm: probe of 0000:00:1f.0 failed with error -22\n[    3.137117] pci 0000:00:1f.0: attach allowed to drvr vfio-pci [internal device]\n[    3.147307] vfio-pci-pm 0000:00:02.0: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.156547] vfio-pci-pm 0000:00:04.0: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.165784] vfio-pci-pm 0000:00:08.0: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.175020] vfio-p to drvr vfio-pci-pm [internal device]\n[    3.184254] vfio-pci-pm 0000:00:0d.2: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.193486] vfio-pci-pm 0000:00:0d.3: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.2attach allowed to drvr vfio-pci-pm [internal device]\n[    3.323062] vfio-pci-pm 0000:00:02.0: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.332304] vfio-pci-pm 0000:00:04.0: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.341548] vfio-pci-pm 0000:00:08.0: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.350782] vfio-pci-pm 0000:00:0d.0: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.360015] vfio-pci-pm 0000:00:0d.2: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.369252] vfio-pci-pm 0000:00:0d.3: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.378487] vfio-pci-pm 0000:00:14.0: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.387721] vfio-pci-pm 0000:00:14.2: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.396954] vfio-pci-pm 0000:00:14.3: attach allowed to drvr vfio-pci-pm [internal device]\n[    3.406182] vfio-pci-pm 0000:00:15.0: attach allowed to drvr vfio-pci-pm [internal device]\n[   ch allowed to drvr vfio-pci-pm [inm 0000:00:16.0: attach allowed to : attach allowed to drvr vfio-pci-[    3.531802] vfio-pci-pm 0000:00541038] vfio-pci-pm 0000:00:04.0:  vfio-pci-pm 0000:00:08.0: attach allowed to drvr vfio-pci-pm [interto drvr vfio-pci-pm [internal devi vfio-pci-pm [internal device]\n[ rnal device]\n[    3.642621] vfio-0000:00:16.0: attach allowed to drce]\n[    3.744221] vfio-pci-pm 0000:00:08.0: attach allowed to drvr   3.753455] vfio-pci-pm 0000:00:0internal device]\n[    3.771922] vl device]\n[    3.781159] vfio-pcio drvr vfio-pci-pm [internal devic  3.799631] vfio-pci-pm 0000:00:14-pm [internal device]\n[    3.8088ternal device]\n[    3.818103] vfiwed to drvr vfio-pci-pm [internal drvr vfio-pci-pm [internal device]3.845804] vfio-pci-pm 0000:00:16.0h allowed to drvr vfio-pci-pm [internal device]\n[    3.864272] vfio-pci-pm 0000:00:19.1: attach allow\n                                                     [    3.882745] vfio-pci 0000:00:1:82:00.0: attach allowed to drvr vfio-pce: using ramoops 0x100000@0x768b00 0xa0000 from /sys/fs/pstore/consoo region at 0xe0000 from /sys/fs/p.040463] printk: console [ramoops-e: using ramoops 0x100000@0x768b00re virtualization\nenter system sleep state S5\n```\n\n\n",
+      "revId": "a69bf2882a073877922ef22fe7249c7a8bb31cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

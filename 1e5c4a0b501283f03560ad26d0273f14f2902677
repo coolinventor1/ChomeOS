@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d97dda0_5eadc80b",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-08-10T16:55:57Z",
+      "side": 1,
+      "message": "I don\u0027t think we should keep endpoint0 and endpoint1 as required. If someone is not using this as a Type-C bridge, they don\u0027t need to describe the endpoints at all (in the current binding), and we shouldn\u0027t break that.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 21
+      },
+      "revId": "1e5c4a0b501283f03560ad26d0273f14f2902677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -2568,20 +2568,6 @@ EXPORT_SYMBOL_GPL(i2c_put_dma_safe_msg_buf);
 
 static int i2c_pm_op_hyp_call(struct i2c_client *client, u8 id)
 {
-	struct i2c_adapter *adap = client->adapter;
-
-	if (!adap || !adap->algo)
-		return -EINVAL;
-
-	if (!adap->algo->pm_op_hyp_call) {
-		dev_err(&adap->dev, "PM op calls not supported\n");
-		return -EOPNOTSUPP;
-	}
-
-	id |= device_can_wakeup(&client->dev) << 7;
-	id |= device_may_wakeup(&client->dev) << 6;
-	adap->algo->pm_op_hyp_call(adap, client, id);
-
 	return 0;
 }
 

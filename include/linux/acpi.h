@@ -1011,6 +1011,11 @@ static inline void arch_reserve_mem_area(acpi_physical_address addr,
 #endif
 
 extern struct dev_pm_domain acpi_general_pm_domain;
+#ifdef CONFIG_ACPI_PM_COORDINATED_HYP
+int acpi_pm_coord_probe_hyp(struct device *dev);
+#else
+static inline int acpi_pm_coord_probe_hyp(struct device *dev) { return 0; }
+#endif
 #if defined(CONFIG_ACPI) && defined(CONFIG_PM)
 int acpi_dev_suspend(struct device *dev, bool wakeup);
 int acpi_dev_resume(struct device *dev);

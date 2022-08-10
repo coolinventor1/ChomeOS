@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18641fee_e41336bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-08-10T05:06:11Z",
+      "side": 1,
+      "message": "hi Allen, please squash this patch into steelix/rusty dtsi CL thanks",
+      "revId": "ec8bf0c38d43aaeac739ebc661b93c77c5e70267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -262,7 +262,7 @@ static int mux_fwnode_match(struct device *dev, const void *fwnode)
 	return dev_fwnode(dev) == fwnode;
 }
 
-static void *typec_mux_match(struct fwnode_handle *fwnode, const char *id,
+void *typec_mux_match(struct fwnode_handle *fwnode, const char *id,
 			     void *data)
 {
 	const struct typec_altmode_desc *desc = data;
@@ -324,6 +324,7 @@ find_mux:
 
 	return dev ? to_typec_mux_dev(dev) : ERR_PTR(-EPROBE_DEFER);
 }
+EXPORT_SYMBOL_GPL(typec_mux_match);
 
 /**
  * fwnode_typec_mux_get - Find USB Type-C Multiplexer

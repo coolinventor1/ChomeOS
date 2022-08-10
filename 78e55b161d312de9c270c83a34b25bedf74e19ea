@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a85d4f_0e392d23",
+        "filename": "include/linux/dma-iommu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-10T18:50:12Z",
+      "side": 1,
+      "message": "kbuild robot noticed that we should not mix u64 and dma_addr_t here and below.",
+      "revId": "78e55b161d312de9c270c83a34b25bedf74e19ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

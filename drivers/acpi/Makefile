@@ -30,6 +30,7 @@ acpi-y				+= nvs.o
 acpi-y				+= wakeup.o
 acpi-$(CONFIG_ACPI_SYSTEM_POWER_STATES_SUPPORT) += sleep.o
 acpi-y				+= device_sysfs.o device_pm.o
+acpi-$(CONFIG_ACPI_PM_COORDINATED_HYP) += device_pm_coordinated_hyp.o
 acpi-$(CONFIG_ACPI_SLEEP)	+= proc.o
 
 

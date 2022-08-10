@@ -1016,6 +1016,14 @@ int acpi_pm_coord_probe_hyp(struct device *dev);
 #else
 static inline int acpi_pm_coord_probe_hyp(struct device *dev) { return 0; }
 #endif
+
+#ifdef CONFIG_ACPI_PM_COORDINATED_CHROMEOS
+int acpi_pm_coord_probe_chromeos(struct device *dev);
+#else
+static inline int acpi_pm_coord_probe_chromeos(struct device *dev)
+{ return 0; }
+#endif
+
 #if defined(CONFIG_ACPI) && defined(CONFIG_PM)
 int acpi_dev_suspend(struct device *dev, bool wakeup);
 int acpi_dev_resume(struct device *dev);

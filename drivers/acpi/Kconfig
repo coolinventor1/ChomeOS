@@ -107,6 +107,14 @@ config ACPI_PM_COORDINATED_HYP
 	help
 	  The ACPI PM to perform coordinated PM operations on hypervisor side.
 
+config ACPI_PM_COORDINATED_CHROMEOS
+	bool "ChromeOS ACPI PM coordinated"
+	depends on PM && MANATEE
+	select VIRTIO_PM_COORDINATED
+	default y
+	help
+	  The ACPI ACPI to perform coordinated PM operations on ChromeOS side.
+
 config ACPI_REV_OVERRIDE_POSSIBLE
 	bool "Allow supported ACPI revision to be overridden"
 	depends on X86

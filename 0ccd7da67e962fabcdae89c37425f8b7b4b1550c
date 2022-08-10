@@ -16,6 +16,23 @@
       "message": "Louis, please take a look at this series and set Verified+1 to all patches if they address the original issue.",
       "revId": "0ccd7da67e962fabcdae89c37425f8b7b4b1550c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7e2854_a7674481",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-08-10T08:08:29Z",
+      "side": 1,
+      "message": "Verified patches and it works with 4K@60Hz",
+      "revId": "0ccd7da67e962fabcdae89c37425f8b7b4b1550c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

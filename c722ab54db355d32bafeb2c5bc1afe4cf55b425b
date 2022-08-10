@@ -155,6 +155,23 @@
       "message": "I think we need to take full series due to change introduced by https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/drivers/mtd/spi-nor/controllers?id\u003de23e5a05d1fd9479586c40ffbcc056b3e34ef816 \n\nand add 4 patches https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/drivers/spi/spi-intel-pci.c  \n\nThis may impact ADL-N also . We need to relook and test in ADL-N. Lets convert this patch to WIP",
       "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d85282_80756742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-08-10T16:56:37Z",
+      "side": 1,
+      "message": "OK",
+      "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

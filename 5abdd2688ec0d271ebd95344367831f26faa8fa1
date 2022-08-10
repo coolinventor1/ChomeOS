@@ -118,6 +118,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2890a51_307c4134",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2022-08-10T01:34:59Z",
+      "side": 1,
+      "message": "The same problem as the line#91~93:\nThey should be moved into the for loop in line#94.",
+      "range": {
+        "startLine": 91,
+        "startChar": 17,
+        "endLine": 91,
+        "endChar": 23
+      },
+      "revId": "5abdd2688ec0d271ebd95344367831f26faa8fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0f7a222_ffb0da0a",
         "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
         "patchSetId": 3

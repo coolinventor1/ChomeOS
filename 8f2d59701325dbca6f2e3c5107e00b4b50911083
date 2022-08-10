@@ -94,6 +94,30 @@
       },
       "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f7cba8_8688b0fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-08-10T11:48:58Z",
+      "side": 1,
+      "message": "Thanks for additional details.\n\nI\u0027m not really familiar with PCI hotplug, so please correct me if I\u0027m wrong. As I understand, pm_runtime_get_sync() is not able to wake up children devices because they are resumed by their drivers in L1 *after* resuming the root port, i.e. later than the root port\u0027s _PS0 is executed and Notify() for bus check is sent to ACPI stack.\n\nYour dmesg log indeed shows that the deferred bus check handler was not run before thaw_processes() on native. But considering that kacpi_hotplug_wq is not really frozen (as I noted previously), it still seems to me that it is not guaranteed. I.e. it seems that even on native it\u0027s potentially possible that the bus check handler  will not be deferred for long enough time to be run after resuming the children devices, not before.\n\nSo it would be good to investigate what exactly is going on.",
+      "parentUuid": "ed4f448f_03ac9d8c",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

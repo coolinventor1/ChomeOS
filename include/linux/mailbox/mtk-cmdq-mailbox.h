@@ -34,6 +34,9 @@
 #define CMDQ_MAX_EVENT			0x3ff
 
 /*
+ * CMDQ_CODE_MOVE:
+ *   move bit[47:0] to GPR[52:48]
+ *   format: op move
  * CMDQ_CODE_MASK:
  *   set write mask
  *   format: op mask
@@ -53,6 +56,7 @@
  *   format: op irq_flag
  */
 enum cmdq_code {
+	CMDQ_CODE_MOVE = 0x02,
 	CMDQ_CODE_MASK = 0x02,
 	CMDQ_CODE_WRITE = 0x04,
 	CMDQ_CODE_POLL = 0x08,

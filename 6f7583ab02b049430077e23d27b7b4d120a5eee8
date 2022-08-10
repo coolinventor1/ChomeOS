@@ -33,6 +33,24 @@
       "message": "Is there any change needed for this ?\nJust found b/242018373",
       "revId": "6f7583ab02b049430077e23d27b7b4d120a5eee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8c788a_d8fb7bce",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-magneton.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2022-08-10T09:02:22Z",
+      "side": 1,
+      "message": "Anx7625 solution is under verification",
+      "parentUuid": "33c92f75_21deb6c5",
+      "revId": "6f7583ab02b049430077e23d27b7b4d120a5eee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -24,6 +24,17 @@ MODULE_LICENSE("GPL");
  */
 #ifdef CONFIG_CC_IS_GCC
 #pragma GCC optimize "tree-vectorize"
+<<<<<<< HEAD   (750ba1 FROMLIST: Bluetooth: hci_sync: Cancel AdvMonitor interleave )
+=======
+#else
+/*
+ * While older versions of GCC do not generate incorrect code, they fail to
+ * recognize the parallel nature of these functions, and emit plain ARM code,
+ * which is known to be slower than the optimized ARM code in asm-arm/xor.h.
+ *
+ * #warning This code requires at least version 4.6 of GCC
+ */
+>>>>>>> BRANCH (5c7ccb Linux 4.19.255)
 #endif
 
 #pragma GCC diagnostic ignored "-Wunused-variable"

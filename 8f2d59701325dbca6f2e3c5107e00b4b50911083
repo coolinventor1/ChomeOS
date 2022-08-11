@@ -118,6 +118,30 @@
       },
       "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368fff67_4a51b11e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-08-11T00:26:38Z",
+      "side": 1,
+      "message": "1) you are right. kacpi_hotplug_wq isn\u0027t really frozen. ON native, if I run s2idle many times, sometimes \"BUS check in hotplug_event\" is prior to thaw_processes() in dmesg. kacpi_hotplug_wq is scheduled at dpm_resume_noirq(), and its really runtime is nearly or after dpm_resume_end(), at this point all devices have been resumed by s2idle resume on native.\n\n2) On native, even if the children devices are in suspended state, this still could work. As pm_runtime_get_sync() is called on parent bridge device, and it could resume all the children devices through pci_set_power_state() ---\u003e pci_power_up() ---\u003e pci_resume_bus(dev-\u003esubordinate). Even I don\u0027t see this code path take effect in native s2idle resume as devices are active when this function run as 1) mentioned. \n\nOn manatee, it has two problems during s2idle resume\n1) when L1 resume pcie root port, L0\u0027s kacpi_hotplug_wq begin run, it is prior to L1 resume its children. So L0 fails and remove children.\n2) L0 couldn\u0027t resume its children pci devices in coordinated PM. \nSo I propose to deferr L0\u0027s kacpi_hotplug_wq() and let it run after L1 wake up all the devices.",
+      "parentUuid": "23f7cba8_8688b0fc",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

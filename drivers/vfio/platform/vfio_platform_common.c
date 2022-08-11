@@ -178,6 +178,10 @@ static int vfio_platform_regions_init(struct vfio_platform_device *vdev)
 			break;
 		case IORESOURCE_IO:
 			vdev->regions[i].type = VFIO_PLATFORM_REGION_TYPE_PIO;
+			vdev->regions[i].flags |= VFIO_REGION_INFO_FLAG_READ;
+			if (!(res->flags & IORESOURCE_READONLY))
+				vdev->regions[i].flags |=
+					VFIO_REGION_INFO_FLAG_WRITE;
 			break;
 		default:
 			goto err;
@@ -432,14 +436,15 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 	return -ENOTTY;
 }
 
-static ssize_t vfio_platform_read_mmio(struct vfio_platform_region *reg,
-				       char __user *buf, size_t count,
-				       loff_t off)
+static ssize_t vfio_platform_read_io(struct vfio_platform_region *reg,
+				     char __user *buf, size_t count,
+				     loff_t off, bool is_pio)
 {
 	unsigned int done = 0;
 
 	if (!reg->ioaddr) {
-		reg->ioaddr =
+		reg->ioaddr = is_pio ?
+			ioport_map(reg->addr, reg->size) :
 			ioremap(reg->addr, reg->size);
 
 		if (!reg->ioaddr)
@@ -502,22 +507,24 @@ static ssize_t vfio_platform_read(struct vfio_device *core_vdev,
 		return -EINVAL;
 
 	if (vdev->regions[index].type & VFIO_PLATFORM_REGION_TYPE_MMIO)
-		return vfio_platform_read_mmio(&vdev->regions[index],
-							buf, count, off);
+		return vfio_platform_read_io(&vdev->regions[index],
+					     buf, count, off, false);
 	else if (vdev->regions[index].type & VFIO_PLATFORM_REGION_TYPE_PIO)
-		return -EINVAL; /* not implemented */
+		return vfio_platform_read_io(&vdev->regions[index],
+					     buf, count, off, true);
 
 	return -EINVAL;
 }
 
-static ssize_t vfio_platform_write_mmio(struct vfio_platform_region *reg,
-					const char __user *buf, size_t count,
-					loff_t off)
+static ssize_t vfio_platform_write_io(struct vfio_platform_region *reg,
+				      const char __user *buf, size_t count,
+				      loff_t off, bool is_pio)
 {
 	unsigned int done = 0;
 
 	if (!reg->ioaddr) {
-		reg->ioaddr =
+		reg->ioaddr = is_pio ?
+			ioport_map(reg->addr, reg->size) :
 			ioremap(reg->addr, reg->size);
 
 		if (!reg->ioaddr)
@@ -579,10 +586,11 @@ static ssize_t vfio_platform_write(struct vfio_device *core_vdev, const char __u
 		return -EINVAL;
 
 	if (vdev->regions[index].type & VFIO_PLATFORM_REGION_TYPE_MMIO)
-		return vfio_platform_write_mmio(&vdev->regions[index],
-							buf, count, off);
+		return vfio_platform_write_io(&vdev->regions[index],
+					      buf, count, off, false);
 	else if (vdev->regions[index].type & VFIO_PLATFORM_REGION_TYPE_PIO)
-		return -EINVAL; /* not implemented */
+		return vfio_platform_write_io(&vdev->regions[index],
+					      buf, count, off, true);
 
 	return -EINVAL;
 }

@@ -358,6 +358,7 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 		if (info.index >= vdev->num_regions)
 			return -EINVAL;
 
+		info.iotype = vdev->regions[info.index].type;
 		info.hwaddr = vdev->regions[info.index].addr;
 
 		return copy_to_user((void __user *)arg, &info, sizeof(info)) ?

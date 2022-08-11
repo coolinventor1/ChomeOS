@@ -87,6 +87,24 @@
       "parentUuid": "79f801b8_0c0b7275",
       "revId": "5762b2d1442d86b1f440cc617f594231ba81e15c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db06b15d_66dc92e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2022-08-11T22:17:04Z",
+      "side": 1,
+      "message": "Look like it is TEO only for TGL.\n\nADL switch to menu.",
+      "parentUuid": "0dd99057_68d024e8",
+      "revId": "5762b2d1442d86b1f440cc617f594231ba81e15c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

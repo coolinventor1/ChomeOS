@@ -142,6 +142,30 @@
       },
       "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388613e6_0de8ae4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-08-11T08:29:04Z",
+      "side": 1,
+      "message": "\u003e 2) L0 couldn\u0027t resume its children pci devices in coordinated PM.\n\nMaybe that is the actual problem to be fixed?\nCan this be a problem is in other scenarios too, not just in this bus check during resume?",
+      "parentUuid": "368fff67_4a51b11e",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

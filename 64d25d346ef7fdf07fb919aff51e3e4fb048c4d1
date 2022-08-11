@@ -33,6 +33,24 @@
       "message": "Was this reverted upstream as well?",
       "revId": "64d25d346ef7fdf07fb919aff51e3e4fb048c4d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83938532_2ef65bec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-08-11T02:29:31Z",
+      "side": 1,
+      "message": "Yes, this is the commit ID on upstream kernel for you reference.\n\ncommit f3799ff16fcfacd44aee55db162830df461b631f\nAuthor: José Roberto de Souza \u003cjose.souza@intel.com\u003e\nDate:   Fri Nov 19 06:09:30 2021 -0800\n\n    Revert \"drm/i915: Implement Wa_1508744258\"",
+      "parentUuid": "50909b14_d0004261",
+      "revId": "64d25d346ef7fdf07fb919aff51e3e4fb048c4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

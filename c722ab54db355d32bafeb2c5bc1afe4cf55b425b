@@ -206,6 +206,24 @@
       "message": "No issues with merged PCID patches. We are checking this with author of patch also checking whether this is enabled in older platform config . In pineview kernel config(5.15) , i can see SPI_INTEL_SPI , SPI_INTEL_SPI_PCI, SPI_INTEL_SPI_PLATFORM  all are set as N . So is this driver really used ?  Need to explore more",
       "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a02866_dad7276a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307440
+      },
+      "writtenOn": "2022-08-11T05:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df4b5b97_43228d5a",
+      "revId": "c722ab54db355d32bafeb2c5bc1afe4cf55b425b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

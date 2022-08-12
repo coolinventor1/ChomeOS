@@ -17,6 +17,8 @@
 #define _COMPONENT          ACPI_EVENTS
 ACPI_MODULE_NAME("evxfgpe")
 
+#define ACPI_WAIT_GPE_STATUS_FLAG_MS 500
+
 #if (!ACPI_REDUCED_HARDWARE)	/* Entire module */
 /*******************************************************************************
  *
@@ -306,6 +308,7 @@ ACPI_EXPORT_SYMBOL(acpi_mask_gpe)
 acpi_status acpi_mark_gpe_for_wake(acpi_handle gpe_device, u32 gpe_number)
 {
 	struct acpi_gpe_event_info *gpe_event_info;
+	struct acpi_gpe_register_info *gpe_register_info;
 	acpi_status status = AE_BAD_PARAMETER;
 	acpi_cpu_flags flags;
 
@@ -321,6 +324,11 @@ acpi_status acpi_mark_gpe_for_wake(acpi_handle gpe_device, u32 gpe_number)
 		/* Mark the GPE as a possible wake event */
 
 		gpe_event_info->flags |= ACPI_GPE_CAN_WAKE;
+
+		gpe_register_info = gpe_event_info->register_info;
+		if (gpe_register_info)
+			init_waitqueue_head(&gpe_register_info->wake_mask_wq);
+
 		status = AE_OK;
 	}
 
@@ -636,6 +644,72 @@ unlock_and_exit:
 }
 
 ACPI_EXPORT_SYMBOL(acpi_get_gpe_status)
+
+static bool
+acpi_is_gpe_status_set(acpi_handle gpe_device, u32 gpe_number)
+{
+	acpi_event_status event_status;
+
+	acpi_get_gpe_status(gpe_device, gpe_number, &event_status);
+	return event_status & ACPI_EVENT_FLAG_STATUS_SET;
+}
+
+/*******************************************************************************
+ *
+ * FUNCTION:    acpi_wait_for_gpe_status_flag
+ *
+ * PARAMETERS:  gpe_device          - Parent GPE Device. NULL for GPE0/GPE1
+ *              gpe_number          - GPE level within the GPE block
+ *
+ * RETURN:      Status
+ *
+ * DESCRIPTION: Wait for clear the status bit in wakeup mask
+ *
+ ******************************************************************************/
+acpi_status
+acpi_wait_for_gpe_status_flag(acpi_handle gpe_device, u32 gpe_number)
+{
+	acpi_status status = AE_OK;
+	struct acpi_gpe_event_info *gpe_event_info;
+	struct acpi_gpe_register_info *gpe_register_info;
+	acpi_cpu_flags flags;
+
+	ACPI_FUNCTION_TRACE(acpi_wait_for_gpe_status_flag);
+
+	flags = acpi_os_acquire_lock(acpi_gbl_gpe_lock);
+
+	/* Ensure that we have a valid GPE number */
+
+	gpe_event_info = acpi_ev_get_gpe_event_info(gpe_device, gpe_number);
+	if (!gpe_event_info) {
+		status = AE_BAD_PARAMETER;
+		goto unlock_and_exit;
+	}
+
+	if (!(gpe_event_info->flags & ACPI_GPE_CAN_WAKE)) {
+		status = AE_TYPE;
+		goto unlock_and_exit;
+	}
+
+	gpe_register_info = gpe_event_info->register_info;
+	if (!gpe_register_info) {
+		status = AE_NOT_EXIST;
+		goto unlock_and_exit;
+	}
+
+	acpi_os_release_lock(acpi_gbl_gpe_lock, flags);
+
+	wait_event_timeout(gpe_register_info->wake_mask_wq,
+			   !acpi_is_gpe_status_set(gpe_device, gpe_number),
+			   msecs_to_jiffies(ACPI_WAIT_GPE_STATUS_FLAG_MS));
+
+	return_ACPI_STATUS(status);
+
+unlock_and_exit:
+	acpi_os_release_lock(acpi_gbl_gpe_lock, flags);
+	return_ACPI_STATUS(status);
+}
+ACPI_EXPORT_SYMBOL(acpi_wait_for_gpe_status_flag)
 
 /*******************************************************************************
  *

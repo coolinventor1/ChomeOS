@@ -27,6 +27,8 @@ struct acpi_walk_state;
 struct acpi_obj_mutex;
 union acpi_parse_object;
 
+struct wait_queue_head_t;
+
 /*****************************************************************************
  *
  * Mutex typedefs and structs
@@ -471,6 +473,7 @@ struct acpi_gpe_register_info {
 	u8 enable_for_run;	/* GPEs to keep enabled when running */
 	u8 mask_for_run;	/* GPEs to keep masked when running */
 	u8 enable_mask;		/* Current mask of enabled GPEs */
+	wait_queue_head_t wake_mask_wq;	/* Waitqueue to sync disabling wakeup mask bit */
 };
 
 /*

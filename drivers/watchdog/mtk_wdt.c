@@ -67,6 +67,7 @@
 static bool nowayout = WATCHDOG_NOWAYOUT;
 static unsigned int timeout;
 
+static int mtk_wdt_set_pretimeout(struct watchdog_device *wdd, unsigned int timeout);
 struct mtk_wdt_dev {
 	struct watchdog_device wdt_dev;
 	void __iomem *wdt_base;
@@ -191,9 +192,12 @@ static int mtk_wdt_ping(struct watchdog_device *wdt_dev)
 {
 	struct mtk_wdt_dev *mtk_wdt = watchdog_get_drvdata(wdt_dev);
 	void __iomem *wdt_base = mtk_wdt->wdt_base;
+	u32 reg;
 
 	iowrite32(WDT_RST_RELOAD, wdt_base + WDT_RST);
 
+	reg = ioread32(wdt_base + WDT_MODE);
+	pr_info("Watchdog kicked (Mode = %x)\n", reg);
 	return 0;
 }
 
@@ -235,6 +239,10 @@ static void mtk_wdt_init(struct watchdog_device *wdt_dev)
 	if (readl(wdt_base + WDT_MODE) & WDT_MODE_EN) {
 		set_bit(WDOG_HW_RUNNING, &wdt_dev->status);
 		mtk_wdt_set_timeout(wdt_dev, wdt_dev->timeout);
+		mtk_wdt_set_pretimeout(wdt_dev, wdt_dev->timeout);
+		mtk_wdt_start(&mtk_wdt->wdt_dev);
+	} else {
+		mtk_wdt_stop(&mtk_wdt->wdt_dev);
 	}
 }
 
@@ -263,11 +271,12 @@ static int mtk_wdt_start(struct watchdog_device *wdt_dev)
 	if (ret < 0)
 		return ret;
 
+	ret = mtk_wdt_set_pretimeout(wdt_dev, wdt_dev->timeout);
+	if (ret < 0)
+		return ret;
+
 	reg = ioread32(wdt_base + WDT_MODE);
-	if (wdt_dev->pretimeout)
-		reg |= (WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
-	else
-		reg &= ~(WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
+	reg |= (WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
 	if (mtk_wdt->disable_wdt_extrst)
 		reg &= ~WDT_MODE_EXRST_EN;
 	reg |= (WDT_MODE_EN | WDT_MODE_KEY);
@@ -297,7 +306,6 @@ static int mtk_wdt_set_pretimeout(struct watchdog_device *wdd,
 		reg |= (WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
 	} else if (!timeout && wdd->pretimeout) {
 		wdd->pretimeout = 0;
-		reg &= ~(WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
 	} else {
 		return 0;
 	}
@@ -311,7 +319,7 @@ static int mtk_wdt_set_pretimeout(struct watchdog_device *wdd,
 static irqreturn_t mtk_wdt_isr(int irq, void *arg)
 {
 	struct watchdog_device *wdd = arg;
-
+	
 	watchdog_notify_pretimeout(wdd);
 
 	return IRQ_HANDLED;

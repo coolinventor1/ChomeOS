@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27eb30ec_cc067de8",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1527882
+      },
+      "writtenOn": "2022-08-12T17:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e928e76_d88ae052",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c403545b_0037d581",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-03T22:18:39Z",
       "side": 1,
       "message": "I do not think we should be checking this. Instead we should simply skip creating sysfs attributes when we do not have \"first_ec\" instance.",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bfc415_7a7a7ccb",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1527882
+      },
+      "writtenOn": "2022-08-12T17:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c403545b_0037d581",
       "revId": "986408bd626f781d605d096a28b948e282bef75e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae923259_84ea7bcf",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1527882
+      },
+      "writtenOn": "2022-08-12T17:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fd2f45b_91750a17",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0073d55e_72a91206",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3912514_60b476af",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1527882
+      },
+      "writtenOn": "2022-08-12T17:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0073d55e_72a91206",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48a06459_24b16cca",
@@ -99,6 +171,24 @@
       "writtenOn": "2022-08-03T22:18:39Z",
       "side": 1,
       "message": "This should be put into attribute group and sysfs will take care of creating individual attributes.",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b52ad44_cf87eea4",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2378,
+      "author": {
+        "id": 1527882
+      },
+      "writtenOn": "2022-08-12T17:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48a06459_24b16cca",
       "revId": "986408bd626f781d605d096a28b948e282bef75e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9702910a_2c898218",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2392,
+      "author": {
+        "id": 1527882
+      },
+      "writtenOn": "2022-08-12T17:29:28Z",
+      "side": 1,
+      "message": "It turns out that I can do it by adding the op_regions to the attr group array that I was using anyway, so I went that route.",
+      "parentUuid": "c99e8d0e_770a70b3",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be6e357a_9632d5fe",
@@ -155,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "976d87ea_f3d1550c",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1527882
+      },
+      "writtenOn": "2022-08-12T17:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be6e357a_9632d5fe",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c701039c_581ee3c3",
@@ -168,6 +294,24 @@
       "writtenOn": "2022-08-03T22:18:39Z",
       "side": 1,
       "message": "kasprintf()",
+      "revId": "986408bd626f781d605d096a28b948e282bef75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e71a296_4d03c531",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2394,
+      "author": {
+        "id": 1527882
+      },
+      "writtenOn": "2022-08-12T17:29:28Z",
+      "side": 1,
+      "message": "Changed to not need an extra malloc.",
+      "parentUuid": "c701039c_581ee3c3",
       "revId": "986408bd626f781d605d096a28b948e282bef75e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -230,6 +230,10 @@ acpi_status acpi_hw_clear_gpe(struct acpi_gpe_event_info *gpe_event_info)
 
 	status = acpi_hw_gpe_write(register_bit,
 				   &gpe_register_info->status_address);
+
+	if (gpe_event_info->flags & ACPI_GPE_CAN_WAKE)
+		wake_up(&gpe_register_info->wake_mask_wq);
+
 	return (status);
 }
 

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c800c4c7_63be5484",
+        "filename": "drivers/mfd/intel-lpss-pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-12T17:15:16Z",
+      "side": 1,
+      "message": "This is confusing. If cell \u003d\u003d NULL is an error then I think intel_lpss_assign_cell() should signal this via a negative ret, and if ret is negative then it should not keep cell allocated for the caller to clean up.",
+      "revId": "71c14f2de23bb3638e26f412f332408c79a7b168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040ed6cc_52862fe2",
+        "filename": "drivers/mfd/intel-lpss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-12T17:15:16Z",
+      "side": 1,
+      "message": "Why are we using devm here given we clearly not relying on automatic cleanup on probe failure/unbind?",
+      "revId": "71c14f2de23bb3638e26f412f332408c79a7b168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

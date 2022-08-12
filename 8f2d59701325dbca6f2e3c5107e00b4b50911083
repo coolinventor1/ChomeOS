@@ -218,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36ee13b3_7ed14fad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-08-12T19:26:15Z",
+      "side": 1,
+      "message": "BTW could you update this description: `On native, kernel queue this acpi scan work to a thread, then\nschedule this thread after s2idle resume.` since we now know it\u0027s not exactly the reason (as you said, on native it could work correctly even without this deferring)?",
+      "parentUuid": "7153d868_b2c97789",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05cf657d_56de725f",
         "filename": "drivers/manatee/manatee.c",
         "patchSetId": 1

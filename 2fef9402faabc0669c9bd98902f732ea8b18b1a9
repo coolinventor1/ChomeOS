@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27132c1c_f7e63488",
+        "filename": "drivers/iommu/io-bounce-buffers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-08-12T02:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f75834f_3c38aad6",
+      "revId": "2fef9402faabc0669c9bd98902f732ea8b18b1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdd8883d_b404ac6d",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-10T19:04:10Z",
       "side": 1,
       "message": "For my education - why do we reduce the number of pools?",
+      "revId": "2fef9402faabc0669c9bd98902f732ea8b18b1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0cc863_37b6a3ad",
+        "filename": "drivers/iommu/io-buffer-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-08-12T02:25:46Z",
+      "side": 1,
+      "message": "Previously, the only buffer caching mechanism was the buffer pools. If usage patterns meant that we weren\u0027t able to use the buffer pools, then we\u0027d end up using virtio-iommu like normal and having terrible performance. However, with this change, we start doing buffer caching for all buffers. The fallback buffer cache management isn\u0027t quite as efficient as the buffer pools. However, since it\u0027s only used for large buffers, the overhead isn\u0027t as important.\n\nPreviously the maximum buffer size supported by the pools was 2^8*4096\u003d1MiB. There is a limit to how many pools to use, since the buffer pools reserve IOVA address space. With 8 pools, ~25% of a 4GiB IOVA address space would be reserved w/1024 buffers, which seemed like a reasonable limit. Reducing it to 6 here was somewhat arbitrary, but it seemed less important to handle large DMA buffers through the buffer pools with the fallback buffer caching.",
+      "parentUuid": "fdd8883d_b404ac6d",
       "revId": "2fef9402faabc0669c9bd98902f732ea8b18b1a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

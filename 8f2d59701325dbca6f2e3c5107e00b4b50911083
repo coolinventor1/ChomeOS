@@ -166,6 +166,30 @@
       },
       "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03912bb2_c63acc51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-08-12T00:08:42Z",
+      "side": 1,
+      "message": "Once pci device\u0027s runtime resume in L0 is prior to L1, this should be an issue. Like running lspci in L0 and handling events (PME/HP) in L0.In order to fix this, we could: 1) enable pci runtime PM in L0, this will cause pci device\u0027s PM is managed by both L0 and L1. Maybe vfio-pci driver runtime PM could fix this issue but it conflict with Coordinated PM.https://lore.kernel.org/lkml/20220801124253.11c24d91.alex.williamson@redhat.com/t/ 2) establish a channel which forward host resume request into guest, vpipe maybe could be used here. Anyway fixing this has a long way.",
+      "parentUuid": "388613e6_0de8ae4f",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

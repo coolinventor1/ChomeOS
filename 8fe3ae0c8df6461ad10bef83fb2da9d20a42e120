@@ -16,6 +16,23 @@
       "message": "Discussing with ADL-N team so marking as -1. Will remove this later once patches are finalized",
       "revId": "8fe3ae0c8df6461ad10bef83fb2da9d20a42e120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda96fc6_a9d1a3aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307440
+      },
+      "writtenOn": "2022-08-12T08:43:13Z",
+      "side": 1,
+      "message": "thanks altaf for verifying no regressions in adl-n",
+      "revId": "8fe3ae0c8df6461ad10bef83fb2da9d20a42e120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

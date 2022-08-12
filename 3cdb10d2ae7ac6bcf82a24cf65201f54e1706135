@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95046484_cadfed35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-12T17:08:33Z",
+      "side": 1,
+      "message": "We should normalize configs via \"./chromeos/scripts/kernelconfig olddefconfig\" but we can do that once we land this series.",
+      "revId": "3cdb10d2ae7ac6bcf82a24cf65201f54e1706135",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

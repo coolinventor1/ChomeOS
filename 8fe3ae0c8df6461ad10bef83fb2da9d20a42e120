@@ -50,6 +50,23 @@
       "message": "Adding Daniel for review given the comment about (now resolved) regression to ADL-N",
       "revId": "8fe3ae0c8df6461ad10bef83fb2da9d20a42e120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2b672a_50b64c5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-08-15T20:33:25Z",
+      "side": 1,
+      "message": "LGTM, the only other comment being please also cherrypick any patches that are need in 5.10 also (for Raptorlake)",
+      "revId": "8fe3ae0c8df6461ad10bef83fb2da9d20a42e120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

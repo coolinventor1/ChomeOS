@@ -95,8 +95,7 @@ void hci_devcoredump_reset(struct hci_dev *hdev)
 /* Call with hci_dev_lock only. */
 static void hci_devcoredump_free(struct hci_dev *hdev)
 {
-	if (hdev->dump.head)
-		vfree(hdev->dump.head);
+	vfree(hdev->dump.head);
 
 	hci_devcoredump_reset(hdev);
 }
@@ -174,8 +173,7 @@ static int hci_devcoredump_prepare(struct hci_dev *hdev, u32 dump_size)
 	}
 
 hdr_free:
-	if (dump_hdr)
-		vfree(dump_hdr);
+	vfree(dump_hdr);
 
 	return err;
 }
@@ -297,7 +295,7 @@ void hci_devcoredump_rx(struct work_struct *work)
 
 			bt_dev_info(hdev,
 				    "Devcoredump complete with size %u "
-				    "(expect %u)",
+				    "(expect %zu)",
 				    dump_size, hdev->dump.alloc_size);
 
 			dev_coredumpv(&hdev->dev, hdev->dump.head, dump_size,
@@ -316,7 +314,7 @@ void hci_devcoredump_rx(struct work_struct *work)
 
 			bt_dev_info(hdev,
 				    "Devcoredump aborted with size %u "
-				    "(expect %u)",
+				    "(expect %zu)",
 				    dump_size, hdev->dump.alloc_size);
 
 			/* Emit a devcoredump with the available data */

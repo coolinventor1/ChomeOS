@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05919eb3_83808329",
+        "filename": "drivers/mfd/intel-lpss-pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-08-15T10:06:54Z",
+      "side": 1,
+      "message": "will change to only evaluating ret, cell should always be NULL in case of an error",
+      "parentUuid": "c800c4c7_63be5484",
+      "revId": "71c14f2de23bb3638e26f412f332408c79a7b168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "040ed6cc_52862fe2",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-12T17:15:16Z",
       "side": 1,
       "message": "Why are we using devm here given we clearly not relying on automatic cleanup on probe failure/unbind?",
+      "revId": "71c14f2de23bb3638e26f412f332408c79a7b168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca58404_a8868f4d",
+        "filename": "drivers/mfd/intel-lpss.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-08-15T10:06:54Z",
+      "side": 1,
+      "message": "will change to `ioremap_uc`",
+      "parentUuid": "040ed6cc_52862fe2",
       "revId": "71c14f2de23bb3638e26f412f332408c79a7b168",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

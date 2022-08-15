@@ -52,6 +52,24 @@
       "parentUuid": "b8910421_332119e7",
       "revId": "6658a07e948a53e3f438040a6025cf1900eb0e5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a47a2d_3cf99101",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-08-15T08:44:55Z",
+      "side": 1,
+      "message": "So put these into a complete message:\n\nThis power on sequence is a workaround for the hardware flaw in some chip that SPI Clock output glitch and cause internal MPU unable to read firmware correctly. The sequence is suggested in ps8640 datasheet.\n\nDoes this look good to you?",
+      "parentUuid": "d1416f9f_0fbf1468",
+      "revId": "6658a07e948a53e3f438040a6025cf1900eb0e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

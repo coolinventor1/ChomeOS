@@ -33,6 +33,23 @@
       "message": "defer to light for kernel patch.",
       "revId": "fbe8456d31c956107dcf6aa2a4701c401fa6aa70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b22b6c7_a0b497e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1537632
+      },
+      "writtenOn": "2022-08-15T07:36:46Z",
+      "side": 1,
+      "message": "Same as we applied.",
+      "revId": "fbe8456d31c956107dcf6aa2a4701c401fa6aa70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

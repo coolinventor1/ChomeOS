@@ -240,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "963c3c5d_dd48a67e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-08-15T07:11:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36ee13b3_7ed14fad",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05cf657d_56de725f",
@@ -257,6 +281,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af65b8c6_23c156e6",
+        "filename": "drivers/manatee/manatee.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-08-15T07:11:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "05cf657d_56de725f",
+      "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9577a0d_ce39aed0",
@@ -270,6 +312,24 @@
       "writtenOn": "2022-08-12T18:19:29Z",
       "side": 1,
       "message": "nit: It would be nice to split this patch into 2: the 1st patch adds this support for notifiers in drivers/manatee/manatee.c, the 2nd patch uses them in drivers/acpi/osl.c.",
+      "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a53da757_02c8a1b2",
+        "filename": "drivers/manatee/manatee.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-08-15T07:11:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f9577a0d_ce39aed0",
       "revId": "8f2d59701325dbca6f2e3c5107e00b4b50911083",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -128,6 +128,109 @@ ssize_t usb_show_dynids(struct usb_dynids *dynids, char *buf)
 }
 EXPORT_SYMBOL_GPL(usb_show_dynids);
 
+ssize_t usb_show_id_table(const struct usb_device_id *ids, char *buf)
+{
+	const struct usb_device_id *id = ids;
+	size_t count = 0;
+
+	for (; id->match_flags; id++) {
+		if ((id->match_flags & USB_DEVICE_ID_MATCH_VENDOR) != 0)
+			count += scnprintf(
+				&buf[count], PAGE_SIZE - count, "usb:v%04X",
+				le16_to_cpu(id->idVendor));
+		else
+			count += scnprintf(&buf[count], PAGE_SIZE - count,
+					   "usb:v*");
+
+		if ((id->match_flags & USB_DEVICE_ID_MATCH_PRODUCT) != 0)
+			count += scnprintf(
+				&buf[count], PAGE_SIZE - count, "p%04X",
+				le16_to_cpu(id->idProduct));
+		else
+			count += scnprintf(&buf[count], PAGE_SIZE - count,
+					   "p*");
+
+		if ((id->match_flags & USB_DEVICE_ID_MATCH_DEV_HI) != 0)
+			count += scnprintf(
+				&buf[count], PAGE_SIZE - count, "d%04X-%04X",
+				le16_to_cpu(id->bcdDevice_lo),
+				le16_to_cpu(id->bcdDevice_hi));
+		else if ((id->match_flags & USB_DEVICE_ID_MATCH_DEV_LO) != 0) {
+			count += scnprintf(
+				&buf[count], PAGE_SIZE - count, "d%04X",
+				le16_to_cpu(id->bcdDevice_lo));
+		} else
+			count += scnprintf(&buf[count], PAGE_SIZE - count,
+					   "d*");
+
+		if ((id->match_flags & USB_DEVICE_ID_MATCH_DEV_CLASS) != 0)
+			count += scnprintf(
+				&buf[count], PAGE_SIZE - count, "dc%02X",
+				id->bDeviceClass);
+		else
+			count += scnprintf(&buf[count], PAGE_SIZE - count,
+					   "dc*");
+
+		if ((id->match_flags & USB_DEVICE_ID_MATCH_DEV_SUBCLASS) != 0)
+			count += scnprintf(
+				&buf[count], PAGE_SIZE - count, "dsc%02X",
+				id->bDeviceSubClass);
+		else
+			count += scnprintf(&buf[count], PAGE_SIZE - count,
+					   "dsc*");
+
+		if ((id->match_flags & USB_DEVICE_ID_MATCH_DEV_PROTOCOL) != 0)
+			count += scnprintf(
+				&buf[count], PAGE_SIZE - count, "dp%02X",
+				id->bDeviceProtocol);
+		else
+			count += scnprintf(&buf[count], PAGE_SIZE - count,
+					   "dp*");
+
+		if ((id->match_flags & USB_DEVICE_ID_MATCH_INT_CLASS) != 0)
+			count += scnprintf(
+				&buf[count], PAGE_SIZE - count, "ic%02X",
+				id->bInterfaceClass);
+		else
+			count += scnprintf(&buf[count], PAGE_SIZE - count,
+					   "ic*");
+
+		if ((id->match_flags & USB_DEVICE_ID_MATCH_INT_SUBCLASS) != 0)
+			count += scnprintf(
+				&buf[count], PAGE_SIZE - count, "isc%02X",
+				id->bInterfaceSubClass);
+		else
+			count += scnprintf(&buf[count], PAGE_SIZE - count,
+					   "isc*");
+
+		if ((id->match_flags & USB_DEVICE_ID_MATCH_INT_PROTOCOL) != 0)
+			count += scnprintf(
+				&buf[count], PAGE_SIZE - count, "ip%02X",
+				id->bInterfaceProtocol);
+		else
+			count += scnprintf(&buf[count], PAGE_SIZE - count,
+					   "ip*");
+
+		if ((id->match_flags & USB_DEVICE_ID_MATCH_INT_NUMBER) != 0)
+			count += scnprintf(
+				&buf[count], PAGE_SIZE - count, "in%02X\n",
+				id->bInterfaceNumber);
+		else
+			count += scnprintf(&buf[count], PAGE_SIZE - count,
+					   "in*\n");
+	}
+	return count;
+}
+EXPORT_SYMBOL_GPL(usb_show_id_table);
+
+static ssize_t modalias_show(struct device_driver *driver, char *buf)
+{
+	struct usb_driver *usb_drv = to_usb_driver(driver);
+
+	return usb_show_id_table(usb_drv->id_table, buf);
+}
+static DRIVER_ATTR_RO(modalias);
+
 static ssize_t new_id_show(struct device_driver *driver, char *buf)
 {
 	struct usb_driver *usb_drv = to_usb_driver(driver);
@@ -180,6 +283,28 @@ static ssize_t remove_id_show(struct device_driver *driver, char *buf)
 	return new_id_show(driver, buf);
 }
 static DRIVER_ATTR_RW(remove_id);
+
+static int usb_create_modalias_files(struct usb_driver *usb_drv)
+{
+	int error = 0;
+
+	if (!usb_drv->id_table)
+		goto exit;
+
+	error = driver_create_file(&usb_drv->drvwrap.driver,
+				   &driver_attr_modalias);
+exit:
+	return error;
+}
+
+static void usb_remove_modalias_files(struct usb_driver *usb_drv)
+{
+	if (!usb_drv->id_table)
+		return;
+
+	driver_remove_file(&usb_drv->drvwrap.driver,
+			&driver_attr_modalias);
+}
 
 static int usb_create_newid_files(struct usb_driver *usb_drv)
 {
@@ -1063,6 +1188,10 @@ int usb_register_driver(struct usb_driver *new_driver, struct module *owner,
 	if (retval)
 		goto out;
 
+	retval = usb_create_modalias_files(new_driver);
+	if (retval)
+		goto out_newid;
+
 	retval = usb_create_newid_files(new_driver);
 	if (retval)
 		goto out_newid;
@@ -1099,6 +1228,7 @@ void usb_deregister(struct usb_driver *driver)
 			usbcore_name, driver->name);
 
 	usb_remove_newid_files(driver);
+	usb_remove_modalias_files(driver);
 	driver_unregister(&driver->drvwrap.driver);
 	usb_free_dynids(driver);
 }

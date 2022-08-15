@@ -16,6 +16,23 @@
       "message": "We would need Eric to press V+1 after he tested these.",
       "revId": "fbe8456d31c956107dcf6aa2a4701c401fa6aa70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e79b59_1eeadee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1537632
+      },
+      "writtenOn": "2022-08-15T07:32:32Z",
+      "side": 1,
+      "message": "defer to light for kernel patch.",
+      "revId": "fbe8456d31c956107dcf6aa2a4701c401fa6aa70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

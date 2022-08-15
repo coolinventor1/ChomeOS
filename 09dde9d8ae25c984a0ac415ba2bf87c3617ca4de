@@ -46,6 +46,30 @@
       },
       "revId": "09dde9d8ae25c984a0ac415ba2bf87c3617ca4de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e1b4fb_46974cc1",
+        "filename": "chromeos/config/manatee/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2022-08-15T23:48:47Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "8094d765_6614ca04",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "09dde9d8ae25c984a0ac415ba2bf87c3617ca4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

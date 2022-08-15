@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d01a574_f5e70fe4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-15T03:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b75dc1_e8ddd056",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "0aa8f5ba8abce9a51b9f7d9a6c5da4b0dbd7e316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dc6ffac_08397208",
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3138020_b6f5e066",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-15T03:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dc6ffac_08397208",
+      "range": {
+        "startLine": 70,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "0aa8f5ba8abce9a51b9f7d9a6c5da4b0dbd7e316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aacf44b6_4497c55e",
@@ -83,6 +131,30 @@
       "writtenOn": "2022-08-15T02:01:48Z",
       "side": 1,
       "message": "This can move to line#79.",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "0aa8f5ba8abce9a51b9f7d9a6c5da4b0dbd7e316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f77573_698ec838",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-15T03:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aacf44b6_4497c55e",
       "range": {
         "startLine": 82,
         "startChar": 12,
@@ -127,6 +199,30 @@
         "id": 1507060
       },
       "writtenOn": "2022-08-15T02:31:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2779e933_1b97c1c9",
+      "range": {
+        "startLine": 105,
+        "startChar": 26,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "0aa8f5ba8abce9a51b9f7d9a6c5da4b0dbd7e316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f290f8_08b1b7a3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-15T03:00:04Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "2779e933_1b97c1c9",

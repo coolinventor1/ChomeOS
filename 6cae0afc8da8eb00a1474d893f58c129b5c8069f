@@ -16,6 +16,24 @@
       "message": "Please fix the sof_realtek_common.c and sof_rt5682.c as mentioned in automated message from Sean Paul.\n",
       "revId": "6cae0afc8da8eb00a1474d893f58c129b5c8069f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85a0bbd_c0c9305c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1542697
+      },
+      "writtenOn": "2022-08-15T07:09:14Z",
+      "side": 1,
+      "message": "Hi Brent,\n\nWe hope kernel 5.4 support jsl_rt5682_rt1019 and we don\u0027t need ADL platform from original patch. So, we remove soc-acpi-intel-adl-match.c and relevant ADL content in sof_rt5682.c.\n\nHere is another CL which we put to support jsl board.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3805197/8",
+      "parentUuid": "1cb27b71_ffa4fd38",
+      "revId": "6cae0afc8da8eb00a1474d893f58c129b5c8069f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

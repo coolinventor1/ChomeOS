@@ -22,6 +22,30 @@
       },
       "revId": "1e5c4a0b501283f03560ad26d0273f14f2902677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e861d4ad_ae613c67",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-08-15T15:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d97dda0_5eadc80b",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 21
+      },
+      "revId": "1e5c4a0b501283f03560ad26d0273f14f2902677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec543515_eaeba288",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-08-15T16:23:03Z",
+      "side": 1,
+      "message": "Don\u0027t you need chromium:\u003cCL number\u003e as the format ?",
+      "revId": "141e53e5926d78f808dcb35a2852c47d1f158e37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

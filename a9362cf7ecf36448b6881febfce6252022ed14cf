@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c513263a_c245c5e9",
+        "filename": "drivers/gpu/drm/mediatek/Makefile",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2022-08-15T02:31:09Z",
+      "side": 1,
+      "message": "no need this, this is for debug.",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "a9362cf7ecf36448b6881febfce6252022ed14cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a31690_75a174bd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 3245,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2022-08-15T02:01:48Z",
+      "side": 1,
+      "message": "modification of dts should be separated to another patch.",
+      "range": {
+        "startLine": 3245,
+        "startChar": 0,
+        "endLine": 3245,
+        "endChar": 45
+      },
+      "revId": "0aa8f5ba8abce9a51b9f7d9a6c5da4b0dbd7e316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b75dc1_e8ddd056",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2022-08-15T02:01:48Z",
+      "side": 1,
+      "message": "this should move to line#22 after DISP_GAMMA_CFG.",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "0aa8f5ba8abce9a51b9f7d9a6c5da4b0dbd7e316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc6ffac_08397208",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2022-08-15T02:01:48Z",
+      "side": 1,
+      "message": "This should set with GAMMA_LUT_EN together.",
+      "range": {
+        "startLine": 70,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "0aa8f5ba8abce9a51b9f7d9a6c5da4b0dbd7e316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacf44b6_4497c55e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2022-08-15T02:01:48Z",
+      "side": 1,
+      "message": "This can move to line#79.",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "0aa8f5ba8abce9a51b9f7d9a6c5da4b0dbd7e316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2779e933_1b97c1c9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_gamma.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2022-08-15T02:01:48Z",
+      "side": 1,
+      "message": "no need this 1 space between \u0027(\u0027 and \u0027)\u0027.\nso as below line #107, #109, #113, #114, #115.",
+      "range": {
+        "startLine": 105,
+        "startChar": 26,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "0aa8f5ba8abce9a51b9f7d9a6c5da4b0dbd7e316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1629,6 +1629,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1af924f_69b88be4",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_merge.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-15T03:00:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64058773_42ac755d",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 0
+      },
+      "revId": "e7c6ecbec539fe88ffbfdcdd1ef611f88254da69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abdb6c0c_75d72e08",
@@ -1642,6 +1666,30 @@
       "writtenOn": "2022-08-09T01:15:52Z",
       "side": 1,
       "message": "Please rollback the modification of this file.",
+      "range": {
+        "startLine": 443,
+        "startChar": 0,
+        "endLine": 443,
+        "endChar": 0
+      },
+      "revId": "e7c6ecbec539fe88ffbfdcdd1ef611f88254da69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f75eef_1745550f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-15T03:00:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abdb6c0c_75d72e08",
       "range": {
         "startLine": 443,
         "startChar": 0,
@@ -1925,6 +1973,30 @@
       "writtenOn": "2022-08-09T01:15:52Z",
       "side": 1,
       "message": "Please rollback the modification of this file.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "revId": "e7c6ecbec539fe88ffbfdcdd1ef611f88254da69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b60c5a7_95086931",
+        "filename": "drivers/mailbox/mtk-cmdq-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-15T03:00:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af0bbdb4_257313b5",
       "range": {
         "startLine": 133,
         "startChar": 0,

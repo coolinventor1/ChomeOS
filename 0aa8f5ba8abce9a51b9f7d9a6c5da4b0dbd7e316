@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5386cfc_29bfdbdf",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 3245,
+      "author": {
+        "id": 1551601
+      },
+      "writtenOn": "2022-08-15T03:00:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36a31690_75a174bd",
+      "range": {
+        "startLine": 3245,
+        "startChar": 0,
+        "endLine": 3245,
+        "endChar": 45
+      },
+      "revId": "0aa8f5ba8abce9a51b9f7d9a6c5da4b0dbd7e316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5b75dc1_e8ddd056",

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2501e536_47d58e7c",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-08-16T04:20:20Z",
+      "side": 1,
+      "message": "I\u0027d prefer we take the `data-lanes` approach and combine \"lanes\" or \"wires\" into the graph endpoint as much as possible. So if this is a DP bridge, it can have at most four (possibly 3) endpoints for each DP lane going to 4 (or 3) DP connectors.  Or it can have two endpoints for two usb-c-connectors, or one endpoint for one usb-c-connector. \n\nThe endpoint\u0027s `reg` property tells us which physical lane it starts at. I think in DP spec they\u0027re numbered starting from 1. In the case of single DP lane, it is the single DP lane number. In the case of more than one DP lane, it\u0027s the first DP lane. In the case of USB the `reg` value will probably be 1 or 3 to indicate the first or third DP lane.\n\nThe `data-lanes` property can represent the TX or RX pairs or DP lanes and be numbered starting at 0 or 1, it can be added to the `reg` property to find the physical lane. Once we have that we don\u0027t have to make any more endpoints than we already have in the usb-c-connector binding. The `data-lanes` property can tell us if the connection between this chip and the other side of the endpoint has lanes swizzled. Finally, `data-lanes` can be optional if it isn\u0027t different from the default mapping of one-to-one, but in the case of USB it will be required to understand if all four DP lanes are wired or only two DP lanes are.",
+      "parentUuid": "37f537fa_715f6565",
+      "range": {
+        "startLine": 198,
+        "startChar": 18,
+        "endLine": 205,
+        "endChar": 22
+      },
+      "revId": "9d3c0193f3ecf52edfa931ce8874f4c4c3722553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7b8638c_c7b3d941",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 3

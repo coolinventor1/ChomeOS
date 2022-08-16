@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d91c8e24_57752c29",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-08-16T22:14:58Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of overloading what an endpoint can represent based on what the data-lane property is; having each endpoint refer to each pin / data lane eliminates this ambiguity (whether there is a DP panel or Type-C connector on the other size doesn\u0027t matter then). We are sort of describing this anyway even with the data lanes (so there is no issue with overspecification).\n\n\u003e The  data-lanes  property can tell us if the connection between this chip and the other side of the endpoint has lanes swizzled\n\nI don\u0027t see a practical reason why this \"swizzling\" information is required; the cross-point bridge just needs to know that certain pins are routed to the same connector.\nIn any case, this \"swizzling\" information can be derived by inspecting the remote endpoints\u0027 reg, if it is required.",
+      "parentUuid": "dc92aabf_9a58e3fd",
+      "range": {
+        "startLine": 198,
+        "startChar": 18,
+        "endLine": 205,
+        "endChar": 22
+      },
+      "revId": "9d3c0193f3ecf52edfa931ce8874f4c4c3722553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7b8638c_c7b3d941",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 3

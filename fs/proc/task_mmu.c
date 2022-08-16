@@ -2132,6 +2132,10 @@ regular_page:
 
 		VM_BUG_ON_PAGE(PageTransCompound(page), page);
 
+		/*
+		 * Because we cleared PG_lru in page_io when BLK_STS_TOO_BIG
+		 * was returned we don't need to do anything further.
+		 */
 		if (!PageLRU(page))
 			continue;
 

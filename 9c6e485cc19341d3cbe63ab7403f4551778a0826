@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f212ea6_b25194d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-08-16T20:02:35Z",
+      "side": 1,
+      "message": "Could we add this to a more parent .conf (which affects all chromebooks) so we don\u0027t forget it in the future?",
+      "revId": "9c6e485cc19341d3cbe63ab7403f4551778a0826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

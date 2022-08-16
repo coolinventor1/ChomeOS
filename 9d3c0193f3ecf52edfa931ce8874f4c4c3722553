@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f749a187_acee9b46",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-08-16T18:24:08Z",
+      "side": 1,
+      "message": "Ah I forgot that there\u0027s already an output port for the display out. I don\u0027t see much benefit from the reg property numbering besides having `data-lanes` be optional. Using `data-lanes` and having the number represent the number of lanes that are \"bundled\" sounds better. Then the reg property is largely useless and only exists to differentiate the enpoints, although having the reg property will help to constrain the possible values for `data-lanes`, so maybe it is still useful?",
+      "parentUuid": "2e7d188b_1aebe0eb",
+      "range": {
+        "startLine": 198,
+        "startChar": 18,
+        "endLine": 205,
+        "endChar": 22
+      },
+      "revId": "9d3c0193f3ecf52edfa931ce8874f4c4c3722553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7b8638c_c7b3d941",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 3

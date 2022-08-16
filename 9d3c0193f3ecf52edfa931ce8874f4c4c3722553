@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "455d48e8_849390ce",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-08-16T18:34:39Z",
+      "side": 1,
+      "message": "I think you can add a conditional to check that `mode-switch` is present only if reg is `0` or `2`",
+      "range": {
+        "startLine": 141,
+        "startChar": 14,
+        "endLine": 143,
+        "endChar": 79
+      },
+      "revId": "9d3c0193f3ecf52edfa931ce8874f4c4c3722553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37f537fa_715f6565",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 3
@@ -98,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc92aabf_9a58e3fd",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-08-16T18:34:39Z",
+      "side": 1,
+      "message": "\u003e Why don\u0027t we need this if the binding specified that endpoint@0 is SSRX1?\n\nIs there an actual hardware which uses these specific bindings? i.e dp0 is on SSRX2 and dp1 is on SSTX2 ?\n\nIf so, then that\u0027s fine. I just wasn\u0027t sure how many DP lanes does the current (before this patch series) port@1 endpoint assume (is it 1 or 2).",
+      "parentUuid": "f749a187_acee9b46",
+      "range": {
+        "startLine": 198,
+        "startChar": 18,
+        "endLine": 205,
+        "endChar": 22
+      },
+      "revId": "9d3c0193f3ecf52edfa931ce8874f4c4c3722553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7b8638c_c7b3d941",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 3
@@ -133,6 +180,30 @@
       "side": 1,
       "message": "Yes. Corsola has a similar pin routing that connects the SSTRX2 pair to the panel.",
       "parentUuid": "a7b8638c_c7b3d941",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 22
+      },
+      "revId": "9d3c0193f3ecf52edfa931ce8874f4c4c3722553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4846c00_3e96ca36",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-08-16T18:34:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e81adf1c_bfa0ed6c",
       "range": {
         "startLine": 215,
         "startChar": 0,

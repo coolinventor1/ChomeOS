@@ -49,7 +49,7 @@ Package-related topology information in the kernel:
 
   - topology_num_threads_per_package()
 
-    The number of threads in a package.
+    The maximum possible number of cores in a package.
 
   - topology_num_cores_per_package()
 

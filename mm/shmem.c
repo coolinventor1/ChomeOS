@@ -1348,6 +1348,7 @@ static int shmem_writepage(struct page *page, struct writeback_control *wbc)
 	struct inode *inode;
 	swp_entry_t swap;
 	pgoff_t index;
+	int ret;
 
 	/*
 	 * If /sys/kernel/mm/transparent_hugepage/shmem_enabled is "always" or
@@ -1445,8 +1446,8 @@ static int shmem_writepage(struct page *page, struct writeback_control *wbc)
 
 		mutex_unlock(&shmem_swaplist_mutex);
 		BUG_ON(page_mapped(page));
-		swap_writepage(page, wbc);
-		return 0;
+		ret = swap_writepage(page, wbc);
+		return ret == -E2BIG ? AOP_WRITEPAGE_ACTIVATE : 0;
 	}
 
 	mutex_unlock(&shmem_swaplist_mutex);

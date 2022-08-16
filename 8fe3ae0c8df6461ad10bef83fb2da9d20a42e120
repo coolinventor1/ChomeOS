@@ -67,6 +67,23 @@
       "message": "LGTM, the only other comment being please also cherrypick any patches that are need in 5.10 also (for Raptorlake)",
       "revId": "8fe3ae0c8df6461ad10bef83fb2da9d20a42e120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c3a123_a0318af0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2022-08-16T02:56:55Z",
+      "side": 1,
+      "message": "Ed, Subrata: FYI here on some upstream Intel patches being backported to chromeos-5.15 that affect kernel interfaces for SPI-NOR.\n\nPTAL",
+      "revId": "8fe3ae0c8df6461ad10bef83fb2da9d20a42e120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

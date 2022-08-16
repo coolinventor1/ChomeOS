@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e7d188b_1aebe0eb",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-08-16T07:35:18Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t think these need to be changed or modified more than necessary (i.e not needed to add more endpoints).\nWhy don\u0027t we need this if the binding specified that endpoint@0 is SSRX1?\n----\nre Stephen\u0027s comment:\nDo you mean that the `reg` property is the start number of the output lanes, and the `data-lanes` is the offset(s) to be added to the `reg` property? i.e., the panel node would become: \n```\n                mipi2dp_bridge_out: port@1 {\n                    reg \u003d \u003c1\u003e;\n                    anx7625_out_tx0: endpoint@2 {\n                        reg \u003d \u003c2\u003e;\n                        data-lanes \u003d \u003c0 1\u003e;\n                        remote-endpoint \u003d \u003c\u0026panel_in_ep0\u003e;\n                    };\n                };\n```\nIs this approach better than simply use `data-lanes \u003d \u003c2 3\u003e;` to represent the corresponding data lanes?",
+      "parentUuid": "2501e536_47d58e7c",
+      "range": {
+        "startLine": 198,
+        "startChar": 18,
+        "endLine": 205,
+        "endChar": 22
+      },
+      "revId": "9d3c0193f3ecf52edfa931ce8874f4c4c3722553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7b8638c_c7b3d941",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 3
@@ -61,6 +85,30 @@
       "writtenOn": "2022-08-15T19:33:53Z",
       "side": 1,
       "message": "Does this reflect the actual pin routing on a piece of hardware (like corsola etc.) ?",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 22
+      },
+      "revId": "9d3c0193f3ecf52edfa931ce8874f4c4c3722553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81adf1c_bfa0ed6c",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-08-16T07:35:18Z",
+      "side": 1,
+      "message": "Yes. Corsola has a similar pin routing that connects the SSTRX2 pair to the panel.",
+      "parentUuid": "a7b8638c_c7b3d941",
       "range": {
         "startLine": 215,
         "startChar": 0,

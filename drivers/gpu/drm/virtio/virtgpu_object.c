@@ -167,9 +167,15 @@ static int virtio_gpu_object_shmem_init(struct virtio_gpu_device *vgdev,
 	 * since virtio_gpu doesn't support dma-buf import from other devices.
 	 */
 	shmem->pages = drm_gem_shmem_get_sg_table(&bo->base);
+<<<<<<< HEAD   (fe99ae CHROMIUM: config: Add CONFIG_HID_GOOGLE_HAMMER to qualcomm f)
 	if (!shmem->pages) {
 		drm_gem_shmem_unpin(&bo->base);
 		return -EINVAL;
+=======
+	if (IS_ERR(shmem->pages)) {
+		drm_gem_shmem_unpin(&bo->base);
+		return PTR_ERR(shmem->pages);
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 	}
 
 	if (use_dma_api) {

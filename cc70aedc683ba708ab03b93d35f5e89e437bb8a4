@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a649a82_62c16db1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-08-17T19:30:03Z",
+      "side": 1,
+      "message": "cherry-picked line should be the first line after the original patch and should contain the FULL sha. Much like if you used git cherry-pick -x",
+      "revId": "cc70aedc683ba708ab03b93d35f5e89e437bb8a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

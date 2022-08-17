@@ -26,7 +26,10 @@
  * @plane_fetch_bw: calculated BW per plane
  * @plane_clk: calculated clk per plane
  * @needs_dirtyfb: whether attached CRTC needs pixel data explicitly flushed
+<<<<<<< HEAD   (fe99ae CHROMIUM: config: Add CONFIG_HID_GOOGLE_HAMMER to qualcomm f)
  * @rotation: simplified drm rotation hint
+=======
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
  */
 struct dpu_plane_state {
 	struct drm_plane_state base;
@@ -41,7 +44,10 @@ struct dpu_plane_state {
 	u64 plane_clk;
 
 	bool needs_dirtyfb;
+<<<<<<< HEAD   (fe99ae CHROMIUM: config: Add CONFIG_HID_GOOGLE_HAMMER to qualcomm f)
 	unsigned int rotation;
+=======
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 };
 
 /**

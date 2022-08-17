@@ -107,6 +107,9 @@ struct media_device_ops {
  * @req_queue_mutex: Serialise the MEDIA_REQUEST_IOC_QUEUE ioctl w.r.t.
  *		     other operations that stop or start streaming.
  * @request_id: Used to generate unique request IDs
+ * @uses_fh: If this media device uses fh
+ * @fhs: list of struct media_fh
+ * @fh_lock: spinlock_t to protect fh list
  *
  * This structure represents an abstract high-level media device. It allows easy
  * access to entities and provides basic media device-level support. The
@@ -180,6 +183,10 @@ struct media_device {
 
 	struct mutex req_queue_mutex;
 	atomic_t request_id;
+
+	bool uses_fh;
+	struct list_head fhs;
+	spinlock_t fh_lock;
 };
 
 /* We don't need to include usb.h here */

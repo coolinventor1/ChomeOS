@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1565db9b_a5d9dcb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-17T23:29:50Z",
+      "side": 1,
+      "message": "The only difference between this and the v5.10/v5.15 pick is that in 5.4 we actually used to check the error code and we didn\u0027t on the other two branches. In any case, looks fine to me.",
+      "revId": "942e81c793415013560f12ffda6121239a60d12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

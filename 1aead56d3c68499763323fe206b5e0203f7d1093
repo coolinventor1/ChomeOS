@@ -16,6 +16,23 @@
       "message": "$TEST works for me on Dru and Dumo (no change), and lab DruWL (now picks INX)\n\nwill send upstream, pending perhaps some verification that the display is actually working",
       "revId": "1aead56d3c68499763323fe206b5e0203f7d1093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b882ded_bd9abe8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-08-17T04:56:44Z",
+      "side": 1,
+      "message": "LGTM, although I have no devices to test this on.",
+      "revId": "1aead56d3c68499763323fe206b5e0203f7d1093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

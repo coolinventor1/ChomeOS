@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d2deee7_94d56bbd",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-08-17T03:32:42Z",
+      "side": 1,
+      "message": "\u003e Is there an actual hardware which uses these specific bindings? i.e dp0 is on SSRX2 and dp1 is on SSTX2 ?\nThe two endpoints here are routed to the same panel. Maybe my naming was too confusing?\n\n\u003e I\u0027m not a fan of overloading what an endpoint can represent based on what the data-lane property is; having each endpoint refer to each pin / data lane eliminates this ambiguity (whether there is a DP panel or Type-C connector on the other size doesn\u0027t matter then). We are sort of describing this anyway even with the data lanes (so there is no issue with overspecification).\n\nUsing `data-lanes` instead of having two endpoints connect to the same connector feels cleaner to me. But I don\u0027t know which approach makes more sense and is more likely be favored by the maintainers.\n\n\u003e I don\u0027t see a practical reason why this \"swizzling\" information is required; the cross-point bridge just needs to know that certain pins are routed to the same connector.\nIn any case, this \"swizzling\" information can be derived by inspecting the remote endpoints\u0027 reg, if it is required.\n\nCould you explain that what \"swizzling\" is on the output pins?",
+      "parentUuid": "d91c8e24_57752c29",
+      "range": {
+        "startLine": 198,
+        "startChar": 18,
+        "endLine": 205,
+        "endChar": 22
+      },
+      "revId": "9d3c0193f3ecf52edfa931ce8874f4c4c3722553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7b8638c_c7b3d941",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 3

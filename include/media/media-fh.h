@@ -14,10 +14,12 @@
  *
  * @list: a list of all media fhs for a media device
  * @mdev: pointer to &struct media_device
+ * @ctx: pointer to &struct media_ctx
  */
 struct media_fh {
 	struct list_head list;
 	struct media_device *mdev;
+	struct media_ctx *ctx;
 };
 
 /**

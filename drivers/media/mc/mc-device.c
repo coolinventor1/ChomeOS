@@ -435,8 +435,8 @@ static const struct media_ioctl_info ioctl_info[] = {
 	MEDIA_IOC(REQUEST_ALLOC, media_device_request_alloc, 0),
 };
 
-static long media_device_ioctl(struct file *filp, unsigned int cmd,
-			       unsigned long __arg)
+long media_device_ioctl(struct file *filp, unsigned int cmd,
+			unsigned long __arg)
 {
 	struct media_devnode *devnode = media_devnode_data(filp);
 	struct media_device *dev = devnode->media_dev;

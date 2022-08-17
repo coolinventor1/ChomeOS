@@ -249,6 +249,17 @@ void media_device_init(struct media_device *mdev);
 void media_device_cleanup(struct media_device *mdev);
 
 /**
+ * media_device_ioctl() - Handles a media device ioctl.
+ *
+ * @filp: Pointer to struct &file.
+ * @cmd: Ioctl name.
+ * @__arg: Ioctl argument.
+ *
+ */
+long media_device_ioctl(struct file *filp, unsigned int cmd,
+			unsigned long __arg);
+
+/**
  * __media_device_register() - Registers a media device element
  *
  * @mdev:	pointer to struct &media_device

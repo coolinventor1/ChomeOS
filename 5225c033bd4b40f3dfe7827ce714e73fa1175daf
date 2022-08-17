@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11fa049a_d769bb45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-17T02:55:34Z",
+      "side": 1,
+      "message": "\u003e TEST\u003dSanity checked basic camera functions\n\nMore descriptive TEST please.",
+      "revId": "5225c033bd4b40f3dfe7827ce714e73fa1175daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

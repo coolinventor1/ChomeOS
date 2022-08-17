@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 
 mc-objs	:= mc-device.o mc-devnode.o mc-entity.o \
-	   mc-request.o mc-fh.o
+	   mc-request.o mc-fh.o mc-ctx.o
 
 ifneq ($(CONFIG_USB),)
 	mc-objs += mc-dev-allocator.o

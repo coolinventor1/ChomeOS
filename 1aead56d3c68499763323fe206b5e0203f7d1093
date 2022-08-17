@@ -33,6 +33,24 @@
       "message": "LGTM, although I have no devices to test this on.",
       "revId": "1aead56d3c68499763323fe206b5e0203f7d1093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f84879f_89d08d99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-08-17T19:48:44Z",
+      "side": 1,
+      "message": "I got some DruWL devices, so we\u0027re good on verification",
+      "parentUuid": "9b882ded_bd9abe8e",
+      "revId": "1aead56d3c68499763323fe206b5e0203f7d1093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

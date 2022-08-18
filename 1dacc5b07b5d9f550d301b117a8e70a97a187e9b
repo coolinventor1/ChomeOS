@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3269125c_ef30cc6a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-krabby.dts",
+        "patchSetId": 164
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141739
+      },
+      "writtenOn": "2022-08-18T08:14:05Z",
+      "side": 1,
+      "message": "Krabby",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "1dacc5b07b5d9f550d301b117a8e70a97a187e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

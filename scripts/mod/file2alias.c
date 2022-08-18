@@ -168,7 +168,8 @@ static void device_id_check(const char *modname, const char *device_id,
 static void do_usb_entry(void *symval,
 			 unsigned int bcdDevice_initial, int bcdDevice_initial_digits,
 			 unsigned char range_lo, unsigned char range_hi,
-			 unsigned char max, struct module *mod)
+			 unsigned char max, struct module *mod,
+			 const char *modname)
 {
 	char alias[500];
 	DEF_FIELD(symval, usb_device_id, match_flags);
@@ -231,6 +232,8 @@ static void do_usb_entry(void *symval,
 	add_wildcard(alias);
 	buf_printf(&mod->dev_table_buf,
 		   "MODULE_ALIAS(\"%s\");\n", alias);
+	buf_printf(&mod->modalias_buf,
+		   "alias %s %s\n", alias, modname);
 }
 
 /* Handles increment/decrement of BCD formatted integers */
@@ -272,7 +275,8 @@ static unsigned int incbcd(unsigned int *bcd,
 	return init;
 }
 
-static void do_usb_entry_multi(void *symval, struct module *mod)
+static void do_usb_entry_multi(void *symval, struct module *mod,
+			       const char *modname)
 {
 	unsigned int devlo, devhi;
 	unsigned char chi, clo, max;
@@ -319,7 +323,8 @@ static void do_usb_entry_multi(void *symval, struct module *mod)
 		devhi >>= 4;
 
 		if (devlo == devhi || !ndigits) {
-			do_usb_entry(symval, devlo, ndigits, clo, chi, max, mod);
+			do_usb_entry(symval, devlo, ndigits, clo, chi, max,
+				     mod, modname);
 			break;
 		}
 
@@ -327,18 +332,18 @@ static void do_usb_entry_multi(void *symval, struct module *mod)
 			do_usb_entry(symval,
 				     incbcd(&devlo, 1, max,
 					    sizeof(bcdDevice_lo) * 2),
-				     ndigits, clo, max, max, mod);
+				     ndigits, clo, max, max, mod, modname);
 
 		if (chi < max)
 			do_usb_entry(symval,
 				     incbcd(&devhi, -1, max,
 					    sizeof(bcdDevice_lo) * 2),
-				     ndigits, 0x0, chi, max, mod);
+				     ndigits, 0x0, chi, max, mod, modname);
 	}
 }
 
 static void do_usb_table(void *symval, unsigned long size,
-			 struct module *mod)
+			 struct module *mod, const char *modname)
 {
 	unsigned int i;
 	const unsigned long id_size = SIZE_usb_device_id;
@@ -349,10 +354,10 @@ static void do_usb_table(void *symval, unsigned long size,
 	size -= id_size;
 
 	for (i = 0; i < size; i += id_size)
-		do_usb_entry_multi(symval + i, mod);
+		do_usb_entry_multi(symval + i, mod, modname);
 }
 
-static void do_of_entry_multi(void *symval, struct module *mod)
+static void do_of_entry_multi(void *symval, struct module *mod, const char *modname)
 {
 	char alias[500];
 	int len;
@@ -375,13 +380,17 @@ static void do_of_entry_multi(void *symval, struct module *mod)
 			*tmp = '_';
 
 	buf_printf(&mod->dev_table_buf, "MODULE_ALIAS(\"%s\");\n", alias);
+	buf_printf(&mod->modalias_buf,
+		   "alias %s %s\n", alias, modname);
 	strcat(alias, "C");
 	add_wildcard(alias);
 	buf_printf(&mod->dev_table_buf, "MODULE_ALIAS(\"%s\");\n", alias);
+	buf_printf(&mod->modalias_buf,
+		   "alias %s %s\n", alias, modname);
 }
 
 static void do_of_table(void *symval, unsigned long size,
-			struct module *mod)
+			struct module *mod, const char *modname)
 {
 	unsigned int i;
 	const unsigned long id_size = SIZE_of_device_id;
@@ -392,7 +401,7 @@ static void do_of_table(void *symval, unsigned long size,
 	size -= id_size;
 
 	for (i = 0; i < size; i += id_size)
-		do_of_entry_multi(symval + i, mod);
+		do_of_entry_multi(symval + i, mod, modname);
 }
 
 /* Looks like: hid:bNvNpN */
@@ -594,7 +603,7 @@ static int do_acpi_entry(const char *filename,
 
 /* looks like: "pnp:dD" */
 static void do_pnp_device_entry(void *symval, unsigned long size,
-				struct module *mod)
+				struct module *mod, const char *modname)
 {
 	const unsigned long id_size = SIZE_pnp_device_id;
 	const unsigned int count = (size / id_size)-1;
@@ -609,18 +618,22 @@ static void do_pnp_device_entry(void *symval, unsigned long size,
 
 		buf_printf(&mod->dev_table_buf,
 			   "MODULE_ALIAS(\"pnp:d%s*\");\n", *id);
+		buf_printf(&mod->modalias_buf,
+			   "alias pnp:d%s* %s\n", *id, modname);
 
 		/* fix broken pnp bus lowercasing */
 		for (j = 0; j < sizeof(acpi_id); j++)
 			acpi_id[j] = toupper((*id)[j]);
 		buf_printf(&mod->dev_table_buf,
 			   "MODULE_ALIAS(\"acpi*:%s:*\");\n", acpi_id);
+		buf_printf(&mod->modalias_buf,
+			   "alias acpi*:%s:* %s\n", acpi_id, modname);
 	}
 }
 
 /* looks like: "pnp:dD" for every device of the card */
 static void do_pnp_card_entries(void *symval, unsigned long size,
-				struct module *mod)
+				struct module *mod, const char *modname)
 {
 	const unsigned long id_size = SIZE_pnp_card_device_id;
 	const unsigned int count = (size / id_size)-1;
@@ -666,13 +679,20 @@ static void do_pnp_card_entries(void *symval, unsigned long size,
 				int k;
 
 				buf_printf(&mod->dev_table_buf,
-					   "MODULE_ALIAS(\"pnp:d%s*\");\n", id);
+					   "MODULE_ALIAS(\"pnp:d%s*\");\n",
+					   id);
+				buf_printf(&mod->modalias_buf,
+					   "alias pnp:d%s* %s\n", id, modname);
 
 				/* fix broken pnp bus lowercasing */
 				for (k = 0; k < sizeof(acpi_id); k++)
 					acpi_id[k] = toupper(id[k]);
 				buf_printf(&mod->dev_table_buf,
-					   "MODULE_ALIAS(\"acpi*:%s:*\");\n", acpi_id);
+					   "MODULE_ALIAS(\"acpi*:%s:*\");\n",
+					   acpi_id);
+				buf_printf(&mod->modalias_buf,
+					   "alias acpi*:%s:* %s\n", acpi_id,
+					   modname);
 			}
 		}
 	}
@@ -1465,7 +1485,8 @@ static void do_table(void *symval, unsigned long size,
 		     unsigned long id_size,
 		     const char *device_id,
 		     int (*do_entry)(const char *filename, void *symval, char *alias),
-		     struct module *mod)
+		     struct module *mod,
+		     const char *modname)
 {
 	unsigned int i;
 	char alias[ALIAS_SIZE];
@@ -1478,6 +1499,8 @@ static void do_table(void *symval, unsigned long size,
 		if (do_entry(mod->name, symval+i, alias)) {
 			buf_printf(&mod->dev_table_buf,
 				   "MODULE_ALIAS(\"%s\");\n", alias);
+			buf_printf(&mod->modalias_buf,
+				   "alias %s %s\n", alias, modname);
 		}
 	}
 }
@@ -1540,9 +1563,9 @@ void handle_moddevtable(struct module *mod, struct elf_info *info,
 			Elf_Sym *sym, const char *symname)
 {
 	void *symval;
-	char *zeros = NULL;
-	const char *name, *identifier;
-	unsigned int namelen;
+	char *zeros = NULL, *modname_str = NULL;
+	const char *name, *identifier, *modname;
+	unsigned int namelen, modnamelen;
 
 	/* We're looking for a section relative symbol */
 	if (!sym->st_shndx || get_secindex(info, sym) >= info->num_sections)
@@ -1552,11 +1575,15 @@ void handle_moddevtable(struct module *mod, struct elf_info *info,
 	if (ELF_ST_TYPE(sym->st_info) != STT_OBJECT)
 		return;
 
-	/* All our symbols are of form __mod_<name>__<identifier>_device_table. */
+	/* All our symbols are either of form
+	 *   __mod_<name>__<identifier>_device_table
+	 * or
+	 *   __mod_<name>__<identifier>__kmod_<builtin-name>_device_table
+	 */
 	if (strncmp(symname, "__mod_", strlen("__mod_")))
 		return;
 	name = symname + strlen("__mod_");
-	namelen = strlen(name);
+	modnamelen = namelen = strlen(name);
 	if (namelen < strlen("_device_table"))
 		return;
 	if (strcmp(name + namelen - strlen("_device_table"), "_device_table"))
@@ -1565,6 +1592,28 @@ void handle_moddevtable(struct module *mod, struct elf_info *info,
 	if (!identifier)
 		return;
 	namelen = identifier - name;
+
+	/* In the vmlinuz.o case we want to handle __kmod_ so aliases from
+	 * builtin modules are attributed correctly.
+	 */
+	modname = strstr(identifier + 2, "__kmod_");
+	if (modname) {
+		modname += strlen("__kmod_");
+		modnamelen -= (modname - name) + strlen("_device_table");
+		modname_str = malloc(modnamelen + 1);
+		if (modname_str) {
+			memcpy(modname_str, modname, modnamelen);
+			modname_str[modnamelen] = '\0';
+		} else {
+			/* We don't want to continue if the allocation fails. */
+			*modname_str;
+		}
+	}
+
+	if (modname_str)
+		modname = modname_str;
+	else
+		modname = mod->name;
 
 	/* Handle all-NULL symbols allocated into .bss */
 	if (info->sechdrs[get_secindex(info, sym)].sh_type & SHT_NOBITS) {
@@ -1578,13 +1627,13 @@ void handle_moddevtable(struct module *mod, struct elf_info *info,
 
 	/* First handle the "special" cases */
 	if (sym_is(name, namelen, "usb"))
-		do_usb_table(symval, sym->st_size, mod);
+		do_usb_table(symval, sym->st_size, mod, modname);
 	if (sym_is(name, namelen, "of"))
-		do_of_table(symval, sym->st_size, mod);
+		do_of_table(symval, sym->st_size, mod, modname);
 	else if (sym_is(name, namelen, "pnp"))
-		do_pnp_device_entry(symval, sym->st_size, mod);
+		do_pnp_device_entry(symval, sym->st_size, mod, modname);
 	else if (sym_is(name, namelen, "pnp_card"))
-		do_pnp_card_entries(symval, sym->st_size, mod);
+		do_pnp_card_entries(symval, sym->st_size, mod, modname);
 	else {
 		int i;
 
@@ -1593,12 +1642,15 @@ void handle_moddevtable(struct module *mod, struct elf_info *info,
 
 			if (sym_is(name, namelen, p->device_id)) {
 				do_table(symval, sym->st_size, p->id_size,
-					 p->device_id, p->do_entry, mod);
+					 p->device_id, p->do_entry, mod,
+					 modname);
 				break;
 			}
 		}
 	}
 	free(zeros);
+	if (modname_str)
+		free(modname_str);
 }
 
 /* Now add out buffered information to the generated C source */

@@ -2453,6 +2453,20 @@ fail:
 	fatal("parse error in symbol dump file\n");
 }
 
+/* Write the builtin aliases to the specified file. */
+static void write_builtin(const char *fname)
+{
+	struct buffer buf = { };
+	struct module *mod;
+	struct symbol *sym;
+
+	list_for_each_entry(mod, &modules, list) {
+		buf_write(&buf, mod->modalias_buf.p, mod->modalias_buf.pos);
+	}
+	write_buf(&buf, fname);
+	free(buf.p);
+}
+
 static void write_dump(const char *fname)
 {
 	struct buffer buf = { };
@@ -2505,13 +2519,16 @@ int main(int argc, char **argv)
 {
 	struct module *mod;
 	char *missing_namespace_deps = NULL;
-	char *dump_write = NULL, *files_source = NULL;
+	char *builtin_write = NULL, *dump_write = NULL, *files_source = NULL;
 	int opt;
 	LIST_HEAD(dump_lists);
 	struct dump_list *dl, *dl2;
 
-	while ((opt = getopt(argc, argv, "ei:mnT:o:awENd:")) != -1) {
+	while ((opt = getopt(argc, argv, "b:ei:mnT:o:awENd:")) != -1) {
 		switch (opt) {
+		case 'b':
+			builtin_write = optarg;
+			break;
 		case 'e':
 			external_module = true;
 			break;
@@ -2576,6 +2593,9 @@ int main(int argc, char **argv)
 
 	if (missing_namespace_deps)
 		write_namespace_deps_files(missing_namespace_deps);
+
+	if (builtin_write)
+		write_builtin(builtin_write);
 
 	if (dump_write)
 		write_dump(dump_write);

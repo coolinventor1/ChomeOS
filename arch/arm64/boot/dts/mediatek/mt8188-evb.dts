@@ -22,6 +22,27 @@
 		mmc0 = &mmc0;
 	};
 
+	backlight_lcd0: backlight_lcd0 {
+		compatible = "pwm-backlight";
+		pwms = <&disp_pwm1 0 500000>;
+		power-supply = <&bl_pp5000>;
+		enable-gpios = <&pio 110 0>;
+		brightness-levels = <0 1023>;
+		num-interpolated-steps = <1023>;
+		default-brightness-level = <576>;
+		status = "okay";
+	};
+
+	bl_pp5000: regulator2 {
+		compatible = "regulator-fixed";
+		regulator-name = "bl_pp5000";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		regulator-always-on;
+		regulator-boot-on;
+		enable-active-high;
+	};
+
 	/* chosen */
 	chosen: chosen {
 		stdout-path = "serial0:115200n8";
@@ -38,6 +59,7 @@
 		status = "okay";
 		pinctrl-names = "default";
 		pinctrl-0 = <&panel_pin_default>;
+		backlight = <&backlight_lcd0>;
 		port {
 			panel_in: endpoint {
 				remote-endpoint = <&edp_out>;
@@ -64,6 +86,18 @@
 
 &cam_vcore {
 	domain-supply = <&mt6359_vproc1_buck_reg>;
+};
+
+&disp_pwm0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pwm0_gpio_def_cfg>;
+	status = "okay";
+};
+
+&disp_pwm1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pwm1_gpio_def_cfg>;
+	status = "okay";
 };
 
 &dp_intf0 {
@@ -426,8 +460,7 @@
 
 	panel_pin_default: panel-default-pins {
 		pins-cmd-dat {
-			pinmux = <PINMUX_GPIO30__FUNC_B_GPIO30>,
-				 <PINMUX_GPIO110__FUNC_B_GPIO110>;
+			pinmux = <PINMUX_GPIO110__FUNC_B_GPIO110>;
 			output-high;
 		};
 	};
@@ -438,6 +471,20 @@
 				 <PINMUX_GPIO48__FUNC_O_PERSTN>,
 				 <PINMUX_GPIO49__FUNC_B1_CLKREQN>;
 			bias-pull-up;
+		};
+	};
+
+	pwm0_gpio_def_cfg: pwm0default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO29__FUNC_O_DISP_PWM0>;
+			output-high;
+		};
+	};
+
+	pwm1_gpio_def_cfg: pwm1default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO30__FUNC_O_DISP_PWM1>;
+			output-high;
 		};
 	};
 

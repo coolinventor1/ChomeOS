@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "902c0c09_6daca899",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-18T14:17:13Z",
+      "side": 1,
+      "message": "For pure upstream you actually don\u0027t need this part--it\u0027s implied.",
+      "range": {
+        "startLine": 20,
+        "startChar": 67,
+        "endLine": 21,
+        "endChar": 74
+      },
+      "revId": "a1a0eff50884a2ce1c93b522b8b40aae7b9334e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e7f97c26_210b035d",
@@ -14,6 +37,23 @@
       "writtenOn": "2022-08-18T00:07:19Z",
       "side": 1,
       "message": "Hi Doug. This fixes an issue with minimized video playback. I was hoping to land the fix in 5.4 to make it into R105, which is going to cut for stable next week. Please take a look. Thanks!",
+      "revId": "a1a0eff50884a2ce1c93b522b8b40aae7b9334e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab69735_6b93a547",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-18T14:17:13Z",
+      "side": 1,
+      "message": "Do we need \u003chttps://crrev.com/c/3634601\u003e too?",
       "revId": "a1a0eff50884a2ce1c93b522b8b40aae7b9334e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

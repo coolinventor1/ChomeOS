@@ -179,11 +179,12 @@ pvr_buffer_sync_pmrs_fence_count(u32 nr_pmrs, struct _PMR_ **pmrs,
 				 u32 *pmr_flags)
 {
 	struct dma_resv *resv;
-	struct dma_resv_list *resv_list;
-	struct dma_fence *fence;
+	struct dma_fence **fences;
+	unsigned int num_read_fences, num_write_fences;
 	u32 fence_count = 0;
 	bool exclusive;
 	int i;
+	int err;
 
 	for (i = 0; i < nr_pmrs; i++) {
 		exclusive = !!(pmr_flags[i] & PVR_BUFFER_FLAG_WRITE);
@@ -192,15 +193,21 @@ pvr_buffer_sync_pmrs_fence_count(u32 nr_pmrs, struct _PMR_ **pmrs,
 		if (WARN_ON_ONCE(!resv))
 			continue;
 
-		resv_list = dma_resv_shared_list(resv);
-		fence = dma_resv_excl_fence(resv);
+		// *num_fences and *fences will be 0 and NULL respectively on error.
+		err = dma_resv_get_fences(resv, DMA_RESV_USAGE_READ,
+					  &num_read_fences, &fences);
+		kfree(fences);
 
-		if (fence &&
-		    (!exclusive || !resv_list || !resv_list->shared_count))
+		err = dma_resv_get_fences(resv, DMA_RESV_USAGE_WRITE,
+					  &num_write_fences, &fences);
+		kfree(fences);
+
+		if (num_write_fences &&
+		    (!exclusive || !num_read_fences))
 			fence_count++;
 
-		if (exclusive && resv_list)
-			fence_count += resv_list->shared_count;
+		if (exclusive && num_read_fences)
+			fence_count += num_read_fences;
 	}
 
 	return fence_count;
@@ -215,7 +222,8 @@ pvr_buffer_sync_check_fences_create(struct pvr_fence_context *fence_ctx,
 {
 	struct pvr_buffer_sync_check_data *data;
 	struct dma_resv *resv;
-	struct dma_resv_list *resv_list;
+	struct dma_fence **read_fences, **write_fences;
+	unsigned int num_read_fences, num_write_fences;
 	struct dma_fence *fence;
 	u32 fence_count;
 	bool exclusive;
@@ -241,21 +249,19 @@ pvr_buffer_sync_check_fences_create(struct pvr_fence_context *fence_ctx,
 			continue;
 
 		exclusive = !!(pmr_flags[i] & PVR_BUFFER_FLAG_WRITE);
-		if (!exclusive) {
-			err = dma_resv_reserve_shared(resv
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0))
-						      , 1
-#endif
-				);
-			if (err)
-				goto err_destroy_fences;
-		}
+		err = dma_resv_reserve_fences(resv, 1);
+		if (err)
+			goto err_destroy_fences;
 
-		resv_list = dma_resv_shared_list(resv);
-		fence = dma_resv_excl_fence(resv);
+		err = dma_resv_get_fences(resv, DMA_RESV_USAGE_READ,
+					  &num_read_fences, &read_fences);
+		err = dma_resv_get_fences(resv, DMA_RESV_USAGE_WRITE,
+					  &num_write_fences, &write_fences);
 
-		if (fence &&
-		    (!exclusive || !resv_list || !resv_list->shared_count)) {
+		if (num_write_fences &&
+		    (!exclusive || !num_read_fences)) {
+			fence = rcu_dereference_protected(write_fences[0],
+							  dma_resv_held(resv));
 			data->fences[data->nr_fences++] =
 				pvr_fence_create_from_fence(fence_ctx,
 							    sync_checkpoint_ctx,
@@ -270,9 +276,9 @@ pvr_buffer_sync_check_fences_create(struct pvr_fence_context *fence_ctx,
 			}
 		}
 
-		if (exclusive && resv_list) {
-			for (j = 0; j < resv_list->shared_count; j++) {
-				fence = rcu_dereference_protected(resv_list->shared[j],
+		if (exclusive && num_read_fences) {
+			for (j = 0; j < num_read_fences; j++) {
+				fence = rcu_dereference_protected(read_fences[j],
 								  dma_resv_held(resv));
 				data->fences[data->nr_fences++] =
 					pvr_fence_create_from_fence(fence_ctx,
@@ -288,6 +294,9 @@ pvr_buffer_sync_check_fences_create(struct pvr_fence_context *fence_ctx,
 				}
 			}
 		}
+
+		kfree(read_fences);
+		kfree(write_fences);
 	}
 
 	WARN_ON((i != nr_pmrs) || (data->nr_fences != fence_count));
@@ -525,14 +534,16 @@ pvr_buffer_sync_kick_succeeded(struct pvr_buffer_sync_append_data *data)
 			PVR_FENCE_TRACE(&data->update_fence->base,
 					"added exclusive fence (%s) to resv %p\n",
 					data->update_fence->name, resv);
-			dma_resv_add_excl_fence(resv,
-						&data->update_fence->base);
+			dma_resv_add_fence(resv,
+					  &data->update_fence->base,
+					  DMA_RESV_USAGE_WRITE);
 		} else if (data->pmr_flags[i] & PVR_BUFFER_FLAG_READ) {
 			PVR_FENCE_TRACE(&data->update_fence->base,
 					"added non-exclusive fence (%s) to resv %p\n",
 					data->update_fence->name, resv);
-			dma_resv_add_shared_fence(resv,
-						  &data->update_fence->base);
+			dma_resv_add_fence(resv,
+			                   &data->update_fence->base,
+					   DMA_RESV_USAGE_READ);
 		}
 	}
 

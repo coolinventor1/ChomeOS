@@ -44,6 +44,10 @@
 #define PCIE20_PARF_PM_CTRL			0x20
 #define REQ_NOT_ENTR_L1				BIT(5)
 
+#define PCIE20_PARF_PM_STTS                     0x24
+
+#define PCIE20_PARF_PM_STTS_LINKST_IN_L1SUB    BIT(8)
+
 #define PCIE20_PARF_PHY_CTRL			0x40
 #define PHY_CTRL_PHY_TX0_TERM_OFFSET_MASK	GENMASK(20, 16)
 #define PHY_CTRL_PHY_TX0_TERM_OFFSET(x)		((x) << 16)
@@ -205,6 +209,8 @@ struct qcom_pcie_ops {
 	void (*post_deinit)(struct qcom_pcie *pcie);
 	void (*ltssm_enable)(struct qcom_pcie *pcie);
 	int (*config_sid)(struct qcom_pcie *pcie);
+	int (*suspend)(struct qcom_pcie *pcie);
+	int (*resume)(struct qcom_pcie *pcie);
 };
 
 struct qcom_pcie_cfg {
@@ -224,6 +230,7 @@ struct qcom_pcie {
 	struct phy *phy;
 	struct gpio_desc *reset;
 	const struct qcom_pcie_cfg *cfg;
+        unsigned int is_suspended:1;
 };
 
 #define to_qcom_pcie(x)		dev_get_drvdata((x)->dev)
@@ -1314,7 +1321,7 @@ static int qcom_pcie_post_init_2_7_0(struct qcom_pcie *pcie)
 	if (pcie->cfg->pipe_clk_need_muxing)
 		clk_set_parent(res->pipe_clk_src, res->phy_pipe_clk);
 
-	return clk_prepare_enable(res->pipe_clk);
+	return 0; //clk_prepare_enable(res->pipe_clk);
 }
 
 static void qcom_pcie_post_deinit_2_7_0(struct qcom_pcie *pcie)
@@ -1324,10 +1331,69 @@ static void qcom_pcie_post_deinit_2_7_0(struct qcom_pcie *pcie)
 	clk_disable_unprepare(res->pipe_clk);
 }
 
+static int qcom_pcie_resume_2_7_0(struct qcom_pcie *pcie)
+{
+	struct qcom_pcie_resources_2_7_0 *res = &pcie->res.v2_7_0;
+	int ret;
+
+	ret = clk_bulk_prepare_enable(res->num_clks, res->clks);
+
+	clk_prepare_enable(res->pipe_clk);
+
+	phy_power_on(pcie->phy);
+
+	return ret;
+}
+
+static int qcom_pcie_suspend_2_7_0(struct qcom_pcie *pcie)
+{
+	struct qcom_pcie_resources_2_7_0 *res = &pcie->res.v2_7_0;
+
+	//dev_err(dev, "suspend\n");
+	phy_power_off(pcie->phy);
+
+	clk_disable_unprepare(res->pipe_clk);
+
+	clk_bulk_disable_unprepare(res->num_clks, res->clks);
+
+	return 0;
+
+}
+
+static u32 qcom_pcie_read_dbi(struct dw_pcie *pci, void __iomem *base,
+				u32 reg, size_t size)
+{
+	struct qcom_pcie *pcie = to_qcom_pcie(pci);
+	u32 val;
+
+	if (pcie->is_suspended)
+		return PCIBIOS_BAD_REGISTER_NUMBER;
+
+	dw_pcie_read(base + reg, size, &val);
+	return val;
+}
+
+static void qcom_pcie_write_dbi(struct dw_pcie *pci, void __iomem *base, u32 reg, size_t size, u32 val)
+{
+	struct qcom_pcie *pcie = to_qcom_pcie(pci);
+
+	if (pcie->is_suspended)
+		return;
+	dw_pcie_write(base + reg, size, val);
+
+	return ;
+}
+
 static int qcom_pcie_link_up(struct dw_pcie *pci)
 {
-	u16 offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
-	u16 val = readw(pci->dbi_base + offset + PCI_EXP_LNKSTA);
+	struct qcom_pcie *pcie = to_qcom_pcie(pci);
+	u16 offset;
+	u16 val;
+
+	if (pcie->is_suspended)
+		return false;
+	offset = dw_pcie_find_capability(pci, PCI_CAP_ID_EXP);
+	val = readw(pci->dbi_base + offset + PCI_EXP_LNKSTA);
 
 	return !!(val & PCI_EXP_LNKSTA_DLLLA);
 }
@@ -1514,6 +1580,8 @@ static const struct qcom_pcie_ops ops_1_9_0 = {
 	.post_init = qcom_pcie_post_init_2_7_0,
 	.post_deinit = qcom_pcie_post_deinit_2_7_0,
 	.config_sid = qcom_pcie_config_sid_sm8250,
+	.suspend = qcom_pcie_suspend_2_7_0,
+	.resume = qcom_pcie_resume_2_7_0,
 };
 
 static const struct qcom_pcie_cfg apq8084_cfg = {
@@ -1572,7 +1640,10 @@ static const struct qcom_pcie_cfg sm8450_pcie1_cfg = {
 static const struct qcom_pcie_cfg sc7280_cfg = {
 	.ops = &ops_1_9_0,
 	.has_tbu_clk = true,
+	.has_ddrss_sf_tbu_clk = true,
 	.pipe_clk_need_muxing = true,
+	.has_aggre0_clk = true,
+	.has_aggre1_clk = true,
 };
 
 static const struct qcom_pcie_cfg sc8180x_cfg = {
@@ -1583,6 +1654,8 @@ static const struct qcom_pcie_cfg sc8180x_cfg = {
 static const struct dw_pcie_ops dw_pcie_ops = {
 	.link_up = qcom_pcie_link_up,
 	.start_link = qcom_pcie_start_link,
+	.read_dbi = qcom_pcie_read_dbi,
+	.write_dbi = qcom_pcie_write_dbi,
 };
 
 static void qcom_pcie_config_aspm(struct qcom_pcie *pcie)
@@ -1679,6 +1752,7 @@ static int qcom_pcie_probe(struct platform_device *pdev)
 	pp = &pci->pp;
 
 	pcie->pci = pci;
+	pcie->is_suspended = false;
 
 	pcie->cfg = pcie_cfg;
 
@@ -1735,129 +1809,45 @@ err_pm_runtime_put:
 	return ret;
 }
 
-static int qcom_pcie_send_pme_turnoff_msg(struct qcom_pcie *pcie)
-{
-	int ret = 0;
-	u32 val = 0, poll_val = 0;
-	u64 l23_rdy_poll_timeout = 100000;
-	struct dw_pcie *pci = pcie->pci;
-	struct device *dev = pci->dev;
-
-	val = readl(pcie->elbi + PCIE20_ELBI_SYS_CTRL);
-	val |= BIT(4);
-	writel(val, pcie->elbi + PCIE20_ELBI_SYS_CTRL);
-
-	ret = readl_poll_timeout((pcie->parf + PCIE20_PARF_PM_STTS), poll_val,
-			(poll_val & BIT(5)), 10000, l23_rdy_poll_timeout);
-	if (!ret)
-		dev_info(dev, "PM_Enter_L23 is received\n");
-	else
-		dev_err(dev, "PM_Enter_L23 is NOT received.PARF_PM_STTS 0x%x\n",
-			readl_relaxed(pcie->parf + PCIE20_PARF_PM_STTS));
-
-	return ret;
-}
-
-static void qcom_pcie_host_disable(struct qcom_pcie *pcie)
-{
-	/* Assert the reset of endpoint */
-	qcom_ep_reset_assert(pcie);
-
-	/* Put PHY into POWER DOWN state */
-	phy_power_off(pcie->phy);
-
-	writel(1, pcie->parf + PCIE20_PARF_PHY_CTRL);
-
-	pcie->cfg->ops->post_deinit(pcie);
-
-	/* Disable PCIe clocks and regulators */
-	pcie->cfg->ops->deinit(pcie);
-}
-
 static int __maybe_unused qcom_pcie_pm_suspend_noirq(struct device *dev)
 {
-	int ret = 0;
 	struct qcom_pcie *pcie = dev_get_drvdata(dev);
-	struct dw_pcie *pci = pcie->pci;
-	struct pcie_port *pp = &pci->pp;
-	struct pci_bus *child, *root_bus = NULL;
-	struct pci_dev *pdev;
+	int val, retry_count = 0;
 
-	if (!dw_pcie_link_up(pci)) {
-		dev_dbg(dev, "Power has been turned off already\n");
-		return ret;
+retry:
+	/* if the link is not in l1ss don't turn off clocks */
+	val = readl(pcie->parf + PCIE20_PARF_PM_STTS);
+	if (!(val & PCIE20_PARF_PM_STTS_LINKST_IN_L1SUB)) {
+		val = readl(pcie->parf + 0x1b0);
+		retry_count++;
+		usleep_range(1000, 1200);
+		if (retry_count < 100)
+			goto retry;
+		dev_warn(dev, "Link not in L1ss\n");
+		return 0;
 	}
 
-	list_for_each_entry(child, &pp->bridge->bus->children, node) {
-		if (child->parent == pp->bridge->bus) {
-			root_bus = child;
-			break;
-		}
-	}
+	if (pcie->cfg->ops->suspend)
+		pcie->cfg->ops->suspend(pcie);
 
-	if (!root_bus) {
-		dev_err(pci->dev, "Failed to find devices\n");
-		return ret;
-	}
-
-	list_for_each_entry(pdev, &root_bus->devices, bus_list) {
-		if (PCI_SLOT(pdev->devfn) == 0){
-			pp->pci_dev = pdev;
-			break;
-		}
-	}
-
-	ret = pci_save_state(pdev);
-	if (ret) {
-		dev_err(dev, "fail to save state.\n", ret);
-		return ret;
-	}
-
-	pci->saved_state = pci_store_saved_state(pdev);
-
-	/* Send PME turnoff msg */
-	ret = qcom_pcie_send_pme_turnoff_msg(pcie);
-	if (ret)
-		return ret;
-
-	/* Power down the PHY, disable clock and regulators */
-	qcom_pcie_host_disable(pcie);
-
-	return ret;
+	pcie->is_suspended = true;
+	return 0;
 }
 
 /* Resume the PCIe link */
 static int __maybe_unused qcom_pcie_pm_resume_noirq(struct device *dev)
 {
-	int ret = 0;
 	struct qcom_pcie *pcie = dev_get_drvdata(dev);
-	struct dw_pcie *pci = pcie->pci;
-	struct pcie_port *pp = &pci->pp;
-	struct pci_dev *pdev = pp->pci_dev;
 
-	/* Initialize PCIe host */
-	ret = qcom_pcie_host_init(pp);
-	if (ret) {
-		dev_err(dev, "cannot initialize host\n");
-		return ret;
-	}
+	if (!pcie->is_suspended)
+		return 0;
 
-	dw_pcie_setup_rc(pp);
+	if (pcie->cfg->ops->resume)
+		pcie->cfg->ops->resume(pcie);
 
-	/* Start the PCIe link */
-	qcom_pcie_start_link(pci);
+	pcie->is_suspended = false;
+	return 0;
 
-	ret = dw_pcie_wait_for_link(pci);
-	if (ret)
-		dev_err(dev, "Link never came up, Resume failed\n");
-
-	if (pdev) {
-		dev_dbg(dev, "PCIe : restore config space\n");
-		pci_load_and_free_saved_state(pdev, &pci->saved_state);
-		pci_restore_state(pdev);
-	}
-
-	return ret;
 }
 
 static const struct dev_pm_ops qcom_pcie_pm_ops = {

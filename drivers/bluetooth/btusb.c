@@ -1492,7 +1492,6 @@ static int btusb_flush(struct hci_dev *hdev)
 	BT_DBG("%s", hdev->name);
 
 	cancel_delayed_work(&data->rx_work);
-
 	skb_queue_purge(&data->acl_q);
 	skb_queue_purge(&data->evt_q);
 
@@ -3115,6 +3114,15 @@ static int btusb_shutdown_intel_new(struct hci_dev *hdev)
 #define MTK_FW_ROM_PATCH_SEC_MAP_SIZE	64
 #define MTK_SEC_MAP_COMMON_SIZE	12
 #define MTK_SEC_MAP_NEED_SEND_SIZE	52
+#define MTK_BTUSB_DRIVER_VERSION "2022081901"
+
+/* It is for mt79xx dev coredump */
+static struct{
+	struct hci_dev    *hdev;
+	u32 dev_id;
+	u32 fw_version;
+	struct delayed_work reset_work;
+} mtk_coredump_info;
 
 enum {
 	BTMTK_WMT_PATCH_DWNLD = 0x1,
@@ -3771,6 +3779,48 @@ static int btusb_mtk_id_get(struct btusb_data *data, u32 reg, u32 *id)
 	return btusb_mtk_reg_read(data, reg, id);
 }
 
+static void btusb_mtk_coredump(struct hci_dev *hdev)
+{
+	int err;
+
+	err = __hci_cmd_send(hdev, 0xfd5b, 0, NULL);
+	if ( err < 0 )
+		bt_dev_err(hdev, "Coredump failed (%d)", err);
+
+	bt_dev_info(hdev,"Trigger FW coredump by driver");
+}
+
+static int btusb_mtk_dmp_hdr(struct hci_dev *hdev, char *buf, size_t size)
+{
+	char *ptr = buf;
+	size_t rem = size;
+	size_t read = 0;
+
+	read = snprintf(ptr, rem, "Controller Name:0x%X\n",mtk_coredump_info.dev_id);
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Firmware Version:0x%X\n",mtk_coredump_info.fw_version);
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Driver:%s\n",MTK_BTUSB_DRIVER_VERSION);
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Vendor: Mediatek\n");
+	rem -= read;
+	ptr += read;
+
+	return size - rem;
+}
+
+static void btusb_mtk_notify_change(struct hci_dev *hdev, int state)
+{
+	bt_dev_info(hdev,"%s(state=%d)not implement",__func__,state);
+}
+
+
 static int btusb_mtk_setup(struct hci_dev *hdev)
 {
 	struct btusb_data *data = hci_get_drvdata(hdev);
@@ -3806,6 +3856,11 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
 			return err;
 		}
 	}
+	/*used for mt79xx devcroedump */
+	mtk_coredump_info.hdev = hdev;
+	mtk_coredump_info.dev_id = dev_id;
+	mtk_coredump_info.fw_version = fw_version;
+
 
 	switch (dev_id) {
 	case 0x7663:
@@ -3839,6 +3894,8 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
 
 		hci_set_msft_opcode(hdev, 0xFD30);
 		hci_set_aosp_capable(hdev);
+		hci_devcoredump_register(hdev, btusb_mtk_coredump, btusb_mtk_dmp_hdr,
+			btusb_mtk_notify_change);
 		goto done;
 	default:
 		bt_dev_err(hdev, "Unsupported hardware variant (%08x)",
@@ -3972,8 +4029,12 @@ static void btusb_mtk_cmd_timeout(struct hci_dev *hdev)
 	if (err < 0)
 		return;
 
-	btusb_stop_traffic(data);
-	usb_kill_anchored_urbs(&data->tx_anchor);
+	usb_unlink_anchored_urbs(&data->intr_anchor);
+	usb_unlink_anchored_urbs(&data->bulk_anchor);
+	usb_unlink_anchored_urbs(&data->isoc_anchor);
+	usb_unlink_anchored_urbs(&data->diag_anchor);
+	usb_unlink_anchored_urbs(&data->ctrl_anchor);
+	usb_unlink_anchored_urbs(&data->tx_anchor);
 
 	/* It's Device EndPoint Reset Option Register */
 	bt_dev_dbg(hdev, "Initiating reset mechanism via uhw");
@@ -4013,20 +4074,61 @@ static void btusb_mtk_cmd_timeout(struct hci_dev *hdev)
 	clear_bit(BTUSB_HW_RESET_ACTIVE, &data->flags);
 }
 
+static void btusb_mtk_reset_work(struct work_struct *work)
+{
+	struct hci_dev *hdev = mtk_coredump_info.hdev;
+	bt_dev_info(hdev,"btusb_mtk_reset_work");
+	btusb_mtk_cmd_timeout(hdev);
+}
+
 static int btusb_recv_acl_mtk(struct btusb_data *data, struct sk_buff *skb)
 {
+	static int dump_data_counter;
 	u16 handle = le16_to_cpu(hci_acl_hdr(skb)->handle);
+	struct hci_dev *hdev = data->hdev;
 
 	switch (handle) {
 	case 0xfc6f:		/* Firmware dump from device */
 		/* When the firmware hangs, the device can no longer
 		 * suspend and thus disable auto-suspend.
 		 */
-		usb_disable_autosuspend(data->udev);
-		fallthrough;
+		if( dump_data_counter == 0){
+			bt_dev_info(hdev,"FW dump begin");
+			//hold wake lock
+			usb_disable_autosuspend(data->udev);
+			/* Generate devcoredump from exception */
+			if (!hci_devcoredump_init(hdev, skb->len)) {
+				hci_devcoredump_append(hdev, skb);
+				dump_data_counter++;
+			} else {
+				bt_dev_err(hdev, "Failed to generate devcoredump");
+				kfree_skb(skb);
+			}
+			return 0;
+		}
+		if(dump_data_counter){
+			hci_devcoredump_append(hdev, skb);
+			dump_data_counter++;
+		}
+		/* When we receive last fw coredump pkt,the dump buf end of 'end'*/
+		/* we will release wake lock and reset counter for next coredump.
+		* After coredump finish, driver should reset the controller.
+		* Reset controller should after exit the acl process function,so we use the delayed work.
+		*/
+		if (skb->data[skb->len -4] == 'e' && skb->data[skb->len -3] == 'n' &&
+			skb->data[skb->len -2] == 'd' && dump_data_counter){
+			bt_dev_info(hdev,"FW dump end, total_length=%d",dump_data_counter);
+			if (enable_autosuspend)
+					usb_enable_autosuspend(data->udev);
+			dump_data_counter = 0;
+			hci_devcoredump_complete(hdev);
+			schedule_delayed_work(&mtk_coredump_info.reset_work, HCI_CMD_TIMEOUT);
+		}
+		return 0;
 	case 0x05ff:		/* Firmware debug logging 1 */
+		return hci_recv_diag(hdev, skb);
 	case 0x05fe:		/* Firmware debug logging 2 */
-		return hci_recv_diag(data->hdev, skb);
+		return hci_recv_diag(hdev, skb);
 	}
 
 	return btusb_recv_acl(data, skb);
@@ -4848,6 +4950,7 @@ static int btusb_probe(struct usb_interface *intf,
 		hdev->cmd_timeout = btusb_mtk_cmd_timeout;
 		set_bit(HCI_QUIRK_NON_PERSISTENT_SETUP, &hdev->quirks);
 		data->recv_acl = btusb_recv_acl_mtk;
+		INIT_DELAYED_WORK(&mtk_coredump_info.reset_work, btusb_mtk_reset_work);
 	}
 #endif
 

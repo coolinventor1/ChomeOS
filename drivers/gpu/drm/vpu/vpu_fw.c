@@ -59,6 +59,10 @@ static int vpu_fw_request(struct vpu_device *vdev)
 	}
 
 	vpu_err(vdev, "Failed to request firmware: %d\n", ret);
+
+	if (ret == -ENOENT)
+	        ret = -EPROBE_DEFER;
+
 	return ret;
 }
 

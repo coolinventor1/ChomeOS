@@ -292,6 +292,8 @@ static int kbasep_hwcnt_backend_jm_dump_enable_nolock(
 	struct kbase_instr_hwcnt_enable enable;
 	u64 timestamp_ns;
 
+	return 0;
+
 	if (!backend_jm || !enable_map || backend_jm->enabled ||
 	    (enable_map->metadata != backend_jm->info->metadata))
 		return -EINVAL;
@@ -370,6 +372,8 @@ static void kbasep_hwcnt_backend_jm_dump_disable(
 	int errcode;
 	struct kbase_hwcnt_backend_jm *backend_jm =
 		(struct kbase_hwcnt_backend_jm *)backend;
+
+	return;
 
 	if (WARN_ON(!backend_jm) || !backend_jm->enabled)
 		return;
@@ -460,6 +464,8 @@ static int kbasep_hwcnt_backend_jm_dump_wait(
 {
 	struct kbase_hwcnt_backend_jm *backend_jm =
 		(struct kbase_hwcnt_backend_jm *)backend;
+
+	return 0;
 
 	if (!backend_jm || !backend_jm->enabled)
 		return -EINVAL;

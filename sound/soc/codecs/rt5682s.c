@@ -1991,7 +1991,7 @@ static int rt5682s_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mask,
 		RT5682S_TDM_CL_MASK, val);
 	snd_soc_component_update_bits(component, RT5682S_I2S1_SDP,
 		RT5682S_I2S1_TX_CHL_MASK | RT5682S_I2S1_RX_CHL_MASK, cl);
-
+	snd_soc_component_write(component, RT5682S_TDM_CTRL, 0x1101);
 	return 0;
 }
 

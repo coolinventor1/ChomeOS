@@ -1388,8 +1388,17 @@ compress_again:
 		return ret;
 	}
 
-	if (comp_len >= huge_class_size)
+	if (comp_len >= huge_class_size) {
+		if (zram->reject_incompressible) {
+			zcomp_stream_put(zram->comp);
+			zs_free(zram->mem_pool, handle);
+			if (bio)
+				bio->bi_status = BLK_STS_INCOMPRESSIBLE;
+			return -E2BIG;
+		}
+		/* else, we will keep the original payload */
 		comp_len = PAGE_SIZE;
+	}
 	/*
 	 * handle allocation has 2 paths:
 	 * a) fast path is executed with preemption disabled (for
@@ -1609,10 +1618,16 @@ static void __zram_make_request(struct zram *zram, struct bio *bio)
 		unsigned int unwritten = bvec.bv_len;
 
 		do {
+			int rw_ret;
 			bv.bv_len = min_t(unsigned int, PAGE_SIZE - offset,
 							unwritten);
-			if (zram_bvec_rw(zram, &bv, index, offset,
-					 bio_op(bio), bio) < 0) {
+			rw_ret = zram_bvec_rw(zram, &bv, index, offset,
+					 bio_op(bio), bio);
+			if (rw_ret == E2BIG) {
+				/* preserve bi_status */
+				break;
+			}
+			if (rw_ret < 0) {
 				bio->bi_status = BLK_STS_IOERR;
 				break;
 			}
@@ -1795,6 +1810,30 @@ out_unlock:
 	return err;
 }
 
+
+static ssize_t reject_incompressible_store(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t len)
+{
+	u32 reject_incompressible;
+	struct zram *zram = dev_to_zram(dev);
+
+	reject_incompressible = memparse(buf, NULL);
+	if (reject_incompressible != 0 && reject_incompressible != 1)
+		return -EINVAL;
+
+	zram->reject_incompressible = reject_incompressible ? true : false;
+	return len;
+}
+
+static ssize_t reject_incompressible_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct zram *zram = dev_to_zram(dev);
+
+	return scnprintf(buf, PAGE_SIZE, "%d\n", zram->reject_incompressible);
+}
+
+
 static ssize_t reset_store(struct device *dev,
 		struct device_attribute *attr, const char *buf, size_t len)
 {
@@ -1884,6 +1923,7 @@ static DEVICE_ATTR_WO(mem_used_max);
 static DEVICE_ATTR_WO(idle);
 static DEVICE_ATTR_RW(max_comp_streams);
 static DEVICE_ATTR_RW(comp_algorithm);
+static DEVICE_ATTR_RW(reject_incompressible);
 #ifdef CONFIG_ZRAM_WRITEBACK
 static DEVICE_ATTR_RW(backing_dev);
 static DEVICE_ATTR_WO(writeback);
@@ -1901,6 +1941,7 @@ static struct attribute *zram_disk_attrs[] = {
 	&dev_attr_idle.attr,
 	&dev_attr_max_comp_streams.attr,
 	&dev_attr_comp_algorithm.attr,
+	&dev_attr_reject_incompressible.attr,
 #ifdef CONFIG_ZRAM_WRITEBACK
 	&dev_attr_backing_dev.attr,
 	&dev_attr_writeback.attr,

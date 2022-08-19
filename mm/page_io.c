@@ -4,7 +4,7 @@
  *
  *  Copyright (C) 1991, 1992, 1993, 1994  Linus Torvalds
  *
- *  Swap reorganised 29.12.95, 
+ *  Swap reorganised 29.12.95,
  *  Asynchronous swapping added 30.12.95. Stephen Tweedie
  *  Removed race in async swapping. 14.4.1996. Bruno Haible
  *  Add swap of shared pages through the page cache. 20.2.1998. Stephen Tweedie
@@ -31,19 +31,21 @@ void end_swap_bio_write(struct bio *bio)
 	struct page *page = bio_first_page_all(bio);
 
 	if (bio->bi_status) {
-		SetPageError(page);
-		/*
-		 * We failed to write the page out to swap-space.
-		 * Re-dirty the page in order to avoid it being reclaimed.
-		 * Also print a dire warning that things will go BAD (tm)
-		 * very quickly.
-		 *
-		 * Also clear PG_reclaim to avoid rotate_reclaimable_page()
-		 */
-		set_page_dirty(page);
-		pr_alert_ratelimited("Write-error on swap-device (%u:%u:%llu)\n",
-				     MAJOR(bio_dev(bio)), MINOR(bio_dev(bio)),
-				     (unsigned long long)bio->bi_iter.bi_sector);
+		if (bio->bi_status != BLK_STS_INCOMPRESSIBLE) {
+			SetPageError(page);
+			/*
+			 * We failed to write the page out to swap-space.
+			 * Re-dirty the page in order to avoid it being reclaimed.
+			 * Also print a dire warning that things will go BAD (tm)
+			 * very quickly.
+			 *
+			 * Also clear PG_reclaim to avoid rotate_reclaimable_page()
+			 */
+			set_page_dirty(page);
+			pr_alert_ratelimited("Write-error on swap-device (%u:%u:%llu)\n",
+					     MAJOR(bio_dev(bio)), MINOR(bio_dev(bio)),
+					     (unsigned long long)bio->bi_iter.bi_sector);
+		} /* else, leave it clean and outside the LRU */
 		ClearPageReclaim(page);
 	}
 	end_page_writeback(page);
@@ -286,6 +288,12 @@ int __swap_writepage(struct page *page, struct writeback_control *wbc,
 	if (!ret) {
 		count_swpout_vm_event(page);
 		return 0;
+	}
+	if (ret == -E2BIG) {
+		/* failed synchronously with unacceptable payload - so no point
+		 * trying it asynchronously
+		 */
+		return AOP_WRITEPAGE_ACTIVATE;
 	}
 
 	bio = bio_alloc(GFP_NOIO, 1);

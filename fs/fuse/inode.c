@@ -439,7 +439,10 @@ static void fuse_umount_begin(struct super_block *sb)
 		return;
 
 	fuse_abort_conn(fc);
-	retire_super(sb);
+
+	// Only retire block-device-based superblocks.
+	if (sb->s_bdev != NULL)
+		retire_super(sb);
 }
 
 static void fuse_send_destroy(struct fuse_mount *fm)

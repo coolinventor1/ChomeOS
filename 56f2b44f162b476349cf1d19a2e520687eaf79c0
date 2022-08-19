@@ -16,6 +16,24 @@
       "message": "is this intended?",
       "revId": "56f2b44f162b476349cf1d19a2e520687eaf79c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922b12ec_0dba7cba",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1527882
+      },
+      "writtenOn": "2022-08-19T15:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41f0434_bfabe3a5",
+      "revId": "56f2b44f162b476349cf1d19a2e520687eaf79c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

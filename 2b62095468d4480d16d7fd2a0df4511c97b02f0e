@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a3b76b_690bbb96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527882
+      },
+      "writtenOn": "2022-08-19T15:22:51Z",
+      "side": 1,
+      "message": "Updated after a fix.",
+      "revId": "2b62095468d4480d16d7fd2a0df4511c97b02f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

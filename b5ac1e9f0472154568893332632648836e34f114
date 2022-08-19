@@ -33,6 +33,24 @@
       "message": "+2, but without lots of enthusiasm. Discussion in b/243152260. These patches are a month old and have un-responded to comments on the lists. How do we ensure that these don\u0027t fall on the floor?",
       "revId": "b5ac1e9f0472154568893332632648836e34f114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b435479_5d740b54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-08-19T18:03:59Z",
+      "side": 1,
+      "message": "Agreed, I\u0027m not enthusiastic either :( Unfortunately this gets into the way of many people (though it isn\u0027t the only suspend/resume issue).\n\nLet\u0027s nag QC through buganizer as needed.",
+      "parentUuid": "2af65cbd_ce53e3f8",
+      "revId": "b5ac1e9f0472154568893332632648836e34f114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6c82ee_f5c674b5",
+        "filename": "drivers/manatee/manatee.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-08-19T12:03:34Z",
+      "side": 1,
+      "message": "Nit:\n- braces not needed\n- `suspended ? MANATEE_GUEST_ENTER_SUSPEND : MANATEE_GUEST_EXIT_SUSPEND` can be used",
+      "revId": "4c393d2f04175e14a95ff16bccab76e92aa550e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49b5743_c583410d",
+        "filename": "include/linux/manatee.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-08-19T12:03:34Z",
+      "side": 1,
+      "message": "Like in previous patch, it\u0027s a good idea to add no-op static inline versions if CONFIG_MANATEE is not set.",
+      "revId": "4c393d2f04175e14a95ff16bccab76e92aa550e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

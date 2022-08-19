@@ -16,6 +16,23 @@
       "message": "Updated after a fix.",
       "revId": "2b62095468d4480d16d7fd2a0df4511c97b02f0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc5f257_b902377d",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-19T16:31:46Z",
+      "side": 1,
+      "message": "kcalloc() is zeroed kmalloc_array().\n\nI also think it will work fine if you create 2 attribute groups, one of static attributes and another for opregions. This way we do not need to duplicate the static data.",
+      "revId": "2b62095468d4480d16d7fd2a0df4511c97b02f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

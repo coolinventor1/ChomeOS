@@ -273,7 +273,7 @@ static int mtk_adda_ul_event(struct snd_soc_dapm_widget *w,
 		mt8186_afe_gpio_request(afe->dev, false, MT8186_DAI_ADDA, 1);
 
 		/* reset dmic */
-		afe_priv->mtkaif_dmic = 0;
+		//afe_priv->mtkaif_dmic = 0;
 		break;
 	default:
 		break;

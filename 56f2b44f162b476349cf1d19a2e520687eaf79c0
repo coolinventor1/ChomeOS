@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41f0434_bfabe3a5",
+        "filename": "drivers/acpi/ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1510922
+      },
+      "writtenOn": "2022-08-19T09:32:49Z",
+      "side": 1,
+      "message": "is this intended?",
+      "revId": "56f2b44f162b476349cf1d19a2e520687eaf79c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

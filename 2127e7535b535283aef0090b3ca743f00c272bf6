@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2c0074_6c4e6310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-08-20T00:48:24Z",
+      "side": 1,
+      "message": "Hi, I am trying to fix a kernel crash. Please review if this could be a possible reason for b/239421840.",
+      "revId": "2127e7535b535283aef0090b3ca743f00c272bf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

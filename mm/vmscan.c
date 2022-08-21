@@ -5009,68 +5009,10 @@ static const struct seq_operations lru_gen_seq_ops = {
 	.show = lru_gen_seq_show,
 };
 
-static ssize_t lru_gen_seq_write(struct file *file, const char __user *src,
-				 size_t len, loff_t *pos)
-{
-	void *buf;
-	char *cur, *next;
-	int err = 0;
-
-	buf = kvmalloc(len + 1, GFP_USER);
-	if (!buf)
-		return -ENOMEM;
-
-	if (copy_from_user(buf, src, len)) {
-		kvfree(buf);
-		return -EFAULT;
-	}
-
-	next = buf;
-	next[len] = '\0';
-
-	while ((cur = strsep(&next, ",;\n"))) {
-		int n;
-		int end;
-		char cmd;
-		unsigned int memcg_id;
-		unsigned int nid;
-		unsigned long seq;
-		unsigned int swappiness = -1;
-		unsigned long nr_to_reclaim = -1;
-
-		cur = skip_spaces(cur);
-		if (!*cur)
-			continue;
-
-		n = sscanf(cur, "%c %u %u %lu %n %u %n %lu %n", &cmd, &memcg_id, &nid,
-			   &seq, &end, &swappiness, &end, &nr_to_reclaim, &end);
-		if (n < 4 || cur[end]) {
-			err = -EINVAL;
-			break;
-		}
-
-		err = run_cmd(cmd, memcg_id, nid, seq, swappiness, nr_to_reclaim);
-		if (err)
-			break;
-	}
-
-	kvfree(buf);
-
-	return err ? : len;
-}
-
 static int lru_gen_seq_open(struct inode *inode, struct file *file)
 {
 	return seq_open(file, &lru_gen_seq_ops);
 }
-
-static const struct file_operations lru_gen_rw_fops = {
-	.open = lru_gen_seq_open,
-	.read = seq_read,
-	.write = lru_gen_seq_write,
-	.llseek = seq_lseek,
-	.release = seq_release,
-};
 
 static const struct file_operations lru_gen_ro_fops = {
 	.open = lru_gen_seq_open,
@@ -5122,7 +5064,6 @@ static int __init init_lru_gen(void)
 	if (sysfs_create_group(mm_kobj, &lru_gen_attr_group))
 		pr_err("lru_gen: failed to create sysfs group\n");
 
-	debugfs_create_file("lru_gen", 0644, NULL, NULL, &lru_gen_rw_fops);
 	debugfs_create_file("lru_gen_full", 0444, NULL, NULL, &lru_gen_ro_fops);
 
 	return 0;

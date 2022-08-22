@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b8a657_a24d23b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1235253
+      },
+      "writtenOn": "2022-08-22T07:23:23Z",
+      "side": 1,
+      "message": "Should we revert this https://crrev.com/c/3835525 if we don\u0027t need this \"AMD Playback Switch\"?",
+      "revId": "82c9631c148221cd46ce4f6ecdd190c333f2ec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

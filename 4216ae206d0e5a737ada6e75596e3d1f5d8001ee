@@ -117,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c0a7fdb_a6b71ee4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel360.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-08-22T03:46:59Z",
+      "side": 1,
+      "message": "Do you mean I should use the ”sc7180-trogdor-pazquel.dtsi“ and put the different content in the dts file?\n\nI found a problem with the touchscreen and I don\u0027t know how to add the delay time. issuetracker：239600031",
+      "parentUuid": "d406813c_780e7a8b",
+      "revId": "4216ae206d0e5a737ada6e75596e3d1f5d8001ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3e47785_4ca5e8a3",

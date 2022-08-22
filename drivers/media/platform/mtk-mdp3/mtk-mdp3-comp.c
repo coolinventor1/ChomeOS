@@ -18,7 +18,7 @@
 #include "mdp_reg_wrot.h"
 #include "mdp_reg_wdma.h"
 
-u32 mdp_comp_alias_id[MDP_COMP_TYPE_COUNT];
+static u32 mdp_comp_alias_id[MDP_COMP_TYPE_COUNT];
 
 static inline const struct mdp_platform_config *
 __get_plat_cfg(const struct mdp_comp_ctx *ctx)
@@ -876,8 +876,8 @@ static struct mdp_comp *mdp_comp_create(struct mdp_dev *mdp,
 	mdp->comp[id]->mdp_dev = mdp;
 
 	dev_dbg(dev, "%s type:%d alias:%d id:%d base:%#x regs:%p\n",
-		 dev->of_node->name, comp->type, comp->alias_id, id,
-		 (u32)comp->reg_base, comp->regs);
+		dev->of_node->name, comp->type, comp->alias_id, id,
+		(u32)comp->reg_base, comp->regs);
 	return comp;
 }
 
@@ -902,7 +902,7 @@ static int mdp_comp_sub_create(struct mdp_dev *mdp)
 			continue;
 		}
 
-		type = (enum mdp_comp_type)of_id->data;
+		type = (enum mdp_comp_type)(uintptr_t)of_id->data;
 		alias_id = mdp_comp_alias_id[type];
 		id = mdp_comp_get_id(type, alias_id);
 		if (id < 0) {
@@ -961,7 +961,7 @@ int mdp_comp_config(struct mdp_dev *mdp)
 			continue;
 		}
 
-		type = (enum mdp_comp_type)of_id->data;
+		type = (enum mdp_comp_type)(uintptr_t)of_id->data;
 		alias_id = mdp_comp_alias_id[type];
 		id = mdp_comp_get_id(type, alias_id);
 		if (id < 0) {

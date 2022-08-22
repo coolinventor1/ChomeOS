@@ -142,7 +142,7 @@ enum mdp_color {
 	MDP_COLOR_NV24		= MDP_COLOR(0, 0, 0, 2, 0, 0,  8, 1,  0, 14),
 	MDP_COLOR_NV42		= MDP_COLOR(0, 0, 0, 2, 0, 0,  8, 1,  1, 14),
 
-	/* Mediatek proprietary formats */
+	/* MediaTek proprietary formats */
 	/* UFO encoded block mode */
 	MDP_COLOR_420_BLK_UFO	= MDP_COLOR(0, 0, 5, 2, 1, 1, 256, 1, 0, 12),
 	/* Block mode */

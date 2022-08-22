@@ -427,7 +427,7 @@ static int mdp_m2m_s_selection(struct file *file, void *fh,
 		valid = (s->target == V4L2_SEL_TGT_COMPOSE);
 
 	if (!valid) {
-		dev_err(dev, "[%s:%d] invalid type:%u target:%u", __func__,
+		dev_dbg(dev, "[%s:%d] invalid type:%u target:%u", __func__,
 			ctx->id, s->type, s->target);
 		return -EINVAL;
 	}

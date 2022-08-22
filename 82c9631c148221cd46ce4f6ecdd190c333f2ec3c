@@ -16,6 +16,24 @@
       "message": "Should we revert this https://crrev.com/c/3835525 if we don\u0027t need this \"AMD Playback Switch\"?",
       "revId": "82c9631c148221cd46ce4f6ecdd190c333f2ec3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29df570_90dba265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2022-08-22T07:45:53Z",
+      "side": 1,
+      "message": "Created the revert.",
+      "parentUuid": "28b8a657_a24d23b9",
+      "revId": "82c9631c148221cd46ce4f6ecdd190c333f2ec3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c41e4a2_11c71ec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314961
+      },
+      "writtenOn": "2022-08-22T11:38:46Z",
+      "side": 1,
+      "message": "response to feedback 1\n\nBelow mentioned commit in feedback 1 exist in the patchset\n!!  d5c137f41352e ASoC: amd: fix uninitialized variable in snd_acp6x_probe()",
+      "revId": "2447e9c5b7f49896bb5466f5136d0dab167d59b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

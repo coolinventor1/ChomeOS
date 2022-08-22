@@ -1013,8 +1013,10 @@ struct v4l2_subdev {
  * @vfh: pointer to &struct v4l2_fh
  * @state: pointer to &struct v4l2_subdev_state
  * @owner: module pointer to the owner of this file handle
+ * @media_ctx: pointer to &struct media_ctx
  */
 struct v4l2_subdev_fh {
+	struct v4l2_subdev *subdev;
 	struct v4l2_fh vfh;
 	struct module *owner;
 #if defined(CONFIG_VIDEO_V4L2_SUBDEV_API)

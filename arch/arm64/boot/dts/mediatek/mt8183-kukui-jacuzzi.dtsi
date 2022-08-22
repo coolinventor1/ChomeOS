@@ -27,7 +27,7 @@
 
 		enable-active-high;
 		regulator-boot-on;
-
+		regulator-always-on;
 		gpio = <&pio 54 GPIO_ACTIVE_HIGH>;
 	};
 
@@ -39,6 +39,7 @@
 
 		enable-active-high;
 		regulator-boot-on;
+		regulator-always-on;
 
 		gpio = <&pio 36 GPIO_ACTIVE_HIGH>;
 	};
@@ -64,7 +65,7 @@
 
 		enable-active-high;
 		regulator-boot-on;
-
+		regulator-always-on;
 		gpio = <&pio 37 GPIO_ACTIVE_HIGH>;
 	};
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc27ffb0_d2f49bdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314961
+      },
+      "writtenOn": "2022-08-22T11:26:19Z",
+      "side": 1,
+      "message": "response to feedback 1\n\nBelow mentioned commit in feedback 1 exist in the patchset\n740e5d8713e08 ASoC: SOF: Intel: MTL: remove redundant snd_sof_dsp_read() call",
+      "revId": "8dd9c9b04c28175b40e537d8a33be2fd2acf1fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

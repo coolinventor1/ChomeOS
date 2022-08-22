@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18efcc41_f628f690",
+        "filename": "drivers/gpu/drm/i915/display/intel_panel.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-08-22T19:10:09Z",
+      "side": 1,
+      "message": "The leading whitespace looks off here, which may be the source of the feedback from the bot.",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 33
+      },
+      "revId": "058e000b40a764440260f65ed0aa4b0e979040ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

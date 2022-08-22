@@ -1744,7 +1744,7 @@
 
 		ccorr0: ccorr@1400b000 {
 			compatible = "mediatek,mt8186-disp-ccorr",
-				     "mediatek,mt8183-disp-ccorr";
+				     "mediatek,mt8192-disp-ccorr";
 			reg = <0 0x1400b000 0 0x1000>;
 			interrupts = <GIC_SPI 302 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&mmsys CLK_MM_DISP_CCORR0>;

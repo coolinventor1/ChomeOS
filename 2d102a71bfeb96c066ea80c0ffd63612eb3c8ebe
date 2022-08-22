@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95df00f_bdb42b0c",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-22T00:08:43Z",
+      "side": 1,
+      "message": "Since this is QCA specific, can we create a separate struct and move this to it?",
+      "range": {
+        "startLine": 644,
+        "startChar": 0,
+        "endLine": 652,
+        "endChar": 16
+      },
+      "revId": "2d102a71bfeb96c066ea80c0ffd63612eb3c8ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

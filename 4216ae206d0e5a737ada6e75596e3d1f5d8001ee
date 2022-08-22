@@ -137,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf6f58e5_f1501eb0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel360.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-22T18:15:59Z",
+      "side": 1,
+      "message": "\u003e Do you mean I should use the ”sc7180-trogdor-pazquel.dtsi“ and put the different content in the dts file?\n\nI mean \"sc7180-trogdor-pazquel360.dtsi\" should look something like this:\n\n```\n#include \"sc7180-trogdor-pazquel.dtsi\"\n\n\u0026alc5682 {\n\t...\n};\n\nap_ts_pen_1v8: \u0026i2c4 {\n\t...\n};\n\n\u0026keyboard_controller {\n\t...\n};\n\n\u0026sound {\n\t...\n};\n```\n\nIn other words, just override the things that need overriding.\n\n\n\u003e I found a problem with the touchscreen and I don\u0027t know how to add the delay time. issuetracker：239600031\n\nContinue discussion on the bug.",
+      "parentUuid": "1c0a7fdb_a6b71ee4",
+      "revId": "4216ae206d0e5a737ada6e75596e3d1f5d8001ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3e47785_4ca5e8a3",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel360.dtsi",
         "patchSetId": 1

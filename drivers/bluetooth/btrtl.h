@@ -49,6 +49,7 @@ struct rtl_vendor_config {
 
 enum {
 	REALTEK_WBS_FILTER,
+	REALTEK_ALT6_CONTINUOUS_TX_CHIP,
 
 	__REALTEK_NUM_FLAGS,
 };

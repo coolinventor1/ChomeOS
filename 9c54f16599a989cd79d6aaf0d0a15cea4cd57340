@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d8734f6_12f2b7f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314961
+      },
+      "writtenOn": "2022-08-22T11:28:04Z",
+      "side": 1,
+      "message": "response to feedback 1\n\nBelow mentioned commit in feedback 1 exist in the patchset\n!!  446499743b269 ASoC: fsl_asrc_dma: Add legacy_dai_naming flag\n!!  978bd27c9aed1 ASoC: fsl_micfil: Add legacy_dai_naming flag\n",
+      "revId": "9c54f16599a989cd79d6aaf0d0a15cea4cd57340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

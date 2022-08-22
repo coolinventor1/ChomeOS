@@ -232,10 +232,11 @@ int vimc_ent_sd_register(struct vimc_ent_device *ved,
 /**
  * vimc_vdev_link_validate - validates a media link
  *
+ * @ctx: pointer to &struct media_ctx
  * @link: pointer to &struct media_link
  *
  * This function calls validates if a media link is valid for streaming.
  */
-int vimc_vdev_link_validate(struct media_link *link);
+int vimc_vdev_link_validate(struct media_ctx *ctx, struct media_link *link);
 
 #endif

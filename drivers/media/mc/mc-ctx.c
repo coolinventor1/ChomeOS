@@ -1,5 +1,9 @@
+#include <linux/file.h>
+#include <linux/media.h>
 #include <media/media-ctx.h>
 #include <media/media-device.h>
+#include <media/v4l2-fh.h>
+#include <media/v4l2-subdev.h>
 
 static int __media_ctx_add_instance_entity(struct media_ctx *ctx,
 					   struct media_entity *entity)
@@ -111,6 +115,7 @@ int media_ctx_init(struct media_ctx *ctx, struct media_device *mdev)
 		ret = __media_ctx_add_instance_entity(ctx, entity);
 		if (ret)
 			return -EINVAL;
+		}
 	}
 	media_device_for_each_link(link, ctx->mdev) {
 		ret = __media_ctx_add_instance_link(ctx, link);
@@ -140,3 +145,75 @@ void media_ctx_free(struct media_ctx *ctx)
 	mutex_unlock(&ctx->mdev->graph_mutex);
 }
 EXPORT_SYMBOL_GPL(media_ctx_free);
+
+static int media_ctx_add_v4l2_fh(struct file *file, struct media_ctx *ctx)
+{
+	struct v4l2_fh *fh = file->private_data;
+	struct media_entity *entity;
+
+	if  (!fh || !fh->vdev || !ctx)
+		return -EINVAL;
+
+	entity = &fh->vdev->entity;
+	if (entity->obj_type != MEDIA_ENTITY_TYPE_VIDEO_DEVICE)
+		return -EINVAL;
+
+	fh->media_ctx = ctx;
+	if (entity->flags & MEDIA_ENT_FL_INSTANCE) {
+		struct media_entity_instance *instance =
+			media_ctx_find_instance_entity(ctx, entity);
+
+		if (!instance)
+			return -EINVAL;
+
+		instance->fh_ptr.video_fh = fh;
+	}
+
+	return 0;
+}
+
+static int media_ctx_add_subdev_fh(struct file *file, struct media_ctx *ctx)
+{
+	struct v4l2_subdev_fh *fh = to_v4l2_subdev_fh(file->private_data);
+	struct media_entity *entity;
+
+	if  (!fh || !fh->subdev || !ctx)
+		return -EINVAL;
+
+	entity = &fh->subdev->entity;
+	if (entity->obj_type != MEDIA_ENTITY_TYPE_V4L2_SUBDEV)
+		return -EINVAL;
+
+	fh->vfh.media_ctx = ctx;
+	if (entity->flags | MEDIA_ENT_FL_INSTANCE) {
+		struct media_entity_instance *instance =
+			media_ctx_find_instance_entity(ctx, entity);
+
+		if (!instance)
+			return -EINVAL;
+
+		instance->fh_ptr.subdev_fh = fh;
+	}
+
+	return 0;
+}
+
+int media_ctx_add_entity_fd(struct media_ctx *ctx,
+			    struct media_entity_fd_desc *fd_desc)
+{
+	struct fd f;
+
+	f = fdget(fd_desc->fd);
+	if (!f.file)
+		return -EINVAL;
+
+	switch (fd_desc->type) {
+	case MEDIA_ENTITY_TYPE_VIDEO_DEVICE:
+		return media_ctx_add_v4l2_fh(f.file, ctx);
+	case MEDIA_ENTITY_TYPE_V4L2_SUBDEV:
+		return media_ctx_add_subdev_fh(f.file, ctx);
+	default:
+		return -EINVAL;
+	}
+}
+EXPORT_SYMBOL_GPL(media_ctx_add_entity_fd);

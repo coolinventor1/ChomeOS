@@ -438,6 +438,17 @@ static long media_device_request_alloc(struct media_device *mdev,
 #endif
 }
 
+static long media_device_add_entity_fd(struct media_device *mdev,
+				       struct media_fh *fh, void *arg)
+{
+	struct media_entity_fd_desc *fd_desc = arg;
+
+	if (!mdev->uses_fh || !fh || !fh->ctx)
+		return -ENOTTY;
+
+	return media_ctx_add_entity_fd(fh->ctx, fd_desc);
+}
+
 static long copy_arg_from_user(void *karg, void __user *uarg, unsigned int cmd)
 {
 	if ((_IOC_DIR(cmd) & _IOC_WRITE) &&
@@ -487,6 +498,7 @@ static const struct media_ioctl_info ioctl_info[] = {
 	MEDIA_IOC(SETUP_LINK, media_device_setup_link, MEDIA_IOC_FL_GRAPH_MUTEX),
 	MEDIA_IOC(G_TOPOLOGY, media_device_get_topology, MEDIA_IOC_FL_GRAPH_MUTEX),
 	MEDIA_IOC(REQUEST_ALLOC, media_device_request_alloc, 0),
+	MEDIA_IOC(ADD_ENTITY_FD, media_device_add_entity_fd, MEDIA_IOC_FL_GRAPH_MUTEX),
 };
 
 long media_device_ioctl(struct file *filp, unsigned int cmd,

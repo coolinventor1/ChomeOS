@@ -272,7 +272,7 @@ static int vimc_get_pix_format(struct media_pad *pad,
 	return 0;
 }
 
-int vimc_vdev_link_validate(struct media_link *link)
+int vimc_vdev_link_validate(struct media_ctx *, struct media_link *link)
 {
 	struct v4l2_pix_format source_fmt, sink_fmt;
 	int ret;

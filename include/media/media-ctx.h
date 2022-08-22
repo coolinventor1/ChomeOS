@@ -1,6 +1,7 @@
 #ifndef _MEDIA_CTX_H
 #define _MEDIA_CTX_H
 
+#include <linux/media.h>
 #include <linux/mutex.h>
 
 /**
@@ -17,18 +18,33 @@ struct media_link_instance {
 };
 
 /**
+ * union media_entity_fh_ptr - Describe a pointer to a media entity fh
+ *
+ * @ptr: generic pointer
+ * @video_fh: pointer to a &struct v4l2_fh. For a video device entity.
+ * @subdev_fh: pointer to a &struct subdev_fh. For subdevice entity.
+ */
+union media_entity_fh_ptr {
+	void *ptr;
+	struct v4l2_fh *video_fh;
+	struct v4l2_subdev_fh *subdev_fh;
+};
+
+/**
  * struct media_entity_instance - Describes a media entity instance
  *
  * @list: list of instance entities in a media_ctx
  * @entity: pointer to &struct media_entity
  * @pipe: pointer to &struct media_pipeline this entity belongs to
  * @flags: entity flags
+ * @fh_ptr: union of media_entity fh pointers of different entity types
  */
 struct media_entity_instance {
 	struct list_head list;
 	struct media_entity *entity;
 	struct media_pipeline *pipe;
 	u32 flags;
+	union media_entity_fh_ptr fh_ptr;
 };
 
 /**
@@ -89,5 +105,15 @@ int media_ctx_init(struct media_ctx *ctx, struct media_device *mdev);
  * @ctx: pointer to &struct media_ctx
  */
 void media_ctx_free(struct media_ctx *ctx);
+
+/**
+ * media_ctx_add_entity_fd - Associate a media entity (subdev, video device) fd
+ * with the media context.
+ *
+ * @ctx: pointer to &struct media_ctx
+ * @fd_desc: @pointer to &struct media_entity_fd_desc
+ */
+int media_ctx_add_entity_fd(struct media_ctx *ctx,
+			    struct media_entity_fd_desc *fd_desc);
 
 #endif

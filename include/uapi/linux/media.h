@@ -243,6 +243,17 @@ struct media_links_enum {
 	__u32 reserved[4];
 };
 
+#define MEDIA_ENT_TYPE_BASE			0x00000000
+
+#define MEDIA_ENT_TYPE_UNKNOWN			(MEDIA_ENT_TYPE_BASE)
+#define MEDIA_ENT_TYPE_VIDEO_DEVICE		(MEDIA_ENT_TYPE_BASE + 1)
+#define MEDIA_ENT_TYPE_SUBDEV			(MEDIA_ENT_TYPE_BASE + 2)
+
+struct media_entity_fd_desc {
+	__u32 type;
+	__u32 fd;
+};
+
 /* Interface type ranges */
 
 #define MEDIA_INTF_T_DVB_BASE			0x00000100
@@ -376,6 +387,7 @@ struct media_v2_topology {
 #define MEDIA_IOC_SETUP_LINK	_IOWR('|', 0x03, struct media_link_desc)
 #define MEDIA_IOC_G_TOPOLOGY	_IOWR('|', 0x04, struct media_v2_topology)
 #define MEDIA_IOC_REQUEST_ALLOC	_IOR ('|', 0x05, int)
+#define MEDIA_IOC_ADD_ENTITY_FD	_IOWR('|', 0x06, struct media_entity_fd_desc)
 
 /*
  * These ioctls are called on the request file descriptor as returned

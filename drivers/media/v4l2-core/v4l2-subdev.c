@@ -34,6 +34,7 @@ static int subdev_fh_init(struct v4l2_subdev_fh *fh, struct v4l2_subdev *sd)
 		return PTR_ERR(state);
 
 	fh->state = state;
+	fh->subdev = sd;
 
 	return 0;
 }

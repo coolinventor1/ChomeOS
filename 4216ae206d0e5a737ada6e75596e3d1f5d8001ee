@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54412d1a_14c4998a",
+        "filename": "Documentation/devicetree/bindings/arm/qcom.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-08-22T03:08:21Z",
+      "side": 1,
+      "message": "Please help check and advise.",
+      "parentUuid": "530ab418_03a6ffa1",
+      "revId": "4216ae206d0e5a737ada6e75596e3d1f5d8001ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b3d2d8_b9bccc0c",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-08-19T14:19:10Z",
       "side": 1,
       "message": "Upstream seems to like larger numbers first if possible, so list sku22 before sku20.",
+      "range": {
+        "startLine": 17,
+        "startChar": 14,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "4216ae206d0e5a737ada6e75596e3d1f5d8001ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb7d93c_45546ae9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel360-lte.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-08-22T03:08:21Z",
+      "side": 1,
+      "message": "I have adjusted the order.",
+      "parentUuid": "b4b3d2d8_b9bccc0c",
       "range": {
         "startLine": 17,
         "startChar": 14,
@@ -88,6 +130,30 @@
       "writtenOn": "2022-08-19T14:19:10Z",
       "side": 1,
       "message": "This is really right?",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 10
+      },
+      "revId": "4216ae206d0e5a737ada6e75596e3d1f5d8001ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44414b81_19aa57bd",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel360.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-08-22T03:08:21Z",
+      "side": 1,
+      "message": "I have fixed it.",
+      "parentUuid": "b3e47785_4ca5e8a3",
       "range": {
         "startLine": 102,
         "startChar": 2,

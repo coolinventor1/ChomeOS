@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "312be8d2_b34c81a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314961
+      },
+      "writtenOn": "2022-08-22T07:47:04Z",
+      "side": 1,
+      "message": "response to feedback 1\n\nBelow mentioned commit in feedback 1 exist in the patchset\n !!  dc4fc0ae94cf8 ASoC: SOF: ipc4-topology: free memories allocated in sof_ipc4_get_audio_fmt\n !!  b737fd8cf196b ASoC: SOF: ipc4-topology: check dai-\u003eprivate in ipc_free()",
+      "revId": "e85c877d162de13365e8fa84591a5cb820114936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

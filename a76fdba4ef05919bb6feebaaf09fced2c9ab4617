@@ -46,6 +46,30 @@
       },
       "revId": "a76fdba4ef05919bb6feebaaf09fced2c9ab4617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d71195f_6be029e5",
+        "filename": "Documentation/devicetree/bindings/arm/qcom.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-23T16:02:09Z",
+      "side": 1,
+      "message": "\u003e I have adjusted the order.\n\u003e We want to wait for the touchscreen changes to be submitted together, is this necessary?\n\nI guess it depends on how much of a hurry you\u0027re in. You could post upstream without the touchscreen and add it later if you want, but if we can get the touchscreen problem resolved sooner that would be good.",
+      "parentUuid": "a8216712_b713d468",
+      "range": {
+        "startLine": 389,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 39
+      },
+      "revId": "a76fdba4ef05919bb6feebaaf09fced2c9ab4617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

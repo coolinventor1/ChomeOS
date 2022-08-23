@@ -125,6 +125,13 @@ config PCI_PM_COORDINATED_HYP
 	help
 	  The PCI PM to perform coordinated PM operations on hypervisor side.
 
+config PCI_PM_COORDINATED_CHROMEOS
+	bool "ChromeOS PCI PM coordinated"
+	depends on PM && MANATEE
+	default y
+	help
+	  The PCI PM to perform coordinated PM operations on ChromeOS side.
+
 config PCI_ATS
 	bool
 

@@ -24,6 +24,26 @@ struct mdev_parent {
 	struct rw_semaphore unreg_sem;
 };
 
+<<<<<<< HEAD   (105522 FROMLIST: arm64: dts: rockchip: Pull up wlan wake# on Gru-Bo)
+=======
+struct mdev_device {
+	struct device dev;
+	struct mdev_parent *parent;
+	guid_t uuid;
+	void *driver_data;
+	struct list_head next;
+	struct kobject *type_kobj;
+	struct device *iommu_device;
+	bool active;
+};
+
+static inline struct mdev_device *to_mdev_device(struct device *dev)
+{
+	return container_of(dev, struct mdev_device, dev);
+}
+#define dev_is_mdev(d)		((d)->bus == &mdev_bus_type)
+
+>>>>>>> BRANCH (af5dbd Revert "drm/mediatek: Modify dsi funcs to atomic operations")
 struct mdev_type {
 	struct kobject kobj;
 	struct kobject *devices_kobj;

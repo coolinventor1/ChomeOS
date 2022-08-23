@@ -24,6 +24,10 @@ struct vfio_device {
 	refcount_t refcount;
 	struct completion comp;
 	struct list_head group_next;
+<<<<<<< HEAD   (105522 FROMLIST: arm64: dts: rockchip: Pull up wlan wake# on Gru-Bo)
+=======
+	void *device_data;
+>>>>>>> BRANCH (af5dbd Revert "drm/mediatek: Modify dsi funcs to atomic operations")
 };
 
 /**
@@ -60,8 +64,18 @@ extern struct iommu_group *vfio_iommu_group_get(struct device *dev);
 extern void vfio_iommu_group_put(struct iommu_group *group, struct device *dev);
 
 void vfio_init_group_dev(struct vfio_device *device, struct device *dev,
+<<<<<<< HEAD   (105522 FROMLIST: arm64: dts: rockchip: Pull up wlan wake# on Gru-Bo)
 			 const struct vfio_device_ops *ops);
 int vfio_register_group_dev(struct vfio_device *device);
+=======
+			 const struct vfio_device_ops *ops, void *device_data);
+int vfio_register_group_dev(struct vfio_device *device);
+extern int vfio_add_group_dev(struct device *dev,
+			      const struct vfio_device_ops *ops,
+			      void *device_data);
+
+extern void *vfio_del_group_dev(struct device *dev);
+>>>>>>> BRANCH (af5dbd Revert "drm/mediatek: Modify dsi funcs to atomic operations")
 void vfio_unregister_group_dev(struct vfio_device *device);
 extern struct vfio_device *vfio_device_get_from_dev(struct device *dev);
 extern void vfio_device_put(struct vfio_device *device);

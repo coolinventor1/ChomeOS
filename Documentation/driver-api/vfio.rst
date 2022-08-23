@@ -254,7 +254,12 @@ vfio_unregister_group_dev() respectively::
 
 	void vfio_init_group_dev(struct vfio_device *device,
 				struct device *dev,
+<<<<<<< HEAD   (105522 FROMLIST: arm64: dts: rockchip: Pull up wlan wake# on Gru-Bo)
 				const struct vfio_device_ops *ops);
+=======
+				const struct vfio_device_ops *ops,
+				void *device_data);
+>>>>>>> BRANCH (af5dbd Revert "drm/mediatek: Modify dsi funcs to atomic operations")
 	int vfio_register_group_dev(struct vfio_device *device);
 	void vfio_unregister_group_dev(struct vfio_device *device);
 
@@ -281,9 +286,15 @@ similar to a file operations structure::
 				struct vm_area_struct *vma);
 	};
 
+<<<<<<< HEAD   (105522 FROMLIST: arm64: dts: rockchip: Pull up wlan wake# on Gru-Bo)
 Each function is passed the vdev that was originally registered
 in the vfio_register_group_dev() call above.  This allows the bus driver
 to obtain its private data using container_of().  The open/release
+=======
+Each function is passed the device_data that was originally registered
+in the vfio_register_group_dev() call above.  This allows the bus driver
+an easy place to store its opaque, private data.  The open/release
+>>>>>>> BRANCH (af5dbd Revert "drm/mediatek: Modify dsi funcs to atomic operations")
 callbacks are issued when a new file descriptor is created for a
 device (via VFIO_GROUP_GET_DEVICE_FD).  The ioctl interface provides
 a direct pass through for VFIO_DEVICE_* ioctls.  The read/write/mmap

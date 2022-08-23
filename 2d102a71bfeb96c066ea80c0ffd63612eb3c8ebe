@@ -22,6 +22,30 @@
       },
       "revId": "2d102a71bfeb96c066ea80c0ffd63612eb3c8ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aca66a3_929c78d3",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1552546
+      },
+      "writtenOn": "2022-08-23T07:11:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c95df00f_bdb42b0c",
+      "range": {
+        "startLine": 644,
+        "startChar": 0,
+        "endLine": 652,
+        "endChar": 16
+      },
+      "revId": "2d102a71bfeb96c066ea80c0ffd63612eb3c8ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

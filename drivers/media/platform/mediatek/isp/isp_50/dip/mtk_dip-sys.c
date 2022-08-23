@@ -273,6 +273,7 @@ static void dip_runner_func(struct work_struct *work)
 	struct img_config *config_data =
 		(struct img_config *)req->working_buf->config_data.vaddr;
 
+	dev_info(dip_dev->dev, "req(0x%px), req->dip_pipe(0x%px)\n", req, req->dip_pipe);
 	/*
 	 * Call MDP/GCE API to do HW excecution
 	 * Pass the framejob to MDP driver

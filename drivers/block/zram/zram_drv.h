@@ -107,7 +107,7 @@ struct zram {
 	 * we can store in a disk.
 	 */
 	u64 disksize;	/* bytes */
-	char compressor[CRYPTO_MAX_ALG_NAME];
+	const char *compressors[ZCOMP_MAX_STREAMS];
 	/*
 	 * zram is claimed so open request will be failed
 	 */

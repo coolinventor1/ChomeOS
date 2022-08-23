@@ -225,13 +225,6 @@ void zcomp_destroy(struct zcomp *comp)
 	kfree(comp);
 }
 
-#ifdef CONFIG_ZRAM_MULTI_STREAM
-/*
- * @FIXME: hard-coded deflate alt stream for now.
- */
-static const char *secondary_alg = "deflate";
-#endif
-
 /*
  * search available compressors for requested algorithm.
  * allocate new zcomp and initialize it. return compressing
@@ -240,7 +233,7 @@ static const char *secondary_alg = "deflate";
  * case of allocation error, or any other error potentially
  * returned by zcomp_init().
  */
-struct zcomp *zcomp_create(const char *primary_alg)
+struct zcomp *zcomp_create(const char *algs[])
 {
 	struct zcomp *comp;
 	int error;
@@ -250,12 +243,9 @@ struct zcomp *zcomp_create(const char *primary_alg)
 	if (!comp)
 		return ERR_PTR(-ENOMEM);
 
-	comp->algs[ZCOMP_PRIMARY_STREAM] = primary_alg;
-#ifdef CONFIG_ZRAM_MULTI_STREAM
-	comp->algs[ZCOMP_SECONDARY_STREAM] = secondary_alg;
-#endif
-
 	for (i = ZCOMP_PRIMARY_STREAM; i < ZCOMP_MAX_STREAMS; i++) {
+		comp->algs[i] = algs[i];
+
 		/*
 		 * Crypto API will execute /sbin/modprobe if the compression
 		 * module is not loaded yet. We must do it here, otherwise we

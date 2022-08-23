@@ -44,6 +44,10 @@ static DEFINE_MUTEX(zram_index_mutex);
 static int zram_major;
 static const char *default_compressor = "lzo-rle";
 
+#ifdef CONFIG_ZRAM_MULTI_STREAM
+static const char *secondary_compressor = "deflate";
+#endif
+
 /* Module params (documentation at end) */
 static unsigned int num_devices = 1;
 /*
@@ -1018,37 +1022,88 @@ static ssize_t comp_algorithm_show(struct device *dev,
 	struct zram *zram = dev_to_zram(dev);
 
 	down_read(&zram->init_lock);
-	sz = zcomp_available_show(zram->compressor, buf);
+	sz = zcomp_available_show(zram->compressors[ZCOMP_PRIMARY_STREAM], buf);
 	up_read(&zram->init_lock);
 
 	return sz;
 }
 
-static ssize_t comp_algorithm_store(struct device *dev,
-		struct device_attribute *attr, const char *buf, size_t len)
+static ssize_t __comp_algorithm_store(struct zram *zram,
+				      const char *buf,
+				      int idx)
 {
-	struct zram *zram = dev_to_zram(dev);
-	char compressor[ARRAY_SIZE(zram->compressor)];
-	size_t sz;
+	char *compressor;
 
-	strlcpy(compressor, buf, sizeof(compressor));
-	/* ignore trailing newline */
-	sz = strlen(compressor);
-	if (sz > 0 && compressor[sz - 1] == '\n')
-		compressor[sz - 1] = 0x00;
-
-	if (!zcomp_available_algorithm(compressor))
+	if (strlen(buf) >= CRYPTO_MAX_ALG_NAME)
 		return -EINVAL;
+
+	compressor = kstrdup(buf, GFP_KERNEL);
+	if (!compressor)
+		return -ENOMEM;
+
+	if (!zcomp_available_algorithm(compressor)) {
+		kfree(compressor);
+		return -EINVAL;
+	}
 
 	down_write(&zram->init_lock);
 	if (init_done(zram)) {
 		up_write(&zram->init_lock);
+		kfree(compressor);
 		pr_info("Can't change algorithm for initialized device\n");
 		return -EBUSY;
 	}
 
-	strcpy(zram->compressor, compressor);
+	kfree(zram->compressors[idx]);
+	zram->compressors[idx] = compressor;
 	up_write(&zram->init_lock);
+
+	return 0;
+}
+
+#ifdef CONFIG_ZRAM_MULTI_STREAM
+static ssize_t secondary_comp_algorithm_show(struct device *dev,
+					     struct device_attribute *attr,
+					     char *buf)
+{
+	size_t sz;
+	struct zram *zram = dev_to_zram(dev);
+
+	down_read(&zram->init_lock);
+	sz = zcomp_available_show(zram->compressors[ZCOMP_SECONDARY_STREAM],
+				  buf);
+	up_read(&zram->init_lock);
+
+	return sz;
+}
+
+
+static ssize_t secondary_comp_algorithm_store(struct device *dev,
+					      struct device_attribute *attr,
+					      const char *buf,
+					      size_t len)
+{
+	struct zram *zram = dev_to_zram(dev);
+	int ret;
+
+	ret = __comp_algorithm_store(zram, buf, ZCOMP_SECONDARY_STREAM);
+	if (ret)
+		return ret;
+	return len;
+}
+#endif
+
+static ssize_t comp_algorithm_store(struct device *dev,
+				    struct device_attribute *attr,
+				    const char *buf,
+				    size_t len)
+{
+	struct zram *zram = dev_to_zram(dev);
+	int ret;
+
+	ret = __comp_algorithm_store(zram, buf, ZCOMP_SECONDARY_STREAM);
+	if (ret)
+		return ret;
 	return len;
 }
 
@@ -1768,10 +1823,9 @@ static ssize_t disksize_store(struct device *dev,
 		goto out_unlock;
 	}
 
-	comp = zcomp_create(zram->compressor);
+	comp = zcomp_create(zram->compressors);
 	if (IS_ERR(comp)) {
-		pr_err("Cannot initialise %s compressing backend\n",
-				zram->compressor);
+		pr_err("Cannot initialise compressing backend\n");
 		err = PTR_ERR(comp);
 		goto out_free_meta;
 	}
@@ -1892,6 +1946,9 @@ static DEVICE_ATTR_WO(writeback);
 static DEVICE_ATTR_RW(writeback_limit);
 static DEVICE_ATTR_RW(writeback_limit_enable);
 #endif
+#ifdef CONFIG_ZRAM_MULTI_STREAM
+static DEVICE_ATTR_RW(secondary_comp_algorithm);
+#endif
 
 static struct attribute *zram_disk_attrs[] = {
 	&dev_attr_disksize.attr,
@@ -1915,6 +1972,9 @@ static struct attribute *zram_disk_attrs[] = {
 	&dev_attr_bd_stat.attr,
 #endif
 	&dev_attr_debug_stat.attr,
+#ifdef CONFIG_ZRAM_MULTI_STREAM
+	&dev_attr_secondary_comp_algorithm.attr,
+#endif
 	NULL,
 };
 
@@ -2007,7 +2067,10 @@ static int zram_add(void)
 	blk_queue_flag_set(QUEUE_FLAG_STABLE_WRITES, zram->disk->queue);
 	device_add_disk(NULL, zram->disk, zram_disk_attr_groups);
 
-	strlcpy(zram->compressor, default_compressor, sizeof(zram->compressor));
+	zram->compressors[ZCOMP_PRIMARY_STREAM] = default_compressor;
+#ifdef CONFIG_ZRAM_MULTI_STREAM
+	zram->compressors[ZCOMP_SECONDARY_STREAM] = secondary_compressor;
+#endif
 
 	zram_debugfs_register(zram);
 	pr_info("Added device: %s\n", zram->disk->disk_name);

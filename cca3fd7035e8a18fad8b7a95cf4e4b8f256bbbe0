@@ -1,0 +1,383 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e636da_1102b726",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "We might need to use CHROMIUM until this patch is sent to upstream.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8dd2827_1107e912",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "nit: Please fix formatting / text wrapping.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "524ee8e7_8bb7f05a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "Please include BUG and TEST fields.",
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6845ea8f_695eb34e",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3118,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "Use `btusb_driver.name` instead as mentioned in the comment below.",
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b17c6e_692a368b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3122,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "nit: use consistent spacing here and for the rest of the struct member definitions.",
+      "range": {
+        "startLine": 3122,
+        "startChar": 16,
+        "endLine": 3122,
+        "endChar": 19
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00af1c93_f541ec4c",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3787,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "`__hci_cmd_sync()` API instead of `__hci_cmd_send()` as the kernel code is now being refactored to use hci_sync.",
+      "range": {
+        "startLine": 3787,
+        "startChar": 7,
+        "endLine": 3787,
+        "endChar": 21
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "578f058d_17327ace",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3791,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "We can remove this log.",
+      "range": {
+        "startLine": 3791,
+        "startChar": 1,
+        "endLine": 3791,
+        "endChar": 51
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7899c8c9_2070a276",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3800,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "nit: Add a single space after `:` here and in below snprintfs too.",
+      "range": {
+        "startLine": 3800,
+        "startChar": 43,
+        "endLine": 3800,
+        "endChar": 44
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d18b5b_d6dd6bb4",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3808,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "This should be `btusb_driver.name`",
+      "range": {
+        "startLine": 3808,
+        "startChar": 41,
+        "endLine": 3808,
+        "endChar": 65
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5b6034_04513e3c",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "We can remove this function if not required.",
+      "range": {
+        "startLine": 3819,
+        "startChar": 0,
+        "endLine": 3824,
+        "endChar": 0
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "660a0486_31171e7b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4080,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "Instead of saving a copy of hdev in `mtk_coredump_info`, you can extract the hdev reference from `work_struct` like this:\n\n`struct hci_dev *hdev \u003d container_of(work, struct hci_dev, mtk_coredump_info.reset_work.work);`",
+      "range": {
+        "startLine": 4080,
+        "startChar": 1,
+        "endLine": 4080,
+        "endChar": 47
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fafe3265_9e45c00e",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4087,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "Please move this to struct `mtk_coredump_info`",
+      "range": {
+        "startLine": 4087,
+        "startChar": 1,
+        "endLine": 4087,
+        "endChar": 30
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a025a5_e65a737d",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4096,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "Please follow kernel coding standards about spacing here and in the rest of the code. e.g.: `if( dump_data_counter \u003d\u003d 0){` \u003d\u003e `if (dump_data_counter \u003d\u003d 0) {`",
+      "range": {
+        "startLine": 4096,
+        "startChar": 2,
+        "endLine": 4096,
+        "endChar": 30
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6391e944_7c6bb888",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4114,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "possibly not an end of comment?",
+      "range": {
+        "startLine": 4114,
+        "startChar": 67,
+        "endLine": 4114,
+        "endChar": 69
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8caa71ac_62b2a197",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4118,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "nit: correct spacing and alignment",
+      "range": {
+        "startLine": 4114,
+        "startChar": 0,
+        "endLine": 4118,
+        "endChar": 4
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a40c824_7e3ced82",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4120,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "perhaps use `strncmp`?",
+      "range": {
+        "startLine": 4119,
+        "startChar": 6,
+        "endLine": 4120,
+        "endChar": 32
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1903881_9499ad6c",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4123,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T00:33:05Z",
+      "side": 1,
+      "message": "Do we explicitly need to enable autosuspend here? Does it get enabled once the controller resets?",
+      "range": {
+        "startLine": 4122,
+        "startChar": 3,
+        "endLine": 4123,
+        "endChar": 40
+      },
+      "revId": "cca3fd7035e8a18fad8b7a95cf4e4b8f256bbbe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

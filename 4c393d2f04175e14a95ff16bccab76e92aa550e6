@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "899b0045_fedc6105",
+        "filename": "drivers/manatee/manatee.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-08-23T01:49:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a6c82ee_f5c674b5",
+      "revId": "4c393d2f04175e14a95ff16bccab76e92aa550e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a49b5743_c583410d",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-19T12:03:34Z",
       "side": 1,
       "message": "Like in previous patch, it\u0027s a good idea to add no-op static inline versions if CONFIG_MANATEE is not set.",
+      "revId": "4c393d2f04175e14a95ff16bccab76e92aa550e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33aafc3d_1a4daf63",
+        "filename": "include/linux/manatee.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1340346
+      },
+      "writtenOn": "2022-08-23T01:49:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a49b5743_c583410d",
       "revId": "4c393d2f04175e14a95ff16bccab76e92aa550e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

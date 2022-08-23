@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c269bf2c_9018f87b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-08-23T03:55:51Z",
+      "side": 1,
+      "message": "Conflict resolving for patchset3:\n    drivers/gpu/drm/drm_gem_shmem_helper.c\nff0087df198d9 drm/shmem-helper: Pass GEM shmem object in public interfaces\n4109ff9e7b957 drm/shmem-helper: Export dedicated wrappers for GEM object functions\na3f82087b768f drm/shmem-helper: Unexport drm_gem_shmem_create_with_handle()\n8589a83c0ae9d drm/shmem-helper: Add missing vunmap on error\n734207cafe60a UPSTREAM: drm/shmem-helper: Pass GEM shmem object in public interfaces\nf90836526950a UPSTREAM: drm/shmem-helper: Export dedicated wrappers for GEM object functions\n0173f02b732a9 UPSTREAM: drm/shmem-helper: Unexport drm_gem_shmem_create_with_handle()\nResolution: based on cros version, merge in “8589a83c0ae9d drm/shmem-helper: Add missing vunmap on error”\n\n\n    drivers/gpu/drm/panfrost/panfrost_gem.c\nff0087df198d9 drm/shmem-helper: Pass GEM shmem object in public interfaces\n4109ff9e7b957 drm/shmem-helper: Export dedicated wrappers for GEM object functions\n734207cafe60a UPSTREAM: drm/shmem-helper: Pass GEM shmem object in public interfaces\nf90836526950a UPSTREAM: drm/shmem-helper: Export dedicated wrappers for GEM object functions\nResolution: same commit are already in cros branch, keep using cros version.\n\n    drivers/gpu/drm/v3d/v3d_bo.c\nff0087df198d9 drm/shmem-helper: Pass GEM shmem object in public interfaces\n4109ff9e7b957 drm/shmem-helper: Export dedicated wrappers for GEM object functions\n734207cafe60a UPSTREAM: drm/shmem-helper: Pass GEM shmem object in public interfaces\nf90836526950a UPSTREAM: drm/shmem-helper: Export dedicated wrappers for GEM object functions\nResolution: same commit are already in cros branch, keep using cros version.\n\n    drivers/gpu/drm/vc4/vc4_dsi.c\n07d7d43304037 drm/vc4: dsi: Add correct stop condition to vc4_dsi_encoder_disable iteration\n21febebc4fcc5 drm/vc4: dsi: Fix dsi0 interrupt support\nb096779a8276a drm/vc4: dsi: Register dsi0 as the correct vc4 encoder type\n62b6d4308c2c6 drm/vc4: dsi: Correct DSI divider calculations\n80e2db799b387 drm/vc4: dsi: Release workaround buffer and DMA\n3d722c01d628d drm/vc4: Use of_device_get_match_data()\nc653b2c6a247c drm/vc4: dsi: Switch to devm_drm_of_get_bridge\ne5c14b7bf822c UPSTREAM: drm/vc4: Use of_device_get_match_data()\n7188ed0553493 UPSTREAM: drm/vc4: dsi: Switch to devm_drm_of_get_bridge\n\nResolution: Based on cros version, merge in  80e2db799b387 62b6d4308c2c6 b096779a8276a 21febebc4fcc5 07d7d43304037\n\n    drivers/gpu/drm/virtio/virtgpu_object.c\n72893aadc0017 drm/virtio: Fix NULL vs IS_ERR checking in virtio_gpu_object_shmem_init\nff0087df198d9 drm/shmem-helper: Pass GEM shmem object in public interfaces\n4109ff9e7b957 drm/shmem-helper: Export dedicated wrappers for GEM object functions\n734207cafe60a UPSTREAM: drm/shmem-helper: Pass GEM shmem object in public interfaces\nf90836526950a UPSTREAM: drm/shmem-helper: Export dedicated wrappers for GEM object functions\n\nResolution: Based on cros version, merge in 72893aadc0017\n\n\n    include/drm/drm_gem_shmem_helper.h\nff0087df198d9 drm/shmem-helper: Pass GEM shmem object in public interfaces\n4109ff9e7b957 drm/shmem-helper: Export dedicated wrappers for GEM object functions\na3f82087b768f drm/shmem-helper: Unexport drm_gem_shmem_create_with_handle()\n734207cafe60a UPSTREAM: drm/shmem-helper: Pass GEM shmem object in public interfaces\nf90836526950a UPSTREAM: drm/shmem-helper: Export dedicated wrappers for GEM object functions\n0173f02b732a9 UPSTREAM: drm/shmem-helper: Unexport drm_gem_shmem_create_with_handle()\n\nResolution: All the new commits are already in cros branch. Keep using cros version.\n",
+      "revId": "0d3cb1c7f83af5fa858eae43f3c01bfe40e32f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

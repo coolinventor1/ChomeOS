@@ -153,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b6fcf6_c35366d0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel360.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-08-23T09:35:29Z",
+      "side": 1,
+      "message": "I have include the pazquel‘s dtsi file.",
+      "parentUuid": "bf6f58e5_f1501eb0",
+      "revId": "4216ae206d0e5a737ada6e75596e3d1f5d8001ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3e47785_4ca5e8a3",

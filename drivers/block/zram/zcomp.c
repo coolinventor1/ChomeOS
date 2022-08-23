@@ -44,9 +44,9 @@ static void zcomp_strm_free(struct zcomp_strm *zstrm)
  * Initialize zcomp_strm structure with ->tfm initialized by backend, and
  * ->buffer. Return a negative value on error.
  */
-static int zcomp_strm_init(struct zcomp_strm *zstrm, struct zcomp *comp)
+static int zcomp_strm_init(struct zcomp_strm *zstrm, const char *name)
 {
-	zstrm->tfm = crypto_alloc_comp(comp->name, 0, 0);
+	zstrm->tfm = crypto_alloc_comp(name, 0, 0);
 	/*
 	 * allocate 2 pages. 1 for compressed data, plus 1 extra for the
 	 * case when compressed size is larger than the original one
@@ -101,15 +101,25 @@ ssize_t zcomp_available_show(const char *comp, char *buf)
 	return sz;
 }
 
-struct zcomp_strm *zcomp_stream_get(struct zcomp *comp)
+static struct zcomp_strm *zcomp_stream_get(struct zcomp *comp, u32 idx)
 {
-	local_lock(&comp->stream->lock);
-	return this_cpu_ptr(comp->stream);
+	local_lock(&comp->streams[idx]->lock);
+	return this_cpu_ptr(comp->streams[idx]);
 }
 
-void zcomp_stream_put(struct zcomp *comp)
+struct zcomp_strm *zcomp_primary_stream_get(struct zcomp *comp)
 {
-	local_unlock(&comp->stream->lock);
+	return zcomp_stream_get(comp, ZCOMP_PRIMARY_STREAM);
+}
+
+struct zcomp_strm *zcomp_secondary_stream_get(struct zcomp *comp)
+{
+	return zcomp_stream_get(comp, ZCOMP_SECONDARY_STREAM);
+}
+
+void zcomp_stream_put(struct zcomp_strm *stream)
+{
+	local_unlock(&stream->lock);
 }
 
 int zcomp_compress(struct zcomp_strm *zstrm,
@@ -151,33 +161,46 @@ int zcomp_cpu_up_prepare(unsigned int cpu, struct hlist_node *node)
 	struct zcomp *comp = hlist_entry(node, struct zcomp, node);
 	struct zcomp_strm *zstrm;
 	int ret;
+	int i;
 
-	zstrm = per_cpu_ptr(comp->stream, cpu);
-	local_lock_init(&zstrm->lock);
+	for (i = ZCOMP_PRIMARY_STREAM; i < ZCOMP_MAX_STREAMS; i++) {
+		zstrm = per_cpu_ptr(comp->streams[i], cpu);
+		local_lock_init(&zstrm->lock);
 
-	ret = zcomp_strm_init(zstrm, comp);
-	if (ret)
-		pr_err("Can't allocate a compression stream\n");
-	return ret;
+		ret = zcomp_strm_init(zstrm, comp->algs[i]);
+		if (ret) {
+			pr_err("Can't allocate a compression stream\n");
+			return ret;
+		}
+	}
+
+	return 0;
 }
 
 int zcomp_cpu_dead(unsigned int cpu, struct hlist_node *node)
 {
 	struct zcomp *comp = hlist_entry(node, struct zcomp, node);
 	struct zcomp_strm *zstrm;
+	int i;
 
-	zstrm = per_cpu_ptr(comp->stream, cpu);
-	zcomp_strm_free(zstrm);
+	for (i = ZCOMP_PRIMARY_STREAM; i < ZCOMP_MAX_STREAMS; i++) {
+		zstrm = per_cpu_ptr(comp->streams[i], cpu);
+		zcomp_strm_free(zstrm);
+	}
 	return 0;
 }
 
 static int zcomp_init(struct zcomp *comp)
 {
-	int ret;
+	int ret, i;
 
-	comp->stream = alloc_percpu(struct zcomp_strm);
-	if (!comp->stream)
-		return -ENOMEM;
+	for (i = ZCOMP_PRIMARY_STREAM; i < ZCOMP_MAX_STREAMS; i++) {
+		comp->streams[i] = alloc_percpu(struct zcomp_strm);
+		if (!comp->streams[i]) {
+			ret = -ENOMEM;
+			goto cleanup;
+		}
+	}
 
 	ret = cpuhp_state_add_instance(CPUHP_ZCOMP_PREPARE, &comp->node);
 	if (ret < 0)
@@ -185,16 +208,29 @@ static int zcomp_init(struct zcomp *comp)
 	return 0;
 
 cleanup:
-	free_percpu(comp->stream);
+	for (i = ZCOMP_PRIMARY_STREAM; i < ZCOMP_MAX_STREAMS; i++)
+		free_percpu(comp->streams[i]);
 	return ret;
 }
 
 void zcomp_destroy(struct zcomp *comp)
 {
+	int i;
+
 	cpuhp_state_remove_instance(CPUHP_ZCOMP_PREPARE, &comp->node);
-	free_percpu(comp->stream);
+
+	for (i = ZCOMP_PRIMARY_STREAM; i < ZCOMP_MAX_STREAMS; i++)
+		free_percpu(comp->streams[i]);
+
 	kfree(comp);
 }
+
+#ifdef CONFIG_ZRAM_MULTI_STREAM
+/*
+ * @FIXME: hard-coded deflate alt stream for now.
+ */
+static const char *secondary_alg = "deflate";
+#endif
 
 /*
  * search available compressors for requested algorithm.
@@ -204,24 +240,33 @@ void zcomp_destroy(struct zcomp *comp)
  * case of allocation error, or any other error potentially
  * returned by zcomp_init().
  */
-struct zcomp *zcomp_create(const char *compress)
+struct zcomp *zcomp_create(const char *primary_alg)
 {
 	struct zcomp *comp;
 	int error;
-
-	/*
-	 * Crypto API will execute /sbin/modprobe if the compression module
-	 * is not loaded yet. We must do it here, otherwise we are about to
-	 * call /sbin/modprobe under CPU hot-plug lock.
-	 */
-	if (!zcomp_available_algorithm(compress))
-		return ERR_PTR(-EINVAL);
+	int i;
 
 	comp = kzalloc(sizeof(struct zcomp), GFP_KERNEL);
 	if (!comp)
 		return ERR_PTR(-ENOMEM);
 
-	comp->name = compress;
+	comp->algs[ZCOMP_PRIMARY_STREAM] = primary_alg;
+#ifdef CONFIG_ZRAM_MULTI_STREAM
+	comp->algs[ZCOMP_SECONDARY_STREAM] = secondary_alg;
+#endif
+
+	for (i = ZCOMP_PRIMARY_STREAM; i < ZCOMP_MAX_STREAMS; i++) {
+		/*
+		 * Crypto API will execute /sbin/modprobe if the compression
+		 * module is not loaded yet. We must do it here, otherwise we
+		 * are about to call /sbin/modprobe under CPU hot-plug lock.
+		 */
+		if (!zcomp_available_algorithm(comp->algs[i])) {
+			kfree(comp);
+			return ERR_PTR(-EINVAL);
+		}
+	}
+
 	error = zcomp_init(comp);
 	if (error) {
 		kfree(comp);

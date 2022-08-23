@@ -15,10 +15,20 @@ struct zcomp_strm {
 	struct crypto_comp *tfm;
 };
 
+#ifdef CONFIG_ZRAM_MULTI_STREAM
+#define ZCOMP_PRIMARY_STREAM	0
+#define ZCOMP_SECONDARY_STREAM	1
+#define ZCOMP_MAX_STREAMS	2
+#else
+#define ZCOMP_PRIMARY_STREAM	0
+#define ZCOMP_SECONDARY_STREAM	0
+#define ZCOMP_MAX_STREAMS	1
+#endif
+
 /* dynamic per-device compression frontend */
 struct zcomp {
-	struct zcomp_strm __percpu *stream;
-	const char *name;
+	struct zcomp_strm __percpu *streams[ZCOMP_MAX_STREAMS];
+	const char *algs[ZCOMP_MAX_STREAMS];
 	struct hlist_node node;
 };
 
@@ -30,8 +40,9 @@ bool zcomp_available_algorithm(const char *comp);
 struct zcomp *zcomp_create(const char *comp);
 void zcomp_destroy(struct zcomp *comp);
 
-struct zcomp_strm *zcomp_stream_get(struct zcomp *comp);
-void zcomp_stream_put(struct zcomp *comp);
+struct zcomp_strm *zcomp_primary_stream_get(struct zcomp *comp);
+struct zcomp_strm *zcomp_secondary_stream_get(struct zcomp *comp);
+void zcomp_stream_put(struct zcomp_strm *stream);
 
 int zcomp_compress(struct zcomp_strm *zstrm,
 		const void *src, unsigned int *dst_len);

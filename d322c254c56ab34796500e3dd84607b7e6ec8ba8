@@ -16,6 +16,24 @@
       "message": "It would have been nice to use the same Change-ID for reverting this change on each kernel branch. Gerrit would then show the entire set as \"related changes\".",
       "revId": "d322c254c56ab34796500e3dd84607b7e6ec8ba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db9088d8_4de83e37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-08-23T01:32:43Z",
+      "side": 1,
+      "message": "yes, I just realized that. I will be careful in future.",
+      "parentUuid": "d4919f3a_57019259",
+      "revId": "d322c254c56ab34796500e3dd84607b7e6ec8ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

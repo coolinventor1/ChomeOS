@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4e9454_3d8f0b09",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T22:30:28Z",
+      "side": 1,
+      "message": "Can we create a struct for this?",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 15
+      },
+      "revId": "a7076f4af4b3b15065bbf232088adbc3e02feb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b5e674_97b8dbc2",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T22:30:28Z",
+      "side": 1,
+      "message": "Copying the comment from the doc: The user space parser strips the devcoredump header and then parses the rest of the dump. So adding this information should not be a problem. This information is required to identify the crash.",
+      "range": {
+        "startLine": 981,
+        "startChar": 4,
+        "endLine": 981,
+        "endChar": 8
+      },
+      "revId": "a7076f4af4b3b15065bbf232088adbc3e02feb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f396265_a44223b6",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T22:30:28Z",
+      "side": 1,
+      "message": "Please check the return value. This function may return error if the devcoredump functionality is disabled. In such a case the driver should discard the dump data and simply proceed with the controller reset.",
+      "range": {
+        "startLine": 1060,
+        "startChar": 3,
+        "endLine": 1060,
+        "endChar": 23
+      },
+      "revId": "a7076f4af4b3b15065bbf232088adbc3e02feb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc247366_67a9c9fb",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T22:30:28Z",
+      "side": 1,
+      "message": "nit: Please fix the indentation and spacing here and other places.",
+      "range": {
+        "startLine": 1084,
+        "startChar": 0,
+        "endLine": 1084,
+        "endChar": 34
+      },
+      "revId": "a7076f4af4b3b15065bbf232088adbc3e02feb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ce445d_87868401",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-08-23T22:30:28Z",
+      "side": 1,
+      "message": "Should we use `hci_devcoredump_abort()` here since this is an error condition?",
+      "range": {
+        "startLine": 1531,
+        "startChar": 2,
+        "endLine": 1531,
+        "endChar": 26
+      },
+      "revId": "a7076f4af4b3b15065bbf232088adbc3e02feb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

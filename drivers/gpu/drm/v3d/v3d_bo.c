@@ -59,7 +59,10 @@ static const struct drm_gem_object_funcs v3d_gem_funcs = {
 	.vmap = drm_gem_shmem_object_vmap,
 	.vunmap = drm_gem_shmem_object_vunmap,
 	.mmap = drm_gem_shmem_object_mmap,
+<<<<<<< HEAD   (7e379c CHROMIUM: Revert "FROMLIST: futex: introduce FUTEX_SWAP oper)
 	.vm_ops = &drm_gem_shmem_vm_ops,
+=======
+>>>>>>> BRANCH (374bf3 Linux 5.15.61)
 };
 
 /* gem_create_object function for allocating a BO struct and doing

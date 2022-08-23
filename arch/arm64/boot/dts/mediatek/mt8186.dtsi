@@ -1741,6 +1741,25 @@
 			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
 		};
 
+		dsi0: dsi@14013000 {
+			compatible = "mediatek,mt8186-dsi";
+			reg = <0 0x14013000 0 0x1000>;
+			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
+			interrupts = <GIC_SPI 311 IRQ_TYPE_LEVEL_HIGH 0>;
+			clocks = <&mmsys CLK_MM_DSI0>,
+				 <&mmsys CLK_MM_DSI0_DSI_CK_DOMAIN>,
+				 <&mipi_tx0>;
+			clock-names = "engine", "digital", "hs";
+			resets = <&mmsys MT8186_MMSYS_SW0_RST_B_DISP_DSI0>;
+			phys = <&mipi_tx0>;
+			phy-names = "dphy";
+			status = "disabled";
+
+			port {
+				dsi_out: endpoint { };
+			};
+		};
+
 		dpi0: dpi@1400a000 {
 			compatible = "mediatek,mt8186-dpi";
 			reg = <0 0x1400a000 0 0x1000>;
@@ -1807,25 +1826,6 @@
 			clocks = <&mmsys CLK_MM_DISP_DITHER0>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0xf000 0x1000>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
-		};
-
-		dsi0: dsi@14013000 {
-			compatible = "mediatek,mt8186-dsi";
-			reg = <0 0x14013000 0 0x1000>;
-			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
-			interrupts = <GIC_SPI 311 IRQ_TYPE_LEVEL_HIGH 0>;
-			clocks = <&mmsys CLK_MM_DSI0>,
-				 <&mmsys CLK_MM_DSI0_DSI_CK_DOMAIN>,
-				 <&mipi_tx0>;
-			clock-names = "engine", "digital", "hs";
-			resets = <&mmsys MT8186_MMSYS_SW0_RST_B_DISP_DSI0>;
-			phys = <&mipi_tx0>;
-			phy-names = "dphy";
-			status = "disabled";
-
-			port {
-				dsi_out: endpoint { };
-			};
 		};
 
 		iommu_mm: iommu@14016000 {

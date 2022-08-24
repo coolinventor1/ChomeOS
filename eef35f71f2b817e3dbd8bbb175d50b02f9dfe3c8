@@ -251,6 +251,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05ed04a7_49a8d9dd",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T14:33:39Z",
+      "side": 1,
+      "message": "\u003e Doesn\u0027t this happen today?\n\nYes.\n\nFor mounted device we have bdev-\u003ebd_openers set to non-zero value, so reset_store() should bail out. But for zram devices that are used as raw block devices with direct writes to /dev/zram0 this still should be a problem. Let me check.\n\nRemoved read_lock from recompress. `dd if\u003d/dev/urandom of\u003d/dev/zram0`. Now `echo 1 \u003e /sys/block/zram0/idle; echo 1 \u003e /sys/block/zram0/recompress` and concurrently `echo 1 \u003e /sys/block/zram0/reset`.\n\n```\n[  209.651896] BUG: kernel NULL pointer dereference, address: 0000000000000000\n[  209.651904] #PF: supervisor read access in kernel mode\n[  209.651906] #PF: error_code(0x0000) - not-present page\n[  209.651908] PGD 0 P4D 0 \n[  209.651913] Oops: 0000 [#1] PREEMPT SMP NOPTI\n[  209.651918] CPU: 0 PID: 4858 Comm: bash Tainted: G     U            5.10.137 #65 4c370cbee16854edd09e729fc4e19bfd634c4c50\n[  209.651920] Hardware name: Google Storo/Storo, BIOS Google_Storo.13606.156.0 04/15/2021\n[  209.651925] RIP: 0010:zcomp_stream_get+0x10/0x2c [zram]\n[  209.651928] Code: 04 f5 48 98 4c 01 e0 48 83 c4 08 5b 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc 0f 1f 44 00 00 55 48 89 e5 65 ff 05 e5 4b e3 3f \u003c48\u003e 8b 07 65 48 03 05 1e f4 e2 3f 48 8b 07 65 48 03 05 13 f4 e2 3f\n[  209.651930] RSP: 0018:ffffac4986287d88 EFLAGS: 00010282\n[  209.651933] RAX: 0000000000000000 RBX: 0000000000000000 RCX: ffffce3880000000\n[  209.651935] RDX: 0000000004b27280 RSI: ffff9c7b3802bfc0 RDI: 0000000000000000\n[  209.651937] RBP: ffffac4986287d88 R08: 0000000000000000 R09: ffffac4986287d18\n[  209.651939] R10: ffffffffb6c1a8c0 R11: 0000000000000001 R12: ffff9c79c27f9e00\n[  209.651941] R13: ffffce3884a096c0 R14: 0000000000001000 R15: 0000000000000000\n[  209.651943] FS:  00007e0bece60740(0000) GS:ffff9c7b38000000(0000) knlGS:0000000000000000\n[  209.651946] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033\n[  209.651948] CR2: 0000000000000000 CR3: 000000010cf6a000 CR4: 0000000000350ef0\n[  209.651950] Call Trace:\n[  209.651956]  recompress_store+0x198/0x377 [zram 97620a80c7804f5b0fa7686da79edf082a20937a]\n[  209.651961]  ? __kmalloc+0x63/0x2ad\n[  209.651965]  kernfs_fop_write_iter+0x104/0x190\n[  209.651969]  vfs_write+0x1e8/0x48d\n[  209.651972]  __x64_sys_write+0x7b/0xe1\n[  209.651975]  do_syscall_64+0x41/0x55\n[  209.651978]  entry_SYSCALL_64_after_hwframe+0x61/0xc6\n[  209.651982] RIP: 0033:0x7e0becf70b23\n```",
+      "parentUuid": "4fbcb921_eea4f616",
+      "range": {
+        "startLine": 1705,
+        "startChar": 1,
+        "endLine": 1705,
+        "endChar": 29
+      },
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65a7dde6_824f141e",
         "filename": "drivers/block/zram/zram_drv.c",
         "patchSetId": 1

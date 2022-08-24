@@ -18,6 +18,30 @@ struct pci_pm_coord_allow_drv {
 static LIST_HEAD(pci_pm_coord_allow_drv_list);
 static DEFINE_SPINLOCK(pci_pm_coord_allow_drv_lock);
 
+static DEFINE_IDR(pci_pm_coord_dev_idr);
+static DEFINE_MUTEX(pci_pm_coord_dev_mutex);
+
+static int pci_pm_coord_alloc_uid(struct pci_dev *pdev, int uid)
+{
+	int ret_uid;
+
+	mutex_lock(&pci_pm_coord_dev_mutex);
+	ret_uid = idr_alloc(&pci_pm_coord_dev_idr, pdev, uid, uid + 1, GFP_KERNEL);
+	mutex_unlock(&pci_pm_coord_dev_mutex);
+	return ret_uid;
+}
+
+static int pci_pm_coord_release_uid(int uid)
+{
+	struct device *dev;
+
+	mutex_lock(&pci_pm_coord_dev_mutex);
+	dev = idr_remove(&pci_pm_coord_dev_idr, uid);
+	mutex_unlock(&pci_pm_coord_dev_mutex);
+
+	return dev == NULL ? -ENOENT : 0;
+}
+
 int pci_pm_coord_register_allowed_drv(struct pci_driver *pci_drv)
 {
 	struct pci_pm_coord_allow_drv *drv;
@@ -64,6 +88,23 @@ static struct pci_pm_coord_allow_drv *pci_pm_coord_check_allowed_drv(struct pci_
 	spin_unlock(&pci_pm_coord_allow_drv_lock);
 
 	return NULL;
+}
+
+int pci_pm_coord_enable(struct pci_dev *pdev)
+{
+	__be32 dev_id = pci_pm_coord_alloc_uid(pdev, pci_dev_id(pdev));
+
+	if (dev_id < 0) {
+		WARN(1, "%s: couldn't get idr\n", __func__);
+		return dev_id == -ENOSPC ? -EBUSY : dev_id;
+	}
+
+	return 0;
+}
+
+void pci_pm_coord_disable(struct pci_dev *pdev)
+{
+	pci_pm_coord_release_uid(pci_dev_id(pdev));
 }
 
 static inline int pci_pm_domain_dummy_func(struct device *dev) { return 0; }

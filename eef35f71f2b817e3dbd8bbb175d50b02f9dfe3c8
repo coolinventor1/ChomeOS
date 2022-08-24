@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e36d8b41_50097be0",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T13:52:47Z",
+      "side": 1,
+      "message": "Yes, reset. We iterate meta table here which is freed during reset.",
+      "parentUuid": "7b6deb9c_8282e3d1",
+      "range": {
+        "startLine": 1705,
+        "startChar": 1,
+        "endLine": 1705,
+        "endChar": 29
+      },
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65a7dde6_824f141e",
         "filename": "drivers/block/zram/zram_drv.c",
         "patchSetId": 1
@@ -142,6 +166,30 @@
       "writtenOn": "2022-08-24T13:45:34Z",
       "side": 1,
       "message": "The name of the method implies that we should be able to support recompression of non-idle pages. For example, what if I want to try to recompress huge?",
+      "range": {
+        "startLine": 1732,
+        "startChar": 0,
+        "endLine": 1732,
+        "endChar": 46
+      },
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "055ec7de_58ff4241",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T13:52:47Z",
+      "side": 1,
+      "message": "recompress_idle sysfs knob?",
+      "parentUuid": "65a7dde6_824f141e",
       "range": {
         "startLine": 1732,
         "startChar": 0,

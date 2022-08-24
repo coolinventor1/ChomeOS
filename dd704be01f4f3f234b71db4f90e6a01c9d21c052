@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67acc3b0_11a82fdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2022-08-24T16:16:29Z",
+      "side": 1,
+      "message": "Can you try \"zgrep SUSP /proc/config.gz\" (and the same for the other things that look like they might have changed)?  And potentially generate a diff of /proc/config.gz?\n\nI think it might be okay based on defaults changing, but lets verify in case it breaks dGPU or something.",
+      "parentUuid": "4c24c64c_6a5b59a9",
+      "revId": "dd704be01f4f3f234b71db4f90e6a01c9d21c052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69717736_66df2d20",

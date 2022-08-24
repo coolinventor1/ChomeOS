@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c6bd00_d60ff5ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-24T17:18:57Z",
+      "side": 1,
+      "message": "- Fixes a patch we took; ideally would be cuddled closer...\n",
+      "revId": "5544a9b03f4a8e0c4f907906afd5a8e9f42065a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

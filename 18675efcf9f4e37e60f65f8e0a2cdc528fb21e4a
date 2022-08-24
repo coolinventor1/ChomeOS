@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e19a418_83754a6e",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T13:37:59Z",
+      "side": 1,
+      "message": "I was thinking about something like: wb_read for pages that are read from the writeback device and and zs_read for pages that are read from the zs pool.",
+      "parentUuid": "f4878f11_e68ee78a",
+      "range": {
+        "startLine": 1316,
+        "startChar": 11,
+        "endLine": 1316,
+        "endChar": 30
+      },
+      "revId": "18675efcf9f4e37e60f65f8e0a2cdc528fb21e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "129a15e0_86b2af68",
         "filename": "drivers/block/zram/zram_drv.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-24T13:31:15Z",
       "side": 1,
       "message": "I think we should have a big warning that it\u0027s expected that the caller holds the zram slot lock for position index. Or just rename the method to __zram_bvec_read_nonwb_locked?",
+      "range": {
+        "startLine": 1332,
+        "startChar": 11,
+        "endLine": 1332,
+        "endChar": 33
+      },
+      "revId": "18675efcf9f4e37e60f65f8e0a2cdc528fb21e4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844683bc_bf9038a8",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T13:37:59Z",
+      "side": 1,
+      "message": "Well... lockdep doesn\u0027t support bit-locks, as far as I know. And warnings in comments are not extremely useful. People tend to ignore those, while lockdep runtime assert is hard to ignore.",
+      "parentUuid": "129a15e0_86b2af68",
       "range": {
         "startLine": 1332,
         "startChar": 11,

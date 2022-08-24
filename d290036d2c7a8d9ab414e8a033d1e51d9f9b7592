@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79da0855_b645ab26",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:19:28Z",
+      "side": 1,
+      "message": "This is only used in the else block below. Can we bring the zstrm declaration into that block and move this into that block as well?",
+      "range": {
+        "startLine": 1310,
+        "startChar": 0,
+        "endLine": 1311,
+        "endChar": 60
+      },
+      "revId": "d290036d2c7a8d9ab414e8a033d1e51d9f9b7592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3cd0ec_6b1ab905",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:19:28Z",
+      "side": 1,
+      "message": "Pull this outside of both conditional blocks.",
+      "range": {
+        "startLine": 1315,
+        "startChar": 2,
+        "endLine": 1315,
+        "endChar": 26
+      },
+      "revId": "d290036d2c7a8d9ab414e8a033d1e51d9f9b7592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2733e1d7_e5491c0a",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:19:28Z",
+      "side": 1,
+      "message": "Isn\u0027t this just zstrm?",
+      "range": {
+        "startLine": 1323,
+        "startChar": 19,
+        "endLine": 1323,
+        "endChar": 50
+      },
+      "revId": "d290036d2c7a8d9ab414e8a033d1e51d9f9b7592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c65519f_b017af0b",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1426,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:19:28Z",
+      "side": 1,
+      "message": "zstrm",
+      "range": {
+        "startLine": 1426,
+        "startChar": 19,
+        "endLine": 1426,
+        "endChar": 50
+      },
+      "revId": "d290036d2c7a8d9ab414e8a033d1e51d9f9b7592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5766e330_fd074ac2",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:19:28Z",
+      "side": 1,
+      "message": "As far as I can tell you\u0027re not initializing zram-\u003ecomp_algs[ZRAM_SECONDARY_ZCOMP] anywhere.",
+      "range": {
+        "startLine": 1802,
+        "startChar": 3,
+        "endLine": 1803,
+        "endChar": 32
+      },
+      "revId": "d290036d2c7a8d9ab414e8a033d1e51d9f9b7592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "lgtm even if i am not on the team anymore 😎",
       "revId": "2a155de14a1ee30c2d57adcdb0b47d308e86daee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb16e219_5c2abf8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492926
+      },
+      "writtenOn": "2022-08-24T18:11:01Z",
+      "side": 1,
+      "message": "Giving a +2 since this is a cherry-pick from 5.10, seems pretty harmless.",
+      "revId": "2a155de14a1ee30c2d57adcdb0b47d308e86daee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

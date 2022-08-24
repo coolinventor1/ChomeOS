@@ -661,11 +661,14 @@ static bool pci_has_legacy_pm_support(struct pci_dev *pci_dev)
 /* Return 0 on successful, -EBUSY on contention */
 int pci_enter_coordinated_pm(struct pci_dev *pdev)
 {
+	int ret;
+
 	if (device_trylock(&pdev->dev) == 0)
 		return -EBUSY;
 	pdev->coordinated_pm = 1;
+	ret = pci_pm_coord_enable(pdev);
 	device_unlock(&pdev->dev);
-	return 0;
+	return ret;
 }
 EXPORT_SYMBOL_GPL(pci_enter_coordinated_pm);
 
@@ -675,6 +678,7 @@ int pci_exit_coordinated_pm(struct pci_dev *pdev)
 	if (device_trylock(&pdev->dev) == 0)
 		return -EBUSY;
 	pdev->coordinated_pm = 0;
+	pci_pm_coord_disable(pdev);
 	device_unlock(&pdev->dev);
 	return 0;
 }

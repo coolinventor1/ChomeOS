@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e226259_b5e0d456",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:48:11Z",
+      "side": 1,
+      "message": "Can\u0027t this logic be shared like it was before? All we need is to be holding the init lock in write mode and validate that the SECONDARY_ZCOMP has not been configured yet?",
+      "range": {
+        "startLine": 1135,
+        "startChar": 1,
+        "endLine": 1167,
+        "endChar": 42
+      },
+      "revId": "fec7aa794772f36bea5960c36257a7b091afbb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33eb259b_b24f107a",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:48:11Z",
+      "side": 1,
+      "message": "Why can\u0027t we just take the read init lock to check this. It can never be unset once it\u0027s set. So if we have validated that we have a secondary algorithm then we can release the lock knowing that it\u0027s not going away.",
+      "range": {
+        "startLine": 1676,
+        "startChar": 0,
+        "endLine": 1678,
+        "endChar": 0
+      },
+      "revId": "fec7aa794772f36bea5960c36257a7b091afbb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fbcb921_eea4f616",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T14:13:22Z",
+      "side": 1,
+      "message": "zram read and write don\u0027t take init_lock, IIRC, so we should not block swapout or pagefaults.",
+      "parentUuid": "5678be1c_56e76885",
+      "range": {
+        "startLine": 1705,
+        "startChar": 1,
+        "endLine": 1705,
+        "endChar": 29
+      },
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65a7dde6_824f141e",
         "filename": "drivers/block/zram/zram_drv.c",
         "patchSetId": 1

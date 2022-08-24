@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a2be1b_e11435a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2022-08-24T17:55:25Z",
+      "side": 1,
+      "message": "Did the device boot with this in the end? I am in the process of testing it myself",
+      "revId": "393caf62772f2252ca0b45b4273adcaf80cf321f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

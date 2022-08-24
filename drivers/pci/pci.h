@@ -708,21 +708,5 @@ bool pci_allowed_to_attach(struct pci_driver *drv, struct pci_dev *dev);
 void pci_dev_restore(struct pci_dev *dev);
 void pci_dev_save_and_disable(struct pci_dev *dev);
 
-/* XXX: Temporary place holder */
-#define PM_OP_CALL_NONE			-1
-#define PM_OP_CALL_PREPARE		0
-#define PM_OP_CALL_SUSPEND		1
-#define PM_OP_CALL_SUSPEND_LATE		2
-#define PM_OP_CALL_SUSPEND_NOIRQ	3
-#define PM_OP_CALL_RESUME		4
-#define PM_OP_CALL_RESUME_EARLY		5
-#define PM_OP_CALL_RESUME_NOIRQ		6
-#define PM_OP_CALL_COMPLETE		7
-#define PM_OP_CALL_RPM_SUSPEND		8
-#define PM_OP_CALL_RPM_RESUME		9
-#define PM_OP_CALL_RPM_IDLE		10
-
-void pci_dev_lock(struct pci_dev *dev);
-void pci_dev_unlock(struct pci_dev *dev);
 pci_power_t pci_pm_current_state(struct pci_dev *pci_dev);
 #endif /* DRIVERS_PCI_H */

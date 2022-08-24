@@ -5010,7 +5010,7 @@ static int pci_dev_reset_slot_function(struct pci_dev *dev, int probe)
 	return pci_reset_hotplug_slot(dev->slot->hotplug, probe);
 }
 
-void pci_dev_lock(struct pci_dev *dev)
+static void pci_dev_lock(struct pci_dev *dev)
 {
 	/* block PM suspend, driver probe, etc. */
 	device_lock(&dev->dev);
@@ -5029,7 +5029,7 @@ static int pci_dev_trylock(struct pci_dev *dev)
 	return 0;
 }
 
-void pci_dev_unlock(struct pci_dev *dev)
+static void pci_dev_unlock(struct pci_dev *dev)
 {
 	pci_cfg_access_unlock(dev);
 	device_unlock(&dev->dev);

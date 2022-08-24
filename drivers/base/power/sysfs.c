@@ -658,9 +658,7 @@ static ssize_t op_call_store(struct device *dev, struct device_attribute *attr,
 {
 	int ret = -EINVAL;
 
-	if (dev_is_pci(dev))
-		ret = pci_pm_op_call(to_pci_dev(dev), buf[0]);
-	else if (i2c_verify_client(dev))
+	if (i2c_verify_client(dev))
 		ret = acpi_subsys_pm_op_call(dev, buf[0]);
 
 	return ret < 0 ? (ssize_t)ret : n;

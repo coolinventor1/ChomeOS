@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1668b248_7732db25",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:45:34Z",
+      "side": 1,
+      "message": "Please add a comment or update the name to reflect that we\u0027re supposed to have the slot at index locked.",
+      "range": {
+        "startLine": 1599,
+        "startChar": 11,
+        "endLine": 1599,
+        "endChar": 26
+      },
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb38760_ea1d3552",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:45:34Z",
+      "side": 1,
+      "message": "I think we should add a:\n\n    if ((zram_test_flag(zram, index, ZRAM_RECOMPRESSED) ||\n         zram_test_flag(zram, index, ZRAM_SAME))\n        return 0;\n\n    if (zram_test_flag(zram, index, ZRAM_WB) || \n             zram_test_flag(zram, index, ZRAM_UNDER_WB))\n       return -EWOULDBLOCK; // or return -EINVAL?",
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db434e6_4e89e992",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1659,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:45:34Z",
+      "side": 1,
+      "message": "Part of me wonders if we should release the slot lock before this allocation and compression and then recheck the state of the slot after re-locking? Although as I typed that out it sounds too complicated.",
+      "range": {
+        "startLine": 1655,
+        "startChar": 0,
+        "endLine": 1659,
+        "endChar": 19
+      },
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6deb9c_8282e3d1",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:45:34Z",
+      "side": 1,
+      "message": "Why do we need to hold the init lock while doing the recompression? If the concern is a reset happening while we\u0027re handling a fault as far as I can tell that issue exists today.",
+      "range": {
+        "startLine": 1705,
+        "startChar": 1,
+        "endLine": 1705,
+        "endChar": 29
+      },
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a7dde6_824f141e",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:45:34Z",
+      "side": 1,
+      "message": "The name of the method implies that we should be able to support recompression of non-idle pages. For example, what if I want to try to recompress huge?",
+      "range": {
+        "startLine": 1732,
+        "startChar": 0,
+        "endLine": 1732,
+        "endChar": 46
+      },
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "403ded70_5be4d49f",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-24T13:45:34Z",
+      "side": 1,
+      "message": "Whoops ignore my comments above about this. Can we collapse some of these into a single if statement?",
+      "range": {
+        "startLine": 1723,
+        "startChar": 2,
+        "endLine": 1737,
+        "endChar": 0
+      },
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

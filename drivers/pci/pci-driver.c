@@ -686,11 +686,10 @@ EXPORT_SYMBOL_GPL(pci_exit_coordinated_pm);
 
 pci_power_t pci_pm_current_state(struct pci_dev *pci_dev)
 {
-	int err;
-	u8 state;
+	pci_power_t state;
 
 	if (manatee_chromeos_domain()) {
-		err = pci_read_config_byte(pci_dev, PCI_BIST, &state);
+		int err = pci_pm_coord_current_state(pci_dev, &state);
 		if (err) {
 			pci_emerg(pci_dev, "%s failed: %d\n", __func__, err);
 			state = 0;
@@ -699,7 +698,7 @@ pci_power_t pci_pm_current_state(struct pci_dev *pci_dev)
 		state = pci_dev->current_state;
 	}
 
-	return (pci_power_t)state;
+	return state;
 }
 
 static int pci_pm_prepare(struct device *dev)
@@ -1402,76 +1401,6 @@ static const struct dev_pm_ops pci_dev_pm_ops = {
 };
 
 #define PCI_PM_OPS_PTR	(&pci_dev_pm_ops)
-
-int pci_pm_op_call(struct pci_dev *pdev, u8 id)
-{
-	struct device *dev;
-	bool can_wakeup = !!(id & (1 << 7));
-	bool may_wakeup = !!(id & (1 << 6));
-	int ret = 0;
-
-	id &= 0x3f;
-
-	pci_dev_lock(pdev);
-	dev = &pdev->dev;
-
-	if (can_wakeup) {
-		if (!device_can_wakeup(dev))
-			device_set_wakeup_capable(dev, true);
-		if (may_wakeup && !device_may_wakeup(dev))
-			device_wakeup_enable(dev);
-		else if (!may_wakeup && device_may_wakeup(dev))
-			device_wakeup_disable(dev);
-	} else {
-		if (device_may_wakeup(dev))
-			device_wakeup_disable(dev);
-		if (device_can_wakeup(dev))
-			device_set_wakeup_capable(dev, false);
-	}
-
-	switch (id) {
-	case PM_OP_CALL_PREPARE:
-		ret = pci_pm_prepare(dev);
-		break;
-	case PM_OP_CALL_SUSPEND:
-		ret = pci_pm_suspend(dev);
-		break;
-	case PM_OP_CALL_SUSPEND_LATE:
-		ret = pci_pm_suspend_late(dev);
-		break;
-	case PM_OP_CALL_SUSPEND_NOIRQ:
-		ret = pci_pm_suspend_noirq(dev);
-		break;
-	case PM_OP_CALL_RESUME:
-		ret = pci_pm_resume(dev);
-		break;
-	case PM_OP_CALL_RESUME_EARLY:
-		ret = pci_pm_resume_early(dev);
-		break;
-	case PM_OP_CALL_RESUME_NOIRQ:
-		ret = pci_pm_resume_noirq(dev);
-		break;
-	case PM_OP_CALL_COMPLETE:
-		pci_pm_complete(dev);
-		break;
-	case PM_OP_CALL_RPM_SUSPEND:
-		ret = pci_pm_runtime_suspend(dev);
-		break;
-	case PM_OP_CALL_RPM_RESUME:
-		ret = pci_pm_runtime_resume(dev);
-		break;
-	case PM_OP_CALL_RPM_IDLE:
-		ret = pci_pm_runtime_idle(dev);
-		break;
-	default:
-		ret = -EINVAL;
-		pci_err(pdev, "%s: unknown id %u\n", __func__, id);
-	}
-
-	pci_dev_unlock(pdev);
-	return ret;
-}
-EXPORT_SYMBOL_GPL(pci_pm_op_call);
 
 #else /* !CONFIG_PM */
 

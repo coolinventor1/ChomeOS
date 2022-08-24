@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd34dfe7_56325ed4",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T13:45:11Z",
+      "side": 1,
+      "message": "I see what you mean, I really think this should be a separate patch. I don\u0027t want to change API, locking order, etc. as part of this series.",
+      "parentUuid": "7376eb36_258eb8f1",
+      "range": {
+        "startLine": 1315,
+        "startChar": 2,
+        "endLine": 1315,
+        "endChar": 26
+      },
+      "revId": "d290036d2c7a8d9ab414e8a033d1e51d9f9b7592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2733e1d7_e5491c0a",
         "filename": "drivers/block/zram/zram_drv.c",
         "patchSetId": 1
@@ -108,6 +132,30 @@
       "writtenOn": "2022-08-24T13:19:28Z",
       "side": 1,
       "message": "Isn\u0027t this just zstrm?",
+      "range": {
+        "startLine": 1323,
+        "startChar": 19,
+        "endLine": 1323,
+        "endChar": 50
+      },
+      "revId": "d290036d2c7a8d9ab414e8a033d1e51d9f9b7592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955d49e4_829c5acf",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1323,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T13:45:11Z",
+      "side": 1,
+      "message": "It is and it was zstrm in v1, but I consider this to be a cosmetic API change that can be done later. For now I don\u0027t mind to be explicit in all get/put calls.",
+      "parentUuid": "2733e1d7_e5491c0a",
       "range": {
         "startLine": 1323,
         "startChar": 19,

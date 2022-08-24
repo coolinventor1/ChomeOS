@@ -16,6 +16,24 @@
       "message": "Did the device boot with this in the end? I am in the process of testing it myself",
       "revId": "393caf62772f2252ca0b45b4273adcaf80cf321f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6124a808_037e92c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-08-24T18:13:00Z",
+      "side": 1,
+      "message": "Yes, the device booted and I could log in. I only had a remote device, so my testing was limited.\n\nThe kernel I tested was built from the tip of the 5.19 forklift: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3854942/1",
+      "parentUuid": "24a2be1b_e11435a7",
+      "revId": "393caf62772f2252ca0b45b4273adcaf80cf321f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

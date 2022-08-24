@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "423a07f2_abb7f2ab",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T14:11:31Z",
+      "side": 1,
+      "message": "Sorry, not following. sysfs attr store is done under write_lock we cannot hold read_lock and then call __comp_algorithm_store(), which takes the write lock.",
+      "parentUuid": "2e226259_b5e0d456",
+      "range": {
+        "startLine": 1135,
+        "startChar": 1,
+        "endLine": 1167,
+        "endChar": 42
+      },
+      "revId": "fec7aa794772f36bea5960c36257a7b091afbb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33eb259b_b24f107a",
         "filename": "drivers/block/zram/zram_drv.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-24T13:48:11Z",
       "side": 1,
       "message": "Why can\u0027t we just take the read init lock to check this. It can never be unset once it\u0027s set. So if we have validated that we have a secondary algorithm then we can release the lock knowing that it\u0027s not going away.",
+      "range": {
+        "startLine": 1676,
+        "startChar": 0,
+        "endLine": 1678,
+        "endChar": 0
+      },
+      "revId": "fec7aa794772f36bea5960c36257a7b091afbb94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8cdcd53_b52e09c1",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1678,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-24T14:11:31Z",
+      "side": 1,
+      "message": "But we are under already read_lock, which is acquired in recompress_store()",
+      "parentUuid": "33eb259b_b24f107a",
       "range": {
         "startLine": 1676,
         "startChar": 0,

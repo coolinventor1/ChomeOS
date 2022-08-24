@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c312ecf_50a30de7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-24T17:17:29Z",
+      "side": 1,
+      "message": "- Singleton fix of a patch we\u0027re picking\n",
+      "revId": "4e5c926c4a004f54bfe84faa3c0cd720739b698a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

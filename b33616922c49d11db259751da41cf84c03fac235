@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598f53aa_e3915b28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-24T17:14:36Z",
+      "side": 1,
+      "message": "- The first patches in a 7-patch series.\n- Later patches didn\u0027t seem to land upstream and/or are dts patches for boards we don\u0027t need.\n",
+      "revId": "b33616922c49d11db259751da41cf84c03fac235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

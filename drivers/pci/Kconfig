@@ -129,6 +129,7 @@ config PCI_PM_COORDINATED_HYP
 config PCI_PM_COORDINATED_CHROMEOS
 	bool "ChromeOS PCI PM coordinated"
 	depends on PM && MANATEE
+	select VIRTIO_PM_COORDINATED
 	default y
 	help
 	  The PCI PM to perform coordinated PM operations on ChromeOS side.

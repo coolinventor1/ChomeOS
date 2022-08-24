@@ -8,27 +8,16 @@
 #include <linux/pci.h>
 #include <linux/pm_domain.h>
 #include <linux/types.h>
+#include <linux/virtio_pm_coordinated.h>
+
+#include <uapi/linux/virtio_pipe.h>
 
 #include "pci.h"
 
-/*
- * Bit 0 - 5 are reserved for PM op call ID
- * Bit 6 is reserved for device_may_wakeup
- * Bit 7 is reserved for device_can_wakeup
- */
-static void pci_pm_op_hyp_call(struct pci_dev *pci_dev, u8 id)
-{
-	id |= device_can_wakeup(&pci_dev->dev) << 7;
-	id |= device_may_wakeup(&pci_dev->dev) << 6;
-	pci_write_config_byte(pci_dev, PCI_REVISION_ID, id);
-}
-
 static int pci_pm_coord_send_op(struct device *dev, int op_call)
 {
-	struct pci_dev *pci_dev = to_pci_dev(dev);
-
-	pci_pm_op_hyp_call(pci_dev, op_call);
-	return 0;
+	return virtio_pci_pm_coord_send_op(pci_dev_id(to_pci_dev(dev)), op_call,
+					   device_can_wakeup(dev), device_may_wakeup(dev));
 }
 
 static int manatee_pci_pm_prepare(struct device *dev)
@@ -66,35 +55,35 @@ static int manatee_pci_pm_##pm_call(struct device *dev)			\
 	int ret;							\
 	if (!dev->bus || !dev->bus->pm || !dev->bus->pm->pm_call)	\
 		return -EINVAL;						\
-	ret = pre_code != PM_OP_CALL_NONE ?				\
+	ret = pre_code != VIRTIO_PIPE_PM_OP_NONE ?			\
 		pci_pm_coord_send_op(dev, pre_code) : 0;		\
 	if (ret)							\
 		return ret;						\
 	ret = dev->bus->pm->pm_call(dev);				\
 	if (ret)							\
 		return ret;						\
-	if (post_code != PM_OP_CALL_NONE)				\
+	if (post_code != VIRTIO_PIPE_PM_OP_NONE)			\
 		ret = pci_pm_coord_send_op(dev, post_code);		\
-	if (!ret && post_code == PM_OP_CALL_RPM_SUSPEND)		\
+	if (!ret && post_code == VIRTIO_PIPE_PM_OP_RPM_SUSPEND)		\
 		to_pci_dev(dev)->runtime_d3cold =			\
 		   pci_pm_current_state(to_pci_dev(dev)) == PCI_D3cold;	\
 	return ret;							\
 }
 
 #define PCI_PM_MANATEE_POSTFIX(pm_call, code)				\
-	PCI_PM_MANATEE(pm_call, PM_OP_CALL_NONE, code)
+	PCI_PM_MANATEE(pm_call, VIRTIO_PIPE_PM_OP_NONE, code)
 #define PCI_PM_MANATEE_PREFIX(pm_call, code)				\
-	PCI_PM_MANATEE(pm_call, code, PM_OP_CALL_NONE)
+	PCI_PM_MANATEE(pm_call, code, VIRTIO_PIPE_PM_OP_NONE)
 
-PCI_PM_MANATEE_POSTFIX(suspend_noirq, PM_OP_CALL_SUSPEND_NOIRQ)
-PCI_PM_MANATEE_POSTFIX(suspend_late, PM_OP_CALL_SUSPEND_LATE)
-PCI_PM_MANATEE_POSTFIX(suspend, PM_OP_CALL_SUSPEND)
-PCI_PM_MANATEE_PREFIX(resume_noirq, PM_OP_CALL_RESUME_NOIRQ)
-PCI_PM_MANATEE_PREFIX(resume_early, PM_OP_CALL_RESUME_EARLY)
-PCI_PM_MANATEE_PREFIX(resume, PM_OP_CALL_RESUME)
-PCI_PM_MANATEE_POSTFIX(runtime_suspend, PM_OP_CALL_RPM_SUSPEND)
-PCI_PM_MANATEE_PREFIX(runtime_resume, PM_OP_CALL_RPM_RESUME)
-PCI_PM_MANATEE_POSTFIX(runtime_idle, PM_OP_CALL_RPM_IDLE)
+PCI_PM_MANATEE_POSTFIX(suspend_noirq, VIRTIO_PIPE_PM_OP_SUSPEND_NOIRQ)
+PCI_PM_MANATEE_POSTFIX(suspend_late, VIRTIO_PIPE_PM_OP_SUSPEND_LATE)
+PCI_PM_MANATEE_POSTFIX(suspend, VIRTIO_PIPE_PM_OP_SUSPEND)
+PCI_PM_MANATEE_PREFIX(resume_noirq, VIRTIO_PIPE_PM_OP_RESUME_NOIRQ)
+PCI_PM_MANATEE_PREFIX(resume_early, VIRTIO_PIPE_PM_OP_RESUME_EARLY)
+PCI_PM_MANATEE_PREFIX(resume, VIRTIO_PIPE_PM_OP_RESUME)
+PCI_PM_MANATEE_POSTFIX(runtime_suspend, VIRTIO_PIPE_PM_OP_RPM_SUSPEND)
+PCI_PM_MANATEE_PREFIX(runtime_resume, VIRTIO_PIPE_PM_OP_RPM_RESUME)
+PCI_PM_MANATEE_POSTFIX(runtime_idle, VIRTIO_PIPE_PM_OP_RPM_IDLE)
 
 static struct dev_pm_domain manatee_chromeos_pci_dev_pm_ops = {
 	.ops = {
@@ -125,4 +114,12 @@ int pci_pm_coord_probe_chromeos(struct device *dev, struct pci_driver *drv)
 	dev_pm_domain_set(dev, &manatee_chromeos_pci_dev_pm_ops);
 	dev->pm_domain->detach = pci_pm_coord_pm_detach;
 	return 0;
+}
+
+pci_power_t pci_pm_coord_current_state(struct pci_dev *pci_dev, pci_power_t *state)
+{
+	if (!manatee_chromeos_domain())
+		return -ENXIO;
+
+	return virtio_pci_pm_coord_get_current_state(pci_dev_id(pci_dev), state);
 }

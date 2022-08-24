@@ -1691,9 +1691,12 @@ pci_release_mem_regions(struct pci_dev *pdev)
 
 #ifdef CONFIG_PCI_PM_COORDINATED_CHROMEOS
 int pci_pm_coord_probe_chromeos(struct device *dev, struct pci_driver *drv);
+pci_power_t pci_pm_coord_current_state(struct pci_dev *pci_dev, pci_power_t *state);
 #else
 static inline int pci_pm_coord_probe_chromeos(struct device *dev, struct pci_driver *drv)
 { return 0; }
+static inline pci_power_t pci_pm_coord_current_state(struct pci_dev *pci_dev, pci_power_t *state)
+{ return -ENXIO; }
 #endif
 
 #ifdef CONFIG_PCI_PM_COORDINATED_HYP
@@ -1712,8 +1715,6 @@ static inline void pci_pm_coord_disable(struct pci_dev *pdev) {}
 #endif
 int pci_enter_coordinated_pm(struct pci_dev *pdev);
 int pci_exit_coordinated_pm(struct pci_dev *pdev);
-int pci_pm_op_call(struct pci_dev *pdev, u8 id);
-
 #else /* CONFIG_PCI is not enabled */
 
 static inline void pci_set_flags(int flags) { }

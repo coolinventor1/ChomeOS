@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c24546_0af76e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-08-24T05:02:28Z",
+      "side": 1,
+      "message": "Tested with the `arc.VideoDecodeAccel*_vm` and `arc.VideoEncodeAccel*_vm` tast tests and they passed without any problem. Feel free to add\n\n```\nTEST\u003dtast arc.VideoDecodeAccel*_vm\nTEST\u003dtast arc.VideoEncodeAccel*_vm\n```\n\nto the CL description and submit.",
+      "revId": "db1ffa05deca17d4dd67523d844a04c435f1c1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

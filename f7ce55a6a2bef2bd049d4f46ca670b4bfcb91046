@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547e6159_4b3c445a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-24T17:09:46Z",
+      "side": 1,
+      "message": "- First two patches in the series; later two patches add support for a controller / board we don\u0027t need.\n- We don\u0027t really need, but good to match upstream\n- Gets deprecated in a later patch (!).\n",
+      "revId": "f7ce55a6a2bef2bd049d4f46ca670b4bfcb91046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "What does DMA aliasing have to do with PM?",
       "revId": "0a1a8ccaff06de5aa70478c2a2c9d93a4c7d533f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da869831_c3f31170",
+        "filename": "drivers/pci/pci-pm-coordinated-hyp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2022-08-24T16:58:10Z",
+      "side": 1,
+      "message": "Nothing, that\u0027s my bad. Will use BDF as it comes from `pci_dev`.",
+      "parentUuid": "2ec294de_5a8d8f3f",
+      "revId": "0a1a8ccaff06de5aa70478c2a2c9d93a4c7d533f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

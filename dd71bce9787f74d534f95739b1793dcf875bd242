@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "765e62a8_c69b19ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-24T17:17:53Z",
+      "side": 1,
+      "message": "- Seems wrong, but that\u0027s because we need (\"USB: fixup for merge issue with \"usb: dwc3: Don\u0027t switch OTG -\u003e peripheral if extcon is present\"\"\n- Would be sorta nice if this has \"Cq-Depend: chromium:3852147\" and had that patch cuddled up.\n",
+      "revId": "dd71bce9787f74d534f95739b1793dcf875bd242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

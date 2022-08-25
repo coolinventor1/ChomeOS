@@ -16,6 +16,23 @@
       "message": "TEST CL for private branch merge to LTS",
       "revId": "354710cfd02a264ba9abea1cc55671edd7d6bfde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a5b411_6d2d1d9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-08-25T13:17:25Z",
+      "side": 1,
+      "message": "we will not be merging into LTS moving forward. ",
+      "revId": "354710cfd02a264ba9abea1cc55671edd7d6bfde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

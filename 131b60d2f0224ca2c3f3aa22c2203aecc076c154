@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1aee3ab_27ce3899",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-08-25T01:28:56Z",
+      "side": 1,
+      "message": "Does this patch reduce the suspend time or resume time?",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "131b60d2f0224ca2c3f3aa22c2203aecc076c154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "15d7a4ba_76889132",
@@ -14,6 +37,40 @@
       "writtenOn": "2022-08-24T03:50:09Z",
       "side": 1,
       "message": "Hi, please review this CL, thanks!",
+      "revId": "131b60d2f0224ca2c3f3aa22c2203aecc076c154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "005e5f7a_41b6f419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-08-25T01:28:56Z",
+      "side": 1,
+      "message": "Thank you for the patch! LGTM. Just two questions.",
+      "revId": "131b60d2f0224ca2c3f3aa22c2203aecc076c154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46fab9ba_679724eb",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4098,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-08-25T01:28:56Z",
+      "side": 1,
+      "message": "You use nested-if\u0027s instead of using \u0026\u0026 for the conditions for easier applying the patches?\n\nCould you also leave a comment here that this significantly reduces the suspend time for controllers that disconnects during suspend?",
       "revId": "131b60d2f0224ca2c3f3aa22c2203aecc076c154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

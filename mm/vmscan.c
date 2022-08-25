@@ -29,6 +29,7 @@
 #include <linux/buffer_head.h>	/* for try_to_release_page(),
 					buffer_heads_over_limit */
 #include <linux/mm_inline.h>
+#include <linux/mmu_notifier.h>
 #include <linux/backing-dev.h>
 #include <linux/rmap.h>
 #include <linux/topology.h>
@@ -1031,6 +1032,8 @@ typedef enum {
 	PAGE_SUCCESS,
 	/* page is clean and locked */
 	PAGE_CLEAN,
+	/* page is clean w/ zeros and locked */
+	PAGE_CLEAN_ZERO,
 } pageout_t;
 
 /*
@@ -1094,6 +1097,10 @@ static pageout_t pageout(struct page *page, struct address_space *mapping)
 			ClearPageReclaim(page);
 			return PAGE_ACTIVATE;
 		}
+		if (res == AOP_WRITEPAGE_CLEAN) {
+			ClearPageReclaim(page);
+			return PAGE_CLEAN_ZERO;
+		}
 
 		if (!PageWriteback(page)) {
 			/* synchronous write or broken a_ops? */
@@ -1106,6 +1113,7 @@ static pageout_t pageout(struct page *page, struct address_space *mapping)
 
 	return PAGE_CLEAN;
 }
+
 
 /*
  * Same as remove_mapping, but if the page is removed from the mapping, it
@@ -1373,6 +1381,49 @@ static unsigned int demote_page_list(struct list_head *demote_pages,
 	return nr_succeeded;
 }
 
+struct unmap_one_arg {
+	bool keep_page;
+};
+
+static bool unmap_one_anon_clean(struct page *page, struct vm_area_struct *vma,
+			unsigned long address, void *arg)
+{
+	struct unmap_one_arg *unmap_one_arg = arg;
+	bool ret = true;
+	struct mm_struct *const mm = vma->vm_mm;
+	pte_t *pte;
+	spinlock_t *ptl;
+	swp_entry_t entry;
+
+	VM_BUG_ON_PAGE(PageLRU(page), page);
+	VM_BUG_ON_PAGE(!PageAnon(page), page);
+	VM_BUG_ON_PAGE(!PageLocked(page), page);
+	VM_BUG_ON_PAGE(page_mapped(page), page);
+	VM_BUG_ON_PAGE(!PageSwapBacked(page), page);
+	VM_BUG_ON_PAGE(PageDirty(page), page);
+
+	pte = get_locked_pte(mm, address, &ptl);
+	VM_BUG_ON_PAGE(!pte, page);
+	if (pte_none(*pte)) {
+		goto out_unlock;
+	} else if (pte_present(*pte)) {
+		ret = false;
+		unmap_one_arg->keep_page = true;
+		goto out_unlock;
+	}
+
+	flush_cache_page(vma, address, page_to_pfn(page));
+	entry = pte_to_swp_entry(*pte);
+	/* we should not run into a migration pte */
+	VM_BUG_ON_PAGE(non_swap_entry(entry), page);
+	free_swap_and_cache(entry);
+	pte_clear_not_present_full(mm, address, pte, false);
+	dec_mm_counter(mm, MM_SWAPENTS);
+out_unlock:
+	pte_unmap_unlock(pte, ptl);
+	return ret;
+}
+
 /*
  * shrink_page_list() returns the number of reclaimed pages
  */
@@ -1636,6 +1687,7 @@ retry:
 		}
 
 		if (PageDirty(page)) {
+			pageout_t res;
 			/*
 			 * Only kswapd can writeback filesystem pages
 			 * to avoid risk of stack overflow. But avoid
@@ -1674,7 +1726,8 @@ retry:
 			 * starts and then write it out here.
 			 */
 			try_to_unmap_flush_dirty();
-			switch (pageout(page, mapping)) {
+			res = pageout(page, mapping);
+			switch (res) {
 			case PAGE_KEEP:
 				goto keep_locked;
 			case PAGE_ACTIVATE:
@@ -1697,10 +1750,27 @@ retry:
 					goto keep_locked;
 				mapping = page_mapping(page);
 				fallthrough;
+			case PAGE_CLEAN_ZERO:
+				fallthrough;
 			case PAGE_CLEAN:
 				; /* try to free the page below */
 			}
+
+			if (res == PAGE_CLEAN_ZERO) {
+				struct unmap_one_arg unmap_one_arg = {
+					.keep_page = false
+				};
+				struct rmap_walk_control rwc = {
+					.rmap_one = unmap_one_anon_clean,
+					.arg = (void*)&unmap_one_arg,
+				};
+				rmap_walk(page, &rwc);
+
+				if (unmap_one_arg.keep_page)
+					goto keep_locked;
+			}
 		}
+
 
 		/*
 		 * If the page has buffers, try to free the buffer mappings

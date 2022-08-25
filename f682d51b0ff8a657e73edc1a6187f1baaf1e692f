@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5f4de9_e2d3b10a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3028,
+      "author": {
+        "id": 1552546
+      },
+      "writtenOn": "2022-08-25T07:13:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ebd2f12_04d7b759",
+      "range": {
+        "startLine": 3023,
+        "startChar": 0,
+        "endLine": 3028,
+        "endChar": 0
+      },
+      "revId": "f682d51b0ff8a657e73edc1a6187f1baaf1e692f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dbdd876_9465ec73",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-23T22:30:09Z",
       "side": 1,
       "message": "Can this be moved to `qca_dump_info` struct?",
+      "range": {
+        "startLine": 3066,
+        "startChar": 0,
+        "endLine": 3067,
+        "endChar": 27
+      },
+      "revId": "f682d51b0ff8a657e73edc1a6187f1baaf1e692f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8153ee5_fd220b6e",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3067,
+      "author": {
+        "id": 1552546
+      },
+      "writtenOn": "2022-08-25T07:13:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3dbdd876_9465ec73",
       "range": {
         "startLine": 3066,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36c1408_b8f2ff4e",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3116,
+      "author": {
+        "id": 1552546
+      },
+      "writtenOn": "2022-08-25T07:13:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "633d3de6_532509a3",
+      "range": {
+        "startLine": 3116,
+        "startChar": 8,
+        "endLine": 3116,
+        "endChar": 28
+      },
+      "revId": "f682d51b0ff8a657e73edc1a6187f1baaf1e692f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03d4dbeb_12e50d63",
@@ -100,6 +172,24 @@
       "writtenOn": "2022-08-23T22:30:09Z",
       "side": 1,
       "message": "For the first packet, i.e. when seq_no \u003d\u003d 0, this if statement may get executed. Is it expected? Also, what would happen for the subsequent packets?",
+      "revId": "f682d51b0ff8a657e73edc1a6187f1baaf1e692f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d10934eb_75eca877",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3138,
+      "author": {
+        "id": 1552546
+      },
+      "writtenOn": "2022-08-25T07:13:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03d4dbeb_12e50d63",
       "revId": "f682d51b0ff8a657e73edc1a6187f1baaf1e692f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

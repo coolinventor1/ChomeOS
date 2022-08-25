@@ -36,6 +36,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13883d31_51515bde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315835
+      },
+      "writtenOn": "2022-08-25T00:51:39Z",
+      "side": 1,
+      "message": "Chatted with David offline.\n\nEssentially, all the removed lines are present in `/proc/config.gz` *except* for CONFIG_IOMMU_DEBUGFS\u003dy. We think it should be fine, looping in dbehr@ to double check.",
+      "parentUuid": "67acc3b0_11a82fdf",
+      "revId": "dd704be01f4f3f234b71db4f90e6a01c9d21c052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e390451_517ec72f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315835
+      },
+      "writtenOn": "2022-08-25T00:51:39Z",
+      "side": 1,
+      "message": "dbehr@: PTAL that removing `CONFIG_IOMMU_DEBUGFS\u003dy` is fine.",
+      "revId": "dd704be01f4f3f234b71db4f90e6a01c9d21c052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69717736_66df2d20",

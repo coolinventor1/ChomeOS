@@ -16,6 +16,24 @@
       "message": "Will this be a problem if jacuzzi eDP didn\u0027t add this interrupt at DT?",
       "revId": "4adb556d834d002a4f3acaff9d583f2727263454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12926bf9_d27b7610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-08-25T08:41:26Z",
+      "side": 1,
+      "message": "I think there is no side effect if eDP didn\u0027t add interrupt in DT.",
+      "parentUuid": "29d38325_cd154710",
+      "revId": "4adb556d834d002a4f3acaff9d583f2727263454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

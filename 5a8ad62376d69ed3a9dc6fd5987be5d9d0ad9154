@@ -33,6 +33,24 @@
       "message": "merge drops machine match fields, is this intended?",
       "revId": "5a8ad62376d69ed3a9dc6fd5987be5d9d0ad9154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd7d6bd_b8efe59a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-08-25T22:08:55Z",
+      "side": 1,
+      "message": "nevermind, i see the reasoning",
+      "parentUuid": "78928aac_c255afd6",
+      "revId": "5a8ad62376d69ed3a9dc6fd5987be5d9d0ad9154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

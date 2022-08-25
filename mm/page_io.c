@@ -172,12 +172,7 @@ bad_bmap:
 	goto out;
 }
 
-/*
- * We may have stale swap cache pages in memory: notice
- * them here and get rid of the unnecessary final write.
- */
-int swap_writepage(struct page *page, struct writeback_control *wbc)
-{
+int swap_writepage_frontswap(struct page *page, struct writeback_control *wbc, bool allow_frontswap) {
 	int ret = 0;
 
 	if (try_to_free_swap(page)) {
@@ -194,15 +189,29 @@ int swap_writepage(struct page *page, struct writeback_control *wbc)
 		unlock_page(page);
 		goto out;
 	}
-	if (frontswap_store(page) == 0) {
-		set_page_writeback(page);
-		unlock_page(page);
-		end_page_writeback(page);
-		goto out;
+	if (allow_frontswap) {
+		ret = frontswap_store(page);
+		if (ret == 0) {
+			set_page_writeback(page);
+			unlock_page(page);
+			end_page_writeback(page);
+			goto out;
+		} else if (ret == AOP_WRITEPAGE_CLEAN) {
+			goto out;
+		}
 	}
 	ret = __swap_writepage(page, wbc, end_swap_bio_write);
 out:
 	return ret;
+}
+
+/*
+ * We may have stale swap cache pages in memory: notice
+ * them here and get rid of the unnecessary final write.
+ */
+int swap_writepage(struct page *page, struct writeback_control *wbc)
+{
+	return swap_writepage_frontswap(page, wbc, true);
 }
 
 static inline void count_swpout_vm_event(struct page *page)

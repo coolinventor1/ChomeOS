@@ -540,7 +540,9 @@ struct anon_vma *page_lock_anon_vma_read(struct page *page)
 		goto out;
 
 	anon_vma = (struct anon_vma *) (anon_mapping - PAGE_MAPPING_ANON);
+	VM_BUG_ON_PAGE(!anon_vma, page);
 	root_anon_vma = READ_ONCE(anon_vma->root);
+	VM_BUG_ON_PAGE(!root_anon_vma, page);
 	if (down_read_trylock(&root_anon_vma->rwsem)) {
 		/*
 		 * If the page is still mapped, then this anon_vma is still
@@ -2301,8 +2303,10 @@ static void rmap_walk_anon(struct page *page, struct rmap_walk_control *rwc,
 	} else {
 		anon_vma = rmap_walk_anon_lock(page, rwc);
 	}
-	if (!anon_vma)
+	if (!anon_vma) {
+		pr_warn("could not get anon_vma");
 		return;
+	}
 
 	pgoff_start = page_to_pgoff(page);
 	pgoff_end = pgoff_start + thp_nr_pages(page) - 1;

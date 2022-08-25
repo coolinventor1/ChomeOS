@@ -1435,6 +1435,7 @@ static int shmem_writepage(struct page *page, struct writeback_control *wbc)
 	if (add_to_swap_cache(page, swap,
 			__GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN,
 			NULL) == 0) {
+		int ret;
 		spin_lock_irq(&info->lock);
 		shmem_recalc_inode(inode);
 		info->swapped++;
@@ -1445,8 +1446,8 @@ static int shmem_writepage(struct page *page, struct writeback_control *wbc)
 
 		mutex_unlock(&shmem_swaplist_mutex);
 		BUG_ON(page_mapped(page));
-		swap_writepage(page, wbc);
-		return 0;
+		ret = swap_writepage_frontswap(page, wbc, /* allow_frontswap= */false);
+		return ret;
 	}
 
 	mutex_unlock(&shmem_swaplist_mutex);

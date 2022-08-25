@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4509bf_78f928ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-08-25T10:35:07Z",
+      "side": 1,
+      "message": "Cherry-pick plan about this kernel patch if it proves to work as expected through the new test in https://crrev.com/c/3855387\n\n- M107: kernel 5.15\n- M106: kernel 5.10 and 5.15",
+      "revId": "b6901a3ea6bcedb068db37b7877861bea5a1a572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

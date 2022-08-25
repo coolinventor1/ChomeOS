@@ -1276,6 +1276,8 @@ static int ath11k_core_start_firmware(struct ath11k_base *ab,
 {
 	int ret;
 
+	device_get_mac_address(ab->dev, ab->mac_addr, sizeof(ab->mac_addr));
+
 	ath11k_ce_get_shadow_config(ab, &ab->qmi.ce_cfg.shadow_reg_v2,
 				    &ab->qmi.ce_cfg.shadow_reg_v2_len);
 

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55cebd78_b6491941",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-25T00:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1668b248_7732db25",
+      "range": {
+        "startLine": 1599,
+        "startChar": 11,
+        "endLine": 1599,
+        "endChar": 26
+      },
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edb38760_ea1d3552",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "Checked in recompress_write().",
       "parentUuid": "edb38760_ea1d3552",
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53149bf_fe3cd9bb",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-25T00:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a59d9cd7_5c402e43",
       "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -320,6 +362,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c4f979_699dd6b4",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-25T00:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "055ec7de_58ff4241",
+      "range": {
+        "startLine": 1732,
+        "startChar": 0,
+        "endLine": 1732,
+        "endChar": 46
+      },
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "403ded70_5be4d49f",
@@ -381,6 +447,30 @@
       "side": 1,
       "message": "It\u0027s purely style but it just seems easier to follow that _WB, _UNDER_WB, _SAME, etc are all excluded from recompression, when its separate blocks like this it\u0027s just hard to scan to see what\u0027s happening, but i\u0027ll leave it up to you.",
       "parentUuid": "d5187edc_102017a0",
+      "range": {
+        "startLine": 1723,
+        "startChar": 2,
+        "endLine": 1737,
+        "endChar": 0
+      },
+      "revId": "eef35f71f2b817e3dbd8bbb175d50b02f9dfe3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59dca026_66f18b4e",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-25T00:10:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82007aff_99ced942",
       "range": {
         "startLine": 1723,
         "startChar": 2,

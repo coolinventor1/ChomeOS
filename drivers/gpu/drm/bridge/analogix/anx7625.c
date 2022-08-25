@@ -1189,6 +1189,22 @@ static int anx7625_hpd_change_detect(struct anx7625_data *ctx)
 	return 0;
 }
 
+static void anx7625_panel_hpd_handle(struct anx7625_data *ctx)
+{
+	struct device *dev = &ctx->client->dev;
+
+	/* Return if it is not panel interrupt */
+	if (!ctx->pdata.panel_bridge)
+		return;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "panel HPD: %d\n", ctx->hpd_status);
+	if (ctx->hpd_status) {
+		/* Mark display timing is valid */
+		ctx->display_timing_valid = 1;
+		anx7625_dp_start(ctx);
+	}
+}
+
 static void anx7625_work_func(struct work_struct *work)
 {
 	int event;
@@ -1204,7 +1220,9 @@ static void anx7625_work_func(struct work_struct *work)
 	if (event < 0)
 		goto unlock;
 
-	if (ctx->bridge_attached)
+	anx7625_panel_hpd_handle(ctx);
+
+	if (!ctx->pdata.panel_bridge && ctx->bridge_attached)
 		drm_helper_hpd_irq_event(ctx->bridge.dev);
 
 unlock:

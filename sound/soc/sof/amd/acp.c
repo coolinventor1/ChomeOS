@@ -438,6 +438,7 @@ static int acp_reset(struct snd_sof_dev *sdev)
 
 static int acp_init(struct snd_sof_dev *sdev)
 {
+	const struct sof_amd_acp_desc *desc = get_chip_info(sdev->pdata);
 	int ret;
 
 	/* power on */
@@ -448,22 +449,36 @@ static int acp_init(struct snd_sof_dev *sdev)
 	}
 
 	snd_sof_dsp_write(sdev, ACP_DSP_BAR, ACP_CONTROL, 0x01);
+	snd_sof_dsp_write(sdev, ACP_DSP_BAR, desc->acp_clkmux_sel, 0x03);
 	/* Reset */
 	return acp_reset(sdev);
 }
 
 int amd_sof_acp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 {
-	int ret;
-
+	const struct sof_amd_acp_desc *desc = get_chip_info(sdev->pdata);
+	//int ret;
+	int val;
+#if 0
 	ret = acp_reset(sdev);
 	if (ret) {
 		dev_err(sdev->dev, "ACP Reset failed\n");
 		return ret;
 	}
-
+	pr_err("%s sujith\n",__func__);
 	snd_sof_dsp_write(sdev, ACP_DSP_BAR, ACP_CONTROL, 0x00);
+#endif
+	
+	snd_sof_dsp_write(sdev, ACP_DSP_BAR, ACP_DSP0_RUNSTALL, 0x1);
+	val = snd_sof_dsp_read(sdev, ACP_DSP_BAR, ACP_DSP0_RUNSTALL);
+	dev_err(sdev->dev, " sujith ACP_DSP0_RUNSTALL suspend: 0x%0x\n", val);
 
+	/* Some platforms won't support fusion DSP keep offset zero for no support */
+	if (desc->fusion_dsp_offset) {
+		snd_sof_dsp_write(sdev, ACP_DSP_BAR, desc->fusion_dsp_offset, 0x1);
+		val = snd_sof_dsp_read(sdev, ACP_DSP_BAR, desc->fusion_dsp_offset);
+		dev_err(sdev->dev, "sujith ACP_DSP0_FUSION_RUNSTALL suspend : 0x%0x\n", val);
+	}	
 	return 0;
 }
 EXPORT_SYMBOL_NS(amd_sof_acp_suspend, SND_SOC_SOF_AMD_COMMON);
@@ -471,8 +486,11 @@ EXPORT_SYMBOL_NS(amd_sof_acp_suspend, SND_SOC_SOF_AMD_COMMON);
 int amd_sof_acp_resume(struct snd_sof_dev *sdev)
 {
 	const struct sof_amd_acp_desc *desc = get_chip_info(sdev->pdata);
-	int ret;
+//	int ret;
+	int val;
 
+	pr_err("%s sujith\n",__func__);
+#if 0	
 	ret = acp_init(sdev);
 	if (ret) {
 		dev_err(sdev->dev, "ACP Init failed\n");
@@ -482,8 +500,22 @@ int amd_sof_acp_resume(struct snd_sof_dev *sdev)
 	snd_sof_dsp_write(sdev, ACP_DSP_BAR, desc->acp_clkmux_sel, 0x03);
 
 	ret = acp_memory_init(sdev);
+#endif
 
-	return ret;
+	snd_sof_dsp_write(sdev, ACP_DSP_BAR, desc->acp_clkmux_sel, 0x03);
+	snd_sof_dsp_write(sdev, ACP_DSP_BAR, ACP_DSP0_RUNSTALL, 0x00);
+	val = snd_sof_dsp_read(sdev, ACP_DSP_BAR, ACP_DSP0_RUNSTALL);
+	dev_err(sdev->dev, " sujith ACP_DSP0_RUNSTALL  resume : 0x%0x\n", val);
+
+	/* Some platforms won't support fusion DSP keep offset zero for no support */
+	if (desc->fusion_dsp_offset) {
+		snd_sof_dsp_write(sdev, ACP_DSP_BAR, desc->fusion_dsp_offset, 0x00);
+		val = snd_sof_dsp_read(sdev, ACP_DSP_BAR, desc->fusion_dsp_offset);
+		dev_err(sdev->dev, " sujith ACP_DSP0_FUSION_RUNSTALL resume : 0x%0x\n", val);
+	}	
+	return 0;
+
+//	return ret;
 }
 EXPORT_SYMBOL_NS(amd_sof_acp_resume, SND_SOC_SOF_AMD_COMMON);
 

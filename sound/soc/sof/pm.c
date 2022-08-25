@@ -70,11 +70,12 @@ static void sof_cache_debugfs(struct snd_sof_dev *sdev)
 static int sof_resume(struct device *dev, bool runtime_resume)
 {
 	struct snd_sof_dev *sdev = dev_get_drvdata(dev);
-	const struct sof_ipc_pm_ops *pm_ops = sdev->ipc->ops->pm;
-	const struct sof_ipc_tplg_ops *tplg_ops = sdev->ipc->ops->tplg;
-	u32 old_state = sdev->dsp_power_state.state;
+//	const struct sof_ipc_pm_ops *pm_ops = sdev->ipc->ops->pm;
+//	const struct sof_ipc_tplg_ops *tplg_ops = sdev->ipc->ops->tplg;
+	//u32 old_state = sdev->dsp_power_state.state;
 	int ret;
 
+	pr_err("%s sujith debug1 runtime_resume=%x sdev->fw_state = %x\n",__func__,runtime_resume,sdev->fw_state);
 	/* do nothing if dsp resume callbacks are not set */
 	if (!runtime_resume && !sof_ops(sdev)->resume)
 		return 0;
@@ -86,6 +87,7 @@ static int sof_resume(struct device *dev, bool runtime_resume)
 	if (sdev->first_boot)
 		return 0;
 
+	pr_err("%s sujith debug2 runtime_resume=%x sdev->fw_state = %x\n",__func__,runtime_resume,sdev->fw_state);
 	/*
 	 * if the runtime_resume flag is set, call the runtime_resume routine
 	 * or else call the system resume routine
@@ -100,11 +102,13 @@ static int sof_resume(struct device *dev, bool runtime_resume)
 		return ret;
 	}
 
+	pr_err("%s sujith debug3 runtime_resume=%x sdev->fw_state = %x\n",__func__,runtime_resume,sdev->fw_state);
 	/*
 	 * Nothing further to be done for platforms that support the low power
 	 * D0 substate. Resume trace and return when resuming from
 	 * low-power D0 substate
 	 */
+#if 0	
 	if (!runtime_resume && sof_ops(sdev)->set_power_state &&
 	    old_state == SOF_DSP_PM_D0) {
 		ret = snd_sof_trace_resume(sdev);
@@ -114,7 +118,9 @@ static int sof_resume(struct device *dev, bool runtime_resume)
 				 "failed to enable trace after resume %d\n", ret);
 		return 0;
 	}
-
+#endif	
+#if 0
+	pr_err("%s sujith debug4 runtime_resume=%x sdev->fw_state = %x\n",__func__,runtime_resume,sdev->fw_state);
 	sof_set_fw_state(sdev, SOF_FW_BOOT_PREPARE);
 
 	/* load the firmware */
@@ -127,6 +133,7 @@ static int sof_resume(struct device *dev, bool runtime_resume)
 		return ret;
 	}
 
+	pr_err("%s sujith debug5 runtime_resume=%x sdev->fw_state = %x\n",__func__,runtime_resume,sdev->fw_state);
 	sof_set_fw_state(sdev, SOF_FW_BOOT_IN_PROGRESS);
 
 	/*
@@ -141,7 +148,9 @@ static int sof_resume(struct device *dev, bool runtime_resume)
 		sof_set_fw_state(sdev, SOF_FW_BOOT_FAILED);
 		return ret;
 	}
-
+#endif
+	pr_err("%s sujith debug6 runtime_resume=%x sdev->fw_state = %x\n",__func__,runtime_resume,sdev->fw_state);
+#if 0
 	/* resume DMA trace */
 	ret = snd_sof_trace_resume(sdev);
 	if (ret < 0) {
@@ -151,6 +160,7 @@ static int sof_resume(struct device *dev, bool runtime_resume)
 			 ret);
 	}
 
+	pr_err("%s sujith debug7 runtime_resume=%x sdev->fw_state = %x\n",__func__,runtime_resume,sdev->fw_state);
 	/* restore pipelines */
 	if (tplg_ops->set_up_all_pipelines) {
 		ret = tplg_ops->set_up_all_pipelines(sdev, false);
@@ -160,28 +170,31 @@ static int sof_resume(struct device *dev, bool runtime_resume)
 		}
 	}
 
+	pr_err("%s sujith debug8 runtime_resume=%x sdev->fw_state = %x\n",__func__,runtime_resume,sdev->fw_state);
 	/* Notify clients not managed by pm framework about core resume */
 	sof_resume_clients(sdev);
 
+	pr_err("%s sujith debug9 runtime_resume=%x sdev->fw_state = %x\n",__func__,runtime_resume,sdev->fw_state);
 	/* notify DSP of system resume */
 	if (pm_ops && pm_ops->ctx_restore) {
 		ret = pm_ops->ctx_restore(sdev);
 		if (ret < 0)
 			dev_err(sdev->dev, "ctx_restore IPC error during resume: %d\n", ret);
 	}
-
+#endif
+	pr_err("%s sujith debug10 runtime_resume=%x sdev->fw_state = %x\n",__func__,runtime_resume,sdev->fw_state);
 	return ret;
 }
 
 static int sof_suspend(struct device *dev, bool runtime_suspend)
 {
 	struct snd_sof_dev *sdev = dev_get_drvdata(dev);
-	const struct sof_ipc_pm_ops *pm_ops = sdev->ipc->ops->pm;
-	const struct sof_ipc_tplg_ops *tplg_ops = sdev->ipc->ops->tplg;
-	pm_message_t pm_state;
+//	const struct sof_ipc_pm_ops *pm_ops = sdev->ipc->ops->pm;
+//	const struct sof_ipc_tplg_ops *tplg_ops = sdev->ipc->ops->tplg;
+	//pm_message_t pm_state;
 	u32 target_state = 0;
 	int ret;
-
+	pr_err("%s sujith debug1 runtime_suspend=%x sdev->fw_state = %x\n",__func__,runtime_suspend,sdev->fw_state);
 	/* do nothing if dsp suspend callback is not set */
 	if (!runtime_suspend && !sof_ops(sdev)->suspend)
 		return 0;
@@ -192,6 +205,8 @@ static int sof_suspend(struct device *dev, bool runtime_suspend)
 	if (sdev->fw_state != SOF_FW_BOOT_COMPLETE)
 		goto suspend;
 
+	pr_err("%s sujith debug2 runtime_suspend=%x sdev->fw_state = %x\n",__func__,runtime_suspend,sdev->fw_state);
+#if 0	
 	/* prepare for streams to be resumed properly upon resume */
 	if (!runtime_suspend) {
 		ret = snd_sof_dsp_hw_params_upon_resume(sdev);
@@ -202,10 +217,11 @@ static int sof_suspend(struct device *dev, bool runtime_suspend)
 			return ret;
 		}
 	}
-
+#endif
+	pr_err("%s sujith debug3 runtime_suspend=%x sdev->fw_state = %x\n",__func__,runtime_suspend,sdev->fw_state);
 	target_state = snd_sof_dsp_power_target(sdev);
-	pm_state.event = target_state;
-
+//	pm_state.event = target_state;
+#if 0
 	/* Skip to platform-specific suspend if DSP is entering D0 */
 	if (target_state == SOF_DSP_PM_D0) {
 		snd_sof_trace_suspend(sdev, pm_state);
@@ -213,7 +229,8 @@ static int sof_suspend(struct device *dev, bool runtime_suspend)
 		sof_suspend_clients(sdev, pm_state);
 		goto suspend;
 	}
-
+#endif	
+#if 0
 	if (tplg_ops->tear_down_all_pipelines)
 		tplg_ops->tear_down_all_pipelines(sdev, false);
 
@@ -222,12 +239,13 @@ static int sof_suspend(struct device *dev, bool runtime_suspend)
 
 	/* Notify clients not managed by pm framework about core suspend */
 	sof_suspend_clients(sdev, pm_state);
-
+#endif
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_DEBUG_ENABLE_DEBUGFS_CACHE)
 	/* cache debugfs contents during runtime suspend */
 	if (runtime_suspend)
 		sof_cache_debugfs(sdev);
 #endif
+#if 0	
 	/* notify DSP of upcoming power down */
 	if (pm_ops && pm_ops->ctx_save) {
 		ret = pm_ops->ctx_save(sdev);
@@ -244,6 +262,8 @@ static int sof_suspend(struct device *dev, bool runtime_suspend)
 				 ret);
 		}
 	}
+#endif	
+	pr_err("%s sujith debug4 runtime_suspend=%x sdev->fw_state = %x\n",__func__,runtime_suspend,sdev->fw_state);
 
 suspend:
 
@@ -251,6 +271,7 @@ suspend:
 	if (sdev->fw_state == SOF_FW_BOOT_NOT_STARTED)
 		return 0;
 
+	pr_err("%s sujith debug5 runtime_suspend=%x sdev->fw_state = %x\n",__func__,runtime_suspend,sdev->fw_state);
 	/* platform-specific suspend */
 	if (runtime_suspend)
 		ret = snd_sof_dsp_runtime_suspend(sdev);
@@ -261,13 +282,14 @@ suspend:
 			"error: failed to power down DSP during suspend %d\n",
 			ret);
 
+	pr_err("%s sujith debug6 runtime_suspend=%x sdev->fw_state = %x\n",__func__,runtime_suspend,sdev->fw_state);
 	/* Do not reset FW state if DSP is in D0 */
 	if (target_state == SOF_DSP_PM_D0)
 		return ret;
 
 	/* reset FW state */
-	sof_set_fw_state(sdev, SOF_FW_BOOT_NOT_STARTED);
-	sdev->enabled_cores_mask = 0;
+	//sof_set_fw_state(sdev, SOF_FW_BOOT_NOT_STARTED);
+//	sdev->enabled_cores_mask = 0;
 
 	return ret;
 }

@@ -178,6 +178,9 @@ static struct pci_driver snd_sof_pci_amd_rmb_driver = {
 	.name = KBUILD_MODNAME,
 	.id_table = rmb_pci_ids,
 	.probe = acp_pci_rmb_probe,
+	.driver = {
+		.pm = &sof_pci_pm,
+	},
 	.remove = acp_pci_rmb_remove,
 };
 module_pci_driver(snd_sof_pci_amd_rmb_driver);

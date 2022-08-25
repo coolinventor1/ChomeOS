@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242f05fc_3d62a935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2022-08-25T07:04:33Z",
+      "side": 1,
+      "message": "Only BACKPORT is enough if the patch is from UPSTREAM.",
+      "revId": "10aa27cee924015518e86cb38dce5c7d96b06169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

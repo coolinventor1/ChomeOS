@@ -160,6 +160,8 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&anx7625_pins>;
 		panel_flags = <1>;
+		interrupt-parent = <&pio>;
+		interrupts = <4 IRQ_TYPE_LEVEL_LOW>;
 		enable-gpios = <&pio 45 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 73 GPIO_ACTIVE_HIGH>;
 		vdd10-supply = <&pp1200_mipibrdg>;

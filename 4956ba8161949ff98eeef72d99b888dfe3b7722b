@@ -69,6 +69,30 @@
       },
       "revId": "4956ba8161949ff98eeef72d99b888dfe3b7722b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43180629_d7f7b488",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2022-08-26T08:45:51Z",
+      "side": 1,
+      "message": "A first patchset was formatted this way, but checkpatch was complaining hence I changed the message. It is in Reland format now.",
+      "parentUuid": "5147c0e1_25e7f843",
+      "range": {
+        "startLine": 470,
+        "startChar": 9,
+        "endLine": 470,
+        "endChar": 33
+      },
+      "revId": "4956ba8161949ff98eeef72d99b888dfe3b7722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

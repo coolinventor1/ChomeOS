@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bbe1833_523a686c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2022-08-26T09:28:32Z",
+      "side": 1,
+      "message": "I verified this fix on Pico6. Pico6\u0027s screen is turned on and works correctly with this fix. Thanks",
+      "revId": "9b553f444d7731e50b948d01527e16785a0b5ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

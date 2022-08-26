@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b487a2d_95303220",
+        "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-08-26T12:08:51Z",
+      "side": 1,
+      "message": "This is still wrong. buf is an ERR_PTR here and does not need to be released.",
+      "revId": "760c73b08be0132c534d29f5cc3bf074a3833821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

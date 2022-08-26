@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b653bdff_04aac948",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-08-26T07:09:23Z",
+      "side": 1,
+      "message": "V5.15.63 stable release merge\nConflicts \nsound/soc/sof/intel/hda.c:\n6ee1310f4d148 ASoC: SOF: Intel: hda: Fix potential buffer overflow by snprintf()\n3142b5f09e55f ASoC: SOF: Intel: hda: Define rom_status_reg in sof_intel_dsp_desc\nc07d851617ccf FROMGIT: ASoC: SOF: Intel: hda: Define rom_status_reg in sof_intel_dsp_desc\nResolution:  Based on cros version merge in 6ee1310f4d148\n\ninclude/linux/nmi.h\n6568e52b281c6 watchdog: export lockup_detector_reconfigure\nConflicts with\ndf12be153ec23 CHROMIUM: hardlockup: detect hard lockups without NMIs using secondary cpus\nResolution: they are unrelated, keep both.\n",
+      "revId": "6d9a20d5e3455ac7271c9769397ce9ca4c26e0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -70,6 +70,24 @@
       "parentUuid": "2b4fc5fa_7ac7e700",
       "revId": "760c73b08be0132c534d29f5cc3bf074a3833821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb61dac_95570a0e",
+        "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-08-26T13:22:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5c8a1df_5ba93db7",
+      "revId": "760c73b08be0132c534d29f5cc3bf074a3833821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

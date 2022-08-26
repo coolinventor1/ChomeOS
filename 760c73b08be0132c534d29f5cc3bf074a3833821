@@ -52,6 +52,24 @@
       "parentUuid": "d2f6180a_3d2f340a",
       "revId": "760c73b08be0132c534d29f5cc3bf074a3833821",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c8a1df_5ba93db7",
+        "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2022-08-26T12:43:41Z",
+      "side": 1,
+      "message": "Now with v3 it should be ok ;)",
+      "parentUuid": "2b4fc5fa_7ac7e700",
+      "revId": "760c73b08be0132c534d29f5cc3bf074a3833821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

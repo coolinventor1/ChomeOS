@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8a9775_6f496bed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-08-26T01:09:59Z",
+      "side": 1,
+      "message": "Conflicts:\n* include/linux/nmi.h\ndbc93d1b2ef7e watchdog: export lockup_detector_reconfigure\nConflicts with \n215b4b4c085f7 CHROMIUM: hardlockup: detect hard lockups without NMIs using secondary cpus\nResolution: they are unrelated, keep both.\n\n* sound/soc/sof/intel/hda.c\nd26c6a17d3f56 ASoC: SOF: intel: move sof_intel_dsp_desc() forward\n38bd7c7567848 UPSTREAM: ASoC: SOF: intel: move sof_intel_dsp_desc() forward\nResolution: the same commit has already been in cros branch, keep using cros version.",
+      "revId": "aec4dc601a9e15a4726f76dcfb5135bcb74e109b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

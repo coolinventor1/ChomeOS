@@ -117,3 +117,11 @@ config EXT4_KUNIT_TESTS
 	  to the KUnit documentation in Documentation/dev-tools/kunit/.
 
 	  If unsure, say N.
+
+config EXT4_PROVISION_ON_FALLOCATE
+	bool "Ext4 provisioning"
+	depends on EXT4_FS
+	default n
+	help
+	  Send WRITE_ZEROES to underlying block device if the file is marked with
+	  a special xattr or if the filesystem is mounted with 'provision' mode.

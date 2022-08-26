@@ -1680,6 +1680,9 @@ enum {
 	Opt_discard, Opt_nodiscard, Opt_init_itable, Opt_noinit_itable,
 	Opt_max_dir_size_kb, Opt_nojournal_checksum, Opt_nombcache,
 	Opt_no_prefetch_block_bitmaps, Opt_mb_optimize_scan,
+#ifdef CONFIG_ExT4_PROVISION_ON_FALLOCATE
+	Opt_provision, Opt_noprovision,
+#endif
 #ifdef CONFIG_EXT4_DEBUG
 	Opt_fc_debug_max_replay, Opt_fc_debug_force
 #endif
@@ -1787,6 +1790,10 @@ static const match_table_t tokens = {
 	{Opt_removed, "reservation"},	/* mount option from ext2/3 */
 	{Opt_removed, "noreservation"}, /* mount option from ext2/3 */
 	{Opt_removed, "journal=%u"},	/* mount option from ext2/3 */
+#ifdef CONFIG_EXT4_PROVISION_ON_FALLOCATE
+	{Opt_provision, "provision"},
+	{Opt_noprovision, "noprovision"},
+#endif
 	{Opt_err, NULL},
 };
 
@@ -2006,6 +2013,10 @@ static const struct mount_opts {
 	{Opt_no_prefetch_block_bitmaps, EXT4_MOUNT_NO_PREFETCH_BLOCK_BITMAPS,
 	 MOPT_SET},
 	{Opt_mb_optimize_scan, EXT4_MOUNT2_MB_OPTIMIZE_SCAN, MOPT_GTE0},
+#ifdef CONFIG_EXT4_PROVISION_ON_FALLOCATE
+	{Opt_provision, EXT4_MOUNT2_PROVISION, MOPT_SET},
+	{Opt_noprovision, EXT4_MOUNT2_PROVISION, MOPT_CLEAR},
+#endif
 #ifdef CONFIG_EXT4_DEBUG
 	{Opt_fc_debug_force, EXT4_MOUNT2_JOURNAL_FAST_COMMIT,
 	 MOPT_SET | MOPT_2 | MOPT_EXT4_ONLY},

@@ -45,6 +45,30 @@
       },
       "revId": "4956ba8161949ff98eeef72d99b888dfe3b7722b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5147c0e1_25e7f843",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-08-26T03:06:45Z",
+      "side": 1,
+      "message": "This should have the \"Reland\" format, please see https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3217475 for an example.",
+      "parentUuid": "b5613b59_a091f7f4",
+      "range": {
+        "startLine": 470,
+        "startChar": 9,
+        "endLine": 470,
+        "endChar": 33
+      },
+      "revId": "4956ba8161949ff98eeef72d99b888dfe3b7722b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

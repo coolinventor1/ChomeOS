@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a125f2_853128df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-08-26T17:31:13Z",
+      "side": 1,
+      "message": "specify dewatt",
+      "revId": "ff142a5e64b92aeaef7067a5b5b0dcf02a8fc43b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

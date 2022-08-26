@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00be3665_0e901b95",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1530107
+      },
+      "writtenOn": "2022-08-26T06:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd4e9454_3d8f0b09",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 15
+      },
+      "revId": "a7076f4af4b3b15065bbf232088adbc3e02feb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38b5e674_97b8dbc2",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-23T22:30:28Z",
       "side": 1,
       "message": "Copying the comment from the doc: The user space parser strips the devcoredump header and then parses the rest of the dump. So adding this information should not be a problem. This information is required to identify the crash.",
+      "range": {
+        "startLine": 981,
+        "startChar": 4,
+        "endLine": 981,
+        "endChar": 8
+      },
+      "revId": "a7076f4af4b3b15065bbf232088adbc3e02feb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d07897_5d1000e9",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1530107
+      },
+      "writtenOn": "2022-08-26T06:30:55Z",
+      "side": 1,
+      "message": "we can provide a specification to parse devcoredumps to extract information. is it possible from your end to strip devcoredump header \u0026 store remaining data in dump ?",
+      "parentUuid": "38b5e674_97b8dbc2",
       "range": {
         "startLine": 981,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afec086_3e2961ef",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1530107
+      },
+      "writtenOn": "2022-08-26T06:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f396265_a44223b6",
+      "range": {
+        "startLine": 1060,
+        "startChar": 3,
+        "endLine": 1060,
+        "endChar": 23
+      },
+      "revId": "a7076f4af4b3b15065bbf232088adbc3e02feb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc247366_67a9c9fb",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3986406b_bbb36057",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1530107
+      },
+      "writtenOn": "2022-08-26T06:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc247366_67a9c9fb",
+      "range": {
+        "startLine": 1084,
+        "startChar": 0,
+        "endLine": 1084,
+        "endChar": 34
+      },
+      "revId": "a7076f4af4b3b15065bbf232088adbc3e02feb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8ce445d_87868401",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-08-23T22:30:28Z",
       "side": 1,
       "message": "Should we use `hci_devcoredump_abort()` here since this is an error condition?",
+      "range": {
+        "startLine": 1531,
+        "startChar": 2,
+        "endLine": 1531,
+        "endChar": 26
+      },
+      "revId": "a7076f4af4b3b15065bbf232088adbc3e02feb5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "100289b6_40790296",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1530107
+      },
+      "writtenOn": "2022-08-26T06:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8ce445d_87868401",
       "range": {
         "startLine": 1531,
         "startChar": 2,

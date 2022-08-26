@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c12a8fc_a89ef401",
+        "filename": "include/uapi/linux/v4l2-controls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-08-26T16:08:43Z",
+      "side": 0,
+      "message": "I thought we are going to keep this for future use. \nLet me check with Daniel.",
+      "revId": "86c6375f32c69944b4dc96fcc7ae3d77ee8e79cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

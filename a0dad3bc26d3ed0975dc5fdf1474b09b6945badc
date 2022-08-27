@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0ae4d9_0209fd64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-08-27T15:14:40Z",
+      "side": 1,
+      "message": "This is not the same patch as it was committed upstream:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d24fff66f1f26d618d3b16c36603c10175e3d660f\n\nIn future, please take care of the automated review comments before a human can review.",
+      "revId": "a0dad3bc26d3ed0975dc5fdf1474b09b6945badc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

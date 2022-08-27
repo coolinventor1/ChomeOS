@@ -288,7 +288,8 @@
 				"aud_gpio_tdm_off",
 				"aud_gpio_tdm_on",
 				"aud_gpio_pcm_off",
-				"aud_gpio_pcm_on";
+				"aud_gpio_pcm_on",
+				"aud_gpio_dmic_sec";
 		pinctrl-0 = <&aud_clk_mosi_off>;
 		pinctrl-1 = <&aud_clk_mosi_on>;
 		pinctrl-2 = <&aud_clk_miso_off>;
@@ -309,6 +310,7 @@
 		pinctrl-17 = <&aud_gpio_tdm_on>;
 		pinctrl-18 = <&aud_gpio_pcm_off>;
 		pinctrl-19 = <&aud_gpio_pcm_on>;
+		pinctrl-20 = <&aud_gpio_dmic_sec>;
 		status = "disabled";
 	};
 
@@ -933,6 +935,13 @@
 				 <PINMUX_GPIO116__FUNC_PCM_SYNC>,
 				 <PINMUX_GPIO117__FUNC_PCM_DI>,
 				 <PINMUX_GPIO118__FUNC_PCM_DO>;
+		};
+	};
+
+	aud_gpio_dmic_sec: aud_gpio_dmic_sec {
+		pins {
+			pinmux = <PINMUX_GPIO23__FUNC_GPIO23>;
+			output-low;
 		};
 	};
 

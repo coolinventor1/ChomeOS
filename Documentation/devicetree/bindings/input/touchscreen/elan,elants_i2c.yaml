@@ -17,6 +17,7 @@ properties:
     enum:
       - elan,ektf3624
       - elan,ekth3500
+      - elan,ekth3915
 
   reg:
     maxItems: 1
@@ -37,6 +38,11 @@ properties:
 
   vccio-supply:
     description: a phandle for the regulator supplying IO power.
+
+  post_gpio_reset_delay_ms:
+    description:
+      used as a tunable delay waiting for
+      I/O signalling and power supply to be stable.
 
   touchscreen-inverted-x: true
   touchscreen-inverted-y: true

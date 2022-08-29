@@ -16,6 +16,23 @@
       "message": "Why did CQ+1 finish immediately? Should it not rebuild and test?",
       "revId": "536e76831ef897060a7d2445d2b98c1544dbf90e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f773a4d_24dcf616",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-08-29T22:51:52Z",
+      "side": 1,
+      "message": "Approved by matthewjoseph@. We discussed this in chat, and decided that a tryjob would take too long given the tight schedule.\n\nThe plan is to land this in R105 and test after landing. The patch is successful in R106, so there is not much risk involved.",
+      "revId": "536e76831ef897060a7d2445d2b98c1544dbf90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

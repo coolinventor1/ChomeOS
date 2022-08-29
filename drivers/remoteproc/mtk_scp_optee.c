@@ -16,36 +16,78 @@ static const uuid_t scp_ta_uuid =
 
 #define TA_CMD_HELLO		0x0
 
-int scp_optee_invoke(struct mtk_scp *scp)
+/*
+ * TA_CMD_SCP_IPI_GET
+ *
+ * param[0] (in value) - SoC ID
+ * param[1] (out value) - IPI buffer address
+ * param[2] unused
+ * param[3] unused
+ *
+ * Result:
+ * TEE_SUCCESS - Invoke command success
+ * TEE_ERROR_BAD_PARAMETERS - Incorrect input param
+ * TEE_ERROR_NOT_SUPPORTED - Unknown command or core ID
+ */
+enum scp_ta_cmd {
+	TA_CMD_SCP_RESET_ASSERT = 0,
+	TA_CMD_SCP_RESET_DEASSERT,
+	TA_CMD_SCP_BEFORE_LOAD,
+	TA_CMD_SCP_LOAD_FW,
+	TA_CMD_SCP_STOP,
+	TA_CMD_SCP_IPI_GET_REASON,
+	TA_CMD_SCP_IPI_GET_BUFFER,
+	TA_CMD_SCP_IPI_CLEAR,
+	TA_CMD_SCP_WDT_TIMEOUT_STATUS,
+	TA_CMD_SCP_WDT_CLEAR,
+};
+
+static int scp_optee_invoke_no_param(struct mtk_scp *scp, u32 cmd)
 {
-	int ret = 0;
+	struct device *dev = scp->dev;
 	struct tee_ioctl_invoke_arg inv_arg;
 	struct tee_param param[4];
-	struct device *dev = scp->dev;
+	int ret = 0;
+
+	if (IS_ERR(scp->tee_ctx)) {
+		dev_err(dev, "INVALID tee ctx\n");
+		return -ENODEV;
+	}
 
 	memset(&inv_arg, 0, sizeof(inv_arg));
 	memset(&param, 0, sizeof(param));
 
-	inv_arg.func = TA_CMD_HELLO;
-	inv_arg.session = scp->session;
+	inv_arg.func = cmd;
+	inv_arg.session = scp->tee_session;
 	inv_arg.num_params = 4;
 
 	/* Fill invoke cmd params */
-	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_OUTPUT;
-	param[0].u.value.a = 8195;
+	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
+	param[0].u.value.a = scp->data->tee_soc_id;
 
-	ret = tee_client_invoke_func(scp->ctx, &inv_arg, param);
+	dev_err(dev, "ctx %x(%d)\n", scp->tee_ctx, scp->tee_ctx);
+	dev_err(dev, "cmd %d input %x\n", cmd, param[0].u.value.a);
+
+	ret = tee_client_invoke_func(scp->tee_ctx, &inv_arg, param);
 	if ((ret < 0) || (inv_arg.ret != 0)) {
-		dev_err(dev, "TA_CMD_HELLO invoke err: %x\n",
-			inv_arg.ret);
+		dev_err(dev, "invoke err: %x\n", inv_arg.ret);
 		return -EINVAL;
 	}
 
-	dev_err(dev, "TA_CMD_HELLO output %x\n", param[0].u.value.a);
-
 	return 0;
 }
-EXPORT_SYMBOL_GPL(scp_optee_invoke);
+
+void scp_optee_reset_assert(struct mtk_scp *scp)
+{
+	scp_optee_invoke_no_param(scp, TA_CMD_SCP_RESET_ASSERT);
+}
+EXPORT_SYMBOL_GPL(scp_optee_reset_assert);
+
+void scp_optee_reset_deassert(struct mtk_scp *scp)
+{
+	scp_optee_invoke_no_param(scp, TA_CMD_SCP_RESET_DEASSERT);
+}
+EXPORT_SYMBOL_GPL(scp_optee_reset_deassert);
 
 static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
 {
@@ -61,9 +103,10 @@ int scp_optee_open(struct mtk_scp *scp)
 	dev_err(dev, "%s %d\n", __func__, __LINE__);
 
 	/* Open context with TEE driver */
-	scp->ctx = tee_client_open_context(NULL, optee_ctx_match, NULL,
-					       NULL);
-	if (IS_ERR(scp->ctx))
+	scp->tee_ctx = tee_client_open_context(NULL, optee_ctx_match, NULL, NULL);
+
+	dev_err(dev, "%s %d %x(%d)\n", __func__, __LINE__, scp->tee_ctx, scp->tee_ctx);
+	if (IS_ERR(scp->tee_ctx))
 		return -ENODEV;
 
 	/* Open session with SCP TA */
@@ -72,24 +115,17 @@ int scp_optee_open(struct mtk_scp *scp)
 	sess_arg.clnt_login = TEE_IOCTL_LOGIN_PUBLIC;
 	sess_arg.num_params = 0;
 
-	ret = tee_client_open_session(scp->ctx, &sess_arg, NULL);
+	ret = tee_client_open_session(scp->tee_ctx, &sess_arg, NULL);
 	if ((ret < 0) || (sess_arg.ret != 0)) {
-		dev_err(dev, "tee_client_open_session failed, err: %x\n",
-			sess_arg.ret);
-		ret = -EINVAL;
-		goto out_tee_session;
+		dev_err(dev, "tee_client_open_session failed, err: %x\n", sess_arg.ret);
+		tee_client_close_context(scp->tee_ctx);
+		return -EINVAL;
 	}
-	scp->session = sess_arg.session;
+	scp->tee_session = sess_arg.session;
 
-	dev_err(dev, "%s %d scp->session %u\n", __func__, __LINE__, scp->session);
-
-	scp_optee_invoke(scp);
-
-out_tee_session:
-	tee_client_close_context(scp->ctx);
+	dev_err(dev, "%s %d scp->tee_session %u\n", __func__, __LINE__, scp->tee_session);
 
 	return ret;
-
 }
 EXPORT_SYMBOL_GPL(scp_optee_open);
 
@@ -97,8 +133,8 @@ void scp_optee_close(struct mtk_scp *scp)
 {
 	struct device *dev = scp->dev;
 
-	tee_client_close_session(scp->ctx, scp->session);
-	tee_client_close_context(scp->ctx);
+	tee_client_close_session(scp->tee_ctx, scp->tee_session);
+	tee_client_close_context(scp->tee_ctx);
 
 	dev_err(dev, "%s %d\n", __func__, __LINE__);
 }

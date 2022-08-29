@@ -1181,6 +1181,9 @@ int tee_client_invoke_func(struct tee_context *ctx,
 {
 	if (!ctx->teedev->desc->ops->invoke_func)
 		return -EINVAL;
+
+	pr_info("[TH-SCP] %x\n", ctx->teedev->desc->ops->invoke_func);
+
 	return ctx->teedev->desc->ops->invoke_func(ctx, arg, param);
 }
 EXPORT_SYMBOL_GPL(tee_client_invoke_func);

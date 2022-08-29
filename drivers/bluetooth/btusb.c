@@ -3537,6 +3537,7 @@ static int btusb_probe(struct usb_interface *intf,
 
 	BT_DBG("intf %p id %p", intf, id);
 
+	pr_info("Bluetooth: Register WiFi dump CR routine callback(%p)\n", &btusb_mtk_dump_cr_pcie);
 	btusb_mtk_dump_cr_pcie_ptr = &btusb_mtk_dump_cr_pcie;
 	/* interface numbers are hardcoded in the spec */
 	if (intf->cur_altsetting->desc.bInterfaceNumber != 0) {

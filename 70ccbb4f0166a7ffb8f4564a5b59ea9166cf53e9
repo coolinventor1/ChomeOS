@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2189fb7a_77ec43aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-08-29T15:01:00Z",
+      "side": 1,
+      "message": "Can we also merge the CHROMIUM: config patch? So the driver will be actually built.",
+      "revId": "70ccbb4f0166a7ffb8f4564a5b59ea9166cf53e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

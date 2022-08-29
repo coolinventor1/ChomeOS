@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1520a860_9c3db87d",
+        "filename": "sound/soc/intel/boards/sof_ssp_amp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-08-29T07:16:00Z",
+      "side": 1,
+      "message": "crrev/c/3834135 mentioned a removal of this. We could move the order of patches, or add a FIXUP patch in the end of this chain. Your call.",
+      "revId": "9d3c300b4f3324cf339a377d19b3de05b17e68f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

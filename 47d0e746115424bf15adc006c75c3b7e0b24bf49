@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0128e5be_d8d2b9db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-08-29T14:03:54Z",
+      "side": 1,
+      "message": "Forgot that it also requires CL:3859753 (uploaded it just now)...",
+      "revId": "47d0e746115424bf15adc006c75c3b7e0b24bf49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

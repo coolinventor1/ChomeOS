@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77defe2_5e210584",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-08-29T07:12:06Z",
+      "side": 1,
+      "message": "Can you elaborate on this line? I checked on Mark\u0027s tree and upstream and it seems the files are still there. Also I think you included patches for `sof_ssp_amp` in this chain as well. See https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/tree/sound/soc/intel/boards/sof_ssp_amp.c,\nhttps://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/tree/sound/soc/amd/vangogh/acp5x-mach.c,\nhttps://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git/tree/sound/soc/mediatek/mt8195/mt8195-mt6359.c",
+      "revId": "b0f97ba6d511cf9242ed7836643a11db7adeec0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

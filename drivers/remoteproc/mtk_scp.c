@@ -881,6 +881,8 @@ static int scp_probe(struct platform_device *pdev)
 	init_waitqueue_head(&scp->run.wq);
 	init_waitqueue_head(&scp->ack_wq);
 
+	scp_optee_open(scp);
+
 	scp_add_rpmsg_subdev(scp);
 
 	ret = devm_request_threaded_irq(dev, platform_get_irq(pdev, 0), NULL,
@@ -901,6 +903,7 @@ static int scp_probe(struct platform_device *pdev)
 remove_subdev:
 	scp_remove_rpmsg_subdev(scp);
 	scp_ipi_unregister(scp, SCP_IPI_INIT);
+	scp_optee_open(scp);
 release_dev_mem:
 	scp_unmap_memory_region(scp);
 destroy_mutex:
@@ -921,6 +924,7 @@ static int scp_remove(struct platform_device *pdev)
 	rproc_del(scp->rproc);
 	scp_remove_rpmsg_subdev(scp);
 	scp_ipi_unregister(scp, SCP_IPI_INIT);
+	scp_optee_close(scp);
 	scp_unmap_memory_region(scp);
 	for (i = 0; i < SCP_IPI_MAX; i++)
 		mutex_destroy(&scp->ipi_desc[i].lock);

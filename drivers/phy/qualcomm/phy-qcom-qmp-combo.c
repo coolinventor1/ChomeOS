@@ -1922,7 +1922,8 @@ static int __maybe_unused qcom_qmp_phy_combo_runtime_suspend(struct device *dev)
 	dev_vdbg(dev, "Suspending QMP phy, mode:%d\n", qphy->mode);
 
 	/* Supported only for USB3 PHY and luckily USB3 is the first phy */
-	if (cfg->type != PHY_TYPE_USB3)
+	// if (cfg->type != PHY_TYPE_USB3)
+	if (cfg->type == PHY_TYPE_USB3)
 		return 0;
 
 	if (!qmp->init_count) {
@@ -1930,10 +1931,13 @@ static int __maybe_unused qcom_qmp_phy_combo_runtime_suspend(struct device *dev)
 		return 0;
 	}
 
-	qcom_qmp_phy_combo_enable_autonomous_mode(qphy);
+	if (false)
+		qcom_qmp_phy_combo_enable_autonomous_mode(qphy);
 
 	clk_disable_unprepare(qphy->pipe_clk);
 	clk_bulk_disable_unprepare(cfg->num_clks, qmp->clks);
+
+	regulator_bulk_disable(cfg->num_vregs, qmp->vregs);
 
 	return 0;
 }
@@ -1948,13 +1952,16 @@ static int __maybe_unused qcom_qmp_phy_combo_runtime_resume(struct device *dev)
 	dev_vdbg(dev, "Resuming QMP phy, mode:%d\n", qphy->mode);
 
 	/* Supported only for USB3 PHY and luckily USB3 is the first phy */
-	if (cfg->type != PHY_TYPE_USB3)
+	// if (cfg->type != PHY_TYPE_USB3)
+	if (cfg->type == PHY_TYPE_USB3)
 		return 0;
 
 	if (!qmp->init_count) {
 		dev_vdbg(dev, "PHY not initialized, bailing out\n");
 		return 0;
 	}
+
+	ret = regulator_bulk_enable(cfg->num_vregs, qmp->vregs);
 
 	ret = clk_bulk_prepare_enable(cfg->num_clks, qmp->clks);
 	if (ret)
@@ -1967,7 +1974,8 @@ static int __maybe_unused qcom_qmp_phy_combo_runtime_resume(struct device *dev)
 		return ret;
 	}
 
-	qcom_qmp_phy_combo_disable_autonomous_mode(qphy);
+	if (false)
+		qcom_qmp_phy_combo_disable_autonomous_mode(qphy);
 
 	return 0;
 }
@@ -2435,8 +2443,13 @@ static const struct of_device_id qcom_qmp_combo_phy_of_match_table[] = {
 MODULE_DEVICE_TABLE(of, qcom_qmp_combo_phy_of_match_table);
 
 static const struct dev_pm_ops qcom_qmp_phy_combo_pm_ops = {
+	/*
 	SET_RUNTIME_PM_OPS(qcom_qmp_phy_combo_runtime_suspend,
 			   qcom_qmp_phy_combo_runtime_resume, NULL)
+	*/
+
+	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(qcom_qmp_phy_combo_runtime_suspend,
+				      qcom_qmp_phy_combo_runtime_resume)
 };
 
 static int qcom_qmp_phy_combo_probe(struct platform_device *pdev)

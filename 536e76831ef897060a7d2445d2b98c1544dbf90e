@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed3bdebf_e662659e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-08-29T18:40:44Z",
+      "side": 1,
+      "message": "Why did CQ+1 finish immediately? Should it not rebuild and test?",
+      "revId": "536e76831ef897060a7d2445d2b98c1544dbf90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

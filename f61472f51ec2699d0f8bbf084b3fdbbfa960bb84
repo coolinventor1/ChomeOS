@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50dc53a0_c9cb1315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2022-08-29T21:16:41Z",
+      "side": 1,
+      "message": "I\u0027ve added some comments to the linked bug.\n\nKernel changes would need to be taken from upstream and marked as such. See https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you",
+      "revId": "f61472f51ec2699d0f8bbf084b3fdbbfa960bb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6dde9534_5e94e45d",
         "filename": "init/do_mounts.c",
         "patchSetId": 2

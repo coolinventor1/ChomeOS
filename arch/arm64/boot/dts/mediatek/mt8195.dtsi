@@ -789,7 +789,7 @@
 		};
 
 		scp: scp@10500000 {
-			compatible = "mediatek,mt8195-scp";
+			compatible = "mediatek,mt8195-scp-optee";
 			reg = <0 0x10500000 0 0x100000>,
 			      <0 0x10700000 0 0x8000>,
 			      <0 0x10720000 0 0xe0000>;

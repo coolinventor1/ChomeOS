@@ -60,6 +60,9 @@
 #define SCP_FW_VER_LEN			32
 #define SCP_SHARE_BUFFER_SIZE		288
 
+#define SCP_CORE0 0
+#define SCP_CORE1 1
+
 struct scp_run {
 	u32 signaled;
 	s8 fw_ver[SCP_FW_VER_LEN];
@@ -90,6 +93,7 @@ struct mtk_scp_of_data {
 	u32 host_to_scp_int_bit;
 
 	size_t ipi_buf_offset;
+	u32 tee_soc_id;
 };
 
 struct mtk_scp {
@@ -121,8 +125,8 @@ struct mtk_scp {
 
 	struct rproc_subdev *rpmsg_subdev;
 
-	struct tee_context *ctx;
-	u32 session;
+	struct tee_context *tee_ctx;
+	u32 tee_session;
 };
 
 /**
@@ -144,4 +148,6 @@ void scp_ipi_unlock(struct mtk_scp *scp, u32 id);
 
 int scp_optee_open(struct mtk_scp *scp);
 void scp_optee_close(struct mtk_scp *scp);
+void scp_optee_reset_assert(struct mtk_scp *scp);
+void scp_optee_reset_deassert(struct mtk_scp *scp);
 #endif

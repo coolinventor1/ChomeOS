@@ -168,11 +168,13 @@ static void mt8183_scp_reset_deassert(struct mtk_scp *scp)
 
 static void mt8192_scp_reset_assert(struct mtk_scp *scp)
 {
+	scp_optee_reset_assert(scp);
 	writel(1, scp->reg_base + MT8192_CORE0_SW_RSTN_SET);
 }
 
 static void mt8192_scp_reset_deassert(struct mtk_scp *scp)
 {
+	scp_optee_reset_deassert(scp);
 	writel(1, scp->reg_base + MT8192_CORE0_SW_RSTN_CLR);
 }
 
@@ -881,7 +883,11 @@ static int scp_probe(struct platform_device *pdev)
 	init_waitqueue_head(&scp->run.wq);
 	init_waitqueue_head(&scp->ack_wq);
 
-	scp_optee_open(scp);
+	ret = scp_optee_open(scp);
+	if (ret) {
+		dev_err(dev, "Failed to open OP-TEE\n");
+		/* goto release_ipi_reg; */
+	}
 
 	scp_add_rpmsg_subdev(scp);
 
@@ -902,8 +908,9 @@ static int scp_probe(struct platform_device *pdev)
 
 remove_subdev:
 	scp_remove_rpmsg_subdev(scp);
-	scp_ipi_unregister(scp, SCP_IPI_INIT);
 	scp_optee_open(scp);
+/* release_ipi_reg: */
+	scp_ipi_unregister(scp, SCP_IPI_INIT);
 release_dev_mem:
 	scp_unmap_memory_region(scp);
 destroy_mutex:
@@ -982,6 +989,20 @@ static const struct mtk_scp_of_data mt8195_of_data = {
 	.scp_da_to_va = mt8192_scp_da_to_va,
 	.host_to_scp_reg = MT8192_GIPC_IN_SET,
 	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
+	.tee_soc_id = SCP_CORE0,
+};
+
+static const struct mtk_scp_of_data mt8195_optee_of_data = {
+	.scp_clk_get = mt8195_scp_clk_get,
+	.scp_before_load = mt8195_scp_before_load,
+	.scp_irq_handler = mt8192_scp_irq_handler,
+	.scp_reset_assert = mt8192_scp_reset_assert,
+	.scp_reset_deassert = scp_optee_reset_deassert,
+	.scp_stop = mt8195_scp_stop,
+	.scp_da_to_va = mt8192_scp_da_to_va,
+	.host_to_scp_reg = MT8192_GIPC_IN_SET,
+	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
+	.tee_soc_id = SCP_CORE0,
 };
 
 static const struct of_device_id mtk_scp_of_match[] = {
@@ -989,6 +1010,7 @@ static const struct of_device_id mtk_scp_of_match[] = {
 	{ .compatible = "mediatek,mt8186-scp", .data = &mt8186_of_data },
 	{ .compatible = "mediatek,mt8192-scp", .data = &mt8192_of_data },
 	{ .compatible = "mediatek,mt8195-scp", .data = &mt8195_of_data },
+	{ .compatible = "mediatek,mt8195-scp-optee", .data = &mt8195_optee_of_data },
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_scp_of_match);

@@ -16,6 +16,24 @@
       "message": "Wen, what is the next step on this ? Looks like this patch is still good to have in upstream, irrespective of https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3466997 ... and looks like you acknowledge as well, so shouldn\u0027t you push this to upstream as well ?\nTHis has been open for sometime now, so lets try to conclude and move forward with next steps.",
       "revId": "710c5db0ef9140037b9531a877b65bfabd55c1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "828085c6_9fdad77b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530723
+      },
+      "writtenOn": "2022-08-29T04:17:07Z",
+      "side": 1,
+      "message": "Yes, it is also good for upstream.\n\nWe have started internal review of this patch before.\n\nBut it is paused later because the deadlock will not happen in upstream, the patch is only to avoid potential risk of change in future such as https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3466997.\n\nNow I will try to re-start the internal review.",
+      "parentUuid": "ad572a3c_c1e21be1",
+      "revId": "710c5db0ef9140037b9531a877b65bfabd55c1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1977,7 +1977,6 @@
 			clocks = <&imgsys CLK_IMGSYS_MAIN_LARB9>,
 				 <&imgsys CLK_IMGSYS_MAIN_LARB9>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_IMG_MAIN>;
 		};
 
 		smi_img0: syscon@15002000 {
@@ -2004,7 +2003,6 @@
 			clocks = <&imgsys CLK_IMGSYS_MAIN_DIP0>,
 				 <&imgsys1_dip_top CLK_IMGSYS1_DIP_TOP_LARB10>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
 		};
 
 		imgsys1_dip_nr: syscon@15130000 {
@@ -2021,7 +2019,6 @@
 			clocks = <&imgsys1_dip_top CLK_IMGSYS1_DIP_TOP_LARB10>,
 				 <&imgsys1_dip_nr CLK_IMGSYS1_DIP_NR_LARB15>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
 		};
 
 		imgsys_wpe1: syscon@15220000 {
@@ -2038,7 +2035,6 @@
 			clocks = <&imgsys CLK_IMGSYS_MAIN_WPE0>,
 				 <&imgsys_wpe1 CLK_IMGSYS_WPE1_LARB11>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
 		};
 
 		ipesys: syscon@15330000 {
@@ -2055,7 +2051,6 @@
 			clocks = <&imgsys CLK_IMGSYS_MAIN_IPE>,
 				 <&ipesys CLK_IPE_SMI_LARB12>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_IPE>;
 		};
 
 		imgsys_wpe2: syscon@15520000 {
@@ -2072,7 +2067,6 @@
 			clocks = <&imgsys CLK_IMGSYS_MAIN_WPE1>,
 				 <&imgsys_wpe2 CLK_IMGSYS_WPE2_LARB11>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
 		};
 
 		imgsys_wpe3: syscon@15620000 {
@@ -2089,7 +2083,6 @@
 			clocks = <&imgsys CLK_IMGSYS_MAIN_WPE2>,
 				 <&imgsys_wpe3 CLK_IMGSYS_WPE3_LARB11>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_DIP>;
 		};
 
 		camsys: syscon@16000000 {
@@ -2106,7 +2099,6 @@
 			clocks = <&camsys CLK_CAM_MAIN_LARB13>,
 				 <&camsys CLK_CAM_MAIN_LARB13>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_MAIN>;
 		};
 
 		larb14: larb@16002000 {
@@ -2117,7 +2109,6 @@
 			clocks = <&camsys CLK_CAM_MAIN_LARB14>,
 				 <&camsys CLK_CAM_MAIN_LARB14>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_MAIN>;
 		};
 
 		smi_cam0: syscon@16005000 {
@@ -2138,7 +2129,6 @@
 			clocks = <&camsys CLK_CAM_MAIN_CAM_SUBA>,
 				 <&camsys_rawa CLK_CAM_RAWA_LARBX>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBA>;
 		};
 
 		larb17a: larb@16009000 {
@@ -2149,7 +2139,6 @@
 			clocks = <&camsys CLK_CAM_MAIN_CAM_SUBA>,
 				 <&camsys_yuva CLK_CAM_YUVA_LARBX>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBA>;
 		};
 
 		larb16b: larb@1600a000 {
@@ -2160,7 +2149,6 @@
 			clocks = <&camsys CLK_CAM_MAIN_CAM_SUBB>,
 				 <&camsys_rawb CLK_CAM_RAWB_LARBX>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBB>;
 		};
 
 		larb17b: larb@1600b000 {
@@ -2171,7 +2159,6 @@
 			clocks = <&camsys CLK_CAM_MAIN_CAM_SUBB>,
 				 <&camsys_yuvb CLK_CAM_YUVB_LARBX>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_SUBB>;
 		};
 
 		camsys_rawa: syscon@1604f000 {
@@ -2212,7 +2199,6 @@
 			clocks = <&ccusys CLK_CCU_CCU0>,
 			         <&ccusys CLK_CCU_LARB27>;
 			clock-names = "apb", "smi";
-			power-domains = <&spm MT8188_POWER_DOMAIN_CAM_MAIN>;
 		};
 
 		larb23: larb@1800d000 {

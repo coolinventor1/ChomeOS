@@ -18,6 +18,74 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b612b87e_d1b5cb57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2022-08-29T21:48:01Z",
+      "side": 1,
+      "message": "I have a few observations but I cannot approve the code.",
+      "revId": "f61472f51ec2699d0f8bbf084b3fdbbfa960bb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66752042_5cc4588e",
+        "filename": "init/do_mounts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2022-08-29T21:48:01Z",
+      "side": 1,
+      "message": "This is essentially adding a feature to add a timeout value to the \"root_wait\" boot option.\nIt would need to be able to be specified dynamically and not hardcoded.",
+      "revId": "f61472f51ec2699d0f8bbf084b3fdbbfa960bb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08793b2a_0e422ffa",
+        "filename": "init/do_mounts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2022-08-29T21:48:01Z",
+      "side": 1,
+      "message": "I think you could just save a ktime timeout value at the start.\nperhaps using ktime_add_ms(ktime_now(), \u003ctimeout value\u003e)\n\nThen in the loop you could just test something like \"ktime_after(ktime_get(), \u003csaved timeout value\u003e)\" avoiding having to do any sort of subtraction here.",
+      "revId": "f61472f51ec2699d0f8bbf084b3fdbbfa960bb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9cdf9af_40a88197",
+        "filename": "init/do_mounts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2022-08-29T21:48:01Z",
+      "side": 1,
+      "message": "I don\u0027t think it would be necessary to panic here. I would think it would be able to fallthrough after the timeout as if there was no root_wait and no found device.",
+      "revId": "f61472f51ec2699d0f8bbf084b3fdbbfa960bb84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dde9534_5e94e45d",

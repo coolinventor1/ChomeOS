@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66b904b_20507da1",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T02:19:59Z",
+      "side": 1,
+      "message": "Follow rule to align above line",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 5
+      },
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47110147_564ae043",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T02:19:59Z",
+      "side": 1,
+      "message": "shoud we also give mtk_coredump_info.dump_cnt \u003d 0 here incase value is not initail?",
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f260d515_fad2e9d2",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T02:19:59Z",
+      "side": 1,
+      "message": "add a space here",
+      "range": {
+        "startLine": 115,
+        "startChar": 20,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870949c2_bac0f517",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T02:19:59Z",
+      "side": 1,
+      "message": "add a space before *, so does line#121",
+      "range": {
+        "startLine": 120,
+        "startChar": 1,
+        "endLine": 120,
+        "endChar": 2
+      },
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f5c06cd_002a98f1",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T02:19:59Z",
+      "side": 1,
+      "message": "add a space here",
+      "range": {
+        "startLine": 122,
+        "startChar": 37,
+        "endLine": 122,
+        "endChar": 38
+      },
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1aa045_d4c62277",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T02:19:59Z",
+      "side": 1,
+      "message": "add a space here",
+      "range": {
+        "startLine": 139,
+        "startChar": 32,
+        "endLine": 139,
+        "endChar": 33
+      },
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2eabfe_7ff10242",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T02:19:59Z",
+      "side": 1,
+      "message": "add a space before *, so does line#145,146,147,148",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 3
+      },
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be79a66a_a6a69b66",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T02:19:59Z",
+      "side": 1,
+      "message": "add a spce here",
+      "range": {
+        "startLine": 149,
+        "startChar": 88,
+        "endLine": 149,
+        "endChar": 89
+      },
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ace806_55a122a4",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T02:19:59Z",
+      "side": 1,
+      "message": "remove this line #176",
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e32ae1b_a0bb8335",
+        "filename": "drivers/bluetooth/btmtk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T02:19:59Z",
+      "side": 1,
+      "message": "Follow rule to align above line",
+      "range": {
+        "startLine": 147,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 5
+      },
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c054e203_a17ed6b9",
+        "filename": "drivers/bluetooth/btmtk.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T02:19:59Z",
+      "side": 1,
+      "message": "Follow rule to align above line",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 5
+      },
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23e99c3_fa107907",
+        "filename": "drivers/bluetooth/btmtksdio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T02:19:59Z",
+      "side": 1,
+      "message": "remove 3 tab for align above line",
+      "range": {
+        "startLine": 1158,
+        "startChar": 5,
+        "endLine": 1158,
+        "endChar": 8
+      },
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

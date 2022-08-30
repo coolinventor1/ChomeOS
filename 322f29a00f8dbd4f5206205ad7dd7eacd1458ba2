@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da96121d_2fc3be8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-08-30T00:12:34Z",
+      "side": 1,
+      "message": "Matt, Sven ... there is CqDep https://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/3802725\nWithout it merged to R105 Brya will be broken.\nYou need to pull this in!",
+      "revId": "322f29a00f8dbd4f5206205ad7dd7eacd1458ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

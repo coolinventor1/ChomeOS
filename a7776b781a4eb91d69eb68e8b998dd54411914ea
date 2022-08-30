@@ -16,6 +16,23 @@
       "message": "Oops! fixed.",
       "revId": "a7776b781a4eb91d69eb68e8b998dd54411914ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c16858_61c1e336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-08-30T08:36:37Z",
+      "side": 1,
+      "message": "Hi YJ, \n\nI would prefer we land this patch together with a functional test that requires this module. Currently we will not need this patch, to me it is a functional change that don\u0027t need to be induced.\n\nAlso, we may need to change other kernel version as well (when the test is ready). ",
+      "revId": "a7776b781a4eb91d69eb68e8b998dd54411914ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

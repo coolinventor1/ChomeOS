@@ -2909,24 +2909,15 @@ int sysctl_disk_based_swap;
 
 static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
 {
-	int error;
+	int error = 0;
 
-	/* On Chromium OS, we only support zram swap devices. */
 	if (S_ISBLK(inode->i_mode)) {
-		char name[BDEVNAME_SIZE];
-
 		p->bdev = blkdev_get_by_dev(inode->i_rdev,
 				   FMODE_READ | FMODE_WRITE | FMODE_EXCL, p);
 		if (IS_ERR(p->bdev)) {
 			error = PTR_ERR(p->bdev);
 			p->bdev = NULL;
 			return error;
-		}
-		bdevname(p->bdev, name);
-		if (strncmp(name, "zram", strlen("zram"))) {
-			iput(p->bdev->bd_inode);
-			p->bdev = NULL;
-			return -EINVAL;
 		}
 		p->old_block_size = block_size(p->bdev);
 		error = set_blocksize(p->bdev, PAGE_SIZE);
@@ -2941,8 +2932,6 @@ static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
 			return -EINVAL;
 		p->flags |= SWP_BLKDEV;
 	} else if (S_ISREG(inode->i_mode)) {
-		if (!sysctl_disk_based_swap)
-			return -EINVAL;
 		p->bdev = inode->i_sb->s_bdev;
 	}
 

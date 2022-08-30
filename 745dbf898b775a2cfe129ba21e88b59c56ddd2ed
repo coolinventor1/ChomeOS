@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd1bed1_e9a09c9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-30T15:32:32Z",
+      "side": 1,
+      "message": "I guess I feel like it makes it easier to keep thing closer to upstream and more likely to avoid future conflicts. I guess part of my worry is that I often use subject line matching to find missing patches and when we pick a \"partial\" patch like this but keep a matching subject line I\u0027m going to be confused later...",
+      "parentUuid": "c0f7a67e_ae33a58e",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 44
+      },
+      "revId": "745dbf898b775a2cfe129ba21e88b59c56ddd2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "17241b39_eb5b47db",

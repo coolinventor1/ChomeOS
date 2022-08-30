@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1ccb41_01b56a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314961
+      },
+      "writtenOn": "2022-08-30T13:02:15Z",
+      "side": 1,
+      "message": "2 patches mentioned in feedback 1 are same patches\none of them are included in the current patch series",
+      "revId": "ff0166ac384870019f79ce6fa1a54063d4146db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

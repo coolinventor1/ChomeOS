@@ -324,6 +324,10 @@ static int gdsc_disable(struct generic_pm_domain *domain)
 	if (sc->pwrsts & PWRSTS_OFF)
 		gdsc_clear_mem_on(sc);
 
+	/* If the GDSC supports RET, do not explicitly power it off */
+	if (sc->pwrsts & PWRSTS_RET)
+		return 0;
+
 	ret = gdsc_toggle_logic(sc, GDSC_OFF);
 	if (ret)
 		return ret;

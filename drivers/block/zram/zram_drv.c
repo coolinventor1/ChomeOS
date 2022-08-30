@@ -1285,6 +1285,9 @@ static int __zram_bvec_read(struct zram *zram, struct page *page, u32 index,
 		void *mem;
 
 		value = handle ? zram_get_element(zram, index) : 0;
+		if (!handle && !zram_test_flag(zram, index, ZRAM_SAME))
+			value = 0xdeadbeef;
+
 		mem = kmap_atomic(page);
 		zram_fill_page(mem, PAGE_SIZE, value);
 		kunmap_atomic(mem);

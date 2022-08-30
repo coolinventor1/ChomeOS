@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a213e1_76d77cad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-30T14:21:35Z",
+      "side": 1,
+      "message": "Why? Most of these apply with no problems. The only one that\u0027s at all difficult is `apq8096-db820c.dts`. I think it\u0027d be fine to just apply the patch to the \u0027dtsi\u0027. It would still be a BACKPORT but at least we\u0027d have the whole patch conceptually...",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 44
+      },
+      "revId": "745dbf898b775a2cfe129ba21e88b59c56ddd2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "17241b39_eb5b47db",

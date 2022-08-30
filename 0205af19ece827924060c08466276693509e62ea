@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64adb1d3_c4dd08a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314961
+      },
+      "writtenOn": "2022-08-30T12:59:12Z",
+      "side": 1,
+      "message": "feedback 1 - patch mentioned already exist in the patch series",
+      "revId": "0205af19ece827924060c08466276693509e62ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

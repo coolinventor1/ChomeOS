@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02753038_da294917",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2022-08-30T03:37:19Z",
+      "side": 1,
+      "message": "remove this line#92",
+      "revId": "2091c04697a77c47fcb1e85fe88733298e362122",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a66b904b_20507da1",
         "filename": "drivers/bluetooth/btmtk.c",
         "patchSetId": 1

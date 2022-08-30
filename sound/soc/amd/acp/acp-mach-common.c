@@ -152,7 +152,7 @@ static int acp_card_hs_startup(struct snd_pcm_substream *substream)
 	unsigned int fmt;
 
 	if (drvdata->soc_mclk)
-		fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_CBC_CFC;
+		fmt = SND_SOC_DAIFMT_DSP_A | SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_CBC_CFC;
 	else
 		fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_CBP_CFP;
 
@@ -552,7 +552,7 @@ static int acp_card_nau8825_init(struct snd_soc_pcm_runtime *rtd)
 		return -EINVAL;
 
 	if (drvdata->soc_mclk)
-		fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_CBC_CFC;
+		fmt = SND_SOC_DAIFMT_DSP_A | SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_CBC_CFC;
 	else
 		fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF | SND_SOC_DAIFMT_CBP_CFP;
 
@@ -593,7 +593,6 @@ static int acp_nau8825_hw_params(struct snd_pcm_substream *substream,
 	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
 	int ret;
 
-	pr_err("DEBUG: %s ++++++++++ \n", __func__);
 	ret =  snd_soc_dai_set_fmt(cpu_dai, SND_SOC_DAIFMT_DSP_A | SND_SOC_DAIFMT_NB_NF
 				   | SND_SOC_DAIFMT_CBP_CFP);
 	if (ret < 0) {
@@ -601,7 +600,7 @@ static int acp_nau8825_hw_params(struct snd_pcm_substream *substream,
 		return ret;
 	}
 
-	ret = snd_soc_dai_set_tdm_slot(cpu_dai, 0x3, 0, 4, 16);
+	ret = snd_soc_dai_set_tdm_slot(cpu_dai, 0x3, 0x2, 4, 16);
 	if (ret < 0) {
 		dev_err(rtd->dev, "DEV0 TDM slot err:%d\n", ret);
 		return -EINVAL;
@@ -619,17 +618,19 @@ static int acp_nau8825_hw_params(struct snd_pcm_substream *substream,
 		return ret;
 	}
 	ret =  snd_soc_dai_set_fmt(codec_dai, SND_SOC_DAIFMT_DSP_A | SND_SOC_DAIFMT_NB_NF
-				   | SND_SOC_DAIFMT_CBP_CFP);
+				   | SND_SOC_DAIFMT_CBC_CFC);
 	if (ret < 0) {
 		dev_err(rtd->card->dev, "Failed to set dai fmt: %d\n", ret);
 		return ret;
 	}
 
-	ret = snd_soc_dai_set_tdm_slot(codec_dai, 0x3, 0x3, 4, 16);
+	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
+		ret = snd_soc_dai_set_tdm_slot(codec_dai, 0x1, 0x1, 4, 16);
+	else
+		ret = snd_soc_dai_set_tdm_slot(codec_dai, 0x2, 0x1, 4, 16);
 	if (ret < 0)
 		dev_warn(rtd->dev, "set TDM slot err:%d\n", ret);
 
-	pr_err("DEBUG: %s ---------- \n", __func__);
 	return ret;
 }
 

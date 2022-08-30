@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ae3b96_d4c571ba",
+        "filename": "drivers/pci/pci-pm-coordinated-hyp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-08-30T16:43:41Z",
+      "side": 1,
+      "message": "Comment for the future: since with this approach, during probe we decide that the new pm domain for coordinated pm is allowed for all devices binded to vfio-pci and pcie-port driver:\n`pci_pm_coord_probe_hyp` is called from `pci_device_probe` and succeed for all vfio-pci related devices and pcie-port due to `pci_pm_coord_register_allowed_drv`.\n\nIt seems simpler to allow coordinated pm not per-driver (`pci_pm_coord_check_allowed_drv`) and per-device (`\u0026pci_pm_coord_dev_idr`) but for all devices for which `manatee_hyp_pci_dev_pm_ops` are used. This could be checked in one place in `pci_pm_coord_handle_req`.\n\nAlso this will probably allow to get rid of step which enables coordinated_pm through sysfs, which happens after device have already `manatee_hyp_pci_dev_pm_ops` domain set.\n\nIn other words if today there is some pci device binded to vfio-pci but the coordinated_pm is not enabled through sysfs this device will have the `manatee_hyp_pci_dev_pm_ops` set, which will prevent for doing PCI PM on the hypervisor anyway. Similar for pcie-port.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "bfe064419e0fd4a91efb75a5b1f6a37dceb823dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

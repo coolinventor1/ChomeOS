@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab40815a_ba0f95b0",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3826,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-30T04:08:14Z",
+      "side": 1,
+      "message": "reset_work should be decoupled from the struct mtk_dump as reset can work independently from struct mtk_dump",
+      "revId": "e75b4255457d4e62350c4ce5cbb7034c5f48e915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "581f5e48_5d501034",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3829,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-30T04:08:14Z",
+      "side": 1,
+      "message": "bt_dev_dbg",
+      "revId": "e75b4255457d4e62350c4ce5cbb7034c5f48e915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f45f44_d91549b2",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3844,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-30T04:08:14Z",
+      "side": 1,
+      "message": "btusb_mtk_reset_work can share much common code with btusb_mtk_cmd_timeout",
+      "revId": "e75b4255457d4e62350c4ce5cbb7034c5f48e915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063d51de_4e78fb7f",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3885,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-30T04:08:14Z",
+      "side": 1,
+      "message": "should be waiting until the reset process is actually done",
+      "revId": "e75b4255457d4e62350c4ce5cbb7034c5f48e915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c55176_80c1eeec",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3888,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-30T04:08:14Z",
+      "side": 1,
+      "message": "That can be another patch adding the core dump when hci cmd timeout",
+      "revId": "e75b4255457d4e62350c4ce5cbb7034c5f48e915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42157b51_2391a8b7",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3895,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-30T04:08:14Z",
+      "side": 1,
+      "message": "if skb is a piece of the core dump we don\u0027t need to skb clone and forward it to the core via hci_rec_diag I guess.",
+      "revId": "e75b4255457d4e62350c4ce5cbb7034c5f48e915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b178a6_835f9649",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3904,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-30T04:08:14Z",
+      "side": 1,
+      "message": "It seemed like to be better to use a flag and enum value to explicitly set the state the coredump we are working on. like \n!test_bit (mtk_coredump_info.flag, BTMTK_COREDUMP_WORKING))",
+      "revId": "e75b4255457d4e62350c4ce5cbb7034c5f48e915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e87fa64_63f0e4de",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3914,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-30T04:08:14Z",
+      "side": 1,
+      "message": "Can we schedule work to reset the device right after the coredump is done ?",
+      "revId": "e75b4255457d4e62350c4ce5cbb7034c5f48e915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84728b18_ceaae225",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3934,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-30T04:08:14Z",
+      "side": 1,
+      "message": "Should add the coredump error handling in case we couldn\u0027t get the \"end\" which shows the end of coredump in the given time.",
+      "revId": "e75b4255457d4e62350c4ce5cbb7034c5f48e915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3651ca1c_9bec1005",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3936,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-30T04:08:14Z",
+      "side": 1,
+      "message": "Can we trigger the reset immediately?",
+      "revId": "e75b4255457d4e62350c4ce5cbb7034c5f48e915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Ping on these three img-rogue patches. Thanks!",
       "revId": "ed94e6004cefccd9d733db4d00291494a8f34ee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c96836_c9a7df44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2022-08-30T17:01:33Z",
+      "side": 1,
+      "message": "How would the version check work on real kernel 5.15? Looks okay to me if this is for the forklist process.\n\nI gave it a try and the PVR driver seemed started okay, but the panel is black:\n\n[   25.355446] init: cros-camera main process (4423) terminated with status 19\n[   25.355511] init: cros-camera main process ended, respawning\n[   30.562993] init: cros-camera main process (4448) terminated with status 19\n[   30.563078] init: cros-camera main process ended, respawning\n[   31.198729] vgpu: disabling\n[   31.198751] va28: disabling\n[   35.773612] init: cros-camera main process (4470) terminated with status 19\n[   35.773680] init: cros-camera main process ended, respawning\n\nis this fixed? My HEAD is 70a4465fd6ce2",
+      "parentUuid": "a8ad038e_bff803df",
+      "revId": "ed94e6004cefccd9d733db4d00291494a8f34ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

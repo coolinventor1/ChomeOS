@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716f093d_c6b4b482",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2022-08-30T08:10:05Z",
+      "side": 1,
+      "message": "Hi Audio team, this module is added for auto-testing volume granuarity 😊\nThe usage will be very similar to snd-aloop, and I\u0027ll send out follow-up CLs for other kernel versions (and the test itself on Tast separately) later.",
+      "revId": "8765e6b7616b36f3753bba15eb5866338e45df6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

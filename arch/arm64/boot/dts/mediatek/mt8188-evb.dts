@@ -84,6 +84,10 @@
 	status = "okay";
 };
 
+&cam_vcore {
+	domain-supply = <&mt6359_vproc1_buck_reg>;
+};
+
 &disp_pwm0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&pwm0_gpio_def_cfg>;
@@ -202,6 +206,10 @@
 	pinctrl-0 = <&i2c6_pin>;
 	clock-frequency = <400000>;
 	status = "okay";
+};
+
+&img_vcore {
+	domain-supply = <&mt6359_vproc1_buck_reg>;
 };
 
 &mmc0 {

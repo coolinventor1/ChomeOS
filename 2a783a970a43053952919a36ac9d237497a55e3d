@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc75854_78cf335c",
+        "filename": "arch/x86/configs/chromiumos-borealis-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2022-08-31T16:55:28Z",
+      "side": 0,
+      "message": "suspend and PM has to be enabled for borealis on draco/agah.",
+      "revId": "2a783a970a43053952919a36ac9d237497a55e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60e7908_59916656",
+        "filename": "arch/x86/configs/chromiumos-borealis-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2022-08-31T16:55:28Z",
+      "side": 0,
+      "message": "IOMMU support needs to be enabled.",
+      "revId": "2a783a970a43053952919a36ac9d237497a55e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

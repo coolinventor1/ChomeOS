@@ -34,6 +34,24 @@
       "parentUuid": "a8ad038e_bff803df",
       "revId": "ed94e6004cefccd9d733db4d00291494a8f34ee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5023c0a9_5c6bb261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2022-08-31T09:31:04Z",
+      "side": 1,
+      "message": "The disabling of vgpu and va28 might have nothing to do with the panel - on older HEAD e8ba80d6461 same messages, but all works just fine",
+      "parentUuid": "a4c96836_c9a7df44",
+      "revId": "ed94e6004cefccd9d733db4d00291494a8f34ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

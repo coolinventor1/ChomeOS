@@ -2875,6 +2875,7 @@ static unsigned int hda_call_codec_suspend(struct hda_codec *codec)
 {
 	unsigned int state;
 
+	codec_dbg(codec, "Enter %s\n", __func__);
 	snd_hdac_enter_pm(&codec->core);
 	if (codec->patch_ops.suspend)
 		codec->patch_ops.suspend(codec);
@@ -2882,6 +2883,7 @@ static unsigned int hda_call_codec_suspend(struct hda_codec *codec)
 	state = hda_set_power_state(codec, AC_PWRST_D3);
 	update_power_acct(codec, true);
 	snd_hdac_leave_pm(&codec->core);
+	codec_dbg(codec, "Leave %s\n", __func__);
 	return state;
 }
 
@@ -2890,6 +2892,7 @@ static unsigned int hda_call_codec_suspend(struct hda_codec *codec)
  */
 static void hda_call_codec_resume(struct hda_codec *codec)
 {
+	codec_dbg(codec, "Enter %s\n", __func__);
 	snd_hdac_enter_pm(&codec->core);
 	if (codec->core.regmap)
 		regcache_mark_dirty(codec->core.regmap);
@@ -2914,6 +2917,7 @@ static void hda_call_codec_resume(struct hda_codec *codec)
 		snd_hda_jack_report_sync(codec);
 	codec->core.dev.power.power_state = PMSG_ON;
 	snd_hdac_leave_pm(&codec->core);
+	codec_dbg(codec, "Leave %s\n", __func__);
 }
 
 static int hda_codec_runtime_suspend(struct device *dev)
@@ -2921,6 +2925,7 @@ static int hda_codec_runtime_suspend(struct device *dev)
 	struct hda_codec *codec = dev_to_hda_codec(dev);
 	unsigned int state;
 
+	dev_dbg(dev, "Enter %s\n", __func__);
 	/* Nothing to do if card registration fails and the component driver never probes */
 	if (!codec->card)
 		return 0;
@@ -2932,6 +2937,7 @@ static int hda_codec_runtime_suspend(struct device *dev)
 	     (state & AC_PWRST_CLK_STOP_OK)))
 		snd_hdac_codec_link_down(&codec->core);
 	snd_hda_codec_display_power(codec, false);
+	dev_dbg(dev, "Leave %s\n", __func__);
 	return 0;
 }
 
@@ -2939,6 +2945,7 @@ static int hda_codec_runtime_resume(struct device *dev)
 {
 	struct hda_codec *codec = dev_to_hda_codec(dev);
 
+	dev_dbg(dev, "Enter %s\n", __func__);
 	/* Nothing to do if card registration fails and the component driver never probes */
 	if (!codec->card)
 		return 0;
@@ -2947,6 +2954,7 @@ static int hda_codec_runtime_resume(struct device *dev)
 	snd_hdac_codec_link_up(&codec->core);
 	hda_call_codec_resume(codec);
 	pm_runtime_mark_last_busy(dev);
+	dev_dbg(dev, "Leave %s\n", __func__);
 	return 0;
 }
 

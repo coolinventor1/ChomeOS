@@ -333,6 +333,10 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
 	pd->data = domain_data;
 	pd->scpsys = scpsys;
 
+	regmap_clear_bits(scpsys->base, 0x3EC, BIT(10));
+	regmap_clear_bits(scpsys->base, 0x3EC, BIT(11));
+	regmap_clear_bits(scpsys->base, 0x3EC, BIT(12));
+
 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_DOMAIN_SUPPLY)) {
 		/*
 		 * Find regulator in current power domain node.

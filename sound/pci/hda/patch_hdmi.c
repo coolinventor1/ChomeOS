@@ -777,8 +777,10 @@ static void check_presence_and_report(struct hda_codec *codec, hda_nid_t nid,
 	struct hdmi_spec *spec = codec->spec;
 	int pin_idx = pin_id_to_pin_index(codec, nid, dev_id);
 
-	if (pin_idx < 0)
+	if (pin_idx < 0) {
+		codec_dbg(codec, "%s: fail to get pin idx\n", __func__);
 		return;
+	}
 	mutex_lock(&spec->pcm_lock);
 	hdmi_present_sense(get_pin(spec, pin_idx), 1);
 	mutex_unlock(&spec->pcm_lock);
@@ -1517,6 +1519,7 @@ static void update_eld(struct hda_codec *codec,
 		       struct hdmi_eld *eld,
 		       int repoll)
 {
+	struct hda_pcm *pcm = NULL;
 	struct hdmi_eld *pin_eld = &per_pin->sink_eld;
 	struct hdmi_spec *spec = codec->spec;
 	struct snd_jack *pcm_jack;
@@ -1528,6 +1531,7 @@ static void update_eld(struct hda_codec *codec,
 		if (eld->eld_size <= 0 ||
 		    snd_hdmi_parse_eld(codec, &eld->info, eld->eld_buffer,
 				       eld->eld_size) < 0) {
+			codec_dbg(codec, "%s: fail to parse eld\n", __func__);
 			eld->eld_valid = false;
 			if (repoll) {
 				schedule_delayed_work(&per_pin->work,
@@ -1544,6 +1548,16 @@ static void update_eld(struct hda_codec *codec,
 
 	/* for monitor disconnection, save pcm_idx firstly */
 	pcm_idx = per_pin->pcm_idx;
+
+	if (per_pin->pcm_idx >= 0 && per_pin->pcm_idx < spec->pcm_used)
+		pcm = get_pcm_rec(spec, per_pin->pcm_idx);
+
+	if (!eld->monitor_present || !eld->eld_valid)
+		codec_dbg(codec, "%s: disconnect for pin %d, pcm %d\n", __func__,
+			  per_pin->pin_nid, pcm ? pcm->device : -1);
+	if (eld->monitor_present && eld->eld_valid)
+		codec_dbg(codec, "%s: connect for pin %d, pcm %d\n", __func__,
+			  per_pin->pin_nid, pcm ? pcm->device : -1);
 
 	/*
 	 * pcm_idx >=0 before update_eld() means it is in monitor
@@ -1843,6 +1857,7 @@ static void sync_eld_via_acomp(struct hda_codec *codec,
 				      per_pin->dev_id, &eld->monitor_present,
 				      eld->eld_buffer, ELD_MAX_SIZE);
 	eld->eld_valid = (eld->eld_size > 0);
+	codec_dbg(codec, "%s: acomp get eld, size %d\n", __func__, eld->eld_size);
 	update_eld(codec, per_pin, eld, 0);
 	monitor_next = per_pin->sink_eld.monitor_present;
 	mutex_unlock(&per_pin->lock);
@@ -2549,10 +2564,12 @@ static int generic_hdmi_suspend(struct hda_codec *codec)
 	struct hdmi_spec *spec = codec->spec;
 	int pin_idx;
 
+	codec_dbg(codec, "Enter %s\n", __func__);
 	for (pin_idx = 0; pin_idx < spec->num_pins; pin_idx++) {
 		struct hdmi_spec_per_pin *per_pin = get_pin(spec, pin_idx);
 		cancel_delayed_work_sync(&per_pin->work);
 	}
+	codec_dbg(codec, "Leave %s\n", __func__);
 	return 0;
 }
 
@@ -2561,6 +2578,7 @@ static int generic_hdmi_resume(struct hda_codec *codec)
 	struct hdmi_spec *spec = codec->spec;
 	int pin_idx;
 
+	codec_dbg(codec, "Enter %s\n", __func__);
 	codec->patch_ops.init(codec);
 	snd_hda_regmap_sync(codec);
 
@@ -2568,6 +2586,7 @@ static int generic_hdmi_resume(struct hda_codec *codec)
 		struct hdmi_spec_per_pin *per_pin = get_pin(spec, pin_idx);
 		hdmi_present_sense(per_pin, 1);
 	}
+	codec_dbg(codec, "Leave %s\n", __func__);
 	return 0;
 }
 #endif
@@ -2903,16 +2922,21 @@ static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
 	int dev_id = pipe;
 
 	pin_nid = intel_port2pin(codec, port);
+	codec_dbg(codec, "%s: for pin:%d port=%d\n", __func__, pin_nid, pipe);
 	if (!pin_nid)
 		return;
 	/* skip notification during system suspend (but not in runtime PM);
 	 * the state will be updated at resume
 	 */
-	if (codec->core.dev.power.power_state.event == PM_EVENT_SUSPEND)
+	if (codec->core.dev.power.power_state.event == PM_EVENT_SUSPEND) {
+		codec_dbg(codec, "%s: system suspend\n", __func__);
 		return;
+	}
 	/* ditto during suspend/resume process itself */
-	if (snd_hdac_is_in_pm(&codec->core))
+	if (snd_hdac_is_in_pm(&codec->core)) {
+		codec_dbg(codec, "%s: codec suspend\n", __func__);
 		return;
+	}
 
 	snd_hdac_i915_set_bclk(&codec->bus->core);
 	check_presence_and_report(codec, pin_nid, dev_id);

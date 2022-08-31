@@ -183,16 +183,19 @@ int snd_hdac_keep_power_up(struct hdac_device *codec);
 static inline void snd_hdac_enter_pm(struct hdac_device *codec)
 {
 	atomic_inc(&codec->in_pm);
+	dev_dbg(&codec->dev, "%s: in_pm: %d\n", __func__, atomic_read(&codec->in_pm));
 }
 
 /* call this at leaving from suspend/resume callbacks in codec driver */
 static inline void snd_hdac_leave_pm(struct hdac_device *codec)
 {
+	dev_dbg(&codec->dev, "%s: in_pm: %d\n", __func__, atomic_read(&codec->in_pm));
 	atomic_dec(&codec->in_pm);
 }
 
 static inline bool snd_hdac_is_in_pm(struct hdac_device *codec)
 {
+	dev_dbg(&codec->dev, "%s: in_pm: %d\n", __func__, atomic_read(&codec->in_pm));
 	return atomic_read(&codec->in_pm);
 }
 

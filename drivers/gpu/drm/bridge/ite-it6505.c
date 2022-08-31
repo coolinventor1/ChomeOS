@@ -3016,7 +3016,7 @@ static __maybe_unused int it6505_bridge_suspend(struct device *dev)
 }
 
 static const struct dev_pm_ops it6505_bridge_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(it6505_bridge_suspend, it6505_bridge_resume)
+	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
 	SET_RUNTIME_PM_OPS(it6505_bridge_suspend, it6505_bridge_resume, NULL)
 };
 

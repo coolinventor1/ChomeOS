@@ -69,6 +69,9 @@ static int mtk_ccifreq_set_voltage(struct mtk_ccifreq_drv *drv, int new_voltage)
 		if (pre_voltage <= new_voltage) {
 			vsram = clamp(pre_voltage + soc_data->max_volt_shift,
 				      soc_data->sram_min_volt, new_vsram);
+			dev_err(dev,
+				"### [%s] cci: scaling up vsram:%d->%d target:%d, retry:%u\n",
+				__func__, pre_vsram, vsram, new_vsram, retry_max);
 			ret = regulator_set_voltage(drv->sram_reg, vsram,
 						    soc_data->sram_max_volt);
 			if (ret)
@@ -80,9 +83,15 @@ static int mtk_ccifreq_set_voltage(struct mtk_ccifreq_drv *drv, int new_voltage)
 			else
 				voltage = vsram - soc_data->min_volt_shift;
 
+			dev_err(dev,
+				"### [%s] cci: scaling up vproc:%d->%d target:%d, retry:%u\n",
+				__func__, pre_voltage, voltage, new_voltage, retry_max);
 			ret = regulator_set_voltage(drv->proc_reg, voltage,
 						    soc_data->proc_max_volt);
 			if (ret) {
+				dev_err(dev,
+					"### [%s] cci: scaling up recover vsram:%d->%d, retry:%u\n",
+					__func__, vsram, pre_vsram, retry_max);
 				regulator_set_voltage(drv->sram_reg, pre_vsram,
 						      soc_data->sram_max_volt);
 				return ret;
@@ -90,6 +99,9 @@ static int mtk_ccifreq_set_voltage(struct mtk_ccifreq_drv *drv, int new_voltage)
 		} else if (pre_voltage > new_voltage) {
 			voltage = max(new_voltage,
 				      pre_vsram - soc_data->max_volt_shift);
+			dev_err(dev,
+				"### [%s] cci: scaling down vproc:%d->%d target:%d, retry:%u\n",
+				__func__, pre_voltage, voltage, new_voltage, retry_max);
 			ret = regulator_set_voltage(drv->proc_reg, voltage,
 						    soc_data->proc_max_volt);
 			if (ret)
@@ -101,9 +113,15 @@ static int mtk_ccifreq_set_voltage(struct mtk_ccifreq_drv *drv, int new_voltage)
 				vsram = max(new_vsram,
 					    voltage + soc_data->min_volt_shift);
 
+			dev_err(dev,
+				"### [%s] cci: scaling down vsram:%d->%d target:%d, retry:%u\n",
+				__func__, pre_vsram, vsram, new_vsram, retry_max);
 			ret = regulator_set_voltage(drv->sram_reg, vsram,
 						    soc_data->sram_max_volt);
 			if (ret) {
+				dev_err(dev,
+					"### [%s] cci: scaling down recover vproc:%d->%d, retry:%u\n",
+					__func__, voltage, pre_voltage, retry_max);
 				regulator_set_voltage(drv->proc_reg, pre_voltage,
 						      soc_data->proc_max_volt);
 				return ret;

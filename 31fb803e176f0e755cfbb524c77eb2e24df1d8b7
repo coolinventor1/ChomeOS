@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82be8100_439601aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-09-01T06:22:19Z",
+      "side": 1,
+      "message": "Arowa, can you remove the CQ depend from all ?",
+      "revId": "31fb803e176f0e755cfbb524c77eb2e24df1d8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

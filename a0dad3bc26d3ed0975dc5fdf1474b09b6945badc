@@ -16,6 +16,24 @@
       "message": "This is not the same patch as it was committed upstream:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d24fff66f1f26d618d3b16c36603c10175e3d660f\n\nIn future, please take care of the automated review comments before a human can review.",
       "revId": "a0dad3bc26d3ed0975dc5fdf1474b09b6945badc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bef2dff_1ed38d1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1383478
+      },
+      "writtenOn": "2022-09-01T15:03:30Z",
+      "side": 1,
+      "message": "Yes I agree, I will take care of automated review comments, Actually Upstream patch is based on 5.19 kernel There complete file and structure modifed newly to adding feature, Here in 5.15 kernel doesn\u0027t have those file drivers/i2c/busses/i2c-i801.c function static const struct pci_device_id i801_ids[] is different. So to work functionality, structure modified accordingly. Is it ok to make changes for 5.15 like this in this patch or else need take series of patches which will impact other platforms.",
+      "parentUuid": "6b0ae4d9_0209fd64",
+      "revId": "a0dad3bc26d3ed0975dc5fdf1474b09b6945badc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

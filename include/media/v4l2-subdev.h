@@ -1196,7 +1196,7 @@ int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
  * width, height and the media bus pixel code are equal on both
  * source and sink of the link.
  */
-int v4l2_subdev_link_validate(struct media_link *link);
+int v4l2_subdev_link_validate(struct media_ctx *ctx, struct media_link *link);
 
 /**
  * __v4l2_subdev_state_alloc - allocate v4l2_subdev_state

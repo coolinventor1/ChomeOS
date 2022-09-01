@@ -19,9 +19,11 @@
 #include <linux/usb.h>
 #include <linux/version.h>
 
+#include <media/media-ctx.h>
 #include <media/media-device.h>
 #include <media/media-devnode.h>
 #include <media/media-entity.h>
+#include <media/media-fh.h>
 #include <media/media-request.h>
 
 #ifdef CONFIG_MEDIA_CONTROLLER
@@ -55,7 +57,8 @@ static int media_device_close(struct file *filp)
 	return 0;
 }
 
-static long media_device_get_info(struct media_device *dev, void *arg)
+static long media_device_get_info(struct media_device *dev,
+				  struct media_fh *fh, void *arg)
 {
 	struct media_device_info *info = arg;
 
@@ -95,7 +98,8 @@ static struct media_entity *find_entity(struct media_device *mdev, u32 id)
 	return NULL;
 }
 
-static long media_device_enum_entities(struct media_device *mdev, void *arg)
+static long media_device_enum_entities(struct media_device *mdev,
+				       struct media_fh *fh, void *arg)
 {
 	struct media_entity_desc *entd = arg;
 	struct media_entity *ent;
@@ -148,7 +152,8 @@ static void media_device_kpad_to_upad(const struct media_pad *kpad,
 	upad->flags = kpad->flags;
 }
 
-static long media_device_enum_links(struct media_device *mdev, void *arg)
+static long media_device_enum_links(struct media_device *mdev,
+				    struct media_fh *fh, void *arg)
 {
 	struct media_links_enum *links = arg;
 	struct media_entity *entity;
@@ -185,7 +190,17 @@ static long media_device_enum_links(struct media_device *mdev, void *arg)
 						  &klink_desc.source);
 			media_device_kpad_to_upad(link->sink,
 						  &klink_desc.sink);
-			klink_desc.flags = link->flags;
+
+			if (link->flags & MEDIA_LNK_FL_INSTANCE) {
+				struct media_link_instance *linki
+					= media_ctx_find_instance_link(fh->ctx,
+								       link);
+				if (!linki)
+					return -EINVAL;
+				klink_desc.flags = linki->flags;
+			} else {
+				klink_desc.flags = link->flags;
+			}
 			if (copy_to_user(ulink_desc, &klink_desc,
 					 sizeof(*ulink_desc)))
 				return -EFAULT;
@@ -197,7 +212,8 @@ static long media_device_enum_links(struct media_device *mdev, void *arg)
 	return 0;
 }
 
-static long media_device_setup_link(struct media_device *mdev, void *arg)
+static long media_device_setup_link(struct media_device *mdev,
+				    struct media_fh *fh, void *arg)
 {
 	struct media_link_desc *linkd = arg;
 	struct media_link *link = NULL;
@@ -223,11 +239,19 @@ static long media_device_setup_link(struct media_device *mdev, void *arg)
 
 	memset(linkd->reserved, 0, sizeof(linkd->reserved));
 
-	/* Setup the link on both entities. */
-	return __media_entity_setup_link(link, linkd->flags);
+	if (!(link->flags & MEDIA_LNK_FL_INSTANCE)) {
+		/* Setup the link on both entities. */
+		return __media_entity_setup_link(link, linkd->flags);
+	}
+
+	if (!fh)
+		return -EINVAL;
+
+	return __media_entity_setup_link_instance(link, linkd->flags, fh->ctx);
 }
 
-static long media_device_get_topology(struct media_device *mdev, void *arg)
+static long media_device_get_topology(struct media_device *mdev,
+				      struct media_fh *fh, void *arg)
 {
 	struct media_v2_topology *topo = arg;
 	struct media_entity *entity;
@@ -339,7 +363,7 @@ static long media_device_get_topology(struct media_device *mdev, void *arg)
 	i = 0;
 	ulink = media_get_uptr(topo->ptr_links);
 	media_device_for_each_link(link, mdev) {
-		if (link->is_backlink)
+		if (link->is_backlink || (link->flags & MEDIA_LNK_FL_INSTANCE))
 			continue;
 
 		i++;
@@ -364,13 +388,43 @@ static long media_device_get_topology(struct media_device *mdev, void *arg)
 			ret = -EFAULT;
 		ulink++;
 	}
+
+	if (mdev->uses_fh) {
+		struct media_link_instance *linki;
+
+		list_for_each_entry(linki, &fh->ctx->instance_links, list) {
+			i++;
+
+			if (ret || !ulink)
+				continue;
+
+			if (i > topo->num_links) {
+				ret = -ENOSPC;
+				continue;
+			}
+
+			memset(&klink, 0, sizeof(klink));
+
+			/* Copy link fields to userspace struct */
+			klink.id = linki->link->graph_obj.id;
+			klink.source_id = linki->link->gobj0->id;
+			klink.sink_id = linki->link->gobj1->id;
+			klink.flags = linki->flags;
+
+			if (copy_to_user(ulink, &klink, sizeof(klink)))
+				ret = -EFAULT;
+			ulink++;
+		}
+	}
+
 	topo->num_links = i;
 	topo->reserved4 = 0;
 
 	return ret;
 }
 
-static long media_device_request_alloc(struct media_device *mdev, void *arg)
+static long media_device_request_alloc(struct media_device *mdev,
+				       struct media_fh *fh, void *arg)
 {
 #ifdef CONFIG_MEDIA_CONTROLLER_REQUEST_API
 	int *alloc_fd = arg;
@@ -421,7 +475,7 @@ static long copy_arg_to_user(void __user *uarg, void *karg, unsigned int cmd)
 struct media_ioctl_info {
 	unsigned int cmd;
 	unsigned short flags;
-	long (*fn)(struct media_device *dev, void *arg);
+	long (*fn)(struct media_device *dev, struct media_fh *fh, void *arg);
 	long (*arg_from_user)(void *karg, void __user *uarg, unsigned int cmd);
 	long (*arg_to_user)(void __user *uarg, void *karg, unsigned int cmd);
 };
@@ -466,7 +520,7 @@ long media_device_ioctl(struct file *filp, unsigned int cmd,
 	if (info->flags & MEDIA_IOC_FL_GRAPH_MUTEX)
 		mutex_lock(&dev->graph_mutex);
 
-	ret = info->fn(dev, karg);
+	ret = info->fn(dev, media_fh(filp), karg);
 
 	if (info->flags & MEDIA_IOC_FL_GRAPH_MUTEX)
 		mutex_unlock(&dev->graph_mutex);
@@ -492,6 +546,7 @@ struct media_links_enum32 {
 };
 
 static long media_device_enum_links32(struct media_device *mdev,
+				      struct media_fh *fh,
 				      struct media_links_enum32 __user *ulinks)
 {
 	struct media_links_enum links;
@@ -508,7 +563,7 @@ static long media_device_enum_links32(struct media_device *mdev,
 	links.pads = compat_ptr(pads_ptr);
 	links.links = compat_ptr(links_ptr);
 
-	ret = media_device_enum_links(mdev, &links);
+	ret = media_device_enum_links(mdev, fh, &links);
 	if (ret)
 		return ret;
 
@@ -530,8 +585,9 @@ static long media_device_compat_ioctl(struct file *filp, unsigned int cmd,
 	switch (cmd) {
 	case MEDIA_IOC_ENUM_LINKS32:
 		mutex_lock(&dev->graph_mutex);
-		ret = media_device_enum_links32(dev,
-				(struct media_links_enum32 __user *)arg);
+		ret = media_device_enum_links32(
+			dev, media_fh(filp),
+			(struct media_links_enum32 __user *)arg);
 		mutex_unlock(&dev->graph_mutex);
 		break;
 
@@ -696,6 +752,7 @@ void media_device_init(struct media_device *mdev)
 
 	mutex_init(&mdev->req_queue_mutex);
 	mutex_init(&mdev->graph_mutex);
+	spin_lock_init(&mdev->fh_lock);
 	ida_init(&mdev->entity_internal_idx);
 	spin_lock_init(&mdev->fh_lock);
 

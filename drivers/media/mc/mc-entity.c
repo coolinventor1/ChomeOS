@@ -12,6 +12,7 @@
 #include <linux/list.h>
 #include <linux/property.h>
 #include <linux/slab.h>
+#include <media/media-ctx.h>
 #include <media/media-entity.h>
 #include <media/media-device.h>
 
@@ -315,7 +316,7 @@ static void media_graph_walk_iter(struct media_graph *graph)
 	}
 
 	/* The link is not enabled so we do not follow. */
-	if (!(link->flags & MEDIA_LNK_FL_ENABLED)) {
+	if (!media_ctx_link_enabled(graph->ctx, link)) {
 		link_top(graph) = link_top(graph)->next;
 		dev_dbg(entity->graph_obj.mdev->dev,
 			"walk: skipping disabled link '%s':%u -> '%s':%u\n",
@@ -412,8 +413,12 @@ __must_check int __media_pipeline_start(struct media_entity *entity,
 	struct media_device *mdev = entity->graph_obj.mdev;
 	struct media_graph *graph = &pipe->graph;
 	struct media_entity *entity_err = entity;
+	struct media_pipeline **active_pipe_ptr;
 	struct media_link *link;
 	int ret;
+
+	if (mdev->uses_fh && !graph->ctx)
+		return -EINVAL;
 
 	if (pipe->streaming_count) {
 		pipe->streaming_count++;
@@ -430,7 +435,12 @@ __must_check int __media_pipeline_start(struct media_entity *entity,
 		DECLARE_BITMAP(active, MEDIA_ENTITY_MAX_PADS);
 		DECLARE_BITMAP(has_no_links, MEDIA_ENTITY_MAX_PADS);
 
-		if (entity->pipe && entity->pipe != pipe) {
+		active_pipe_ptr =
+			(entity->flags & MEDIA_ENT_FL_INSTANCE) ?
+			&media_ctx_find_instance_entity(graph->ctx, entity)
+				->pipe : &entity->pipe;
+
+		if (*active_pipe_ptr && *active_pipe_ptr != pipe) {
 			pr_err("Pipe active for %s. Can't start for %s\n",
 				entity->name,
 				entity_err->name);
@@ -439,10 +449,10 @@ __must_check int __media_pipeline_start(struct media_entity *entity,
 		}
 
 		/* Already streaming --- no need to check. */
-		if (entity->pipe)
+		if (*active_pipe_ptr)
 			continue;
 
-		entity->pipe = pipe;
+		*active_pipe_ptr = pipe;
 
 		if (!entity->ops || !entity->ops->link_validate)
 			continue;
@@ -463,7 +473,7 @@ __must_check int __media_pipeline_start(struct media_entity *entity,
 			 * fine.
 			 */
 			if (!(pad->flags & MEDIA_PAD_FL_MUST_CONNECT) ||
-			    link->flags & MEDIA_LNK_FL_ENABLED)
+			    media_ctx_link_enabled(graph->ctx, link))
 				bitmap_set(active, pad->index, 1);
 
 			/*
@@ -471,10 +481,10 @@ __must_check int __media_pipeline_start(struct media_entity *entity,
 			 * sink ends of the link that are enabled.
 			 */
 			if (link->sink != pad ||
-			    !(link->flags & MEDIA_LNK_FL_ENABLED))
+			    !media_ctx_link_enabled(graph->ctx, link))
 				continue;
 
-			ret = entity->ops->link_validate(link);
+			ret = entity->ops->link_validate(graph->ctx, link);
 			if (ret < 0 && ret != -ENOIOCTLCMD) {
 				dev_dbg(entity->graph_obj.mdev->dev,
 					"link validation failed for '%s':%u -> '%s':%u, error %d\n",
@@ -540,30 +550,65 @@ __must_check int media_pipeline_start(struct media_entity *entity,
 }
 EXPORT_SYMBOL_GPL(media_pipeline_start);
 
-void __media_pipeline_stop(struct media_entity *entity)
+void __media_pipeline_stop_instance(struct media_entity *entity,
+				    struct media_pipeline *pipe)
 {
-	struct media_graph *graph = &entity->pipe->graph;
-	struct media_pipeline *pipe = entity->pipe;
+	struct media_pipeline *active_pipe;
+	struct media_graph *graph;
+	struct media_ctx *ctx = pipe->graph.ctx;
 
-	/*
-	 * If the following check fails, the driver has performed an
-	 * unbalanced call to media_pipeline_stop()
-	 */
-	if (WARN_ON(!pipe))
+	if (entity->flags & MEDIA_ENT_FL_INSTANCE) {
+		if (WARN_ON(!ctx))
+			return;
+
+		active_pipe = media_ctx_find_instance_entity(ctx, entity)->pipe;
+	} else {
+		active_pipe = entity->pipe;
+	}
+
+	if (WARN_ON(!active_pipe || pipe != active_pipe))
 		return;
 
 	if (--pipe->streaming_count)
 		return;
 
+	graph = &active_pipe->graph;
+
 	media_graph_walk_start(graph, entity);
 
-	while ((entity = media_graph_walk_next(graph)))
+	while ((entity = media_graph_walk_next(graph))) {
 		entity->pipe = NULL;
+		if (entity->flags & MEDIA_ENT_FL_INSTANCE) {
+			struct media_entity_instance *instance =
+				media_ctx_find_instance_entity(ctx, entity);
+
+			if (WARN_ON(!instance))
+				continue;
+
+			instance->pipe = NULL;
+		}
+	}
 
 	media_graph_walk_cleanup(graph);
+}
+EXPORT_SYMBOL_GPL(__media_pipeline_stop_instance);
 
+void __media_pipeline_stop(struct media_entity *entity)
+{
+	__media_pipeline_stop_instance(entity, NULL);
 }
 EXPORT_SYMBOL_GPL(__media_pipeline_stop);
+
+void media_pipeline_stop_instance(struct media_entity *entity,
+				    struct media_pipeline *pipe)
+{
+	struct media_device *mdev = entity->graph_obj.mdev;
+
+	mutex_lock(&mdev->graph_mutex);
+	__media_pipeline_stop_instance(entity, pipe);
+	mutex_unlock(&mdev->graph_mutex);
+}
+EXPORT_SYMBOL_GPL(media_pipeline_stop_instance);
 
 void media_pipeline_stop(struct media_entity *entity)
 {
@@ -848,6 +893,7 @@ int __media_entity_setup_link(struct media_link *link, u32 flags)
 	source = link->source->entity;
 	sink = link->sink->entity;
 
+	// May need to call media_entity_is_streaming_ctx as well.
 	if (!(link->flags & MEDIA_LNK_FL_DYNAMIC) &&
 	    (media_entity_is_streaming(source) ||
 	     media_entity_is_streaming(sink)))
@@ -871,6 +917,61 @@ int __media_entity_setup_link(struct media_link *link, u32 flags)
 	return ret;
 }
 EXPORT_SYMBOL_GPL(__media_entity_setup_link);
+
+int __media_entity_setup_link_instance(struct media_link *link,
+				       u32 flags, struct media_ctx *ctx)
+{
+	const u32 mask = MEDIA_LNK_FL_ENABLED;
+	struct media_entity *source, *sink;
+	struct media_link_instance *linki;
+	struct media_device *mdev;
+	int ret;
+
+	if (!ctx)
+		return -EINVAL;
+
+	linki = media_ctx_find_instance_link(ctx, link);
+	if (!linki)
+		return -EINVAL;
+
+	/* The non-modifiable link flags must not be modified. */
+	if ((flags & ~mask) != (linki->flags & ~mask))
+		return -EINVAL;
+
+	if (!(linki->flags & MEDIA_LNK_FL_INSTANCE))
+		return -EINVAL;
+
+	if (linki->flags & MEDIA_LNK_FL_IMMUTABLE)
+		return linki->flags == flags ? 0 : -EINVAL;
+
+	if (linki->flags == flags)
+		return 0;
+
+	source = link->source->entity;
+	sink = link->sink->entity;
+	mdev = source->graph_obj.mdev;
+
+	if (!(linki->flags & MEDIA_LNK_FL_DYNAMIC) &&
+	    (media_entity_is_streaming_ctx(source, ctx) ||
+	     media_entity_is_streaming_ctx(sink, ctx)))
+		return -EBUSY;
+
+	if (mdev->ops && mdev->ops->link_notify) {
+		ret = mdev->ops->link_notify(link, flags,
+					     MEDIA_DEV_NOTIFY_PRE_LINK_CH);
+		if (ret < 0)
+			return ret;
+	}
+
+	linki->flags = flags;
+
+	if (mdev->ops && mdev->ops->link_notify)
+		mdev->ops->link_notify(link, flags,
+				       MEDIA_DEV_NOTIFY_POST_LINK_CH);
+
+	return ret;
+}
+EXPORT_SYMBOL_GPL(__media_entity_setup_link_instance);
 
 int media_entity_setup_link(struct media_link *link, u32 flags)
 {
@@ -990,6 +1091,22 @@ struct media_pad *media_pad_remote_pad_unique(const struct media_pad *pad)
 	return found_pad;
 }
 EXPORT_SYMBOL_GPL(media_pad_remote_pad_unique);
+
+bool media_entity_is_streaming_ctx(const struct media_entity *entity,
+				   struct media_ctx *ctx)
+{
+	struct media_entity_instance *instance;
+
+	if (!(entity->flags & MEDIA_ENT_FL_INSTANCE))
+		return media_entity_is_streaming(entity);
+
+	if (WARN_ON(!ctx))
+		return false;
+
+	instance = media_ctx_find_instance_entity(ctx, entity);
+	return instance->pipe;
+}
+EXPORT_SYMBOL_GPL(media_entity_is_streaming_ctx);
 
 static void media_interface_init(struct media_device *mdev,
 				 struct media_interface *intf,

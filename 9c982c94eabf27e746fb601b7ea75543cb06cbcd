@@ -16,6 +16,24 @@
       "message": "nit: extra line.",
       "revId": "9c982c94eabf27e746fb601b7ea75543cb06cbcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6974e89_266d708a",
+        "filename": "net/bluetooth/hci_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-09-01T23:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eca079a_d1b94365",
+      "revId": "9c982c94eabf27e746fb601b7ea75543cb06cbcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

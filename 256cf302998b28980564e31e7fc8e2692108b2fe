@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a0d42d_927a0d62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-01T12:26:14Z",
+      "side": 1,
+      "message": "Can you give some example under what situation will the trigger occur?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3776aa_8ecd37dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-01T12:26:14Z",
+      "side": 1,
+      "message": "you may also want to mention how long is the current detect window.",
+      "range": {
+        "startLine": 10,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "607f9c45_b90a38e7",
@@ -14,6 +60,138 @@
       "writtenOn": "2022-09-01T11:56:44Z",
       "side": 1,
       "message": "Hi Hsin-Yi, please help to review this patch, this patch let HPD IRQ detect window set to 2ms.\nThanks,\nXin",
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83aff4f2_8c77bf5e",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-01T12:26:14Z",
+      "side": 1,
+      "message": "only 0/1 is returned here. you can return bool.",
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62295547_c7ebc78b",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-01T12:26:14Z",
+      "side": 1,
+      "message": "This function just used in anx7625_read_hpd_status_p0 once, I think you can just add the check in anx7625_read_hpd_status_p0().",
+      "range": {
+        "startLine": 1441,
+        "startChar": 11,
+        "endLine": 1441,
+        "endChar": 32
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b43a11dc_afaa7ebe",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-01T12:26:14Z",
+      "side": 1,
+      "message": "I wonder if this will return an error. What happen if this returns error?",
+      "range": {
+        "startLine": 1445,
+        "startChar": 7,
+        "endLine": 1445,
+        "endChar": 23
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243b29fc_7722abbf",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-01T12:26:14Z",
+      "side": 1,
+      "message": "return !!(val \u0026 BIT(6)).",
+      "range": {
+        "startLine": 1447,
+        "startChar": 1,
+        "endLine": 1450,
+        "endChar": 10
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4a3c38_b3055074",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-01T12:26:14Z",
+      "side": 1,
+      "message": "you may want to mention about the debound. hpd_polling requires hpd to be high. So this comment is confusing. Why adding delay if HPD is already high?",
+      "range": {
+        "startLine": 1457,
+        "startChar": 33,
+        "endLine": 1457,
+        "endChar": 51
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1f20f8_bab247e8",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-01T12:26:14Z",
+      "side": 1,
+      "message": "can you describe why change the timeout here?",
+      "range": {
+        "startLine": 2431,
+        "startChar": 27,
+        "endLine": 2431,
+        "endChar": 31
+      },
       "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

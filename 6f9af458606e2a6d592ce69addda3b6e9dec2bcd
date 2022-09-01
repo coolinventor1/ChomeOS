@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd1c754_56f430da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-09-01T02:47:04Z",
+      "side": 1,
+      "message": "Hi Shawn,\n\nI met conflict at file intel_dp_link_training.c after I did repo sync.\nI try to fix with following, could you check that?\n\n\n@@ -82,8 +82,12 @@ static bool intel_dp_read_lttpr_common_caps(struct intel_dp *intel_dp,\n \t\t\t\t\t    const u8 dpcd[DP_RECEIVER_CAP_SIZE])\n {\n \tstruct intel_encoder *encoder \u003d \u0026dp_to_dig_port(intel_dp)-\u003ebase;\n+\tstruct drm_i915_private *i915 \u003d to_i915(encoder-\u003ebase.dev);\n \tint ret;\n \n+\tif (!i915-\u003eparams.enable_lttpr)\n+\t\treturn 0;\n+\n \tret \u003d drm_dp_read_lttpr_common_caps(\u0026intel_dp-\u003eaux, dpcd,\n \t\t\t\t\t    intel_dp-\u003elttpr_common_caps);\n \tif (ret \u003c 0)\n@@ -141,6 +145,9 @@ static int intel_dp_init_lttpr(struct intel_dp *intel_dp, const u8 dpcd[DP_RECEI\n \t */\n \tintel_dp_set_lttpr_transparent_mode(intel_dp, true);\n \n+\tif (i915-\u003eparams.enable_lttpr \u003e 0)\n+\t\treturn 0;\n+\n \t/*\n \t * In case of unsupported number of LTTPRs or failing to switch to\n \t * non-transparent mode fall-back to transparent link training mode,\n",
+      "revId": "6f9af458606e2a6d592ce69addda3b6e9dec2bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

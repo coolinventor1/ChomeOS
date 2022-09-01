@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bde53079_971156af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-09-01T13:55:07Z",
+      "side": 1,
+      "message": "I don\u0027t know under what condition will trigger the HPD IRQ, based on the test result, it is very random.",
+      "parentUuid": "a7a0d42d_927a0d62",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f3776aa_8ecd37dd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-01T12:26:14Z",
       "side": 1,
       "message": "you may also want to mention how long is the current detect window.",
+      "range": {
+        "startLine": 10,
+        "startChar": 47,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c6e1a8_91d1fcb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-09-01T13:55:07Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "1f3776aa_8ecd37dd",
       "range": {
         "startLine": 10,
         "startChar": 47,
@@ -106,6 +154,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4690c99_a9a5917f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-09-01T13:55:07Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "83aff4f2_8c77bf5e",
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0c3c55_37845f19",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-09-01T13:55:07Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "62295547_c7ebc78b",
+      "range": {
+        "startLine": 1441,
+        "startChar": 11,
+        "endLine": 1441,
+        "endChar": 32
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b43a11dc_afaa7ebe",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1
@@ -117,6 +207,30 @@
       "writtenOn": "2022-09-01T12:26:14Z",
       "side": 1,
       "message": "I wonder if this will return an error. What happen if this returns error?",
+      "range": {
+        "startLine": 1445,
+        "startChar": 7,
+        "endLine": 1445,
+        "endChar": 23
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d31a2b_e44ceda0",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-09-01T13:55:07Z",
+      "side": 1,
+      "message": "I\u0027ll check the return value.",
+      "parentUuid": "b43a11dc_afaa7ebe",
       "range": {
         "startLine": 1445,
         "startChar": 7,
@@ -152,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e58d8199_23c0a956",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-09-01T13:55:07Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "243b29fc_7722abbf",
+      "range": {
+        "startLine": 1447,
+        "startChar": 1,
+        "endLine": 1450,
+        "endChar": 10
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d4a3c38_b3055074",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1
@@ -175,6 +313,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ae8fb7d_5b4ed5af",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-09-01T13:55:07Z",
+      "side": 1,
+      "message": "The chip will automatically set detect window to 1.4ms while HPD pin is low.",
+      "parentUuid": "2d4a3c38_b3055074",
+      "range": {
+        "startLine": 1457,
+        "startChar": 33,
+        "endLine": 1457,
+        "endChar": 51
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1f20f8_bab247e8",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1
@@ -186,6 +348,30 @@
       "writtenOn": "2022-09-01T12:26:14Z",
       "side": 1,
       "message": "can you describe why change the timeout here?",
+      "range": {
+        "startLine": 2431,
+        "startChar": 27,
+        "endLine": 2431,
+        "endChar": 31
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3354eec_76b0e73f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-09-01T13:55:07Z",
+      "side": 1,
+      "message": "5ms is too long to detect HPD change, sometimes the HPD pull low in 2.5ms after HPD become HIGH.",
+      "parentUuid": "fa1f20f8_bab247e8",
       "range": {
         "startLine": 2431,
         "startChar": 27,

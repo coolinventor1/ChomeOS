@@ -480,6 +480,7 @@ out_free:
 
 	return ret;
 }
+EXPORT_SYMBOL_GPL(media_device_ioctl);
 
 #ifdef CONFIG_COMPAT
 

@@ -929,11 +929,15 @@ v4l2_subdev_link_validate_get_format(struct media_pad *pad,
 	return -EINVAL;
 }
 
-int v4l2_subdev_link_validate(struct media_link *link)
+int v4l2_subdev_link_validate(struct media_ctx *ctx, struct media_link *link)
 {
 	struct v4l2_subdev *sink;
 	struct v4l2_subdev_format sink_fmt, source_fmt;
 	int rval;
+
+	/* TODO: HANDLE THIS */
+	if (ctx)
+		return 0;
 
 	rval = v4l2_subdev_link_validate_get_format(
 		link->source, &source_fmt);

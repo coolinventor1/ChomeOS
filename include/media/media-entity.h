@@ -18,6 +18,7 @@
 #include <linux/list.h>
 #include <linux/media.h>
 #include <linux/types.h>
+#include <media/media-ctx.h>
 
 /* Enums used internally at the media controller to represent graphs */
 
@@ -85,6 +86,7 @@ struct media_entity_enum {
  * @stack.link:		pointer to &struct list_head.
  * @ent_enum:		Visited entities
  * @top:		The top of the stack
+ * @ctx:		The media instance ctx.
  */
 struct media_graph {
 	struct {
@@ -94,6 +96,7 @@ struct media_graph {
 
 	struct media_entity_enum ent_enum;
 	int top;
+	struct media_ctx *ctx;
 };
 
 /**
@@ -218,7 +221,7 @@ struct media_entity_operations {
 	int (*link_setup)(struct media_entity *entity,
 			  const struct media_pad *local,
 			  const struct media_pad *remote, u32 flags);
-	int (*link_validate)(struct media_link *link);
+	int (*link_validate)(struct media_ctx *ctx, struct media_link *link);
 };
 
 /**
@@ -799,6 +802,15 @@ void media_entity_remove_links(struct media_entity *entity);
 int __media_entity_setup_link(struct media_link *link, u32 flags);
 
 /**
+ * __media_entity_setup_link_instance - Configure a media link instance without
+ * locking
+ * @linki: The link instance being configured
+ * @flags: Link configuration flags
+ */
+int __media_entity_setup_link_instance(struct media_link *link,
+				       u32 flags, struct media_ctx *ctx);
+
+/**
  * media_entity_setup_link() - changes the link flags properties in runtime
  *
  * @link:	pointer to &media_link
@@ -935,6 +947,9 @@ static inline bool media_entity_is_streaming(const struct media_entity *entity)
 	return entity->pipe;
 }
 
+bool media_entity_is_streaming_ctx(const struct media_entity *entity,
+				   struct media_ctx *ctx);
+
 /**
  * media_entity_get_fwnode_pad - Get pad number from fwnode
  *
@@ -1060,6 +1075,26 @@ void media_pipeline_stop(struct media_entity *entity);
  * .. note:: This is the non-locking version of media_pipeline_stop()
  */
 void __media_pipeline_stop(struct media_entity *entity);
+
+/**
+ * media_pipeline_stop_instance - Mark a pipeline that supports multi instance
+ * as not streaming
+ * @entity: Starting entity
+ * @pipe: media pipeline
+ *
+ */
+void media_pipeline_stop_instance(struct media_entity *entity,
+				  struct media_pipeline *pipe);
+
+/**
+ * __media_pipeline_stop - Mark a pipeline as not streaming
+ *
+ * @entity: Starting entity
+ *
+ * .. note:: This is the non-locking version of media_pipeline_stop_instance()
+ */
+void __media_pipeline_stop_instance(struct media_entity *entity,
+				    struct media_pipeline *pipe);
 
 /**
  * media_devnode_create() - creates and initializes a device node interface

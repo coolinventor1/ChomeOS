@@ -2693,8 +2693,16 @@ static int dce_v8_0_sw_init(void *handle)
 	adev_to_drm(adev)->mode_config.max_height = 16384;
 
 	adev_to_drm(adev)->mode_config.preferred_depth = 24;
+<<<<<<< HEAD   (4cc5e6 FROMGIT: drm/bridge: it6505: Fix the order of DP_SET_POWER c)
 	/* disable prefer shadow for now due to hibernation issues */
 	adev_to_drm(adev)->mode_config.prefer_shadow = 0;
+=======
+	if (adev->asic_type == CHIP_HAWAII)
+		/* disable prefer shadow for now due to hibernation issues */
+		adev_to_drm(adev)->mode_config.prefer_shadow = 0;
+	else
+		adev_to_drm(adev)->mode_config.prefer_shadow = 1;
+>>>>>>> BRANCH (631539 UPSTREAM: drm/amd/display: remove header from source file)
 
 	adev_to_drm(adev)->mode_config.fb_modifiers_not_supported = true;
 

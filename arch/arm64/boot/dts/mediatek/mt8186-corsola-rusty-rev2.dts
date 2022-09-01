@@ -19,3 +19,11 @@
 &touchscreen {
 	status = "disabled";
 };
+
+&threshold {
+	temperature = <45000>;
+};
+
+&target {
+	temperature = <65000>;
+};

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb1f3b2_5eb07eff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-09-01T10:06:11Z",
+      "side": 1,
+      "message": "steelix and rusty have adjusted the trip temperature according to the thermal requirements, but the magneton has not been tested, and the test will be later,so let\u0027s first import steelix \u0026\u0026 rusty to see if the parameters of magneton are consistent, and then we will consider moving to dtsi.",
+      "revId": "52e75139409271d63a26fc9d60af573f5241d002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

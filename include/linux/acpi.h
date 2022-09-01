@@ -1019,8 +1019,11 @@ static inline int acpi_pm_coord_probe_hyp(struct device *dev) { return 0; }
 
 #ifdef CONFIG_ACPI_PM_COORDINATED_CHROMEOS
 int acpi_pm_coord_probe_chromeos(struct device *dev);
+int acpi_pm_coord_send_op(struct device *dev, int op_call);
 #else
 static inline int acpi_pm_coord_probe_chromeos(struct device *dev)
+{ return 0; }
+static inline int acpi_pm_coord_send_op(struct device *dev, int op_call)
 { return 0; }
 #endif
 

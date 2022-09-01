@@ -12,7 +12,7 @@
 
 #include <uapi/linux/virtio_pipe.h>
 
-static int acpi_pm_coord_send_op(struct device *dev, int op_call)
+int acpi_pm_coord_send_op(struct device *dev, int op_call)
 {
 	pr_debug("%s: devname %s op_call %d, bus_type %s\n", __func__,
 		 dev_name(dev), op_call, dev->bus->name);

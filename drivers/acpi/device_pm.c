@@ -19,6 +19,8 @@
 #include <linux/suspend.h>
 #include <linux/manatee.h>
 
+#include <uapi/linux/virtio_pipe.h>
+
 #include "fan.h"
 #include "internal.h"
 
@@ -1389,8 +1391,17 @@ int acpi_dev_pm_attach(struct device *dev, bool power_on)
 		dev_pm_domain_set(dev, &acpi_general_pm_domain);
 
 	if (power_on) {
-		acpi_dev_pm_full_power(adev);
-		acpi_device_wakeup_disable(adev);
+		/* Since power_on sequence (acpi_dev_pm_full_power +
+		 * acpi_device_wakeup_disable) is funtionally the same as
+		 * RPM_RESUME, trigger it on guest behalf.
+		 */
+		if (manatee_chromeos_domain()) {
+			WARN_ONCE(acpi_pm_coord_send_op(dev, VIRTIO_PIPE_PM_OP_RPM_RESUME),
+				  "failed to power on %s\n", dev_name(dev));
+		} else {
+			acpi_dev_pm_full_power(adev);
+			acpi_device_wakeup_disable(adev);
+		}
 	}
 
 	dev->pm_domain->detach = acpi_dev_pm_detach;

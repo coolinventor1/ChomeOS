@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77cda225_4f6161d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-09-02T15:16:30Z",
+      "side": 1,
+      "message": "Local Chrome OS patches should be tagged with \"CHROMIUM: \" prefix.",
+      "revId": "0bacdcf4582b44b1c5afa29bdd50cad99665dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48c099ad_99a0ce4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-09-02T15:16:30Z",
+      "side": 1,
+      "message": "I sit possible to backport this to 4.4 or it is too hairy? I guess 4.4 is going away so the least effort the best.",
+      "revId": "0bacdcf4582b44b1c5afa29bdd50cad99665dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

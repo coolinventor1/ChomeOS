@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1730b2f7_6f1ca9f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-09-02T05:24:57Z",
+      "side": 1,
+      "message": "Lets us the following commit message. \n\nbtusb: Avoid reset of ISOC endpoint alt settings to zero\n\nIn case of suspend/resume and HCI_RESET (BT On and Off) ISOC endpoint set to alt setting 0 when there is no SCO connection exist. This patch shall avoid resetting of ISOC endpoint to alt setting to 0.",
+      "revId": "51a60037213c0ed5e8f83716941314e6275ac7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37fd3626_4415e0bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-09-02T05:24:57Z",
+      "side": 1,
+      "message": "@kiran - Please change the commit message accordingly and also add me as author of to the CL. \n",
+      "revId": "51a60037213c0ed5e8f83716941314e6275ac7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

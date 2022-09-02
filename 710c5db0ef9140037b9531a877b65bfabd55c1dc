@@ -34,6 +34,23 @@
       "parentUuid": "ad572a3c_c1e21be1",
       "revId": "710c5db0ef9140037b9531a877b65bfabd55c1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ed5ac6_79b0c5ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530723
+      },
+      "writtenOn": "2022-09-02T02:04:49Z",
+      "side": 1,
+      "message": "I have re-started the internal review process.",
+      "revId": "710c5db0ef9140037b9531a877b65bfabd55c1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

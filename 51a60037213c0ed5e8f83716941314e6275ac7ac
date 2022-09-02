@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "73082d5b_76983bfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1426296
+      },
+      "writtenOn": "2022-09-02T05:41:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1730b2f7_6f1ca9f2",
+      "revId": "51a60037213c0ed5e8f83716941314e6275ac7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "37fd3626_4415e0bc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -48,6 +66,42 @@
       "writtenOn": "2022-09-02T05:25:35Z",
       "side": 1,
       "message": "Recommend to change for all the kernel versions as well",
+      "revId": "51a60037213c0ed5e8f83716941314e6275ac7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5b26e8_bf3969a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426296
+      },
+      "writtenOn": "2022-09-02T05:41:31Z",
+      "side": 1,
+      "message": "Added you in \"Sign-off\" tag. For author, may you need to submit from your account. Not sure if I can change the author when I submit from my account.",
+      "parentUuid": "37fd3626_4415e0bc",
+      "revId": "51a60037213c0ed5e8f83716941314e6275ac7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d076cc2b_14d65e95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426296
+      },
+      "writtenOn": "2022-09-02T05:41:31Z",
+      "side": 1,
+      "message": "Hi Chethan,\nLet Google confirm on Kernel. We can cherry-pick to others based on feedback.",
+      "parentUuid": "e2980b6e_68c667bd",
       "revId": "51a60037213c0ed5e8f83716941314e6275ac7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

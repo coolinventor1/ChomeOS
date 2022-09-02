@@ -385,6 +385,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf465627_1ff1b9d9",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-09-02T05:52:24Z",
+      "side": 1,
+      "message": "For the 2ms high pulse, it will be filtered by firmware, and it will be recognized no device plug in.",
+      "parentUuid": "63c86828_310c0abd",
+      "range": {
+        "startLine": 1457,
+        "startChar": 33,
+        "endLine": 1457,
+        "endChar": 51
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1f20f8_bab247e8",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1
@@ -468,6 +492,30 @@
       "side": 1,
       "message": "Add this in panel node:\n\naux-bus{\n  panel{\n     ...\n     hpd-reliable-delay-ms \u003d \u003c10\u003e;\n  };\n};",
       "parentUuid": "b61705bf_ec55b07f",
+      "range": {
+        "startLine": 2431,
+        "startChar": 27,
+        "endLine": 2431,
+        "endChar": 31
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab91550a_dc4a4ab1",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-09-02T05:52:24Z",
+      "side": 1,
+      "message": "Will try it, but I think it may no help, based on the waveform, the HPD always HIGH at VT2 switch stage, random send IRQ to anx7625.",
+      "parentUuid": "b5feb05b_80d3a27f",
       "range": {
         "startLine": 2431,
         "startChar": 27,

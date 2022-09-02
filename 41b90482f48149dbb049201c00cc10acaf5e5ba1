@@ -16,6 +16,24 @@
       "message": "Please merge this gerrit, it is upstream now.\nI have update this gerrit.",
       "revId": "41b90482f48149dbb049201c00cc10acaf5e5ba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13a7f94_6ebcfc75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-02T02:18:00Z",
+      "side": 1,
+      "message": "Correction: The patch is not upstream. It is _queued_ for upstream. FROMGIT: is appropriate.",
+      "parentUuid": "d54c4a48_13a394b4",
+      "revId": "41b90482f48149dbb049201c00cc10acaf5e5ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

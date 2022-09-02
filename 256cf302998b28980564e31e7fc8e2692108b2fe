@@ -433,6 +433,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb62beef_b642d032",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-09-02T07:16:33Z",
+      "side": 1,
+      "message": "1. By default, if low pulse width less than 1.4ms, it will be recognized as HPD IRQ, otherwise it is a HPD unplug event.\nIf high pulse width less than 1.4ms, it will be ignored, otherwise it is a HPD plug event.\n2. Yes, I\u0027ll remove it.",
+      "parentUuid": "b9ebe9b4_20a758ed",
+      "range": {
+        "startLine": 1457,
+        "startChar": 33,
+        "endLine": 1457,
+        "endChar": 51
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1f20f8_bab247e8",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1
@@ -564,6 +588,30 @@
       "side": 1,
       "message": "Then the panel `random send IRQ` should not be used if the root cause can\u0027t be found.\n\nThe issue now is there will be an unexpected 1.8ms HPD debounce, right?\nSo I wonder why do you need to shorten the timeout?\n\nIf you wait longer, eventually you will read HPD is high",
       "parentUuid": "ab91550a_dc4a4ab1",
+      "range": {
+        "startLine": 2431,
+        "startChar": 27,
+        "endLine": 2431,
+        "endChar": 31
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3273125c_4b6c88ee",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2022-09-02T07:16:33Z",
+      "side": 1,
+      "message": "OK, we will try to capture AUX data to analyze.\nYes, the issue is unexpected 1.8ms HPD IRQ, and by default, anx7625 firmware recognized it as a HPD unplug event. I think it is OK to remove this change.",
+      "parentUuid": "c977de98_746c0bd5",
       "range": {
         "startLine": 2431,
         "startChar": 27,

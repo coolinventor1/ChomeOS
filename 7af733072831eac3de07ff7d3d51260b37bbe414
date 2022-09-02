@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb6c3b3_4616cce1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2022-09-02T17:15:05Z",
+      "side": 1,
+      "message": "Verified this with HEAD at 3866043 (\"UPSTREAM: drm/amd/display: remove header from source file\") - device up and running",
+      "revId": "7af733072831eac3de07ff7d3d51260b37bbe414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

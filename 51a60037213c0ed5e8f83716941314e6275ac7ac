@@ -104,6 +104,42 @@
       "parentUuid": "e2980b6e_68c667bd",
       "revId": "51a60037213c0ed5e8f83716941314e6275ac7ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a7b1b26_0c6c1dbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-09-02T06:43:36Z",
+      "side": 1,
+      "message": "You can use the below command to change the author \n\ngit commit --amend --author\u003d\"Author Name \u003cemail@address.com\u003e\"",
+      "parentUuid": "6d5b26e8_bf3969a4",
+      "revId": "51a60037213c0ed5e8f83716941314e6275ac7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c29460c_bbf871eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-09-02T06:43:36Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "d076cc2b_14d65e95",
+      "revId": "51a60037213c0ed5e8f83716941314e6275ac7ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

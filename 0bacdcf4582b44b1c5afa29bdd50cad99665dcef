@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a384b14_8da7f25b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-09-02T15:36:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77cda225_4f6161d4",
+      "revId": "0bacdcf4582b44b1c5afa29bdd50cad99665dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48c099ad_99a0ce4d",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-02T15:16:30Z",
       "side": 1,
       "message": "I sit possible to backport this to 4.4 or it is too hairy? I guess 4.4 is going away so the least effort the best.",
+      "revId": "0bacdcf4582b44b1c5afa29bdd50cad99665dcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac7fbc0_8e848ebe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1530452
+      },
+      "writtenOn": "2022-09-02T15:36:49Z",
+      "side": 1,
+      "message": "I thought about that. Its actually 2 patches, but not too complex. I also thought to minimize the churn as 4.4 is going away and hence went this route.\n\nThe two patches are here:\nhttps://lore.kernel.org/all/57EAD77B.7090607@klondike.es/T/#mbf8006570c7cd8f98c197654b0f5cf100eb0394b\n\nIt was there till 3.x series and brought back from 4.10.\n\nWhat do you think?",
+      "parentUuid": "48c099ad_99a0ce4d",
       "revId": "0bacdcf4582b44b1c5afa29bdd50cad99665dcef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

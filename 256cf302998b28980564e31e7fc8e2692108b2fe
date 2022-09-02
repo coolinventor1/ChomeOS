@@ -409,6 +409,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9ebe9b4_20a758ed",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-02T06:02:32Z",
+      "side": 1,
+      "message": "Is this answering the first question or the second. I can\u0027t understand what you mean.\nMy current understanding:\n1. HPD is low -\u003e default 1.4ms window\n2. HPD is high -\u003e default 1.4ms, but you changed to 2ms here.\n\nIs this correct?\n\nMy second question is, when HPD is low, can you also make the window to 2ms? So you can remove \n\nval \u003d anx7625_reg_read(ctx, ctx-\u003ei2c.tx_p0_client, 0x82);\nif (val\u003c0)\n...\n\nthis check here.",
+      "parentUuid": "bf465627_1ff1b9d9",
+      "range": {
+        "startLine": 1457,
+        "startChar": 33,
+        "endLine": 1457,
+        "endChar": 51
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1f20f8_bab247e8",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1
@@ -516,6 +540,30 @@
       "side": 1,
       "message": "Will try it, but I think it may no help, based on the waveform, the HPD always HIGH at VT2 switch stage, random send IRQ to anx7625.",
       "parentUuid": "b5feb05b_80d3a27f",
+      "range": {
+        "startLine": 2431,
+        "startChar": 27,
+        "endLine": 2431,
+        "endChar": 31
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c977de98_746c0bd5",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-02T06:02:32Z",
+      "side": 1,
+      "message": "Then the panel `random send IRQ` should not be used if the root cause can\u0027t be found.\n\nThe issue now is there will be an unexpected 1.8ms HPD debounce, right?\nSo I wonder why do you need to shorten the timeout?\n\nIf you wait longer, eventually you will read HPD is high",
+      "parentUuid": "ab91550a_dc4a4ab1",
       "range": {
         "startLine": 2431,
         "startChar": 27,

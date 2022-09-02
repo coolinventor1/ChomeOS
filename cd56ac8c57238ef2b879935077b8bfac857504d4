@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77bba39_2a3853ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-02T08:43:43Z",
+      "side": 1,
+      "message": "The HPD debounce may be 1.8ms, exceeding the default irq detect window, ~1.4ms.\n\nThis patch set HPD irq detection window to 2ms to tolerate the HPD noice",
+      "range": {
+        "startLine": 9,
+        "startChar": 44,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "cd56ac8c57238ef2b879935077b8bfac857504d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c005f7d_5f18569d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-02T08:43:43Z",
+      "side": 1,
+      "message": "due to noise.",
+      "range": {
+        "startLine": 9,
+        "startChar": 28,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "cd56ac8c57238ef2b879935077b8bfac857504d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

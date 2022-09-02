@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d54c4a48_13a394b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530723
+      },
+      "writtenOn": "2022-09-02T02:09:00Z",
+      "side": 1,
+      "message": "Please merge this gerrit, it is upstream now.\nI have update this gerrit.",
+      "revId": "41b90482f48149dbb049201c00cc10acaf5e5ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -337,6 +337,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e716077_ba2706ca",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-02T04:26:44Z",
+      "side": 1,
+      "message": "If HPD pin is high, there will be no delay, or there will still be 1.4ms window?",
+      "parentUuid": "8ae8fb7d_5b4ed5af",
+      "range": {
+        "startLine": 1457,
+        "startChar": 33,
+        "endLine": 1457,
+        "endChar": 51
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1f20f8_bab247e8",
         "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
         "patchSetId": 1
@@ -372,6 +396,30 @@
       "side": 1,
       "message": "5ms is too long to detect HPD change, sometimes the HPD pull low in 2.5ms after HPD become HIGH.",
       "parentUuid": "fa1f20f8_bab247e8",
+      "range": {
+        "startLine": 2431,
+        "startChar": 27,
+        "endLine": 2431,
+        "endChar": 31
+      },
+      "revId": "256cf302998b28980564e31e7fc8e2692108b2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b61705bf_ec55b07f",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2431,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-02T04:26:44Z",
+      "side": 1,
+      "message": "Eventually the HPD needs to be high. Shorten the timeout will make the function likely to return timeout.\n\nCan you try adding hpd-reliable-delay-ms OR hpd-absent-delay-ms as mentioned in b/242515199#comment26 too? Test it without this CL.",
+      "parentUuid": "f3354eec_76b0e73f",
       "range": {
         "startLine": 2431,
         "startChar": 27,

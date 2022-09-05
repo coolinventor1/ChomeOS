@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d847a5c1_ba175a50",
+        "filename": "drivers/gpu/arm/mali/tl/mali_kbase_tracepoints.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-05T13:24:34Z",
+      "side": 0,
+      "message": "Unfortunately that doesn\u0027t work because the include file generates other defines based on the above #define statements.",
+      "revId": "6bf553c9f18a1d0a86e1cc5092f67778e17f0418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

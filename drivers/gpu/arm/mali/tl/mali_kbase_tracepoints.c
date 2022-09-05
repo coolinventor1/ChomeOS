@@ -561,8 +561,6 @@ const size_t  obj_desc_header_size = sizeof(__obj_desc_header);
 #define MIPE_HEADER_TRACEPOINT_LIST		AUX_TP_LIST
 #define MIPE_HEADER_TRACEPOINT_LIST_SIZE	KBASE_AUX_MSG_COUNT
 
-#include "mali_kbase_mipe_gen_header.h"
-
 const char   *aux_desc_header = (const char *) &__aux_desc_header;
 const size_t  aux_desc_header_size = sizeof(__aux_desc_header);
 

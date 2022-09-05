@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb2f619_0a3b3d29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-09-05T06:37:19Z",
+      "side": 1,
+      "message": "Hi everyone, this revert is needed because it causes b/244692460 (crash in btrtl_set_quirks).\n\nLooks like in order to properly use hci_get_priv(), we need to set the priv_size. See [1] for reference.\n\n[1] https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id\u003d53492a668e3b9b823fc9a3ba563a5d10fef32c03",
+      "revId": "744fa55ca6ae79914d4f1cfa72326aea9ae2acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

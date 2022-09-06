@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1cb460f_919df478",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-06T20:54:41Z",
+      "side": 1,
+      "message": "- Singleton fix to a PCI driver that we don\u0027t enable kconfig for.\n- Seems fine to pick to keep future picks cleaner.\n",
+      "revId": "26a6c0d59d565807025339b1d95d6f6cfe984946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

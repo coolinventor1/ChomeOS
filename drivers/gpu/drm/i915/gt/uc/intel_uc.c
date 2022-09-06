@@ -435,9 +435,17 @@ static void print_fw_ver(struct intel_uc *uc, struct intel_uc_fw *fw)
 {
 	struct drm_i915_private *i915 = uc_to_gt(uc)->i915;
 
+<<<<<<< HEAD   (9773b7 FROMGIT: drm/i915: Fix TypeC mode initialization during syst)
 	drm_info(&i915->drm, "%s firmware %s version %u.%u\n",
 		 intel_uc_fw_type_repr(fw->type), fw->path,
 		 fw->major_ver_found, fw->minor_ver_found);
+=======
+	drm_info(&i915->drm, "%s firmware %s version %u.%u.%u\n",
+		 intel_uc_fw_type_repr(fw->type), fw->file_selected.path,
+		 fw->file_selected.major_ver,
+		 fw->file_selected.minor_ver,
+		 fw->file_selected.patch_ver);
+>>>>>>> CHANGE (623247 UPSTREAM: drm/i915/uc: Add patch level version number suppor)
 }
 
 static int __uc_init_hw(struct intel_uc *uc)

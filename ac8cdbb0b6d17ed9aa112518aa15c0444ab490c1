@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae5aea0_5438a8cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-06T06:15:31Z",
+      "side": 1,
+      "message": "Applied to\n\n   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-next\n\nThanks!\n\n[1/1] ASoC: SOF: Introduce function sof_of_machine_select\n      commit: 354f6008b730a217a3e6ad982eda42e90e6f7473\n      \n      can be fromgit",
+      "revId": "ac8cdbb0b6d17ed9aa112518aa15c0444ab490c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

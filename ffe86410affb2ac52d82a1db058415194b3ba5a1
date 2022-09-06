@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8246f78b_c65b4d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2022-09-06T20:25:06Z",
+      "side": 1,
+      "message": "General comment: we should figure out how to test this series.",
+      "revId": "ffe86410affb2ac52d82a1db058415194b3ba5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492af81a_178ca46e",
+        "filename": "arch/x86/entry/calling.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2022-09-06T20:25:06Z",
+      "side": 1,
+      "message": "This part of the patch was removed, because the prerequisites do not exist.  Please modify this comment to reflect the change.",
+      "range": {
+        "startLine": 322,
+        "startChar": 22,
+        "endLine": 322,
+        "endChar": 33
+      },
+      "revId": "ffe86410affb2ac52d82a1db058415194b3ba5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d73a729_3081c744",
+        "filename": "arch/x86/entry/entry_64.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1307137
+      },
+      "writtenOn": "2022-09-06T20:25:06Z",
+      "side": 1,
+      "message": "The next line clobbers rcx, so perhaps its not meaningful as a comment.  Maybe change this to just r11 and move it one line down?",
+      "range": {
+        "startLine": 255,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 56
+      },
+      "revId": "ffe86410affb2ac52d82a1db058415194b3ba5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

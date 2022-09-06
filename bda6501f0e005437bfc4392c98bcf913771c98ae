@@ -16,6 +16,23 @@
       "message": "- A bunch of misc cleanup patches; earlier patches in the series all came thru stable.\n- This is only 14 of the 18; 15 comes after the \"visconti\" patch (not sure why that snuck in). 16-18 we didn\u0027t pick but I guess that\u0027s fine.\n",
       "revId": "bda6501f0e005437bfc4392c98bcf913771c98ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bffd46f7_cfb6b12f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-06T20:55:55Z",
+      "side": 1,
+      "message": "Err, rather:\n- Random singleton cleanup; could ahve come before the 18-patch series so as not to break it, but not a huge deal\n",
+      "revId": "bda6501f0e005437bfc4392c98bcf913771c98ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

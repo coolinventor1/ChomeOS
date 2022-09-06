@@ -16,6 +16,24 @@
       "message": "tag missing ?",
       "revId": "19bc6164e0946cc559e6acdc2b406503b4117e7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a359424b_fe1ae4af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2022-09-06T18:12:58Z",
+      "side": 1,
+      "message": "Ah yes, thank you! I\u0027ll update this.",
+      "parentUuid": "dca076dc_3f4b8c97",
+      "revId": "19bc6164e0946cc559e6acdc2b406503b4117e7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

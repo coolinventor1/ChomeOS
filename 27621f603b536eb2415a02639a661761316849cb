@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd5f7b8_3dcb0e3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-06T20:58:07Z",
+      "side": 1,
+      "message": "- 15-patch series on lists; 14 landed upstream (not #15)\n- We have 12 of the 15. We didn\u0027t take some version-getting cleanup patches for intel-gw and tegra194. That should be fine.\n",
+      "revId": "27621f603b536eb2415a02639a661761316849cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

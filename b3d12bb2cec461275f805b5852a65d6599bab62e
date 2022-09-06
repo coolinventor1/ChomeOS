@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dee6c63_05cc1a44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-09-06T04:30:11Z",
+      "side": 1,
+      "message": "Thanks, it works well. Could you help to start the upstreaming process?",
+      "revId": "b3d12bb2cec461275f805b5852a65d6599bab62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

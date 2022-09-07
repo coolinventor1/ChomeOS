@@ -20,6 +20,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50725d32_8715cf9b",
+        "filename": "arch/x86/configs/chromiumos-borealis-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1517407
+      },
+      "writtenOn": "2022-09-07T00:26:28Z",
+      "side": 0,
+      "message": "on a clean kernel tree, with just this patch applied, I checked that the following configs for suspend/ resume, runtime PM are enabled[\u003dy] by default, despite savedefconfig deleting it.\n\n Symbol: SUSPEND [\u003dy]                                                          │\n  │ Type  : bool                                                               │\n  │ Defined at kernel/power/Kconfig:2                                          │\n  │   Prompt: Suspend to RAM and standby                                       │\n  │   Depends on: ARCH_SUSPEND_POSSIBLE [\u003dy]                                   │\n  │   Location:                                                                │\n  │ (1) -\u003e Power management and ACPI options                                   │\n  │\n\n\n Symbol: PM [\u003dy]                                                               │\n  │ Type  : bool                                                               │\n  │ Defined at kernel/power/Kconfig:164                                        │\n  │   Prompt: Device power management core functionality                       │\n  │   Location:                                                                │\n  │ (1) -\u003e Power management and ACPI options                                   │\n  │ Selected by [y]:                                                           │\n  │   - PM_SLEEP [\u003dy] \u0026\u0026 (SUSPEND [\u003dy] || HIBERNATE_CALLBACKS [\u003dn])            │\n  │ Selected by [n]:                                                           │\n  │   - SOC_K210_SYSCTL [\u003dn] \u0026\u0026 RISCV \u0026\u0026 SOC_CANAAN \u0026\u0026 OF [\u003dn]                 │\n  │   - ARCH_RCAR_GEN1 [\u003dn] \u0026\u0026 SOC_RENESAS [\u003dn]                                │\n  │   - ARCH_RCAR_GEN2 [\u003dn] \u0026\u0026 SOC_RENESAS [\u003dn]                                │\n  │   - ARCH_RCAR_GEN3 [\u003dn] \u0026\u0026 SOC_RENESAS [\u003dn]                                │\n  │   - ARCH_RMOBILE [\u003dn] \u0026\u0026 SOC_RENESAS [\u003dn]                                  │\n  │   - ARCH_R7S72100 [\u003dn] \u0026\u0026 SOC_RENESAS [\u003dn] \u0026\u0026 ARM \u0026\u0026 ARCH_RENESAS          │\n  │   - ARCH_R7S9210 [\u003dn] \u0026\u0026 SOC_RENESAS [\u003dn] \u0026\u0026 ARM \u0026\u0026 ARCH_RENESAS\n\n\n│ Symbol: PM_CLK [\u003dy]                                                          │\n  │ Type  : bool                                                               │\n  │ Defined at kernel/power/Kconfig:283                                        │\n  │   Depends on: PM [\u003dy] \u0026\u0026 HAVE_CLK [\u003dy]\n\n\n│ Symbol: PM_SLEEP [\u003dy]                                                        │\n  │ Type  : bool                                                               │\n  │ Defined at kernel/power/Kconfig:117                                        │\n  │   Depends on: SUSPEND [\u003dy] || HIBERNATE_CALLBACKS [\u003dn]                     │\n  │ Selects: PM [\u003dy] \u0026\u0026 SRCU [\u003dy]",
+      "parentUuid": "7bc75854_78cf335c",
+      "revId": "2a783a970a43053952919a36ac9d237497a55e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "562d7824_62af66d4",
+        "filename": "arch/x86/configs/chromiumos-borealis-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1517407
+      },
+      "writtenOn": "2022-09-07T00:26:28Z",
+      "side": 0,
+      "message": "Even if savedefconfig removes this entry, this is already enabled by default.\n\n  │ Symbol: MODULES_TREE_LOOKUP [\u003dy]                                           │\n  │ Type  : bool                                                               │\n  │ Defined at init/Kconfig:2360                                               │\n  │   Depends on: PERF_EVENTS [\u003dy] || TRACING [\u003dy] || CFI_CLANG [\u003dn]",
+      "revId": "2a783a970a43053952919a36ac9d237497a55e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c60e7908_59916656",
         "filename": "arch/x86/configs/chromiumos-borealis-vm-x86_64_defconfig",
         "patchSetId": 1
@@ -31,6 +66,24 @@
       "writtenOn": "2022-08-31T16:55:28Z",
       "side": 0,
       "message": "IOMMU support needs to be enabled.",
+      "revId": "2a783a970a43053952919a36ac9d237497a55e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf38411_edaa2628",
+        "filename": "arch/x86/configs/chromiumos-borealis-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1517407
+      },
+      "writtenOn": "2022-09-07T00:26:28Z",
+      "side": 0,
+      "message": "IOMMU configs, excepts for CONFIG_IOMMU_DEBUGFS are enabled by default on TOT.\n\n Symbol: IOMMU_SUPPORT [\u003dy]                                                    │\n  │ Type  : bool                                                               │\n  │ Defined at drivers/iommu/Kconfig:14                                        │\n  │   Prompt: IOMMU Hardware Support                                           │\n  │   Depends on: MMU [\u003dy]                                                     │\n  │   Location:                                                                │\n  │ (1) -\u003e Device Drivers                                                      │\n  │ Selected by [n]:                                                           │\n  │   - DRM_PANFROST [\u003dn] \u0026\u0026 HAS_IOMEM [\u003dy] \u0026\u0026 DRM [\u003dy] \u0026\u0026 (ARM || ARM64 || COMPILE_TEST [\u003dn] \u0026\u0026 !GENERIC_ATOMIC64 [\u003dn]) \u0026\u0026 MMU [\u003dy]\n\n\nSymbol: VIRTIO_IOMMU [\u003dy]                                                      │\n  │ Type  : tristate                                                           │\n  │ Defined at drivers/iommu/Kconfig:464                                       │\n  │   Prompt: Virtio IOMMU driver                                              │\n  │   Depends on: IOMMU_SUPPORT [\u003dy] \u0026\u0026 VIRTIO [\u003dy] \u0026\u0026 (ARM64 || X86 [\u003dy])     │\n  │   Location:                                                                │\n  │     -\u003e Device Drivers                                                      │\n  │ (1)   -\u003e IOMMU Hardware Support (IOMMU_SUPPORT [\u003dy])                       │\n  │ Selects: IOMMU_API [\u003dy] \u0026\u0026 IOMMU_DMA [\u003dy] \u0026\u0026 INTERVAL_TREE [\u003dy] \u0026\u0026 ACPI_VIOT [\u003dy]",
+      "parentUuid": "c60e7908_59916656",
       "revId": "2a783a970a43053952919a36ac9d237497a55e3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

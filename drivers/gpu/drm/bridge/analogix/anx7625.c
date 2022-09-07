@@ -653,6 +653,12 @@ static int anx7625_api_dsi_config(struct anx7625_data *ctx)
 	ret |= anx7625_reg_write(ctx, ctx->i2c.rx_p1_client,
 				 MIPI_LANE_CTRL_10, 0x80);
 
+	/* Adjust swing level-2 */
+	ret |= anx7625_reg_write(ctx, ctx->i2c.tx_p0_client,
+				0xa3, 0x02);
+        ret |= anx7625_reg_write(ctx, ctx->i2c.tx_p0_client,
+				0xa4, 0x02);
+
 	if (ret < 0)
 		DRM_DEV_ERROR(dev, "IO error : mipi dsi enable init fail.\n");
 

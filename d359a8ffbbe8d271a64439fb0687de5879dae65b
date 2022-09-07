@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a9e700_1bd09b69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-09-07T16:00:05Z",
+      "side": 1,
+      "message": "CHROMIUM: chromeos-intel-denverton: Add SPI_INTEL_PCI\u003dm\n\nThis config needs to be enabled because this replaces the previous config \"XXXXX\" that was already enabled but disabled due to the CL:XXXXX",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "d359a8ffbbe8d271a64439fb0687de5879dae65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a2acb7b_f1a08179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-09-07T16:00:05Z",
+      "side": 1,
+      "message": "Please fix the commit log, and have the other CL CQ-depend on this one. Also provide V+1",
+      "revId": "d359a8ffbbe8d271a64439fb0687de5879dae65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

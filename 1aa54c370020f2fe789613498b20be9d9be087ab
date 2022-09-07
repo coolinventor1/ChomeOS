@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fad2a90_e8828b47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1504265
+      },
+      "writtenOn": "2022-09-07T16:55:37Z",
+      "side": 1,
+      "message": "Note this has landed upstream as commit `1da52815d5f1 (\"binder: fix alloc-\u003evma_vm_mm null-ptr dereference\")` so maybe s/FROMLIST/UPSTREAM/.",
+      "revId": "1aa54c370020f2fe789613498b20be9d9be087ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

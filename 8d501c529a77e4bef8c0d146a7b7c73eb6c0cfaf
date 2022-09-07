@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cacc7c7f_b41a088d",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8627,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-09-07T20:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aed6f25_8cec062f",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6185c351_11ce9ffa",
@@ -106,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c755e16_a6e6d66b",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8671,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-09-07T20:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1693f97c_7198faf3",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1d3b33b_580d0b77",
@@ -137,6 +173,24 @@
       "side": 1,
       "message": "Codec ID shall be used to identify the codec. \n\nPlease refer to the Assigned number document - https://btprodspecificationrefs.blob.core.windows.net/assigned-numbers/Assigned%20Number%20Types/Host%20Controller%20Interface.pdf",
       "parentUuid": "b1d3b33b_580d0b77",
+      "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5bafcf6_58d6e7a5",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8682,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-09-07T20:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8045948_7f25b820",
       "revId": "8d501c529a77e4bef8c0d146a7b7c73eb6c0cfaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

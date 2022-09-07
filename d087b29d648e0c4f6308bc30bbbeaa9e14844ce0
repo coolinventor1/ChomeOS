@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90af87c0_c399a2bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-09-07T20:27:42Z",
+      "side": 1,
+      "message": "Please resolve open comments but otherwise ok to submit.",
+      "revId": "d087b29d648e0c4f6308bc30bbbeaa9e14844ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

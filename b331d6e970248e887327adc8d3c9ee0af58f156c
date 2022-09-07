@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea7f7322_d41a0fba",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kingler.dtsi",
+        "patchSetId": 187
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-07T06:56:24Z",
+      "side": 1,
+      "message": "Is kingler/krabby has different setting on this? If not, why not put to corsola.dtsi?",
+      "range": {
+        "startLine": 338,
+        "startChar": 1,
+        "endLine": 338,
+        "endChar": 16
+      },
+      "revId": "b331d6e970248e887327adc8d3c9ee0af58f156c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c6fc7e4_4e786fd5",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi",
         "patchSetId": 187

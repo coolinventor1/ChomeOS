@@ -34,6 +34,24 @@
       "parentUuid": "6b0ae4d9_0209fd64",
       "revId": "a0dad3bc26d3ed0975dc5fdf1474b09b6945badc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9897993c_8a9f7e79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-09-07T16:20:12Z",
+      "side": 1,
+      "message": "Lets first make this as close to the upstream patch as possible to minimize the differences. For e.g. in upstream patch it says \"SOC\" as places where as in this patch it says \"PCH\"?",
+      "parentUuid": "6bef2dff_1ed38d1f",
+      "revId": "a0dad3bc26d3ed0975dc5fdf1474b09b6945badc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

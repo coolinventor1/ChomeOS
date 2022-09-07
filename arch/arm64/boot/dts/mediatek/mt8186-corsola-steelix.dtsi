@@ -223,6 +223,9 @@
 		max-lane-count = <2>;
 		max-dpi-pixel-clock = <150000>;
 
+		analogix,lane0-swing = /bits/ 8 <0x00 0x38 0xa3 0x02>;
+		analogix,lane1-swing = /bits/ 8 <0x00 0x38 0xa4 0x02>;
+
 		port {
 			it6505_in: endpoint {
 				remote-endpoint = <&dpi_out>;

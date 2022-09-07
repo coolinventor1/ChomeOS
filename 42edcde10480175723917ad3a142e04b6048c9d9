@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c472c7d1_00d30d7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-07T19:07:54Z",
+      "side": 1,
+      "message": "Up to graphics team, but if I were doing it I would just pick commit d44c2642c40b (\"drm/gem: Delete gem array fencing helpers\") before this one to avoid the BACKPORT. It applies cleanly and \"git grep\" shows no users of the two deleted functions in our tree. If you put that first then this patch picks without BACKPORT I think.",
+      "revId": "42edcde10480175723917ad3a142e04b6048c9d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

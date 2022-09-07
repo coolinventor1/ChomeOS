@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6fc7e4_4e786fd5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi",
+        "patchSetId": 187
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-07T06:52:05Z",
+      "side": 1,
+      "message": "these are empty?",
+      "range": {
+        "startLine": 865,
+        "startChar": 1,
+        "endLine": 870,
+        "endChar": 0
+      },
+      "revId": "b331d6e970248e887327adc8d3c9ee0af58f156c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

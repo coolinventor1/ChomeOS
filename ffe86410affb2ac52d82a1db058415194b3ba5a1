@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f9e08e_b79b7f2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-09-07T07:06:10Z",
+      "side": 1,
+      "message": "What do you mean by \"how to test\"? Like make sure it really does stop retbleed?",
+      "parentUuid": "8246f78b_c65b4d01",
+      "revId": "ffe86410affb2ac52d82a1db058415194b3ba5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "492af81a_178ca46e",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808e5c1c_2e059268",
+        "filename": "arch/x86/entry/calling.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-09-07T07:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "492af81a_178ca46e",
+      "range": {
+        "startLine": 322,
+        "startChar": 22,
+        "endLine": 322,
+        "endChar": 33
+      },
+      "revId": "ffe86410affb2ac52d82a1db058415194b3ba5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d73a729_3081c744",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-09-06T20:25:06Z",
       "side": 1,
       "message": "The next line clobbers rcx, so perhaps its not meaningful as a comment.  Maybe change this to just r11 and move it one line down?",
+      "range": {
+        "startLine": 255,
+        "startChar": 1,
+        "endLine": 255,
+        "endChar": 56
+      },
+      "revId": "ffe86410affb2ac52d82a1db058415194b3ba5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a099bca_706cc6ba",
+        "filename": "arch/x86/entry/entry_64.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-09-07T07:06:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d73a729_3081c744",
       "range": {
         "startLine": 255,
         "startChar": 1,

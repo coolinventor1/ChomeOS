@@ -16,6 +16,24 @@
       "message": "\u003e   --- a/drivers/gpu/drm/msm/msm_gem.c\n\u003e   +++ b/drivers/gpu/drm/msm/msm_gem.c\n\u003e   - +\treturn !dma_resv_test_signaled(obj-\u003eresv, dma_resv_usage_rw(true));\n\u003e   + +\treturn !dma_resv_test_signaled(obj-\u003eresv, true);\n\nThis merge resolution really scares me. It looks correct, but I _think_ it means that if someone later backports commit 7bc80a5462c3 (\"dma-buf: add enum dma_resv_usage v4\") to our kernel that we\u0027ll silently get the wrong behavior. That doesn\u0027t seem great.\n\nCould we maybe add some \"#if\" test to our code that will cause it to fail to compile if someone backports the other patch. We\u0027re passing \"true\" which will convert into the enum value of 1 which will be DMA_RESV_USAGE_READ which is exactly the opposite...",
       "revId": "10e59a25bd8131aa443b974fbb8152c996662215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecec0fc2_b062a045",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-07T19:16:06Z",
+      "side": 1,
+      "message": "Maybe you can\u0027t do this with a #if, but perhaps you can add a conflicting definition for the \"enum\" type that will cause the compiler to barf and then add a comment next to your enum definition pointing to this code?",
+      "parentUuid": "55fc46cb_7ad574cf",
+      "revId": "10e59a25bd8131aa443b974fbb8152c996662215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

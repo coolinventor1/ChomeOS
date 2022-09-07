@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d443f9b0_8201fc1a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kingler.dtsi",
+        "patchSetId": 187
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1251537
+      },
+      "writtenOn": "2022-09-07T15:26:15Z",
+      "side": 1,
+      "message": "Slight difference between krabby and kingler: some rails are used in one but not in another.\n1) vsim2/vcn33/vrf12 are used by DP/eDP bridge chips on krabby but not needed on kingler\n2) power assignments for MIPI cameras are slightly different as well, however MIPI cameras is not POR for these projects so it\u0027s not relevant.\n\nTo sum up, IIUC the mt6366regulator node in dtsi is only for declaration so it should be good to be put onto corsola.dtsi as Hsin-Yi suggested.",
+      "parentUuid": "ea7f7322_d41a0fba",
+      "range": {
+        "startLine": 338,
+        "startChar": 1,
+        "endLine": 338,
+        "endChar": 16
+      },
+      "revId": "b331d6e970248e887327adc8d3c9ee0af58f156c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c6fc7e4_4e786fd5",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi",
         "patchSetId": 187

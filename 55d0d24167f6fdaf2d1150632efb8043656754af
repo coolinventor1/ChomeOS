@@ -22,6 +22,30 @@
       },
       "revId": "55d0d24167f6fdaf2d1150632efb8043656754af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8413a93f_f831cf0e",
+        "filename": "drivers/mtd/spi-nor/controllers/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1394322
+      },
+      "writtenOn": "2022-09-07T09:20:18Z",
+      "side": 0,
+      "message": "similar config added in denverton",
+      "parentUuid": "040de7cf_1ab7192c",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "55d0d24167f6fdaf2d1150632efb8043656754af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

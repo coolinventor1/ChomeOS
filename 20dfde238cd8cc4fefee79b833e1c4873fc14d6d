@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "659f3d75_966f308b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-07T19:13:10Z",
+      "side": 1,
+      "message": "BACKPORT is unavoidable since we have commit 6749fa55c614 (\"CHROMIUM: drm/msm: Boost/wake gpu in response to input events\"). Trivial conflict resolution, though, and looks correctly done.",
+      "revId": "20dfde238cd8cc4fefee79b833e1c4873fc14d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

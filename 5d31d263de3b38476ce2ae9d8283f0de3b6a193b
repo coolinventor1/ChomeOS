@@ -225,6 +225,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1aba699_41a6e568",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8634,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-09-08T04:03:18Z",
+      "side": 1,
+      "message": "Basically when you read the supported codecs from the controller, shall return all the codec\u0027s that are supported on HCI(0x01) and Non-HCI transport. The mSBC codec id (0x05) shall be available on both HCI and Non-HCI(VS - Vendor specific) transport when read from the controller.\n\nSo the logic \"if (c-\u003etransport !\u003d 0x01 \u0026\u0026 c-\u003eid !\u003d 0x05)\" is to look only for the mSBC codec id(0x05) that is available on the Non-HCI(VS) transport and skip the other.",
+      "parentUuid": "be9bbebb_00f9ad35",
+      "range": {
+        "startLine": 8634,
+        "startChar": 31,
+        "endLine": 8634,
+        "endChar": 32
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db4248a3_44919325",

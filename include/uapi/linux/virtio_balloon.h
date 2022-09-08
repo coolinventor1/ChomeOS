@@ -37,6 +37,7 @@
 #define VIRTIO_BALLOON_F_FREE_PAGE_HINT	3 /* VQ to report free pages */
 #define VIRTIO_BALLOON_F_PAGE_POISON	4 /* Guest is using page poisoning */
 #define VIRTIO_BALLOON_F_REPORTING	5 /* Page reporting virtqueue */
+#define VIRTIO_BALLOON_F_WSS_REPORTING 8 /* Working Set Size reporting */
 
 /* Size of a PFN in the balloon interface. */
 #define VIRTIO_BALLOON_PFN_SHIFT 12
@@ -59,6 +60,8 @@ struct virtio_balloon_config {
 	};
 	/* Stores PAGE_POISON if page poisoning is in use */
 	__le32 poison_val;
+	/* Number of bins for Working Set Size if in use. */
+	__le32 wss_num_bins;
 };
 
 #define VIRTIO_BALLOON_S_SWAP_IN  0   /* Amount of memory swapped in */
@@ -115,5 +118,30 @@ struct virtio_balloon_stat {
 	__virtio16 tag;
 	__virtio64 val;
 } __attribute__((packed));
+
+enum virtio_balloon_mm_op {
+	VIRTIO_BALLOON_INVALID = 0,
+	VIRTIO_BALLOON_WSS_REQUEST = 1, // a WSS request from the host
+	VIRTIO_BALLOON_WSS_INTERVALS = 2,  // histogram intervals from the host
+};
+
+#define VIRTIO_BALLOON_WSS_NAME "wss"
+#define VIRTIO_BALLOON_DEFLATE_NAME "def"
+
+struct virtio_balloon_wss {
+#define VIRTIO_BALLOON_WSS_RECLAIMABLE 0
+#define VIRTIO_BALLOON_WSS_DISCARDABLE 1
+	__virtio16 tag;
+	uint8_t reserved0[6];
+	__virtio16 node_id;
+	uint8_t resserved1[6];
+	__virtio64 idle_age_ms;
+	__virtio64 memory_size_bytes;
+};
+
+struct virtio_balloon_request {
+	__virtio16 request_type;
+};
+
 
 #endif /* _LINUX_VIRTIO_BALLOON_H */

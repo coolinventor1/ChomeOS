@@ -241,6 +241,8 @@ static int scp_elf_load_segments(struct rproc *rproc, const struct firmware *fw)
 	ehdr = (struct elf32_hdr *)elf_data;
 	phdr = (struct elf32_phdr *)(elf_data + ehdr->e_phoff);
 
+	dev_err(dev, "[TH-SCP] %s %d\n", __func__, ehdr->e_phnum);
+
 	/* go through the available ELF segments */
 	for (i = 0; i < ehdr->e_phnum; i++, phdr++) {
 		u32 da = phdr->p_paddr;
@@ -249,8 +251,8 @@ static int scp_elf_load_segments(struct rproc *rproc, const struct firmware *fw)
 		u32 offset = phdr->p_offset;
 		void __iomem *ptr;
 
-		dev_dbg(dev, "phdr: type %d da 0x%x memsz 0x%x filesz 0x%x\n",
-			phdr->p_type, da, memsz, filesz);
+		dev_err(dev, "[TH=SCP] phdr: %d type %d da 0x%x memsz 0x%x filesz 0x%x\n",
+			i, phdr->p_type, da, memsz, filesz);
 
 		if (phdr->p_type != PT_LOAD)
 			continue;
@@ -464,7 +466,15 @@ static int scp_load(struct rproc *rproc, const struct firmware *fw)
 	if (ret < 0)
 		goto leave;
 
-	ret = scp_elf_load_segments(rproc, fw);
+	scp_optee_load_fw(scp);
+
+	if (of_device_is_compatible(scp->dev->of_node, "mediatek,mt8195-scp-optee")) {
+		dev_err(dev, "load scp by optee\n");
+		ret = scp_optee_load_fw(scp);
+	} else {
+		dev_err(dev, "load scp by kernel\n");
+		ret = scp_elf_load_segments(rproc, fw);
+	}
 leave:
 	clk_disable_unprepare(scp->clk);
 

@@ -77,6 +77,12 @@ static int scp_optee_invoke_no_param(struct mtk_scp *scp, u32 cmd)
 	return 0;
 }
 
+int scp_optee_load_fw(struct mtk_scp *scp)
+{
+	return scp_optee_invoke_no_param(scp, TA_CMD_SCP_LOAD_FW);
+}
+EXPORT_SYMBOL_GPL(scp_optee_load_fw);
+
 int scp_optee_before_load(struct mtk_scp *scp)
 {
 	scp_optee_invoke_no_param(scp, TA_CMD_SCP_BEFORE_LOAD);

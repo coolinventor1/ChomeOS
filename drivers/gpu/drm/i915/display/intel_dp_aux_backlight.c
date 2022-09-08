@@ -34,7 +34,10 @@
  * for some reason.
  */
 
+<<<<<<< HEAD   (eed6a9 UPSTREAM: drm/amdgpu: switch DM to atomic fence helpers v2)
 #include "i915_drv.h"
+=======
+>>>>>>> BRANCH (bcecd2 Linux 5.15.66)
 #include "intel_backlight.h"
 #include "intel_display_types.h"
 #include "intel_dp.h"

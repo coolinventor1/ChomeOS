@@ -21,7 +21,10 @@
 #include "intel_fifo_underrun.h"
 #include "intel_hdmi.h"
 #include "intel_hotplug.h"
+<<<<<<< HEAD   (eed6a9 UPSTREAM: drm/amdgpu: switch DM to atomic fence helpers v2)
 #include "intel_pch_display.h"
+=======
+>>>>>>> BRANCH (bcecd2 Linux 5.15.66)
 #include "intel_pps.h"
 #include "vlv_sideband.h"
 

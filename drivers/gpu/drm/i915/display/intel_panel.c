@@ -35,7 +35,10 @@
 #include "intel_connector.h"
 #include "intel_de.h"
 #include "intel_display_types.h"
+<<<<<<< HEAD   (eed6a9 UPSTREAM: drm/amdgpu: switch DM to atomic fence helpers v2)
 #include "intel_drrs.h"
+=======
+>>>>>>> BRANCH (bcecd2 Linux 5.15.66)
 #include "intel_panel.h"
 
 bool intel_panel_use_ssc(struct drm_i915_private *i915)
@@ -573,6 +576,7 @@ out:
 	return 0;
 }
 
+<<<<<<< HEAD   (eed6a9 UPSTREAM: drm/amdgpu: switch DM to atomic fence helpers v2)
 int intel_panel_fitting(struct intel_crtc_state *crtc_state,
 			const struct drm_connector_state *conn_state)
 {
@@ -585,6 +589,8 @@ int intel_panel_fitting(struct intel_crtc_state *crtc_state,
 		return pch_panel_fitting(crtc_state, conn_state);
 }
 
+=======
+>>>>>>> BRANCH (bcecd2 Linux 5.15.66)
 enum drm_connector_status
 intel_panel_detect(struct drm_connector *connector, bool force)
 {

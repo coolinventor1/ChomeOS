@@ -48,7 +48,10 @@
 #include "intel_atomic.h"
 #include "intel_audio.h"
 #include "intel_backlight.h"
+<<<<<<< HEAD   (eed6a9 UPSTREAM: drm/amdgpu: switch DM to atomic fence helpers v2)
 #include "intel_combo_phy_regs.h"
+=======
+>>>>>>> BRANCH (bcecd2 Linux 5.15.66)
 #include "intel_connector.h"
 #include "intel_crtc.h"
 #include "intel_ddi.h"

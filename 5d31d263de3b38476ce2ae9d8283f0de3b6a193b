@@ -251,6 +251,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a339456a_c161e3fb",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8634,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2022-09-08T05:18:43Z",
+      "side": 1,
+      "message": "The logic expression doesn\u0027t match what you described.\nFor example \"HCI(0x01) mSBC\" will NOT be skipped, since you\u0027re AND-ing both checks.\n\nShouldn\u0027t they be OR-ed instead? i.e\n```\nif (c-\u003etransport !\u003d 0x01 || c-\u003eid !\u003d 0x05)\n  break;\n```",
+      "parentUuid": "d1aba699_41a6e568",
+      "range": {
+        "startLine": 8634,
+        "startChar": 31,
+        "endLine": 8634,
+        "endChar": 32
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db4248a3_44919325",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 2

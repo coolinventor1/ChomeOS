@@ -262,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5158a2c3_da16c9ab",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-09-08T22:29:25Z",
+      "side": 1,
+      "message": "Actually, not ack. What if someone replaces the first block AND does length extension?",
+      "parentUuid": "f23570a0_ed9d2688",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c5d9117_54d0e705",
         "filename": "kernel/power/snapenc.c",
         "patchSetId": 1

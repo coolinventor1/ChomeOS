@@ -11,6 +11,7 @@
 #include <linux/swap.h>
 #include <linux/workqueue.h>
 #include <linux/delay.h>
+#include <linux/device.h>
 #include <linux/slab.h>
 #include <linux/module.h>
 #include <linux/balloon_compaction.h>
@@ -21,6 +22,7 @@
 #include <linux/magic.h>
 #include <linux/pseudo_fs.h>
 #include <linux/page_reporting.h>
+#include <linux/sysfs.h>
 
 /*
  * Balloon device works in 4K page units.  So each page is pointed to by
@@ -50,6 +52,8 @@ enum virtio_balloon_vq {
 	VIRTIO_BALLOON_VQ_INFLATE,
 	VIRTIO_BALLOON_VQ_DEFLATE,
 	VIRTIO_BALLOON_VQ_STATS,
+	VIRTIO_BALLOON_VQ_WSS,
+	VIRTIO_BALLOON_VQ_COMMAND,
 	VIRTIO_BALLOON_VQ_FREE_PAGE,
 	VIRTIO_BALLOON_VQ_REPORTING,
 	VIRTIO_BALLOON_VQ_MAX
@@ -59,9 +63,14 @@ enum virtio_balloon_config_read {
 	VIRTIO_BALLOON_CONFIG_READ_CMD_ID = 0,
 };
 
+#define VIRTIO_BALLOON_MESSAGE_DEFLATE 1
+
+static char mybuf[500];
+
 struct virtio_balloon {
 	struct virtio_device *vdev;
-	struct virtqueue *inflate_vq, *deflate_vq, *stats_vq, *free_page_vq;
+	struct device *sysfs_dev;
+	struct virtqueue *inflate_vq, *deflate_vq, *stats_vq, *free_page_vq, *wss_vq, *command_vq;
 
 	/* Balloon's own wq for cpu-intensive work items */
 	struct workqueue_struct *balloon_wq;
@@ -71,6 +80,9 @@ struct virtio_balloon {
 	/* The balloon servicing is delegated to a freezable workqueue. */
 	struct work_struct update_balloon_stats_work;
 	struct work_struct update_balloon_size_work;
+	struct work_struct update_balloon_wss_work;
+	//struct work_struct update_balloon_request_work;
+	struct work_struct update_balloon_command_work;
 
 	/* Prevent updating balloon when it is being canceled. */
 	spinlock_t stop_update_lock;
@@ -97,6 +109,9 @@ struct virtio_balloon {
 	/* Waiting for host to ack the pages we released. */
 	wait_queue_head_t acked;
 
+	/* Waiting for host to ack the bin was written. */
+	wait_queue_head_t command_acked;
+
 	/* Number of balloon pages we've told the Host we're not using. */
 	unsigned int num_pages;
 	/*
@@ -117,6 +132,10 @@ struct virtio_balloon {
 	/* Memory statistics */
 	struct virtio_balloon_stat stats[VIRTIO_BALLOON_S_NR];
 
+	/* A buffer to hold incoming commands from the host. */
+	unsigned int command_size;
+	void *command_buf;
+
 	/* Shrinker to return free pages - VIRTIO_BALLOON_F_FREE_PAGE_HINT */
 	struct shrinker shrinker;
 
@@ -126,7 +145,151 @@ struct virtio_balloon {
 	/* Free page reporting device */
 	struct virtqueue *reporting_vq;
 	struct page_reporting_dev_info pr_dev_info;
+
+	/* Working Set Size report */
+	spinlock_t wss_lock;
+	uint32_t wss_num_bins;
+	int staleness_idx;
+	unsigned long wss_timestamp;
+	struct virtio_balloon_wss *wss;
 };
+
+// Must hold the wss_lock while calling this function.
+static inline void reset_wss(struct virtio_balloon *vb)
+{
+	int i;
+
+	for (i = 0; i < vb->wss_num_bins; ++i) {
+		vb->wss[i].tag = cpu_to_virtio16(vb->vdev, 0);
+		vb->wss[i].node_id = cpu_to_virtio16(vb->vdev, -1);
+		vb->wss[i].idle_age_ms = cpu_to_virtio64(vb->vdev, -1);
+		vb->wss[i].memory_size_bytes = cpu_to_virtio64(vb->vdev, -1);
+	}
+}
+
+// Must hold the wss_lock while calling this function.
+static inline void update_wss(struct virtio_balloon *vb, int idx,
+			       u64 idle_age, u64 bytes)
+{
+	BUG_ON(idx >= 4);
+	vb->wss[idx].tag = cpu_to_virtio16(vb->vdev, 0);
+	vb->wss[idx].node_id = cpu_to_virtio16(vb->vdev, -1);
+	vb->wss[idx].idle_age_ms = cpu_to_virtio64(vb->vdev, idle_age);
+	vb->wss[idx].memory_size_bytes = cpu_to_virtio64(vb->vdev, bytes);
+}
+
+static ssize_t vballoon_show(struct device *dev, struct device_attribute *attr,
+				char *buf)
+{
+	int i;
+	int offset = 0;
+	struct virtio_device *vd;
+	struct virtio_balloon *vb;
+
+	printk(KERN_WARNING " about to show buckets.\n");
+	vd = dev_to_virtio(dev);
+	vb = vd->priv;
+
+	offset = sprintf(mybuf, "intervals: ");
+	for (i = 0; i < vb->wss_num_bins - 1; ++i)
+		offset += sprintf(mybuf + offset, "%llu, ", vb->wss[i].idle_age_ms);
+	return sprintf(buf, "%s\n", mybuf);
+}
+
+int process_wss(struct virtio_balloon *vb, char *buf)
+{
+	int idx = 0;
+	int n;
+	int err = 0;
+	char *cur;
+
+	while ((cur = strsep(&buf, ",;\n"))) {
+		unsigned long age;
+		unsigned long bytes_nr;
+
+		cur = skip_spaces(cur);
+		if (!*cur)
+			continue;
+
+		n = sscanf(cur, "%lu %lu", &age, &bytes_nr);
+		if (n < 2) {
+			err = -EINVAL;
+			printk(KERN_WARNING " Invalid write to sysfs.\n");
+			break;
+		}
+
+		printk(KERN_WARNING " hey idx: %d %lu %lu\n", idx, age, bytes_nr);
+		spin_lock(&vb->wss_lock);
+		update_wss(vb, idx, age, bytes_nr);
+		spin_unlock(&vb->wss_lock);
+		idx += 1;
+	}
+	vb->wss_timestamp = jiffies;
+	return err;
+}
+
+int read_op(char *buf)
+{
+	if (!strcmp(buf, VIRTIO_BALLOON_WSS_NAME))
+		return VIRTIO_BALLOON_WSS_REQUEST;
+	else
+		return VIRTIO_BALLOON_INVALID;
+}
+
+static bool can_send_wss_report(struct virtio_balloon *vb)
+{
+	if (vb->wss[0].idle_age_ms > 0)
+		return true;
+	return false;
+}
+
+static ssize_t vballoon_store(struct device *dev, struct device_attribute *attr,
+				const char __user *src, size_t count)
+{
+	struct virtio_device *vd;
+	struct virtio_balloon *vb;
+	void *buf;
+	char *cur, *next;
+	int err = -EINVAL;
+
+	buf = kvmalloc(count + 1, GFP_KERNEL);
+	if (!buf) {
+		printk(KERN_WARNING " couldn't allocate memory.\n");
+		return -ENOMEM;
+	}
+
+	memcpy(buf, src, count);
+	next = buf;
+	next[count] = '\0';
+
+	vd = dev_to_virtio(dev);
+	vb = vd->priv;
+
+	cur = strsep(&next, ":");
+
+	printk(KERN_WARNING " about to read this op %s\n", cur);
+	switch (read_op(cur)) {
+	case VIRTIO_BALLOON_WSS_REQUEST:
+		printk(KERN_WARNING " got wss about to process %s\n", next);
+		err = process_wss(vb, next);
+		// Send the message, if we can.
+		if (can_send_wss_report(vb)) {
+			spin_lock(&vb->stop_update_lock);
+			if (!vb->stop_update)
+				queue_work(system_freezable_wq, &vb->update_balloon_wss_work);
+			spin_unlock(&vb->stop_update_lock);
+		}
+		break;
+	default:
+		err = -EINVAL;
+		printk(KERN_WARNING " Invalid write to sysfs.\n");
+	}
+
+	return count;
+}
+
+static DEVICE_ATTR(vballoon, 0644, vballoon_show, vballoon_store);
+
 
 static const struct virtio_device_id id_table[] = {
 	{ VIRTIO_ID_BALLOON, VIRTIO_DEV_ANY_ID },
@@ -371,6 +534,7 @@ static void stats_request(struct virtqueue *vq)
 {
 	struct virtio_balloon *vb = vq->vdev->priv;
 
+	printk(KERN_WARNING "virtio-balloon: stats request kicked off\n");
 	spin_lock(&vb->stop_update_lock);
 	if (!vb->stop_update)
 		queue_work(system_freezable_wq, &vb->update_balloon_stats_work);
@@ -391,6 +555,18 @@ static void stats_handle_request(struct virtio_balloon *vb)
 	sg_init_one(&sg, vb->stats, sizeof(vb->stats[0]) * num_stats);
 	virtqueue_add_outbuf(vq, &sg, 1, vb, GFP_KERNEL);
 	virtqueue_kick(vq);
+}
+
+static void command_receive(struct virtqueue *vq)
+{
+	struct virtio_balloon *vb = vq->vdev->priv;
+
+	printk(KERN_WARNING "virtio-balloon: command receive kicked off\n");
+
+	spin_lock(&vb->stop_update_lock);
+	if (!vb->stop_update)
+		queue_work(system_freezable_wq, &vb->update_balloon_command_work);
+	spin_unlock(&vb->stop_update_lock);
 }
 
 static inline s64 towards_target(struct virtio_balloon *vb)
@@ -472,6 +648,125 @@ static void update_balloon_stats_func(struct work_struct *work)
 	stats_handle_request(vb);
 }
 
+static inline bool wss_report_is_init(struct virtio_balloon *vb)
+{
+	return !((vb->wss_timestamp == 0 || vb->staleness_idx < 0));
+}
+
+static bool wss_report_is_stale(struct virtio_balloon *vb)
+{
+	unsigned long age;
+
+	if (!wss_report_is_init(vb)) {
+		printk(KERN_WARNING "virtio-balloon: wss report is NOT INIT ");
+		return true;
+	}
+	BUG_ON(vb->staleness_idx > vb->wss_num_bins - 1);
+	age = jiffies_to_msecs(jiffies - vb->wss_timestamp);
+	if (age > vb->wss[vb->staleness_idx].idle_age_ms) {
+		printk(KERN_WARNING "virtio-balloon: wss report is stale");
+		return true;
+	}
+	printk(KERN_WARNING "virtio-balloon: wss report is NOT stale");
+	return false;
+}
+
+
+static void update_balloon_command_func(struct work_struct *work)
+{
+	// Executing this callback means we have a new value for the bucket.
+	struct virtio_balloon *vb;
+	struct scatterlist sg_in;
+	int16_t tag;
+	int err, len, i;
+	char *buf;
+	int offset = 0;
+
+	vb = container_of(work, struct virtio_balloon,
+			  update_balloon_command_work);
+
+	// command_buf is filled now. read the data and take the correct action.
+
+	buf = (char *) vb->command_buf;
+	tag = *((int16_t *) buf);
+	offset += sizeof(int16_t);
+	if (tag == VIRTIO_BALLOON_WSS_REQUEST) {
+		// Time to send the WSS!
+		printk(KERN_WARNING "virtio-balloon: got COMMAND for sending WSS!");
+		// Send cached version if its not too old.
+		spin_lock(&vb->stop_update_lock);
+			if (wss_report_is_stale(vb)) {
+				sysfs_notify(&(vb->vdev->dev.kobj), NULL, "vballoon");
+			} else {
+				// Send the message.
+				if (!vb->stop_update)
+					queue_work(system_freezable_wq,
+					&vb->update_balloon_wss_work);
+			}
+		spin_unlock(&vb->stop_update_lock);
+	} else if (tag == VIRTIO_BALLOON_WSS_INTERVALS) {
+		printk(KERN_WARNING "virtio-balloon: COMMAND for setting bin_intervals!");
+		spin_lock(&vb->wss_lock);
+		reset_wss(vb);
+		for (i = 0; i < vb->wss_num_bins-1; i++) {
+			vb->wss[i].idle_age_ms =  *((__virtio64 *) (buf + offset));
+			offset += sizeof(__virtio64);
+		}
+		vb->staleness_idx = *((__virtio64 *) (buf + offset));
+		offset += sizeof(uint64_t);
+		spin_unlock(&vb->wss_lock);
+	} else {
+		printk(KERN_WARNING "virtio-balloon: COMMAND WAS INVALID %d\n",
+			(int) tag);
+	}
+
+	printk(KERN_WARNING "virtio-balloon: bin_intervals[0] %llu\n", vb->wss[0].idle_age_ms);
+	printk(KERN_WARNING "virtio-balloon: bin_intervals[1] %llu\n", vb->wss[1].idle_age_ms);
+	printk(KERN_WARNING "virtio-balloon: bin_intervals[2] %llu\n", vb->wss[2].idle_age_ms);
+	printk(KERN_WARNING "virtio-balloon: staleness[2] %llu\n", vb->staleness_idx);
+	virtqueue_get_buf(vb->command_vq, &len);
+	printk(KERN_WARNING "virtio-balloon: command func get_buf len: %d\n", len);
+	printk(KERN_WARNING "virtio-balloon: PROVIDING HOST COMMAND BUFFER\n");
+
+	/* Add a new command buffer for device to fill */
+	sg_init_one(&sg_in, vb->command_buf, vb->command_size);
+	err = virtqueue_add_inbuf(vb->command_vq, &sg_in, 1, vb, GFP_KERNEL);
+	if (err < 0)
+		printk(KERN_WARNING "virtio-balloon: failed to add inbuf (%d)\n", err);
+	printk(KERN_WARNING "virtio-balloon: kick command vq\n");
+	virtqueue_kick(vb->command_vq);
+}
+
+
+
+static void update_balloon_wss_func(struct work_struct *work)
+{
+	struct virtio_balloon *vb;
+	struct virtqueue *vq;
+	struct scatterlist sg_out;
+	int err, len;
+	void *wss_addr;
+
+	vb = container_of(work, struct virtio_balloon,
+			  update_balloon_wss_work);
+
+	vq = vb->wss_vq;
+	wss_addr = virtqueue_get_buf(vq, &len);
+	printk(KERN_WARNING "virtio-balloon: THE WSS GET BUF has len: %d\n", len);
+
+	printk(KERN_WARNING "virtio-balloon: TELLING HOST WSS info\n");
+	spin_lock(&vb->wss_lock);
+	sg_init_one(&sg_out, vb->wss, sizeof(struct virtio_balloon_wss) * vb->wss_num_bins);
+	printk(KERN_WARNING "virtio-balloon: INIT THE WSS SCATTER LIST\n");
+	err = virtqueue_add_outbuf(vb->wss_vq, &sg_out, 1, vb, GFP_KERNEL);
+	spin_unlock(&vb->wss_lock);
+	if (err < 0)
+		printk(KERN_WARNING "virtio-balloon: failed to add outbuf for wss message (%d)\n", err);
+
+	virtqueue_kick(vb->wss_vq);
+
+}
+
 static void update_balloon_size_func(struct work_struct *work)
 {
 	struct virtio_balloon *vb;
@@ -512,13 +807,26 @@ static int init_vqs(struct virtio_balloon *vb)
 	names[VIRTIO_BALLOON_VQ_DEFLATE] = "deflate";
 	callbacks[VIRTIO_BALLOON_VQ_STATS] = NULL;
 	names[VIRTIO_BALLOON_VQ_STATS] = NULL;
+	callbacks[VIRTIO_BALLOON_VQ_WSS] = NULL;
+	names[VIRTIO_BALLOON_VQ_WSS] = NULL;
+	callbacks[VIRTIO_BALLOON_VQ_COMMAND] = NULL;
+	names[VIRTIO_BALLOON_VQ_COMMAND] = NULL;
 	callbacks[VIRTIO_BALLOON_VQ_FREE_PAGE] = NULL;
 	names[VIRTIO_BALLOON_VQ_FREE_PAGE] = NULL;
 	names[VIRTIO_BALLOON_VQ_REPORTING] = NULL;
 
+	printk(KERN_WARNING "virtio-balloon: init vqs with wss fb = 8 fix names/cbs");
 	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_STATS_VQ)) {
 		names[VIRTIO_BALLOON_VQ_STATS] = "stats";
 		callbacks[VIRTIO_BALLOON_VQ_STATS] = stats_request;
+	}
+
+	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_WSS_REPORTING)) {
+		printk(KERN_WARNING "virtio-balloon: HAS WSS VQ");
+		names[VIRTIO_BALLOON_VQ_WSS] = "wss";
+		callbacks[VIRTIO_BALLOON_VQ_WSS] = NULL;
+		names[VIRTIO_BALLOON_VQ_COMMAND] = "command";
+		callbacks[VIRTIO_BALLOON_VQ_COMMAND] = command_receive;
 	}
 
 	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT)) {
@@ -531,10 +839,13 @@ static int init_vqs(struct virtio_balloon *vb)
 		callbacks[VIRTIO_BALLOON_VQ_REPORTING] = balloon_ack;
 	}
 
+	printk(KERN_WARNING "virtio-balloon: about to do find vqs");
 	err = virtio_find_vqs(vb->vdev, VIRTIO_BALLOON_VQ_MAX, vqs,
 			      callbacks, names, NULL);
-	if (err)
+	if (err) {
+		printk(KERN_WARNING "virtio-balloon: find vqs was sad");
 		return err;
+	}
 
 	vb->inflate_vq = vqs[VIRTIO_BALLOON_VQ_INFLATE];
 	vb->deflate_vq = vqs[VIRTIO_BALLOON_VQ_DEFLATE];
@@ -560,6 +871,26 @@ static int init_vqs(struct virtio_balloon *vb)
 		virtqueue_kick(vb->stats_vq);
 	}
 
+	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_WSS_REPORTING)) {
+		struct scatterlist sg_bucket;
+
+		vb->wss_vq = vqs[VIRTIO_BALLOON_VQ_WSS];
+		vb->command_vq = vqs[VIRTIO_BALLOON_VQ_COMMAND];
+
+		printk(KERN_WARNING "virtio-balloon: more work for wss reporting");
+		/*
+		 * Prime the command virtqueue so we can get host commands
+		 */
+		/* Add input buffer for device to fill */
+		sg_init_one(&sg_bucket, vb->command_buf, vb->command_size);
+		err = virtqueue_add_inbuf(vb->command_vq, &sg_bucket, 1, vb, GFP_KERNEL);
+		if (err < 0)
+			printk(KERN_WARNING "virtio-balloon: fail +inbuf (%d)\n", err);
+		virtqueue_kick(vb->command_vq);
+		printk(KERN_WARNING "virtio-balloon: KICKED command vq\n");
+	}
+
+	printk(KERN_WARNING "virtio-balloon: more work for wss reporting");
 	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
 		vb->free_page_vq = vqs[VIRTIO_BALLOON_VQ_FREE_PAGE];
 
@@ -881,8 +1212,9 @@ static int virtio_balloon_register_shrinker(struct virtio_balloon *vb)
 static int virtballoon_probe(struct virtio_device *vdev)
 {
 	struct virtio_balloon *vb;
-	int err;
+	int err, ret;
 
+	printk(KERN_WARNING "VBALLOON: starting probe\n");
 	if (!vdev->config->get) {
 		dev_err(&vdev->dev, "%s failure: config access disabled\n",
 			__func__);
@@ -895,11 +1227,39 @@ static int virtballoon_probe(struct virtio_device *vdev)
 		goto out;
 	}
 
+	ret = sysfs_create_file(&(vdev->dev.kobj), &dev_attr_vballoon.attr);
+	if (ret < 0)
+		printk(KERN_WARNING "VBALLOON: failed to create sysfs attribute\n");
+	else
+		printk(KERN_WARNING "VBALLOON: created SYSFS attribute\n");
+
+	printk(KERN_WARNING "VBALLOON: starting init work\n");
 	INIT_WORK(&vb->update_balloon_stats_work, update_balloon_stats_func);
 	INIT_WORK(&vb->update_balloon_size_work, update_balloon_size_func);
+	INIT_WORK(&vb->update_balloon_wss_work, update_balloon_wss_func);
+	INIT_WORK(&vb->update_balloon_command_work, update_balloon_command_func);
 	spin_lock_init(&vb->stop_update_lock);
 	mutex_init(&vb->balloon_lock);
 	init_waitqueue_head(&vb->acked);
+	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_WSS_REPORTING)) {
+		printk(KERN_WARNING "VBALLOON: have WSS reporting\n");
+		init_waitqueue_head(&vb->command_acked);
+
+		/* Legacy balloon config space is LE, unlike all other devices. */
+		virtio_cread_le(vdev, struct virtio_balloon_config, wss_num_bins,
+				&vb->wss_num_bins);
+		//vb->wss_num_bins = 4;
+		/* Allocate space for a WSS report of that size. */
+		printk(KERN_WARNING "VBALLOON: got wss num bins: %d \n", vb->wss_num_bins);
+		vb->wss = kzalloc(sizeof(struct virtio_balloon_wss) * vb->wss_num_bins, GFP_KERNEL);
+		/* Allocate space for WSS commands. */
+		vb->command_size = sizeof(uint16_t) + sizeof(uint64_t) * vb->wss_num_bins;
+		vb->command_buf = kzalloc(vb->command_size, GFP_KERNEL);
+		printk(KERN_WARNING "VBALLOON: command_buf is %p\n", vb->command_buf);
+		reset_wss(vb);
+		vb->staleness_idx = -1;
+		vb->wss_timestamp = 0;
+	}
 	vb->vdev = vdev;
 
 	balloon_devinfo_init(&vb->vb_dev_info);
@@ -1039,9 +1399,13 @@ out_del_vqs:
 #endif
 	vdev->config->del_vqs(vdev);
 out_free_vb:
+	printk(KERN_WARNING "virtio-balloon: about to kfree\n");
 	kfree(vb);
 out:
+	printk(KERN_WARNING "virtio-balloon: about to return error\n");
 	return err;
+
+
 }
 
 static void remove_common(struct virtio_balloon *vb)
@@ -1076,6 +1440,9 @@ static void virtballoon_remove(struct virtio_device *vdev)
 	spin_unlock_irq(&vb->stop_update_lock);
 	cancel_work_sync(&vb->update_balloon_size_work);
 	cancel_work_sync(&vb->update_balloon_stats_work);
+	cancel_work_sync(&vb->update_balloon_wss_work);
+	//cancel_work_sync(&vb->update_balloon_request_work);
+	cancel_work_sync(&vb->update_balloon_command_work);
 
 	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT)) {
 		cancel_work_sync(&vb->report_free_page_work);
@@ -1147,6 +1514,7 @@ static unsigned int features[] = {
 	VIRTIO_BALLOON_F_FREE_PAGE_HINT,
 	VIRTIO_BALLOON_F_PAGE_POISON,
 	VIRTIO_BALLOON_F_REPORTING,
+	VIRTIO_BALLOON_F_WSS_REPORTING,
 };
 
 static struct virtio_driver virtio_balloon_driver = {

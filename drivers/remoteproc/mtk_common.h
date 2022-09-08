@@ -151,4 +151,5 @@ void scp_optee_close(struct mtk_scp *scp);
 void scp_optee_reset_assert(struct mtk_scp *scp);
 void scp_optee_reset_deassert(struct mtk_scp *scp);
 int scp_optee_before_load(struct mtk_scp *scp);
+int scp_optee_load_fw(struct mtk_scp *scp);
 #endif

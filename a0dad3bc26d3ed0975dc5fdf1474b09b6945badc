@@ -52,6 +52,24 @@
       "parentUuid": "6bef2dff_1ed38d1f",
       "revId": "a0dad3bc26d3ed0975dc5fdf1474b09b6945badc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9881bf5e_4bfaccbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1383478
+      },
+      "writtenOn": "2022-09-08T15:20:28Z",
+      "side": 1,
+      "message": "I think better to take series of patches, will mark this patch as WIP",
+      "parentUuid": "9897993c_8a9f7e79",
+      "revId": "a0dad3bc26d3ed0975dc5fdf1474b09b6945badc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

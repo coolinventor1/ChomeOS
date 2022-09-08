@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f05f401_8a19bb21",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-09-08T22:22:38Z",
+      "side": 1,
+      "message": "nit: you are doing it twice, could be a helper",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 49
+      },
+      "revId": "db60f79519337fc252b4e1612ef4da6a6742b9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

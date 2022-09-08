@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ceb443_94a47e31",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8634,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-09-08T00:37:57Z",
+      "side": 1,
+      "message": "The expression used is perfectly fine as per the SIG assigned numbers defined values.",
+      "parentUuid": "f672a9ae_8342a776",
+      "range": {
+        "startLine": 8634,
+        "startChar": 31,
+        "endLine": 8634,
+        "endChar": 32
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db4248a3_44919325",

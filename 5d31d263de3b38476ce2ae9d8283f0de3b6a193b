@@ -201,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9bbebb_00f9ad35",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8634,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2022-09-08T01:42:04Z",
+      "side": 1,
+      "message": "Just to confirm again.\nSo Jeremy was thinking about accepting (\"HCI transport\" AND \"mSBC codec ID\")\nBut the intended logic is actually to accept (\"HCI transport\" OR \"mSBC codec ID\"), is that correct Chethan?",
+      "parentUuid": "f6ceb443_94a47e31",
+      "range": {
+        "startLine": 8634,
+        "startChar": 31,
+        "endLine": 8634,
+        "endChar": 32
+      },
+      "revId": "5d31d263de3b38476ce2ae9d8283f0de3b6a193b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db4248a3_44919325",

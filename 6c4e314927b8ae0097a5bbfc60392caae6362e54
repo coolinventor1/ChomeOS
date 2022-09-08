@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531dd1aa_b0fbe0c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-08T17:36:34Z",
+      "side": 1,
+      "message": "The fix of this CL as found by Seanbot doesn\u0027t apply cleanly and only affects selftest code which we don\u0027t run, so let\u0027s ignore it.\n",
+      "revId": "6c4e314927b8ae0097a5bbfc60392caae6362e54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

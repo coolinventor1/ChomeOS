@@ -286,6 +286,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f2287b0_93d5b366",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-09-08T22:54:32Z",
+      "side": 1,
+      "message": "I\u0027m lost. I still haven\u0027t seen any evidence that length extension is possible for AES-GCM, so I\u0027m unclear on exactly what the rules of the attack primitive are. For the purposes of this discussion I\u0027ll make up a vulnerability that says you can take an existing block of ciphertext and somehow tack on unknown garbage to still decrypt ok, but at a different length, and with garbage on the end. (Seems like that would poke a serious hole in the guarantees AEAD is promising, but let\u0027s go with it). Let\u0027s assume the first part of the block still decrypts the same until the tacked on garbage.\n\nWe\u0027d still be ok, since the kernel works in chunks of 16 (fixed) pages here, and the whole image is never less than 16 pages. Decryption+verification of the first chunk would fail because it always decrypts a fixed length. We don\u0027t move on to receiving and decrypting the variable portion until this chunk is done, and the nonce pattern guarantees the train of chunks is consistent after the first one (ie nobody swapped out a chunk).",
+      "parentUuid": "5158a2c3_da16c9ab",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c5d9117_54d0e705",
         "filename": "kernel/power/snapenc.c",
         "patchSetId": 1

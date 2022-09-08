@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94a0359_a8034861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-08T19:14:24Z",
+      "side": 1,
+      "message": "b/224657177 test passes 100% (10/10) with this patch and 0% (0/10) without this patch. ",
+      "revId": "878d04c8b628675195d46a6544d2c470a9a3c92a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

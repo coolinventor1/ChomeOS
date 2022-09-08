@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ac3836_31ea0b30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-09-08T11:41:28Z",
+      "side": 1,
+      "message": "v5.15.66\nUnresolved conflicts:\n    drivers/gpu/drm/i915/display/g4x_dp.c\n4d75f0f9d7586 drm/i915/backlight: extract backlight code to a separate file\n5a0d16527b308 UPSTREAM: drm/i915/backlight: extract backlight code to a separate file\nResolution: the same commit is pre-existing in the CrOS branch, keep using the CrOS version.\n\n\n    drivers/gpu/drm/i915/display/intel_backlight.c\n046eebc1109c9 drm/i915/display: avoid warnings when registering dual panel backlight\n4d75f0f9d7586 drm/i915/backlight: extract backlight code to a separate file\n5a0d16527b308 UPSTREAM: drm/i915/backlight: extract backlight code to a separate file\nResolution: Base on the CrOS version, merge in  046eebc1109c9.\n\n    drivers/gpu/drm/i915/display/intel_backlight.h\n4d75f0f9d7586 drm/i915/backlight: extract backlight code to a separate file\n5a0d16527b308 UPSTREAM: drm/i915/backlight: extract backlight code to a separate file\nResolution: the same commit is pre-existing in the CrOS branch, keep using the CrOS version.\n\n    drivers/gpu/drm/i915/display/intel_dp.c\n4d75f0f9d7586 drm/i915/backlight: extract backlight code to a separate file\n5a0d16527b308 UPSTREAM: drm/i915/backlight: extract backlight code to a separate file\nResolution: the same commit is pre-existing in the CrOS branch, keep using the CrOS version.\n\n    drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c\n4d75f0f9d7586 drm/i915/backlight: extract backlight code to a separate file\n5a0d16527b308 UPSTREAM: drm/i915/backlight: extract backlight code to a separate file\nResolution: the same commit is pre-existing in the CrOS branch, keep using the CrOS version.\n\n    drivers/gpu/drm/i915/display/intel_panel.c\n4d75f0f9d7586 drm/i915/backlight: extract backlight code to a separate file\n5a0d16527b308 UPSTREAM: drm/i915/backlight: extract backlight code to a separate file\nResolution: the same commit is pre-existing in the CrOS branch, keep using the CrOS version.\n\n    drivers/gpu/drm/i915/display/intel_panel.h\n4d75f0f9d7586 drm/i915/backlight: extract backlight code to a separate file\n5a0d16527b308 UPSTREAM: drm/i915/backlight: extract backlight code to a separate file\nResolution: the same commit is pre-existing in the CrOS branch, keep using the CrOS version.\n\n    drivers/usb/dwc3/core.c\n36fb2eb4ac8aa usb: dwc3: fix PHY disable sequence\nconflicts with\n83a7edeae8122 UPSTREAM: usb: dwc3: Get clocks individually\nResolution: they are unrelated, merge in 36fb2eb4ac8aa to keep both changes.\n\n\n    drivers/usb/dwc3/host.c\n98a33092728ca usb: dwc3: disable USB core PHY management\nconflicts with\n81a004127ac02 UPSTREAM: usb: dwc3: Drop unneeded calls to platform_get_resource_byname()\nResolution: they are unrelated, merge in 98a33092728ca to keep both changes.",
+      "revId": "e2dbc46cacf4b5d2f0fb120e3208cedaeb75bd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

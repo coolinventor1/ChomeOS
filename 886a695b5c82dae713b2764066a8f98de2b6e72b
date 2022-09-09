@@ -334,6 +334,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c66f2c65_9a106d5d",
+        "filename": "kernel/power/snapenc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2022-09-09T15:07:50Z",
+      "side": 1,
+      "message": "Correct, we create a random key each time. The starting nonce is also random for the first block, then incrementing for each subsequent block. So we should be safe from attackers replacing/replaying blocks in the chain as long as we never reuse the same key and nonce.",
+      "parentUuid": "eb13692b_cf922c7e",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 63
+      },
+      "revId": "886a695b5c82dae713b2764066a8f98de2b6e72b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c5d9117_54d0e705",
         "filename": "kernel/power/snapenc.c",
         "patchSetId": 1

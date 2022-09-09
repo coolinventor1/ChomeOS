@@ -70,6 +70,30 @@
       },
       "revId": "55d0d24167f6fdaf2d1150632efb8043656754af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d914e1_b125ed41",
+        "filename": "drivers/mtd/spi-nor/controllers/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-09-09T00:18:04Z",
+      "side": 0,
+      "message": "My comment is still not addressed. No CQ-Depend? I\u0027ll let this pass since it is right next to each other, but please rmeember in future.",
+      "parentUuid": "f9879771_3a5ab9ff",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "55d0d24167f6fdaf2d1150632efb8043656754af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

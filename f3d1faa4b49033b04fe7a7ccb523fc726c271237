@@ -16,6 +16,23 @@
       "message": "Interesting that Sean-bot doesn\u0027t consider it a backport. Oh well, might as well make the bot happy.",
       "revId": "f3d1faa4b49033b04fe7a7ccb523fc726c271237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5157d2d2_46c21f1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-09-11T22:21:37Z",
+      "side": 1,
+      "message": "Error: /build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.212-r3378/work/chromeos-kernel-5_4-5.4.212/arch/arm64/boot/dts/qcom/pm6150.dtsi:34.1-10   DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-quackingstick-r0-lte.dtb\n  DTC     arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev0-boe.dtb\nLabel or path spmi_bus not found",
+      "revId": "f3d1faa4b49033b04fe7a7ccb523fc726c271237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

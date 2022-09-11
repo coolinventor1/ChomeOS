@@ -51,6 +51,29 @@
       "parentUuid": "5157d2d2_46c21f1f",
       "revId": "f3d1faa4b49033b04fe7a7ccb523fc726c271237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3488258_4388b8ed",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel360-wifi.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-09-11T22:28:41Z",
+      "side": 1,
+      "message": "This is included twice. Is it also a problem upstream?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "f3d1faa4b49033b04fe7a7ccb523fc726c271237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

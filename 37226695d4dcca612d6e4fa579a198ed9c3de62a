@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33da0a94_795eb359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-09-12T20:16:24Z",
+      "side": 1,
+      "message": "You also need the following patch\n4ee7ee530bc2b scsi: ufs: Fix livelock of ufshcd_clear_ua_wluns()",
+      "revId": "37226695d4dcca612d6e4fa579a198ed9c3de62a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

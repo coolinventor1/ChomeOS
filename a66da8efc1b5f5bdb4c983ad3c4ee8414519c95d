@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69445356_0057e737",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-09-12T20:27:09Z",
+      "side": 1,
+      "message": "also need the following in the patchset\n64180742605f7 scsi: ufs: Fix the SCSI abort handler",
+      "revId": "a66da8efc1b5f5bdb4c983ad3c4ee8414519c95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09a0ed8_ed641e4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-09-12T19:59:25Z",
+      "side": 1,
+      "message": "Do we really need this patch? Look like it is not really used?",
+      "revId": "a9c5302f057708bbb5e1b1c60763bfd1a0d26c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

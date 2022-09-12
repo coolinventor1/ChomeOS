@@ -212,6 +212,22 @@ static void mt8192_scp_irq_handler(struct mtk_scp *scp)
 	}
 }
 
+static void scp_optee_irq_handler(struct mtk_scp *scp)
+{
+	u32 scp_to_host;
+
+	scp_to_host = readl(scp->reg_base + MT8192_SCP2APMCU_IPC_SET);
+
+	if (scp_to_host & MT8192_SCP_IPC_INT_BIT) {
+		scp_ipi_handler(scp);
+		writel(MT8192_SCP_IPC_INT_BIT,
+		       scp->reg_base + MT8192_SCP2APMCU_IPC_CLR);
+	} else {
+		scp_wdt_handler(scp, scp_to_host);
+		scp_optee_wdt_clear(scp);
+	}
+}
+
 static irqreturn_t scp_irq_handler(int irq, void *priv)
 {
 	struct mtk_scp *scp = priv;
@@ -997,20 +1013,18 @@ static const struct mtk_scp_of_data mt8195_of_data = {
 	.scp_da_to_va = mt8192_scp_da_to_va,
 	.host_to_scp_reg = MT8192_GIPC_IN_SET,
 	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
-	.tee_soc_id = SCP_CORE0,
 };
 
 static const struct mtk_scp_of_data mt8195_optee_of_data = {
 	.scp_clk_get = mt8195_scp_clk_get,
 	.scp_before_load = scp_optee_before_load,
-	.scp_irq_handler = mt8192_scp_irq_handler,
+	.scp_irq_handler = scp_optee_irq_handler,
 	.scp_reset_assert = scp_optee_reset_assert,
 	.scp_reset_deassert = scp_optee_reset_deassert,
-	.scp_stop = mt8195_scp_stop,
+	.scp_stop = scp_optee_stop,
 	.scp_da_to_va = mt8192_scp_da_to_va,
 	.host_to_scp_reg = MT8192_GIPC_IN_SET,
 	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
-	.tee_soc_id = SCP_CORE0,
 };
 
 static const struct of_device_id mtk_scp_of_match[] = {

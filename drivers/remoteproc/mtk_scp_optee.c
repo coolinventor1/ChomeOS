@@ -35,14 +35,10 @@ enum scp_ta_cmd {
 	TA_CMD_SCP_BEFORE_LOAD,
 	TA_CMD_SCP_LOAD_FW,
 	TA_CMD_SCP_STOP,
-	TA_CMD_SCP_IPI_GET_REASON,
-	TA_CMD_SCP_IPI_GET_BUFFER,
-	TA_CMD_SCP_IPI_CLEAR,
-	TA_CMD_SCP_WDT_TIMEOUT_STATUS,
 	TA_CMD_SCP_WDT_CLEAR,
 };
 
-static int scp_optee_invoke_no_param(struct mtk_scp *scp, u32 cmd)
+static int scp_optee_invoke_command(struct mtk_scp *scp, u32 cmd)
 {
 	struct device *dev = scp->dev;
 	struct tee_ioctl_invoke_arg inv_arg;
@@ -77,31 +73,43 @@ static int scp_optee_invoke_no_param(struct mtk_scp *scp, u32 cmd)
 	return 0;
 }
 
-int scp_optee_load_fw(struct mtk_scp *scp)
-{
-	return scp_optee_invoke_no_param(scp, TA_CMD_SCP_LOAD_FW);
-}
-EXPORT_SYMBOL_GPL(scp_optee_load_fw);
-
-int scp_optee_before_load(struct mtk_scp *scp)
-{
-	scp_optee_invoke_no_param(scp, TA_CMD_SCP_BEFORE_LOAD);
-
-	return 0;
-}
-EXPORT_SYMBOL_GPL(scp_optee_before_load);
-
 void scp_optee_reset_assert(struct mtk_scp *scp)
 {
-	scp_optee_invoke_no_param(scp, TA_CMD_SCP_RESET_ASSERT);
+	scp_optee_invoke_command(scp, TA_CMD_SCP_RESET_ASSERT);
 }
 EXPORT_SYMBOL_GPL(scp_optee_reset_assert);
 
 void scp_optee_reset_deassert(struct mtk_scp *scp)
 {
-	scp_optee_invoke_no_param(scp, TA_CMD_SCP_RESET_DEASSERT);
+	scp_optee_invoke_command(scp, TA_CMD_SCP_RESET_DEASSERT);
 }
 EXPORT_SYMBOL_GPL(scp_optee_reset_deassert);
+
+int scp_optee_before_load(struct mtk_scp *scp)
+{
+	scp_optee_invoke_command(scp, TA_CMD_SCP_BEFORE_LOAD);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(scp_optee_before_load);
+
+int scp_optee_load_fw(struct mtk_scp *scp)
+{
+	return scp_optee_invoke_command(scp, TA_CMD_SCP_LOAD_FW);
+}
+EXPORT_SYMBOL_GPL(scp_optee_load_fw);
+
+void scp_optee_stop(struct mtk_scp *scp)
+{
+	scp_optee_invoke_command(scp, TA_CMD_SCP_STOP);
+}
+EXPORT_SYMBOL_GPL(scp_optee_stop);
+
+void scp_optee_wdt_clear(struct mtk_scp *scp)
+{
+	scp_optee_invoke_command(scp, TA_CMD_SCP_WDT_CLEAR);
+}
+EXPORT_SYMBOL_GPL(scp_optee_wdt_clear);
 
 static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
 {

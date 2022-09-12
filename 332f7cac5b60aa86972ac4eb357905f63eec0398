@@ -16,6 +16,24 @@
       "message": "Bjorn already landed this (!), so please change to FROMGIT.",
       "revId": "332f7cac5b60aa86972ac4eb357905f63eec0398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "defae13b_7ea334da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2022-09-12T05:31:40Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "99b77169_2d9980f7",
+      "revId": "332f7cac5b60aa86972ac4eb357905f63eec0398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

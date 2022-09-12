@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372ffc88_989febcd",
+        "filename": "drivers/virtio/virtio_pm_coordinated.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1527824
+      },
+      "writtenOn": "2022-09-12T16:25:18Z",
+      "side": 1,
+      "message": "Should be now renamed to VIRTIO_PIPE_PM_COORDINATED_OPS? (Same for VIRTIO_PIPE_PCI_PM_FLAG_CAN_WAKEUP etc.)",
+      "range": {
+        "startLine": 85,
+        "startChar": 51,
+        "endLine": 85,
+        "endChar": 85
+      },
+      "revId": "ccbe0f0ea65a2f953fd3bfe69ebe87d5570a24e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

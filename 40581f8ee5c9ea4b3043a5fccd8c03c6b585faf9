@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d32b747d_25e43fc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-09-12T20:35:28Z",
+      "side": 1,
+      "message": "Please also port\n2ae57c995003a scsi: ufs: core: Drop loglevel of WriteBoost message",
+      "revId": "40581f8ee5c9ea4b3043a5fccd8c03c6b585faf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

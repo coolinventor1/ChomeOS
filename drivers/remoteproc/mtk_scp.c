@@ -216,12 +216,12 @@ static void scp_optee_irq_handler(struct mtk_scp *scp)
 {
 	u32 scp_to_host;
 
-	scp_to_host = readl(scp->reg_base + MT8192_SCP2APMCU_IPC_SET);
+	scp_to_host = readl(scp->reg_base + MT8195_MBOX0_OUT_SET);
 
 	if (scp_to_host & MT8192_SCP_IPC_INT_BIT) {
 		scp_ipi_handler(scp);
 		writel(MT8192_SCP_IPC_INT_BIT,
-		       scp->reg_base + MT8192_SCP2APMCU_IPC_CLR);
+		       scp->reg_base + MT8195_MBOX0_OUT_CLR);
 	} else {
 		scp_wdt_handler(scp, scp_to_host);
 		scp_optee_wdt_clear(scp);
@@ -1023,7 +1023,7 @@ static const struct mtk_scp_of_data mt8195_optee_of_data = {
 	.scp_reset_deassert = scp_optee_reset_deassert,
 	.scp_stop = scp_optee_stop,
 	.scp_da_to_va = mt8192_scp_da_to_va,
-	.host_to_scp_reg = MT8192_GIPC_IN_SET,
+	.host_to_scp_reg = MT8195_MBOX0_IN_SET,
 	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
 };
 

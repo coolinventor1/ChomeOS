@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ea5685_6bfd4293",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2022-09-13T10:12:53Z",
+      "side": 1,
+      "message": "Hi team, cherry picked from the maintainer\u0027s tree. Had a hiccup while testing with M102 flashed DUT, and it\u0027s all good now. (more versions to go!)",
+      "revId": "87340b7533569533ad2a8d1590042c852d1c814b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

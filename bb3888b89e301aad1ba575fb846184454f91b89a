@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04db7d6_0729ea6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-13T06:51:51Z",
+      "side": 1,
+      "message": "Didn\u0027t do a full review, but a quick look at Sean-bot complaint makes me believe it can be ignored. It\u0027s just getting confused.",
+      "revId": "bb3888b89e301aad1ba575fb846184454f91b89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

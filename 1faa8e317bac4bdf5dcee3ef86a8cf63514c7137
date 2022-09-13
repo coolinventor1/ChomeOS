@@ -33,6 +33,23 @@
       "message": "Oh, that\u0027s a cherry-pick. Never mind my previous comment.",
       "revId": "1faa8e317bac4bdf5dcee3ef86a8cf63514c7137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b1fd9f_c1686e9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186570
+      },
+      "writtenOn": "2022-09-13T03:06:59Z",
+      "side": 1,
+      "message": "Hi senozhatsky@,\n\nThank you so much for your quickly revieww, can you help set status to review+2 and CQ+2 ?\n",
+      "revId": "1faa8e317bac4bdf5dcee3ef86a8cf63514c7137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -956,13 +956,18 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	if (irq < 0) {
 		dev_warn(sp->dev, "IRQ not available.");
 	} else {
-		ret = devm_request_irq(sp->dev, irq, mtk_nor_irq_handler, 0,
-				       pdev->name, sp);
-		if (ret < 0) {
-			dev_warn(sp->dev, "failed to request IRQ.");
+		if (1) {
+			pr_err("%s, %d, force to set has_irq as false\n", __func__, __LINE__);
+			sp->has_irq = false;
 		} else {
-			init_completion(&sp->op_done);
-			sp->has_irq = true;
+			ret = devm_request_irq(sp->dev, irq, mtk_nor_irq_handler, 0,
+					       pdev->name, sp);
+			if (ret < 0) {
+				dev_warn(sp->dev, "failed to request IRQ.");
+			} else {
+				init_completion(&sp->op_done);
+				sp->has_irq = true;
+			}
 		}
 	}
 

@@ -50,6 +50,24 @@
       "message": "Hi senozhatsky@,\n\nThank you so much for your quickly revieww, can you help set status to review+2 and CQ+2 ?\n",
       "revId": "1faa8e317bac4bdf5dcee3ef86a8cf63514c7137",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df232d5_00e73965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-09-13T04:37:16Z",
+      "side": 1,
+      "message": "Alex, I cannot +2 this CL. Only factory branch owner can do it.",
+      "parentUuid": "61b1fd9f_c1686e9b",
+      "revId": "1faa8e317bac4bdf5dcee3ef86a8cf63514c7137",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bac00f7_27fefadb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-13T12:32:58Z",
+      "side": 1,
+      "message": "Right. Well, not \"chumped\", the CQ just doesn\u0027t compile test on the factory branch and the \"Verified\" bit was set even though the CL wasn\u0027t really verified. In any case, it\u0027s resolved. ;-)",
+      "parentUuid": "a390b964_1a121a7d",
+      "revId": "f3d1faa4b49033b04fe7a7ccb523fc726c271237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3488258_4388b8ed",

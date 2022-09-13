@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7c8bac_7e45730d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-13T06:44:24Z",
+      "side": 1,
+      "message": "Happy with deltas between patch set #1 and #2. I guess the needed patch must have landed in the meantime.",
+      "revId": "7cee297ff8375410bb68ffd4cf68861e05d7e0a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

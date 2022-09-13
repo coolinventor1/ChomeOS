@@ -16,6 +16,23 @@
       "message": "David, are you OK with this?",
       "revId": "54421eaa29a45a45d5db2fa59bdcbf0017a1a7a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ba386a_8632c2a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2022-09-13T17:12:10Z",
+      "side": 1,
+      "message": "I\u0027d rather not land this change at this time\n\nMy understanding is that this is catching kernel bugs where calls made by userspace programs result in hangs.  The panic should bring down the VM and at least push the user to restarting instead of staying in a broken state.\n\nIf you need this a temporary WAR for bringup, I suggest doing a \"sysctl kernel.hung_task_panic\u003d0\" during the device specific startup.",
+      "revId": "54421eaa29a45a45d5db2fa59bdcbf0017a1a7a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9414b7_be732079",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kingler.dtsi",
+        "patchSetId": 194
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-09-13T10:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab40ca7f_7a766f47",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "e33889a8810c5a34d383d07c98857a2c6cfae1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a1433d1_741bdf9b",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade6a833_bae99a53",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kingler.dtsi",
+        "patchSetId": 194
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-09-13T10:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a1433d1_741bdf9b",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "e33889a8810c5a34d383d07c98857a2c6cfae1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa381d5c_16c70d25",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-13T06:26:18Z",
       "side": 1,
       "message": "this can be moved to corsola.dts, and the kingler/krabby will config their own typec_port0/1#remote-endpoint",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 8
+      },
+      "revId": "e33889a8810c5a34d383d07c98857a2c6cfae1c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d6f221_ee1e7956",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kingler.dtsi",
+        "patchSetId": 194
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-09-13T10:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa381d5c_16c70d25",
       "range": {
         "startLine": 29,
         "startChar": 1,

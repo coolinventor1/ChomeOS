@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a390b964_1a121a7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-09-13T10:33:05Z",
+      "side": 1,
+      "message": "Factory chumped but resolved!",
+      "parentUuid": "9acffeb8_466dfdae",
+      "revId": "f3d1faa4b49033b04fe7a7ccb523fc726c271237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3488258_4388b8ed",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "No because on chromeos-5.15 and upstream there isn\u0027t an include for sc7180-trogdor.dtsi in sc7180-trogdor-pazquel.dtsi",
       "parentUuid": "f3488258_4388b8ed",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "f3d1faa4b49033b04fe7a7ccb523fc726c271237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28cff878_0757836d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel360-wifi.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-09-13T10:33:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0df3c022_a0ea1741",
       "range": {
         "startLine": 10,
         "startChar": 0,

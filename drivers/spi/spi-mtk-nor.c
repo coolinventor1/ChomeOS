@@ -428,7 +428,7 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 
 	if (sp->has_irq) {
 		if (!wait_for_completion_timeout(&sp->op_done,
-						 (delay + 1) * 100))
+						 (delay + 1) * 100) + 5000000)
 			ret = -ETIMEDOUT;
 	} else {
 		ret = readl_poll_timeout(sp->base + MTK_NOR_REG_DMA_CTL, reg,
@@ -439,6 +439,7 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 	if (ret < 0) {
 		debug_timeout = 1;
 		dev_err(sp->dev, "dma read timeout.\n");
+		pr_err("length:%d, delay:%d\n", length, delay);
 		print_nor_initial_register(sp);
 		pr_err("stop in here(%d), set 0x11000060 as 0x1F to continue...\n", __LINE__);
 	}

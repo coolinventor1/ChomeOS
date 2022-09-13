@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5bf957_c6f7c6fa",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-kingler.dtsi",
+        "patchSetId": 195
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-13T07:26:56Z",
+      "side": 1,
+      "message": "extra new line.\n\nSame on krabby, steelix",
+      "revId": "553e6c461ebe9c692a13e7fe68845c15dbb3e218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

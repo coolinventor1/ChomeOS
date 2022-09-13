@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "557c9e04_45a8e834",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-13T06:46:05Z",
+      "side": 1,
+      "message": "I didn\u0027t do a full review, but I\u0027m happy with the deltas between patch set #1 and #2 where this is now a clean pick. I guess it\u0027s a good thing I noticed because in the meantime the relevant patch _did_ land and I think it would have caused problems (assuming my analysis was correct). ;-)",
+      "revId": "b2ad32d047835d70ced80396728017e07535d3e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

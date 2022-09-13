@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9185541f_027be310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-09-13T05:20:39Z",
+      "side": 1,
+      "message": "This patch has public review.\nCould you merget it?\n\n[v3,05/15] wifi: ath11k: fix a possible dead lock caused by ab-\u003ebase_lock\nhttps://patchwork.kernel.org/project/linux-wireless/patch/20220913051518.23051-6-\nquic_wgong@quicinc.com/",
+      "revId": "0b03619ce16bd6f6a70648123d5bfdbccf8eeaa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

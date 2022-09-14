@@ -16,6 +16,23 @@
       "message": "Pending testing if we need this for villager-r1 audio or herobrine-p1 audio.",
       "revId": "3f6e7a85b177b75210df96c175ad0522edfafbc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b1b030_d1347bf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-09-14T19:43:13Z",
+      "side": 1,
+      "message": "it would be nice if we didn\u0027t need a CHROMIUM patch, however there is still some issue with the FROMGIT clock stuff (b/218613705#comment33), so for now it\u0027s better than the previous larger CHROMIUM patch",
+      "revId": "3f6e7a85b177b75210df96c175ad0522edfafbc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

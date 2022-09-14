@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2785deac_e588f223",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-09-14T10:35:12Z",
+      "side": 1,
+      "message": "For some reason three lines were missing on gerrit version, I apologize. Now it looks Ok. Also removed two compile warnings.",
+      "revId": "58ac995f3dfe661459f82057b0d2b67db92c077a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

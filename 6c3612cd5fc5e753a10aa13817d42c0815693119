@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b0bce8_cdac19f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-09-14T19:36:34Z",
+      "side": 1,
+      "message": "I suppose you confirmed that audio still works on one of boards.\n\nWould be nice to at least say something like \"audio still works on ${BOARD}\" or \"audio playback and capture still works on ${BOARD}\"\n\nApplicable to all patches",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "6c3612cd5fc5e753a10aa13817d42c0815693119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

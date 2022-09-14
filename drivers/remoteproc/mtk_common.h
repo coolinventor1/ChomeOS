@@ -129,6 +129,7 @@ struct mtk_scp {
 
 	struct rproc_subdev *rpmsg_subdev;
 
+	bool enable_optee;
 	struct tee_context *tee_ctx;
 	u32 tee_session;
 };
@@ -158,4 +159,11 @@ int scp_optee_before_load(struct mtk_scp *scp);
 int scp_optee_load_fw(struct mtk_scp *scp);
 void scp_optee_stop(struct mtk_scp *scp);
 void scp_optee_wdt_clear(struct mtk_scp *scp);
+
+
+enum scp_elf_section {
+	SCP_ELF_SECTION_IPI_BUFFER,
+	SCP_ELF_SECTION_DRAM,
+};
+int scp_optee_elf_addr_get(struct mtk_scp *scp, enum scp_elf_section section, void **offset);
 #endif

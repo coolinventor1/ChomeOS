@@ -36,6 +36,7 @@ enum scp_ta_cmd {
 	TA_CMD_SCP_LOAD_FW,
 	TA_CMD_SCP_STOP,
 	TA_CMD_SCP_WDT_CLEAR,
+	TA_CMD_SCP_ELF_ADDR_GET,
 };
 
 static int scp_optee_invoke_command(struct mtk_scp *scp, u32 cmd)
@@ -111,6 +112,50 @@ void scp_optee_wdt_clear(struct mtk_scp *scp)
 }
 EXPORT_SYMBOL_GPL(scp_optee_wdt_clear);
 
+static int scp_optee_invoke_command_get(struct mtk_scp *scp, u32 cmd, u32 section, void **addr)
+{
+	struct device *dev = scp->dev;
+	struct tee_ioctl_invoke_arg inv_arg;
+	struct tee_param param[4];
+	int ret = 0;
+
+	if (IS_ERR(scp->tee_ctx)) {
+		dev_err(dev, "INVALID tee ctx\n");
+		return -ENODEV;
+	}
+
+	memset(&inv_arg, 0, sizeof(inv_arg));
+	memset(&param, 0, sizeof(param));
+
+	inv_arg.func = cmd;
+	inv_arg.session = scp->tee_session;
+	inv_arg.num_params = 4;
+
+	/* Fill invoke cmd params */
+	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INOUT;
+	param[0].u.value.a = scp->data->tee_soc_id;
+	param[0].u.value.b = section;
+
+	dev_err(dev, "ctx %x(%d)\n", scp->tee_ctx, scp->tee_ctx);
+	dev_err(dev, "cmd %d input %x\n", cmd, param[0].u.value.a);
+
+	ret = tee_client_invoke_func(scp->tee_ctx, &inv_arg, param);
+	if ((ret < 0) || (inv_arg.ret != 0)) {
+		dev_err(dev, "invoke err: %x\n", inv_arg.ret);
+		return -EINVAL;
+	}
+
+	*addr = (void *)param[0].u.value.a;
+
+	return 0;
+}
+
+int scp_optee_elf_addr_get(struct mtk_scp *scp, enum scp_elf_section section, void **offset)
+{
+	return scp_optee_invoke_command_get(scp, TA_CMD_SCP_ELF_ADDR_GET, section, offset);
+}
+EXPORT_SYMBOL_GPL(scp_optee_elf_addr_get);
+
 static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
 {
 	return ver->impl_id == TEE_IMPL_ID_OPTEE;
@@ -155,10 +200,12 @@ void scp_optee_close(struct mtk_scp *scp)
 {
 	struct device *dev = scp->dev;
 
-	tee_client_close_session(scp->tee_ctx, scp->tee_session);
-	tee_client_close_context(scp->tee_ctx);
+	if (scp->enable_optee) {
+		tee_client_close_session(scp->tee_ctx, scp->tee_session);
+		tee_client_close_context(scp->tee_ctx);
 
-	dev_err(dev, "%s %d\n", __func__, __LINE__);
+		dev_err(dev, "%s %d\n", __func__, __LINE__);
+	}
 }
 EXPORT_SYMBOL_GPL(scp_optee_close);
 

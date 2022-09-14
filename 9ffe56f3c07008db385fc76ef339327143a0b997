@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a184c04_17bc358d",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 8713,
+      "author": {
+        "id": 1000799
+      },
+      "writtenOn": "2022-09-14T06:55:04Z",
+      "side": 1,
+      "message": "This is the root for our confusions.\nIf we follow how other MGMT_SCO_CODEC_* are doing, here should be:\n```\nrc-\u003ecodec \u003d cp-\u003ecodecs[i];  // 0x03 for MSBC_TRANSPARENT\n```\nso that user space code can scan through codec list by those MGMT_SCO_CODEC_* constants instead of the coding format defined in BT assigned numbers.",
+      "revId": "9ffe56f3c07008db385fc76ef339327143a0b997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

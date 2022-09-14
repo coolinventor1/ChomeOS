@@ -169,6 +169,7 @@ __uc_fw_auto_select(struct drm_i915_private *i915, struct intel_uc_fw *uc_fw)
 	u32 fw_count;
 	u8 rev = INTEL_REVID(i915);
 	int i;
+	bool found;
 
 	/*
 	 * The only difference between the ADL GuC FWs is the HWConfig support.
@@ -183,6 +184,7 @@ __uc_fw_auto_select(struct drm_i915_private *i915, struct intel_uc_fw *uc_fw)
 	fw_blobs = blobs_all[uc_fw->type].blobs;
 	fw_count = blobs_all[uc_fw->type].count;
 
+	found = false;
 	for (i = 0; i < fw_count && p <= fw_blobs[i].p; i++) {
 		if (p == fw_blobs[i].p && rev >= fw_blobs[i].rev) {
 			const struct uc_fw_blob *blob = &fw_blobs[i].blob;
@@ -194,6 +196,7 @@ __uc_fw_auto_select(struct drm_i915_private *i915, struct intel_uc_fw *uc_fw)
 		}
 	}
 
+<<<<<<< HEAD   (5e82e9 FROMLIST: drm/bridge: it6505: handle HDCP request)
 	if (uc_fw->type == INTEL_UC_FW_TYPE_GUC) {
 		const struct uc_fw_platform_requirement *blobs = blobs_guc_fallback;
 		u32 count = ARRAY_SIZE(blobs_guc_fallback);
@@ -208,6 +211,19 @@ __uc_fw_auto_select(struct drm_i915_private *i915, struct intel_uc_fw *uc_fw)
 				break;
 			}
 		}
+=======
+		uc_fw->file_selected.path = blob->path;
+		uc_fw->file_wanted.path = blob->path;
+		uc_fw->file_wanted.major_ver = blob->major;
+		uc_fw->file_wanted.minor_ver = blob->minor;
+		found = true;
+		break;
+>>>>>>> CHANGE (7ce5e5 UPSTREAM: drm/i915/uc: Fix issues with overriding firmware f)
+	}
+
+	if (!found && uc_fw->file_selected.path) {
+		/* Failed to find a match for the last attempt?! */
+		uc_fw->file_selected.path = NULL;
 	}
 
 	/* make sure the list is ordered as expected */
@@ -226,7 +242,57 @@ __uc_fw_auto_select(struct drm_i915_private *i915, struct intel_uc_fw *uc_fw)
 				intel_platform_name(fw_blobs[i].p),
 				fw_blobs[i].rev);
 
+<<<<<<< HEAD   (5e82e9 FROMLIST: drm/bridge: it6505: handle HDCP request)
 			uc_fw->path = NULL;
+=======
+			/* Next major version is good: */
+			if (fw_blobs[i].blob.major < fw_blobs[i - 1].blob.major)
+				continue;
+
+			/* New must be before legacy: */
+			if (!fw_blobs[i].blob.legacy && fw_blobs[i - 1].blob.legacy)
+				goto bad;
+
+			/* New to legacy also means 0.0 to X.Y (HuC), or X.0 to X.Y (GuC) */
+			if (fw_blobs[i].blob.legacy && !fw_blobs[i - 1].blob.legacy) {
+				if (!fw_blobs[i - 1].blob.major)
+					continue;
+
+				if (fw_blobs[i].blob.major == fw_blobs[i - 1].blob.major)
+					continue;
+			}
+
+			/* Major versions must be in order: */
+			if (fw_blobs[i].blob.major != fw_blobs[i - 1].blob.major)
+				goto bad;
+
+			/* Next minor version is good: */
+			if (fw_blobs[i].blob.minor < fw_blobs[i - 1].blob.minor)
+				continue;
+
+			/* Minor versions must be in order: */
+			if (fw_blobs[i].blob.minor != fw_blobs[i - 1].blob.minor)
+				goto bad;
+
+			/* Patch versions must be in order: */
+			if (fw_blobs[i].blob.patch <= fw_blobs[i - 1].blob.patch)
+				continue;
+
+bad:
+			drm_err(&i915->drm, "Invalid FW blob order: %s r%u %s%d.%d.%d comes before %s r%u %s%d.%d.%d\n",
+				intel_platform_name(fw_blobs[i - 1].p), fw_blobs[i - 1].rev,
+				fw_blobs[i - 1].blob.legacy ? "L" : "v",
+				fw_blobs[i - 1].blob.major,
+				fw_blobs[i - 1].blob.minor,
+				fw_blobs[i - 1].blob.patch,
+				intel_platform_name(fw_blobs[i].p), fw_blobs[i].rev,
+				fw_blobs[i].blob.legacy ? "L" : "v",
+				fw_blobs[i].blob.major,
+				fw_blobs[i].blob.minor,
+				fw_blobs[i].blob.patch);
+
+			uc_fw->file_selected.path = NULL;
+>>>>>>> CHANGE (7ce5e5 UPSTREAM: drm/i915/uc: Fix issues with overriding firmware f)
 		}
 	}
 }
@@ -437,6 +503,7 @@ int intel_uc_fw_fetch(struct intel_uc_fw *uc_fw)
 	__force_fw_fetch_failures(uc_fw, -EINVAL);
 	__force_fw_fetch_failures(uc_fw, -ESTALE);
 
+<<<<<<< HEAD   (5e82e9 FROMLIST: drm/bridge: it6505: handle HDCP request)
 	err = firmware_request_nowarn(&fw, uc_fw->path, dev);
 	if (err && !intel_uc_fw_is_overridden(uc_fw) && uc_fw->fallback.path) {
 		err = firmware_request_nowarn(&fw, uc_fw->fallback.path, dev);
@@ -449,10 +516,35 @@ int intel_uc_fw_fetch(struct intel_uc_fw *uc_fw)
 			drm_info(&i915->drm,
 				 "Consider updating your linux-firmware pkg or downloading from %s\n",
 				 INTEL_UC_FIRMWARE_URL);
+=======
+	err = firmware_request_nowarn(&fw, uc_fw->file_selected.path, dev);
+	memcpy(&file_ideal, &uc_fw->file_wanted, sizeof(file_ideal));
 
+	/* Any error is terminal if overriding. Don't bother searching for older versions */
+	if (err && intel_uc_fw_is_overridden(uc_fw))
+		goto fail;
+>>>>>>> CHANGE (7ce5e5 UPSTREAM: drm/i915/uc: Fix issues with overriding firmware f)
+
+<<<<<<< HEAD   (5e82e9 FROMLIST: drm/bridge: it6505: handle HDCP request)
 			uc_fw->path = uc_fw->fallback.path;
 			uc_fw->major_ver_wanted = uc_fw->fallback.major_ver;
 			uc_fw->minor_ver_wanted = uc_fw->fallback.minor_ver;
+=======
+	while (err == -ENOENT) {
+		old_ver = true;
+
+		__uc_fw_auto_select(i915, uc_fw);
+		if (!uc_fw->file_selected.path) {
+			/*
+			 * No more options! But set the path back to something
+			 * valid just in case it gets dereferenced.
+			 */
+			uc_fw->file_selected.path = file_ideal.path;
+
+			/* Also, preserve the version that was really wanted */
+			memcpy(&uc_fw->file_wanted, &file_ideal, sizeof(uc_fw->file_wanted));
+			break;
+>>>>>>> CHANGE (7ce5e5 UPSTREAM: drm/i915/uc: Fix issues with overriding firmware f)
 		}
 	}
 	if (err)

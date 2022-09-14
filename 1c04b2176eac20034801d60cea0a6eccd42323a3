@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8de329_95d0bc69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2022-09-14T07:52:05Z",
+      "side": 1,
+      "message": "Hi team, this is tested on physical brya DUT instead of VM. Please take your time, and thanks in advance!",
+      "revId": "1c04b2176eac20034801d60cea0a6eccd42323a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

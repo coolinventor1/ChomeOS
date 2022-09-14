@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592e5c2b_d65bbde7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-09-14T09:47:21Z",
+      "side": 1,
+      "message": "I would propose to apply this CL only after all code for i2c-arbitration on skyrim is in place. The reason is that with old code working on guybrush, we will end up with non-functional code new SoCs.",
+      "revId": "1df039619257db1dac4f4194dce04bfa2120faa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

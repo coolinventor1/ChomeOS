@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dcf9324b_fd0786b2",
+        "filename": "drivers/media/virtio/trace.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-09-14T03:05:06Z",
+      "side": 1,
+      "message": "SGTM!",
+      "parentUuid": "27199d3b_a8703e8e",
+      "revId": "a7c1596470e55cb4a6f4d5e2449639bc5edc8a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8a73eb90_03aa95f5",
         "filename": "drivers/media/virtio/trace.h",
         "patchSetId": 1

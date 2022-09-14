@@ -22,6 +22,7 @@
 
 #define MAX_CODE_SIZE 0x500000
 #define SECTION_NAME_IPI_BUFFER ".ipi_buffer"
+#define SECTION_NAME_DRAM ".image.RW.dram"
 
 /**
  * scp_get() - get a reference to SCP.
@@ -121,27 +122,55 @@ static void scp_ipi_handler(struct mtk_scp *scp)
 
 static int scp_elf_read_ipi_buf_addr(struct mtk_scp *scp,
 				     const struct firmware *fw,
+				     const char *section_name,
 				     size_t *offset);
 
 static int scp_ipi_init(struct mtk_scp *scp, const struct firmware *fw)
 {
 	int ret;
 	size_t offset;
+	void *base = scp->sram_base;
 
-	/* read the ipi buf addr from FW itself first */
-	ret = scp_elf_read_ipi_buf_addr(scp, fw, &offset);
+	dev_err(scp->dev, "%s %d\n", __func__, __LINE__);
+
+	if (scp->enable_optee)
+		ret = scp_optee_elf_addr_get(scp, SCP_ELF_SECTION_IPI_BUFFER, (void *)&offset);
+	else
+		/* read the ipi buf addr from FW itself first */
+		ret = scp_elf_read_ipi_buf_addr(scp, fw, SECTION_NAME_IPI_BUFFER, &offset);
+
+	dev_err(scp->dev, "%s %d ret %d offset %x\n", __func__, __LINE__, ret, offset);
 	if (ret) {
 		/* use default ipi buf addr if the FW doesn't have it */
 		offset = scp->data->ipi_buf_offset;
 		if (!offset)
 			return ret;
 	}
+
+	if (offset > scp->sram_size) {
+		size_t dram_base;
+
+		if (scp->enable_optee)
+			ret = scp_optee_elf_addr_get(scp, SCP_ELF_SECTION_DRAM, (void *)&dram_base);
+		else
+			ret = scp_elf_read_ipi_buf_addr(scp, fw, SECTION_NAME_DRAM, &dram_base);
+
+		if (ret) {
+			dev_err(scp->dev, "failed to retrieve DRAM section\n");
+			return ret;
+		}
+		dev_err(scp->dev, "DRAM section base %#x\n", dram_base);
+
+		base = scp->cpu_addr;
+		offset = offset - dram_base;
+	}
+
 	dev_info(scp->dev, "IPI buf addr %#010zx\n", offset);
 
 	scp->recv_buf = (struct mtk_share_obj __iomem *)
-			(scp->sram_base + offset);
+			(base + offset);
 	scp->send_buf = (struct mtk_share_obj __iomem *)
-			(scp->sram_base + offset + sizeof(*scp->recv_buf));
+			(base + offset + sizeof(*scp->recv_buf));
 	memset_io(scp->recv_buf, 0, sizeof(*scp->recv_buf));
 	memset_io(scp->send_buf, 0, sizeof(*scp->send_buf));
 
@@ -306,6 +335,7 @@ static int scp_elf_load_segments(struct rproc *rproc, const struct firmware *fw)
 
 static int scp_elf_read_ipi_buf_addr(struct mtk_scp *scp,
 				     const struct firmware *fw,
+				     const char *section_name,
 				     size_t *offset)
 {
 	struct elf32_hdr *ehdr;
@@ -321,7 +351,7 @@ static int scp_elf_read_ipi_buf_addr(struct mtk_scp *scp,
 
 	for (i = 0; i < ehdr->e_shnum; i++, shdr++) {
 		if (strcmp(strtab + shdr->sh_name,
-			   SECTION_NAME_IPI_BUFFER) == 0) {
+			   section_name) == 0) {
 			*offset = shdr->sh_addr;
 			return 0;
 		}
@@ -907,10 +937,17 @@ static int scp_probe(struct platform_device *pdev)
 	init_waitqueue_head(&scp->run.wq);
 	init_waitqueue_head(&scp->ack_wq);
 
-	ret = scp_optee_open(scp);
-	if (ret) {
-		dev_err(dev, "Failed to open OP-TEE\n");
-		/* goto release_ipi_reg; */
+	if (of_device_is_compatible(scp->dev->of_node, "mediatek,mt8195-scp-optee"))
+		scp->enable_optee = 1;
+	else
+		scp->enable_optee = 0;
+
+	if (scp->enable_optee) {
+		ret = scp_optee_open(scp);
+		if (ret) {
+			dev_err(dev, "Failed to open OP-TEE\n");
+			goto release_ipi_reg;
+		}
 	}
 
 	scp_add_rpmsg_subdev(scp);
@@ -932,8 +969,8 @@ static int scp_probe(struct platform_device *pdev)
 
 remove_subdev:
 	scp_remove_rpmsg_subdev(scp);
-	scp_optee_open(scp);
-/* release_ipi_reg: */
+	scp_optee_close(scp);
+release_ipi_reg:
 	scp_ipi_unregister(scp, SCP_IPI_INIT);
 release_dev_mem:
 	scp_unmap_memory_region(scp);

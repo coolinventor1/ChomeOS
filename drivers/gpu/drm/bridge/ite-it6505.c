@@ -17,6 +17,9 @@
 #include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
 #include <linux/types.h>
+#include <linux/usb/typec.h>
+#include <linux/usb/typec_dp.h>
+#include <linux/usb/typec_mux.h>
 #include <linux/wait.h>
 
 #include <crypto/hash.h>
@@ -308,6 +311,7 @@
 #define HDCP_SHA1_FIFO_LEN (MAX_HDCP_DOWN_STREAM_COUNT * 5 + 10)
 #define DEFAULT_PWR_ON 0
 #define DEFAULT_DRV_HOLD 0
+#define NUMBER_OF_PORT 2
 
 #define AUDIO_SELECT I2S
 #define AUDIO_TYPE LPCM
@@ -402,6 +406,15 @@ struct debugfs_entries {
 	const struct file_operations *fops;
 };
 
+struct it6505;
+
+struct port_data {
+	bool dp_connected;
+	struct typec_mux_dev *typec_mux;
+	struct it6505 *ctx;
+	const char *name;
+};
+
 struct it6505 {
 	struct drm_dp_aux aux;
 	struct drm_bridge bridge;
@@ -455,6 +468,7 @@ struct it6505 {
 	struct delayed_work delayed_audio;
 	struct it6505_audio_data audio;
 	struct dentry *debugfs;
+	struct port_data typec_ports[NUMBER_OF_PORT];
 
 	/* it6505 driver hold option */
 	bool enable_drv_hold;
@@ -2494,7 +2508,11 @@ static irqreturn_t it6505_int_threaded_handler(int unused, void *data)
 	};
 	int int_status[3], i;
 
-	msleep(100);
+	/*
+	 * Add a short sleep to make sure extcon_work or it6505_typec_mux_set is
+	 * triggered before handling the interrupts.
+	 */
+	msleep(200);
 	mutex_lock(&it6505->extcon_lock);
 
 	if (it6505->enable_drv_hold || !it6505->powered)
@@ -3165,6 +3183,130 @@ static int it6505_init_pdata(struct it6505 *it6505)
 	return 0;
 }
 
+static void it6505_typec_ports_update(struct it6505 *it6505)
+{
+	struct device *dev = &it6505->client->dev;
+
+	usleep_range(3000, 4000);
+
+	if (it6505->typec_ports[0].dp_connected && it6505->typec_ports[1].dp_connected)
+		/* Both ports available, do nothing to retain the current one. */
+		return;
+	else if (it6505->typec_ports[0].dp_connected)
+		it6505->lane_swap = false;
+	else if (it6505->typec_ports[1].dp_connected)
+		it6505->lane_swap = true;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "lane_swap: %d", it6505->lane_swap);
+	usleep_range(3000, 4000);
+}
+
+static int it6505_typec_mux_set(struct typec_mux_dev *mux,
+				struct typec_mux_state *state)
+{
+	struct port_data *data = typec_mux_get_drvdata(mux);
+	struct it6505 *it6505 = data->ctx;
+	struct device *dev = &it6505->client->dev;
+	bool old_dp_connected = it6505->typec_ports[0].dp_connected ||
+			  it6505->typec_ports[1].dp_connected;
+	bool new_dp_connected;
+
+	mutex_lock(&it6505->extcon_lock);
+	data->dp_connected = (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
+			      state->alt->mode == USB_TYPEC_DP_MODE);
+	DRM_DEV_DEBUG_DRIVER(dev, "start usb mux %s set, state: %d",
+			     data->name, data->dp_connected);
+	new_dp_connected = it6505->typec_ports[0].dp_connected ||
+			   it6505->typec_ports[1].dp_connected;
+
+	if (it6505->enable_drv_hold) {
+		DRM_DEV_DEBUG_DRIVER(dev, "enable driver hold");
+		goto unlock;
+	}
+
+	it6505_typec_ports_update(it6505);
+
+	if (!old_dp_connected && new_dp_connected)
+		pm_runtime_get_sync(dev);
+
+	if (old_dp_connected && !new_dp_connected) {
+		pm_runtime_put_sync(dev);
+		if (it6505->bridge.dev)
+			drm_helper_hpd_irq_event(it6505->bridge.dev);
+		memset(it6505->dpcd, 0, sizeof(it6505->dpcd));
+	}
+
+unlock:
+	mutex_unlock(&it6505->extcon_lock);
+	return 0;
+}
+
+static int it6505_register_typec_switches(struct device *dev,
+					  struct it6505 *it6505)
+{
+	struct typec_mux_desc mux_desc = { };
+	struct fwnode_handle *fwnode;
+	struct port_data *port_data;
+	u8 port_num = 0;
+	int ret, i;
+	bool match;
+
+	device_for_each_child_node(dev, fwnode) {
+		match = fwnode_property_present(fwnode, "reg");
+
+		if (!match)
+			continue;
+
+		if (port_num >= NUMBER_OF_PORT)
+			break;
+
+		port_data = it6505->typec_ports + port_num;
+		port_data->name = fwnode_get_name(fwnode);
+		port_data->ctx = it6505;
+		mux_desc.fwnode = fwnode;
+		mux_desc.drvdata = port_data;
+		mux_desc.name = port_data->name;
+		mux_desc.set = it6505_typec_mux_set;
+		port_data->typec_mux = typec_mux_register(dev, &mux_desc);
+
+		if (IS_ERR(port_data->typec_mux)) {
+			ret = PTR_ERR(port_data->typec_mux);
+			DRM_DEV_ERROR(dev,
+				      "mux register for port %d failed: %d",
+				      port_num, ret);
+			break;
+		}
+
+		DRM_DEV_DEBUG_DRIVER(dev, "find port %d: %s",
+				     port_num, mux_desc.name);
+		port_num++;
+	}
+
+	if (port_num != NUMBER_OF_PORT) {
+		DRM_DEV_ERROR(dev, "%d ports, not %d ports!, check dts",
+			      port_num, NUMBER_OF_PORT);
+
+		for (i = 0; i < port_num; i++) {
+			typec_mux_unregister(it6505->typec_ports[i].typec_mux);
+			it6505->typec_ports[i].typec_mux = NULL;
+			DRM_DEV_DEBUG_DRIVER(dev, "unregister port %d", i);
+		}
+
+		return -ENODEV;
+	}
+
+	return 0;
+}
+
+static void it6505_unregister_typec_switches(struct it6505 *it6505)
+{
+	int i;
+
+	for (i = 0; i < NUMBER_OF_PORT; i++)
+		typec_mux_unregister(it6505->typec_ports[i].typec_mux);
+}
+
+
 static void it6505_parse_dt(struct it6505 *it6505)
 {
 	struct device *dev = &it6505->client->dev;
@@ -3393,11 +3535,22 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	if (PTR_ERR(extcon) == -EPROBE_DEFER)
 		return -EPROBE_DEFER;
 	if (IS_ERR(extcon)) {
-		dev_err(dev, "can not get extcon device!");
-		return PTR_ERR(extcon);
+		if (PTR_ERR(extcon) != -ENODEV)
+			dev_warn(dev, "Cannot get extcon device: %ld",
+				 PTR_ERR(extcon));
+		it6505->extcon = NULL;
+	} else {
+		it6505->extcon = extcon;
 	}
 
-	it6505->extcon = extcon;
+	err = it6505_register_typec_switches(dev, it6505);
+	if (err) {
+		dev_dbg(dev, "Didn't register Type C switches, err: %d", err);
+		if (!it6505->extcon) {
+			dev_err(dev, "Both extcon and typec-switch are not registered.");
+			return -EINVAL;
+		}
+	}
 
 	it6505->regmap = devm_regmap_init_i2c(client, &it6505_regmap_config);
 	if (IS_ERR(it6505->regmap)) {
@@ -3469,6 +3622,7 @@ static int it6505_i2c_remove(struct i2c_client *client)
 	drm_dp_aux_unregister(&it6505->aux);
 	it6505_debugfs_remove(it6505);
 	it6505_poweroff(it6505);
+	it6505_unregister_typec_switches(it6505);
 
 	return 0;
 }

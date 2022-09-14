@@ -33,6 +33,24 @@
       "message": "kernel-tech-debt check is triggered. Will cut a ticket and un-WIP",
       "revId": "1c04b2176eac20034801d60cea0a6eccd42323a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a59197_47530b2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2022-09-14T08:19:04Z",
+      "side": 1,
+      "message": "FROMGIT shouldn\u0027t trigger this check. Mark as resolved.\n\nSee more at:\ngo/cros-kernel-technical-debt-bug\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:infra/recipes/recipes/kernel_technical_debt.py;drc\u003db5d40bf68156a007d5afec858ca5b8431c7f98a8;l\u003d24",
+      "parentUuid": "42b9fc03_390fca12",
+      "revId": "1c04b2176eac20034801d60cea0a6eccd42323a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

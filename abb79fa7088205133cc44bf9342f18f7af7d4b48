@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9053a0be_0874b098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2022-09-14T10:16:28Z",
+      "side": 1,
+      "message": "Hi team, this is tested on physical octopus DUT. Again, triggered the kernel-tech-debt check, which seems like newly implemented. Will keep eyes on it and cut tickets if necessary. Thanks in advance!",
+      "revId": "abb79fa7088205133cc44bf9342f18f7af7d4b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

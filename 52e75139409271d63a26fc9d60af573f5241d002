@@ -39,6 +39,30 @@
       },
       "revId": "52e75139409271d63a26fc9d60af573f5241d002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc50d58d_89365b43",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-rusty.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-09-15T13:51:05Z",
+      "side": 1,
+      "message": "Adjust trip point0\u003d58 and trip point1\u003d65, test performance and CUJ to meet the requirements",
+      "parentUuid": "6b1a5755_baf96767",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "52e75139409271d63a26fc9d60af573f5241d002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

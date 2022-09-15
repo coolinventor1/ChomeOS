@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dca06bc_5da4c330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-15T14:53:03Z",
+      "side": 1,
+      "message": "hi Masami, FYI this CL is lowering the 2nd passive trip point, which may have negative impact on gaming performance. \n\nLeveno has tested some benchmarks (mostly web based) and the performance looks okay. But I\u0027m not sure if this would impact gaming a lot.",
+      "revId": "4ad403118c21e2dcae852592137b914e68a6bb16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

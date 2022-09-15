@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc65d102_6d03279c",
+        "filename": "drivers/platform/chrome/cros_ec_sensorhub.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-09-15T15:44:25Z",
+      "side": 1,
+      "message": "NIT it is a bit confusing though correct from C lang perspective to use continue in switch/case under for/loop statement.",
+      "revId": "ce94daa3b7d87f955d40ad829b351d1058eefcb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

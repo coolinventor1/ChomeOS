@@ -407,6 +407,7 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 	u32 reg_cfg1;
 
 	writel(from, sp->base + MTK_NOR_REG_DMA_FADR);
+	pr_err("%s, %d, from:0x%x, length:%d\n", __func__, __LINE__, from, length);
 	writel(dma_addr, sp->base + MTK_NOR_REG_DMA_DADR);
 	writel(dma_addr + length, sp->base + MTK_NOR_REG_DMA_END_DADR);
 

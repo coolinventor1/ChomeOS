@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa7fb37_f7f2ff66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-15T15:04:24Z",
+      "side": 1,
+      "message": "ld.lld: error: undefined symbol: typec_mux_register\n\u003e\u003e\u003e referenced by ite-it6505.c:3270 (/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.67-r919/work/chromeos-kernel-5_15-5.15.67/drivers/gpu/drm/bridge/ite-it6505.c:3270)\n\u003e\u003e\u003e               gpu/drm/bridge/ite-it6505.o:(it6505_i2c_probe) in archive drivers/built-in.a\n\nld.lld: error: undefined symbol: typec_mux_unregister\n\u003e\u003e\u003e referenced by ite-it6505.c:3290 (/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.67-r919/work/chromeos-kernel-5_15-5.15.67/drivers/gpu/drm/bridge/ite-it6505.c:3290)\n\u003e\u003e\u003e               gpu/drm/bridge/ite-it6505.o:(it6505_i2c_probe) in archive drivers/built-in.a\n\u003e\u003e\u003e referenced by ite-it6505.c:3306 (/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.67-r919/work/chromeos-kernel-5_15-5.15.67/drivers/gpu/drm/bridge/ite-it6505.c:3306)\n\u003e\u003e\u003e               gpu/drm/bridge/ite-it6505.o:(it6505_i2c_remove) in archive drivers/built-in.a\n\u003e\u003e\u003e referenced by ite-it6505.c:3306 (/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.67-r919/work/chromeos-kernel-5_15-5.15.67/drivers/gpu/drm/bridge/ite-it6505.c:3306)\n\u003e\u003e\u003e               gpu/drm/bridge/ite-it6505.o:(it6505_i2c_remove) in archive drivers/built-in.a\n\nld.lld: error: undefined symbol: typec_mux_get_drvdata\n\u003e\u003e\u003e referenced by ite-it6505.c:3207 (/build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.67-r919/work/chromeos-kernel-5_15-5.15.67/drivers/gpu/drm/bridge/ite-it6505.c:3207)\n\u003e\u003e\u003e               gpu/drm/bridge/ite-it6505.o:(it6505_typec_mux_set) in archive drivers/built-in.a",
+      "revId": "7a190aec55015912e68c8c85ba6b5c13e6a96b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

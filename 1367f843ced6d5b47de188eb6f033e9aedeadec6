@@ -16,6 +16,24 @@
       "message": "Bingbu, can you please confirm that these CLs were verified on MTL devices?",
       "revId": "1367f843ced6d5b47de188eb6f033e9aedeadec6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa4dd5d_0200ebe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277279
+      },
+      "writtenOn": "2022-09-15T05:26:02Z",
+      "side": 1,
+      "message": "The CLs had been verified on MTL device with Rex image.",
+      "parentUuid": "4826b047_0f7d462a",
+      "revId": "1367f843ced6d5b47de188eb6f033e9aedeadec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

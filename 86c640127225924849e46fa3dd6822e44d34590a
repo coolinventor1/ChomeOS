@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c2ce425_ffcf6dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1186570
+      },
+      "writtenOn": "2022-09-15T10:33:22Z",
+      "side": 1,
+      "message": "Cherry pick for factory branch.",
+      "revId": "86c640127225924849e46fa3dd6822e44d34590a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

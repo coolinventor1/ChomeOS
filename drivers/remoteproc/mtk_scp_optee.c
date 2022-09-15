@@ -19,7 +19,7 @@ static const uuid_t scp_ta_uuid =
 /*
  * TA_CMD_SCP_IPI_GET
  *
- * param[0] (in value) - SoC ID
+ * param[0] (inout value) - in:core ID, out:return value
  * param[1] (out value) - IPI buffer address
  * param[2] unused
  * param[3] unused
@@ -62,7 +62,7 @@ static int scp_optee_invoke_no_param(struct mtk_scp *scp, u32 cmd)
 	inv_arg.num_params = 4;
 
 	/* Fill invoke cmd params */
-	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT;
+	param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INOUT;
 	param[0].u.value.a = scp->data->tee_soc_id;
 
 	dev_err(dev, "ctx %x(%d)\n", scp->tee_ctx, scp->tee_ctx);
@@ -76,6 +76,14 @@ static int scp_optee_invoke_no_param(struct mtk_scp *scp, u32 cmd)
 
 	return 0;
 }
+
+int scp_optee_before_load(struct mtk_scp *scp)
+{
+	scp_optee_invoke_no_param(scp, TA_CMD_SCP_BEFORE_LOAD);
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(scp_optee_before_load);
 
 void scp_optee_reset_assert(struct mtk_scp *scp)
 {
@@ -140,6 +148,6 @@ void scp_optee_close(struct mtk_scp *scp)
 }
 EXPORT_SYMBOL_GPL(scp_optee_close);
 
-MODULE_SOFTDEP("pre: tee");
+MODULE_SOFTDEP("pre: optee");
 MODULE_LICENSE("GPL v2");
 MODULE_DESCRIPTION("MediaTek scp optee interface");

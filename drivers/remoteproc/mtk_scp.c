@@ -168,13 +168,11 @@ static void mt8183_scp_reset_deassert(struct mtk_scp *scp)
 
 static void mt8192_scp_reset_assert(struct mtk_scp *scp)
 {
-	scp_optee_reset_assert(scp);
 	writel(1, scp->reg_base + MT8192_CORE0_SW_RSTN_SET);
 }
 
 static void mt8192_scp_reset_deassert(struct mtk_scp *scp)
 {
-	scp_optee_reset_deassert(scp);
 	writel(1, scp->reg_base + MT8192_CORE0_SW_RSTN_CLR);
 }
 
@@ -994,9 +992,9 @@ static const struct mtk_scp_of_data mt8195_of_data = {
 
 static const struct mtk_scp_of_data mt8195_optee_of_data = {
 	.scp_clk_get = mt8195_scp_clk_get,
-	.scp_before_load = mt8195_scp_before_load,
+	.scp_before_load = scp_optee_before_load,
 	.scp_irq_handler = mt8192_scp_irq_handler,
-	.scp_reset_assert = mt8192_scp_reset_assert,
+	.scp_reset_assert = scp_optee_reset_assert,
 	.scp_reset_deassert = scp_optee_reset_deassert,
 	.scp_stop = mt8195_scp_stop,
 	.scp_da_to_va = mt8192_scp_da_to_va,

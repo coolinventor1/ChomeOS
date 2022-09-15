@@ -190,9 +190,15 @@ static struct intel_quirk intel_quirks[] = {
 	/* ASRock ITX*/
 	{ 0x3185, 0x1849, 0x2212, quirk_increase_ddi_disabled_time },
 	{ 0x3184, 0x1849, 0x2212, quirk_increase_ddi_disabled_time },
+<<<<<<< HEAD   (ce55cb UPSTREAM: of/device: Fix up of_dma_configure_id() stub)
 
 	/* Google Pixelbook */
 	{ 0x591E, 0x8086, 0x2212, quirk_shift_edp_backlight_brightness },
+=======
+	/* ECS Liva Q2 */
+	{ 0x3185, 0x1019, 0xa94d, quirk_increase_ddi_disabled_time },
+	{ 0x3184, 0x1019, 0xa94d, quirk_increase_ddi_disabled_time },
+>>>>>>> BRANCH (7e1739 Linux 5.4.213)
 };
 
 void intel_init_quirks(struct drm_i915_private *i915)

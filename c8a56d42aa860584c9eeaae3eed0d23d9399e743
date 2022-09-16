@@ -34,6 +34,24 @@
       "parentUuid": "8df5b192_4f1b0a0c",
       "revId": "c8a56d42aa860584c9eeaae3eed0d23d9399e743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e109d481_922c0cbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-16T14:05:54Z",
+      "side": 1,
+      "message": "That would be unnecessary and pointless. I really disagree to the idea of introducing process just for process\u0027 sake and, worse, with negative benefit (waste of time plus showing everyone how to bypass it, because that is what we\u0027d obviously do next). Anyway, merges use git push. I have no idea if the presubmit checks are running in that situation, ie if they are running with repo upload or from within Gerrit. Really, checking if a commit is a merge and skipping the test in that case would be straightforward and make much more sense.",
+      "parentUuid": "0d5e2b24_7fa6dfa5",
+      "revId": "c8a56d42aa860584c9eeaae3eed0d23d9399e743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

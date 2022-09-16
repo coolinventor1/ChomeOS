@@ -16,6 +16,24 @@
       "message": "How is this expected to work for, say, stable release merges, or for merges in general ?\n",
       "revId": "c8a56d42aa860584c9eeaae3eed0d23d9399e743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d5e2b24_7fa6dfa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-09-16T13:14:33Z",
+      "side": 1,
+      "message": "Even in those ones we expect a UPSTREAM-TAG to be present.\n\nAlso bare in mind that this is just a presubmit check. Do you run pre-commit checks on merges?",
+      "parentUuid": "8df5b192_4f1b0a0c",
+      "revId": "c8a56d42aa860584c9eeaae3eed0d23d9399e743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

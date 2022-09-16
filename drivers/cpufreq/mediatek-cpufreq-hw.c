@@ -220,14 +220,19 @@ static int mtk_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 	unsigned int latency;
 	int ret;
 
+        dev_info(&pdev->dev, "mtk_cpufreq_hw_cpu_init() enter\n");
+
 	/* Get the bases of cpufreq for domains */
 	ret = mtk_cpu_resources_init(pdev, policy, platform_get_drvdata(pdev));
 	if (ret) {
 		dev_info(&pdev->dev, "CPUFreq resource init failed\n");
 		return ret;
 	}
+	dev_info(&pdev->dev, "mtk_cpufreq_hw_cpu_init(): mtk_cpu_resources_init() done\n");
 
 	data = policy->driver_data;
+
+        dev_info(&pdev->dev, "mtk_cpufreq_hw_cpu_init(): readl_relaxed(data->reg_bases[REG_FREQ_LATENCY]) * 1000 before\n");
 
 	latency = readl_relaxed(data->reg_bases[REG_FREQ_LATENCY]) * 1000;
 	if (!latency)
@@ -236,11 +241,17 @@ static int mtk_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 	policy->cpuinfo.transition_latency = latency;
 	policy->fast_switch_possible = true;
 
+        dev_info(&pdev->dev, "mtk_cpufreq_hw_cpu_init(): writel_relaxed(0x1, data->reg_bases[REG_FREQ_ENABLE]) before\n");
 	/* HW should be in enabled state to proceed now */
 	writel_relaxed(0x1, data->reg_bases[REG_FREQ_ENABLE]);
+	dev_info(&pdev->dev, "mtk_cpufreq_hw_cpu_init(): writel_relaxed(0x1, data->reg_bases[REG_FREQ_ENABLE]) after\n");
+
 	if (readl_poll_timeout(data->reg_bases[REG_FREQ_HW_STATE], sig,
 			       (sig & pwr_hw) == pwr_hw, POLL_USEC,
 			       TIMEOUT_USEC)) {
+
+                dev_info(&pdev->dev, "mtk_cpufreq_hw_cpu_init(): readl_poll_timeout() enter\n");
+
 		if (!(sig & CPUFREQ_HW_STATUS)) {
 			pr_info("cpufreq hardware of CPU%d is not enabled\n",
 				policy->cpu);
@@ -250,6 +261,8 @@ static int mtk_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 		pr_info("SVS of CPU%d is not enabled\n", policy->cpu);
 	}
 
+        dev_info(&pdev->dev, "mtk_cpufreq_hw_cpu_init(): readl_poll_timeout() after\n");
+        dev_info(&pdev->dev, "mtk_cpufreq_hw_cpu_init(): exit\n");
 	return 0;
 }
 

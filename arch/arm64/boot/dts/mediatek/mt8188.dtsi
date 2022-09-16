@@ -186,7 +186,7 @@
 
 			cpuoff_l: cpuoff_l {
 				compatible = "arm,idle-state";
-				arm,psci-suspend-param = <0x00010001>;
+				arm,psci-suspend-param = <0x00010000>;
 				local-timer-stop;
 				entry-latency-us = <50>;
 				exit-latency-us = <95>;
@@ -195,7 +195,7 @@
 
 			cpuoff_b: cpuoff_b {
 				compatible = "arm,idle-state";
-				arm,psci-suspend-param = <0x00010001>;
+				arm,psci-suspend-param = <0x00010000>;
 				local-timer-stop;
 				entry-latency-us = <45>;
 				exit-latency-us = <140>;
@@ -204,7 +204,7 @@
 
 			clusteroff_l: clusteroff_l {
 				compatible = "arm,idle-state";
-				arm,psci-suspend-param = <0x01010002>;
+				arm,psci-suspend-param = <0x01010010>;
 				local-timer-stop;
 				entry-latency-us = <55>;
 				exit-latency-us = <155>;
@@ -213,7 +213,7 @@
 
 			clusteroff_b: clusteroff_b {
 				compatible = "arm,idle-state";
-				arm,psci-suspend-param = <0x01010002>;
+				arm,psci-suspend-param = <0x01010010>;
 				local-timer-stop;
 				entry-latency-us = <50>;
 				exit-latency-us = <200>;
@@ -222,7 +222,7 @@
 
 			mcusysoff: mcusysoff {
 				compatible = "arm,idle-state";
-				arm,psci-suspend-param = <0x01010701>;
+				arm,psci-suspend-param = <0x01010024>;
 				local-timer-stop;
 				entry-latency-us = <640>;
 				exit-latency-us = <1400>;
@@ -231,7 +231,7 @@
 
 			system_mem: system_mem {
 				compatible = "arm,idle-state";
-				arm,psci-suspend-param = <0x01010f01>;
+				arm,psci-suspend-param = <0x01010030>;
 				local-timer-stop;
 				entry-latency-us = <640>;
 				exit-latency-us = <1800>;
@@ -240,7 +240,7 @@
 
 			system_pll: system_pll {
 				compatible = "arm,idle-state";
-				arm,psci-suspend-param = <0x01010f02>;
+				arm,psci-suspend-param = <0x01010040>;
 				local-timer-stop;
 				entry-latency-us = <640>;
 				exit-latency-us = <1850>;
@@ -249,7 +249,7 @@
 
 			system_bus: system_bus {
 				compatible = "arm,idle-state";
-				arm,psci-suspend-param = <0x01010f03>;
+				arm,psci-suspend-param = <0x01010050>;
 				local-timer-stop;
 				entry-latency-us = <640>;
 				exit-latency-us = <2800>;

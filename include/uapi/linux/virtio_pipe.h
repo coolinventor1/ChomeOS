@@ -40,15 +40,15 @@ struct virtio_pipe_pm_coord_hdr {
 } __attribute__((packed));
 
 /* Request types */
-#define VIRTIO_PIPE_PCI_PM_COORDINATED_OPS	(0x01)
-#define VIRTIO_PIPE_PCI_PM_COORDINATED_STATE	(0x02)
+#define VIRTIO_PIPE_PM_COORDINATED_OPS		(0x01)
+#define VIRTIO_PIPE_PM_COORDINATED_STATE	(0x02)
 
 struct virtio_pipe_pm_op {
 	struct virtio_vpipe_req_hdr	hdr;
 	struct virtio_pipe_pm_coord_hdr	hdr_pm;
 	__le32				op;
-#define VIRTIO_PIPE_PCI_PM_FLAG_CAN_WAKEUP	(1 << 0)
-#define VIRTIO_PIPE_PCI_PM_FLAG_MAY_WAKEUP	(1 << 1)
+#define VIRTIO_PIPE_PM_FLAG_CAN_WAKEUP	(1 << 0)
+#define VIRTIO_PIPE_PM_FLAG_MAY_WAKEUP	(1 << 1)
 	__le32				flags;
 	struct virtio_pipe_resp_status	status;
 } __attribute__((packed));

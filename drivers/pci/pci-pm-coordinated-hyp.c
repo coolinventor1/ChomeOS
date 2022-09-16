@@ -224,8 +224,8 @@ static int pci_pm_coord_handle_req_ops(struct pci_dev *pdev, struct vhost_pipe_r
 	    sizeof(struct virtio_pipe_resp_status)))
 		return -EINVAL;
 
-	can_wakeup = !!(req_pm->flags & VIRTIO_PIPE_PCI_PM_FLAG_CAN_WAKEUP);
-	may_wakeup = !!(req_pm->flags & VIRTIO_PIPE_PCI_PM_FLAG_MAY_WAKEUP);
+	can_wakeup = !!(req_pm->flags & VIRTIO_PIPE_PM_FLAG_CAN_WAKEUP);
+	may_wakeup = !!(req_pm->flags & VIRTIO_PIPE_PM_FLAG_MAY_WAKEUP);
 
 	pci_cfg_access_lock(pdev);
 	device_lock(&pdev->dev);
@@ -349,10 +349,10 @@ static int pci_pm_coord_handle_req(struct vhost_pipe_req *req)
 
 	hdr_pm = (struct virtio_pipe_pm_coord_hdr *)(hdr + 1);
 	switch (hdr_pm->req_type) {
-	case VIRTIO_PIPE_PCI_PM_COORDINATED_OPS:
+	case VIRTIO_PIPE_PM_COORDINATED_OPS:
 		ret = pci_pm_coord_handle_req_ops(pdev, req);
 		break;
-	case VIRTIO_PIPE_PCI_PM_COORDINATED_STATE:
+	case VIRTIO_PIPE_PM_COORDINATED_STATE:
 		ret = pci_pm_coord_handle_req_state(pdev, req);
 		break;
 	default:

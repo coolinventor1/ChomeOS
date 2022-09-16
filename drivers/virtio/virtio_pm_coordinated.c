@@ -34,7 +34,7 @@ static struct virtio_pm_coordinated_dev *pipe;
 
 int virtio_pci_pm_coord_send_op(int dev_id, int op_code, bool can_wakeup, bool may_wakeup)
 {
-	struct virtio_pipe_pm_op msg = INIT_REQ_BASE(VIRTIO_PIPE_PCI_PM_COORDINATED_OPS,
+	struct virtio_pipe_pm_op msg = INIT_REQ_BASE(VIRTIO_PIPE_PM_COORDINATED_OPS,
 						     dev_id,
 						     sizeof(op_code) + sizeof(uint32_t),
 						     0);
@@ -46,8 +46,8 @@ int virtio_pci_pm_coord_send_op(int dev_id, int op_code, bool can_wakeup, bool m
 	}
 
 	msg.op = op_code;
-	msg.flags |= can_wakeup ? VIRTIO_PIPE_PCI_PM_FLAG_CAN_WAKEUP : 0;
-	msg.flags |= may_wakeup ? VIRTIO_PIPE_PCI_PM_FLAG_MAY_WAKEUP : 0;
+	msg.flags |= can_wakeup ? VIRTIO_PIPE_PM_FLAG_CAN_WAKEUP : 0;
+	msg.flags |= may_wakeup ? VIRTIO_PIPE_PM_FLAG_MAY_WAKEUP : 0;
 
 	ret = virtio_pipe_send_req_sync(pipe->vpipe, &msg, sizeof(msg));
 	return WARN_ON(ret != -ENODEV ? ret : 0);
@@ -55,7 +55,7 @@ int virtio_pci_pm_coord_send_op(int dev_id, int op_code, bool can_wakeup, bool m
 
 int virtio_pci_pm_coord_get_current_state(int dev_id, pci_power_t *state)
 {
-	struct virtio_pipe_pm_state msg = INIT_REQ_BASE(VIRTIO_PIPE_PCI_PM_COORDINATED_STATE,
+	struct virtio_pipe_pm_state msg = INIT_REQ_BASE(VIRTIO_PIPE_PM_COORDINATED_STATE,
 						     dev_id,
 						     0,
 						     sizeof(*state));

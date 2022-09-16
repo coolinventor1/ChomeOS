@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8516a88f_64ee5dd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-09-16T15:00:29Z",
+      "side": 1,
+      "message": "Can we move the NB init earlier?",
+      "range": {
+        "startLine": 22,
+        "startChar": 58,
+        "endLine": 22,
+        "endChar": 69
+      },
+      "revId": "83c65a1b602eb1c181b48d72c7ed8e5046a8cb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

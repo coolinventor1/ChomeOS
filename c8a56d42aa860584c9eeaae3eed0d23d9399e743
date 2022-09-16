@@ -52,6 +52,24 @@
       "parentUuid": "0d5e2b24_7fa6dfa5",
       "revId": "c8a56d42aa860584c9eeaae3eed0d23d9399e743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678e40a4_332866c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-09-16T16:38:17Z",
+      "side": 1,
+      "message": "This test runs on the local machine of the developer, not on the server. \n\nIt will not typically be executed when you run a merge, unless you explicitly ask for it.\n\nThis is run by the same checker that runs checkpatch. If you do not get checkpatch errors, or \"you must add BUG\u003d tag\" tags, then you will not be affected.",
+      "parentUuid": "e109d481_922c0cbf",
+      "revId": "c8a56d42aa860584c9eeaae3eed0d23d9399e743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

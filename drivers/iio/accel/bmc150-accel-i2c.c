@@ -10,8 +10,9 @@
 #include <linux/module.h>
 #include <linux/acpi.h>
 #include <linux/regmap.h>
-
+#include <linux/platform_device.h>
 #include "bmc150-accel.h"
+#include <linux/kernel.h>
 
 #ifdef CONFIG_ACPI
 static const struct acpi_device_id bmc150_acpi_dual_accel_ids[] = {
@@ -132,12 +133,19 @@ static void bmc150_acpi_dual_accel_probe(struct i2c_client *client)
 	struct bmc150_accel_data *data = iio_priv(i2c_get_clientdata(client));
 	struct acpi_device *adev = ACPI_COMPANION(&client->dev);
 	char dev_name[16];
+	// struct platform_device *intel_hinge;
 	struct i2c_board_info board_info = {
-		.type = "bmc150_accel",
+		.type = "bmi2xy_acc",
 		.dev_name = dev_name,
 		.fwnode = client->dev.fwnode,
 	};
-
+	
+	// struct platform_device_info intel_hinge_info = {
+	// 	.name		= "HID-SENSOR-INT-020b",
+	// 	.id		= 1,
+	// };
+	// intel_hinge = platform_device_register_full(&intel_hinge_info);
+	
 	if (acpi_match_device_ids(adev, bmc150_acpi_dual_accel_ids))
 		return;
 
@@ -146,11 +154,12 @@ static void bmc150_acpi_dual_accel_probe(struct i2c_client *client)
 	 * there should never be more then 1 ACPI node with 2 accelerometers.
 	 */
 	snprintf(dev_name, sizeof(dev_name), "%s:base", acpi_device_hid(adev));
-
+	printk("Simon: bmi2xy_acc:%s\n", dev_name);
+	
 	board_info.irq = acpi_dev_gpio_irq_get(adev, 1);
 
 	data->second_device = i2c_acpi_new_device(&client->dev, 1, &board_info);
-
+	dump_stack();
 	if (!IS_ERR(data->second_device) && bmc150_acpi_enable_keyboard(data->second_device)) {
 		INIT_DELAYED_WORK(&data->resume_work, bmc150_acpi_resume_work);
 		data->resume_callback = bmc150_acpi_resume_handler;

@@ -22,6 +22,7 @@
 #define DRIVER_NAME "mtk-spi-nor"
 
 #define MTK_NOR_REG_CMD			0x00
+#define MTK_NOR_CMD_AUTO_INCR	BIT(7)
 #define MTK_NOR_CMD_WRITE		BIT(4)
 #define MTK_NOR_CMD_PROGRAM		BIT(2)
 #define MTK_NOR_CMD_READ		BIT(0)
@@ -118,11 +119,35 @@ struct mtk_nor {
 	struct clk *axi_s_clk;
 	unsigned int spi_freq;
 	bool wbuf_en;
+	bool dma_en;
 	bool has_irq;
 	bool high_dma;
 	struct completion op_done;
 	const struct mtk_nor_caps *caps;
 };
+
+static inline void dump_reg(struct mtk_nor *sp)
+{
+	int i;
+
+	for (i = 0; i < 0x100; i+= 0x10) {
+		dev_err(sp->dev, "addr 0x%x: 0x%x 0x%x 0x%x 0x%x\n",
+			(u32)((unsigned long)sp->base + i),
+			(u32)readl(sp->base + i),
+			(u32)readl(sp->base + i + 0x4),
+			(u32)readl(sp->base + i + 0x8),
+			(u32)readl(sp->base + i + 0xc));
+	}
+
+	for (i = 0x700; i < 0x750; i+= 0x10) {
+		dev_err(sp->dev, "addr 0x%x: 0x%x 0x%x 0x%x 0x%x\n",
+			(u32)((unsigned long)sp->base + i),
+			(u32)readl(sp->base + i),
+			(u32)readl(sp->base + i + 0x4),
+			(u32)readl(sp->base + i + 0x8),
+			(u32)readl(sp->base + i + 0xc));
+	}
+}
 
 static inline void mtk_nor_rmw(struct mtk_nor *sp, u32 reg, u32 set, u32 clr)
 {
@@ -167,12 +192,13 @@ u32 debug_timeout = 0;
 static inline int mtk_nor_cmd_exec(struct mtk_nor *sp, u32 cmd, ulong clk)
 {
 	ulong delay = CLK_TO_US(sp, clk);
-	u32 reg;
+	u32 reg, tmp_cmd;
 	int ret;
 	u32 reg_cfg1;
 
+	tmp_cmd = cmd & 0x1f;
 	writel(cmd, sp->base + MTK_NOR_REG_CMD);
-	ret = readl_poll_timeout(sp->base + MTK_NOR_REG_CMD, reg, !(reg & cmd),
+	ret = readl_poll_timeout(sp->base + MTK_NOR_REG_CMD, reg, !(reg & tmp_cmd),
 				 delay / 3, (delay + 1) * 200);
 	if (ret < 0) {
 		debug_timeout = 1;
@@ -501,12 +527,34 @@ static int mtk_nor_read_dma(struct mtk_nor *sp, const struct spi_mem_op *op)
 static int mtk_nor_read_pio(struct mtk_nor *sp, const struct spi_mem_op *op)
 {
 	u8 *buf = op->data.buf.in;
-	int ret;
+	int i, ret;
 
-	ret = mtk_nor_cmd_exec(sp, MTK_NOR_CMD_READ, 6 * BITS_PER_BYTE);
-	if (!ret)
-		buf[0] = readb(sp->base + MTK_NOR_REG_RDATA);
-	return ret;
+	for (i = 0; i < op->data.nbytes; i++) {
+		ret = mtk_nor_cmd_exec(sp, MTK_NOR_CMD_READ |
+		      MTK_NOR_CMD_AUTO_INCR, 6 * BITS_PER_BYTE);
+		if (ret) {
+			dev_err(sp->dev, "cmd: 0x%x, %d.\n",
+				op->cmd.opcode, op->cmd.buswidth);
+
+			dev_err(sp->dev, "addr: 0x%x, %d %d.\n",
+				op->addr.buswidth, op->addr.nbytes,
+				op->addr.dtr);
+
+			dev_err(sp->dev, "dummy: 0x%x, %d %d.\n",
+				op->dummy.buswidth, op->dummy.nbytes,
+				op->dummy.dtr);
+
+			dev_err(sp->dev, "data: 0x%x, %d %d.\n",
+				op->data.buswidth, op->data.nbytes,
+				op->data.dtr);
+			dump_reg(sp);
+			return ret;
+		}
+
+		buf[i] = readb(sp->base + MTK_NOR_REG_RDATA);
+	}
+
+	return 0;
 }
 
 static int mtk_nor_write_buffer_enable(struct mtk_nor *sp)
@@ -678,7 +726,7 @@ static int mtk_nor_exec_op(struct spi_mem *mem, const struct spi_mem_op *op)
 		if (ret < 0)
 			return ret;
 		mtk_nor_setup_bus(sp, op);
-		if (op->data.nbytes == 1) {
+		if (op->data.nbytes == 1 || !sp->dma_en) {
 			mtk_nor_set_addr(sp, op);
 			return mtk_nor_read_pio(sp, op);
 		} else {
@@ -925,6 +973,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	sp->base = base;
 	sp->has_irq = false;
 	sp->wbuf_en = false;
+	sp->dma_en = false;
 	sp->ctlr = ctlr;
 	sp->dev = &pdev->dev;
 	sp->spi_clk = spi_clk;
@@ -986,6 +1035,7 @@ static int mtk_nor_probe(struct platform_device *pdev)
 	pm_runtime_put_autosuspend(&pdev->dev);
 
 	dev_info(&pdev->dev, "spi frequency: %d Hz\n", sp->spi_freq);
+	pr_err("%s, %d, sp->dma_en:%d\n", __func__, __LINE__, sp->dma_en);
 
 	return 0;
 

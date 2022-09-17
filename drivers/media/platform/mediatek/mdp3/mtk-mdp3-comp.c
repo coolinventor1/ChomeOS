@@ -309,6 +309,7 @@ static int advance_rsz_subfrm(struct mdp_comp_ctx *ctx,
 				     BIT(27));
 	}
 
+	//init_rsz(ctx,cmd);
 	return 0;
 }
 
@@ -371,7 +372,6 @@ static const struct mdp_comp_ops aal_ops = {
 	.config_frame = config_aal_frame,
 	.config_subfrm = config_aal_subfrm,
 	.wait_comp_event = NULL,
-	.advance_subfrm = NULL,
 	.post_process = NULL,
 };
 

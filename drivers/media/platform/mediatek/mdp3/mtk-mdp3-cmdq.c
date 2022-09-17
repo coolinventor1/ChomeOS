@@ -10,6 +10,7 @@
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-m2m.h"
+#include "mtk-mdp3-debug.h"
 
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
 
@@ -297,6 +298,8 @@ static void mdp_auto_release_work(struct work_struct *work)
 	struct mdp_cmdq_cmd *cmd;
 	struct mdp_dev *mdp;
 
+	pr_err("---->%s:\n", __func__);
+
 	cmd = container_of(work, struct mdp_cmdq_cmd, auto_release_work);
 	mdp = cmd->mdp;
 
@@ -312,6 +315,8 @@ static void mdp_auto_release_work(struct work_struct *work)
 	cmd->comps = NULL;
 	kfree(cmd);
 	cmd = NULL;
+
+	pr_err("<----=%s:\n", __func__);
 }
 
 static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
@@ -320,6 +325,8 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 	struct cmdq_cb_data *data;
 	struct mdp_dev *mdp;
 	struct device *dev;
+
+	pr_err("---->%s:mdp_handle_cmdq_callback\n", __func__);
 
 	if (!mssg) {
 		pr_info("%s:no callback data\n", __func__);
@@ -330,6 +337,18 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 	cmd = container_of(data->pkt, struct mdp_cmdq_cmd, pkt);
 	mdp = cmd->mdp;
 	dev = &mdp->pdev->dev;
+
+	dev_err(dev, "%s !data->sta %lx\n", __func__,data->sta);
+
+
+#ifdef MDP_DEBUG
+	if (data->sta) {
+		struct mdp_func_struct *p_func = mdp_get_func();
+
+		p_func->mdp_dump_mmsys_config();
+		//mdp_dump_info(~0, 1);
+	}
+#endif
 
 	if (cmd->mdp_ctx)
 		mdp_m2m_job_finish(cmd->mdp_ctx);
@@ -358,6 +377,8 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 		kfree(cmd);
 		cmd = NULL;
 	}
+	
+	pr_err("<----%s:mdp_handle_cmdq_callback\n", __func__);
 }
 
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)

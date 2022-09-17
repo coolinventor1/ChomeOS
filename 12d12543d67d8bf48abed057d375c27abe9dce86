@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "864db145_e0ad7e39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-17T15:00:38Z",
+      "side": 1,
+      "message": "hi Luigi, \n\nthe driver change and config change needs to be separated:\n\nNOTE: chromeos/config changes should always be in a CL by themselves and never\nsquashed into the same patch as code changes. If code and config changes need\nto land together, consider using Cq-Depend to make a circular dependency.\n*** a/chromeos/config/chromeos/arm64/chromiumos-qualcomm.flavour.config\n--- b/chromeos/config/chromeos/arm64/chromiumos-qualcomm.flavour.config\n***************\n*** 38,44 ****\n  CONFIG_DRM_PANEL_SAMSUNG_ATNA33XC20\u003dy\n  CONFIG_DRM_PANEL_VISIONOX_RM69299\u003dy\n  CONFIG_DRM_PARADE_PS8640\u003dy\n- # CONFIG_DRM_POWERVR_ROGUE_1_13 is not set\n  CONFIG_DRM_TI_SN65DSI86\u003dy\n  CONFIG_EDAC\u003dy\n  # CONFIG_EDAC_LEGACY_SYSFS is not set\n--- 38,43 ----",
+      "revId": "12d12543d67d8bf48abed057d375c27abe9dce86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

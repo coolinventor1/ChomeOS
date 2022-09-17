@@ -253,11 +253,43 @@ static void cmdq_task_exec_done(struct cmdq_task *task, int sta)
 	list_del(&task->list_entry);
 }
 
+static void cmdq_dump_ins(struct cmdq_task *task,bool timeout,u32 pa_curr)
+{
+	u32 *ins;
+	struct cmdq *cmdq = task->cmdq;
+	u32 i, *tmp;
+	dma_addr_t pa_base;
+
+	tmp = (u32*)task->pkt->va_base;
+	pa_base = task->pkt->pa_base;
+
+	ins = (u32*)(task->pkt->va_base + (pa_curr - task->pkt->pa_base));
+
+	dev_err(cmdq->mbox.dev,"CURR [GCE]ins 0x%x%x",task->pkt->cmd_buf_size,
+		*(ins+1),*ins);
+
+	for(i = 0;i<task->pkt->cmd_buf_size/4;i++)
+	{
+		pr_err("[cmdq] 0x%08x 0x%08x 0x%08x%08x",
+			i,(pa_base + i),*(tmp+1),*tmp);
+		tmp+=2;
+	}
+}
+
 static void cmdq_task_handle_error(struct cmdq_task *task)
 {
 	struct cmdq_thread *thread = task->thread;
 	struct cmdq_task *next_task;
 	struct cmdq *cmdq = task->cmdq;
+	int i = 0;
+
+	for(;i<30;i++){
+		dev_err(cmdq->mbox.dev,"[GCE]%d 0x%px 0x%lx",
+			i,
+			task->thread->base + i *4,
+			readl(task->thread->base + i * 4));
+			//readl(task->pkt->va_base + i * CMDQ_INST_SIZE));
+	}
 
 	dev_err(cmdq->mbox.dev, "task 0x%p error\n", task);
 	WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
@@ -307,6 +339,9 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 			cmdq_task_exec_done(task, 0);
 			kfree(task);
 		} else if (err) {
+			dev_err(cmdq->mbox.dev,"pa_base 0x%x curr_pa 0x%x task_end_pa 0x%x\n",
+				task->pa_base,curr_pa,task_end_pa);
+			cmdq_dump_ins(task, false, curr_pa);
 			cmdq_task_exec_done(task, -ENOEXEC);
 			cmdq_task_handle_error(curr_task);
 			kfree(task);
@@ -351,6 +386,7 @@ static int cmdq_suspend(struct device *dev)
 	int i;
 	bool task_running = false;
 
+	pr_err("---->%s:\n", __func__);
 	cmdq->suspended = true;
 
 	for (i = 0; i < cmdq->thread_nr; i++) {
@@ -365,6 +401,7 @@ static int cmdq_suspend(struct device *dev)
 		dev_warn(dev, "exist running task(s) in suspend\n");
 
 	clk_bulk_unprepare(cmdq->gce_num, cmdq->clocks);
+	pr_err("<----%s:\n", __func__);
 
 	return 0;
 }
@@ -372,9 +409,11 @@ static int cmdq_suspend(struct device *dev)
 static int cmdq_resume(struct device *dev)
 {
 	struct cmdq *cmdq = dev_get_drvdata(dev);
+	pr_err("---->%s:\n", __func__);
 
 	WARN_ON(clk_bulk_prepare(cmdq->gce_num, cmdq->clocks));
 	cmdq->suspended = false;
+		pr_err("<----%s:\n", __func__);
 	return 0;
 }
 

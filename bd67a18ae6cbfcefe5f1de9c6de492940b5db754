@@ -16,6 +16,24 @@
       "message": "This function seems to be identical to pci_pm_coord_handle_req_ops(), so it might be nice to move this code to some common helper function. (OTOH maybe it\u0027s not worth doing at this point.)",
       "revId": "bd67a18ae6cbfcefe5f1de9c6de492940b5db754",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4998dd0a_c0285b3e",
+        "filename": "drivers/acpi/device_pm_coordinated_hyp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-09-18T22:23:41Z",
+      "side": 1,
+      "message": "Just to be precise, they are not identical: e.g. pci_pm_coord_handle_req_ops operates on `struct pci_dev *`instead of `struct dev *` and therefore there are some differences e.g.: pci_cfg_access_lock, use of pci pm bus ops etc. But I agree that some parts are common and could be moved to some helper function, nevertheless at this point I leave it as is.",
+      "parentUuid": "c769e134_d446e4b6",
+      "revId": "bd67a18ae6cbfcefe5f1de9c6de492940b5db754",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

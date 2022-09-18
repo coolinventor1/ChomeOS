@@ -16,6 +16,24 @@
       "message": "PCI?",
       "revId": "44342e672bbffbabdd8aa89fef257cc1f01f49fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f93cfe_57ad5606",
+        "filename": "drivers/acpi/device_pm_coordinated_chromeos.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-09-18T22:25:41Z",
+      "side": 1,
+      "message": "Yes, should be s/PCI/ACPI/ - thanks for catching.",
+      "parentUuid": "bad719c5_c1e17796",
+      "revId": "44342e672bbffbabdd8aa89fef257cc1f01f49fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

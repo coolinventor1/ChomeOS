@@ -22,6 +22,30 @@
       },
       "revId": "ccbe0f0ea65a2f953fd3bfe69ebe87d5570a24e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9b47d0_e89caed3",
+        "filename": "drivers/virtio/virtio_pm_coordinated.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1532477
+      },
+      "writtenOn": "2022-09-18T22:29:03Z",
+      "side": 1,
+      "message": "Good point - I was about to introduce this change but finally forgot - thanks for catching: I\u0027ve improved it in new: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3903821/1",
+      "parentUuid": "372ffc88_989febcd",
+      "range": {
+        "startLine": 85,
+        "startChar": 51,
+        "endLine": 85,
+        "endChar": 85
+      },
+      "revId": "ccbe0f0ea65a2f953fd3bfe69ebe87d5570a24e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

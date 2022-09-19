@@ -22,6 +22,30 @@
       },
       "revId": "967b05e9760c587b9b4e74da0893e37467b33794",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3dfde98_d2a14586",
+        "filename": "chromeos/scripts/tech_debt.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-09-19T15:42:00Z",
+      "side": 1,
+      "message": "Lets invert the test: What about ignoring: `FROMGIT`, `UPSTREAM`, `WIP`, `TEST`, `TEST-ONLY` ?\n\nI will also ignore patches that only touch `chromeos`.\n\nThanks!",
+      "parentUuid": "abc62951_683130f3",
+      "range": {
+        "startLine": 26,
+        "startChar": 52,
+        "endLine": 26,
+        "endChar": 55
+      },
+      "revId": "967b05e9760c587b9b4e74da0893e37467b33794",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

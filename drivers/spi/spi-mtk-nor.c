@@ -398,6 +398,34 @@ static void mtk_nor_setup_bus(struct mtk_nor *sp, const struct spi_mem_op *op)
 	mtk_nor_rmw(sp, MTK_NOR_REG_BUSCFG, reg, MTK_NOR_BUS_MODE_MASK);
 }
 
+static void mtk_nor_clock_check(void)
+{
+	u32 value;
+
+	value = readl(ioremap(0x100010c8, 4));
+	if (value & (1 << 1))
+		pr_err("%s, %d, nor error rg_hf_spinor_ck_cg, flash clk is off\n", __func__, __LINE__);
+
+	if (value & (1 << 28))
+		pr_err("%s, %d, nor error rg_133m_flashif_ck_cg, clk dma is off\n", __func__, __LINE__);
+
+	if (value & (1 << 29))
+		pr_err("%s, %d, nor error rg_66m_flashif_ck_cg, pclk is off\n", __func__, __LINE__);
+}
+
+static void mtk_nor_pinmux_check(void)
+{
+	u32 value;
+
+	value = readl(ioremap(0x10005370, 4));
+	if ((value >> 20) != 0x444)
+		pr_err("%s, %d, nor error, 0x10005370 value:0x%x\n",  __func__, __LINE__, value);
+
+	value = readl(ioremap(0x10005380, 4));
+	if ((value & 0xFFF) != 0x444)
+		pr_err("%s, %d, nor error, 0x10005380 value:0x%x\n", __func__, __LINE__, value);
+}
+
 static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 			    dma_addr_t dma_addr)
 {
@@ -406,6 +434,8 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 	u32 reg;
 	u32 reg_cfg1;
 
+	mtk_nor_clock_check();
+	mtk_nor_pinmux_check();
 	writel(from, sp->base + MTK_NOR_REG_DMA_FADR);
 	pr_err("%s, %d, from:0x%x, length:%d\n", __func__, __LINE__, from, length);
 	writel(dma_addr, sp->base + MTK_NOR_REG_DMA_DADR);
@@ -440,6 +470,8 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 	if (ret < 0) {
 		debug_timeout = 1;
 		dev_err(sp->dev, "dma read timeout.\n");
+		mtk_nor_clock_check();
+		mtk_nor_pinmux_check();
 		print_nor_initial_register(sp);
 		pr_err("stop in here(%d), set 0x11000060 as 0x1F to continue...\n", __LINE__);
 	}

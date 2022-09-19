@@ -22,6 +22,30 @@
       },
       "revId": "5475c644ae89e96004bb8f4f632aca6a314cd205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07156444_1f03783d",
+        "filename": "chromeos/scripts/tech_debt.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-19T20:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65569ab9_967cac24",
+      "range": {
+        "startLine": 17,
+        "startChar": 230,
+        "endLine": 17,
+        "endChar": 233
+      },
+      "revId": "5475c644ae89e96004bb8f4f632aca6a314cd205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

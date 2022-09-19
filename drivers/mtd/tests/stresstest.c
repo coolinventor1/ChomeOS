@@ -127,7 +127,7 @@ static int do_write(void)
 
 static int do_operation(void)
 {
-	if (prandom_u32() & 1)
+	if (1)
 		return do_read();
 	else
 		return do_write();
@@ -203,7 +203,7 @@ static int __init mtd_stresstest_init(void)
 
 	/* Do operations */
 	pr_info("doing operations\n");
-	for (op = 0; op < count; op++) {
+	for (op = 0;; op++) {
 		if ((op & 1023) == 0)
 			pr_info("%d operations done\n", op);
 		err = do_operation();

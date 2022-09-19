@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d12233_89c7ace3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-09-19T15:29:36Z",
+      "side": 1,
+      "message": "This patch is missing UPSTREAM-TASK and BUG number.\nPlease refer to: go/kernel-upstream-tracking-process ",
+      "revId": "a0962b48c1f71f30499bf143e9401aeaa2d161c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -808,6 +808,8 @@ static void mtk_nor_init(struct mtk_nor *sp)
 	mtk_nor_rmw(sp, MTK_NOR_REG_CFG2, MTK_NOR_WR_CUSTOM_OP_EN, 0);
 	mtk_nor_rmw(sp, MTK_NOR_REG_CFG3,
 		    MTK_NOR_DISABLE_WREN | MTK_NOR_DISABLE_SR_POLL, 0);
+	mtk_nor_rmw(sp, MTK_NOR_REG_CFG1,(1 << 6), 0);
+	pr_err("set 60 register bit 7:6 as 1\n");
 }
 
 static irqreturn_t mtk_nor_irq_handler(int irq, void *data)

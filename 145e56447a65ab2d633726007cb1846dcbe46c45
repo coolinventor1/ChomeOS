@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "803afcbe_71f888f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-09-19T22:22:40Z",
+      "side": 1,
+      "message": "All these patches need to specify UPSTREAM/FROMGIT/FROMLIST etc. ",
+      "revId": "145e56447a65ab2d633726007cb1846dcbe46c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

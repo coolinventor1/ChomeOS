@@ -10,7 +10,7 @@
 / {
 	model = "Google Rusty rev0/rev1 sku196608/196609 board";
 	compatible = "google,steelix-rev0-sku196608", "google,steelix-rev0-sku196609",
-		     "google,steelix-rev1-sku196608", "google,steelix-rev1-sku196609",
+		     "ddgoogle,steelix-rev1-sku196608", "google,steelix-rev1-sku196609",
 		     "google,steelix-rev0", "google,steelix-rev1",
 		     "google,steelix", "mediatek,mt8186";
 };
@@ -21,4 +21,28 @@
 
 &touchscreen {
 	status = "disabled";
+};
+
+&i2c2 {
+	pinctrl-0 = <&i2c2_pins &trackpad_pins>;
+	pinctrl-names = "default";
+	i2c-scl-internal-delay-ns = <22000>;
+
+	touchpad@15 {
+		compatible = "elan,ekth3000";
+		reg = <0x15>;
+		interrupt-parent = <&pio>;
+		interrupts = <11 IRQ_TYPE_LEVEL_LOW>;
+		vcc-supply = <&pp3300_s3>;
+		wakeup-source;
+	};
+	
+	touchpad@2c {
+		compatible = "hid-over-i2c";
+		reg = <0x2c>;
+		hid-descr-addr = <0x20>;
+		interrupts-extended = <&pio 11 IRQ_TYPE_LEVEL_LOW>;
+		vcc-supply = <&pp3300_s3>;
+		wakeup-source;
+	};
 };

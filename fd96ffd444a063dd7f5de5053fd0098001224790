@@ -16,6 +16,23 @@
       "message": "Hi team, this CL is to build snd-dummy module into v5.10. Please take a look when you have time 😊",
       "revId": "fd96ffd444a063dd7f5de5053fd0098001224790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cd8484_797855f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-09-20T17:31:42Z",
+      "side": 1,
+      "message": "From \"upstream firts\" requirements: this is just config change.\nCHROMIUM tag is stil required though.",
+      "revId": "fd96ffd444a063dd7f5de5053fd0098001224790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Miguel, PTAL at the change too.",
       "revId": "173d82813d4bab61d4191a55b3b77166796c2cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f41711_25d54d3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 82
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2022-09-20T22:24:37Z",
+      "side": 1,
+      "message": "Question: Who are the users of the MDP3 on 8186? \n\nVideo is not using it since we use libyuv. Some other team/functionality?",
+      "revId": "173d82813d4bab61d4191a55b3b77166796c2cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "This does not look like requires merge. Removing myself from reviewer list. Let me know if it still requires any thing from my end.",
       "revId": "97dbea3a68a437a6a7d826f3085667ea740a77ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c23d48c_dd36ea1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-09-20T01:18:33Z",
+      "side": 1,
+      "message": "Hi Allen, The patch had been merged so that can be dropped from the TOT list.",
+      "revId": "97dbea3a68a437a6a7d826f3085667ea740a77ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

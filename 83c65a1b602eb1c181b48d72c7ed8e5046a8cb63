@@ -22,6 +22,47 @@
       },
       "revId": "83c65a1b602eb1c181b48d72c7ed8e5046a8cb63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcf8922_cdb2b88d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-09-20T16:35:26Z",
+      "side": 1,
+      "message": "According to [this comment](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/arch/x86/kernel/amd_nb.c;l\u003d548) `init_amd_nbs()` needs to occur after the PCI subsystem.",
+      "parentUuid": "8516a88f_64ee5dd4",
+      "range": {
+        "startLine": 22,
+        "startChar": 58,
+        "endLine": 22,
+        "endChar": 69
+      },
+      "revId": "83c65a1b602eb1c181b48d72c7ed8e5046a8cb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda1f239_35e53cf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1421833
+      },
+      "writtenOn": "2022-09-20T16:35:26Z",
+      "side": 1,
+      "message": "Let\u0027s move the discussion to the public upstream submission thread. Thanks!",
+      "revId": "83c65a1b602eb1c181b48d72c7ed8e5046a8cb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

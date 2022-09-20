@@ -16,6 +16,24 @@
       "message": "@Allen, please add UPSTREAM-TASK\u003db:246676563",
       "revId": "f0573cf0b61373dda2b029008992f0716f7c236d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5016d34c_9f9a9703",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 75
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-09-20T05:02:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4077a601_7d3375d8",
+      "revId": "f0573cf0b61373dda2b029008992f0716f7c236d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

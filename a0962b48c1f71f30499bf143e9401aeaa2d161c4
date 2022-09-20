@@ -16,6 +16,24 @@
       "message": "This patch is missing UPSTREAM-TASK and BUG number.\nPlease refer to: go/kernel-upstream-tracking-process ",
       "revId": "a0962b48c1f71f30499bf143e9401aeaa2d161c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a06bb66_02c7d1f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-09-20T06:51:11Z",
+      "side": 1,
+      "message": "Thanks for the information. I\u0027m marking this series as WIP and will reset to active after the upstream-tracking bug is updated.",
+      "parentUuid": "c4d12233_89c7ace3",
+      "revId": "a0962b48c1f71f30499bf143e9401aeaa2d161c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8da1758_cc7ef935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2022-09-20T06:37:51Z",
+      "side": 1,
+      "message": "Hi team, this CL is to build snd-dummy module into v4.4. Please take a look when you have time 😊\n\nFollowing the same way as v5.10 and v5.15 to unblock the module.",
+      "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

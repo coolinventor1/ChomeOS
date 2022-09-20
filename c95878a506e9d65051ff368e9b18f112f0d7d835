@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "109a94eb_c2eabcf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2022-09-20T06:40:30Z",
+      "side": 1,
+      "message": "Hi team, this CL is to build snd-dummy module into v4.19. Please take a look when you have time 😊",
+      "revId": "c95878a506e9d65051ff368e9b18f112f0d7d835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -33,6 +33,24 @@
       "message": "Just wondering why are they both selected, we normally always had one built-in `y` and one as a kernel module `m`.",
       "revId": "b1fafa1809c160e28b756b7f29516133ff3dfef4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb9b445_6443dbce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-09-20T13:40:57Z",
+      "side": 1,
+      "message": "If we don\u0027t use `choice` in Kconfig, then some configs (like allyesconfig) can set both DRM_POWERVR_ROGUE_1_13\u003dy and DRM_POWERVR_ROGUE_1_17\u003dy, which will cause link errors.\n`choice` will prohibit setting both of then to y but you still can set one of them to y and the other to m.\n\nFrom https://www.kernel.org/doc/html/latest/kbuild/kconfig-language.html:\n```\nWhile a boolean choice only allows a single config entry to be selected, a tristate choice also allows any number of config entries to be set to ‘m’. This can be used if multiple drivers for a single hardware exists and only a single driver can be compiled/loaded into the kernel, but all drivers can be compiled as modules.\n```",
+      "parentUuid": "0dba1a15_037743ce",
+      "revId": "b1fafa1809c160e28b756b7f29516133ff3dfef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

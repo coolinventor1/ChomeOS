@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d487c5d2_d29fd70f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-20T03:18:37Z",
+      "side": 1,
+      "message": "Can you also run ./chromeos/scripts/kernelconfig olddefconfig for every config CL? Thanks",
+      "revId": "088c26036d9fb98cb7e778d1ef87bc8e8c28ceb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "820830ba_0ad0c859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-20T03:18:37Z",
+      "side": 1,
+      "message": "Build fail: \n\n*** a/chromeos/config/chromeos/arm64/chromiumos-qualcomm.flavour.config\n--- b/chromeos/config/chromeos/arm64/chromiumos-qualcomm.flavour.config\n***************\n*** 38,44 ****\n  CONFIG_DRM_PANEL_SAMSUNG_ATNA33XC20\u003dy\n  CONFIG_DRM_PANEL_VISIONOX_RM69299\u003dy\n  CONFIG_DRM_PARADE_PS8640\u003dy\n- # CONFIG_DRM_POWERVR_ROGUE_1_13 is not set\n  CONFIG_DRM_TI_SN65DSI86\u003dy\n  CONFIG_EDAC\u003dy\n  # CONFIG_EDAC_LEGACY_SYSFS is not set\n--- 38,43 ----",
+      "revId": "088c26036d9fb98cb7e778d1ef87bc8e8c28ceb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a45cd8f_646d5fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2022-09-20T03:03:13Z",
+      "side": 1,
+      "message": "Hi hsin-yi, I add a sku for no touch, please help to review",
+      "revId": "b6ea5d5e5071fa81c610d0f103568d0c22fe55fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

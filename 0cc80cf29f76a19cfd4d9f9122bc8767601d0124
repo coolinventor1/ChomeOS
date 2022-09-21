@@ -106,6 +106,24 @@
       "parentUuid": "e29b3a3a_9b0ee707",
       "revId": "0cc80cf29f76a19cfd4d9f9122bc8767601d0124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223d38f5_03a8f8b7",
+        "filename": "chromeos/scripts/tech_debt.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-21T15:42:26Z",
+      "side": 1,
+      "message": "\u003e @Douglas: I can add that list as a file as in improvement, but:\n\u003e  - 1) The list should be pretty stable, just files that we add out of tree\n\u003e  - 2) How do we do the validation when a CL changes the list and adds a file... \n\u003e  \n\u003e We should discuss this in a follow-up patch\n\nAgreed, didn\u0027t mean to imply that we needed to do that now. Discussing in a follow-on sounds fine to me.",
+      "parentUuid": "5590eb7b_55263564",
+      "revId": "0cc80cf29f76a19cfd4d9f9122bc8767601d0124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "Question: Who are the users of the MDP3 on 8186? \n\nVideo is not using it since we use libyuv. Some other team/functionality?",
       "revId": "173d82813d4bab61d4191a55b3b77166796c2cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4fcccb_0851c441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 82
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-21T08:29:18Z",
+      "side": 1,
+      "message": "hi Miguel, when we played youtube, after decode was finished, mdp3 was still called:\n```\nchrome-26061   [003] .....  5710.911750: mdp_try_fmt_mplane \u003c-mdp_frameparam_init\nchrome-26061   [003] .....  5710.911751: mdp_find_fmt_by_index \u003c-mdp_try_fmt_mplane\nchrome-26061   [003] .....  5710.911752: mdp_map_ycbcr_prof_mplane \u003c-mdp_frameparam_init\nchrome-26061   [003] .....  5710.911752: mdp_m2m_s_fmt_mplane \u003c-mdp_m2m_open\nchrome-26061   [003] .....  5710.911753: mdp_try_fmt_mplane \u003c-mdp_m2m_s_fmt_mplane\nchrome-26061   [003] .....  5710.911754: mdp_map_ycbcr_prof_mplane \u003c-mdp_m2m_s_fmt_mplane\nchrome-26061   [003] .....  5710.911755: mdp_m2m_s_fmt_mplane \u003c-mdp_m2m_open\nchrome-26061   [003] .....  5710.911755: mdp_try_fmt_mplane \u003c-mdp_m2m_s_fmt_mplane\nchrome-26061   [003] .....  5710.911756: mdp_map_ycbcr_prof_mplane \u003c-mdp_m2m_s_fmt_mplane\n\n\nV4L2VideoDecode-26469   [000] .....  5710.911884: mdp_enum_fmt_mplane \u003c-mdp_m2m_enum_fmt_mplane\nV4L2VideoDecode-26469   [000] .....  5710.911885: mdp_find_fmt_by_index \u003c-mdp_enum_fmt_mplane\nV4L2VideoDecode-26469   [000] .....  5710.911887: mdp_m2m_enum_fmt_mplane \u003c-v4l_enum_fmt\n```\n \nhere is the full log of vidioc logs contains pixel format and which video they are requested: https://paste.googleplex.com/5854230781886464\n\nWhen we enable `prefer_libyuv_image_processor` flag (default status is default), mdp was not used: https://paste.googleplex.com/5189297803100160",
+      "parentUuid": "97f41711_25d54d3d",
+      "revId": "173d82813d4bab61d4191a55b3b77166796c2cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

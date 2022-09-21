@@ -16,6 +16,23 @@
       "message": "hi hsin-yi, please help to review",
       "revId": "e7a28d4b2048e6de5e342baaa10d3b1463f85ef1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0849711b_95976827",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-21T09:30:03Z",
+      "side": 1,
+      "message": "Knox, please also ack this patch.",
+      "revId": "e7a28d4b2048e6de5e342baaa10d3b1463f85ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

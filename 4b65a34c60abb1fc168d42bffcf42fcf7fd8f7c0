@@ -33,6 +33,23 @@
       "message": "I have nothing against this approach esp for something as old as 4.4, but I wonder if this approach to COIL was already sync-ed with the kernel team. so, +groeck rather than just +2\u0027in as a random kernel debt reviewer.",
       "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67468f21_bf48b58a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-21T06:09:03Z",
+      "side": 1,
+      "message": "Is this really needed ? I thought it was handled outside the repository.",
+      "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

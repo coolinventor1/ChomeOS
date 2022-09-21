@@ -69,6 +69,24 @@
       "parentUuid": "5f4fcccb_0851c441",
       "revId": "173d82813d4bab61d4191a55b3b77166796c2cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9828c3_c0654b69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 82
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-21T09:26:43Z",
+      "side": 1,
+      "message": "Logs for cherry: https://paste.googleplex.com/4922198887235584",
+      "parentUuid": "1471dbe4_caacb6a8",
+      "revId": "173d82813d4bab61d4191a55b3b77166796c2cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

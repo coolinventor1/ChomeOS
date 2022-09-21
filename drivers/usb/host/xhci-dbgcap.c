@@ -1035,9 +1035,21 @@ int xhci_dbc_init(struct xhci_hcd *xhci)
 	if (ret)
 		goto init_err3;
 
+<<<<<<< HEAD   (93fd17 UPSTREAM: media: uvcvideo: Refactor power_line_frequency_con)
 	ret = xhci_dbc_tty_probe(xhci);
 	if (ret)
 		goto init_err2;
+=======
+	dbc->regs = base;
+	dbc->dev = dev;
+	dbc->driver = driver;
+
+	if (readl(&dbc->regs->control) & DBC_CTRL_DBC_ENABLE)
+		goto err;
+
+	INIT_DELAYED_WORK(&dbc->event_work, xhci_dbc_handle_events);
+	spin_lock_init(&dbc->lock);
+>>>>>>> CHANGE (31d60b UPSTREAM: xhci: dbc: Fix memory leak in xhci_alloc_dbc())
 
 	ret = device_create_file(dev, &dev_attr_dbc);
 	if (ret)

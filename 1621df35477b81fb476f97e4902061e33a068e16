@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c869b855_bff08260",
+        "filename": "sound/soc/codecs/hdmi-codec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-09-21T14:29:37Z",
+      "side": 1,
+      "message": "I think we should keep SND_SOC_DAPM_OUTPUT(\"TX\"...) and add a new SND_SOC_DAPM_OUT_DRV_E widget, suppose we call is \"SDB\".",
+      "revId": "1621df35477b81fb476f97e4902061e33a068e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

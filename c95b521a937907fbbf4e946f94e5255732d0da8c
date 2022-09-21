@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c23e6ac_23c94cd5",
+        "filename": "sound/soc/codecs/hdmi-codec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-09-21T14:29:37Z",
+      "side": 0,
+      "message": "Add two new route replace here:\n{\n.sink \u003d \"SDB\",\n.source \u003d dai-\u003edriver-\u003eplayback.stream_name,\n},\n{\n.sink \u003d \"TX\",\n.source \u003d \"SDB\",\n},\n\nI didn\u0027t verified it. But it\u0027s worth a try.",
+      "revId": "c95b521a937907fbbf4e946f94e5255732d0da8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -87,6 +87,24 @@
       "parentUuid": "1471dbe4_caacb6a8",
       "revId": "173d82813d4bab61d4191a55b3b77166796c2cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9aeec95_1e566e8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 82
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-09-21T10:07:59Z",
+      "side": 1,
+      "message": "On MT8186 I deployed a self-built libchromeos-ui with some debug prints, but I feel it didn\u0027t consider prefer_libyuv_image_processor as set:\nhttps://source.chromium.org/chromium/chromiumos/platform2/+/main:libchromeos-ui/chromeos/ui/chromium_command_builder.cc;l\u003d564\n\nFrom chrome://tracing I didn\u0027t find LibYUVImageProcessorBackend::Process either until I explicitly enabled the flag in chrome://flags.\n\nI recalled that this had been working in the past, so perhaps it\u0027s a new regression?",
+      "parentUuid": "7c9828c3_c0654b69",
+      "revId": "173d82813d4bab61d4191a55b3b77166796c2cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -658,8 +658,6 @@ static int xhci_pci_poweroff_late(struct usb_hcd *hcd, bool do_wakeup)
 		}
 	} else {
 		xhci_err(xhci, "S4PORTPOWER Don't disable ports due to wakeup\n");
-		printk("EVAN kill it with fire!!!\n");
-		xhci_reset(xhci, XHCI_RESET_SHORT_USEC);
 	}
 
 	return 0;

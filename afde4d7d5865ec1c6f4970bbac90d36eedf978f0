@@ -16,6 +16,24 @@
       "message": "FTR, I am inclined to reject future similar CLs unless the same Change ID is used across kernel branches.",
       "revId": "afde4d7d5865ec1c6f4970bbac90d36eedf978f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b8dec4_c2d7600a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-09-21T03:03:13Z",
+      "side": 1,
+      "message": "ah, I didn\u0027t know different kernel can share the same changeID, thanks.",
+      "parentUuid": "3e6cac47_ef30e31b",
+      "revId": "afde4d7d5865ec1c6f4970bbac90d36eedf978f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b26cb65_e6c933c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2022-09-21T09:28:54Z",
+      "side": 1,
+      "message": "hi hsin-yi, please help to review",
+      "revId": "e7a28d4b2048e6de5e342baaa10d3b1463f85ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

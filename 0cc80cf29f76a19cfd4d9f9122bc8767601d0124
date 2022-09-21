@@ -34,6 +34,24 @@
       "parentUuid": "b1fe9652_c9581f8c",
       "revId": "0cc80cf29f76a19cfd4d9f9122bc8767601d0124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c690fdd_c805f12e",
+        "filename": "chromeos/scripts/tech_debt.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-09-21T09:22:39Z",
+      "side": 1,
+      "message": "In those cases dont they simply have to add the UPSTREAM-TAG justifying why mali and iwl7000 do not need to be usptream?",
+      "parentUuid": "b1e7b7d7_e83329c3",
+      "revId": "0cc80cf29f76a19cfd4d9f9122bc8767601d0124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -68,6 +68,24 @@
       "parentUuid": "67468f21_bf48b58a",
       "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e61bc0_9f565295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-09-21T16:01:29Z",
+      "side": 1,
+      "message": "I think Guenter is referring to this, which is handled generally:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/repohooks/pre-upload.py;l\u003d875;drc\u003db298649ec8d0c59132146a53f93927e78b30b9b2\n\nBut CHROMIUM patches (like CL:3907281) don\u0027t get caught there, so I wrote this CL:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3027437\n\n@YJ Lee: it would probably be better to re-use the Change-Id and original authorship, so it\u0027s more obvious that this is the same change. (For one, Gerrit will nicely show all the different versions.)",
+      "parentUuid": "d4596c98_9117a573",
+      "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

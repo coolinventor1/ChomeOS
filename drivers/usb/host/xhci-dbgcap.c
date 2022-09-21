@@ -1146,6 +1146,8 @@ int xhci_dbc_init(struct xhci_hcd *xhci)
 	dev = xhci_to_hcd(xhci)->self.controller;
 	base = &xhci->cap_regs->hc_capbase;
 
+<<<<<<< PATCH SET (a701c3 UPSTREAM: xhci: dbc: Fix memory leak in xhci_alloc_dbc())
+=======
 	dbc_cap_offs = xhci_find_next_ext_cap(base, 0, XHCI_EXT_CAPS_DEBUG);
 	if (!dbc_cap_offs)
 		return -ENODEV;
@@ -1170,10 +1172,22 @@ int xhci_dbc_init(struct xhci_hcd *xhci)
 	ret = xhci_dbc_tty_probe(dev, base + dbc_cap_offs, xhci);
 >>>>>>> CHANGE (09c98a UPSTREAM: xhci: dbc: create and remove dbc structure in dbgt)
 
+>>>>>>> BASE      (15ccb3 BACKPORT: xhci: dbgtty: use IDR to support several dbc insta)
 <<<<<<< HEAD   (93fd17 UPSTREAM: media: uvcvideo: Refactor power_line_frequency_con)
 	ret = xhci_dbc_tty_probe(xhci);
 	if (ret)
 		goto init_err2;
+=======
+	dbc->regs = base;
+	dbc->dev = dev;
+	dbc->driver = driver;
+
+	if (readl(&dbc->regs->control) & DBC_CTRL_DBC_ENABLE)
+		goto err;
+
+	INIT_DELAYED_WORK(&dbc->event_work, xhci_dbc_handle_events);
+	spin_lock_init(&dbc->lock);
+>>>>>>> CHANGE (31d60b UPSTREAM: xhci: dbc: Fix memory leak in xhci_alloc_dbc())
 
 	return 0;
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1fe9652_c9581f8c",
+        "filename": "chromeos/scripts/tech_debt.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-09-21T02:39:54Z",
+      "side": 1,
+      "message": "You might want to skip `drivers/gpu/arm/` as well. This contains the ARM Mali driver, which we all know will never get upstreamed.",
+      "revId": "0cc80cf29f76a19cfd4d9f9122bc8767601d0124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

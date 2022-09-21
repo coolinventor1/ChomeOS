@@ -50,6 +50,24 @@
       "message": "Is this really needed ? I thought it was handled outside the repository.",
       "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4596c98_9117a573",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2022-09-21T08:21:46Z",
+      "side": 1,
+      "message": "Hi Guenter, yeah, it\u0027ll be needed and we\u0027re doing this for kernel v5.10 and v5.15. An alternative way is only add the keyword that you wanna unblock, which is closer to how we\u0027re doing in Chromium, but we\u0027ve already ignoring this on the latest 2 versions (5.10 and 5.15).\n\nSee more at:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/release-firmware/fpmcu-dartmonkey/unblocked_terms.txt?q\u003dunblocked_terms.txt",
+      "parentUuid": "67468f21_bf48b58a",
+      "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

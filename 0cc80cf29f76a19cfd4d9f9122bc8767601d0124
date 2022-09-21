@@ -70,6 +70,24 @@
       "parentUuid": "7c690fdd_c805f12e",
       "revId": "0cc80cf29f76a19cfd4d9f9122bc8767601d0124",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29b3a3a_9b0ee707",
+        "filename": "chromeos/scripts/tech_debt.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-21T14:40:31Z",
+      "side": 1,
+      "message": "Given that this list is duplicated here and in the tricium rules, I wonder if it makes sense to add a separate file that contains the list of paths just to make it easier to update and have it consistent between. In theory that would also allow it to be different from kernel to kernel if we needed to (tricium could look at the list for the kernel being modified).",
+      "parentUuid": "af450f77_7a5fbcfb",
+      "revId": "0cc80cf29f76a19cfd4d9f9122bc8767601d0124",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

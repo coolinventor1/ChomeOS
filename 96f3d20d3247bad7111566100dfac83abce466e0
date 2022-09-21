@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ba21be_2dc7fb7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-09-21T20:08:58Z",
+      "side": 1,
+      "message": "Hmm, looks like on virtio this slows down boot a lot because it takes a long time for virtio_gpu to be initialized. Not sure why, but I\u0027m going to switch this to drop the virtio_gpu change for now. It doesn\u0027t have much space impact anyway.",
+      "revId": "96f3d20d3247bad7111566100dfac83abce466e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

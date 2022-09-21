@@ -86,6 +86,24 @@
       "parentUuid": "d4596c98_9117a573",
       "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbacdc84_2c7c15d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-21T18:05:35Z",
+      "side": 1,
+      "message": "I don\u0027t really understand why people are _not_ reusing change IDs. I have now seen several similar CLs, so this isn\u0027t just a one-off thing. Assuming patches are cherry-picked, presumably existing change-IDs are explicitly removed. I\u0027d really like to understand the reason / logic behind it.",
+      "parentUuid": "a7e61bc0_9f565295",
+      "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

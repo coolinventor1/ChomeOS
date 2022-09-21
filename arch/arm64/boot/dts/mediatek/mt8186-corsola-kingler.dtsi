@@ -219,7 +219,6 @@
 	status = "okay";
 
 	compatible = "mediatek,mt8186-mt6366-da7219-max98357-sound";
-	mediatek,adsp = <&adsp>;
 
 	playback-codecs {
 		sound-dai = <&anx_bridge_dp>,

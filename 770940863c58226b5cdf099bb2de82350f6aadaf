@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc59636_40a013f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-09-21T15:46:57Z",
+      "side": 1,
+      "message": "@guenter, any objections to give this a try? We can leave it for now here in 5.15 and in a week merging it to the other branches or reverting it.",
+      "revId": "770940863c58226b5cdf099bb2de82350f6aadaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

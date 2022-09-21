@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141e8771_ef1107da",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-09-21T03:17:10Z",
+      "side": 1,
+      "message": "Since this CONFIG_PARAVIRT_TIME_ACCOUNTING selects (enables) CONFIG_PARAVIRT, this patch is a bit redundant. And CONFIG_PARAVIRT should be selected before CONFIG_PARAVIRT_TIME_ACCOUNTING.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "88c1e5d8ae367487db6ffcecc0ba85c000ab7545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

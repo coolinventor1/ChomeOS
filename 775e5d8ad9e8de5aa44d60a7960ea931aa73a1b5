@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18720bf5_149de8d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-09-22T17:59:21Z",
+      "side": 1,
+      "message": "Clean cherry-pick of the config change to 5.15.",
+      "revId": "775e5d8ad9e8de5aa44d60a7960ea931aa73a1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

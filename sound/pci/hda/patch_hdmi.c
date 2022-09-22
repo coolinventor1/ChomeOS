@@ -2915,14 +2915,23 @@ static int intel_port2pin(struct hda_codec *codec, int port)
 	return spec->port_map[port];
 }
 
-static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
-{
-	struct hda_codec *codec = audio_ptr;
-	int pin_nid;
-	int dev_id = pipe;
 
-	pin_nid = intel_port2pin(codec, port);
-	codec_dbg(codec, "%s: for pin:%d port=%d\n", __func__, pin_nid, pipe);
+struct pin_eld_notify {
+	void *audio_ptr;
+	int port;
+	int pipe;
+	struct delayed_work notify_work;
+};
+
+static void pin_eld_notify_work(struct work_struct *work)
+{
+	struct pin_eld_notify *notify = container_of(work, struct pin_eld_notify, notify_work.work);
+	struct hda_codec *codec = notify->audio_ptr;
+	int pin_nid;
+	int dev_id = notify->pipe;
+
+	pin_nid = intel_port2pin(codec, notify->port);
+	codec_dbg(codec, "%s: for pin:%d port=%d\n", __func__, pin_nid, notify->pipe);
 	if (!pin_nid)
 		return;
 	/* skip notification during system suspend (but not in runtime PM);
@@ -2934,12 +2943,32 @@ static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
 	}
 	/* ditto during suspend/resume process itself */
 	if (snd_hdac_is_in_pm(&codec->core)) {
-		codec_dbg(codec, "%s: codec suspend\n", __func__);
+		codec_dbg(codec, "%s: codec suspend, schedule delayed work in 10 ms\n", __func__);
+		schedule_delayed_work(&notify->notify_work, msecs_to_jiffies(10));
 		return;
 	}
 
 	snd_hdac_i915_set_bclk(&codec->bus->core);
 	check_presence_and_report(codec, pin_nid, dev_id);
+}
+
+static void intel_pin_eld_notify(void *audio_ptr, int port, int pipe)
+{
+	struct hda_codec *codec = audio_ptr;
+	struct device *dev = hda_codec_dev(codec);
+	struct pin_eld_notify *notify;
+
+	notify = devm_kzalloc(dev, sizeof(struct pin_eld_notify), GFP_KERNEL);
+	if (!notify)
+		return;
+
+	notify->audio_ptr = audio_ptr;
+	notify->port = port;
+	notify->pipe = pipe;
+	INIT_DELAYED_WORK(&notify->notify_work, pin_eld_notify_work);
+
+	codec_dbg(codec, "%s: schedule delayed work in 0 ms\n", __func__);
+	schedule_delayed_work(&notify->notify_work, 0);
 }
 
 static const struct drm_audio_component_audio_ops intel_audio_ops = {

@@ -22,6 +22,30 @@
       },
       "revId": "e6d1a5da3f8594d9e4b44efc7eb746c04a83a21a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714244c3_fec45cfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1426690
+      },
+      "writtenOn": "2022-09-22T05:49:47Z",
+      "side": 1,
+      "message": "update TEST in commit message.\ndetail WoW verification:\n1. WiFi connects to AP\n2. $ iw phy0 wowlan enable disconnect\n3. $ powerd_dbus_suspend\n4. Power off AP\n5. System wakes up",
+      "parentUuid": "27955bba_982d083b",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "e6d1a5da3f8594d9e4b44efc7eb746c04a83a21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

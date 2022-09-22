@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b31895c3_7e667f75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-09-22T11:33:03Z",
+      "side": 1,
+      "message": "This patch is missing UPSTREAM-TASK tag which violates \"upstream first\" policy.",
+      "revId": "e6cc87128771823ba1cc1bf4ac8bcf8895c6da1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

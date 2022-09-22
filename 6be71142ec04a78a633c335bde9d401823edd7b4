@@ -16,6 +16,24 @@
       "message": "UPSTREAM-TASK bug was marked as \"non feasible\".\nPropose to abandon this patch from CL.",
       "revId": "6be71142ec04a78a633c335bde9d401823edd7b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d5ab7d_d7998791",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 84
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-22T13:09:31Z",
+      "side": 1,
+      "message": "MTK might still need this CL for debugging the multi SoC support for mdp3 in the future. I\u0027ll remove the CR+2.",
+      "parentUuid": "8c471efe_3da499a7",
+      "revId": "6be71142ec04a78a633c335bde9d401823edd7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

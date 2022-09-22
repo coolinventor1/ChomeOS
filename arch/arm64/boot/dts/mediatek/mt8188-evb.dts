@@ -50,6 +50,10 @@
 	status = "okay";
 };
 
+&cam_vcore {
+	domain-supply = <&mt6359_vproc1_buck_reg>;
+};
+
 &i2c0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c0_pin>;
@@ -97,6 +101,10 @@
 	pinctrl-0 = <&i2c6_pin>;
 	clock-frequency = <400000>;
 	status = "okay";
+};
+
+&img_vcore {
+	domain-supply = <&mt6359_vproc1_buck_reg>;
 };
 
 &mmc0 {

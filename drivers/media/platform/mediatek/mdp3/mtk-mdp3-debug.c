@@ -59,6 +59,21 @@ static struct mdp_debug_context g_mdp_debug;
 #define MDP_REG_GET32(addr)	(readl((void *)addr) & 0xffffffff)
 #define MDP_REG_SET32(addr, val)	writel(val, addr)
 static const char *mdp_get_rsz_state(const uint32_t state);
+
+static void mdp_dump_reg(void __iomem *reg_va, u32 len, u32 offset)
+{
+	u32 i = 0;
+
+	for (i = 0; i < len; i += 0x10) {
+		pr_info("0x%08lX | 0x%08X 0x%08X 0x%08X 0x%08X\n",
+		    i + offset,
+		    readl(reg_va + offset + i),
+		    readl(reg_va + offset + i + 0x4),
+		    readl(reg_va + offset + i + 0x8),
+		    readl(reg_va + offset + i + 0xc));
+	}
+}
+
 struct mdp_func_struct *mdp_get_func(void)
 {
 	return &g_mdp_debug.mdp_func_pointer;
@@ -211,6 +226,8 @@ static void mdp_dump_mutex_common(void __iomem *base, const char *label)
 		label);
 	pr_err("MUTEX MOD0: 0x%08x\n",
 		value[0]);
+
+	mdp_dump_reg(base, 0x100, 0x0);
 }
 
 static void mdp_dump_tdshp_common(void __iomem *base, const char *label)
@@ -303,6 +320,8 @@ static void mdp_dump_mmsys_config(void)
 			configRegisters[i].offset);
 		pr_err("%s: 0x%08x\n", configRegisters[i].name, value);
 	}
+
+	mdp_dump_reg(MMSYS_CONFIG_BASE, 0x100, 0xf00);
 }
 static const char *mdp_get_rdma_state(uint32_t state)
 {
@@ -431,6 +450,11 @@ static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 	pr_err("RDMA horz_cnt: %d vert_cnt:%d\n",
 		value[15] & 0xFFF, (value[15] >> 16) & 0xFFF);
 	pr_err("RDMA grep:%d => suggest to ask SMI help:%d\n", grep, grep);
+
+	mdp_dump_reg(base, 0x200, 0x0);
+	mdp_dump_reg(base, 0x10, 0x2a0);
+	mdp_dump_reg(base, 0x100, 0x400);
+	mdp_dump_reg(base, 0x100, 0xf00);
 }
 static void mdp_dump_rot_common(void __iomem *base, const char *label)
 {
@@ -572,6 +596,9 @@ static void mdp_dump_rot_common(void __iomem *base, const char *label)
 		value[43], value[44]);
 	pr_err("VIDO_SOFT_RST: 0x%08x, VIDO_SOFT_RST_STAT: 0x%08x\n",
 		value[45], value[46]);
+
+	mdp_dump_reg(base, 0x100, 0x0);
+	mdp_dump_reg(base, 0x100, 0xf00);
 }
 static void mdp_dump_color_common(void __iomem *base, const char *label)
 {
@@ -726,6 +753,8 @@ static void mdp_dump_rsz(void __iomem *base, const char *label)
 	pr_err("RSZ inRdy,inRsq,outRdy,outRsq: %d,%d,%d,%d (%s)\n",
 		request[3], request[2], request[1], request[0],
 		mdp_get_rsz_state(state));
+
+	mdp_dump_reg(base, 0x100, 0x0);
 }
 static void mdp_dump_tdshp(void __iomem *base, const char *label)
 {
@@ -756,6 +785,8 @@ static void mdp_dump_tdshp(void __iomem *base, const char *label)
 		value[5], value[6], value[8]);
 	pr_err("TDSHP OUTPUT_OFFSET: 0x%08x, BLANK_WIDTH: 0x%08x\n",
 		value[7], value[9]);
+
+	mdp_dump_reg(base, 0x400, 0x0);
 }
 static void mdp_dump_aal(void __iomem *base, const char *label)
 {

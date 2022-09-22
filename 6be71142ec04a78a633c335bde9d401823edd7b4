@@ -34,6 +34,24 @@
       "parentUuid": "8c471efe_3da499a7",
       "revId": "6be71142ec04a78a633c335bde9d401823edd7b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1cbbe4_12de4d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 84
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-09-22T13:23:06Z",
+      "side": 1,
+      "message": "OK, in case of such need please make sure to reopen b/246676563 before merging.",
+      "parentUuid": "e2d5ab7d_d7998791",
+      "revId": "6be71142ec04a78a633c335bde9d401823edd7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

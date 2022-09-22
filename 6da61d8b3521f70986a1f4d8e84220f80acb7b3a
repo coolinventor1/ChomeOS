@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "063ed9e7_ee9f26c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-09-22T11:45:02Z",
+      "side": 1,
+      "message": "The CL was already merged but we definitely need tracking bug for this to not thread this as permanent fix.\nThis change was only to overcome release blocker from RVCVXCheckTest.\nIt does not fix root cause of the problem.",
+      "revId": "6da61d8b3521f70986a1f4d8e84220f80acb7b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

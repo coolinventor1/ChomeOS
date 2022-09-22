@@ -16,6 +16,29 @@
       "message": "Verified on ADL-N.",
       "revId": "d1a93fe2fe5444ccaed7d52302ef7b4084d9506f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e373ad4c_b2e9248a",
+        "filename": "drivers/gpu/drm/i915/gt/intel_region_lmem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-09-22T17:39:56Z",
+      "side": 1,
+      "message": "Would it make sense to apply (8f6de23184452 drm/i915: determine lmem_size properly) beneath this? Looks like it would apply cleanly, and would remove the need for a backport in this patch. May want to consider applying the whole series (three patches).",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 11
+      },
+      "revId": "d1a93fe2fe5444ccaed7d52302ef7b4084d9506f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

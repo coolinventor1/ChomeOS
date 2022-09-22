@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27955bba_982d083b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-22T04:57:57Z",
+      "side": 1,
+      "message": "how is this verified besides building the kernel?",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "e6d1a5da3f8594d9e4b44efc7eb746c04a83a21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

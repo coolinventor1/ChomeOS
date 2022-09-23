@@ -80,6 +80,9 @@
 #define MTK_NOR_REG_DMA_FADR		0x71c
 #define MTK_NOR_REG_DMA_DADR		0x720
 #define MTK_NOR_REG_DMA_END_DADR	0x724
+#define MTK_NOR_REG_CG_DIS			0x728
+#define MTK_NOR_SFC_SW_RST			BIT(2)
+
 #define MTK_NOR_REG_DMA_DADR_HB		0x738
 #define MTK_NOR_REG_DMA_END_DADR_HB	0x73c
 
@@ -398,6 +401,8 @@ static void mtk_nor_setup_bus(struct mtk_nor *sp, const struct spi_mem_op *op)
 	mtk_nor_rmw(sp, MTK_NOR_REG_BUSCFG, reg, MTK_NOR_BUS_MODE_MASK);
 }
 
+static void mtk_nor_init(struct mtk_nor *sp);
+
 static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 			    dma_addr_t dma_addr)
 {
@@ -406,6 +411,11 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 	u32 reg;
 	u32 reg_cfg1;
 
+	mtk_nor_rmw(sp, MTK_NOR_REG_CG_DIS, 0, MTK_NOR_SFC_SW_RST);
+	mb();
+	mtk_nor_rmw(sp, MTK_NOR_REG_CG_DIS, MTK_NOR_SFC_SW_RST, 0);
+	mb();
+	mtk_nor_init(sp);
 	writel(from, sp->base + MTK_NOR_REG_DMA_FADR);
 	pr_err("%s, %d, from:0x%x, length:%d\n", __func__, __LINE__, from, length);
 	writel(dma_addr, sp->base + MTK_NOR_REG_DMA_DADR);
@@ -809,7 +819,6 @@ static void mtk_nor_init(struct mtk_nor *sp)
 	mtk_nor_rmw(sp, MTK_NOR_REG_CFG3,
 		    MTK_NOR_DISABLE_WREN | MTK_NOR_DISABLE_SR_POLL, 0);
 	mtk_nor_rmw(sp, MTK_NOR_REG_CFG1,(1 << 6), 0);
-	pr_err("set 60 register bit 7:6 as 1\n");
 }
 
 static irqreturn_t mtk_nor_irq_handler(int irq, void *data)

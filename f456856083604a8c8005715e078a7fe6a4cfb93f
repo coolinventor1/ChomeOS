@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81986f00_6fa0ed13",
+        "filename": "drivers/media/mc/mc-device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-09-23T14:02:57Z",
+      "side": 1,
+      "message": "For multi instance devices, media_dev and media_fh is redundant.\n\nMaybe we should consider that all devices have AT LEAST one media_fh and then here we only link media_fh",
+      "range": {
+        "startLine": 478,
+        "startChar": 1,
+        "endLine": 478,
+        "endChar": 70
+      },
+      "revId": "f456856083604a8c8005715e078a7fe6a4cfb93f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

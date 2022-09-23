@@ -22,6 +22,30 @@
       },
       "revId": "d79bbc17480913661d02ad251aa9b55eb8c9b0c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd27f113_4725dc57",
+        "filename": "sound/soc/codecs/rt5682s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1449802
+      },
+      "writtenOn": "2022-09-23T05:20:30Z",
+      "side": 1,
+      "message": "The \u0027rstb_pllb\u0027 action must be after PLLB is powered on.",
+      "parentUuid": "aa4082ad_deb846ad",
+      "range": {
+        "startLine": 1162,
+        "startChar": 0,
+        "endLine": 1166,
+        "endChar": 41
+      },
+      "revId": "d79bbc17480913661d02ad251aa9b55eb8c9b0c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

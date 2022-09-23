@@ -16,6 +16,23 @@
       "message": "Explanation for lack of UPSTREAM-TASK tag: only config change, not applicable",
       "revId": "0d68102901b2f275534207b3788f47eb569647d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49af3b10_e470c4bf",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-09-23T16:02:01Z",
+      "side": 1,
+      "message": "A bit confused, Intel Wifi on AMD?\nAnd why needed on 5.15? (was not enabled till now or some parent config is missing this?)",
+      "revId": "0d68102901b2f275534207b3788f47eb569647d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

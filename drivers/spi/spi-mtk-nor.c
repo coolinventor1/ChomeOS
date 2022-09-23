@@ -82,6 +82,8 @@
 #define MTK_NOR_REG_DMA_END_DADR	0x724
 #define MTK_NOR_REG_CG_DIS			0x728
 #define MTK_NOR_SFC_SW_RST			BIT(2)
+#define MTK_NOR_CLK_DRAM_CG_DIS		BIT(1)
+#define MTK_NOR_CLK_AXI_CG_DIS		BIT(0)
 
 #define MTK_NOR_REG_DMA_DADR_HB		0x738
 #define MTK_NOR_REG_DMA_END_DADR_HB	0x73c
@@ -849,6 +851,7 @@ static void mtk_nor_init(struct mtk_nor *sp)
 	mtk_nor_rmw(sp, MTK_NOR_REG_CFG3,
 		    MTK_NOR_DISABLE_WREN | MTK_NOR_DISABLE_SR_POLL, 0);
 	mtk_nor_rmw(sp, MTK_NOR_REG_CFG1,(1 << 6), 0);
+	mtk_nor_rmw(sp, MTK_NOR_REG_CG_DIS, MTK_NOR_CLK_DRAM_CG_DIS | MTK_NOR_CLK_AXI_CG_DIS, 0);
 }
 
 static irqreturn_t mtk_nor_irq_handler(int irq, void *data)

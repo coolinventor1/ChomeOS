@@ -50,6 +50,42 @@
       "message": "Intel Team, please have this commit depend on the (updated version of) the CL that removes all these patches from the private overlay i.e. https://chrome-internal-review.googlesource.com/c/chromeos/overlays/overlay-rex-private/+/4999039\n\nThis will ensure that the Rex build does not break. This also assumes all your patches are +2\u0027ed, which looks to be the case. Please let me know if not.",
       "revId": "42ac548843d6ba62594340d7e7b9eb790ac6876c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1aea46_a666b28b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305524
+      },
+      "writtenOn": "2022-09-23T19:51:38Z",
+      "side": 1,
+      "message": "Added Cq-Depend to delete private overlay patch. Please do the review",
+      "parentUuid": "8ae423a7_df1f017e",
+      "revId": "42ac548843d6ba62594340d7e7b9eb790ac6876c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91ac1c9_d9f087a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305524
+      },
+      "writtenOn": "2022-09-23T19:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "755822b2_d24c57bb",
+      "revId": "42ac548843d6ba62594340d7e7b9eb790ac6876c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

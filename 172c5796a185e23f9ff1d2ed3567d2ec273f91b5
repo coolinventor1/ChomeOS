@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "869ab0be_407548b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2022-09-23T01:01:45Z",
+      "side": 1,
+      "message": "Hi Benson and Prashant,\ncan you take a look at this CL to cherry-pick the kernel update which updates cros_ec.c to notify the PM core of wake events received while suspended? for v5.15, I don\u0027t have any systems using this kernel version. So, here I\u0027ve only tested that the kernel will build with this change.\n\nThanks,\nJameson",
+      "revId": "172c5796a185e23f9ff1d2ed3567d2ec273f91b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

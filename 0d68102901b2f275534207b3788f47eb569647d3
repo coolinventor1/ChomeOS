@@ -33,6 +33,24 @@
       "message": "A bit confused, Intel Wifi on AMD?\nAnd why needed on 5.15? (was not enabled till now or some parent config is missing this?)",
       "revId": "0d68102901b2f275534207b3788f47eb569647d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9942ebee_29a4b956",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2022-09-23T16:21:51Z",
+      "side": 1,
+      "message": "Yup. Intel wifi chips are all over the place:\n\nlocalhost ~ # lspci | grep Wi\n01:00.0 Network controller: Intel Corporation Wi-Fi 6 AX200 (rev 1a)\n\nIt looks like it\u0027s in the parent config on kernel 5.4.",
+      "parentUuid": "49af3b10_e470c4bf",
+      "revId": "0d68102901b2f275534207b3788f47eb569647d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

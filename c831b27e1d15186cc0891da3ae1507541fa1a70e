@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "701f1a0d_ba4fa3de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2022-09-23T00:56:55Z",
+      "side": 1,
+      "message": "Hi Benson and Prashant,\ncan you take a look at this CL to cherry-pick the kernel update which updates cros_ec.c to notify the PM core of wake events received while suspended? I built a v5.4 kernel image with this commit and checked a Drobit I have still boots fine with it.\n\nThanks,\nJameson",
+      "revId": "c831b27e1d15186cc0891da3ae1507541fa1a70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

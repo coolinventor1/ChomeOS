@@ -39,6 +39,30 @@
       },
       "revId": "9804f13beb9eab101a09b0bb3462fa8620c814bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c4abbd_cef9afc7",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1542697
+      },
+      "writtenOn": "2022-09-23T01:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a0de139_2e8a226e",
+      "range": {
+        "startLine": 1875,
+        "startChar": 32,
+        "endLine": 1875,
+        "endChar": 38
+      },
+      "revId": "9804f13beb9eab101a09b0bb3462fa8620c814bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

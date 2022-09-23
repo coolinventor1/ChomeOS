@@ -312,12 +312,25 @@ static int advance_rsz_subfrm(struct mdp_comp_ctx *ctx,
 	return 0;
 }
 
+static int wait_rsz_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
+{
+	struct device *dev = &ctx->comp->mdp_dev->pdev->dev;
+
+	if (ctx->comp->alias_id == 0)
+		MM_REG_WAIT(cmd, ctx->comp->gce_event[MDP_GCE_EVENT_EOF]);
+	else
+		dev_err(dev, "Do not support RSZ0_DONE event\n");
+
+	return 0;
+}
+
 static const struct mdp_comp_ops rsz_ops = {
 	.get_comp_flag = get_comp_flag,
 	.init_comp = init_rsz,
 	.config_frame = config_rsz_frame,
 	.config_subfrm = config_rsz_subfrm,
 	.advance_subfrm = advance_rsz_subfrm,
+	.wait_comp_event = wait_rsz_event,
 };
 
 static int init_aal(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
@@ -590,12 +603,24 @@ static int config_tdshp_subfrm(struct mdp_comp_ctx *ctx,
 	return 0;
 }
 
+static int wait_tdshp_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
+{
+	struct device *dev = &ctx->comp->mdp_dev->pdev->dev;
+
+	if (ctx->comp->alias_id == 0)
+		MM_REG_WAIT(cmd, ctx->comp->gce_event[MDP_GCE_EVENT_EOF]);
+	else
+		dev_err(dev, "Do not support TDSHP0_DONE event\n");
+
+	return 0;
+}
+
 static const struct mdp_comp_ops tdshp_ops = {
 	.get_comp_flag = get_comp_flag,
 	.init_comp = init_tdshp,
 	.config_frame = config_tdshp_frame,
 	.config_subfrm = config_tdshp_subfrm,
-	.wait_comp_event = NULL,
+	.wait_comp_event = wait_tdshp_event,
 	.advance_subfrm = NULL,
 	.post_process = NULL,
 };

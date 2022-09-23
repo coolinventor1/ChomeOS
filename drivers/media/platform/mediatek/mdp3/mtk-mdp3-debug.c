@@ -32,6 +32,7 @@ struct mdp_module_base_va {
 	void __iomem *MDP_WDMA;
 	void __iomem *SMI_LARB0;
 	void __iomem *MDP_MUTEX;
+	void __iomem *MDP_SMI;
 };
 struct RegDef {
 	int offset;
@@ -55,6 +56,7 @@ static struct mdp_debug_context g_mdp_debug;
 #define MDP_WROT0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_WROT0
 #define MDP_WDMA_BASE		g_mdp_debug.mdp_mod_base_va.MDP_WDMA
 #define MDP_MUTEX_BASE		g_mdp_debug.mdp_mod_base_va.MDP_MUTEX
+#define MDP_SMI_BASE		g_mdp_debug.mdp_mod_base_va.MDP_SMI
 
 #define MDP_REG_GET32(addr)	(readl((void *)addr) & 0xffffffff)
 #define MDP_REG_SET32(addr, val)	writel(val, addr)
@@ -63,7 +65,7 @@ static const char *mdp_get_rsz_state(const uint32_t state);
 static void mdp_dump_reg(void __iomem *reg_va, u32 len, u32 offset)
 {
 	u32 i = 0;
-
+//return;
 	for (i = 0; i < len; i += 0x10) {
 		pr_info("0x%08lX | 0x%08X 0x%08X 0x%08X 0x%08X\n",
 		    i + offset,
@@ -72,6 +74,13 @@ static void mdp_dump_reg(void __iomem *reg_va, u32 len, u32 offset)
 		    readl(reg_va + offset + i + 0x8),
 		    readl(reg_va + offset + i + 0xc));
 	}
+}
+
+
+void mdp_smi_reset(u32 offset,u32 val)
+{
+	MDP_REG_SET32(g_mdp_debug.mdp_mod_base_va.MDP_SMI + offset, val);
+
 }
 
 struct mdp_func_struct *mdp_get_func(void)
@@ -117,7 +126,7 @@ static void mdp_init_module_base_VA(void)
 	mod_base_va->MDP_COLOR = mdp_alloc_reference_VA_by_name("mdp3-color0");
 	mod_base_va->MDP_AAL = mdp_alloc_reference_VA_by_name("mdp3-aal0");
 	mod_base_va->MDP_CCORR = mdp_alloc_reference_VA_by_name("mdp3-ccorr0");
-	
+	mod_base_va->MDP_SMI = mdp_alloc_reference_VA_by_name("mdp3-smi");
 	mod_base_va->MDP_MUTEX = mdp_alloc_reference_VA_by_name("mdp3-mutex0");
 	mod_base_va->SMI_LARB0 =
 		mdp_alloc_reference_VA_by_name("mediatek,larb");

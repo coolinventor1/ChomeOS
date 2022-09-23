@@ -108,6 +108,9 @@ static int mdp_path_subfrm_run(const struct mdp_path *path,
 		event = ctx->comp->gce_event[MDP_GCE_EVENT_SOF];
 		if (event != MDP_GCE_NO_EVENT)
 			MM_REG_CLEAR(cmd, event);
+		event = ctx->comp->gce_event[MDP_GCE_EVENT_EOF];
+		if (event != MDP_GCE_NO_EVENT)
+			MM_REG_CLEAR(cmd, event);
 	}
 
 	/* Enable the mutex */
@@ -187,6 +190,7 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 		if (ret)
 			return ret;
 	}
+
 	/* Advance to the next sub-frame */
 	for (index = 0; index < config->num_components; index++) {
 		ctx = &path->comps[index];
@@ -240,8 +244,9 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmdq_cmd *cmd,
 	}
 
 	/* Config path sub-frames */
-	for (count = 0; count < config->num_subfrms; count++) {
+	for (count = 0; count <  config->num_subfrms; count++) {
 		ret = mdp_path_config_subfrm(cmd, path, count);
+
 		if (ret)
 			return ret;
 	}
@@ -298,8 +303,6 @@ static void mdp_auto_release_work(struct work_struct *work)
 	struct mdp_cmdq_cmd *cmd;
 	struct mdp_dev *mdp;
 
-	pr_err("---->%s:\n", __func__);
-
 	cmd = container_of(work, struct mdp_cmdq_cmd, auto_release_work);
 	mdp = cmd->mdp;
 
@@ -315,8 +318,6 @@ static void mdp_auto_release_work(struct work_struct *work)
 	cmd->comps = NULL;
 	kfree(cmd);
 	cmd = NULL;
-
-	pr_err("<----=%s:\n", __func__);
 }
 
 static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
@@ -326,17 +327,19 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 	struct mdp_dev *mdp;
 	struct device *dev;
 
-	pr_err("---->%s:mdp_handle_cmdq_callback\n", __func__);
+	pr_err("---->%s\n", __func__);
 
 	if (!mssg) {
 		pr_info("%s:no callback data\n", __func__);
 		return;
 	}
 
+
 	data = (struct cmdq_cb_data *)mssg;
 	cmd = container_of(data->pkt, struct mdp_cmdq_cmd, pkt);
 	mdp = cmd->mdp;
 	dev = &mdp->pdev->dev;
+	mdp->frame_count++;
 
 	dev_err(dev, "%s !data->sta %lx\n", __func__,data->sta);
 
@@ -346,7 +349,14 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 		struct mdp_func_struct *p_func = mdp_get_func();
 
 		p_func->mdp_dump_mmsys_config();
-		//mdp_dump_info(~0, 1);
+		mdp_dump_info(~0, 1);
+	}
+
+		if (mdp->frame_count == 1) {
+		//struct mdp_func_struct *p_func = mdp_get_func();
+
+		//p_func->mdp_dump_mmsys_config();
+		mdp_dump_info((1LL << MDP_COMP_WROT0), 1);
 	}
 #endif
 
@@ -378,7 +388,7 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 		cmd = NULL;
 	}
 	
-	pr_err("<----%s:mdp_handle_cmdq_callback\n", __func__);
+	pr_err("<----%s\n", __func__);
 }
 
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
@@ -388,6 +398,8 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	struct mdp_comp *comps = NULL;
 	struct device *dev = &mdp->pdev->dev;
 	int i, ret;
+
+	pr_err("---->%s\n", __func__);
 
 	atomic_inc(&mdp->job_count);
 	if (atomic_read(&mdp->suspended)) {
@@ -475,6 +487,8 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		goto err_clock_off;
 	}
 	mbox_client_txdone(mdp->cmdq_clt->chan, 0);
+
+	pr_err("<----%s\n", __func__);
 
 	kfree(path);
 	return 0;

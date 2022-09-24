@@ -207,12 +207,20 @@ static int wait_rdma_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 	return 0;
 }
 
+static int advance_rdma_subfrm(struct mdp_comp_ctx *ctx,
+			      struct mdp_cmdq_cmd *cmd, u32 index)
+{
+	init_rdma(ctx,cmd);
+	return 0;
+}
+
 static const struct mdp_comp_ops rdma_ops = {
 	.get_comp_flag = get_comp_flag,
 	.init_comp = init_rdma,
 	.config_frame = config_rdma_frame,
 	.config_subfrm = config_rdma_subfrm,
 	.wait_comp_event = wait_rdma_event,
+	.advance_subfrm = advance_rdma_subfrm,
 };
 
 static int init_rsz(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
@@ -712,7 +720,7 @@ static int config_wrot_frame(struct mdp_comp_ctx *ctx,
 	MM_REG_WRITE(cmd, subsys_id, base, VIDO_DITHER, 0xFF000000,
 		     0xFF000000);
 	/* Set VIDO_EOL_SEL */
-	MM_REG_WRITE(cmd, subsys_id, base, VIDO_RSV_1, BIT(31), BIT(31));
+	//MM_REG_WRITE(cmd, subsys_id, base, VIDO_RSV_1, BIT(31), BIT(31));
 	/* Set VIDO_FIFO_TEST */
 	if (wrot->fifo_test != 0)
 		MM_REG_WRITE(cmd, subsys_id, base, VIDO_FIFO_TEST,
@@ -781,12 +789,20 @@ static int wait_wrot_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 	return 0;
 }
 
+static int advance_wrot_subfrm(struct mdp_comp_ctx *ctx,
+			      struct mdp_cmdq_cmd *cmd, u32 index)
+{
+	init_wrot(ctx,cmd);
+	return 0;
+}
+
 static const struct mdp_comp_ops wrot_ops = {
 	.get_comp_flag = get_comp_flag,
 	.init_comp = init_wrot,
 	.config_frame = config_wrot_frame,
 	.config_subfrm = config_wrot_subfrm,
 	.wait_comp_event = wait_wrot_event,
+	.advance_subfrm = advance_wrot_subfrm,
 };
 
 static int init_wdma(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)

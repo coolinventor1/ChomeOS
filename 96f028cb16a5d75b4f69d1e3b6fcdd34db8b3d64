@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85677e9_613e124d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-09-26T18:21:56Z",
+      "side": 1,
+      "message": "One nit.\n+Rad since he authored a very similar patch (http://go/cl-c/2157038) for SKL, and is probably a good reviewer.",
+      "revId": "96f028cb16a5d75b4f69d1e3b6fcdd34db8b3d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eea6ea9_82d22a52",
+        "filename": "arch/x86/kernel/tsc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-09-26T18:21:56Z",
+      "side": 1,
+      "message": "Please align this with the other case statements.",
+      "revId": "96f028cb16a5d75b4f69d1e3b6fcdd34db8b3d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

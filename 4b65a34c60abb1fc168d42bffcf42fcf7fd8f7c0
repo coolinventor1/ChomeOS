@@ -122,6 +122,24 @@
       "parentUuid": "dbacdc84_2c7c15d7",
       "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9204d6_a054c7fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-09-26T17:02:18Z",
+      "side": 1,
+      "message": "I have nothing to be offended about!\n\nTo the cherry-picking issues: IMO it\u0027s not quite obvious to a newcomer what the \"best\" way to do things is, so I was simply educating. It\u0027s not a big deal at all, especially for this relatively small change.\n\nThanks for the CLs.",
+      "parentUuid": "a86af7f9_3ecf4362",
+      "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

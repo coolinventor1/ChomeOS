@@ -16,6 +16,23 @@
       "message": "singleton patch",
       "revId": "506ee76334e6e8fa16d9a495a2e55e9b33fc6070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36f4b1f_2ad68dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-26T22:58:09Z",
+      "side": 1,
+      "message": "Chumping with sheriff permission due to CQ bug.",
+      "revId": "506ee76334e6e8fa16d9a495a2e55e9b33fc6070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

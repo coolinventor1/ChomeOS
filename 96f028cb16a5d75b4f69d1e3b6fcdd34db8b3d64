@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51a60dbb_8bcee326",
+        "filename": "arch/x86/kernel/tsc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-09-26T21:58:14Z",
+      "side": 1,
+      "message": "Rather than saying \"Most likely not the right solution\", which just sows doubt, it\u0027s probably better to leave a TODO linking to a bug to find a better long term solution.",
+      "revId": "96f028cb16a5d75b4f69d1e3b6fcdd34db8b3d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2eea6ea9_82d22a52",
         "filename": "arch/x86/kernel/tsc.c",
         "patchSetId": 3

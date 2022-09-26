@@ -104,6 +104,24 @@
       "parentUuid": "a7e61bc0_9f565295",
       "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86af7f9_3ecf4362",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2022-09-26T04:22:54Z",
+      "side": 1,
+      "message": "Hi team, thanks for your kind reply!\n\nJust wanna clarify, originally I manually created the file and unblock the term I need only, make the build, and test on DUT. But later I saw Brian\u0027s CL and feel it\u0027s even better, and also pinged Brian to discuss offline.\n\nI\u0027m not very familiar with Gerrit and didn\u0027t do cherry-pick very often. Now I think directly cherry-pick makes more sense, and will do for other branches as well.\n\nThanks again, and if anyone feels offended I deeply apologize here.",
+      "parentUuid": "dbacdc84_2c7c15d7",
+      "revId": "4b65a34c60abb1fc168d42bffcf42fcf7fd8f7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f55ad2_c67c53f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-09-26T19:37:41Z",
+      "side": 1,
+      "message": "This patch is missing UPSTREAM-TASK tag which violates \"upstream first\" policy. This is even more important if this is a short term quirk.",
+      "revId": "96f028cb16a5d75b4f69d1e3b6fcdd34db8b3d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b85677e9_613e124d",
@@ -31,6 +48,23 @@
       "writtenOn": "2022-09-26T18:21:56Z",
       "side": 1,
       "message": "Please align this with the other case statements.",
+      "revId": "96f028cb16a5d75b4f69d1e3b6fcdd34db8b3d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6249652e_a0a8a86a",
+        "filename": "arch/x86/kernel/tsc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-09-26T19:37:41Z",
+      "side": 1,
+      "message": "The easiest way to move forward with this will be to make additional condition with some boolean kernel parameter, which will be set by overlay/scripts/build_kernel_image.sh on image build.\nThan add such argument to every board which actually need this quirk.\n\nThis is crude but will do the job if you are under pressure.",
       "revId": "96f028cb16a5d75b4f69d1e3b6fcdd34db8b3d64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

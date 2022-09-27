@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4f6ea0_9da8e2a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-27T07:17:54Z",
+      "side": 1,
+      "message": "also b:244505097",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "b85781d9acff052ed758237bfaa21b82adddaa4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda390b4_77030d42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-27T07:17:54Z",
+      "side": 1,
+      "message": "Also add UPSTREAM-TAST\u003db:249208147",
+      "revId": "b85781d9acff052ed758237bfaa21b82adddaa4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

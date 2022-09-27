@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fbe9cdd_d553eff2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2022-09-27T03:56:30Z",
+      "side": 1,
+      "message": "PTAL (kernel 5.10 cherrypick for handling the Snappy build on the new kernel)",
+      "revId": "4ab28c793e06705668aaee3a8af7497736526272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

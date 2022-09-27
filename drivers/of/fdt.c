@@ -245,7 +245,7 @@ static int populate_node(const void *blob,
 	}
 
 	*pnp = np;
-	return 0;
+	return true;
 }
 
 static void reverse_nodes(struct device_node *parent)

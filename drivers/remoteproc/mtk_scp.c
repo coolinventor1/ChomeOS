@@ -666,6 +666,23 @@ struct rproc *scp_get_rproc(struct mtk_scp *scp)
 EXPORT_SYMBOL_GPL(scp_get_rproc);
 
 /**
+ * scp_boot() - Boot SCP
+ *
+ * @scp:	mtk_scp structure
+ **/
+int scp_boot(struct mtk_scp *scp)
+{
+	struct rproc *rproc = scp->rproc;
+
+	/* scp already booted when power > 0 */
+	if (atomic_read(&rproc->power) > 0)
+		return 0;
+	else
+		return rproc_boot(scp->rproc);
+}
+EXPORT_SYMBOL_GPL(scp_boot);
+
+/**
  * scp_get_vdec_hw_capa() - get video decoder hardware capability
  *
  * @scp:	mtk_scp structure

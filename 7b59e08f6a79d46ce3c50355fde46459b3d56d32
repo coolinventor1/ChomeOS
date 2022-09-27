@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1206a1_260f122c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2022-09-27T16:15:51Z",
+      "side": 1,
+      "message": "Can you expand on “TEST\u003dmanual test”? It would be helpful to have TEST\u003d outline what to check for (in case I want to test it as well).",
+      "revId": "7b59e08f6a79d46ce3c50355fde46459b3d56d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

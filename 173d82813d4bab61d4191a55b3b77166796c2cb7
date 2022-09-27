@@ -140,6 +140,24 @@
       "parentUuid": "e196a721_98ba6765",
       "revId": "173d82813d4bab61d4191a55b3b77166796c2cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00810349_15769938",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 82
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-09-27T17:31:45Z",
+      "side": 1,
+      "message": "Yes, this is definitely a new regression. We broke a CTS test back in June with one of the MM21 CLs, so something must have changed in the last 3 months.",
+      "parentUuid": "a9aeec95_1e566e8d",
+      "revId": "173d82813d4bab61d4191a55b3b77166796c2cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

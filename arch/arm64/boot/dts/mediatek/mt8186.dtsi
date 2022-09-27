@@ -485,15 +485,15 @@
 			required-opps = <&opp2_13>;
 		};
 
-		opp1_14: opp-1986000000 {
-			opp-hz = /bits/ 64 <1986000000>;
-			opp-microvolt = <1093750>;
+		opp1_14: opp-2050000000 {
+			opp-hz = /bits/ 64 <2050000000>;
+			opp-microvolt = <1118750>;
 			opp-level = <1>;
 			required-opps = <&opp2_14>;
 		};
 
-		opp1_15: opp-2050000000 {
-			opp-hz = /bits/ 64 <2050000000>;
+		opp1_15: opp-2200000000 {
+			opp-hz = /bits/ 64 <2200000000>;
 			opp-microvolt = <1118750>;
 			opp-level = <0>;
 			required-opps = <&opp2_15>;

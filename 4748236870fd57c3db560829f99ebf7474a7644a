@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "458ff261_a57cb957",
+        "filename": "arch/x86/kernel/tsc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-09-27T23:28:38Z",
+      "side": 1,
+      "message": "Actually in this form (patchset 5) it will be hard to make additional condition for KABYLAKE (like kernel cmd line param) to rule our platform that do not fal into category of affected devices.\n\nSwapping lines and using fall through with break condition will work but please add comment that this is specifically because not all devices in KBL fits. Otherwise it might be confusing.",
+      "revId": "4748236870fd57c3db560829f99ebf7474a7644a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

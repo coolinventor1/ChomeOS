@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0ed013_54b78077",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-09-27T23:57:36Z",
+      "side": 1,
+      "message": "go/kernel-upstream-tracking-process\n\nit\u0027s not clear you actually have any plan yet, so this is not yet acceptable",
+      "revId": "8c8707df4d458f51eb7325acfd6415ce8f0df05c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

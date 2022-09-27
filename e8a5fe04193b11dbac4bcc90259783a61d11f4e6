@@ -16,6 +16,24 @@
       "message": "Miss tag and required fields",
       "revId": "e8a5fe04193b11dbac4bcc90259783a61d11f4e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a03d1f1_0e2d2a6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541924
+      },
+      "writtenOn": "2022-09-27T02:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b840ab51_8000a620",
+      "revId": "e8a5fe04193b11dbac4bcc90259783a61d11f4e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

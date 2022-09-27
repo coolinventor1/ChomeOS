@@ -33,6 +33,23 @@
       "message": "Add Reviewer",
       "revId": "9c99d32614d2dd1ee82986407cf7b105ff75c622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9356593_bf17aea5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541924
+      },
+      "writtenOn": "2022-09-27T02:36:30Z",
+      "side": 1,
+      "message": "Cherry-pick following\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3818347\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3818067\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3818984\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3818984\nand test drm plane_test following steps can PASS\n\nstop powerd \nstop ui \nplane_test --format NV12 --plane --format XR24 --size 100x100\n\nDouble cursor: \nIf we just cherry pick\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3818984\nIt will have double cursor issue, we have been tested with Google Play have double cursor\nApply following can fix double cursor issue\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3818347\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3818067\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3818984",
+      "revId": "9c99d32614d2dd1ee82986407cf7b105ff75c622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

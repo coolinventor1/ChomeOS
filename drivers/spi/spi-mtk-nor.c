@@ -160,6 +160,15 @@ void print_nor_initial_register(struct mtk_nor *sp)
 		reg = readl(sp->base + addr);
 		pr_err("0x%x: 0x%x\n", sp->base + addr, reg);
 	}
+
+	dev_err(sp->dev, "60 reg:0x%x, 70 reg:0x%x\n", readl(sp->base + 0x60), readl(sp->base + 0x70));
+	mtk_nor_rmw(sp, 0x60, 0x1 << 6, 0x3 << 6);
+	dev_err(sp->dev, "60 reg:0x%x, 70 reg:0x%x\n", readl(sp->base + 0x60), readl(sp->base + 0x70));
+	mtk_nor_rmw(sp, 0x60, 0x2 << 6, 0x3 << 6);
+	dev_err(sp->dev, "60 reg:0x%x, 70 reg:0x%x\n", readl(sp->base + 0x60), readl(sp->base + 0x70));
+	mtk_nor_rmw(sp, 0x60, 0x3 << 6, 0x3 << 6);
+	dev_err(sp->dev, "60 reg:0x%x, 70 reg:0x%x\n", readl(sp->base + 0x60), readl(sp->base + 0x70));
+	mtk_nor_rmw(sp, 0x60, 0x0 << 6, 0x3 << 6);
 	pr_err("dump nor register end\n");
 }
 

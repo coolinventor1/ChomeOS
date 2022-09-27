@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0614ce78_a20dee26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2022-09-27T16:17:18Z",
+      "side": 1,
+      "message": "I’d expand “TEST\u003dmanual test” here as well.",
+      "revId": "323a9fbb3babd6e06c8393e66cc5de0fbaf22e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

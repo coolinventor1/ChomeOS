@@ -16,6 +16,23 @@
       "message": "I\u0027m giving +1 as the config looks ok though I do not know what is the status of IWL7000 on 5.15\nSomebody from WiFi team should look at this since this driver has dedicated owners (maintainers) that does rebase for ChromeOs. Worth to check with them if it is ok to enable IWL7000 fo 5.15.",
       "revId": "8ccb3d43c597402a461b49dda616e51e5fdf388c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5642d2aa_8ce1ebc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2022-09-27T20:29:19Z",
+      "side": 1,
+      "message": "Added arowa@chromium.org to for iwl7000 expertise.",
+      "revId": "8ccb3d43c597402a461b49dda616e51e5fdf388c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

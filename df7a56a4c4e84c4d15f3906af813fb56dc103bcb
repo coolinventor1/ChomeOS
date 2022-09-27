@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db249806_70b6515b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-09-27T18:34:10Z",
+      "side": 1,
+      "message": "For 5.15, see if you can get your hands on a kingler/corsola.\n\nActually, you can even try flashing the 5.15 kernel epackage on a 5.10 device (it should work, just not as stable).",
+      "revId": "df7a56a4c4e84c4d15f3906af813fb56dc103bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

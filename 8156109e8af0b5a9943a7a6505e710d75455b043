@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d43fc3_6b35d3cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2022-09-27T16:20:57Z",
+      "side": 1,
+      "message": "LGTM but for the description “Chrome OS” should be “ChromeOS” and I’d consider expanding “manual test”.",
+      "revId": "8156109e8af0b5a9943a7a6505e710d75455b043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

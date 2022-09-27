@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd98ab2a_4a9d5c2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547887
+      },
+      "writtenOn": "2022-09-27T22:22:30Z",
+      "side": 1,
+      "message": "Hello Sukumar, Vaibhav,\nI think this patch is a possible solution to the problem we have been talking about via email. Few questions that do arise are, do you think this is going to work, since this is going to affect all KabyLake devices. Would this be a Chromium patch or be sent Upstream?",
+      "revId": "5d3e82849c0deab199393150f550c666eff1819c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

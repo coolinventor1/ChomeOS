@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f57883_5378f44c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-09-28T17:38:48Z",
+      "side": 1,
+      "message": "I think you need to submit these changes in multiple batches otherwise the infrastructure will fall over",
+      "revId": "1377c48987021e4e46ee13bc92faeb722522f099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

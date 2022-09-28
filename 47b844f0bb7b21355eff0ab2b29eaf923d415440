@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8301e7ed_e210c8f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551857
+      },
+      "writtenOn": "2022-09-28T07:34:53Z",
+      "side": 1,
+      "message": "Hi team, earlier CL was broken due to change of dependency chain. Cherry-picked from existing branches.",
+      "revId": "47b844f0bb7b21355eff0ab2b29eaf923d415440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

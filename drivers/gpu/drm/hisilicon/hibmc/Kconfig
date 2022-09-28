@@ -2,6 +2,10 @@
 config DRM_HISI_HIBMC
 	tristate "DRM Support for Hisilicon Hibmc"
 	depends on DRM && PCI && (ARM64 || COMPILE_TEST)
+<<<<<<< HEAD   (a13bfa FROMGIT: perf/x86/intel: Fix unchecked MSR access error for )
+=======
+	depends on MMU
+>>>>>>> BRANCH (90c7e9 Linux 5.15.71)
 	select DRM_KMS_HELPER
 	select DRM_VRAM_HELPER
 	select DRM_TTM

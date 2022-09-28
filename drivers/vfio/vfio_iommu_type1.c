@@ -106,8 +106,11 @@ struct vfio_batch {
 	struct page		**pages;	/* for pin_user_pages_remote */
 	struct page		*fallback_page; /* if pages alloc fails */
 	int			capacity;	/* length of pages array */
+<<<<<<< HEAD   (a15718 UPSTREAM: PCI: Use PCI_ERROR_RESPONSE to identify config rea)
 	int			size;		/* of batch currently */
 	int			offset;		/* of next entry in pages */
+=======
+>>>>>>> BRANCH (62aea6 Linux 5.10.146)
 };
 
 struct vfio_group {
@@ -470,6 +473,7 @@ static int put_pfn(unsigned long pfn, int prot)
 
 static void vfio_batch_init(struct vfio_batch *batch)
 {
+<<<<<<< HEAD   (a15718 UPSTREAM: PCI: Use PCI_ERROR_RESPONSE to identify config rea)
 	batch->size = 0;
 	batch->offset = 0;
 
@@ -497,6 +501,21 @@ static void vfio_batch_unpin(struct vfio_batch *batch, struct vfio_dma *dma)
 		batch->offset++;
 		batch->size--;
 	}
+=======
+	if (unlikely(disable_hugepages))
+		goto fallback;
+
+	batch->pages = (struct page **) __get_free_page(GFP_KERNEL);
+	if (!batch->pages)
+		goto fallback;
+
+	batch->capacity = VFIO_BATCH_MAX_CAPACITY;
+	return;
+
+fallback:
+	batch->pages = &batch->fallback_page;
+	batch->capacity = 1;
+>>>>>>> BRANCH (62aea6 Linux 5.10.146)
 }
 
 static void vfio_batch_fini(struct vfio_batch *batch)
@@ -560,6 +579,21 @@ static int vaddr_get_pfns(struct mm_struct *mm, unsigned long vaddr,
 	ret = pin_user_pages_remote(mm, vaddr, npages, flags | FOLL_LONGTERM,
 				    pages, NULL, NULL);
 	if (ret > 0) {
+<<<<<<< HEAD   (a15718 UPSTREAM: PCI: Use PCI_ERROR_RESPONSE to identify config rea)
+=======
+		int i;
+
+		/*
+		 * The zero page is always resident, we don't need to pin it
+		 * and it falls into our invalid/reserved test so we don't
+		 * unpin in put_pfn().  Unpin all zero pages in the batch here.
+		 */
+		for (i = 0 ; i < ret; i++) {
+			if (unlikely(is_zero_pfn(page_to_pfn(pages[i]))))
+				unpin_user_page(pages[i]);
+		}
+
+>>>>>>> BRANCH (62aea6 Linux 5.10.146)
 		*pfn = page_to_pfn(pages[0]);
 		goto done;
 	}
@@ -660,6 +694,7 @@ static long vfio_pin_pages_remote(struct vfio_dma *dma, unsigned long vaddr,
 	if (!mm)
 		return -ENODEV;
 
+<<<<<<< HEAD   (a15718 UPSTREAM: PCI: Use PCI_ERROR_RESPONSE to identify config rea)
 	if (batch->size) {
 		/* Leftover pages in batch from an earlier call. */
 		*pfn_base = page_to_pfn(batch->pages[batch->offset]);
@@ -667,6 +702,28 @@ static long vfio_pin_pages_remote(struct vfio_dma *dma, unsigned long vaddr,
 		rsvd = is_invalid_reserved_pfn(*pfn_base);
 	} else {
 		*pfn_base = 0;
+=======
+	ret = vaddr_get_pfns(current->mm, vaddr, 1, dma->prot, pfn_base,
+			     batch->pages);
+	if (ret < 0)
+		return ret;
+
+	pinned++;
+	rsvd = is_invalid_reserved_pfn(*pfn_base);
+
+	/*
+	 * Reserved pages aren't counted against the user, externally pinned
+	 * pages are already counted against the user.
+	 */
+	if (!rsvd && !vfio_find_vpfn(dma, iova)) {
+		if (!dma->lock_cap && current->mm->locked_vm + 1 > limit) {
+			put_pfn(*pfn_base, dma->prot);
+			pr_warn("%s: RLIMIT_MEMLOCK (%ld) exceeded\n", __func__,
+					limit << PAGE_SHIFT);
+			return -ENOMEM;
+		}
+		lock_acct++;
+>>>>>>> BRANCH (62aea6 Linux 5.10.146)
 	}
 
 	while (npage) {
@@ -674,9 +731,33 @@ static long vfio_pin_pages_remote(struct vfio_dma *dma, unsigned long vaddr,
 			/* Empty batch, so refill it. */
 			long req_pages = min_t(long, npage, batch->capacity);
 
+<<<<<<< HEAD   (a15718 UPSTREAM: PCI: Use PCI_ERROR_RESPONSE to identify config rea)
 			ret = vaddr_get_pfns(mm, vaddr, req_pages, dma->prot,
 					     &pfn, batch->pages);
 			if (ret < 0)
+=======
+	/* Lock all the consecutive pages from pfn_base */
+	for (vaddr += PAGE_SIZE, iova += PAGE_SIZE; pinned < npage;
+	     pinned++, vaddr += PAGE_SIZE, iova += PAGE_SIZE) {
+		ret = vaddr_get_pfns(current->mm, vaddr, 1, dma->prot, &pfn,
+				     batch->pages);
+		if (ret < 0)
+			break;
+
+		if (pfn != *pfn_base + pinned ||
+		    rsvd != is_invalid_reserved_pfn(pfn)) {
+			put_pfn(pfn, dma->prot);
+			break;
+		}
+
+		if (!rsvd && !vfio_find_vpfn(dma, iova)) {
+			if (!dma->lock_cap &&
+			    current->mm->locked_vm + lock_acct + 1 > limit) {
+				put_pfn(pfn, dma->prot);
+				pr_warn("%s: RLIMIT_MEMLOCK (%ld) exceeded\n",
+					__func__, limit << PAGE_SHIFT);
+				ret = -ENOMEM;
+>>>>>>> BRANCH (62aea6 Linux 5.10.146)
 				goto unpin_out;
 
 			batch->size = ret;
@@ -738,6 +819,7 @@ out:
 	ret = vfio_lock_acct(dma, lock_acct, false);
 
 unpin_out:
+<<<<<<< HEAD   (a15718 UPSTREAM: PCI: Use PCI_ERROR_RESPONSE to identify config rea)
 	if (batch->size == 1 && !batch->offset) {
 		/* May be a VM_PFNMAP pfn, which the batch can't remember. */
 		put_pfn(pfn, dma->prot);
@@ -746,6 +828,10 @@ unpin_out:
 
 	if (ret < 0) {
 		if (pinned && !rsvd) {
+=======
+	if (ret < 0) {
+		if (!rsvd) {
+>>>>>>> BRANCH (62aea6 Linux 5.10.146)
 			for (pfn = *pfn_base ; pinned ; pfn++, pinned--)
 				put_pfn(pfn, dma->prot);
 		}

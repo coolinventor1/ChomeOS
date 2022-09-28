@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f74cfc_7576bb55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-09-28T21:32:59Z",
+      "side": 1,
+      "message": "Lets wait before landing this. I saw this:\n\n[   11.012668] ------------[ cut here ]------------\n[   11.017832] list_add corruption. prev-\u003enext should be next (ffff94c54d459c68), but was ffff94c54e365d80. (prev\u003dffff94c54e365d80).\n[   11.030877] WARNING: CPU: 12 PID: 200 at lib/list_debug.c:32 __list_add_valid+0x72/0xb5\n[   11.039839] Modules linked in: iwlmvm bluetooth iwl7000_mac80211 ecdh_generic ecc iwlwifi lzo_rle lzo_compress cfg80211 zram i915 video backlight intel_gtt drm_display_helper cec ttm drm_buddy joydev\n[   11.059695] CPU: 12 PID: 200 Comm: kworker/u40:2 Tainted: G     U  W         5.15.70-12105-gc229ba3c1ad4-dirty #1 51d9a5c76e187edf5a79230f32fa507659d44309\n[   11.075153] Hardware name: Google Rex/Rex, BIOS Google_Rex.15146.0.0 09/27/2022\n[   11.083325] Workqueue: events_unbound active_work [i915]\n[   11.089373] RIP: 0010:__list_add_valid+0x72/0xb5\n[   11.094535] Code: 48 c7 c7 01 a0 6d 9a e8 22 82 c2 ff 0f 0b eb 1c 48 8b 13 4c 39 f2 74 21 48 c7 c7 46 1e 6d 9a 4c 89 f6 48 89 d9 e8 04 82 c2 ff \u003c0f\u003e 0b 31 c0 5b 41 5e 41 5f 5d c3 cc cc cc cc 49 89 ff 48 39 df 74\n[   11.115524] RSP: 0000:ffff9da9807a7d80 EFLAGS: 00010046\n[   11.121363] RAX: fefb64bac7225a00 RBX: ffff94c54e365d80 RCX: 0000000000000027\n[   11.129338] RDX: 0000000000000027 RSI: 00000000ffffdfff RDI: ffff94c6b7d1b448\n[   11.137320] RBP: ffff9da9807a7d98 R08: 0000000000000000 R09: ffff9da9807a7b50\n[   11.145294] R10: 00000000ffffdfff R11: ffffffff9a88ec10 R12: ffff94c54d458000\n[   11.153271] R13: ffff94c54e365d80 R14: ffff94c54d459c68 R15: ffff94c54d459c50\n[   11.161255] FS:  0000000000000000(0000) GS:ffff94c6b7d00000(0000) knlGS:0000000000000000\n[   11.170298] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033\n[   11.176718] CR2: 000000b8019dc000 CR3: 000000012b71c003 CR4: 0000000000770ee0\n[   11.184692] DR0: 0000000000000000 DR1: 0000000000000000 DR2: 0000000000000000\n[   11.192666] DR3: 0000000000000000 DR6: 00000000ffff07f0 DR7: 0000000000000400\n[   11.200638] PKRU: 55555554\n[   11.203657] Call Trace:\n[   11.206390]  \u003cTASK\u003e \n[   11.208734]  ___i915_gem_object_make_shrinkable+0x91/0xe0 [i915 097ed313c5e3a29ff847499aac77b4c3d8c7d72b]\n[   11.219529]  intel_context_post_unpin+0x20/0x5a [i915 097ed313c5e3a29ff847499aac77b4c3d8c7d72b]\n[   11.229493]  __intel_context_retire+0x26/0xcb [i915 097ed313c5e3a29ff847499aac77b4c3d8c7d72b]\n[   11.239172]  __active_retire+0xb4/0x116 [i915 097ed313c5e3a29ff847499aac77b4c3d8c7d72b]\n[   11.248270]  process_one_work+0x1d3/0x33e\n[   11.252760]  worker_thread+0x21c/0x374\n[   11.256958]  kthread+0x13c/0x154\n[   11.260571]  ? pr_cont_work+0x54/0x54\n[   11.264665]  ? kthread_blkcg+0x32/0x32\n[   11.268858]  ret_from_fork+0x1f/0x30\n[   11.272865]  \u003c/TASK\u003e\n[   11.275315] ---[ end trace fed5dc2f62ca7ffe ]---",
+      "revId": "8af75fbed90d03614ca26ade5d642e180c8aba6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

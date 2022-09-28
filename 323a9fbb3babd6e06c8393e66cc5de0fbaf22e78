@@ -16,6 +16,24 @@
       "message": "I’d expand “TEST\u003dmanual test” here as well.",
       "revId": "323a9fbb3babd6e06c8393e66cc5de0fbaf22e78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae10bf28_8f52047c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-09-28T17:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0614ce78_a20dee26",
+      "revId": "323a9fbb3babd6e06c8393e66cc5de0fbaf22e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

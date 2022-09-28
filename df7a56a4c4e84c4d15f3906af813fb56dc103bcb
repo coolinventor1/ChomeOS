@@ -34,6 +34,24 @@
       "parentUuid": "db249806_70b6515b",
       "revId": "df7a56a4c4e84c4d15f3906af813fb56dc103bcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf881a1_a32101a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2022-09-28T16:16:59Z",
+      "side": 1,
+      "message": "Vell boots with the v5.15 kernel including this change",
+      "parentUuid": "7d22f0ec_15dfcd30",
+      "revId": "df7a56a4c4e84c4d15f3906af813fb56dc103bcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

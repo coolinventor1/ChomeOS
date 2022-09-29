@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff4c9b2_3bc8fc40",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2022-09-29T17:01:18Z",
+      "side": 1,
+      "message": "the original patch is `qca_prevent_wake`. Why is this changed to `qca_wakeup`? Maybe I am missing where it would break if we don\u0027t change?",
+      "range": {
+        "startLine": 1580,
+        "startChar": 12,
+        "endLine": 1580,
+        "endChar": 22
+      },
+      "revId": "99dcae1eeba3926e952b406dd5cbfcfdfc3f22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

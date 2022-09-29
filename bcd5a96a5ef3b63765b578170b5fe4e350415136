@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9303397_03721048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541924
+      },
+      "writtenOn": "2022-09-29T02:16:18Z",
+      "side": 1,
+      "message": "Verified four patch \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3818066 \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3818347 \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3818067 \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3818984\n \ncan PASS plane_test, also there is no dual cursor\nwhen moving the window of Google Play app after revert this",
+      "revId": "bcd5a96a5ef3b63765b578170b5fe4e350415136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

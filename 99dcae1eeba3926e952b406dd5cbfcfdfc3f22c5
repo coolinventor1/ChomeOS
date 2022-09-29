@@ -22,6 +22,30 @@
       },
       "revId": "99dcae1eeba3926e952b406dd5cbfcfdfc3f22c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89148c12_ef6530bd",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-09-29T17:09:20Z",
+      "side": 1,
+      "message": "Hi Sonny, Because the patches are not applied according to the order in the upstream. The patch which changes prevent_wake to wakeup has already been applied. I will update the commit message to mention the reason. The patch is 4539ca67fe8ed (Bluetooth: Rename driver .prevent_wake to .wakeup)",
+      "parentUuid": "2ff4c9b2_3bc8fc40",
+      "range": {
+        "startLine": 1580,
+        "startChar": 12,
+        "endLine": 1580,
+        "endChar": 22
+      },
+      "revId": "99dcae1eeba3926e952b406dd5cbfcfdfc3f22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "31ce07bf_4a0b40a3",
       "revId": "cc52a27c2e4602de6a90d3610f3648f75a53e9c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e3ccb9_3268c107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-09-29T10:32:44Z",
+      "side": 1,
+      "message": "we need to re-run th normalized config when the code is fixed.",
+      "parentUuid": "03e72e3c_b8d0c40e",
+      "revId": "cc52a27c2e4602de6a90d3610f3648f75a53e9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

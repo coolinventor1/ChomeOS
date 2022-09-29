@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83cc14d6_10c4b2d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-09-29T06:42:09Z",
+      "side": 1,
+      "message": "Verified on Redrix, Anahera and Gimble. Headphone, mic and speaker are working fine.",
+      "revId": "25eaba82ad53c1c132836e7264851556a036d5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

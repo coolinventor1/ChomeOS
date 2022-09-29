@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d076c170_10748ea2",
+        "filename": "drivers/gpu/drm/img-rogue/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-09-29T08:51:30Z",
+      "side": 1,
+      "message": "Anyone is using DRM_POWERVR_ROGUE_1_17 ?\n\nMaybe converting DRM_POWERVR_ROGUE_1_13 and DRM_POWERVR_ROGUE_1_17 to bool, while being inside the choice is what you need?",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "a012cb0504f07d61c276063c30bb5b74ac729efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

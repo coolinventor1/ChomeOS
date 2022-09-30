@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc860eac_4f7164f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-09-30T03:50:23Z",
+      "side": 1,
+      "message": "According to the test results, cowork with MTK, we need to abandon this CL",
+      "revId": "581a2c4f53bda30993651f0c8773dcfe01055a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

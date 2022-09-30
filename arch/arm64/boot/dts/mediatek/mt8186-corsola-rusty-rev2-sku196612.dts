@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2022 Google LLC
+ */
+
+/dts-v1/;
+#include "mt8186-corsola-steelix.dtsi"
+#include "mt8186-corsola-audio-rt5682.dtsi"
+
+/ {
+	model = "Google Rusty sku196612/196613 board";
+	compatible = "google,steelix-rev2-sku196612", "google,steelix-rev2-sku196613",
+		     "google,steelix-rev2-sku196614", "google,steelix-rev2-sku196615",
+		     "google,steelix-rev2", "google,steelix", "mediatek,mt8186";
+};
+
+&gpio_keys {
+	status = "disabled";
+};
+
+&touchscreen {
+	status = "disabled";
+};

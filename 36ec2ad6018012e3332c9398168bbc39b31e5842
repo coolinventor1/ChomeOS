@@ -16,6 +16,23 @@
       "message": "I didn\u0027t test this myself, but I trust that Rob did so marking V+1.",
       "revId": "36ec2ad6018012e3332c9398168bbc39b31e5842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a14549_fa895dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-30T15:55:03Z",
+      "side": 1,
+      "message": "Rob thinks he might have something FROMGIT really soon. Removing Auto-Submit. Hopefully we can just fix the commit message and re-use the CQ run, though.",
+      "revId": "36ec2ad6018012e3332c9398168bbc39b31e5842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

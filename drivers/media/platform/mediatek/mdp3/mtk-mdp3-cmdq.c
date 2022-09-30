@@ -336,12 +336,11 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 	dev = &mdp->pdev->dev;
 	mdp->frame_count++;
 
-
+	dev_err(dev, "%s !data->sta %lx\n", __func__,data->sta);
 
 #ifdef MDP_DEBUG
 	if (data->sta) {
 		struct mdp_func_struct *p_func = mdp_get_func();
-		dev_err(dev, "%s !data->sta %lx\n", __func__,data->sta);
 
 		p_func->mdp_dump_mmsys_config();
 		mdp_dump_info(~0, 1);
@@ -386,6 +385,9 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 	//pr_err("<----%s\n", __func__);
 }
 
+struct mbox_chan *mdp_cmdq_chan;
+struct cmdq_pkt *mdp_cmdq_pkt;
+
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 {
 	struct mdp_path *path = NULL;
@@ -394,7 +396,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	struct device *dev = &mdp->pdev->dev;
 	int i, ret;
 
-	//pr_err("---->%s\n", __func__);
+	pr_err("---->%s\n", __func__);
 
 	atomic_inc(&mdp->job_count);
 	if (atomic_read(&mdp->suspended)) {
@@ -473,6 +475,9 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		goto err_clock_off;
 	}
 
+	mdp_cmdq_chan = mdp->cmdq_clt->chan;
+	mdp_cmdq_pkt = &cmd->pkt;
+
 	dma_sync_single_for_device(mdp->cmdq_clt->chan->mbox->dev,
 				   cmd->pkt.pa_base, cmd->pkt.cmd_buf_size,
 				   DMA_TO_DEVICE);
@@ -483,7 +488,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	}
 	mbox_client_txdone(mdp->cmdq_clt->chan, 0);
 
-	//pr_err("<----%s\n", __func__);
+	pr_err("<----%s\n", __func__);
 
 	kfree(path);
 	return 0;

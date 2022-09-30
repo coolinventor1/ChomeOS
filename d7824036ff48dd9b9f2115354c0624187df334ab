@@ -22,6 +22,30 @@
       },
       "revId": "d7824036ff48dd9b9f2115354c0624187df334ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e7c558_9d59d744",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-09-30T10:31:17Z",
+      "side": 1,
+      "message": "It is fixed in a later patch\n\nCHROMIUM: chromeos: kernelconfig: Fix sloppiness",
+      "parentUuid": "222c85df_660e3dc5",
+      "range": {
+        "startLine": 202,
+        "startChar": 15,
+        "endLine": 202,
+        "endChar": 24
+      },
+      "revId": "d7824036ff48dd9b9f2115354c0624187df334ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

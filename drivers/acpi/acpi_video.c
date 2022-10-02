@@ -1626,6 +1626,10 @@ static void acpi_video_bus_notify(struct acpi_device *device, u32 event)
 		/* Something vetoed the keypress. */
 		keycode = 0;
 
+	pr_info("sending netlink_event %s %s [0x%x]\n",device->pnp.device_class, dev_name(&device->dev), event);
+	acpi_bus_generate_netlink_event(device->pnp.device_class,
+		dev_name(&device->dev), event, 0);
+
 	if (keycode && (report_key_events & REPORT_OUTPUT_KEY_EVENTS)) {
 		input_report_key(input, keycode, 1);
 		input_sync(input);

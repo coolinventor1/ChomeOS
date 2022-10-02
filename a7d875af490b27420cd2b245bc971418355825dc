@@ -16,6 +16,24 @@
       "message": "Please backport the fix that seanbot identified",
       "revId": "a7d875af490b27420cd2b245bc971418355825dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe9955c_43853fc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-10-02T02:15:56Z",
+      "side": 1,
+      "message": "The fix already in this series.   \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3895992/3",
+      "parentUuid": "eed56c2d_476bc8f4",
+      "revId": "a7d875af490b27420cd2b245bc971418355825dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

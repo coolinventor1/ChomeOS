@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ab0403_c0af64fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-03T19:45:40Z",
+      "side": 1,
+      "message": "What build failures did this merge cause ? Why was this not reported before (chromeos-5.15 is now up to v5.15.71, and the merge is more than a month old) ? What bug is associated with the build failures ?",
+      "revId": "bf08b63897ff0d5cdc214d9fb78c7aa303e05fc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

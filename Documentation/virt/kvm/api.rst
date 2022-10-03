@@ -6413,3 +6413,25 @@ This capability indicates that the KVM virtual PTP service is
 supported in the host. A VMM can check whether the service is
 available to the guest on migration.
 
+TBD
+8.40 KVM_CAP_GET_CPUFREQ
+--------------------
+
+:Architectures: arm64
+
+This capability indicates that the KVM get cpufreq is supported.
+
+8.41 KVM_CAP_UTIL_SYNC
+------------------------
+
+:Architectures: arm64
+
+This capability indicates that the KVM util sync service is supported
+in the host.
+
+8.42 KVM_CAP_GET_CPUFREQ
+--------------------
+
+:Architectures: arm64
+
+This capability indicates that the KVM get cpufreq table is supported.

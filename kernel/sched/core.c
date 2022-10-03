@@ -1571,6 +1571,18 @@ static void __setscheduler_uclamp(struct task_struct *p,
 	}
 }
 
+static void __setscheduler_task_util(struct task_struct *p,
+				  const struct sched_attr *attr)
+{
+
+	if (likely(!(attr->sched_flags & SCHED_FLAG_UTIL_UPDATE)))
+		return;
+
+	p->se.avg.util_guest = attr->sched_util;
+	p->se.avg.use_util_guest = 1;
+	p->se.avg.util_est.enqueued = attr->sched_util;
+	p->se.avg.util_est.ewma = attr->sched_util;
+}
 static void uclamp_fork(struct task_struct *p)
 {
 	enum uclamp_id clamp_id;
@@ -5719,6 +5731,8 @@ recheck:
 			goto change;
 		if (attr->sched_flags & SCHED_FLAG_UTIL_CLAMP)
 			goto change;
+		if (attr->sched_flags & SCHED_FLAG_UTIL_UPDATE)
+			goto change;
 
 		p->sched_reset_on_fork = reset_on_fork;
 		retval = 0;
@@ -5807,6 +5821,12 @@ change:
 		trace_android_rvh_setscheduler(p);
 	}
 	__setscheduler_uclamp(p, attr);
+
+	if (attr->sched_flags & SCHED_FLAG_UTIL_UPDATE) {
+		__setscheduler_task_util(p, attr);
+		if (running && p->sched_class->task_util_update)
+			p->sched_class->task_util_update(p);
+	}
 
 	if (queued) {
 		/*

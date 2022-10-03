@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa413d78_e4287fe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-03T04:54:11Z",
+      "side": 1,
+      "message": "Does the concern of crrev/c/3402634 and crrev/c/3599739 still apply?",
+      "revId": "d3bbe352cff9c1c048e8e325be836ef7e0b3d4c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

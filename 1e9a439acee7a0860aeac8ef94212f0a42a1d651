@@ -16,6 +16,24 @@
       "message": "Verified on Dewatt by hcitool cmd 0x0 0x0.\nThe TEST described was not working.",
       "revId": "1e9a439acee7a0860aeac8ef94212f0a42a1d651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13dcdbc_98b5f61c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-10-03T07:44:29Z",
+      "side": 1,
+      "message": "Additional information about TEST, the test is use a specific FW to trigger coredump occur.\nFor detail, please refer to b/172017254. Thank you.",
+      "parentUuid": "7e2e1da9_ca82fd62",
+      "revId": "1e9a439acee7a0860aeac8ef94212f0a42a1d651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

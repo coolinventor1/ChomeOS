@@ -1,3 +1,4 @@
+#define DEBUG
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 /*
  * Copyright (c) 2020, The Linux Foundation. All rights reserved.
@@ -420,6 +421,7 @@ struct it6505 {
 	 * Mutex protects extcon and interrupt functions from interfering
 	 * each other.
 	 */
+	struct mutex int_lock;
 	struct mutex extcon_lock;
 	struct mutex mode_lock; /* used to bridge_detect */
 	struct mutex aux_lock; /* used to aux data transfers */
@@ -450,7 +452,7 @@ struct it6505 {
 	enum hdcp_state hdcp_status;
 	struct delayed_work hdcp_work;
 	struct work_struct hdcp_wait_ksv_list;
-	struct completion wait_edid_complete;
+	struct completion extcon_completion;
 	u8 auto_train_retry;
 	bool hdcp_desired;
 	bool is_repeater;
@@ -2347,8 +2349,11 @@ static void it6505_irq_hpd(struct it6505 *it6505)
 			     it6505->sink_count);
 
 	if (it6505->hpd_state) {
-		wait_for_completion_timeout(&it6505->wait_edid_complete,
-					    msecs_to_jiffies(6000));
+		// Uncomment this works
+		//msleep(6000);
+		wait_for_completion_timeout(&it6505->extcon_completion,
+					    msecs_to_jiffies(1000));
+		dev_dbg(dev, "irq_hpd lane_swap=%d\n", it6505->lane_swap);
 		it6505_lane_termination_on(it6505);
 		it6505_lane_power_on(it6505);
 
@@ -2504,8 +2509,8 @@ static irqreturn_t it6505_int_threaded_handler(int unused, void *data)
 	};
 	int int_status[3], i;
 
-	msleep(100);
-	mutex_lock(&it6505->extcon_lock);
+	//msleep(100);
+	mutex_lock(&it6505->int_lock);
 
 	if (it6505->enable_drv_hold || !it6505->powered)
 		goto unlock;
@@ -2535,7 +2540,7 @@ static irqreturn_t it6505_int_threaded_handler(int unused, void *data)
 	}
 
 unlock:
-	mutex_unlock(&it6505->extcon_lock);
+	mutex_unlock(&it6505->int_lock);
 
 	return IRQ_HANDLED;
 }
@@ -2716,6 +2721,7 @@ static void it6505_extcon_work(struct work_struct *work)
 		DRM_DEV_DEBUG_DRIVER(dev, "start to power on");
 		msleep(100);
 		pm_runtime_get_sync(dev);
+		complete(&it6505->extcon_completion);
 	} else {
 		DRM_DEV_DEBUG_DRIVER(dev, "start to power off");
 		pm_runtime_put_sync(dev);
@@ -2947,10 +2953,7 @@ static int it6505_bridge_attach(struct drm_bridge *bridge,
 	}
 
 	/* Register aux channel */
-	it6505->aux.name = "DP-AUX";
-	it6505->aux.dev = dev;
 	it6505->aux.drm_dev = bridge->dev;
-	it6505->aux.transfer = it6505_aux_transfer;
 
 	ret = drm_dp_aux_register(&it6505->aux);
 
@@ -3403,6 +3406,7 @@ static int it6505_typec_mux_set(struct typec_mux_dev *mux,
 	if (it6505->num_typec_switches == 1)
 		return 0;
 
+	msleep(100);
 	mutex_lock(&it6505->extcon_lock);
 
 	old_dp_connected = it6505->typec_ports[0].dp_connected ||
@@ -3424,15 +3428,21 @@ static int it6505_typec_mux_set(struct typec_mux_dev *mux,
 
 	it6505_typec_ports_update(it6505);
 
-	if (!old_dp_connected && new_dp_connected)
+	if (!old_dp_connected && new_dp_connected) {
 		pm_runtime_get_sync(dev);
+		complete(&it6505->extcon_completion);
+		dev_dbg(dev, "extcon complete\n");
+	}
 
 	if (old_dp_connected && !new_dp_connected) {
 		pm_runtime_put_sync(dev);
 		if (it6505->bridge.dev)
 			drm_helper_hpd_irq_event(it6505->bridge.dev);
 		memset(it6505->dpcd, 0, sizeof(it6505->dpcd));
+		reinit_completion(&it6505->extcon_completion);
+		dev_dbg(dev, "extcon completion reinit\n");
 	}
+	dev_dbg(dev, "mux_set lane_swap=%d\n", it6505->lane_swap);
 
 unlock:
 	mutex_unlock(&it6505->extcon_lock);
@@ -3530,6 +3540,7 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	if (!it6505)
 		return -ENOMEM;
 
+	mutex_init(&it6505->int_lock);
 	mutex_init(&it6505->extcon_lock);
 	mutex_init(&it6505->mode_lock);
 	mutex_init(&it6505->aux_lock);
@@ -3602,7 +3613,7 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	INIT_WORK(&it6505->link_works, it6505_link_training_work);
 	INIT_WORK(&it6505->hdcp_wait_ksv_list, it6505_hdcp_wait_ksv_list);
 	INIT_DELAYED_WORK(&it6505->hdcp_work, it6505_hdcp_work);
-	init_completion(&it6505->wait_edid_complete);
+	init_completion(&it6505->extcon_completion);
 	memset(it6505->dpcd, 0, sizeof(it6505->dpcd));
 	it6505->powered = false;
 	it6505->enable_drv_hold = DEFAULT_DRV_HOLD;
@@ -3613,6 +3624,11 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	DRM_DEV_DEBUG_DRIVER(dev, "it6505 device name: %s", dev_name(dev));
 	debugfs_init(it6505);
 	pm_runtime_enable(dev);
+
+	it6505->aux.name = "DP-AUX";
+	it6505->aux.dev = dev;
+	it6505->aux.transfer = it6505_aux_transfer;
+	drm_dp_aux_init(&it6505->aux);
 
 	it6505->bridge.funcs = &it6505_bridge_funcs;
 	it6505->bridge.type = DRM_MODE_CONNECTOR_DisplayPort;

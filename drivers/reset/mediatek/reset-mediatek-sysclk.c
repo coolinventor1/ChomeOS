@@ -8,92 +8,39 @@
 #include <linux/module.h>
 #include <linux/of.h>
 #include <linux/platform_device.h>
-#include <linux/regmap.h>
 #include <linux/reset/reset-mediatek-sysclk.h>
-#include <linux/reset-controller.h>
 #include <linux/slab.h>
-#include <linux/types.h>
 
-#include <dt-bindings/reset/mt8186-resets.h>
-#include <dt-bindings/reset/mt8192-resets.h>
-#include <dt-bindings/reset/mt8195-resets.h>
-
-#define RST_NR_PER_BANK 32
-
- /* Infra global controller reset set register */
-#define INFRA_RST0_SET_OFFSET 0x120
-#define INFRA_RST1_SET_OFFSET 0x130
-#define INFRA_RST2_SET_OFFSET 0x140
-#define INFRA_RST3_SET_OFFSET 0x150
-#define INFRA_RST4_SET_OFFSET 0x730
-
-enum {
-	MTK_RST_ID_MT2701_ETH = 0,
-	MTK_RST_ID_MT2701_G3D,
-	MTK_RST_ID_MT2701_HIF,
-	MTK_RST_ID_MT2701_INFRASYS,
-	MTK_RST_ID_MT2701_PERICFG,
-	MTK_RST_ID_MT2712_INFRA,
-	MTK_RST_ID_MT2712_PERI,
-	MTK_RST_ID_MT7622_ETH,
-	MTK_RST_ID_MT7622_SSUSBSYS,
-	MTK_RST_ID_MT7622_PCIESYS,
-	MTK_RST_ID_MT7622_INFRASYS,
-	MTK_RST_ID_MT7622_PERICFG,
-	MTK_RST_ID_MT7629_ETHSYS,
-	MTK_RST_ID_MT7629_SSUSBSYS,
-	MTK_RST_ID_MT7629_PCIESYS,
-	MTK_RST_ID_MT8135_INFRASYS,
-	MTK_RST_ID_MT8135_PERICFG,
-	MTK_RST_ID_MT8173_INFRACFG,
-	MTK_RST_ID_MT8173_PERICFG,
-	MTK_RST_ID_MT8183_INFRA,
-	MTK_RST_ID_MT8186_INFRA_AO,
-	MTK_RST_ID_MT8192_INFRA,
-	MTK_RST_ID_MT8195_INFRA_AO,
-	MTK_RST_ID_MAX,
-};
-
-/**
- * enum mtk_reset_version - Version of MediaTek clock reset controller.
- * @MTK_RST_SIMPLE: Use the same registers for bit set and clear.
- * @MTK_RST_SET_CLR: Use separate registers for bit set and clear.
- * @MTK_RST_MAX: Total quantity of version for MediaTek clock reset controller.
- */
-enum mtk_reset_version {
-	MTK_RST_SIMPLE = 0,
-	MTK_RST_SET_CLR,
-	MTK_RST_MAX,
-};
-
-/**
- * struct mtk_clk_rst_desc - Description of MediaTek clock reset.
- * @version: Reset version which is defined in enum mtk_reset_version.
- * @rst_bank_ofs: Pointer to an array containing base offsets of the reset register.
- * @rst_bank_nr: Quantity of reset bank.
- * @rst_idx_map:Pointer to an array containing ids if input argument is index.
- *		This array is not necessary if our input argument does not mean index.
- * @rst_idx_map_nr: Quantity of reset index map.
- */
-struct mtk_clk_rst_desc {
-	u8 version;
-	u16 *rst_bank_ofs;
-	u32 rst_bank_nr;
-	u16 *rst_idx_map;
-	u32 rst_idx_map_nr;
-};
-
-/**
- * struct mtk_clk_rst_data - Data of MediaTek clock reset controller.
- * @regmap: Pointer to base address of reset register address.
- * @rcdev: Reset controller device.
- * @desc: Pointer to description of the reset controller.
- */
-struct mtk_clk_rst_data {
-	struct regmap *regmap;
-	struct reset_controller_dev rcdev;
-	const struct mtk_clk_rst_desc *desc;
-};
+#if defined(CONFIG_COMMON_CLK_MT2701)
+#include "reset-mt2701.h"
+#endif
+#if defined(CONFIG_COMMON_CLK_MT2712)
+#include "reset-mt2712.h"
+#endif
+#if defined(CONFIG_COMMON_CLK_MT7622)
+#include "reset-mt7622.h"
+#endif
+#if defined(CONFIG_COMMON_CLK_MT7629)
+#include "reset-mt7629.h"
+#endif
+#if defined(CONFIG_COMMON_CLK_MT8135)
+#include "reset-mt8135.h"
+#endif
+#if defined(CONFIG_COMMON_CLK_MT8173)
+#include "reset-mt8173.h"
+#endif
+#if defined(CONFIG_COMMON_CLK_MT8183)
+#include "reset-mt8183.h"
+#endif
+#if defined(CONFIG_COMMON_CLK_MT8186)
+#include "reset-mt8186.h"
+#endif
+#if defined(CONFIG_COMMON_CLK_MT8192)
+#include "reset-mt8192.h"
+#endif
+#if defined(CONFIG_COMMON_CLK_MT8195)
+#include "reset-mt8195.h"
+#endif
 
 static inline struct mtk_clk_rst_data *to_mtk_clk_rst_data(struct reset_controller_dev *rcdev)
 {
@@ -298,112 +245,6 @@ static int register_rst_ctrl_with_dev(struct device *dev, struct mtk_clk_rst_dat
 	return 0;
 }
 
-/* array of reset offset */
-static u16 mt2701_eth_rst_ofs[] = { 0x34, };
-static u16 mt2701_g3d_rst_ofs[] = { 0xc, };
-static u16 mt2701_infrasys_rst_ofs[] = { 0x30, 0x34, };
-static u16 mt2701_pericfg_rst_ofs[] = { 0x0, 0x4, };
-static u16 mt7622_infrasys_rst_ofs[] = { 0x30, };
-
-static u16 mt8183_infra_ao_rst_ofs[] = {
-	INFRA_RST0_SET_OFFSET,
-	INFRA_RST1_SET_OFFSET,
-	INFRA_RST2_SET_OFFSET,
-	INFRA_RST3_SET_OFFSET,
-};
-
-static u16 mt8192_infra_ao_rst_ofs[] = {
-	INFRA_RST0_SET_OFFSET,
-	INFRA_RST1_SET_OFFSET,
-	INFRA_RST2_SET_OFFSET,
-	INFRA_RST3_SET_OFFSET,
-	INFRA_RST4_SET_OFFSET,
-};
-
-/* array of reset index mapping */
-static u16 mt8192_infra_ao_idx_map[] = {
-	[MT8192_INFRA_RST0_THERM_CTRL_SWRST] = 0 * RST_NR_PER_BANK + 0,
-	[MT8192_INFRA_RST2_PEXTP_PHY_SWRST] = 2 * RST_NR_PER_BANK + 15,
-	[MT8192_INFRA_RST3_THERM_CTRL_PTP_SWRST] = 3 * RST_NR_PER_BANK + 5,
-	[MT8192_INFRA_RST4_PCIE_TOP_SWRST] = 4 * RST_NR_PER_BANK + 1,
-	[MT8192_INFRA_RST4_THERM_CTRL_MCU_SWRST] = 4 * RST_NR_PER_BANK + 12,
-};
-
-static u16 mt8186_infra_ao_idx_map[] = {
-	[MT8186_INFRA_THERMAL_CTRL_RST] = 0 * RST_NR_PER_BANK + 0,
-	[MT8186_INFRA_PTP_CTRL_RST] = 1 * RST_NR_PER_BANK + 0,
-};
-
-static u16 mt8195_infra_ao_idx_map[] = {
-	[MT8195_INFRA_RST0_THERM_CTRL_SWRST] = 0 * RST_NR_PER_BANK + 0,
-	[MT8195_INFRA_RST2_USBSIF_P1_SWRST] = 2 * RST_NR_PER_BANK + 18,
-	[MT8195_INFRA_RST2_PCIE_P0_SWRST] = 2 * RST_NR_PER_BANK + 26,
-	[MT8195_INFRA_RST2_PCIE_P1_SWRST] = 2 * RST_NR_PER_BANK + 27,
-	[MT8195_INFRA_RST3_THERM_CTRL_PTP_SWRST] = 3 * RST_NR_PER_BANK + 5,
-	[MT8195_INFRA_RST4_THERM_CTRL_MCU_SWRST] = 4 * RST_NR_PER_BANK + 10,
-};
-
-/* reset description */
-static const struct mtk_clk_rst_desc mt2701_eth_rst_desc = {
-	.version = MTK_RST_SIMPLE,
-	.rst_bank_ofs = mt2701_eth_rst_ofs,
-	.rst_bank_nr = ARRAY_SIZE(mt2701_eth_rst_ofs),
-};
-
-static const struct mtk_clk_rst_desc mt2701_g3d_clk_rst_desc = {
-	.version = MTK_RST_SIMPLE,
-	.rst_bank_ofs = mt2701_g3d_rst_ofs,
-	.rst_bank_nr = ARRAY_SIZE(mt2701_g3d_rst_ofs),
-};
-
-static const struct mtk_clk_rst_desc mt2701_infrasys_clk_rst_desc = {
-	.version = MTK_RST_SIMPLE,
-	.rst_bank_ofs = mt2701_infrasys_rst_ofs,
-	.rst_bank_nr = ARRAY_SIZE(mt2701_infrasys_rst_ofs),
-};
-
-static const struct mtk_clk_rst_desc mt2701_pericfg_clk_rst_desc = {
-	.version = MTK_RST_SIMPLE,
-	.rst_bank_ofs = mt2701_pericfg_rst_ofs,
-	.rst_bank_nr = ARRAY_SIZE(mt2701_pericfg_rst_ofs),
-};
-
-static const struct mtk_clk_rst_desc mt7622_infrasys_clk_rst_desc = {
-	.version = MTK_RST_SIMPLE,
-	.rst_bank_ofs = mt7622_infrasys_rst_ofs,
-	.rst_bank_nr = ARRAY_SIZE(mt7622_infrasys_rst_ofs),
-};
-
-static struct mtk_clk_rst_desc mt8183_rst_desc = {
-	.version = MTK_RST_SET_CLR,
-	.rst_bank_ofs = mt8183_infra_ao_rst_ofs,
-	.rst_bank_nr = ARRAY_SIZE(mt8183_infra_ao_rst_ofs),
-};
-
-static struct mtk_clk_rst_desc mt8186_rst_desc = {
-	.version = MTK_RST_SET_CLR,
-	.rst_bank_ofs = mt8183_infra_ao_rst_ofs,
-	.rst_bank_nr = ARRAY_SIZE(mt8183_infra_ao_rst_ofs),
-	.rst_idx_map = mt8186_infra_ao_idx_map,
-	.rst_idx_map_nr = ARRAY_SIZE(mt8186_infra_ao_idx_map),
-};
-
-static struct mtk_clk_rst_desc mt8192_rst_desc = {
-	.version = MTK_RST_SET_CLR,
-	.rst_bank_ofs = mt8192_infra_ao_rst_ofs,
-	.rst_bank_nr = ARRAY_SIZE(mt8192_infra_ao_rst_ofs),
-	.rst_idx_map = mt8192_infra_ao_idx_map,
-	.rst_idx_map_nr = ARRAY_SIZE(mt8192_infra_ao_idx_map),
-};
-
-static struct mtk_clk_rst_desc mt8195_rst_desc = {
-	.version = MTK_RST_SET_CLR,
-	.rst_bank_ofs = mt8192_infra_ao_rst_ofs,
-	.rst_bank_nr = ARRAY_SIZE(mt8192_infra_ao_rst_ofs),
-	.rst_idx_map = mt8195_infra_ao_idx_map,
-	.rst_idx_map_nr = ARRAY_SIZE(mt8195_infra_ao_idx_map),
-};
-
 static struct auxiliary_device_id mtk_sysclk_reset_ids[] = {
 	{
 		.name = "clk_mt2701_eth.mt2701-eth-rst",
@@ -504,29 +345,61 @@ MODULE_DEVICE_TABLE(auxiliary, mtk_sysclk_reset_ids);
 
 /* reset data */
 static struct mtk_clk_rst_data clk_rst_data[] = {
+#if defined(CONFIG_COMMON_CLK_MT2701_ETHSYS)
 	[MTK_RST_ID_MT2701_ETH]		= { .desc = &mt2701_eth_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT2701_G3DSYS)
 	[MTK_RST_ID_MT2701_G3D]		= { .desc = &mt2701_g3d_clk_rst_desc, },
-	[MTK_RST_ID_MT2701_HIF]		= { .desc = &mt2701_eth_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT2701_HIFSYS)
+	[MTK_RST_ID_MT2701_HIF]		= { .desc = &mt2701_hif_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT2701)
 	[MTK_RST_ID_MT2701_INFRASYS]	= { .desc = &mt2701_infrasys_clk_rst_desc, },
 	[MTK_RST_ID_MT2701_PERICFG]	= { .desc = &mt2701_pericfg_clk_rst_desc, },
-	[MTK_RST_ID_MT2712_INFRA]	= { .desc = &mt2701_infrasys_clk_rst_desc, },
-	[MTK_RST_ID_MT2712_PERI]	= { .desc = &mt2701_pericfg_clk_rst_desc, },
-	[MTK_RST_ID_MT7622_ETH]		= { .desc = &mt2701_eth_rst_desc, },
-	[MTK_RST_ID_MT7622_SSUSBSYS]	= { .desc = &mt2701_eth_rst_desc, },
-	[MTK_RST_ID_MT7622_PCIESYS]	= { .desc = &mt2701_eth_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT2712)
+	[MTK_RST_ID_MT2712_INFRA]	= { .desc = &mt2712_infrasys_clk_rst_desc, },
+	[MTK_RST_ID_MT2712_PERI]	= { .desc = &mt2712_pericfg_clk_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT7622_ETHSYS)
+	[MTK_RST_ID_MT7622_ETH]		= { .desc = &mt7622_eth_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT7622_HIFSYS)
+	[MTK_RST_ID_MT7622_SSUSBSYS]	= { .desc = &mt7622_hif_rst_desc, },
+	[MTK_RST_ID_MT7622_PCIESYS]	= { .desc = &mt7622_hif_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT7622)
 	[MTK_RST_ID_MT7622_INFRASYS]	= { .desc = &mt7622_infrasys_clk_rst_desc, },
-	[MTK_RST_ID_MT7622_PERICFG]	= { .desc = &mt2701_pericfg_clk_rst_desc, },
-	[MTK_RST_ID_MT7629_ETHSYS]	= { .desc = &mt2701_eth_rst_desc, },
-	[MTK_RST_ID_MT7629_SSUSBSYS]	= { .desc = &mt2701_eth_rst_desc, },
-	[MTK_RST_ID_MT7629_PCIESYS]	= { .desc = &mt2701_eth_rst_desc, },
-	[MTK_RST_ID_MT8135_INFRASYS]	= { .desc = &mt2701_infrasys_clk_rst_desc, },
-	[MTK_RST_ID_MT8135_PERICFG]	= { .desc = &mt2701_pericfg_clk_rst_desc, },
-	[MTK_RST_ID_MT8173_INFRACFG]	= { .desc = &mt2701_infrasys_clk_rst_desc, },
-	[MTK_RST_ID_MT8173_PERICFG]	= { .desc = &mt2701_pericfg_clk_rst_desc, },
+	[MTK_RST_ID_MT7622_PERICFG]	= { .desc = &mt7622_pericfg_clk_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT7629_ETHSYS)
+	[MTK_RST_ID_MT7629_ETHSYS]	= { .desc = &mt7629_eth_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT7629_HIFSYS)
+	[MTK_RST_ID_MT7629_SSUSBSYS]	= { .desc = &mt7629_hif_rst_desc, },
+	[MTK_RST_ID_MT7629_PCIESYS]	= { .desc = &mt7629_hif_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT8135)
+	[MTK_RST_ID_MT8135_INFRASYS]	= { .desc = &mt8135_infrasys_clk_rst_desc, },
+	[MTK_RST_ID_MT8135_PERICFG]	= { .desc = &mt8135_pericfg_clk_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT8173)
+	[MTK_RST_ID_MT8173_INFRACFG]	= { .desc = &mt8173_infrasys_clk_rst_desc, },
+	[MTK_RST_ID_MT8173_PERICFG]	= { .desc = &mt8173_pericfg_clk_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT8183)
 	[MTK_RST_ID_MT8183_INFRA]	= { .desc = &mt8183_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT8186)
 	[MTK_RST_ID_MT8186_INFRA_AO]	= { .desc = &mt8186_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT8192)
 	[MTK_RST_ID_MT8192_INFRA]	= { .desc = &mt8192_rst_desc, },
+#endif
+#if defined(CONFIG_COMMON_CLK_MT8195)
 	[MTK_RST_ID_MT8195_INFRA_AO]	= { .desc = &mt8195_rst_desc, },
+#endif
 	{},
 };
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c291ab52_10d5c5b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-03T22:23:27Z",
+      "side": 1,
+      "message": "Actually, I think this had been applied through a stable release and had to be reverted.",
+      "revId": "b3972cb560af8de1212bd92a4a2c82457d5a9ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

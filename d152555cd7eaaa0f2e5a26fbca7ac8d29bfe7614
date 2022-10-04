@@ -16,6 +16,24 @@
       "message": "Could you try adding also https://lore.kernel.org/linux-media/20201013153633.31022-3-sakari.ailus@linux.intel.com/ ? \n\nI believe that will fix the next backport\n\nThanks!",
       "revId": "d152555cd7eaaa0f2e5a26fbca7ac8d29bfe7614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fd834b9_6abb38a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-10-04T07:55:24Z",
+      "side": 1,
+      "message": "No, I really don\u0027t want that patch. That patch breaks IPU3 and then needs another fix up patch. I don\u0027t want to mess with any drivers other than IPU6.",
+      "parentUuid": "176e80bf_feba801f",
+      "revId": "d152555cd7eaaa0f2e5a26fbca7ac8d29bfe7614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

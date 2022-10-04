@@ -94,6 +94,30 @@
       },
       "revId": "20618df3190dfa1bbb96fa013195352faeb50337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d80541_df878371",
+        "filename": "drivers/media/pci/intel/ipu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-10-04T08:26:08Z",
+      "side": 1,
+      "message": "Doesn\u0027t really save us much:\n\n```\n       if (!IS_ERR_OR_NULL(isp-\u003epsys)) {\n               if (!IS_ERR_OR_NULL(isp-\u003epsys-\u003emmu))\n                       ipu_mmu_cleanup(isp-\u003epsys-\u003emmu);\n               pm_runtime_put(\u0026isp-\u003epsys-\u003edev);\n       }\n       if (!IS_ERR_OR_NULL(isp-\u003eisys) \u0026\u0026 !IS_ERR_OR_NULL(isp-\u003eisys-\u003emmu))\n               ipu_mmu_cleanup(isp-\u003eisys-\u003emmu);\n       ipu_bus_del_devices(pdev);\n       ipu_buttress_exit(isp);\n       release_firmware(isp-\u003ecpd_fw);\n```",
+      "parentUuid": "ec338d15_39972a34",
+      "range": {
+        "startLine": 607,
+        "startChar": 0,
+        "endLine": 612,
+        "endChar": 34
+      },
+      "revId": "20618df3190dfa1bbb96fa013195352faeb50337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "176e80bf_feba801f",
       "revId": "d152555cd7eaaa0f2e5a26fbca7ac8d29bfe7614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afefcd8e_89867cfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-04T09:01:55Z",
+      "side": 1,
+      "message": "The problem is that then someone will try to cherry-pick patches for IPU3 and it wont work. \nCan we take the IPU3 patch and the fixup?",
+      "parentUuid": "3fd834b9_6abb38a0",
+      "revId": "d152555cd7eaaa0f2e5a26fbca7ac8d29bfe7614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

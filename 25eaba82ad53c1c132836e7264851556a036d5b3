@@ -33,6 +33,24 @@
       "message": "\u003e make[2]: *** [/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.146-r2371/work/chromeos-kernel-5_10-5.10.146/scripts/Makefile.build:503: sound/soc] Error 2",
       "revId": "25eaba82ad53c1c132836e7264851556a036d5b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70447915_b80d01a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-10-04T22:22:50Z",
+      "side": 1,
+      "message": "implicit declaration of function \u0027snd_soc_daifmt_parse_clock_provider_as_bitmap\u0027 is invalid in C99 [-Werror,-Wimplicit-function-declaration]\nimplicit declaration of function \u0027snd_soc_daifmt_parse_format\u0027 is invalid in C99 [-Werror,-Wimplicit-function-declaration]\nimplicit declaration of function \u0027snd_soc_daifmt_clock_provider_from_bitmap\u0027 is invalid in C99 [-Werror,-Wimplicit-function-declaration]\nimplicit declaration of function \u0027snd_soc_daifmt_clock_provider_fliped\u0027 is invalid in C99 [-Werror,-Wimplicit-function-declaration]\n\nPlease rebase and bisect this Lukasz for the build failure.",
+      "parentUuid": "05dcce99_41efe7a5",
+      "revId": "25eaba82ad53c1c132836e7264851556a036d5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

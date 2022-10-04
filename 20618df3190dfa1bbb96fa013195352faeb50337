@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6812d137_ffb3ff48",
+        "filename": "drivers/media/pci/intel/ipu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-04T07:58:37Z",
+      "side": 1,
+      "message": "nit:\n\nI might have done it differently. No need to change. I just need to justify that I have read your patch :P\n\n```\nif (!IS_ERR_OR_NULL(isp-\u003epsys) {\n   if (!IS_ERR_OR_NULL(isp-\u003epsys-\u003emmu))\n        ipu_mmu_cleanup(isp-\u003e[sys-\u003emmu);\n   if (!IS_ERR_OR_NULL(isp-\u003eisys-\u003emmu))\n        ipu_mmu_cleanup(isp-\u003eisys-\u003emmu); \n   pm_runtime_put(\u0026isp-\u003epsys-\u003edev);\n}\n```",
+      "range": {
+        "startLine": 607,
+        "startChar": 0,
+        "endLine": 612,
+        "endChar": 34
+      },
+      "revId": "20618df3190dfa1bbb96fa013195352faeb50337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

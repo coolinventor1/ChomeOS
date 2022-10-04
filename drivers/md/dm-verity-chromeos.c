@@ -181,6 +181,7 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 	}
 
 	/* Stamp it and rewrite */
+	if (!dmv_dma_err) {
 	memcpy(page_address(page), DMVERROR, strlen(DMVERROR));
 
 	/* The block dev was being changed on read. Let's reopen here. */
@@ -209,6 +210,7 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 					      REQ_SYNC | REQ_FUA, page)) {
 		ret = -1;
 		goto failed_to_submit_write;
+	}
 	}
 
 	DMERR("invalidate_kernel: completed.");

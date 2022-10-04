@@ -33,6 +33,7 @@
 #include <asm/iommu_table.h>
 
 #include "../irq_remapping.h"
+#include "../../md/dm-verity.h"
 
 typedef int (*dmar_res_handler_t)(struct acpi_dmar_header *, void *);
 struct dmar_res_callback {
@@ -1870,8 +1871,10 @@ irqreturn_t dmar_fault(int irq, void *dev_id)
 
 	raw_spin_lock_irqsave(&iommu->register_lock, flag);
 	fault_status = readl(iommu->reg + DMAR_FSTS_REG);
-	if (fault_status && __ratelimit(&rs))
+	if (fault_status && __ratelimit(&rs)) {
 		pr_err("DRHD: handling fault status reg %x\n", fault_status);
+		dmv_dma_err = true;
+	}
 
 	/* TBD: ignore advanced fault log currently */
 	if (!(fault_status & DMA_FSTS_PPF))

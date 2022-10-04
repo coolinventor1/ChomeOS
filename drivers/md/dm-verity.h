@@ -18,6 +18,8 @@
 
 #define DM_VERITY_MAX_LEVELS		63
 
+extern bool dmv_dma_err;
+
 enum verity_mode {
 	DM_VERITY_MODE_EIO,
 	DM_VERITY_MODE_LOGGING,

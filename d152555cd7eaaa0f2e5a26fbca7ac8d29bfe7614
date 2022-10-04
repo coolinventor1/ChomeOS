@@ -52,6 +52,24 @@
       "parentUuid": "3fd834b9_6abb38a0",
       "revId": "d152555cd7eaaa0f2e5a26fbca7ac8d29bfe7614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a74b113_3afc2ae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-10-04T09:37:52Z",
+      "side": 1,
+      "message": "Is this a problem? That someone will cherry-pick missing IPU3 changes, verify that IPU3 works and then submit CLs. Pulling irrelevant CLs, that touch irrelevant random (working just fine) drivers which I cannot very (I cannot verify IPU3 at the moment) is the problem, for sure. The only reason we know that these patches break IPU3 is because I looked around. So had we happily cherry-picked those 3 v4l2 CLs we would have landed IPU3 regression.... as part of \"sync up IPU6 code\" series. That sounds quite scary.\n\nSo unless it\u0027s a very kind ask (or a very strong one), then I really would prefer not to change random drivers.",
+      "parentUuid": "afefcd8e_89867cfb",
+      "revId": "d152555cd7eaaa0f2e5a26fbca7ac8d29bfe7614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

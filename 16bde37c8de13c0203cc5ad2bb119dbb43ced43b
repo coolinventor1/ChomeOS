@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1801dd03_e7bc5647",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3631,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-10-04T10:04:21Z",
+      "side": 1,
+      "message": "Per documentation of `drm_dp_auc_init`, this prevents kernel crash when we use aux channel before the DRM core registers the bridge.\nref: https://elixir.bootlin.com/linux/latest/source/drivers/gpu/drm/display/drm_dp_helper.c#L1990",
+      "revId": "16bde37c8de13c0203cc5ad2bb119dbb43ced43b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f74223_29a932f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-10-04T07:23:34Z",
+      "side": 1,
+      "message": "MULTI_INSTANCE sounds better indeed.",
+      "parentUuid": "95cdac6e_d804b7c4",
+      "revId": "26d4992f7ac268b4972872d64ab71dee44c68c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e922c0dc_ada6698f",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "783102bf_a6afa31c",
+        "filename": "Documentation/userspace-api/media/mediactl/media-types.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-10-04T07:23:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e922c0dc_ada6698f",
+      "range": {
+        "startLine": 254,
+        "startChar": 78,
+        "endLine": 254,
+        "endChar": 79
+      },
+      "revId": "26d4992f7ac268b4972872d64ab71dee44c68c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6256ed9_3e86b10a",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-09-23T12:56:26Z",
       "side": 1,
       "message": "nit: format error",
+      "revId": "26d4992f7ac268b4972872d64ab71dee44c68c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "359762e3_eff35254",
+        "filename": "Documentation/userspace-api/media/mediactl/media-types.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-10-04T07:23:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6256ed9_3e86b10a",
       "revId": "26d4992f7ac268b4972872d64ab71dee44c68c4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd519e66_316c87ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122584
+      },
+      "writtenOn": "2022-10-04T21:36:48Z",
+      "side": 1,
+      "message": "Hi Rajat\n\nIs there any way for me to not receive these notifications ?\n\nThanks.\n\nOn Tue, Oct 4, 2022 at 2:21 PM Rajat Jain (Gerrit)\n\u003cnoreply-gerritcodereview-cB-KXZEsFzyOqpg-ixIgdg\u003d\u003d@chromium.org\u003e\nwrote:",
+      "tag": "mailMessageId\u003d\u003cCANn89i+Op\u003dRPAUeefR42KkqZBVHuTxNS8Np2V38q46KxMhmgcg@mail.gmail.com\u003e",
+      "revId": "673f8e9b8f47b8c03350d649473bd3cff23da963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

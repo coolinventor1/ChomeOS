@@ -67,6 +67,23 @@
       "message": "We\u0027re actually explicitly disabling regular KEXEC: https://source.corp.google.com/chromeos_public/src/platform/tast-tests/src/chromiumos/tast/local/bundles/cros/kernel/config_verify.go;l\u003d243?q\u003dconfig_verify\u0026sq\u003dpackage:%5Echromeos_(internal%7Cpublic)$",
       "revId": "768f56daddd25ee1d049a2f9b627648f7a43b4cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64938cd_11236bc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-04T09:15:14Z",
+      "side": 1,
+      "message": "There is a security consultation going on: b/249154374",
+      "revId": "768f56daddd25ee1d049a2f9b627648f7a43b4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

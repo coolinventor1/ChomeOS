@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961fba8c_06c40758",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-10-04T06:52:05Z",
+      "side": 1,
+      "message": "Considering that it is already on Mark\u0027s tree, we can tag it as `FROMGIT` and won\u0027t need to revert and reland.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "e25b9c3e201d75300284ef9365c6755fcaa8788c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

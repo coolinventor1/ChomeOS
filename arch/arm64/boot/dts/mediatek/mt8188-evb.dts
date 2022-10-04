@@ -80,6 +80,10 @@
 	};
 };
 
+&afe {
+	status = "okay";
+};
+
 &auxadc {
 	status = "okay";
 };
@@ -272,6 +276,12 @@
 	non-removable;
 };
 
+&mt6359codec {
+	mediatek,mic-type-0 = <3>; /* DCC */
+	mediatek,mic-type-1 = <3>; /* DCC */
+	mediatek,mic-type-2 = <3>; /* DCC */
+};
+
 &mt6359_vbbck_ldo_reg {
 	regulator-always-on;
 };
@@ -323,6 +333,21 @@
 		adsp_uart_pins {
 			pinmux = <PINMUX_GPIO35__FUNC_O_ADSP_UTXD0>,
 				 <PINMUX_GPIO36__FUNC_I1_ADSP_URXD0>;
+		};
+	};
+
+	aud_pins_default: audiodefault {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO101__FUNC_O_AUD_CLK_MOSI>,
+				 <PINMUX_GPIO102__FUNC_O_AUD_SYNC_MOSI>,
+				 <PINMUX_GPIO103__FUNC_O_AUD_DAT_MOSI0>,
+				 <PINMUX_GPIO104__FUNC_O_AUD_DAT_MOSI1>,
+				 <PINMUX_GPIO105__FUNC_I0_AUD_DAT_MISO0>,
+				 <PINMUX_GPIO106__FUNC_I0_AUD_DAT_MISO1>,
+				 <PINMUX_GPIO121__FUNC_B0_PCM_CLK>,
+				 <PINMUX_GPIO122__FUNC_B0_PCM_SYNC>,
+				 <PINMUX_GPIO123__FUNC_O_PCM_DO>,
+				 <PINMUX_GPIO124__FUNC_I0_PCM_DI>;
 		};
 	};
 
@@ -562,6 +587,18 @@
 
 &scp {
 	memory-region = <&scp_mem_reserved>;
+	status = "okay";
+};
+
+&sound {
+	compatible = "mediatek,mt8188_mt6359_evb";
+	//mediatek,hdmi-codec = <&hdmi0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&aud_pins_default>;
+	audio-routing =
+		"Headphone", "Headphone L",
+		"Headphone", "Headphone R",
+		"AIN1", "Headset Mic";
 	status = "okay";
 };
 

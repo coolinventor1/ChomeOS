@@ -293,6 +293,31 @@ static int hantro_try_fmt(const struct hantro_ctx *ctx,
 			pix_mp->width * pix_mp->height * fmt->max_depth;
 	}
 
+	/* TODO(crbug.com/824662): handle sizeimage in Chromium.
+	 * Align plane size to full cache line by adjusting the height.
+	 * Considering the I420 format, the height and width are multiple
+	 * of MB_DIM, and the size of uv plane is 1/2 of y plane in both
+	 * dimensions. So the height should be multiple of (cache * 4 / MB_DIM).
+	 */
+	if (ctx->is_encoder && pix_mp->pixelformat == V4L2_PIX_FMT_YUV420M) {
+		unsigned long dma_align = dma_get_cache_alignment();
+
+		/* Y plane is naturally aligned due to MB_DIM. Only need to
+		 * check U and V planes, which are the same size.
+		 */
+		if (!IS_ALIGNED(pix_mp->plane_fmt[1].sizeimage, dma_align)) {
+			pix_mp->height = round_up(pix_mp->height, dma_align * 4 / MB_DIM);
+			if (pix_mp->height > ctx->vpu_dst_fmt->frmsize.max_height) {
+				vpu_err("Aligned height higher than maximum.\n");
+				return -EINVAL;
+			}
+
+			/* Fill in remaining fields again. */
+			v4l2_fill_pixfmt_mp(pix_mp, pix_mp->pixelformat,
+					    pix_mp->width, pix_mp->height);
+		}
+	}
+
 	return 0;
 }
 

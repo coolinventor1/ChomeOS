@@ -52,6 +52,7 @@ struct rtl_vendor_config {
 	__u8 entry[];
 } __packed;
 
+<<<<<<< HEAD   (4c65d7 UPSTREAM: eventfs: Fix a possible null pointer dereference i)
 struct rtl_epatch_header_v2 {
 	__u8   signature[8];
 	__u8   fw_version[8];
@@ -119,6 +120,16 @@ struct btrealtek_data {
 	DECLARE_BITMAP(flags, __REALTEK_NUM_FLAGS);
 
 	struct rtl_dump_info rtl_dump;
+=======
+enum {
+	REALTEK_ALT6_CONTINUOUS_TX_CHIP,
+
+	__REALTEK_NUM_FLAGS,
+};
+
+struct btrealtek_data {
+	DECLARE_BITMAP(flags, __REALTEK_NUM_FLAGS);
+>>>>>>> CHANGE (1870bb UPSTREAM: Bluetooth: btrtl: Add btrealtek data struct)
 };
 
 #define btrealtek_set_flag(hdev, nr)					\

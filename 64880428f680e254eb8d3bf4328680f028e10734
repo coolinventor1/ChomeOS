@@ -52,6 +52,24 @@
       "parentUuid": "adac13c6_1ce302e4",
       "revId": "64880428f680e254eb8d3bf4328680f028e10734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e6cf31_98c14e91",
+        "filename": "chromeos/config/termina/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-10-05T19:31:59Z",
+      "side": 1,
+      "message": "I do not think we have any special configuration, so we end up with this:\n\n(cr) ((52b6a107e681...)) ~/.../kernel/v5.10 $ grep \u0027^CONFIG_\\(DEFAULT_SECURITY\\|SECURITY_[A-Z]\\+\u003d\\|LSM\u003d\\)\u0027 /build/tatl/boot/config-5.10.145-19876-g52b6a107e681\nCONFIG_SECURITY_NETWORK\u003dy\nCONFIG_SECURITY_PATH\u003dy\nCONFIG_SECURITY_SELINUX\u003dy\nCONFIG_SECURITY_YAMA\u003dy\nCONFIG_SECURITY_CHROMIUMOS\u003dy\nCONFIG_DEFAULT_SECURITY_CHROMIUMOS\u003dy\nCONFIG_LSM\u003d\"landlock,lockdown,yama,loadpin,safesetid,integrity,chromiumos,selinux,bpf\"\n\nTo test changes to termina please follow https://chromium.googlesource.com/chromiumos/docs/+/HEAD/crostini_developer_guide.md#Guest-service-changes and just deploy a full image through rebuilding and deploying DLC.",
+      "parentUuid": "72c10236_6b06218d",
+      "revId": "64880428f680e254eb8d3bf4328680f028e10734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

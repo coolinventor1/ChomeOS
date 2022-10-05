@@ -105,6 +105,7 @@ struct mtk_mmsys_driver_data {
 	const unsigned int num_configs;
         const u16 sw0_rst_offset;
 	u32 num_resets;
+	const bool is_vppsys;
 };
 
 struct mtk_mmsys_match_data {

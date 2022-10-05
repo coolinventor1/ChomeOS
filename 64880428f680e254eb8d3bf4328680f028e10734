@@ -34,6 +34,24 @@
       "parentUuid": "967a24d0_3a7d3822",
       "revId": "64880428f680e254eb8d3bf4328680f028e10734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c10236_6b06218d",
+        "filename": "chromeos/config/termina/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-05T19:08:10Z",
+      "side": 1,
+      "message": "are there docs on how to build crostini kernel and deploy/test, I\u0027d like to verify the LSM config in crostini manually, currently I m relying on CQ test, which might not be the best. \n\nAlso CQ failed in verified config step, the normalize step ask to remove CONFIG_SECURITY_PATH\u003dy, which is really strange, I m investigating this.\n\nhttps://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8801132482429126513/+/u/kernelconfig_checkconfig/stdout?format\u003draw",
+      "parentUuid": "adac13c6_1ce302e4",
+      "revId": "64880428f680e254eb8d3bf4328680f028e10734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

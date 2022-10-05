@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967a24d0_3a7d3822",
+        "filename": "chromeos/config/termina/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-10-05T18:12:44Z",
+      "side": 1,
+      "message": "Why are we limiting LSMs that we want to initialize just to landlock? Does this mean we want to disable all the rest that we have currently enabled?",
+      "revId": "64880428f680e254eb8d3bf4328680f028e10734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

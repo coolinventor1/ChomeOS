@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7fead76_2b6c8888",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-05T15:02:54Z",
+      "side": 1,
+      "message": "CQ failure is unrelated. Submitting to make sure the unrelated failure shows up in the cq failure / retry statistics.",
+      "revId": "37b200f0d666b048f0315211108e0d1105823147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

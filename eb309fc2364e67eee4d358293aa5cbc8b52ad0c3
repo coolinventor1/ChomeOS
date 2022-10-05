@@ -16,6 +16,23 @@
       "message": "Conflicts:\ndrivers/gpu/drm/i915/gem/i915_gem_context.c:\n  modified by -\n  [7937027c9a787 drm/i915/gem: Really move i915_gem_context.link under ref protection]\nResolution: Based on CrOS version merge in 7937027c9a787\n\nsound/pci/hda/hda_bind.c:\n  modified by -\n  [bfd5a885310da ALSA: hda: Fix hang at HD-audio codec unbinding due to refcount saturation]\n  [7cfb4a7eef841 ALSA: hda: Do disconnect jacks at codec unbind] \u003d\u003d [d7222fb7b7766 UPSTREAM: ALSA: hda: Do disconnect jacks at codec unbind]\nResolution: Based on CrOS version merge in bfd5a885310da\n\nsound/pci/hda/patch_hdmi.c:\n  modified by -\n  [3574238e2f81a ALSA: hda: Fix Nvidia dp infoframe]\nResolution: Based on CrOS version merge in 3574238e2f81a\n\nsound/pci/hda/patch_realtek.c:\n  modified by -\n  [2144e76debfe4 ALSA: hda/realtek: fix speakers and micmute on HP 855 G8] \u003d\u003d [cb11aec6eaf23 UPSTREAM: ALSA: hda/realtek: fix speakers and micmute on HP 855 G8]\nResolution: Keep using CrOS version.",
       "revId": "eb309fc2364e67eee4d358293aa5cbc8b52ad0c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbdfad0_fdd22dad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-05T20:52:01Z",
+      "side": 1,
+      "message": "cq+2 ... rinse ... repeat",
+      "revId": "eb309fc2364e67eee4d358293aa5cbc8b52ad0c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

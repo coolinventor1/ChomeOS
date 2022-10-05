@@ -22,6 +22,30 @@
       },
       "revId": "e25b9c3e201d75300284ef9365c6755fcaa8788c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f884321_76df43a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1407289
+      },
+      "writtenOn": "2022-10-05T01:09:21Z",
+      "side": 1,
+      "message": "Hi Terry, Got it. And could you help to review? Thanks.",
+      "parentUuid": "961fba8c_06c40758",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "e25b9c3e201d75300284ef9365c6755fcaa8788c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e3e44b_b1776bd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-05T16:30:41Z",
+      "side": 1,
+      "message": "Looks good now. Matches upstream nicely now. See CL:3930986 for some history. I tired those steps again with this new patch and it looks great.",
+      "revId": "d0ccacfe3f5d23523cae6b7e3d48ddc9ec6b4d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

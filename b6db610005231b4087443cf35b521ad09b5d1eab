@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568cc3fd_a3a90729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-05T07:27:47Z",
+      "side": 1,
+      "message": "Hi Hilda, overall LGTM but there are some small concerns from me.\n\nManish should know this part better and give another review.",
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b002c672_4a0c3434",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-05T07:27:47Z",
+      "side": 1,
+      "message": "please define as constant",
+      "range": {
+        "startLine": 584,
+        "startChar": 22,
+        "endLine": 584,
+        "endChar": 28
+      },
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a635501e_9bdeab2a",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-05T07:27:47Z",
+      "side": 1,
+      "message": "Maybe `err \u003d btrtl_register_devcoredump_support(hdev);`?",
+      "range": {
+        "startLine": 816,
+        "startChar": 2,
+        "endLine": 816,
+        "endChar": 43
+      },
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b3cef0f_f565aca8",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-05T07:27:47Z",
+      "side": 1,
+      "message": "This section of the code is almost identical with btusb_rtl_hw_error, and also with btusb_recv_event_realtek. Let\u0027s refactor them into one function.",
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0074b62_fec5b905",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-05T07:27:47Z",
+      "side": 1,
+      "message": "I\u0027m fine with this, but I think the kernel BT maintainer prefers to declare new vendor-specific function inside their respective file (i.e. btrtl.c).",
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1e4f1b_704b6f4b",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-05T07:27:47Z",
+      "side": 1,
+      "message": "Please declare as a constant",
+      "range": {
+        "startLine": 2272,
+        "startChar": 55,
+        "endLine": 2272,
+        "endChar": 59
+      },
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

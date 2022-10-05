@@ -51,6 +51,24 @@
       "parentUuid": "05dcce99_41efe7a5",
       "revId": "25eaba82ad53c1c132836e7264851556a036d5b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e65a90_87680c48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-10-05T07:37:01Z",
+      "side": 1,
+      "message": "It\u0027s because they are missing a few patches in the original chain. This error is addressed but there are still some more.",
+      "parentUuid": "70447915_b80d01a7",
+      "revId": "25eaba82ad53c1c132836e7264851556a036d5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -66,6 +66,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f9f2dc9_1a0ccfe4",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-05T23:11:08Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "a635501e_9bdeab2a",
+      "range": {
+        "startLine": 816,
+        "startChar": 2,
+        "endLine": 816,
+        "endChar": 43
+      },
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd2b6be_a8d9ac30",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-05T23:11:08Z",
+      "side": 1,
+      "message": "Since this is Realtek specific, perhaps rename these to `RTL_*` and move near RTL code block?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b3cef0f_f565aca8",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 3
@@ -77,6 +124,24 @@
       "writtenOn": "2022-10-05T07:27:47Z",
       "side": 1,
       "message": "This section of the code is almost identical with btusb_rtl_hw_error, and also with btusb_recv_event_realtek. Let\u0027s refactor them into one function.",
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b168e596_18b72655",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-05T23:11:08Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "1b3cef0f_f565aca8",
       "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

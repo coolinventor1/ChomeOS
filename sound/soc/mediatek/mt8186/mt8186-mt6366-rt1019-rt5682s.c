@@ -11,11 +11,13 @@
 #include <linux/module.h>
 #include <linux/of_device.h>
 #include <linux/pm_runtime.h>
+#include <sound/hdmi-codec.h>
 #include <sound/jack.h>
 #include <sound/pcm_params.h>
 #include <sound/rt5682.h>
 #include <sound/soc.h>
 
+#include "../../../../drivers/gpu/drm/bridge/ite-it6505.h"
 #include "../../codecs/mt6358.h"
 #include "../../codecs/rt5682.h"
 #include "../common/mtk-afe-platform-driver.h"
@@ -30,8 +32,11 @@
 #define RT5682S_CODEC_DAI	"rt5682s-aif1"
 #define RT5682S_DEV0_NAME	"rt5682s.5-001a"
 
+static struct snd_soc_card mt8186_mt6366_rt1019_rt5682s_soc_card;
+
 struct mt8186_mt6366_rt1019_rt5682s_priv {
 	struct snd_soc_jack headset_jack, hdmi_jack;
+	bool hdmi_audio_switch;
 };
 
 static struct snd_soc_codec_conf mt8186_mt6366_rt1019_rt5682s_codec_conf[] = {
@@ -826,6 +831,53 @@ static struct snd_soc_dai_link mt8186_mt6366_rt1019_rt5682s_dai_links[] = {
 	},
 };
 
+static int mt8186_mt6366_hdmi_switch_get(struct snd_kcontrol *kcontrol,
+					 struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_card *card = &mt8186_mt6366_rt1019_rt5682s_soc_card;
+	struct mt8186_mt6366_rt1019_rt5682s_priv *priv = snd_soc_card_get_drvdata(card);
+
+	ucontrol->value.integer.value[0] = priv->hdmi_audio_switch;
+
+	return 0;
+}
+
+static int mt8186_mt6366_hdmi_switch_set(struct snd_kcontrol *kcontrol,
+					 struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
+	struct snd_soc_card *card = &mt8186_mt6366_rt1019_rt5682s_soc_card;
+	struct mt8186_mt6366_rt1019_rt5682s_priv *priv = snd_soc_card_get_drvdata(card);
+	struct snd_soc_component *component;
+	struct hdmi_codec_pdata *hcd;
+	struct it6505 *it6505;
+	bool enabled = ucontrol->value.integer.value[0];
+
+	if (cmpnt && cmpnt->name)
+		dev_err(cmpnt->dev, "%s %s ok\n", __func__, cmpnt->name);
+
+	if (enabled == priv->hdmi_audio_switch)
+		return 0;
+
+	 for_each_card_components(card, component) {
+		 if (component && component->name)
+			 dev_err(cmpnt->dev, "%s component->name %s\n", __func__, component->name);
+	
+		 if (strstr(component->name, HDMI_CODEC_DRV_NAME)) {
+			/* get component drvdata */
+			hcd = snd_soc_component_get_drvdata(component);
+			/* get it6505 drvdata */
+			it6505 = hcd->data;
+			/* set flag that in the bridge ic driver */
+			it6505->audio.hdmi_audio_switch = enabled;
+			/* save status in machine driver */
+			priv->hdmi_audio_switch = enabled;
+		 }
+	}
+
+	return 1;
+}
+
 static const struct snd_soc_dapm_widget
 mt8186_mt6366_rt1019_rt5682s_widgets[] = {
 	SND_SOC_DAPM_SPK("Speakers", NULL),
@@ -844,6 +896,9 @@ static const struct snd_kcontrol_new
 mt8186_mt6366_rt1019_rt5682s_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Speakers"),
 	SOC_DAPM_PIN_SWITCH("HDMI1"),
+	SOC_SINGLE_BOOL_EXT("HDMI Audio Switch", 0,
+			    mt8186_mt6366_hdmi_switch_get,
+			    mt8186_mt6366_hdmi_switch_set),
 };
 
 static struct snd_soc_card mt8186_mt6366_rt1019_rt5682s_soc_card = {

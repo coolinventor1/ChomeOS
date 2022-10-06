@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8a1a92_f0465057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-10-06T18:33:43Z",
+      "side": 1,
+      "message": "Fix included in forklift: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3926795/3",
+      "revId": "815b0673886dad50eae0c380a08caa8bc8e6a21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

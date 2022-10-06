@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad2b278_5bd51696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-10-06T19:07:54Z",
+      "side": 1,
+      "message": "Fixes:\nhttps://crrev.com/c/3927269/3\nhttps://crrev.com/c/3927239/3",
+      "revId": "8379c5cf5065bc6ce66b1ec3587be2f861aeffc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

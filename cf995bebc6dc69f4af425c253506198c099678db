@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ae0d4b_6a65cd7b",
+        "filename": "sound/soc/codecs/hdmi-codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-06T07:33:52Z",
+      "side": 1,
+      "message": "Is this different to snd_kcontrol_chip(kcontrol);?",
+      "range": {
+        "startLine": 286,
+        "startChar": 39,
+        "endLine": 286,
+        "endChar": 74
+      },
+      "revId": "cf995bebc6dc69f4af425c253506198c099678db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fc55d79_1eebcb43",
+        "filename": "sound/soc/codecs/hdmi-codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-06T07:33:52Z",
+      "side": 1,
+      "message": "Doesn\u0027t this break the original use case?",
+      "range": {
+        "startLine": 722,
+        "startChar": 1,
+        "endLine": 722,
+        "endChar": 10
+      },
+      "revId": "cf995bebc6dc69f4af425c253506198c099678db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d2947f1_1111bd05",
+        "filename": "sound/soc/codecs/hdmi-codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-06T07:33:52Z",
+      "side": 1,
+      "message": "ARRAY_SIZE(route)",
+      "range": {
+        "startLine": 897,
+        "startChar": 44,
+        "endLine": 897,
+        "endChar": 45
+      },
+      "revId": "cf995bebc6dc69f4af425c253506198c099678db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

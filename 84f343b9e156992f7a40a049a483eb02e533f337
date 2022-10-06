@@ -33,6 +33,24 @@
       "message": "Was the second patch ignored?",
       "revId": "84f343b9e156992f7a40a049a483eb02e533f337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "031c071f_83689621",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-06T20:42:39Z",
+      "side": 1,
+      "message": "It landed too, but it wasn\u0027t at all related to the bug that this one is fixing. It also seemed non-urgent. I could have picked it but I figured we\u0027d eventually get it with a forklife or other. If you want to pick it, though, I\u0027m happy to +2 it.",
+      "parentUuid": "1d019e90_8229955d",
+      "revId": "84f343b9e156992f7a40a049a483eb02e533f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

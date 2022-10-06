@@ -16,6 +16,24 @@
       "message": "From upstream feedback, it looks like this patch has about zero chance to be accepted as-is. From the exchange, it looks like the maintainer has asked for a less invasive change, but the submitter wants to implement a more comprehensive change which would solve a potential problem that is not actually observed. If we accept this patch we\u0027ll be stuck with it forever. I don\u0027t think that is a good approach, especially since it is quite invasive and changes ACPI code (which is imported into the kernel and not locally changed there).",
       "revId": "242ee764b31d0101d6fa776da277262dcacc664d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c0b8a5_8de17800",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-10-06T17:57:47Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "5133a530_4dec1a9b",
+      "revId": "242ee764b31d0101d6fa776da277262dcacc664d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

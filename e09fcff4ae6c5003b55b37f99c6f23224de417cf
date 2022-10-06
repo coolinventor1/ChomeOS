@@ -16,6 +16,23 @@
       "message": "I\u0027m suprised this kernel hasn\u0027t been shutdown yet.",
       "revId": "e09fcff4ae6c5003b55b37f99c6f23224de417cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba687d7_1383b882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-06T18:20:30Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t even notice that this is on 4.14. Yeah I guess this is really a don\u0027t care from our point of view. I\u0027m just gonna abandon it.",
+      "revId": "e09fcff4ae6c5003b55b37f99c6f23224de417cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

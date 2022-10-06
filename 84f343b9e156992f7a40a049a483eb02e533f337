@@ -16,6 +16,23 @@
       "message": "I don\u0027t have any good way to test this (as per b/181183931 there seems to be no simple way to simulate a GPU crash) but I assume Rob has been testing it upstream so setting V+1.",
       "revId": "84f343b9e156992f7a40a049a483eb02e533f337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d019e90_8229955d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-10-06T20:34:01Z",
+      "side": 1,
+      "message": "Was the second patch ignored?",
+      "revId": "84f343b9e156992f7a40a049a483eb02e533f337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

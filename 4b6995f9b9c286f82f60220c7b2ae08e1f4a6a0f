@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea29a84e_fe7c4f4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-07T01:02:00Z",
+      "side": 1,
+      "message": "I don\u0027t have a means to test this outside CQ, and I don\u0027t even know which if any platforms are on 5.15 since the relevant information was removed from DLM. Trogdor/strongbad already use the new driver. Other than that, I am not aware of any platforms shipping with 5.15, though several are working on uprev to 5.15.\nPersonally I would suggest to apply this CL and then wait for a couple of weeks if any issues are seen before removing the old driver.",
+      "parentUuid": "665798b9_82cc40fb",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "4b6995f9b9c286f82f60220c7b2ae08e1f4a6a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "00942571_3ae24052",

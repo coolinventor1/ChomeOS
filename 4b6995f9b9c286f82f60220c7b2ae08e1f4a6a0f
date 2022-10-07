@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92dd6b3_f08bbff4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-07T18:01:51Z",
+      "side": 1,
+      "message": "AFAICS that platform is scheduled to ship next year. Are there any units in the lab (or, in other words, would something like `cros tryjob -g 3937351 skyrim-release-tryjob` do any good) ?",
+      "parentUuid": "7efd6284_91e5f003",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "4b6995f9b9c286f82f60220c7b2ae08e1f4a6a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "00942571_3ae24052",

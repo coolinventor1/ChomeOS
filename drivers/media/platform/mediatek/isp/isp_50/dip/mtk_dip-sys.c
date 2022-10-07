@@ -220,6 +220,11 @@ static void dip_mdp_cb_func(struct cmdq_cb_data data)
 		pr_err("%s: cmd is NULL\n", __func__);
 		return;
 	}
+	if (data.sta < 0) {
+		pr_err("%s: callback data return error\n",
+		       __func__);
+		return;
+	}
 
 	req = cmd->user_cb_data;
 	if (!req->dip_pipe) {

@@ -1465,12 +1465,14 @@ static void it6505_parse_link_capabilities(struct it6505 *it6505)
 {
 	struct device *dev = &it6505->client->dev;
 	struct it6505_drm_dp_link *link = &it6505->link;
-	int bcaps;
+	int bcaps, err;
 
 	if (it6505->dpcd[0] == 0) {
 		it6505_aux_on(it6505);
-		it6505_get_dpcd(it6505, DP_DPCD_REV, it6505->dpcd,
-				ARRAY_SIZE(it6505->dpcd));
+		err = it6505_get_dpcd(it6505, DP_DPCD_REV, it6505->dpcd,
+				      ARRAY_SIZE(it6505->dpcd));
+		if (err)
+			dev_dbg(dev, "Failed to get DPCD: %d\n", err);
 	}
 
 	DRM_DEV_DEBUG_DRIVER(dev, "DPCD Rev.: %d.%d",

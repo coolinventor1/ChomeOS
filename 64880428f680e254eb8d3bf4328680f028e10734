@@ -70,6 +70,24 @@
       "parentUuid": "72c10236_6b06218d",
       "revId": "64880428f680e254eb8d3bf4328680f028e10734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105c415f_2247d057",
+        "filename": "chromeos/config/termina/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-08T04:46:45Z",
+      "side": 1,
+      "message": "cros_workon steps failed for GUEST_BOARD\n\n(cr) jeffxu@jeffxuk510a ~/chromiumos/src $ env |grep BOARD\nGUEST_BOARD\u003dtatl\nBOARD\u003dbetty\n\n(cr) jeffxu@jeffxuk510a ~/chromiumos/src $ cros_workon --board\u003d${GUEST_BOARD} start\n04:46:18.814: ERROR: Sysroot /build/tatl is not setup.\n\nwhat did I miss ?",
+      "parentUuid": "29e6cf31_98c14e91",
+      "revId": "64880428f680e254eb8d3bf4328680f028e10734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d006143_a6a29582",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-10-08T12:19:26Z",
+      "side": 1,
+      "message": "Hi All, I\u0027d recommend against merging this back in M106 or M107. As long as a device can show that that the issue is not reproduced in M108, I think it is fine to request waiver for this if you need it for M107.",
+      "revId": "ada594882ee2b80786606da8ea8054f7bda97db4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

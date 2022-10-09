@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d957ae4e_b612f0bc",
+        "filename": "chromeos/config/termina/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-09T17:47:55Z",
+      "side": 0,
+      "message": "normalize step removed CONFIG_SECURITY_PATH\nneed to check.",
+      "revId": "708a211359c655df64c01724ace8a0c39717ee07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

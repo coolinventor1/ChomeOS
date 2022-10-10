@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b57d45c_f0b1db38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-10-10T17:22:18Z",
+      "side": 1,
+      "message": "Why\u0027d you remove this?",
+      "revId": "f8ef4b43e593bd3ad5e07022dae70f18cf01f76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

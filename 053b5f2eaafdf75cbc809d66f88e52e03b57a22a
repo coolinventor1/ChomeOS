@@ -46,6 +46,30 @@
       },
       "revId": "053b5f2eaafdf75cbc809d66f88e52e03b57a22a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55faaae9_4ef1edf1",
+        "filename": "chromeos/scripts/tech_debt.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-10-10T09:07:01Z",
+      "side": 1,
+      "message": "Well, what one has to do when they have to land a CHROMIUM patch that  never will be upstreamed, no matter what. E.g. finch experiment patches, etc.",
+      "parentUuid": "e3f94515_c043f242",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 235
+      },
+      "revId": "053b5f2eaafdf75cbc809d66f88e52e03b57a22a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

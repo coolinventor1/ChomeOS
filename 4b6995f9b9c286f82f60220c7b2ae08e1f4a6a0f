@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "28bd6535_8d35e0fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2022-10-10T04:21:21Z",
+      "side": 1,
+      "message": "I was able to successfully boot w/ this patch on Skyrim and query the tpm via `cat /sys/class/tpm/tpm0/ph_enable`\n\n`hwsec.TPMContest` tast test is failing, but it is also failing on ToT and appears unrelated to this patch.",
+      "parentUuid": "d9d717e3_f6a10b7e",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "4b6995f9b9c286f82f60220c7b2ae08e1f4a6a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "00942571_3ae24052",

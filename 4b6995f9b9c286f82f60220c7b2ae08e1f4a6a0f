@@ -170,6 +170,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4a363135_da75cdea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-10T15:55:04Z",
+      "side": 1,
+      "message": "Thanks a lot for testing!",
+      "parentUuid": "28bd6535_8d35e0fd",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "4b6995f9b9c286f82f60220c7b2ae08e1f4a6a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "00942571_3ae24052",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -181,6 +205,23 @@
       "writtenOn": "2022-10-06T21:59:25Z",
       "side": 1,
       "message": "+1, the CL makes or breaks based on actual devices working",
+      "revId": "4b6995f9b9c286f82f60220c7b2ae08e1f4a6a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a68c4a_b36c39b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-10T15:55:04Z",
+      "side": 1,
+      "message": "I\u0027ll move forward with this CL but skip the reverts for now. I\u0027ll revert those after a week or two if there are no problem reports.",
       "revId": "4b6995f9b9c286f82f60220c7b2ae08e1f4a6a0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

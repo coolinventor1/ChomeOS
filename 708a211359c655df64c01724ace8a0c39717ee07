@@ -34,6 +34,24 @@
       "parentUuid": "d957ae4e_b612f0bc",
       "revId": "708a211359c655df64c01724ace8a0c39717ee07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1686db_6a3cfb9e",
+        "filename": "chromeos/config/termina/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-11T18:06:16Z",
+      "side": 0,
+      "message": "@groeck@chromium.org do you know why normalize script remove CONFIG_SECURITY_PATH\u003dy, this line exists in 5.10/5.15 where landlock is also enabled.",
+      "parentUuid": "4d51e7b4_3b762346",
+      "revId": "708a211359c655df64c01724ace8a0c39717ee07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

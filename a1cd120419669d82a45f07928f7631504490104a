@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe30b4c_5a55765a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:48:12Z",
+      "side": 1,
+      "message": "FYI: We might need to land part of this particular patch as chromium only. The idea of having a sysfs entry per device is abandoned in the upstream version. I\u0027ll keep you posted.",
+      "revId": "a1cd120419669d82a45f07928f7631504490104a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e93d377_30d0f85b",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1680,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:48:12Z",
+      "side": 1,
+      "message": "perhaps rename it to `hciqca_coredump_enabled`?",
+      "range": {
+        "startLine": 1680,
+        "startChar": 12,
+        "endLine": 1680,
+        "endChar": 32
+      },
+      "revId": "a1cd120419669d82a45f07928f7631504490104a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56f3de8_cb047771",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2342,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:48:12Z",
+      "side": 1,
+      "message": "Is it possible that any of these will evaluate to NULL? Do we need a NULL check before dereferencing any of the above?",
+      "range": {
+        "startLine": 2339,
+        "startChar": 0,
+        "endLine": 2342,
+        "endChar": 34
+      },
+      "revId": "a1cd120419669d82a45f07928f7631504490104a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

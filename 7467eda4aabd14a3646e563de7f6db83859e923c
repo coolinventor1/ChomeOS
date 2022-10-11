@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8afa00ea_a0ea95d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-10-11T16:14:07Z",
+      "side": 1,
+      "message": "I see complete() being used in core.c ... are you reverting back the complete_all() change.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "7467eda4aabd14a3646e563de7f6db83859e923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c2bc532_4420049d",
         "filename": "drivers/net/wireless/ath/ath11k/core.c",
         "patchSetId": 2

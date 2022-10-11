@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d379cd1_06257605",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:47:39Z",
+      "side": 1,
+      "message": "nit: please remove extra blank line.",
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df348b1_cda93c5a",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:47:39Z",
+      "side": 1,
+      "message": "Please include \"Driver: \" and \"Vendor: \" fields as well.",
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e422af_fdff76b8",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:47:39Z",
+      "side": 1,
+      "message": "nit: instead of using a separate line for `);` use `...TIMEOUT_MS));`",
+      "range": {
+        "startLine": 1057,
+        "startChar": 7,
+        "endLine": 1057,
+        "endChar": 9
+      },
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66cbf8a0_1f19cedf",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:47:39Z",
+      "side": 1,
+      "message": "nit: please fix the indentation.",
+      "range": {
+        "startLine": 1105,
+        "startChar": 4,
+        "endLine": 1111,
+        "endChar": 28
+      },
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77a9002_a4b078c6",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:47:39Z",
+      "side": 1,
+      "message": "nit: extra whitespace.",
+      "range": {
+        "startLine": 1112,
+        "startChar": 31,
+        "endLine": 1112,
+        "endChar": 33
+      },
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f6a961_3ebb63fa",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:47:39Z",
+      "side": 1,
+      "message": "nit: extra whitespace.",
+      "range": {
+        "startLine": 1132,
+        "startChar": 29,
+        "endLine": 1132,
+        "endChar": 30
+      },
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde54c4e_b50a3ed1",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:47:39Z",
+      "side": 1,
+      "message": "nit: please fix the indentation.",
+      "range": {
+        "startLine": 1139,
+        "startChar": 0,
+        "endLine": 1139,
+        "endChar": 32
+      },
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33bbef5a_aa98a1e9",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:47:39Z",
+      "side": 1,
+      "message": "nit: extra blank line.",
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b41325_3ce6f199",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:47:39Z",
+      "side": 1,
+      "message": "nit: please remove extra blank lines.",
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e00f538_6d2f4d8a",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:47:39Z",
+      "side": 1,
+      "message": "just wondering if there is an easy way for triggering coredump, maybe using `__hci_cmd_sync()` or similar API? just like crrev/c/3529915?",
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce33642a_385dbee5",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:47:39Z",
+      "side": 1,
+      "message": "what if `qca-\u003ememdump_state` is neither `QCA_MEMDUMP_IDLE` nor `QCA_MEMDUMP_COLLECTING`?",
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf30e1b_db3f92d3",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1772,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-11T21:47:39Z",
+      "side": 1,
+      "message": "nit: extra blank line.",
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

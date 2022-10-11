@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2bc532_4420049d",
+        "filename": "drivers/net/wireless/ath/ath11k/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-10-11T16:12:56Z",
+      "side": 1,
+      "message": "Was this changed from complete_all to complete ? ref: you conflict statement in commit.",
+      "revId": "7467eda4aabd14a3646e563de7f6db83859e923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

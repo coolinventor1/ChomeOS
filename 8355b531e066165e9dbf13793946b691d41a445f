@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c44058_2f2859be",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-11T08:11:17Z",
+      "side": 1,
+      "message": "can be put in the if() clause since it\u0027s only used there.",
+      "range": {
+        "startLine": 1468,
+        "startChar": 12,
+        "endLine": 1468,
+        "endChar": 15
+      },
+      "revId": "8355b531e066165e9dbf13793946b691d41a445f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd565aa_51e23d55",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1475,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-11T08:11:17Z",
+      "side": 1,
+      "message": "dev_err may be better?",
+      "range": {
+        "startLine": 1475,
+        "startChar": 3,
+        "endLine": 1475,
+        "endChar": 10
+      },
+      "revId": "8355b531e066165e9dbf13793946b691d41a445f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

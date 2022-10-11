@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3d6512a_a0365d5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-11T08:11:40Z",
+      "side": 1,
+      "message": "Also give a fix tag?",
+      "revId": "8355b531e066165e9dbf13793946b691d41a445f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6c44058_2f2859be",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 1

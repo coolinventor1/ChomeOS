@@ -16,6 +16,24 @@
       "message": "normalize step removed CONFIG_SECURITY_PATH\nneed to check.",
       "revId": "708a211359c655df64c01724ace8a0c39717ee07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d51e7b4_3b762346",
+        "filename": "chromeos/config/termina/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-11T18:03:25Z",
+      "side": 0,
+      "message": "the landlock Kconfig has rule:\nselect SECURITY_PATH\n\nhttps://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.10/security/landlock/Kconfig;l\u003d6",
+      "parentUuid": "d957ae4e_b612f0bc",
+      "revId": "708a211359c655df64c01724ace8a0c39717ee07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

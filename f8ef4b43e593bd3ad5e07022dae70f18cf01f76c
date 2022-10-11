@@ -34,6 +34,24 @@
       "parentUuid": "0b57d45c_f0b1db38",
       "revId": "f8ef4b43e593bd3ad5e07022dae70f18cf01f76c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab434388_01add85e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-10-11T03:06:25Z",
+      "side": 1,
+      "message": "Oh sorry I thought the Cq-Depend had been removed but it\u0027s still there.",
+      "parentUuid": "9aa339bd_9bf9e8a2",
+      "revId": "f8ef4b43e593bd3ad5e07022dae70f18cf01f76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

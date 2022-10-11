@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66acd749_12bccc75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-10-11T07:54:58Z",
+      "side": 1,
+      "message": "I plan to send the four patches below upstream, but this on have to merge as CHROMIUM patch as it depends on port-switching.",
+      "revId": "908d8d6682c11537709c91c86fcc1188db7df5bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

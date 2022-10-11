@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f5a1e55_ab4a5f36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2022-10-11T17:36:58Z",
+      "side": 1,
+      "message": "Commit conflict message has been edited. The previous line was changed to complete_all().",
+      "parentUuid": "8afa00ea_a0ea95d1",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "7467eda4aabd14a3646e563de7f6db83859e923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c2bc532_4420049d",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-10-11T16:12:56Z",
       "side": 1,
       "message": "Was this changed from complete_all to complete ? ref: you conflict statement in commit.",
+      "revId": "7467eda4aabd14a3646e563de7f6db83859e923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26cc3308_08aeca08",
+        "filename": "drivers/net/wireless/ath/ath11k/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2022-10-11T17:36:58Z",
+      "side": 1,
+      "message": "Commit conflict message has been edited. The previous line was changed to complete_all() an already commited CL. The changes from the upstream are untouched. It\u0027s git reported applying error because previous line was unmatched.",
+      "parentUuid": "9c2bc532_4420049d",
       "revId": "7467eda4aabd14a3646e563de7f6db83859e923c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

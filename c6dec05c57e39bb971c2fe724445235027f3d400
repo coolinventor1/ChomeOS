@@ -16,6 +16,24 @@
       "message": "I think this is only critical CL in your chain ... let me go through this in detail today. Also, I am not checking, but I hope the CL are in the same sequence as upstream.",
       "revId": "c6dec05c57e39bb971c2fe724445235027f3d400",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8404974_858ecf54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2022-10-11T23:29:57Z",
+      "side": 1,
+      "message": "Except a few, they were the commits 5 month ago but missing in ChromeOS kernel 5.15 tree. The rest is in the same order with Linus\u0027s tree https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/log/drivers/net/wireless/ath/ath11k\n\n3943177: UPSTREAM: ath11k: update missing MU-MIMO and OFDMA stats | https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3943177\n\nAnd for easy applying, I put \"ath11k: Implement remain-on-channel support\" after \"wifi: ath11k: Fix hardware restart failure due to twt debugfs failure\"",
+      "parentUuid": "2437cd2f_41cdbec8",
+      "revId": "c6dec05c57e39bb971c2fe724445235027f3d400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

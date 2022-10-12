@@ -160,6 +160,24 @@
       "parentUuid": "25514cb3_6aa79310",
       "revId": "708a211359c655df64c01724ace8a0c39717ee07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9928ec48_6feadda5",
+        "filename": "chromeos/config/termina/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-12T23:00:47Z",
+      "side": 0,
+      "message": "Your build failure tells you exactly what to do:\n\nhttps://cr-buildbucket.appspot.com/build/8801193386777114193\n\n```\nERROR - checkconfig failed for config chromeos/config/termina/base.config\nERROR - Consider running `./chromeos/scripts/kernelconfig olddefconfig` to normalize.\n```\n\n`checkconfig` is just a slight variant, to only run the test without making changes:\n\n```\n./chromeos/scripts/kernelconfig checkconfig\n```",
+      "parentUuid": "a47a07c9_d18b2727",
+      "revId": "708a211359c655df64c01724ace8a0c39717ee07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2708e9a4_23a584eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-10-12T19:47:34Z",
+      "side": 1,
+      "message": "!! bf25967ac5412 scsi: ufshcd: Fix device links when BOOT WLUN fails to probe\n\nIs still missing?",
+      "revId": "72935f963ffb1b3772daafd8b594ec908e174285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

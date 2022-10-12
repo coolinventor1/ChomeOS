@@ -16,6 +16,24 @@
       "message": "Please also port\n !!  00511d2abf570 scsi: ufs: core: Correct ufshcd_shutdown() flow\n !!  bf25967ac5412 scsi: ufshcd: Fix device links when BOOT WLUN fails to probe\n !!  8b1afb7ab0dbb scsi: ufs: core: Remove irrelevant reference to non-existing doc\n \nAlso, is it possible to void BACKPORT? The diff looks very small",
       "revId": "f5f9041dd84f21ad9bd667a6b9d576ee2f6ea011",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a7db31_92ed50ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-10-12T19:47:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c316cfb2_b42fe048",
+      "revId": "f5f9041dd84f21ad9bd667a6b9d576ee2f6ea011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

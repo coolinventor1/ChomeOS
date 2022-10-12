@@ -106,6 +106,24 @@
       "parentUuid": "95286cf1_04eae6be",
       "revId": "708a211359c655df64c01724ace8a0c39717ee07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49eb0d84_5db843c2",
+        "filename": "chromeos/config/termina/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-12T22:42:55Z",
+      "side": 0,
+      "message": "Please run checkconfig, and do what it says.\n\nCONFIG_SECURITY_PATH\u003dy will still be enabled; it\u0027s just implicit now, and so you don\u0027t specify it here in the defconfig. More details about the \"defconfig\" change at go/mini-splitconfigs\n\n\u003e this line exists in 5.10/5.15 where landlock is also enabled.\n\nNo it doesn\u0027t. On 5.10, SECURITY_PATH is only in the termina config. In the chromeos config, it\u0027s selected implicitly as well.\n\n(Anyway, the bots rightly will reject your CL if you don\u0027t do this.)",
+      "parentUuid": "95286cf1_04eae6be",
+      "revId": "708a211359c655df64c01724ace8a0c39717ee07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

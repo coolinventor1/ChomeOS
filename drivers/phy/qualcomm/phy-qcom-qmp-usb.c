@@ -1695,7 +1695,14 @@ static const struct qmp_phy_cfg sc8280xp_usb3_uniphy_cfg = {
 	.vreg_list		= qmp_phy_vreg_l,
 	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
 	.regs			= qmp_v4_usb3phy_regs_layout,
+<<<<<<< HEAD   (de9fbf UPSTREAM: phy: qcom-qmp-combo: drop power-down delay config)
 	.pcs_usb_offset		= 0x1000,
+=======
+
+	.start_ctrl		= SERDES_START | PCS_START,
+	.pwrdn_ctrl		= SW_PWRDN,
+	.phy_status		= PHYSTATUS,
+>>>>>>> CHANGE (3ffd35 UPSTREAM: phy: qcom-qmp-usb: drop sc8280xp power-down delay)
 };
 
 static const struct qmp_phy_cfg qmp_v3_usb3_uniphy_cfg = {

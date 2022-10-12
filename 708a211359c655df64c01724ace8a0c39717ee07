@@ -52,6 +52,24 @@
       "parentUuid": "4d51e7b4_3b762346",
       "revId": "708a211359c655df64c01724ace8a0c39717ee07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95286cf1_04eae6be",
+        "filename": "chromeos/config/termina/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2022-10-12T22:23:49Z",
+      "side": 0,
+      "message": "in patchset 4, I add CONFIG_SECURITY_PATH\u003dy back,because landlock depends on this.",
+      "parentUuid": "9f1686db_6a3cfb9e",
+      "revId": "708a211359c655df64c01724ace8a0c39717ee07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

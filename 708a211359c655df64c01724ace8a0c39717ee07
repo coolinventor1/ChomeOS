@@ -124,6 +124,24 @@
       "parentUuid": "95286cf1_04eae6be",
       "revId": "708a211359c655df64c01724ace8a0c39717ee07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25514cb3_6aa79310",
+        "filename": "chromeos/config/termina/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-12T22:49:09Z",
+      "side": 0,
+      "message": "@dtor@chromium.org: yes to the first question. no to the second.\n\nIf you have critical configs you\u0027re expecting, they might belong in a tast tast. Like this, for the host kernel:\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/tast-tests/src/chromiumos/tast/local/bundles/cros/kernel/config_verify.go\n\n@jeffxu@google.com: the script is WAI.",
+      "parentUuid": "49eb0d84_5db843c2",
+      "revId": "708a211359c655df64c01724ace8a0c39717ee07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

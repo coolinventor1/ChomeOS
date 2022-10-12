@@ -46,6 +46,30 @@
       },
       "revId": "7148cd5ce957291ff4d4893b8d4f5c0a45357d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b36ca2_b585cb15",
+        "filename": "drivers/cpufreq/cppc_cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-10-12T15:59:37Z",
+      "side": 1,
+      "message": "Oh, the arch_topology.c is just missing from out tree.",
+      "parentUuid": "2c592290_e56f3710",
+      "range": {
+        "startLine": 740,
+        "startChar": 5,
+        "endLine": 740,
+        "endChar": 22
+      },
+      "revId": "7148cd5ce957291ff4d4893b8d4f5c0a45357d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

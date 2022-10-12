@@ -22,6 +22,30 @@
       },
       "revId": "7148cd5ce957291ff4d4893b8d4f5c0a45357d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c592290_e56f3710",
+        "filename": "drivers/cpufreq/cppc_cpufreq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1525737
+      },
+      "writtenOn": "2022-10-12T15:48:04Z",
+      "side": 1,
+      "message": "It\u0027s pulled as-is from mainline",
+      "parentUuid": "358fa763_34c90b18",
+      "range": {
+        "startLine": 740,
+        "startChar": 5,
+        "endLine": 740,
+        "endChar": 22
+      },
+      "revId": "7148cd5ce957291ff4d4893b8d4f5c0a45357d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

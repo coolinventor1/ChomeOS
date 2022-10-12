@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5403ca1_c17ae6e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-12T15:59:10Z",
+      "side": 1,
+      "message": "Looks like a smattering of cleanup fixes that landed. Suggesting we pick to avoid conflicts in a later patch.\n\nCan you confirm that these patches are fine to take as-is?",
+      "revId": "590aef2b409dafc52ce75682770030d5de28095e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

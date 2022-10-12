@@ -34,6 +34,24 @@
       "parentUuid": "5133a530_4dec1a9b",
       "revId": "242ee764b31d0101d6fa776da277262dcacc664d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "334061ec_5ec09ea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-10-12T12:39:02Z",
+      "side": 1,
+      "message": "Thank you for comments.\nIt seems the release M108 is not blocked by the root cause anymore as the user-space approach was modified.\nAlso since the V2 on upstream seems to have similar luck, I\u0027m abandoning this change till Marek will settle with some better solution (He will create another review when changes will be ready).",
+      "parentUuid": "e0c0b8a5_8de17800",
+      "revId": "242ee764b31d0101d6fa776da277262dcacc664d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

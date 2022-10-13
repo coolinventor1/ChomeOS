@@ -540,5 +540,9 @@ static __init int init_amd_nbs(void)
 	return 0;
 }
 
-/* This has to go after the PCI subsystem */
-fs_initcall(init_amd_nbs);
+/*
+ * This has to go after the PCI subsystem (arch_initcall). It also needs to be
+ * before i2c-designware driver (subsys_initcall) being probed, since this
+ * driver operates on amd_smn_* methods.
+ */
+arch_initcall_sync(init_amd_nbs);

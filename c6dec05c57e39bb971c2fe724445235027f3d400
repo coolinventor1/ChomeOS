@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "451bd64b_d02321df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2022-10-13T22:15:23Z",
+      "side": 1,
+      "message": "Sorry to make confusions. I probalby need to state what\u0027s changed and what\u0027s unchanged in the conflict section.",
+      "parentUuid": "86009756_45a1a9e6",
+      "revId": "c6dec05c57e39bb971c2fe724445235027f3d400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5288e70b_5a3df62f",

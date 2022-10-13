@@ -68,6 +68,24 @@
       "message": "Giving a temporary -1 as this patch as is might cause problem.",
       "revId": "c6dec05c57e39bb971c2fe724445235027f3d400",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63dd514_05387b4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-10-13T16:39:30Z",
+      "side": 1,
+      "message": "THis patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3893507 changes complete to complete_all , this change reverts and without complete_all you can see suspend resume failures. I think you should keep the scan.completed under complete_all() ... you are seeing the conflict only because the previous change is not yet upstreamed.",
+      "parentUuid": "b8404974_858ecf54",
+      "revId": "c6dec05c57e39bb971c2fe724445235027f3d400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

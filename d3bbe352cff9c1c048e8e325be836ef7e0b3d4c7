@@ -16,6 +16,24 @@
       "message": "Does the concern of crrev/c/3402634 and crrev/c/3599739 still apply?",
       "revId": "d3bbe352cff9c1c048e8e325be836ef7e0b3d4c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9493ba_4766c568",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-10-13T23:18:58Z",
+      "side": 1,
+      "message": "With crrev/c/3954544, jacuzzi should not be affected. Since qca_wakeup will return false, it should fallback to hci_uart_wakeup. A later patch from mediatek should fix the uart driver and make device_can_wakeup return the right value. Additional checks should be done before land that to make sure no regressions.",
+      "parentUuid": "fa413d78_e4287fe7",
+      "revId": "d3bbe352cff9c1c048e8e325be836ef7e0b3d4c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

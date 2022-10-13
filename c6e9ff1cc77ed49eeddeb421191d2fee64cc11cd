@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78bc4573_b9a668ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525737
+      },
+      "writtenOn": "2022-10-13T14:18:31Z",
+      "side": 1,
+      "message": "power, performance effect of cppc enablement is WIP.\nAfter getting result can plan to enable",
+      "revId": "c6e9ff1cc77ed49eeddeb421191d2fee64cc11cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -116,10 +116,29 @@ static int atana33xc20_resume(struct device *dev)
 	if (p->aux->wait_hpd_asserted) {
 		ret = p->aux->wait_hpd_asserted(p->aux, HPD_MAX_US);
 
-		if (ret)
+		if (ret) {
 			dev_warn(dev, "Controller error waiting for HPD: %d\n", ret);
+			return ret;
+		}
 
-		return ret;
+		for (int i = 0; i < 30; i++) {
+			u8 edp_dpcd[EDP_DISPLAY_CTL_CAP_SIZE] = { 0 };
+			ret = drm_dp_dpcd_read(p->aux, DP_EDP_DPCD_REV, edp_dpcd,
+					EDP_DISPLAY_CTL_CAP_SIZE);
+			if (ret < 0) {
+				dev_info(dev, "DOUG (%d): failed to read: %d\n", i, ret);
+				continue;
+			}
+			if (ret != 3 || edp_dpcd[0] != 0x02 || edp_dpcd[1] != 0x9d || edp_dpcd[2] != 0xa6) {
+				dev_warn(dev, "DOUG (%d): bad results %#04x, %#04x, %#04x (%d)\n",
+					i, (int)edp_dpcd[0], (int)edp_dpcd[1], (int)edp_dpcd[2], ret);
+			} else {
+				dev_info(dev, "DOUG (%d): good read %#04x, %#04x, %#04x (%d)\n",
+					i, (int)edp_dpcd[0], (int)edp_dpcd[1], (int)edp_dpcd[2], ret);
+			}
+		}
+
+		return 0;
 	}
 
 	/*

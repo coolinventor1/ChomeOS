@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc8eca4_fd7b9103",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2637,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-13T08:24:58Z",
+      "side": 1,
+      "message": "1 space",
+      "range": {
+        "startLine": 2637,
+        "startChar": 30,
+        "endLine": 2637,
+        "endChar": 32
+      },
+      "revId": "f4a7363a43039d699b4f1f803da320a796b47b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -2138,15 +2138,6 @@ static int btintel_bootloader_setup(struct hci_dev *hdev,
 		btintel_load_ddc_config(hdev, ddcname);
 	}
 
-	/* Read the Intel supported features and if new exception formats
-	 * supported, need to load the additional DDC config to enable.
-	 */
-	err = btintel_read_debug_features(hdev, &features);
-	if (!err) {
-		/* Set DDC mask for available debug features */
-		btintel_set_debug_features(hdev, &features);
-	}
-
 	/* Read the Intel version information after loading the FW  */
 	err = btintel_read_version(hdev, &new_ver);
 	if (err)
@@ -2163,6 +2154,15 @@ finish:
 	 * and thus no need to fail the setup.
 	 */
 	btintel_set_event_mask(hdev, false);
+
+	/* Read the Intel supported features and if new exception formats
+	 * supported, need to load the additional DDC config to disable.
+	 */
+	err = btintel_read_debug_features(hdev, &features);
+	if (!err) {
+		/* Reset DDC mask for available debug features */
+		btintel_reset_debug_features(hdev, &features);
+	}
 
 	return 0;
 }
@@ -2424,15 +2424,6 @@ static int btintel_bootloader_setup_tlv(struct hci_dev *hdev,
 	/* Read supported use cases and set callbacks to fetch datapath id */
 	btintel_configure_offload(hdev);
 
-	/* Read the Intel supported features and if new exception formats
-	 * supported, need to load the additional DDC config to enable.
-	 */
-	err = btintel_read_debug_features(hdev, &features);
-	if (!err) {
-		/* Set DDC mask for available debug features */
-		btintel_set_debug_features(hdev, &features);
-	}
-
 	/* Read the Intel version information after loading the FW  */
 	err = btintel_read_version_tlv(hdev, &new_ver);
 	if (err)
@@ -2449,6 +2440,15 @@ finish:
 	 * and thus no need to fail the setup.
 	 */
 	btintel_set_event_mask(hdev, false);
+
+	/* Read the Intel supported features and if new exception formats
+	 * supported, need to load the additional DDC config to disable.
+	 */
+	err = btintel_read_debug_features(hdev, &features);
+	if (!err) {
+		/* Reset DDC mask for available debug features */
+		btintel_reset_debug_features(hdev, &features);
+	}
 
 	return 0;
 }

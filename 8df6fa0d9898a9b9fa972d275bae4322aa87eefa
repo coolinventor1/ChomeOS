@@ -16,6 +16,24 @@
       "message": "If this has been tested on Jacuzzi as well, LGTM.",
       "revId": "8df6fa0d9898a9b9fa972d275bae4322aa87eefa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0778a0_93f75a92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-10-14T17:12:04Z",
+      "side": 1,
+      "message": "Yes. Tested on Jacuzzi for SR tests.",
+      "parentUuid": "ae0aedd1_20002097",
+      "revId": "8df6fa0d9898a9b9fa972d275bae4322aa87eefa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

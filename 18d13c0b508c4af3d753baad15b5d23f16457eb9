@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1602b1_e853d39c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2022-10-14T20:51:09Z",
+      "side": 1,
+      "message": "Did Synaptics fix this the same way upstream? If it\u0027s not fixed upstream, perhaps you could send this up as a pull request?",
+      "revId": "18d13c0b508c4af3d753baad15b5d23f16457eb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

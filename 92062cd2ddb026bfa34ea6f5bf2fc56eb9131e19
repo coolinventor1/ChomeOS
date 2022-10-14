@@ -33,6 +33,24 @@
       "message": "Please remove this line",
       "revId": "92062cd2ddb026bfa34ea6f5bf2fc56eb9131e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82060fe4_885e6002",
+        "filename": "include/wireless-4.2/uapi/linux/nl80211.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2503,
+      "author": {
+        "id": 1445032
+      },
+      "writtenOn": "2022-10-14T17:07:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bcb3d75b_dbc4b1d5",
+      "revId": "92062cd2ddb026bfa34ea6f5bf2fc56eb9131e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

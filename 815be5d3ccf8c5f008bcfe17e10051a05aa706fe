@@ -16,6 +16,23 @@
       "message": "Just for testing for now",
       "revId": "815be5d3ccf8c5f008bcfe17e10051a05aa706fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffaefe1c_1918ad2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2022-10-14T18:16:44Z",
+      "side": 1,
+      "message": "This should be unneeded after https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3929225",
+      "revId": "815be5d3ccf8c5f008bcfe17e10051a05aa706fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

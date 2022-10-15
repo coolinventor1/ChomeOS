@@ -161,6 +161,10 @@ static void mtk_plane_atomic_async_update(struct drm_plane *plane,
 	mtk_plane_update_new_state(new_state, new_plane_state);
 	wmb(); /* Make sure the above parameters are set before update */
 	new_plane_state->pending.async_dirty = true;
+
+	DRM_DEBUG_DRIVER("plane %d update addr 0x%X\n",
+		plane->index,
+		new_plane_state->pending.addr);
 	mtk_drm_crtc_async_update(new_state->crtc, plane, state);
 }
 
@@ -214,6 +218,9 @@ static void mtk_plane_atomic_disable(struct drm_plane *plane,
 	mtk_plane_state->pending.enable = false;
 	wmb(); /* Make sure the above parameter is set before update */
 	mtk_plane_state->pending.dirty = true;
+
+	DRM_DEBUG_DRIVER("plane %d disable\n",
+		plane->index);
 }
 
 static void mtk_plane_atomic_update(struct drm_plane *plane,
@@ -234,6 +241,10 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	mtk_plane_update_new_state(new_state, mtk_plane_state);
 	wmb(); /* Make sure the above parameters are set before update */
 	mtk_plane_state->pending.dirty = true;
+
+	DRM_DEBUG_DRIVER("plane %d update addr 0x%X\n",
+		plane->index,
+		mtk_plane_state->pending.addr);
 }
 
 static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {

@@ -14,6 +14,8 @@
 #include <linux/pm_runtime.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 
+#include <drm/drm_print.h>
+
 #include "mtk_disp_drv.h"
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
@@ -259,6 +261,8 @@ void mtk_ovl_layer_off(struct device *dev, unsigned int idx,
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 
+	DRM_DEBUG_DRIVER("ovl %d off\n", idx);
+
 	mtk_ddp_write_mask(cmdq_pkt, 0, &ovl->cmdq_reg, ovl->regs,
 			   DISP_REG_OVL_SRC_CON, BIT(idx));
 	mtk_ddp_write(cmdq_pkt, 0, &ovl->cmdq_reg, ovl->regs,
@@ -318,6 +322,10 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
 		return;
 	}
+
+	DRM_DEBUG_DRIVER("ovl %d config 0x%X\n",
+		idx,
+		addr);
 
 	con = ovl_fmt_convert(ovl, fmt);
 	if (state->base.fb && state->base.fb->format->has_alpha)

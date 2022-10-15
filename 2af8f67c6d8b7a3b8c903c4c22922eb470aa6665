@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa74df9_b013f38f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129721
+      },
+      "writtenOn": "2022-10-15T18:05:06Z",
+      "side": 1,
+      "message": "Dani/Victor,\n\nBackporting and commit message fine.\nCL link from kernel.org https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/drivers/scsi/ufs?h\u003dv5.15.74\u0026id\u003ddbedad96f416495b446dbb4348856a4a6fa52b85\n\nI am not sure why \u0027Sean Paul Bot\u0027 not able to find this commit upstream. How to fix this now ?\n\nbtw Github shows \u0027This commit does not belong to any branch on this repository, and may belong to a fork outside of the repository.\u0027\nhttps://github.com/torvalds/linux/commit/dbedad96f416495b446dbb4348856a4a6fa52b85",
+      "revId": "2af8f67c6d8b7a3b8c903c4c22922eb470aa6665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

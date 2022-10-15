@@ -4,6 +4,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/dma-buf.h>
 #include <linux/dma-mapping.h>
 #include <linux/mailbox_controller.h>
 #include <linux/pm_runtime.h>
@@ -299,6 +300,16 @@ struct mtk_ddp_comp *mtk_drm_ddp_comp_for_plane(struct drm_crtc *crtc,
 }
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
+static void mtk_drm_dma_buf_put(struct mtk_plane_state *plane_state)
+{
+	if (plane_state && plane_state->pending.dma_buf) {
+		DRM_DEBUG_DRIVER("dma buf put 0x%px\n",
+			plane_state->pending.dma_buf);
+		dma_buf_put(plane_state->pending.dma_buf);
+		plane_state->pending.dma_buf = NULL;
+	}
+}
+
 static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 {
 	struct cmdq_cb_data *data = mssg;
@@ -306,9 +317,12 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	struct mtk_drm_crtc *mtk_crtc = container_of(cmdq_cl, struct mtk_drm_crtc, cmdq_client);
 	struct mtk_crtc_state *state;
 	unsigned int i;
+	struct drm_crtc *crtc = &mtk_crtc->base;
 
-	if (data->sta < 0)
+	if (data->sta < 0) {
+		DRM_INFO("cmdq callback sta %d\n", data->sta);
 		return;
+	}
 
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
@@ -322,6 +336,7 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 			plane_state = to_mtk_plane_state(plane->state);
 
 			plane_state->pending.config = false;
+			mtk_drm_dma_buf_put(plane_state);
 		}
 		mtk_crtc->pending_planes = false;
 	}
@@ -334,9 +349,14 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 			plane_state = to_mtk_plane_state(plane->state);
 
 			plane_state->pending.async_config = false;
+			mtk_drm_dma_buf_put(plane_state);
 		}
 		mtk_crtc->pending_async_planes = false;
 	}
+
+	DRM_DEBUG_DRIVER("crtc %d vblank %d cmdq callback\n",
+			drm_crtc_index(crtc),
+			drm_crtc_vblank_count(crtc));
 
 	mtk_crtc->cmdq_vblank_cnt = 0;
 	wake_up(&mtk_crtc->cb_blocking_queue);
@@ -610,6 +630,11 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 		 */
 		mtk_crtc->cmdq_vblank_cnt = 3;
 
+		DRM_DEBUG_DRIVER("crtc %d vblank %d flush cmdq needs_vblank %d\n",
+				drm_crtc_index(crtc),
+				drm_crtc_vblank_count(crtc),
+				needs_vblank);
+
 		mbox_send_message(mtk_crtc->cmdq_client.chan, cmdq_handle);
 		mbox_client_txdone(mtk_crtc->cmdq_client.chan, 0);
 	}
@@ -634,6 +659,12 @@ static void mtk_crtc_ddp_irq(void *data)
 	if (!crtc->dev->dev_private)
 		DRM_ERROR("%s dev_private is null\n", __func__);
 	priv = crtc->dev->dev_private;
+
+#if 0
+	DRM_DEBUG_DRIVER("crtc %d vblank %d\n",
+		drm_crtc_index(crtc),
+		drm_crtc_vblank_count(crtc));
+#endif
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	if (!priv->data->shadow_register && !mtk_crtc->cmdq_client.chan)

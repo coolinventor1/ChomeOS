@@ -8,9 +8,10 @@
 #include "mt8186-corsola-ps8640.dtsi"
 
 / {
-	model = "Google Rusty sku196608/196609 board";
-	compatible = "google,steelix-sku196608", "google,steelix-sku196609",
-			"google,steelix", "mediatek,mt8186";
+	model = "Google Rusty rev0/rev1 sku196608/196609 board";
+	compatible = "google,steelix-rev0-sku196608", "google,steelix-rev0-sku196609", "google,steelix-rev0",
+		     "google,steelix-rev1-sku196608", "google,steelix-rev1-sku196609", "google,steelix-rev1",
+		     "google,steelix", "mediatek,mt8186";
 };
 
 &gpio_keys {

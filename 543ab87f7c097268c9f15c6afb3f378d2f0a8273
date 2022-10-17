@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53c15bc5_2324057c",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2157,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-10-17T06:19:17Z",
+      "side": 1,
+      "message": "Hi Chethan, we also want to disable the telemetry disconnection sub-event too. \n\nThe btintel_reset_debug_features() in btintel.c does two tasks:\n- Reset trace_enable to 0x00.\n- Reset the mask to disable the telemetry disconnection sub-event (and other sub-events).\n\nAs explained in the issue 253250303, the JfP2 controller may warm boot with the mask values that keep the telemetry disconnection sub-event enabled. This was the issue that we observed in Sarien with JfP2. We would like to ensure that the mask values are reset.",
+      "parentUuid": "e766d245_cd1ac625",
+      "revId": "543ab87f7c097268c9f15c6afb3f378d2f0a8273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3483e66e_15b0eee5",
         "filename": "drivers/bluetooth/btintel.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-10-17T05:30:56Z",
       "side": 1,
       "message": "Same comment as above.",
+      "revId": "543ab87f7c097268c9f15c6afb3f378d2f0a8273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c95c64_55593443",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2443,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-10-17T06:19:17Z",
+      "side": 1,
+      "message": "Please check my reply above. Theoretically, all new Intel controllers may keep the mask values persist over warm boots. We would like to reset the mask values.",
+      "parentUuid": "3483e66e_15b0eee5",
       "revId": "543ab87f7c097268c9f15c6afb3f378d2f0a8273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

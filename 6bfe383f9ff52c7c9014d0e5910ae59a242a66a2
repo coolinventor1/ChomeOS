@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d26933a_ba421a8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-10-17T17:38:54Z",
+      "side": 1,
+      "message": "trace cannot be enabled in prod, it will affect PM states for most other boards",
+      "revId": "6bfe383f9ff52c7c9014d0e5910ae59a242a66a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "572b71cf_a4ec4d6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-10-17T17:38:54Z",
+      "side": 1,
+      "message": "trace cannot be enabled in prod, it will affect PM states for most other boards",
+      "revId": "6bfe383f9ff52c7c9014d0e5910ae59a242a66a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

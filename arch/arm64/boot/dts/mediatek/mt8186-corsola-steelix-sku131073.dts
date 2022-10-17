@@ -8,8 +8,10 @@
 #include "mt8186-corsola-ps8640.dtsi"
 
 / {
-	model = "Google Steelix sku131073 board";
-	compatible = "google,steelix-sku131073", "google,steelix", "mediatek,mt8186";
+	model = "Google Steelix rev0/rev1 sku131073 board";
+	compatible = "google,steelix-rev0-sku131073", "google,steelix-rev0",
+		     "google,steelix-rev1-sku131073", "google,steelix-rev1",
+		     "google,steelix", "mediatek,mt8186";
 };
 
 &mt6366codec {

@@ -22,6 +22,30 @@
       },
       "revId": "6cf4f139209b6b528b93cfbeeea6c0c759ea137d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ddd44e_79f36a27",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-17T14:12:03Z",
+      "side": 1,
+      "message": "After adding t, it feels that the SOC model can be more clearly distinguished",
+      "parentUuid": "e0eafbb2_43f3cb18",
+      "range": {
+        "startLine": 67,
+        "startChar": 31,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "6cf4f139209b6b528b93cfbeeea6c0c759ea137d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

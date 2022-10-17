@@ -108,6 +108,24 @@
       "message": "I believe we don\u0027t need this file, as 8186T will start from rev3+?",
       "revId": "d05da42d5db58c211dbd08c189d8e025bf07ade6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e771e2_d320878f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix-sku131072.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-17T09:56:46Z",
+      "side": 1,
+      "message": "Sorry, this file is for non T. please ignore this comment.",
+      "parentUuid": "22b4e9af_fc20feed",
+      "revId": "d05da42d5db58c211dbd08c189d8e025bf07ade6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

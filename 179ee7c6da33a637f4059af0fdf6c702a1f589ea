@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9032e596_934a96a3",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-17T12:57:27Z",
+      "side": 1,
+      "message": "extra-\nplease test if this can compile.",
+      "range": {
+        "startLine": 61,
+        "startChar": 61,
+        "endLine": 61,
+        "endChar": 63
+      },
+      "revId": "179ee7c6da33a637f4059af0fdf6c702a1f589ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78ca81b_1a47c34f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-rusty-rev0-rev1--sku196608.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-17T12:57:27Z",
+      "side": 1,
+      "message": "rev0 is fine. no need rev1",
+      "revId": "179ee7c6da33a637f4059af0fdf6c702a1f589ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

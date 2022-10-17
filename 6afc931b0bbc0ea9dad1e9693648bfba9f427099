@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c511aec7_2ae35515",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2022-10-17T10:40:10Z",
+      "side": 1,
+      "message": "Thanks Łukasz. LGTM.",
+      "revId": "6afc931b0bbc0ea9dad1e9693648bfba9f427099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

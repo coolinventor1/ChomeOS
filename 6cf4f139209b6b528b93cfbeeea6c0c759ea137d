@@ -46,6 +46,30 @@
       },
       "revId": "6cf4f139209b6b528b93cfbeeea6c0c759ea137d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2f5c4c9_835accf6",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-17T14:33:31Z",
+      "side": 1,
+      "message": "The reason is, mt8195 also has non t and t version, eg. dojo and tomato, but their prefix is not mt8195t. mt8186t should still be mt8186 soc.\n\nKnox, Allen, what do you think? Should we use mt8186 or mt8186t as prefix?",
+      "parentUuid": "12ddd44e_79f36a27",
+      "range": {
+        "startLine": 67,
+        "startChar": 31,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "6cf4f139209b6b528b93cfbeeea6c0c759ea137d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

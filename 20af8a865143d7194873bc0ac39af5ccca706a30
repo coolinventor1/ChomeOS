@@ -16,6 +16,24 @@
       "message": "please sort. t is after -, so mt8186t should be put after mt8186-corsola-tentacruel.dtb",
       "revId": "20af8a865143d7194873bc0ac39af5ccca706a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592e32d7_60c73d4f",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-17T13:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11251024_93e80bc1",
+      "revId": "20af8a865143d7194873bc0ac39af5ccca706a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

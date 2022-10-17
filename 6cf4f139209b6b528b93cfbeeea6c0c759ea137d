@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0eafbb2_43f3cb18",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-17T13:55:29Z",
+      "side": 1,
+      "message": "After a second thought, since we already can distinguish t and non-t from sku, so I think these can be renamed to mt8186-corsola- please also sort them to correct position after rename",
+      "range": {
+        "startLine": 67,
+        "startChar": 31,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "6cf4f139209b6b528b93cfbeeea6c0c759ea137d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

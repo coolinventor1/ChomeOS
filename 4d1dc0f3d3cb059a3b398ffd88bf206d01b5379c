@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14dcac7d_11d257af",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-17T14:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1312db8e_c37ac945",
+      "range": {
+        "startLine": 61,
+        "startChar": 52,
+        "endLine": 61,
+        "endChar": 56
+      },
+      "revId": "4d1dc0f3d3cb059a3b398ffd88bf206d01b5379c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aa8a2c1_979814d5",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-17T13:50:32Z",
       "side": 1,
       "message": "not sorted",
+      "range": {
+        "startLine": 64,
+        "startChar": 54,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "4d1dc0f3d3cb059a3b398ffd88bf206d01b5379c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4517dc0e_1ea9edaa",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-17T14:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aa8a2c1_979814d5",
       "range": {
         "startLine": 64,
         "startChar": 54,

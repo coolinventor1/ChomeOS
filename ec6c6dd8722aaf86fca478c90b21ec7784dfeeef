@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "688351f3_40ad4a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2022-10-17T15:19:51Z",
+      "side": 1,
+      "message": "This is what I came up with otherwise `chromeos/scripts/kernelconfig olddefconfig` removes DRM_POWERVR_ROGUE_1_13\u003dm as soon as DRM_POWERVR_ROGUE_1_17 is set to y.",
+      "revId": "ec6c6dd8722aaf86fca478c90b21ec7784dfeeef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

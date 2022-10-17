@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e34b5b_0722fc70",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2157,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-10-17T06:49:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "53c15bc5_2324057c",
+      "revId": "543ab87f7c097268c9f15c6afb3f378d2f0a8273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3483e66e_15b0eee5",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Please check my reply above. Theoretically, all new Intel controllers may keep the mask values persist over warm boots. We would like to reset the mask values.",
       "parentUuid": "3483e66e_15b0eee5",
+      "revId": "543ab87f7c097268c9f15c6afb3f378d2f0a8273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2679bf2c_cc439f2c",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2443,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-10-17T06:49:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10c95c64_55593443",
       "revId": "543ab87f7c097268c9f15c6afb3f378d2f0a8273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

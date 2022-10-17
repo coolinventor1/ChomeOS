@@ -16,6 +16,24 @@
       "message": "The commit message doesn\u0027t match expected format it seems, please re-do the backport of it",
       "revId": "52084281caa46dddf610c4b395a41d56bb36c1d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7842afe8_76b10de9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129721
+      },
+      "writtenOn": "2022-10-17T06:40:46Z",
+      "side": 1,
+      "message": "Backported upstream patch now",
+      "parentUuid": "ce72e06e_56e4bc05",
+      "revId": "52084281caa46dddf610c4b395a41d56bb36c1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

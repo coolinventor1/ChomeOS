@@ -143,6 +143,7 @@ struct acp_dev_data {
 	struct snd_soc_dai_driver *dai_driver;
 	int num_dai;
 
+	struct snd_pcm_substream *substream;
 	struct list_head stream_list;
 	spinlock_t acp_lock;
 

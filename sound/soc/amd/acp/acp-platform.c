@@ -24,6 +24,7 @@
 #include "amd.h"
 
 #define DRV_NAME "acp_i2s_dma"
+#define PDM_DMA_STAT		0x10
 
 static const struct snd_pcm_hardware acp_pcm_hardware_playback = {
 	.info = SNDRV_PCM_INFO_INTERLEAVED |
@@ -99,21 +100,27 @@ static irqreturn_t i2s_irq_handler(int irq, void *data)
 	if (!adata)
 		return IRQ_NONE;
 
-	if (adata->rsrc->no_of_ctrls == 2)
+	if (adata->rsrc->no_of_ctrls == 2) {
 		ext_intr_stat1 = readl(ACP_EXTERNAL_INTR_STAT(adata, (rsrc->irqp_used - 1)));
-
+		if (ext_intr_stat1 & BIT(PDM_DMA_STAT)) {
+			writel(BIT(PDM_DMA_STAT), ACP_EXTERNAL_INTR_STAT(adata,
+				       (rsrc->irqp_used - 1)));
+			snd_pcm_period_elapsed(adata->substream);
+			i2s_flag = 1;
+		}
+	}
 	ext_intr_stat = readl(ACP_EXTERNAL_INTR_STAT(adata, rsrc->irqp_used));
 
 	spin_lock(&adata->acp_lock);
 	list_for_each_entry(stream, &adata->stream_list, list) {
-		if (stream && (ext_intr_stat & stream->irq_bit)) {
+		if (ext_intr_stat & stream->irq_bit) {
 			writel(stream->irq_bit,
 			       ACP_EXTERNAL_INTR_STAT(adata, rsrc->irqp_used));
 			snd_pcm_period_elapsed(stream->substream);
 			i2s_flag = 1;
 		}
 		if (adata->rsrc->no_of_ctrls == 2) {
-			if (stream && (ext_intr_stat1 & stream->irq_bit)) {
+			if (ext_intr_stat1 & stream->irq_bit) {
 				writel(stream->irq_bit, ACP_EXTERNAL_INTR_STAT(adata,
 				       (rsrc->irqp_used - 1)));
 				snd_pcm_period_elapsed(stream->substream);
@@ -196,6 +203,8 @@ static int acp_dma_open(struct snd_soc_component *component, struct snd_pcm_subs
 		return -ENOMEM;
 
 	stream->substream = substream;
+	if (substream->pcm->device == 2)
+		adata->substream = substream;
 
 	stream->pcm_id = substream->pcm->device;
 
@@ -205,7 +214,8 @@ static int acp_dma_open(struct snd_soc_component *component, struct snd_pcm_subs
 		adata->spk_active = 1;
 
 	spin_lock_irq(&adata->acp_lock);
-	list_add_tail(&stream->list, &adata->stream_list);
+	if (!(substream->pcm->device == 2))
+		list_add_tail(&stream->list, &adata->stream_list);
 	spin_unlock_irq(&adata->acp_lock);
 
 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
@@ -456,7 +466,10 @@ static int acp_dma_close(struct snd_soc_component *component,
 
 	/* Remove entry from list */
 	spin_lock_irq(&adata->acp_lock);
-	list_del(&stream->list);
+	if (!(substream->pcm->device == 2))
+		list_del(&stream->list);
+	else
+		adata->substream = NULL;
 	spin_unlock_irq(&adata->acp_lock);
 	kfree(stream);
 

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb21ed4_1bd67c61",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-rusty-rev2-sku196608.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-17T12:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4520e1e_f6238fb7",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "d05da42d5db58c211dbd08c189d8e025bf07ade6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cf311da_dea6f985",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-17T09:48:59Z",
       "side": 1,
       "message": "delete this",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "d05da42d5db58c211dbd08c189d8e025bf07ade6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f3f715_00d7f071",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix-rev2-sku131072.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-17T12:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cf311da_dea6f985",
       "range": {
         "startLine": 10,
         "startChar": 25,
@@ -105,6 +153,54 @@
         "startChar": 41,
         "endLine": 10,
         "endChar": 50
+      },
+      "revId": "d05da42d5db58c211dbd08c189d8e025bf07ade6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9744c2a_700e4d27",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix-rev2-sku131073.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-17T12:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07b7d42d_0c7c6cbb",
+      "range": {
+        "startLine": 10,
+        "startChar": 41,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "d05da42d5db58c211dbd08c189d8e025bf07ade6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4855aa62_de1fa28e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix-rev2-sku131073.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-17T12:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bc19982_26c0e53c",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 30
       },
       "revId": "d05da42d5db58c211dbd08c189d8e025bf07ade6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

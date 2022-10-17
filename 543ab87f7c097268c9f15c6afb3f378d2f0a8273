@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e766d245_cd1ac625",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2157,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-10-17T05:30:56Z",
+      "side": 1,
+      "message": "Below code may not be required at all, as explained in \"https://partnerissuetracker.corp.google.com/issues/253250303\" when controller start from bootloader Telemetry shall not be enabled.",
+      "revId": "543ab87f7c097268c9f15c6afb3f378d2f0a8273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3483e66e_15b0eee5",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2443,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2022-10-17T05:30:56Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "revId": "543ab87f7c097268c9f15c6afb3f378d2f0a8273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

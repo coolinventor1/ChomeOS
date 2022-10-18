@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Mediatek ALSA SoC AFE platform driver for 8188
+ * MediaTek ALSA SoC AFE platform driver for 8188
  *
  * Copyright (c) 2022 MediaTek Inc.
  * Author: Bicycle Tsai <bicycle.tsai@mediatek.com>
@@ -19,7 +19,6 @@
 #include <linux/pm_runtime.h>
 #include <linux/reset.h>
 #include <linux/soc/mediatek/infracfg.h>
-#include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <sound/pcm_params.h>
 #include "mt8188-afe-common.h"
 #include "mt8188-afe-clk.h"
@@ -27,12 +26,10 @@
 #include "../common/mtk-afe-platform-driver.h"
 #include "../common/mtk-afe-fe-dai.h"
 
-#define MTK_SIP_AUDIO_CONTROL MTK_SIP_SMC_CMD(0x517)
-
 #define MT8188_MEMIF_BUFFER_BYTES_ALIGN  (0x40)
 #define MT8188_MEMIF_DL7_MAX_PERIOD_SIZE (0x3fff)
 
-#define MEMIF_AXI_MINLEN 9 //register default value
+#define MEMIF_AXI_MINLEN 9 /* register default value */
 
 struct mtk_dai_memif_priv {
 	unsigned int asys_timing_sel;
@@ -410,9 +407,8 @@ static int mt8188_afe_fe_trigger(struct snd_pcm_substream *substream, int cmd,
 		}
 
 		/* enable interrupt */
-		regmap_update_bits(afe->regmap, irq_data->irq_en_reg,
-				   1 << irq_data->irq_en_shift,
-				   1 << irq_data->irq_en_shift);
+		regmap_set_bits(afe->regmap, irq_data->irq_en_reg,
+				BIT(irq_data->irq_en_shift));
 		return 0;
 	case SNDRV_PCM_TRIGGER_STOP:
 	case SNDRV_PCM_TRIGGER_SUSPEND:
@@ -424,12 +420,12 @@ static int mt8188_afe_fe_trigger(struct snd_pcm_substream *substream, int cmd,
 				__func__, id, ret);
 
 		/* disable interrupt */
-		regmap_update_bits(afe->regmap, irq_data->irq_en_reg,
-				   1 << irq_data->irq_en_shift,
-				   0 << irq_data->irq_en_shift);
+
+		regmap_clear_bits(afe->regmap, irq_data->irq_en_reg,
+				  BIT(irq_data->irq_en_shift));
 		/* and clear pending IRQ */
 		regmap_write(afe->regmap, irq_data->irq_clr_reg,
-			     1 << irq_data->irq_clr_shift);
+			     BIT(irq_data->irq_clr_shift));
 		return ret;
 	default:
 		return -EINVAL;
@@ -3424,7 +3420,7 @@ static int mt8188_afe_pcm_dev_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mt8188_afe_pcm_dt_match[] = {
-	{ .compatible = "mediatek,mt8188-audio", },
+	{ .compatible = "mediatek,mt8188-afe", },
 	{},
 };
 MODULE_DEVICE_TABLE(of, mt8188_afe_pcm_dt_match);
@@ -3446,6 +3442,6 @@ static struct platform_driver mt8188_afe_pcm_driver = {
 
 module_platform_driver(mt8188_afe_pcm_driver);
 
-MODULE_DESCRIPTION("Mediatek ALSA SoC AFE platform driver for 8188");
+MODULE_DESCRIPTION("MediaTek SoC AFE platform driver for ALSA 8188");
 MODULE_AUTHOR("Chun-Chia.Chiu <chun-chia.chiu@mediatek.com>");
 MODULE_LICENSE("GPL");

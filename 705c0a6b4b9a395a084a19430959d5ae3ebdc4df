@@ -16,6 +16,24 @@
       "message": "I guess you added this patch to get a clean upstream for the next one?\n\nThis patch belong to this series https://lore.kernel.org/linux-media/20210202135611.13920-1-sakari.ailus@linux.intel.com/ which contains 13 patches and we are only picking one.\n\nI tried building pxa_camera, and it builds fine. I doubt we will use it ;), so I guess we do not care too much.",
       "revId": "705c0a6b4b9a395a084a19430959d5ae3ebdc4df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff7606c_0a37f9ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-10-18T04:42:57Z",
+      "side": 1,
+      "message": "That\u0027s right. I only picked this for a clean backport of the next one.",
+      "parentUuid": "2654f66f_dab97650",
+      "revId": "705c0a6b4b9a395a084a19430959d5ae3ebdc4df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

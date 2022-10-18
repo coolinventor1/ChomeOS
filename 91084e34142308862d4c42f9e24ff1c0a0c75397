@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2800a4_b72cf2c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-10-18T04:05:38Z",
+      "side": 1,
+      "message": "chromeos-kernel-5_15-5.15.74-r1075: \u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.74-r1075/work/chromeos-kernel-5_15-5.15.74/drivers/iommu/amd/init.c:1805:6: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1munused variable \u0027ret\u0027 [-Werror,-Wunused-variable]\u001b[0m\nchromeos-kernel-5_15-5.15.74-r1075:         int ret;\nchromeos-kernel-5_15-5.15.74-r1075: \u001b[0;1;32m            ^\nchromeos-kernel-5_15-5.15.74-r1075: \u001b[0m1 error generated.\n\n\nAs what Seanbot suggested, the CL should submit with another fix.\n\n\u003e\u003e\u003e\u003e\u003e Feedback 1\n\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n!! NOTE: This patch has been referenced in the Fixes: tag of another commit. As\n!! such, manual review of this patch is required. If you haven\u0027t already,\n!! consider backporting the following patch[es]:\n!! be280ea763f7d iommu/amd: Fix compile warning in init code\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "revId": "91084e34142308862d4c42f9e24ff1c0a0c75397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

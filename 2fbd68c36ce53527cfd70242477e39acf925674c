@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9b1c1d_a24604dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-18T17:00:14Z",
+      "side": 1,
+      "message": "There are still various build failures in the test builds. Please refer to build logs. I would suggest to run at least \"make allmodconfig; make\" before submitting again.",
+      "revId": "2fbd68c36ce53527cfd70242477e39acf925674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

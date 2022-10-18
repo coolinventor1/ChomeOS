@@ -94,6 +94,30 @@
       },
       "revId": "6cf4f139209b6b528b93cfbeeea6c0c759ea137d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6107e6ed_ccdc334d",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-18T03:25:09Z",
+      "side": 1,
+      "message": "Agree.\nHow about board file name? Should it be mt8186-steelix-sku123.dts or mt8186t-steelix-sku123.dts",
+      "parentUuid": "68ee8240_8029a30a",
+      "range": {
+        "startLine": 67,
+        "startChar": 31,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "6cf4f139209b6b528b93cfbeeea6c0c759ea137d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

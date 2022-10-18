@@ -33,6 +33,24 @@
       "message": "error: /build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.74-r1070/work/chromeos-kernel-5_15-5.15.74/include/uapi/drm/evdi_drm.h: missing \"WITH Linux-syscall-note\" for SPDX-License-Identifier\nmake[2]: *** [/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.74-r1070/work/chromeos-kernel-5_15-5.15.74/scripts/Makefile.headersinst:63: usr/include/drm/evdi_drm.h] Error 1",
       "revId": "6afc931b0bbc0ea9dad1e9693648bfba9f427099",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c858b6_f76028ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2022-10-18T09:49:25Z",
+      "side": 1,
+      "message": "Should be fixed now.",
+      "parentUuid": "a6954b67_410f0a33",
+      "revId": "6afc931b0bbc0ea9dad1e9693648bfba9f427099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

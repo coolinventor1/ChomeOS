@@ -16,6 +16,24 @@
       "message": "Bisector says this caused a kcrash running glbench. Can we revert?\n\nhttps://buganizer.corp.google.com/issues/253829640",
       "revId": "fbe06a32d512cc2ccb61e0234548f51d303f5e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29cbe8d_36cccdbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-18T13:30:24Z",
+      "side": 1,
+      "message": "\u003e Bisector says this caused a kcrash running glbench. Can we revert?\n\u003e \n\u003e https://buganizer.corp.google.com/issues/253829640\n\nhttps://crrev.com/c/3956118",
+      "parentUuid": "a779486b_578951bb",
+      "revId": "fbe06a32d512cc2ccb61e0234548f51d303f5e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

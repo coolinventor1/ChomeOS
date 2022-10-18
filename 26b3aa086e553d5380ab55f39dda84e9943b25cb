@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3928990e_a2291f1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-10-18T11:10:57Z",
+      "side": 1,
+      "message": "The CL is cherry-picked from the kernel mainline. Please add `UPSTREAM: `.\n\nYou can find examples like https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3937322.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "26b3aa086e553d5380ab55f39dda84e9943b25cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

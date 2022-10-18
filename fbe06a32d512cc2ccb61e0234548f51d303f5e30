@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a779486b_578951bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000221
+      },
+      "writtenOn": "2022-10-18T05:23:57Z",
+      "side": 1,
+      "message": "Bisector says this caused a kcrash running glbench. Can we revert?\n\nhttps://buganizer.corp.google.com/issues/253829640",
+      "revId": "fbe06a32d512cc2ccb61e0234548f51d303f5e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

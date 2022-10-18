@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e35c3e82_ce377b9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-18T13:41:45Z",
+      "side": 1,
+      "message": "Refactor the dts that rev0 and rev1 are the earlier phase.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c234e51_2462a9c4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-magneton-rev0-sku393216.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-18T13:41:45Z",
+      "side": 1,
+      "message": "keep in the original place.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5d5e9d_4a556dc9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-magneton-rev0-sku393217.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-18T13:41:45Z",
+      "side": 1,
+      "message": "keep in the original place.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

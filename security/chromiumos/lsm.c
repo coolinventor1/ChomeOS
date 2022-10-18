@@ -20,6 +20,7 @@
 #define pr_fmt(fmt) "Chromium OS LSM: " fmt
 
 #include <asm/syscall.h>
+#include <linux/audit.h>
 #include <linux/binfmts.h>
 #include <linux/cred.h>
 #include <linux/fs.h>
@@ -258,9 +259,30 @@ static int chromiumos_bprm_creds_for_exec(struct linux_binprm *bprm)
 {
 	struct file *file = bprm->file;
 
-	if (shmem_file(file))
-		return -EACCES;
+	if (shmem_file(file)) {
+		struct audit_buffer *ab = audit_log_start(audit_context(), GFP_ATOMIC, AUDIT_AVC);
 
+		if (ab) {
+			char *cmdline = printable_cmdline(current);
+			cmdline = NULL;
+
+			if (cmdline) {
+				audit_log_format(
+						ab,
+						"ChromeOS LSM: memfd execution attempt, cmd=%s",
+						cmdline);
+				audit_log_end(ab);
+				kfree(cmdline);
+			}
+			else {
+				audit_log_format(
+                                                ab,
+                                                "ChromeOS LSM: memfd execution attempt");
+                                audit_log_end(ab);
+			}
+		}
+		return -EACCES;
+	}
 	return 0;
 }
 

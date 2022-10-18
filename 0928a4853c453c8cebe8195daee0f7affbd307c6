@@ -26,6 +26,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "535f566d_ce6bff39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-18T13:43:49Z",
+      "side": 1,
+      "message": "BUG\u003db:254224687,b:213000788",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f101dfe_fff2da84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-18T13:43:49Z",
+      "side": 1,
+      "message": "Was this test on magneton rev0/1 and rev2+ boards? If so, please state that instead of just emerge.",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 51
+      },
+      "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c599db12_9184e095",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-18T13:43:49Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK\u003db:213000788\n\nplease add this line",
+      "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c234e51_2462a9c4",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-magneton-rev0-sku393216.dts",
         "patchSetId": 1

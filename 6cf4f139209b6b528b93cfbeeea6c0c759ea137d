@@ -70,6 +70,30 @@
       },
       "revId": "6cf4f139209b6b528b93cfbeeea6c0c759ea137d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ee8240_8029a30a",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-10-18T03:06:46Z",
+      "side": 1,
+      "message": "I think it\u0027s strange to utilize\n\n#include \"mt8186-corsola-steelix.dtsi\"\n#include \"mt8186t-corsola.dtsi\"\n\nI checked out Qcom\u0027s sdm series. (sdm850 and adm845)\n\nWe may add mt8186t.dtsi, which contains mt8186.dts and add mt6315  (regulators).\n\nIs that okay?",
+      "parentUuid": "e2f5c4c9_835accf6",
+      "range": {
+        "startLine": 67,
+        "startChar": 31,
+        "endLine": 67,
+        "endChar": 38
+      },
+      "revId": "6cf4f139209b6b528b93cfbeeea6c0c759ea137d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

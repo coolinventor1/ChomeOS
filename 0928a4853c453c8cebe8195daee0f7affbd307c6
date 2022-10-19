@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d47a96_772d2d53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-19T08:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e35c3e82_ce377b9d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "535f566d_ce6bff39",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-18T13:43:49Z",
       "side": 1,
       "message": "BUG\u003db:254224687,b:213000788",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6f1c85_fe1f92fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-19T08:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "535f566d_ce6bff39",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90682568_b1c80004",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-19T08:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f101dfe_fff2da84",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 51
+      },
+      "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c599db12_9184e095",
@@ -83,6 +155,24 @@
       "writtenOn": "2022-10-18T13:43:49Z",
       "side": 1,
       "message": "UPSTREAM-TASK\u003db:213000788\n\nplease add this line",
+      "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "477c1a9b_a4d404fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-19T08:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c599db12_9184e095",
       "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b0e1a1_b20710ee",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-magneton-rev0-sku393216.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-19T08:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c234e51_2462a9c4",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e5d5e9d_4a556dc9",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-10-18T13:41:45Z",
       "side": 1,
       "message": "keep in the original place.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "0928a4853c453c8cebe8195daee0f7affbd307c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8988c34e_ff224bb9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-magneton-rev0-sku393217.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-19T08:16:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5d5e9d_4a556dc9",
       "range": {
         "startLine": 21,
         "startChar": 0,

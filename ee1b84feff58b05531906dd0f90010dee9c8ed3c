@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88621011_d176a18a",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8623,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-19T15:12:24Z",
+      "side": 1,
+      "message": "This unconditionally changes the code to ignore the passed hdev parameter and overwrite it with NULL if no match is found in hci_dev_list. This is a semantic change which may affect functionality of legacy code. It would need to be explained in detail why there would be no negative impact.",
+      "revId": "ee1b84feff58b05531906dd0f90010dee9c8ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed625da_d8c00fed",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8699,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-19T15:12:24Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "ee1b84feff58b05531906dd0f90010dee9c8ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3a7fc3_c2e8a3ae",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8757,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-19T15:12:24Z",
+      "side": 1,
+      "message": "That seems racy. If the lock is really needed, the value of msft_opcode could have changed (or hdev could have been released) after hdev was assigned and before the lock was acquired.",
+      "revId": "ee1b84feff58b05531906dd0f90010dee9c8ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570909e4_86be903a",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8900,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-19T15:12:24Z",
+      "side": 1,
+      "message": "Why not do this now ?",
+      "revId": "ee1b84feff58b05531906dd0f90010dee9c8ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

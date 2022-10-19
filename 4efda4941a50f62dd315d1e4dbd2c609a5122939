@@ -16,6 +16,24 @@
       "message": "Kernel commit message follow a particular style, see https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#commit-messages-summary-lines-chromium_upstream_fromlist_backport for more info.\n\nIn particular, the first line should start with `CHROMIUM: config: ...`. See https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3913252 for an example.",
       "revId": "4efda4941a50f62dd315d1e4dbd2c609a5122939",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a91b595_05dfcd49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549142
+      },
+      "writtenOn": "2022-10-19T00:08:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c52e7b93_7e8f6e9f",
+      "revId": "4efda4941a50f62dd315d1e4dbd2c609a5122939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

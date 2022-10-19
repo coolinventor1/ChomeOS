@@ -464,6 +464,12 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 	       sizeof(share_info->h264_slice_params));
 
 	fb = ctx->dev->vdec_pdata->get_cap_buffer(ctx);
+	if (!fb) {
+		err = -EBUSY;
+		mtk_vcodec_err(inst, "fb buffer is NULL");
+		goto err;
+	}
+
 	y_fb_dma = fb ? (u64)fb->base_y.dma_addr : 0;
 	vdec_fb_va = (unsigned long)fb;
 
@@ -497,7 +503,13 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 	}
 
 	vb2_v4l2 = v4l2_m2m_next_dst_buf(ctx->m2m_ctx);
-	v4l2_m2m_buf_copy_metadata(&lat_buf->ts_info, vb2_v4l2, true);
+	if (!lat_buf || !vb2_v4l2) {
+		if (!lat_buf)
+			mtk_vcodec_err(inst, "lat_buf is NULL");
+		else
+			mtk_vcodec_err(inst, "vb2_v4l2 is NULL");
+	} else
+		v4l2_m2m_buf_copy_metadata(&lat_buf->ts_info, vb2_v4l2, true);
 
 	vdec_h264_slice_fill_decode_reflist(inst, &inst->vsi_core->h264_slice_params,
 					    share_info);
@@ -577,6 +589,8 @@ static int vdec_h264_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	inst->vsi->dec.nal_info = buf[nal_start_idx];
 	inst->vsi->dec.bs_buf_addr = (u64)bs->dma_addr;
 	inst->vsi->dec.bs_buf_size = bs->size;
+	if (!bs->dma_addr)
+		mtk_vcodec_err(inst, "bs dam_addr is zero.");
 
 	lat_buf->src_buf_req = src_buf_info->m2m_buf.vb.vb2_buf.req_obj.req;
 	v4l2_m2m_buf_copy_metadata(&src_buf_info->m2m_buf.vb, &lat_buf->ts_info, true);
@@ -620,10 +634,12 @@ static int vdec_h264_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 			 inst->vsi->slice_bc_end_addr,
 			 inst->vsi->trans_start,
 			 inst->vsi->trans_end);
+	if (!inst->vsi->dec.bs_buf_addr)
+		mtk_vcodec_err(inst, "bs bs_buf_addr is zero.");
 	err = vpu_dec_start(vpu, data, 2);
 	if (err) {
 		mtk_vcodec_debug(inst, "lat decode err: %d", err);
-		goto err_scp_decode;
+		goto err_free_fb_out;
 	}
 
 	share_info->trans_end = inst->ctx->msg_queue.wdma_addr.dma_addr +
@@ -666,6 +682,9 @@ static int vdec_h264_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 err_scp_decode:
 	if (!IS_VDEC_INNER_RACING(inst->ctx->dev->dec_capability))
 		vdec_msg_queue_qbuf(&inst->ctx->msg_queue.lat_ctx, lat_buf);
+	mtk_vcodec_err(inst, "err_scp_decode: %d err: %d lat: %d core: %d", inst->slice_dec_num, err,
+		inst->ctx->msg_queue.lat_ctx.ready_num, inst->ctx->dev->msg_queue_core_ctx.ready_num);
+	return err;
 err_free_fb_out:
 	vdec_msg_queue_qbuf(&inst->ctx->msg_queue.lat_ctx, lat_buf);
 	mtk_vcodec_err(inst, "slice dec number: %d err: %d", inst->slice_dec_num, err);

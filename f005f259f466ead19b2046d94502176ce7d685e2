@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a46c59a_206bc526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1537647
+      },
+      "writtenOn": "2022-10-19T09:05:21Z",
+      "side": 1,
+      "message": "By-passed CQ as it\u0027s a revert that removes an important vulnerability.",
+      "revId": "f005f259f466ead19b2046d94502176ce7d685e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c21f889_de0eb9c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-10-19T16:19:13Z",
+      "side": 1,
+      "message": "There is a version sent to upstream.\nYou might wan to use FROMLIST instead which is nicer than CHROMIUM in scope of upstream first policy.",
+      "revId": "9c4f0d69a261d1e5876c87861084e72442ca61e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f3fed0_4f613135",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-10-19T16:19:13Z",
+      "side": 1,
+      "message": "Missing UPSTREAM-TASK",
+      "revId": "9c4f0d69a261d1e5876c87861084e72442ca61e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32109fb_067e5bb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-10-19T16:19:13Z",
+      "side": 1,
+      "message": "Hi this is stale for a while.\nSome new comments just in case you want to continue the merge of this fix.",
+      "revId": "9c4f0d69a261d1e5876c87861084e72442ca61e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

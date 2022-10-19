@@ -245,6 +245,9 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 	}
 
 	/* Stamp it and rewrite */
+	if (verity_retry)
+		memcpy(page_address(page), "DMVRETRY", strlen("DMVRETRY"));
+	else
 	memcpy(page_address(page), DMVERROR, strlen(DMVERROR));
 
 	/* The block dev was being changed on read. Let's reopen here. */

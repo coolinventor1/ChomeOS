@@ -169,5 +169,6 @@ extern bool dm_is_verity_target(struct dm_target *ti);
 extern int dm_verity_get_mode(struct dm_target *ti);
 extern int dm_verity_get_root_digest(struct dm_target *ti, u8 **root_digest,
 				     unsigned int *digest_size);
+extern bool verity_retry;
 
 #endif /* DM_VERITY_H */

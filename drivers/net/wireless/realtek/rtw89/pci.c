@@ -1020,6 +1020,9 @@ static void __rtw89_pci_tx_kick_off(struct rtw89_dev *rtwdev, struct rtw89_pci_t
 	host_idx = bd_ring->wp;
 	rtw89_write16(rtwdev, addr, host_idx);
 
+	if (addr == 0x1058)
+		rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "(%u) addr: %08x, value:%08x",
+			    rtw89_read32(rtwdev, 0xc5c0), addr, rtw89_read32(rtwdev, addr));
 	spin_unlock_bh(&rtwpci->trx_lock);
 }
 
@@ -1183,6 +1186,13 @@ static int rtw89_pci_txwd_submit(struct rtw89_dev *rtwdev,
 	u32 txaddr_info_len;
 	dma_addr_t dma;
 	int ret;
+
+	if (skb->data[43] == 0x01 && skb->data[54] == 0x08)
+		rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "tx icmp req seq: %02x%02x",
+			    skb->data[60], skb->data[61]);
+	if (skb->data[57] == 0x01 && skb->data[68] == 0x08)
+		rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "tx icmp req seq AMSDU: %02x%02x, %02x%02x",
+			    skb->data[74], skb->data[75], skb->data[182], skb->data[183]);
 
 	dma = dma_map_single(&pdev->dev, skb->data, skb->len, DMA_TO_DEVICE);
 	if (dma_mapping_error(&pdev->dev, dma)) {

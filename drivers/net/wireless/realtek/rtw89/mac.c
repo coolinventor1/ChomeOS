@@ -3746,6 +3746,14 @@ static bool rtw89_is_op_chan(struct rtw89_dev *rtwdev, u8 band, u8 channel)
 	return band == scan_info->op_band && channel == scan_info->op_pri_ch;
 }
 
+void rtw89_stop_queue_work(struct work_struct *work)
+{
+	struct rtw89_dev *rtwdev = container_of(work, struct rtw89_dev,
+						stop_queue_work.work);
+	ieee80211_stop_queues(rtwdev->hw);
+	rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "ieee80211_stop_queues");
+}
+
 static void
 rtw89_mac_c2h_scanofld_rsp(struct rtw89_dev *rtwdev, struct sk_buff *c2h,
 			   u32 len)
@@ -3774,8 +3782,6 @@ rtw89_mac_c2h_scanofld_rsp(struct rtw89_dev *rtwdev, struct sk_buff *c2h,
 
 	switch (reason) {
 	case RTW89_SCAN_LEAVE_CH_NOTIFY:
-		if (rtw89_is_op_chan(rtwdev, band, chan))
-			ieee80211_stop_queues(rtwdev->hw);
 		return;
 	case RTW89_SCAN_END_SCAN_NOTIFY:
 		if (rtwvif && rtwvif->scan_req &&
@@ -3795,7 +3801,11 @@ rtw89_mac_c2h_scanofld_rsp(struct rtw89_dev *rtwdev, struct sk_buff *c2h,
 		if (rtw89_is_op_chan(rtwdev, band, chan)) {
 			rtw89_store_op_chan(rtwdev, false);
 			ieee80211_wake_queues(rtwdev->hw);
+			rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "ieee80211_wake_queues");
 		}
+	case RTW89_SCAN_POST_TX_NOTIFY:
+		if (rtw89_is_op_chan(rtwdev, band, chan))
+			ieee80211_queue_delayed_work(rtwdev->hw, &rtwdev->stop_queue_work, msecs_to_jiffies(30));		
 		break;
 	default:
 		return;

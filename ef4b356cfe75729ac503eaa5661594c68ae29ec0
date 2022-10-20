@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e704509b_e2d3cada",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-10-20T19:35:11Z",
+      "side": 1,
+      "message": "Can we simplify things and get rid of this case?  It seems like we have full coverage of our needs if we say:\n\na) You have to tag your patch with a valid tag (currently on line 79)\nb) that valid tag cannot be an UPSTREAM_TAG if you\u0027re modifying any ChromeOS only files (currently line 71).\n\nIt seems equally valid for a patch with an OTHER_TAG to modify only ChromeOS-only files, only upstream Linux files, or a mix of the two.",
+      "revId": "ef4b356cfe75729ac503eaa5661594c68ae29ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58ad0bf6_978b0539",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-10-20T19:35:11Z",
+      "side": 1,
+      "message": "I think that we get coverage for both BUG\u003d and TEST\u003d from the existing pre-upload.py script:\n\nhttp://cs/chromeos_public/src/repohooks/pre-upload.py?l\u003d1221\nhttp://cs/chromeos_public/src/repohooks/pre-upload.py?l\u003d1160\n\nWhen I try to upload a dummy patch without these fields, I see:\n\n[FAILED] chromiumos/third_party/kernel: _check_change_has_bug_field\n    Changelist description needs BUG field (after first line):\n    Examples:\n    BUG\u003dchromium:9999 (for public tracker)\n    BUG\u003db:9999 (for buganizer)\n    BUG\u003dNone\n    Please review the documentation:\n    https://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#commit-messages\n\n[FAILED] chromiumos/third_party/kernel: _check_change_has_test_field\n    Changelist description needs TEST\u003d field (after first line)\n    Please review the documentation:\n    https://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#commit-messages",
+      "revId": "ef4b356cfe75729ac503eaa5661594c68ae29ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

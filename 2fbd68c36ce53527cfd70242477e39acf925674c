@@ -16,6 +16,24 @@
       "message": "There are still various build failures in the test builds. Please refer to build logs. I would suggest to run at least \"make allmodconfig; make\" before submitting again.",
       "revId": "2fbd68c36ce53527cfd70242477e39acf925674c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e470c02a_d8be9462",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2022-10-20T08:15:29Z",
+      "side": 1,
+      "message": "make allmodconfig; make is now passing successfully.",
+      "parentUuid": "cc9b1c1d_a24604dd",
+      "revId": "2fbd68c36ce53527cfd70242477e39acf925674c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

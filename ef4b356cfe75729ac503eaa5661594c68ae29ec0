@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6aac4d_53600cb6",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-20T21:15:42Z",
+      "side": 1,
+      "message": "I get your point. If I reorder the checks to make 1) to 3) consistent (ie check if a tag exists first), the other two checks become redundant.",
+      "parentUuid": "4a017ed5_5a698f57",
+      "revId": "ef4b356cfe75729ac503eaa5661594c68ae29ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58ad0bf6_978b0539",
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "Dropped the entire sequence, but you are correct.",
       "parentUuid": "2055d7c9_e4655481",
+      "revId": "ef4b356cfe75729ac503eaa5661594c68ae29ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e49cc24_14c10691",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-20T21:15:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0779eebb_b9b78580",
       "revId": "ef4b356cfe75729ac503eaa5661594c68ae29ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1767,8 +1767,15 @@ void rtw89_core_rx(struct rtw89_dev *rtwdev,
 	memset(rx_status, 0, sizeof(*rx_status));
 	rtw89_core_update_rx_status(rtwdev, desc_info, rx_status);
 	if (desc_info->long_rxdesc &&
-	    BIT(desc_info->frame_type) & PPDU_FILTER_BITMAP)
+	    BIT(desc_info->frame_type) & PPDU_FILTER_BITMAP) {
+		if (skb->data[43] == 0x01 && skb->data[54] == 0x00)
+			rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "rx icmp resp seq: %02x%02x",
+				    skb->data[60], skb->data[61]);
+		if (skb->data[57] == 0x01 && skb->data[68] == 0x00)
+			rtw89_debug(rtwdev, RTW89_DBG_HW_SCAN, "rx icmp resp seq AMSDU: %02x%02x, %02x%02x",
+				    skb->data[74], skb->data[75], skb->data[182], skb->data[183]);		
 		skb_queue_tail(&ppdu_sts->rx_queue[band], skb);
+	}
 	else
 		rtw89_core_rx_to_mac80211(rtwdev, NULL, desc_info, skb, rx_status);
 }

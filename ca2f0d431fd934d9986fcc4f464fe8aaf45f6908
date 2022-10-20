@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c73d93_58a6931a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-20T18:04:28Z",
+      "side": 1,
+      "message": "A separate commit was applied in parallel, making a similar change. See crrev/c/3926903. I think this CL can be dropped.",
+      "revId": "ca2f0d431fd934d9986fcc4f464fe8aaf45f6908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

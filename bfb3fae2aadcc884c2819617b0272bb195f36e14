@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4265a19b_96dd97fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-20T03:47:07Z",
+      "side": 1,
+      "message": "Will this break the original use case (external and internal speaker not sharing the same i2s)?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 62
+      },
+      "revId": "bfb3fae2aadcc884c2819617b0272bb195f36e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

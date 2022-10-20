@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a017ed5_5a698f57",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-10-20T21:03:27Z",
+      "side": 1,
+      "message": "I guess I\u0027m confused as to why we want a different message for patches that only contain changes to ChromeOS files?  Right now:\n\n1) If I modify only upstream files and have no ChromeOS tag, I see:\n\n[FAILED] chromiumos/third_party/kernel: commit message\n    Hook script \"chromeos/scripts/check_tags.py\" failed with code 1:\n      The subject of this patch does not include a valid tag\n\n2) If I modify a mix of upstream and ChromeOS files and have no tag, I see: \n\n[FAILED] chromiumos/third_party/kernel: commit message\n    Hook script \"chromeos/scripts/check_tags.py\" failed with code 1:\n      The subject of this patch does not include a valid tag\n\n3) If I modify only ChromeOS files and have no tag, I see:\n\n[FAILED] chromiumos/third_party/kernel: commit message\n    Hook script \"chromeos/scripts/check_tags.py\" failed with code 1:\n      Bad subject tag for ChromeOS only patch\n\nIs there a reason why ChromeOS-only patches are interesting and should be called out separately/specifically?\n\nI don\u0027t want to bikeshed, though, and am fine if you want to leave it as-is, it\u0027s good to have these warnings in place.",
+      "parentUuid": "a3633383_7215ec03",
+      "revId": "ef4b356cfe75729ac503eaa5661594c68ae29ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58ad0bf6_978b0539",
         "filename": "chromeos/scripts/check_tags.py",
         "patchSetId": 1

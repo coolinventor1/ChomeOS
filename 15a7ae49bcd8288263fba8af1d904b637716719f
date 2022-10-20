@@ -34,6 +34,24 @@
       "parentUuid": "47b39870_211c5187",
       "revId": "15a7ae49bcd8288263fba8af1d904b637716719f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8693d2_e20eb6d8",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-20T21:49:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7957372c_72a77fdc",
+      "revId": "15a7ae49bcd8288263fba8af1d904b637716719f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

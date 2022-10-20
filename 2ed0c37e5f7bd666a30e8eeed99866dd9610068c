@@ -52,6 +52,24 @@
       "parentUuid": "fd40fe30_3587f0fd",
       "revId": "2ed0c37e5f7bd666a30e8eeed99866dd9610068c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6977d532_8e5a4522",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-20T21:49:05Z",
+      "side": 1,
+      "message": "I think that is why Sven suggested to check the commit message first.",
+      "parentUuid": "b8407bcd_0bc559bc",
+      "revId": "2ed0c37e5f7bd666a30e8eeed99866dd9610068c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "nit: I think this comment could be updated to only list the 2 checks we still have.",
       "revId": "15a7ae49bcd8288263fba8af1d904b637716719f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7957372c_72a77fdc",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-20T21:49:05Z",
+      "side": 1,
+      "message": "Strictly speaking that is still valid, only it is included in the next condition. I think I\u0027ll leave it alone now.",
+      "parentUuid": "47b39870_211c5187",
+      "revId": "15a7ae49bcd8288263fba8af1d904b637716719f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

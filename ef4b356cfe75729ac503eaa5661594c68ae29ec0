@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53bf69bd_aadd51c4",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-20T20:51:08Z",
+      "side": 1,
+      "message": "Hmm, agreed, that looks better.",
+      "parentUuid": "e8e968d3_e150bf9b",
+      "revId": "ef4b356cfe75729ac503eaa5661594c68ae29ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e704509b_e2d3cada",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b39870_211c5187",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-10-20T21:39:50Z",
+      "side": 1,
+      "message": "nit: I think this comment could be updated to only list the 2 checks we still have.",
+      "revId": "15a7ae49bcd8288263fba8af1d904b637716719f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

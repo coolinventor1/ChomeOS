@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd40fe30_3587f0fd",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-10-20T21:34:30Z",
+      "side": 1,
+      "message": "Very minor nit: reverse expression order here to put the fastest check first, for speed? If the fastest check fails, the slowest check does not need to execute.",
+      "revId": "2ed0c37e5f7bd666a30e8eeed99866dd9610068c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

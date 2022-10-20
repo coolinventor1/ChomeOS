@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f902130d_d9259fb4",
+        "filename": "sound/soc/codecs/hdmi-codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-10-20T03:34:24Z",
+      "side": 1,
+      "message": "struct dapm_kcontrol_data *data \u003d snd_kcontrol_chip(kcontrol); but we want use snd_soc_component.",
+      "parentUuid": "40ae0d4b_6a65cd7b",
+      "range": {
+        "startLine": 286,
+        "startChar": 39,
+        "endLine": 286,
+        "endChar": 74
+      },
+      "revId": "cf995bebc6dc69f4af425c253506198c099678db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fc55d79_1eebcb43",
         "filename": "sound/soc/codecs/hdmi-codec.c",
         "patchSetId": 3
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e58f849_5a2481a4",
+        "filename": "sound/soc/codecs/hdmi-codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-10-20T03:34:24Z",
+      "side": 1,
+      "message": "In fact, we can remove the entire trigger function.",
+      "parentUuid": "7fc55d79_1eebcb43",
+      "range": {
+        "startLine": 722,
+        "startChar": 1,
+        "endLine": 722,
+        "endChar": 10
+      },
+      "revId": "cf995bebc6dc69f4af425c253506198c099678db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d2947f1_1111bd05",
         "filename": "sound/soc/codecs/hdmi-codec.c",
         "patchSetId": 3
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-06T07:33:52Z",
       "side": 1,
       "message": "ARRAY_SIZE(route)",
+      "range": {
+        "startLine": 897,
+        "startChar": 44,
+        "endLine": 897,
+        "endChar": 45
+      },
+      "revId": "cf995bebc6dc69f4af425c253506198c099678db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ee728f_2712dd02",
+        "filename": "sound/soc/codecs/hdmi-codec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-10-20T03:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d2947f1_1111bd05",
       "range": {
         "startLine": 897,
         "startChar": 44,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09cadd86_60e0fb74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-10-20T20:41:49Z",
+      "side": 1,
+      "message": "Hi Cong,\n\nSince factory branch is created at 15196.0.0.\nPlease ensure all necessary CLs cherry-picked.\n\nThanks.",
+      "revId": "5b9c8d65d50390be2aab7ae273a2f0f875edb88c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

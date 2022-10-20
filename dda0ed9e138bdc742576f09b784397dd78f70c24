@@ -16,6 +16,23 @@
       "message": "Sorry for the repeated changes",
       "revId": "dda0ed9e138bdc742576f09b784397dd78f70c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38150ef3_c2000cdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-20T21:50:49Z",
+      "side": 1,
+      "message": "Let\u0027s see if this blows up in our face. If there are problems please consider getting in touch before reverting. I\u0027ll apply the patch to other branches after waiting for a week or two to catch any problems.",
+      "revId": "dda0ed9e138bdc742576f09b784397dd78f70c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

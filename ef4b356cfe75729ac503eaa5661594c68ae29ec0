@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8e968d3_e150bf9b",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-10-20T20:16:04Z",
+      "side": 1,
+      "message": "Would a more functional approach be more legible?\n```python\n  return any(os.path.relpath(f, repo_path()).startswith(CHROMEOS_FILES)\n             for f in files)\n```",
+      "revId": "ef4b356cfe75729ac503eaa5661594c68ae29ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e704509b_e2d3cada",
         "filename": "chromeos/scripts/check_tags.py",
         "patchSetId": 1
@@ -31,6 +48,23 @@
       "writtenOn": "2022-10-20T19:35:11Z",
       "side": 1,
       "message": "I think that we get coverage for both BUG\u003d and TEST\u003d from the existing pre-upload.py script:\n\nhttp://cs/chromeos_public/src/repohooks/pre-upload.py?l\u003d1221\nhttp://cs/chromeos_public/src/repohooks/pre-upload.py?l\u003d1160\n\nWhen I try to upload a dummy patch without these fields, I see:\n\n[FAILED] chromiumos/third_party/kernel: _check_change_has_bug_field\n    Changelist description needs BUG field (after first line):\n    Examples:\n    BUG\u003dchromium:9999 (for public tracker)\n    BUG\u003db:9999 (for buganizer)\n    BUG\u003dNone\n    Please review the documentation:\n    https://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#commit-messages\n\n[FAILED] chromiumos/third_party/kernel: _check_change_has_test_field\n    Changelist description needs TEST\u003d field (after first line)\n    Please review the documentation:\n    https://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#commit-messages",
+      "revId": "ef4b356cfe75729ac503eaa5661594c68ae29ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2055d7c9_e4655481",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-10-20T20:16:04Z",
+      "side": 1,
+      "message": "Do we need regular expressions for this? Less complex alternative:\n```python3\n  if b\u0027\\nTEST\u003d\u0027 not in commit_message:\n```",
       "revId": "ef4b356cfe75729ac503eaa5661594c68ae29ec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

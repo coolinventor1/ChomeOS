@@ -16,6 +16,29 @@
       "message": "Hi Yu, please review this CL.\nI have modified the code as you suggested, but I kept some memcg/nid stuff instead of just removing all of them because we will parse the number on the Android side. Please let me know if there is any problem.\nI have tested it on an ARM device with memcg and it works fine.",
       "revId": "9cccea3fac53c7695c891c7c774e12cb31f68734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cbd22f0_196aa0b7",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4652,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-10-21T00:46:34Z",
+      "side": 1,
+      "message": "it is more efficient to compute the available buffer size at the beginning, then subtract from that size each time you do an snprintf() .   Also, this must stop printing if the buffer size is exceeded.  The current logic would result in a negative value passed to snprintf() if the buffer size is exceeded. (strlen(buf) \u003e PAGE_SIZE).",
+      "range": {
+        "startLine": 4652,
+        "startChar": 39,
+        "endLine": 4652,
+        "endChar": 53
+      },
+      "revId": "9cccea3fac53c7695c891c7c774e12cb31f68734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

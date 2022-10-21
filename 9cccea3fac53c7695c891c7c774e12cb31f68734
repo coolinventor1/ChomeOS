@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4496d166_ff00541f",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4680,
+      "author": {
+        "id": 1537647
+      },
+      "writtenOn": "2022-10-21T16:42:58Z",
+      "side": 1,
+      "message": "Sorry can you please elaborate a bit?",
+      "parentUuid": "a49bdf46_bc198c4d",
+      "range": {
+        "startLine": 4680,
+        "startChar": 7,
+        "endLine": 4680,
+        "endChar": 13
+      },
+      "revId": "9cccea3fac53c7695c891c7c774e12cb31f68734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08c61fff_5f49fa47",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
@@ -101,6 +125,30 @@
       "writtenOn": "2022-10-21T00:54:27Z",
       "side": 1,
       "message": "Why memcg and nid are needed?",
+      "range": {
+        "startLine": 4692,
+        "startChar": 32,
+        "endLine": 4692,
+        "endChar": 37
+      },
+      "revId": "9cccea3fac53c7695c891c7c774e12cb31f68734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36dc569_be5ab39a",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1537647
+      },
+      "writtenOn": "2022-10-21T16:42:58Z",
+      "side": 1,
+      "message": "We are parsing it on Android to see whether we should do MGLRU reclaim (skip if memcg is enabled).",
+      "parentUuid": "08c61fff_5f49fa47",
       "range": {
         "startLine": 4692,
         "startChar": 32,

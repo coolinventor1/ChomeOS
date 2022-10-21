@@ -14,12 +14,6 @@
 #include <media/videobuf2-dma-contig.h>
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-m2m.h"
-#include "mtk-mdp3-debug.h"
-
-/* MDP debug log level (0-3). 3 shows all the logs. */
-int mtk_mdp_debug;
-EXPORT_SYMBOL(mtk_mdp_debug);
-module_param_named(debug, mtk_mdp_debug, int, 0644);
 
 static const struct mdp_platform_config mt8183_plat_cfg = {
 	.rdma_support_10bit		= true,
@@ -178,10 +172,6 @@ void mdp_video_device_release(struct video_device *vdev)
 	for (i = 0; i < MDP_PIPE_MAX; i++)
 		mtk_mutex_put(mdp->mdp_mutex[i]);
 
-#ifdef MDP_DEBUG
-	mdp_debug_deinit();
-#endif
-
 	mdp_vpu_shared_mem_free(&mdp->vpu);
 	v4l2_m2m_release(mdp->m2m_dev);
 	kfree(mdp);
@@ -266,9 +256,6 @@ static int mdp_probe(struct platform_device *pdev)
 	init_waitqueue_head(&mdp->callback_wq);
 	ida_init(&mdp->mdp_ida);
 	platform_set_drvdata(pdev, mdp);
-#ifdef MDP_DEBUG
-	mdp_debug_init(pdev);
-#endif
 
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
 

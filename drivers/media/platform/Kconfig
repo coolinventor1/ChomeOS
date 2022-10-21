@@ -34,6 +34,7 @@ source "drivers/media/platform/davinci/Kconfig"
 source "drivers/media/platform/omap/Kconfig"
 
 source "drivers/media/platform/mtk-isp/fd/Kconfig"
+source "drivers/media/platform/mediatek/Kconfig"
 
 config VIDEO_ASPEED
 	tristate "Aspeed AST2400 and AST2500 Video Engine driver"
@@ -176,6 +177,7 @@ source "drivers/media/platform/rcar-vin/Kconfig"
 source "drivers/media/platform/atmel/Kconfig"
 source "drivers/media/platform/sunxi/Kconfig"
 source "drivers/media/platform/mtk-isp/Kconfig"
+source "drivers/media/platform/mediatek/Kconfig"
 
 config VIDEO_TI_CAL
 	tristate "TI CAL (Camera Adaptation Layer) driver"
@@ -270,27 +272,6 @@ config VIDEO_MEDIATEK_MDP
 
 	    To compile this driver as a module, choose M here: the
 	    module will be called mtk-mdp.
-
-config VIDEO_MEDIATEK_MDP3
-	tristate "MediaTek MDP v3 driver"
-	depends on MTK_IOMMU || COMPILE_TEST
-	depends on VIDEO_DEV
-	depends on ARCH_MEDIATEK || COMPILE_TEST
-	depends on REMOTEPROC
-	depends on HAS_DMA
-	select VIDEOBUF2_DMA_CONTIG
-	select V4L2_MEM2MEM_DEV
-	select MTK_MMSYS
-	select VIDEO_MEDIATEK_VPU
-	select MTK_CMDQ
-	select MTK_SCP
-	default n
-	help
-	    It is a v4l2 driver and present in MediaTek MT8183 SoC.
-	    The driver supports scaling and color space conversion.
-
-	    To compile this driver as a module, choose M here: the
-	    module will be called mtk-mdp3.
 
 config VIDEO_MEDIATEK_VCODEC
 	tristate "Mediatek Video Codec driver"

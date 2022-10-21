@@ -10,7 +10,6 @@
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-m2m.h"
-#include "mtk-mdp3-debug.h"
 
 #define MDP_PATH_MAX_COMPS	IMG_MAX_COMPONENTS
 
@@ -325,15 +324,6 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 
 	if (cmd->mdp_ctx)
 		mdp_m2m_job_finish(cmd->mdp_ctx);
-
-#ifdef MDP_DEBUG
-		if (data->sta < 0) {
-				struct mdp_func_struct *p_func = mdp_get_func();
-
-				p_func->mdp_dump_mmsys_config();
-				mdp_dump_info(~0, 1);
-		}
-#endif
 
 	if (cmd->user_cmdq_cb) {
 		struct cmdq_cb_data user_cb_data;

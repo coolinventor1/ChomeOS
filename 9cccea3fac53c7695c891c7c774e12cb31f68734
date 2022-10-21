@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a92cdcb_704103fa",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4680,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2022-10-21T17:25:37Z",
+      "side": 1,
+      "message": "Please don\u0027t name variable `memory`.",
+      "parentUuid": "4496d166_ff00541f",
+      "range": {
+        "startLine": 4680,
+        "startChar": 7,
+        "endLine": 4680,
+        "endChar": 13
+      },
+      "revId": "9cccea3fac53c7695c891c7c774e12cb31f68734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08c61fff_5f49fa47",
         "filename": "mm/vmscan.c",
         "patchSetId": 1
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "We are parsing it on Android to see whether we should do MGLRU reclaim (skip if memcg is enabled).",
       "parentUuid": "08c61fff_5f49fa47",
+      "range": {
+        "startLine": 4692,
+        "startChar": 32,
+        "endLine": 4692,
+        "endChar": 37
+      },
+      "revId": "9cccea3fac53c7695c891c7c774e12cb31f68734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbebe921_016eb0d5",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2022-10-21T17:25:37Z",
+      "side": 1,
+      "message": "Please take a close look wether `print_lru_gen_admin()` uses these two parameters.",
+      "parentUuid": "f36dc569_be5ab39a",
       "range": {
         "startLine": 4692,
         "startChar": 32,

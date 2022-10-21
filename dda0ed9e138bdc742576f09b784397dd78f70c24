@@ -50,6 +50,24 @@
       "message": "6 tests failed because they were running on a LUCI Canary, I took the liberty of restarting them,",
       "revId": "dda0ed9e138bdc742576f09b784397dd78f70c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadd1df8_e7bbcd3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-10-21T13:44:37Z",
+      "side": 1,
+      "message": "PS I believe Sean Paul\u0027s submit-o-matic script can do this unattended. https://github.com/atseanpaul/review-o-matic",
+      "parentUuid": "086a0b4d_c34ed125",
+      "revId": "dda0ed9e138bdc742576f09b784397dd78f70c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

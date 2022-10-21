@@ -16,6 +16,29 @@
       "message": "I think we were planning to submit the iwl7000 changes ourselves, but I guess Gregory didn\u0027t get to it yesterday (I thought he was going to do it) ...",
       "revId": "11a9eed7a183da53e45ec8099a5c2364ead7fcfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f11fdc87_1538b75b",
+        "filename": "drivers/net/wireless/iwl7000/mac80211/util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1502653
+      },
+      "writtenOn": "2022-10-21T20:44:25Z",
+      "side": 1,
+      "message": "I was indenting that differently, I think, but otherwise looks the same",
+      "range": {
+        "startLine": 1524,
+        "startChar": 0,
+        "endLine": 1532,
+        "endChar": 31
+      },
+      "revId": "11a9eed7a183da53e45ec8099a5c2364ead7fcfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

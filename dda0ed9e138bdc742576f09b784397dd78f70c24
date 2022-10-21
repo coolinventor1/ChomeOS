@@ -68,6 +68,23 @@
       "parentUuid": "086a0b4d_c34ed125",
       "revId": "dda0ed9e138bdc742576f09b784397dd78f70c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e7f5f3_2c9adc9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-21T14:47:17Z",
+      "side": 1,
+      "message": "This is one of those situations where CQ runs all over the place for no reason. The changes in this CL control CL uploading, and running any tests in CQ (beyond uploading itself) is pointless.",
+      "revId": "dda0ed9e138bdc742576f09b784397dd78f70c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

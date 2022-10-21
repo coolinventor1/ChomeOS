@@ -2526,13 +2526,29 @@ static int rtw89_hw_scan_add_chan_list(struct rtw89_dev *rtwdev,
 	struct ieee80211_channel *channel;
 	struct list_head chan_list;
 	bool random_seq = req->flags & NL80211_SCAN_FLAG_RANDOM_SN;
-	int list_len, off_chan_time = 0;
+	int list_len = 0, off_chan_time = 0;
 	enum rtw89_chan_type type;
 	int ret = 0;
 	u32 idx;
 
 	INIT_LIST_HEAD(&chan_list);
-	for (idx = rtwdev->scan_info.last_chan_idx, list_len = 0;
+	if (rtwvif->net_type != RTW89_NET_TYPE_NO_LINK && rtwdev->scan_info.last_chan_idx) {
+		tmp = kzalloc(sizeof(*tmp), GFP_KERNEL);
+			if (!tmp) {
+				ret = -ENOMEM;
+				kfree(ch_info);
+				goto out;
+			}
+
+		type = RTW89_CHAN_OPERATE;
+		tmp->period = req->duration_mandatory ?
+			      req->duration : RTW89_CHANNEL_TIME;
+		rtw89_hw_scan_add_chan(rtwdev, type, 0, tmp);
+		list_add_tail(&tmp->list, &chan_list);
+		off_chan_time = 0;
+		list_len++;
+	}
+	for (idx = rtwdev->scan_info.last_chan_idx;	
 	     idx < req->n_channels && list_len < RTW89_SCAN_LIST_LIMIT;
 	     idx++, list_len++) {
 		channel = req->channels[idx];

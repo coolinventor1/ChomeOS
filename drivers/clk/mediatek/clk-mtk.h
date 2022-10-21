@@ -7,6 +7,7 @@
 #ifndef __DRV_CLK_MTK_H
 #define __DRV_CLK_MTK_H
 
+#include <linux/auxiliary_bus.h>
 #include <linux/clk-provider.h>
 #include <linux/io.h>
 #include <linux/kernel.h>
@@ -197,5 +198,7 @@ struct mtk_clk_desc {
 
 int mtk_clk_simple_probe(struct platform_device *pdev);
 int mtk_clk_simple_remove(struct platform_device *pdev);
+
+int mtk_reset_controller_register(struct device *dev, const char *name);
 
 #endif /* __DRV_CLK_MTK_H */

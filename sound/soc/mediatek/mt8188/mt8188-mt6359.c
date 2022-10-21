@@ -222,8 +222,7 @@ static int mt8188_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 		mt6359_set_mtkaif_calibration_phase(cmpnt_codec,
 						    phase, phase, phase);
 
-		regmap_update_bits(afe_priv->topckgen,
-				   CKSYS_AUD_TOP_CFG, 0x1, 0x1);
+		regmap_set_bits(afe_priv->topckgen, CKSYS_AUD_TOP_CFG, 0x1);
 
 		test_done_1 = 0;
 		test_done_2 = 0;
@@ -271,8 +270,7 @@ static int mt8188_mt6359_mtkaif_calibration(struct snd_soc_pcm_runtime *rtd)
 			mtkaif_phase_cycle[MT8188_MTKAIF_MISO_1] = prev_cycle_2;
 		}
 
-		regmap_update_bits(afe_priv->topckgen,
-				   CKSYS_AUD_TOP_CFG, 0x1, 0x0);
+		regmap_clear_bits(afe_priv->topckgen, CKSYS_AUD_TOP_CFG, 0x1);
 
 		if (mtkaif_chosen_phase[MT8188_MTKAIF_MISO_0] >= 0 &&
 		    mtkaif_chosen_phase[MT8188_MTKAIF_MISO_1] >= 0)
@@ -780,12 +778,12 @@ static int mt8188_mt6359_dev_probe(struct platform_device *pdev)
 }
 
 static struct mt8188_card_data mt8188_evb_card = {
-	.name = "mt8188-sound",
+	.name = "mt8188_mt6359",
 };
 
 static const struct of_device_id mt8188_mt6359_dt_match[] = {
 	{
-		.compatible = "mediatek,mt8188-sound",
+		.compatible = "mediatek,mt8188_mt6359_evb",
 		.data = &mt8188_evb_card,
 	},
 	{},
@@ -793,7 +791,7 @@ static const struct of_device_id mt8188_mt6359_dt_match[] = {
 
 static struct platform_driver mt8188_mt6359_driver = {
 	.driver = {
-		.name = "mt8188-sound",
+		.name = "mt8188_mt6359",
 		.of_match_table = mt8188_mt6359_dt_match,
 		.pm = &snd_soc_pm_ops,
 	},

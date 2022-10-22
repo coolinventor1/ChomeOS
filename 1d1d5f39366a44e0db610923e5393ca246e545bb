@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bef350f_5971563c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-22T00:06:05Z",
+      "side": 1,
+      "message": "I\u0027m also OK with this strategy, and I think it makes for a little more sensible API",
+      "revId": "1d1d5f39366a44e0db610923e5393ca246e545bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe09154_cb984c32",
+        "filename": "kernel/time/alarmtimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-22T00:06:05Z",
+      "side": 1,
+      "message": "seems pretty arbitrary\n\ndrivers/rtc/rtc-mcp795.c is arbitrarily(?) ~1 year\n\nmaybe we could do some bisection loop (divide by 2, try again)?",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 56
+      },
+      "revId": "1d1d5f39366a44e0db610923e5393ca246e545bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

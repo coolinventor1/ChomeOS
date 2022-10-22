@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f69b5ee_bf42a618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-22T00:05:18Z",
+      "side": 1,
+      "message": "I guess there\u0027s some precedent for this kind of strategy. Like drivers/rtc/rtc-tps6586x.c:\n\n```\n        if ((seconds - rtc_current_time) \u003e ALM1_VALID_RANGE_IN_SEC)\n                seconds \u003d rtc_current_time - 1;\n```\n\n(i.e., we know we wrap around; just make the largest delta we can manage.)\n\nSo I think I\u0027m OK with this change, especially for expediency.\n\nUnfortunately, the EC doesn\u0027t really tell us its range, so we either use the extent of the API (32 bits) or else guess for 24hr.\n\n---\n\nTested with this:\n\nhttps://paste.googleplex.com/4870762862215168?raw\n\nPreviously, we\u0027d keep waking as you expected. Now, we\u0027ll go to sleep and...presumably wake up in ~1 day. (I didn\u0027t wait that long.)\n\nWe could probably write a Tast test for this without a horrible amount of effort, although suspend tests tend to be so flaky they don\u0027t end up being worth much in the end...",
+      "revId": "427218cdc33f5ffa1727de355ffd0951bf45ca1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50135e9f_73f9616c",
+        "filename": "drivers/rtc/rtc-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-22T00:05:18Z",
+      "side": 1,
+      "message": "all of our callers print an error (except the new one you\u0027re writing), so it seems like maybe this line should go.\n\nthen we can choose to accept EINVAL error silently or not",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 8
+      },
+      "revId": "427218cdc33f5ffa1727de355ffd0951bf45ca1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddefcab9_8bd79d60",
+        "filename": "drivers/rtc/rtc-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-22T00:05:18Z",
+      "side": 1,
+      "message": "nit: probably worth making this a macro",
+      "range": {
+        "startLine": 193,
+        "startChar": 40,
+        "endLine": 193,
+        "endChar": 52
+      },
+      "revId": "427218cdc33f5ffa1727de355ffd0951bf45ca1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16bae309_3ee40dfc",
+        "filename": "drivers/rtc/rtc-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-22T00:05:18Z",
+      "side": 1,
+      "message": "this case will still log an error (see above comment); would it be sensible to do this silently or not? even if we want to complain, it seems likes we should decide that here (so we can make a better context-sensitive log for it).",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 55
+      },
+      "revId": "427218cdc33f5ffa1727de355ffd0951bf45ca1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

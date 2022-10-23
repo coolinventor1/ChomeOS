@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3def171a_a0f5dfa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-10-23T22:09:24Z",
+      "side": 1,
+      "message": "Built with USE\u003d\"debug kgdb vtconsole kasan ubsan lockdep lockdebug\" and booted on my hoglin. No problems, screen on, network on, wifi connected.",
+      "revId": "90dccaf990e651df8072422d06c57d810b0dc2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

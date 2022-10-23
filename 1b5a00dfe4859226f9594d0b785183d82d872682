@@ -16,6 +16,24 @@
       "message": "Patch series under review - https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3904716 we can abandon this patch.",
       "revId": "1b5a00dfe4859226f9594d0b785183d82d872682",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec39941_112ebd95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2022-10-23T21:19:32Z",
+      "side": 1,
+      "message": "Is this patch needed or not? If still needed, mark it backport and note the path change of the source file",
+      "parentUuid": "e58f5930_c5f33bdf",
+      "revId": "1b5a00dfe4859226f9594d0b785183d82d872682",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

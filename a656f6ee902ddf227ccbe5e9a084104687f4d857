@@ -146,6 +146,30 @@
       },
       "revId": "a656f6ee902ddf227ccbe5e9a084104687f4d857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d732888a_9703a759",
+        "filename": "drivers/gpu/drm/amd/display/include/dal_asic_id.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-10-24T06:30:19Z",
+      "side": 1,
+      "message": "Apply 3 more patches for dcn_calcs.c.\ncrrev/c/3973387\ncrrev/c/3973388\ncrrev/c/3973389\n\nPraful, plz help review. TKS",
+      "parentUuid": "101c92ea_3ef5785a",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "a656f6ee902ddf227ccbe5e9a084104687f4d857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "61549b42830129bced62eb2212f2ab090c2a6745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d76698_b889733a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1126328
+      },
+      "writtenOn": "2022-10-24T23:08:30Z",
+      "side": 1,
+      "message": "yes, we need to update other ethernet and SoC drivers with other patches to accelerate packet handling with hardware offload between ethernet, SoC, and Wifi. They all belong to mediaTek driver, but not for MT7921.",
+      "parentUuid": "418f10a8_8051bf42",
+      "range": {
+        "startLine": 24,
+        "startChar": 47,
+        "endLine": 24,
+        "endChar": 74
+      },
+      "revId": "61549b42830129bced62eb2212f2ab090c2a6745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

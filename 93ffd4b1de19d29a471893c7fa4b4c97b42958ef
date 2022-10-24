@@ -33,6 +33,24 @@
       "message": "(See my previous message)",
       "revId": "93ffd4b1de19d29a471893c7fa4b4c97b42958ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "935be3b3_276d076a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-24T16:02:20Z",
+      "side": 1,
+      "message": "\u003e Built using USE\u003d\"debug kgdb vtconsole kasan ubsan lockdep lockdebug\". Booted twice, no problems. USB devices work properly.\n\u003e \n\u003e localhost ~ # usb-devices help | grep Product\n\u003e S:  Product\u003dxHCI Host Controller\n\u003e S:  Product\u003d4-Port USB 2.1 Hub\n\u003e S:  Product\u003dxHCI Host Controller\n\u003e S:  Product\u003d4-Port USB 3.1 Hub\n\u003e S:  Product\u003d SanDisk 3.2Gen1\n\u003e localhost ~ #\n\nI was assuming Matthias would test it when he\u0027s back this week. He\u0027s most aware of the all the interactions with dwc3, especially related to suspend/resume and USB wakeup.",
+      "parentUuid": "3359bdfe_0c1963b9",
+      "revId": "93ffd4b1de19d29a471893c7fa4b4c97b42958ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b846f05_c7dd8a87",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8623,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-10-24T17:19:02Z",
+      "side": 1,
+      "message": "Bluez doesn\u0027t call these mgmt apis (ever). These are floss specific mgmt commands. As suggested in another comment, these will probably be pushed forward to command #100 or further to prevent interference.\n\nMaybe we should rename these to \"floss_.*\" to be clearer since these are CHROMIUM patches too.",
+      "parentUuid": "54d7d011_63e206e3",
+      "revId": "ee1b84feff58b05531906dd0f90010dee9c8ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ed625da_d8c00fed",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 1

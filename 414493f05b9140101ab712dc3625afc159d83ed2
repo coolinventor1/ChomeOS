@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2178724f_bad81ff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-24T22:31:05Z",
+      "side": 1,
+      "message": "CC some networking folks as FYI, but I think we traced down to say this shouldn\u0027t have any real-world functional effect. Any socket-related code that wants to deal with xfrm should hit this kind of code:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/net/xfrm/xfrm_state.c;l\u003d334;drc\u003d849d83202f61be87a5ef6fca73741c66c412cac2\n\ni.e., they\u0027ll load these modules on demand",
+      "revId": "414493f05b9140101ab712dc3625afc159d83ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

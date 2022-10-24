@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d333bd0f_b27b9e54",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8623,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-10-24T16:30:03Z",
+      "side": 1,
+      "message": "There are two types of mgmt commands -- those with index and those without index.\n\nIn order for floss to use these mgmt commands, we use the \"without index\" commands and those will not reference a specific hdev (i.e. hdev is always null).\n\nThis is why this is ok.",
+      "parentUuid": "88621011_d176a18a",
+      "revId": "ee1b84feff58b05531906dd0f90010dee9c8ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ed625da_d8c00fed",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 1
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8f8d534_8ffb3dce",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8699,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-10-24T16:30:03Z",
+      "side": 1,
+      "message": "Also a floss-only command.",
+      "parentUuid": "8ed625da_d8c00fed",
+      "revId": "ee1b84feff58b05531906dd0f90010dee9c8ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e3a7fc3_c2e8a3ae",
         "filename": "net/bluetooth/mgmt.c",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2022-10-19T15:12:24Z",
       "side": 1,
       "message": "That seems racy. If the lock is really needed, the value of msft_opcode could have changed (or hdev could have been released) after hdev was assigned and before the lock was acquired.",
+      "revId": "ee1b84feff58b05531906dd0f90010dee9c8ed3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a8157a_72c4e968",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8757,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-10-24T16:30:03Z",
+      "side": 1,
+      "message": "This lock should be unnecessary. This should be a static assignment as part of init.",
+      "parentUuid": "7e3a7fc3_c2e8a3ae",
       "revId": "ee1b84feff58b05531906dd0f90010dee9c8ed3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

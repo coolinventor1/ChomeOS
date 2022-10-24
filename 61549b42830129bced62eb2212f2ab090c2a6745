@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418f10a8_8051bf42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2022-10-24T21:13:06Z",
+      "side": 1,
+      "message": "Do you mean that this requires changes outside the mediatek driver (for example to the mac80211 stack)?",
+      "range": {
+        "startLine": 24,
+        "startChar": 47,
+        "endLine": 24,
+        "endChar": 74
+      },
+      "revId": "61549b42830129bced62eb2212f2ab090c2a6745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

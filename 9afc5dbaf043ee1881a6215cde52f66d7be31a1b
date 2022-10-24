@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f6285d_c86e7954",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-24T19:13:17Z",
+      "side": 1,
+      "message": "Technically we should be good citizens and open a bug and put it in `UPSTREAM-TASK` to track this I guess?",
+      "revId": "9afc5dbaf043ee1881a6215cde52f66d7be31a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

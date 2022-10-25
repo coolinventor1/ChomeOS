@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e3552b_390df98f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-10-25T16:29:26Z",
+      "side": 1,
+      "message": "Few comments:\n\n1) Can we send this change upstream and FROMLIST this? I think I recall the last time I had upstreamed this patch, I had got a nack for the warning, and they accepted this as info. While I expect that you may still get a nack, it will be got to record it again as such, and then FROMLIST it?\n\n2) While I\u0027m not against this change, I want to point out the other code which I think should be able to cover this as well as more cases:\nhttps://source.corp.google.com/chromeos_public/src/third_party/kernel/next/drivers/platform/chrome/cros_ec.c;rcl\u003dc06e58b6b7336d717b1ec9a5c7f825a94b67386e;l\u003d131\nThat code is currently WARN_ONCE, and if we can change it to WARN, it should take care of this as well as other situations) (for e.g. if it woke up too much automatically due to some bug - yes it can happen!)",
+      "revId": "3ace1c9d263978f30f20e645aed21b7c67877134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

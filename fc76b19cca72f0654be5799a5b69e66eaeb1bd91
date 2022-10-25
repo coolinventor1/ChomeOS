@@ -51,6 +51,24 @@
       "parentUuid": "ffd3bf34_e3e50945",
       "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a71c140_2938f912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-10-25T21:22:00Z",
+      "side": 1,
+      "message": "There\u0027s a separate collector that triggers on \"Error writing to /sys/power/state: \" and ends with \"--- end /sys/kernel/debug/suspend_stats ---\" in syslog. If we output suspend stats in syslog when S0ix entry fails, we can change the start of the collector to \"--- begin /sys/kernel/debug/suspend_stats ---\". This will effectively collect S0ix entry failures as suspend-failures.",
+      "parentUuid": "a1d55f61_f4a7ad33",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

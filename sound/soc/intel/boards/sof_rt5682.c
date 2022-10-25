@@ -53,6 +53,8 @@
 #define SOF_RT5682S_HEADPHONE_CODEC_PRESENT	BIT(18)
 #define SOF_RT1019_SPEAKER_AMP_PRESENT	BIT(26)
 
+#define SOF_RT5682_AUTO_DETECT	BIT(27)
+
 /* Default: MCLK on, MCLK 19.2M, SSP0  */
 static unsigned long sof_rt5682_quirk = SOF_RT5682_MCLK_EN |
 					SOF_RT5682_SSP_CODEC(0);
@@ -750,6 +752,43 @@ devm_err:
 	return NULL;
 }
 
+static unsigned long sof_audio_auto_detect(struct device *dev)
+{
+	unsigned long quirk = 0;
+
+	if (acpi_dev_present("10EC1015", NULL, -1)) {
+		dev_dbg(dev, "RT1015 found\n");
+		quirk |= SOF_RT1015_SPEAKER_AMP_PRESENT;
+		quirk |= SOF_SPEAKER_AMP_PRESENT;
+	} else if (acpi_dev_present("RTL1015", NULL, -1)) {
+		dev_dbg(dev, "RT1015P found\n");
+		quirk |= SOF_RT1015P_SPEAKER_AMP_PRESENT;
+		quirk |= SOF_SPEAKER_AMP_PRESENT;
+	} else if (acpi_dev_present("RTL1019", NULL, -1)) {
+		dev_dbg(dev, "RT1019 found\n");
+		quirk |= SOF_RT1019_SPEAKER_AMP_PRESENT;
+		quirk |= SOF_SPEAKER_AMP_PRESENT;
+	} else if (acpi_dev_present("MX98360A", NULL, -1)) {
+		dev_dbg(dev, "MX98360A found\n");
+		quirk |= SOF_MAX98360A_SPEAKER_AMP_PRESENT;
+		quirk |= SOF_SPEAKER_AMP_PRESENT;
+	} else
+		dev_dbg(dev, "No amplifier found\n");
+
+	if (soc_intel_is_jsl()) {
+		quirk |= SOF_RT5682_MCLK_EN |
+			 SOF_RT5682_MCLK_24MHZ |
+			 SOF_RT5682_NUM_HDMIDEV(3) |
+			 SOF_RT5682_SSP_CODEC(0);
+
+		if (quirk & SOF_SPEAKER_AMP_PRESENT)
+			quirk |= SOF_RT5682_SSP_AMP(1);
+	} else
+		dev_err(dev, "Unknown platform, quirk incomplete\n");
+
+	return quirk;
+}
+
 static int sof_audio_probe(struct platform_device *pdev)
 {
 	struct snd_soc_dai_link *dai_links;
@@ -768,6 +807,9 @@ static int sof_audio_probe(struct platform_device *pdev)
 	dmi_check_system(sof_rt5682_quirk_table);
 
 	mach = pdev->dev.platform_data;
+
+	if (sof_rt5682_quirk & SOF_RT5682_AUTO_DETECT)
+		sof_rt5682_quirk |= sof_audio_auto_detect(&pdev->dev);
 
 	/* A speaker amp might not be present when the quirk claims one is.
 	 * Detect this via whether the machine driver match includes quirk_data.
@@ -879,13 +921,8 @@ static const struct platform_device_id board_ids[] = {
 					SOF_RT5682_NUM_HDMIDEV(4)),
 	},
 	{
-		.name = "jsl_rt5682_rt1015",
-		.driver_data = (kernel_ulong_t)(SOF_RT5682_MCLK_EN |
-					SOF_RT5682_MCLK_24MHZ |
-					SOF_RT5682_SSP_CODEC(0) |
-					SOF_SPEAKER_AMP_PRESENT |
-					SOF_RT1015_SPEAKER_AMP_PRESENT |
-					SOF_RT5682_SSP_AMP(1)),
+		.name = "sof_rt5682_auto",
+		.driver_data = (kernel_ulong_t)(SOF_RT5682_AUTO_DETECT),
 	},
 	{
 		.name = "tgl_mx98373_rt5682",
@@ -897,15 +934,6 @@ static const struct platform_device_id board_ids[] = {
 					SOF_RT5682_NUM_HDMIDEV(4)),
 	},
 	{
-		.name = "jsl_rt5682_mx98360",
-		.driver_data = (kernel_ulong_t)(SOF_RT5682_MCLK_EN |
-					SOF_RT5682_MCLK_24MHZ |
-					SOF_RT5682_SSP_CODEC(0) |
-					SOF_SPEAKER_AMP_PRESENT |
-					SOF_MAX98360A_SPEAKER_AMP_PRESENT |
-					SOF_RT5682_SSP_AMP(1)),
-	},
-	{
 		.name = "tgl_rt1011_rt5682",
 		.driver_data = (kernel_ulong_t)(SOF_RT5682_MCLK_EN |
 					SOF_RT5682_SSP_CODEC(0) |
@@ -913,24 +941,6 @@ static const struct platform_device_id board_ids[] = {
 					SOF_RT1011_SPEAKER_AMP_PRESENT |
 					SOF_RT5682_SSP_AMP(1) |
 					SOF_RT5682_NUM_HDMIDEV(4)),
-	},
-	{
-		.name = "jsl_rt5682_rt1015p",
-		.driver_data = (kernel_ulong_t)(SOF_RT5682_MCLK_EN |
-					SOF_RT5682_MCLK_24MHZ |
-					SOF_RT5682_SSP_CODEC(0) |
-					SOF_SPEAKER_AMP_PRESENT |
-					SOF_RT1015P_SPEAKER_AMP_PRESENT |
-					SOF_RT5682_SSP_AMP(1)),
-	},
-	{
-		.name = "jsl_rt5682_rt1019",
-		.driver_data = (kernel_ulong_t)(SOF_RT5682_MCLK_EN |
-					SOF_RT5682_MCLK_24MHZ |
-					SOF_RT5682_SSP_CODEC(0) |
-					SOF_SPEAKER_AMP_PRESENT |
-					SOF_RT1019_SPEAKER_AMP_PRESENT |
-					SOF_RT5682_SSP_AMP(1)),
 	},
 	{ }
 };

@@ -193,6 +193,30 @@
       },
       "revId": "427218cdc33f5ffa1727de355ffd0951bf45ca1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a289b7c1_e2004c1d",
+        "filename": "drivers/rtc/rtc-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-25T18:27:32Z",
+      "side": 1,
+      "message": "Forgot to respond to this question: my weak opinion: if we\u0027re failing even after adjusting, that\u0027s *really* an error (bug in the driver; bug in the transport; etc.) and probably fine to log unconditionally (and potentially repeatedly, if we continue to fail with the same errors).\n\nThe other more common errors (like, \"alarm in the past\") error out silently above.",
+      "parentUuid": "96db80bd_6668ff72",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 55
+      },
+      "revId": "427218cdc33f5ffa1727de355ffd0951bf45ca1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

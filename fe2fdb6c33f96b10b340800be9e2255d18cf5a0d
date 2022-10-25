@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f21ef3_5a7347b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-25T18:22:54Z",
+      "side": 1,
+      "message": "in case you want to improve your upstream chances for this, you might point at other drivers that do similar things, like rtc-tps6586x.c. (There might be others.)",
+      "range": {
+        "startLine": 10,
+        "startChar": 66,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "fe2fdb6c33f96b10b340800be9e2255d18cf5a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccef8d0_e0e10ccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-25T18:22:54Z",
+      "side": 1,
+      "message": "LGTM, modulo the upstream/FROMLIST/debt-review sort of things ;)",
+      "revId": "fe2fdb6c33f96b10b340800be9e2255d18cf5a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47243acf_7728eb05",
+        "filename": "drivers/rtc/rtc-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-25T18:22:54Z",
+      "side": 1,
+      "message": "super nit: given the problems we have with figuring out the offsets that *are* supported (with no \"GET\" API for the EC), it might help to log \u0027alarm_offset\u0027 in here?",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 50
+      },
+      "revId": "fe2fdb6c33f96b10b340800be9e2255d18cf5a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

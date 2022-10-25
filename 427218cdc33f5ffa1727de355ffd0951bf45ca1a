@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bba0a7c_99b60b5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-10-25T18:22:54Z",
+      "side": 1,
+      "message": "Sounds like a plan.",
+      "parentUuid": "76a10700_28b60d8f",
+      "revId": "427218cdc33f5ffa1727de355ffd0951bf45ca1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50135e9f_73f9616c",

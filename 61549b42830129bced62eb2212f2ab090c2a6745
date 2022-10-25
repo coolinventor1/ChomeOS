@@ -46,6 +46,30 @@
       },
       "revId": "61549b42830129bced62eb2212f2ab090c2a6745",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb334fef_1b6271fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2022-10-25T00:03:54Z",
+      "side": 1,
+      "message": "Thanks for the clarification.  I\u0027d appreciate it being in the comment here and in following cls in this chain, if possible.",
+      "parentUuid": "98d76698_b889733a",
+      "range": {
+        "startLine": 24,
+        "startChar": 47,
+        "endLine": 24,
+        "endChar": 74
+      },
+      "revId": "61549b42830129bced62eb2212f2ab090c2a6745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

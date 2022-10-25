@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ccf2e6_920a30d9",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "40c3309b_b464fd27",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72062022_0f0f9441",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-24T11:54:26Z",
       "side": 1,
       "message": "nit: Some snippets of code such as this one are used multiple times throughout. Making it a function reduces repetition, and handles the problem having an unclear variable fmt1.\nConsidering that tdm_mode is fixed, and a read-only module_param, there may be even better ways to handle this.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 28
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62322e88_a975d176",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72062022_0f0f9441",
       "range": {
         "startLine": 164,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de18ef51_570b9bd8",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2496fa05_75b5ede9",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 61
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d8a4570_7fc857ed",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-10-24T11:54:26Z",
       "side": 1,
       "message": "No error handling.",
+      "range": {
+        "startLine": 223,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 20
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a631bb4a_2db6fe44",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "As we are using same machine driver for legacy and sof, This error check has no impact.  \n\nFor SOF we don\u0027t need this cpu_dai set.  So by not checking error code we can support for sof and legacy.",
+      "parentUuid": "2d8a4570_7fc857ed",
       "range": {
         "startLine": 223,
         "startChar": 1,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48101d8_5e176528",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "As we are using same machine driver for legacy and sof, This error check has no impact.  \n\nFor SOF we don\u0027t need this cpu_dai set.  So by not checking error code we can support for sof and legacy.",
+      "parentUuid": "6519e7b4_e74e7768",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 53
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46218bc9_d0d48054",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-10-24T11:54:26Z",
       "side": 1,
       "message": "It is unclear why there needs to be a separate variable fmt1, considering the operation done here can also be done by using fmt only, and local variable fmt1 isn\u0027t used anywhere else.\n\nEither modify the variable name for fmt1 to be more descriptive, or modify the code to not use it.",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 61
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8927810d_1bede945",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46218bc9_d0d48054",
       "range": {
         "startLine": 277,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e73854_e0dc64a1",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "As we are using same machine driver for legacy and sof, This error check has no impact.  \n\nFor SOF we don\u0027t need this cpu_dai set.  So by not checking error code we can support for sof and legacy.",
+      "parentUuid": "b8c41130_0bc20be9",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 33
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72820517_35404572",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-10-24T11:54:26Z",
       "side": 1,
       "message": "No error handling.",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 431,
+        "endChar": 51
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1180115c_225c751e",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "As we are using same machine driver for legacy and sof, This error check has no impact.  \n\nFor SOF we don\u0027t need this cpu_dai set.  So by not checking error code we can support for sof and legacy.",
+      "parentUuid": "72820517_35404572",
       "range": {
         "startLine": 431,
         "startChar": 0,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d88ee90_2e21bfa3",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f29d6a37_6e240481",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 453,
+        "endChar": 79
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8402750_6a0601f8",
@@ -221,6 +437,30 @@
       "writtenOn": "2022-10-24T11:54:26Z",
       "side": 1,
       "message": "No error handling.",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 56
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65f73b18_7f7ce296",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "As we are using same machine driver for legacy and sof, This error check has no impact.  \n\nFor SOF we don\u0027t need this cpu_dai set.  So by not checking error code we can support for sof and legacy.",
+      "parentUuid": "b8402750_6a0601f8",
       "range": {
         "startLine": 537,
         "startChar": 0,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2827ec63_6ce04325",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "As we are using same machine driver for legacy and sof, This error check has no impact.  \n\nFor SOF we don\u0027t need this cpu_dai set.  So by not checking error code we can support for sof and legacy.",
+      "parentUuid": "cca4a009_28989e91",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 51
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0271d26_b1994ed8",
@@ -267,6 +531,30 @@
       "writtenOn": "2022-10-24T11:54:26Z",
       "side": 1,
       "message": "It is unclear why there needs to be a separate variable fmt1, considering the operation done here can also be done by using fmt only, and local variable fmt1 isn\u0027t used anywhere else.\n\nEither modify the variable name for fmt1 to be more descriptive, or modify the code to not use it.",
+      "range": {
+        "startLine": 575,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 61
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc14007d_a9c10178",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0271d26_b1994ed8",
       "range": {
         "startLine": 575,
         "startChar": 0,
@@ -300,6 +588,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae03a1a5_d78dbbe6",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "As we are using same machine driver for legacy and sof, This error check has no impact.  \n\nFor SOF we don\u0027t need this cpu_dai set.  So by not checking error code we can support for sof and legacy.",
+      "parentUuid": "3decff57_cb780e14",
+      "range": {
+        "startLine": 628,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 56
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b72a114a_affd68c4",
@@ -323,6 +635,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "867967f5_6b9b9a66",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "As we are using same machine driver for legacy and sof, This error check has no impact.  \n\nFor SOF we don\u0027t need this cpu_dai set.  So by not checking error code we can support for sof and legacy.",
+      "parentUuid": "b72a114a_affd68c4",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 55
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4879f63b_dafa22bb",
@@ -336,6 +672,30 @@
       "writtenOn": "2022-10-24T11:54:26Z",
       "side": 1,
       "message": "No error handling.",
+      "range": {
+        "startLine": 653,
+        "startChar": 0,
+        "endLine": 653,
+        "endChar": 63
+      },
+      "revId": "c7f4b40eba931cc9d0c314c037e048061927ee0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035a3ce8_dbfb1417",
+        "filename": "sound/soc/amd/acp/acp-mach-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4879f63b_dafa22bb",
       "range": {
         "startLine": 653,
         "startChar": 0,

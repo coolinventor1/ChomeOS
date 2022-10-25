@@ -51,6 +51,41 @@
       "parentUuid": "3359bdfe_0c1963b9",
       "revId": "93ffd4b1de19d29a471893c7fa4b4c97b42958ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9890aa30_078fba94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-10-25T00:36:37Z",
+      "side": 1,
+      "message": "LGTM in combination with https://crrev.com/c/3977228\n\nThese two patches were picked to align with upstream, reverting them (like upstream does) just brings us back to a another state that seemed sane (at least from a trogdor/herobrine perspective).",
+      "parentUuid": "935be3b3_276d076a",
+      "revId": "93ffd4b1de19d29a471893c7fa4b4c97b42958ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb28069_96c95493",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-10-25T00:36:37Z",
+      "side": 1,
+      "message": "LGTM in c",
+      "revId": "93ffd4b1de19d29a471893c7fa4b4c97b42958ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

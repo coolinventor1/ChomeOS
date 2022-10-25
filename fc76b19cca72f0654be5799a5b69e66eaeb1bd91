@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ffedcd_45e77752",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-10-25T16:31:48Z",
+      "side": 1,
+      "message": "Forgot to mention. Thanks for doing this! I think this work item was long overdue and will definitely help with identifying many uncovered \"failure to suspend\" issues that we might have never noticed. (Assuming we are monitoring the \"kernel crashes\" induced by this).",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -253,6 +253,30 @@
       },
       "revId": "9cccea3fac53c7695c891c7c774e12cb31f68734",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c71ce54e_fd3e65de",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4692,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-10-25T07:06:09Z",
+      "side": 1,
+      "message": "\u003e Why memcg and nid are needed?",
+      "parentUuid": "08c61fff_5f49fa47",
+      "range": {
+        "startLine": 4692,
+        "startChar": 32,
+        "endLine": 4692,
+        "endChar": 37
+      },
+      "revId": "9cccea3fac53c7695c891c7c774e12cb31f68734",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

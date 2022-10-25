@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4f2cfa_3025a012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-10-25T07:52:03Z",
+      "side": 1,
+      "message": "Applying this patch would make the panel turned off thus losing the splash screen (screen with chrome logo on boot). Also no VT2",
+      "revId": "514fd9de2398d7cb133ca4e8ac0104671850fadc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

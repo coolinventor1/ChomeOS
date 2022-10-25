@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4a6e9f5b6590656291c457b1214d0b8839a38594",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d26b3d_f9143bd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-25T19:38:41Z",
+      "side": 1,
+      "message": "Another branch where we need to add mandatory validation of commit messages. On top of the missing tag, the patch description has nothing to do with the actual patch.",
+      "revId": "4a6e9f5b6590656291c457b1214d0b8839a38594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

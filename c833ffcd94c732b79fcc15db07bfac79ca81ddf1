@@ -22,6 +22,30 @@
       },
       "revId": "c833ffcd94c732b79fcc15db07bfac79ca81ddf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58efd301_6c5e7bc6",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4712,
+      "author": {
+        "id": 1537647
+      },
+      "writtenOn": "2022-10-25T16:07:03Z",
+      "side": 1,
+      "message": "Thanks for spotting the mistake. Fixed and tested with ARM device.",
+      "parentUuid": "2dddfc29_324c7779",
+      "range": {
+        "startLine": 4712,
+        "startChar": 0,
+        "endLine": 4712,
+        "endChar": 19
+      },
+      "revId": "c833ffcd94c732b79fcc15db07bfac79ca81ddf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

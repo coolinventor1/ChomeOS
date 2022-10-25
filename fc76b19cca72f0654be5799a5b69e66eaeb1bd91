@@ -141,6 +141,24 @@
       "parentUuid": "5e12b89d_edcb1aaa",
       "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961b7c59_ea0bce7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-10-25T23:01:27Z",
+      "side": 1,
+      "message": "\"Error writing to /sys/power/state\" is written by powerd_suspend, and we can easily change it or print it out on an error for /sys/kernel/debug/cros_ec/last_resume_result\n\nAlso, I don\u0027t want to combine kernel-suspend-warning and suspend-failure. I want both the remain separate. I just want S0ix entry failures to be classified completely under suspend-failure (and not under kernel-suspend-warning to avoid polluting those metrics).",
+      "parentUuid": "5e12b89d_edcb1aaa",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

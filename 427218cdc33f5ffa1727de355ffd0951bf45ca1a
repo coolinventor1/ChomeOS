@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a10700_28b60d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-25T17:32:08Z",
+      "side": 1,
+      "message": "I would like to proceed with this patch and then start a discussion with upstream about a more generic solution. If that is ok with you I\u0027ll submit this patch upstream and then apply FROMLIST:.",
+      "parentUuid": "9f69b5ee_bf42a618",
+      "revId": "427218cdc33f5ffa1727de355ffd0951bf45ca1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50135e9f_73f9616c",

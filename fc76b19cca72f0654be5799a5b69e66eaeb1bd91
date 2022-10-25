@@ -105,6 +105,24 @@
       "parentUuid": "0b64a917_9ce19fa5",
       "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e12b89d_edcb1aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-10-25T22:14:54Z",
+      "side": 1,
+      "message": "Take a look in `issue log(3#1).zip` in b/233973185. It\u0027s a real-world example of a failure to fully enter S0ix. We see the `CPU did not enter SLP_S0` warning, but the powerd log does not show `Error writing to /sys/power/state:`. Presumably the system did suspend, so this wasn\u0027t a \"real\" error - it just didn\u0027t suspend as deep as we would have liked.\n\nAt first sight, a `suspend-failure` is conceptually very different from a `kernel-suspend-warning`.\n\nBut imagine we did extend the `suspend-failure` detector to look for S0ix failures in syslog. Then, there is no `Error writing to /sys/power/state` anywhere in the log. What do we fill in for dev, errno, and step in the report? It feels conceptually different.\n\nSuggestion: what if we extend the `KernelParser` so it looks for any occurrence of \"CPU did not enter SLP_S0!!!\", warning or not? After all, it already does that to look for ath10k firmware errors. And then we can report this as a `kernel-suspend-warning`. Then there is no need to change the kernel at all.\n\nThoughts?",
+      "parentUuid": "549be4ed_223e338c",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

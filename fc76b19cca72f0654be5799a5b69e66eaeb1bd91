@@ -159,6 +159,24 @@
       "parentUuid": "5e12b89d_edcb1aaa",
       "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea7179d_8bafa1e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-10-25T23:10:37Z",
+      "side": 1,
+      "message": "\u003e Also, I don\u0027t want to combine kernel-suspend-warning and suspend-failure. I want both the remain separate. I just want S0ix entry failures to be classified completely under suspend-failure (and not under kernel-suspend-warning to avoid polluting those metrics).\n\nkernel-suspend-warning *is nothing* except S0ix failures. The kernel-suspend-warning was *specifically created* to handle s0ix failures. https://b.corp.google.com/issues/64278437",
+      "parentUuid": "961b7c59_ea0bce7f",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

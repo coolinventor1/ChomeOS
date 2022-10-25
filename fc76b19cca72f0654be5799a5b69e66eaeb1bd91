@@ -33,6 +33,24 @@
       "message": "I don\u0027t believe this is needed. We should be able to modify the existing suspend-failure detector to also look at the existing message as is, then report a properly formatted suspend failure. It\u0027s better to classify these as suspend-failures, since we collect more logs in these situations (suspend/resume is very noisy as far as logging goes).",
       "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d55f61_f4a7ad33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-10-25T20:40:38Z",
+      "side": 1,
+      "message": "It\u0027s my understanding that the existing anomaly detector will match only `WARN()` type warnings, i.e. those that contain `------------[ cut here ] ------------` and a full path. So that\u0027s why we must use `WARN()` here if we want crashlog to pick up on it. See here https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform2/crash-reporter/anomaly_detector.cc;l\u003d268",
+      "parentUuid": "ffd3bf34_e3e50945",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

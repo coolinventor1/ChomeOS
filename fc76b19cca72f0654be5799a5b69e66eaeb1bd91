@@ -87,6 +87,24 @@
       "parentUuid": "7a71c140_2938f912",
       "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "549be4ed_223e338c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-10-25T21:39:04Z",
+      "side": 1,
+      "message": "We can trigger on /sys/power/state and the EC error file in powerd_suspend.",
+      "parentUuid": "0b64a917_9ce19fa5",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

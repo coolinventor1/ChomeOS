@@ -123,6 +123,24 @@
       "parentUuid": "549be4ed_223e338c",
       "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6da1e9_712ba830",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-10-25T22:51:36Z",
+      "side": 1,
+      "message": "Let\u0027s see if I can formulate this a bit more coherently.\n\nYour idea of combining `kernel-suspend-warning` and `suspend-failure` definitely has merit. But the scope is much greater than a simple `kernel-suspend-warning` for kernel \u003e\u003d 4.19 - because there will need to be discussions about the form the unified crash report will take. I would like to invite you to consider this as a separate task, an improvement that you can take credit for, with a wider scope.\n\nIn the mean time, rajatja@ would like to have useable `kernel-suspend-warning`s for kernels \u003e\u003d 4.19. They don\u0027t have to be \"perfect\" at this point, just in line of what we already have for earlier kernel versions. We have two possibilities here:\n1. we go with the patch as-is, which requires an (upstream) kernel patch, OR\n2. we extend the anomaly detector to look for a `pr_warn()` from any of the various PMT and EC paths. If we do, we treat it identically to a `kernel-suspend-warning`. In this case, there is no need to patch the kernel.\n\nThis feels like a nice compromise. I look forward to your thoughts and suggestions.",
+      "parentUuid": "5e12b89d_edcb1aaa",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

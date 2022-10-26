@@ -297,6 +297,7 @@ static struct platform_driver int3403_driver = {
 	.driver = {
 		.name = "int3403 thermal",
 		.acpi_match_table = int3403_device_ids,
+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 	},
 };
 

@@ -213,6 +213,24 @@
       "parentUuid": "fe78d1c8_a162713f",
       "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca5cf6aa_39a14db6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-10-26T22:32:16Z",
+      "side": 1,
+      "message": "Ok, I think what needs to happen is rename kernel-suspend-warning to sleep-s0-entry-failure (or something, this can happen later) and double check that we don\u0027t double count failures between kernel-suspend-warning and suspend-failure (Sven, can you look into this?). I suspect that this is happening with kernel 4.14, and it can be addressed by changing the WARN in drivers/idle/intel_idle.c:check_slp_s0 to a pr_warn. This would mean sleep s0 entry failures are categorized under suspend-failure on Octopus (and any other 4.14 Intel systems, if any exist). We\u0027ll be getting rid of 4.14 when Octopus uprevs its kernel, but I\u0027m unsure when that will happen.\n\nSeparately, it would be nice to change dmesg to syslog (last 1000 lines, see suspend-failure) for kernel-suspend-warning and add the prior 50 lines of powerd.LATEST.",
+      "parentUuid": "6349d694_930a3fd3",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

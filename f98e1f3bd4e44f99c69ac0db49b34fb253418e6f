@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "849340d3_f9e07cb1",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4631,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-10-26T05:47:38Z",
+      "side": 1,
+      "message": "do you know for sure that `buf` has a zero character at this point?\nIf you\u0027re not sure, you\u0027ll want to add  `buf[0] \u003d 0` ...\nAnd then you can just set print_pos to zero;",
+      "range": {
+        "startLine": 4631,
+        "startChar": 1,
+        "endLine": 4631,
+        "endChar": 28
+      },
+      "revId": "f98e1f3bd4e44f99c69ac0db49b34fb253418e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a9b233_e9a838f5",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 4677,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-10-26T05:47:38Z",
+      "side": 1,
+      "message": "similar to my earlier comment: do you know that snprintf adds zeroes when it prints? if you\u0027re not sure, you may want to do a   `buf[print_pos] \u003d 0`, to add a final zero after all prints.  But be mindful that you must have print_pos \u003c PAGE_SIZE for this (or that would exceed the buffer size).",
+      "range": {
+        "startLine": 4677,
+        "startChar": 0,
+        "endLine": 4677,
+        "endChar": 1
+      },
+      "revId": "f98e1f3bd4e44f99c69ac0db49b34fb253418e6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

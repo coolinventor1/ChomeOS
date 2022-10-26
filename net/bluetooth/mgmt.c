@@ -8609,6 +8609,91 @@ static struct hci_dev *floss_get_hdev(u16 hci_id)
 	return hdev;
 }
 
+static int floss_get_sco_codec_capabilities_old(struct sock *sk,
+						struct hci_dev *hdev,
+						void *data, u16 data_len)
+{
+	struct mgmt_cp_get_codec_capabilities *cp = data;
+	struct mgmt_rp_get_codec_capabilities *rp;
+	int i, num_rp_codecs;
+	int err;
+	size_t total_size = sizeof(struct mgmt_rp_get_codec_capabilities);
+	bool wbs_supported = false;
+	u8 *ptr;
+	struct hci_dev *found_hdev;
+
+	found_hdev = floss_get_hdev(cp->hci_id);
+	if (found_hdev)
+		hdev = found_hdev;
+
+	// Make sure we have a valid hdev.
+	if (!hdev)
+		return -EINVAL;
+
+	wbs_supported = test_bit(HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED,
+				 &hdev->quirks);
+
+	if (MGMT_GET_SCO_CODEC_CAPABILITIES_SIZE + cp->num_codecs != data_len)
+		return -EINVAL;
+
+	// Determine total alloc size for supported codecs.
+	for (i = 0; i < cp->num_codecs; ++i) {
+		switch (cp->codecs[i]) {
+		case MGMT_SCO_CODEC_CVSD:
+			total_size += sizeof(struct mgmt_bt_codec);
+			break;
+		case MGMT_SCO_CODEC_MSBC_TRANSPARENT:
+			if (wbs_supported)
+				total_size += sizeof(struct mgmt_bt_codec);
+			break;
+		default:
+			bt_dev_dbg(hdev, "Unknown codec %d", cp->codecs[i]);
+			break;
+		}
+	}
+
+	rp = kzalloc(total_size, GFP_KERNEL);
+	if (!rp)
+		return -ENOMEM;
+
+	rp->hci_id = hdev->id;
+	rp->offload_capable = false;
+
+	// Copy codec information to return.
+	ptr = (u8 *)rp->codecs;
+	for (i = 0, num_rp_codecs = 0; i < cp->num_codecs; ++i) {
+		struct mgmt_bt_codec *rc = (struct mgmt_bt_codec *)ptr;
+
+		switch (cp->codecs[i]) {
+		case MGMT_SCO_CODEC_CVSD:
+			rc->codec = cp->codecs[i];
+			ptr += sizeof(*rc);
+			num_rp_codecs++;
+			break;
+		case MGMT_SCO_CODEC_MSBC_TRANSPARENT:
+			if (wbs_supported) {
+				rc->codec = cp->codecs[i];
+				rc->packet_size = hdev->wbs_pkt_len;
+				ptr += sizeof(*rc);
+				num_rp_codecs++;
+			}
+			break;
+		default:
+			break;
+		}
+	}
+
+	// Only return the number of codecs actually written
+	rp->num_codecs = num_rp_codecs;
+
+	err = mgmt_cmd_complete(sk, MGMT_INDEX_NONE,
+				MGMT_OP_GET_SCO_CODEC_CAPABILITIES_OLD,
+				MGMT_STATUS_SUCCESS, rp, total_size);
+	kfree(rp);
+
+	return err;
+}
+
 static int floss_get_sco_codec_capabilities(struct sock *sk,
 					    struct hci_dev *hdev,
 					    void *data, u16 data_len)
@@ -8734,6 +8819,45 @@ static int floss_notify_sco_connection_change(struct sock *sk,
 	}
 
 	return 0;
+}
+
+static int floss_get_vs_opcode_old(struct sock *sk, struct hci_dev *hdev,
+				   void *data, u16 data_len)
+{
+	struct mgmt_cp_get_vs_opcode *cp = data;
+	struct mgmt_rp_get_vs_opcode rp;
+	u16 hci_id;
+	u16 vendor_specification;
+	int err;
+	struct hci_dev *found_hdev;
+
+	hci_id = __le16_to_cpu(cp->hci_id);
+	vendor_specification = __le16_to_cpu(cp->vendor_specification);
+
+	found_hdev = floss_get_hdev(cp->hci_id);
+	if (found_hdev)
+		hdev = found_hdev;
+
+	// Make sure we have a valid hdev.
+	if (!hdev) {
+		BT_INFO("Cannot find hdev 0x%4.4x", hci_id);
+		return mgmt_cmd_status(sk, hci_id, MGMT_OP_GET_VS_OPCODE_OLD,
+				       MGMT_STATUS_INVALID_INDEX);
+	}
+	rp.hci_id = hdev->id;
+
+	switch (vendor_specification) {
+	case MGMT_VS_OPCODE_MSFT:
+		rp.opcode = hdev->msft_opcode;
+		break;
+	default:
+		rp.opcode = HCI_OP_NOP;
+	}
+
+	err = mgmt_cmd_complete(sk, MGMT_INDEX_NONE,
+				MGMT_OP_GET_VS_OPCODE_OLD,
+				MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
+	return err;
 }
 
 /* The user space provides the value of vendor_specification. For example,
@@ -8906,6 +9030,19 @@ static const struct hci_mgmt_handler mgmt_handlers[] = {
 	{ add_adv_patterns_monitor_rssi,
 				   MGMT_ADD_ADV_PATTERNS_MONITOR_RSSI_SIZE,
 						HCI_MGMT_VAR_LEN },
+
+	{ floss_get_sco_codec_capabilities_old,
+				   MGMT_GET_SCO_CODEC_CAPABILITIES_SIZE,
+						HCI_MGMT_NO_HDEV |
+						HCI_MGMT_UNTRUSTED |
+						HCI_MGMT_VAR_LEN },
+	{ floss_notify_sco_connection_change,
+				   MGMT_NOTIFY_SCO_CONNECTION_CHANGE_SIZE,
+						HCI_MGMT_NO_HDEV |
+						HCI_MGMT_UNTRUSTED },
+	{ floss_get_vs_opcode_old, MGMT_GET_VS_OPCODE_SIZE,
+						HCI_MGMT_NO_HDEV |
+						HCI_MGMT_UNTRUSTED },
 
 	/* CHROMIUM specific floss handlers start here.
 	 *

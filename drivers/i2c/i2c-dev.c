@@ -281,10 +281,17 @@ static noinline int i2cdev_ioctl_rdwr(struct i2c_client *client,
 		 * greater (for example to account for a checksum byte at
 		 * the end of the message.)
 		 */
+<<<<<<< HEAD   (10fddd BACKPORT: wifi: mac80211: fix MBSSID parsing use-after-free)
 		if (msgs[i].flags & I2C_M_RECV_LEN) {
 			if (!(msgs[i].flags & I2C_M_RD) ||
 			    msgs[i].len < 1 || msgs[i].buf[0] < 1 ||
 			    msgs[i].len < msgs[i].buf[0] +
+=======
+		if (rdwr_pa[i].flags & I2C_M_RECV_LEN) {
+			if (!(rdwr_pa[i].flags & I2C_M_RD) ||
+			    rdwr_pa[i].len < 1 || rdwr_pa[i].buf[0] < 1 ||
+			    rdwr_pa[i].len < rdwr_pa[i].buf[0] +
+>>>>>>> BRANCH (41f36d Linux 4.14.296)
 					     I2C_SMBUS_BLOCK_MAX) {
 				i++;
 				res = -EINVAL;

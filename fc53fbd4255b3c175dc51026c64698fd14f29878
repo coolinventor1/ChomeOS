@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3788fd_42882711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-10-26T09:48:39Z",
+      "side": 1,
+      "message": "Maybe more succinct this way\n\nwhile(mtk_nor_read_dma(sp, op) \u0026\u0026 retries--) \n{\n\tdev_err(sp-\u003edev, \"retry dma read again: %d\\n\", retries);\n\tmtk_nor_rmw(sp, MTK_NOR_REG_CG_DIS, 0, MTK_NOR_SFC_SW_RST);\n\tmb();\n\tmtk_nor_rmw(sp, MTK_NOR_REG_CG_DIS, MTK_NOR_SFC_SW_RST, 0);\n\tmb();\n\twritel(MTK_NOR_ENABLE_SF_CMD, sp-\u003ebase + MTK_NOR_REG_WP);\n\tmtk_nor_setup_bus(sp, op);\n\n}",
+      "revId": "fc53fbd4255b3c175dc51026c64698fd14f29878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

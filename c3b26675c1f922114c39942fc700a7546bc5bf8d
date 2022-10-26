@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b8a452_1f550194",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2022-10-26T08:28:40Z",
+      "side": 1,
+      "message": "Since there is more than one platform (even different architectures), and since there already is a kernel driver for *generic DMIC* support, I think that it would be a good idea to extend that one (sound/soc/codecs/dmic.c) to add DMIC MUX support, instead of duplicating this snippet of code on many machine sound card drivers.",
+      "revId": "c3b26675c1f922114c39942fc700a7546bc5bf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

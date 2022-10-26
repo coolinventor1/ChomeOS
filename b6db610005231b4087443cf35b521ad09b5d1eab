@@ -41,6 +41,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83053622_a9a04056",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-10-26T06:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b002c672_4a0c3434",
+      "range": {
+        "startLine": 584,
+        "startChar": 22,
+        "endLine": 584,
+        "endChar": 28
+      },
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e5dbd1_71ce9734",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-10-26T06:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b002c672_4a0c3434",
+      "range": {
+        "startLine": 584,
+        "startChar": 22,
+        "endLine": 584,
+        "endChar": 28
+      },
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a635501e_9bdeab2a",
@@ -88,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ab88ff_b66e25ac",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-10-26T06:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f9f2dc9_1a0ccfe4",
+      "range": {
+        "startLine": 816,
+        "startChar": 2,
+        "endLine": 816,
+        "endChar": 43
+      },
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afd2b6be_a8d9ac30",
@@ -101,6 +173,30 @@
       "writtenOn": "2022-10-05T23:11:08Z",
       "side": 1,
       "message": "Since this is Realtek specific, perhaps rename these to `RTL_*` and move near RTL code block?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbefd05e_3d7a8090",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-10-26T06:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd2b6be_a8d9ac30",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -146,6 +242,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97082851_085ec1e0",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-10-26T06:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b168e596_18b72655",
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0074b62_fec5b905",
@@ -163,6 +277,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2a7839_a4e4369e",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-10-26T06:07:18Z",
+      "side": 1,
+      "message": "Because this is vendor function for data-\u003erecv_event.\nThis part follows the position of other vendor functions (ex:btusb_recv_evt, btusb_recv_event_intel) at first. Thank you.",
+      "parentUuid": "f0074b62_fec5b905",
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc1e4f1b_704b6f4b",
@@ -176,6 +308,30 @@
       "writtenOn": "2022-10-05T07:27:47Z",
       "side": 1,
       "message": "Please declare as a constant",
+      "range": {
+        "startLine": 2272,
+        "startChar": 55,
+        "endLine": 2272,
+        "endChar": 59
+      },
+      "revId": "b6db610005231b4087443cf35b521ad09b5d1eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0331ca98_fe3a7cdd",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-10-26T06:07:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc1e4f1b_704b6f4b",
       "range": {
         "startLine": 2272,
         "startChar": 55,

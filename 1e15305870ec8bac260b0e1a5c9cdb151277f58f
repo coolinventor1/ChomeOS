@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a00b9be_1e236701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-10-26T15:18:36Z",
+      "side": 1,
+      "message": "@Ricky, there are still three CLs in this series not merge yet. Could you please help to review?\n\n@Keigo, you have to \"verified+1\" for all CLs. Build robot will not allow to merge if you don\u0027t verify the CL.",
+      "revId": "1e15305870ec8bac260b0e1a5c9cdb151277f58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

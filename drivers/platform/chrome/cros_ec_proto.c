@@ -748,7 +748,11 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev,
 	u8 event_type;
 	u32 host_event;
 	int ret;
+<<<<<<< HEAD   (efe543 FROMLIST: usb: typec: mux: Enter safe mode only when pins ne)
 	u32 ver_mask = 0;
+=======
+	u32 ver_mask;
+>>>>>>> BRANCH (a10a57 Linux 5.10.150)
 
 	/*
 	 * Default value for wake_event.

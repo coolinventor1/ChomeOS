@@ -35,8 +35,11 @@
 #include <linux/pci.h>
 #include <linux/pm_runtime.h>
 #include <drm/drm_crtc_helper.h>
+<<<<<<< HEAD   (efe543 FROMLIST: usb: typec: mux: Enter safe mode only when pins ne)
 #include <drm/drm_damage_helper.h>
 #include <drm/drm_drv.h>
+=======
+>>>>>>> BRANCH (a10a57 Linux 5.10.150)
 #include <drm/drm_edid.h>
 #include <drm/drm_gem_framebuffer_helper.h>
 #include <drm/drm_fb_helper.h>
@@ -492,12 +495,15 @@ bool amdgpu_display_ddc_probe(struct amdgpu_connector *amdgpu_connector,
 static const struct drm_framebuffer_funcs amdgpu_fb_funcs = {
 	.destroy = drm_gem_fb_destroy,
 	.create_handle = drm_gem_fb_create_handle,
+<<<<<<< HEAD   (efe543 FROMLIST: usb: typec: mux: Enter safe mode only when pins ne)
 };
 
 static const struct drm_framebuffer_funcs amdgpu_fb_funcs_atomic = {
 	.destroy = drm_gem_fb_destroy,
 	.create_handle = drm_gem_fb_create_handle,
 	.dirty = drm_atomic_helper_dirtyfb,
+=======
+>>>>>>> BRANCH (a10a57 Linux 5.10.150)
 };
 
 uint32_t amdgpu_display_supported_domains(struct amdgpu_device *adev,

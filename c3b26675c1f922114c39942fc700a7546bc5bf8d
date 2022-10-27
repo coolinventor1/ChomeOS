@@ -34,6 +34,24 @@
       "parentUuid": "37b8a452_1f550194",
       "revId": "c3b26675c1f922114c39942fc700a7546bc5bf8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8140cd7_b01fba22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-10-27T09:20:42Z",
+      "side": 1,
+      "message": "Based on your suggestion, I submitted 3 patches, please help to review, thanks\n ASoC: dmic: dt-bindings: modify machine bindings for two MICs case\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3985986\n CHROMIUM: arm64: dts: mt8186: Add dmic-gpios for selecting dmic\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3985987\n ASoC: dmic: Modify machine driver for 2mic\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3985988",
+      "parentUuid": "035b2484_370fcc34",
+      "revId": "c3b26675c1f922114c39942fc700a7546bc5bf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

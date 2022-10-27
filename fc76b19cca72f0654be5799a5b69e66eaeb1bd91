@@ -249,6 +249,24 @@
       "parentUuid": "ca5cf6aa_39a14db6",
       "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e01c83_48dc75ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2022-10-27T04:04:23Z",
+      "side": 1,
+      "message": "If we need to go through the approval process again, it would be worth doing that to make sure that process is changed. Renaming should not trigger a process like this.\n\nI\u0027m worried about double counting between suspend-failure and kernel-suspend-warning. This is actually double counting right now I believe. If octopus is actually moving to 5.15 soon, that is sufficient. BTW, do you know if the EC watchdog for S0ix works on Octopus on 5.15?\n\nThere are valuable messages in syslog, which have helped me before. I think that moving to it would be useful, and whether the log limit is 1000 or 5000, that\u0027s better than unlimited.\n\nI\u0027m fine with submitting this as is, but I would appreciate additional changes to go in to making the crash reports more useful. Renaming will inform those looking at crashmon that these are actual failures. Adding syslog, powerd.LATEST (and even cros ec log) will provide more context.\n\nAs another question, do you know if the pmc core or the EC wakes the system if we fail to enter S0ix? That was one of the critical issues we wanted to solve with prior implementations, since we\u0027d rather shutdown that burn excessive power on S0ix entry failure.",
+      "parentUuid": "66c3bd9c_2fa8a043",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

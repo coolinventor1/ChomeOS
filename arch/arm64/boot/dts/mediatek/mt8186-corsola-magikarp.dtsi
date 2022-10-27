@@ -9,3 +9,9 @@
 &sound {
 	dmic-gpios = <&pio 23 GPIO_ACTIVE_HIGH>;
 };
+
+&dmic_codec {
+	pinctrl-names = "default";
+	pinctrl-0 = <&aud_gpio_dmic_sec>;
+	dmic-gpios = <&pio 23 GPIO_ACTIVE_HIGH>;
+};

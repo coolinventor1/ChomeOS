@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "299417f8_50597289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-27T17:25:19Z",
+      "side": 1,
+      "message": "- 5 patches that landed together upstream. We have all 5.\n- All Sean-bot fixes are part of this larger set of picks.\n- We want these patches.\n- No obvious missing dependencies.\n- BACKPORT looks correct and final results seems to match upstream. Undoing the stable pick, the two patches pick cleanly and then we can pick the upstream version of the stable pick cleanly and get a matching result.",
+      "revId": "0a223d2301b10bc3d848a51c6c0eadbd09e62c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

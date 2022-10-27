@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8553a5c_5aa82f55",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1680,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-27T21:55:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cd3e72ca_d7d9ba18",
+      "range": {
+        "startLine": 1680,
+        "startChar": 12,
+        "endLine": 1680,
+        "endChar": 32
+      },
+      "revId": "a1cd120419669d82a45f07928f7631504490104a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b56f3de8_cb047771",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "null check is not required",
       "parentUuid": "b56f3de8_cb047771",
+      "range": {
+        "startLine": 2339,
+        "startChar": 0,
+        "endLine": 2342,
+        "endChar": 34
+      },
+      "revId": "a1cd120419669d82a45f07928f7631504490104a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48afec3_26a747e7",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2342,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-27T21:55:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3772df27_df76e9e8",
       "range": {
         "startLine": 2339,
         "startChar": 0,

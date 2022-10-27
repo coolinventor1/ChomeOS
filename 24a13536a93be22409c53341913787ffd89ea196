@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9a89442_3cb512e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-27T22:35:13Z",
+      "side": 1,
+      "message": "Please include BUG and TEST tag in both the CLs",
+      "revId": "24a13536a93be22409c53341913787ffd89ea196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21489dd0_f2261c4a",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 7

@@ -285,6 +285,24 @@
       "parentUuid": "a6e01c83_48dc75ce",
       "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e951410a_d3bd70e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2022-10-27T21:06:28Z",
+      "side": 1,
+      "message": "\u003e \u003e As another question, do you know if the pmc core or the EC wakes the system if we fail to enter S0ix? That was one of the critical issues we wanted to solve with prior implementations, since we\u0027d rather shutdown that burn excessive power on S0ix entry failure.\n\u003e \n\u003e Not sure. Rajat and I will be discussing a new cooperation with Intel on that front today.\n\nYes, the EC wakes up the system if it fails to enter S0ix. That is what the WARN_ONCE in cros_ec driver is about (and that is what I think is ideal to turn into WARN). Please see go/cros-ec-s0ix-fail-detect",
+      "parentUuid": "7ff579f7_2e76d126",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

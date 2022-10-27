@@ -375,11 +375,11 @@ static int mtk_nor_dma_exec(struct mtk_nor *sp, u32 from, unsigned int length,
 
 	mtk_nor_rmw(sp, MTK_NOR_REG_DMA_CTL, MTK_NOR_DMA_START, 0);
 
-	delay = CLK_TO_US(sp, (length + 5) * BITS_PER_BYTE);
+	delay = CLK_TO_US(sp, (length + 5) * BITS_PER_BYTE) * 40;
 
 	if (sp->has_irq) {
 		if (!wait_for_completion_timeout(&sp->op_done,
-						 (delay + 1) * 100))
+						 msecs_to_jiffies(max_t(size_t, delay/1000, 10))))
 			ret = -ETIMEDOUT;
 	} else {
 		ret = readl_poll_timeout(sp->base + MTK_NOR_REG_DMA_CTL, reg,

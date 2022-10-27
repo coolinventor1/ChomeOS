@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b040823b_d213df18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-27T17:26:33Z",
+      "side": 1,
+      "message": "- 9 patches upstream; patch #1 (PHY) came through stable tee; patch #4 (UAF) came through stable tree; plus 1 \"Fix\".\n- All Sean-bot fixes are part of this larger set of picks.\n- We want these patches.\n- No obvious missing dependencies.",
+      "revId": "b6bf19e68d6d6a6da28b9f0592a7339543cec299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

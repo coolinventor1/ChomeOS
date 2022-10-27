@@ -118,6 +118,7 @@ static int cros_ec_pd_sysfs_remove(struct platform_device *pd)
 static struct platform_driver cros_ec_pd_sysfs_driver = {
 	.driver = {
 		.name = DRV_NAME,
+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 	},
 	.probe = cros_ec_pd_sysfs_probe,
 	.remove = cros_ec_pd_sysfs_remove,

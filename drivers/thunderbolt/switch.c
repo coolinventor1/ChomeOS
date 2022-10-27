@@ -2683,6 +2683,7 @@ void tb_switch_unconfigure_link(struct tb_switch *sw)
 		tb_lc_unconfigure_port(down);
 }
 
+<<<<<<< HEAD   (efe543 FROMLIST: usb: typec: mux: Enter safe mode only when pins ne)
 static void tb_switch_credits_init(struct tb_switch *sw)
 {
 	if (tb_switch_is_icm(sw))
@@ -2691,6 +2692,26 @@ static void tb_switch_credits_init(struct tb_switch *sw)
 		return;
 	if (usb4_switch_credits_init(sw))
 		tb_sw_info(sw, "failed to determine preferred buffer allocation, using defaults\n");
+=======
+static int tb_switch_port_hotplug_enable(struct tb_switch *sw)
+{
+	struct tb_port *port;
+
+	if (tb_switch_is_icm(sw))
+		return 0;
+
+	tb_switch_for_each_port(sw, port) {
+		int res;
+
+		if (!port->cap_usb4)
+			continue;
+
+		res = usb4_port_hotplug_enable(port);
+		if (res)
+			return res;
+	}
+	return 0;
+>>>>>>> BRANCH (757839 CHROMIUM: Revert "drm: fix drm_mipi_dbi build errors")
 }
 
 /**
@@ -2763,6 +2784,10 @@ int tb_switch_add(struct tb_switch *sw)
 		if (ret)
 			return ret;
 	}
+
+	ret = tb_switch_port_hotplug_enable(sw);
+	if (ret)
+		return ret;
 
 	ret = device_add(&sw->dev);
 	if (ret) {

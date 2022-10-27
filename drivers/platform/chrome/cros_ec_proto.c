@@ -748,7 +748,11 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev,
 	u8 event_type;
 	u32 host_event;
 	int ret;
+<<<<<<< HEAD   (efe543 FROMLIST: usb: typec: mux: Enter safe mode only when pins ne)
 	u32 ver_mask = 0;
+=======
+	u32 ver_mask;
+>>>>>>> BRANCH (757839 CHROMIUM: Revert "drm: fix drm_mipi_dbi build errors")
 
 	/*
 	 * Default value for wake_event.

@@ -231,6 +231,24 @@
       "parentUuid": "6349d694_930a3fd3",
       "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c3bd9c_2fa8a043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-10-27T01:02:27Z",
+      "side": 1,
+      "message": "\u003e rename kernel-suspend-warning to sleep-s0-entry-failure (or something, this can happen later)\n\nLet\u0027s be careful here. I hear from Rajat that we had to fight tooth and nail to get the full kernel log (`dmesg`) on `kernel-suspend-warning` type crashlogs. There were all kinds of log-volume and privacy hurdles to overcome. Would the rename effort mean we would have to go through this Approval process again?\n\n\u003e kernel 4.14\n\nI hear that Octopus will up-rev to 5.15 on M110 timeframe (next month?), so after that, no Intel 4.14 kernels will remain. I believe we can disregard the 4.14 case.\n\n\u003e check that we don\u0027t double count failures\n\nI\u0027m not sure if double-counting is an issue here. I believe that all three warnings (pmc S0ix fail, EC S0ix fail, /sys/power/state fail) can and do happen independently of each other, and each provides valuable data in its own right.\n\nFor the Platform Enablement Team, it\u0027s **critically important** that we get crashlogs, and full kernel logs, for the following cases:\na) failure to enter S0ix (kernel warning from intel pmc)\nb) EC - failure to transition to S0ix (kernel warning from cros_ec)\nBoth warnings can happen independently of each other, and both provide valuable debugging information.\n\nCase (a) currently doesn\u0027t happen for kernels \u003e\u003d 4.19. Case (b) is mis-configured as a `kernel-warning` so not enough kernel logs are sent in the crashlog. We need crashlog data to monitor and debug S0ix failures on all our platforms. Currently we have no S0ix crashlogs at all for Brya, Skolas, Rex !\n\n\u003e Separately, it would be nice to change dmesg to syslog (last 1000 lines, see suspend-failure) for kernel-suspend-warning and add the prior 50 lines of powerd.LATEST.\n\nA successful suspend attempt is about ~1500 lines of dmesg on my skolas. A failed attempt might be even more (the spew from the PMC core that we really are after). If we change the collection into a syslog, it\u0027ll be even longer. Further, note that the conditions that lead to S0ix failure (driver errors etc.) might be further upstream than that. So 1000 lines just isn\u0027t enough for debugging the S0ix failures. That is the reason we requested for full dmesg logs in the older bug.\n\nIn conclusion, Platform Enablement requires a solution that 1) can happen very quickly, 2) allows us to detect S0ix issues in crashmon, 3) includes full kernel logs in S0ix failure crashlogs, and 4) does not require us to go though an Approval process again.\n\nI believe that crrev/c/3978149 satisfies these conditions, subject to successful code review. It simply extends the current crashlog approach to newer kernels. We need this data now, and cannot afford to wait, even if the current approach is sub-optimal.\n\nWe welcome and value your suggestions, ideas and improvements. We just ask that you submit them as a follow-up CL, so that Platform Enablement can be unblocked.",
+      "parentUuid": "ca5cf6aa_39a14db6",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab65aca6_93042052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-27T17:24:36Z",
+      "side": 1,
+      "message": "- Confirmed that this reverts the set of stuff we had before other than the dts patch. The dts patch landed FROMLIST and patch-id matches what landed upstream.",
+      "revId": "3c28a74efbdc53ab89f703f51bd43b2e7b334c36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

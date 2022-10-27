@@ -688,6 +688,7 @@ static struct i2c_driver cr50_i2c_driver = {
 		.pm = &cr50_i2c_pm,
 		.acpi_match_table = ACPI_PTR(cr50_i2c_acpi_id),
 		.of_match_table = of_match_ptr(of_cr50_i2c_match),
+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 	},
 };
 

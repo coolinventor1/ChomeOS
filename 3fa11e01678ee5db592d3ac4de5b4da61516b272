@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d281ec48_1114c3db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-27T17:25:41Z",
+      "side": 1,
+      "message": "- 5 patches that landed together upstream. We have all 5.\n- All Sean-bot fixes are part of this larger set of picks.\n- We want these patches.\n- No obvious missing dependencies.",
+      "revId": "3fa11e01678ee5db592d3ac4de5b4da61516b272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -530,6 +530,7 @@ static struct platform_driver extcon_cros_ec_driver = {
 		.name  = "extcon-usbc-cros-ec",
 		.of_match_table = of_match_ptr(extcon_cros_ec_of_match),
 		.pm = DEV_PM_OPS,
+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 	},
 	.remove  = extcon_cros_ec_remove,
 	.probe   = extcon_cros_ec_probe,

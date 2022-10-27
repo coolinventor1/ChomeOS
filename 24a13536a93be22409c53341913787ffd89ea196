@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21489dd0_f2261c4a",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-27T21:55:22Z",
+      "side": 1,
+      "message": "nit:extra white space here and the line above",
+      "range": {
+        "startLine": 1059,
+        "startChar": 30,
+        "endLine": 1059,
+        "endChar": 31
+      },
+      "revId": "24a13536a93be22409c53341913787ffd89ea196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a254754b_de841a8d",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-27T21:55:22Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1128,
+        "startChar": 30,
+        "endLine": 1128,
+        "endChar": 31
+      },
+      "revId": "24a13536a93be22409c53341913787ffd89ea196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3b7dd5_b28b28d4",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-10-27T21:55:22Z",
+      "side": 1,
+      "message": "nit: fix indentation",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1139,
+        "endChar": 35
+      },
+      "revId": "24a13536a93be22409c53341913787ffd89ea196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

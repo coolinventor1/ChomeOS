@@ -267,6 +267,24 @@
       "parentUuid": "66c3bd9c_2fa8a043",
       "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff579f7_2e76d126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-10-27T14:08:40Z",
+      "side": 1,
+      "message": "\u003e I\u0027m fine with submitting this as is\n\nSounds great. I will strike the iron while it\u0027s hot, and try to get this in ASAP. Feel free to provide your CR+1/2.\n\n\u003e I\u0027m worried about double counting between suspend-failure and kernel-suspend-warning. This is actually double counting right now I believe.\n\nRajat and I are not aware of any double counting, as kernel-suspend-warning and suspend-failure may happen independently of each other. They indicate different types of (admittedly interrelated) failures. If you think this might be a problem, can you open a tracking issue to investigate?\n\n\u003e I would appreciate additional changes to go in to making the crash reports more useful\n\nCan you open a tracking issue please? Platform Enablement and Power will also discuss later about Regression Monitoring, which Power should own. If you need changes to make regression monitoring more effective, we welcome those and will do our best to help.\n\n\u003e \n\u003e As another question, do you know if the pmc core or the EC wakes the system if we fail to enter S0ix? That was one of the critical issues we wanted to solve with prior implementations, since we\u0027d rather shutdown that burn excessive power on S0ix entry failure.\n\nNot sure. Rajat and I will be discussing a new cooperation with Intel on that front today.",
+      "parentUuid": "a6e01c83_48dc75ce",
+      "revId": "fc76b19cca72f0654be5799a5b69e66eaeb1bd91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

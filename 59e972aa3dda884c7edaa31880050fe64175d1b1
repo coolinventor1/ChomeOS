@@ -16,6 +16,40 @@
       "message": "Why CHROMIUM: ? Is that a consequence of the other non-upstream patches, or is there some other reason ?",
       "revId": "59e972aa3dda884c7edaa31880050fe64175d1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80436a8b_61b51ecc",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-28T18:05:42Z",
+      "side": 1,
+      "message": "If I recall correctly, there was a reason to check this under the lock since otherwise the device can become unregistered while waiting for the lock.",
+      "revId": "59e972aa3dda884c7edaa31880050fe64175d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2ca173_07a556f4",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-28T18:05:42Z",
+      "side": 1,
+      "message": "Personally I don\u0027t like this way of error handling. I think it adds more complexity to the code and makes it more difficult to understand. The real functional change in this code (moving the call video_is_registered() out of the lock) is drowned by this really unrelated change.",
+      "revId": "59e972aa3dda884c7edaa31880050fe64175d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

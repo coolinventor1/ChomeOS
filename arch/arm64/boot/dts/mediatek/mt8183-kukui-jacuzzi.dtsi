@@ -6,6 +6,7 @@
 #include "mt8183-kukui.dtsi"
 
 / {
+/*
 	panel: panel {
 		compatible = "auo,b116xw03";
 		power-supply = <&pp3300_panel>;
@@ -17,7 +18,7 @@
 			};
 		};
 	};
-
+*/
 	pp1200_mipibrdg: pp1200-mipibrdg {
 		compatible = "regulator-fixed";
 		regulator-name = "pp1200_mipibrdg";
@@ -51,7 +52,6 @@
 		pinctrl-0 = <&pp3300_panel_pins>;
 
 		enable-active-high;
-		regulator-boot-on;
 
 		gpio = <&pio 35 GPIO_ACTIVE_HIGH>;
 	};
@@ -181,6 +181,20 @@
 
 			anx7625_out: endpoint {
 				remote-endpoint = <&panel_in>;
+			};
+
+	        aux-bus {
+                        panel: panel {
+                               compatible = "auo,b116xw03";
+                               power-supply = <&pp3300_panel>;
+                               backlight = <&backlight_lcd0>;
+
+                               port {
+                                       panel_in: endpoint {
+                                               remote-endpoint = <&anx7625_out>;
+                                       };
+                               };
+		           
 			};
 		};
 	};

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e43b65f_bae449ea",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-10-28T09:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4627c3cc_469d3dd5",
+      "range": {
+        "startLine": 672,
+        "startChar": 36,
+        "endLine": 672,
+        "endChar": 37
+      },
+      "revId": "40a3185f6bb2c5cddd3bfda2ca68c77c6f3326ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f6b882e_43950908",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-28T06:41:10Z",
       "side": 1,
       "message": "is this realtek specific? If yes please prefix with RTK_",
+      "range": {
+        "startLine": 676,
+        "startChar": 8,
+        "endLine": 676,
+        "endChar": 38
+      },
+      "revId": "40a3185f6bb2c5cddd3bfda2ca68c77c6f3326ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ce1056_0b46e4b9",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2022-10-28T09:54:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f6b882e_43950908",
       "range": {
         "startLine": 676,
         "startChar": 8,

@@ -3596,6 +3596,9 @@ static bool ieee80211_xmit_fast(struct ieee80211_sub_if_data *sdata,
 		}
 	}
 
+	if (skb->data[43] == 0x01 && skb->data[54] == 0x08)
+		printk("tx icmp req seq: %02x%02x in %s", skb->data[60], skb->data[61], __func__);
+
 	if (ieee80211_queue_skb(local, sdata, sta, skb))
 		return true;
 

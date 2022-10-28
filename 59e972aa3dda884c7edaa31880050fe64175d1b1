@@ -86,6 +86,24 @@
       "parentUuid": "1d2ca173_07a556f4",
       "revId": "59e972aa3dda884c7edaa31880050fe64175d1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0264cdac_4f3d8d6f",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-28T19:01:14Z",
+      "side": 1,
+      "message": "You are proving my point :-). If the check is redundant now (because of uvc_pm_get() ?) maybe it is not needed at all anymore. Just wondering. I am quite sure that this was one of the problems I was struggling with (asynchronous deregistration because the camera was disconnected while an ioctl was pending).",
+      "parentUuid": "9554f77b_04cd22d1",
+      "revId": "59e972aa3dda884c7edaa31880050fe64175d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

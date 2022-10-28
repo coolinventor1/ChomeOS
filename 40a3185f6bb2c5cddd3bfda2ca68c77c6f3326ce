@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6c20ab_b3c20d0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-28T06:41:10Z",
+      "side": 1,
+      "message": "Hi Hilda, this LGTM, thanks!\nJust a few small comments.\n\nHi Manish, what\u0027s the status of devcoredump? Can we merge this CL?",
+      "revId": "40a3185f6bb2c5cddd3bfda2ca68c77c6f3326ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4627c3cc_469d3dd5",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-28T06:41:10Z",
+      "side": 1,
+      "message": "nit: please align",
+      "range": {
+        "startLine": 672,
+        "startChar": 36,
+        "endLine": 672,
+        "endChar": 37
+      },
+      "revId": "40a3185f6bb2c5cddd3bfda2ca68c77c6f3326ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6b882e_43950908",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-28T06:41:10Z",
+      "side": 1,
+      "message": "is this realtek specific? If yes please prefix with RTK_",
+      "range": {
+        "startLine": 676,
+        "startChar": 8,
+        "endLine": 676,
+        "endChar": 38
+      },
+      "revId": "40a3185f6bb2c5cddd3bfda2ca68c77c6f3326ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

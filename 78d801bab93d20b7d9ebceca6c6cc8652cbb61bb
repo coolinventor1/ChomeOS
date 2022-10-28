@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2b604b_abaeb65c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377281
+      },
+      "writtenOn": "2022-10-28T04:59:03Z",
+      "side": 1,
+      "message": "The change added in the file include/net/mac80211.h is missing in this commit,\nPlease refer this vento CL for reference: https://eureka-partner-review.googlesource.com/c/synaptics/kernel/valens/+/245486/2/include/net/mac80211.h",
+      "revId": "78d801bab93d20b7d9ebceca6c6cc8652cbb61bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

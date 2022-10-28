@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64fa3b25_7b38591a",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1530107
+      },
+      "writtenOn": "2022-10-28T10:18:25Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "7d9346cf_4267ce52",
+      "revId": "1dd2c8c2442187d05e8853182c2d163762c20273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7e422af_fdff76b8",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 6

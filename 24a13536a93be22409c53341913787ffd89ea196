@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d00a6ac8_7ea6fbf8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1530107
+      },
+      "writtenOn": "2022-10-28T10:18:25Z",
+      "side": 1,
+      "message": "BUG \u0026 Test tag included",
+      "parentUuid": "c9a89442_3cb512e5",
+      "revId": "24a13536a93be22409c53341913787ffd89ea196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21489dd0_f2261c4a",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 7
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-27T21:55:22Z",
       "side": 1,
       "message": "nit:extra white space here and the line above",
+      "range": {
+        "startLine": 1059,
+        "startChar": 30,
+        "endLine": 1059,
+        "endChar": 31
+      },
+      "revId": "24a13536a93be22409c53341913787ffd89ea196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da04e04d_43b0a20b",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1059,
+      "author": {
+        "id": 1530107
+      },
+      "writtenOn": "2022-10-28T10:18:25Z",
+      "side": 1,
+      "message": "removed extra white spaces",
+      "parentUuid": "21489dd0_f2261c4a",
       "range": {
         "startLine": 1059,
         "startChar": 30,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6dde191_e523b560",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1530107
+      },
+      "writtenOn": "2022-10-28T10:18:25Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "a254754b_de841a8d",
+      "range": {
+        "startLine": 1128,
+        "startChar": 30,
+        "endLine": 1128,
+        "endChar": 31
+      },
+      "revId": "24a13536a93be22409c53341913787ffd89ea196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e3b7dd5_b28b28d4",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 7
@@ -77,6 +143,30 @@
       "writtenOn": "2022-10-27T21:55:22Z",
       "side": 1,
       "message": "nit: fix indentation",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1139,
+        "endChar": 35
+      },
+      "revId": "24a13536a93be22409c53341913787ffd89ea196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fccc9b1_39ebfa89",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1530107
+      },
+      "writtenOn": "2022-10-28T10:18:25Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "7e3b7dd5_b28b28d4",
       "range": {
         "startLine": 1137,
         "startChar": 0,

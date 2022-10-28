@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c38fc48_2f9a7cb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-28T17:59:36Z",
+      "side": 1,
+      "message": "Why CHROMIUM: ? Is that a consequence of the other non-upstream patches, or is there some other reason ?",
+      "revId": "59e972aa3dda884c7edaa31880050fe64175d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ead20f1_6a464437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-28T18:10:23Z",
+      "side": 1,
+      "message": "It is due to our downstream patches for disconnect + granular pm.",
+      "parentUuid": "8c38fc48_2f9a7cb3",
+      "revId": "59e972aa3dda884c7edaa31880050fe64175d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80436a8b_61b51ecc",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-10-28T18:05:42Z",
       "side": 1,
       "message": "Personally I don\u0027t like this way of error handling. I think it adds more complexity to the code and makes it more difficult to understand. The real functional change in this code (moving the call video_is_registered() out of the lock) is drowned by this really unrelated change.",
+      "revId": "59e972aa3dda884c7edaa31880050fe64175d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9554f77b_04cd22d1",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-28T18:10:23Z",
+      "side": 1,
+      "message": "Actually, the functional change is to move uvc_pm_put and uvc_pm_get out of the stream-\u003emutex. I can move video_is_registerd inside of the lock again. I thought it was redundat.",
+      "parentUuid": "1d2ca173_07a556f4",
       "revId": "59e972aa3dda884c7edaa31880050fe64175d1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

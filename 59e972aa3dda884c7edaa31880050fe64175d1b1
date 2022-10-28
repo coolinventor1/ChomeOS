@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2150e88d_93ac0e4e",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-28T19:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80436a8b_61b51ecc",
+      "revId": "59e972aa3dda884c7edaa31880050fe64175d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d2ca173_07a556f4",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "I wish it is redundant :). But I wont say that it is until Max has a good way to repro the issue. b/254582553\n\nNow what we have to fix is the lock inversion, because we are getting real crashes  b/255784410",
       "parentUuid": "0264cdac_4f3d8d6f",
+      "revId": "59e972aa3dda884c7edaa31880050fe64175d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3b4c9a_94f0ed94",
+        "filename": "drivers/media/usb/uvc/uvc_v4l2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-28T19:22:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38ab3c11_2a45ed3c",
       "revId": "59e972aa3dda884c7edaa31880050fe64175d1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

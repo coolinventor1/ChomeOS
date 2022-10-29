@@ -490,5 +490,4 @@ source "drivers/misc/habanalabs/Kconfig"
 source "drivers/misc/uacce/Kconfig"
 source "drivers/misc/pvpanic/Kconfig"
 source "drivers/misc/throttler/Kconfig"
-source "drivers/misc/mediatek/Kconfig"
 endmenu

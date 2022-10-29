@@ -41,6 +41,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ca56b3_88baae9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-29T00:33:12Z",
+      "side": 1,
+      "message": "I decided to go with this patch and then try to convince upstream maintainers to accept the more comprehensive solution.",
+      "revId": "fe2fdb6c33f96b10b340800be9e2255d18cf5a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47243acf_7728eb05",

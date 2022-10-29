@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9b7aa0_470fd7c0",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8915,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-29T00:14:24Z",
+      "side": 1,
+      "message": "Should use MGMT_OP_GET_SCO_CODEC_CAPABILITIES as index. Given that this generates a huge empty array, are you sure you want to use such a huge offset (instead of, say, 0x100) ?",
+      "revId": "781fa907f27ba1051cf9627add372535c41f2c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

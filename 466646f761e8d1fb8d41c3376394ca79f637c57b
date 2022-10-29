@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd88cca2_cfb0d4ae",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8612,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-29T00:21:46Z",
+      "side": 1,
+      "message": "Instead of copying almost the entire code, I would suggest to create a shim function which passes the opcode as parameter. Something like\n\nstatic int __floss_get_sco_codec_capabilities(struct sock *sk, struct hci_dev *hdev, void *data, u16 data_len, int opcode)\n{\n    ...\n    err \u003d mgmt_cmd_complete(sk, MGMT_INDEX_NONE, opcode,\n\t\t\t\tMGMT_STATUS_SUCCESS, rp, total_size);\n    ...\n}\n\nand \n\nstatic int floss_get_sco_codec_capabilities_old(struct sock *sk, ...)\n{\n        return __floss_get_sco_codec_capabilities(..., \n                   MGMT_OP_GET_SCO_CODEC_CAPABILITIES_OLD);\n}\n\nand\n\nstatic int floss_get_sco_codec_capabilities(struct sock *sk, ...)\n{\n        return __floss_get_sco_codec_capabilities(..., \n                   MGMT_OP_GET_SCO_CODEC_CAPABILITIES);\n}",
+      "revId": "466646f761e8d1fb8d41c3376394ca79f637c57b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

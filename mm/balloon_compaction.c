@@ -12,7 +12,7 @@
 #include <linux/balloon_compaction.h>
 
 static void balloon_page_enqueue_one(struct balloon_dev_info *b_dev_info,
-				     struct page *page, unsigned int order, bool from_inflate)
+				     struct page *page, unsigned int order, bool is_split_requeue)
 {
 	/*
 	 * Block others from accessing the 'page' when we get around to
@@ -23,24 +23,24 @@ static void balloon_page_enqueue_one(struct balloon_dev_info *b_dev_info,
 	BUG_ON(!trylock_page(page));
 	balloon_page_insert(b_dev_info, page, order);
 	unlock_page(page);
-	if (from_inflate) {
+
+	if (!is_split_requeue)
 		__count_vm_event(BALLOON_INFLATE);
-	}
 }
 
-struct page* balloon_page_dequeue_one(struct balloon_dev_info *b_dev_info,
+static struct page *balloon_page_dequeue_one(struct balloon_dev_info *b_dev_info,
 				 unsigned int order)
 {
 		struct page *page = NULL, *removed_page = NULL, *tmp;
+
 		list_for_each_entry_safe(page, tmp, &b_dev_info->pages_lists[order], lru) {
 			/*
 			 * Block others from accessing the 'page' while we get around to
 			 * establishing additional references and preparing the 'page'
 			 * to be released by the balloon driver.
 			 */
-			if (!trylock_page(page)) {
+			if (!trylock_page(page))
 				continue;
-			}
 
 			if (IS_ENABLED(CONFIG_BALLOON_COMPACTION) &&
 			    PageIsolated(page)) {
@@ -56,14 +56,14 @@ struct page* balloon_page_dequeue_one(struct balloon_dev_info *b_dev_info,
 		return removed_page;
 }
 
-void balloon_split_high_order_page(struct balloon_dev_info *b_dev_info) {
+static void balloon_split_high_order_page(struct balloon_dev_info *b_dev_info)
+{
 	struct page *page = NULL;
 	unsigned int order, i;
 
 	for (order = 1; order < BALLOON_MAX_ORDER; order++) {
-		if (list_empty(&b_dev_info->pages_lists[order])) {
+		if (list_empty(&b_dev_info->pages_lists[order]))
 			continue;
-		}
 		page = balloon_page_dequeue_one(b_dev_info, order);
 
 		if (page)
@@ -75,9 +75,8 @@ void balloon_split_high_order_page(struct balloon_dev_info *b_dev_info) {
 
 	unlock_page(page);
 	split_page(page, order);
-	for (i = 0; i < (1<<order); i++) {
+	for (i = 0; i < (1<<order); i++)
 		balloon_page_enqueue_one(b_dev_info, nth_page(page, i), 0, false);
-	}
 }
 
 /**
@@ -135,9 +134,8 @@ size_t balloon_page_list_dequeue(struct balloon_dev_info *b_dev_info,
 
 	for (n_pages = 0; n_pages < n_req_pages; n_pages++) {
 		page = balloon_page_dequeue(b_dev_info);
-		if (!page) {
+		if (!page)
 			break;
-		}
 		list_add(&page->lru, pages);
 	}
 
@@ -163,10 +161,16 @@ EXPORT_SYMBOL_GPL(balloon_page_alloc);
 
 struct page *balloon_pages_alloc(unsigned int order)
 {
-	struct page *page = alloc_pages(balloon_mapping_gfp_mask() |
-				       __GFP_NOMEMALLOC | __GFP_NORETRY |
-				       __GFP_NOWARN, order);
-	return page;
+	gfp_t gfp_mask;
+
+	gfp_mask = balloon_mapping_gfp_mask() |
+				__GFP_NOMEMALLOC | __GFP_NORETRY |
+				__GFP_NOWARN;
+	// prevent compaction from running
+	if (order != 0)
+		gfp_mask &= ~__GFP_RECLAIM;
+
+	return alloc_pages(gfp_mask, order);
 }
 EXPORT_SYMBOL_GPL(balloon_pages_alloc);
 
@@ -226,24 +230,34 @@ struct page *balloon_page_dequeue_by_order(struct balloon_dev_info *b_dev_info, 
 	struct page *page = NULL;
 
 	spin_lock_irqsave(&b_dev_info->pages_lock, flags);
-	if (list_empty(&b_dev_info->pages_lists[order])) {
-		if (order != 0) {
-			spin_unlock_irqrestore(&b_dev_info->pages_lock, flags);
-			return NULL;
-		}
 
+	/*
+	 * If a 0-order page is specified, we can fulfill the request
+	 * by splitting a higher order page into 0-order pages.
+	 */
+	if (list_empty(&b_dev_info->pages_lists[order]) && order == 0)
 		balloon_split_high_order_page(b_dev_info);
-	}
 
 	page = balloon_page_dequeue_one(b_dev_info, order);
 
 	if (page) {
 		__count_vm_event(BALLOON_DEFLATE);
 		unlock_page(page);
+	} else {
+		/* If we are unable to dequeue a balloon page because the page
+		 * list is empty and there are no isolated pages, then something
+		 * went out of track and some balloon pages are lost.
+		 * BUG() here, otherwise the balloon driver may get stuck in
+		 * an infinite loop while attempting to release all its pages.
+		 */
+		if (unlikely(list_empty(&b_dev_info->pages_lists[order]) &&
+			     order == 0 && !b_dev_info->isolated_pages))
+			BUG();
+		spin_unlock_irqrestore(&b_dev_info->pages_lock, flags);
+		return NULL;
 	}
 
 	spin_unlock_irqrestore(&b_dev_info->pages_lock, flags);
-
 	return page;
 }
 EXPORT_SYMBOL_GPL(balloon_page_dequeue_by_order);

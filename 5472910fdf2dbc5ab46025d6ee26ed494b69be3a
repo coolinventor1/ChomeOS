@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c25e30_c0250344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-31T15:00:47Z",
+      "side": 1,
+      "message": "should have been topology, not hwmon. Sorry for the confusion.",
+      "parentUuid": "5c111c96_1c7cf9d1",
+      "revId": "5472910fdf2dbc5ab46025d6ee26ed494b69be3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6302d944_87daf6fe",

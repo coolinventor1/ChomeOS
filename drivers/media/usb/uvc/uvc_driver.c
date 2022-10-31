@@ -2469,7 +2469,10 @@ static int uvc_probe(struct usb_interface *intf,
 	}
 
 	uvc_dbg(dev, PROBE, "UVC device initialized\n");
-	usb_enable_autosuspend(udev);
+	/* Insta360 Link does not handle properly autosuspend */
+	if (!(dev->udev->descriptor.idVendor == 0x2e1a &&
+	      dev->udev->descriptor.idProduct == 0x4c01))
+		usb_enable_autosuspend(udev);
 	return 0;
 
 error:

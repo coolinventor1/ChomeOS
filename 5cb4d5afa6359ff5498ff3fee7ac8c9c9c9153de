@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5ec1f8_1d113c9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 76
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-31T11:56:09Z",
+      "side": 1,
+      "message": "Do we need all this config changes?",
+      "revId": "5cb4d5afa6359ff5498ff3fee7ac8c9c9c9153de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

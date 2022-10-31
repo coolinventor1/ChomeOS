@@ -16,6 +16,40 @@
       "message": "Conflicts:\narch/x86/kernel/cpu/topology.c:\n- [c439cafce8cf x86/topology: Fix duplicated core ID within a package] \u003d\u003d [d2036a584ea6 FROMLIST: x86/topology: Fix duplicated core ID within a package]\n- [d31f4bc22596 x86/topology: Fix multiple packages shown on a single-package system] \u003d\u003d [28d61e2e1816 FROMLIST: x86/topology: Fix multiple packages shown on a single-package system]\nResolution: Keep using CrOS version.\n\ndrivers/hwmon/coretemp.c:\n? [30cf0dee372b hwmon/coretemp: Handle large core ID value] !\u003d [d185922deedb FROMLIST: hwmon/coretemp: Handle large core ID value]\nResolution: The confict is caused by \"839954409dd9c FROMLIST: hwmon/coretemp: Rename indx to index” in CrOS branch, which modified the variable name and resulted in the differences of the two commits. The CrOS version is newer than stable release, so keep using the CrOS version.",
       "revId": "5472910fdf2dbc5ab46025d6ee26ed494b69be3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6302d944_87daf6fe",
+        "filename": "arch/x86/kernel/cpu/topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-31T14:08:02Z",
+      "side": 1,
+      "message": "upstream and v5.15.y extract from ebx",
+      "revId": "5472910fdf2dbc5ab46025d6ee26ed494b69be3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b8fa1ef_77430c2f",
+        "filename": "arch/x86/kernel/cpu/topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-31T14:08:02Z",
+      "side": 1,
+      "message": "That seems wrong. Upstream and v5.15.y extract from ebx.",
+      "revId": "5472910fdf2dbc5ab46025d6ee26ed494b69be3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

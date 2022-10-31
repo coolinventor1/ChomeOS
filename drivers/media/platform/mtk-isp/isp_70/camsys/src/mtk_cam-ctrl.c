@@ -27,7 +27,7 @@
 #include "mtk_cam-tg-flash.h"
 #include "mtk_camera-v4l2-controls.h"
 #include "imgsys/mtk_imgsys-cmdq-ext.h"
-#include "frame_sync_camsys.h"
+//#include "frame_sync_camsys.h"
 
 #define SENSOR_SET_DEADLINE_MS  18
 #define SENSOR_SET_RESERVED_MS  7

@@ -52,6 +52,24 @@
       "parentUuid": "035b2484_370fcc34",
       "revId": "c3b26675c1f922114c39942fc700a7546bc5bf8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba4a68c_1c574e8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-10-31T13:56:38Z",
+      "side": 1,
+      "message": "Hi Angelo\n\nMark Brown does not agree put kcontrols in dmic.c and suggest to put in machine driver.",
+      "parentUuid": "d8140cd7_b01fba22",
+      "revId": "c3b26675c1f922114c39942fc700a7546bc5bf8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec42251_712f2c22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-31T17:29:04Z",
+      "side": 1,
+      "message": "We\u0027ve already got the FROMLIST version of this in 5.4. It\u0027s all cleaned up on 5.15. I guess options are:\n* Abandon this and don\u0027t worry about it.\n* Revert the FROMLIST and pick cleanly.\n\nI don\u0027t care a ton either way, but marking -1 because this patch as-is isn\u0027t quite right.",
+      "revId": "faa84ead5e1c3e38599a64f238d10601c09e80fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

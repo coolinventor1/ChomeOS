@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c111c96_1c7cf9d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-31T14:10:29Z",
+      "side": 1,
+      "message": "I think the local version of the hwmon change is wrong. There is no reason to believe that the version applied to the upstream kernel (which is the one that was backported) is buggy. It is much more likely that the FROMLIST version is buggy.",
+      "parentUuid": "54a94116_318a3cb9",
+      "revId": "5472910fdf2dbc5ab46025d6ee26ed494b69be3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6302d944_87daf6fe",

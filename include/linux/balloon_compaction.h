@@ -44,7 +44,15 @@
 #include <linux/fs.h>
 #include <linux/list.h>
 
+/*
+ * Maximum order of balloon pages. The value is come from the maximum number 
+ * of pagesin a one inflation or deflation, VIRTIO_BALLOON_ARRAY_PFNS_MAX.
+ */
+#ifdef CONFIG_VIRTIO_BALLOON_HIGH_ORDER_ALLOCATION
 #define BALLOON_MAX_ORDER 9
+#else
+#define BALLOON_MAX_ORDER 1
+#endif
 
 /*
  * Balloon device information descriptor.

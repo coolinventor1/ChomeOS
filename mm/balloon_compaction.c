@@ -23,6 +23,10 @@ static void balloon_page_enqueue_one(struct balloon_dev_info *b_dev_info,
 	BUG_ON(!trylock_page(page));
 	balloon_page_insert(b_dev_info, page, order);
 	unlock_page(page);
+	/*
+	 * This is sometimes called during a deflate operation
+	 * when splitting a high order page.
+	 */
 	if (from_inflate) {
 		__count_vm_event(BALLOON_INFLATE);
 	}
@@ -227,6 +231,10 @@ struct page *balloon_page_dequeue_by_order(struct balloon_dev_info *b_dev_info, 
 
 	spin_lock_irqsave(&b_dev_info->pages_lock, flags);
 	if (list_empty(&b_dev_info->pages_lists[order])) {
+		/*
+		* If a 0-order page is specified, split a high order page
+		* into 0-order pages. Otherwise, return NULL.
+		*/
 		if (order != 0) {
 			spin_unlock_irqrestore(&b_dev_info->pages_lock, flags);
 			return NULL;

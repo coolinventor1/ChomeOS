@@ -282,7 +282,7 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 	num = min(num, ARRAY_SIZE(vb->pfns));
 
 	while(num > 0) {
-		for (order = __ilog2_u64(num);
+		for (order = min(__ilog2_u64(num), BALLOON_MAX_ORDER - 1);
 			 order >= 0; order--) {
 			page = balloon_pages_alloc(order);
 			if (page) {

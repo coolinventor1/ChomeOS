@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd5485e_5e7e6ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-10-31T11:51:46Z",
+      "side": 1,
+      "message": "Shouldnt we remove this CL completely?",
+      "revId": "0764e96d50e99ea4c32f070190d90c5b5ee65021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

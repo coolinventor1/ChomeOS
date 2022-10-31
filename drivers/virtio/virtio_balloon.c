@@ -274,20 +274,18 @@ static unsigned fill_balloon(struct virtio_balloon *vb, size_t num)
 	unsigned int order, i;
 	struct list_head page_lists[BALLOON_MAX_ORDER];
 
-	for (order = 0; order < BALLOON_MAX_ORDER; order++) {
+	for (order = 0; order < BALLOON_MAX_ORDER; order++)
 		INIT_LIST_HEAD(&page_lists[order]);
-	}
 
 	/* We can only do one array worth at a time. */
 	num = min(num, ARRAY_SIZE(vb->pfns));
 
-	while(num > 0) {
-		for (order = __ilog2_u64(num);
+	while (num > 0) {
+		for (order = min(__ilog2_u64(num), BALLOON_MAX_ORDER - 1);
 			 order >= 0; order--) {
 			page = balloon_pages_alloc(order);
-			if (page) {
+			if (page)
 				break;
-			}
 		}
 
 		if (!page) {
@@ -347,8 +345,9 @@ static void release_pages_balloon(struct virtio_balloon *vb,
 {
 	struct page *page, *next;
 	int order;
+
 	for (order = 0; order < BALLOON_MAX_ORDER; order++) {
-		list_for_each_entry_safe (page, next, &page_lists[order], lru) {
+		list_for_each_entry_safe(page, next, &page_lists[order], lru) {
 			if (!virtio_has_feature(
 				    vb->vdev, VIRTIO_BALLOON_F_DEFLATE_ON_OOM))
 				adjust_managed_page_count(page, 1 << order);
@@ -375,9 +374,8 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 	struct list_head page_lists[BALLOON_MAX_ORDER];
 	int order, i;
 
-	for (order = 0; order < BALLOON_MAX_ORDER; order++) {
+	for (order = 0; order < BALLOON_MAX_ORDER; order++)
 		INIT_LIST_HEAD(&page_lists[order]);
-	}
 
 	switch (reason) {
 	case LEAK_REASON_REMOVE:
@@ -397,7 +395,7 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 	/* We can only do one array worth at a time. */
 	num = min(num, ARRAY_SIZE(vb->pfns));
 	/* We can't release more pages than taken */
-	num = min(num, (size_t)vb->num_pages);
+	num = min_t(size_t, num, vb->num_pages);
 
 	vb->num_pfns = 0;
 	while (num > 0) {
@@ -411,9 +409,8 @@ static unsigned int leak_balloon_locked(struct virtio_balloon *vb,
 		if (!page)
 			break;
 
-		for (i = 0; i < (1 << order); i++) {
+		for (i = 0; i < (1 << order); i++)
 			set_page_pfns(vb, vb->pfns + vb->num_pfns + i, nth_page(page, i));
-		}
 		list_add(&page->lru, &page_lists[order]);
 		vb->num_pages -= (1 << order) * VIRTIO_BALLOON_PAGES_PER_PAGE;
 		vb->num_pfns += (1 << order) * VIRTIO_BALLOON_PAGES_PER_PAGE;

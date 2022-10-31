@@ -16,6 +16,24 @@
       "message": "Should use MGMT_OP_GET_SCO_CODEC_CAPABILITIES as index. Given that this generates a huge empty array, are you sure you want to use such a huge offset (instead of, say, 0x100) ?",
       "revId": "781fa907f27ba1051cf9627add372535c41f2c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ea1701_372201ea",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8915,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-10-31T08:38:44Z",
+      "side": 1,
+      "message": "Done.\n\nUse MGMT_OP_GET_SCO_CODEC_CAPABILITIES instead.\n\nAnd also use 0x0100 to replace 0x0a00 to avoid a huge empty array.\n\nPlease also note that, although the style of the array items look a bit unusual, it is suggested by \"checkpatch.pl --fix\". Otherwise, it was considered as an error when I tried to repo upload the patch. Thanks.",
+      "parentUuid": "6c9b7aa0_470fd7c0",
+      "revId": "781fa907f27ba1051cf9627add372535c41f2c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f1dece_6decdec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-11-01T05:54:40Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m having trouble understanding. Is the plan to carry this change in the ChromeOS kernel indefinitely? If so, it\u0027s going to be a problem when we switch to GKI. Or is there a plan to move to a different interface?",
+      "parentUuid": "af28f281_441dc8f4",
+      "revId": "2fbe68f4ae4a177241095d4cedc85ac5b5c21951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1e7b44a_81469cf5",

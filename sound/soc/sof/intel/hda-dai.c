@@ -435,6 +435,22 @@ struct snd_soc_dai_driver skl_dai[] = {
 	.ops = &ssp_dai_ops,
 },
 {
+	.name = "SSP-HP Pin",
+	.ops = &ssp_dai_ops,
+},
+{
+	.name = "SSP-SPK Pin",
+	.ops = &ssp_dai_ops,
+},
+{
+	.name = "SSP-BT Pin",
+	.ops = &ssp_dai_ops,
+},
+{
+	.name = "SSP-AUX Pin",
+	.ops = &ssp_dai_ops,
+},
+{
 	.name = "DMIC01 Pin",
 },
 {

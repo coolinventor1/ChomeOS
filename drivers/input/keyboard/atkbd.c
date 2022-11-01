@@ -1162,7 +1162,7 @@ static void atkbd_set_device_attrs(struct atkbd *atkbd)
 	if (atkbd->write) {
 		input_dev->evbit[0] |= BIT_MASK(EV_LED);
 		input_dev->ledbit[0] = BIT_MASK(LED_NUML) |
-			BIT_MASK(LED_CAPSL) | BIT_MASK(LED_SCROLLL);
+			BIT_MASK(LED_SCROLLL);
 	}
 
 	if (atkbd->extra)

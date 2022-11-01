@@ -126,8 +126,9 @@ int rtw89_mfw_recognize(struct rtw89_dev *rtwdev, enum rtw89_fw_type type,
 			struct rtw89_fw_suit *fw_suit)
 {
 	struct rtw89_fw_info *fw_info = &rtwdev->fw;
-	const u8 *mfw = fw_info->firmware->data;
-	u32 mfw_len = fw_info->firmware->size;
+	const struct firmware *firmware = fw_info->req.firmware;
+	const u8 *mfw = firmware->data;
+	u32 mfw_len = firmware->size;
 	const struct rtw89_mfw_hdr *mfw_hdr = (const struct rtw89_mfw_hdr *)mfw;
 	const struct rtw89_mfw_info *mfw_info;
 	int i;
@@ -562,55 +563,289 @@ int rtw89_wait_firmware_completion(struct rtw89_dev *rtwdev)
 {
 	struct rtw89_fw_info *fw = &rtwdev->fw;
 
-	wait_for_completion(&fw->completion);
-	if (!fw->firmware)
+	wait_for_completion(&fw->req.completion);
+	if (!fw->req.firmware)
 		return -EINVAL;
 
 	return 0;
 }
 
-static void rtw89_load_firmware_cb(const struct firmware *firmware, void *context)
+u8 *rtw89_fw_log_skip_zero(u8 *s_ptr, u8 *end_ptr)
 {
-	struct rtw89_fw_info *fw = context;
-	struct rtw89_dev *rtwdev = fw->rtwdev;
+        u8 charac;
 
-	if (!firmware || !firmware->data) {
-		rtw89_err(rtwdev, "failed to request firmware\n");
-		complete_all(&fw->completion);
-		return;
-	}
-
-	fw->firmware = firmware;
-	complete_all(&fw->completion);
+        while (s_ptr < end_ptr) {
+                charac = *(s_ptr);
+                if (charac != 0x00)
+                        break;
+                s_ptr++;
+        }
+        return s_ptr;
 }
-
-int rtw89_load_firmware(struct rtw89_dev *rtwdev)
+#if 0
+u32 fw_log_check_integrity(u8 *symbol_tab, u8 *end_ptr)
 {
-	struct rtw89_fw_info *fw = &rtwdev->fw;
-	const char *fw_name = rtwdev->chip->fw_name;
-	int ret;
+        u8 charac, i = 0;
+        u8 reserved[] = {'R', 'E', 'S', 'E', 'R', 'V', 'E', 'D', '\0'};
 
-	fw->rtwdev = rtwdev;
-	init_completion(&fw->completion);
+        charac = *symbol_tab;
+        while (charac != 0x00) {
+                if (charac != reserved[i])
+                        return 1;// return fail
+                i++;
+                if ((symbol_tab + i) >= end_ptr)
+                        return 1;// return fail
+                charac = *(symbol_tab + i);
+        }
+        return 0;
+}
+#endif
 
-	ret = request_firmware_nowait(THIS_MODULE, true, fw_name, rtwdev->dev,
-				      GFP_KERNEL, fw, rtw89_load_firmware_cb);
-	if (ret) {
-		rtw89_err(rtwdev, "failed to async firmware request\n");
-		return ret;
+u32 rtw89_fw_log_scan_array(struct rtw89_dev *rtwdev, u32 msg_index)
+{
+	struct rtw89_fw_log_msg *fw_log_array = rtwdev->fw_log_msg;
+	u32 i = 0, msg_last = fw_log_array->msg_last_index;
+
+	if (!fw_log_array || msg_index >= msg_last)
+		return 0;
+
+	while (fw_log_array[i].msg_index != msg_last) {
+		if (fw_log_array[i].msg_index == msg_index)
+			return i;
+ 		i++;
 	}
 
 	return 0;
 }
 
+u32 rtw89_fw_log_create_array(struct rtw89_fw_log_msg *array_ptr,
+                        u8 *symbol_tab, u8 *end_ptr, u32 enum_count, u8 *enum_list)
+{
+        u32 i;
+        u8 charac;
+
+        for (i = 0; i < enum_count-1; i++) {
+                array_ptr[i].msg_index = le32_to_cpu(*(u32 *)enum_list);
+				array_ptr->msg_last_index = array_ptr[i].msg_index;
+                enum_list += 4;
+                array_ptr[i].msg = (char *)symbol_tab;
+                while (symbol_tab < end_ptr) {
+                        charac = *(symbol_tab);
+                        if (charac == 0x00)
+                                break;
+                        symbol_tab++;
+                }
+                symbol_tab = rtw89_fw_log_skip_zero(symbol_tab, end_ptr);
+
+                if (symbol_tab > end_ptr)
+                        return -1;
+        }
+        return 0;
+}
+
+int rtw89_fw_log_binary(struct rtw89_dev *rtwdev) {
+	struct rtw89_fw_log_msg_symbol *msg_symbol = &rtwdev->msg_symbol;
+	const struct firmware *firmware;
+	struct rtw89_fw_log_msg *fw_log_array;
+	const u8 *symbol_ptr;
+	u8 *enum_list, *symbol_tab, *end_ptr;
+	u32 enum_count, alignment_size;
+	u32 file_size;
+	int ret;
+
+	wait_for_completion(&msg_symbol->req.completion);
+
+	firmware = msg_symbol->req.firmware;
+	if (!firmware || !firmware->data) {
+	        rtw89_err(rtwdev, "no msg binary file\n");
+	        return -1;
+	}
+
+	symbol_ptr = firmware->data;
+	file_size = firmware->size;
+	end_ptr = (u8*)symbol_ptr + file_size;
+
+	alignment_size = le32_to_cpu(*(u32 *)symbol_ptr);
+	enum_count = le32_to_cpu(*(u32 *)(symbol_ptr + 4));
+
+	enum_list = (u8 *)(symbol_ptr + 8);
+	symbol_tab = (u8 *)(enum_list + 4 * enum_count);
+
+
+	symbol_tab = rtw89_fw_log_skip_zero(symbol_tab, end_ptr);
+
+	/* To Check first Enum String to be "RESERVED" */
+	if(strcmp(symbol_tab, "RESERVED")) {
+		return -1;
+	}
+
+#if 0
+	// check integrity
+	ret = fw_log_check_integrity(symbol_tab, end_ptr);
+	if (ret) {
+		printk("%s(%d)\n",__func__, __LINE__);
+		return ret;// return fail
+	}
+#endif
+
+	fw_log_array = kzalloc(enum_count *sizeof(struct rtw89_fw_log_msg), GFP_KERNEL);
+	if (!fw_log_array)
+		return -ENOMEM;
+
+	ret = rtw89_fw_log_create_array(fw_log_array, symbol_tab, end_ptr, enum_count, enum_list);
+	if (ret)
+	    return ret;
+
+	rtwdev->fw_log_msg = fw_log_array;
+
+	return ret;
+}
+
+#define STR_BUF_SIZE (1024-128)
+#define FWCMD_HDR_LEN 8
+bool rtw89_fw_log_encode(u8* buf, u32 len)
+{
+	u8 syntax_1 = 0, syntax_2 = 0;
+
+	if (len < (FWCMD_HDR_LEN + 11))
+		return false;
+
+	syntax_1 = *(buf + FWCMD_HDR_LEN);
+	syntax_2 = *(buf + FWCMD_HDR_LEN + 1);
+
+	if (syntax_1 != 0xa5 || syntax_2 != 0xa5)
+		return false;
+
+	return true;
+}
+
+void rtw89_fw_log_dump(struct rtw89_dev *rtwdev, u8 *buf, u32 len)
+{
+        u8 syntax_3, isint;
+        u32 msgno_0, msgno_1, msgno_2, msgno_3;
+        u8 para_num, paranum_idx, color;
+        u32 msgno, msg_array_idx;
+	u32 str_len;
+        u8 *para;
+        char str_buf[STR_BUF_SIZE];
+	int i = 0;
+	struct rtw89_fw_log_msg *fw_log_msg = rtwdev->fw_log_msg;
+
+	if (!fw_log_msg) {
+		return;
+	}
+
+        color = (*(buf + FWCMD_HDR_LEN + 2)) >> 1;
+        isint = (color & BIT(1)) >> 1;
+        paranum_idx = color & BIT(0);
+        syntax_3 = *(buf + FWCMD_HDR_LEN + 3);
+        msgno_0 = (u32)*(buf + FWCMD_HDR_LEN + 4);
+        msgno_1 = (u32)*(buf + FWCMD_HDR_LEN + 5);
+        msgno_2 = (u32)*(buf + FWCMD_HDR_LEN + 6);
+        msgno_3 = (u32)*(buf + FWCMD_HDR_LEN + 7);
+        msgno = (msgno_0 & 0x000000ff) |
+                ((msgno_1 & 0x000000ff) << 8) |
+               ((msgno_2 & 0x000000ff) << 16) |
+                ((msgno_3 & 0x000000ff) << 24);
+
+        if (paranum_idx) {
+                para_num = *(buf + FWCMD_HDR_LEN + 11);
+                para = (buf + FWCMD_HDR_LEN + 12);
+        } else {
+                para_num = 0;
+                para = NULL;
+        }
+        memset(str_buf, 0, STR_BUF_SIZE);
+
+        msg_array_idx = rtw89_fw_log_scan_array(rtwdev, msgno);
+
+#if 1
+        if (isint == 0 && para_num != 0 && msg_array_idx != 0) {
+		buf[len - 1] = '\0';
+		rtw89_info(rtwdev, "C2H log: %s%s", fw_log_msg[msg_array_idx].msg, para);
+      } else if (msg_array_idx != 0 && isint == 1) {
+#if 1
+		str_len = 0;
+		for (i= 0 ; i < para_num; i++)
+			str_len = snprintf(str_buf + str_len, STR_BUF_SIZE, "%d ", le32_to_cpu(*(u32 *)para+i));
+		rtw89_info(rtwdev, "C2H log: %s%s", fw_log_msg[msg_array_idx].msg, str_buf);
+#else
+		snprintf(str_buf, STR_BUF_SIZE, fw_log_8852c[msg_array_idx].msg, le32_to_cpu(*(u32 *)para));
+		rtw89_info(rtwdev, "C2H log: %s",str_buf);
+#endif
+        } else {
+
+		
+		str_len = 0;
+		for (i= 0 ; i < para_num; i++)
+			str_len = snprintf(str_buf + str_len, STR_BUF_SIZE, "%d ", le32_to_cpu(*(u32 *)para+i));
+
+
+                if (isint == 1) {
+		printk("%d private %s %d", __LINE__, fw_log_msg[msg_array_idx].msg, para_num);
+		for (i= 0 ; i < para_num; i++)
+		{
+			printk(" %x ", le32_to_cpu(*(u32 *)para+i));
+		}
+		printk("\n");
+    //                    fw_log_private_dump(adapter, (u32 *)para, msgno, para_num, isint, str_buf);
+                } else if (para_num != 0) {
+		rtw89_info(rtwdev, "C2H log: %s%s",  fw_log_msg[msg_array_idx].msg, para);
+              }
+        }
+#endif
+}
+
+static int rtw89_load_firmware_req(struct rtw89_dev *rtwdev,
+				   struct rtw89_fw_req_info *req,
+				   const char *fw_name, bool nowarn)
+{
+	int ret;
+
+	if (nowarn)
+		ret = firmware_request_nowarn(&req->firmware, fw_name, rtwdev->dev);
+	else
+		ret = request_firmware(&req->firmware, fw_name, rtwdev->dev);
+	if (ret && !nowarn)
+		rtw89_err(rtwdev, "failed to request firmware\n");
+
+	complete_all(&req->completion);
+
+	return ret;
+}
+
+void rtw89_load_firmware_work(struct work_struct *work)
+{
+	struct rtw89_dev *rtwdev =
+		container_of(work, struct rtw89_dev, load_firmware_work);
+	const char *fw_name = rtwdev->chip->fw_name;
+	const char *symbol_name = rtwdev->chip->msg_symbol_name;
+	int ret;
+
+	ret = rtw89_load_firmware_req(rtwdev, &rtwdev->fw.req, fw_name, false);
+	if (ret)
+		return;
+
+	/* load msg symbol*/
+	if (symbol_name)
+		rtw89_load_firmware_req(rtwdev, &rtwdev->msg_symbol.req, symbol_name, true);
+}
+
 void rtw89_unload_firmware(struct rtw89_dev *rtwdev)
 {
 	struct rtw89_fw_info *fw = &rtwdev->fw;
+	struct rtw89_fw_log_msg_symbol *msg_symbol = &rtwdev->msg_symbol;
 
-	rtw89_wait_firmware_completion(rtwdev);
+	cancel_work_sync(&rtwdev->load_firmware_work);
 
-	if (fw->firmware)
-		release_firmware(fw->firmware);
+	if (fw->req.firmware)
+		release_firmware(fw->req.firmware);
+
+	if (rtwdev->fw_log_msg)
+		kfree(rtwdev->fw_log_msg);
+	
+	if (msg_symbol->req.firmware)
+		release_firmware(msg_symbol->req.firmware);
 }
 
 #define H2C_CAM_LEN 60
@@ -824,7 +1059,7 @@ int rtw89_fw_h2c_fw_log(struct rtw89_dev *rtwdev, bool enable)
 	}
 
 	skb_put(skb, H2C_LOG_CFG_LEN);
-	SET_LOG_CFG_LEVEL(skb->data, RTW89_FW_LOG_LEVEL_SER);
+	SET_LOG_CFG_LEVEL(skb->data, RTW89_FW_LOG_LEVEL_LOUD);
 	SET_LOG_CFG_PATH(skb->data, BIT(RTW89_FW_LOG_LEVEL_C2H));
 	SET_LOG_CFG_COMP(skb->data, comp);
 	SET_LOG_CFG_COMP_EXT(skb->data, 0);

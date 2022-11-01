@@ -2651,6 +2651,8 @@ static void ieee80211_mgd_probe_ap(struct ieee80211_sub_if_data *sdata,
 				     "detected beacon loss from AP (missed %d beacons) - probing\n",
 				     beacon_loss_count);
 
+		printk("DBG: detected beacon loss from AP (missed %d beacons) - probing\n",
+		       beacon_loss_count);
 		ieee80211_cqm_beacon_loss_notify(&sdata->vif, GFP_KERNEL);
 	}
 

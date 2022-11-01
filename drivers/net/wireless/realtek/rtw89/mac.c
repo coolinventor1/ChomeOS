@@ -1056,6 +1056,12 @@ void rtw89_mac_power_mode_change(struct rtw89_dev *rtwdev, bool enter)
 	int ret;
 	int i;
 
+
+	/*
+		1 and  2 warning
+		3 error (--)
+	*/
+
 	if (enter)
 		state = rtw89_mac_get_req_pwr_state(rtwdev);
 	else
@@ -3825,11 +3831,17 @@ rtw89_mac_c2h_done_ack(struct rtw89_dev *rtwdev, struct sk_buff *c2h, u32 len)
 		    RTW89_GET_MAC_C2H_DONE_ACK_H2C_SEQ(c2h->data));
 }
 
+
 static void
 rtw89_mac_c2h_log(struct rtw89_dev *rtwdev, struct sk_buff *c2h, u32 len)
 {
-	rtw89_info(rtwdev, "%*s", RTW89_GET_C2H_LOG_LEN(len),
-		   RTW89_GET_C2H_LOG_SRT_PRT(c2h->data));
+	if (rtw89_fw_log_encode(c2h->data, len)) {
+		rtw89_fw_log_dump(rtwdev, c2h->data, len);
+	} else {
+		c2h->data[len - 1] = '\0';
+		rtw89_info(rtwdev, "C2H log: %*s", RTW89_GET_C2H_LOG_LEN(len),
+				   RTW89_GET_C2H_LOG_SRT_PRT(c2h->data));
+	}
 }
 
 static void

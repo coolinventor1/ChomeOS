@@ -2607,6 +2607,7 @@ struct rtw89_chip_info {
 	enum rtw89_core_chip_id chip_id;
 	const struct rtw89_chip_ops *ops;
 	const char *fw_name;
+	const char *msg_symbol_name;
 	u32 fifo_size;
 	u16 max_amsdu_limit;
 	bool dis_2g_40m_ul_ofdma;
@@ -2800,10 +2801,23 @@ struct rtw89_fw_suit {
 			  GET_FW_HDR_SUBVERSION(fw_hdr),	\
 			  GET_FW_HDR_SUBINDEX(fw_hdr))
 
-struct rtw89_fw_info {
+struct rtw89_fw_req_info {
 	const struct firmware *firmware;
-	struct rtw89_dev *rtwdev;
 	struct completion completion;
+};
+
+struct rtw89_fw_log_msg {
+	u32 msg_index;
+	char *msg;
+	u32 msg_last_index;
+};
+
+struct rtw89_fw_log_msg_symbol {
+	struct rtw89_fw_req_info req;
+};
+
+struct rtw89_fw_info {
+	struct rtw89_fw_req_info req;
 	u8 h2c_seq;
 	u8 rec_seq;
 	struct rtw89_fw_suit normal;
@@ -3431,6 +3445,8 @@ struct rtw89_dev {
 	struct rtw89_hal hal;
 	struct rtw89_mac_info mac;
 	struct rtw89_fw_info fw;
+	struct rtw89_fw_log_msg_symbol msg_symbol;
+	struct rtw89_fw_log_msg *fw_log_msg;
 	struct rtw89_hci_info hci;
 	struct rtw89_efuse efuse;
 	struct rtw89_traffic_stats stats;
@@ -3452,6 +3468,7 @@ struct rtw89_dev {
 	struct work_struct ba_work;
 	/* used to protect rpwm */
 	spinlock_t rpwm_lock;
+	struct work_struct load_firmware_work;
 
 	struct rtw89_cam_info cam_info;
 

@@ -2948,6 +2948,7 @@ int rtw89_core_start(struct rtw89_dev *rtwdev)
 
 	set_bit(RTW89_FLAG_RUNNING, rtwdev->flags);
 
+	rtwdev->fw.fw_log_enable = true;
 	rtw89_btc_ntfy_radio_state(rtwdev, BTC_RFCTRL_WL_ON);
 	rtw89_fw_h2c_fw_log(rtwdev, rtwdev->fw.fw_log_enable);
 	rtw89_fw_h2c_init_ba_cam(rtwdev);
@@ -2996,7 +2997,6 @@ void rtw89_core_stop(struct rtw89_dev *rtwdev)
 int rtw89_core_init(struct rtw89_dev *rtwdev)
 {
 	struct rtw89_btc *btc = &rtwdev->btc;
-	int ret;
 	u8 band;
 
 	INIT_LIST_HEAD(&rtwdev->ba_list);
@@ -3010,6 +3010,7 @@ int rtw89_core_init(struct rtw89_dev *rtwdev)
 	}
 	INIT_WORK(&rtwdev->ba_work, rtw89_core_ba_work);
 	INIT_WORK(&rtwdev->txq_work, rtw89_core_txq_work);
+	INIT_WORK(&rtwdev->load_firmware_work, rtw89_load_firmware_work);
 	INIT_DELAYED_WORK(&rtwdev->txq_reinvoke_work, rtw89_core_txq_reinvoke_work);
 	INIT_DELAYED_WORK(&rtwdev->track_work, rtw89_track_work);
 	INIT_DELAYED_WORK(&rtwdev->coex_act1_work, rtw89_coex_act1_work);
@@ -3038,11 +3039,11 @@ int rtw89_core_init(struct rtw89_dev *rtwdev)
 	INIT_WORK(&btc->dhcp_notify_work, rtw89_btc_ntfy_dhcp_packet_work);
 	INIT_WORK(&btc->icmp_notify_work, rtw89_btc_ntfy_icmp_packet_work);
 
-	ret = rtw89_load_firmware(rtwdev);
-	if (ret) {
-		rtw89_warn(rtwdev, "no firmware loaded\n");
-		return ret;
-	}
+	init_completion(&rtwdev->fw.req.completion);
+	init_completion(&rtwdev->msg_symbol.req.completion);
+
+	schedule_work(&rtwdev->load_firmware_work);
+
 	rtw89_ser_init(rtwdev);
 	rtw89_entity_init(rtwdev);
 
@@ -3176,6 +3177,8 @@ int rtw89_chip_info_setup(struct rtw89_dev *rtwdev)
 		rtw89_err(rtwdev, "failed to recognize firmware\n");
 		return ret;
 	}
+
+	rtw89_fw_log_binary(rtwdev);
 
 	ret = rtw89_chip_efuse_info_setup(rtwdev);
 	if (ret)

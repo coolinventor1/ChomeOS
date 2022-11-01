@@ -2668,7 +2668,7 @@ void rtw89_early_fw_feature_recognize(struct device *device,
 				      const struct rtw89_chip_info *chip,
 				      u32 *early_feat_map);
 int rtw89_fw_download(struct rtw89_dev *rtwdev, enum rtw89_fw_type type);
-int rtw89_load_firmware(struct rtw89_dev *rtwdev);
+void rtw89_load_firmware_work(struct work_struct *work);
 void rtw89_unload_firmware(struct rtw89_dev *rtwdev);
 int rtw89_wait_firmware_completion(struct rtw89_dev *rtwdev);
 void rtw89_h2c_pkt_set_hdr(struct rtw89_dev *rtwdev, struct sk_buff *skb,
@@ -2760,5 +2760,10 @@ static inline void rtw89_fw_h2c_init_ba_cam(struct rtw89_dev *rtwdev)
 	if (chip->bacam_v1)
 		rtw89_fw_h2c_init_ba_cam_v1(rtwdev);
 }
+
+int rtw89_fw_log_binary(struct rtw89_dev *rtwdev);
+//u32 rtw89_fw_log_scan_array(struct rtw89_dev *rtwdev, u32 msg_index);
+void rtw89_fw_log_dump(struct rtw89_dev *rtwdev, u8 *buf, u32 len);
+bool rtw89_fw_log_encode(u8* buf, u32 len);
 
 #endif

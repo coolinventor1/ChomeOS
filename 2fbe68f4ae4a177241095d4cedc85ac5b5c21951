@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "2fbe68f4ae4a177241095d4cedc85ac5b5c21951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e7b44a_81469cf5",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 4702,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-11-01T02:08:06Z",
+      "side": 1,
+      "message": "you need `else buf[PAGE_SIZE-1] \u003d 0\u0027 ....  unless you can be 100% sure that snprintf() always does null-terminate.  And if you can be sure, they you don\u0027t need this `if` at all.... But I recommend keeping the if/else.",
+      "range": {
+        "startLine": 4702,
+        "startChar": 2,
+        "endLine": 4702,
+        "endChar": 19
+      },
+      "revId": "2fbe68f4ae4a177241095d4cedc85ac5b5c21951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f314fa37_ac7e5bd4",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 4707,
+      "author": {
+        "id": 1516044
+      },
+      "writtenOn": "2022-11-01T02:08:06Z",
+      "side": 1,
+      "message": "just return buf_len, right?",
+      "range": {
+        "startLine": 4707,
+        "startChar": 8,
+        "endLine": 4707,
+        "endChar": 20
+      },
+      "revId": "2fbe68f4ae4a177241095d4cedc85ac5b5c21951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

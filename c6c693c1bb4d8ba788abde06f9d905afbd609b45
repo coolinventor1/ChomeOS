@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88132c0a_20e877ae",
+        "filename": "Documentation/virt/kvm/arm/uclamp.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-11-01T09:57:54Z",
+      "side": 1,
+      "message": "there can be different return values based on result of schdd_setattr function return?\n0 on success.\nvarious return values based on error code returned from the setattr function",
+      "revId": "c6c693c1bb4d8ba788abde06f9d905afbd609b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca17f5d_e779c95c",
+        "filename": "include/linux/arm-smccc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-11-01T09:57:54Z",
+      "side": 1,
+      "message": "nit: feature used to",
+      "revId": "c6c693c1bb4d8ba788abde06f9d905afbd609b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

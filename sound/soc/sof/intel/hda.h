@@ -354,13 +354,13 @@
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_HDA)
 
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_HDA_PROBES)
-#define SOF_SKL_NUM_DAIS		16
+#define SOF_SKL_NUM_DAIS		20
 #else
-#define SOF_SKL_NUM_DAIS		15
+#define SOF_SKL_NUM_DAIS		19
 #endif
 
 #else
-#define SOF_SKL_NUM_DAIS		8
+#define SOF_SKL_NUM_DAIS		12
 #endif
 
 /* Intel HD Audio SRAM Window 0*/

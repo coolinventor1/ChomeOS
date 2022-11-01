@@ -125,6 +125,10 @@ static void vb2_dc_prepare(void *buf_priv)
 	struct vb2_dc_buf *buf = buf_priv;
 	struct sg_table *sgt = buf->dma_sgt;
 
+	pr_err("contig prepare:dev:%s buffer type:%d memory type:%d skip_cache_sync_on_prepare:%d non_coherent_mem:%d\n",
+		dev_name(buf->dev), buf->vb->type, buf->vb->memory, buf->vb->skip_cache_sync_on_prepare,
+		buf->non_coherent_mem);
+
 	/* This takes care of DMABUF and user-enforced cache sync hint */
 	if (buf->vb->skip_cache_sync_on_prepare)
 		return;
@@ -144,6 +148,10 @@ static void vb2_dc_finish(void *buf_priv)
 {
 	struct vb2_dc_buf *buf = buf_priv;
 	struct sg_table *sgt = buf->dma_sgt;
+
+	pr_err("contig finish:dev:%s buffer type:%d memory type:%d skip_cache_sync_on_prepare:%d non_coherent_mem:%d\n",
+		dev_name(buf->dev), buf->vb->type, buf->vb->memory, buf->vb->skip_cache_sync_on_prepare,
+		buf->non_coherent_mem);
 
 	/* This takes care of DMABUF and user-enforced cache sync hint */
 	if (buf->vb->skip_cache_sync_on_finish)

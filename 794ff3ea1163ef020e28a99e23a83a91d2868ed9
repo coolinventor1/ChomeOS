@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbe4f45_48b4e644",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-11-01T19:21:51Z",
+      "side": 1,
+      "message": "We\u0027ll take this one instead of CL:3995664",
+      "revId": "794ff3ea1163ef020e28a99e23a83a91d2868ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

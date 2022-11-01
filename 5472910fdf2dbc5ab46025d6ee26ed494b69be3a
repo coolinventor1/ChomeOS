@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae552ec_b555f7b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-11-01T03:11:55Z",
+      "side": 1,
+      "message": "\"28d61e2e18160 FROMLIST: x86/topology: Fix multiple packages shown on a single-package system\" is the one included in this stable release, \"29fbb777cf320 FROMLIST: x86/topology: Fix max_siblings calculation\" is not.",
+      "parentUuid": "15db5347_9a5e27f0",
+      "revId": "5472910fdf2dbc5ab46025d6ee26ed494b69be3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6302d944_87daf6fe",

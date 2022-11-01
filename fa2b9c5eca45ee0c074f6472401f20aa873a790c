@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e0f467_8375f17c",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 4621,
+      "author": {
+        "id": 1537647
+      },
+      "writtenOn": "2022-11-01T01:59:15Z",
+      "side": 1,
+      "message": "Removing it as it is not needed anymore.",
+      "parentUuid": "241cfe94_c8ff79da",
+      "revId": "fa2b9c5eca45ee0c074f6472401f20aa873a790c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5956f69_f64381fb",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-01T01:36:20Z",
       "side": 1,
       "message": "Where is memory defined?",
+      "revId": "fa2b9c5eca45ee0c074f6472401f20aa873a790c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8637079_8cc2a6d3",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 4688,
+      "author": {
+        "id": 1537647
+      },
+      "writtenOn": "2022-11-01T01:59:15Z",
+      "side": 1,
+      "message": "Should be path here, fixed.",
+      "parentUuid": "a5956f69_f64381fb",
       "revId": "fa2b9c5eca45ee0c074f6472401f20aa873a790c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

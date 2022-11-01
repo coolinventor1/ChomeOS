@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fee710e_e63cc325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-01T06:48:04Z",
+      "side": 1,
+      "message": "Hi, I\u0027ve updated this CL to add my SOB and commit hash.",
+      "revId": "47226a8645134d5c98eae8fedb7f7d9df5af5edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

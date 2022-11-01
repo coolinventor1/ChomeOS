@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7d4964_53d10109",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-01T20:48:23Z",
+      "side": 1,
+      "message": "Another bad dependency. Cut-and-paste problem ?",
+      "revId": "670e0ab2dce2c3a50bb1d40b026f13cb95ab8343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

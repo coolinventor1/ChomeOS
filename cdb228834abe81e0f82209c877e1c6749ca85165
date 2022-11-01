@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5cfd21_2c581626",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-11-01T10:08:59Z",
+      "side": 1,
+      "message": "ok with me as a temp measure as patch is small,\nbut just some overhead concerns.",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5452af_44000cd6",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-11-01T10:08:59Z",
+      "side": 1,
+      "message": "In a usecase where you have lots of sleep/wake, I can see \nuclamp changing quite a lot. Can you run hackbench to see\nhow much it impacts performance if frequently changing?\n\nor for testing, force the hypcall even when uclamp is unchanged,\njust to measure worst case hypcall overhead.",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35da38f_6f4d9fa3",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 4812,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-11-01T10:08:59Z",
+      "side": 1,
+      "message": "use if (IS_ENABLED(CONF...))",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

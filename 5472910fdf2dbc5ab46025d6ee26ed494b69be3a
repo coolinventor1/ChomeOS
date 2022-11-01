@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70392837_4eea23a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-01T02:54:07Z",
+      "side": 1,
+      "message": "FEOMLIST wasn\u0027t accepted, UPSTREAM was accepted and applied to the upstream kernel. FROMLIST is always the older version. I don\u0027t understand why you think it would (or could) be more recent than the UPSTREAM (accepted) version. That is technically impossible. Can you elaborate ?",
+      "parentUuid": "98447cdc_9aad8261",
+      "revId": "5472910fdf2dbc5ab46025d6ee26ed494b69be3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6302d944_87daf6fe",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "The change was introduced by another FROMLIST commit \"29fbb777cf320 FROMLIST: x86/topology: Fix max_siblings calculation\", isn\u0027t it that the FROMLIST commits are those that haven\u0027t been accepted by upstream?",
       "parentUuid": "1b8fa1ef_77430c2f",
+      "revId": "5472910fdf2dbc5ab46025d6ee26ed494b69be3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6997568_045102ae",
+        "filename": "arch/x86/kernel/cpu/topology.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-01T02:54:07Z",
+      "side": 1,
+      "message": "Exactly. That is why I don\u0027t understand why the no accepted version would be better than the accepted (and applied) version.",
+      "parentUuid": "13ce94b7_1c8d327c",
       "revId": "5472910fdf2dbc5ab46025d6ee26ed494b69be3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -3,6 +3,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f21047e5_1dbe1e1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-11-01T16:31:43Z",
+      "side": 1,
+      "message": "\u003e This patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it. A member of the review committee will review the CL. Thank you.\n\nPlease fix.",
+      "parentUuid": "d5a68018_119ff505",
+      "revId": "c6c693c1bb4d8ba788abde06f9d905afbd609b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88132c0a_20e877ae",
         "filename": "Documentation/virt/kvm/arm/uclamp.rst",
         "patchSetId": 5

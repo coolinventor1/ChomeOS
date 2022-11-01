@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "241cfe94_c8ff79da",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 4621,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-11-01T01:36:20Z",
+      "side": 1,
+      "message": "Why void *? Where is it being used?",
+      "revId": "fa2b9c5eca45ee0c074f6472401f20aa873a790c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5956f69_f64381fb",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 4688,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-11-01T01:36:20Z",
+      "side": 1,
+      "message": "Where is memory defined?",
+      "revId": "fa2b9c5eca45ee0c074f6472401f20aa873a790c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

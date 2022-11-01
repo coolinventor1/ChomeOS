@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f077e9_9b8652a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-11-01T03:43:19Z",
+      "side": 1,
+      "message": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi:\n- [cb1024d8a4d09 arm64: dts: qcom: sc7180-trogdor: Fixup modem memory region] \u003d\u003d [1f5f35f118c80 FROMGIT: arm64: dts: qcom: sc7180-trogdor: Fixup modem memory region]\nResolution: Keep using CrOS version.\n\narch/arm64/include/asm/cpucaps.h:\n+ [51b96ecaedc0a arm64: errata: Remove AES hwcap for COMPAT tasks]\nResolution: Merge in the change and adjust the enumeration numbers.\n\ndrivers/gpu/drm/virtio/virtgpu_plane.c:\n+ [1414e9bf3c307 drm/virtio: Use appropriate atomic state in virtio_gpu_plane_cleanup_fb()]\nThe patch conflicts with the commit \"64a52f5907916 UPSTREAM: drm/virtio: Add fences for Guest blobs\" which is already in the CrOS branch.\nResolution: Keep both changes.",
+      "revId": "bfc00d5019b9ab13eb01eb73b3f3873dc950fb08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

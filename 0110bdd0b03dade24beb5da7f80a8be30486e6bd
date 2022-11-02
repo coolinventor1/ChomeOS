@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9389d135_571cc313",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-11-02T10:42:46Z",
+      "side": 1,
+      "message": "Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it.\n\nSo we can track the patches. Thanks!",
+      "parentUuid": "17fff6dd_3d39cfc9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "0110bdd0b03dade24beb5da7f80a8be30486e6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e9b9b3f_6fe8374f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2

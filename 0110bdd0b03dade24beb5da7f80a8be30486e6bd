@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d476e685_adc73ab8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-11-02T11:38:56Z",
+      "side": 1,
+      "message": "yep, We will upstream jpgenc. A few dependent nodes must be done for upstream first.",
+      "parentUuid": "c23362dd_2917b375",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "0110bdd0b03dade24beb5da7f80a8be30486e6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e9b9b3f_6fe8374f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -109,6 +133,30 @@
       "writtenOn": "2022-11-02T10:24:00Z",
       "side": 1,
       "message": "I guess here you want to say: ?\n\ntast $DUT tast.camera.EncodeAccelJPEGPerf.dmabuf",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 50
+      },
+      "revId": "0110bdd0b03dade24beb5da7f80a8be30486e6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2624931d_4874a270",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-11-02T11:38:56Z",
+      "side": 1,
+      "message": "Will fix, tks",
+      "parentUuid": "3e9b9b3f_6fe8374f",
       "range": {
         "startLine": 12,
         "startChar": 0,

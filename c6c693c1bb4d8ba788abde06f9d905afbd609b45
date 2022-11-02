@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "936c7074_06ccc14b",
+        "filename": "Documentation/virt/kvm/arm/uclamp.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-02T07:38:01Z",
+      "side": 1,
+      "message": "Ah, indeed. I\u0027ll fix that.",
+      "parentUuid": "88132c0a_20e877ae",
+      "revId": "c6c693c1bb4d8ba788abde06f9d905afbd609b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "520b6ba0_bad76f42",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c7d23ab_9d2ad166",
+        "filename": "arch/arm64/kvm/hypercalls.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-02T07:38:01Z",
+      "side": 1,
+      "message": "The value check must be done in the `sched_setattr()` because that is used for user-called sched_setattr syscall.",
+      "parentUuid": "520b6ba0_bad76f42",
+      "revId": "c6c693c1bb4d8ba788abde06f9d905afbd609b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cca17f5d_e779c95c",
@@ -84,6 +120,24 @@
       "writtenOn": "2022-11-01T09:57:54Z",
       "side": 1,
       "message": "nit: feature used to",
+      "revId": "c6c693c1bb4d8ba788abde06f9d905afbd609b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72386812_e0317263",
+        "filename": "include/linux/arm-smccc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-02T07:38:01Z",
+      "side": 1,
+      "message": "OK, let me update",
+      "parentUuid": "cca17f5d_e779c95c",
       "revId": "c6c693c1bb4d8ba788abde06f9d905afbd609b45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

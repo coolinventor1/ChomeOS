@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40ed7379_a3e7fac9",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-02T05:00:22Z",
+      "side": 1,
+      "message": "OK, could you tell me how to use the `hackbenck` (any recommended parameters) and where should I run it? On the host? I guess I need to run crostini for running hackbench on VM.",
+      "parentUuid": "8e5452af_44000cd6",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c35da38f_6f4d9fa3",
         "filename": "kernel/sched/core.c",
         "patchSetId": 9
@@ -48,6 +66,24 @@
       "writtenOn": "2022-11-01T10:08:59Z",
       "side": 1,
       "message": "use if (IS_ENABLED(CONF...))",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21caf9f6_f34f8743",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 4812,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-02T05:00:22Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll update to use it.",
+      "parentUuid": "c35da38f_6f4d9fa3",
       "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -86,6 +86,24 @@
       "parentUuid": "c35da38f_6f4d9fa3",
       "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d945ef4_9e53ab53",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 4812,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-02T05:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21caf9f6_f34f8743",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

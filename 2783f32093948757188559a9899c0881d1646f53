@@ -16,6 +16,23 @@
       "message": "Sorry for missing the typo, please take a look",
       "revId": "2783f32093948757188559a9899c0881d1646f53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ec0660_8d6a4d1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-11-02T05:08:28Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "2783f32093948757188559a9899c0881d1646f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

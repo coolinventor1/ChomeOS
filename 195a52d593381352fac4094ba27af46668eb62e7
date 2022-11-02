@@ -16,6 +16,24 @@
       "message": "Does there need to be some kind of sanity checking to make sure the guest isn\u0027t passing crazy values?",
       "revId": "195a52d593381352fac4094ba27af46668eb62e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69edad20_e8e83af1",
+        "filename": "arch/arm64/kvm/hypercalls.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-02T04:54:10Z",
+      "side": 1,
+      "message": "No, that sanity checking should be done in `sched_setattr()` which is used for sched_setattr syscall. So I think this is safe as sched_setattr syscall.",
+      "parentUuid": "eb892524_cbd30391",
+      "revId": "195a52d593381352fac4094ba27af46668eb62e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

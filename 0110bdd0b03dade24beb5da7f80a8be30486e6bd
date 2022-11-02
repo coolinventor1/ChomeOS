@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17fff6dd_3d39cfc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-02T10:36:12Z",
+      "side": 1,
+      "message": "the base node are not yet upstream accepted: https://patchwork.kernel.org/project/linux-mediatek/cover/20220923131148.6678-1-allen-kh.cheng@mediatek.com/ \n\njpgenc is not yet in this series, but will be sent with the next version of the series, right, Allen?\n\nMost of the dts nodes are CHROMIUM now.\n\nhttps://github.com/torvalds/linux/blob/18fd049731e67651009f316195da9281b756f2cf/arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+      "parentUuid": "8906d444_bc644291",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "0110bdd0b03dade24beb5da7f80a8be30486e6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e9b9b3f_6fe8374f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2

@@ -256,12 +256,12 @@ static int card_late_probe(struct snd_soc_card *card)
 }
 
 SND_SOC_DAILINK_DEF(ssp0_pin,
-	DAILINK_COMP_ARRAY(COMP_CPU("SSP0 Pin")));
+	DAILINK_COMP_ARRAY(COMP_CPU("SSP-HP Pin")));
 SND_SOC_DAILINK_DEF(ssp0_codec,
 	DAILINK_COMP_ARRAY(COMP_CODEC("i2c-DLGS7219:00", DIALOG_CODEC_DAI)));
 
 SND_SOC_DAILINK_DEF(ssp1_pin,
-	DAILINK_COMP_ARRAY(COMP_CPU("SSP1 Pin")));
+	DAILINK_COMP_ARRAY(COMP_CPU("SSP-SPK Pin")));
 SND_SOC_DAILINK_DEF(ssp1_amps,
 	DAILINK_COMP_ARRAY(
 	/* Left */	COMP_CODEC(MAXIM_DEV0_NAME, MAX98373_CODEC_DAI),
@@ -299,7 +299,7 @@ SND_SOC_DAILINK_DEF(platform, /* subject to be overridden during probe */
 static struct snd_soc_dai_link dais[] = {
 	/* Back End DAI links */
 	{
-		.name = "SSP1-Codec",
+		.name = "SSP-SPK",
 		.id = 0,
 		.ignore_pmdown_time = 1,
 		.no_pcm = 1,
@@ -309,7 +309,7 @@ static struct snd_soc_dai_link dais[] = {
 		SND_SOC_DAILINK_REG(ssp1_pin, ssp1_amps, platform),
 	},
 	{
-		.name = "SSP0-Codec",
+		.name = "SSP-HP",
 		.id = 1,
 		.no_pcm = 1,
 		.init = da7219_codec_init,
@@ -406,7 +406,7 @@ static int audio_probe(struct platform_device *pdev)
 	/* By default dais[0] is configured for max98373 */
 	if (!strcmp(pdev->name, "sof_da7219_mx98360a")) {
 		dais[0] = (struct snd_soc_dai_link) {
-			.name = "SSP1-Codec",
+			.name = "SSP-SPK",
 			.id = 0,
 			.no_pcm = 1,
 			.dpcm_playback = 1,

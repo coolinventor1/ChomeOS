@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f48ba8_8d9b67dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-11-02T07:31:40Z",
+      "side": 1,
+      "message": "+1 pending the comments on the 5.15 cherry-pick being addressed.",
+      "revId": "ba9ce3639bc6eb2e6c9bee22a9d075eec5eb5b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f09731_f04d2b8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560492
+      },
+      "writtenOn": "2022-11-02T11:42:59Z",
+      "side": 1,
+      "message": "The DT change looks good to me, and I have tested it. Thanks!\nAs for the commit message, I\u0027ll leave it to the others to confirm.",
+      "revId": "0157f6565d35741006d889341792d1232e5362ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

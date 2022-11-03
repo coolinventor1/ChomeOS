@@ -1468,6 +1468,7 @@ static bool is_abnormal_io(struct bio *bio)
 	case REQ_OP_SECURE_ERASE:
 	case REQ_OP_WRITE_SAME:
 	case REQ_OP_WRITE_ZEROES:
+	case REQ_OP_PROVISION:
 		r = true;
 		break;
 	}
@@ -1493,6 +1494,9 @@ static bool __process_abnormal_io(struct clone_info *ci, struct dm_target *ti,
 		break;
 	case REQ_OP_WRITE_ZEROES:
 		num_bios = ti->num_write_zeroes_bios;
+		break;
+	case REQ_OP_PROVISION:
+		num_bios = ti->num_provision_bios;
 		break;
 	default:
 		return false;

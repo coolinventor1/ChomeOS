@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de74f88c_a7bddf54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-03T04:05:05Z",
+      "side": 1,
+      "message": "EC build failure, and \"RESOURCE_EXHAUSTED:Insufficient memory for upload\". Sigh.",
+      "revId": "0d1cfb76d2306db65ce2dda9944fac40d92fdb02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -134,7 +134,15 @@ static int cros_ec_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alrm)
 		return ret;
 	}
 
-	rtc_time64_to_tm(current_time + alarm_offset, &alrm->time);
+	if (alarm_offset) {
+		alrm->enabled = 1;
+		current_time += alarm_offset;
+	} else {
+		alrm->enabled = 0;
+		if (cros_ec_rtc->saved_alarm && cros_ec_rtc->saved_alarm > current_time)
+			current_time = cros_ec_rtc->saved_alarm;
+	}
+	rtc_time64_to_tm(current_time, &alrm->time);
 
 	return 0;
 }

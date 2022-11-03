@@ -7,7 +7,9 @@
 
 #include <linux/arm-smccc.h>
 #include <linux/crash_dump.h>
+#include <linux/elf.h>
 #include <linux/errno.h>
+#include <linux/firmware.h>
 #include <linux/io.h>
 #include <linux/module.h>
 #include <linux/of.h>
@@ -627,6 +629,112 @@ static void optee_shutdown(struct platform_device *pdev)
 	optee_disable_shm_cache(platform_get_drvdata(pdev));
 }
 
+#ifdef CONFIG_OPTEE_LOAD_ELF
+
+static int optee_load_fw(struct platform_device *pdev,
+		optee_invoke_fn *invoke_fn)
+{
+	const struct firmware *fw;
+	int rc = 0;
+	Elf64_Ehdr *elf_hdr;
+	int num_segments = 0;
+	u64 image_size = 0;
+	u32 image_info_size = 0;
+	u64 data_size = 0;
+	u8 *data_buf = NULL;
+	struct optee_image_info *image_info = NULL;
+	u8 *image_buf = NULL;
+	u64 image_offset = 0;
+	phys_addr_t data_pa;
+	u32 data_pa_high, data_pa_low;
+	u32 data_size_high, data_size_low;
+	struct arm_smccc_res res;
+
+	rc = request_firmware(&fw, "optee/tee.elf", &pdev->dev);
+	if (rc)
+		return rc;
+
+	if (fw->size < sizeof(Elf64_Ehdr)) {
+		rc = -EINVAL;
+		goto fw_err;
+	}
+	if (fw->data[EI_CLASS] != ELFCLASS64) {
+		rc = -EINVAL;
+		goto fw_err;
+	}
+	if (fw->size < sizeof(Elf64_Ehdr)) {
+		rc = -EINVAL;
+		goto fw_err;
+	}
+	elf_hdr = (Elf64_Ehdr *) fw->data;
+	if (elf_hdr->e_phentsize < sizeof(Elf64_Phdr)) {
+		rc = -EINVAL;
+		goto fw_err;
+	}
+	if (elf_hdr->e_phoff + (elf_hdr->e_phentsize * elf_hdr->e_phnum) >
+			fw->size) {
+		rc = -EINVAL;
+		goto fw_err;
+	}
+
+	for (int i = 0; i < elf_hdr->e_phnum; ++i) {
+		Elf64_Phdr *prog_hdr = (Elf64_Phdr *) (fw->data + elf_hdr->e_phoff +
+				(i * elf_hdr->e_phentsize));
+		if (prog_hdr->p_type == PT_LOAD) {
+			num_segments++;
+			image_size += prog_hdr->p_filesz;
+		}
+	}
+
+	image_info_size = sizeof(struct optee_image_info) +
+		  num_segments * sizeof(struct optee_segment);
+	data_size = image_info_size + image_size;
+	data_buf = kzalloc(data_size, GFP_KERNEL | GFP_DMA);
+	if (!data_buf) {
+		rc = -ENOMEM;
+		goto fw_err;
+	}
+	image_info = (struct optee_image_info *) data_buf;
+	image_buf = data_buf + image_info_size;
+	image_info->magic = MAGIC_OPTEE_SMC_IMAGE;
+	image_info->version = 0;
+	image_info->arch = 0; // 64-bit
+	image_info->image_info_size = image_info_size;
+	image_info->entry_point = elf_hdr->e_entry;
+	for (int i = 0; i < elf_hdr->e_phnum; ++i) {
+		Elf64_Phdr *prog_hdr = (Elf64_Phdr *) (fw->data + elf_hdr->e_phoff +
+				(i * elf_hdr->e_phentsize));
+		if (prog_hdr->p_type == PT_LOAD) {
+			image_info->segments[image_info->num_segments].ep_offset =
+					prog_hdr->p_paddr - elf_hdr->e_entry;
+			image_info->segments[image_info->num_segments].segment_size =
+					prog_hdr->p_filesz;
+			image_info->num_segments++;
+			if (prog_hdr->p_offset + prog_hdr->p_filesz > fw->size) {
+				rc = -EINVAL;
+				goto fw_err;
+			}
+			memcpy(image_buf + image_offset, fw->data + prog_hdr->p_offset,
+					prog_hdr->p_filesz);
+			image_offset += prog_hdr->p_filesz;
+		}
+	}
+
+	data_pa = virt_to_phys(data_buf);
+	reg_pair_from_64(&data_pa_high, &data_pa_low, data_pa);
+	reg_pair_from_64(&data_size_high, &data_size_low, data_size);
+	invoke_fn(OPTEE_SMC_CALL_LOAD_ELF, data_size_high, data_size_low,
+			data_pa_high, data_pa_low, 0, 0, 0, &res);
+	rc = res.a0;
+
+fw_err:
+	release_firmware(fw);
+	kfree(data_buf);
+
+	return rc;
+}
+#endif
+
 static int optee_probe(struct platform_device *pdev)
 {
 	optee_invoke_fn *invoke_fn;
@@ -651,6 +759,12 @@ static int optee_probe(struct platform_device *pdev)
 	invoke_fn = get_invoke_func(&pdev->dev);
 	if (IS_ERR(invoke_fn))
 		return PTR_ERR(invoke_fn);
+
+#ifdef CONFIG_OPTEE_LOAD_ELF
+	rc = optee_load_fw(pdev, invoke_fn);
+	if (rc)
+		return rc;
+#endif
 
 	if (!optee_msg_api_uid_is_optee_api(invoke_fn)) {
 		pr_warn("api uid mismatch\n");

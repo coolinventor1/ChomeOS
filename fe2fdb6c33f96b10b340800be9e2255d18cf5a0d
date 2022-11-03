@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "68253900_39d17294",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-03T21:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9f21ef3_5a7347b3",
+      "range": {
+        "startLine": 10,
+        "startChar": 66,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "fe2fdb6c33f96b10b340800be9e2255d18cf5a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0ccef8d0_e0e10ccd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-25T18:22:54Z",
       "side": 1,
       "message": "super nit: given the problems we have with figuring out the offsets that *are* supported (with no \"GET\" API for the EC), it might help to log \u0027alarm_offset\u0027 in here?",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 50
+      },
+      "revId": "fe2fdb6c33f96b10b340800be9e2255d18cf5a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07bcbd8d_9f1ec0f4",
+        "filename": "drivers/rtc/rtc-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-03T21:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47243acf_7728eb05",
       "range": {
         "startLine": 192,
         "startChar": 0,

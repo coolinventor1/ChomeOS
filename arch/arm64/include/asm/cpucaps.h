@@ -55,7 +55,11 @@
 #define ARM64_SSBS				34
 #define ARM64_WORKAROUND_1542419		35
 #define ARM64_SPECTRE_BHB			36
+<<<<<<< HEAD   (45994d BACKPORT: FROMLIST: thermal/core: Ensure that thermal device)
 #define ARM64_HW_AF				37
+=======
+#define ARM64_WORKAROUND_1742098		37
+>>>>>>> BRANCH (4ea3dc Linux 4.19.264)
 
 #define ARM64_NCAPS				38
 

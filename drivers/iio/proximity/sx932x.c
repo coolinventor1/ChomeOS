@@ -928,6 +928,87 @@ static SX932X_ADV_CTRL_RW(18);
 static SX932X_ADV_CTRL_RW(19);
 static SX932X_ADV_CTRL_RW(20);
 
+#define SX932X_REG_RW(_regname, _reg) \
+IIO_DEVICE_ATTR(sx932x_##_regname, 0644, sx932x_show_ctrl_attr, \
+		sx932x_store_ctrl_attr, _reg)
+
+static SX932X_REG_RW(IRQ_SRC, SX932X_REG_IRQ_SRC);
+static SX932X_REG_RW(STAT0, SX932X_REG_STAT0);
+static SX932X_REG_RW(STAT1, SX932X_REG_STAT1);
+static SX932X_REG_RW(STAT2, SX932X_REG_STAT2);
+static SX932X_REG_RW(STAT3, SX932X_REG_STAT3);
+static SX932X_REG_RW(IRQ_MSK, SX932X_REG_IRQ_MSK);
+static SX932X_REG_RW(IRQ_CFG0, SX932X_REG_IRQ_CFG0);
+static SX932X_REG_RW(IRQ_CFG1, SX932X_REG_IRQ_CFG1);
+static SX932X_REG_RW(IRQ_CFG2, SX932X_REG_IRQ_CFG2);
+static SX932X_REG_RW(GNRL_CTRL0, SX932X_REG_GNRL_CTRL0);
+static SX932X_REG_RW(GNRL_CTRL1, SX932X_REG_GNRL_CTRL1);
+
+static SX932X_REG_RW(AFE_CTRL0, SX932X_REG_AFE_CTRL0);
+static SX932X_REG_RW(AFE_CTRL1, SX932X_REG_AFE_CTRL1);
+static SX932X_REG_RW(AFE_CTRL2, SX932X_REG_AFE_CTRL2);
+static SX932X_REG_RW(AFE_CTRL3, SX932X_REG_AFE_CTRL3);
+static SX932X_REG_RW(AFE_CTRL4, SX932X_REG_AFE_CTRL4);
+static SX932X_REG_RW(AFE_CTRL5, SX932X_REG_AFE_CTRL5);
+static SX932X_REG_RW(AFE_CTRL6, SX932X_REG_AFE_CTRL6);
+static SX932X_REG_RW(AFE_CTRL7, SX932X_REG_AFE_CTRL7);
+static SX932X_REG_RW(AFE_PH0, SX932X_REG_AFE_PH0);
+static SX932X_REG_RW(AFE_PH1, SX932X_REG_AFE_PH1);
+static SX932X_REG_RW(AFE_PH2, SX932X_REG_AFE_PH2);
+static SX932X_REG_RW(AFE_PH3, SX932X_REG_AFE_PH3);
+static SX932X_REG_RW(AFE_CTRL8, SX932X_REG_AFE_CTRL8);
+static SX932X_REG_RW(AFE_CTRL9, SX932X_REG_AFE_CTRL9);
+
+static SX932X_REG_RW(PROX_CTRL0, SX932X_REG_PROX_CTRL0);
+static SX932X_REG_RW(PROX_CTRL1, SX932X_REG_PROX_CTRL1);
+static SX932X_REG_RW(PROX_CTRL2, SX932X_REG_PROX_CTRL2);
+static SX932X_REG_RW(PROX_CTRL3, SX932X_REG_PROX_CTRL3);
+static SX932X_REG_RW(PROX_CTRL4, SX932X_REG_PROX_CTRL4);
+
+static SX932X_REG_RW(PROX_CTRL5, SX932X_REG_PROX_CTRL5);
+static SX932X_REG_RW(PROX_CTRL6, SX932X_REG_PROX_CTRL6);
+static SX932X_REG_RW(PROX_CTRL7, SX932X_REG_PROX_CTRL7);
+
+static SX932X_REG_RW(ADV_CTRL0, SX932X_REG_ADV_CTRL0);
+static SX932X_REG_RW(ADV_CTRL1, SX932X_REG_ADV_CTRL1);
+static SX932X_REG_RW(ADV_CTRL2, SX932X_REG_ADV_CTRL2);
+static SX932X_REG_RW(ADV_CTRL3, SX932X_REG_ADV_CTRL3);
+static SX932X_REG_RW(ADV_CTRL4, SX932X_REG_ADV_CTRL4);
+static SX932X_REG_RW(ADV_CTRL5, SX932X_REG_ADV_CTRL5);
+
+static SX932X_REG_RW(ADV_CTRL6, SX932X_REG_ADV_CTRL6);
+static SX932X_REG_RW(ADV_CTRL7, SX932X_REG_ADV_CTRL7);
+static SX932X_REG_RW(ADV_CTRL8, SX932X_REG_ADV_CTRL8);
+static SX932X_REG_RW(ADV_CTRL9, SX932X_REG_ADV_CTRL9);
+static SX932X_REG_RW(ADV_CTRL10, SX932X_REG_ADV_CTRL10);
+static SX932X_REG_RW(ADV_CTRL11, SX932X_REG_ADV_CTRL11);
+static SX932X_REG_RW(ADV_CTRL12, SX932X_REG_ADV_CTRL12);
+static SX932X_REG_RW(ADV_CTRL13, SX932X_REG_ADV_CTRL13);
+static SX932X_REG_RW(ADV_CTRL14, SX932X_REG_ADV_CTRL14);
+static SX932X_REG_RW(ADV_CTRL15, SX932X_REG_ADV_CTRL15);
+static SX932X_REG_RW(ADV_CTRL16, SX932X_REG_ADV_CTRL16);
+static SX932X_REG_RW(ADV_CTRL17, SX932X_REG_ADV_CTRL17);
+static SX932X_REG_RW(ADV_CTRL18, SX932X_REG_ADV_CTRL18);
+static SX932X_REG_RW(ADV_CTRL19, SX932X_REG_ADV_CTRL19);
+static SX932X_REG_RW(ADV_CTRL20, SX932X_REG_ADV_CTRL20);
+
+static SX932X_REG_RW(PHASE_SEL, SX932X_REG_PHASE_SEL);
+static SX932X_REG_RW(USE_MSB, SX932X_REG_USE_MSB);
+static SX932X_REG_RW(USE_LSB, SX932X_REG_USE_LSB);
+static SX932X_REG_RW(AVG_MSB, SX932X_REG_AVG_MSB);
+static SX932X_REG_RW(AVG_LSB, SX932X_REG_AVG_LSB);
+static SX932X_REG_RW(DIFF_MSB, SX932X_REG_DIFF_MSB);
+static SX932X_REG_RW(DIFF_LSB, SX932X_REG_DIFF_LSB);
+static SX932X_REG_RW(OFFSET_MSB, SX932X_REG_OFFSET_MSB);
+static SX932X_REG_RW(OFFSET_LSB, SX932X_REG_OFFSET_LSB);
+
+static SX932X_REG_RW(SAR_MSB, SX932X_REG_SAR_MSB);
+static SX932X_REG_RW(SAR_LSB, SX932X_REG_SAR_LSB);
+
+static SX932X_REG_RW(RESET, SX932X_REG_RESET);
+static SX932X_REG_RW(WHOAMI, SX932X_REG_WHOAMI);
+static SX932X_REG_RW(REVISION, SX932X_REG_REVISION);
+
 static struct attribute *sx932x_attributes[] = {
 	&iio_const_attr_sampling_frequency_available.dev_attr.attr,
 	&iio_dev_attr_uid.dev_attr.attr,
@@ -952,7 +1033,83 @@ static struct attribute *sx932x_attributes[] = {
 	&sx932x_ctrl_attr_adv_ctrl18_raw.dev_attr.attr,
 	&sx932x_ctrl_attr_adv_ctrl19_raw.dev_attr.attr,
 	&sx932x_ctrl_attr_adv_ctrl20_raw.dev_attr.attr,
-	NULL,
+	&iio_dev_attr_sx932x_IRQ_SRC.dev_attr.attr,
+	&iio_dev_attr_sx932x_STAT0.dev_attr.attr,
+	&iio_dev_attr_sx932x_STAT1.dev_attr.attr,
+	&iio_dev_attr_sx932x_STAT2.dev_attr.attr,
+	&iio_dev_attr_sx932x_STAT3.dev_attr.attr,
+	&iio_dev_attr_sx932x_IRQ_MSK.dev_attr.attr,
+	&iio_dev_attr_sx932x_IRQ_CFG0.dev_attr.attr,
+	&iio_dev_attr_sx932x_IRQ_CFG1.dev_attr.attr,
+	&iio_dev_attr_sx932x_IRQ_CFG2.dev_attr.attr,
+	&iio_dev_attr_sx932x_GNRL_CTRL0.dev_attr.attr,
+	&iio_dev_attr_sx932x_GNRL_CTRL1.dev_attr.attr,
+
+	&iio_dev_attr_sx932x_AFE_CTRL0.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_CTRL1.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_CTRL2.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_CTRL3.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_CTRL4.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_CTRL5.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_CTRL6.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_CTRL7.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_PH0.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_PH1.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_PH2.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_PH3.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_CTRL8.dev_attr.attr,
+	&iio_dev_attr_sx932x_AFE_CTRL9.dev_attr.attr,
+
+	&iio_dev_attr_sx932x_PROX_CTRL0.dev_attr.attr,
+	&iio_dev_attr_sx932x_PROX_CTRL1.dev_attr.attr,
+	&iio_dev_attr_sx932x_PROX_CTRL2.dev_attr.attr,
+	&iio_dev_attr_sx932x_PROX_CTRL3.dev_attr.attr,
+	&iio_dev_attr_sx932x_PROX_CTRL4.dev_attr.attr,
+
+	&iio_dev_attr_sx932x_PROX_CTRL5.dev_attr.attr,
+	&iio_dev_attr_sx932x_PROX_CTRL6.dev_attr.attr,
+	&iio_dev_attr_sx932x_PROX_CTRL7.dev_attr.attr,
+
+	&iio_dev_attr_sx932x_ADV_CTRL0.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL1.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL2.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL3.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL4.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL5.dev_attr.attr,
+
+	&iio_dev_attr_sx932x_ADV_CTRL6.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL7.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL8.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL9.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL10.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL11.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL12.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL13.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL14.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL15.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL16.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL17.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL18.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL19.dev_attr.attr,
+	&iio_dev_attr_sx932x_ADV_CTRL20.dev_attr.attr,
+
+	&iio_dev_attr_sx932x_PHASE_SEL.dev_attr.attr,
+	&iio_dev_attr_sx932x_USE_MSB.dev_attr.attr,
+	&iio_dev_attr_sx932x_USE_LSB.dev_attr.attr,
+	&iio_dev_attr_sx932x_AVG_MSB.dev_attr.attr,
+	&iio_dev_attr_sx932x_AVG_LSB.dev_attr.attr,
+	&iio_dev_attr_sx932x_DIFF_MSB.dev_attr.attr,
+	&iio_dev_attr_sx932x_DIFF_LSB.dev_attr.attr,
+	&iio_dev_attr_sx932x_OFFSET_MSB.dev_attr.attr,
+	&iio_dev_attr_sx932x_OFFSET_LSB.dev_attr.attr,
+
+	&iio_dev_attr_sx932x_SAR_MSB.dev_attr.attr,
+	&iio_dev_attr_sx932x_SAR_LSB.dev_attr.attr,
+
+	&iio_dev_attr_sx932x_RESET.dev_attr.attr,
+	&iio_dev_attr_sx932x_WHOAMI.dev_attr.attr,
+	&iio_dev_attr_sx932x_REVISION.dev_attr.attr,
+	NULL
 };
 
 static const struct attribute_group sx932x_attribute_group = {

@@ -22,6 +22,7 @@
 #include <linux/regmap.h>
 
 #include <linux/iio/iio.h>
+#include <linux/iio/sysfs.h>
 
 #include "sx_common.h"
 
@@ -1032,6 +1033,213 @@ sx9324_get_default_reg(struct device *dev, int idx,
 	return reg_def;
 }
 
+/* TODO(gwendal): for debug only */
+static ssize_t sx9324_show_ctrl_attr(struct device *dev,
+				     struct device_attribute *dev_attr,
+				     char *buf)
+{
+	struct iio_dev_attr *this_attr = to_iio_dev_attr(dev_attr);
+	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
+	struct sx_common_data *data = iio_priv(indio_dev);
+	unsigned int val;
+	int ret;
+
+	mutex_lock(&data->mutex);
+	ret = regmap_read(data->regmap, this_attr->address, &val);
+	mutex_unlock(&data->mutex);
+	if (ret)
+		return ret;
+
+	return scnprintf(buf, PAGE_SIZE, "0x%02X\n", val);
+}
+
+static ssize_t sx9324_store_ctrl_attr(struct device *dev,
+				      struct device_attribute *dev_attr,
+				      const char *buf, size_t len)
+{
+	struct iio_dev_attr *this_attr = to_iio_dev_attr(dev_attr);
+	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
+	struct sx_common_data *data = iio_priv(indio_dev);
+	u8 val;
+	int ret;
+
+	if (kstrtou8(buf, 0, &val))
+		return -EINVAL;
+
+	mutex_lock(&data->mutex);
+	ret = regmap_write(data->regmap, this_attr->address, val);
+	mutex_unlock(&data->mutex);
+	if (ret)
+		return ret;
+
+	return len;
+}
+
+#define SX9324_REG_RW(_regname, _reg) \
+IIO_DEVICE_ATTR(sx9324_##_regname, 0644, sx9324_show_ctrl_attr, \
+		sx9324_store_ctrl_attr, _reg)
+
+static SX9324_REG_RW(IRQ_SRC, SX9324_REG_IRQ_SRC);
+static SX9324_REG_RW(STAT0, SX9324_REG_STAT0);
+static SX9324_REG_RW(STAT1, SX9324_REG_STAT1);
+static SX9324_REG_RW(STAT2, SX9324_REG_STAT2);
+static SX9324_REG_RW(STAT3, SX9324_REG_STAT3);
+static SX9324_REG_RW(IRQ_MSK, SX9324_REG_IRQ_MSK);
+static SX9324_REG_RW(IRQ_CFG0, SX9324_REG_IRQ_CFG0);
+static SX9324_REG_RW(IRQ_CFG1, SX9324_REG_IRQ_CFG1);
+static SX9324_REG_RW(IRQ_CFG2, SX9324_REG_IRQ_CFG2);
+static SX9324_REG_RW(GNRL_CTRL0, SX9324_REG_GNRL_CTRL0);
+static SX9324_REG_RW(GNRL_CTRL1, SX9324_REG_GNRL_CTRL1);
+
+static SX9324_REG_RW(AFE_CTRL0, SX9324_REG_AFE_CTRL0);
+static SX9324_REG_RW(AFE_CTRL1, SX9324_REG_AFE_CTRL1);
+static SX9324_REG_RW(AFE_CTRL2, SX9324_REG_AFE_CTRL2);
+static SX9324_REG_RW(AFE_CTRL3, SX9324_REG_AFE_CTRL3);
+static SX9324_REG_RW(AFE_CTRL4, SX9324_REG_AFE_CTRL4);
+static SX9324_REG_RW(AFE_CTRL5, SX9324_REG_AFE_CTRL5);
+static SX9324_REG_RW(AFE_CTRL6, SX9324_REG_AFE_CTRL6);
+static SX9324_REG_RW(AFE_CTRL7, SX9324_REG_AFE_CTRL7);
+static SX9324_REG_RW(AFE_PH0, SX9324_REG_AFE_PH0);
+static SX9324_REG_RW(AFE_PH1, SX9324_REG_AFE_PH1);
+static SX9324_REG_RW(AFE_PH2, SX9324_REG_AFE_PH2);
+static SX9324_REG_RW(AFE_PH3, SX9324_REG_AFE_PH3);
+static SX9324_REG_RW(AFE_CTRL8, SX9324_REG_AFE_CTRL8);
+static SX9324_REG_RW(AFE_CTRL9, SX9324_REG_AFE_CTRL9);
+
+static SX9324_REG_RW(PROX_CTRL0, SX9324_REG_PROX_CTRL0);
+static SX9324_REG_RW(PROX_CTRL1, SX9324_REG_PROX_CTRL1);
+static SX9324_REG_RW(PROX_CTRL2, SX9324_REG_PROX_CTRL2);
+static SX9324_REG_RW(PROX_CTRL3, SX9324_REG_PROX_CTRL3);
+static SX9324_REG_RW(PROX_CTRL4, SX9324_REG_PROX_CTRL4);
+
+static SX9324_REG_RW(PROX_CTRL5, SX9324_REG_PROX_CTRL5);
+static SX9324_REG_RW(PROX_CTRL6, SX9324_REG_PROX_CTRL6);
+static SX9324_REG_RW(PROX_CTRL7, SX9324_REG_PROX_CTRL7);
+
+static SX9324_REG_RW(ADV_CTRL0, SX9324_REG_ADV_CTRL0);
+static SX9324_REG_RW(ADV_CTRL1, SX9324_REG_ADV_CTRL1);
+static SX9324_REG_RW(ADV_CTRL2, SX9324_REG_ADV_CTRL2);
+static SX9324_REG_RW(ADV_CTRL3, SX9324_REG_ADV_CTRL3);
+static SX9324_REG_RW(ADV_CTRL4, SX9324_REG_ADV_CTRL4);
+static SX9324_REG_RW(ADV_CTRL5, SX9324_REG_ADV_CTRL5);
+
+static SX9324_REG_RW(ADV_CTRL6, SX9324_REG_ADV_CTRL6);
+static SX9324_REG_RW(ADV_CTRL7, SX9324_REG_ADV_CTRL7);
+static SX9324_REG_RW(ADV_CTRL8, SX9324_REG_ADV_CTRL8);
+static SX9324_REG_RW(ADV_CTRL9, SX9324_REG_ADV_CTRL9);
+static SX9324_REG_RW(ADV_CTRL10, SX9324_REG_ADV_CTRL10);
+static SX9324_REG_RW(ADV_CTRL11, SX9324_REG_ADV_CTRL11);
+static SX9324_REG_RW(ADV_CTRL12, SX9324_REG_ADV_CTRL12);
+static SX9324_REG_RW(ADV_CTRL13, SX9324_REG_ADV_CTRL13);
+static SX9324_REG_RW(ADV_CTRL14, SX9324_REG_ADV_CTRL14);
+static SX9324_REG_RW(ADV_CTRL15, SX9324_REG_ADV_CTRL15);
+static SX9324_REG_RW(ADV_CTRL16, SX9324_REG_ADV_CTRL16);
+static SX9324_REG_RW(ADV_CTRL17, SX9324_REG_ADV_CTRL17);
+static SX9324_REG_RW(ADV_CTRL18, SX9324_REG_ADV_CTRL18);
+static SX9324_REG_RW(ADV_CTRL19, SX9324_REG_ADV_CTRL19);
+static SX9324_REG_RW(ADV_CTRL20, SX9324_REG_ADV_CTRL20);
+
+static SX9324_REG_RW(PHASE_SEL, SX9324_REG_PHASE_SEL);
+static SX9324_REG_RW(USEFUL_MSB, SX9324_REG_USEFUL_MSB);
+static SX9324_REG_RW(USEFUL_LSB, SX9324_REG_USEFUL_LSB);
+static SX9324_REG_RW(AVG_MSB, SX9324_REG_AVG_MSB);
+static SX9324_REG_RW(AVG_LSB, SX9324_REG_AVG_LSB);
+static SX9324_REG_RW(DIFF_MSB, SX9324_REG_DIFF_MSB);
+static SX9324_REG_RW(DIFF_LSB, SX9324_REG_DIFF_LSB);
+static SX9324_REG_RW(OFFSET_MSB, SX9324_REG_OFFSET_MSB);
+static SX9324_REG_RW(OFFSET_LSB, SX9324_REG_OFFSET_LSB);
+
+static SX9324_REG_RW(SAR_MSB, SX9324_REG_SAR_MSB);
+static SX9324_REG_RW(SAR_LSB, SX9324_REG_SAR_LSB);
+
+static SX9324_REG_RW(RESET, SX9324_REG_RESET);
+static SX9324_REG_RW(WHOAMI, SX9324_REG_WHOAMI);
+static SX9324_REG_RW(REVISION, SX9324_REG_REVISION);
+
+static struct attribute *sx9324_attributes[] = {
+	&iio_dev_attr_sx9324_IRQ_SRC.dev_attr.attr,
+	&iio_dev_attr_sx9324_STAT0.dev_attr.attr,
+	&iio_dev_attr_sx9324_STAT1.dev_attr.attr,
+	&iio_dev_attr_sx9324_STAT2.dev_attr.attr,
+	&iio_dev_attr_sx9324_STAT3.dev_attr.attr,
+	&iio_dev_attr_sx9324_IRQ_MSK.dev_attr.attr,
+	&iio_dev_attr_sx9324_IRQ_CFG0.dev_attr.attr,
+	&iio_dev_attr_sx9324_IRQ_CFG1.dev_attr.attr,
+	&iio_dev_attr_sx9324_IRQ_CFG2.dev_attr.attr,
+	&iio_dev_attr_sx9324_GNRL_CTRL0.dev_attr.attr,
+	&iio_dev_attr_sx9324_GNRL_CTRL1.dev_attr.attr,
+
+	&iio_dev_attr_sx9324_AFE_CTRL0.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_CTRL1.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_CTRL2.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_CTRL3.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_CTRL4.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_CTRL5.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_CTRL6.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_CTRL7.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_PH0.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_PH1.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_PH2.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_PH3.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_CTRL8.dev_attr.attr,
+	&iio_dev_attr_sx9324_AFE_CTRL9.dev_attr.attr,
+
+	&iio_dev_attr_sx9324_PROX_CTRL0.dev_attr.attr,
+	&iio_dev_attr_sx9324_PROX_CTRL1.dev_attr.attr,
+	&iio_dev_attr_sx9324_PROX_CTRL2.dev_attr.attr,
+	&iio_dev_attr_sx9324_PROX_CTRL3.dev_attr.attr,
+	&iio_dev_attr_sx9324_PROX_CTRL4.dev_attr.attr,
+
+	&iio_dev_attr_sx9324_PROX_CTRL5.dev_attr.attr,
+	&iio_dev_attr_sx9324_PROX_CTRL6.dev_attr.attr,
+	&iio_dev_attr_sx9324_PROX_CTRL7.dev_attr.attr,
+
+	&iio_dev_attr_sx9324_ADV_CTRL0.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL1.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL2.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL3.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL4.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL5.dev_attr.attr,
+
+	&iio_dev_attr_sx9324_ADV_CTRL6.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL7.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL8.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL9.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL10.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL11.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL12.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL13.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL14.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL15.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL16.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL17.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL18.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL19.dev_attr.attr,
+	&iio_dev_attr_sx9324_ADV_CTRL20.dev_attr.attr,
+
+	&iio_dev_attr_sx9324_PHASE_SEL.dev_attr.attr,
+	&iio_dev_attr_sx9324_USEFUL_MSB.dev_attr.attr,
+	&iio_dev_attr_sx9324_USEFUL_LSB.dev_attr.attr,
+	&iio_dev_attr_sx9324_AVG_MSB.dev_attr.attr,
+	&iio_dev_attr_sx9324_AVG_LSB.dev_attr.attr,
+	&iio_dev_attr_sx9324_DIFF_MSB.dev_attr.attr,
+	&iio_dev_attr_sx9324_DIFF_LSB.dev_attr.attr,
+	&iio_dev_attr_sx9324_OFFSET_MSB.dev_attr.attr,
+	&iio_dev_attr_sx9324_OFFSET_LSB.dev_attr.attr,
+
+	&iio_dev_attr_sx9324_SAR_MSB.dev_attr.attr,
+	&iio_dev_attr_sx9324_SAR_LSB.dev_attr.attr,
+
+	&iio_dev_attr_sx9324_RESET.dev_attr.attr,
+	&iio_dev_attr_sx9324_WHOAMI.dev_attr.attr,
+	&iio_dev_attr_sx9324_REVISION.dev_attr.attr,
+	NULL
+};
+
+static const struct attribute_group sx9324_attribute_group = {
+	.attrs = sx9324_attributes,
+};
+
 static int sx9324_check_whoami(struct device *dev,
 			       struct iio_dev *indio_dev)
 {
@@ -1065,6 +1273,7 @@ static const struct sx_common_chip_info sx9324_chip_info = {
 	.iio_channels = sx9324_channels,
 	.num_iio_channels = ARRAY_SIZE(sx9324_channels),
 	.iio_info =  {
+		.attrs =  &sx9324_attribute_group,
 		.read_raw = sx9324_read_raw,
 		.read_avail = sx9324_read_avail,
 		.read_event_value = sx9324_read_event_val,

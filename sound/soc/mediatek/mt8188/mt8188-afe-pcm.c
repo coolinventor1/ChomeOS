@@ -2995,6 +2995,13 @@ static int mt8188_afe_runtime_suspend(struct device *dev)
 	struct mtk_base_afe *afe = dev_get_drvdata(dev);
 	struct mt8188_afe_private *afe_priv = afe->platform_priv;
 
+	dev_info(dev, "%s\n",__func__);
+
+	if (afe_priv->pm_runtime_bypass_probe_ctl){
+		mt8188_afe_disable_reg_rw_clk_probe(afe);
+		dev_info(dev, "%s clk probe\n",__func__);
+		return 0;
+	}
 	if (!afe->regmap || afe_priv->pm_runtime_bypass_reg_ctl)
 		goto skip_regmap;
 
@@ -3015,9 +3022,16 @@ static int mt8188_afe_runtime_resume(struct device *dev)
 	struct mt8188_afe_private *afe_priv = afe->platform_priv;
 	struct arm_smccc_res res;
 
+	dev_info(dev, "%s\n",__func__);
+
 	arm_smccc_smc(MTK_SIP_AUDIO_CONTROL,
 		      MTK_AUDIO_SMC_OP_DOMAIN_SIDEBANDS,
 		      0, 0, 0, 0, 0, 0, &res);
+	if (afe_priv->pm_runtime_bypass_probe_ctl){
+		mt8188_afe_enable_reg_rw_clk_probe(afe);
+		dev_info(dev, "%s clk probe\n",__func__);
+		return 0;
+	}
 
 	mt8188_afe_enable_reg_rw_clk(afe);
 
@@ -3180,6 +3194,7 @@ static int mt8188_afe_pcm_dev_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+#if 0
 	/* initial audio related clock */
 	ret = mt8188_afe_init_clock(afe);
 	if (ret)
@@ -3188,7 +3203,7 @@ static int mt8188_afe_pcm_dev_probe(struct platform_device *pdev)
 	ret = devm_add_action_or_reset(dev, mt8188_afe_deinit_clock, (void *)afe);
 	if (ret)
 		return ret;
-
+#endif
 	spin_lock_init(&afe_priv->afe_ctrl_lock);
 
 	mutex_init(&afe->irq_alloc_lock);
@@ -3258,6 +3273,21 @@ static int mt8188_afe_pcm_dev_probe(struct platform_device *pdev)
 	ret = devm_pm_runtime_enable(dev);
 	if (ret)
 		return ret;
+
+	afe_priv->pm_runtime_bypass_probe_ctl = true;
+	dev_info(dev, "probe ctl = true\n");
+
+	/* initial audio related clock */
+	ret = mt8188_afe_init_clock(afe);
+	if (ret)
+		return dev_err_probe(dev, ret, "init clock error");
+
+	ret = devm_add_action_or_reset(dev, mt8188_afe_deinit_clock, (void *)afe);
+	if (ret)
+		return ret;
+
+	afe_priv->pm_runtime_bypass_probe_ctl = false;
+	dev_info(dev, "probe ctl = false\n");
 
 	/* enable clock for regcache get default value from hw */
 	afe_priv->pm_runtime_bypass_reg_ctl = true;

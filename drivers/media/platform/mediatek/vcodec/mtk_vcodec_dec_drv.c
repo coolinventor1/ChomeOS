@@ -25,6 +25,8 @@
 #include "mtk_vcodec_util.h"
 #include "mtk_vcodec_fw.h"
 
+module_param(mtk_vcodec_dbg, bool, 0644);
+
 static int mtk_vcodec_get_hw_count(struct mtk_vcodec_dev *dev)
 {
 	switch (dev->vdec_pdata->hw_arch) {

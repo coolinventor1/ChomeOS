@@ -13,6 +13,10 @@
 #include "mtk_vcodec_drv.h"
 #include "mtk_vcodec_util.h"
 
+/* For encoder, this will enable logs in venc/*/
+bool mtk_vcodec_dbg;
+EXPORT_SYMBOL(mtk_vcodec_dbg);
+
 void __iomem *mtk_vcodec_get_reg_addr(struct mtk_vcodec_ctx *data,
 					unsigned int reg_idx)
 {

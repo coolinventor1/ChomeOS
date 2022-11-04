@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ced3d3b5_a6c7d61d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-04T05:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "657fef5f_86f9bc49",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ab5cfd21_2c581626",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "OK, could you tell me how to use the `hackbenck` (any recommended parameters) and where should I run it? On the host? I guess I need to run crostini for running hackbench on VM.",
       "parentUuid": "8e5452af_44000cd6",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41657920_0933e890",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-04T05:34:50Z",
+      "side": 1,
+      "message": "Hmm, when sleep/wake, I thought the task is scheduled to idle task, so I added the above one, isn\u0027t it?\n\nWhen I added a trace event at sched_setattr() on host, and run `echo $$ \u003e\u003e /dev/cpuctl/top-app/cgroup.procs` and `exec-cros-binary /data/local/tmp/hackbench -l 1000` on ARCVM, I got the below data.\n```\n cat events/probe/sched_setattr/hist\n# event histogram\n#\n# trigger info: hist:keys\u003dsched_util_min:vals\u003dhitcount:sort\u003dhitcount:size\u003d2048 [active]\n#\n\n{ sched_util_min:       1024 } hitcount:         16\n{ sched_util_min:        451 } hitcount:        991\n{ sched_util_min:          0 } hitcount:        997\n```\nAs you pointed, this means almost every message it send, the uclamp hypercall is called.",
+      "parentUuid": "40ed7379_a3e7fac9",
       "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

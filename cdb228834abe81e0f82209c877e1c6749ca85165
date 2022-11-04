@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c37570c_d7f7b55b",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-04T11:48:28Z",
+      "side": 1,
+      "message": "I ran the following commands;\n```\n# /usr/local/autotest/bin/autologin.py -a\n# adb root\n# adb push /usr/local/bin/hackbench /data/local/tmp/\n# for i in `seq 0 9`; do adb shell exec-cros-binary /data/local/tmp/hackbench -l 1000 ; done | grep ^Time\n```\nIt seems no differences.\n```\n$ ministat uclamp.hackbench nouclamp.hackbench \nx uclamp.hackbench\n+ nouclamp.hackbench\n+--------------------------------------------------------------------------------------------------------------+\n|               +                                                                                              |\n|x       +      +           +    x                  x +x     *++      +    x+  x  x                     x     x|\n|                   |____________|____________A__________M_______A__M__|__________________________|            |\n+--------------------------------------------------------------------------------------------------------------+\n    N           Min           Max        Median           Avg        Stddev\nx  10         3.275          3.69        3.5285        3.5196    0.12396254\n+  10         3.306         3.559          3.49        3.4448   0.096279454\nNo difference proven at 95.0% confidence\n```",
+      "parentUuid": "41657920_0933e890",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c35da38f_6f4d9fa3",
         "filename": "kernel/sched/core.c",
         "patchSetId": 9

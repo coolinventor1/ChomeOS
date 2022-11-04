@@ -34,6 +34,24 @@
       "parentUuid": "8710578d_589f0181",
       "revId": "5f9b0f9af672645a88e19a394fdc5db89354195d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb16cdf_79422641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-11-04T19:25:41Z",
+      "side": 1,
+      "message": "Yep, module is preferred.",
+      "parentUuid": "7473f48a_985d4880",
+      "revId": "5f9b0f9af672645a88e19a394fdc5db89354195d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

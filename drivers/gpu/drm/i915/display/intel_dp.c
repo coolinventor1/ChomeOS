@@ -4985,7 +4985,6 @@ intel_edp_add_properties(struct intel_dp *intel_dp)
 	if (!fixed_mode)
 		return;
 
-	drm_connector_init_panel_orientation_property(&connector->base);
 	drm_connector_set_panel_orientation_with_quirk(&connector->base,
 						       i915->vbt.orientation,
 						       fixed_mode->hdisplay,

@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "689625eb_aa075c87",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-04T12:32:51Z",
+      "side": 1,
+      "message": "If I change this as \n```\n-       if (is_idle_task(next))\n+       if (next-\u003eflags \u0026 PF_KTHREAD)\n```\nthe number of calling hypercall is dropped.\n```\n\n{ sched_util_min:       1024 } hitcount:         28\n{ sched_util_min:          0 } hitcount:         29\n\nTotals:\n    Hits: 57\n    Entries: 2\n    Dropped: 0\n```\nJoel, what do you think about this change?",
+      "parentUuid": "c2a32d5a_a37a7b4e",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e5452af_44000cd6",
         "filename": "kernel/sched/core.c",
         "patchSetId": 9

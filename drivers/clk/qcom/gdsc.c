@@ -422,8 +422,11 @@ static int gdsc_init(struct gdsc *sc)
 
 		/* ...and the power-domain */
 		ret = gdsc_pm_runtime_get(sc);
-		if (ret)
-			goto err_disable_supply;
+		if (ret) {
+			if (sc->rsupply)
+				regulator_disable(sc->rsupply);
+			return ret;
+		}
 
 		/*
 		 * Votable GDSCs can be ON due to Vote from other masters.
@@ -433,14 +436,14 @@ static int gdsc_init(struct gdsc *sc)
 			ret = regmap_update_bits(sc->regmap, sc->gdscr,
 						 SW_COLLAPSE_MASK, val);
 			if (ret)
-				goto err_put_rpm;
+				return ret;
 		}
 
 		/* Turn on HW trigger mode if supported */
 		if (sc->flags & HW_CTRL) {
 			ret = gdsc_hwctrl(sc, true);
 			if (ret < 0)
-				goto err_put_rpm;
+				return ret;
 		}
 
 		/*
@@ -467,21 +470,9 @@ static int gdsc_init(struct gdsc *sc)
 		sc->pd.power_off = gdsc_disable;
 	if (!sc->pd.power_on)
 		sc->pd.power_on = gdsc_enable;
-
-	ret = pm_genpd_init(&sc->pd, NULL, !on);
-	if (ret)
-		goto err_put_rpm;
+	pm_genpd_init(&sc->pd, NULL, !on);
 
 	return 0;
-
-err_put_rpm:
-	if (on)
-		gdsc_pm_runtime_put(sc);
-err_disable_supply:
-	if (on && sc->rsupply)
-		regulator_disable(sc->rsupply);
-
-	return ret;
 }
 
 int gdsc_register(struct gdsc_desc *desc,

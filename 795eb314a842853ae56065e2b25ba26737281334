@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f5de37_8122efbf",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-11-04T17:10:36Z",
+      "side": 1,
+      "message": "nit: This can be moved into the previous block, since they\u0027re checking the same thing.\n\nAlternatively, this can be updated to, which I think is a little cleaner:\n\n```\n    rc \u003d tpm_try_get_ops(chip);\n    if (rc)\n        return rc; // Or \u0027goto\u0027, though I\u0027m not sure that\u0027s actually any better.\n\n    if (chip-\u003eflags \u0026 TPM_CHIP_FLAG_TPM2)\n        tpm2_shutdown(chip, TPM2_SU_STATE);\n    else\n        rc \u003d tpm1_pm_suspend(chip, tpm_suspend_pcr);\n\n    tpm_put_ops(chip);\n    chip-\u003eis_suspended \u003d true;\n```",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 28
+      },
+      "revId": "795eb314a842853ae56065e2b25ba26737281334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

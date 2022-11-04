@@ -55,6 +55,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2a32d5a_a37a7b4e",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-04T06:44:36Z",
+      "side": 1,
+      "message": "Maybe I have to check this is a \"kernel thread\", instead of idle task, for some workloads which involve RCU, kwork, etc. Then we can keep the uclamp as it is until the vCPU runs the next \"user land\" processes.",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e5452af_44000cd6",
         "filename": "kernel/sched/core.c",
         "patchSetId": 9

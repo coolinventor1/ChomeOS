@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1318761_226e8ef1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-11-04T21:12:45Z",
+      "side": 1,
+      "message": "Needs an `UPSTREAM-TASK` tag to track when we\u0027ll get rid of this hack.",
+      "revId": "10731c237766be24fe7686cb348d8c0060f87a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d8283f_5d7e6df3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-11-04T21:12:45Z",
+      "side": 1,
+      "message": "You don\u0027t add this manually--it\u0027ll get automatically added when it lands.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 95
+      },
+      "revId": "10731c237766be24fe7686cb348d8c0060f87a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83133500_e4bc867d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-11-04T21:12:45Z",
+      "side": 1,
+      "message": "I guess it\u0027s OK if Rob is OK w/ it, but we need an UPSTREAM-TASK that tracks how/when we\u0027re going to get rid of this hack.",
+      "revId": "10731c237766be24fe7686cb348d8c0060f87a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

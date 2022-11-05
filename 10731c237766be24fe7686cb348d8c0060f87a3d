@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f78e2d66_89236a14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1557312
+      },
+      "writtenOn": "2022-11-05T16:52:11Z",
+      "side": 1,
+      "message": "Can we tag it to 192925462? Basically, we need to wait until that Bug is resolved.",
+      "parentUuid": "e1318761_226e8ef1",
+      "revId": "10731c237766be24fe7686cb348d8c0060f87a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6d8283f_5d7e6df3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-04T21:12:45Z",
       "side": 1,
       "message": "You don\u0027t add this manually--it\u0027ll get automatically added when it lands.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 95
+      },
+      "revId": "10731c237766be24fe7686cb348d8c0060f87a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2270b54c_e10f18d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1557312
+      },
+      "writtenOn": "2022-11-05T16:52:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d8283f_5d7e6df3",
       "range": {
         "startLine": 17,
         "startChar": 0,

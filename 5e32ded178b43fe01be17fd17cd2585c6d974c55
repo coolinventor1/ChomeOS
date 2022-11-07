@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea02e09_98206d37",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-11-07T21:01:53Z",
+      "side": 1,
+      "message": "Yes, this is OK. I put a comment about this in a commit message.\n\nThat being said - eventually in upstream I will split this change to go into separate commit.",
+      "parentUuid": "ae922732_c5c57ae8",
+      "range": {
+        "startLine": 111,
+        "startChar": 21,
+        "endLine": 111,
+        "endChar": 48
+      },
+      "revId": "5e32ded178b43fe01be17fd17cd2585c6d974c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7caec415_a612c6e0",
@@ -119,6 +143,30 @@
       "writtenOn": "2022-11-07T17:18:52Z",
       "side": 1,
       "message": "In the previous CL, the return type is changed from u32 -\u003e int. In this CL, it is changed back to u32. Is that intentional?",
+      "range": {
+        "startLine": 133,
+        "startChar": 7,
+        "endLine": 133,
+        "endChar": 10
+      },
+      "revId": "5e32ded178b43fe01be17fd17cd2585c6d974c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537abde9_d5439163",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-11-07T21:01:53Z",
+      "side": 1,
+      "message": "In this case it is fine to have u32, but I agree that shouldn\u0027t change this back and forth. Will fix this in upstream submission.",
+      "parentUuid": "7caec415_a612c6e0",
       "range": {
         "startLine": 133,
         "startChar": 7,

@@ -22,6 +22,30 @@
       },
       "revId": "795eb314a842853ae56065e2b25ba26737281334",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ff9269_1de27aae",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-11-07T09:34:41Z",
+      "side": 1,
+      "message": "I like this proposal, let me do this in v3 upstream and then FROMLIST new version here.",
+      "parentUuid": "33f5de37_8122efbf",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 28
+      },
+      "revId": "795eb314a842853ae56065e2b25ba26737281334",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

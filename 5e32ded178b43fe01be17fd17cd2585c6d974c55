@@ -81,6 +81,29 @@
       "parentUuid": "e178026d_e728352f",
       "revId": "5e32ded178b43fe01be17fd17cd2585c6d974c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7caec415_a612c6e0",
+        "filename": "drivers/i2c/busses/i2c-designware-amdpsp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1302633
+      },
+      "writtenOn": "2022-11-07T17:18:52Z",
+      "side": 1,
+      "message": "In the previous CL, the return type is changed from u32 -\u003e int. In this CL, it is changed back to u32. Is that intentional?",
+      "range": {
+        "startLine": 133,
+        "startChar": 7,
+        "endLine": 133,
+        "endChar": 10
+      },
+      "revId": "5e32ded178b43fe01be17fd17cd2585c6d974c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

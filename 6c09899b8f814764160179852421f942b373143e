@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07fb602b_759b066b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-11-07T06:43:42Z",
+      "side": 1,
+      "message": "Please adjust formatting. 72 lines is the length limit here or gerrit automatically wraps it for you (which means in your case you\u0027ll get single word lines pretty often).",
+      "revId": "6c09899b8f814764160179852421f942b373143e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d9c21d_756bb684",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-11-07T06:43:42Z",
+      "side": 1,
+      "message": "The CL only changes the parent, I see no clock adjusting.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "6c09899b8f814764160179852421f942b373143e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9d3448_0b247941",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-11-07T06:43:42Z",
+      "side": 1,
+      "message": "I\u0027m still unclear why we\u0027re still making downstream dts changes (on a catch all upstream everything bug that\u0027s been open for months).\n\nThis change seems very general, easy to apply over there, and exactly the type of change that would drive someone debugging why upstream is different than chromeos crazy.",
+      "revId": "6c09899b8f814764160179852421f942b373143e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

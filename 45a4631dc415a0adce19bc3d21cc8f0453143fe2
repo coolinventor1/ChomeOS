@@ -16,6 +16,24 @@
       "message": "Failing in CQ due to SELinux error",
       "revId": "45a4631dc415a0adce19bc3d21cc8f0453143fe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57f00fd_2ebef88f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-07T14:56:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4beed994_3d4e998c",
+      "revId": "45a4631dc415a0adce19bc3d21cc8f0453143fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

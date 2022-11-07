@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d9b0d2_6f722fd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-07T14:56:25Z",
+      "side": 1,
+      "message": "I found the cleanup patch introduced boot issue. Let\u0027s remove it.",
+      "revId": "55f201a473488d620204b114b0e917fb96ab9e84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

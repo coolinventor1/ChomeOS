@@ -654,14 +654,14 @@ static int broxton_audio_probe(struct platform_device *pdev)
 			/* MAXIM_CODEC is connected to SSP1. */
 			if (!strcmp(broxton_dais[i].codec_dai_name,
 				    BXT_MAXIM_CODEC_DAI)) {
-				broxton_dais[i].name = "SSP1-Codec";
-				broxton_dais[i].cpu_dai_name = "SSP1 Pin";
+				broxton_dais[i].name = "SSP-SPK";
+				broxton_dais[i].cpu_dai_name = "SSP-SPK Pin";
 			}
 			/* DIALOG_CODE is connected to SSP2 */
 			else if (!strcmp(broxton_dais[i].codec_dai_name,
 					 BXT_DIALOG_CODEC_DAI)) {
-				broxton_dais[i].name = "SSP2-Codec";
-				broxton_dais[i].cpu_dai_name = "SSP2 Pin";
+				broxton_dais[i].name = "SSP-HP";
+				broxton_dais[i].cpu_dai_name = "SSP-HP Pin";
 			}
 		}
 	}

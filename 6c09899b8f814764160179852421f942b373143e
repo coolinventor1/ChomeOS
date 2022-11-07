@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0bb0062_9728ca47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-07T06:50:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07fb602b_759b066b",
+      "revId": "6c09899b8f814764160179852421f942b373143e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5d9c21d_756bb684",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bec9d0f_2b32908d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-07T06:50:12Z",
+      "side": 1,
+      "message": "I think the author just meant that the clock parent was assigned to a lower frequency one?",
+      "parentUuid": "f5d9c21d_756bb684",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "6c09899b8f814764160179852421f942b373143e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bd9d3448_0b247941",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-11-07T06:43:42Z",
       "side": 1,
       "message": "I\u0027m still unclear why we\u0027re still making downstream dts changes (on a catch all upstream everything bug that\u0027s been open for months).\n\nThis change seems very general, easy to apply over there, and exactly the type of change that would drive someone debugging why upstream is different than chromeos crazy.",
+      "revId": "6c09899b8f814764160179852421f942b373143e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6cd253_75c6112a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-07T06:50:12Z",
+      "side": 1,
+      "message": "This will be upstreamed later. We need to land into 108 for FSI first. This patch is just a cherry pick to 108.",
+      "parentUuid": "bd9d3448_0b247941",
       "revId": "6c09899b8f814764160179852421f942b373143e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

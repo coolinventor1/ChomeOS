@@ -116,6 +116,24 @@
       "parentUuid": "bd9d3448_0b247941",
       "revId": "6c09899b8f814764160179852421f942b373143e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d30122_e3f6f0c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-07T10:16:30Z",
+      "side": 1,
+      "message": "The whole corsola.dtsi is also not upstreamed. There are a lot of nodes in mt8186.dtsi not yet accepted: https://patchwork.kernel.org/project/linux-mediatek/cover/20220923131148.6678-1-allen-kh.cheng@mediatek.com/",
+      "parentUuid": "aa6cd253_75c6112a",
+      "revId": "6c09899b8f814764160179852421f942b373143e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

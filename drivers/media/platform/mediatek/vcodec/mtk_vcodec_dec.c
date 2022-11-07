@@ -195,6 +195,13 @@ static int vidioc_vdec_qbuf(struct file *file, void *priv,
 		return -EIO;
 	}
 
+	if (buf->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+		if (buf->bytesused == 0x400000) {
+			mtk_v4l2_err("OUTPUT size error \n");
+			return -EINVAL;
+		}
+	}
+
 	return v4l2_m2m_qbuf(file, ctx->m2m_ctx, buf);
 }
 

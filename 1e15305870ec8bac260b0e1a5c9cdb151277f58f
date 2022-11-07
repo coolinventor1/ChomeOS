@@ -16,6 +16,23 @@
       "message": "@Ricky, there are still three CLs in this series not merge yet. Could you please help to review?\n\n@Keigo, you have to \"verified+1\" for all CLs. Build robot will not allow to merge if you don\u0027t verify the CL.",
       "revId": "1e15305870ec8bac260b0e1a5c9cdb151277f58f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50fc1915_5301ec15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1251287
+      },
+      "writtenOn": "2022-11-07T03:17:49Z",
+      "side": 1,
+      "message": "Dear Googlers,\n\nCan you help us review this CL and approve it according to b/240888222#comment56?\n\nThank you so much",
+      "revId": "1e15305870ec8bac260b0e1a5c9cdb151277f58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

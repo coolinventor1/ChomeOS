@@ -33,6 +33,24 @@
       "message": "Dear Googlers,\n\nCan you help us review this CL and approve it according to b/240888222#comment56?\n\nThank you so much",
       "revId": "1e15305870ec8bac260b0e1a5c9cdb151277f58f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3b169f_1c912b4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524952
+      },
+      "writtenOn": "2022-11-07T06:02:58Z",
+      "side": 1,
+      "message": "The approval on b/240888222#comment59 and b/240888222#comment60 is not for this cl, please create a new merge request for this cl.",
+      "parentUuid": "50fc1915_5301ec15",
+      "revId": "1e15305870ec8bac260b0e1a5c9cdb151277f58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

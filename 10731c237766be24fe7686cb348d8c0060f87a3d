@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7faee2d_d4477646",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-11-07T22:23:17Z",
+      "side": 1,
+      "message": "Officially it\u0027s supposed to be as per a specific template. I\u0027ve filed b/258051236, so you can do:\n\n```\nUPSTREAM-TASK\u003db:258051236\n```",
+      "parentUuid": "f78e2d66_89236a14",
+      "revId": "10731c237766be24fe7686cb348d8c0060f87a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6d8283f_5d7e6df3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3

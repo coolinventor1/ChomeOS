@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2022 Google LLC
+ */
+
+/dts-v1/;
+#include "mt8186-corsola-voltorb.dtsi"
+
+/ {
+	model = "Google Voltorb unprovisioned/sku589825 board";
+	compatible = "google,voltorb-sku2147483647", "google,voltorb-sku589825",
+		     "google,voltorb", "mediatek,mt8186";
+};

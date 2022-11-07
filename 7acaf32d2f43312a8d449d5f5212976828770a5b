@@ -46,6 +46,30 @@
       },
       "revId": "7acaf32d2f43312a8d449d5f5212976828770a5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4e9f37_8c637c50",
+        "filename": "Documentation/devicetree/bindings/sound/mt8186-mt6366-rt1019-rt5682s.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-11-07T07:17:32Z",
+      "side": 1,
+      "message": "But I didn\u0027t see the driver to read this property and use it.\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/sound/soc/mediatek/mt8186/mt8186-afe-gpio.c",
+      "parentUuid": "a71ed7c2_507f2353",
+      "range": {
+        "startLine": 80,
+        "startChar": 25,
+        "endLine": 80,
+        "endChar": 42
+      },
+      "revId": "7acaf32d2f43312a8d449d5f5212976828770a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

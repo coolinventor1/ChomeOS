@@ -4668,11 +4668,7 @@ static ssize_t show_lru_gen_admin(struct kobject *kobj, struct kobj_attribute *a
 	struct lruvec *lruvec;
 	struct mem_cgroup *memcg;
 
-	void *path = kvmalloc(PATH_MAX, GFP_KERNEL);
 	int buf_len = 0;
-
-	if (!path)
-		return -EINVAL;
 
 	buf[0] = 0;
 	memcg = mem_cgroup_iter(NULL, NULL, NULL);
@@ -4683,12 +4679,20 @@ static ssize_t show_lru_gen_admin(struct kobject *kobj, struct kobj_attribute *a
 			lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
 			if (lruvec) {
 				if (nid == first_memory_node) {
+					char *path = kvmalloc(PATH_MAX, GFP_KERNEL);
+
+					if (!path)
+						return -EINVAL;
 #ifdef CONFIG_MEMCG
 					if (memcg)
 						cgroup_path(memcg->css.cgroup, path, PATH_MAX);
 #endif
+					if (!memcg)
+						path = "";
 					buf_len += snprintf(buf + buf_len, PAGE_SIZE - buf_len,
 						"memcg %5hu %s\n", mem_cgroup_id(memcg), path);
+					kvfree(path);
+					path = NULL;
 				}
 
 				buf_len += snprintf(buf + buf_len, PAGE_SIZE - buf_len,
@@ -4701,9 +4705,6 @@ static ssize_t show_lru_gen_admin(struct kobject *kobj, struct kobj_attribute *a
 	if (buf_len >= PAGE_SIZE)
 		buf_len = PAGE_SIZE - 1;
 	buf[buf_len] = 0;
-
-	kvfree(path);
-	path = NULL;
 
 	return buf_len;
 }

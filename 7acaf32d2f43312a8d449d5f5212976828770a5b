@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd5cf35_d18b6309",
+        "filename": "Documentation/devicetree/bindings/sound/mt8186-mt6366-rt1019-rt5682s.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-11-07T02:21:21Z",
+      "side": 1,
+      "message": "What does this new line do?",
+      "range": {
+        "startLine": 80,
+        "startChar": 25,
+        "endLine": 80,
+        "endChar": 42
+      },
+      "revId": "7acaf32d2f43312a8d449d5f5212976828770a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

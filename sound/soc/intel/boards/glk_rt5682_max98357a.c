@@ -484,9 +484,9 @@ static struct snd_soc_dai_link geminilake_dais[] = {
 	/* Back End DAI links */
 	{
 		/* SSP1 - Codec */
-		.name = "SSP1-Codec",
+		.name = "SSP-SPK",
 		.id = 0,
-		.cpu_dai_name = "SSP1 Pin",
+		.cpu_dai_name = "SSP-SPK Pin",
 		.platform_name = "0000:00:0e.0",
 		.no_pcm = 1,
 		.codec_name = MAXIM_DEV0_NAME,
@@ -500,9 +500,9 @@ static struct snd_soc_dai_link geminilake_dais[] = {
 	},
 	{
 		/* SSP2 - Codec */
-		.name = "SSP2-Codec",
+		.name = "SSP-HP",
 		.id = 1,
-		.cpu_dai_name = "SSP2 Pin",
+		.cpu_dai_name = "SSP-HP Pin",
 		.platform_name = "0000:00:0e.0",
 		.no_pcm = 1,
 		.codec_name = RT5682_DEV0_NAME,
@@ -631,7 +631,7 @@ static int geminilake_audio_probe(struct platform_device *pdev)
 		ctx->is_rt5682s = 1;
 
 		for (i = 0; i < glk_audio_card_rt5682_m98357a.num_links; i++) {
-			if (strcmp(geminilake_dais[i].name, "SSP2-Codec"))
+			if (strcmp(geminilake_dais[i].name, "SSP-HP"))
 				continue;
 
 			/* update the dai link to use rt5682s codec */

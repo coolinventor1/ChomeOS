@@ -22,6 +22,47 @@
       },
       "revId": "5e32ded178b43fe01be17fd17cd2585c6d974c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c0cdbf_135f0fa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-11-07T09:19:02Z",
+      "side": 1,
+      "message": "ACK, I will apply this for next version of my upstream submission when ready. That being said, I\u0027m proposing to merge this version as is so that we can have functionality working. Then when commit in its final version is accepted in upstream, I will cherry-pick final version into chromeos-5.15.",
+      "parentUuid": "6b914e8e_bb94c099",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "5e32ded178b43fe01be17fd17cd2585c6d974c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e178026d_e728352f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442982
+      },
+      "writtenOn": "2022-11-07T09:19:02Z",
+      "side": 1,
+      "message": "Could you please CR+2 this? I want to unblock AMD/skyrim asap. Thanks!",
+      "revId": "5e32ded178b43fe01be17fd17cd2585c6d974c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

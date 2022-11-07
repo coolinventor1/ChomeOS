@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d01b0b3d_831556ed",
+        "filename": "mm/vmscan.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 4691,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-11-07T05:51:47Z",
+      "side": 1,
+      "message": "If CONFIG_MEMCG is disabled, then `path` points to an uninitialized block of memory returned by `kvmalloc()`. I don\u0027t think that\u0027s guaranteed to be zeroed out, so we could end up printing random stuff (I think I\u0027m seeing this in 5.15 with this patch).",
+      "range": {
+        "startLine": 4691,
+        "startChar": 47,
+        "endLine": 4691,
+        "endChar": 51
+      },
+      "revId": "2038834ed810ff10b875445a030663d659c69500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82571b28_1df666bd",
         "filename": "mm/vmscan.c",
         "patchSetId": 16

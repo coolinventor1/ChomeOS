@@ -33,6 +33,23 @@
       "message": "Ricardo, are sparse errors fatal to us?\n\n```\nStep #3 - \"build_parent\": fs/file.c:366:17: error: incompatible types in comparison expression (different address spaces):\nStep #3 - \"build_parent\": fs/file.c:366:17:    struct file [noderef] __rcu *\nStep #3 - \"build_parent\": fs/file.c:366:17:    struct file *\n```",
       "revId": "8a19143f0a6f3b39aaf0fb436831e1497632eb8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61fb2e71_74fc71d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-11-08T04:29:06Z",
+      "side": 1,
+      "message": "Hmm, or is it because of these\n\n```\ntep #4 - \"build\": kernel/time/hrtimer.c:120:35: error: initialized field overwritten [-Werror\u003doverride-init]\nStep #4 - \"build\":   120 |         [CLOCK_REALTIME]        \u003d HRTIMER_BASE_REALTIME,\nStep #4 - \"build\":       |                                   ^~~~~~~~~~~~~~~~~~~~~\nStep #4 - \"build\": kernel/time/hrtimer.c:120:35: note: (near initialization for \u0027hrtimer_clock_to_base_table[0]\u0027)\nStep #4 - \"build\": kernel/time/hrtimer.c:121:35: error: initialized field overwritten [-Werror\u003doverride-init]\nStep #4 - \"build\":   121 |         [CLOCK_MONOTONIC]       \u003d HRTIMER_BASE_MONOTONIC,\nStep #4 - \"build\":       |                                   ^~~~~~~~~~~~~~~~~~~~~~\nStep #4 - \"build\": kernel/time/hrtimer.c:121:35: note: (near initialization for \u0027hrtimer_clock_to_base_table[1]\u0027)\nStep #4 - \"build\": kernel/time/hrtimer.c:122:35: error: initialized field overwritten [-Werror\u003doverride-init]\nStep #4 - \"build\":   122 |         [CLOCK_BOOTTIME]        \u003d HRTIMER_BASE_BOOTTIME,\nStep #4 - \"build\":       |                                   ^~~~~~~~~~~~~~~~~~~~~\nStep #4 - \"build\": kernel/time/hrtimer.c:122:35: note: (near initialization for \u0027hrtimer_clock_to_base_table[7]\u0027)\nStep #4 - \"build\": kernel/time/hrtimer.c:123:35: error: initialized field overwritten [-Werror\u003doverride-init]\nStep #4 - \"build\":   123 |         [CLOCK_TAI]             \u003d HRTIMER_BASE_TAI,\nStep #4 - \"build\":       |                                   ^~~~~~~~~~~~~~~~\n```",
+      "revId": "8a19143f0a6f3b39aaf0fb436831e1497632eb8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -215,6 +215,8 @@ static int pmc_usb_command(struct pmc_usb_port *port, u8 *msg, u32 len)
 		ret = pmc_usb_send_command(port->pmc->ipc, msg, len);
 		if (ret != -EBUSY)
 			break;
+		if (ret != -EIO)
+			break;
 	}
 
 	return ret;

@@ -81,4 +81,35 @@ void mtk_adsp_dump(struct snd_sof_dev *sdev, u32 flags)
 }
 EXPORT_SYMBOL(mtk_adsp_dump);
 
+int mtk_audio_pm_runtime_active(struct snd_sof_dev *sdev,
+			  struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = asoc_substream_to_rtd(substream);
+	struct snd_soc_component *cmpnt_afe = NULL;
+	struct snd_soc_pcm_runtime *runtime;
+	int i;
+
+	/* find afe component */
+	for_each_card_rtds(rtd->card, runtime) {
+		for (i = 0; i < runtime->num_components; i++) {
+			if (!runtime->components[i]->driver->name)
+				continue;
+			if (!strcmp(runtime->components[i]->driver->name, AFE_PCM_NAME)) {
+				cmpnt_afe = runtime->components[i];
+				break;
+			}
+		}
+	}
+
+	if (cmpnt_afe && cmpnt_afe->dev) {
+		if (!pm_runtime_active(cmpnt_afe->dev)) {
+			dev_err(sdev->dev, "afe pm runtime is not active!!\n");
+			return -EINVAL;
+		}
+	}
+
+	return 0;
+}
+EXPORT_SYMBOL(mtk_audio_pm_runtime_active);
+
 MODULE_LICENSE("Dual BSD/GPL");

@@ -524,7 +524,7 @@ static int mt8195_dsp_pcm_hw_params(struct snd_sof_dev *sdev,
 {
 	ipc_params->cont_update_posn = CONTINUOUS_UPDATE_POSITION;
 
-	return 0;
+	return mtk_audio_pm_runtime_active(sdev, substream);
 }
 
 static int mt8195_ipc_msg_data(struct snd_sof_dev *sdev,

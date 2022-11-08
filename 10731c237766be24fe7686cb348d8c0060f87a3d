@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bcf2cf4_a258b1aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1557312
+      },
+      "writtenOn": "2022-11-08T06:21:33Z",
+      "side": 1,
+      "message": "Thanks, Doug.\n\nIn case there are multiple patches (an upstream patch series for eg:), do we need to follow this? https://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#:~:text\u003dbeing%20pulled%20in.-,How%20do%20I%20upload%20a%20merge%20CL%20for%20review%3F,-Here%27s%20the%20process\n\nInternally in qualcomm, we use gerrit (a very old version) a bit differently. So I am not aware of the process followed in chromium project.",
+      "parentUuid": "e7faee2d_d4477646",
+      "revId": "10731c237766be24fe7686cb348d8c0060f87a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6d8283f_5d7e6df3",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21b06bc_f26250e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-11-08T21:32:09Z",
+      "side": 1,
+      "message": "while a provisioning failure on brya (a particular platform where I\u0027m interested in targeting this change) is concerning, I\u0027m pretty sure it\u0027s not SDHCI\u0027s fault. Unfortunately, I can\u0027t investigate what _actually_ happened (https://b.corp.google.com/issues/246981231)...\n\n\n...but I did lease the same device, and flashed it with the same build. It does fail to flash sometimes for me too, but that\u0027s not because of anything disk-related -- the network connection is failing. It gets a lease, but then it immediately can\u0027t connect. 5 minutes later, it renews its DHCP lease and then I can connect.\n\nBut it flashed and booted fine. I really doubt I\u0027m killing the network.\n\nThus, retry",
+      "revId": "95e2346a38aa45a9a052439ff1453fcfb610309d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

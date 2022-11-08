@@ -148,9 +148,22 @@ static void ipu_dma_sync_sg_for_cpu(struct device *dev,
 {
 	struct scatterlist *sg;
 	int i;
+	struct pci_dev *pdev = to_ipu_bus_device(dev)->isp->pdev;
 
 	for_each_sg(sglist, sg, nents, i)
-		clflush_cache_range(page_to_virt(sg_page(sg)), sg->length);
+		dma_sync_sg_for_cpu(&pdev->dev, sglist, nents, dir);
+}
+
+static void ipu_dma_sync_sg_for_device(struct device *dev,
+				       struct scatterlist *sglist,
+				       int nents, enum dma_data_direction dir)
+{
+	struct scatterlist *sg;
+	int i;
+	struct pci_dev *pdev = to_ipu_bus_device(dev)->isp->pdev;
+
+	for_each_sg(sglist, sg, nents, i)
+		dma_sync_sg_for_device(&pdev->dev, sglist, nents, dir);
 }
 
 static void *ipu_dma_alloc(struct device *dev, size_t size,
@@ -496,6 +509,6 @@ const struct dma_map_ops ipu_dma_ops = {
 	.sync_single_for_cpu = ipu_dma_sync_single_for_cpu,
 	.sync_single_for_device = ipu_dma_sync_single_for_cpu,
 	.sync_sg_for_cpu = ipu_dma_sync_sg_for_cpu,
-	.sync_sg_for_device = ipu_dma_sync_sg_for_cpu,
+	.sync_sg_for_device = ipu_dma_sync_sg_for_device,
 	.get_sgtable = ipu_dma_get_sgtable,
 };

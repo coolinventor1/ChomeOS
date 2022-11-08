@@ -372,10 +372,7 @@ static struct ipu_psys_kcmd *ipu_psys_copy_cmd(struct ipu_psys_command *cmd,
 			continue;
 
 		prevfd = kcmd->buffers[i].base.fd;
-		dma_sync_sg_for_device(&psys->adev->dev,
-				       kcmd->kbufs[i]->sgt->sgl,
-				       kcmd->kbufs[i]->sgt->orig_nents,
-				       DMA_BIDIRECTIONAL);
+		clflush_cache_range(kcmd->kbufs[i]->kaddr, kcmd->kbufs[i]->len);
 	}
 
 	if (kcmd->state != KCMD_STATE_PPG_START)

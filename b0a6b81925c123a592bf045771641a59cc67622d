@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86203fec_82252918",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2022-11-08T05:40:11Z",
+      "side": 1,
+      "message": "Isaac can you pls review this patch its a critical requirement for Dell EVT SMT.",
+      "revId": "b0a6b81925c123a592bf045771641a59cc67622d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

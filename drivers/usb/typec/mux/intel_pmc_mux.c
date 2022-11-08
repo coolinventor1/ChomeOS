@@ -194,12 +194,12 @@ static int pmc_usb_send_command(struct intel_scu_ipc_dev *ipc, u8 *msg, u32 len)
 		     response[2] : response[1];
 
 	if (status_res & PMC_USB_RESP_STATUS_FAILURE) {
-		if (status_res & PMC_USB_RESP_STATUS_FATAL)
-			return -EIO;
-
 		return -EBUSY;
 	}
-
+	else {
+		if (status_res & PMC_USB_RESP_STATUS_FATAL)
+			return -EIO;
+        }
 	return 0;
 }
 
@@ -215,6 +215,8 @@ static int pmc_usb_command(struct pmc_usb_port *port, u8 *msg, u32 len)
 		ret = pmc_usb_send_command(port->pmc->ipc, msg, len);
 		if (ret != -EBUSY)
 			break;
+		usleep_range(200, 250);
+		dev_warn(port->pmc->dev,"retry pmc send command due to error : %d\n", ret);
 	}
 
 	return ret;

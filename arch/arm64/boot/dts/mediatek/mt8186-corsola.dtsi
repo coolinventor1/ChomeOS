@@ -355,13 +355,6 @@
 	};
 };
 
-&adsp {
-	status = "okay";
-
-	memory-region = <&adsp_dma_mem_reserved>,
-			<&adsp_mem_reserved>;
-};
-
 &afe {
 	status = "okay";
 

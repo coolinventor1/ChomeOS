@@ -118,6 +118,30 @@
       },
       "revId": "7acaf32d2f43312a8d449d5f5212976828770a5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87a8300_73b55f30",
+        "filename": "Documentation/devicetree/bindings/sound/mt8186-mt6366-rt1019-rt5682s.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-11-08T06:42:08Z",
+      "side": 1,
+      "message": "I think aud_gpio_dmic_sec and dmic-gpios are duplicated. Could you help remove \"aud_gpio_dmic_sec\" and \u003c\u0026aud_gpio_dmic_sec\u003e and then test again？",
+      "parentUuid": "bc1e0013_02abe128",
+      "range": {
+        "startLine": 80,
+        "startChar": 25,
+        "endLine": 80,
+        "endChar": 42
+      },
+      "revId": "7acaf32d2f43312a8d449d5f5212976828770a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

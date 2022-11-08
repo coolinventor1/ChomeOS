@@ -63,6 +63,8 @@
 #define SOF_RT1308_SPEAKER_AMP_PRESENT		BIT(21)
 #define SOF_CS35L41_SPEAKER_AMP_PRESENT		BIT(22)
 
+#define SOF_SSP_VIRTUAL_SSP_DAI			BIT(23)
+
 /* Default: SSP2  */
 static unsigned long sof_ssp_amp_quirk = SOF_AMPLIFIER_SSP(2);
 
@@ -250,9 +252,13 @@ static struct snd_soc_dai_link *sof_card_dai_links_create(struct device *dev,
 	}
 
 	/* codec SSP */
-	links[id].name = devm_kasprintf(dev, GFP_KERNEL, "SSP%d-Codec", ssp_codec);
-	if (!links[id].name)
-		return NULL;
+	if (sof_ssp_amp_quirk & SOF_SSP_VIRTUAL_SSP_DAI)
+		links[id].name = "SSP-SPK";
+	else {
+		links[id].name = devm_kasprintf(dev, GFP_KERNEL, "SSP%d-Codec", ssp_codec);
+		if (!links[id].name)
+			return NULL;
+	}
 
 	links[id].id = id;
 	if (sof_ssp_amp_quirk & SOF_RT1308_SPEAKER_AMP_PRESENT) {
@@ -269,9 +275,14 @@ static struct snd_soc_dai_link *sof_card_dai_links_create(struct device *dev,
 	links[id].no_pcm = 1;
 	links[id].cpus = &cpus[id];
 	links[id].num_cpus = 1;
-	links[id].cpus->dai_name = devm_kasprintf(dev, GFP_KERNEL, "SSP%d Pin", ssp_codec);
-	if (!links[id].cpus->dai_name)
-		return NULL;
+
+	if (sof_ssp_amp_quirk & SOF_SSP_VIRTUAL_SSP_DAI)
+		links[id].cpus->dai_name = "SSP-SPK Pin";
+	else {
+		links[id].cpus->dai_name = devm_kasprintf(dev, GFP_KERNEL, "SSP%d Pin", ssp_codec);
+		if (!links[id].cpus->dai_name)
+			return NULL;
+	}
 
 	id++;
 
@@ -358,13 +369,18 @@ static struct snd_soc_dai_link *sof_card_dai_links_create(struct device *dev,
 
 		links[id].id = id;
 		links[id].cpus = &cpus[id];
-		links[id].cpus->dai_name = devm_kasprintf(dev, GFP_KERNEL,
-							  "SSP%d Pin", port);
-		if (!links[id].cpus->dai_name)
-			goto devm_err;
-		links[id].name = devm_kasprintf(dev, GFP_KERNEL, "SSP%d-BT", port);
-		if (!links[id].name)
-			goto devm_err;
+		if (sof_ssp_amp_quirk & SOF_SSP_VIRTUAL_SSP_DAI) {
+			links[id].name = "SSP-BT";
+			links[id].cpus->dai_name = "SSP-BT Pin";
+		} else {
+			links[id].cpus->dai_name = devm_kasprintf(dev, GFP_KERNEL,
+								  "SSP%d Pin", port);
+			if (!links[id].cpus->dai_name)
+				goto devm_err;
+			links[id].name = devm_kasprintf(dev, GFP_KERNEL, "SSP%d-BT", port);
+			if (!links[id].name)
+				goto devm_err;
+		}
 		links[id].codecs = dummy_component;
 		links[id].num_codecs = ARRAY_SIZE(dummy_component);
 		links[id].platforms = platform_component;
@@ -469,10 +485,9 @@ static const struct platform_device_id board_ids[] = {
 	},
 	{
 		.name = "adl_cs35l41",
-		.driver_data = (kernel_ulong_t)(SOF_AMPLIFIER_SSP(1) |
+		.driver_data = (kernel_ulong_t)(SOF_SSP_VIRTUAL_SSP_DAI |
 					SOF_NO_OF_HDMI_PLAYBACK(4) |
 					SOF_HDMI_PLAYBACK_PRESENT |
-					SOF_BT_OFFLOAD_SSP(2) |
 					SOF_SSP_BT_OFFLOAD_PRESENT |
 					SOF_CS35L41_SPEAKER_AMP_PRESENT),
 	},

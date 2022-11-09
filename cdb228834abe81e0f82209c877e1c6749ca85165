@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc257126_c14e508c",
+        "filename": "arch/arm64/kernel/kvm-uclamp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-09T13:46:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a8b8339_528e87ec",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37c6cd57_7f9e9bb7",
@@ -100,6 +118,24 @@
       "writtenOn": "2022-11-09T03:31:03Z",
       "side": 1,
       "message": "For completeness, mentioning our chat that Masami will look into per-rq uclamp instead of per-task uclamp. This is better because it will aggregate the uclamp of all tasks on the rq and result in fewer hypercalls.\n\nFor now, this lgtm.\n\nFrom chat for future reference:\n```\nmake hypercall at wake up time, and sleep time only, instead of checking during context switch\nthis is how schedutil works:\neffective_cpu_util() is called with p \u003d NULL.\nThis calls uclamp_rq_util_with() with p \u003d NULL\nthis reads rq-\u003euclamp values.\nYou can do similar thing, but instead do it only when rq-\u003euclamp is updated.\n```",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47919291_e10c9c8f",
+        "filename": "arch/arm64/kernel/kvm-uclamp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-09T13:46:45Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll continue to check the per-rq uclamp. I guess that will have a different characteristics because the current one sync the uclamp when switching tasks, but per-rq uclamp will be updated when enqueuing task on rq (and call the host at that point), thus we need to measure the result again.",
+      "parentUuid": "37c6cd57_7f9e9bb7",
       "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -175,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d6d5b65_c1f93fc1",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-09T13:46:45Z",
+      "side": 1,
+      "message": "Done. Since this change did not make any difference on hackbench, we agreed this is not needed.",
+      "parentUuid": "b771aebb_da738238",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e5452af_44000cd6",
@@ -242,6 +296,24 @@
       "side": 1,
       "message": "I ran the following commands;\n```\n# /usr/local/autotest/bin/autologin.py -a\n# adb root\n# adb push /usr/local/bin/hackbench /data/local/tmp/\n# for i in `seq 0 9`; do adb shell exec-cros-binary /data/local/tmp/hackbench -l 1000 ; done | grep ^Time\n```\nIt seems no differences.\n```\n$ ministat uclamp.hackbench nouclamp.hackbench \nx uclamp.hackbench\n+ nouclamp.hackbench\n+--------------------------------------------------------------------------------------------------------------+\n|               +                                                                                              |\n|x       +      +           +    x                  x +x     *++      +    x+  x  x                     x     x|\n|                   |____________|____________A__________M_______A__M__|__________________________|            |\n+--------------------------------------------------------------------------------------------------------------+\n    N           Min           Max        Median           Avg        Stddev\nx  10         3.275          3.69        3.5285        3.5196    0.12396254\n+  10         3.306         3.559          3.49        3.4448   0.096279454\nNo difference proven at 95.0% confidence\n```",
       "parentUuid": "41657920_0933e890",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6678a3ad_d9b72305",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-09T13:46:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c37570c_d7f7b55b",
       "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

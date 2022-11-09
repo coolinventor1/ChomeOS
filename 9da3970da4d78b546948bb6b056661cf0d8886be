@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84cb526d_8fe79854",
+        "filename": "arch/arm64/kvm/hypercalls.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-09T01:48:52Z",
+      "side": 1,
+      "message": "Actually, the only lower 32bit of each val[i] is used for this call in the guest side. See https://developer.arm.com/docs/den0028/latest and https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/firmware/smccc/kvm_guest.c#n33\n```\nval[ARM_SMCCC_KVM_FUNC_UCLAMP / 32] |\u003d BIT(ARM_SMCCC_KVM_FUNC_UCLAMP % 32);\n```\n\nAlso, \n```\nu64 val[4] \u003d {SMCCC_RET_NOT_SUPPORTED};\n```\nwill set the `SMCCC_RET_NOT_SUPPORTED` to val[0] and zero clear other entries, or there is a bug in upstream code.",
+      "parentUuid": "8f10165c_4ef06b29",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 48
+      },
+      "revId": "9da3970da4d78b546948bb6b056661cf0d8886be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "646bd48a_49baedb1",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-02T23:54:54Z",
       "side": 1,
       "message": "feature",
+      "range": {
+        "startLine": 143,
+        "startChar": 28,
+        "endLine": 143,
+        "endChar": 36
+      },
+      "revId": "9da3970da4d78b546948bb6b056661cf0d8886be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ac9014_81cfc95c",
+        "filename": "include/linux/arm-smccc.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-09T01:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "646bd48a_49baedb1",
       "range": {
         "startLine": 143,
         "startChar": 28,

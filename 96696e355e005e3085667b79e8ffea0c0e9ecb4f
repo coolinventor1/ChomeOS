@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1232428_d66cab43",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-11-09T22:34:49Z",
+      "side": 1,
+      "message": "Ok. Does that allow any of those properties in the schema to be used though? I wonder about properties that don\u0027t make any sense for DP, like CSI ones. I guess it\u0027s a don\u0027t care.",
+      "parentUuid": "351ab80a_55a27b98",
+      "revId": "96696e355e005e3085667b79e8ffea0c0e9ecb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fb3ff01_9aeca578",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 2
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Actually, I want to use `data-lanes` instead of endpoints to describe the lanes. Do I still need a `reg` property here in this case? Or you would prefer to go with the endpoint approach?",
       "parentUuid": "d0c59c81_8923380e",
+      "revId": "96696e355e005e3085667b79e8ffea0c0e9ecb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f04dc12_c821092f",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-11-09T22:34:49Z",
+      "side": 1,
+      "message": "The endpoints have a unit address (the `@1` or `@0` properties) so they either need a reg property, or something else. I suppose if you have a reg property then data-lanes indicates the possibility to swap them. If the hardware doesn\u0027t support lane swapping, then the binding shouldn\u0027t have any data-lanes and the driver should hard code based on reg property. I\u0027d prefer if reg property referenced which SS pair it corresponds to on the datasheet.",
+      "parentUuid": "c006f667_103fae80",
       "revId": "96696e355e005e3085667b79e8ffea0c0e9ecb4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

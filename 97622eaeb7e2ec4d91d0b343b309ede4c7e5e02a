@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89211fae_4d3f42f0",
+        "filename": "include/linux/uclamp_kvm.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-09T23:34:43Z",
+      "side": 1,
+      "message": "#ifdef CONFIG_...",
+      "revId": "97622eaeb7e2ec4d91d0b343b309ede4c7e5e02a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34aa932f_5d035664",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-11-09T21:15:57Z",
+      "side": 1,
+      "message": "Nit: the commit message on the in-tree commit is a bit different, and I think you\u0027re missing Pauls SOB.",
+      "revId": "ef4f2a07bb46a12575dd42ed340b0af0100ea25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0550f34_24e24bae",
+        "filename": "kernel/rcu/tree.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3869,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-11-09T21:15:57Z",
+      "side": 1,
+      "message": "Should this really be behind an \u0027else\u0027?\n\nWe unconditionally call rcu_nocb_lock_irqsave(rdp, flags); so I think we\u0027re always holding that lock and we always need to unlock regardless of wake_nocb?\n\nThis is supported by the FROMGIT patch:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/paulmck/linux-rcu.git/commit/?h\u003drcu/next\u0026id\u003db8f7aca3f0e0e6223094ba2662bac90353674b04\n\nwhere he unconditionally takes then releases the \u0027rdp\u0027 lock:\n\n \trcu_nocb_lock(rdp);\n \trcu_nocb_unlock(rdp);",
+      "revId": "ef4f2a07bb46a12575dd42ed340b0af0100ea25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "you still did not use IS_ENABLED. Please update in follow up",
       "revId": "d46ba5de527823b92554932d9af6c3de0e5d3b76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f2c68ea_ccd94ecf",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 4793,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-09T20:00:19Z",
+      "side": 0,
+      "message": "oops, yes.",
+      "parentUuid": "f08bac2c_0e66781a",
+      "revId": "d46ba5de527823b92554932d9af6c3de0e5d3b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,40 @@
       "message": "LGTM now. Assuming folks more involved in the scheduler will give the +2. Yell if I should.",
       "revId": "532193a8f3b006d850e3aec4bed1ce337eddf411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3daab54_c596c925",
+        "filename": "include/linux/arm-smccc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-11-09T16:19:03Z",
+      "side": 1,
+      "message": "same comment here about numbering... can we increase this?",
+      "revId": "532193a8f3b006d850e3aec4bed1ce337eddf411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79c7c09_bcb169c7",
+        "filename": "include/uapi/linux/kvm.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-11-09T16:19:03Z",
+      "side": 1,
+      "message": "please change this to a much bigger number because it can conflict and the value is used in host kernel not only in guest. yes I know it\u0027s a few years away, but I\u0027d rather be careful.\n\ndon\u0027t want to block merge so can be a future CL",
+      "revId": "532193a8f3b006d850e3aec4bed1ce337eddf411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

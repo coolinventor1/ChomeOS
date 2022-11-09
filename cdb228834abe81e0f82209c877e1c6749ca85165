@@ -55,6 +55,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a8b8339_528e87ec",
+        "filename": "arch/arm64/kernel/kvm-uclamp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-11-09T03:31:03Z",
+      "side": 1,
+      "message": "From our chat, This preempt_disable is not required, will wait for update in next revision.",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c6cd57_7f9e9bb7",
+        "filename": "arch/arm64/kernel/kvm-uclamp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-11-09T03:31:03Z",
+      "side": 1,
+      "message": "For completeness, mentioning our chat that Masami will look into per-rq uclamp instead of per-task uclamp. This is better because it will aggregate the uclamp of all tasks on the rq and result in fewer hypercalls.\n\nFor now, this lgtm.\n\nFrom chat for future reference:\n```\nmake hypercall at wake up time, and sleep time only, instead of checking during context switch\nthis is how schedutil works:\neffective_cpu_util() is called with p \u003d NULL.\nThis calls uclamp_rq_util_with() with p \u003d NULL\nthis reads rq-\u003euclamp values.\nYou can do similar thing, but instead do it only when rq-\u003euclamp is updated.\n```",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2a32d5a_a37a7b4e",
         "filename": "kernel/sched/core.c",
         "patchSetId": 9
@@ -102,6 +136,24 @@
       "side": 1,
       "message": "Sorry, I missed to set the hackbench to top-apps. Here I re-evaluate the number of uclamp hypercalls.\n```\n(DUT) # adb shell \n(ADB) # echo $$ \u003e\u003e /dev/cpuctl/top-app/cgroup.procs\n(ADB) # exec-cros-binary /data/local/tmp/hackbench -l 1000 \n```\n\n```\n# event histogram\n#\n# trigger info: hist:keys\u003dsched_util_min:vals\u003dhitcount:sort\u003dhitcount:size\u003d2048 [active]\n#\n\n{ sched_util_min:          0 } hitcount:         28\n{ sched_util_min:        420 } hitcount:         30\n\nTotals:\n    Hits: 58\n    Entries: 2\n    Dropped: 0\n```",
       "parentUuid": "689625eb_aa075c87",
+      "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b771aebb_da738238",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-11-09T03:31:03Z",
+      "side": 1,
+      "message": "hypercall overhead looks promising, lgtm.",
+      "parentUuid": "95475e29_4f2d927b",
       "revId": "cdb228834abe81e0f82209c877e1c6749ca85165",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

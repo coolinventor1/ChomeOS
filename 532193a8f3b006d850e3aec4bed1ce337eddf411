@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a5dbe8b_a99473fe",
+        "filename": "include/linux/arm-smccc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-09T20:14:46Z",
+      "side": 1,
+      "message": "OK, maybe we can make it 120 or so. (it seems ARM_SMCCC_KVM_FUNC_FEATURES_X will be assigned from bigger number)",
+      "parentUuid": "b3daab54_c596c925",
+      "revId": "532193a8f3b006d850e3aec4bed1ce337eddf411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a79c7c09_bcb169c7",
         "filename": "include/uapi/linux/kvm.h",
         "patchSetId": 7
@@ -48,6 +66,24 @@
       "writtenOn": "2022-11-09T16:19:03Z",
       "side": 1,
       "message": "please change this to a much bigger number because it can conflict and the value is used in host kernel not only in guest. yes I know it\u0027s a few years away, but I\u0027d rather be careful.\n\ndon\u0027t want to block merge so can be a future CL",
+      "revId": "532193a8f3b006d850e3aec4bed1ce337eddf411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8308facb_2b65820b",
+        "filename": "include/uapi/linux/kvm.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-09T20:14:46Z",
+      "side": 1,
+      "message": "Hmm, what the number is enough big for this, 8192?",
+      "parentUuid": "a79c7c09_bcb169c7",
       "revId": "532193a8f3b006d850e3aec4bed1ce337eddf411",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

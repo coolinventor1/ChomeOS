@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e2ee4c_cc2f6af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-11-09T15:18:25Z",
+      "side": 1,
+      "message": "LGTM now. Assuming folks more involved in the scheduler will give the +2. Yell if I should.",
+      "revId": "532193a8f3b006d850e3aec4bed1ce337eddf411",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

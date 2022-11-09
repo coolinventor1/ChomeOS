@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d32cd2e4_1d4ee152",
+        "filename": "arch/arm64/kvm/hypercalls.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-11-09T15:18:25Z",
+      "side": 1,
+      "message": "\u003e will set the SMCCC_RET_NOT_SUPPORTED to val[0] and zero clear other entries\n\nAh, indeed! Thanks for correcting me.",
+      "parentUuid": "84cb526d_8fe79854",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 48
+      },
+      "revId": "9da3970da4d78b546948bb6b056661cf0d8886be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "646bd48a_49baedb1",

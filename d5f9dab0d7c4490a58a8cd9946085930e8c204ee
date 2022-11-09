@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11736c29_1ffc7cf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-11-09T20:11:05Z",
+      "side": 1,
+      "message": "Why were the changes to i915_vma_resource.h dropped? Since they are comments they won\u0027t have functional change, but dropping those could cause conflicts for future backports.\n\nIt also looks like you may have grepped through the code for other instances where we need to call i915_vma_(size|start)? If so, please call these out in the commit message.\n\nIn general, when there is a non-trivial backport, please add a section in the commit message describing what changes were made as a part of the backport, along with a rationale behind them where it\u0027s not obvious. This helps with review, as well as helping when future developers need to look at this change.\n\nFurthermore, I don\u0027t see any upstream review comments.",
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605ec121_01022d13",
+        "filename": "drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-11-09T20:11:05Z",
+      "side": 1,
+      "message": "Please revert formatting changes in this file as well; formatting should match that of the fromlist patch.",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 58
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c838b3ad_59e9cc82",
+        "filename": "drivers/gpu/drm/i915/i915_vma.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-11-09T20:11:05Z",
+      "side": 1,
+      "message": "Changes in this file are missing the comments from the upstream change.\n\nAlso looks like the __i915_vma_size function was dropped for some reason?",
+      "range": {
+        "startLine": 121,
+        "startChar": 18,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a692c04d_73de379b",
+        "filename": "drivers/gpu/drm/i915/selftests/i915_gem_gtt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-11-09T20:11:05Z",
+      "side": 1,
+      "message": "Where did the changes in this file come from? I don\u0027t see them in the patch posted to the list.",
+      "range": {
+        "startLine": 248,
+        "startChar": 11,
+        "endLine": 248,
+        "endChar": 36
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3891923c_4fbcb54f",
+        "filename": "drivers/gpu/drm/i915/selftests/igt_spinner.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-11-09T20:11:05Z",
+      "side": 1,
+      "message": "Please revert formatting changes which aren\u0027t in the FROMLIST patch.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 0
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

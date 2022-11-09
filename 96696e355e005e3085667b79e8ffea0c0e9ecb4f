@@ -50,6 +50,40 @@
       "message": "Can you add required properties? Presumably remote-endpoint is one of them.",
       "revId": "96696e355e005e3085667b79e8ffea0c0e9ecb4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ee87b6_21fe4180",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-11-09T04:03:48Z",
+      "side": 1,
+      "message": "I think this needs a `reg \u003d \u003c0\u003e` here",
+      "revId": "96696e355e005e3085667b79e8ffea0c0e9ecb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cccd2db4_f124531f",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-11-09T04:03:48Z",
+      "side": 1,
+      "message": "And a `reg \u003d \u003c1\u003e` here",
+      "revId": "96696e355e005e3085667b79e8ffea0c0e9ecb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

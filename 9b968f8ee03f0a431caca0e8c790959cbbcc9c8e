@@ -16,6 +16,24 @@
       "message": "This should only be under the if condition? I\u0027m not sure. I\u0027d think the loop iterator would put `sw` on the next iteration. Maybe it can be real short\n\n```\nfor_each_endpoint_of_node(np, sw) {\n        if (of_property_read_bool(sw, \"mode-switch\")) {\n                 of_node_put(sw);\n                 return 0;\n        }\n}\n                 \n```",
       "revId": "9b968f8ee03f0a431caca0e8c790959cbbcc9c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38f3ed8_ab2a3e58",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1698,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-11-09T11:12:44Z",
+      "side": 1,
+      "message": "Yes, I think you\u0027re right. This is what the documentation[1] suggested, and an old thread[2] started by Guenter also mentioned this. I\u0027ve updated this in the latest patchset.\n[1]: https://elixir.bootlin.com/linux/latest/source/include/linux/of_graph.h#L29\n[2]: https://www.spinics.net/lists/devicetree/msg09294.html",
+      "parentUuid": "4d6a355b_e4d3ccbf",
+      "revId": "9b968f8ee03f0a431caca0e8c790959cbbcc9c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

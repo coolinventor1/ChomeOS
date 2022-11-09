@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08bac2c_0e66781a",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 4793,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-11-09T16:26:14Z",
+      "side": 0,
+      "message": "you still did not use IS_ENABLED. Please update in follow up",
+      "revId": "d46ba5de527823b92554932d9af6c3de0e5d3b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0c59c81_8923380e",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-11-09T04:09:25Z",
+      "side": 1,
+      "message": "Can you add a `reg` property here and then use the description part to say in plain text that `reg \u003d \u003c0\u003e` is for SSRX1/SSTX1 and `reg \u003d \u003c1\u003e` is for SSRX2/SSTX2?",
+      "revId": "96696e355e005e3085667b79e8ffea0c0e9ecb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b94adbb7_e78ff6a9",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 2

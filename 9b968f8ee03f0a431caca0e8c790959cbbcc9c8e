@@ -16,6 +16,24 @@
       "message": "Can there be a link to the datasheet here? Or is it not public?",
       "revId": "9b968f8ee03f0a431caca0e8c790959cbbcc9c8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4e5813_95b121eb",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-11-09T04:06:29Z",
+      "side": 0,
+      "message": "Like https://www.analogix.com/en/system/files/AA-002291-PB-6-ANX7625_ProductBrief.pdf",
+      "parentUuid": "0e377cfc_eaf7347c",
+      "revId": "9b968f8ee03f0a431caca0e8c790959cbbcc9c8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

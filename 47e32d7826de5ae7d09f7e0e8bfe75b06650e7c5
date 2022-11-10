@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d86a643_36859faa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-10T09:25:07Z",
+      "side": 1,
+      "message": "please add Cq-Depend: chrome-internal:5085471",
+      "revId": "47e32d7826de5ae7d09f7e0e8bfe75b06650e7c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

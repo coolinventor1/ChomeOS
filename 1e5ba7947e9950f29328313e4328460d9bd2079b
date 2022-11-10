@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7af132_1512ebb7",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 4812,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-11-10T21:12:32Z",
+      "side": 1,
+      "message": "```\n\u001b[1m/build/zork-arc-r/tmp/portage/sys-kernel/arcvm-kernel-ack-5_10-5.10.147_p1-r133/work/arcvm-kernel-ack-5_10-5.10.147_p1/kernel/sched/core.c:4812:4: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mimplicit declaration of function \u0027kvm_set_host_uclamp\u0027 [-Werror,-Wimplicit-function-declaration]\u001b[0m\n                        kvm_set_host_uclamp(next);\n\u001b[0;1;32m                        ^\n\u001b[0m1 error generated.\n```",
+      "range": {
+        "startLine": 4812,
+        "startChar": 3,
+        "endLine": 4812,
+        "endChar": 29
+      },
+      "revId": "1e5ba7947e9950f29328313e4328460d9bd2079b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

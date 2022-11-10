@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962cc042_d1f46f00",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-10T06:35:59Z",
+      "side": 1,
+      "message": "line too long.",
+      "range": {
+        "startLine": 998,
+        "startChar": 51,
+        "endLine": 998,
+        "endChar": 80
+      },
+      "revId": "dd87efb3f78d10dfcfa6a8321f1df4e38302634a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

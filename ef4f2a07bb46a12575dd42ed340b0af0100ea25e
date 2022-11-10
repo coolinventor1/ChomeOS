@@ -69,6 +69,24 @@
       "parentUuid": "c0550f34_24e24bae",
       "revId": "ef4f2a07bb46a12575dd42ed340b0af0100ea25e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c12be0_e2dd9792",
+        "filename": "kernel/rcu/tree.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3869,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-11-10T16:59:31Z",
+      "side": 1,
+      "message": "Yep, I see you\u0027re right, looking into wake_nocb_gp(). Thanks.",
+      "parentUuid": "0586257f_5e86a1cd",
+      "revId": "ef4f2a07bb46a12575dd42ed340b0af0100ea25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

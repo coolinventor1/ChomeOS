@@ -981,12 +981,19 @@ static int glk_emmc_probe_slot(struct sdhci_pci_slot *slot)
 		slot->host->mmc->caps2 |= MMC_CAP2_CQE;
 
 	if (slot->chip->pdev->device != PCI_DEVICE_ID_INTEL_GLK_EMMC) {
+<<<<<<< HEAD   (4b87c6 UPSTREAM: drm/i915: Stop force enabling pipe bottom color ga)
 		if (jsl_broken_hs400es(slot)) {
 			slot->host->mmc->caps2 |= MMC_CAP2_HS400;
 		} else {
 			slot->host->mmc->caps2 |= MMC_CAP2_HS400_ES;
 			slot->host->mmc_host_ops.hs400_enhanced_strobe =
 						intel_hs400_enhanced_strobe;
+=======
+		if (!jsl_broken_hs400es(slot)) {
+			slot->host->mmc->caps2 |= MMC_CAP2_HS400_ES;
+			slot->host->mmc_host_ops.hs400_enhanced_strobe =
+							intel_hs400_enhanced_strobe;
+>>>>>>> BRANCH (69a022 Linux 5.10.154-rc2)
 		}
 		slot->host->mmc->caps2 |= MMC_CAP2_CQE_DCMD;
 	}

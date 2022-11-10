@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9438f839_3509eb35",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-11-10T15:37:11Z",
+      "side": 1,
+      "message": "According to the jsonschema documentation[1], I think it only allows properties evaluated in the *current* schema, so we don\u0027t need to care about the others.\n[1]: https://opis.io/json-schema/2.x/object.html#unevaluatedproperties",
+      "parentUuid": "b1232428_d66cab43",
+      "revId": "96696e355e005e3085667b79e8ffea0c0e9ecb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fb3ff01_9aeca578",
         "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
         "patchSetId": 2
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "The endpoints have a unit address (the `@1` or `@0` properties) so they either need a reg property, or something else. I suppose if you have a reg property then data-lanes indicates the possibility to swap them. If the hardware doesn\u0027t support lane swapping, then the binding shouldn\u0027t have any data-lanes and the driver should hard code based on reg property. I\u0027d prefer if reg property referenced which SS pair it corresponds to on the datasheet.",
       "parentUuid": "c006f667_103fae80",
+      "revId": "96696e355e005e3085667b79e8ffea0c0e9ecb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07ee4d3_2eaee515",
+        "filename": "Documentation/devicetree/bindings/display/bridge/analogix,anx7625.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-11-10T15:37:11Z",
+      "side": 1,
+      "message": "I added the `reg` property to the bindings. But regarding its meaning, shouldn\u0027t we use the presence of `mode-switch` to indicate whether we want to swap them?",
+      "parentUuid": "4f04dc12_c821092f",
       "revId": "96696e355e005e3085667b79e8ffea0c0e9ecb4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

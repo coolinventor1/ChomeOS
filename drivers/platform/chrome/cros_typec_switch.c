@@ -10,6 +10,7 @@
 #include <linux/delay.h>
 #include <linux/jiffies.h>
 #include <linux/module.h>
+#include <linux/platform_data/cros_ec_cmd_api.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_device.h>
@@ -38,7 +39,7 @@ struct cros_typec_switch_data {
 static int cros_typec_cmd_mux_set(struct cros_typec_switch_data *sdata, int port_num, u8 index,
 				  u8 state)
 {
-	struct ec_params_typec_control req = {
+	const struct ec_params_typec_control req = {
 		.port = port_num,
 		.command = TYPEC_CONTROL_COMMAND_USB_MUX_SET,
 		.mux_params = {
@@ -47,7 +48,7 @@ static int cros_typec_cmd_mux_set(struct cros_typec_switch_data *sdata, int port
 		},
 	};
 
-	return cros_ec_cmd(sdata->ec_dev, 0, EC_CMD_TYPEC_CONTROL, &req, sizeof(req), NULL, 0);
+	return ec_cmd_typec_control(sdata->ec_dev, &req);
 }
 
 static int cros_typec_get_mux_state(unsigned long mode, struct typec_altmode *alt)
@@ -67,25 +68,24 @@ static int cros_typec_get_mux_state(unsigned long mode, struct typec_altmode *al
 static int cros_typec_send_clear_event(struct cros_typec_switch_data *sdata, int port_num,
 				       u32 events_mask)
 {
-	struct ec_params_typec_control req = {
+	const struct ec_params_typec_control req = {
 		.port = port_num,
 		.command = TYPEC_CONTROL_COMMAND_CLEAR_EVENTS,
 		.clear_events_mask = events_mask,
 	};
 
-	return cros_ec_cmd(sdata->ec_dev, 0, EC_CMD_TYPEC_CONTROL, &req, sizeof(req), NULL, 0);
+	return ec_cmd_typec_control(sdata->ec_dev, &req);
 }
 
 static bool cros_typec_check_event(struct cros_typec_switch_data *sdata, int port_num, u32 mask)
 {
 	struct ec_response_typec_status resp;
-	struct ec_params_typec_status req = {
+	const struct ec_params_typec_status req = {
 		.port = port_num,
 	};
 	int ret;
 
-	ret = cros_ec_cmd(sdata->ec_dev, 0, EC_CMD_TYPEC_STATUS, &req, sizeof(req),
-			  &resp, sizeof(resp));
+	ret = ec_cmd_typec_status(sdata->ec_dev, &req, &resp);
 	if (ret < 0) {
 		dev_warn(sdata->dev, "EC_CMD_TYPEC_STATUS failed for port: %d\n", port_num);
 		return false;

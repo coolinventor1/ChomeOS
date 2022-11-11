@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a02f11d6_f4bb340c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-11-11T03:37:20Z",
+      "side": 1,
+      "message": "Conflicts:\n\narch/x86/kvm/x86.c: Resolution: the conflict commits are not related, pick both.\n\ndrivers/mmc/host/sdhci-pci-core.c \n? [e975d7aecad7d mmc: sdhci-pci-core: Disable ES for ASUS BIOS on Jasper Lake] !\u003d [356e179e29b20 CHROMIUM: mmc: sdhci-pci-core: Disable ES for ASUS BIOS on Jasper Lake]\n+ [afeae13b8a3c3 mmc: sdhci-pci: Avoid comma separated statements]\nthe conflicts are from the difference of e975d7aecad7d and 356e179e29b2. Resolution: revert 356e179e29b2 and cherry-pick afeae13b8a3c3 and e975d7aecad7d.\n\nfs/super.c:\nconflicts with existing commit \"19486b654decf UPSTREAM: fs,security: Add sb_delete hook\".\nResolution: pick both.",
+      "revId": "925f26010ec6108489bf8674a8654ffd311c4153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

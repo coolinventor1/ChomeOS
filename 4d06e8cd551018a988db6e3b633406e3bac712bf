@@ -51,6 +51,24 @@
       "parentUuid": "e49ea061_59e8c03a",
       "revId": "4d06e8cd551018a988db6e3b633406e3bac712bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "868df2de_2b4ffa1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-11-11T06:33:20Z",
+      "side": 1,
+      "message": "Tim, please attach the BUG ID to the revert commit too.",
+      "parentUuid": "981ad7e5_891a79a4",
+      "revId": "4d06e8cd551018a988db6e3b633406e3bac712bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

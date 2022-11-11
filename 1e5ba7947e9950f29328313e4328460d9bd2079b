@@ -22,6 +22,30 @@
       },
       "revId": "1e5ba7947e9950f29328313e4328460d9bd2079b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5632dc63_302cc487",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 4812,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2022-11-11T00:11:03Z",
+      "side": 1,
+      "message": "Oops, when changing IS_ENABLED(), the function prototype is required...",
+      "parentUuid": "5c7af132_1512ebb7",
+      "range": {
+        "startLine": 4812,
+        "startChar": 3,
+        "endLine": 4812,
+        "endChar": 29
+      },
+      "revId": "1e5ba7947e9950f29328313e4328460d9bd2079b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

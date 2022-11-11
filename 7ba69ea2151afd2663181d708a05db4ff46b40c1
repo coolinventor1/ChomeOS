@@ -16,6 +16,24 @@
       "message": "Sorry I didn\u0027t bring this up earlier in design review- but perhaps we should create a new linux keycode for this, such as KEY_SYSTEM_MICMUTE.  If we re-use KEY_MICMUTE, it becomes harder to switch later without breaking things on other non-chromium distros.",
       "revId": "7ba69ea2151afd2663181d708a05db4ff46b40c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30cb04c_46694ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536107
+      },
+      "writtenOn": "2022-11-11T20:05:12Z",
+      "side": 1,
+      "message": "If we use a new keycode, then the userspace needs to catch up.",
+      "parentUuid": "a935ab85_471c5a2f",
+      "revId": "7ba69ea2151afd2663181d708a05db4ff46b40c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

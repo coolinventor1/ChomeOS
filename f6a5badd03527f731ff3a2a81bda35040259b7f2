@@ -16,6 +16,23 @@
       "message": "Verified to fix dewatt devices.",
       "revId": "f6a5badd03527f731ff3a2a81bda35040259b7f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56571228_7667e832",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-11-11T02:08:57Z",
+      "side": 1,
+      "message": "same question:\n\ndo you have a bug for this? the patch is in the upstream tree, so we should follow up with either a proper fix there, or in our tree (e.g., if we were doing unsafe memorization of certain device names/paths). I\u0027m happy to stamp a revert to unbreak the tree after we have that",
+      "revId": "f6a5badd03527f731ff3a2a81bda35040259b7f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

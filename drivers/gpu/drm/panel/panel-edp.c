@@ -810,6 +810,8 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 	struct device_node *ddc;
 	int err;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	panel = devm_kzalloc(dev, sizeof(*panel), GFP_KERNEL);
 	if (!panel)
 		return -ENOMEM;
@@ -900,6 +902,8 @@ static int panel_edp_probe(struct device *dev, const struct panel_desc *desc,
 	}
 
 	drm_panel_add(&panel->base);
+
+	pr_notice("xinlei: %s exit", __func__);
 
 	return 0;
 

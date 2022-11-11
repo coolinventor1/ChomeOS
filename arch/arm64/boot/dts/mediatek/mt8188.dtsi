@@ -2726,8 +2726,20 @@
 			interrupts = <GIC_SPI 657 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&vdosys0 CLK_VDO0_DP_INTF0>,
 				 <&vdosys0 CLK_VDO0_DP_INTF0_DP_INTF>,
-				 <&apmixedsys CLK_APMIXED_TVDPLL1>;
-			clock-names = "engine", "pixel", "pll";
+				 <&topckgen CLK_TOP_EDP>,
+				 <&apmixedsys CLK_APMIXED_TVDPLL1>,
+				 <&topckgen CLK_TOP_TVDPLL1_D2>,
+				 <&topckgen CLK_TOP_TVDPLL1_D4>,
+				 <&topckgen CLK_TOP_TVDPLL1_D8>,
+				 <&topckgen CLK_TOP_TVDPLL1_D16>;
+			clock-names = "engine",
+						"ck_cg",
+						"pixel",
+						"pll",
+						"TVDPLL_D2",
+						"TVDPLL_D4",
+						"TVDPLL_D8",
+						"TVDPLL_D16";
 		};
 
 		mutex: mutex0@1c016000 {
@@ -3017,10 +3029,22 @@
 			reg = <0 0x1c113000 0 0x1000>;
 			interrupts = <GIC_SPI 513 IRQ_TYPE_LEVEL_HIGH 0>;
 			power-domains = <&spm MT8188_POWER_DOMAIN_VDOSYS1>;
-			clocks = <&vdosys1 CLK_VDO1_DP_INTF0_MMCK>,
-				 <&vdosys1 CLK_VDO1_DPINTF>,
-				 <&apmixedsys CLK_APMIXED_TVDPLL2>;
-			clock-names = "engine", "pixel", "pll";
+			clocks = <&vdosys1 CLK_VDO1_DPINTF>,
+				 <&vdosys1 CLK_VDO1_DP_INTF0_MMCK>,
+				 <&topckgen CLK_TOP_DP>,
+				 <&apmixedsys CLK_APMIXED_TVDPLL2>,
+				 <&topckgen CLK_TOP_TVDPLL2_D2>,
+				 <&topckgen CLK_TOP_TVDPLL2_D4>,
+				 <&topckgen CLK_TOP_TVDPLL2_D8>,
+				 <&topckgen CLK_TOP_TVDPLL2_D16>;
+			clock-names = "engine",
+				      "ck_cg",
+				      "pixel",
+				      "pll",
+				      "TVDPLL_D2",
+				      "TVDPLL_D4",
+				      "TVDPLL_D8",
+				      "TVDPLL_D16";
 		};
 
 		ethdr0: disp_ethdr@1c114000 {

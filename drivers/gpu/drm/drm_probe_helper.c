@@ -891,13 +891,13 @@ static bool check_connector_changed(struct drm_connector *connector)
 		return false;
 	}
 
-	drm_dbg_kms(dev, "[CONNECTOR:%d:%s] status updated from %s to %s\n",
+	pr_notice("xinlei: [CONNECTOR:%d:%s] status updated from %s to %s\n",
 		    connector->base.id,
 		    connector->name,
 		    drm_get_connector_status_name(old_status),
 		    drm_get_connector_status_name(connector->status));
 
-	drm_dbg_kms(dev, "[CONNECTOR:%d:%s] Changed epoch counter %llu => %llu\n",
+	pr_notice("xinlei: [CONNECTOR:%d:%s] Changed epoch counter %llu => %llu\n",
 		    connector->base.id,
 		    connector->name,
 		    old_epoch_counter,
@@ -980,6 +980,8 @@ bool drm_helper_hpd_irq_event(struct drm_device *dev)
 	struct drm_connector_list_iter conn_iter;
 	int changed = 0;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	if (!dev->mode_config.poll_enabled)
 		return false;
 
@@ -1004,11 +1006,14 @@ bool drm_helper_hpd_irq_event(struct drm_device *dev)
 
 	if (changed == 1)
 		drm_kms_helper_connector_hotplug_event(first_changed_connector);
-	else if (changed > 0)
+	else if (changed > 0) {
 		drm_kms_helper_hotplug_event(dev);
-
+		pr_notice("xinlei: %s sent hotplug event", __func__);
+	}
 	if (first_changed_connector)
 		drm_connector_put(first_changed_connector);
+
+	pr_notice("xinlei: %s exit", __func__);
 
 	return changed;
 }

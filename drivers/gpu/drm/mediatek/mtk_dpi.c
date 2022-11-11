@@ -60,6 +60,14 @@ enum mtk_dpi_out_color_format {
 	MTK_DPI_COLOR_FORMAT_YCBCR_422
 };
 
+enum TVDPLL_CLK {
+	TVDPLL_PLL = 0,
+	TVDPLL_D2 = 2,
+	TVDPLL_D4 = 4,
+	TVDPLL_D8 = 8,
+	TVDPLL_D16 = 16,
+};
+
 struct mtk_dpi {
 	struct drm_encoder encoder;
 	struct drm_bridge bridge;
@@ -68,8 +76,10 @@ struct mtk_dpi {
 	void __iomem *regs;
 	struct device *dev;
 	struct clk *engine_clk;
+	struct clk *dpi_ck_cg;
 	struct clk *pixel_clk;
 	struct clk *tvd_clk;
+	struct clk *pclk_src[5];
 	int irq;
 	struct drm_display_mode mode;
 	const struct mtk_dpi_conf *conf;
@@ -477,14 +487,27 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 	if (++dpi->refcount != 1)
 		return 0;
 
+	ret = clk_prepare_enable(dpi->tvd_clk);
+	if (ret) {
+		dev_err(dpi->dev, "Failed to enable tvd pll: %d\n", ret);
+		goto err_pixel;
+	}
+
 	ret = clk_prepare_enable(dpi->engine_clk);
 	if (ret) {
 		dev_err(dpi->dev, "Failed to enable engine clock: %d\n", ret);
 		goto err_refcount;
 	}
 
+	ret = clk_prepare_enable(dpi->dpi_ck_cg);
+	if (ret) {
+		pr_notice("Failed to enable dpi_ck_cg clock: %d\n", ret);
+	}
+
 	ret = clk_prepare_enable(dpi->pixel_clk);
 	if (ret) {
+		pr_notice("xinlei: Failed to enable pixel clock\n");
+
 		dev_err(dpi->dev, "Failed to enable pixel clock: %d\n", ret);
 		goto err_pixel;
 	}
@@ -519,8 +542,8 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	drm_display_mode_to_videomode(mode, &vm);
 	pll_rate = vm.pixelclock * factor;
 
-	dev_dbg(dpi->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
-		pll_rate, vm.pixelclock);
+	pr_notice("xinlei: Want PLL %lu Hz, pixel clock %lu Hz, mode clock %d\n",
+		pll_rate, vm.pixelclock, mode->clock);
 
 	clk_set_rate(dpi->tvd_clk, pll_rate);
 	pll_rate = clk_get_rate(dpi->tvd_clk);
@@ -533,16 +556,31 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	vm.pixelclock = pll_rate / factor;
 	vm.pixelclock /= dpi->conf->pixels_per_iter;
 
+	if (factor == 1) {
+		pr_notice("xinlei: %s mid1", __func__);
+		clk_set_parent(dpi->pixel_clk, dpi->pclk_src[2]);
+	}
+	else if (factor == 2) {
+		pr_notice("xinlei: %s mid2", __func__);
+		clk_set_parent(dpi->pixel_clk, dpi->pclk_src[3]);
+	}
+	else if (factor == 4) {
+		pr_notice("xinlei: %s mid3", __func__);
+		clk_set_parent(dpi->pixel_clk, dpi->pclk_src[4]);
+	}
+	else {
+		pr_notice("xinlei: %s mid4", __func__);
+		clk_set_parent(dpi->pixel_clk, dpi->pclk_src[2]);
+	}
 	if ((dpi->output_fmt == MEDIA_BUS_FMT_RGB888_2X12_LE) ||
-	    (dpi->output_fmt == MEDIA_BUS_FMT_RGB888_2X12_BE))
-		clk_set_rate(dpi->pixel_clk, vm.pixelclock * 2);
+		 (dpi->output_fmt == MEDIA_BUS_FMT_RGB888_2X12_BE))
+		clk_set_rate(dpi->tvd_clk, vm.pixelclock * 2);
 	else
-		clk_set_rate(dpi->pixel_clk, vm.pixelclock);
+		clk_set_rate(dpi->tvd_clk, vm.pixelclock);
 
+	vm.pixelclock = clk_get_rate(dpi->tvd_clk);
 
-	vm.pixelclock = clk_get_rate(dpi->pixel_clk);
-
-	dev_dbg(dpi->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
+	pr_notice("xinlei: Got  PLL %lu Hz, tvd clock %lu Hz\n",
 		pll_rate, vm.pixelclock);
 
 	dpi_pol.ck_pol = MTK_DPI_POLARITY_FALLING;
@@ -704,6 +742,8 @@ static int mtk_dpi_bridge_attach(struct drm_bridge *bridge,
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	return drm_bridge_attach(bridge->encoder, dpi->next_bridge,
 				 &dpi->bridge, flags);
 }
@@ -789,6 +829,8 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 	struct drm_device *drm_dev = data;
 	int ret;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	ret = drm_simple_encoder_init(drm_dev, &dpi->encoder,
 				      DRM_MODE_ENCODER_TMDS);
 	if (ret) {
@@ -810,6 +852,8 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 		goto err_cleanup;
 	}
 	drm_connector_attach_encoder(dpi->connector, &dpi->encoder);
+
+	pr_notice("xinlei: %s exit", __func__);
 
 	return 0;
 
@@ -991,6 +1035,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	struct resource *mem;
 	int ret;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	dpi = devm_kzalloc(dev, sizeof(*dpi), GFP_KERNEL);
 	if (!dpi)
 		return -ENOMEM;
@@ -1036,6 +1082,11 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	dpi->dpi_ck_cg = devm_clk_get(dev, "ck_cg");
+	if (IS_ERR(dpi->dpi_ck_cg)) {
+		dev_info(dev, "Failed to get ck_cg clock\n");
+	}
+
 	dpi->pixel_clk = devm_clk_get(dev, "pixel");
 	if (IS_ERR(dpi->pixel_clk)) {
 		ret = PTR_ERR(dpi->pixel_clk);
@@ -1052,6 +1103,23 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 			dev_err(dev, "Failed to get tvdpll clock: %d\n", ret);
 
 		return ret;
+	}
+
+	dpi->pclk_src[1] = devm_clk_get_optional(dev, "tvdpll_d2");
+	if (IS_ERR(dpi->pclk_src[1])) {
+		dev_info(dev, "Failed to get TVDPLL_D2 clock\n");
+	}
+	dpi->pclk_src[2] = devm_clk_get_optional(dev, "tvdpll_d4");
+	if (IS_ERR(dpi->pclk_src[2])) {
+		dev_info(dev, "Failed to get TVDPLL_D4 clock\n");
+	}
+	dpi->pclk_src[3] = devm_clk_get_optional(dev, "tvdpll_d8");
+	if (IS_ERR(dpi->pclk_src[3])) {
+		dev_info(dev, "Failed to get TVDPLL_D8 clock\n");
+	}
+	dpi->pclk_src[4] = devm_clk_get_optional(dev, "tvdpll_d16");
+	if (IS_ERR(dpi->pclk_src[4])) {
+		dev_info(dev, "Failed to get TVDPLL_D16 clock\n");
 	}
 
 	dpi->irq = platform_get_irq(pdev, 0);
@@ -1079,6 +1147,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 		return ret;
 	}
+
+	pr_notice("xinlei: %s exit", __func__);
 
 	return 0;
 }

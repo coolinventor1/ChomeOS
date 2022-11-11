@@ -1566,6 +1566,7 @@ static int mtk_dp_train_eq(struct mtk_dp *mtk_dp, u8 target_lane_count)
 		drm_dp_dpcd_read_link_status(&mtk_dp->aux, link_status);
 		if (drm_dp_channel_eq_ok(link_status, target_lane_count)) {
 			dev_dbg(mtk_dp->dev, "Link train EQ pass\n");
+			pr_notice("xinlei: Link train EQ pass");
 
 			/* Training done, and disable pattern. */
 			drm_dp_dpcd_writeb(&mtk_dp->aux, DP_TRAINING_PATTERN_SET,
@@ -1814,6 +1815,8 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 	unsigned long flags;
 	u32 status;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	if (mtk_dp->need_debounce && mtk_dp->train_info.cable_plugged_in)
 		msleep(100);
 
@@ -1839,6 +1842,8 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 	if (status & MTK_DP_THREAD_HPD_EVENT)
 		dev_dbg(mtk_dp->dev, "Receive IRQ from sink devices\n");
 
+	pr_notice("xinlei: %s exit", __func__);
+
 	return IRQ_HANDLED;
 }
 
@@ -1849,6 +1854,8 @@ static irqreturn_t mtk_dp_hpd_event(int hpd, void *dev)
 	unsigned long flags;
 	u32 irq_status = mtk_dp_swirq_get_clear(mtk_dp) |
 			 mtk_dp_hwirq_get_clear(mtk_dp);
+
+	pr_notice("xinlei: %s enter", __func__);
 
 	if (!irq_status)
 		return IRQ_HANDLED;
@@ -2072,11 +2079,8 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 					     msg->buffer + accessed_bytes,
 					     to_access);
 
-		if (ret) {
-			drm_info(mtk_dp->drm_dev,
-				 "Failed to do AUX transfer: %d\n", ret);
+		if (ret)
 			goto err;
-		}
 		accessed_bytes += to_access;
 	} while (accessed_bytes < msg->size);
 
@@ -2115,6 +2119,8 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	int ret;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
 		dev_err(mtk_dp->dev, "Driver does not provide a connector!");
 		return -EINVAL;
@@ -2146,6 +2152,8 @@ static int mtk_dp_bridge_attach(struct drm_bridge *bridge,
 
 	mtk_dp_hwirq_enable(mtk_dp, true);
 
+	pr_notice("xinlei: %s exit", __func__);
+
 	return 0;
 
 err_bridge_attach:
@@ -2170,6 +2178,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	int ret;
+
+	pr_notice("xinlei: %s enter", __func__);
 
 	mtk_dp->conn = drm_atomic_get_new_connector_for_encoder(old_state->base.state,
 								bridge->encoder);
@@ -2215,6 +2225,8 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	mtk_dp->enabled = true;
 	mtk_dp_update_plugged_status(mtk_dp);
+
+	pr_notice("xinlei: %s exit", __func__);
 
 	return;
 power_off_aux:
@@ -2488,6 +2500,7 @@ static int mtk_dp_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	int ret, irq_num;
 
+	pr_notice("xinlei: %s enter", __func__);
 	mtk_dp = devm_kzalloc(dev, sizeof(*mtk_dp), GFP_KERNEL);
 	if (!mtk_dp)
 		return -ENOMEM;
@@ -2571,6 +2584,8 @@ static int mtk_dp_probe(struct platform_device *pdev)
 
 	pm_runtime_enable(dev);
 	pm_runtime_get_sync(dev);
+
+	pr_notice("xinlei: %s exit", __func__);
 
 	return 0;
 }

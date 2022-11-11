@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ffc8bb9_4d01950c",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-11-11T18:46:48Z",
+      "side": 1,
+      "message": "if you want to break both loops might want to use a goto",
+      "revId": "5d487d60d1cff6b9116aa311ad3c5ef0042541df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

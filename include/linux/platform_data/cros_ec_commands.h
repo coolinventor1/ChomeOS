@@ -13,6 +13,8 @@
 #ifndef __CROS_EC_COMMANDS_H
 #define __CROS_EC_COMMANDS_H
 
+#include <linux/bitops.h>
+#include <linux/types.h>
 
 
 

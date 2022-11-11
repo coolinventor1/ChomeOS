@@ -34,6 +34,41 @@
       "parentUuid": "a935ab85_471c5a2f",
       "revId": "7ba69ea2151afd2663181d708a05db4ff46b40c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebeffb7e_ba46936e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2022-11-11T22:09:35Z",
+      "side": 1,
+      "message": "Had a face-to-face meeting with Jingyuan about this- she reminded me of Dmitry\u0027s comments on the design review that introducing a new keycode would cause more problems than they solve as actual telephony devices are a rare use case.",
+      "parentUuid": "e30cb04c_46694ca3",
+      "revId": "7ba69ea2151afd2663181d708a05db4ff46b40c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ead622c_84769f6d",
+        "filename": "drivers/hid/hid-input.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2022-11-11T22:09:35Z",
+      "side": 1,
+      "message": "nit: probably better to stick to the one-line case formatting used elsewhere in this file.",
+      "revId": "7ba69ea2151afd2663181d708a05db4ff46b40c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

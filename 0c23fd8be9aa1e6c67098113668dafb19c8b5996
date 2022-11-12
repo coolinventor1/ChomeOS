@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c9fb68b_49e202c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-11-12T12:29:35Z",
+      "side": 1,
+      "message": "I tried to resolve the merge conflict, but ended up uploading a new patchset which removed  the previous CR scores.. Have to restart CQ test again 😞",
+      "revId": "0c23fd8be9aa1e6c67098113668dafb19c8b5996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

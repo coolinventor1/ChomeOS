@@ -2331,6 +2331,9 @@
 #define PCI_VENDOR_ID_QUICKNET		0x15e2
 #define PCI_DEVICE_ID_QUICKNET_XJ	0x0500
 
+#define PCI_VENDOR_ID_WESTERN_DIGITAL          0x15B7
+#define PCI_DEVICE_ID_WESTERN_DIGITAL_SN730    0x5006
+
 /*
  * ADDI-DATA GmbH communication cards <info@addi-data.com>
  */

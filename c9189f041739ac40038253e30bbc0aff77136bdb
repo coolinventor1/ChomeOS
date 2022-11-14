@@ -46,6 +46,30 @@
       },
       "revId": "c9189f041739ac40038253e30bbc0aff77136bdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d39be98_94fb286d",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-11-14T03:56:52Z",
+      "side": 1,
+      "message": "hmm, after verifying, it doesn\u0027t work because currently the runtime is for sof, not afe so I need to check it by rtd-\u003ecard",
+      "parentUuid": "7907cce8_7d2b3f1d",
+      "range": {
+        "startLine": 633,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 2
+      },
+      "revId": "c9189f041739ac40038253e30bbc0aff77136bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

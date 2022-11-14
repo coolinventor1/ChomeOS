@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd3ed3b_8258692e",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1513304
+      },
+      "writtenOn": "2022-11-14T02:42:32Z",
+      "side": 1,
+      "message": "// snd_soc_rtdcom_lookup can be used to find afe comp, eg.\nafe_comp \u003d snd_soc_rtdcom_lookup(rtd, AFE_PCM_NAME);",
+      "range": {
+        "startLine": 633,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 2
+      },
+      "revId": "c9189f041739ac40038253e30bbc0aff77136bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

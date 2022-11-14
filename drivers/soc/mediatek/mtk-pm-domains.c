@@ -215,6 +215,11 @@ static int scpsys_power_on(struct generic_pm_domain *genpd)
 	if (ret)
 		return ret;
 
+	/* subsys power on buck iso */
+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_EXT_BUCK_ISO))
+		regmap_clear_bits(scpsys->base, pd->data->buck_iso_ofs,
+				  pd->data->ext_buck_iso_bits);
+
 	ret = clk_bulk_prepare_enable(pd->num_clks, pd->clks);
 	if (ret)
 		goto err_reg;
@@ -289,6 +294,11 @@ static int scpsys_power_off(struct generic_pm_domain *genpd)
 		return ret;
 
 	clk_bulk_disable_unprepare(pd->num_clks, pd->clks);
+
+	/* subsys power off buck iso */
+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_EXT_BUCK_ISO))
+		regmap_set_bits(scpsys->base, pd->data->buck_iso_ofs,
+				pd->data->ext_buck_iso_bits);
 
 	scpsys_regulator_disable(pd->supply);
 

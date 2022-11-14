@@ -51,6 +51,24 @@
       "message": "Title should be BACKPORT: FROMLIST:, not FROMLIST: BACKPORT: since you are backporting a fromlist patch, not picking a backport from a list.",
       "revId": "da9daf5aa41af4518d4aba6ead3cf0f67351d1fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3393f5e8_1ff87657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-11-14T14:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a24aec7_cf9af36d",
+      "revId": "da9daf5aa41af4518d4aba6ead3cf0f67351d1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

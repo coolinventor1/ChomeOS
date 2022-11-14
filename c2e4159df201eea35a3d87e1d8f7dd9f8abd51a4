@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca21fa95_a23c7941",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-11-14T16:50:51Z",
+      "side": 1,
+      "message": "This is still referencing the old patchset. Please update this, which will help with reviewing the backport as well.\n\nSame comment for the other patches in the stack, if applicable.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 77
+      },
+      "revId": "c2e4159df201eea35a3d87e1d8f7dd9f8abd51a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

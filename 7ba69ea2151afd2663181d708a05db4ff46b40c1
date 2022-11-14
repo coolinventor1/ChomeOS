@@ -87,6 +87,24 @@
       "parentUuid": "9ead622c_84769f6d",
       "revId": "7ba69ea2151afd2663181d708a05db4ff46b40c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ee0890_2fec959f",
+        "filename": "drivers/hid/hid-input.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1536107
+      },
+      "writtenOn": "2022-11-14T17:57:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "98942100_827ed5ff",
+      "revId": "7ba69ea2151afd2663181d708a05db4ff46b40c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

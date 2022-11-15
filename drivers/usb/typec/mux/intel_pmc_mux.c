@@ -213,8 +213,10 @@ static int pmc_usb_command(struct pmc_usb_port *port, u8 *msg, u32 len)
 	 */
 	while (retry_count--) {
 		ret = pmc_usb_send_command(port->pmc->ipc, msg, len);
-		if (ret != -EBUSY)
+		if ((ret != -EBUSY) && (ret != -EIO) && (ret != -ETIMEDOUT))
 			break;
+		usleep_range(50, 100);
+		dev_warn(port->pmc->dev,"retry pmc send command due to error : %d\n", ret);
 	}
 
 	return ret;

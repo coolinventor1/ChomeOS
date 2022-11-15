@@ -883,7 +883,10 @@ struct mgmt_cp_notify_sco_connection_change {
 
 #define MGMT_OP_GET_VS_OPCODE_OLD		0x0059
 #define MGMT_OP_GET_VS_OPCODE			0x0102
+
+#if IS_ENABLED(CONFIG_BT_MSFTEXT)
 #define MGMT_VS_OPCODE_MSFT			0x0001
+#endif
 
 struct mgmt_cp_get_vs_opcode {
 	__u16	hci_id;

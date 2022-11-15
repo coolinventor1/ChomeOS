@@ -430,9 +430,11 @@ out:
 	return ret;
 }
 
-static void pxp_terminate(struct intel_pxp *pxp)
+void intel_pxp_terminate(struct intel_pxp *pxp, bool restart_arb)
 {
 	int ret;
+
+	pxp->hw_state_invalidated = restart_arb;
 
 	ret = pxp_terminate_all_sessions_and_global(pxp);
 
@@ -490,7 +492,8 @@ void intel_pxp_session_work(struct work_struct *work)
 
 	if (events & PXP_TERMINATION_REQUEST) {
 		events &= ~PXP_TERMINATION_COMPLETE;
-		pxp_terminate(pxp);
+		/* this worker is only used when intending to restart arb */
+		intel_pxp_terminate(pxp, true);
 	}
 
 	if (events & PXP_TERMINATION_COMPLETE)

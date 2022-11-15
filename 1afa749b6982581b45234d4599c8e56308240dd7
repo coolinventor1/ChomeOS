@@ -123,6 +123,24 @@
       "parentUuid": "0961bf68_44fc8b0f",
       "revId": "1afa749b6982581b45234d4599c8e56308240dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7919d8_bc2c9f17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2022-11-15T13:02:29Z",
+      "side": 1,
+      "message": "From lmajczak@ in the chat - \"we will take your patch and apply to the latest chromeos-kernelupstrem (currently working on -rc5) and will also carry it to the next releases.\"",
+      "parentUuid": "aec06032_ff754097",
+      "revId": "1afa749b6982581b45234d4599c8e56308240dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

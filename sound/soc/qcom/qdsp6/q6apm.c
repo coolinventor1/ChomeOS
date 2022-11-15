@@ -142,6 +142,17 @@ static void q6apm_put_audioreach_graph(struct kref *ref)
 	kfree(graph);
 }
 
+struct q6apm *g_apm;
+
+bool q6apm_is_spf_ready(void)
+{
+	if(g_apm && g_apm->state) {
+		return true;
+	}
+	return false;
+}
+EXPORT_SYMBOL_GPL(q6apm_is_spf_ready);
+
 static int q6apm_get_apm_state(struct q6apm *apm)
 {
 	struct gpr_pkt *pkt;
@@ -734,6 +745,8 @@ static int apm_probe(gpr_device_t *gdev)
 	idr_init(&apm->containers_idr);
 
 	idr_init(&apm->modules_idr);
+
+	g_apm = apm;
 
 	q6apm_get_apm_state(apm);
 

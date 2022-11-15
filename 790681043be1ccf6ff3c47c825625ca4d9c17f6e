@@ -16,6 +16,24 @@
       "message": "ooh, awesome, thanks for doing this! I had this on my list to tackle upstream, but now I don\u0027t have to!\n\nhttps://chromium-review.googlesource.com/q/I1b8a7f5b25fbe692cca6409daf1ea2adb6cce8cd",
       "revId": "790681043be1ccf6ff3c47c825625ca4d9c17f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb3dcc7_74f30d69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512301
+      },
+      "writtenOn": "2022-11-15T11:40:20Z",
+      "side": 1,
+      "message": "Brian, just letting you know that I have only backported this to 5.15, since I noticed you had a CL to also backport it to 5.10.",
+      "parentUuid": "570126b9_d3257e12",
+      "revId": "790681043be1ccf6ff3c47c825625ca4d9c17f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

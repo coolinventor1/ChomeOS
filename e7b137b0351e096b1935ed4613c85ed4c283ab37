@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9197934f_988709e6",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-15T13:58:59Z",
+      "side": 1,
+      "message": "Unncessary ifdef. Please drop. It doesn\u0027t hurt to have the define even if it is not used, and the ifdef just makes the code more difficult to read.",
+      "revId": "e7b137b0351e096b1935ed4613c85ed4c283ab37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

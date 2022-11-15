@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f8b5bdb_e9b47260",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-11-15T20:31:11Z",
+      "side": 1,
+      "message": "Will you please add a note stating that you verified that this CL + crrev/c/3891760 + crrev/c/3868376 brings us back in line with upstream?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 55
+      },
+      "revId": "1059d5151b52343f9607abb95a7490162f01f249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

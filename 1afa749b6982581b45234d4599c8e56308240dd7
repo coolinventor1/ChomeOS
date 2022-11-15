@@ -141,6 +141,24 @@
       "parentUuid": "aec06032_ff754097",
       "revId": "1afa749b6982581b45234d4599c8e56308240dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6215edd9_d852b2f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2022-11-15T13:22:42Z",
+      "side": 1,
+      "message": "I am not sure I follow, it is this saying that the qtaguid patches from 5.15 will be applied once they fork the branch ? I think that is exactly what we want since the next kernel will have to run ARC R container.\n\nIn the meantime, using XT_MATCH_OWNER is fine for the ToT kernelbranch. XT_MATCH_OWNER and qtaguid are exclusive of each other so at branch time we ll have to remember to keep qtaguid. Normally the config normalization should undo XT_MATCH_OWNER as a side effect of enabling qtaguid.",
+      "parentUuid": "bb7919d8_bc2c9f17",
+      "revId": "1afa749b6982581b45234d4599c8e56308240dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

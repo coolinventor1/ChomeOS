@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597b2eee_73843827",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1487622
+      },
+      "writtenOn": "2022-11-15T23:46:37Z",
+      "side": 1,
+      "message": "Could you please reorder these to avoid the extra diff from moving it:\n```\n#define PCI_DEVICE_ID_INTEL_ALDER_LAKE_XHCI\t\t0x461e\n#define PCI_DEVICE_ID_INTEL_ALDER_LAKE_N_XHCI\t\t0x464e\n#define PCI_DEVICE_ID_INTEL_ALDER_LAKE_PCH_XHCI\t\t0x51ed\n#define PCI_DEVICE_ID_INTEL_ALDER_LAKE_N_PCH_XHCI\t0x54ed\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 54
+      },
+      "revId": "35fa46a9e991e7fa5222544c171220b5ede2d5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

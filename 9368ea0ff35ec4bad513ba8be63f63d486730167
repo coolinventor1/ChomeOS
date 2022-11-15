@@ -50,6 +50,24 @@
       "message": "This is failing to build when I CP it locally:\n\n```\nchromeos-kernel-5_10-9999: /mnt/host/source/src/third_party/kernel/v5.10/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c:712:44: error: use of undeclared identifier \u0027ring\u0027\nchromeos-kernel-5_10-9999:         DMA_FENCE_TRACE(f, \"armed on ring %i!\\n\", ring-\u003eidx);\n```",
       "revId": "9368ea0ff35ec4bad513ba8be63f63d486730167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c71a2e8_3311b947",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2022-11-15T18:39:38Z",
+      "side": 1,
+      "message": "Looks like we need https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dd72277b6c37db66b457fd6b77aabd5e930d58687 as well.",
+      "parentUuid": "25cfebce_230e7048",
+      "revId": "9368ea0ff35ec4bad513ba8be63f63d486730167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

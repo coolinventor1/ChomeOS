@@ -69,6 +69,24 @@
       "parentUuid": "44b7ae0e_bcdd4a5e",
       "revId": "1afa749b6982581b45234d4599c8e56308240dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0961bf68_44fc8b0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2022-11-15T05:06:14Z",
+      "side": 1,
+      "message": "So it looks like the answer is that if the patch is in LTS it will be picked. Unfortunately we\u0027ve enable QTAGUID for 5.15 so the XT_MATCH_OWNER config won\u0027t be auto rebased.",
+      "parentUuid": "9d608b49_36bc4dfa",
+      "revId": "1afa749b6982581b45234d4599c8e56308240dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

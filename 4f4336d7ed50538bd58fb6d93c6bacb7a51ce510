@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "354a0e1e_b651ac5e",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-11-15T01:20:57Z",
+      "side": 1,
+      "message": "No, dev of component should be set in snd_soc_component_initialize so I will remove it.",
+      "parentUuid": "2d56c33b_f4eca31a",
+      "revId": "4f4336d7ed50538bd58fb6d93c6bacb7a51ce510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bf71edf_5d83d24b",
         "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359.c",
         "patchSetId": 7
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-14T21:15:46Z",
       "side": 1,
       "message": "can collapse this into the if above",
+      "revId": "4f4336d7ed50538bd58fb6d93c6bacb7a51ce510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8009931a_2f413091",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-11-15T01:20:57Z",
+      "side": 1,
+      "message": "ok.",
+      "parentUuid": "8bf71edf_5d83d24b",
       "revId": "4f4336d7ed50538bd58fb6d93c6bacb7a51ce510",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

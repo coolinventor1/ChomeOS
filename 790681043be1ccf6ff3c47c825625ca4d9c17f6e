@@ -34,6 +34,24 @@
       "parentUuid": "570126b9_d3257e12",
       "revId": "790681043be1ccf6ff3c47c825625ca4d9c17f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94dd96a0_6f6c7d9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-11-15T17:59:08Z",
+      "side": 1,
+      "message": "No worries. I just uploaded everything I had to both 5.10 and 5.15 for testing, but this change was more useful for 5.15, where platforms like Octopus were. (I believe most other platforms only took a few milliseconds in this driver.) And it\u0027s more important in the long term than the short term anyway, so anyone will pick it up as they upgrade.\n\nBut sure, I\u0027ll backport it if I find it worthwhile.\n\nThanks again.",
+      "parentUuid": "8bb3dcc7_74f30d69",
+      "revId": "790681043be1ccf6ff3c47c825625ca4d9c17f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

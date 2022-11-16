@@ -976,6 +976,7 @@ static int spi_nor_write_16bit_sr_and_check(struct spi_nor *nor, u8 sr1)
 	u8 cr_written;
 
 	/* Make sure we don't overwrite the contents of Status Register 2. */
+	dev_err(nor->dev, "GD flash test:SR-SNOR_F_NO_READ_CR-flag = %d\n",nor->flags & SNOR_F_NO_READ_CR);
 	if (!(nor->flags & SNOR_F_NO_READ_CR)) {
 		ret = spi_nor_read_cr(nor, &sr_cr[1]);
 		if (ret)
@@ -997,6 +998,7 @@ static int spi_nor_write_16bit_sr_and_check(struct spi_nor *nor, u8 sr1)
 		 * in which the QE bit is described in SR2 at BIT(1).
 		 */
 		sr_cr[1] = SR2_QUAD_EN_BIT1;
+		dev_err(nor->dev, "GD flash test:set QE=1\n");
 	} else {
 		sr_cr[1] = 0;
 	}
@@ -1774,6 +1776,8 @@ int spi_nor_sr1_bit6_quad_enable(struct spi_nor *nor)
 int spi_nor_sr2_bit1_quad_enable(struct spi_nor *nor)
 {
 	int ret;
+
+	dev_err(nor->dev, "GD flash test:SR2-SNOR_F_NO_READ_CR-flag = %d\n",nor->flags & SNOR_F_NO_READ_CR);
 
 	if (nor->flags & SNOR_F_NO_READ_CR)
 		return spi_nor_write_16bit_cr_and_check(nor, SR2_QUAD_EN_BIT1);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a3b942_d6869815",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-11-16T10:36:23Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/gpu/drm/amd/amdkfd/kfd_migrate.c\n\"1dea25e25acd9 drm/amdkfd: Migrate in CPU page fault use current mm\" conflicts with \"b2f6fc5c16f05 UPSTREAM: drm/amdkfd: Add migration SMI event\".\nResolution: merge the two changes by referencing upstream version.\n\ndrivers/gpu/drm/amd/amdkfd/kfd_priv.h\nResolution: keep using CrOS branch version.\n\ndrivers/net/wireless/ath/ath11k/reg.c\nconflicts with \"a4f839713c7c9 BACKPORT: FROMLIST: ath11k: fix blocked for more than 120 seconds caused by reg update\".\nWith \"f96fd36936310 wifi: ath11k: avoid deadlock during regulatory update in ath11k_regd_update()\" a4f839713c7c9 becomes unnecessary.\nResolution: revert a4f839713c7c9 and apply f96fd36936310.",
+      "revId": "05a2374a60fe1dc96cfa490b20a0956736d29fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

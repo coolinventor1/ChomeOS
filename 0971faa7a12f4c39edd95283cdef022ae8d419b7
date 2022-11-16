@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa270e8_d69fd05f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-11-16T19:57:02Z",
+      "side": 1,
+      "message": "Oops. It looks like the rebase I did changed the Uploader, which upsets seanbot.\n\nJay - Can you re-upload the CL since it looks like CQ is happier after rebasing?",
+      "revId": "0971faa7a12f4c39edd95283cdef022ae8d419b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -22,6 +22,47 @@
       },
       "revId": "f40cc47a5bc0264bc9a47b4a7eb15b0ee09987b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5abd6ba_0c694991",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-16T22:12:41Z",
+      "side": 1,
+      "message": "It doesn\u0027t make a difference. I\u0027ll update the commit message.",
+      "parentUuid": "3c1f1879_ff1e89b9",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 38
+      },
+      "revId": "f40cc47a5bc0264bc9a47b4a7eb15b0ee09987b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "084a18cc_b2474e15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-16T22:12:41Z",
+      "side": 1,
+      "message": "I also applied the series to the upstream kernel, re-generated this patch using the coccinelle script, and ran everything through my testbed. No failures or warnings observed. I\u0027ll send a Tested-by: as soon as this CQ run is complete (I expect to see some failures though because it looks like everything fails right now, but that is a different problem).",
+      "revId": "f40cc47a5bc0264bc9a47b4a7eb15b0ee09987b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

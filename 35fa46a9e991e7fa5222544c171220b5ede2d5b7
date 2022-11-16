@@ -22,6 +22,30 @@
       },
       "revId": "35fa46a9e991e7fa5222544c171220b5ede2d5b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3547c7_d365cc5f",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2022-11-16T00:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597b2eee_73843827",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 54
+      },
+      "revId": "35fa46a9e991e7fa5222544c171220b5ede2d5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

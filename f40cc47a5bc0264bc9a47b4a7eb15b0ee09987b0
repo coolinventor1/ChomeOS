@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1f1879_ff1e89b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2022-11-16T21:59:13Z",
+      "side": 1,
+      "message": "I don\u0027t know if this makes a difference, but Linus wanted this to be simply `when !\u003d ptr-\u003etimer` instead of the expression.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 38
+      },
+      "revId": "f40cc47a5bc0264bc9a47b4a7eb15b0ee09987b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

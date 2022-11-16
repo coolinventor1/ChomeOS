@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68441974_f01f8ec5",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-11-16T22:51:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "354a0e1e_b651ac5e",
+      "revId": "4f4336d7ed50538bd58fb6d93c6bacb7a51ce510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bf71edf_5d83d24b",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "ok.",
       "parentUuid": "8bf71edf_5d83d24b",
+      "revId": "4f4336d7ed50538bd58fb6d93c6bacb7a51ce510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195f9b8f_b11e312f",
+        "filename": "sound/soc/mediatek/mt8195/mt8195-mt6359.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-11-16T22:51:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8009931a_2f413091",
       "revId": "4f4336d7ed50538bd58fb6d93c6bacb7a51ce510",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

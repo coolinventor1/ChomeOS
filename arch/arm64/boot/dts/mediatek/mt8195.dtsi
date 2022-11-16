@@ -1828,8 +1828,9 @@
 			#clock-cells = <1>;
 		};
 
-		vppsys0: clock-controller@14000000 {
-			compatible = "mediatek,mt8195-vppsys0";
+		vppsys0: syscon@14000000 {
+			compatible = "mediatek,mt8195-vppsys0",
+				     "mediatek,mt8195-mmsys", "syscon";
 			reg = <0 0x14000000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce1 SUBSYS_1400XXXX 0 0x1000>;
 			#clock-cells = <1>;
@@ -2082,33 +2083,13 @@
 			power-domains = <&spm MT8195_POWER_DOMAIN_VPPSYS0>;
 		};
 
-		vpp0_mutex: vpp0_mutex@1400f000 {
-			compatible = "mediatek,mt8195-vpp0-mutex";
-			reg = <0 0x1400f000 0 0x1000>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1400XXXX 0xf000 0x1000>;
-			interrupts = <GIC_SPI 592 IRQ_TYPE_LEVEL_HIGH 0>;
-			#clocks = <&vppsys0 CLK_VPP0_MUTEX>;
-			#clock-names = "MDP_MUTEX0";
-			clocks = <&vppsys0 CLK_VPP0_MUTEX>;
-			clock-names = "MDP_MUTEX0";
-			power-domains = <&spm MT8195_POWER_DOMAIN_VPPSYS0>;
-			mediatek,gce-events = <CMDQ_EVENT_VPP0_MDP_RDMA_SOF>,
-					<CMDQ_EVENT_VPP0_MDP_WROT_SOF>,
-					<CMDQ_EVENT_VPP0_MDP_RDMA_FRAME_DONE>,
-					<CMDQ_EVENT_VPP0_MDP_WROT_VIDO_WDONE>,
-					<CMDQ_EVENT_VPP1_SVPP1_MDP_RDMA_SOF>,
-					<CMDQ_EVENT_VPP1_SVPP2_MDP_RDMA_SOF>,
-					<CMDQ_EVENT_VPP1_SVPP3_MDP_RDMA_SOF>,
-					<CMDQ_EVENT_VPP1_SVPP1_MDP_WROT_SOF>,
-					<CMDQ_EVENT_VPP1_SVPP2_MDP_WROT_SOF>,
-					<CMDQ_EVENT_VPP1_SVPP3_MDP_WROT_SOF>,
-					<CMDQ_EVENT_VPP1_SVPP1_MDP_RDMA_FRAME_DONE>,
-					<CMDQ_EVENT_VPP1_SVPP2_MDP_RDMA_FRAME_DONE>,
-					<CMDQ_EVENT_VPP1_SVPP3_MDP_RDMA_FRAME_DONE>,
-					<CMDQ_EVENT_VPP1_SVPP1_MDP_WROT_FRAME_DONE>,
-					<CMDQ_EVENT_VPP1_SVPP2_MDP_WROT_FRAME_DONE>,
-					<CMDQ_EVENT_VPP1_SVPP3_MDP_WROT_FRAME_DONE>;
-		};
+		vpp0-mutex@1400f000 {
+                         compatible = "mediatek,mt8195-vpp-mutex";
+                         reg = <0 0x1400f000 0 0x1000>;
+                         mediatek,gce-client-reg = <&gce1 SUBSYS_1400XXXX 0xf000 0x1000>;
+                         clocks = <&vppsys0 CLK_VPP0_MUTEX>;
+                         power-domains = <&spm MT8195_POWER_DOMAIN_VPPSYS0>;
+                 };
 
 		smi_sub_common_vpp0_vpp1_2x1: smi@14010000 {
 			compatible = "mediatek,mt8195-smi-sub-common";
@@ -2215,24 +2196,21 @@
 			power-domains = <&spm MT8195_POWER_DOMAIN_WPESYS>;
 		};
 
-		vppsys1: clock-controller@14f00000 {
-			compatible = "mediatek,mt8195-vppsys1";
+		vppsys1: syscon@14f00000 {
+			compatible = "mediatek,mt8195-vppsys1",
+				     "mediatek,mt8195-mmsys", "syscon";
 			reg = <0 0x14f00000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce1 SUBSYS_14f0XXXX 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
-		vpp1_mutex: vpp1_mutex@14f01000 {
-			compatible = "mediatek,mt8195-vpp1-mutex";
-			reg = <0 0x14f01000 0 0x1000>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_14f0XXXX 0x1000 0x1000>;
-			interrupts = <GIC_SPI 635 IRQ_TYPE_LEVEL_HIGH 0>;
-			#clocks = <&vppsys1 CLK_VPP1_DISP_MUTEX>;
-			#clock-names = "DISP_MUTEX";
-			clocks = <&vppsys1 CLK_VPP1_DISP_MUTEX>;
-			clock-names = "DISP_MUTEX";
-			power-domains = <&spm MT8195_POWER_DOMAIN_VPPSYS1>;
-		};
+		vpp1-mutex@14f01000 {
+                         compatible = "mediatek,mt8195-vpp-mutex";
+                         reg = <0 0x14f01000 0 0x1000>;
+                         mediatek,gce-client-reg = <&gce1 SUBSYS_14f0XXXX 0x1000 0x1000>;
+                         clocks = <&vppsys1 CLK_VPP1_DISP_MUTEX>;
+                         power-domains = <&spm MT8195_POWER_DOMAIN_VPPSYS1>;
+                 };
 
 		larb5: larb@14f02000 {
 			compatible = "mediatek,mt8195-smi-larb";
@@ -3343,7 +3321,7 @@
 		};
 
 		vdosys0: clock-controller@1c01a000 {
-			compatible = "mediatek,mt8195-vdosys0";
+			compatible = "mediatek,mt8195-mmsys", "mediatek,mt8195-vdosys0";
 			reg = <0 0x1c01a000 0 0x1000>;
 			mboxes = <&gce0 0 CMDQ_THR_PRIO_4>;
 			#clock-cells = <1>;
@@ -3376,7 +3354,7 @@
 		};
 
 		vdosys1: clock-controller@1c100000 {
-			compatible = "mediatek,mt8195-vdosys1";
+			compatible = "mediatek,mt8195-mmsys", "mediatek,mt8195-vdosys1";
 			reg = <0 0x1c100000 0 0x1000>;
 			mboxes = <&gce0 1 CMDQ_THR_PRIO_4>;
 			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0x0000 0x1000>;

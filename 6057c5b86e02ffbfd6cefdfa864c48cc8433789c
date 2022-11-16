@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "216be8da_88717047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-11-16T18:59:05Z",
+      "side": 1,
+      "message": "I\u0027m going to CR-2 to this to prevent anyone else attempting a CQ+2 that will fail, since this CL will not pass CQ as-is. Instead, it needs some way to fix the trogdor boards that are failing.\n\nhttps://chat.google.com/room/AAAAz-XpayE/Z7lmLm9CBX8",
+      "revId": "6057c5b86e02ffbfd6cefdfa864c48cc8433789c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

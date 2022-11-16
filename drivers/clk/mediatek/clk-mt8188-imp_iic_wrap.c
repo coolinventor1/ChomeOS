@@ -17,7 +17,8 @@ static const struct mtk_gate_regs imp_iic_wrap_cg_regs = {
 };
 
 #define GATE_IMP_IIC_WRAP(_id, _name, _parent, _shift)			\
-	GATE_MTK(_id, _name, _parent, &imp_iic_wrap_cg_regs, _shift, &mtk_clk_gate_ops_setclr)
+	GATE_MTK_FLAGS(_id, _name, _parent, &imp_iic_wrap_cg_regs, \
+		       _shift, &mtk_clk_gate_ops_setclr, CLK_OPS_PARENT_ENABLE)
 
 static const struct mtk_gate imp_iic_wrap_c_clks[] = {
 	GATE_IMP_IIC_WRAP(CLK_IMP_IIC_WRAP_C_AP_CLOCK_I2C0,

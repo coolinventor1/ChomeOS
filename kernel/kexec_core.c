@@ -1159,6 +1159,8 @@ int kernel_kexec(void)
 	} else
 #endif
 	{
+		freeze_processes();
+
 		kexec_in_progress = true;
 		kernel_restart_prepare(NULL);
 		migrate_to_reboot_cpu();

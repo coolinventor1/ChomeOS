@@ -85,4 +85,8 @@ void mtk_mmsys_ddp_disconnect(struct device *dev,
 void mtk_mmsys_ddp_config(struct device *dev, enum mtk_mmsys_config_type config,
 			  u32 id, u32 val, struct cmdq_pkt *cmdq_pkt);
 
+void mtk_mmsys_vpp_rsz_merge_config(struct device *dev, u32 id, bool enable);
+
+void mtk_mmsys_vpp_rsz_dcm_config(struct device *dev, bool enable);
+
 #endif /* __MTK_MMSYS_H */

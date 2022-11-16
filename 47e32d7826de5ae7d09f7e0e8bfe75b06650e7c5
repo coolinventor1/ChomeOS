@@ -34,6 +34,24 @@
       "parentUuid": "5d86a643_36859faa",
       "revId": "47e32d7826de5ae7d09f7e0e8bfe75b06650e7c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b05b43cc_884063b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-16T10:01:05Z",
+      "side": 1,
+      "message": "Need to depend on tentacruel blob too.",
+      "parentUuid": "7e2c22fa_d564ef3e",
+      "revId": "47e32d7826de5ae7d09f7e0e8bfe75b06650e7c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

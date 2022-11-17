@@ -16,6 +16,23 @@
       "message": "Sorry for the bug. And thank you for fixing it!",
       "revId": "e852006a8bde4de6d78801c65d9b2fa962cd124f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f9dcdd_b9099f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-11-17T05:19:04Z",
+      "side": 1,
+      "message": "The failure was \"provision: failed to wait for UI to stabilize\" which was not related with this patch.",
+      "revId": "e852006a8bde4de6d78801c65d9b2fa962cd124f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "The failure was \"provision: failed to wait for UI to stabilize\" which was not related with this patch.",
       "revId": "e852006a8bde4de6d78801c65d9b2fa962cd124f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb533e8_5941c31d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-11-17T05:26:52Z",
+      "side": 1,
+      "message": "Yes the tests are unrelated. It is most likely due to some other change going in kernel on whom bluetooth tests may not have run.",
+      "parentUuid": "12f9dcdd_b9099f0c",
+      "revId": "e852006a8bde4de6d78801c65d9b2fa962cd124f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

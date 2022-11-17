@@ -187,6 +187,9 @@ static int mdp_probe(struct platform_device *pdev)
 	mdp->pdev = pdev;
 	mdp->mdp_data = of_device_get_match_data(&pdev->dev);
 
+	if (of_get_property(pdev->dev.of_node, "dma-ranges", NULL))
+		dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34));
+
 	if (strcmp(dev->of_node->name, MDP_NODE_NAME)) {
 		platform_set_drvdata(pdev, mdp);
 		goto success_return;

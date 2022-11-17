@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46e2ca0_8c8c768a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-11-17T07:06:14Z",
+      "side": 1,
+      "message": "Hi,\nI\u0027m not 100% sure if this should be added, but I see FIXUP tag commonly used by the kernel health team and it\u0027s useful when someone wants to fix an existing downstream patch.",
+      "revId": "a35ce99a9704f02f42fa32be46b2c4b2b103dc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -452,6 +452,7 @@ static int pkvm_shadow_ept_map_leaf(struct pkvm_pgtable *pgt, unsigned long vadd
 	 * multiple EPT violations happen on different CPUs.
 	 */
 	if (pgt_ops->pgt_entry_present(ptep)) {
+		printk("%s(vaddr=0x%lx level=%d): entry present\n", __func__, vaddr, level);
 		/*
 		 * Update the present entry with the newprot as a mismatching
 		 * property bits can also cause EPT violation.
@@ -462,12 +463,14 @@ static int pkvm_shadow_ept_map_leaf(struct pkvm_pgtable *pgt, unsigned long vadd
 
 	switch (vm->vm_type) {
 	case KVM_X86_DEFAULT_VM:
+		printk("%s(vaddr=0x%lx level=%d): host share\n", __func__, vaddr, level);
 		ret = __pkvm_host_share_guest(map_phys, pgt, vaddr, level_size, data->prot);
 		break;
 	case KVM_X86_PROTECTED_VM:
 		if (owned_this_page(ptep)) {
 			unsigned long phys = pgt_ops->pgt_entry_to_phys(ptep);
 
+			printk("%s(vaddr=0x%lx level=%d): owned this page\n", __func__, vaddr, level);
 			/*
 			 * pkvm doesn't allow changing the final page mapping
 			 * in shadow EPT if this page has been used by protected
@@ -490,6 +493,7 @@ static int pkvm_shadow_ept_map_leaf(struct pkvm_pgtable *pgt, unsigned long vadd
 				ret = 0;
 			}
 		} else {
+			printk("%s(vaddr=0x%lx level=%d): host donate\n", __func__, vaddr, level);
 			ret = __pkvm_host_donate_guest(map_phys, pgt, vaddr, level_size, data->prot);
 		}
 		break;
@@ -771,13 +775,17 @@ pkvm_handle_shadow_ept_violation(struct shadow_vcpu_state *shadow_vcpu, u64 l2_g
 	pkvm_spin_lock(&vm->lock);
 
 	pkvm_pgtable_lookup(vept, l2_gpa, &phys, &gprot, &level);
-	if (phys == INVALID_ADDR)
+	if (phys == INVALID_ADDR) {
 		/* Geust EPT not valid, back to kvm-high */
+		printk("%s(l2_gpa=0x%lx) invalid addr\n", __func__, l2_gpa);
 		goto out;
+	}
 
-	if (is_access_violation(gprot, exit_quali))
+	if (is_access_violation(gprot, exit_quali)) {
 		/* Guest EPT error, refuse to handle in shadow ept */
+		printk("%s(l2_gpa=0x%lx) access violation (gprot=0x%lx)\n", __func__, l2_gpa, gprot);
 		goto out;
+	}
 
 	rsvd_chk_gprot = gprot;
 	/* is_rsvd_spte() need based on PAGE_SIZE bit */
@@ -792,6 +800,8 @@ pkvm_handle_shadow_ept_violation(struct shadow_vcpu_state *shadow_vcpu, u64 l2_g
 		unsigned long hpa = ALIGN_DOWN(host_gpa2hpa(phys), level_size);
 		u64 prot = gprot & EPT_PROT_MASK;
 
+		printk("%s(l2_gpa=0x%lx) gpa=0x%lx hpa=0x%lx level_size=0x%lx prot=0x%lx\n",
+			__func__, l2_gpa, gpa, hpa, level_size, prot);
 		if (!pkvm_pgtable_map(sept, gpa, hpa, level_size, 0,
 					prot, pkvm_shadow_ept_map_leaf))
 			ret = PKVM_HANDLED;

@@ -66,6 +66,9 @@
 #define PCI_DEVICE_ID_AMD_PROMONTORYA_3			0x43ba
 #define PCI_DEVICE_ID_AMD_PROMONTORYA_2			0x43bb
 #define PCI_DEVICE_ID_AMD_PROMONTORYA_1			0x43bc
+#define PCI_DEVICE_ID_AMD_MENDOCINO_XHCI_1		0x1503
+#define PCI_DEVICE_ID_AMD_MENDOCINO_XHCI_2		0x1504
+#define PCI_DEVICE_ID_AMD_MENDOCINO_XHCI_3		0x1505
 
 #define PCI_DEVICE_ID_ASMEDIA_1042_XHCI			0x1042
 #define PCI_DEVICE_ID_ASMEDIA_1042A_XHCI		0x1142
@@ -333,7 +336,10 @@ static void xhci_pci_quirks(struct device *dev, struct xhci_hcd *xhci)
 		xhci->quirks |= XHCI_NO_SOFT_RETRY;
 
 	/* xHC spec requires PCI devices to support D3hot and D3cold */
-	if (xhci->hci_version >= 0x120)
+	if (xhci->hci_version >= 0x120 &&
+	     pdev->device != PCI_DEVICE_ID_AMD_MENDOCINO_XHCI_1 &&
+	     pdev->device != PCI_DEVICE_ID_AMD_MENDOCINO_XHCI_2 &&
+	     pdev->device != PCI_DEVICE_ID_AMD_MENDOCINO_XHCI_3)
 		xhci->quirks |= XHCI_DEFAULT_PM_RUNTIME_ALLOW;
 
 	if (xhci->quirks & XHCI_RESET_ON_RESUME)

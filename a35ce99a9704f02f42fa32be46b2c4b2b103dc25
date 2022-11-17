@@ -16,6 +16,29 @@
       "message": "Hi,\nI\u0027m not 100% sure if this should be added, but I see FIXUP tag commonly used by the kernel health team and it\u0027s useful when someone wants to fix an existing downstream patch.",
       "revId": "a35ce99a9704f02f42fa32be46b2c4b2b103dc25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df26ddfd_e809a328",
+        "filename": "chromeos/scripts/check_tags.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-11-17T10:38:38Z",
+      "side": 1,
+      "message": "I think we miss the colon (:) after FIXUP, or at least I see it on most of the patches.",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 14
+      },
+      "revId": "a35ce99a9704f02f42fa32be46b2c4b2b103dc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -425,12 +425,38 @@ static const struct iio_buffer_setup_ops sx_common_buffer_setup_ops = {
 	.postdisable = sx_common_buffer_postdisable,
 };
 
+
 static void sx_common_regulator_disable(void *_data)
 {
 	struct sx_common_data *data = _data;
 
 	regulator_bulk_disable(ARRAY_SIZE(data->supplies), data->supplies);
 }
+
+void sx_common_get_raw_register_config(struct device *dev,
+		const struct acpi_device_id *acpi_ids,
+		struct sx_common_reg_default *reg_def)
+{
+	const struct acpi_device_id *id;
+	u32 raw = 0, ret;
+	char prop[80];
+
+	if (!reg_def->property)
+		return;
+
+	for (id = acpi_ids; id->id[0]; id++) {
+		scnprintf(prop, ARRAY_SIZE(prop), "%s,reg_%s",
+				id->id, reg_def->property);
+		ret = device_property_read_u32(dev, prop, &raw);
+		if (ret)
+			continue;
+
+		reg_def->def = raw;
+		break;
+	}
+}
+EXPORT_SYMBOL_NS_GPL(sx_common_get_raw_register_config, SEMTECH_PROX);
+
 
 #define SX_COMMON_SOFT_RESET				0xde
 

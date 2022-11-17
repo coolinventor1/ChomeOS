@@ -89,8 +89,8 @@ static ssize_t reboot_store(struct device *dev,
 		goto exit;
 	}
 
-	ret = cros_ec_cmd(ec->ec_dev, 0,
-			  EC_CMD_REBOOT_EC + ec->cmd_offset,
+	ret = cros_ec_cmd(ec, 0,
+			  EC_CMD_REBOOT_EC,
 			  &param, sizeof(param),
 			  NULL, 0);
 	if (ret < 0)
@@ -116,8 +116,8 @@ static ssize_t version_show(struct device *dev,
 		return -ENOMEM;
 
 	/* Get versions. RW may change. */
-	ret = cros_ec_cmd(ec->ec_dev,
-			  0, EC_CMD_GET_VERSION + ec->cmd_offset,
+	ret = cros_ec_cmd(ec,
+			  0, EC_CMD_GET_VERSION,
 			  NULL, 0,
 			  &r_ver, sizeof(r_ver));
 	if (ret < 0) {
@@ -201,8 +201,8 @@ static ssize_t flashinfo_show(struct device *dev,
 	struct cros_ec_dev *ec = to_cros_ec_dev(dev);
 
 	/* The flash info shouldn't ever change, but ask each time anyway. */
-	ret = cros_ec_cmd(ec->ec_dev,
-			  0, EC_CMD_FLASH_INFO + ec->cmd_offset,
+	ret = cros_ec_cmd(ec,
+			  0, EC_CMD_FLASH_INFO,
 			  NULL, 0,
 			  &resp, sizeof(resp));
 	if (ret < 0)
@@ -229,8 +229,8 @@ static ssize_t kb_wake_angle_show(struct device *dev,
 	param.cmd = MOTIONSENSE_CMD_KB_WAKE_ANGLE;
 	param.kb_wake_angle.data = EC_MOTION_SENSE_NO_VALUE;
 
-	ret = cros_ec_cmd(ec->ec_dev,
-			  2, EC_CMD_MOTION_SENSE_CMD + ec->cmd_offset,
+	ret = cros_ec_cmd(ec,
+			  2, EC_CMD_MOTION_SENSE_CMD,
 			  &param, sizeof(param),
 			  &resp, sizeof(resp));
 	if (ret < 0)
@@ -258,8 +258,8 @@ static ssize_t kb_wake_angle_store(struct device *dev,
 	param.cmd = MOTIONSENSE_CMD_KB_WAKE_ANGLE;
 	param.kb_wake_angle.data = angle;
 
-	ret = cros_ec_cmd(ec->ec_dev,
-			  2, EC_CMD_MOTION_SENSE_CMD + ec->cmd_offset,
+	ret = cros_ec_cmd(ec,
+			  2, EC_CMD_MOTION_SENSE_CMD,
 			  &param, sizeof(param),
 			  &resp, sizeof(resp));
 	if (ret < 0)

@@ -881,7 +881,7 @@ bool cros_ec_check_features(struct cros_ec_dev *ec, int feature)
 
 	if (features->flags[0] == -1U && features->flags[1] == -1U) {
 		/* features bitmap not read yet */
-		ret = cros_ec_cmd(ec->ec_dev, 0, EC_CMD_GET_FEATURES + ec->cmd_offset,
+		ret = cros_ec_cmd(ec, 0, EC_CMD_GET_FEATURES,
 				  NULL, 0, features, sizeof(*features));
 		if (ret < 0) {
 			dev_warn(ec->dev, "cannot get EC features: %d\n", ret);
@@ -975,7 +975,7 @@ EXPORT_SYMBOL_GPL(cros_ec_get_sensor_count);
  *
  * Return: >= 0 on success, negative error number on failure.
  */
-int cros_ec_cmd(struct cros_ec_device *ec_dev,
+int cros_ec_cmd(struct cros_ec_dev *ec_dev,
 		unsigned int version,
 		int command,
 		const void *outdata,
@@ -983,12 +983,19 @@ int cros_ec_cmd(struct cros_ec_device *ec_dev,
 		void *indata,
 		int insize)
 {
+	struct cros_ec_device *ec_device;
 	struct cros_ec_command *msg;
 	int ret;
 
 	msg = kzalloc(sizeof(*msg) + max(insize, outsize), GFP_KERNEL);
 	if (!msg)
 		return -ENOMEM;
+
+	ec_device = ec_dev->ec_dev;
+	/* mask off command routing bits */
+	command &= EC_CMD_PASSTHRU_MAX(0);
+	/* set command routing bits for this EC device */
+	command |= ec_dev->cmd_offset;
 
 	msg->version = version;
 	msg->command = command;
@@ -998,7 +1005,7 @@ int cros_ec_cmd(struct cros_ec_device *ec_dev,
 	if (outsize)
 		memcpy(msg->data, outdata, outsize);
 
-	ret = cros_ec_cmd_xfer_status(ec_dev, msg);
+	ret = cros_ec_cmd_xfer_status(ec_device, msg);
 	if (ret < 0)
 		goto error;
 

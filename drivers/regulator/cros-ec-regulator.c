@@ -14,7 +14,7 @@
 struct cros_ec_regulator_data {
 	struct regulator_desc desc;
 	struct regulator_dev *dev;
-	struct cros_ec_device *ec_dev;
+	struct cros_ec_dev *ec_dev;
 
 	u32 index;
 
@@ -159,6 +159,7 @@ static int cros_ec_regulator_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
 	struct cros_ec_regulator_data *drvdata;
+	struct cros_ec_device *ec_device;
 	struct regulator_init_data *init_data;
 	struct regulator_config cfg = {};
 	struct regulator_desc *desc;
@@ -169,7 +170,8 @@ static int cros_ec_regulator_probe(struct platform_device *pdev)
 	if (!drvdata)
 		return -ENOMEM;
 
-	drvdata->ec_dev = dev_get_drvdata(dev->parent);
+	ec_device = dev_get_drvdata(dev->parent);
+	drvdata->ec_dev = dev_get_drvdata(&ec_device->ec->dev);
 	desc = &drvdata->desc;
 
 	init_data = of_get_regulator_init_data(dev, np, desc);

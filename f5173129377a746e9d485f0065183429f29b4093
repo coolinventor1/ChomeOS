@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522acc0c_9430b32d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204629
+      },
+      "writtenOn": "2022-11-17T22:03:13Z",
+      "side": 1,
+      "message": "This fix is needed to run PSMI capture tool, at least on v5.10.\nTodo: Need to verify on mainline kernel for this fix; 6.1-rc5 is at least different from one on v5.10.\nFor now, on v5.10, this will allow PSMI capture tool to run.",
+      "revId": "f5173129377a746e9d485f0065183429f29b4093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

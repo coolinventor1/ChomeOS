@@ -29,7 +29,7 @@
 #include <linux/of_reserved_mem.h>
 #include <linux/of_irq.h>
 #include <linux/completion.h>
-#include <mt-plat/mtk_cmo.h>
+/* #include <mt-plat/mtk_cmo.h> */
 
 #include "trustzone/kree/tz_mod.h"
 #include "trustzone/kree/mem.h"

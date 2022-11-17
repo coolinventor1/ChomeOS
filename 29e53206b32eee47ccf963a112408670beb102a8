@@ -16,6 +16,29 @@
       "message": "Couldn\u0027t this be done with udev rules instead?",
       "revId": "29e53206b32eee47ccf963a112408670beb102a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db26cb2_dc9ea7a7",
+        "filename": "drivers/usb/host/xhci-pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-11-17T22:45:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the normal convention here is. Would something like this be better?\n\n```\n\tif (pdev-\u003evendor \u003d\u003d PCI_VENDOR_ID_AMD \u0026\u0026\n\t     (pdev-\u003edevice \u003d\u003d PCI_DEVICE_ID_AMD_MENDOCINO_XHCI_1 ||\n\t      pdev-\u003edevice \u003d\u003d PCI_DEVICE_ID_AMD_MENDOCINO_XHCI_2 ||\n\t      pdev-\u003edevice \u003d\u003d PCI_DEVICE_ID_AMD_MENDOCINO_XHCI_3))\n\t     // Do not enable XHCI_DEFAULT_PM_RUNTIME_ALLOW\n\t     ;\n\telse if (xhci-\u003ehci_version \u003e\u003d 0x120)\n\t\txhci-\u003equirks |\u003d XHCI_DEFAULT_PM_RUNTIME_ALLOW;\n```",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 48
+      },
+      "revId": "29e53206b32eee47ccf963a112408670beb102a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

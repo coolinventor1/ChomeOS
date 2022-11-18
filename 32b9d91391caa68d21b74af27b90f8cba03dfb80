@@ -1,0 +1,389 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5858cb3_9f7dd8d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 89
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "Hi,\n\nI\u0027m sending a few questions/comments.\nI only read a tiny portion of the code, there will be much more comments coming from me and @ribalda. I want to send it so we can start the discussion early.\n\nThanks!",
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2ac7ec_e723617a",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam-feature.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "Can this be simply\n\nreturn feature \u0026 MTK_CAM_FEATURE_TIMESHARE_MASK\n\nor return !!(feature \u0026 MTK_CAM_FEATURE_TIMESHARE_MASK)\n?\n\nSame for other helper functions here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e8ff6e_e71fe6bc",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam-raw.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "Out of curiosity, what does each of these features do? Is it documented anywhere?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d153a9_da2ca878",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam-video.c",
+        "patchSetId": 89
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "This is redundant.",
+      "range": {
+        "startLine": 373,
+        "startChar": 1,
+        "endLine": 373,
+        "endChar": 7
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a92fc818_2e3b22d0",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam-video.c",
+        "patchSetId": 89
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 376,
+        "startChar": 1,
+        "endLine": 376,
+        "endChar": 6
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47610a0_2d9b6700",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam-video.c",
+        "patchSetId": 89
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "I\u0027m not an expert on this at all, adding @ribalda@chromium.org for ideas.\n\nFor upstream purpose, I wonder if we should follow how ctrl/request work today.\nMoving some of these logic to v4l2-core/ . And exposing something like v4l2_ctrl_request_setup() for drivers.",
+      "range": {
+        "startLine": 1584,
+        "startChar": 0,
+        "endLine": 1607,
+        "endChar": 24
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f0aa8a_212b28cf",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam.c",
+        "patchSetId": 89
+      },
+      "lineNbr": 3572,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "Do you plan to upstream per-request link change, too? I don\u0027t recall this was mentioned in previous discussions.\n\nI found the logic around ctx_link_update, seninf_new/old a bit hard to follow in general.\n\nI\u0027m also curious why it is needed. Do you have an example use case? So that we can better understand the context.\n\n@ribalda@chromium.org for visibility.",
+      "range": {
+        "startLine": 3572,
+        "startChar": 1,
+        "endLine": 3572,
+        "endChar": 35
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa3d76e_1dc6cc6a",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam.c",
+        "patchSetId": 89
+      },
+      "lineNbr": 6185,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "Should we call mtk_cam_feature_is_time_shared()?\nmtk_cam_feature_*() are defined, but a lot places do bit operations instead.",
+      "range": {
+        "startLine": 6184,
+        "startChar": 11,
+        "endLine": 6185,
+        "endChar": 36
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7988d71c_6852409a",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam.c",
+        "patchSetId": 89
+      },
+      "lineNbr": 6968,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "Why no \"pass \u003d false;\" here?",
+      "range": {
+        "startLine": 6968,
+        "startChar": 1,
+        "endLine": 6968,
+        "endChar": 2
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a6234b_06685932",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "Do we need still all the code guarded by CCD_READY?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb6d735_8e793dc7",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "Would num_*_devices be a better name?",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 32
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7169ba0_bf64f143",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "nit: missing blank line.",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 1
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef788dd_5b9f1e8b",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "nit: indentation\nI noticed that there\u0027re some format issues that checkpatch should be able to catch.\nCan you run checkpatch.pl --strict for next version? Thanks!",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 1
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0d8cfa_e46ad5f8",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "Can you provide some more details?",
+      "range": {
+        "startLine": 744,
+        "startChar": 0,
+        "endLine": 744,
+        "endChar": 64
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e0642ad_29138818",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "Please avoid using master/slave.\n\nhttps://www.kernel.org/doc/html/latest/process/coding-style.html#naming",
+      "range": {
+        "startLine": 810,
+        "startChar": 27,
+        "endLine": 810,
+        "endChar": 33
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e94447a_a9e1826f",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam_vb2-dma-contig.c",
+        "patchSetId": 89
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "As discussed, use videobuf2-dma-contig if possible.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2c4e8c_2eb69b7c",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam_vb2-dma-contig.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-18T05:40:40Z",
+      "side": 1,
+      "message": "As discussed, use videobuf2-dma-contig if possible.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

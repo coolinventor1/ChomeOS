@@ -860,15 +860,19 @@ static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 
 		switch (insn.type) {
 		case CAM_READ_INSTRUCTION:
+			// pr_info("read");
 			ret = cam_read_instruction(op, &insn.rd);
 			break;
 		case CAM_WRITE_INSTRUCTION:
+			// pr_info("write");
 			ret = cam_write_instruction(op, &insn.wr);
 			break;
 		case CAM_DMABUF_INSTRUCTION:
+			// pr_info("dmabuf");
 			ret = cam_run_dmabuf_instruction(op, &insn.db);
 			break;
 		case CAM_INSTANCE_INSTRUCTION:
+			// pr_info("instance");
 			ret = cam_run_instance_instruction(op, &insn.in);
 			break;
 		}

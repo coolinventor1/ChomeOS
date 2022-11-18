@@ -108,6 +108,16 @@ struct ipu_psys_manifest {
 	uint32_t reserved[5];
 } __attribute__ ((packed));
 
+struct ipu_psys_file_open {
+	int context_id;
+	int flags;
+} __attribute__ ((packed));
+
+struct ipu_psys_file_release {
+	int fd;
+} __attribute__ ((packed));
+
+/* these are actually not the ioctl() commands when KCAM is used */
 #define IPU_IOC_QUERYCAP _IOR('A', 1, struct ipu_psys_capability)
 #define IPU_IOC_MAPBUF _IOWR('A', 2, int)
 #define IPU_IOC_UNMAPBUF _IOWR('A', 3, int)

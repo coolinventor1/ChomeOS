@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d38683d_e1a64876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1361667
+      },
+      "writtenOn": "2022-11-18T10:20:49Z",
+      "side": 1,
+      "message": "Need this patch in R108 branch as well.",
+      "revId": "07a6d95c90d34bcfa97d75890daacc951407499f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

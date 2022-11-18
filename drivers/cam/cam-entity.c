@@ -64,9 +64,7 @@ static void *root_entity_dmabuf_add(void *dev, struct dma_buf *buffer)
 	return NULL;
 }
 
-static void root_entity_dmabuf_remove(void *dev,
-				      void *data,
-				      struct dma_buf *dma_buf)
+static void root_entity_dmabuf_remove(void *dev, void *data)
 {
 	WARN_ON(1);
 }
@@ -350,7 +348,8 @@ static void cam_instance_release(struct work_struct *work)
 			dev = cam_entity_driver_data(entity);
 			atomic_inc(&entity->instances_avail);
 			if (dev_data)
-				entity->ops->instance_destroy(dev, dev_data);
+				entity->ops->instance_destroy(dev,
+							      dev_data);
 		} else {
 			pr_err("Unable to destroy entity instance\n");
 		}

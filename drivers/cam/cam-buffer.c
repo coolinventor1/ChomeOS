@@ -56,8 +56,7 @@ static void cam_buffer_release(struct work_struct *work)
 		void *dev = cam_entity_driver_data(buffer->entity);
 
 		buffer->entity->ops->dmabuf_remove(dev,
-						   buffer->driver_data,
-						   buffer->dma_buf);
+						   buffer->driver_data);
 	}
 
 	if (buffer->entity)
@@ -69,7 +68,7 @@ static void cam_buffer_release(struct work_struct *work)
 	kfree(buffer);
 }
 
-static void cam_instance_deferred_release(struct cam_obj *nsobj)
+static void cam_buffer_deferred_release(struct cam_obj *nsobj)
 {
 	struct cam_obj_buffer *buffer = nsobj_to_cam_buffer(nsobj);
 
@@ -111,7 +110,7 @@ struct cam_obj_buffer *cam_buffer_register(struct cam_ns *ns,
 
 	cam_obj_init(&buffer->nsobj,
 		     CAM_OBJ_TYPE_BUFFER,
-		     cam_instance_deferred_release,
+		     cam_buffer_deferred_release,
 		     ns);
 	cam_obj_set_id(&buffer->nsobj, id);
 	INIT_WORK(&buffer->release_work, cam_buffer_release);
@@ -178,6 +177,12 @@ struct cam_obj_buffer *cam_buffer_lookup(struct cam_ns *ns, u32 id)
 }
 EXPORT_SYMBOL_GPL(cam_buffer_lookup);
 ALLOW_ERROR_INJECTION(cam_buffer_lookup, NULL);
+
+void *cam_buffer_driver_data(struct cam_obj_buffer *buffer)
+{
+	return buffer->driver_data;
+}
+EXPORT_SYMBOL_GPL(cam_buffer_driver_data);
 
 /**
  * cam_buffer_put() - Decrements ref-counter of the CAM buffer

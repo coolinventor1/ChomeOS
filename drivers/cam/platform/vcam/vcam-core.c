@@ -66,6 +66,7 @@ struct vcam_entity_instance_data {
 };
 
 struct vcam_buffer {
+	struct dma_buf			*dma_buf;
 	u64				phys;
 	struct dma_buf_attachment	*dma_attach;
 	struct sg_table			*dma_sgt;
@@ -210,7 +211,7 @@ static int entity_instance_write(void *dev,
 	return record_event_instance(vcam, instance);
 }
 
-static void dmabuf_remove(void *dev, void *buf, struct dma_buf *dma_buf)
+static void dmabuf_remove(void *dev, void *buf)
 {
 	struct vcam_buffer *buffer;
 
@@ -221,7 +222,7 @@ static void dmabuf_remove(void *dev, void *buf, struct dma_buf *dma_buf)
 					 DMA_TO_DEVICE);
 
 	if (!IS_ERR_OR_NULL(buffer->dma_attach))
-		dma_buf_detach(dma_buf, buffer->dma_attach);
+		dma_buf_detach(buffer->dma_buf, buffer->dma_attach);
 
 	kfree(buffer);
 }
@@ -236,6 +237,7 @@ static void *dmabuf_add(void *dev, struct dma_buf *dma_buf)
 	if (!buffer)
 		return NULL;
 
+	buffer->dma_buf = dma_buf;
 	buffer->dma_attach = dma_buf_attach(dma_buf, vcam->dev);
 	if (IS_ERR(buffer->dma_attach))
 		goto error;
@@ -249,7 +251,7 @@ static void *dmabuf_add(void *dev, struct dma_buf *dma_buf)
 	return buffer;
 
 error:
-	dmabuf_remove(dev, buffer, dma_buf);
+	dmabuf_remove(dev, buffer);
 	return NULL;
 }
 

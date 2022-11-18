@@ -76,7 +76,7 @@ struct cam_entity_ops {
 	 * dmabuf_remove(): callback to destroy device-specific DMA-buffer
 	 * mapping
 	 */
-	void (*dmabuf_remove)(void *dev, void *data, struct dma_buf *dma_buf);
+	void (*dmabuf_remove)(void *dev, void *data);
 };
 
 /**

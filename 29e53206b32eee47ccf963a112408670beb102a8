@@ -36,6 +36,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcbd9066_38c4f798",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-11-18T01:21:24Z",
+      "side": 1,
+      "message": "Cool! less kernel debt to worry about.\n\nMy only sadness here is WWUD (what would upstream do?). Can I run another linux distro on the mendocino and expect this to work too eventually (is there an upstream fix that will happen here)? Or do I now have to worry about a udev rule forever?",
+      "revId": "29e53206b32eee47ccf963a112408670beb102a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3db26cb2_dc9ea7a7",

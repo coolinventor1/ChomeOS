@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc39acc4_5dd5fc62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543862
+      },
+      "writtenOn": "2022-11-18T08:02:29Z",
+      "side": 1,
+      "message": "Manual verification is done. Compared to the original commit, the change also includes:\n- Call of DEFINE_MAX_SEQ and DEFINE_MIN_SEQ macros not following the interface in v5.10\n- Change of the function names to that in v5.10 (run_aging -\u003e advance_max_seq, run_eviction-\u003eadvance_min_seq, run_cmd-\u003eadvance_seq)\n- Removal of unused show_min_ttl",
+      "revId": "7ecf2cd9b2213488b323032586b084f4da938a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

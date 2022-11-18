@@ -16,6 +16,24 @@
       "message": "I think you should just merge the fix into the first change, to avoid having two separate commits.\nYou can mention in the commit message that it also has it.",
       "revId": "f05ff0e9d7a511f57984b12558bbf55db2a78e83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c90aa3_6882c218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543862
+      },
+      "writtenOn": "2022-11-18T04:39:30Z",
+      "side": 1,
+      "message": "I see, let me do that.",
+      "parentUuid": "84d47195_b19e7f3f",
+      "revId": "f05ff0e9d7a511f57984b12558bbf55db2a78e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

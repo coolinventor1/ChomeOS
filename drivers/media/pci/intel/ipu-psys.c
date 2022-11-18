@@ -33,6 +33,7 @@
 #include "ipu-platform-psys.h"
 #include "ipu-platform-regs.h"
 #include "ipu-fw-com.h"
+#include "ipu-kcam.h"
 
 static bool async_fw_init;
 module_param(async_fw_init, bool, 0664);
@@ -236,7 +237,7 @@ free_sgt:
 	return ret;
 }
 
-static void ipu_psys_put_userpages(struct ipu_dma_buf_attach *attach)
+void ipu_psys_put_userpages(struct ipu_dma_buf_attach *attach)
 {
 	if (!attach || !attach->userptr || !attach->sgt)
 		return;
@@ -439,7 +440,7 @@ open_failed:
 	return rval;
 }
 
-static inline void ipu_psys_kbuf_unmap(struct ipu_psys_kbuffer *kbuf)
+void ipu_psys_kbuf_unmap(struct ipu_psys_kbuffer *kbuf)
 {
 	if (!kbuf)
 		return;
@@ -507,7 +508,7 @@ static int ipu_psys_release(struct inode *inode, struct file *file)
 	return 0;
 }
 
-static int ipu_psys_getbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh)
+int ipu_psys_getbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh)
 {
 	struct ipu_psys_kbuffer *kbuf;
 	struct ipu_psys *psys = fh->psys;
@@ -562,7 +563,7 @@ static int ipu_psys_getbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh)
 	return 0;
 }
 
-static int ipu_psys_putbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh)
+int ipu_psys_putbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh)
 {
 	return 0;
 }
@@ -673,7 +674,7 @@ mapbuf_fail:
 	return ret;
 }
 
-static long ipu_psys_mapbuf(int fd, struct ipu_psys_fh *fh)
+long ipu_psys_mapbuf(int fd, struct ipu_psys_fh *fh)
 {
 	long ret;
 	struct ipu_psys_kbuffer *kbuf;
@@ -711,7 +712,7 @@ static int ipu_psys_unmapbuf_locked(int fd, struct ipu_psys_fh *fh,
 	return 0;
 }
 
-static long ipu_psys_unmapbuf(int fd, struct ipu_psys_fh *fh)
+long ipu_psys_unmapbuf(int fd, struct ipu_psys_fh *fh)
 {
 	struct ipu_psys_kbuffer *kbuf;
 	long ret;
@@ -751,8 +752,7 @@ static unsigned int ipu_psys_poll(struct file *file,
 	return res;
 }
 
-static long ipu_get_manifest(struct ipu_psys_manifest *manifest,
-			     struct ipu_psys_fh *fh)
+long ipu_get_manifest(struct ipu_psys_manifest *manifest, struct ipu_psys_fh *fh)
 {
 	struct ipu_psys *psys = fh->psys;
 	struct ipu_device *isp = psys->adev->isp;
@@ -790,9 +790,8 @@ static long ipu_get_manifest(struct ipu_psys_manifest *manifest,
 
 	if (copy_to_user(manifest->manifest,
 			 (uint8_t *)client_pkg + client_pkg->pg_manifest_offs,
-			 manifest->size)) {
+			 manifest->size))
 		return -EFAULT;
-	}
 
 	return 0;
 }
@@ -800,67 +799,8 @@ static long ipu_get_manifest(struct ipu_psys_manifest *manifest,
 static long ipu_psys_ioctl(struct file *file, unsigned int cmd,
 			   unsigned long arg)
 {
-	union {
-		struct ipu_psys_buffer buf;
-		struct ipu_psys_command cmd;
-		struct ipu_psys_event ev;
-		struct ipu_psys_capability caps;
-		struct ipu_psys_manifest m;
-	} karg;
-	struct ipu_psys_fh *fh = file->private_data;
-	long err = 0;
-	void __user *up = (void __user *)arg;
-	bool copy = (cmd != IPU_IOC_MAPBUF && cmd != IPU_IOC_UNMAPBUF);
-
-	if (copy) {
-		if (_IOC_SIZE(cmd) > sizeof(karg))
-			return -ENOTTY;
-
-		if (_IOC_DIR(cmd) & _IOC_WRITE) {
-			err = copy_from_user(&karg, up, _IOC_SIZE(cmd));
-			if (err)
-				return -EFAULT;
-		}
-	}
-
-	switch (cmd) {
-	case IPU_IOC_MAPBUF:
-		err = ipu_psys_mapbuf(arg, fh);
-		break;
-	case IPU_IOC_UNMAPBUF:
-		err = ipu_psys_unmapbuf(arg, fh);
-		break;
-	case IPU_IOC_QUERYCAP:
-		karg.caps = fh->psys->caps;
-		break;
-	case IPU_IOC_GETBUF:
-		err = ipu_psys_getbuf(&karg.buf, fh);
-		break;
-	case IPU_IOC_PUTBUF:
-		err = ipu_psys_putbuf(&karg.buf, fh);
-		break;
-	case IPU_IOC_QCMD:
-		err = ipu_psys_kcmd_new(&karg.cmd, fh);
-		break;
-	case IPU_IOC_DQEVENT:
-		err = ipu_ioctl_dqevent(&karg.ev, fh, file->f_flags);
-		break;
-	case IPU_IOC_GET_MANIFEST:
-		err = ipu_get_manifest(&karg.m, fh);
-		break;
-	default:
-		err = -ENOTTY;
-		break;
-	}
-
-	if (err)
-		return err;
-
-	if (copy && _IOC_DIR(cmd) & _IOC_READ)
-		if (copy_to_user(up, &karg, _IOC_SIZE(cmd)))
-			return -EFAULT;
-
-	return 0;
+	WARN_ON(0);
+	return -ENOTTY;
 }
 
 static const struct file_operations ipu_psys_fops = {
@@ -1437,6 +1377,12 @@ static int ipu_psys_probe(struct ipu_bus_device *adev)
 
 	ipu_mmu_hw_cleanup(adev->mmu);
 
+	rval = ipu_kcam_init(adev, minor);
+	if (rval < 0) {
+		dev_err(&adev->dev, "kcam initialization faild\n");
+		goto out_release_fw_com;
+	}
+
 	return 0;
 
 out_release_fw_com:
@@ -1471,6 +1417,8 @@ static void ipu_psys_remove(struct ipu_bus_device *adev)
 	struct ipu_device *isp = adev->isp;
 	struct ipu_psys *psys = ipu_bus_get_drvdata(adev);
 	struct ipu_psys_pg *kpg, *kpg0;
+
+	ipu_kcam_exit(adev);
 
 #ifdef CONFIG_DEBUG_FS
 	if (isp->ipu_dir)

@@ -13,6 +13,7 @@
 #include <uapi/linux/sched/types.h>
 #include <linux/module.h>
 #include <linux/fs.h>
+#include <linux/cam/cam-entity.h>
 
 #include "ipu.h"
 #include "ipu-psys.h"
@@ -475,6 +476,10 @@ void ipu_psys_kcmd_complete(struct ipu_psys_ppg *kppg,
 	}
 
 	kcmd->state = KCMD_STATE_PPG_COMPLETE;
+	cam_instance_event_trigger_signals(psys->kcam_entity,
+					   kcmd->kcam_instance,
+					   psys->kcam_event);
+	cam_instance_put(kcmd->kcam_instance);
 	wake_up_interruptible(&fh->wait);
 }
 
@@ -659,7 +664,9 @@ static int ipu_psys_kcmd_send_to_ppg(struct ipu_psys_kcmd *kcmd)
 	return 0;
 }
 
-int ipu_psys_kcmd_new(struct ipu_psys_command *cmd, struct ipu_psys_fh *fh)
+int ipu_psys_kcmd_new(struct ipu_psys_command *cmd,
+		      struct ipu_psys_fh *fh,
+		      struct cam_obj_instance *instance)
 {
 	struct ipu_psys *psys = fh->psys;
 	struct ipu_psys_kcmd *kcmd;
@@ -672,6 +679,7 @@ int ipu_psys_kcmd_new(struct ipu_psys_command *cmd, struct ipu_psys_fh *fh)
 	kcmd = ipu_psys_copy_cmd(cmd, fh);
 	if (!kcmd)
 		return -EINVAL;
+	kcmd->kcam_instance = instance;
 
 	pg_size = ipu_fw_psys_pg_get_size(kcmd);
 	if (pg_size > kcmd->kpg->pg_size) {

@@ -77,6 +77,8 @@ struct ipu_psys_resource_alloc {
 };
 
 struct task_struct;
+struct cam_obj_entity;
+struct cam_obj_event;
 struct ipu_psys {
 	struct ipu_psys_capability caps;
 	struct cdev cdev;
@@ -117,6 +119,10 @@ struct ipu_psys {
 	void *fwcom;
 
 	int power_gating;
+
+	struct cam_device *kcam;
+	struct cam_obj_entity *kcam_entity;
+	struct cam_obj_event *kcam_event;
 };
 
 struct ipu_psys_fh {
@@ -159,6 +165,8 @@ struct ipu_psys_kcmd {
 	struct ipu_buttress_constraint constraint;
 	struct ipu_psys_event ev;
 	struct timer_list watchdog;
+
+	struct cam_obj_instance *kcam_instance;
 };
 
 struct ipu_dma_buf_attach {
@@ -196,7 +204,8 @@ long ipu_psys_compat_ioctl32(struct file *file, unsigned int cmd,
 void ipu_psys_setup_hw(struct ipu_psys *psys);
 void ipu_psys_subdomains_power(struct ipu_psys *psys, bool on);
 void ipu_psys_handle_events(struct ipu_psys *psys);
-int ipu_psys_kcmd_new(struct ipu_psys_command *cmd, struct ipu_psys_fh *fh);
+int ipu_psys_kcmd_new(struct ipu_psys_command *cmd, struct ipu_psys_fh *fh,
+		      struct cam_obj_instance *instance);
 void ipu_psys_run_next(struct ipu_psys *psys);
 struct ipu_psys_pg *__get_pg_buf(struct ipu_psys *psys, size_t pg_size);
 struct ipu_psys_kbuffer *
@@ -214,4 +223,12 @@ struct ipu_psys_kcmd *ipu_get_completed_kcmd(struct ipu_psys_fh *fh);
 long ipu_ioctl_dqevent(struct ipu_psys_event *event,
 		       struct ipu_psys_fh *fh, unsigned int f_flags);
 
+void ipu_psys_kbuf_unmap(struct ipu_psys_kbuffer *kbuf);
+void ipu_psys_put_userpages(struct ipu_dma_buf_attach *attach);
+long ipu_psys_mapbuf(int fd, struct ipu_psys_fh *fh);
+long ipu_psys_unmapbuf(int fd, struct ipu_psys_fh *fh);
+int ipu_psys_getbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh);
+int ipu_psys_putbuf(struct ipu_psys_buffer *buf, struct ipu_psys_fh *fh);
+long ipu_get_manifest(struct ipu_psys_manifest *manifest,
+		      struct ipu_psys_fh *fh);
 #endif /* IPU_PSYS_H */

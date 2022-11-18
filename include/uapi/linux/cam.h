@@ -310,7 +310,7 @@ enum cam_rw_instruction_type {
 };
 
 /**
- * struct cam_rw_instruction - Operation read/write instruction
+ * struct cam_rw_instruction - Operation open/release/read/write instruction
  *
  * @type:	Type of instruction
  * @error:	Instruction error code (if any)
@@ -545,7 +545,6 @@ enum cam_completion_type {
 /**
  * struct cam_completion - Operation completion event
  *
- * @ts:			Completion timestamp
  * @id:			Operation ID
  * @type:		Type of event (executed, deleted, buffer overflow)
  */

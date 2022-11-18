@@ -16,6 +16,24 @@
       "message": "Why merge conflict? Do we miss any other CL?",
       "revId": "22c41a4eb6dc3b8f4d65e87015048ae86e309240",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de06b3bf_161a8262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-11-18T12:45:00Z",
+      "side": 1,
+      "message": "I believe it\u0027s WAI on gerrit. It only tries to apply this patch directly onto ToT without considering the relation chain.",
+      "parentUuid": "c02bd1bb_fa372882",
+      "revId": "22c41a4eb6dc3b8f4d65e87015048ae86e309240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

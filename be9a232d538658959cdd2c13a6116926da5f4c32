@@ -16,6 +16,24 @@
       "message": "Unless there is a plan to apply this patch to release branches, applying anything to chromeos-4.4 is pointless at this time since there are no users (platforms) left using it.",
       "revId": "be9a232d538658959cdd2c13a6116926da5f4c32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c40d20_6eb32ecf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-11-18T12:48:12Z",
+      "side": 1,
+      "message": "I see. Let me abandon the CLs in v4.4. Thanks!",
+      "parentUuid": "73a627ca_dbb36ee6",
+      "revId": "be9a232d538658959cdd2c13a6116926da5f4c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

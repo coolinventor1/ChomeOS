@@ -688,7 +688,7 @@ static int cam_read_instruction(struct cam_pipeline *pipeline,
 		insn->dbuf = (u64)buffer;
 	}
 
-	ret = entity->ops->read(entity, insn);
+	ret = entity->ops->read(entity, insn, pipeline->id);
 
 	if (buffer)
 		cam_buffer_put(buffer);
@@ -710,7 +710,7 @@ static int cam_write_instruction(struct cam_pipeline *pipeline,
 		insn->dbuf = (u64)buffer;
 	}
 
-	ret = entity->ops->write(entity, insn);
+	ret = entity->ops->write(entity, insn, pipeline->id);
 
 	if (buffer)
 		cam_buffer_put(buffer);
@@ -722,6 +722,7 @@ static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 	struct cam_rw_instruction_list rw_list;
 	struct cam_rw_instruction __user *payload;
 	struct cam_obj_entity *entity;
+	struct cam_pipeline *pipeline;
 	int i;
 
 	/* No execution payload, this probably was a SYNC operation */
@@ -743,6 +744,7 @@ static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 	entity = op->exec_entity;
 	payload = op->exec_rw_list_addr +
 		offsetof(struct cam_rw_instruction_list, instructions);
+	pipeline = op->pipeline;
 
 	for (i = 0; i < rw_list.num_entries; i++) {
 		struct cam_rw_instruction insn;
@@ -754,17 +756,33 @@ static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 		}
 
 		switch (insn.type) {
+		case CAM_OPEN_INSTRUCTION:
+			// pr_info("open");
+			ret = entity->ops->open(entity,
+						&insn.opn,
+						pipeline->id);
+			break;
+		case CAM_RELEASE_INSTRUCTION:
+			// pr_info("release");
+			ret = entity->ops->release(entity,
+						   &insn.rls,
+						   pipeline->id);
+			pipeline->id = 0;
+			break;
 		case CAM_READ_INSTRUCTION:
+			// pr_info("read");
 			ret = cam_read_instruction(op->pipeline,
 						   entity,
 						   &insn.rd);
 			break;
 		case CAM_WRITE_INSTRUCTION:
+			// pr_info("write");
 			ret = cam_write_instruction(op->pipeline,
 						    entity,
 						    &insn.wr);
 			break;
 		case CAM_DMABUF_INSTRUCTION:
+			// pr_info("dmabuf");
 			ret = cam_dmabuf_instruction(op->pipeline,
 						     entity,
 						     &insn.db);
@@ -777,7 +795,8 @@ static void cam_op_run_rw_instructions(struct cam_obj_op *op)
 		}
 
 		if (ret) {
-			pr_err("Operation execution error, aborting\n");
+			pr_err("Operation execution error, aborting (%d)\n",
+			       ret);
 			break;
 		}
 
@@ -1237,7 +1256,7 @@ static int cam_op_instruction_add(struct cam_pipeline *pipeline,
 				  struct cam_obj_op *op)
 {
 	op->delay_ns		= req->delay_ns;
-	op->exec_rw_list_addr	= CAM_NO_RD_WR;
+	op->exec_rw_list_addr	= (void *)CAM_NO_RD_WR;
 	op->exec_entity		= NULL;
 	req->fence_out		= CAM_NO_FENCE;
 

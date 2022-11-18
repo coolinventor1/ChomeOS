@@ -223,6 +223,28 @@ enum cam_instruction_buffer_id {
 };
 
 /**
+ * struct cam_open_instruction - Operation open instruction
+ *
+ * @reg:	Register to perform operation on
+ * @size:	Size of blob data
+ * @ptr:	User pointer to instruction blob
+ */
+struct cam_open_instruction {
+	__u32		reg;
+	__u32		size;
+	__u64		ptr;
+} __attribute__((packed));
+
+/**
+ * struct cam_release_instruction - Operation release instruction
+ *
+ * @reg:	Register to perform operation on
+ */
+struct cam_release_instruction {
+	__u32		reg;
+} __attribute__((packed));
+
+/**
  * struct cam_read_instruction - Operation read instruction
  *
  * @reg:	Register to perform operation on
@@ -255,20 +277,26 @@ struct cam_write_instruction {
 /**
  * enum cam_rw_instruction_type - Type of operation instruction
  *
+ * @CAM_OPEN_INSTRUCTION:	Open instruction
+ * @CAM_RELEASE_INSTRUCTION:	Release instruction
  * @CAM_READ_INSTRUCTION:	Read instruction
  * @CAM_WRITE_INSTRUCTION:	Write instruction
  * @CAM_DMABUF_INSTRUCTION:	DMA buffer instruction
  */
 enum cam_rw_instruction_type {
+	CAM_OPEN_INSTRUCTION,
+	CAM_RELEASE_INSTRUCTION,
 	CAM_READ_INSTRUCTION,
 	CAM_WRITE_INSTRUCTION,
 	CAM_DMABUF_INSTRUCTION,
 };
 
 /**
- * struct cam_rw_instruction - Operation read/write instruction
+ * struct cam_rw_instruction - Operation open/release/read/write instruction
  *
  * @type:	Type of instruction
+ * @opn:	Used when type is CAM_OPEN_INSTRUCTION
+ * @rls:	Used when type is CAM_RELEASE_INSTRUCTION
  * @rd:		Used when type is CAM_READ_INSTRUCTION
  * @wr:		Used when type is CAM_WRITE_INSTRUCTION
  * @db:		Used when type is CAM_DMABUF_INSTRUCTION
@@ -276,6 +304,8 @@ enum cam_rw_instruction_type {
 struct cam_rw_instruction {
 	__u32		type;
 	union {
+		struct cam_open_instruction	opn;
+		struct cam_release_instruction	rls;
 		struct cam_read_instruction	rd;
 		struct cam_write_instruction	wr;
 		struct cam_dmabuf_instruction	db;
@@ -505,7 +535,6 @@ enum cam_completion_type {
 /**
  * struct cam_completion - Operation completion event
  *
- * @ts:			Completion timestamp
  * @id:			Operation ID
  * @type:		Type of event (executed, deleted, buffer overflow)
  */

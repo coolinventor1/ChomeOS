@@ -1206,6 +1206,7 @@ int tee_client_register_shm(struct tee_context *ctx,
 		goto err;
 	}
 
+	refcount_set(&shm->refcount, 1);
 	shm->flags = TEE_SHM_REGISTER;
 	shm->ctx = ctx;
 	shm->id = -1;

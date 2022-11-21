@@ -16,6 +16,23 @@
       "message": "Manual verification is done. Compared to the original commit, the change also includes:\n- Call of DEFINE_MAX_SEQ and DEFINE_MIN_SEQ macros not following the interface in v5.10\n- Change of the function names to that in v5.10 (run_aging -\u003e advance_max_seq, run_eviction-\u003eadvance_min_seq, run_cmd-\u003eadvance_seq)\n- Removal of unused show_min_ttl",
       "revId": "7ecf2cd9b2213488b323032586b084f4da938a70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1fbb56_4ea70db9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543862
+      },
+      "writtenOn": "2022-11-21T04:42:35Z",
+      "side": 1,
+      "message": "Write \u0026 store seems to be working. Let me run CQ+2.\n\n```\nlocalhost ~ # cat /sys/kernel/mm/lru_gen/admin \nmemcg     0 \n node     0\n          0  247753404          0      123510 \n          1  247753404      15413       11893 \n          2  247753404          0           0 \n          3  247753404     137631       81579 \nlocalhost ~ # echo \u0027- 0 0 0 0 10000\u0027 \u003e /sys/kernel/mm/lru_gen/admin\nlocalhost ~ # cat /sys/kernel/mm/lru_gen/admin \nmemcg     0 \n node     0\n          0  247781192          0      109838 \n          1  247781192      15416       14088 \n          2  247781192          0           0 \n          3  247781192     137903       83029 \n\n```",
+      "revId": "7ecf2cd9b2213488b323032586b084f4da938a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -12,6 +12,7 @@
 #include <linux/cam/cam-ringbuffer.h>
 #include <linux/rwsem.h>
 #include <linux/sched.h>
+#include <linux/completion.h>
 
 #define CAM_PIPELINE_IO_ACTIVE	(1 << 0)
 
@@ -35,6 +36,8 @@ struct cam_pipeline {
 	struct list_head	io_queue;
 	/** @io_state: IO queue/thread state flags */
 	unsigned long		io_state;
+	/** @io_exit_completion: IO thread exit completion */
+	struct completion	io_exit_completion;
 };
 
 /**

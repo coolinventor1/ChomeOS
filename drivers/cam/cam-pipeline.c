@@ -807,6 +807,7 @@ static int cam_pipeline_io_worker(void *data)
 
 	/* All signals were drained, nothing should cam_op_enqueue() */
 	pipeline->io_thread = NULL;
+	complete(&pipeline->io_exit_completion);
 	do_exit(0);
 	return 0;
 }
@@ -1499,7 +1500,9 @@ int cam_pipeline_io_release(struct cam_pipeline *pipeline)
 	clear_bit(CAM_PIPELINE_IO_ACTIVE, &pipeline->io_state);
 	if (WARN_ON(!pipeline->io_thread))
 		return -EINVAL;
+	init_completion(&pipeline->io_exit_completion);
 	wake_up_process(pipeline->io_thread);
+	wait_for_completion(&pipeline->io_exit_completion);
 	return 0;
 }
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49910f6_add6e9d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-11-21T04:29:41Z",
+      "side": 1,
+      "message": "Seems like this one doesn\u0027t have the fix yet.",
+      "revId": "69d6596c046ee08ee5be4ef67d87b969622cb1f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

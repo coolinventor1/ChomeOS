@@ -2218,6 +2218,19 @@ static void arcturus_get_unique_id(struct smu_context *smu)
 	sprintf(adev->serial, "%llx", id);
 }
 
+<<<<<<< HEAD   (8072f0 FROMGIT: cpufreq: intel_pstate: Allow EPP 0x80 setting by th)
+=======
+static bool arcturus_is_baco_supported(struct smu_context *smu)
+{
+	struct amdgpu_device *adev = smu->adev;
+
+	if (!smu_v11_0_baco_is_support(smu) || amdgpu_sriov_vf(adev))
+		return false;
+
+	return true;
+}
+
+>>>>>>> BRANCH (c1a10e Linux 5.10.156-rc1)
 static int arcturus_set_df_cstate(struct smu_context *smu,
 				  enum pp_df_cstate state)
 {

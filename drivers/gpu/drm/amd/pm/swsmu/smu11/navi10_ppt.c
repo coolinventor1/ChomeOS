@@ -2300,6 +2300,7 @@ static int navi10_baco_enter(struct smu_context *smu)
 		return smu_v11_0_baco_enter(smu);
 }
 
+<<<<<<< HEAD   (8072f0 FROMGIT: cpufreq: intel_pstate: Allow EPP 0x80 setting by th)
 static int navi10_baco_exit(struct smu_context *smu)
 {
 	struct amdgpu_device *adev = smu->adev;
@@ -2311,6 +2312,9 @@ static int navi10_baco_exit(struct smu_context *smu)
 	} else {
 		return smu_v11_0_baco_exit(smu);
 	}
+=======
+	return true;
+>>>>>>> BRANCH (c1a10e Linux 5.10.156-rc1)
 }
 
 static int navi10_set_default_od_settings(struct smu_context *smu)

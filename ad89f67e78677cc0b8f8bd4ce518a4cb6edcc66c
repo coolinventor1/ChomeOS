@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ff172d_bb643acb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-11-22T17:35:37Z",
+      "side": 1,
+      "message": "is this an upstream commit? can we revert the chromium one and reland as upstream?",
+      "revId": "ad89f67e78677cc0b8f8bd4ce518a4cb6edcc66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

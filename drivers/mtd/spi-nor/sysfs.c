@@ -40,10 +40,29 @@ static ssize_t jedec_id_show(struct device *dev,
 }
 static DEVICE_ATTR_RO(jedec_id);
 
+static ssize_t status_register_show(struct device *dev,
+				 struct device_attribute *attr, char *buf)
+{
+	struct spi_device *spi = to_spi_device(dev);
+	struct spi_mem *spimem = spi_get_drvdata(spi);
+	struct spi_nor *nor = spi_mem_get_drvdata(spimem);
+	u8 sr;
+	int err;
+
+	err = spi_nor_read_sr(nor, &sr);
+
+	if (err)
+		return sysfs_emit(buf, "SR error, err: %d\n", err);
+
+	return sysfs_emit(buf, "0x%02x\n", sr);
+}
+static DEVICE_ATTR_RO(status_register);
+
 static struct attribute *spi_nor_sysfs_entries[] = {
 	&dev_attr_manufacturer.attr,
 	&dev_attr_partname.attr,
 	&dev_attr_jedec_id.attr,
+	&dev_attr_status_register.attr,
 	NULL
 };
 

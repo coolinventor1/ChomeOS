@@ -412,9 +412,15 @@ static bool adl_tc_phy_take_ownership(struct intel_digital_port *dig_port,
 
 	val = intel_uncore_read(uncore, DDI_BUF_CTL(port));
 	if (take)
+	{
+		printk("====== madhu ==== display : claiming of ownership\n");
 		val |= DDI_BUF_CTL_TC_PHY_OWNERSHIP;
+	}
 	else
+	{
+		printk("===== madhu ==== display :  release of ownership\n");
 		val &= ~DDI_BUF_CTL_TC_PHY_OWNERSHIP;
+	}
 	intel_uncore_write(uncore, DDI_BUF_CTL(port), val);
 
 	return true;

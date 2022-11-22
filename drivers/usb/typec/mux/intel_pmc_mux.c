@@ -192,7 +192,7 @@ static int pmc_usb_send_command(struct intel_scu_ipc_dev *ipc, u8 *msg, u32 len)
 
 	status_res = (msg[0] & 0xf) < PMC_USB_SAFE_MODE ?
 		     response[2] : response[1];
-
+	printk("=== pmc cmd : status : 0x%x\n", status_res);
 	if (status_res & PMC_USB_RESP_STATUS_FAILURE) {
 		if (status_res & PMC_USB_RESP_STATUS_FATAL)
 			return -EIO;

@@ -238,6 +238,7 @@ static inline int busy_loop(struct intel_scu_ipc_dev *scu)
 		u32 status;
 
 		status = ipc_read_status(scu);
+		printk("===madhu ===busy loop status reg : 0x%x\n", status);
 		if (!(status & IPC_STATUS_BUSY))
 			return (status & IPC_STATUS_ERR) ? -EIO : 0;
 

@@ -2828,6 +2828,12 @@ static int spi_nor_init(struct spi_nor *nor)
 	     nor->flags & SNOR_F_SWP_IS_VOLATILE))
 		spi_nor_try_unlock_all(nor);
 
+	{
+		u8 sr;
+		err = spi_nor_read_sr(nor, &sr);
+		dev_warn(nor->dev, "%s: sr=0x%02x\n", __func__, sr);
+	}
+
 	if (nor->addr_width == 4 &&
 	    nor->read_proto != SNOR_PROTO_8_8_8_DTR &&
 	    !(nor->flags & SNOR_F_4B_OPCODES)) {

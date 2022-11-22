@@ -10,6 +10,7 @@
 #include <linux/delay.h>
 #include <linux/jiffies.h>
 #include <linux/module.h>
+#include <linux/platform_data/cros_ec_cmd_api.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_device.h>
@@ -45,7 +46,7 @@ static int cros_typec_cmd_mux_set(struct cros_typec_switch_data *sdata, int port
 		},
 	};
 
-	return cros_ec_dev_cmd(sdata->ec_dev, 0, EC_CMD_TYPEC_CONTROL, &req, sizeof(req), NULL, 0);
+	return ec_cmd_typec_control(sdata->ec_dev, &req);
 }
 
 static int cros_typec_get_mux_state(unsigned long mode, struct typec_altmode *alt)
@@ -71,7 +72,7 @@ static int cros_typec_send_clear_event(struct cros_typec_switch_data *sdata, int
 		.clear_events_mask = events_mask,
 	};
 
-	return cros_ec_dev_cmd(sdata->ec_dev, 0, EC_CMD_TYPEC_CONTROL, &req, sizeof(req), NULL, 0);
+	return ec_cmd_typec_control(sdata->ec_dev, &req);
 }
 
 static bool cros_typec_check_event(struct cros_typec_switch_data *sdata, int port_num, u32 mask)
@@ -82,8 +83,7 @@ static bool cros_typec_check_event(struct cros_typec_switch_data *sdata, int por
 	};
 	int ret;
 
-	ret = cros_ec_dev_cmd(sdata->ec_dev, 0, EC_CMD_TYPEC_STATUS, &req, sizeof(req),
-			  &resp, sizeof(resp));
+	ret = ec_cmd_typec_status(sdata->ec_dev, &req, &resp);
 	if (ret < 0) {
 		dev_warn(sdata->dev, "EC_CMD_TYPEC_STATUS failed for port: %d\n", port_num);
 		return false;

@@ -10,6 +10,7 @@
 #include <linux/list.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/platform_data/cros_ec_cmd_api.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_data/cros_usbpd_notify.h>
@@ -600,8 +601,7 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 	enum typec_orientation orientation;
 	int ret;
 
-	ret = cros_ec_dev_cmd(typec->ec_dev, 0, EC_CMD_USB_PD_MUX_INFO,
-			  &req, sizeof(req), &resp, sizeof(resp));
+	ret = ec_cmd_usb_pd_mux_info(typec->ec_dev, &req, &resp);
 	if (ret < 0) {
 		dev_warn(typec->dev, "Failed to get mux info for port: %d, err = %d\n",
 			 port_num, ret);
@@ -663,8 +663,7 @@ mux_ack:
 	/* Sending Acknowledgment to EC */
 	mux_ack.port = port_num;
 
-	if (cros_ec_dev_cmd(typec->ec_dev, 0, EC_CMD_USB_PD_MUX_ACK, &mux_ack,
-			sizeof(mux_ack), NULL, 0) < 0)
+	if (ec_cmd_usb_pd_mux_ack(typec->ec_dev, &mux_ack) < 0)
 		dev_warn(typec->dev,
 			 "Failed to send Mux ACK to EC for port: %d\n",
 			 port_num);
@@ -948,8 +947,7 @@ static int cros_typec_send_clear_event(struct cros_typec_data *typec, int port_n
 		.clear_events_mask = events_mask,
 	};
 
-	return cros_ec_dev_cmd(typec->ec_dev, 0, EC_CMD_TYPEC_CONTROL, &req,
-			   sizeof(req), NULL, 0);
+	return ec_cmd_typec_control(typec->ec_dev, &req);
 }
 
 static void cros_typec_register_partner_pdos(struct cros_typec_data *typec,
@@ -1000,8 +998,7 @@ static void cros_typec_handle_status(struct cros_typec_data *typec, int port_num
 	};
 	int ret;
 
-	ret = cros_ec_dev_cmd(typec->ec_dev, 0, EC_CMD_TYPEC_STATUS, &req, sizeof(req),
-			  &resp, sizeof(resp));
+	ret = ec_cmd_typec_status(typec->ec_dev, &req, &resp);
 	if (ret < 0) {
 		dev_warn(typec->dev, "EC_CMD_TYPEC_STATUS failed for port: %d\n", port_num);
 		return;
@@ -1117,8 +1114,7 @@ static int cros_typec_get_cmd_version(struct cros_typec_data *typec)
 
 	/* We're interested in the PD control command version. */
 	req_v1.cmd = EC_CMD_USB_PD_CONTROL;
-	ret = cros_ec_dev_cmd(typec->ec_dev, 1, EC_CMD_GET_CMD_VERSIONS,
-			  &req_v1, sizeof(req_v1), &resp, sizeof(resp));
+	ret = ec_cmd_get_cmd_versions_v1(typec->ec_dev, &req_v1, &resp);
 	if (ret < 0)
 		return ret;
 
@@ -1212,8 +1208,7 @@ static int cros_typec_probe(struct platform_device *pdev)
 	typec->typec_cmd_supported = cros_ec_check_features(ec_dev, EC_FEATURE_TYPEC_CMD);
 	typec->needs_mux_ack = cros_ec_check_features(ec_dev, EC_FEATURE_TYPEC_MUX_REQUIRE_AP_ACK);
 
-	ret = cros_ec_dev_cmd(typec->ec_dev, 0, EC_CMD_USB_PD_PORTS, NULL, 0,
-			  &resp, sizeof(resp));
+	ret = ec_cmd_usb_pd_ports(typec->ec_dev, &resp);
 	if (ret < 0)
 		return ret;
 

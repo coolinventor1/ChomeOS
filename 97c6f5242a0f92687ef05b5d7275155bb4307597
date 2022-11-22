@@ -16,6 +16,24 @@
       "message": "nit: use tab instead of spaces",
       "revId": "97c6f5242a0f92687ef05b5d7275155bb4307597",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf04d39_ff53ddfc",
+        "filename": "drivers/hid/hid-debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1536107
+      },
+      "writtenOn": "2022-11-22T19:24:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13a5192f_0611c983",
+      "revId": "97c6f5242a0f92687ef05b5d7275155bb4307597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

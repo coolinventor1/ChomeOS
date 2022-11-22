@@ -795,13 +795,17 @@ unsigned int irq_create_fwspec_mapping(struct irq_fwspec *fwspec)
 	 */
 	virq = irq_find_mapping(domain, hwirq);
 	if (virq) {
+		int tmp;
 		/*
 		 * If the trigger type is not specified or matches the
 		 * current trigger type then we are done so return the
 		 * interrupt number.
 		 */
-		if (type == IRQ_TYPE_NONE || type == irq_get_trigger_type(virq))
+		tmp = irq_get_trigger_type(virq);
+		printk("--asdf-- expected: %d, real: %d\n", type, tmp);
+		if (type == IRQ_TYPE_NONE || type == tmp)
 			return virq;
+
 
 		/*
 		 * If the trigger type has not been set yet, then set

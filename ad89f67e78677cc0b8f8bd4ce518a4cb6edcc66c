@@ -16,6 +16,24 @@
       "message": "is this an upstream commit? can we revert the chromium one and reland as upstream?",
       "revId": "ad89f67e78677cc0b8f8bd4ce518a4cb6edcc66c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e60d70_3cd5128a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-11-22T18:41:28Z",
+      "side": 1,
+      "message": "The upstream patch series should be https://patchwork.kernel.org/project/alsa-devel/patch/20221115072001.1931617-4-Vsujithkumar.Reddy@amd.com/. Should we replace the AMD series of chromium patches in crrev/c/3960177 in this case?",
+      "parentUuid": "a3ff172d_bb643acb",
+      "revId": "ad89f67e78677cc0b8f8bd4ce518a4cb6edcc66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

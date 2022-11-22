@@ -7,6 +7,7 @@
 
 #include <linux/acpi.h>
 #include <linux/module.h>
+#include <linux/platform_data/cros_ec_cmd_api.h>
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_data/cros_usbpd_notify.h>
 #include <linux/platform_device.h>
@@ -71,8 +72,7 @@ static void cros_usbpd_get_event_and_notify(struct device  *dev,
 	}
 
 	/* Check for PD host events on EC. */
-	ret = cros_ec_dev_cmd(ec_dev, 0, EC_CMD_PD_HOST_EVENT_STATUS,
-			  NULL, 0, &host_event_status, sizeof(host_event_status));
+	ret = ec_cmd_pd_host_event_status(ec_dev, &host_event_status);
 	if (ret < 0) {
 		dev_warn(dev, "Can't get host event status (err: %d)\n", ret);
 		goto send_notify;

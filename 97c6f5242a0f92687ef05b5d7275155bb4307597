@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a5192f_0611c983",
+        "filename": "drivers/hid/hid-debug.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2022-11-22T15:17:37Z",
+      "side": 1,
+      "message": "nit: use tab instead of spaces",
+      "revId": "97c6f5242a0f92687ef05b5d7275155bb4307597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

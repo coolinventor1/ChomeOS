@@ -16,6 +16,23 @@
       "message": "pending merge approval",
       "revId": "026174ee96214f30463c71061cc16c9a7c54aa9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4110d7_4abb5b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-11-22T00:57:49Z",
+      "side": 1,
+      "message": "Merge approval for R109 : https://b.corp.google.com/issues/243487216#comment95",
+      "revId": "026174ee96214f30463c71061cc16c9a7c54aa9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

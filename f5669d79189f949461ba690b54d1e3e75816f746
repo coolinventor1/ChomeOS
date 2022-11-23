@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd4cb7e6_77ab8178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-11-23T14:50:40Z",
+      "side": 1,
+      "message": "Hi angelogioacchino,\n\nHave you tested the patch of this series on steelix platform?\nWhen I checkout this patch, I will find that the speaker/hdmi don\u0027t have sound.\nI think the corresponding I2S port is not opened correctly.",
+      "revId": "f5669d79189f949461ba690b54d1e3e75816f746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

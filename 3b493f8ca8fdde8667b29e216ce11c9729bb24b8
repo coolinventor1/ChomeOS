@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d05714_b511b660",
+        "filename": "sound/soc/mediatek/mt8186/mt8186-mt6366-da7219-max98357.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-11-23T15:03:40Z",
+      "side": 1,
+      "message": "Should be ret \u003d mt8186_dai_i2s_set_share(afe, \"I2S2\", \"I2S3\");",
+      "revId": "3b493f8ca8fdde8667b29e216ce11c9729bb24b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce12dcd_f364dc20",
+        "filename": "sound/soc/mediatek/mt8186/mt8186-mt6366-rt1019-rt5682s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1333772
+      },
+      "writtenOn": "2022-11-23T15:03:40Z",
+      "side": 1,
+      "message": "Should be ret \u003d mt8186_dai_i2s_set_share(afe, \"I2S2\", \"I2S3\");",
+      "range": {
+        "startLine": 250,
+        "startChar": 38,
+        "endLine": 250,
+        "endChar": 42
+      },
+      "revId": "3b493f8ca8fdde8667b29e216ce11c9729bb24b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

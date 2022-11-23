@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527b6228_2d4b5aa6",
+        "filename": "drivers/cam/cam-pipeline.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-11-23T12:32:18Z",
+      "side": 1,
+      "message": "just remove it ;)",
+      "revId": "a9841d5f60dcafabbdedc6f2d45ab5792acde689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

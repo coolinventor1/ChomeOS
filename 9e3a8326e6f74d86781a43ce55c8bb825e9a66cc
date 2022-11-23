@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a8f082_33a65f05",
+        "filename": "tools/kcam/include/libkc/libkc-log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-11-23T12:11:20Z",
+      "side": 1,
+      "message": "I am not going to pretend that I knew this without googling it. But this looks better:\n\n```\n#include \u003csys/types.h\u003e\npid_t tid \u003d gettid();\n```\n\n\nOr since you are using pthread\n\n```\npthread_id_np_t   tid;\ntid \u003d pthread_getthreadid_np();\n```\n\n\nI have not tried it :)",
+      "revId": "9e3a8326e6f74d86781a43ce55c8bb825e9a66cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

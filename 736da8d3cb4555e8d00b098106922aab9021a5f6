@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae03128_0563f2de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-11-23T15:56:45Z",
+      "side": 1,
+      "message": "arch/x86/kernel/cpu/bugs.c\n\nconflict arose because of:\nc248e71af0d9 joel@joelfernandes.org    2020-11-23  FROMLIST: sched: Add a coresched command line option\n\nwhich added coresched_select() which we keep, but remove boot_cpu_has(X86_FEATURE_STIBP\nas per:\n665c95a3eb95 jpoimboe@kernel.org       2022-11-21  x86/speculation: Remove x86_spec_ctrl_mask\n\nresolution:\njust remove:\n\n        if (boot_cpu_has(X86_FEATURE_STIBP))\n                x86_spec_ctrl_mask |\u003d SPEC_CTRL_STIBP;\nbut keep:\ncoresched_select();",
+      "revId": "736da8d3cb4555e8d00b098106922aab9021a5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

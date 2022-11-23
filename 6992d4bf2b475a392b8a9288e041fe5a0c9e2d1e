@@ -70,6 +70,24 @@
       "parentUuid": "593e01e7_e82bb2b3",
       "revId": "6992d4bf2b475a392b8a9288e041fe5a0c9e2d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b291ea3_90655738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2022-11-23T06:21:34Z",
+      "side": 1,
+      "message": "It related with the HDCP series. It works if revert the HDCP series CLs.",
+      "parentUuid": "5580f53a_6cd5cde7",
+      "revId": "6992d4bf2b475a392b8a9288e041fe5a0c9e2d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

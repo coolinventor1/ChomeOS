@@ -88,6 +88,24 @@
       "parentUuid": "5580f53a_6cd5cde7",
       "revId": "6992d4bf2b475a392b8a9288e041fe5a0c9e2d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4701659_7f27f7a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-11-23T10:04:20Z",
+      "side": 1,
+      "message": "Thanks for the verification. See https://issuetracker.google.com/253549368#comment36 for more details about this failure.",
+      "parentUuid": "3b291ea3_90655738",
+      "revId": "6992d4bf2b475a392b8a9288e041fe5a0c9e2d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

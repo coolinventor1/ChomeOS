@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78a3f55_296c34c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1504265
+      },
+      "writtenOn": "2022-11-23T18:18:23Z",
+      "side": 1,
+      "message": "This requires a rename of s/alloc-\u003emm/alloc-\u003evma_vm_mm/. I\u0027ve sent the correction to stable here: https://lore.kernel.org/all/20221123180922.1502550-1-cmllamas@google.com/",
+      "revId": "16c1a0d33c591a5d2e84ea348130d3ae7058086a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

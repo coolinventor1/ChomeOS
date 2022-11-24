@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf813e0_c0793477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2022-11-24T01:32:52Z",
+      "side": 1,
+      "message": "typo in the commit message?\n\u003e rhastable from concurrent modification\n\nrhashtable?",
+      "revId": "5a0b4c9d075ec11e0dd068032813d3db847bbe49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

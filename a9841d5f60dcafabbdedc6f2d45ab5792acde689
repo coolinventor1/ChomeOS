@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f05ddfa9_a4048e83",
+        "filename": "drivers/cam/cam-syncfile.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-11-24T02:18:31Z",
+      "side": 1,
+      "message": "\u003e I also don\u0027t see why we pass sf-\u003eout.fd\n\nTo separate contexts from each other. We create context per syncfile, but in more generic case there can be multiple syncfiles in a context.",
+      "parentUuid": "ef4f981e_21d31d92",
+      "revId": "a9841d5f60dcafabbdedc6f2d45ab5792acde689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ac386df_43ada83a",
         "filename": "drivers/cam/cam-syncfile.c",
         "patchSetId": 3
@@ -66,6 +84,24 @@
       "writtenOn": "2022-11-24T01:24:30Z",
       "side": 1,
       "message": "DAM: typo?",
+      "revId": "a9841d5f60dcafabbdedc6f2d45ab5792acde689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25bcdc4a_5baba634",
+        "filename": "drivers/cam/cam-syncfile.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-11-24T02:18:31Z",
+      "side": 1,
+      "message": "Eys 😊",
+      "parentUuid": "0ac386df_43ada83a",
       "revId": "a9841d5f60dcafabbdedc6f2d45ab5792acde689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

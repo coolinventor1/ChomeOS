@@ -16,6 +16,24 @@
       "message": "The dependent patch approved in https://b.corp.google.com/issues/245718396#comment65 \u0026 66",
       "revId": "94839c319e55f6c3ddbac7d251fa97b5a615db37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af9acc6_b5b87e66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-11-24T08:31:19Z",
+      "side": 1,
+      "message": "Do we need to request another merge review, or we can just merge this patch..?",
+      "parentUuid": "94e7e546_09316d3b",
+      "revId": "94839c319e55f6c3ddbac7d251fa97b5a615db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

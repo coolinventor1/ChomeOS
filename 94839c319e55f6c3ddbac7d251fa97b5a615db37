@@ -34,6 +34,24 @@
       "parentUuid": "94e7e546_09316d3b",
       "revId": "94839c319e55f6c3ddbac7d251fa97b5a615db37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50d9137_5dff8217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-24T08:33:11Z",
+      "side": 1,
+      "message": "I think they belong to the same series.. and this is a fixup",
+      "parentUuid": "4af9acc6_b5b87e66",
+      "revId": "94839c319e55f6c3ddbac7d251fa97b5a615db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

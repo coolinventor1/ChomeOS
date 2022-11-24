@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ef9418a_978ae748",
+        "filename": "drivers/cam/cam-syncfile.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2022-11-24T04:52:09Z",
+      "side": 1,
+      "message": "hmm, I think my questions weren\u0027t clear.\n\n1) From reading the kernel docs, `dma_fence_context_alloc` takes an amount of contexts to allocate. Why does the value of fd match this amount? Most of the code in the kernel seems to just pass 1.\n\n2) we use `sf-\u003eout.fence_context` just above this (line 266). Is it okay to allocate a context after dma_fence_init? (presumably fence_context was 0 on dma_fence_init?)",
+      "parentUuid": "f05ddfa9_a4048e83",
+      "revId": "a9841d5f60dcafabbdedc6f2d45ab5792acde689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ac386df_43ada83a",
         "filename": "drivers/cam/cam-syncfile.c",
         "patchSetId": 3

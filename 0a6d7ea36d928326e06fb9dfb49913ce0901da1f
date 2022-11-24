@@ -16,6 +16,24 @@
       "message": "Are you looking for seanpaul@ for review?",
       "revId": "0a6d7ea36d928326e06fb9dfb49913ce0901da1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20962dc4_8cf607ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-11-24T09:55:36Z",
+      "side": 1,
+      "message": "System suggests you as code owner.\nWell we add Sean for reviewer.",
+      "parentUuid": "3d7e384e_02083be2",
+      "revId": "0a6d7ea36d928326e06fb9dfb49913ce0901da1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,23 @@
       "parentUuid": "3d7e384e_02083be2",
       "revId": "0a6d7ea36d928326e06fb9dfb49913ce0901da1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "964d8e73_b5648321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-11-24T09:57:20Z",
+      "side": 1,
+      "message": "Can you please add respective tag as per Chromium coding guidelines\nhttps://chromium.googlesource.com/chromiumos/docs/+/refs/heads/stabilize-11217.B/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you",
+      "revId": "0a6d7ea36d928326e06fb9dfb49913ce0901da1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

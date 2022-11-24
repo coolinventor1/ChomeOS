@@ -34,6 +34,40 @@
       "parentUuid": "527b6228_2d4b5aa6",
       "revId": "a9841d5f60dcafabbdedc6f2d45ab5792acde689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4f981e_21d31d92",
+        "filename": "drivers/cam/cam-syncfile.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2022-11-24T01:24:30Z",
+      "side": 1,
+      "message": "this has been previously allocated on module initialization and was passed to dma_fence_init later\n\nnow, it seems the other way around. Am I missing something?\n\nI also don\u0027t see why we pass sf-\u003eout.fd",
+      "revId": "a9841d5f60dcafabbdedc6f2d45ab5792acde689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac386df_43ada83a",
+        "filename": "drivers/cam/cam-syncfile.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2022-11-24T01:24:30Z",
+      "side": 1,
+      "message": "DAM: typo?",
+      "revId": "a9841d5f60dcafabbdedc6f2d45ab5792acde689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -154,6 +154,15 @@ irqreturn_t acp_sof_ipc_irq_thread(int irq, void *context)
 				     offsetof(struct scratch_ipc_conf, sof_dsp_ack_write);
 	bool ipc_irq = false;
 	int dsp_msg, dsp_ack;
+	u32 status;
+
+	acp_mailbox_read(sdev, sdev->debug_box.offse, &status, sizeof(u32));
+
+	/* is firmware dead ? */
+	if ((status & SOF_IPC_PANIC_MAGIC_MASK) == SOF_IPC_PANIC_MAGIC) {
+		snd_sof_dsp_dbg_dump(sdev, "IPC PANIC", SOF_DBG_DUMP_REGS | SOF_DBG_DUMP_MBOX);
+		return IRQ_HANDLED;
+	}
 
 	if(sdev->first_boot && sdev->fw_state != SOF_FW_BOOT_COMPLETE) {
 		snd_sof_ipc_msgs_rx(sdev);

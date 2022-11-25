@@ -24,6 +24,7 @@
 #include "mtk_vcodec_intr.h"
 #include "mtk_vcodec_util.h"
 #include "mtk_vcodec_fw.h"
+#include "mtk_vcodec_fw_optee.h"
 
 static int mtk_vcodec_get_hw_count(struct mtk_vcodec_dev *dev)
 {
@@ -212,6 +213,12 @@ static int fops_vcodec_open(struct file *file)
 		mtk_v4l2_debug(0, "decoder capability %x", dev->dec_capability);
 	}
 
+	if (ctx->is_svp_mode) {
+		ret = mtk_vdec_fw_optee_open(dev->optee_private);
+		if (ret)
+			goto err_load_fw;
+	}
+
 	ctx->dev->vdec_pdata->init_vdec_params(ctx);
 
 	list_add(&ctx->list, &dev->ctx_list);
@@ -255,6 +262,9 @@ static int fops_vcodec_release(struct file *file)
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
 	v4l2_ctrl_handler_free(&ctx->ctrl_hdl);
+
+	if (ctx->is_svp_mode)
+		mtk_vdec_fw_optee_release(dev->optee_private);
 
 	list_del_init(&ctx->list);
 	kfree(ctx);
@@ -396,6 +406,11 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	atomic_set(&dev->dec_active_cnt, 0);
 	memset(dev->vdec_racing_info, 0, sizeof(dev->vdec_racing_info));
 	mutex_init(&dev->dec_racing_info_mutex);
+	ret = mtk_vdec_fw_optee_init_private(dev);
+	if (ret) {
+		mtk_v4l2_err("Failed to init svp private.");
+		goto err_reg_cont;
+	}
 
 	ret = video_register_device(vfd_dec, VFL_TYPE_VIDEO, -1);
 	if (ret) {

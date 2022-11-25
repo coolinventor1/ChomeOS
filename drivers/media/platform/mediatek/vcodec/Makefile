@@ -37,6 +37,7 @@ mtk-vcodec-enc-y := venc/venc_vp8_if.o \
 mtk-vcodec-common-y := mtk_vcodec_intr.o \
 		mtk_vcodec_util.o \
 		mtk_vcodec_fw.o \
+		mtk_vcodec_fw_optee.o \
 
 ifneq ($(CONFIG_VIDEO_MEDIATEK_VCODEC_VPU),)
 mtk-vcodec-common-y += mtk_vcodec_fw_vpu.o

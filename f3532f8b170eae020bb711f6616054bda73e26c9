@@ -33,6 +33,24 @@
       "message": "Interesting... so kexec() only triggers the .shutdown() path for platform drivers?\n\nI wonder if we should reuse kbase_platform_device_remove() for .shutdown() since we don\u0027t really shutdown or unbind the (Mali) GPU driver after it\u0027s probed - it coexists with the DUT until the moment DUT shuts down.\nAnd as you can see the probe function always allocates a new device and doesn\u0027t carefully consider the shutdown-but-not-removed case.  \nCould you kexec again with kbase_platform_device_remove() and make sure it\u0027s working as expected? And maybe add a short comment about why we need the .shutdown() hook for posterity.\n\nAs for `UPSTREAM-TASK` please use the fresh b:260376782, thanks :)",
       "revId": "f3532f8b170eae020bb711f6616054bda73e26c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "498e7c9b_2a3bc617",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-11-25T08:26:46Z",
+      "side": 1,
+      "message": "kexec (and reboot) in general only call shutdown:\nhttps://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.15/drivers/base/core.c?q\u003ddevice_shutdown%20file:5.15\u0026sq\u003d(package:chromeos_public%20OR%20package:chromeos_internal%20OR%20package:chromium_infra%20OR%20package:chromium_build%20OR%20package:chrome_internal%20)\n\nI\u0027d rather not call  kbase_platform_device_remove(), it also frees the memory, and I want to keep that memory there for kdump to inspect, in case the error comes from mali 😊\n\nI will add the UPSTREAM-TASK and the comment.\n\nThanks for the review!",
+      "parentUuid": "dda6b8c9_935ae41e",
+      "revId": "f3532f8b170eae020bb711f6616054bda73e26c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

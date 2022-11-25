@@ -51,6 +51,23 @@
       "parentUuid": "deb2eb79_aeca4428",
       "revId": "6b3b62961442498be010b98af31fee2dd8816f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8f4cd0_52928001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-11-25T00:20:13Z",
+      "side": 1,
+      "message": "Merge approval for R108 : https://b.corp.google.com/issues/255922565#comment56",
+      "revId": "6b3b62961442498be010b98af31fee2dd8816f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

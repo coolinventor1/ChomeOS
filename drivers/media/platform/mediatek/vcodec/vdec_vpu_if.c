@@ -20,8 +20,12 @@ static void handle_init_ack_msg(const struct vdec_vpu_ipi_init_ack *msg)
 
 	/* mapping VPU address to kernel virtual address */
 	/* the content in vsi is initialized to 0 in VPU */
-	vpu->vsi = mtk_vcodec_fw_map_dm_addr(vpu->ctx->dev->fw_handler,
-					     msg->vpu_inst_addr);
+	if (vpu->ctx->is_svp_mode)
+		vpu->vsi = mtk_vdec_fw_get_shm_buffer_va(vpu->ctx->dev->optee_private,
+							 MTK_VDEC_LAT0, OPTEE_DATA_INDEX);
+	else
+		vpu->vsi = mtk_vcodec_fw_map_dm_addr(vpu->ctx->dev->fw_handler,
+						     msg->vpu_inst_addr);
 	vpu->inst_addr = msg->vpu_inst_addr;
 
 	mtk_vcodec_debug(vpu, "- vpu_inst_addr = 0x%x", vpu->inst_addr);
@@ -130,6 +134,8 @@ static void vpu_dec_ipi_handler(void *data, unsigned int len, void *priv)
 static int vcodec_vpu_send_msg(struct vdec_vpu_inst *vpu, void *msg, int len)
 {
 	int err, id, msgid;
+	struct mtk_vdec_optee_data_to_shm *optee_data;
+	void *ack_msg;
 
 	msgid = *(uint32_t *)msg;
 	mtk_vcodec_debug(vpu, "id=%X", msgid);
@@ -139,16 +145,36 @@ static int vcodec_vpu_send_msg(struct vdec_vpu_inst *vpu, void *msg, int len)
 
 	if (vpu->ctx->dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE) {
 		if (msgid == AP_IPIMSG_DEC_CORE ||
-		    msgid == AP_IPIMSG_DEC_CORE_END)
+		    msgid == AP_IPIMSG_DEC_CORE_END) {
+			optee_data = &vpu->core_optee_info;
 			id = vpu->core_id;
-		else
+		} else {
+			optee_data = &vpu->lat_optee_info;
 			id = vpu->id;
+		}
 	} else {
+		optee_data = &vpu->lat_optee_info;
 		id = vpu->id;
 	}
 
-	err = mtk_vcodec_fw_ipi_send(vpu->ctx->dev->fw_handler, id, msg,
+	if (!vpu->ctx->is_svp_mode)
+		err = mtk_vcodec_fw_ipi_send(vpu->ctx->dev->fw_handler, id, msg,
 				     len, 2000);
+	else {
+		if (id == SCP_IPI_VDEC_LAT)
+			id = MTK_VDEC_LAT0;
+		else
+			id = MTK_VDEC_CORE;
+
+		mtk_vdec_fw_optee_set_data(optee_data, msg, len, OPTEE_MSG_INDEX);
+		err = mtk_vdec_fw_optee_invokd_cmd(vpu->ctx->dev->optee_private, id, optee_data);
+		vpu->failure = err;
+
+		ack_msg = mtk_vdec_fw_get_shm_buffer_va(vpu->ctx->dev->optee_private, id,
+							OPTEE_MSG_INDEX);
+		vpu_dec_ipi_handler(ack_msg, 0, NULL);
+	}
+
 	if (err) {
 		mtk_vcodec_err(vpu, "send fail vpu_id=%d msg_id=%X status=%d",
 			       id, msgid, err);
@@ -195,7 +221,8 @@ int vpu_dec_init(struct vdec_vpu_inst *vpu)
 		return err;
 	}
 
-	if (vpu->ctx->dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE) {
+	if (vpu->ctx->dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE &&
+		!vpu->ctx->is_svp_mode) {
 		err = mtk_vcodec_fw_ipi_register(vpu->ctx->dev->fw_handler,
 						 vpu->core_id, vpu->handler,
 						 "vdec", NULL);

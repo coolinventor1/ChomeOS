@@ -90,9 +90,9 @@ struct hdmi_codec_ops {
 
 	/*
 	 * PCM trigger callback.
-	 * Optional
+	 * Mandatory
 	 */
-	int (*trigger)(struct device *dev, int event);
+	int (*trigger)(struct device *dev, int cmd);
 
 	/*
 	 * Shuts down the audio stream.

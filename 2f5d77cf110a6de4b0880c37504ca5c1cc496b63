@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e29838f_04217dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449895
+      },
+      "writtenOn": "2022-11-25T12:46:27Z",
+      "side": 1,
+      "message": "verify with R109-15196.0.0 and display works well,\nthere is a known issue about corsola-factory image can not login account, so use the 15196.0.0 image.",
+      "revId": "2f5d77cf110a6de4b0880c37504ca5c1cc496b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

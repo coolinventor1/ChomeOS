@@ -92,7 +92,11 @@ struct hdmi_codec_ops {
 	 * PCM trigger callback.
 	 * Optional
 	 */
+<<<<<<< HEAD   (e0a96d FROMGIT: ASoC: SOF: Add DAI configuration support for AMD pl)
 	int (*trigger)(struct device *dev, int event);
+=======
+	int (*trigger)(struct device *dev, int cmd);
+>>>>>>> CHANGE (b1e114 BACKPORT: FROMLIST: ASoC: hdmi-codec: Add event handler for )
 
 	/*
 	 * Shuts down the audio stream.

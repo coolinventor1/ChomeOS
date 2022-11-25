@@ -51,6 +51,24 @@
       "message": "Can you please add respective tag as per Chromium coding guidelines\nhttps://chromium.googlesource.com/chromiumos/docs/+/refs/heads/stabilize-11217.B/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you",
       "revId": "0a6d7ea36d928326e06fb9dfb49913ce0901da1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3922eb1e_9fa3825e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-11-25T02:17:03Z",
+      "side": 1,
+      "message": "This is a new case for us. So we are not sure if we should use required tag. I already add tag and required fields.",
+      "parentUuid": "964d8e73_b5648321",
+      "revId": "0a6d7ea36d928326e06fb9dfb49913ce0901da1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

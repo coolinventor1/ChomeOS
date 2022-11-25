@@ -395,9 +395,27 @@ extern struct srcu_struct tasks_rcu_exit_srcu;
 		if (READ_ONCE((t)->rcu_tasks_holdout)) \
 			WRITE_ONCE((t)->rcu_tasks_holdout, false); \
 	} while (0)
+<<<<<<< HEAD   (e2e07a drm/evdi: Fix possible OOB in evdi_gem_fault)
+=======
+void call_rcu_tasks(struct rcu_head *head, rcu_callback_t func);
+void synchronize_rcu_tasks(void);
+void exit_tasks_rcu_start(void);
+void exit_tasks_rcu_stop(void);
+void exit_tasks_rcu_finish(void);
+>>>>>>> CHANGE (b06496 BACKPORT: rcu-tasks: Fix synchronize_rcu_tasks() VS zap_pid_)
 #else /* #ifdef CONFIG_TASKS_RCU */
+<<<<<<< HEAD   (e2e07a drm/evdi: Fix possible OOB in evdi_gem_fault)
 #define TASKS_RCU(x) do { } while (0)
 #define rcu_note_voluntary_context_switch(t)	rcu_all_qs()
+=======
+#define rcu_tasks_qs(t)	do { } while (0)
+#define rcu_note_voluntary_context_switch(t)		rcu_all_qs()
+#define call_rcu_tasks call_rcu_sched
+#define synchronize_rcu_tasks synchronize_sched
+static inline void exit_tasks_rcu_start(void) { }
+static inline void exit_tasks_rcu_stop(void) { }
+static inline void exit_tasks_rcu_finish(void) { }
+>>>>>>> CHANGE (b06496 BACKPORT: rcu-tasks: Fix synchronize_rcu_tasks() VS zap_pid_)
 #endif /* #else #ifdef CONFIG_TASKS_RCU */
 
 /**

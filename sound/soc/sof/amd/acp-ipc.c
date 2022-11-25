@@ -152,10 +152,18 @@ irqreturn_t acp_sof_ipc_irq_thread(int irq, void *context)
 				     offsetof(struct scratch_ipc_conf, sof_dsp_msg_write);
 	unsigned int dsp_ack_write = sdev->debug_box.offset +
 				     offsetof(struct scratch_ipc_conf, sof_dsp_ack_write);
-	bool ipc_irq = false;
 	int dsp_msg, dsp_ack;
+	unsigned int status;
 
 	if(sdev->first_boot && sdev->fw_state != SOF_FW_BOOT_COMPLETE) {
+		acp_mailbox_read(sdev, sdev->dsp_box.offset, &status, sizeof(u32));
+		if ((status & SOF_IPC_PANIC_MAGIC_MASK) == SOF_IPC_PANIC_MAGIC) {
+			bool non_recoverable = true;
+
+			snd_sof_dsp_panic(sdev, sdev->dsp_box.offset + sizeof(status),
+					  non_recoverable);
+			return IRQ_HANDLED;
+		}
 		snd_sof_ipc_msgs_rx(sdev);
 		acp_dsp_ipc_host_done(sdev);
 		return IRQ_HANDLED;
@@ -165,7 +173,7 @@ irqreturn_t acp_sof_ipc_irq_thread(int irq, void *context)
 	if (dsp_msg) {
 		snd_sof_ipc_msgs_rx(sdev);
 		acp_dsp_ipc_host_done(sdev);
-		ipc_irq = true;
+		return IRQ_HANDLED;
 	}
 
 	dsp_ack = snd_sof_dsp_read(sdev, ACP_DSP_BAR, ACP_SCRATCH_REG_0 + dsp_ack_write);
@@ -177,11 +185,18 @@ irqreturn_t acp_sof_ipc_irq_thread(int irq, void *context)
 		/* set the done bit */
 		acp_dsp_ipc_dsp_done(sdev);
 		spin_unlock_irq(&sdev->ipc_lock);
-		ipc_irq = true;
+		return IRQ_HANDLED;
 	}
 
-	if (!ipc_irq)
-		dev_dbg_ratelimited(sdev->dev, "nothing to do in IPC IRQ thread\n");
+	acp_mailbox_read(sdev, sdev->debug_box.offset, &status, sizeof(u32));
+	if ((status & SOF_IPC_PANIC_MAGIC_MASK) == SOF_IPC_PANIC_MAGIC) {
+		bool non_recoverable = true;
+
+		snd_sof_dsp_panic(sdev, sdev->dsp_oops_offset, non_recoverable);
+		return IRQ_HANDLED;
+	}
+
+	dev_dbg_ratelimited(sdev->dev, "nothing to do in IPC IRQ thread\n");
 
 	return IRQ_HANDLED;
 }

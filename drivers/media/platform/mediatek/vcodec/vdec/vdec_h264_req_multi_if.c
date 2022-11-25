@@ -12,6 +12,7 @@
 
 #include "../mtk_vcodec_util.h"
 #include "../mtk_vcodec_dec.h"
+#include "../mtk_vcodec_fw_optee.h"
 #include "../mtk_vcodec_intr.h"
 #include "../vdec_drv_base.h"
 #include "../vdec_drv_if.h"
@@ -411,8 +412,11 @@ static int vdec_h264_slice_init(struct mtk_vcodec_ctx *ctx)
 
 	vsi_size = round_up(sizeof(struct vdec_h264_slice_vsi), VCODEC_DEC_ALIGNED_64);
 	inst->vsi = inst->vpu.vsi;
-	inst->vsi_core =
-		(struct vdec_h264_slice_vsi *)(((char *)inst->vpu.vsi) + vsi_size);
+	if (ctx->is_svp_mode)
+		mtk_vdec_fw_get_shm_buffer_va(ctx->dev->optee_private, MTK_VDEC_CORE);
+	else
+		inst->vsi_core =
+			(struct vdec_h264_slice_vsi *)(((char *)inst->vpu.vsi) + vsi_size);
 	inst->resolution_changed = true;
 	inst->realloc_mv_buf = true;
 

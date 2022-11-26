@@ -51,6 +51,24 @@
       "parentUuid": "dda6b8c9_935ae41e",
       "revId": "f3532f8b170eae020bb711f6616054bda73e26c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c291ce82_d2b2d2e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-11-26T13:46:01Z",
+      "side": 1,
+      "message": "I see, in that case indeed we do not care about the driver sanity anymore as something has already gone wrong, then this looks good to me.\n\nOne small nitpick is to add a one-line comment (for the future driver uprev) indicating the .shutdown() is CrOS-only for kexec() and kdump, thanks!",
+      "parentUuid": "498e7c9b_2a3bc617",
+      "revId": "f3532f8b170eae020bb711f6616054bda73e26c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

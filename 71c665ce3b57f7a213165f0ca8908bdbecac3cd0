@@ -16,6 +16,24 @@
       "message": "According to the spec this is not compliant. https://www.kernel.org/doc/html/latest/userspace-api/media/v4l/dev-decoder.html#:~:text\u003dThe%20sequence%20can,not%20be%20applicable.\n\nHowever we need to drain those buffers in chrome and host kernel before CAPTURE queue is streaming in order for venus to dispach a resolution change event.",
       "revId": "71c665ce3b57f7a213165f0ca8908bdbecac3cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e199ac7_7ce19b75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-11-28T12:47:53Z",
+      "side": 1,
+      "message": "Also another solution which would be compliant with the spec is to introduce a user control solely for invoking drain command.",
+      "parentUuid": "38c28525_f8a1c582",
+      "revId": "71c665ce3b57f7a213165f0ca8908bdbecac3cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

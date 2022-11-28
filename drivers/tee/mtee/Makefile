@@ -20,7 +20,7 @@
 KCOV_INSTRUMENT_tz_system.o := n
 
 ccflags-y += -Werror
-ccflags-y += -I$(srctree)/drivers/misc/mediatek/include/mt-plat/trustzone
+ccflags-y += -I$(srctree)/drivers/tee/mtee/trustzone
 
 obj-$(CONFIG_TEE) += tz_module.o
 tz_module-y += tz_system_optee.o

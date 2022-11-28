@@ -306,15 +306,20 @@ static int virtio_gpu_plane_prepare_fb(struct drm_plane *plane,
 	return 0;
 }
 
+<<<<<<< HEAD   (2f32b6 ANDROID: virtio_blk: Remove BUG_ON for discard/zero ops)
 static void virtio_gpu_plane_cleanup_fb(struct drm_plane *plane,
 					struct drm_plane_state *old_state)
+=======
+static void virtio_gpu_cursor_cleanup_fb(struct drm_plane *plane,
+					struct drm_plane_state *state)
+>>>>>>> BRANCH (673a73 Merge 5.10.153 into android12-5.10-lts)
 {
 	struct virtio_gpu_framebuffer *vgfb;
 
-	if (!plane->state->fb)
+	if (!state->fb)
 		return;
 
-	vgfb = to_virtio_gpu_framebuffer(plane->state->fb);
+	vgfb = to_virtio_gpu_framebuffer(state->fb);
 	if (vgfb->fence) {
 		dma_fence_put(&vgfb->fence->f);
 		vgfb->fence = NULL;

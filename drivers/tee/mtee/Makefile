@@ -23,17 +23,11 @@ ccflags-y += -Werror
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/include/mt-plat/trustzone
 
 obj-$(CONFIG_TEE) += tz_module.o
-ifneq ($(filter y m, $(CONFIG_OPTEE)),)
 tz_module-y += tz_system_optee.o
 tz_module-y += tz_mod_optee.o
 tz_module-y += tz_irq_optee.o
-else
-tz_module-y += tz_system.o
-tz_module-y += tz_mod.o
-tz_module-y += tz_irq.o
-endif
 
-tz_module-y += test.o kree_mem.o tz_sys_ipc.o \
+tz_module-y += kree_mem.o tz_sys_ipc.o \
                tz_pm.o tz_clock.o tz_mem.o
 
 obj-$(CONFIG_TEE) += tz_ndbg.o

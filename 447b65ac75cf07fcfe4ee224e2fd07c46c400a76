@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de59d9c1_a3e7fb50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2022-11-28T21:32:25Z",
+      "side": 1,
+      "message": "This generally should be the same as the one in 5.10.",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 52
+      },
+      "revId": "447b65ac75cf07fcfe4ee224e2fd07c46c400a76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

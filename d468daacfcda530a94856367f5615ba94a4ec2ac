@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "203c6d12_e9596a07",
+        "filename": "include/uapi/linux/videodev2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2022-11-28T18:16:53Z",
+      "side": 1,
+      "message": "We may also need to update the linux-headers repo. It looks like Chen-Yu Tsai is working on bringing these up to 6.x, but I don\u0027t know when he\u0027ll finish that effort, or how many steps remain that are blocking it.",
+      "revId": "d468daacfcda530a94856367f5615ba94a4ec2ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

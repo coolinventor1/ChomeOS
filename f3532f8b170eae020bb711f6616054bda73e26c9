@@ -69,6 +69,24 @@
       "parentUuid": "498e7c9b_2a3bc617",
       "revId": "f3532f8b170eae020bb711f6616054bda73e26c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471f1874_79f50e15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-11-28T22:00:00Z",
+      "side": 1,
+      "message": "How does the code flow works here?\n\nCan we send this patch for the author to they carry it on?",
+      "parentUuid": "c291ce82_d2b2d2e6",
+      "revId": "f3532f8b170eae020bb711f6616054bda73e26c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

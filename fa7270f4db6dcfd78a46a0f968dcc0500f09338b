@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1bc3183_538e05d5",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4791,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-11-29T17:50:04Z",
+      "side": 1,
+      "message": "Can we do this at dequeue time? That\u0027s better but will require passing the vCPU id of the thread to boost in the hypercall API since it is possible that different CPU will enqueue an RT task onto another one.\n\nThe advantage of doing it via the route of enqueue is, it will result in fewer boost/unboost hypercalls. Only when runqueue drops to CFS or idle, then we deboost. Till then boost can be kept throughout all context switches. I will try to play with your POC and let you know more thoughts as well.\n\nI was thinking there should also be a boost hypercall for cases where CFS task in guest wakes up RT task.\n\nThanks",
+      "revId": "fa7270f4db6dcfd78a46a0f968dcc0500f09338b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

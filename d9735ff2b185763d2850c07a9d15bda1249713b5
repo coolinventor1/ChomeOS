@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "134bf0ae_13b23155",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-11-29T19:02:24Z",
+      "side": 1,
+      "message": "@Billy, this is not mentioned in the task b/258286324. Is it part of core74hf as well ?",
+      "revId": "d9735ff2b185763d2850c07a9d15bda1249713b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

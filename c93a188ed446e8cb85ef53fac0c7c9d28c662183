@@ -16,6 +16,24 @@
       "message": "Patchset v3 to update the proper link address. Sorry for late reply.",
       "revId": "c93a188ed446e8cb85ef53fac0c7c9d28c662183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3925badd_e062c7ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-11-29T20:11:34Z",
+      "side": 1,
+      "message": "Looks like this needs to be updated again for the newest series:\nhttps://patchwork.freedesktop.org/patch/513121/",
+      "parentUuid": "359e1d3e_9386a9f7",
+      "revId": "c93a188ed446e8cb85ef53fac0c7c9d28c662183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

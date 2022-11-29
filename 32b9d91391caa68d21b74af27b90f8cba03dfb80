@@ -66,6 +66,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b2a2af6_47a9a021",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam-video.c",
+        "patchSetId": 89
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-29T06:14:02Z",
+      "side": 1,
+      "message": "As we discussed in Chat, this seems to be redundant.\nBuffer cache sync is already handled in mem_ops-\u003eprepare.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 2
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3277b981_d02ac050",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam-video.c",
+        "patchSetId": 89
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2022-11-29T06:14:02Z",
+      "side": 1,
+      "message": "As we discussed in Chat, this seems to be redundant.\nBuffer cache sync is already handled in mem_ops-\u003efinish.",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 2
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49d153a9_da2ca878",
         "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam-video.c",
         "patchSetId": 89

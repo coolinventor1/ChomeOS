@@ -55,6 +55,9 @@
 #include <linux/mem_encrypt.h>
 #include <linux/suspend.h>
 
+#include <uapi/linux/sched.h>
+#include <uapi/linux/sched/types.h>
+
 #include <trace/events/kvm.h>
 
 #include <asm/debugreg.h>
@@ -180,6 +183,9 @@ struct kvm_shared_msrs {
 
 static struct kvm_shared_msrs_global __read_mostly shared_msrs_global;
 static struct kvm_shared_msrs __percpu *shared_msrs;
+
+static void kvm_vcpu_boost(struct kvm_vcpu *vcpu);
+static void kvm_vcpu_unboost(struct kvm_vcpu *vcpu);
 
 struct kvm_stats_debugfs_item debugfs_entries[] = {
 	{ "pf_fixed", VCPU_STAT(pf_fixed) },
@@ -2905,6 +2911,17 @@ int kvm_set_msr_common(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
 			return 1;
 		break;
 
+	case MSR_KVM_BOOSTED:
+		vcpu->arch.boosted.enabled = 0;
+		vcpu->arch.boosted.msr_val = data;
+		if (!(data & KVM_MSR_ENABLED))
+			break;
+		if (!kvm_gfn_to_hva_cache_init(vcpu->kvm,
+		    &vcpu->arch.boosted.data, data & ~KVM_MSR_ENABLED,
+		    sizeof(u64)))
+			vcpu->arch.boosted.enabled = 1;
+		break;
+
 #ifdef CONFIG_KVM_HETEROGENEOUS_RT
 	case MSR_KVM_PREEMPT_COUNT:
 		vcpu->arch.preempt_count.enabled = 0;
@@ -3172,6 +3189,9 @@ int kvm_get_msr_common(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
 		break;
 	case MSR_KVM_PV_EOI_EN:
 		msr_info->data = vcpu->arch.pv_eoi.msr_val;
+		break;
+	case MSR_KVM_BOOSTED:
+		msr_info->data = vcpu->arch.boosted.msr_val;
 		break;
 #ifdef CONFIG_KVM_HETEROGENEOUS_RT
 	case MSR_KVM_PREEMPT_COUNT:
@@ -7491,6 +7511,7 @@ void kvm_arch_exit(void)
 int kvm_vcpu_halt(struct kvm_vcpu *vcpu)
 {
 	++vcpu->stat.halt_exits;
+	kvm_vcpu_unboost(vcpu);
 	if (lapic_in_kernel(vcpu)) {
 		vcpu->arch.mp_state = KVM_MP_STATE_HALTED;
 		return 1;
@@ -7504,6 +7525,7 @@ EXPORT_SYMBOL_GPL(kvm_vcpu_halt);
 int kvm_emulate_halt(struct kvm_vcpu *vcpu)
 {
 	int ret = kvm_skip_emulated_instruction(vcpu);
+	kvm_vcpu_unboost(vcpu);
 	/*
 	 * TODO: we might be squashing a GUESTDBG_SINGLESTEP-triggered
 	 * KVM_EXIT_DEBUG here.
@@ -7649,6 +7671,11 @@ int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 		kvm_sched_yield(vcpu->kvm, a0);
 		ret = 0;
 		break;
+	case KVM_HC_UNBOOST:
+		kvm_vcpu_unboost(vcpu);
+		ret = 0;
+		break;
+
 	default:
 		ret = -KVM_ENOSYS;
 		break;
@@ -8643,6 +8670,78 @@ static inline bool kvm_vcpu_running(struct kvm_vcpu *vcpu)
 		!vcpu->arch.apf.halted);
 }
 
+static void
+kvm_vcpu_boost(struct kvm_vcpu *vcpu)
+{
+	struct sched_param param;
+	struct task_struct *task;
+	struct pid *pid;
+	u64 val;
+	int ret;
+
+	if (!vcpu->arch.boosted.enabled || vcpu->arch.boosted.is_boosted)
+		return;
+
+	task = NULL;
+	rcu_read_lock();
+	pid = rcu_dereference(vcpu->pid);
+	if (pid)
+		task = get_pid_task(pid, PIDTYPE_PID);
+	rcu_read_unlock();
+	if (task == NULL)
+		return;
+
+	vcpu->arch.boosted.is_boosted = 1;
+
+	param.sched_priority = 6;
+	ret = sched_setscheduler_nocheck(task, SCHED_RR, &param);
+	WARN_ON_ONCE(ret);
+	trace_printk("boosted %d %s\n", task->pid, task->comm);
+
+	pagefault_disable();
+	val = 1;
+	kvm_write_guest_cached(vcpu->kvm, &vcpu->arch.boosted.data, &val,
+	    sizeof(val));
+	pagefault_enable();
+
+	put_task_struct(task);
+}
+
+static void
+kvm_vcpu_unboost(struct kvm_vcpu *vcpu)
+{
+	struct sched_param param;
+	struct task_struct *task;
+	struct pid *pid;
+	u64 val;
+	int ret;
+
+	if (!vcpu->arch.boosted.enabled || !vcpu->arch.boosted.is_boosted)
+		return;
+	vcpu->arch.boosted.is_boosted = 0;
+
+	task = NULL;
+	rcu_read_lock();
+	pid = rcu_dereference(vcpu->pid);
+	if (pid)
+		task = get_pid_task(pid, PIDTYPE_PID);
+	rcu_read_unlock();
+	if (task == NULL)
+		return;
+
+	param.sched_priority = 0;
+	ret = sched_setscheduler_nocheck(task, SCHED_NORMAL, &param);
+	WARN_ON_ONCE(ret);
+	trace_printk("unboosted %d %s\n", task->pid, task->comm);
+
+	pagefault_disable();
+	val = 0;
+	kvm_write_guest_cached(vcpu->kvm, &vcpu->arch.boosted.data, &val,
+	    sizeof(val));
+	pagefault_enable();
+	put_task_struct(task);
+}
+
 #ifdef CONFIG_KVM_HETEROGENEOUS_RT
 int
 kvm_vcpu_dont_preempt(struct kvm_vcpu *vcpu)
@@ -8676,6 +8775,8 @@ static int vcpu_run(struct kvm_vcpu *vcpu)
 		if (kvm_vcpu_running(vcpu)) {
 			r = vcpu_enter_guest(vcpu);
 		} else {
+			kvm_vcpu_unboost(vcpu);
+
 			r = vcpu_block(kvm, vcpu);
 		}
 
@@ -8683,8 +8784,10 @@ static int vcpu_run(struct kvm_vcpu *vcpu)
 			break;
 
 		kvm_clear_request(KVM_REQ_PENDING_TIMER, vcpu);
-		if (kvm_cpu_has_pending_timer(vcpu))
+		if (kvm_cpu_has_pending_timer(vcpu)) {
+			kvm_vcpu_boost(vcpu);
 			kvm_inject_pending_timer_irqs(vcpu);
+		}
 
 		if (dm_request_for_irq_injection(vcpu) &&
 			kvm_vcpu_ready_for_interrupt_injection(vcpu)) {
@@ -9451,6 +9554,10 @@ struct kvm_vcpu *kvm_arch_vcpu_create(struct kvm *kvm,
 		vcpu->arch.preempt_count.may_boost = 0;
 	}
 #endif
+	if (!IS_ERR(vcpu)) {
+		vcpu->arch.boosted.enabled = 0;
+		vcpu->arch.boosted.is_boosted = 0;
+	}
 
 	return vcpu;
 }

@@ -160,7 +160,7 @@ static int sc7180_lpass_exit(struct platform_device *pdev)
 	return 0;
 }
 
-static int sc7180_lpass_dev_resume(struct device *dev)
+static int __maybe_unused sc7180_lpass_dev_resume(struct device *dev)
 {
 	int ret = 0;
 	struct lpass_data *drvdata = dev_get_drvdata(dev);
@@ -173,7 +173,7 @@ static int sc7180_lpass_dev_resume(struct device *dev)
 	return ret;
 }
 
-static int sc7180_lpass_dev_suspend(struct device *dev)
+static int __maybe_unused sc7180_lpass_dev_suspend(struct device *dev)
 {
 	struct lpass_data *drvdata = dev_get_drvdata(dev);
 

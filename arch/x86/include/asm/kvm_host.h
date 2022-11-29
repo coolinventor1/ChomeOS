@@ -756,6 +756,13 @@ struct kvm_vcpu_arch {
 
 	u64 msr_kvm_poll_control;
 
+	struct {
+		bool enabled;
+		int is_boosted;
+		u64 msr_val;
+		struct gfn_to_hva_cache data;
+	} boosted;
+
 #ifdef CONFIG_KVM_HETEROGENEOUS_RT
 	struct {
 		bool enabled;

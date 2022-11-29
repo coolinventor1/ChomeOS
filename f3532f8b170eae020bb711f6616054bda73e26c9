@@ -87,6 +87,24 @@
       "parentUuid": "c291ce82_d2b2d2e6",
       "revId": "f3532f8b170eae020bb711f6616054bda73e26c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2988c41_7864a70c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-11-29T03:23:21Z",
+      "side": 1,
+      "message": "By author you mean the uprev owner or Arm?\nI\u0027ll backport the change to the private Mali repo, and this will be picked up accordingly in the next uprev cycle. I can also give Arm a heads-up to see if they want to merge this into their tree.\n\nBut either way we can first land it on the production kernel side.",
+      "parentUuid": "471f1874_79f50e15",
+      "revId": "f3532f8b170eae020bb711f6616054bda73e26c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

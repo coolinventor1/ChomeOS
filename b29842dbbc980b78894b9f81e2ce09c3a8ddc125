@@ -16,6 +16,23 @@
       "message": "I think we\u0027ll need a Cq-depend tag on this CL to make sure it only gets merged after the CL that disables THP on low memory devices is merged.",
       "revId": "b29842dbbc980b78894b9f81e2ce09c3a8ddc125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24170f86_e82f636c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-11-29T07:36:49Z",
+      "side": 1,
+      "message": "It would also be nice to have some benchmarks results to confirm that it really does improve performance.",
+      "revId": "b29842dbbc980b78894b9f81e2ce09c3a8ddc125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

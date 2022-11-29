@@ -16,6 +16,24 @@
       "message": "we need to move the vcpu out of any CPU cgroups. Not sure where the best place to do that is.",
       "revId": "48ddbb565ac86d30ce8679413b82cc80d6ae68af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5aeddcd_437b0c55",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8685,
+      "author": {
+        "id": 1533068
+      },
+      "writtenOn": "2022-11-29T18:16:42Z",
+      "side": 1,
+      "message": "We are hitting this line: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/upstream/kernel/sched/core.c;l\u003d7556\n\nSo we can either disable CONFIG_RT_GROUP_SCHED or set rt_runtime in the cgroup to -1.",
+      "parentUuid": "72f3afe6_ccd4c8c8",
+      "revId": "48ddbb565ac86d30ce8679413b82cc80d6ae68af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

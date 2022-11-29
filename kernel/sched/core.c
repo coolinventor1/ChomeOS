@@ -4693,6 +4693,9 @@ restart:
  *
  * WARNING: must be called with preemption disabled!
  */
+
+extern void kvm_unboost_me(void);
+
 static void __sched notrace __schedule(bool preempt)
 {
 	struct task_struct *prev, *next;
@@ -4782,6 +4785,12 @@ static void __sched notrace __schedule(bool preempt)
 	next = pick_next_task(rq, prev, &rf);
 	clear_tsk_need_resched(prev);
 	clear_preempt_need_resched();
+
+	if (!task_has_rt_policy(next))
+		kvm_unboost_me();
+	else
+		trace_printk("next %s %d keep boosted %d\n", next->comm,
+		    next->pid, next->policy);
 
 	trace_android_rvh_schedule(prev, next, rq);
 	if (likely(prev != next)) {

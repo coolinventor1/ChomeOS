@@ -28,7 +28,7 @@ static int ssm2602_i2c_probe(struct i2c_client *client,
 
 static const struct i2c_device_id ssm2602_i2c_id[] = {
 	{ "ssm2602", SSM2602 },
-	{ "ssm2603", SSM2602 },
+	{ "ssm2603", SSM2603 },
 	{ "ssm2604", SSM2604 },
 	{ }
 };

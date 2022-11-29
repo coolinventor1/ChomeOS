@@ -14,6 +14,7 @@
 #include <linux/delay.h>
 #include <linux/module.h>
 #include <linux/regmap.h>
+#include <linux/gpio/consumer.h>
 #include <linux/slab.h>
 
 #include <sound/pcm.h>
@@ -32,6 +33,8 @@ struct ssm2602_priv {
 
 	enum ssm2602_type type;
 	unsigned int clk_out_pwr;
+
+	struct gpio_desc *mute_gpiod;
 };
 
 /*
@@ -349,6 +352,10 @@ static int ssm2602_mute(struct snd_soc_dai *dai, int mute, int direction)
 	else
 		regmap_update_bits(ssm2602->regmap, SSM2602_APDIGI,
 				    APDIGI_ENABLE_DAC_MUTE, 0);
+
+	if (ssm2602->mute_gpiod)
+		gpiod_set_value_cansleep(ssm2602->mute_gpiod, mute);
+
 	return 0;
 }
 
@@ -600,6 +607,7 @@ static int ssm260x_component_probe(struct snd_soc_component *component)
 
 	switch (ssm2602->type) {
 	case SSM2602:
+	case SSM2603:
 		ret = ssm2602_component_probe(component);
 		break;
 	case SSM2604:
@@ -660,6 +668,12 @@ int ssm2602_probe(struct device *dev, enum ssm2602_type type,
 	dev_set_drvdata(dev, ssm2602);
 	ssm2602->type = type;
 	ssm2602->regmap = regmap;
+
+	if (type == SSM2603) {
+		ssm2602->mute_gpiod = devm_gpiod_get_optional(dev, "mute", GPIOD_OUT_LOW);
+		if (IS_ERR(ssm2602->mute_gpiod))
+			return PTR_ERR(ssm2602->mute_gpiod);
+	}
 
 	return devm_snd_soc_register_component(dev, &soc_component_dev_ssm2602,
 		&ssm2602_dai, 1);

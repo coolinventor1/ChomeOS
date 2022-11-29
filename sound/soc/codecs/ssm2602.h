@@ -20,6 +20,7 @@ struct device;
 
 enum ssm2602_type {
 	SSM2602,
+	SSM2603,
 	SSM2604,
 };
 

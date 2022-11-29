@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7659a4_ed9f37b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-11-29T19:00:14Z",
+      "side": 1,
+      "message": "same comment as crrev/c/4038508",
+      "range": {
+        "startLine": 26,
+        "startChar": 17,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "d6f5f70f2081061df6fd22692eee6c3c9855471b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

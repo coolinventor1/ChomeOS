@@ -591,6 +591,7 @@ static int mtee_probe(struct platform_device *pdev)
 	if (tzret != TZ_RESULT_SUCCESS) {
 		pr_warn("tz_client_init: TZ Failed %d\n", (int)tzret);
 		WARN_ON(tzret != TZ_RESULT_SUCCESS);
+		return -EINVAL;
 	}
 
 	ree_thread = kthread_run(ree_service, NULL, "ree_service");

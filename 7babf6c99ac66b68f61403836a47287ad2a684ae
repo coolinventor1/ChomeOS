@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6fa86d_f31a16fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2022-11-30T22:24:53Z",
+      "side": 1,
+      "message": "Sorry, that\u0027s not clear, what does that mean? Please describe how you\u0027ve tested the CL https://chromium.googlesource.com/chromiumos/docs/+/HEAD/contributing.md#describe-testing-performed",
+      "range": {
+        "startLine": 12,
+        "startChar": 30,
+        "endLine": 12,
+        "endChar": 60
+      },
+      "revId": "7babf6c99ac66b68f61403836a47287ad2a684ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a17147_c4abc23e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2022-11-30T22:24:53Z",
+      "side": 1,
+      "message": "When you address a review comment, can you mark it as resolved by checking the \"Resolved\" checkbox? Otherwise we don\u0027t get notifications and assume it has not been addressed. Thanks!",
+      "revId": "7babf6c99ac66b68f61403836a47287ad2a684ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

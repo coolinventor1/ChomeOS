@@ -670,7 +670,7 @@ static const char * const *get_all_clk_names(void)
 	"mmpll_d6_d2",
 	"mmpll_d7",
 	"mmpll_d9",
-	"tvdpll1_ck",
+	"tvdpll1",
 	"tvdpll1_d2",
 	"tvdpll1_d4",
 	"tvdpll1_d8",

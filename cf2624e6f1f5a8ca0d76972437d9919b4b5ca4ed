@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95dcd1f_50296eaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-11-30T21:57:19Z",
+      "side": 1,
+      "message": "I\u0027ll wait another few days to ensure\n(a) Chrome uprev happens (to include the decode_test change)\n(b) tests are stable on -kernelnext boards (where this CL is still present)\n\nBut getting out there for review now",
+      "revId": "cf2624e6f1f5a8ca0d76972437d9919b4b5ca4ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

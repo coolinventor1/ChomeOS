@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e484320f_18145c6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-11-30T16:54:46Z",
+      "side": 1,
+      "message": "The \u0027Fixes\u0027 tag is wrong of commit e8679db2970f is wrong, it fixes the sc7180 patch, not this one (sc7280).\n\nI expect this patch to need maybe_unused tags too.",
+      "revId": "9519ec503344a47b1fda9b33a3e8cb951d312bd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

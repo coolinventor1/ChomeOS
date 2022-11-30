@@ -783,6 +783,13 @@ int32_t cam_actuator_driver_cmd(struct cam_actuator_ctrl_t *a_ctrl,
 			goto release_mutex;
 		}
 
+		rc = cam_handle_validate(actuator_acq_dev.session_handle, actuator_acq_dev.session_handle, HDL_TYPE_SESSION);
+		if (rc) {
+			CAM_ERR(CAM_CORE, "Invalid session handle for context");
+			rc = -EINVAL;
+			goto release_mutex;
+		}
+
 		bridge_params.session_hdl = actuator_acq_dev.session_handle;
 		bridge_params.ops = &a_ctrl->bridge_intf.ops;
 		bridge_params.v4l2_sub_dev_flag = 0;

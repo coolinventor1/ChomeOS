@@ -296,4 +296,5 @@ const char *TZ_GetErrorString(int res)
 }
 EXPORT_SYMBOL(TZ_GetErrorString);
 
+MODULE_SOFTDEP("pre: optee");
 MODULE_LICENSE("GPL v2");

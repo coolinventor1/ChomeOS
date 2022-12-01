@@ -34,6 +34,24 @@
       "parentUuid": "38c28525_f8a1c582",
       "revId": "71c665ce3b57f7a213165f0ca8908bdbecac3cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0509578b_a4f3e29a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-12-01T04:48:08Z",
+      "side": 1,
+      "message": "But then that control would be specific to this driver, or would require an update of the spec itself, right? If we go that route we can just as well amend the spec, especially if we can do it in a backward-compatible way.\n\nBut the problem remains, even with this CL: if the initial DRC event has not been emitted, how can the host signal the end of drain as there are no CAPTURE buffers to carry that signal?",
+      "parentUuid": "7e199ac7_7ce19b75",
+      "revId": "71c665ce3b57f7a213165f0ca8908bdbecac3cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

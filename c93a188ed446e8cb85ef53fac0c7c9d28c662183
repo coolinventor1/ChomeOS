@@ -34,6 +34,24 @@
       "parentUuid": "359e1d3e_9386a9f7",
       "revId": "c93a188ed446e8cb85ef53fac0c7c9d28c662183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242bd77a_18c39a55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-12-01T16:17:09Z",
+      "side": 1,
+      "message": "Below series just pass the review. We are now working on backport and will update these CLs ASAP.\nhttps://patchwork.freedesktop.org/series/110720/",
+      "parentUuid": "3925badd_e062c7ce",
+      "revId": "c93a188ed446e8cb85ef53fac0c7c9d28c662183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

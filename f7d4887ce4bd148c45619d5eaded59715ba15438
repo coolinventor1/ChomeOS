@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac363a67_20543f3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-12-02T20:25:01Z",
+      "side": 1,
+      "message": "I am not sure I understand the reasoning for this change. It might be good to expand on the commit message a bit. (The current message explains what it is doing but not why.)\n\nThis also seems like it\u0027s encoding policy into the kernel that should really be controlled by the calling program. If the caller is applying `F_SEAL_EXEC`, that implies it is already aware of the new exec-sealing API, and it could add the write seals at the point where they are finished writing to the executable memfd. (Sealing exec in this case also doesn\u0027t seem all that useful, since it\u0027s not really a security issue if someone changes a memfd from exec to non-exec.)",
+      "revId": "f7d4887ce4bd148c45619d5eaded59715ba15438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

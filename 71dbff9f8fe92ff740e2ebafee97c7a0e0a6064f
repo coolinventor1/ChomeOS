@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e557ca7_9444c0be",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb-rev0-sku589824.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-12-02T06:33:05Z",
+      "side": 1,
+      "message": "sku589824",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "71dbff9f8fe92ff740e2ebafee97c7a0e0a6064f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

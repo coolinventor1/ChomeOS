@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b52bdc5_1d09e42b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2022-12-02T17:39:10Z",
+      "side": 1,
+      "message": "Joel has created a revert of this change because of some test failures:\n\nhttp://go/cl-c/4074265\n\nI\u0027d say please check with him before pulling this series into chromeos-5.10-arcvm",
+      "revId": "616709e222866a68a5406d3c3ddc0254ce5012e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

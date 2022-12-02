@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82d1b32_9fbd88aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-12-02T20:34:14Z",
+      "side": 1,
+      "message": "Apply to chromeos-5.4 directly without waiting for stable release.",
+      "revId": "1d2fd66b89a9b466aa86f80b8169dadd415dc728",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

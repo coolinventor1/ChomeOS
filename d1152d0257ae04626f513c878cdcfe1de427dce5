@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb005f48_bc108fcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2022-12-02T01:46:32Z",
+      "side": 1,
+      "message": "There is a still networking issue in testing, lets revert for the moment.",
+      "revId": "d1152d0257ae04626f513c878cdcfe1de427dce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

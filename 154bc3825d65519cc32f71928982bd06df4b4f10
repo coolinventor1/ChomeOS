@@ -46,6 +46,30 @@
       },
       "revId": "154bc3825d65519cc32f71928982bd06df4b4f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83da9d6c_8574a9be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-12-02T17:43:44Z",
+      "side": 1,
+      "message": "`FROMLIST` indicates it\u0027s been sent for review to be merged upstream, but hasn\u0027t landed anywhere yet. Was the patch \"abandoned\" from the mailing list (whatever that actually means in practice), so it won\u0027t be submitted?\n\nWhat we want to avoid is the original patch landing upstream, but this revert patch not landing upstream also. If the original patch is abandoned, then the revert is (obviously) unnecessary.\n\nI\u0027m not sure how that state could/would be indicated here, beyond stating it in the commit message.",
+      "parentUuid": "85236b71_23f36876",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "154bc3825d65519cc32f71928982bd06df4b4f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

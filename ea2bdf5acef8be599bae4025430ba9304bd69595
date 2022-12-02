@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c0e991_86e8ee65",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1479762
+      },
+      "writtenOn": "2022-12-02T23:05:39Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we allocate this buffer AFTER quering the `dout_size`? I.e. after calling `cros_ec_query_all` or inside it?\nI mean there is a re-allocation inside `cros_ec_query_all`, but what is the point of allocating it here then?",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 17
+      },
+      "revId": "ea2bdf5acef8be599bae4025430ba9304bd69595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

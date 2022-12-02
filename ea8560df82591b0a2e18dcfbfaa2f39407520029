@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "662dfbf0_55a4dcd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2022-12-02T06:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "915f80fb_372f9dc9",
+      "revId": "ea8560df82591b0a2e18dcfbfaa2f39407520029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "521926fb_50a13bd0",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-12-02T00:59:58Z",
       "side": 1,
       "message": "IIUC, the only non-T device is proto non-touch SKU. So I\u0027ll suggest that we create google,voltorb-rev0-sku589824 dts for that device instead of using unprovisioned sku-id.",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 48
+      },
+      "revId": "ea8560df82591b0a2e18dcfbfaa2f39407520029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7d077f_b1b5b5c5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb-rev0-sku2147483647.dts",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1503037
+      },
+      "writtenOn": "2022-12-02T06:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "521926fb_50a13bd0",
       "range": {
         "startLine": 11,
         "startChar": 35,

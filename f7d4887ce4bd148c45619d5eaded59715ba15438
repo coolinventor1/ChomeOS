@@ -34,6 +34,24 @@
       "tag": "mailMessageId\u003d\u003cCALmYWFue6Ru-rZFqTWrJuiBSNosKXDDSiySMwE5008Y2FCXepA@mail.gmail.com\u003e",
       "revId": "f7d4887ce4bd148c45619d5eaded59715ba15438",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e22e2f0c_ab4167cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2022-12-02T22:47:05Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll reply on the mailing list thread discussion.",
+      "parentUuid": "0706e84f_4c98b8e3",
+      "revId": "f7d4887ce4bd148c45619d5eaded59715ba15438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

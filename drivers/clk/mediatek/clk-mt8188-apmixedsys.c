@@ -108,7 +108,7 @@ static int clk_mt8188_apmixed_probe(struct platform_device *pdev)
 	if (r)
 		goto free_apmixed_data;
 
-	r = mtk_clk_register_gates(node, apmixed_clks, ARRAY_SIZE(apmixed_clks), clk_data);
+	r = mtk_clk_register_gates_with_dev(node, apmixed_clks, ARRAY_SIZE(apmixed_clks), clk_data, NULL);
 	if (r)
 		goto unregister_plls;
 

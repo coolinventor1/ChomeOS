@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abfc00a8_36b42716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-12-04T01:47:05Z",
+      "side": 1,
+      "message": "Hi Benson, PTAL. Thanks",
+      "revId": "3ce9e348297a7cbe2e6e8bbc80bb19ac6b061bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

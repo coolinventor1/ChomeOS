@@ -52,6 +52,24 @@
       "parentUuid": "7e199ac7_7ce19b75",
       "revId": "71c665ce3b57f7a213165f0ca8908bdbecac3cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac230c1_8986bdf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2022-12-05T07:30:44Z",
+      "side": 1,
+      "message": "You are right. I already started looking into ways of how to recognize that draining is done. I am thinking of either relaying on the return of all input buffer or `V4L2_EVENT_EOS`. But I am not sure about either approaches. However the issue remains. Could you PTAL at b/230794283#comment26 for more context on the problem and share your thoughts on this?",
+      "parentUuid": "0509578b_a4f3e29a",
+      "revId": "71c665ce3b57f7a213165f0ca8908bdbecac3cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

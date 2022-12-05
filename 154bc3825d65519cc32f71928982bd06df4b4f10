@@ -70,6 +70,30 @@
       },
       "revId": "154bc3825d65519cc32f71928982bd06df4b4f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b98a904_af0e83de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1433142
+      },
+      "writtenOn": "2022-12-05T07:05:26Z",
+      "side": 1,
+      "message": "Initially it was sent to upstream and then we cherry-picked to Chromium. It was still in process so I marked it as a FROMLIST patch. But with the SDMA timeout fix now available in firmware we don\u0027t need this kernel change. \n\nUpstream patch was still under review and not merged. It has been marked abandon. So no need to push a revert patch in upstream.\n\nBut in chromium it was merged. So we need to revert this kernel patch. \n\nI hope that clarifies.",
+      "parentUuid": "83da9d6c_8574a9be",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "154bc3825d65519cc32f71928982bd06df4b4f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

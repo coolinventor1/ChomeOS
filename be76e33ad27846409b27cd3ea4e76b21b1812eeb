@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deeb48cf_a999b5a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2022-12-05T04:38:23Z",
+      "side": 1,
+      "message": "I guess for the commit message: s/emerge/emergency ?",
+      "revId": "be76e33ad27846409b27cd3ea4e76b21b1812eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

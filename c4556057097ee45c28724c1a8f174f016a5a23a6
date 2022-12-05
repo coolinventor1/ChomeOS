@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db15717_0335d302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Most issues so far are trivial formatting ones. Once those are cleared, it will be easier for me to look more closely at other issues.",
+      "revId": "c4556057097ee45c28724c1a8f174f016a5a23a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d4fa3e_5094ce6b",
+        "filename": "drivers/gpu/drm/i915/gem/selftests/i915_gem_context.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Make the newlines here consistent with the upstream patch.",
+      "range": {
+        "startLine": 1563,
+        "startChar": 15,
+        "endLine": 1563,
+        "endChar": 28
+      },
+      "revId": "c4556057097ee45c28724c1a8f174f016a5a23a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192423e7_a9be1b4f",
+        "filename": "drivers/gpu/drm/i915/gem/selftests/i915_gem_context.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Make the newlines consistent with the upstream patch.",
+      "range": {
+        "startLine": 1704,
+        "startChar": 15,
+        "endLine": 1704,
+        "endChar": 28
+      },
+      "revId": "c4556057097ee45c28724c1a8f174f016a5a23a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e35735_6cfef568",
+        "filename": "drivers/gpu/drm/i915/gt/selftest_engine_cs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Move 8 back to previous line",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 9
+      },
+      "revId": "c4556057097ee45c28724c1a8f174f016a5a23a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61dded2_fe58302e",
+        "filename": "drivers/gpu/drm/i915/gt/selftest_engine_cs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Move 8 back to previous line",
+      "range": {
+        "startLine": 309,
+        "startChar": 8,
+        "endLine": 309,
+        "endChar": 9
+      },
+      "revId": "c4556057097ee45c28724c1a8f174f016a5a23a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b66cb81_bba385bc",
+        "filename": "drivers/gpu/drm/i915/gt/selftest_hangcheck.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Remove parentheses",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "c4556057097ee45c28724c1a8f174f016a5a23a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77deea3f_a9042471",
+        "filename": "drivers/gpu/drm/i915/gt/selftest_hangcheck.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Collapse to one line.",
+      "range": {
+        "startLine": 252,
+        "startChar": 19,
+        "endLine": 252,
+        "endChar": 32
+      },
+      "revId": "c4556057097ee45c28724c1a8f174f016a5a23a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d97425_d66e9e52",
+        "filename": "drivers/gpu/drm/i915/gt/selftest_workarounds.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Collapse this to one line, as with the upstream change.",
+      "range": {
+        "startLine": 647,
+        "startChar": 9,
+        "endLine": 647,
+        "endChar": 24
+      },
+      "revId": "c4556057097ee45c28724c1a8f174f016a5a23a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ae9d50_2807f516",
+        "filename": "drivers/gpu/drm/i915/i915_debugfs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Nit: Collapse these to one line, like they are upstream.",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 171,
+        "endChar": 21
+      },
+      "revId": "c4556057097ee45c28724c1a8f174f016a5a23a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7045a5d_a116e4da",
+        "filename": "drivers/gpu/drm/i915/i915_vma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Nit: Remove the parentheses around this whole expression (not present upstream).",
+      "range": {
+        "startLine": 578,
+        "startChar": 13,
+        "endLine": 578,
+        "endChar": 29
+      },
+      "revId": "c4556057097ee45c28724c1a8f174f016a5a23a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

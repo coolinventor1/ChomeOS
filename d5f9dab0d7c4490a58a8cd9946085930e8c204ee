@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1a65874_417c5bad",
+        "filename": "drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Issue still unresolved",
+      "parentUuid": "605ec121_01022d13",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 58
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c838b3ad_59e9cc82",
         "filename": "drivers/gpu/drm/i915/i915_vma.h",
         "patchSetId": 1
@@ -107,6 +131,30 @@
       "writtenOn": "2022-11-09T20:11:05Z",
       "side": 1,
       "message": "Changes in this file are missing the comments from the upstream change.\n\nAlso looks like the __i915_vma_size function was dropped for some reason?",
+      "range": {
+        "startLine": 121,
+        "startChar": 18,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2886fd66_0dbd3a7d",
+        "filename": "drivers/gpu/drm/i915/i915_vma.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Same comments.",
+      "parentUuid": "c838b3ad_59e9cc82",
       "range": {
         "startLine": 121,
         "startChar": 18,
@@ -142,6 +190,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5e3508e_d5dc7041",
+        "filename": "drivers/gpu/drm/i915/selftests/i915_gem_gtt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Same comment. Please explain where these changes came from.",
+      "parentUuid": "a692c04d_73de379b",
+      "range": {
+        "startLine": 248,
+        "startChar": 11,
+        "endLine": 248,
+        "endChar": 36
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3891923c_4fbcb54f",
         "filename": "drivers/gpu/drm/i915/selftests/igt_spinner.c",
         "patchSetId": 1
@@ -153,6 +225,30 @@
       "writtenOn": "2022-11-09T20:11:05Z",
       "side": 1,
       "message": "Please revert formatting changes which aren\u0027t in the FROMLIST patch.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 0
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398aeb4e_f29a7901",
+        "filename": "drivers/gpu/drm/i915/selftests/igt_spinner.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 1,
+      "message": "Same issue",
+      "parentUuid": "3891923c_4fbcb54f",
       "range": {
         "startLine": 221,
         "startChar": 0,

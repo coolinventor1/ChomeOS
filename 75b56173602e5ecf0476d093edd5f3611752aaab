@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e835ce8_4ee84f0d",
+        "filename": "drivers/gpu/drm/i915/gt/selftest_workarounds.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-05T17:50:28Z",
+      "side": 0,
+      "message": "Restore this line, to be consistent with the upstream change. (If there is some other change to remove the unused variable, that change should be backported separately.)",
+      "range": {
+        "startLine": 525,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 33
+      },
+      "revId": "75b56173602e5ecf0476d093edd5f3611752aaab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

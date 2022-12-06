@@ -88,6 +88,24 @@
       "parentUuid": "3ac230c1_8986bdf9",
       "revId": "71c665ce3b57f7a213165f0ca8908bdbecac3cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b99360_c2c48d2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2022-12-06T09:05:13Z",
+      "side": 1,
+      "message": "You are right and I saw a very that logic here: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform/drm-tests/v4l2_stateful_decoder.c. I think this might actually the best and only solution to this. I hope I won\u0027t break too many things with that... 😊",
+      "parentUuid": "cb2bcdde_fd5aa245",
+      "revId": "71c665ce3b57f7a213165f0ca8908bdbecac3cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

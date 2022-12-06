@@ -8,6 +8,7 @@
  *         Chun-Chia Chiu <chun-chia.chiu@mediatek.com>
  */
 
+#include <linux/bitfield.h>
 #include <linux/delay.h>
 #include <linux/regmap.h>
 #include "mt8188-afe-clk.h"

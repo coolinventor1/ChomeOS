@@ -37,7 +37,7 @@ struct afe_gate {
 
 #define GATE_AFE(_id, _name, _parent, _reg, _bit)		\
 	GATE_AFE_FLAGS(_id, _name, _parent, _reg, _bit,		\
-		       CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED, CLK_GATE_SET_TO_DISABLE)
+		       CLK_SET_RATE_PARENT, CLK_GATE_SET_TO_DISABLE)
 
 #define GATE_AUD0(_id, _name, _parent, _bit)			\
 	GATE_AFE(_id, _name, _parent, AUDIO_TOP_CON0, _bit)

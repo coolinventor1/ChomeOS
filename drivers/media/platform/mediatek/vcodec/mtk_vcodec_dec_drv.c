@@ -148,6 +148,9 @@ static int fops_vcodec_open(struct file *file)
 	if (!ctx)
 		return -ENOMEM;
 
+	ctx->is_10bit = true;
+	mtk_v4l2_debug(0, "default is 10bit flow \n");
+
 	mutex_lock(&dev->dev_mutex);
 	ctx->id = dev->id_counter++;
 	v4l2_fh_init(&ctx->fh, video_devdata(file));

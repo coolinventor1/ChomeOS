@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b113d7_6683594a",
+        "filename": "drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-12-06T06:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1a65874_417c5bad",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 58
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c838b3ad_59e9cc82",
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "Same comments.",
       "parentUuid": "c838b3ad_59e9cc82",
+      "range": {
+        "startLine": 121,
+        "startChar": 18,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "937e36cf_3791117a",
+        "filename": "drivers/gpu/drm/i915/i915_vma.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-12-06T06:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2886fd66_0dbd3a7d",
       "range": {
         "startLine": 121,
         "startChar": 18,
@@ -214,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33b1bcbf_0c840b9b",
+        "filename": "drivers/gpu/drm/i915/selftests/i915_gem_gtt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-12-06T06:39:15Z",
+      "side": 1,
+      "message": "These changes were based on origin patch from Chris Wilson. https://patchwork.freedesktop.org/patch/420645/?series\u003d87013\u0026rev\u003d1",
+      "parentUuid": "e5e3508e_d5dc7041",
+      "range": {
+        "startLine": 248,
+        "startChar": 11,
+        "endLine": 248,
+        "endChar": 36
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3891923c_4fbcb54f",
         "filename": "drivers/gpu/drm/i915/selftests/igt_spinner.c",
         "patchSetId": 1
@@ -249,6 +321,30 @@
       "side": 1,
       "message": "Same issue",
       "parentUuid": "3891923c_4fbcb54f",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 0
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c09978_9065ac5b",
+        "filename": "drivers/gpu/drm/i915/selftests/igt_spinner.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-12-06T06:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398aeb4e_f29a7901",
       "range": {
         "startLine": 221,
         "startChar": 0,

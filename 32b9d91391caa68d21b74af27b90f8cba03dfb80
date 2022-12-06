@@ -580,6 +580,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7668e877_bfe17c47",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam.h",
+        "patchSetId": 89
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1384774
+      },
+      "writtenOn": "2022-12-06T01:37:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef788dd_5b9f1e8b",
+      "range": {
+        "startLine": 537,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 1
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd0d8cfa_e46ad5f8",

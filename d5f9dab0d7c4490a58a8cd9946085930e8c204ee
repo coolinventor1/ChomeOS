@@ -310,6 +310,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "238fef58_c91abefc",
+        "filename": "drivers/gpu/drm/i915/selftests/i915_gem_gtt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1561998
+      },
+      "writtenOn": "2022-12-06T10:34:42Z",
+      "side": 1,
+      "message": "Hi Drew... yes... there have been many versions of this patch going around over the last year. This change is indeed not necessary. I think none of the changes in this selftest file are actually needed.\n\nThanks!",
+      "parentUuid": "9396e51f_aa87d869",
+      "range": {
+        "startLine": 248,
+        "startChar": 11,
+        "endLine": 248,
+        "endChar": 36
+      },
+      "revId": "d5f9dab0d7c4490a58a8cd9946085930e8c204ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3891923c_4fbcb54f",
         "filename": "drivers/gpu/drm/i915/selftests/igt_spinner.c",
         "patchSetId": 1

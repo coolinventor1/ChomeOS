@@ -8,6 +8,7 @@
  *         Chun-Chia Chiu <chun-chia.chiu@mediatek.com>
  */
 
+#include <linux/bitfield.h>
 #include <linux/pm_runtime.h>
 #include <linux/regmap.h>
 #include <sound/pcm_params.h>
@@ -272,6 +273,118 @@ static int get_etdm_cowork_master_id(struct snd_soc_dai *dai)
 		dai_id = dai->id;
 
 	return dai_id;
+}
+
+static int mtk_dai_etdm_get_cg_id_by_dai_id(int dai_id)
+{
+	int cg_id = -1;
+
+	switch (dai_id) {
+	case MT8188_AFE_IO_DPTX:
+		cg_id = MT8188_CLK_AUD_HDMI_OUT;
+		break;
+	case MT8188_AFE_IO_ETDM1_IN:
+		cg_id = MT8188_CLK_AUD_TDM_IN;
+		break;
+	case MT8188_AFE_IO_ETDM2_IN:
+		cg_id = MT8188_CLK_AUD_I2SIN;
+		break;
+	case MT8188_AFE_IO_ETDM1_OUT:
+		cg_id = MT8188_CLK_AUD_TDM_OUT;
+		break;
+	case MT8188_AFE_IO_ETDM2_OUT:
+		cg_id = MT8188_CLK_AUD_I2S_OUT;
+		break;
+	case MT8188_AFE_IO_ETDM3_OUT:
+		cg_id = MT8188_CLK_AUD_HDMI_OUT;
+		break;
+	default:
+		break;
+	}
+
+	return cg_id;
+}
+
+static int mtk_dai_etdm_get_clk_id_by_dai_id(int dai_id)
+{
+	int clk_id = -1;
+
+	switch (dai_id) {
+	case MT8188_AFE_IO_DPTX:
+		clk_id = MT8188_CLK_TOP_DPTX_M_SEL;
+		break;
+	case MT8188_AFE_IO_ETDM1_IN:
+		clk_id = MT8188_CLK_TOP_I2SI1_M_SEL;
+		break;
+	case MT8188_AFE_IO_ETDM2_IN:
+		clk_id = MT8188_CLK_TOP_I2SI2_M_SEL;
+		break;
+	case MT8188_AFE_IO_ETDM1_OUT:
+		clk_id = MT8188_CLK_TOP_I2SO1_M_SEL;
+		break;
+	case MT8188_AFE_IO_ETDM2_OUT:
+		clk_id = MT8188_CLK_TOP_I2SO2_M_SEL;
+		break;
+	case MT8188_AFE_IO_ETDM3_OUT:
+	default:
+		break;
+	}
+
+	return clk_id;
+}
+
+static int mtk_dai_etdm_get_clkdiv_id_by_dai_id(int dai_id)
+{
+	int clk_id = -1;
+
+	switch (dai_id) {
+	case MT8188_AFE_IO_DPTX:
+		clk_id = MT8188_CLK_TOP_APLL12_DIV9;
+		break;
+	case MT8188_AFE_IO_ETDM1_IN:
+		clk_id = MT8188_CLK_TOP_APLL12_DIV0;
+		break;
+	case MT8188_AFE_IO_ETDM2_IN:
+		clk_id = MT8188_CLK_TOP_APLL12_DIV1;
+		break;
+	case MT8188_AFE_IO_ETDM1_OUT:
+		clk_id = MT8188_CLK_TOP_APLL12_DIV2;
+		break;
+	case MT8188_AFE_IO_ETDM2_OUT:
+		clk_id = MT8188_CLK_TOP_APLL12_DIV3;
+		break;
+	case MT8188_AFE_IO_ETDM3_OUT:
+	default:
+		break;
+	}
+
+	return clk_id;
+}
+
+static int mtk_dai_etdm_enable_mclk(struct mtk_base_afe *afe, int dai_id)
+{
+	struct mt8188_afe_private *afe_priv = afe->platform_priv;
+	int clkdiv_id = mtk_dai_etdm_get_clkdiv_id_by_dai_id(dai_id);
+
+	if (clkdiv_id < 0)
+		return -EINVAL;
+
+	mt8188_afe_enable_clk(afe, afe_priv->clk[clkdiv_id]);
+
+	return 0;
+}
+
+static int mtk_dai_etdm_disable_mclk(struct mtk_base_afe *afe, int dai_id)
+{
+	struct mt8188_afe_private *afe_priv = afe->platform_priv;
+	int clkdiv_id = mtk_dai_etdm_get_clkdiv_id_by_dai_id(dai_id);
+
+	if (clkdiv_id < 0)
+		return -EINVAL;
+
+	mt8188_afe_disable_clk(afe, afe_priv->clk[clkdiv_id]);
+
+	return 0;
 }
 
 static const struct snd_kcontrol_new mtk_dai_etdm_o048_mix[] = {
@@ -822,76 +935,76 @@ static const struct snd_soc_dapm_widget mtk_dai_etdm_widgets[] = {
 };
 
 static const struct snd_soc_dapm_route mtk_dai_etdm_routes[] = {
-	{"I012", NULL, "ETDM2 Capture"},
-	{"I013", NULL, "ETDM2 Capture"},
-	{"I014", NULL, "ETDM2 Capture"},
-	{"I015", NULL, "ETDM2 Capture"},
-	{"I016", NULL, "ETDM2 Capture"},
-	{"I017", NULL, "ETDM2 Capture"},
-	{"I018", NULL, "ETDM2 Capture"},
-	{"I019", NULL, "ETDM2 Capture"},
-	{"I188", NULL, "ETDM2 Capture"},
-	{"I189", NULL, "ETDM2 Capture"},
-	{"I190", NULL, "ETDM2 Capture"},
-	{"I191", NULL, "ETDM2 Capture"},
-	{"I192", NULL, "ETDM2 Capture"},
-	{"I193", NULL, "ETDM2 Capture"},
-	{"I194", NULL, "ETDM2 Capture"},
-	{"I195", NULL, "ETDM2 Capture"},
+	{"I012", NULL, "ETDM2_IN"},
+	{"I013", NULL, "ETDM2_IN"},
+	{"I014", NULL, "ETDM2_IN"},
+	{"I015", NULL, "ETDM2_IN"},
+	{"I016", NULL, "ETDM2_IN"},
+	{"I017", NULL, "ETDM2_IN"},
+	{"I018", NULL, "ETDM2_IN"},
+	{"I019", NULL, "ETDM2_IN"},
+	{"I188", NULL, "ETDM2_IN"},
+	{"I189", NULL, "ETDM2_IN"},
+	{"I190", NULL, "ETDM2_IN"},
+	{"I191", NULL, "ETDM2_IN"},
+	{"I192", NULL, "ETDM2_IN"},
+	{"I193", NULL, "ETDM2_IN"},
+	{"I194", NULL, "ETDM2_IN"},
+	{"I195", NULL, "ETDM2_IN"},
 
-	{"I072", NULL, "ETDM1 Capture"},
-	{"I073", NULL, "ETDM1 Capture"},
-	{"I074", NULL, "ETDM1 Capture"},
-	{"I075", NULL, "ETDM1 Capture"},
-	{"I076", NULL, "ETDM1 Capture"},
-	{"I077", NULL, "ETDM1 Capture"},
-	{"I078", NULL, "ETDM1 Capture"},
-	{"I079", NULL, "ETDM1 Capture"},
-	{"I080", NULL, "ETDM1 Capture"},
-	{"I081", NULL, "ETDM1 Capture"},
-	{"I082", NULL, "ETDM1 Capture"},
-	{"I083", NULL, "ETDM1 Capture"},
-	{"I084", NULL, "ETDM1 Capture"},
-	{"I085", NULL, "ETDM1 Capture"},
-	{"I086", NULL, "ETDM1 Capture"},
-	{"I087", NULL, "ETDM1 Capture"},
+	{"I072", NULL, "ETDM1_IN"},
+	{"I073", NULL, "ETDM1_IN"},
+	{"I074", NULL, "ETDM1_IN"},
+	{"I075", NULL, "ETDM1_IN"},
+	{"I076", NULL, "ETDM1_IN"},
+	{"I077", NULL, "ETDM1_IN"},
+	{"I078", NULL, "ETDM1_IN"},
+	{"I079", NULL, "ETDM1_IN"},
+	{"I080", NULL, "ETDM1_IN"},
+	{"I081", NULL, "ETDM1_IN"},
+	{"I082", NULL, "ETDM1_IN"},
+	{"I083", NULL, "ETDM1_IN"},
+	{"I084", NULL, "ETDM1_IN"},
+	{"I085", NULL, "ETDM1_IN"},
+	{"I086", NULL, "ETDM1_IN"},
+	{"I087", NULL, "ETDM1_IN"},
 
-	{"UL8", NULL, "ETDM1 Capture"},
-	{"UL3", NULL, "ETDM2 Capture"},
+	{"UL8", NULL, "ETDM1_IN"},
+	{"UL3", NULL, "ETDM2_IN"},
 
-	{"ETDM2 Playback", NULL, "O048"},
-	{"ETDM2 Playback", NULL, "O049"},
-	{"ETDM2 Playback", NULL, "O050"},
-	{"ETDM2 Playback", NULL, "O051"},
-	{"ETDM2 Playback", NULL, "O052"},
-	{"ETDM2 Playback", NULL, "O053"},
-	{"ETDM2 Playback", NULL, "O054"},
-	{"ETDM2 Playback", NULL, "O055"},
-	{"ETDM2 Playback", NULL, "O056"},
-	{"ETDM2 Playback", NULL, "O057"},
-	{"ETDM2 Playback", NULL, "O058"},
-	{"ETDM2 Playback", NULL, "O059"},
-	{"ETDM2 Playback", NULL, "O060"},
-	{"ETDM2 Playback", NULL, "O061"},
-	{"ETDM2 Playback", NULL, "O062"},
-	{"ETDM2 Playback", NULL, "O063"},
+	{"ETDM2_OUT", NULL, "O048"},
+	{"ETDM2_OUT", NULL, "O049"},
+	{"ETDM2_OUT", NULL, "O050"},
+	{"ETDM2_OUT", NULL, "O051"},
+	{"ETDM2_OUT", NULL, "O052"},
+	{"ETDM2_OUT", NULL, "O053"},
+	{"ETDM2_OUT", NULL, "O054"},
+	{"ETDM2_OUT", NULL, "O055"},
+	{"ETDM2_OUT", NULL, "O056"},
+	{"ETDM2_OUT", NULL, "O057"},
+	{"ETDM2_OUT", NULL, "O058"},
+	{"ETDM2_OUT", NULL, "O059"},
+	{"ETDM2_OUT", NULL, "O060"},
+	{"ETDM2_OUT", NULL, "O061"},
+	{"ETDM2_OUT", NULL, "O062"},
+	{"ETDM2_OUT", NULL, "O063"},
 
-	{"ETDM1 Playback", NULL, "O072"},
-	{"ETDM1 Playback", NULL, "O073"},
-	{"ETDM1 Playback", NULL, "O074"},
-	{"ETDM1 Playback", NULL, "O075"},
-	{"ETDM1 Playback", NULL, "O076"},
-	{"ETDM1 Playback", NULL, "O077"},
-	{"ETDM1 Playback", NULL, "O078"},
-	{"ETDM1 Playback", NULL, "O079"},
-	{"ETDM1 Playback", NULL, "O080"},
-	{"ETDM1 Playback", NULL, "O081"},
-	{"ETDM1 Playback", NULL, "O082"},
-	{"ETDM1 Playback", NULL, "O083"},
-	{"ETDM1 Playback", NULL, "O084"},
-	{"ETDM1 Playback", NULL, "O085"},
-	{"ETDM1 Playback", NULL, "O086"},
-	{"ETDM1 Playback", NULL, "O087"},
+	{"ETDM1_OUT", NULL, "O072"},
+	{"ETDM1_OUT", NULL, "O073"},
+	{"ETDM1_OUT", NULL, "O074"},
+	{"ETDM1_OUT", NULL, "O075"},
+	{"ETDM1_OUT", NULL, "O076"},
+	{"ETDM1_OUT", NULL, "O077"},
+	{"ETDM1_OUT", NULL, "O078"},
+	{"ETDM1_OUT", NULL, "O079"},
+	{"ETDM1_OUT", NULL, "O080"},
+	{"ETDM1_OUT", NULL, "O081"},
+	{"ETDM1_OUT", NULL, "O082"},
+	{"ETDM1_OUT", NULL, "O083"},
+	{"ETDM1_OUT", NULL, "O084"},
+	{"ETDM1_OUT", NULL, "O085"},
+	{"ETDM1_OUT", NULL, "O086"},
+	{"ETDM1_OUT", NULL, "O087"},
 
 	{"O048", "I020 Switch", "I020"},
 	{"O049", "I021 Switch", "I021"},
@@ -1063,15 +1176,15 @@ static const struct snd_soc_dapm_route mtk_dai_etdm_routes[] = {
 	{"DPTX_OUT_MUX", "Connect", "HDMI_CH6_MUX"},
 	{"DPTX_OUT_MUX", "Connect", "HDMI_CH7_MUX"},
 
-	{"ETDM3 Playback", NULL, "HDMI_OUT_MUX"},
-	{"DPTX Playback", NULL, "DPTX_OUT_MUX"},
+	{"ETDM3_OUT", NULL, "HDMI_OUT_MUX"},
+	{"DPTX", NULL, "DPTX_OUT_MUX"},
 
-	{"ETDM_OUTPUT", NULL, "DPTX Playback"},
-	{"ETDM_OUTPUT", NULL, "ETDM1 Playback"},
-	{"ETDM_OUTPUT", NULL, "ETDM2 Playback"},
-	{"ETDM_OUTPUT", NULL, "ETDM3 Playback"},
-	{"ETDM1 Capture", NULL, "ETDM_INPUT"},
-	{"ETDM2 Capture", NULL, "ETDM_INPUT"},
+	{"ETDM_OUTPUT", NULL, "DPTX"},
+	{"ETDM_OUTPUT", NULL, "ETDM1_OUT"},
+	{"ETDM_OUTPUT", NULL, "ETDM2_OUT"},
+	{"ETDM_OUTPUT", NULL, "ETDM3_OUT"},
+	{"ETDM1_IN", NULL, "ETDM_INPUT"},
+	{"ETDM2_IN", NULL, "ETDM_INPUT"},
 };
 
 static int mt8188_afe_enable_etdm(struct mtk_base_afe *afe, int dai_id)
@@ -1314,118 +1427,6 @@ static int mt8188_etdm_sync_mode_configure(struct mtk_base_afe *afe, int dai_id)
 		mt8188_etdm_sync_mode_slv(afe, dai_id);
 	else
 		mt8188_etdm_sync_mode_mst(afe, dai_id);
-
-	return 0;
-}
-
-static int mtk_dai_etdm_get_cg_id_by_dai_id(int dai_id)
-{
-	int cg_id = -1;
-
-	switch (dai_id) {
-	case MT8188_AFE_IO_DPTX:
-		cg_id = MT8188_CLK_AUD_HDMI_OUT;
-		break;
-	case MT8188_AFE_IO_ETDM1_IN:
-		cg_id = MT8188_CLK_AUD_TDM_IN;
-		break;
-	case MT8188_AFE_IO_ETDM2_IN:
-		cg_id = MT8188_CLK_AUD_I2SIN;
-		break;
-	case MT8188_AFE_IO_ETDM1_OUT:
-		cg_id = MT8188_CLK_AUD_TDM_OUT;
-		break;
-	case MT8188_AFE_IO_ETDM2_OUT:
-		cg_id = MT8188_CLK_AUD_I2S_OUT;
-		break;
-	case MT8188_AFE_IO_ETDM3_OUT:
-		cg_id = MT8188_CLK_AUD_HDMI_OUT;
-		break;
-	default:
-		break;
-	}
-
-	return cg_id;
-}
-
-static int mtk_dai_etdm_get_clk_id_by_dai_id(int dai_id)
-{
-	int clk_id = -1;
-
-	switch (dai_id) {
-	case MT8188_AFE_IO_DPTX:
-		clk_id = MT8188_CLK_TOP_DPTX_M_SEL;
-		break;
-	case MT8188_AFE_IO_ETDM1_IN:
-		clk_id = MT8188_CLK_TOP_I2SI1_M_SEL;
-		break;
-	case MT8188_AFE_IO_ETDM2_IN:
-		clk_id = MT8188_CLK_TOP_I2SI2_M_SEL;
-		break;
-	case MT8188_AFE_IO_ETDM1_OUT:
-		clk_id = MT8188_CLK_TOP_I2SO1_M_SEL;
-		break;
-	case MT8188_AFE_IO_ETDM2_OUT:
-		clk_id = MT8188_CLK_TOP_I2SO2_M_SEL;
-		break;
-	case MT8188_AFE_IO_ETDM3_OUT:
-	default:
-		break;
-	}
-
-	return clk_id;
-}
-
-static int mtk_dai_etdm_get_clkdiv_id_by_dai_id(int dai_id)
-{
-	int clk_id = -1;
-
-	switch (dai_id) {
-	case MT8188_AFE_IO_DPTX:
-		clk_id = MT8188_CLK_TOP_APLL12_DIV9;
-		break;
-	case MT8188_AFE_IO_ETDM1_IN:
-		clk_id = MT8188_CLK_TOP_APLL12_DIV0;
-		break;
-	case MT8188_AFE_IO_ETDM2_IN:
-		clk_id = MT8188_CLK_TOP_APLL12_DIV1;
-		break;
-	case MT8188_AFE_IO_ETDM1_OUT:
-		clk_id = MT8188_CLK_TOP_APLL12_DIV2;
-		break;
-	case MT8188_AFE_IO_ETDM2_OUT:
-		clk_id = MT8188_CLK_TOP_APLL12_DIV3;
-		break;
-	case MT8188_AFE_IO_ETDM3_OUT:
-	default:
-		break;
-	}
-
-	return clk_id;
-}
-
-static int mtk_dai_etdm_enable_mclk(struct mtk_base_afe *afe, int dai_id)
-{
-	struct mt8188_afe_private *afe_priv = afe->platform_priv;
-	int clkdiv_id = mtk_dai_etdm_get_clkdiv_id_by_dai_id(dai_id);
-
-	if (clkdiv_id < 0)
-		return -EINVAL;
-
-	mt8188_afe_enable_clk(afe, afe_priv->clk[clkdiv_id]);
-
-	return 0;
-}
-
-static int mtk_dai_etdm_disable_mclk(struct mtk_base_afe *afe, int dai_id)
-{
-	struct mt8188_afe_private *afe_priv = afe->platform_priv;
-	int clkdiv_id = mtk_dai_etdm_get_clkdiv_id_by_dai_id(dai_id);
-
-	if (clkdiv_id < 0)
-		return -EINVAL;
-
-	mt8188_afe_disable_clk(afe, afe_priv->clk[clkdiv_id]);
 
 	return 0;
 }
@@ -2347,7 +2348,7 @@ static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
 		.name = "DPTX",
 		.id = MT8188_AFE_IO_DPTX,
 		.playback = {
-			.stream_name = "DPTX Playback",
+			.stream_name = "DPTX",
 			.channels_min = 1,
 			.channels_max = 8,
 			.rates = MTK_ETDM_RATES,
@@ -2359,7 +2360,7 @@ static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
 		.name = "ETDM1_IN",
 		.id = MT8188_AFE_IO_ETDM1_IN,
 		.capture = {
-			.stream_name = "ETDM1 Capture",
+			.stream_name = "ETDM1_IN",
 			.channels_min = 1,
 			.channels_max = 16,
 			.rates = MTK_ETDM_RATES,
@@ -2372,7 +2373,7 @@ static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
 		.name = "ETDM2_IN",
 		.id = MT8188_AFE_IO_ETDM2_IN,
 		.capture = {
-			.stream_name = "ETDM2 Capture",
+			.stream_name = "ETDM2_IN",
 			.channels_min = 1,
 			.channels_max = 16,
 			.rates = MTK_ETDM_RATES,
@@ -2385,7 +2386,7 @@ static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
 		.name = "ETDM1_OUT",
 		.id = MT8188_AFE_IO_ETDM1_OUT,
 		.playback = {
-			.stream_name = "ETDM1 Playback",
+			.stream_name = "ETDM1_OUT",
 			.channels_min = 1,
 			.channels_max = 16,
 			.rates = MTK_ETDM_RATES,
@@ -2398,7 +2399,7 @@ static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
 		.name = "ETDM2_OUT",
 		.id = MT8188_AFE_IO_ETDM2_OUT,
 		.playback = {
-			.stream_name = "ETDM2 Playback",
+			.stream_name = "ETDM2_OUT",
 			.channels_min = 1,
 			.channels_max = 16,
 			.rates = MTK_ETDM_RATES,
@@ -2411,7 +2412,7 @@ static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
 		.name = "ETDM3_OUT",
 		.id = MT8188_AFE_IO_ETDM3_OUT,
 		.playback = {
-			.stream_name = "ETDM3 Playback",
+			.stream_name = "ETDM3_OUT",
 			.channels_min = 1,
 			.channels_max = 8,
 			.rates = MTK_ETDM_RATES,

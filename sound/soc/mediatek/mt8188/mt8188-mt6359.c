@@ -783,11 +783,12 @@ static struct mt8188_card_data mt8188_evb_card = {
 
 static const struct of_device_id mt8188_mt6359_dt_match[] = {
 	{
-		.compatible = "mediatek,mt8188_mt6359_evb",
+		.compatible = "mediatek,mt8188-mt6359-evb",
 		.data = &mt8188_evb_card,
 	},
 	{},
 };
+MODULE_DEVICE_TABLE(of, mt8188_mt6359_dt_match);
 
 static struct platform_driver mt8188_mt6359_driver = {
 	.driver = {
@@ -805,4 +806,3 @@ MODULE_DESCRIPTION("MT8188-MT6359 ALSA SoC machine driver");
 MODULE_AUTHOR("Trevor Wu <trevor.wu@mediatek.com>");
 MODULE_LICENSE("GPL");
 MODULE_ALIAS("mt8188 mt6359 soc card");
-

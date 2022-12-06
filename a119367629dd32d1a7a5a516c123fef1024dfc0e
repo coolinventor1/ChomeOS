@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce35a844_100d589f",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-12-06T19:13:20Z",
+      "side": 1,
+      "message": "here and L144:\nThis is unrelated to what you are doing in this patch.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 18
+      },
+      "revId": "a119367629dd32d1a7a5a516c123fef1024dfc0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0319ade_d457ca86",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-12-06T19:13:20Z",
+      "side": 1,
+      "message": "Why isn\u0027t this one also changed to use cros_ec_cmd() ?",
+      "range": {
+        "startLine": 142,
+        "startChar": 16,
+        "endLine": 142,
+        "endChar": 37
+      },
+      "revId": "a119367629dd32d1a7a5a516c123fef1024dfc0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aadfba2_2e42e800",
+        "filename": "drivers/platform/chrome/cros_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-12-06T19:13:20Z",
+      "side": 1,
+      "message": "Why isn\u0027t this one also changed to use cros_ec_cmd?",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 54
+      },
+      "revId": "a119367629dd32d1a7a5a516c123fef1024dfc0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

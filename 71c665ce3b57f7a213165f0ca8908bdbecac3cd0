@@ -70,6 +70,24 @@
       "parentUuid": "0509578b_a4f3e29a",
       "revId": "71c665ce3b57f7a213165f0ca8908bdbecac3cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2bcdde_fd5aa245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-12-06T04:44:52Z",
+      "side": 1,
+      "message": "I think we could probably do the following on the guest side:\n\n- After setting the OUTPUT format and allocating OUTPUT buffers, check the default CAPTURE format set by the decoder and allocate one or two dummy CAPTURE buffers that we queue.\n- If the client requests a drain before the initial resolution change, the dummy CAPTURE buffers can be used to carry the LAST flag.\n- When we receive the initial DRC, we can free the dummy buffers and allocate real ones as usual.\n\nActually I think I remember seeing ffmpeg doing that when driving a V4L2 decoder device. So technically that should work.\n\nIf virtio-video supports this, maybe we can even set a small initial resolution (like 128x128) on the OUTPUT queue and allocate the dummy CAPTURE buffers with the MMAP memory type - that way the memory overhead would be limited, and we wouldn\u0027t have to care about getting backing memory for these buffers.",
+      "parentUuid": "3ac230c1_8986bdf9",
+      "revId": "71c665ce3b57f7a213165f0ca8908bdbecac3cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

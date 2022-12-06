@@ -22,6 +22,30 @@
       },
       "revId": "a6e03bc25333e1f3d7187c917648adad45da17d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac9100a_6a0884df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1561998
+      },
+      "writtenOn": "2022-12-06T17:28:34Z",
+      "side": 1,
+      "message": "Should this be more a revert of the original backport? The commit that I am reverting here upstream has been backported to the chromos kernel, I think the best would be to revert this:\n\n0e8180164765 (\"BACKPORT UPSTREAM: drm/i915: Improve on suspend / resume time with VT-d enabled\")",
+      "parentUuid": "8c167a61_b7fb96c7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "a6e03bc25333e1f3d7187c917648adad45da17d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

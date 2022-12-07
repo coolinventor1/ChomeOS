@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5aa89df_fcaf3ea3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2022-12-07T07:38:38Z",
+      "side": 1,
+      "message": "Hi johnson,\n\nplease help to pick CL:4084287",
+      "revId": "b3f32f28daf59dfe28a07531b9e063fc3f6e67c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

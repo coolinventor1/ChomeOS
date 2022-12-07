@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f7f7408_d36ccc73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-12-07T07:44:05Z",
+      "side": 1,
+      "message": "I think we should just test on platforms without offloading (e.g. Marvell)",
+      "parentUuid": "a5d3470f_c1b6227a",
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba4d647d_badd055a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-02T22:54:49Z",
       "side": 1,
       "message": "Is the adv instance automatically re-enabled by checking the status? Could you please point me to the function?",
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88394bb_9b68cca0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-12-07T07:44:05Z",
+      "side": 1,
+      "message": "I don\u0027t know the flow of the execution, but I manually tested it",
+      "parentUuid": "ba4d647d_badd055a",
       "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12e2c90c_6d3293c1",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-12-07T07:44:05Z",
+      "side": 1,
+      "message": "Good point. We should return the err value and send mgmt response.\n\nI\u0027m not sure whether we send the mgmt response or not, I expected it\u0027s taken care elsewhere and is not the responsibility of hci_sync, but I didn\u0027t check.",
+      "parentUuid": "82ccc3bd_dd1d59c5",
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dd1122c_e92afbf4",
         "filename": "net/bluetooth/hci_sync.c",
         "patchSetId": 2
@@ -65,6 +119,24 @@
       "writtenOn": "2022-12-02T22:54:49Z",
       "side": 1,
       "message": "Does it make sense to just add a `hdev_is_powered(hdev)` here?",
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecde45b6_e55cb1bf",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-12-07T07:44:05Z",
+      "side": 1,
+      "message": "Adding it here won\u0027t clean the internal state of the advertisements, therefore the kernel and the userspace will be desynchronized.",
+      "parentUuid": "8dd1122c_e92afbf4",
       "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f74097_da32c7f0",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-12-07T07:44:05Z",
+      "side": 1,
+      "message": "Likewise here",
+      "parentUuid": "2db5debc_83a4430e",
+      "range": {
+        "startLine": 1298,
+        "startChar": 5,
+        "endLine": 1298,
+        "endChar": 20
+      },
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0c03130_a17da33d",
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c51ddd_56679d75",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4555,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-12-07T07:44:05Z",
+      "side": 1,
+      "message": "Non-extended advertising is handled differently (see commit message). I don\u0027t want to mess the state-keeping of it, therefore all the changes are applicable to extended advertising only.",
+      "parentUuid": "f0c03130_a17da33d",
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2829137b_97d9cf08",
@@ -122,6 +236,24 @@
       "writtenOn": "2022-12-02T22:54:49Z",
       "side": 1,
       "message": "Should list_for_each_entry_safe be used here?",
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898493e6_2cbe3ec8",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4558,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-12-07T07:44:05Z",
+      "side": 1,
+      "message": "Not sure but yes probably better safe than sorry?",
+      "parentUuid": "2829137b_97d9cf08",
       "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

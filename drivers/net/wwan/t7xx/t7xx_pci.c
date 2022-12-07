@@ -137,7 +137,9 @@ static int t7xx_pci_pm_reinit(struct t7xx_pci_dev *t7xx_dev)
 	pm_runtime_get_noresume(&t7xx_dev->pdev->dev);
 
 	iowrite32(T7XX_L1_BIT(0), IREG_BASE(t7xx_dev) + DISABLE_ASPM_LOWPWR);
-	return t7xx_wait_pm_config(t7xx_dev);
+	t7xx_wait_pm_config(t7xx_dev);
+
+	return 0;
 }
 
 void t7xx_pci_pm_exp_detected(struct t7xx_pci_dev *t7xx_dev)

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d0bb0bb_bffe37aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561998
+      },
+      "writtenOn": "2022-12-07T16:34:09Z",
+      "side": 1,
+      "message": "Hi Shawn,\n\nalmost there... there two very little things and I think we are good to go!\n\nSorry if I didn\u0027t check those in the previous review.\nEverything else is OK.\n\nThanks,\nAndi",
+      "revId": "90642da008cc5fe74149d1a3d538bce79d1c93cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b317f2_aea39c88",
+        "filename": "drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1561998
+      },
+      "writtenOn": "2022-12-07T16:34:09Z",
+      "side": 1,
+      "message": "this is a nitpick... sorry if it slipped off my previous review. This in the upstream commit needs to be broken in two lines:\n\n``` c\n        if (flags \u0026 __EXEC_OBJECT_NEEDS_BIAS \u0026\u0026\n-           vma-\u003enode.start \u003c BATCH_OFFSET_BIAS)\n+           start \u003c BATCH_OFFSET_BIAS)\n```\n\nwhile your change would look like:\n\n``` c\n-        if (flags \u0026 __EXEC_OBJECT_NEEDS_BIAS \u0026\u0026\n-           vma-\u003enode.start \u003c BATCH_OFFSET_BIAS)\n+        if (flags \u0026 __EXEC_OBJECT_NEEDS_BIAS \u0026\u0026 start \u003c BATCH_OFFSET_BIAS)\n```\n\nwhich is not the case.",
+      "revId": "90642da008cc5fe74149d1a3d538bce79d1c93cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e64be9_ec342db9",
+        "filename": "drivers/gpu/drm/i915/i915_vma.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1561998
+      },
+      "writtenOn": "2022-12-07T16:34:09Z",
+      "side": 1,
+      "message": "This is also broken in two lines in the upstream commit, it should look like:\n\n``` c\n+       GEM_BUG_ON(upper_32_bits(i915_vma_offset(vma)));\n+       GEM_BUG_ON(upper_32_bits(i915_vma_offset(vma) +\n+                                i915_vma_size(vma) - 1));\n+       return lower_32_bits(i915_vma_offset(vma));\n```",
+      "revId": "90642da008cc5fe74149d1a3d538bce79d1c93cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

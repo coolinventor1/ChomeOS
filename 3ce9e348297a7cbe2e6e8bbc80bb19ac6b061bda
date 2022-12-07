@@ -33,6 +33,23 @@
       "message": "Friendly ping. Please review. Thanks!",
       "revId": "3ce9e348297a7cbe2e6e8bbc80bb19ac6b061bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79aa2903_58e3b1db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-12-07T23:49:22Z",
+      "side": 1,
+      "message": "Friendly ping, please review.",
+      "revId": "3ce9e348297a7cbe2e6e8bbc80bb19ac6b061bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

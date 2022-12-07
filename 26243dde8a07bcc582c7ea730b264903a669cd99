@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0071a153_add979c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-07T18:45:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f7f7408_d36ccc73",
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba4d647d_badd055a",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I don\u0027t know the flow of the execution, but I manually tested it",
       "parentUuid": "ba4d647d_badd055a",
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17958bd_d38f76a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-07T18:45:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a88394bb_9b68cca0",
       "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -108,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23f6fd64_4f436b81",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-07T18:45:31Z",
+      "side": 1,
+      "message": "I think a common pattern I saw is \n```\n\terr \u003d hci_remove_adv_instance(hdev, instance);\n\tif (!err)\n\t\tmgmt_advertising_removed(sk, hdev, instance);\n```\nAs the function itself does not generate an event.",
+      "parentUuid": "12e2c90c_6d3293c1",
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8dd1122c_e92afbf4",
         "filename": "net/bluetooth/hci_sync.c",
         "patchSetId": 2
@@ -137,6 +191,24 @@
       "side": 1,
       "message": "Adding it here won\u0027t clean the internal state of the advertisements, therefore the kernel and the userspace will be desynchronized.",
       "parentUuid": "8dd1122c_e92afbf4",
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8092b0e_8b70a1b1",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1265,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-07T18:45:31Z",
+      "side": 1,
+      "message": "OK. If the adapter is off, it will call `hci_adv_instances_clear` inside `hci_clear_adv_sets_sync`. So it will do more than calling `hci_remove_adv_instance` to each instance. I saw some differences, but have not fully understand all details.",
+      "parentUuid": "ecde45b6_e55cb1bf",
       "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +250,30 @@
       "side": 1,
       "message": "Likewise here",
       "parentUuid": "2db5debc_83a4430e",
+      "range": {
+        "startLine": 1298,
+        "startChar": 5,
+        "endLine": 1298,
+        "endChar": 20
+      },
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec542f32_9baaef28",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-07T18:45:31Z",
+      "side": 1,
+      "message": "For this one, if we use `if (hdev_is_powered(hdev) \u0026\u0026 ext_adv_capable(hdev))`, it will fall through when adapter is off and call `hci_remove_adv_instance`?",
+      "parentUuid": "25f74097_da32c7f0",
       "range": {
         "startLine": 1298,
         "startChar": 5,
@@ -254,6 +350,24 @@
       "side": 1,
       "message": "Not sure but yes probably better safe than sorry?",
       "parentUuid": "2829137b_97d9cf08",
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7faf67cc_16657817",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 4558,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-07T18:45:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "898493e6_2cbe3ec8",
       "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8adeb9_9d69b461",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561998
+      },
+      "writtenOn": "2022-12-08T08:45:39Z",
+      "side": 1,
+      "message": "Thanks, Shawn, for fixing those 2 nits!\n\nAndi",
+      "revId": "d27019aa12f47c4d23f90c28cd6ea22979274740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

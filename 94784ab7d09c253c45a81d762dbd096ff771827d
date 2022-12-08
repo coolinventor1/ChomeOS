@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32b4deb1_bb7c64d3",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2022-12-08T17:41:17Z",
+      "side": 1,
+      "message": "The size of vmlinuz before this CL(in bytes): 14897984\nThe size of vmlinuz after  this CL(in bytes): 14912640\nThe diff is: 14912640-14897984 \u003d 14656 \u003d 14KB",
+      "parentUuid": "a240f698_2ae2fe91",
+      "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bc2722d_877b69e2",
         "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
         "patchSetId": 4

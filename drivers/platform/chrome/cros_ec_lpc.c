@@ -332,6 +332,10 @@ static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
 
 	if (value == ACPI_NOTIFY_DEVICE_WAKE)
 		pm_system_wakeup();
+
+	if (value == ACPI_NOTIFY_CROS_EC_PANIC)
+		blocking_notifier_call_chain(&ec_dev->panic_notifier, 0,
+					     ec_dev);
 }
 
 static int cros_ec_lpc_probe(struct platform_device *pdev)

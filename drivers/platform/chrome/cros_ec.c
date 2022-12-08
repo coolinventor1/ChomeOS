@@ -15,7 +15,9 @@
 #include <linux/module.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
+#include <linux/reboot.h>
 #include <linux/suspend.h>
+#include <linux/delay.h>
 
 #include "cros_ec.h"
 
@@ -170,6 +172,23 @@ static int cros_ec_ready_event(struct notifier_block *nb,
 	return NOTIFY_DONE;
 }
 
+static int cros_ec_panic_event(struct notifier_block *nb,
+			       unsigned long queued_during_suspend,
+			       void *_notify)
+{
+	struct cros_ec_device *ec_dev =
+		container_of(nb, struct cros_ec_device, notifier_panic);
+
+	dev_err(ec_dev->dev, "CrOS EC Panic Reported");
+
+	/* Wait half second for other drivers to process panic event */
+	msleep(500);
+	/* Begin orderly shutdown. Force shutdown after 1 second. */
+	hw_protection_shutdown("CrOS EC Panic", 1000);
+
+	return NOTIFY_DONE;
+}
+
 /**
  * cros_ec_register() - Register a new ChromeOS EC, using the provided info.
  * @ec_dev: Device to register.
@@ -280,6 +299,12 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		if (err)
 			goto exit;
 	}
+
+	ec_dev->notifier_panic.notifier_call = cros_ec_panic_event;
+	err = blocking_notifier_chain_register(&ec_dev->panic_notifier,
+					       &ec_dev->notifier_panic);
+	if (err)
+		goto exit;
 
 	dev_info(dev, "Chrome EC device registered\n");
 

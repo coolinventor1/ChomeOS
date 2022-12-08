@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "375fa37b_01ee1572",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-12-08T15:58:23Z",
+      "side": 1,
+      "message": "nit: allmost -\u003e almost",
+      "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0b29b9_45cf7905",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-12-08T15:58:23Z",
+      "side": 1,
+      "message": "This one is a virtual tpm, probably OK to drop?",
+      "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636390e1_06d52a76",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-12-08T15:58:23Z",
+      "side": 1,
+      "message": "Can we switch all of these over to `\u003dm`?",
+      "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc2722d_877b69e2",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-12-08T15:58:23Z",
+      "side": 1,
+      "message": "This one doesn\u0027t seem necessary: \"If you want to make TPM support available to a Xen user domain, say Yes and it will be accessible from within Linux\"",
+      "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

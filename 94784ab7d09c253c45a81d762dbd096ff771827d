@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f67810_6dca4c47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2022-12-08T16:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "375fa37b_01ee1572",
+      "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb0b29b9_45cf7905",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-08T15:58:23Z",
       "side": 1,
       "message": "This one is a virtual tpm, probably OK to drop?",
+      "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6007d0_270909ff",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2022-12-08T16:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb0b29b9_45cf7905",
       "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b60c897f_33bfab45",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2022-12-08T16:05:22Z",
+      "side": 1,
+      "message": "hmmm, I think `\u003dm` would not be useful for most of the cases, because we will check the TPM is available/allowed in the early boot stage (when tpm_manager started), loading it manually will let the process become more complex.",
+      "parentUuid": "636390e1_06d52a76",
+      "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bc2722d_877b69e2",
         "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
         "patchSetId": 4
@@ -65,6 +119,24 @@
       "writtenOn": "2022-12-08T15:58:23Z",
       "side": 1,
       "message": "This one doesn\u0027t seem necessary: \"If you want to make TPM support available to a Xen user domain, say Yes and it will be accessible from within Linux\"",
+      "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795b234a_d962674c",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2022-12-08T16:05:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc2722d_877b69e2",
       "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdfd01a9_fbeb1abd",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-12-08T17:47:23Z",
+      "side": 1,
+      "message": "Thanks, sounds fine.",
+      "parentUuid": "32b4deb1_bb7c64d3",
+      "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bc2722d_877b69e2",

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (c7baec BACKPORT: FROMLIST: arm64: dts: qcom: sc7180: Bump up trogdo)
 // SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 /*
  * Google Pazquel board device tree source
@@ -20,3 +21,5 @@
 &ap_sar_sensor_i2c {
 	status = "okay";
 };
+=======
+>>>>>>> CHANGE (e20abd Revert "FROMLIST: arm64: dts: qcom: Add sc7180-pazquel360")

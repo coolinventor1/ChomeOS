@@ -52,6 +52,24 @@
       "parentUuid": "98e60d70_3cd5128a",
       "revId": "ad89f67e78677cc0b8f8bd4ce518a4cb6edcc66c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "487597a3_0a3e0ba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-12-08T18:00:05Z",
+      "side": 1,
+      "message": "I think AMD has worked to fix this now",
+      "parentUuid": "f65f1a2b_9f22c3f0",
+      "revId": "ad89f67e78677cc0b8f8bd4ce518a4cb6edcc66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

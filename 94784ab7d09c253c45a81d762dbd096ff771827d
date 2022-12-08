@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a240f698_2ae2fe91",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1481202
+      },
+      "writtenOn": "2022-12-08T16:12:47Z",
+      "side": 1,
+      "message": "In that case, can you check the size of the built kernel before and after this change and post that here? Reven\u0027s kernel partitions are quite small so we have to be careful about enabling builtin options.",
+      "parentUuid": "b60c897f_33bfab45",
+      "revId": "94784ab7d09c253c45a81d762dbd096ff771827d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bc2722d_877b69e2",
         "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
         "patchSetId": 4

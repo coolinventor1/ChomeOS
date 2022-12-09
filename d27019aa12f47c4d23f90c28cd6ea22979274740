@@ -37,6 +37,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a5316e6_0c78a5fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561998
+      },
+      "writtenOn": "2022-12-09T09:23:42Z",
+      "side": 1,
+      "message": "This patch (or similar) has been already tried here:\n\nhttps://patchwork.freedesktop.org/patch/510090/?series\u003d110524\u0026rev\u003d1\n\nbut it went badly wrong, so that it needs a more careful evaluation.\n\nNow that this patch has been merged and (hopefully) thoroughly tested, I will go through each of the above and check the math that follows to see whether we need to switch or not.",
+      "parentUuid": "51142770_f067f045",
+      "revId": "d27019aa12f47c4d23f90c28cd6ea22979274740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99905f5c_654063c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561998
+      },
+      "writtenOn": "2022-12-09T09:23:42Z",
+      "side": 1,
+      "message": "I think that only one extra trailing space that needs to be unnaturally added makes this patch not 100% compliant to its upstream counterpart.",
+      "revId": "d27019aa12f47c4d23f90c28cd6ea22979274740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ae3012f_d5a5d2a5",
         "filename": "drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c",
         "patchSetId": 9
@@ -48,6 +83,30 @@
       "writtenOn": "2022-12-08T16:41:10Z",
       "side": 1,
       "message": "Nit: upstream patch has two spaces before __i915_vma_offset",
+      "range": {
+        "startLine": 430,
+        "startChar": 14,
+        "endLine": 430,
+        "endChar": 31
+      },
+      "revId": "d27019aa12f47c4d23f90c28cd6ea22979274740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e244c3c_e7edb87a",
+        "filename": "drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1561998
+      },
+      "writtenOn": "2022-12-09T09:23:42Z",
+      "side": 1,
+      "message": "ops! Not good for the upstream patch. Possible that checkpatch missed this?\nAnyway, thanks!",
+      "parentUuid": "7ae3012f_d5a5d2a5",
       "range": {
         "startLine": 430,
         "startChar": 14,

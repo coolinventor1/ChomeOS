@@ -1400,11 +1400,11 @@ static const struct mtk_iommu_plat_data mt8195_data_vdo = {
 	.m4u_plat	= M4U_MT8195,
 	.flags          = HAS_BCLK | HAS_SUB_COMM_2BITS | OUT_ORDER_WR_EN |
 			  WR_THROT_EN | NOT_STD_AXI_MODE | IOVA_34_EN |
-			  SHARE_PGTABLE | MTK_IOMMU_TYPE_MM,
+			  SHARE_PGTABLE | SECURE_BANK_ENABLE | MTK_IOMMU_TYPE_MM,
 	.hw_list        = &m4ulist,
 	.inv_sel_reg    = REG_MMU_INV_SEL_GEN2,
-	.bank_nr	= 1,
-	.bank_enable    = {true},
+	.bank_nr	= 5,
+	.bank_enable    = {true, false, false, false, true},
 	.iova_region	= mt8192_multi_dom,
 	.iova_region_nr	= ARRAY_SIZE(mt8192_multi_dom),
 	.larbid_remap   = {{2, 0}, {21}, {24}, {7}, {19}, {9, 10, 11},
@@ -1415,11 +1415,11 @@ static const struct mtk_iommu_plat_data mt8195_data_vpp = {
 	.m4u_plat	= M4U_MT8195,
 	.flags          = HAS_BCLK | HAS_SUB_COMM_3BITS | OUT_ORDER_WR_EN |
 			  WR_THROT_EN | NOT_STD_AXI_MODE | IOVA_34_EN |
-			  SHARE_PGTABLE | MTK_IOMMU_TYPE_MM,
+			  SHARE_PGTABLE | SECURE_BANK_ENABLE | MTK_IOMMU_TYPE_MM,
 	.hw_list        = &m4ulist,
 	.inv_sel_reg    = REG_MMU_INV_SEL_GEN2,
-	.bank_nr	= 1,
-	.bank_enable    = {true},
+	.bank_nr	= 5,
+	.bank_enable    = {true, false, false, false, true},
 	.iova_region	= mt8192_multi_dom,
 	.iova_region_nr	= ARRAY_SIZE(mt8192_multi_dom),
 	.larbid_remap   = {{1}, {3}, {22, 0, 0, 0, 23}, {8},

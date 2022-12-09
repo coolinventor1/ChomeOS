@@ -70,6 +70,24 @@
       "parentUuid": "f65f1a2b_9f22c3f0",
       "revId": "ad89f67e78677cc0b8f8bd4ce518a4cb6edcc66c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2d0ad7_85a41d6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307439
+      },
+      "writtenOn": "2022-12-09T04:11:28Z",
+      "side": 1,
+      "message": "This patch is removed with new rebase and does not exist in the current list of patches. \n\nplease refer - https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4047328",
+      "parentUuid": "487597a3_0a3e0ba7",
+      "revId": "ad89f67e78677cc0b8f8bd4ce518a4cb6edcc66c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

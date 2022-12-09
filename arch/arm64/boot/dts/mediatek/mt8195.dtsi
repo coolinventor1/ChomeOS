@@ -2158,13 +2158,17 @@
 
 		iommu_vpp: iommu@14018000 {
 			compatible = "mediatek,mt8195-iommu-vpp";
-			reg = <0 0x14018000 0 0x1000>;
+			reg = <0 0x14018000 0 0x5000>;
 			mediatek,gce-client-reg = <&gce1 SUBSYS_1401XXXX 0x8000 0x1000>;
 			mediatek,larbs = <&larb1 &larb3 &larb4 &larb6 &larb8
 					  &larb12 &larb14 &larb16 &larb18
 					  &larb20 &larb22 &larb23 &larb26
 					  &larb27>;
-			interrupts = <GIC_SPI 594 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts = <GIC_SPI 594 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 595 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 596 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 597 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 598 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&vppsys0 CLK_VPP0_SMI_IOMMU>;
 			clock-names = "bclk";
 			#iommu-cells = <1>;
@@ -3316,12 +3320,16 @@
 
 		iommu_vdo: iommu@1c01f000 {
 			compatible = "mediatek,mt8195-iommu-vdo";
-			reg = <0 0x1c01f000 0 0x1000>;
+			reg = <0 0x1c01f000 0 0x5000>;
 			mediatek,larbs = <&larb0 &larb2 &larb5 &larb7 &larb9
 					  &larb10 &larb11 &larb13 &larb17
 					  &larb19 &larb21 &larb24 &larb25
 					  &larb28>;
-			interrupts = <GIC_SPI 669 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupts = <GIC_SPI 669 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 670 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 671 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 672 IRQ_TYPE_LEVEL_HIGH 0>,
+				     <GIC_SPI 673 IRQ_TYPE_LEVEL_HIGH 0>;
 			#iommu-cells = <1>;
 			clocks = <&vdosys0 CLK_VDO0_SMI_IOMMU>;
 			clock-names = "bclk";

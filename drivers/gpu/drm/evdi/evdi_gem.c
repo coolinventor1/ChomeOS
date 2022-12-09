@@ -262,7 +262,7 @@ int evdi_gem_vmap(struct evdi_gem_object *obj)
 
 	if (obj->base.import_attach) {
 #if KERNEL_VERSION(5, 10, 0) <= LINUX_VERSION_CODE
-		struct dma_buf_map map;
+		struct iosys_map map;
 
 		ret = dma_buf_vmap(obj->base.import_attach->dmabuf, &map);
 		if (ret)
@@ -290,7 +290,7 @@ void evdi_gem_vunmap(struct evdi_gem_object *obj)
 {
 	if (obj->base.import_attach) {
 #if KERNEL_VERSION(5, 10, 0) <= LINUX_VERSION_CODE
-		struct dma_buf_map map = DMA_BUF_MAP_INIT_VADDR(obj->vmapping);
+		struct iosys_map map = IOSYS_MAP_INIT_VADDR(obj->vmapping);
 
 		dma_buf_vunmap(obj->base.import_attach->dmabuf, &map);
 #else

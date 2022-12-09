@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a1d7d91_e02ffbb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-09T15:57:46Z",
+      "side": 1,
+      "message": "The changes I posted above are different from the ones in the patch that you referenced. \n\nAfter searching for places where node.start|offset are used in chromeos-5.10 with this patch applied, I compared it with the state upstream. There are several places where node.start|offset continue to be used as-is (without the wrappers), and I did not to touch those ones (best to double-check).\n\nBut for the cases I identified here, in upstream these are using `vma_res.start|node_size`, which does not account for the guard page if I understand correctly. In the chromeos-5.10 kernel, these are still using node.start|offset, which needs to use the wrapper functions to account for the guard page.",
+      "parentUuid": "6a5316e6_0c78a5fc",
+      "revId": "d27019aa12f47c4d23f90c28cd6ea22979274740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ae3012f_d5a5d2a5",
         "filename": "drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c",
         "patchSetId": 9
@@ -131,6 +149,30 @@
       "side": 1,
       "message": "I think we don\u0027t have to add one additional space to align upstream patch here. Right?",
       "parentUuid": "9e244c3c_e7edb87a",
+      "range": {
+        "startLine": 430,
+        "startChar": 14,
+        "endLine": 430,
+        "endChar": 31
+      },
+      "revId": "d27019aa12f47c4d23f90c28cd6ea22979274740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "820813fa_c8b592b3",
+        "filename": "drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-09T15:57:46Z",
+      "side": 1,
+      "message": "We should align with the upstream patch, even if it\u0027s \"wrong\" like in this case. We can cherry-pick any upstream follow-up patch to correct the whitespace.\n\nWhile it may not be an issue in this specific case, in general, diverging from the upstream patch can lead to other merge conflicts for subsequent cherry-picks.",
+      "parentUuid": "5d7506d0_83c60eb3",
       "range": {
         "startLine": 430,
         "startChar": 14,

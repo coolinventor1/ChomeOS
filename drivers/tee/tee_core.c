@@ -1207,7 +1207,7 @@ int tee_client_register_shm(struct tee_context *ctx,
 	}
 
 	refcount_set(&shm->refcount, 1);
-	shm->flags = TEE_SHM_REGISTER;
+	shm->flags = TEE_SHM_DYNAMIC;
 	shm->ctx = ctx;
 	shm->id = -1;
 	start = rounddown(addr, PAGE_SIZE);
@@ -1261,6 +1261,7 @@ EXPORT_SYMBOL_GPL(tee_client_register_shm);
 int tee_client_unregister_shm(struct tee_context *ctx, int id)
 {
 	struct tee_shm *shm;
+	bool do_release = false;
 
 	if (!ctx->teedev->desc->ops->shm_register ||
 	    !ctx->teedev->desc->ops->shm_unregister) {
@@ -1277,23 +1278,29 @@ int tee_client_unregister_shm(struct tee_context *ctx, int id)
 		return -EINVAL;
 
 	mutex_lock(&ctx->teedev->mutex);
-	idr_remove(&ctx->teedev->idr, shm->id);
+	if (refcount_dec_and_test(&shm->refcount)) {
+		idr_remove(&ctx->teedev->idr, shm->id);
+		do_release = true;
+	}
 	mutex_unlock(&ctx->teedev->mutex);
 
-	if (shm->flags & TEE_SHM_REGISTER) {
-		int rc = ctx->teedev->desc->ops->shm_unregister(ctx, shm);
+	if (do_release) {
+		if (shm->flags & TEE_SHM_DYNAMIC) {
+			int rc = ctx->teedev->desc->ops->shm_unregister(ctx, shm);
 
-		if (rc)
-			dev_err(ctx->teedev->dev.parent,
-				"unregister shm %p failed: %d", shm, rc);
+			if (rc)
+				dev_err(ctx->teedev->dev.parent,
+					"unregister shm %p failed: %d", shm, rc);
 
-		kfree(shm->pages);
+			kfree(shm->pages);
+		}
+
+		if (shm->ctx)
+			teedev_ctx_put(shm->ctx);
+
+		kfree(shm);
 	}
 
-	if (shm->ctx)
-		teedev_ctx_put(shm->ctx);
-
-	kfree(shm);
 	return 0;
 }
 EXPORT_SYMBOL_GPL(tee_client_unregister_shm);

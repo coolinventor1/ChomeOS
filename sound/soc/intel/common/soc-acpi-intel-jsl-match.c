@@ -94,6 +94,7 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_jsl_machines[] = {
 	{
 		.comp_ids = &rt5682_rt5682s_hp,
 		.drv_name = "jsl_rt5682",
+		.sof_fw_filename = "sof-jsl.ri",
 		.sof_tplg_filename = "sof-jsl-rt5682.tplg",
 	},
 	{

@@ -76,6 +76,11 @@ struct vdec_lat_buf {
  * @wdma_wptr_addr: ube write point
  * @core_work: core hardware work
  * @lat_ctx: used to store lat buffer list
+ * @ctx: point to mtk_vcodec_ctx
+ *
+ * @list_cnt_mutex: mutex used to protect list cnt
+ * @lat_list_cnt: used to record each instance lat list count
+ * @core_list_cnt: used to record each instance core list count
  */
 struct vdec_msg_queue {
 	struct vdec_lat_buf lat_buf[NUM_BUFFER_COUNT];
@@ -86,6 +91,11 @@ struct vdec_msg_queue {
 
 	struct work_struct core_work;
 	struct vdec_msg_queue_ctx lat_ctx;
+	struct mtk_vcodec_ctx *ctx;
+
+	struct mutex list_cnt_mutex;
+	atomic_t lat_list_cnt;
+	atomic_t core_list_cnt;
 };
 
 /**
@@ -156,4 +166,5 @@ bool vdec_msg_queue_wait_lat_buf_full(struct vdec_msg_queue *msg_queue);
 void vdec_msg_queue_deinit(struct vdec_msg_queue *msg_queue,
 			   struct mtk_vcodec_ctx *ctx);
 
+int vdec_msg_queue_core_thead(void *data);
 #endif

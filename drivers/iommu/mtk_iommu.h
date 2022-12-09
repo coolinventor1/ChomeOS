@@ -80,9 +80,13 @@ struct mtk_iommu_plat_data {
 struct mtk_iommu_domain;
 
 struct mtk_iommu_bank_data {
-	void __iomem			*base;
+	union {
+		void __iomem		*base;
+		u32			sec_bank_base;
+	};
 	int				irq;
 	unsigned int			id;
+	bool				is_secure;
 	struct device			*pdev;
 	struct mtk_iommu_data		*pdata;   /* parent data */
 	spinlock_t			tlb_lock; /* lock for tlb range flush */

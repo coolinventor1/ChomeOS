@@ -115,6 +115,30 @@
       },
       "revId": "d27019aa12f47c4d23f90c28cd6ea22979274740",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7506d0_83c60eb3",
+        "filename": "drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2022-12-09T10:46:13Z",
+      "side": 1,
+      "message": "I think we don\u0027t have to add one additional space to align upstream patch here. Right?",
+      "parentUuid": "9e244c3c_e7edb87a",
+      "range": {
+        "startLine": 430,
+        "startChar": 14,
+        "endLine": 430,
+        "endChar": 31
+      },
+      "revId": "d27019aa12f47c4d23f90c28cd6ea22979274740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

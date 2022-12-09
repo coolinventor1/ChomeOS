@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79d5d28f_bde382a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-09T18:40:02Z",
+      "side": 1,
+      "message": "Hi Andi, on another thread, you mentioned that you had already gone through and audited all the usage of `node.start|size` on upstream 5.15 LTS as well. I did a comparison of the instances I found here, and found that all these instances are in 5.15 (i.e. they are not the result of some other backport only on the ChromeOS kernel).\n\nSo this assures me that you have already analyzed and tested to determine that these instances are fine the way they are. I would appreciate if you can share any info as to how we can determine whether we need to use the wrapper or not, which could help with future backports. Thanks!",
+      "parentUuid": "3a1d7d91_e02ffbb7",
+      "revId": "d27019aa12f47c4d23f90c28cd6ea22979274740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ae3012f_d5a5d2a5",
         "filename": "drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c",
         "patchSetId": 9

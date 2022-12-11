@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1dcdb30_0443e788",
+        "filename": "sound/soc/intel/boards/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-12-11T07:40:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52caa2ca_cc3af3b6",
+      "revId": "29b648b7d29aac09849869eb55c2db0c346ec51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f898b616_82139b82",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-09T09:13:54Z",
       "side": 1,
       "message": "this block should be moved to behind of adl_rt1015p_nau8825.",
+      "revId": "29b648b7d29aac09849869eb55c2db0c346ec51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23bfd23_10af07df",
+        "filename": "sound/soc/intel/boards/sof_nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-12-11T07:40:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f898b616_82139b82",
       "revId": "29b648b7d29aac09849869eb55c2db0c346ec51e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

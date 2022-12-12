@@ -571,6 +571,30 @@ static struct snd_soc_dai_link_component dummy_component[] = {
 	}
 };
 
+static int sof_rt5682_check_ssp_port_overwrite(struct device *dev,
+					       struct snd_soc_dai_link_component *dlc)
+{
+	struct snd_soc_dai *dai;
+	struct snd_soc_component *component;
+	int port, ret = -1;
+
+	dai = snd_soc_find_dai(dlc);
+	if (!dai) {
+		dev_err(dev, "fail to get dai\n");
+		return -EINVAL;
+	}
+
+	component = dai->component;
+
+	ret = device_property_read_u32(component->dev, "intel,ssp-port", &port);
+	if (ret) {
+		dev_err(component->dev, "fail to read property 'intel,ssp-port'\n");
+		return -ENODATA;
+	}
+
+	return port;
+}
+
 static struct snd_soc_dai_link *sof_card_dai_links_create(struct device *dev,
 							  int ssp_codec,
 							  int ssp_amp,
@@ -580,7 +604,8 @@ static struct snd_soc_dai_link *sof_card_dai_links_create(struct device *dev,
 	struct snd_soc_dai_link_component *idisp_components;
 	struct snd_soc_dai_link_component *cpus;
 	struct snd_soc_dai_link *links;
-	int i, id = 0;
+	int i, id = 0, port;
+
 
 	links = devm_kzalloc(dev, sizeof(struct snd_soc_dai_link) *
 			     sof_audio_card_rt5682.num_links, GFP_KERNEL);
@@ -590,11 +615,6 @@ static struct snd_soc_dai_link *sof_card_dai_links_create(struct device *dev,
 		goto devm_err;
 
 	/* codec SSP */
-	links[id].name = devm_kasprintf(dev, GFP_KERNEL,
-					"SSP%d-Codec", ssp_codec);
-	if (!links[id].name)
-		goto devm_err;
-
 	links[id].id = id;
 	if (sof_rt5682_quirk & SOF_RT5682S_HEADPHONE_CODEC_PRESENT) {
 		links[id].codecs = rt5682s_component;
@@ -613,6 +633,18 @@ static struct snd_soc_dai_link *sof_card_dai_links_create(struct device *dev,
 	links[id].no_pcm = 1;
 	links[id].cpus = &cpus[id];
 	links[id].num_cpus = 1;
+
+	port = sof_rt5682_check_ssp_port_overwrite(dev, links[id].codecs);
+	if (port >= 0) {
+		dev_info(dev, "overwrite codec ssp port %d\n", port);
+		ssp_codec = port;
+	}
+
+	links[id].name = devm_kasprintf(dev, GFP_KERNEL,
+					"SSP%d-Codec", ssp_codec);
+	if (!links[id].name)
+		goto devm_err;
+
 	if (is_legacy_cpu) {
 		links[id].cpus->dai_name = devm_kasprintf(dev, GFP_KERNEL,
 							  "ssp%d-port",
@@ -709,11 +741,6 @@ static struct snd_soc_dai_link *sof_card_dai_links_create(struct device *dev,
 
 	/* speaker amp */
 	if (sof_rt5682_quirk & SOF_SPEAKER_AMP_PRESENT) {
-		links[id].name = devm_kasprintf(dev, GFP_KERNEL,
-						"SSP%d-Codec", ssp_amp);
-		if (!links[id].name)
-			goto devm_err;
-
 		links[id].id = id;
 		if (sof_rt5682_quirk & SOF_RT1015_SPEAKER_AMP_PRESENT) {
 			sof_rt1015_dai_link(&links[id], (sof_rt5682_quirk &
@@ -757,6 +784,19 @@ static struct snd_soc_dai_link *sof_card_dai_links_create(struct device *dev,
 		links[id].no_pcm = 1;
 		links[id].cpus = &cpus[id];
 		links[id].num_cpus = 1;
+
+		port = sof_rt5682_check_ssp_port_overwrite(dev, links[id].codecs);
+		if (port >= 0) {
+			dev_info(dev, "overwrite amp ssp port %d\n", port);
+			ssp_amp = port;
+			ssp_amp = 1;
+		}
+
+		links[id].name = devm_kasprintf(dev, GFP_KERNEL,
+						"SSP%d-Codec", ssp_amp);
+		if (!links[id].name)
+			goto devm_err;
+
 		if (is_legacy_cpu) {
 			links[id].cpus->dai_name = devm_kasprintf(dev, GFP_KERNEL,
 								  "ssp%d-port",

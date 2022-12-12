@@ -88,6 +88,24 @@
       "parentUuid": "cddad627_12e59dda",
       "revId": "af694fb081086b1110bbcb04e0d990d9e69c68b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e6675e_d8a21dfb",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-12-12T12:15:11Z",
+      "side": 1,
+      "message": "Previous comments we know Skolars can support bt_offload (ADL-N), then Coreboot team should implement that enable bt_offload in nau8825+nau8313 case.",
+      "parentUuid": "077ab745_d3bfad71",
+      "revId": "af694fb081086b1110bbcb04e0d990d9e69c68b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

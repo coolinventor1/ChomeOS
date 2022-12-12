@@ -65,6 +65,9 @@ static inline struct snd_soc_acpi_mach *snd_soc_acpi_codec_list(void *arg)
  * @links: array of link _ADR descriptors, null terminated
  * @num_dai_drivers: number of elements in @dai_drivers
  * @dai_drivers: pointer to dai_drivers, used e.g. in nocodec mode
+ * @ssp_codec: ssp port id of headphone codec
+ * @ssp_amp: ssp port id of speaker amplifier
+ * @ssp_valid: ssp_codec and ssp_amp contains valid information
  */
 struct snd_soc_acpi_mach_params {
 	u32 acpi_ipc_irq_index;
@@ -76,6 +79,9 @@ struct snd_soc_acpi_mach_params {
 	const struct snd_soc_acpi_link_adr *links;
 	u32 num_dai_drivers;
 	struct snd_soc_dai_driver *dai_drivers;
+	int ssp_codec;
+	int ssp_amp;
+	bool ssp_valid;
 };
 
 /**

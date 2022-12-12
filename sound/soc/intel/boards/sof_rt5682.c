@@ -876,6 +876,18 @@ static int sof_audio_probe(struct platform_device *pdev)
 
 	ssp_codec = sof_rt5682_quirk & SOF_RT5682_SSP_CODEC_MASK;
 
+	if (mach->mach_params.ssp_valid != false) {
+		if (mach->mach_params.ssp_amp >= 0) {
+			ssp_amp = mach->mach_params.ssp_amp;
+			dev_dbg(&pdev->dev, "overwrite ssp_amp=%d", ssp_amp);
+			ssp_amp = 1;
+		}
+		if (mach->mach_params.ssp_codec >= 0) {
+			ssp_codec = mach->mach_params.ssp_codec;
+			dev_dbg(&pdev->dev, "overwrite ssp_codec=%d", ssp_codec);
+		}
+	}
+
 	/* compute number of dai links */
 	sof_audio_card_rt5682.num_links = 1 + dmic_be_num + hdmi_num;
 

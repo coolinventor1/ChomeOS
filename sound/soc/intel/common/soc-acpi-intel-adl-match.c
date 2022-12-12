@@ -337,9 +337,9 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_adl_machines[] = {
 	{
 		.comp_ids = &adl_rt5682_rt5682s_hp,
 		.drv_name = "adl_mx98360_rt5682",
-		.machine_quirk = snd_soc_acpi_codec_list,
+		.machine_quirk = snd_soc_acpi_intel_codec_list,
 		.quirk_data = &adl_max98360a_amp,
-		.sof_tplg_filename = "sof-adl-max98360a-rt5682.tplg",
+		.sof_tplg_filename = "sof-adl",
 	},
 	{
 		.id = "10508825",

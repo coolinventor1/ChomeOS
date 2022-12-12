@@ -44,4 +44,7 @@ extern struct snd_soc_acpi_mach snd_soc_acpi_intel_adl_sdw_machines[];
  */
 extern struct snd_soc_acpi_mach snd_soc_acpi_intel_hda_machines[];
 
+/* Intel version of snd_soc_acpi_codec_list function */
+struct snd_soc_acpi_mach *snd_soc_acpi_intel_codec_list(void *arg);
+
 #endif

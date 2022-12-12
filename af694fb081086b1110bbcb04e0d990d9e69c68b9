@@ -70,6 +70,24 @@
       "parentUuid": "d85866a8_e3f95528",
       "revId": "af694fb081086b1110bbcb04e0d990d9e69c68b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "077ab745_d3bfad71",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-12-12T09:34:53Z",
+      "side": 1,
+      "message": "sorry, I correct it, BT offload is enabled in skolars, see, https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/coreboot/src/mainboard/google/brya/variants/skolas/fw_config.c;l\u003d148.\n\nThe defualt is rt5682+ max98260 combination, and bt_offload is enabled in skolars.",
+      "parentUuid": "cddad627_12e59dda",
+      "revId": "af694fb081086b1110bbcb04e0d990d9e69c68b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

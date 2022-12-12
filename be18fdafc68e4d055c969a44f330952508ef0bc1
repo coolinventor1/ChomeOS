@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c528a1_dfa6372c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2022-12-12T03:36:01Z",
+      "side": 1,
+      "message": "David and I have reviewed done below three patches.\nI think codec driver parts could merge in Chromium tree first due to no impact.\nI will add Google audio team to merge them.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4082855\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4082856/2\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4082857/2",
+      "revId": "be18fdafc68e4d055c969a44f330952508ef0bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

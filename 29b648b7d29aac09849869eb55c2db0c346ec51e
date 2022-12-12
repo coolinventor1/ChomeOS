@@ -69,6 +69,29 @@
       "parentUuid": "f898b616_82139b82",
       "revId": "29b648b7d29aac09849869eb55c2db0c346ec51e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599c204b_992a9bbc",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2022-12-12T03:42:01Z",
+      "side": 1,
+      "message": "Hi Ajye, any reason to put nau8318",
+      "range": {
+        "startLine": 379,
+        "startChar": 15,
+        "endLine": 379,
+        "endChar": 34
+      },
+      "revId": "29b648b7d29aac09849869eb55c2db0c346ec51e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

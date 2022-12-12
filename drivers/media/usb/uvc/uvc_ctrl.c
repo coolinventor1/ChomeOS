@@ -1453,37 +1453,26 @@ static void uvc_ctrl_status_event_work(struct work_struct *work)
 	struct uvc_device *dev = container_of(work, struct uvc_device,
 					      async_ctrl.work);
 	struct uvc_ctrl_work *w = &dev->async_ctrl;
-	int ret;
 
 	uvc_ctrl_status_event(w->chain, w->ctrl, w->data);
-
-	/* Resubmit the URB. */
-	w->urb->interval = dev->int_ep->desc.bInterval;
-	ret = usb_submit_urb(w->urb, GFP_KERNEL);
-	if (ret < 0)
-		dev_err(&dev->udev->dev,
-			"Failed to resubmit status URB (%d).\n", ret);
 }
 
-bool uvc_ctrl_status_event_async(struct urb *urb, struct uvc_video_chain *chain,
-				 struct uvc_control *ctrl, const u8 *data)
+void uvc_ctrl_status_event_async(struct urb *urb, struct uvc_video_chain *chain,
+				 struct uvc_control *ctrl, const u8 *data, size_t len)
 {
 	struct uvc_device *dev = chain->dev;
 	struct uvc_ctrl_work *w = &dev->async_ctrl;
 
 	if (list_empty(&ctrl->info.mappings)) {
 		ctrl->handle = NULL;
-		return false;
+		return;
 	}
 
-	w->data = data;
-	w->urb = urb;
+	memcpy(w->data, data, min(sizeof(w->data), len));
 	w->chain = chain;
 	w->ctrl = ctrl;
 
 	schedule_work(&w->work);
-
-	return true;
 }
 
 static bool uvc_ctrl_xctrls_has_control(const struct v4l2_ext_control *xctrls,

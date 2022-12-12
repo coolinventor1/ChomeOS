@@ -175,7 +175,7 @@ static struct uvc_control *uvc_event_find_ctrl(struct uvc_device *dev,
 	return NULL;
 }
 
-static bool uvc_event_control(struct urb *urb,
+static void uvc_event_control(struct urb *urb,
 			      const struct uvc_control_status *status, int len)
 {
 	static const char *attrs[] = { "value", "info", "failure", "min", "max" };
@@ -186,7 +186,7 @@ static bool uvc_event_control(struct urb *urb,
 	if (len < 6 || status->bEvent != 0 ||
 	    status->bAttribute >= ARRAY_SIZE(attrs)) {
 		uvc_dbg(dev, STATUS, "Invalid control status event received\n");
-		return false;
+		return;
 	}
 
 	uvc_dbg(dev, STATUS, "Control %u/%u %s change len %d\n",
@@ -196,21 +196,11 @@ static bool uvc_event_control(struct urb *urb,
 	/* Find the control. */
 	ctrl = uvc_event_find_ctrl(dev, status, &chain);
 	if (!ctrl)
-		return false;
+		return;
 
-	switch (status->bAttribute) {
-	case UVC_CTRL_VALUE_CHANGE:
-		return uvc_ctrl_status_event_async(urb, chain, ctrl,
-						   status->bValue);
-
-	case UVC_CTRL_INFO_CHANGE:
-	case UVC_CTRL_FAILURE_CHANGE:
-	case UVC_CTRL_MIN_CHANGE:
-	case UVC_CTRL_MAX_CHANGE:
-		break;
-	}
-
-	return false;
+	if (status->bAttribute == UVC_CTRL_VALUE_CHANGE)
+		uvc_ctrl_status_event_async(urb, chain, ctrl, status->bValue,
+			    len - offsetof(struct uvc_control_status, bValue));
 }
 
 static void uvc_status_complete(struct urb *urb)
@@ -243,9 +233,7 @@ static void uvc_status_complete(struct urb *urb)
 			struct uvc_control_status *status =
 				(struct uvc_control_status *)dev->status;
 
-			if (uvc_event_control(urb, status, len))
-				/* The URB will be resubmitted in work context. */
-				return;
+			uvc_event_control(urb, status, len);
 			break;
 		}
 

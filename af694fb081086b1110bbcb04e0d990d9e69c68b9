@@ -34,6 +34,24 @@
       "parentUuid": "bc0b45ae_f28b2de5",
       "revId": "af694fb081086b1110bbcb04e0d990d9e69c68b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85866a8_e3f95528",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-12-12T07:07:14Z",
+      "side": 1,
+      "message": "https://review.coreboot.org/c/coreboot/+/55180 , from this coreboot commit, we know BT off_load of Skolars does NOT enable when audio is I2S case.\n\n SEE \"BT offload uses I2S lines and cannot be enabled when a I2S based audio daughter card is active\".\n \n Here\u0027s modification in sof_nau8825.c and soc-acpi-intel-match.c , I reference the combination of nau8825 + max98360, it is the original sound card of Skolars",
+      "parentUuid": "700a777d_ac397353",
+      "revId": "af694fb081086b1110bbcb04e0d990d9e69c68b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dfbd6d2_de72bcf0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-12-12T07:24:52Z",
+      "side": 1,
+      "message": "Maybe we should be linking back to b:236561637 ?",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "6a11fa81a53d53b5e742204e4a0e78c1c8e966c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ea092c_0f83b745",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-12-12T07:24:52Z",
+      "side": 1,
+      "message": "Also, is there any OEM device that plans to use this codec? If that\u0027s the case, it would be better if we have a change request opened and linked to this CL as well.",
+      "revId": "6a11fa81a53d53b5e742204e4a0e78c1c8e966c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

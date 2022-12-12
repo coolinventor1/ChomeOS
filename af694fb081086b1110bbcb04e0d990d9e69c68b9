@@ -52,6 +52,24 @@
       "parentUuid": "700a777d_ac397353",
       "revId": "af694fb081086b1110bbcb04e0d990d9e69c68b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cddad627_12e59dda",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2022-12-12T08:17:21Z",
+      "side": 1,
+      "message": "it still confuses me... if adl_nau8318_nauu825 reuses skolas topology, then bt_offload was enabled.\n\nbut why you mention bt_offload on skolas does NOT enable when audio is i2s case?\ni2s2 for bt_offload doesn\u0027t conflict.",
+      "parentUuid": "d85866a8_e3f95528",
+      "revId": "af694fb081086b1110bbcb04e0d990d9e69c68b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

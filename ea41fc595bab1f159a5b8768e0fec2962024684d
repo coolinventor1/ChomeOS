@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83eba83b_073bccd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-12-12T03:14:16Z",
+      "side": 1,
+      "message": "This applies to every CL in this chain.\n\nEverything above this line should match the cherry-picked commit. That\u0027s what `git cherry-pick` does. In the kernel community\u0027s context, this includes preserving the chain of `Signed-off-by:` tags.\n\nAnd if you cherry-picked from a maintainer branch, it shouldn\u0027t have a `Link: `, unless it was there in the maintainer branch\u0027s commit.\n\nPlease try to use the `fromupstream.py` tool, not do these by hand.",
+      "revId": "ea41fc595bab1f159a5b8768e0fec2962024684d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

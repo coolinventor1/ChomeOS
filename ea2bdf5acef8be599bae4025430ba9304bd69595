@@ -22,6 +22,30 @@
       },
       "revId": "ea2bdf5acef8be599bae4025430ba9304bd69595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaa15c3b_f718fb78",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-12-12T01:15:58Z",
+      "side": 1,
+      "message": "`cros_ec_query_all` [actually the underlying functions] needs to have din/dout allocated [even to a small size] to send the initial command to query the proper sizes. Then we reallocate din/dout accordingly. \n`cros_ec_query_all` can be called after initial probing, when any embbeded controller (EC or PD) switch from RO to RW.",
+      "parentUuid": "59c0e991_86e8ee65",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 17
+      },
+      "revId": "ea2bdf5acef8be599bae4025430ba9304bd69595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

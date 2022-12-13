@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7160b9c0_4d711c75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-12-13T09:24:52Z",
+      "side": 1,
+      "message": "I don\u0027t think this justification is relevant to what you have backported. Please revise. Don\u0027t forget to wrap the text to 72 chars.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "6efb50253c5210f9726b0d2a216a6557c18b756c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -2630,9 +2630,19 @@ int hci_register_dev(struct hci_dev *hdev)
 	hci_sock_dev_event(hdev, HCI_DEV_REG);
 	hci_dev_hold(hdev);
 
+<<<<<<< HEAD   (2dda87 CHROMIUM: config: intel pineview: Enable MT7921E and BT_HCIB)
 	error = hci_register_suspend_notifier(hdev);
 	if (error)
 		goto err_wqueue;
+=======
+	if (!hdev->suspend_notifier.notifier_call &&
+	    !test_bit(HCI_QUIRK_NO_SUSPEND_NOTIFIER, &hdev->quirks)) {
+		hdev->suspend_notifier.notifier_call = hci_suspend_notifier;
+		error = register_pm_notifier(&hdev->suspend_notifier);
+		if (error)
+			goto err_wqueue;
+	}
+>>>>>>> BRANCH (d24321 Linux 5.10.159-rc1)
 
 	queue_work(hdev->req_workqueue, &hdev->power_on);
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1366274c_329ad379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-14T17:07:02Z",
+      "side": 1,
+      "message": "Thank you Yunfei for the fix. We also need to make change on upstream for sure. \n\nHow long do we expect to land change on upstream?\n\nLet\u0027s decide whether this CHROMIUM patch is justified based on this estimate.",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

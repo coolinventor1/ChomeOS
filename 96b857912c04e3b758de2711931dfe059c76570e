@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c35139_f5adbe43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-12-14T06:21:45Z",
+      "side": 1,
+      "message": "Modify tplg name as below in patchset#6, \n.sof_tplg_filename \u003d \"sof-adl-nau8318-nau8825.tplg\",",
+      "revId": "96b857912c04e3b758de2711931dfe059c76570e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

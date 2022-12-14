@@ -106,6 +106,24 @@
       "parentUuid": "077ab745_d3bfad71",
       "revId": "af694fb081086b1110bbcb04e0d990d9e69c68b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6857c0e_4c0e9e9d",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2022-12-14T06:12:49Z",
+      "side": 1,
+      "message": "typo, should be nau8825+nau8318. yup, now it\u0027s matched my thoughts of bt_offload case. No concerns.\nThe final part is the topology name to be modified.\n+.sof_tplg_filename \u003d \"sof-adl-nau8318-nau8825.tplg\",",
+      "parentUuid": "37e6675e_d8a21dfb",
+      "revId": "af694fb081086b1110bbcb04e0d990d9e69c68b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

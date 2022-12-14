@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded287a5_94cda814",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2022-12-14T10:59:59Z",
+      "side": 1,
+      "message": "Missing: `Signed-off-by:`",
+      "revId": "cc9580f8c7b318aef2b94a97f496a652c8f4daf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24113c34_f5282fd4",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1525062
+      },
+      "writtenOn": "2022-12-14T10:59:59Z",
+      "side": 1,
+      "message": "I don\u0027t think that this variable is necessary.",
+      "range": {
+        "startLine": 332,
+        "startChar": 1,
+        "endLine": 332,
+        "endChar": 32
+      },
+      "revId": "cc9580f8c7b318aef2b94a97f496a652c8f4daf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

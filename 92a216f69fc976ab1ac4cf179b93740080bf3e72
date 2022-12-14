@@ -16,6 +16,24 @@
       "message": "Nit: It is probably a good idea to submit all of these using the same ChangeID so Gerrit knows they are all cherry picks / instances of the same change, applied to all the various kernels.\n\nYou can send new versions with this change if you want, or we can carry on with them as-is.",
       "revId": "92a216f69fc976ab1ac4cf179b93740080bf3e72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "564f49c7_cb9d435a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2022-12-14T21:18:44Z",
+      "side": 1,
+      "message": "Ah neat, TIL Gerrit can handle that case nicely.",
+      "parentUuid": "d04f61e5_9d3cdde5",
+      "revId": "92a216f69fc976ab1ac4cf179b93740080bf3e72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f1b25f_e7eae78d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-14T17:27:43Z",
+      "side": 1,
+      "message": "what was PLT?",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d786d79e_a16de5ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-14T17:27:43Z",
+      "side": 1,
+      "message": "didn\u0027t understand this comment. can you explain?",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1366274c_329ad379",
@@ -14,6 +54,91 @@
       "writtenOn": "2022-12-14T17:07:02Z",
       "side": 1,
       "message": "Thank you Yunfei for the fix. We also need to make change on upstream for sure. \n\nHow long do we expect to land change on upstream?\n\nLet\u0027s decide whether this CHROMIUM patch is justified based on this estimate.",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef05064_f047c0d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-14T17:27:43Z",
+      "side": 1,
+      "message": "few minor comments.",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f5e66c2_28caf0a2",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-14T17:27:43Z",
+      "side": 1,
+      "message": "Is there any need to still check return value here?",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167d70c7_85a1992a",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-14T17:27:43Z",
+      "side": 1,
+      "message": "silly question. why is -EAGAIN used through the code instead of EAGAIN?\n\njust error return code is just used as minus value as convention?",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03e670b_63e5c4d5",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec_msg_queue.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-14T17:27:43Z",
+      "side": 1,
+      "message": "function description would be nice to have.",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d22dfc_55d22d11",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec_msg_queue.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-14T17:27:43Z",
+      "side": 1,
+      "message": "comment about what other |hardward_index| is expected thant MTK_VDEC_CORE here.",
       "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

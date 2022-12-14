@@ -1614,15 +1614,14 @@ int mtk_cam_get_subsample_ratio(int raw_feature)
 
 void stagger_enable(struct mtk_raw_device *dev)
 {
-	u32 val;
+	u32 val = readl_relaxed(dev->base + REG_CQ_EN);
 
-	val = readl_relaxed(dev->base + REG_CQ_EN);
 	writel_relaxed(val | SCQ_STAGGER_MODE, dev->base + REG_CQ_EN);
 	wmb(); /* TBC */
 	dev->stagger_en = 1;
-	dev_dbg(dev->dev, "%s - CQ_EN:0x%x->0x%x, TG_PATH_CFG:0x%x, TG_DCIF:0x%x, TG_SEN:0x%x\n",
-		__func__, val,
-		readl_relaxed(dev->base + REG_CQ_EN),
+	dev_dbg(dev->dev,
+		"%s - CQ_EN:0x%x->0x%x, TG_PATH_CFG:0x%x, TG_DCIF:0x%x, TG_SEN:0x%x\n",
+		__func__, val, readl_relaxed(dev->base + REG_CQ_EN),
 		readl_relaxed(dev->base + REG_TG_PATH_CFG),
 		readl_relaxed(dev->base + REG_TG_DCIF_CTL),
 		readl_relaxed(dev->base + REG_TG_SEN_MODE));
@@ -1635,10 +1634,9 @@ void stagger_disable(struct mtk_raw_device *dev)
 	writel_relaxed(val & (~SCQ_STAGGER_MODE), dev->base + REG_CQ_EN);
 	wmb(); /* TBC */
 	dev->stagger_en = 0;
-	dev_dbg(dev->dev, "%s - CQ_EN:0x%x->0x%x, TG_PATH_CFG:0x%x, TG_DCIF:0x%x, TG_SEN:0x%x\n",
-		__func__,
-			val,
-		readl_relaxed(dev->base + REG_CQ_EN),
+	dev_dbg(dev->dev,
+		"%s - CQ_EN:0x%x->0x%x, TG_PATH_CFG:0x%x, TG_DCIF:0x%x, TG_SEN:0x%x\n",
+		__func__, val, readl_relaxed(dev->base + REG_CQ_EN),
 		readl_relaxed(dev->base + REG_TG_PATH_CFG),
 		readl_relaxed(dev->base + REG_TG_DCIF_CTL),
 		readl_relaxed(dev->base + REG_TG_SEN_MODE));
@@ -1668,9 +1666,8 @@ void subsample_enable(struct mtk_raw_device *dev)
 		dev->base_inner + REG_CTL_SW_PASS1_DONE);
 	wmb(); /* TBC */
 	dev_dbg(dev->dev, "%s - REG_CQ_EN:0x%x ,REG_CTL_SW_PASS1_DONE:0x%8x\n",
-			__func__,
-			readl_relaxed(dev->base + REG_CQ_EN),
-			readl_relaxed(dev->base + REG_CTL_SW_PASS1_DONE));
+		__func__, readl_relaxed(dev->base + REG_CQ_EN),
+		readl_relaxed(dev->base + REG_CTL_SW_PASS1_DONE));
 }
 
 void initialize(struct mtk_raw_device *dev, int is_sub)
@@ -1714,9 +1711,8 @@ void initialize(struct mtk_raw_device *dev, int is_sub)
 		       dev->base + REG_FLKO_R1_BASE + DMA_OFFSET_ERR_STAT);
 
 	dev_dbg(dev->dev, "%s - REG_CQ_EN:0x%x ,REG_CQ_THR0_CTL:0x%8x\n",
-		__func__,
-			readl_relaxed(dev->base + REG_CQ_EN),
-			readl_relaxed(dev->base + REG_CQ_THR0_CTL));
+		__func__, readl_relaxed(dev->base + REG_CQ_EN),
+		readl_relaxed(dev->base + REG_CQ_THR0_CTL));
 
 }
 
@@ -1731,8 +1727,7 @@ static void immediate_stream_off_log(struct mtk_raw_device *dev, char *reg_name,
 	read_val_2 = readl_relaxed(base + offset);
 	dev_dbg(dev->dev,
 		"%s:%s: before: r(0x%x), w(0x%x), after:inner(0x%x),outer(0x%x)\n",
-		__func__, reg_name, cur_val, cfg_val,
-		read_val, read_val_2);
+		__func__, reg_name, cur_val, cfg_val, read_val, read_val_2);
 }
 
 void immediate_stream_off(struct mtk_raw_device *dev)

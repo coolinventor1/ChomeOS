@@ -34,6 +34,24 @@
       "parentUuid": "5b52bdc5_1d09e42b",
       "revId": "616709e222866a68a5406d3c3ddc0254ce5012e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55fac7d_cb2d31e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365585
+      },
+      "writtenOn": "2022-12-15T10:01:56Z",
+      "side": 1,
+      "message": "Joel re-enabled RCU Lazy config in host kernel v5.10 with additional fix.\nSame is pushed to v5.10-arcvm branch along with rest of the patches.",
+      "parentUuid": "deee906e_33b5d87f",
+      "revId": "616709e222866a68a5406d3c3ddc0254ce5012e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

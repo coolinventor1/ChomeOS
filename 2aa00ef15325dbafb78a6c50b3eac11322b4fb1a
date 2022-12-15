@@ -111,6 +111,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60091ab3_906682d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-15T16:53:18Z",
+      "side": 1,
+      "message": "\u003e we are currently in the merge window, which will end on 12/25\nDid you mention this as things are just slow during the merge window?\n\nI think this change should be allowed for CHROMIUM patch based on number of crashes happening considering number of cherry devices. (Intentionally not mentioning exact numbers here.) I can say it is frequently happening.\n\nAlso, based on Chen-Yu\u0027s comment, upstreaming might take quite some time (minimum is 3 weeks, but more likely close to 2 months). \n\nSo I think we should land as CHROMIUM patch now and follow up with upstreaming. Chen-Yu, WDYT?",
+      "parentUuid": "9a22465e_d95d3ece",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f5e66c2_28caf0a2",
@@ -159,6 +177,24 @@
       "side": 1,
       "message": "This is kernel convention. All error codes are passed as negative values.",
       "parentUuid": "167d70c7_85a1992a",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c1e12a_e64c1fd0",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-15T16:53:18Z",
+      "side": 1,
+      "message": "Good to know. Thanks.",
+      "parentUuid": "c77e35f6_199120f9",
       "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

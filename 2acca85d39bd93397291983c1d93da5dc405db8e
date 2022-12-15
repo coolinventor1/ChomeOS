@@ -16,6 +16,24 @@
       "message": "Seems to be quite pointless to uprev anything to chromeos-5.4 at this point. ChromeOS will likely stop supporting chromeos-5.4 by end of 2023.",
       "revId": "2acca85d39bd93397291983c1d93da5dc405db8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28091c70_b044cdc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2022-12-15T19:03:47Z",
+      "side": 1,
+      "message": "These devices are fizz variants that should have gone with the fizz-5.4 uprev but were missed.  They\u0027re the last remaining devices to be knocked off of the 4.4 kernel, not a new uprev.",
+      "parentUuid": "a26ad655_600a1d97",
+      "revId": "2acca85d39bd93397291983c1d93da5dc405db8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

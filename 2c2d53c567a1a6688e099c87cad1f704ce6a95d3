@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287cf71e_1666fd6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547887
+      },
+      "writtenOn": "2022-12-15T20:49:29Z",
+      "side": 1,
+      "message": "Intel confirmed that hard coding clock frequencies is the only way to fix this issue. We are moving ahead with the upstream patch: https://lore.kernel.org/lkml/20221005230407.1.I918ccc908c5c836c1e21e01d2cf6f59b0157bcc3@changeid/",
+      "revId": "2c2d53c567a1a6688e099c87cad1f704ce6a95d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Changes from Patchset 1 (which is the original commit from 4.19)\n- Modify the comments as I believe they were wrong.\n- `s/strlcpy/strscpy` to make chekcpatch.pl happy (see https://lore.kernel.org/all/CAHk-\u003dwgfRnXz0W3D37d01q3JFkr_i_uTL\u003dV6A6G1oUZcprmknw@mail.gmail.com/).",
       "revId": "373566c479ac589030b1653b703cf5eb9fd76463",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26d6e0d_85e5db54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-12-15T08:22:02Z",
+      "side": 1,
+      "message": "\u003e Changes from Patchset 1 (which is the original commit from 4.19)\n- `s/np/pdev-\u003edev.of_node` because the `np` is gone.",
+      "parentUuid": "285b42bb_27cdd625",
+      "revId": "373566c479ac589030b1653b703cf5eb9fd76463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

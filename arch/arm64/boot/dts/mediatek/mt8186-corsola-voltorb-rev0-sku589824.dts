@@ -10,6 +10,24 @@
 	model = "Google Voltorb rev0 sku589824(non-T) board";
 	compatible = "google,voltorb-rev0-sku589824", "google,voltorb",
 		     "mediatek,mt8186";
+
+	rt1019p: rt1019p {
+		status = "okay";
+
+		compatible = "realtek,rt1019p";
+		pinctrl-names = "default";
+		pinctrl-0 = <&rt1019p_pins_default>;
+		sdb-gpios = <&pio 150 GPIO_ACTIVE_HIGH>;
+		#sound-dai-cells = <0>;
+	};
+};
+
+&sound {
+	compatible = "mediatek,mt8186-mt6366-rt1019-rt5682s-sound";
+
+	playback-codecs {
+		sound-dai = <&it6505dptx>,<&rt1019p>;
+	};
 };
 
 &spmi {

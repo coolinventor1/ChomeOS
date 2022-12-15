@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26ad655_600a1d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-12-15T18:56:23Z",
+      "side": 1,
+      "message": "Seems to be quite pointless to uprev anything to chromeos-5.4 at this point. ChromeOS will likely stop supporting chromeos-5.4 by end of 2023.",
+      "revId": "2acca85d39bd93397291983c1d93da5dc405db8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

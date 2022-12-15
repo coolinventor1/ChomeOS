@@ -109,6 +109,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c77e35f6_199120f9",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_dec_stateless.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-12-15T02:40:26Z",
+      "side": 1,
+      "message": "This is kernel convention. All error codes are passed as negative values.",
+      "parentUuid": "167d70c7_85a1992a",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d03e670b_63e5c4d5",

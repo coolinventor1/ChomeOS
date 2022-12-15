@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde31aaf_a261398a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-12-15T02:47:19Z",
+      "side": 1,
+      "message": "It\u0027s the \"Power Load Test\" for ChromeOS.\n\nWhen sent upstream, this should say something else more accurately describing the issue.",
+      "parentUuid": "f5f1b25f_e7eae78d",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d786d79e_a16de5ce",
@@ -71,6 +89,24 @@
       "writtenOn": "2022-12-14T17:27:43Z",
       "side": 1,
       "message": "few minor comments.",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a22465e_d95d3ece",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-12-15T02:47:19Z",
+      "side": 1,
+      "message": "This will take a minimum of 3 weeks: we are currently in the merge window, which will end on 12/25, and factor in at least a week\u0027s time for reviews and maintainer picking it up, and also some folks being on vacation (though the media people are not based in the US, so it should be less of a problem).\n\nI encourage sending the patch soon to get some preliminary reviews.",
+      "parentUuid": "1366274c_329ad379",
       "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

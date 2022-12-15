@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5bbc05c_acf1ee75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-12-15T21:10:34Z",
+      "side": 1,
+      "message": "From a branch maintenance perspective, reverts would be more desirable.",
+      "revId": "41a871c7d5b3f0bc0d459f125c2a3b5c5c8303f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

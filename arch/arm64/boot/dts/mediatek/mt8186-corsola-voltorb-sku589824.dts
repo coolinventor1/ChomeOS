@@ -11,3 +11,8 @@
 	compatible = "google,voltorb-sku589824", "google,voltorb",
 		     "mediatek,mt8186";
 };
+
+&rt1019p{
+	status = "disabled";
+};
+

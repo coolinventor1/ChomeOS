@@ -12,6 +12,10 @@
 		     "google,voltorb", "mediatek,mt8186";
 };
 
+&rt1019p{
+	status = "disabled";
+};
+
 &i2c1 {
 	touchscreen_auo: touchscreen@10 {
 		status = "okay";

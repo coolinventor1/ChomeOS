@@ -12,6 +12,20 @@
 		     "mediatek,mt8186";
 };
 
+&max98360a {
+	status = "disabled";
+};
+
+&rt1019p{
+	status = "okay";
+};
+
+&sound {
+	playback-codecs {
+		sound-dai = <&it6505dptx>,<&rt1019p>;
+	};
+};
+
 &spmi {
 	status = "disabled";
 };

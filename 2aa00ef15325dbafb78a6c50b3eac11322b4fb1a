@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28ed43d_7f519537",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-16T19:15:22Z",
+      "side": 1,
+      "message": "Thanks Yunfei. Can you also elaborate this in the commit comment? Can you remind me what \"lat\" stands for?",
+      "parentUuid": "df38a086_6462eb84",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1366274c_329ad379",
@@ -188,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38dfbf36_e2ba8ce5",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-16T19:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb1e0e81_bb5f9f4b",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "167d70c7_85a1992a",
@@ -278,6 +320,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d20484a_5909df96",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec_msg_queue.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-16T19:15:22Z",
+      "side": 1,
+      "message": "Yes, please.",
+      "parentUuid": "15acbeb9_900335ae",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57d22dfc_55d22d11",
         "filename": "drivers/media/platform/mediatek/vcodec/vdec_msg_queue.c",
         "patchSetId": 10
@@ -307,6 +367,24 @@
       "side": 1,
       "message": "Other hardware_index won\u0027t be used.",
       "parentUuid": "57d22dfc_55d22d11",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a1cd1f7_75b42fac",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec_msg_queue.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-16T19:15:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44abb8da_245ac46f",
       "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

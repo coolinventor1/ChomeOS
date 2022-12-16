@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "df38a086_6462eb84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-12-16T02:51:37Z",
+      "side": 1,
+      "message": "There are three lat_buf for each instance, if lat decode done, will put lat_buf to core list. Should call queue_work according to the count of lat_buf in core list.",
+      "parentUuid": "d786d79e_a16de5ce",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1366274c_329ad379",
@@ -148,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb1e0e81_bb5f9f4b",
+        "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_dec_pm.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-12-16T02:51:37Z",
+      "side": 1,
+      "message": "According to yong wu\u0027s(iommu owner) suggestion, -11 is -EAGAIN. The driver can ignore this error.",
+      "parentUuid": "3f5e66c2_28caf0a2",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "167d70c7_85a1992a",
         "filename": "drivers/media/platform/mediatek/vcodec/mtk_vcodec_dec_stateless.c",
         "patchSetId": 10
@@ -218,6 +260,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15acbeb9_900335ae",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec_msg_queue.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-12-16T02:51:37Z",
+      "side": 1,
+      "message": "These two function just used to record the lat_buf count in core list.\nIf necessary, I will add it.",
+      "parentUuid": "d03e670b_63e5c4d5",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57d22dfc_55d22d11",
         "filename": "drivers/media/platform/mediatek/vcodec/vdec_msg_queue.c",
         "patchSetId": 10
@@ -229,6 +289,24 @@
       "writtenOn": "2022-12-14T17:27:43Z",
       "side": 1,
       "message": "comment about what other |hardward_index| is expected thant MTK_VDEC_CORE here.",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44abb8da_245ac46f",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec_msg_queue.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-12-16T02:51:37Z",
+      "side": 1,
+      "message": "Other hardware_index won\u0027t be used.",
+      "parentUuid": "57d22dfc_55d22d11",
       "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

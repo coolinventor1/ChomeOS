@@ -1829,7 +1829,7 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 				err, comp->type, comp->id);
 	}
 
-	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
+	for (i = 0; i < comp->clk_num; i++) {
 		if (IS_ERR(comp->clks[i]))
 			break;
 		err = clk_prepare_enable(comp->clks[i]);
@@ -1844,7 +1844,7 @@ void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp)
 {
 	int i;
 
-	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
+	for (i = 0; i < comp->clk_num; i++) {
 		if (IS_ERR(comp->clks[i]))
 			break;
 		clk_disable_unprepare(comp->clks[i]);
@@ -1923,7 +1923,7 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 			 struct mdp_comp *comp, enum mdp_comp_id id)
 {
 	struct device *dev = &mdp->pdev->dev;
-	int clk_num;
+	struct platform_device *pdev_c = of_find_device_by_node(node);
 	int clk_ofst;
 	int i;
 
@@ -1938,10 +1938,13 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 	comp->ops = mdp_comp_ops[comp->type];
 	__mdp_comp_init(mdp, node, comp);
 
-	clk_num = mdp->mdp_data->comp_info[comp->type].clk_num;
+	comp->clk_num = mdp->mdp_data->comp_info[comp->type].clk_num;
+	comp->clks = devm_kzalloc(&pdev_c->dev,
+				  sizeof(struct clk *) * comp->clk_num,
+				  GFP_KERNEL);
 	clk_ofst = mdp->mdp_data->comp_info[comp->type].clk_ofst;
 
-	for (i = 0; i < clk_num; i++) {
+	for (i = 0; i < comp->clk_num; i++) {
 		comp->clks[i] = of_clk_get(node, i + clk_ofst);
 		if (IS_ERR(comp->clks[i]))
 			break;
@@ -2030,6 +2033,9 @@ static void mdp_comp_deinit(struct mdp_comp *comp)
 {
 	if (!comp)
 		return;
+
+	if (comp->comp_dev && comp->clks)
+		devm_kfree(comp->comp_dev, comp->clks);
 
 	if (comp->regs)
 		iounmap(comp->regs);

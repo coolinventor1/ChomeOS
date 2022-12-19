@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baec0e0f_addc5a53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-12-19T12:39:28Z",
+      "side": 1,
+      "message": "LGTM with a few inline comments. Also, do we need this on the decoder side as well?",
+      "revId": "1acae34ad8e4e79c3d6f9220df107821cba51ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9621d859_fa1aa5e8",
+        "filename": "drivers/media/virtio/virtio_video.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-12-19T12:39:28Z",
+      "side": 1,
+      "message": "Would be nice if the name told us which queue we are talking about (from the code, the OUTPUT one?).",
+      "revId": "1acae34ad8e4e79c3d6f9220df107821cba51ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb548940_67e4d23b",
+        "filename": "drivers/media/virtio/virtio_video_enc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-12-19T12:39:28Z",
+      "side": 1,
+      "message": "Looks ok but please add a comment explaining why this is needed, otherwise it might be difficult to understand.",
+      "revId": "1acae34ad8e4e79c3d6f9220df107821cba51ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -362,6 +362,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e785d538_594a34b7",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec_msg_queue.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2022-12-19T07:04:33Z",
+      "side": 1,
+      "message": "Hi steve,\n\nThese two functions are very sample, only increase and decrease atomic vale, no need to add description?",
+      "parentUuid": "8d20484a_5909df96",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57d22dfc_55d22d11",
         "filename": "drivers/media/platform/mediatek/vcodec/vdec_msg_queue.c",
         "patchSetId": 10

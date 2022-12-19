@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdeb5350_10834c55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-12-19T07:42:24Z",
+      "side": 1,
+      "message": "this depends on \nHROMIUM: ath11k: WCN6855 upload firmware\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/linux-firmware/+/4115885",
+      "revId": "44f1989fbfcb7d9fc941c59a9c40132cae4e6d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

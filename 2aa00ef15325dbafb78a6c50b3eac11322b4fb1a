@@ -133,6 +133,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7b13a18e_46c33a0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-19T21:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcee9b35_d86e4c1a",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1366274c_329ad379",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -378,6 +402,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a0ae9c_576dd229",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec_msg_queue.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-19T21:46:46Z",
+      "side": 1,
+      "message": "Well, it is recommended to always add comments for functions in Chromium regardless of it being simple or not.\n\nBut, okay, I am fine with skipping it for this driver code.",
+      "parentUuid": "e785d538_594a34b7",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57d22dfc_55d22d11",
@@ -445,6 +487,24 @@
       "side": 1,
       "message": "Sent upstream patch to be reviewed.",
       "parentUuid": "6a1cd1f7_75b42fac",
+      "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf00515c_c3b4f326",
+        "filename": "drivers/media/platform/mediatek/vcodec/vdec_msg_queue.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-12-19T21:46:46Z",
+      "side": 1,
+      "message": "Please file a separate bug so that we are follow up with upstreaming for this patch.",
+      "parentUuid": "0de3ed9d_0282e87d",
       "revId": "2aa00ef15325dbafb78a6c50b3eac11322b4fb1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

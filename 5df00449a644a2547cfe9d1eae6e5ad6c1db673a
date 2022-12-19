@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec6aad68_25c206ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409379
+      },
+      "writtenOn": "2022-12-19T03:43:01Z",
+      "side": 1,
+      "message": "The series looks good to me from kernel upstream debt review perspective.",
+      "revId": "5df00449a644a2547cfe9d1eae6e5ad6c1db673a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

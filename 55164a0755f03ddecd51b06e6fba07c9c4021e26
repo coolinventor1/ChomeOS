@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec62af7_9542eb31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2022-12-20T02:40:23Z",
+      "side": 1,
+      "message": "upstream has \"wcn6750 hw1.0\",but v5.10 does not have it.\nso not need merge the support_fw_mac_sequence for it.",
+      "revId": "55164a0755f03ddecd51b06e6fba07c9c4021e26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce87416_a52faf12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2022-12-20T19:34:30Z",
+      "side": 1,
+      "message": "I think the safest and easiest thing is to drop this patch.",
+      "parentUuid": "cf3e0732_bc713238",
+      "revId": "bd9c28105d3e78f480a3263095fc1642d6f9e6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f8e460_974fef2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2022-12-20T19:34:30Z",
+      "side": 1,
+      "message": "Thanks, I misread the log such that I thought this was from a person, not from the robot *facepalm*.",
+      "parentUuid": "0fe10bd3_2a933ac1",
+      "revId": "bd9c28105d3e78f480a3263095fc1642d6f9e6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7d551f1_2082924b",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-12-20T16:51:39Z",
       "side": 1,
       "message": "This isn\u0027t defined in this context.  Interestingly, sts appears to be the same as nss in upstream, so the simplest backport is to change this to nss.",
+      "range": {
+        "startLine": 391,
+        "startChar": 6,
+        "endLine": 391,
+        "endChar": 9
+      },
+      "revId": "bd9c28105d3e78f480a3263095fc1642d6f9e6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e93a02f_7e001057",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt7915/init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2022-12-20T19:34:30Z",
+      "side": 1,
+      "message": "Decided to drop patch.",
+      "parentUuid": "f7d551f1_2082924b",
       "range": {
         "startLine": 391,
         "startChar": 6,

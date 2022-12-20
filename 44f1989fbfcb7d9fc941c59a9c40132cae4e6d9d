@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea0cbf4_521720ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-12-20T17:10:05Z",
+      "side": 1,
+      "message": "extra tab ?",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "44f1989fbfcb7d9fc941c59a9c40132cae4e6d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7f4c45_2017182f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-12-20T17:10:05Z",
+      "side": 1,
+      "message": "you are using a bug that is closed. For any new series of patchsets you should create a new one. FOr this chain, I think you can use the bug that you create for https://chromium-review.googlesource.com/c/chromiumos/third_party/linux-firmware/+/4115885",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "44f1989fbfcb7d9fc941c59a9c40132cae4e6d9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bdeb5350_10834c55",

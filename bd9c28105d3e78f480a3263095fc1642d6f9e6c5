@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf3e0732_bc713238",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-12-20T18:51:32Z",
+      "side": 1,
+      "message": "Ah sorry I missed that, nice catch. I\u0027d probably just opt to drop this patch since as Brian points out this isn\u0027t a chip that we support, but if you\u0027d like to cherry pick the patches in between to make this one work (looks like https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless-next.git/commit/drivers/net/wireless/mediatek/mt76/mt7915/init.c?id\u003dee0863aecdecbd9035cf45acb8017bce67fc835c at least), that\u0027s fine with me too.",
+      "revId": "bd9c28105d3e78f480a3263095fc1642d6f9e6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7d551f1_2082924b",

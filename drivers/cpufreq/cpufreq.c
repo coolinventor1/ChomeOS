@@ -1509,6 +1509,7 @@ static int cpufreq_online(unsigned int cpu)
 		 */
 		if (cpufreq_driver->register_em)
 			cpufreq_driver->register_em(policy);
+		pr_err("### [%s] cpu%d: register_em done\n", __func__, policy->cpu);
 	}
 
 	ret = cpufreq_init_policy(policy);
@@ -1522,13 +1523,16 @@ static int cpufreq_online(unsigned int cpu)
 
 	kobject_uevent(&policy->kobj, KOBJ_ADD);
 
+	pr_err("### [%s] cpu%d: kobject_uevent done\n", __func__, policy->cpu);
 	/* Callback for handling stuff after policy is ready */
 	if (cpufreq_driver->ready)
 		cpufreq_driver->ready(policy);
 
+	pr_err("### [%s] cpu%d: cpufreq_driver->ready done\n", __func__, policy->cpu);
 	if (cpufreq_thermal_control_enabled(cpufreq_driver))
 		policy->cdev = of_cpufreq_cooling_register(policy);
 
+	pr_err("### [%s] cpu%d: cpufreq_cooling_register done\n", __func__, policy->cpu);
 	pr_debug("initialization complete\n");
 
 	return 0;

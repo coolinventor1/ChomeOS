@@ -637,6 +637,7 @@ of_cpufreq_cooling_register(struct cpufreq_policy *policy)
 		struct em_perf_domain *em = em_cpu_get(policy->cpu);
 
 		cdev = __cpufreq_cooling_register(np, policy, em);
+		pr_err("### [%s] cpu%d: __cpufreq_cooling_register done\n", __func__, policy->cpu);
 		if (IS_ERR(cdev)) {
 			pr_err("cpufreq_cooling: cpu%d failed to register as cooling device: %ld\n",
 			       policy->cpu, PTR_ERR(cdev));

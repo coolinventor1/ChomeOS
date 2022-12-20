@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe10bd3_2a933ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-12-20T17:28:32Z",
+      "side": 1,
+      "message": "I\u0027m guessing this patch is entirely irrelevant to us? (It seems specific to the new MT7915 support? I\u0027m not keeping tabs on what chips we support these days though...)\n\nI\u0027ll defer to Matthew and David.\n\nI assume you\u0027d have to manually fix this up if you want it, since the uploader isn\u0027t going to do that ;)",
+      "revId": "bd9c28105d3e78f480a3263095fc1642d6f9e6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7d551f1_2082924b",

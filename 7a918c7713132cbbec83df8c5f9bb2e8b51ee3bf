@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124dd114_4e76c660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-12-20T18:48:48Z",
+      "side": 1,
+      "message": "Ideally we should merge the \"FIXUP\" CLs with the original CLs they are fixing up when rolling them forward.",
+      "revId": "7a918c7713132cbbec83df8c5f9bb2e8b51ee3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

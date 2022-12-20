@@ -627,16 +627,19 @@ of_cpufreq_cooling_register(struct cpufreq_policy *policy)
 	struct device_node *np = of_get_cpu_node(policy->cpu, NULL);
 	struct thermal_cooling_device *cdev = NULL;
 
+	pr_err("### [%s] cpu%d: of_get_cpu_node done\n", __func__, policy->cpu);
 	if (!np) {
 		pr_err("cpufreq_cooling: OF node not available for cpu%d\n",
 		       policy->cpu);
 		return NULL;
 	}
 
+	pr_err("### [%s] cpu%d: check np done\n", __func__, policy->cpu);
 	if (of_find_property(np, "#cooling-cells", NULL)) {
 		struct em_perf_domain *em = em_cpu_get(policy->cpu);
 
 		cdev = __cpufreq_cooling_register(np, policy, em);
+		pr_err("### [%s] cpu%d: __cpufreq_cooling_register done\n", __func__, policy->cpu);
 		if (IS_ERR(cdev)) {
 			pr_err("cpufreq_cooling: cpu%d failed to register as cooling device: %ld\n",
 			       policy->cpu, PTR_ERR(cdev));

@@ -16,6 +16,24 @@
       "message": "Fixes patches mentioned in the comments are existing in 5.15 chrome base kernel.",
       "revId": "9ff569cd089f859a88bf1bafbf4ec4f8475f44e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8cc96c_897ec6a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-12-20T10:14:25Z",
+      "side": 1,
+      "message": "Thanks, confirmed.",
+      "parentUuid": "bf4c4379_505ba32e",
+      "revId": "9ff569cd089f859a88bf1bafbf4ec4f8475f44e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

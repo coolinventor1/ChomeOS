@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd30552f_a626f3ef",
+        "filename": "drivers/manatee/manatee.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1223189
+      },
+      "writtenOn": "2022-12-20T19:14:16Z",
+      "side": 1,
+      "message": "I am a little confused why this change is in part of this CL.",
+      "revId": "ecbfb8645bef16f1a26dda72b29fe2dca57fca4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

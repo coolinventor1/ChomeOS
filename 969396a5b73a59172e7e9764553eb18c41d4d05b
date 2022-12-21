@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f02491_43c8c95f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-12-21T18:46:28Z",
+      "side": 1,
+      "message": "5.15 really doesn\u0027t matter for rockchip, but if it did...do we actually have any tests that would notice if things broke? display has always been annoying... *maybe* we\u0027d hit some probe deferral of the entire display stack, which might kill Chrome?\n\nanyway, I guess that\u0027s just a thought exercise",
+      "revId": "969396a5b73a59172e7e9764553eb18c41d4d05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

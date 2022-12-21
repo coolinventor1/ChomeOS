@@ -423,6 +423,34 @@ static const struct imx214_mode {
 		.reg_table = mode_1920x1080,
 	},
 };
+static int imx214_read_reg(struct imx214 *imx214, u16 reg, u16 len, void *val)
+{
+	return regmap_bulk_read(imx214->regmap, reg, val, len);
+
+}
+
+static int imx214_identify_module(struct imx214 *imx214)
+{
+	struct i2c_client *client = v4l2_get_subdevdata(&imx214->sd);
+	int ret;
+	u32 val;
+
+	ret = imx214_read_reg(imx214, 0x0016, 2, &val);
+	if (ret) {
+		dev_err(&client->dev, "read sensor_id failed: %d\n", ret);
+		return ret;
+	}
+
+	val = ((val & 0xff) << 8) | ((val & 0xff00) >> 8);
+	if (val != 0x0214) {
+		dev_err(&client->dev, "chip id mismatch: %x!=%x\n",
+			0x0214, val);
+		return -ENXIO;
+	}
+	dev_info(&client->dev, "sensor_id: 0x%04x\n", val);
+
+	return 0;
+}
 
 static inline struct imx214 *to_imx214(struct v4l2_subdev *sd)
 {
@@ -1002,6 +1030,12 @@ static int imx214_probe(struct i2c_client *client)
 	 * from clk_disable on power_off
 	 */
 	imx214_power_on(imx214->dev);
+
+	ret = imx214_identify_module(imx214);
+	if (ret) {
+		dev_err(&client->dev, "failed to find sensor: %d\n", ret);
+		return ret;
+	}
 
 	pm_runtime_set_active(imx214->dev);
 	pm_runtime_enable(imx214->dev);

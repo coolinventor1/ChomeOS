@@ -16,6 +16,24 @@
       "message": "Since it is FROMLIST and not upstreamed yet, you should have an upstream tracking bug.",
       "revId": "0f86bf0cc9541918b9a78ecd0f33fc06ca5074c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb984d8_9f7cdcfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-12-21T23:45:05Z",
+      "side": 1,
+      "message": "Opening the comment.",
+      "parentUuid": "e4946c7b_6c46d067",
+      "revId": "0f86bf0cc9541918b9a78ecd0f33fc06ca5074c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

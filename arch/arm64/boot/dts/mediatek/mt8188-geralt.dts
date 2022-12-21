@@ -6,6 +6,7 @@
 #include <dt-bindings/gpio/gpio.h>
 #include "mt8188.dtsi"
 #include "mt6359.dtsi"
+#include "mt8188_evb_camera_v4l2_ups.dtsi"
 
 / {
 	model = "MediaTek MT8188 evaluation board";
@@ -1039,35 +1040,6 @@
 		"Headphone", "Headphone L",
 		"Headphone", "Headphone R",
 		"AIN1", "Headset Mic";
-	status = "okay";
-};
-
-&spi0 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&spi0_pins>;
-	status = "okay";
-
-	cros_ec: cros-ec@0 {
-		compatible = "google,cros-ec-spi";
-		reg = <0>;
-		spi-max-frequency = <3000000>;
-		interrupt-parent = <&pio>;
-		interrupts = <149 IRQ_TYPE_LEVEL_LOW>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&ec_ap_int>;
-
-		i2c_tunnel: i2c-tunnel {
-			compatible = "google,cros-ec-i2c-tunnel";
-			google,remote-bus = <1>;
-			#address-cells = <1>;
-			#size-cells = <0>;
-		};
-	};
-};
-
-&spi1 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&spi1_pins>;
 	status = "okay";
 };
 

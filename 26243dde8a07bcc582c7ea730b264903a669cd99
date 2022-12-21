@@ -160,6 +160,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55b5e14_5b956963",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-21T01:37:48Z",
+      "side": 1,
+      "message": "I tested the response in crrev/c/4118315.",
+      "parentUuid": "23f6fd64_4f436b81",
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dd1122c_e92afbf4",
@@ -274,6 +292,30 @@
       "side": 1,
       "message": "For this one, if we use `if (hdev_is_powered(hdev) \u0026\u0026 ext_adv_capable(hdev))`, it will fall through when adapter is off and call `hci_remove_adv_instance`?",
       "parentUuid": "25f74097_da32c7f0",
+      "range": {
+        "startLine": 1298,
+        "startChar": 5,
+        "endLine": 1298,
+        "endChar": 20
+      },
+      "revId": "26243dde8a07bcc582c7ea730b264903a669cd99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99061e7e_24c5c2d9",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1298,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-21T01:37:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec542f32_9baaef28",
       "range": {
         "startLine": 1298,
         "startChar": 5,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8a6d74_c7923d65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2022-12-21T18:45:01Z",
+      "side": 1,
+      "message": "Verified the series with RPL001 FW posted in BUG\u003db:243781252",
+      "revId": "9a1a644f3b12dd3aca7dc784a14d9280e66699cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

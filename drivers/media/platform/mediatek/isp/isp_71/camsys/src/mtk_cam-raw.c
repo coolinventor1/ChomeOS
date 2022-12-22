@@ -585,7 +585,7 @@ static int mtk_cam_raw_set_res_ctrl(struct v4l2_ctrl *ctrl)
 
 	ret = mtk_cam_raw_res_store(pipeline, res_user);
 	pipeline->user_res = *res_user;
-	if (pipeline->subdev.entity.stream_count) {
+	if (media_entity_is_streaming(&pipeline->subdev.entity)) {
 		/* If the pipeline is streaming, pending the change */
 		dev_dbg(dev, "%s:pipe(%d): pending res calc has not been supported except bin\n",
 			__func__, pipeline->id);
@@ -594,7 +594,7 @@ static int mtk_cam_raw_set_res_ctrl(struct v4l2_ctrl *ctrl)
 
 	dev_dbg(dev,
 		"%s:pipe(%d):streaming(%d), feature_pending(0x%llx), raw_res.feature(0x%llx), feature_active(0x%llx)\n",
-		__func__, pipeline->id, pipeline->subdev.entity.stream_count,
+		__func__, pipeline->id, media_entity_is_streaming(&pipeline->subdev.entity),
 		pipeline->feature_pending, pipeline->user_res.raw_res.feature,
 		pipeline->feature_active);
 
@@ -710,7 +710,7 @@ static int mtk_raw_try_ctrl(struct v4l2_ctrl *ctrl)
 
 		dev_dbg(dev,
 				"%s:pipe(%d):streaming(%d), feature_pending(0x%llx), feature_active(0x%llx)\n",
-				__func__, pipeline->id, pipeline->subdev.entity.stream_count,
+				__func__, pipeline->id, media_entity_is_streaming(&pipeline->subdev.entity),
 				pipeline->feature_pending, pipeline->feature_active);
 
 		dev_dbg(dev, "%s:pipe(%d): res ctrl end\n", __func__,
@@ -763,7 +763,7 @@ static int mtk_raw_set_ctrl(struct v4l2_ctrl *ctrl)
 		 */
 		pipeline->sensor_mode_update = ctrl->val;
 		dev_info(dev, "%s:pipe(%d):streaming(%d), sensor_mode_update(%d)\n",
-			 __func__, pipeline->id, pipeline->subdev.entity.stream_count,
+			 __func__, pipeline->id, media_entity_is_streaming(&pipeline->subdev.entity),
 			 pipeline->sensor_mode_update);
 		break;
 	case V4L2_CID_MTK_CAM_FEATURE:
@@ -771,7 +771,7 @@ static int mtk_raw_set_ctrl(struct v4l2_ctrl *ctrl)
 
 		dev_dbg(dev,
 			"%s:pipe(%d):streaming(%d), feature_pending(0x%llx), feature_active(0x%llx)\n",
-			__func__, pipeline->id, pipeline->subdev.entity.stream_count,
+			__func__, pipeline->id, media_entity_is_streaming(&pipeline->subdev.entity),
 			pipeline->feature_pending, pipeline->feature_active);
 		ret = 0;
 		break;
@@ -780,7 +780,7 @@ static int mtk_raw_set_ctrl(struct v4l2_ctrl *ctrl)
 
 		dev_dbg(dev,
 			"%s:pipe(%d):streaming(%d), hw_mode(0x%llx)\n",
-			__func__, pipeline->id, pipeline->subdev.entity.stream_count,
+			__func__, pipeline->id, media_entity_is_streaming(&pipeline->subdev.entity),
 			pipeline->hw_mode);
 
 		ret = 0;
@@ -3673,7 +3673,7 @@ static int mtk_raw_set_fmt(struct v4l2_subdev *sd,
 		return mtk_raw_try_pad_fmt(sd, cfg, fmt);
 
 	/* if the pipeline is streaming, pending the change */
-	if (!sd->entity.stream_count)
+	if (!media_entity_is_streaming(&sd->entity))
 		return mtk_raw_call_set_fmt(sd, cfg, fmt, false);
 
 	if (fmt->request_fd <= 0)
@@ -3786,7 +3786,7 @@ static int mtk_cam_media_link_setup(struct media_entity *entity,
 		pipe->vdev_nodes[pad - MTK_RAW_SINK_NUM].enabled =
 			!!(flags & MEDIA_LNK_FL_ENABLED);
 
-	if (!entity->stream_count && !(flags & MEDIA_LNK_FL_ENABLED))
+	if (!media_entity_is_streaming(entity) && !(flags & MEDIA_LNK_FL_ENABLED))
 		memset(pipe->cfg, 0, sizeof(pipe->cfg));
 
 	if (pad == MTK_RAW_SINK && flags & MEDIA_LNK_FL_ENABLED)

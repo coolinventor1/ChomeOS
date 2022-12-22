@@ -346,6 +346,28 @@ static void iommu_del_ptdev(struct pkvm_iommu *iommu, struct pkvm_ptdev *ptdev)
 	pkvm_put_ptdev(ptdev);
 }
 
+static int shadow_pgt_map_leaf(struct pkvm_pgtable *pgt, unsigned long vaddr, int level,
+			       void *ptep, struct pgt_flush_data *flush_data, void *arg)
+{
+	struct pkvm_pgtable_map_data *data = arg;
+	unsigned long map_phys;
+	int ret = 0;
+
+	host_ept_lock();
+
+	pkvm_pgtable_lookup(&host_ept, data->phys, &map_phys, NULL, NULL);
+	if (map_phys == INVALID_ADDR) {
+		printk("pkvm: phys addr 0x%lx not mapped in host ept\n", data->phys);
+		goto out;
+	}
+
+	ret = pgtable_map_leaf(pgt, vaddr, level, ptep, flush_data, arg);
+
+out:
+	host_ept_unlock();
+	return ret;
+}
+
 /* sync context entry when guest_ptep & shadow_pa valid, otherwise un-present it */
 static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 {
@@ -392,7 +414,7 @@ static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 					pkvm_err("pkvm: failed to get shadow pgt for bdf=%04x\n", bdf);
 					goto out;
 				}
-				if (pkvm_pgtable_sync_map(&ptdev->vpgt, ptdev->pgt, NULL, NULL))
+				if (pkvm_pgtable_sync_map(&ptdev->vpgt, ptdev->pgt, NULL, shadow_pgt_map_leaf))
 					pkvm_err("pkvm: failed to sync shadow pgt for pdf=%04x\n", bdf);
 				break;
 			case CONTEXT_TT_PASS_THROUGH:

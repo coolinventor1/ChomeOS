@@ -59,6 +59,7 @@ static inline bool is_valid_eptp(u64 eptp)
 	return true;
 }
 
+extern struct pkvm_pgtable host_ept;
 extern struct pkvm_pgtable_ops ept_ops;
 extern struct pkvm_mm_ops host_ept_mm_ops;
 #endif

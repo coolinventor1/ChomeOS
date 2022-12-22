@@ -26,7 +26,7 @@
 #include "ptdev.h"
 
 static struct pkvm_pool host_ept_pool;
-static struct pkvm_pgtable host_ept;
+/*static*/ struct pkvm_pgtable host_ept;
 static struct pkvm_pgtable host_ept_notlbflush;
 static pkvm_spinlock_t _host_ept_lock = __PKVM_SPINLOCK_UNLOCKED;
 

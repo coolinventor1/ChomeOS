@@ -162,6 +162,11 @@ static inline u64 context_lm_get_slptr(struct context_entry *ce)
 	return READ_ONCE(ce->lo) & VTD_PAGE_MASK;
 }
 
+static inline u16 context_lm_get_did(struct context_entry *ce)
+{
+	return (READ_ONCE(ce->hi) >> 8) & 0xffff;
+}
+
 static inline void context_lm_set_tt(struct context_entry *ce, u8 value)
 {
 	entry_set_bits(&ce->lo, 3 << 2, value << 2);

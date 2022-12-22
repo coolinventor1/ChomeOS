@@ -7,6 +7,7 @@
 #include "pkvm_hyp.h"
 #include "iommu.h"
 #include "ptdev.h"
+#include "ept.h"
 #include "bug.h"
 
 #define MAX_PTDEV_NUM	(PKVM_MAX_PDEV_NUM + PKVM_MAX_PASID_PDEV_NUM)
@@ -14,6 +15,9 @@ static DEFINE_HASHTABLE(ptdev_hasht, 8);
 static DECLARE_BITMAP(ptdevs_bitmap, MAX_PTDEV_NUM);
 static struct pkvm_ptdev pkvm_ptdev[MAX_PTDEV_NUM];
 static pkvm_spinlock_t ptdev_lock = { __ARCH_PKVM_SPINLOCK_UNLOCKED };
+
+// FIXME for now just one global table
+static struct pkvm_ptdev_shadow_pgt ptdev_spgt;
 
 struct pkvm_ptdev *pkvm_get_ptdev(u16 bdf, u32 pasid)
 {
@@ -145,4 +149,20 @@ struct pkvm_ptdev *pkvm_attach_ptdev(u16 bdf, u32 pasid, struct pkvm_shadow_vm *
 	}
 
 	return ptdev;
+}
+
+struct pkvm_pgtable *pkvm_ptdev_get_shadow_pgt(u16 did)
+{
+	int ret;
+
+	if (atomic_add_return(1, &ptdev_spgt.refcount) == 1) {
+		// Use host_ept_mm_ops because flush_cache is needed!!!!!
+		ret = pkvm_pgtable_init(&ptdev_spgt.pgt, &host_ept_mm_ops, &ept_ops,
+					&pkvm_hyp->ept_cap, true);
+		if (ret) {
+			pkvm_err("pkvm: ptdev shadow pgt init failed\n");
+			return NULL;
+		}
+	}
+	return &ptdev_spgt.pgt;
 }

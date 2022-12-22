@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "38935ade_8ac0762d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-12-22T20:09:58Z",
+      "side": 1,
+      "message": "delete this line for a chromium change",
+      "revId": "1a0980ef1f525aa884364bc22298b09c76864b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "afd59878_b384804f",

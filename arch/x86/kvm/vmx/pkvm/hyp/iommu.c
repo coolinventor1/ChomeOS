@@ -384,6 +384,16 @@ static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 				cap.allowed_pgsz = pkvm_hyp->mmu_cap.allowed_pgsz;
 				pkvm_setup_ptdev_vpgt(ptdev, context_lm_get_slptr(guest_ce),
 						      &viommu_mm_ops, &mmu_ops, &cap);
+
+				pkvm_setup_ptdev_did(ptdev, context_lm_get_did(guest_ce));
+
+				ptdev->pgt = pkvm_ptdev_get_shadow_pgt(ptdev->did);
+				if (!ptdev->pgt) {
+					pkvm_err("pkvm: failed to get shadow pgt for bdf=%04x\n", bdf);
+					goto out;
+				}
+				if (pkvm_pgtable_sync_map(&ptdev->vpgt, ptdev->pgt, NULL, NULL))
+					pkvm_err("pkvm: failed to sync shadow pgt for pdf=%04x\n", bdf);
 				break;
 			case CONTEXT_TT_PASS_THROUGH:
 				break;
@@ -1504,6 +1514,11 @@ static int pasid_cache_invalidate(struct pkvm_iommu *iommu, struct qi_desc *desc
 	return ret;
 }
 
+static int iotlb_lm_invalidate(struct pkvm_iommu *iommu, struct qi_desc *desc)
+{
+	return sync_shadow_id(iommu, 0, IOMMU_LM_MAX_VADDR, 0);
+}
+
 static int handle_descriptor(struct pkvm_iommu *iommu, struct qi_desc *desc)
 {
 	int type = QI_DESC_TYPE(desc->qw0);
@@ -1516,7 +1531,6 @@ static int handle_descriptor(struct pkvm_iommu *iommu, struct qi_desc *desc)
 	 */
 	case QI_PGRP_RESP_TYPE:
 	case QI_PSTRM_RESP_TYPE:
-	case QI_IOTLB_TYPE:
 	case QI_DIOTLB_TYPE:
 	case QI_DEIOTLB_TYPE:
 	case QI_IEC_TYPE:
@@ -1528,6 +1542,10 @@ static int handle_descriptor(struct pkvm_iommu *iommu, struct qi_desc *desc)
 		break;
 	case QI_PC_TYPE:
 		ret = pasid_cache_invalidate(iommu, desc);
+		break;
+	case QI_IOTLB_TYPE:
+		if (!ecap_smts(iommu->iommu.ecap))
+			ret = iotlb_lm_invalidate(iommu, desc);
 		break;
 	default:
 		pkvm_err("pkvm: %s: iommu%d: invalid type %d desc addr 0x%llx val 0x%llx\n",

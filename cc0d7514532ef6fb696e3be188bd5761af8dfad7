@@ -52,6 +52,24 @@
       "parentUuid": "d91dbefb_bf33a3cb",
       "revId": "cc0d7514532ef6fb696e3be188bd5761af8dfad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2dddeed_a18a5750",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-12-22T18:54:23Z",
+      "side": 1,
+      "message": "\u003e well, I guess I just did. Sometimes I just can\u0027t tell what Gerrit is actually going to do...\n\nSorry, I meant if you wanted to re-+2 the parent CL for Stephen, who gerrit says is on vacation. ;-) Not urgent of course.",
+      "parentUuid": "78f003ec_338d3f59",
+      "revId": "cc0d7514532ef6fb696e3be188bd5761af8dfad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

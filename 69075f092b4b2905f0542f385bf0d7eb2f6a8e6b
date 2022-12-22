@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801ca277_316bd556",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-12-22T16:46:31Z",
+      "side": 1,
+      "message": "We don\u0027t really care about 4.19 for Qualcomm stuff, but sure, why not?",
+      "revId": "69075f092b4b2905f0542f385bf0d7eb2f6a8e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

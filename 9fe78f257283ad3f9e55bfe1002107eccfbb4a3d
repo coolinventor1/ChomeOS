@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52d7384_7eb7c168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-22T23:40:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d3f842c_45e7a812",
+      "revId": "9fe78f257283ad3f9e55bfe1002107eccfbb4a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c2bea0_262a95bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-22T23:40:00Z",
+      "side": 1,
+      "message": "Changes are made to merged CL.",
+      "revId": "9fe78f257283ad3f9e55bfe1002107eccfbb4a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7986c43a_45bcc696",
@@ -31,6 +66,30 @@
       "writtenOn": "2022-12-22T16:13:28Z",
       "side": 1,
       "message": "return err",
+      "range": {
+        "startLine": 1091,
+        "startChar": 2,
+        "endLine": 1091,
+        "endChar": 11
+      },
+      "revId": "9fe78f257283ad3f9e55bfe1002107eccfbb4a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6ca921_ef9d1c76",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-22T23:40:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7986c43a_45bcc696",
       "range": {
         "startLine": 1091,
         "startChar": 2,
@@ -58,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13720f0_6f6d9084",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4576,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-22T23:40:00Z",
+      "side": 1,
+      "message": "Right. It should be hci_dev_clear_flag. Following hci_cc_le_set_ext_adv_enable, if all adv instances are disabled, will clear the flag.",
+      "parentUuid": "09af5a9e_4e45c247",
+      "revId": "9fe78f257283ad3f9e55bfe1002107eccfbb4a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc9af270_abd909f3",
@@ -71,6 +148,30 @@
       "writtenOn": "2022-12-22T16:13:28Z",
       "side": 1,
       "message": "Let\u0027s do something with this comment, maybe say that we don\u0027t clear advertising because we want to re-enable advertisement on power up.",
+      "range": {
+        "startLine": 4583,
+        "startChar": 0,
+        "endLine": 4583,
+        "endChar": 20
+      },
+      "revId": "9fe78f257283ad3f9e55bfe1002107eccfbb4a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7a57e2_05fe18a9",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4583,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-12-22T23:40:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc9af270_abd909f3",
       "range": {
         "startLine": 4583,
         "startChar": 0,

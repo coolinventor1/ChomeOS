@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6070cb0_9bdcdc1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-12-22T06:43:44Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with USB drivers. Not sure why add me as a reviewer.",
+      "revId": "1e2acbfd51db720f18db41e12d286c9aff244a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

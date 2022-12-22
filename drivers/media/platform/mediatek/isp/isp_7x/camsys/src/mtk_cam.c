@@ -24,7 +24,11 @@
 #include "mtk_cam-feature.h"
 #include "mtk_cam_pm.h"
 #include "mtk_cam-pool.h"
-#include "mtk_cam-regs.h"
+#ifdef ISP7_1
+#include "mtk_cam-regs-mt8188.h"
+#else
+#include "mtk_cam-regs-mt8195.h"
+#endif
 #include "mtk_camera-v4l2-controls.h"
 #include "mtk_cam-ufbc-def.h"
 #include "mtk_cam-timesync.h"
@@ -1178,11 +1182,11 @@ static void config_img_in_fmt_mstream(struct mtk_cam_device *cam,
 			in_fmt->fmt.stride[0] =
 				cfg_fmt->fmt.pix_mp.plane_fmt[0].bytesperline;
 			dev_dbg(cam->dev,
-				"[m-stream] ctx: %d dma_port:%d size=%dx%d, stride:%d, fmt:0x%x (0x%x/0x%x)\n",
+				"[m-stream] ctx: %d dma_port:%d size=%dx%d, stride:%d, fmt:0x%x (0x%lx/0x%lx)\n",
 				ctx->stream_id, input_node, in_fmt->fmt.s.w,
 				in_fmt->fmt.s.h, in_fmt->fmt.stride[0],
-				in_fmt->fmt.format, in_fmt->buf[0].iova,
-				req_stream_data->frame_params.img_outs[0].buf[0][0].iova);
+				in_fmt->fmt.format, (unsigned long)in_fmt->buf[0].iova,
+				(unsigned long)req_stream_data->frame_params.img_outs[0].buf[0][0].iova);
 		}
 	} else {
 		input_node = MTKCAM_IPI_RAW_RAWI_2;
@@ -1197,11 +1201,11 @@ static void config_img_in_fmt_mstream(struct mtk_cam_device *cam,
 		in_fmt->fmt.stride[0] =
 			cfg_fmt->fmt.pix_mp.plane_fmt[0].bytesperline;
 		dev_dbg(cam->dev,
-			"[m-stream] ctx: %d dma_port:%d size=%dx%d, stride:%d, fmt:0x%x (0x%x/0x%x)\n",
+			"[m-stream] ctx: %d dma_port:%d size=%dx%d, stride:%d, fmt:0x%x (0x%lx/0x%lx)\n",
 			ctx->stream_id, input_node, in_fmt->fmt.s.w,
 			in_fmt->fmt.s.h, in_fmt->fmt.stride[0],
-			in_fmt->fmt.format, in_fmt->buf[0].iova,
-			req_stream_data->frame_params.img_outs[0].buf[0][0].iova);
+			in_fmt->fmt.format, (unsigned long)in_fmt->buf[0].iova,
+			(unsigned long)req_stream_data->frame_params.img_outs[0].buf[0][0].iova);
 	}
 
 }
@@ -1286,10 +1290,10 @@ static void config_img_in_fmt_stagger(struct mtk_cam_device *cam,
 		in_fmt->fmt.stride[0] = cfg_fmt->fmt.pix_mp.plane_fmt[0].bytesperline;
 
 		dev_dbg(cam->dev,
-		"[stagger-%d] ctx: %d dma_port:%d size=%dx%d, stride:%d, fmt:0x%x (iova:0x%x)\n",
+		"[stagger-%d] ctx: %d dma_port:%d size=%dx%d, stride:%d, fmt:0x%x (iova:0x%lx)\n",
 		rawi_idx, req->ctx->stream_id, input_node, in_fmt->fmt.s.w,
 		in_fmt->fmt.s.h, in_fmt->fmt.stride[0], in_fmt->fmt.format,
-		in_fmt->buf[0].iova);
+		(unsigned long)in_fmt->buf[0].iova);
 	}
 }
 
@@ -1334,10 +1338,10 @@ config_img_in_fmt_time_shared(struct mtk_cam_device *cam,
 	in_fmt->buf[0].iova = buf_entry->img_buffer.iova;
 	in_fmt->buf[0].size = cfg_fmt->fmt.pix_mp.plane_fmt[0].sizeimage;
 	dev_info(cam->dev,
-	"[%s:%d] ctx:%d dma_port:%d size=%dx%d %d, stride:%d, fmt:0x%x (iova:0x%x)\n",
+	"[%s:%d] ctx:%d dma_port:%d size=%dx%d %d, stride:%d, fmt:0x%x (iova:0x%lx)\n",
 	__func__, req->frame_seq_no, ctx->stream_id, input_node, in_fmt->fmt.s.w,
 	in_fmt->fmt.s.h, in_fmt->buf[0].size, in_fmt->fmt.stride[0],
-	in_fmt->fmt.format, in_fmt->buf[0].iova);
+	in_fmt->fmt.format, (unsigned long)in_fmt->buf[0].iova);
 
 }
 
@@ -1475,12 +1479,12 @@ static void check_stagger_buffer(struct mtk_cam_device *cam,
 			finish_img_buf(s_data);
 		}
 		dev_dbg(cam->dev,
-			"[%s:%d] ctx:%d dma_port:%d size=%dx%d, stride:%d, fmt:0x%x (in/out:0x%x/0x%x)\n",
+			"[%s:%d] ctx:%d dma_port:%d size=%dx%d, stride:%d, fmt:0x%x (in/out:0x%lx/0x%lx)\n",
 			__func__, s_data->frame_seq_no, ctx->stream_id,
 			input_node, in_fmt->fmt.s.w, in_fmt->fmt.s.h,
 			in_fmt->fmt.stride[0], in_fmt->fmt.format,
-			in_fmt->buf[0].iova,
-			s_data->frame_params.img_outs[0].buf[0][0].iova);
+			(unsigned long)in_fmt->buf[0].iova,
+			(unsigned long)s_data->frame_params.img_outs[0].buf[0][0].iova);
 	}
 
 	switch (s_data->feature.switch_feature_type) {
@@ -1557,10 +1561,10 @@ static void check_timeshared_buffer(struct mtk_cam_device *cam,
 		in_fmt->buf[0].iova = buf_entry->img_buffer.iova;
 	}
 	dev_dbg(cam->dev,
-		"[%s:%d] ctx:%d dma_port:%d size=%dx%d, stride:%d, fmt:0x%x (iova:0x%x)\n",
+		"[%s:%d] ctx:%d dma_port:%d size=%dx%d, stride:%d, fmt:0x%x (iova:0x%lx)\n",
 		__func__, req->frame_seq_no, ctx->stream_id, input_node,
 		in_fmt->fmt.s.w, in_fmt->fmt.s.h, in_fmt->fmt.stride[0],
-		in_fmt->fmt.format, in_fmt->buf[0].iova);
+		in_fmt->fmt.format, (unsigned long)in_fmt->buf[0].iova);
 }
 
 /* FIXME: should move following to raw's implementation. */
@@ -1754,18 +1758,18 @@ static void check_mstream_buffer(struct mtk_cam_device *cam,
 			MTKCAM_IPI_HW_PATH_ON_THE_FLY_MSTREAM_NE_SE;
 
 			dev_dbg(cam->dev,
-				"%s: mstream (m2m %d) ne_se ne imgo:0x%x se rawi:0x%x\n",
-				__func__, is_m2m, out_fmt->buf[0][0].iova,
-				in_fmt->buf[0].iova);
+				"%s: mstream (m2m %d) ne_se ne imgo:0x%lx se rawi:0x%lx\n",
+				__func__, is_m2m, (unsigned long)out_fmt->buf[0][0].iova,
+				(unsigned long)in_fmt->buf[0].iova);
 		} else {
 			frame_param->raw_param.hardware_scenario =
 				is_m2m ? MTKCAM_IPI_HW_PATH_OFFLINE_STAGGER :
 			MTKCAM_IPI_HW_PATH_ON_THE_FLY_MSTREAM_SE_NE;
 
 			dev_dbg(cam->dev,
-				"%s: mstream (m2m %d) se_ne se imgo:0x%x ne rawi:0x%x\n",
-				__func__, is_m2m, out_fmt->buf[0][0].iova,
-				in_fmt->buf[0].iova);
+				"%s: mstream (m2m %d) se_ne se imgo:0x%lx ne rawi:0x%lx\n",
+				__func__, is_m2m, (unsigned long)out_fmt->buf[0][0].iova,
+				(unsigned long)in_fmt->buf[0].iova);
 		}
 	}
 }
@@ -2049,9 +2053,9 @@ static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 							   / 2;
 				img_out->buf[0][0].size += sizeof(struct UfbcBufferHeader);
 
-				pr_debug("plane:%d stride:%d plane_size:%d addr:0x%x\n",
+				pr_debug("plane:%d stride:%d plane_size:%d addr:0x%lx\n",
 					0, img_out->fmt.stride[0], img_out->buf[0][0].size,
-					img_out->buf[0][0].iova);
+					(unsigned long)img_out->buf[0][0].iova);
 			} else if (is_raw_ufo(pixelformat)) {
 				aligned_width = ALIGN(width, 64);
 				img_out->buf[0][0].iova = daddr;
@@ -2061,9 +2065,9 @@ static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 				img_out->buf[0][0].size += ALIGN((aligned_width / 64), 8) * height;
 				img_out->buf[0][0].size += sizeof(struct UfbcBufferHeader);
 
-				pr_debug("plane:%d stride:%d plane_size:%d addr:0x%x\n",
+				pr_debug("plane:%d stride:%d plane_size:%d addr:0x%lx\n",
 					0, img_out->fmt.stride[0], img_out->buf[0][0].size,
-					img_out->buf[0][0].iova);
+					(unsigned long)img_out->buf[0][0].iova);
 			} else {
 				for (i = 0; i < info->comp_planes; i++) {
 					unsigned int hdiv = (i == 0) ? 1 : info->hdiv;
@@ -2075,9 +2079,9 @@ static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 					img_out->buf[0][i].size = img_out->fmt.stride[i]
 						* DIV_ROUND_UP(height, vdiv);
 					addr_offset += img_out->buf[0][i].size;
-					pr_debug("plane:%d stride:%d plane_size:%d addr:0x%x\n",
+					pr_debug("plane:%d stride:%d plane_size:%d addr:0x%lx\n",
 						i, img_out->fmt.stride[i], img_out->buf[0][i].size,
-						img_out->buf[0][i].iova);
+						(unsigned long)img_out->buf[0][i].iova);
 				}
 			}
 		} else {
@@ -2102,9 +2106,9 @@ static int mtk_cam_fill_img_buf(struct mtkcam_ipi_img_output *img_out,
 				img_out->buf[0][i].size = img_out->fmt.stride[i]
 					* DIV_ROUND_UP(height, vdiv);
 				addr_offset += img_out->buf[0][i].size;
-				pr_debug("stride:%d plane_size:%d addr:0x%x\n",
+				pr_debug("stride:%d plane_size:%d addr:0x%lx\n",
 					img_out->fmt.stride[i], img_out->buf[0][i].size,
-					img_out->buf[0][i].iova);
+					(unsigned long)img_out->buf[0][i].iova);
 			}
 		} else {
 			pr_debug("do not support non contiguous mplane\n");
@@ -2179,10 +2183,10 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 					frame_param->img_outs[desc_id].buf[0][0].size =
 						f->fmt.pix_mp.plane_fmt[0].sizeimage;
 
-					pr_debug("mstream ne_se m2m ne imgo:0x%x size:%d se imgo:0x%x size:%d\n",
-					mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
+					pr_debug("mstream ne_se m2m ne imgo:0x%lx size:%d se imgo:0x%lx size:%d\n",
+					(unsigned long)mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
 					mstream_frame_param->img_outs[desc_id].buf[0][0].size,
-					frame_param->img_outs[desc_id].buf[0][0].iova,
+					(unsigned long)frame_param->img_outs[desc_id].buf[0][0].iova,
 					frame_param->img_outs[desc_id].buf[0][0].size);
 
 					/**
@@ -2198,8 +2202,8 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].size =
 						f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
-					pr_debug("mstream ne_se m2m se rawi2:0x%x size:%d\n",
-						frame_param->img_ins[in_node -
+					pr_debug("mstream ne_se m2m se rawi2:0x%lx size:%d\n",
+						(unsigned long)frame_param->img_ins[in_node -
 						MTKCAM_IPI_RAW_RAWI_2].
 						buf[0].iova, frame_param->img_ins[in_node -
 						MTKCAM_IPI_RAW_RAWI_2].
@@ -2214,8 +2218,8 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].size =
 						f->fmt.pix_mp.plane_fmt[0].sizeimage;
 
-					pr_debug("mstream ne_se m2m ne rawi2:0x%x size:%d\n",
-						mstream_frame_param->img_ins[
+					pr_debug("mstream ne_se m2m ne rawi2:0x%lx size:%d\n",
+						(unsigned long)mstream_frame_param->img_ins[
 						in_node -
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
 						mstream_frame_param->img_ins[in_node -
@@ -2235,8 +2239,8 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].size =
 						f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
-					pr_debug("mstream ne_se m2m se rawi6:0x%x size:%d\n",
-						frame_param->img_ins[in_node -
+					pr_debug("mstream ne_se m2m se rawi6:0x%lx size:%d\n",
+						(unsigned long)frame_param->img_ins[in_node -
 						MTKCAM_IPI_RAW_RAWI_2].
 						buf[0].iova, frame_param->img_ins[in_node -
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].size);
@@ -2262,10 +2266,10 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 					frame_param->img_outs[desc_id].buf[0][0].size =
 						f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
-					pr_debug("mstream se_ne m2m se imgo:0x%x size:%d ne imgo:0x%x size:%d\n",
-					mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
+					pr_debug("mstream se_ne m2m se imgo:0x%lx size:%d ne imgo:0x%lx size:%d\n",
+					(unsigned long)mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
 					mstream_frame_param->img_outs[desc_id].buf[0][0].size,
-					frame_param->img_outs[desc_id].buf[0][0].iova,
+					(unsigned long)frame_param->img_outs[desc_id].buf[0][0].iova,
 					frame_param->img_outs[desc_id].buf[0][0].size);
 
 					/**
@@ -2281,8 +2285,8 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].size =
 						f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
-					pr_debug("mstream se_ne m2m ne rawi2:0x%x size:%d\n",
-						frame_param->img_ins[in_node -
+					pr_debug("mstream se_ne m2m ne rawi2:0x%lx size:%d\n",
+						(unsigned long)frame_param->img_ins[in_node -
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
 						frame_param->img_ins[in_node -
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].size);
@@ -2297,8 +2301,8 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].size =
 						f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
-					pr_debug("mstream se_ne m2m se rawi2:0x%x size:%d\n",
-						mstream_frame_param->img_ins[
+					pr_debug("mstream se_ne m2m se rawi2:0x%lx size:%d\n",
+						(unsigned long)mstream_frame_param->img_ins[
 						in_node - MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
 						mstream_frame_param->img_ins[in_node -
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].size);
@@ -2316,8 +2320,8 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].size =
 						f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
-					pr_debug("mstream se_ne m2m ne rawi6:0x%x size:%d\n",
-						frame_param->img_ins[in_node -
+					pr_debug("mstream se_ne m2m ne rawi6:0x%lx size:%d\n",
+						(unsigned long)frame_param->img_ins[in_node -
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
 						frame_param->img_ins[in_node -
 						MTKCAM_IPI_RAW_RAWI_2].buf[0].size);
@@ -2341,8 +2345,8 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 				mstream_frame_param->img_outs[desc_id].buf[0][0].size =
 					f->fmt.pix_mp.plane_fmt[i].sizeimage;
 
-				pr_debug("mstream ne_se ne imgo:0x%x size:%d\n",
-				mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
+				pr_debug("mstream ne_se ne imgo:0x%lx size:%d\n",
+				(unsigned long)mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
 				mstream_frame_param->img_outs[desc_id].buf[0][0].size);
 			} else if (i == 1) { // then SE
 				// in = NE output
@@ -2358,12 +2362,12 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 					buf->daddr + f->fmt.pix_mp.plane_fmt[i].sizeimage;
 				frame_param->img_outs[desc_id].buf[0][0].size =
 					f->fmt.pix_mp.plane_fmt[i].sizeimage;
-				pr_debug("mstream ne_se se rawi:0x%x size:%d, imgo:0x%x size:%d\n",
-					frame_param->img_ins[in_node -
+				pr_debug("mstream ne_se se rawi:0x%lx size:%d, imgo:0x%lx size:%d\n",
+					(unsigned long)frame_param->img_ins[in_node -
 					MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
 					frame_param->img_ins[in_node -
 					MTKCAM_IPI_RAW_RAWI_2].buf[0].size,
-					frame_param->img_outs[desc_id].buf[0][0].iova,
+					(unsigned long)frame_param->img_outs[desc_id].buf[0][0].iova,
 					frame_param->img_outs[desc_id].buf[0][0].size);
 			}
 		} else {
@@ -2372,8 +2376,8 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 					buf->daddr + f->fmt.pix_mp.plane_fmt[i].sizeimage;
 				mstream_frame_param->img_outs[desc_id].buf[0][0].size =
 					f->fmt.pix_mp.plane_fmt[i].sizeimage;
-				pr_debug("mstream se_ne se imgo:0x%x size:%d\n",
-				mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
+				pr_debug("mstream se_ne se imgo:0x%lx size:%d\n",
+				(unsigned long)mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
 				mstream_frame_param->img_outs[desc_id].buf[0][0].size);
 			} else if (i == 1) { // then NE
 				// in = SE output
@@ -2389,12 +2393,12 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 					buf->daddr;
 				frame_param->img_outs[desc_id].buf[0][0].size =
 					f->fmt.pix_mp.plane_fmt[i].sizeimage;
-				pr_debug("mstream se_ne ne rawi:0x%x size:%d, imgo:0x%x size:%d\n",
-					frame_param->img_ins[in_node -
+				pr_debug("mstream se_ne ne rawi:0x%lx size:%d, imgo:0x%lx size:%d\n",
+					(unsigned long)frame_param->img_ins[in_node -
 					MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
 					frame_param->img_ins[in_node -
 					MTKCAM_IPI_RAW_RAWI_2].buf[0].size,
-					frame_param->img_outs[desc_id].buf[0][0].iova,
+					(unsigned long)frame_param->img_outs[desc_id].buf[0][0].iova,
 					frame_param->img_outs[desc_id].buf[0][0].size);
 			}
 		}
@@ -3774,9 +3778,9 @@ void mstream_seamless_buf_update(struct mtk_cam_ctx *ctx,
 		// NE as normal 1 exposure flow, get iova from frame_param
 		mstream_frame_param->img_outs[desc_id].buf[0][0].iova =
 				frame_param->img_outs[desc_id].buf[0][0].iova;
-		pr_debug("%s mstream ne_se ne imgo:0x%x\n",
+		pr_debug("%s mstream ne_se ne imgo:0x%lx\n",
 			__func__,
-			mstream_frame_param->img_outs[desc_id].buf[0][0].iova);
+			(unsigned long)mstream_frame_param->img_outs[desc_id].buf[0][0].iova);
 
 		// SE, in = NE output
 		frame_param->img_ins[in_node - MTKCAM_IPI_RAW_RAWI_2].buf[0]
@@ -3788,10 +3792,10 @@ void mstream_seamless_buf_update(struct mtk_cam_ctx *ctx,
 			main_stream_size;
 		frame_param->img_outs[desc_id].buf[0][0].size =
 			main_stream_size;
-		pr_debug("%s mstream ne_se se rawi:0x%x imgo:0x%x size:%d\n",
+		pr_debug("%s mstream ne_se se rawi:0x%lx imgo:0x%lx size:%d\n",
 			__func__,
-			frame_param->img_ins[in_node - MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
-			frame_param->img_outs[desc_id].buf[0][0].iova,
+			(unsigned long)frame_param->img_ins[in_node - MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
+			(unsigned long)frame_param->img_outs[desc_id].buf[0][0].iova,
 			frame_param->img_outs[desc_id].buf[0][0].size);
 	} else if (current_feature == MSTREAM_SE_NE) {
 		// Normal single exposure seamless to NE_SE
@@ -3801,9 +3805,9 @@ void mstream_seamless_buf_update(struct mtk_cam_ctx *ctx,
 			main_stream_size;
 		mstream_frame_param->img_outs[desc_id].buf[0][0].size =
 			main_stream_size;
-		pr_debug("%s mstream se_ne se imgo:0x%x size:%d\n",
+		pr_debug("%s mstream se_ne se imgo:0x%lx size:%d\n",
 			__func__,
-			mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
+			(unsigned long)mstream_frame_param->img_outs[desc_id].buf[0][0].iova,
 			mstream_frame_param->img_outs[desc_id].buf[0][0].size);
 
 		// NE,  in = SE output
@@ -3813,10 +3817,10 @@ void mstream_seamless_buf_update(struct mtk_cam_ctx *ctx,
 			.size = main_stream_size;
 		// out = NE out, already configured in normal single exposure
 
-		pr_debug("%s mstream se_ne ne rawi:0x%x imgo:0x%x size:%d\n",
+		pr_debug("%s mstream se_ne ne rawi:0x%lx imgo:0x%lx size:%d\n",
 			__func__,
-			frame_param->img_ins[in_node - MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
-			frame_param->img_outs[desc_id].buf[0][0].iova,
+			(unsigned long)frame_param->img_ins[in_node - MTKCAM_IPI_RAW_RAWI_2].buf[0].iova,
+			(unsigned long)frame_param->img_outs[desc_id].buf[0][0].iova,
 			frame_param->img_outs[desc_id].buf[0][0].size);
 	} else {
 		// M-Stream seamless to normal single exposure
@@ -3840,8 +3844,8 @@ void mstream_seamless_buf_update(struct mtk_cam_ctx *ctx,
 		frame_param->img_ins[in_node - MTKCAM_IPI_RAW_RAWI_2].buf[0]
 			.size = 0;
 
-		pr_debug("%s normal imgo:0x%x\n", __func__,
-			frame_param->img_outs[desc_id].buf[0][0].iova);
+		pr_debug("%s normal imgo:0x%lx\n", __func__,
+			(unsigned long)frame_param->img_outs[desc_id].buf[0][0].iova);
 	}
 }
 

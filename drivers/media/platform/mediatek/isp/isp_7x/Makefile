@@ -2,5 +2,8 @@
 
 subdir-ccflags-y += -Werror
 
-subdir-ccflags-y += -DISP7_0
-obj-$(CONFIG_VIDEO_MTK_ISP_7_CAMSYS) += camsys/
+subdir-ccflags-$(CONFIG_VIDEO_MTK_ISP_70_CAMSYS) += -DISP7_0
+subdir-ccflags-$(CONFIG_VIDEO_MTK_ISP_71_CAMSYS) += -DISP7_1
+
+obj-$(CONFIG_VIDEO_MTK_ISP_70_CAMSYS) += camsys/
+obj-$(CONFIG_VIDEO_MTK_ISP_71_CAMSYS) += camsys/

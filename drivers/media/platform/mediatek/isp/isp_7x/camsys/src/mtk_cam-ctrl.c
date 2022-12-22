@@ -16,14 +16,14 @@
 #include "mtk_cam-debug.h"
 #include "mtk_cam-pool.h"
 #include "mtk_cam-raw.h"
-#include "mtk_cam-regs.h"
 #ifdef ISP7_1
+#include "mtk_cam-regs-mt8188.h"
 #include "mtk_cam-sv-regs-mt8188.h"
 #else
+#include "mtk_cam-regs-mt8195.h"
 #include "mtk_cam-sv-regs-mt8195.h"
 #endif
 #include "mtk_camera-v4l2-controls.h"
-#include "imgsys/mtk_imgsys-cmdq-ext.h"
 
 #define SENSOR_SET_DEADLINE_MS  18
 #define SENSOR_SET_RESERVED_MS  7
@@ -2082,9 +2082,10 @@ static void mtk_camsys_ts_frame_start(struct mtk_cam_ctx *ctx,
 		}
 		req_stream_data->timestamp = ktime_get_boottime_ns();
 		dev_dbg(cam->dev,
-		"TS-SOF[ctx:%d-#%d], SV-ENQ req:%d is update, composed:%d, iova:0x%x, time:%lld\n",
+		"TS-SOF[ctx:%d-#%d], SV-ENQ req:%d is update, composed:%d, iova:0x%lx, time:%lld\n",
 		ctx->stream_id, dequeued_frame_seq_no, req_stream_data->frame_seq_no,
-		ctx->composed_frame_seq_no, req_stream_data->frame_params.img_ins[0].buf[0].iova,
+		ctx->composed_frame_seq_no,
+        (unsigned long)req_stream_data->frame_params.img_ins[0].buf[0].iova,
 		req_stream_data->timestamp);
 	}
 }
@@ -2437,9 +2438,9 @@ static void mtk_camsys_raw_frame_start(struct mtk_raw_device *raw_dev,
 							buf_entry->img_buffer.iova,
 							dequeued_frame_seq_no);
 						dev_info(camsv_dev->dev,
-						"[%s] dcif stagger workaround camsv id:%d/iova:0x%x\n",
+						"[%s] dcif stagger workaround camsv id:%d/iova:0x%lx\n",
 						__func__, camsv_dev->id,
-						buf_entry->img_buffer.iova);
+						(unsigned long)buf_entry->img_buffer.iova);
 						mtk_cam_img_working_buf_put(buf_entry);
 					}
 				}
@@ -3215,9 +3216,6 @@ mtk_camsys_raw_prepare_frame_done(struct mtk_raw_device *raw_dev,
 						s_data->timestamp,
 						state_req->sync_id);
 				}
-
-				// if (state_req->sync_id != -1)
-				//	imgsys_cmdq_setevent(state_req->sync_id);
 			}
 		}
 	}
@@ -3947,8 +3945,8 @@ static int mtk_camsys_event_handle_camsv(struct mtk_cam_device *cam,
 #ifdef ISP7_1
 				if (ctx->pipe->stagger_path == STAGGER_DCIF) {
 					raw_dev->sof_count = irq_info->frame_idx_inner;
-					dev_dbg(camsv_dev->dev, "dcif/offline stagger raw sof:%d\n",
-						raw_dev->sof_count);
+					dev_dbg(camsv_dev->dev, "dcif/offline stagger raw sof:%ld\n",
+						(unsigned long)raw_dev->sof_count);
 					if (raw_dev->sof_count == 1) {
 						struct mtk_camsv_device *camsv_dev_s;
 						int hw_scen = mtk_raw_get_hdr_scen_id(ctx);

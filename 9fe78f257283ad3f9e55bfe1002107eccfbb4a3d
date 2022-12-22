@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3f842c_45e7a812",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-12-22T16:13:28Z",
+      "side": 1,
+      "message": "I think we can just merge the 1st CL and the 3rd CL (this one) together? The 1st CL is incomplete and should not be a standalone CL I think.",
+      "revId": "9fe78f257283ad3f9e55bfe1002107eccfbb4a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7986c43a_45bcc696",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-12-22T16:13:28Z",
+      "side": 1,
+      "message": "return err",
+      "range": {
+        "startLine": 1091,
+        "startChar": 2,
+        "endLine": 1091,
+        "endChar": 11
+      },
+      "revId": "9fe78f257283ad3f9e55bfe1002107eccfbb4a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09af5a9e_4e45c247",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4576,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-12-22T16:13:28Z",
+      "side": 1,
+      "message": "Why we set this flag? Especially in the case when there are no advertisements.",
+      "revId": "9fe78f257283ad3f9e55bfe1002107eccfbb4a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc9af270_abd909f3",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4583,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-12-22T16:13:28Z",
+      "side": 1,
+      "message": "Let\u0027s do something with this comment, maybe say that we don\u0027t clear advertising because we want to re-enable advertisement on power up.",
+      "range": {
+        "startLine": 4583,
+        "startChar": 0,
+        "endLine": 4583,
+        "endChar": 20
+      },
+      "revId": "9fe78f257283ad3f9e55bfe1002107eccfbb4a3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

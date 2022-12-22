@@ -59,7 +59,6 @@ config MTK_SENINF
 
 config VIDEO_MTK_ISP_7_CAMSYS
 	tristate "Mediatek ISP camsys driver"
-	depends on VIDEO_V4L2
 	depends on ARCH_MEDIATEK
 	select V4L2_FWNODE
 	select VIDEO_V4L2_SUBDEV_API

@@ -1,6 +1,6 @@
 
-ccflags-y += -I$(srctree)/drivers/media/platform/mtk-isp \
-	     -I$(srctree)/drivers/media/platform/mtk-isp/isp_70/camsys/
+ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp \
+	     -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x/camsys/
 
 cam-ut-objs := mtk_cam_ut-cam.o \
 	       mtk_cam_ut-seninf.o \

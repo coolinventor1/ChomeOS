@@ -16,6 +16,24 @@
       "message": "So, I checked out this change. Went to v5.10 kernel tree and did the following.\n```\ngit show | patch -p1 -R\nspatch /tmp/timer.cocci . \u003e /tmp/t.patch\npatch -p1 \u003c /tmp/t.patch\ngit diff\n```\nAnd here\u0027s the diffstat of that:\n```\n drivers/atm/ambassador.c                           |    2 +-\n drivers/atm/firestream.c                           |    2 +-\n drivers/atm/horizon.c                              |    2 +-\n drivers/net/wireless/iwl7000/iwlwifi/iwl-dbg-tlv.c |    2 +-\n drivers/net/wireless/iwl7000/iwlwifi/mvm/sta.c     |    2 +-\n drivers/staging/fwserial/fwserial.c                |    2 +-\n drivers/staging/media/atomisp/i2c/atomisp-lm3554.c |    2 +-\n drivers/staging/wlan-ng/prism2usb.c                |    6 +++---\n drivers/tty/n_r3964.c                              |    2 +-\n net/decnet/dn_dev.c                                |    2 +-\n 10 files changed, 12 insertions(+), 12 deletions(-)\n```\nAppears that this is missing some changes. As those are more conversions (the new patch was a superset of this one)",
       "revId": "c257d331676f80b8efa1c56945d5971d54df9f79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4835275b_78e925fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-12-22T23:34:12Z",
+      "side": 1,
+      "message": "Thanks for the note. I replaced the patch with the latest version sent upstream, fixed the conflicts, re-ran the coccinelle script on the result, and applied the difference.",
+      "parentUuid": "ca32ca67_9f0d2ea1",
+      "revId": "c257d331676f80b8efa1c56945d5971d54df9f79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

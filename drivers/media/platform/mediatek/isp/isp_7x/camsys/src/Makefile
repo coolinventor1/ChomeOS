@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 
-ccflags-y += -I$(srctree)/drivers/media/platform/mtk-isp/isp_70 \
-	     -I$(srctree)/drivers/media/platform/mtk-isp \
+ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x \
+	     -I$(srctree)/drivers/media/platform/mediatek/isp \
 	     -I$(srctree)/drivers/misc/mediatek/imgsensor/src-v4l2/frame-sync/ \
 	     -I$(srctree)/drivers/misc/mediatek/imgsensor/inc/
 
@@ -17,8 +17,12 @@ mtk-cam-plat-util-objs :=  mtk_cam-plat-util.o
 
 include $(src)/mtk_csi_phy_2_0/sub_drv.mk
 
-mtk-cam-plat-mt8195-objs :=  mtk_cam-plat-mt8195.o
-obj-y += mtk-cam-plat-mt8195.o
+ifeq ($(CONFIG_VIDEO_MTK_ISP_71_CAMSYS),y)
+	mtk-cam-plat-impl-objs :=  mtk_cam-plat-mt8188.o
+else
+	mtk-cam-plat-impl-objs :=  mtk_cam-plat-mt8195.o
+endif
 
+obj-y += mtk-cam-plat-impl.o
 obj-y += mtk-cam-plat-util.o
 obj-y += mtk-cam-isp.o

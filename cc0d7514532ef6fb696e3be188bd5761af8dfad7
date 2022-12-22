@@ -16,6 +16,24 @@
       "message": "Could land, but got unlucky and the previous CL ended up with a merge conflict and I had to rebase. 😞 If you care, feel free to +2, otherwise we\u0027ll wait till January to land. ;-)",
       "revId": "cc0d7514532ef6fb696e3be188bd5761af8dfad7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91dbefb_bf33a3cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-12-22T18:42:09Z",
+      "side": 1,
+      "message": "this was considered a trivial rebase, so I can\u0027t re-CR+2 it ;)",
+      "parentUuid": "e77a0bbe_bb504446",
+      "revId": "cc0d7514532ef6fb696e3be188bd5761af8dfad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

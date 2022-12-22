@@ -24,6 +24,11 @@ struct pkvm_ptdev {
 	struct list_head vm_node;
 };
 
+struct pkvm_ptdev_shadow_pgt {
+	atomic_t refcount;
+	struct pkvm_pgtable pgt;
+};
+
 struct pkvm_ptdev *pkvm_get_ptdev(u16 bdf, u32 pasid);
 void pkvm_put_ptdev(struct pkvm_ptdev *ptdev);
 void pkvm_setup_ptdev_vpgt(struct pkvm_ptdev *ptdev, unsigned long root_gpa,
@@ -32,6 +37,7 @@ void pkvm_setup_ptdev_vpgt(struct pkvm_ptdev *ptdev, unsigned long root_gpa,
 void pkvm_setup_ptdev_did(struct pkvm_ptdev *ptdev, u16 did);
 void pkvm_detach_ptdev(struct pkvm_ptdev *ptdev);
 struct pkvm_ptdev *pkvm_attach_ptdev(u16 bdf, u32 pasid, struct pkvm_shadow_vm *vm);
+struct pkvm_pgtable *pkvm_ptdev_get_shadow_pgt(u16 did);
 
 static inline bool match_ptdev(struct pkvm_ptdev *ptdev, u16 bdf, u32 pasid)
 {

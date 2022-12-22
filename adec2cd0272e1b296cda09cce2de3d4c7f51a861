@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5be8db_f1b9f81a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-12-22T14:30:50Z",
+      "side": 1,
+      "message": "Hi Whale, I verified the two patches in crosfleet devices. It would be nice if you could check on local as well. Thanks.",
+      "revId": "adec2cd0272e1b296cda09cce2de3d4c7f51a861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

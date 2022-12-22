@@ -16,6 +16,24 @@
       "message": "Ah, I guess I should point at the bug, too. ...and I can remove those pesky old Cq-Depend.",
       "revId": "694415528bc8c48c0d9000fed4d154cfe47c0d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b71155_5b99beea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-12-22T05:39:48Z",
+      "side": 1,
+      "message": "All chromeos/config/ changes will squash into 1 commit at the beginning of rebase.  The message will be discarded.\n\nPeople can still find the information as it is in v5.15.",
+      "parentUuid": "99b2ce47_5ec90b9c",
+      "revId": "694415528bc8c48c0d9000fed4d154cfe47c0d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

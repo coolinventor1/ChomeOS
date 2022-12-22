@@ -140,4 +140,9 @@ int pkvm_pgtable_annotate(struct pkvm_pgtable *pgt, unsigned long addr,
 			  unsigned long size, u64 annotation);
 int pkvm_pgtable_sync_map(struct pkvm_pgtable *src, struct pkvm_pgtable *dest,
 			  u64 *prot, pgtable_leaf_ov_fn_t map_leaf);
+int pgtable_map_leaf(struct pkvm_pgtable *pgt,
+		     unsigned long vaddr,
+		     int level, void *ptep,
+		     struct pgt_flush_data *flush_data,
+		     struct pkvm_pgtable_map_data *data);
 #endif

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60513030_fa9d314e",
+        "filename": "drivers/platform/x86/amd-pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-12-22T15:55:37Z",
+      "side": 1,
+      "message": "This isn\u0027t MDN is it?",
+      "range": {
+        "startLine": 408,
+        "startChar": 21,
+        "endLine": 408,
+        "endChar": 34
+      },
+      "revId": "c8f5e24f4e720e84d9ce9a25ac3a32a90ee80910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "932de955_9bc44ee8",
+        "filename": "drivers/platform/x86/amd-pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-12-22T15:55:37Z",
+      "side": 1,
+      "message": "I\u0027m assuming this requires firmware to set this value, are we doing that on skyrim?",
+      "range": {
+        "startLine": 644,
+        "startChar": 43,
+        "endLine": 644,
+        "endChar": 56
+      },
+      "revId": "c8f5e24f4e720e84d9ce9a25ac3a32a90ee80910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

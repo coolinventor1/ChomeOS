@@ -1039,7 +1039,6 @@ int mtk_cam_sv_top_config(
 	struct mtk_camsv_device *dev,
 	struct mtkcam_ipi_input_param *cfg_in_param)
 {
-
 #ifdef ISP7_1
 	unsigned int int_en = (SV_INT_EN_TG_ERR_INT_EN |
 							SV_INT_EN_TG_GBERR_INT_EN |
@@ -1057,6 +1056,8 @@ int mtk_cam_sv_top_config(
 							SV_INT_EN_DMA_ERR_INT_EN |
 							SV_INT_EN_IMGO_OVERR_INT_EN);
 #endif
+
+
 	union CAMSV_FMT_SEL fmt;
 	int ret = 0;
 
@@ -1149,7 +1150,7 @@ int mtk_cam_sv_top_config(
 	case SV_TG_FMT_RAW8:
 		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
 			CAMSV_MODULE_EN, PAK_EN, 1);
-		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
+	    CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
 			CAMSV_MODULE_EN, PAK_SEL, 0);
 		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_PAK,
 			CAMSV_PAK, PAK_MODE, 128);
@@ -1187,8 +1188,7 @@ int mtk_cam_sv_top_config(
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
 		CAMSV_MODULE_EN, UFE_EN, 0);
 
-#ifdef ISP7_1
-#else //MT8195
+#ifndef ISP7_1 //MT8195
 	/* pixel mode */
 	switch (cfg_in_param->pixel_mode) {
 	case 0:
@@ -1217,7 +1217,9 @@ int mtk_cam_sv_top_config(
 	/* dma performance */
 	CAMSV_WRITE_REG(dev->base + REG_CAMSV_SPECIAL_FUN_EN, 0x4000000);
 
+#ifndef ISP7_1
 EXIT:
+#endif
 	return ret;
 }
 
@@ -1229,7 +1231,9 @@ int mtk_cam_sv_dmao_config(
 	int raw_imgo_stride)
 {
 	int ret = 0;
+#ifndef ISP7_1
 	unsigned int stride;
+#endif
 
 	/* imgo dma setting */
 	CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_XSIZE,
@@ -1239,25 +1243,26 @@ int mtk_cam_sv_dmao_config(
 	CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_STRIDE,
 		mtk_cam_sv_xsize_cal(cfg_in_param));
 
+#ifdef ISP7_1
+		/* check raw's imgo stride */
+		if (hw_scen & MTK_CAMSV_SUPPORTED_SPECIAL_HW_SCENARIO) {
+			if (raw_imgo_stride > mtk_cam_sv_xsize_cal(cfg_in_param)) {
+				dev_info(sub_dev->dev, "Special feature:0x%x, raw/sv stride = %d(THIS)/%d\n",
+					hw_scen, raw_imgo_stride, mtk_cam_sv_xsize_cal(cfg_in_param));
+				CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_STRIDE,
+					raw_imgo_stride);
+			}
+		}
+#endif
+
 	dev_info(sub_dev->dev, "xsize:%d ysize:%d stride:%d\n",
 		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_XSIZE),
 		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_YSIZE),
 		CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_STRIDE));
-
 	/* imgo crop */
 	CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CROP, 0);
 
 #ifdef ISP7_1
-	/* check raw's imgo stride */
-	if (hw_scen & MTK_CAMSV_SUPPORTED_SPECIAL_HW_SCENARIO) {
-		if (raw_imgo_stride > mtk_cam_sv_xsize_cal(cfg_in_param)) {
-			dev_info(sub_dev->dev, "Special feature:0x%x, raw/sv stride = %d(THIS)/%d\n",
-				hw_scen, raw_imgo_stride, mtk_cam_sv_xsize_cal(cfg_in_param));
-			CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_STRIDE,
-				raw_imgo_stride);
-		}
-	}
-
 	/* imgo con */
 	if (sub_dev->id >= 0 && sub_dev->id < 10) {
 		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON0, 0x10000300);
@@ -1272,7 +1277,6 @@ int mtk_cam_sv_dmao_config(
 		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON3, 0x00550045);
 		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON4, 0x00300020);
 	}
-
 #else //MT8195
 	/* imgo stride */
 	stride = CAMSV_READ_REG(sub_dev->base + REG_CAMSV_IMGO_STRIDE);
@@ -1338,9 +1342,9 @@ int mtk_cam_sv_dmao_config(
 		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON4, 0x00600040);
 		break;
 	}
+EXIT:
 #endif //#ifdef ISP7_1
 
-EXIT:
 	return ret;
 }
 
@@ -2015,7 +2019,7 @@ int mtk_cam_sv_dev_config(
 	mtk_cam_sv_tg_config(camsv_dev, &cfg_in_param);
 	mtk_cam_sv_top_config(camsv_dev, &cfg_in_param);
 	mtk_cam_sv_dmao_config(camsv_top_dev, camsv_dev, &cfg_in_param,
-					hw_scen, img_fmt->fmt.pix_mp.plane_fmt[0].bytesperline);
+				hw_scen, img_fmt->fmt.pix_mp.plane_fmt[0].bytesperline);
 	mtk_cam_sv_fbc_config(camsv_dev, &cfg_in_param);
 	mtk_cam_sv_tg_enable(camsv_dev, &cfg_in_param);
 	mtk_cam_sv_dmao_enable(camsv_dev, &cfg_in_param);

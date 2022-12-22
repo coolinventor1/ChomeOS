@@ -9,7 +9,6 @@
 //
 
 #include <linux/bitfield.h>
-#include <trace/events/sof.h>
 #include "sof-audio.h"
 #include "sof-of-dev.h"
 #include "ops.h"
@@ -36,8 +35,6 @@ int sof_widget_free(struct snd_sof_dev *sdev, struct snd_sof_widget *swidget)
 
 	if (!swidget->private)
 		return 0;
-
-	trace_sof_widget_free(swidget);
 
 	/* only free when use_count is 0 */
 	if (--swidget->use_count)
@@ -88,8 +85,6 @@ int sof_widget_setup(struct snd_sof_dev *sdev, struct snd_sof_widget *swidget)
 	/* skip if there is no private data */
 	if (!swidget->private)
 		return 0;
-
-	trace_sof_widget_setup(swidget);
 
 	/* widget already set up */
 	if (++swidget->use_count > 1)
@@ -271,16 +266,14 @@ sof_unprepare_widgets_in_path(struct snd_sof_dev *sdev, struct snd_soc_dapm_widg
 	struct snd_sof_widget *swidget = widget->dobj.private;
 	struct snd_soc_dapm_path *p;
 
-	/* return if the widget is in use or if it is already unprepared */
-	if (!swidget->prepared || swidget->use_count > 1)
-		return;
+	if (!widget_ops[widget->id].ipc_unprepare || !swidget->prepared)
+		goto sink_unprepare;
 
-	if (widget_ops[widget->id].ipc_unprepare)
-		/* unprepare the source widget */
-		widget_ops[widget->id].ipc_unprepare(swidget);
-
+	/* unprepare the source widget */
+	widget_ops[widget->id].ipc_unprepare(swidget);
 	swidget->prepared = false;
 
+sink_unprepare:
 	/* unprepare all widgets in the sink paths */
 	snd_soc_dapm_widget_for_each_sink_path(widget, p) {
 		if (!p->walking && p->sink->dobj.private) {

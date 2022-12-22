@@ -45,7 +45,7 @@ struct vchiq_header {
 	/* Size of message data. */
 	unsigned int size;
 
-	char data[];           /* message */
+	char data[0];           /* message */
 };
 
 struct vchiq_element {

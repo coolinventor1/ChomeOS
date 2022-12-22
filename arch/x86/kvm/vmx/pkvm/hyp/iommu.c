@@ -317,41 +317,94 @@ static bool sync_root_entry(struct pgt_sync_data *sdata)
 	return false;
 }
 
+static struct pkvm_ptdev *iommu_find_ptdev(struct pkvm_iommu *iommu, u16 bdf, u32 pasid)
+{
+	struct pkvm_ptdev *p;
+
+	list_for_each_entry(p, &iommu->ptdev_head, iommu_node) {
+		if (match_ptdev(p, bdf, pasid))
+			return p;
+	}
+
+	return NULL;
+}
+
+static struct pkvm_ptdev *iommu_add_ptdev(struct pkvm_iommu *iommu, u16 bdf, u32 pasid)
+{
+	struct pkvm_ptdev *ptdev = pkvm_get_ptdev(bdf, pasid);
+
+	if (!ptdev)
+		return NULL;
+
+	list_add_tail(&ptdev->iommu_node, &iommu->ptdev_head);
+	return ptdev;
+}
+
+static void iommu_del_ptdev(struct pkvm_iommu *iommu, struct pkvm_ptdev *ptdev)
+{
+	list_del_init(&ptdev->iommu_node);
+	pkvm_put_ptdev(ptdev);
+}
+
 /* sync context entry when guest_ptep & shadow_pa valid, otherwise un-present it */
 static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 {
 	struct context_entry *shadow_ce = sdata->shadow_ptep, tmp = {0};
 	struct context_entry *guest_ce = sdata->guest_ptep;
+	struct pkvm_iommu *iommu = pgt_to_pkvm_iommu(sdata->spgt);
+	struct pkvm_ptdev *ptdev;
+	struct pkvm_pgtable_cap cap;
 	bool updated = false;
 	u8 aw;
+	u16 bdf;
 
-	if (sdata->guest_ptep && sdata->shadow_pa) {
-		tmp.hi = guest_ce->hi;
-		tmp.lo = sdata->shadow_pa | (guest_ce->lo & 0xfff);
+	if (sdata->guest_ptep) {
+		if (ecap_smts(sdata->iommu_ecap) && sdata->shadow_pa) {
+			tmp.hi = guest_ce->hi;
+			tmp.lo = sdata->shadow_pa | (guest_ce->lo & 0xfff);
 
-		if (ecap_smts(sdata->iommu_ecap))
 			/* Clear DTE to make sure device TLB is disabled for security */
 			context_sm_clear_dte(&tmp);
-		else {
-			/*
-			 * Set translation type to CONTEXT_TT_MULTI_LEVEL to ensure using
-			 * 2nd-level translation and to disable device TLB for security.
-			 */
-			context_lm_set_tt(&tmp, CONTEXT_TT_MULTI_LEVEL);
+		} else if (!ecap_smts(sdata->iommu_ecap)) {
+			bdf = sdata->vaddr >> LM_DEVFN_SHIFT;
+			ptdev = iommu_find_ptdev(iommu, bdf, 0);
+
+			if (!ptdev) {
+				ptdev = iommu_add_ptdev(iommu, bdf, 0);
+				if (!ptdev) {
+					pkvm_err("pkvm: iommu_add_ptdev(bdf=%04x) failed\n", bdf);
+					return false;	// TODO or goto out?
+				}
+			}
+
+			switch (context_lm_get_tt(guest_ce)) {
+			case CONTEXT_TT_MULTI_LEVEL:
+			case CONTEXT_TT_DEV_IOTLB:
+				cap.level = 4;	// TODO
+				cap.allowed_pgsz = pkvm_hyp->mmu_cap.allowed_pgsz;
+				pkvm_setup_ptdev_vpgt(ptdev, context_lm_get_slptr(guest_ce),
+						      &viommu_mm_ops, &mmu_ops, &cap);
+				break;
+			case CONTEXT_TT_PASS_THROUGH:
+				break;
+			default:
+				goto out;
+			}
+
+			tmp = *guest_ce;
 
 			/*
-			 * For now, set the address width only when host IOMMU driver
-			 * is using pass-through mode.
-			 * FIXME: Once shadow 2nd-stage page tables are supported by pKVM,
-			 * set the address width in all cases.
+			 * Always set translation type to MULTI_LEVEL to ensure address
+			 * translation and to disable device TLB for security.
 			 */
-			if (sdata->shadow_pa == pkvm_hyp->host_vm.ept->root_pa) {
-				aw = (pkvm_hyp->ept_iommu_pgt_level == 4) ? 2 : 3;
-				context_lm_set_aw(&tmp, aw);
-			}
+			context_lm_set_tt(&tmp, CONTEXT_TT_MULTI_LEVEL);
+			context_lm_set_slptr(&tmp, ptdev->pgt->root_pa);
+			aw = (ptdev->pgt->level == 4) ? 2 : 3;	// TODO?
+			context_lm_set_aw(&tmp, aw);
 		}
 	}
 
+out:
 	if (READ_ONCE(shadow_ce->hi) != tmp.hi) {
 		WRITE_ONCE(shadow_ce->hi, tmp.hi);
 		updated = true;
@@ -405,35 +458,6 @@ static int iommu_audit_did(struct pkvm_iommu *iommu, u16 did, int shadow_vm_hand
 	}
 
 	return ret;
-}
-
-static struct pkvm_ptdev *iommu_find_ptdev(struct pkvm_iommu *iommu, u16 bdf, u32 pasid)
-{
-	struct pkvm_ptdev *p;
-
-	list_for_each_entry(p, &iommu->ptdev_head, iommu_node) {
-		if (match_ptdev(p, bdf, pasid))
-			return p;
-	}
-
-	return NULL;
-}
-
-static struct pkvm_ptdev *iommu_add_ptdev(struct pkvm_iommu *iommu, u16 bdf, u32 pasid)
-{
-	struct pkvm_ptdev *ptdev = pkvm_get_ptdev(bdf, pasid);
-
-	if (!ptdev)
-		return NULL;
-
-	list_add_tail(&ptdev->iommu_node, &iommu->ptdev_head);
-	return ptdev;
-}
-
-static void iommu_del_ptdev(struct pkvm_iommu *iommu, struct pkvm_ptdev *ptdev)
-{
-	list_del_init(&ptdev->iommu_node);
-	pkvm_put_ptdev(ptdev);
 }
 
 /* sync pasid table entry when guest_ptep valid, otherwise un-present it */
@@ -910,32 +934,6 @@ static int sync_shadow_id_cb(struct pkvm_pgtable *vpgt, unsigned long vaddr,
 			 * So no need to set sync_data.shadow_pa.
 			 */
 		} else {
-			switch (context_lm_get_tt(guest_ptep)) {
-			case CONTEXT_TT_MULTI_LEVEL:
-			case CONTEXT_TT_DEV_IOTLB:
-				/*
-				 * Right now reference to a virtual 2nd-stage paging table.
-				 * FIXME: Reference to a shadow paging table when shadowing
-				 * 2nd-stage paging table is supported by pKVM, to ensure
-				 * the memory protection.
-				 */
-				sync_data.shadow_pa = vpgt_ops->pgt_entry_to_phys(guest_ptep);
-				break;
-			case CONTEXT_TT_PASS_THROUGH:
-				/*
-				 * When host IOMMU driver is using pass-through mode, pkvm
-				 * IOMMU will actually use the 2nd-level translation using the
-				 * host EPT to guarantee the memory protection.
-				 */
-				sync_data.shadow_pa = pkvm_hyp->host_vm.ept->root_pa;
-				break;
-			default:
-				/*
-				 * Context entry with an unsupported (reserved) value of
-				 * Translation Type shall be non-present to the physical IOMMU.
-				 */
-				break;
-			}
 		}
 	} else if (!shadow_p) {
 		/*

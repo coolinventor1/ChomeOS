@@ -5837,6 +5837,13 @@ static void chromeos_internal_but_untrusted_device(struct pci_dev *pdev)
 DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_MEDIATEK, 0x4d75,
 			chromeos_internal_but_untrusted_device);
 
+static void lpss_spi_hack(struct pci_dev *pdev)
+{
+	printk("hack: make LPSS SPI untrusted");
+	pdev->untrusted = true;
+}
+DECLARE_PCI_FIXUP_EARLY(0x8086, 0x51ab, lpss_spi_hack);
+
 /*
  * Pericom PI7C9X2G404/PI7C9X2G304/PI7C9X2G303 switch erratum E5 -
  * ACS P2P Request Redirect is not functional

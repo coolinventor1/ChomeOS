@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "190084a0_8a692a58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-12-23T11:36:08Z",
+      "side": 1,
+      "message": "yes, we\u0027re all using panel-edp.",
+      "revId": "2f0b749752dd6db627eefff8d8d71ac3b9cad9df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

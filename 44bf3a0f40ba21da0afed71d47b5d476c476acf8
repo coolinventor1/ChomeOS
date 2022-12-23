@@ -16,6 +16,24 @@
       "message": "I just tried it again, and still have some missing.\n\n```\n net/wireless/iwl7000/iwlwifi/iwl-dbg-tlv.c |    2 +-\n net/wireless/iwl7000/iwlwifi/mvm/sta.c     |    2 +-\n staging/media/atomisp/i2c/atomisp-lm3554.c |    2 +-\n 3 files changed, 3 insertions(+), 3 deletions(-)\n```",
       "revId": "44bf3a0f40ba21da0afed71d47b5d476c476acf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa07ccac_1fb2fe47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-12-23T00:46:58Z",
+      "side": 1,
+      "message": "iwl7000 is handled in the next CL. This is on purpose since Intel may overwrite it with the next iwl7000 sync, and we may have to re-apply the patch(es) repeatedly. No idea what happened with atomisp-lm3554.c. I\u0027ll keep this open and have another look before I apply the CL. I\u0027ll wait for the upstream patch anyway before applying it, so I\u0027ll have to re-run the script either case.",
+      "parentUuid": "15521242_87c160b4",
+      "revId": "44bf3a0f40ba21da0afed71d47b5d476c476acf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5e2911_78ea189f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-12-23T02:05:34Z",
+      "side": 1,
+      "message": "Please fill out BUG\u003d and TEST\u003d, and address the bot comments.",
+      "revId": "a4efed3355679aa4d8e52d77359980a9cc603968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

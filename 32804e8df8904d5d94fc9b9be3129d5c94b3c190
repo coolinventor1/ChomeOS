@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625e2494_b599d16e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2022-12-24T23:07:16Z",
+      "side": 1,
+      "message": "Hi @pazz@google.com, this patch series verified in local code base in today\u0027s tot kernel, no build failure observed. need help to push the patches.",
+      "revId": "32804e8df8904d5d94fc9b9be3129d5c94b3c190",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

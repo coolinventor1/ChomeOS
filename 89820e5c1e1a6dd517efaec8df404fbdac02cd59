@@ -16,6 +16,24 @@
       "message": "Ajye, can you list why we need this on Nissa factory branch? Is there a bug number?\nBesides, I see there is a cq-depend CL, do we also need that?",
       "revId": "89820e5c1e1a6dd517efaec8df404fbdac02cd59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a4fe2e_5233a97b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2022-12-26T09:14:08Z",
+      "side": 1,
+      "message": "Hi Shou-Chien,\n\nThe issue we meet on Xivu project, please refer this https://partnerissuetracker.corp.google.com/issues/260552034#comment11\n\n1. now factory report this issue, so I need to cherry-pick\n2. Sorry, I think I should need to change the bug id to \"260552034\", and change cp-depend to the really one \"4119981\"",
+      "parentUuid": "03be6969_2645a470",
+      "revId": "89820e5c1e1a6dd517efaec8df404fbdac02cd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

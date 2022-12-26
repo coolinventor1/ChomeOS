@@ -419,6 +419,8 @@ int of_regulator_match(struct device *dev, struct device_node *node,
 					"regulator-compatible", NULL);
 		if (!name)
 			name = child->name;
+		printk("[%s][%d] Allen names %s  \n",__FUNCTION__,__LINE__,name);
+
 		for (i = 0; i < num_matches; i++) {
 			struct of_regulator_match *match = &matches[i];
 			if (match->of_node)

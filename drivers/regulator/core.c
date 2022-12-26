@@ -5396,6 +5396,8 @@ regulator_register(const struct regulator_desc *regulator_desc,
 	init_data = regulator_of_get_init_data(dev, regulator_desc, config,
 					       &rdev->dev.of_node);
 
+	printk("[%s][%d] Allen %pOFfcF  \n",__FUNCTION__,__LINE__,rdev->dev.of_node);
+
 	/*
 	 * Sometimes not all resources are probed already so we need to take
 	 * that into account. This happens most the time if the ena_gpiod comes

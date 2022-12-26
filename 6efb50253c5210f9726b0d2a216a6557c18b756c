@@ -46,6 +46,30 @@
       },
       "revId": "6efb50253c5210f9726b0d2a216a6557c18b756c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd00e83e_2ce9a752",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-12-26T04:39:43Z",
+      "side": 1,
+      "message": "Thank you for making the 72-char alignment.\n\nBut, the conflict justification doesn\u0027t reflect the code change. The change only includes a few comments but the justification says it\u0027s related to clock init. I think it\u0027s probably a copy-n-paste from another CL. Could you please revise it?",
+      "parentUuid": "82de784e_9f38548d",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "6efb50253c5210f9726b0d2a216a6557c18b756c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -70,6 +70,30 @@
       },
       "revId": "6efb50253c5210f9726b0d2a216a6557c18b756c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d262020c_9d57ecd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1514013
+      },
+      "writtenOn": "2022-12-26T07:17:29Z",
+      "side": 1,
+      "message": "@kyrie.wu@mediatek.corp-partner.google.com please help.",
+      "parentUuid": "bd00e83e_2ce9a752",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "6efb50253c5210f9726b0d2a216a6557c18b756c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

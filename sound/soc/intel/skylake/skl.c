@@ -1096,7 +1096,14 @@ static void skl_shutdown(struct pci_dev *pci)
 	if (!skl->init_done)
 		return;
 
+<<<<<<< HEAD   (eebe03 BACKPORT: FROMGIT: drm/i915/psr: Add continuous full frame b)
 	snd_hdac_stop_streams_and_chip(bus);
+=======
+	snd_hdac_stop_streams(bus);
+	snd_hdac_ext_bus_link_power_down_all(bus);
+	skl_dsp_sleep(skl->dsp);
+
+>>>>>>> BRANCH (6081b6 Linux 5.10.162-rc1)
 	list_for_each_entry(s, &bus->stream_list, list) {
 		stream = stream_to_hdac_ext_stream(s);
 		snd_hdac_ext_stream_decouple(bus, stream, false);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7058b5_e38066e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2022-12-27T19:11:46Z",
+      "side": 1,
+      "message": "Hi Pazz, pls check that review status that something is blocking the commit-queue,",
+      "revId": "d602abd0a4a113985b546083ab81caa073ee8722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

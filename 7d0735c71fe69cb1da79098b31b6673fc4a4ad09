@@ -16,6 +16,24 @@
       "message": "It\u0027s better to change this to Optional.",
       "revId": "7d0735c71fe69cb1da79098b31b6673fc4a4ad09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d46477ca_391f4871",
+        "filename": "include/sound/hdmi-codec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-12-27T04:52:29Z",
+      "side": 1,
+      "message": "Then this will be different to  https://patchwork.kernel.org/patch/13056551/. \n\nPlease use BACKPORT: FROMLIST if the patch is different, and state why these are different in [downstream: \u003creasons\u003e] after (also found at...) line.",
+      "parentUuid": "f3ce77fc_c3ec8fa8",
+      "revId": "7d0735c71fe69cb1da79098b31b6673fc4a4ad09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

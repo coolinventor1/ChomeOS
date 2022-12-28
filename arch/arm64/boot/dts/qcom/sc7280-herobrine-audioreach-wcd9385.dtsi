@@ -108,6 +108,14 @@
 	};
 };
 
+&lpass_aon {
+	qcom,adsp-pil-mode;
+};
+
+&lpass_core {
+	status = "disabled";
+};
+
 &lpass_rx_macro {
 	/delete-property/ power-domains;
 	/delete-property/ power-domain-names;
@@ -152,6 +160,10 @@
 
 	clock-names = "mclk", "macro", "dcodec";
 	status = "okay";
+};
+
+&lpasscc {
+	qcom,adsp-pil-mode;
 };
 
 &remoteproc_adsp {

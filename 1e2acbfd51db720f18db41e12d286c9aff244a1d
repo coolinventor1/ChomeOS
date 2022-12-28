@@ -69,6 +69,23 @@
       "message": "AX88179 devices aren\u0027t even used in our labs...",
       "revId": "1e2acbfd51db720f18db41e12d286c9aff244a1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac61cd7e_328b1ef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-12-28T02:19:01Z",
+      "side": 1,
+      "message": "ax88178_179a is not used by any HW in the test lab. The hwtest failure was caused by something else.",
+      "revId": "1e2acbfd51db720f18db41e12d286c9aff244a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

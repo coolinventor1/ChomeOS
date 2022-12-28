@@ -291,7 +291,28 @@ static void mt7915_remove_interface(struct ieee80211_hw *hw,
 		list_del_init(&msta->poll_list);
 	spin_unlock_bh(&dev->sta_poll_lock);
 
+<<<<<<< HEAD   (149c78 UPSTREAM: ASoC: codecs: tx-macro: add dmic support via tx ma)
 	mt76_packet_id_flush(&dev->mt76, &msta->wcid);
+=======
+static void mt7915_init_dfs_state(struct mt7915_phy *phy)
+{
+	struct mt76_phy *mphy = phy->mt76;
+	struct ieee80211_hw *hw = mphy->hw;
+	struct cfg80211_chan_def *chandef = &hw->conf.chandef;
+
+	if (hw->conf.flags & IEEE80211_CONF_OFFCHANNEL)
+		return;
+
+	if (!(chandef->chan->flags & IEEE80211_CHAN_RADAR) &&
+	    !(mphy->chandef.chan->flags & IEEE80211_CHAN_RADAR))
+		return;
+
+	if (mphy->chandef.chan->center_freq == chandef->chan->center_freq &&
+	    mphy->chandef.width == chandef->width)
+		return;
+
+	phy->dfs_state = -1;
+>>>>>>> BRANCH (0cdae0 Linux 5.15.86-rc1)
 }
 
 int mt7915_set_channel(struct mt7915_phy *phy)

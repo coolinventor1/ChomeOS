@@ -1513,9 +1513,18 @@
 				<GIC_SPI 278 IRQ_TYPE_LEVEL_LOW>;
 			interrupt-names = "job", "mmu", "gpu";
 
+<<<<<<< HEAD   (149c78 UPSTREAM: ASoC: codecs: tx-macro: add dmic support via tx ma)
 			power-domains = <&spm MT8183_POWER_DOMAIN_MFG_CORE0>,
 					<&spm MT8183_POWER_DOMAIN_MFG_CORE1>,
 					<&spm MT8183_POWER_DOMAIN_MFG_2D>;
+=======
+			clocks = <&mfgcfg CLK_MFG_BG3D>;
+
+			power-domains =
+				<&spm MT8183_POWER_DOMAIN_MFG_CORE0>,
+				<&spm MT8183_POWER_DOMAIN_MFG_CORE1>,
+				<&spm MT8183_POWER_DOMAIN_MFG_2D>;
+>>>>>>> BRANCH (0cdae0 Linux 5.15.86-rc1)
 			power-domain-names = "core0", "core1", "core2";
 
 			/*

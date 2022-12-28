@@ -562,6 +562,10 @@ int snd_hdac_stream_set_params(struct hdac_stream *azx_dev,
 void snd_hdac_stream_start(struct hdac_stream *azx_dev, bool fresh_start);
 void snd_hdac_stream_clear(struct hdac_stream *azx_dev);
 void snd_hdac_stream_stop(struct hdac_stream *azx_dev);
+<<<<<<< HEAD   (149c78 UPSTREAM: ASoC: codecs: tx-macro: add dmic support via tx ma)
+=======
+void snd_hdac_stop_streams(struct hdac_bus *bus);
+>>>>>>> BRANCH (87d5d5 Linux 5.15.86-rc1)
 void snd_hdac_stop_streams_and_chip(struct hdac_bus *bus);
 void snd_hdac_stream_reset(struct hdac_stream *azx_dev);
 void snd_hdac_stream_sync_trigger(struct hdac_stream *azx_dev, bool set,

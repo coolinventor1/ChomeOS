@@ -160,7 +160,11 @@ void msm_hdmi_hpd_disable(struct hdmi_bridge *hdmi_bridge)
 	msm_hdmi_set_mode(hdmi, false);
 
 	enable_hpd_clocks(hdmi, false);
+<<<<<<< HEAD   (149c78 UPSTREAM: ASoC: codecs: tx-macro: add dmic support via tx ma)
 	pm_runtime_put(dev);
+=======
+	pm_runtime_put_autosuspend(dev);
+>>>>>>> BRANCH (87d5d5 Linux 5.15.86-rc1)
 
 	ret = pinctrl_pm_select_sleep_state(dev);
 	if (ret)

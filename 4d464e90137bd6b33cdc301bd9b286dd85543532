@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada053de_892e88b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2022-12-28T02:06:10Z",
+      "side": 1,
+      "message": "nit: Please also include the quoted commit message from the original commit. Example: crrev/c/4068054",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "4d464e90137bd6b33cdc301bd9b286dd85543532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

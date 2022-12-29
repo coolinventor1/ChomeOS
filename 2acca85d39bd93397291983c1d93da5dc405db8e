@@ -34,6 +34,23 @@
       "parentUuid": "a26ad655_600a1d97",
       "revId": "2acca85d39bd93397291983c1d93da5dc405db8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c15ec3b1_f3034d27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2022-12-29T18:08:19Z",
+      "side": 1,
+      "message": "Over to the meet devices team for review.",
+      "revId": "2acca85d39bd93397291983c1d93da5dc405db8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

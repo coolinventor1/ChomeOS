@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa802d30_c237c6c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-12-29T19:46:48Z",
+      "side": 1,
+      "message": "Determined a few r8152 patches that haven\u0027t landed in stable trees for respective v5.10 and v5.4. See go/cros-ethernet-backports-r8152.",
+      "revId": "058cfd802ddb74cd99a93f82ea780de587fb80bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

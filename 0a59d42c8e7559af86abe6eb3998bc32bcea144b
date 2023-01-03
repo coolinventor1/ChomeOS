@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539f840d_2d1864c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2023-01-03T19:55:18Z",
+      "side": 1,
+      "message": "M110 merge request approved in b/262448137#comment56",
+      "revId": "0a59d42c8e7559af86abe6eb3998bc32bcea144b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

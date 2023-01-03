@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722523e2_2219c272",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-01-03T08:36:25Z",
+      "side": 1,
+      "message": "rfcomm_dlc_close (without the underscore prefix) locks rfcomm",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "2532c0fa5bb52deeb8462bb9a780d838265423d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "595b9feb_67ad670a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-01-03T08:36:25Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "2532c0fa5bb52deeb8462bb9a780d838265423d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -500,25 +500,6 @@ static int ree_service(void *data)
 			return -EINVAL;
 		}
 		switch (param[0].value.a) {
-		case REE_SERV_PUTS:
-			pr_info("%s", (char *)shmparam.buffer);
-		break;
-		case REE_SERV_REQUEST_IRQ:
-			KREE_ServRequestIrq(REE_SERV_REQUEST_IRQ,
-					    shmparam.buffer);
-		break;
-		case REE_SERV_ENABLE_IRQ:
-			KREE_ServEnableIrq(REE_SERV_REQUEST_IRQ,
-					    shmparam.buffer);
-		break;
-		case REE_SERV_ENABLE_CLOCK:
-			KREE_ServEnableClock(REE_SERV_ENABLE_CLOCK,
-					     shmparam.buffer);
-		break;
-		case REE_SERV_DISABLE_CLOCK:
-			KREE_ServDisableClock(REE_SERV_DISABLE_CLOCK,
-					     shmparam.buffer);
-		break;
 #if IS_ENABLED(CONFIG_MTEE_CMA_SECURE_MEMORY)
 		case REE_SERV_GET_CHUNK_MEMPOOL:
 			KREE_ServGetChunkmemPool(REE_SERV_GET_CHUNK_MEMPOOL,

@@ -34,22 +34,22 @@
 		merge5 = &merge5;
 		mutex0 = &mutex;
 		mutex1 = &mutex1;
-		vdo1_padding0 = &vdo1_padding0;
-		vdo1_padding1 = &vdo1_padding1;
-		vdo1_padding2 = &vdo1_padding2;
-		vdo1_padding3 = &vdo1_padding3;
-		vdo1_padding4 = &vdo1_padding4;
-		vdo1_padding5 = &vdo1_padding5;
-		vdo1_padding6 = &vdo1_padding6;
-		vdo1_padding7 = &vdo1_padding7;
-		vdo1_rdma0 = &vdo1_rdma0;
-		vdo1_rdma1 = &vdo1_rdma1;
-		vdo1_rdma2 = &vdo1_rdma2;
-		vdo1_rdma3 = &vdo1_rdma3;
-		vdo1_rdma4 = &vdo1_rdma4;
-		vdo1_rdma5 = &vdo1_rdma5;
-		vdo1_rdma6 = &vdo1_rdma6;
-		vdo1_rdma7 = &vdo1_rdma7;
+		vdo1-padding0 = &vdo1_padding0;
+		vdo1-padding1 = &vdo1_padding1;
+		vdo1-padding2 = &vdo1_padding2;
+		vdo1-padding3 = &vdo1_padding3;
+		vdo1-padding4 = &vdo1_padding4;
+		vdo1-padding5 = &vdo1_padding5;
+		vdo1-padding6 = &vdo1_padding6;
+		vdo1-padding7 = &vdo1_padding7;
+		vdo1-rdma0 = &vdo1_rdma0;
+		vdo1-rdma1 = &vdo1_rdma1;
+		vdo1-rdma2 = &vdo1_rdma2;
+		vdo1-rdma3 = &vdo1_rdma3;
+		vdo1-rdma4 = &vdo1_rdma4;
+		vdo1-rdma5 = &vdo1_rdma5;
+		vdo1-rdma6 = &vdo1_rdma6;
+		vdo1-rdma7 = &vdo1_rdma7;
 	};
 
 	cpus {
@@ -63,7 +63,6 @@
 			enable-method = "psci";
 			performance-domains = <&performance 0>;
 			clock-frequency = <2000000000>;
-			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			capacity-dmips-mhz = <282>;
 			#cooling-cells = <2>;
 		};
@@ -75,7 +74,6 @@
 			enable-method = "psci";
 			performance-domains = <&performance 0>;
 			clock-frequency = <2000000000>;
-			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			capacity-dmips-mhz = <282>;
 			#cooling-cells = <2>;
 		};
@@ -87,7 +85,6 @@
 			enable-method = "psci";
 			performance-domains = <&performance 0>;
 			clock-frequency = <2000000000>;
-			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			capacity-dmips-mhz = <282>;
 			#cooling-cells = <2>;
 		};
@@ -99,7 +96,6 @@
 			enable-method = "psci";
 			performance-domains = <&performance 0>;
 			clock-frequency = <2000000000>;
-			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			capacity-dmips-mhz = <282>;
 			#cooling-cells = <2>;
 		};
@@ -111,7 +107,6 @@
 			enable-method = "psci";
 			performance-domains = <&performance 0>;
 			clock-frequency = <2000000000>;
-			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			capacity-dmips-mhz = <282>;
 			#cooling-cells = <2>;
 		};
@@ -123,7 +118,6 @@
 			enable-method = "psci";
 			performance-domains = <&performance 0>;
 			clock-frequency = <2000000000>;
-			cpu-idle-states = <&cpuoff_l &clusteroff_l>;
 			capacity-dmips-mhz = <282>;
 			#cooling-cells = <2>;
 		};
@@ -135,7 +129,6 @@
 			enable-method = "psci";
 			performance-domains = <&performance 1>;
 			clock-frequency = <2600000000>;
-			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
 			capacity-dmips-mhz = <1024>;
 			#cooling-cells = <2>;
 		};
@@ -147,7 +140,6 @@
 			enable-method = "psci";
 			performance-domains = <&performance 1>;
 			clock-frequency = <2600000000>;
-			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
 			capacity-dmips-mhz = <1024>;
 			#cooling-cells = <2>;
 		};
@@ -708,11 +700,12 @@
 							 <&vdosys0 CLK_VDO0_SMI_IOMMU>,
 							 <&vdosys0 CLK_VDO0_SMI_LARB>,
 							 <&vdosys0 CLK_VDO0_SMI_RSI>,
-							 <&vdosys0 CLK_VDO0_APB_BUS>;
+							 <&vdosys0 CLK_VDO0_APB_BUS>,
+							 <&infracfg_ao CLK_INFRA_AO_DEBUGSYS>;
 						clock-names = "vdosys00", "vdosys01",
 								  "vdosys0-0", "vdosys0-1", "vdosys0-2",
 								  "vdosys0-3", "vdosys0-4", "vdosys0-5",
-								  "vdosys0-6";
+								  "vdosys0-6", "vdosys0-7";
 						mediatek,infracfg = <&infracfg_ao>;
 						#address-cells = <1>;
 						#size-cells = <0>;

@@ -153,8 +153,12 @@ static int boe_panel_prepare(struct drm_panel *panel)
 	usleep_range(1000, 2000);
 	gpiod_set_value(pinfo->enable_gpio, 1);
 
+	printk("[jitao] %s panel reset done\n", __func__);
+
 	/* T5: 5ms - 6ms */
 	usleep_range(5000, 6000);
+
+	printk("[jitao] %s panel start send mipi cmds\n", __func__);
 
 	/* send init code */
 	err = send_mipi_cmds(panel, pinfo->desc->on_cmds);
@@ -163,20 +167,28 @@ static int boe_panel_prepare(struct drm_panel *panel)
 		goto poweroff;
 	}
 
+	printk("[jitao] %s panel start sending0 mipi cmds\n", __func__);
+
 	err = mipi_dsi_dcs_exit_sleep_mode(pinfo->link);
 	if (err < 0) {
 		dev_err(panel->dev, "failed to exit sleep mode: %d\n", err);
 		goto poweroff;
 	}
 
+	printk("[jitao] %s panel start sending1 mipi cmds\n", __func__);
+
 	/* T6: 120ms - 121ms */
 	usleep_range(120000, 121000);
+
+	printk("[jitao] %s panel start sending2 mipi cmds\n", __func__);
 
 	err = mipi_dsi_dcs_set_display_on(pinfo->link);
 	if (err < 0) {
 		dev_err(panel->dev, "failed to set display on: %d\n", err);
 		goto poweroff;
 	}
+
+	printk("[jitao] %s panel send mipi cmds done\n", __func__);
 
 	/* T7: 20ms - 21ms */
 	usleep_range(20000, 21000);

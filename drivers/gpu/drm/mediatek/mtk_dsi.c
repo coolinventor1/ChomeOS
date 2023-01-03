@@ -618,8 +618,12 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	int ret;
 	u32 bit_per_pixel;
 
+	printk("[jitao] %s start\n", __func__);
+
 	if (++dsi->refcount != 1)
 		return 0;
+
+	printk("[jitao] %s\n", __func__);
 
 	switch (dsi->format) {
 	case MIPI_DSI_FMT_RGB565:
@@ -672,6 +676,7 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	mtk_dsi_config_vdo_timing(dsi);
 	mtk_dsi_set_interrupt_enable(dsi);
 
+	printk("[jitao] %s done\n", __func__);
 	return 0;
 err_disable_engine_clk:
 	clk_disable_unprepare(dsi->engine_clk);
@@ -719,6 +724,7 @@ static void mtk_dsi_poweroff(struct mtk_dsi *dsi)
 static void mtk_dsi_lane_ready(struct mtk_dsi *dsi)
 {
 	if (!dsi->lanes_ready) {
+		printk("[jitao] %s start\n", __func__);
 		dsi->lanes_ready = true;
 		mtk_dsi_rxtx_control(dsi);
 		usleep_range(30, 100);
@@ -727,12 +733,15 @@ static void mtk_dsi_lane_ready(struct mtk_dsi *dsi)
 		mtk_dsi_lane0_ulp_mode_leave(dsi);
 		mtk_dsi_clk_hs_mode(dsi, 0);
 		msleep(20);
+		printk("[jitao] %s done\n", __func__);
 		/* The reaction time after pulling up the mipi signal for dsi_rx */
 	}
 }
 
 static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 {
+	printk("[jitao] %s start\n", __func__);
+
 	if (dsi->enabled)
 		return;
 
@@ -741,6 +750,8 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 	mtk_dsi_clk_hs_mode(dsi, 1);
 
 	mtk_dsi_start(dsi);
+
+	printk("[jitao] %s done\n", __func__);
 
 	dsi->enabled = true;
 }
@@ -785,10 +796,13 @@ static void mtk_dsi_bridge_atomic_enable(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 
+	printk("[jitao] %s start\n", __func__);
+
 	if (dsi->refcount == 0)
 		return;
 
 	mtk_output_dsi_enable(dsi);
+	printk("[jitao] %s done\n", __func__);
 }
 
 static void mtk_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
@@ -796,6 +810,8 @@ static void mtk_dsi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
 {
 	struct mtk_dsi *dsi = bridge_to_dsi(bridge);
 	int ret;
+
+	printk("[jitao] %s \n", __func__);
 
 	ret = mtk_dsi_poweron(dsi);
 	if (ret < 0)
@@ -825,6 +841,8 @@ static const struct drm_bridge_funcs mtk_dsi_bridge_funcs = {
 void mtk_dsi_ddp_start(struct device *dev)
 {
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
+
+	printk("[jitao] %s\n", __func__);
 
 	mtk_dsi_poweron(dsi);
 }
@@ -1026,6 +1044,8 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
 	u8 irq_flag = CMD_DONE_INT_FLAG;
 	u32 dsi_mode;
 	int ret;
+
+	printk("[jitao] %s mtk_dsi_host_transfer start\n", __func__);
 
 	dsi_mode = readl(dsi->regs + DSI_MODE_CTRL);
 	if (dsi_mode & MODE) {

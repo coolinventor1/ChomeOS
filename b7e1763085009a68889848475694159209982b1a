@@ -22,6 +22,30 @@
       },
       "revId": "b7e1763085009a68889848475694159209982b1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1517229f_ca14dce3",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-03T18:51:36Z",
+      "side": 0,
+      "message": "Ah - I thought we were only using GPIO IRQs. I was trying to avoid touching other subsystems, but it\u0027s probably time to make the step.",
+      "parentUuid": "5e52f58a_d48da28b",
+      "range": {
+        "startLine": 405,
+        "startChar": 7,
+        "endLine": 405,
+        "endChar": 32
+      },
+      "revId": "b7e1763085009a68889848475694159209982b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

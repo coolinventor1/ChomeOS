@@ -54,7 +54,7 @@ struct video_device;
  * @p_area:			Pointer to an area.
  * @p_av1_sequence:		Pointer to an AV1 sequence.
  * @p_av1_tile_group_entry:	Pointer to an AV1 tile group entry.
- * @p_av1_frame:		Pointer to an AV1 frame header.
+ * @p_av1_frame:		Pointer to an AV1 frame.
  * @p_av1_film_grain:		Pointer to an AV1 film grain.
  * @p:				Pointer to a compound value.
  * @p_const:			Pointer to a constant compound value.

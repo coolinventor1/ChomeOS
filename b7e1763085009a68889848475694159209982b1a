@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e52f58a_d48da28b",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-01-03T17:06:35Z",
+      "side": 0,
+      "message": "So if you look at this implementation, it tries querying an IRQ resource first, and finally falls back to trying a GPIO. I think all the Intel platforms use the IRQ resource so we can\u0027t just assume we are using a GPIO IRQ.\n\nIt might be best to add a `platform_get_irq_wake_optional`",
+      "range": {
+        "startLine": 405,
+        "startChar": 7,
+        "endLine": 405,
+        "endChar": 32
+      },
+      "revId": "b7e1763085009a68889848475694159209982b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

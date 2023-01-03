@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d122011d_260137e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-01-03T17:06:35Z",
+      "side": 1,
+      "message": "@dianders can you confirm this is true?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "d1229e92e7c01fd6eae493b44f72b103f014aede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b6844e_a4224a41",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-01-03T17:06:35Z",
+      "side": 1,
+      "message": "Did you find cases where this was set?",
+      "range": {
+        "startLine": 186,
+        "startChar": 46,
+        "endLine": 186,
+        "endChar": 64
+      },
+      "revId": "d1229e92e7c01fd6eae493b44f72b103f014aede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f300a8c8_223cc5c8",
+        "filename": "drivers/platform/chrome/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-01-03T17:06:35Z",
+      "side": 1,
+      "message": "nit: Add a new line above",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 4
+      },
+      "revId": "d1229e92e7c01fd6eae493b44f72b103f014aede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d6345e_ef5e9220",
+        "filename": "drivers/platform/chrome/cros_ec_uart.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-01-03T17:06:35Z",
+      "side": 1,
+      "message": "We could probably switch over to using `platform_get_irq_wake_optional`",
+      "range": {
+        "startLine": 241,
+        "startChar": 7,
+        "endLine": 241,
+        "endChar": 33
+      },
+      "revId": "d1229e92e7c01fd6eae493b44f72b103f014aede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

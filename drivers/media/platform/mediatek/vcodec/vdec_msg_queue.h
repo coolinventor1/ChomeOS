@@ -82,6 +82,9 @@ struct vdec_lat_buf {
  * @core_list_cnt: used to record each instance core list count
  * @list_cnt_mutex: mutex used to protect list cnt
  * @core_dec_done: core work queue decode done event
+ *
+ * @wrap_addr: wrap address used for hevc
+ *
  * @int in_core_queue: the count of buffer in core work queue
  */
 struct vdec_msg_queue {
@@ -99,6 +102,8 @@ struct vdec_msg_queue {
 	atomic_t core_list_cnt;
 	struct mutex list_cnt_mutex;
 	wait_queue_head_t core_dec_done;
+
+	struct mtk_vcodec_mem wrap_addr;
 
 	int in_core_queue;
 };

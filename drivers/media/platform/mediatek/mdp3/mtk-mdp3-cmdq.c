@@ -122,6 +122,7 @@ static int mdp_path_subfrm_require(const struct mdp_path *path,
 	/* Set mutex mod */
 	for (index = 0; index < num_comp; index++) {
 		s32 inner_id = MDP_COMP_NONE;
+		const struct mdp_comp_blend *b;
 
 		if (CFG_CHECK(MT8183, p_id))
 			inner_id = CFG_GET(MT8183, path->config, components[index].type);
@@ -132,6 +133,13 @@ static int mdp_path_subfrm_require(const struct mdp_path *path,
 			continue;
 		id = ctx->comp->public_id;
 		mtk_mutex_write_mod(mutex, data->mdp_mutex_table_idx[id], false);
+
+		b = &data->comp_data[id].blend;
+		if (b->mod_aid) {
+			enum mtk_mdp_comp_id m = b->mod_id;
+			mtk_mutex_write_mod(mutex,
+					    data->mdp_mutex_table_idx[m], false);
+		}
 
 	}
 

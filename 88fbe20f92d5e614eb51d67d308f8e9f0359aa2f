@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e23d6c1_4c91eca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2023-01-04T12:15:08Z",
+      "side": 1,
+      "message": "Merge approval for R109 : https://buganizer.corp.google.com/issues/242663561#comment131",
+      "revId": "88fbe20f92d5e614eb51d67d308f8e9f0359aa2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

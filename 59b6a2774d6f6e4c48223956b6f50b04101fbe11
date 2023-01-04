@@ -16,6 +16,24 @@
       "message": "Probably more like this since the affected files is not the top level Makefile:\n\nCHROMIUM: arch/arm/nwfpe/Makefile: don\u0027t use CONFIG_CC_IS_CLANG",
       "revId": "59b6a2774d6f6e4c48223956b6f50b04101fbe11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ef120a_11db04c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1474597
+      },
+      "writtenOn": "2023-01-04T22:25:21Z",
+      "side": 1,
+      "message": "Fixed, thanks!",
+      "parentUuid": "ef836fb8_f9452dd8",
+      "revId": "59b6a2774d6f6e4c48223956b6f50b04101fbe11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

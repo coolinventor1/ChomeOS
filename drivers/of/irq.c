@@ -418,16 +418,36 @@ int of_irq_to_resource(struct device_node *dev, int index, struct resource *r)
 }
 EXPORT_SYMBOL_GPL(of_irq_to_resource);
 
+static bool __of_irq_wake_capable(const struct device_node *dev, int index)
+{
+	int wakeindex;
+
+	bool ws = of_property_read_bool(dev, "wakeup-source");
+
+	if (ws)
+		wakeindex = of_property_match_string(dev, "interrupt-names", "wakeup");
+
+	/*
+	 * The index is wake capable if the following are true:
+	 * 1. wakeup-source property exists
+	 * 2. no dedicated wakeirq exists OR provided index is a dedicated wakeirq
+	 *
+	 * This logic assumes the provided irq index is valid.
+	 */
+	return ws && (wakeindex < 0 || wakeindex == index);
+}
+
 /**
- * of_irq_get - Decode a node's IRQ and return it as a Linux IRQ number
+ * of_irq_wake_get - Decode a node's IRQ and return it as a Linux IRQ number
  * @dev: pointer to device tree node
  * @index: zero-based index of the IRQ
+ * @wake_capable: Set to true if the IRQ is wake capable
  *
  * Return: Linux IRQ number on success, or 0 on the IRQ mapping failure, or
  * -EPROBE_DEFER if the IRQ domain is not yet created, or error code in case
  * of any other failure.
  */
-int of_irq_get(struct device_node *dev, int index)
+int of_irq_wake_get(struct device_node *dev, int index, bool *wake_capable)
 {
 	int rc;
 	struct of_phandle_args oirq;
@@ -435,15 +455,19 @@ int of_irq_get(struct device_node *dev, int index)
 
 	rc = of_irq_parse_one(dev, index, &oirq);
 	if (rc)
-		return rc;
+		goto out;
 
 	domain = irq_find_host(oirq.np);
 	if (!domain)
 		return -EPROBE_DEFER;
 
-	return irq_create_of_mapping(&oirq);
+	rc = irq_create_of_mapping(&oirq);
+out:
+	if (rc > 0 && wake_capable)
+		*wake_capable = __of_irq_wake_capable(dev, index);
+	return rc;
 }
-EXPORT_SYMBOL_GPL(of_irq_get);
+EXPORT_SYMBOL_GPL(of_irq_wake_get);
 
 /**
  * of_irq_get_byname - Decode a node's IRQ and return it as a Linux IRQ number

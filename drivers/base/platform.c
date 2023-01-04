@@ -151,9 +151,10 @@ EXPORT_SYMBOL_GPL(devm_platform_ioremap_resource_byname);
 #endif /* CONFIG_HAS_IOMEM */
 
 /**
- * platform_get_irq_optional - get an optional IRQ for a device
+ * platform_get_irq_wake_optional - get an optional IRQ for a device
  * @dev: platform device
  * @num: IRQ number index
+ * @wake_capable: Set to true if the IRQ is wake capable
  *
  * Gets an IRQ for a platform device. Device drivers should check the return
  * value for errors so as to not pass a negative integer value to the
@@ -162,13 +163,14 @@ EXPORT_SYMBOL_GPL(devm_platform_ioremap_resource_byname);
  *
  * For example::
  *
- *		int irq = platform_get_irq_optional(pdev, 0);
+ *		int irq = platform_get_irq_wake_optional(pdev, 0, wake_capable);
  *		if (irq < 0)
  *			return irq;
  *
  * Return: non-zero IRQ number on success, negative error number on failure.
  */
-int platform_get_irq_optional(struct platform_device *dev, unsigned int num)
+int platform_get_irq_wake_optional(struct platform_device *dev, unsigned int num,
+				   bool *wake_capable)
 {
 	int ret;
 #ifdef CONFIG_SPARC
@@ -176,12 +178,17 @@ int platform_get_irq_optional(struct platform_device *dev, unsigned int num)
 	if (!dev || num >= dev->archdata.num_irqs)
 		goto out_not_found;
 	ret = dev->archdata.irqs[num];
+	/* assume irq is not wake capable as archdata does not have the info */
+	if (wake_capable)
+		*wake_capable = false;
 	goto out;
 #else
 	struct resource *r;
+	struct device_node *node;
 
 	if (IS_ENABLED(CONFIG_OF_IRQ) && dev->dev.of_node) {
-		ret = of_irq_get(dev->dev.of_node, num);
+		node = dev->dev.of_node;
+		ret = of_irq_wake_get(node, num, wake_capable);
 		if (ret > 0 || ret == -EPROBE_DEFER)
 			goto out;
 	}
@@ -190,8 +197,11 @@ int platform_get_irq_optional(struct platform_device *dev, unsigned int num)
 	if (has_acpi_companion(&dev->dev)) {
 		if (r && r->flags & IORESOURCE_DISABLED) {
 			ret = acpi_irq_get(ACPI_HANDLE(&dev->dev), num, r);
-			if (ret)
+			if (ret) {
+				if (wake_capable)
+					*wake_capable = r->flags & IORESOURCE_IRQ_WAKECAPABLE;
 				goto out;
+			}
 		}
 	}
 
@@ -212,6 +222,8 @@ int platform_get_irq_optional(struct platform_device *dev, unsigned int num)
 
 	if (r) {
 		ret = r->start;
+		if (wake_capable)
+			*wake_capable = r->flags & IORESOURCE_IRQ_WAKECAPABLE;
 		goto out;
 	}
 
@@ -223,7 +235,7 @@ int platform_get_irq_optional(struct platform_device *dev, unsigned int num)
 	 * allows a common code path across either kind of resource.
 	 */
 	if (num == 0 && has_acpi_companion(&dev->dev)) {
-		ret = acpi_dev_gpio_irq_get(ACPI_COMPANION(&dev->dev), num);
+		ret = acpi_dev_gpio_irq_wake_get(ACPI_COMPANION(&dev->dev), num, wake_capable);
 		/* Our callers expect -ENXIO for missing IRQs. */
 		if (ret >= 0 || ret == -EPROBE_DEFER)
 			goto out;
@@ -237,7 +249,7 @@ out:
 		return -EINVAL;
 	return ret;
 }
-EXPORT_SYMBOL_GPL(platform_get_irq_optional);
+EXPORT_SYMBOL_GPL(platform_get_irq_wake_optional);
 
 /**
  * platform_get_irq - get an IRQ for a device

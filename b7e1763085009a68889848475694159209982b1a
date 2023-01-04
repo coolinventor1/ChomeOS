@@ -46,6 +46,30 @@
       },
       "revId": "b7e1763085009a68889848475694159209982b1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd15addb_ab62ec57",
+        "filename": "drivers/platform/chrome/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-04T22:41:55Z",
+      "side": 0,
+      "message": "Implementing `platform_get_irq_wake_optional` requires adding irq wake support to the device tree subsystem. I am looking into this.",
+      "parentUuid": "1517229f_ca14dce3",
+      "range": {
+        "startLine": 405,
+        "startChar": 7,
+        "endLine": 405,
+        "endChar": 32
+      },
+      "revId": "b7e1763085009a68889848475694159209982b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

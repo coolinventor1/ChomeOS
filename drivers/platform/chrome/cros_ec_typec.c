@@ -83,7 +83,7 @@ struct cros_typec_port {
 /* Platform-specific data for the Chrome OS EC Type C controller. */
 struct cros_typec_data {
 	struct device *dev;
-	struct cros_ec_device *ec;
+	struct cros_ec_dev *ec_dev;
 	int num_ports;
 	unsigned int pd_ctrl_ver;
 	/* Array of ports, indexed by port number. */
@@ -600,7 +600,7 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 	enum typec_orientation orientation;
 	int ret;
 
-	ret = cros_ec_cmd(typec->ec, 0, EC_CMD_USB_PD_MUX_INFO,
+	ret = cros_ec_dev_cmd(typec->ec_dev, 0, EC_CMD_USB_PD_MUX_INFO,
 			  &req, sizeof(req), &resp, sizeof(resp));
 	if (ret < 0) {
 		dev_warn(typec->dev, "Failed to get mux info for port: %d, err = %d\n",
@@ -663,7 +663,7 @@ mux_ack:
 	/* Sending Acknowledgment to EC */
 	mux_ack.port = port_num;
 
-	if (cros_ec_cmd(typec->ec, 0, EC_CMD_USB_PD_MUX_ACK, &mux_ack,
+	if (cros_ec_dev_cmd(typec->ec_dev, 0, EC_CMD_USB_PD_MUX_ACK, &mux_ack,
 			sizeof(mux_ack), NULL, 0) < 0)
 		dev_warn(typec->dev,
 			 "Failed to send Mux ACK to EC for port: %d\n",
@@ -832,7 +832,7 @@ static int cros_typec_handle_sop_prime_disc(struct cros_typec_data *typec, int p
 	int ret = 0;
 
 	memset(disc, 0, EC_PROTO2_MAX_RESPONSE_SIZE);
-	ret = cros_ec_cmd(typec->ec, 0, EC_CMD_TYPEC_DISCOVERY, &req, sizeof(req),
+	ret = cros_ec_dev_cmd(typec->ec_dev, 0, EC_CMD_TYPEC_DISCOVERY, &req, sizeof(req),
 			  disc, EC_PROTO2_MAX_RESPONSE_SIZE);
 	if (ret < 0) {
 		dev_err(typec->dev, "Failed to get SOP' discovery data for port: %d\n", port_num);
@@ -915,7 +915,7 @@ static int cros_typec_handle_sop_disc(struct cros_typec_data *typec, int port_nu
 	typec_partner_set_pd_revision(port->partner, pd_revision);
 
 	memset(sop_disc, 0, EC_PROTO2_MAX_RESPONSE_SIZE);
-	ret = cros_ec_cmd(typec->ec, 0, EC_CMD_TYPEC_DISCOVERY, &req, sizeof(req),
+	ret = cros_ec_dev_cmd(typec->ec_dev, 0, EC_CMD_TYPEC_DISCOVERY, &req, sizeof(req),
 			  sop_disc, EC_PROTO2_MAX_RESPONSE_SIZE);
 	if (ret < 0) {
 		dev_err(typec->dev, "Failed to get SOP discovery data for port: %d\n", port_num);
@@ -948,7 +948,7 @@ static int cros_typec_send_clear_event(struct cros_typec_data *typec, int port_n
 		.clear_events_mask = events_mask,
 	};
 
-	return cros_ec_cmd(typec->ec, 0, EC_CMD_TYPEC_CONTROL, &req,
+	return cros_ec_dev_cmd(typec->ec_dev, 0, EC_CMD_TYPEC_CONTROL, &req,
 			   sizeof(req), NULL, 0);
 }
 
@@ -1000,7 +1000,7 @@ static void cros_typec_handle_status(struct cros_typec_data *typec, int port_num
 	};
 	int ret;
 
-	ret = cros_ec_cmd(typec->ec, 0, EC_CMD_TYPEC_STATUS, &req, sizeof(req),
+	ret = cros_ec_dev_cmd(typec->ec_dev, 0, EC_CMD_TYPEC_STATUS, &req, sizeof(req),
 			  &resp, sizeof(resp));
 	if (ret < 0) {
 		dev_warn(typec->dev, "EC_CMD_TYPEC_STATUS failed for port: %d\n", port_num);
@@ -1080,7 +1080,7 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 	req.mux = USB_PD_CTRL_MUX_NO_CHANGE;
 	req.swap = USB_PD_CTRL_SWAP_NONE;
 
-	ret = cros_ec_cmd(typec->ec, typec->pd_ctrl_ver,
+	ret = cros_ec_dev_cmd(typec->ec_dev, typec->pd_ctrl_ver,
 			  EC_CMD_USB_PD_CONTROL, &req, sizeof(req),
 			  &resp, sizeof(resp));
 	if (ret < 0)
@@ -1117,7 +1117,7 @@ static int cros_typec_get_cmd_version(struct cros_typec_data *typec)
 
 	/* We're interested in the PD control command version. */
 	req_v1.cmd = EC_CMD_USB_PD_CONTROL;
-	ret = cros_ec_cmd(typec->ec, 1, EC_CMD_GET_CMD_VERSIONS,
+	ret = cros_ec_dev_cmd(typec->ec_dev, 1, EC_CMD_GET_CMD_VERSIONS,
 			  &req_v1, sizeof(req_v1), &resp, sizeof(resp));
 	if (ret < 0)
 		return ret;
@@ -1177,6 +1177,7 @@ MODULE_DEVICE_TABLE(of, cros_typec_of_match);
 static int cros_typec_probe(struct platform_device *pdev)
 {
 	struct cros_ec_dev *ec_dev = NULL;
+	struct cros_ec_device *ec_device;
 	struct device *dev = &pdev->dev;
 	struct cros_typec_data *typec;
 	struct ec_response_usb_pd_ports resp;
@@ -1188,11 +1189,17 @@ static int cros_typec_probe(struct platform_device *pdev)
 
 	typec->dev = dev;
 
-	typec->ec = dev_get_drvdata(pdev->dev.parent);
-	if (!typec->ec) {
+	ec_device = dev_get_drvdata(pdev->dev.parent);
+	if (!ec_device) {
 		dev_err(dev, "couldn't find parent EC device\n");
 		return -ENODEV;
 	}
+
+	ec_dev = dev_get_drvdata(&ec_device->ec->dev);
+	if (!ec_dev)
+		return -EPROBE_DEFER;
+
+	typec->ec_dev = ec_dev;
 
 	platform_set_drvdata(pdev, typec);
 
@@ -1202,14 +1209,10 @@ static int cros_typec_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	ec_dev = dev_get_drvdata(&typec->ec->ec->dev);
-	if (!ec_dev)
-		return -EPROBE_DEFER;
-
 	typec->typec_cmd_supported = cros_ec_check_features(ec_dev, EC_FEATURE_TYPEC_CMD);
 	typec->needs_mux_ack = cros_ec_check_features(ec_dev, EC_FEATURE_TYPEC_MUX_REQUIRE_AP_ACK);
 
-	ret = cros_ec_cmd(typec->ec, 0, EC_CMD_USB_PD_PORTS, NULL, 0,
+	ret = cros_ec_dev_cmd(typec->ec_dev, 0, EC_CMD_USB_PD_PORTS, NULL, 0,
 			  &resp, sizeof(resp));
 	if (ret < 0)
 		return ret;

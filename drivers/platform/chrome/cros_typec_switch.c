@@ -29,7 +29,7 @@ struct cros_typec_port {
 /* Driver-specific data. */
 struct cros_typec_switch_data {
 	struct device *dev;
-	struct cros_ec_device *ec;
+	struct cros_ec_dev *ec_dev;
 	struct cros_typec_port *ports[EC_USB_PD_MAX_PORTS];
 };
 
@@ -45,7 +45,7 @@ static int cros_typec_cmd_mux_set(struct cros_typec_switch_data *sdata, int port
 		},
 	};
 
-	return cros_ec_cmd(sdata->ec, 0, EC_CMD_TYPEC_CONTROL, &req, sizeof(req), NULL, 0);
+	return cros_ec_dev_cmd(sdata->ec_dev, 0, EC_CMD_TYPEC_CONTROL, &req, sizeof(req), NULL, 0);
 }
 
 static int cros_typec_get_mux_state(unsigned long mode, struct typec_altmode *alt)
@@ -71,7 +71,7 @@ static int cros_typec_send_clear_event(struct cros_typec_switch_data *sdata, int
 		.clear_events_mask = events_mask,
 	};
 
-	return cros_ec_cmd(sdata->ec, 0, EC_CMD_TYPEC_CONTROL, &req, sizeof(req), NULL, 0);
+	return cros_ec_dev_cmd(sdata->ec_dev, 0, EC_CMD_TYPEC_CONTROL, &req, sizeof(req), NULL, 0);
 }
 
 static bool cros_typec_check_event(struct cros_typec_switch_data *sdata, int port_num, u32 mask)
@@ -82,7 +82,7 @@ static bool cros_typec_check_event(struct cros_typec_switch_data *sdata, int por
 	};
 	int ret;
 
-	ret = cros_ec_cmd(sdata->ec, 0, EC_CMD_TYPEC_STATUS, &req, sizeof(req),
+	ret = cros_ec_dev_cmd(sdata->ec_dev, 0, EC_CMD_TYPEC_STATUS, &req, sizeof(req),
 			  &resp, sizeof(resp));
 	if (ret < 0) {
 		dev_warn(sdata->dev, "EC_CMD_TYPEC_STATUS failed for port: %d\n", port_num);
@@ -275,6 +275,7 @@ err_switch:
 static int cros_typec_switch_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
+	struct cros_ec_device *ec_device;
 	struct cros_typec_switch_data *sdata;
 
 	sdata = devm_kzalloc(dev, sizeof(*sdata), GFP_KERNEL);
@@ -282,7 +283,8 @@ static int cros_typec_switch_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	sdata->dev = dev;
-	sdata->ec = dev_get_drvdata(pdev->dev.parent);
+	ec_device = dev_get_drvdata(pdev->dev.parent);
+	sdata->ec_dev = dev_get_drvdata(&ec_device->ec->dev);
 
 	platform_set_drvdata(pdev, sdata);
 

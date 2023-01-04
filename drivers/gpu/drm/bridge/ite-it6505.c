@@ -298,7 +298,7 @@
 #define MAX_LANE_COUNT 4
 #define MAX_LINK_RATE HBR
 #define AUTO_TRAIN_RETRY 3
-#define MAX_HDCP_DOWN_STREAM_COUNT 10
+#define MAX_HDCP_DOWN_STREAM_COUNT 127
 #define MAX_CR_LEVEL 0x03
 #define MAX_EQ_LEVEL 0x03
 #define AUX_WAIT_TIMEOUT_MS 15
@@ -448,8 +448,9 @@ struct it6505 {
 	u32 afe_setting;
 	u32 max_dpi_pixel_clock;
 	u32 max_lane_count;
+	u8 hdcp_retry;
 	enum hdcp_state hdcp_status;
-	struct delayed_work hdcp_work;
+	struct delayed_work delayed_hdcp_work;
 	struct work_struct hdcp_wait_ksv_list;
 	struct completion extcon_completion;
 	u8 auto_train_retry;
@@ -941,6 +942,17 @@ static int it6505_aux_wait(struct it6505 *it6505)
 	return 0;
 }
 
+static bool it6505_hdcp_addr_is_ksv_fifo(struct it6505 *it6505,
+					 unsigned int address)
+{
+	if (address >= DP_AUX_HDCP_KSV_FIFO &&
+	    address < (DP_AUX_HDCP_KSV_FIFO + 3 * DRM_HDCP_KSV_LEN)) {
+		return true;
+	}
+
+	return false;
+}
+
 static ssize_t it6505_aux_operation(struct it6505 *it6505,
 				    enum aux_cmd_type cmd,
 				    unsigned int address, u8 *buffer,
@@ -956,7 +968,9 @@ static ssize_t it6505_aux_operation(struct it6505 *it6505,
 	it6505_set_bits(it6505, REG_AUX_CTRL, AUX_USER_MODE, AUX_USER_MODE);
 
 aux_op_start:
-	if (cmd == CMD_AUX_I2C_EDID_READ) {
+	if (cmd == CMD_AUX_I2C_EDID_READ ||
+	    (cmd == CMD_AUX_NATIVE_READ &&
+	     it6505_hdcp_addr_is_ksv_fifo(it6505, address))) {
 		/* AUX EDID FIFO has max length of AUX_FIFO_MAX_SIZE bytes. */
 		size = min_t(size_t, size, AUX_FIFO_MAX_SIZE);
 		/* Enable AUX FIFO read back and clear FIFO */
@@ -1021,7 +1035,9 @@ aux_op_start:
 		goto aux_op_start;
 	}
 
-	if (cmd == CMD_AUX_I2C_EDID_READ) {
+	if (cmd == CMD_AUX_I2C_EDID_READ ||
+	    (cmd == CMD_AUX_NATIVE_READ &&
+	     it6505_hdcp_addr_is_ksv_fifo(it6505, address))) {
 		for (i = 0; i < size; i++) {
 			ret = it6505_read(it6505, REG_AUX_DATA_FIFO);
 			if (ret < 0)
@@ -1046,7 +1062,9 @@ aux_op_start:
 	ret = i;
 
 aux_op_err:
-	if (cmd == CMD_AUX_I2C_EDID_READ) {
+	if (cmd == CMD_AUX_I2C_EDID_READ ||
+	    (cmd == CMD_AUX_NATIVE_READ &&
+	     it6505_hdcp_addr_is_ksv_fifo(it6505, address))) {
 		/* clear AUX FIFO */
 		it6505_set_bits(it6505, REG_AUX_CTRL,
 				AUX_EN_FIFO_READ | CLR_EDID_FIFO,
@@ -1066,11 +1084,17 @@ static ssize_t it6505_aux_do_transfer(struct it6505 *it6505,
 				      unsigned int address, u8 *buffer,
 				      size_t size, enum aux_cmd_reply *reply)
 {
-	int i, ret_size, ret = 0, request_size;
+	int i, ret_size, ret = 0, request_size, fifo_buffer_max = 4;
 
 	mutex_lock(&it6505->aux_lock);
-	for (i = 0; i < size; i += 4) {
-		request_size = min((int)size - i, 4);
+
+	if (cmd == CMD_AUX_I2C_EDID_READ ||
+	    (cmd == CMD_AUX_NATIVE_READ &&
+	     it6505_hdcp_addr_is_ksv_fifo(it6505, address))) {
+		fifo_buffer_max = 16;
+	}
+	for (i = 0; i < size; i += fifo_buffer_max) {
+		request_size = min((int)size - i, fifo_buffer_max);
 		ret_size = it6505_aux_operation(it6505, cmd, address + i,
 						buffer + i, request_size,
 						reply);
@@ -1081,7 +1105,6 @@ static ssize_t it6505_aux_do_transfer(struct it6505 *it6505,
 
 		ret += ret_size;
 	}
-
 aux_op_err:
 	mutex_unlock(&it6505->aux_lock);
 	return ret;
@@ -1186,6 +1209,7 @@ static void it6505_variable_config(struct it6505 *it6505)
 	it6505->audio.i2s_ws_channel = I2S_WS_CHANNEL;
 	it6505->audio.i2s_data_sequence = I2S_DATA_SEQUENCE;
 	it6505->audio.word_length = AUDIO_WORD_LENGTH;
+	it6505->hdcp_retry = 5;
 	memset(it6505->sha1_input, 0, sizeof(it6505->sha1_input));
 	memset(it6505->bksvs, 0, sizeof(it6505->bksvs));
 }
@@ -1850,20 +1874,30 @@ static void it6505_reset_hdcp(struct it6505 *it6505)
 	it6505_set_bits(it6505, REG_RESET_CTRL, HDCP_RESET, HDCP_RESET);
 }
 
+static void it6505_start_delayed_hdcp(struct it6505 *it6505)
+{
+	struct device *dev = &it6505->client->dev;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "start");
+	it6505_reset_hdcp(it6505);
+	queue_delayed_work(system_wq, &it6505->delayed_hdcp_work,
+			   msecs_to_jiffies(2400));
+}
+
+static void it6505_stop_delayed_hdcp(struct it6505 *it6505)
+{
+	it6505_reset_hdcp(it6505);
+	cancel_delayed_work(&it6505->delayed_hdcp_work);
+}
+
 static void it6505_start_hdcp(struct it6505 *it6505)
 {
 	struct device *dev = &it6505->client->dev;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "start");
 	it6505_reset_hdcp(it6505);
-	queue_delayed_work(system_wq, &it6505->hdcp_work,
-			   msecs_to_jiffies(2400));
-}
-
-static void it6505_stop_hdcp(struct it6505 *it6505)
-{
-	it6505_reset_hdcp(it6505);
-	cancel_delayed_work(&it6505->hdcp_work);
+	queue_delayed_work(system_wq, &it6505->delayed_hdcp_work,
+			   msecs_to_jiffies(0));
 }
 
 static bool it6505_hdcp_is_ksv_valid(u8 *ksv)
@@ -1948,7 +1982,7 @@ static int it6505_setup_sha1_input(struct it6505 *it6505, u8 *sha1_input)
 {
 	struct device *dev = &it6505->client->dev;
 	u8 binfo[2];
-	int down_stream_count, i, err, msg_count = 0;
+	int down_stream_count, err, msg_count = 0, remain_device, read_device;
 
 	err = it6505_get_dpcd(it6505, DP_AUX_HDCP_BINFO, binfo,
 			      ARRAY_SIZE(binfo));
@@ -1974,16 +2008,19 @@ static int it6505_setup_sha1_input(struct it6505 *it6505, u8 *sha1_input)
 		return 0;
 	}
 
-	for (i = 0; i < down_stream_count; i++) {
-		err = it6505_get_dpcd(it6505, DP_AUX_HDCP_KSV_FIFO +
-				      (i % 3) * DRM_HDCP_KSV_LEN,
+	remain_device = down_stream_count;
+
+	while (remain_device > 0) {
+		read_device = min_t(int, remain_device, 3);
+		remain_device -= read_device;
+		err = it6505_get_dpcd(it6505, DP_AUX_HDCP_KSV_FIFO,
 				      sha1_input + msg_count,
-				      DRM_HDCP_KSV_LEN);
+				      read_device * DRM_HDCP_KSV_LEN);
 
 		if (err < 0)
 			return err;
 
-		msg_count += 5;
+		msg_count += read_device * DRM_HDCP_KSV_LEN;
 	}
 
 	it6505->hdcp_down_stream_count = down_stream_count;
@@ -2012,9 +2049,10 @@ static bool it6505_hdcp_part2_ksvlist_check(struct it6505 *it6505)
 {
 	struct device *dev = &it6505->client->dev;
 	u8 av[5][4], bv[5][4];
-	int i, err;
+	int i, retry = 3, err;
 
 	i = it6505_setup_sha1_input(it6505, it6505->sha1_input);
+
 	if (i <= 0) {
 		dev_err(dev, "SHA-1 Input length error %d", i);
 		return false;
@@ -2022,21 +2060,33 @@ static bool it6505_hdcp_part2_ksvlist_check(struct it6505 *it6505)
 
 	it6505_sha1_digest(it6505, it6505->sha1_input, i, (u8 *)av);
 
-	err = it6505_get_dpcd(it6505, DP_AUX_HDCP_V_PRIME(0), (u8 *)bv,
-			      sizeof(bv));
+	while (retry > 0) {
+		err = it6505_get_dpcd(it6505, DP_AUX_HDCP_V_PRIME(0), (u8 *)bv,
+				      sizeof(bv));
 
-	if (err < 0) {
-		dev_err(dev, "Read V' value Fail");
-		return false;
+		if (err < 0) {
+			dev_err(dev, "Read V' value Fail");
+			retry--;
+			continue;
+		}
+		DRM_DEV_DEBUG_DRIVER(dev, "av:0x%*ph", 20, av);
+
+		for (i = 0; i < 5; i++) {
+			if (bv[i][3] != av[i][0] || bv[i][2] != av[i][1] ||
+			    bv[i][1] != av[i][2] || bv[i][0] != av[i][3]) {
+				DRM_DEV_DEBUG_DRIVER(dev, "V'not match, retry");
+				retry--;
+				break;
+			}
+		}
+
+		if (i == 5) {
+			DRM_DEV_DEBUG_DRIVER(dev, "V' all match!!");
+			return true;
+		}
 	}
 
-	for (i = 0; i < 5; i++)
-		if (bv[i][3] != av[i][0] || bv[i][2] != av[i][1] ||
-		    bv[i][1] != av[i][2] || bv[i][0] != av[i][3])
-			return false;
-
-	DRM_DEV_DEBUG_DRIVER(dev, "V' all match!!");
-	return true;
+	return false;
 }
 
 static void it6505_hdcp_wait_ksv_list(struct work_struct *work)
@@ -2048,7 +2098,10 @@ static void it6505_hdcp_wait_ksv_list(struct work_struct *work)
 	u8 bstatus = 0;
 	bool ksv_list_check;
 
-	timeout /= 20;
+	it6505_set_bits(it6505, REG_HDCP_TRIGGER,
+			HDCP_TRIGGER_KSV_DONE, HDCP_TRIGGER_KSV_DONE);
+
+	timeout /= 50;
 	while (timeout > 0) {
 		if (!it6505_get_sink_hpd_status(it6505))
 			return;
@@ -2058,7 +2111,7 @@ static void it6505_hdcp_wait_ksv_list(struct work_struct *work)
 		if (bstatus & DP_BSTATUS_READY)
 			break;
 
-		msleep(20);
+		msleep(50);
 		timeout--;
 	}
 
@@ -2079,12 +2132,14 @@ timeout:
 	it6505_set_bits(it6505, REG_HDCP_TRIGGER,
 			HDCP_TRIGGER_KSV_DONE | HDCP_TRIGGER_KSV_FAIL,
 			HDCP_TRIGGER_KSV_DONE | HDCP_TRIGGER_KSV_FAIL);
+	it6505_stop_delayed_hdcp(it6505);
+	it6505_start_hdcp(it6505);
 }
 
 static void it6505_hdcp_work(struct work_struct *work)
 {
 	struct it6505 *it6505 = container_of(work, struct it6505,
-					     hdcp_work.work);
+					     delayed_hdcp_work.work);
 	struct device *dev = &it6505->client->dev;
 	int ret;
 	u8 link_status[DP_LINK_STATUS_SIZE] = { 0 };
@@ -2172,6 +2227,9 @@ static void it6505_link_train_ok(struct it6505 *it6505)
 		DRM_DEV_DEBUG_DRIVER(dev, "Enable audio!");
 		it6505_enable_audio(it6505);
 	}
+
+	if (it6505->hdcp_desired)
+		it6505_start_delayed_hdcp(it6505);
 }
 
 static void it6505_link_step_train_process(struct it6505 *it6505)
@@ -2365,7 +2423,7 @@ static void it6505_irq_hpd(struct it6505 *it6505)
 		memset(it6505->dpcd, 0, sizeof(it6505->dpcd));
 
 		if (it6505->hdcp_desired)
-			it6505_stop_hdcp(it6505);
+			it6505_stop_delayed_hdcp(it6505);
 
 		it6505_video_disable(it6505);
 		it6505_disable_audio(it6505);
@@ -2427,7 +2485,12 @@ static void it6505_irq_hdcp_fail(struct it6505 *it6505)
 	DRM_DEV_DEBUG_DRIVER(dev, "hdcp fail interrupt");
 	it6505->hdcp_status = HDCP_AUTH_IDLE;
 	it6505_show_hdcp_info(it6505);
-	it6505_start_hdcp(it6505);
+
+	if (it6505->hdcp_retry > 0) {
+		DRM_DEV_DEBUG_DRIVER(dev, "hdcp retry: %d", it6505->hdcp_retry);
+		it6505->hdcp_retry--;
+		it6505_start_delayed_hdcp(it6505);
+	}
 }
 
 static void it6505_irq_aux_cmd_fail(struct it6505 *it6505)
@@ -2470,7 +2533,7 @@ static void it6505_irq_video_fifo_error(struct it6505 *it6505)
 	DRM_DEV_DEBUG_DRIVER(dev, "video fifo overflow interrupt");
 	it6505->auto_train_retry = AUTO_TRAIN_RETRY;
 	flush_work(&it6505->link_works);
-	it6505_stop_hdcp(it6505);
+	it6505_stop_delayed_hdcp(it6505);
 	it6505_video_reset(it6505);
 }
 
@@ -2481,7 +2544,7 @@ static void it6505_irq_io_latch_fifo_overflow(struct it6505 *it6505)
 	DRM_DEV_DEBUG_DRIVER(dev, "IO latch fifo overflow interrupt");
 	it6505->auto_train_retry = AUTO_TRAIN_RETRY;
 	flush_work(&it6505->link_works);
-	it6505_stop_hdcp(it6505);
+	it6505_stop_delayed_hdcp(it6505);
 	it6505_video_reset(it6505);
 }
 
@@ -3114,7 +3177,7 @@ static struct edid *it6505_bridge_get_edid(struct drm_bridge *bridge,
 	return edid;
 }
 
-static int it6505_connector_atomic_check(struct it6505 *it6505,
+/*static int it6505_connector_atomic_check(struct it6505 *it6505,
 					 struct drm_connector_state *state)
 {
 	struct device *dev = &it6505->client->dev;
@@ -3133,7 +3196,7 @@ static int it6505_connector_atomic_check(struct it6505 *it6505,
 
 	if (cp == DRM_MODE_CONTENT_PROTECTION_UNDESIRED) {
 		if (it6505->hdcp_status == HDCP_AUTH_DONE)
-			it6505_stop_hdcp(it6505);
+			it6505_stop_delayed_hdcp(it6505);
 	} else if (cp == DRM_MODE_CONTENT_PROTECTION_DESIRED) {
 		if (it6505->hdcp_status == HDCP_AUTH_IDLE &&
 		    it6505->link_state == LINK_OK)
@@ -3156,7 +3219,7 @@ static int it6505_bridge_atomic_check(struct drm_bridge *bridge,
 	struct it6505 *it6505 = bridge_to_it6505(bridge);
 
 	return it6505_connector_atomic_check(it6505, conn_state);
-}
+}*/
 
 static const struct drm_bridge_funcs it6505_bridge_funcs = {
 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
@@ -3165,7 +3228,7 @@ static const struct drm_bridge_funcs it6505_bridge_funcs = {
 	.attach = it6505_bridge_attach,
 	.detach = it6505_bridge_detach,
 	.mode_valid = it6505_bridge_mode_valid,
-	.atomic_check = it6505_bridge_atomic_check,
+	//.atomic_check = it6505_bridge_atomic_check,
 	.atomic_enable = it6505_bridge_atomic_enable,
 	.atomic_disable = it6505_bridge_atomic_disable,
 	.atomic_pre_enable = it6505_bridge_atomic_pre_enable,
@@ -3659,7 +3722,7 @@ static int it6505_i2c_probe(struct i2c_client *client,
 
 	INIT_WORK(&it6505->link_works, it6505_link_training_work);
 	INIT_WORK(&it6505->hdcp_wait_ksv_list, it6505_hdcp_wait_ksv_list);
-	INIT_DELAYED_WORK(&it6505->hdcp_work, it6505_hdcp_work);
+	INIT_DELAYED_WORK(&it6505->delayed_hdcp_work, it6505_hdcp_work);
 	init_completion(&it6505->extcon_completion);
 	memset(it6505->dpcd, 0, sizeof(it6505->dpcd));
 	it6505->powered = false;

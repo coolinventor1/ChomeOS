@@ -1035,3 +1035,38 @@ error:
 	return ret;
 }
 EXPORT_SYMBOL_GPL(cros_ec_cmd);
+
+/**
+ * cros_ec_dev_cmd - Send a command to the EC. If the EC is a secondary EC,
+ *                   then the command is routed through the primary EC.
+ *
+ * @ec_dev: EC device
+ * @version: EC command version
+ * @command: EC command
+ * @outdata: EC command output data
+ * @outsize: Size of outdata
+ * @indata: EC command input data
+ * @insize: Size of indata
+ *
+ * Return: >= 0 on success, negative error number on failure.
+ */
+int cros_ec_dev_cmd(struct cros_ec_dev *ec_dev,
+		unsigned int version,
+		int command,
+		const void *outdata,
+		size_t outsize,
+		void *indata,
+		size_t insize)
+{
+	struct cros_ec_device *ec_device;
+
+	ec_device = ec_dev->ec_dev;
+	/* Add command routing bits for this EC device */
+	command += ec_dev->cmd_offset;
+
+	return cros_ec_cmd(ec_device, version, command,
+	outdata, outsize,
+	indata, insize);
+
+}
+EXPORT_SYMBOL_GPL(cros_ec_dev_cmd);

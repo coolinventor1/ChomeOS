@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6294d5f_d7ed4bba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1171009
+      },
+      "writtenOn": "2023-01-04T22:26:24Z",
+      "side": 1,
+      "message": "Please audit the 4.14 tree for more instances if CONFIG_CC_IS_CLANG and open a bug so that this problem gets documented.",
+      "revId": "88422e766a9c30e53e1d617db1e2c2404c65cef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -19,7 +19,7 @@ static BLOCKING_NOTIFIER_HEAD(cros_usbpd_notifier_list);
 
 struct cros_usbpd_notify_data {
 	struct device *dev;
-	struct cros_ec_device *ec;
+	struct cros_ec_dev *ec_dev;
 	struct notifier_block nb;
 };
 
@@ -54,7 +54,7 @@ void cros_usbpd_unregister_notify(struct notifier_block *nb)
 EXPORT_SYMBOL_GPL(cros_usbpd_unregister_notify);
 
 static void cros_usbpd_get_event_and_notify(struct device  *dev,
-					    struct cros_ec_device *ec_dev)
+					    struct cros_ec_dev *ec_dev)
 {
 	struct ec_response_host_event_status host_event_status;
 	u32 event = 0;
@@ -71,7 +71,7 @@ static void cros_usbpd_get_event_and_notify(struct device  *dev,
 	}
 
 	/* Check for PD host events on EC. */
-	ret = cros_ec_cmd(ec_dev, 0, EC_CMD_PD_HOST_EVENT_STATUS,
+	ret = cros_ec_dev_cmd(ec_dev, 0, EC_CMD_PD_HOST_EVENT_STATUS,
 			  NULL, 0, &host_event_status, sizeof(host_event_status));
 	if (ret < 0) {
 		dev_warn(dev, "Can't get host event status (err: %d)\n", ret);
@@ -90,7 +90,7 @@ static void cros_usbpd_notify_acpi(acpi_handle device, u32 event, void *data)
 {
 	struct cros_usbpd_notify_data *pdnotify = data;
 
-	cros_usbpd_get_event_and_notify(pdnotify->dev, pdnotify->ec);
+	cros_usbpd_get_event_and_notify(pdnotify->dev, pdnotify->ec_dev);
 }
 
 static int cros_usbpd_notify_probe_acpi(struct platform_device *pdev)
@@ -98,7 +98,7 @@ static int cros_usbpd_notify_probe_acpi(struct platform_device *pdev)
 	struct cros_usbpd_notify_data *pdnotify;
 	struct device *dev = &pdev->dev;
 	struct acpi_device *adev;
-	struct cros_ec_device *ec_dev;
+	struct cros_ec_device *ec_device;
 	acpi_status status;
 
 	adev = ACPI_COMPANION(dev);
@@ -108,8 +108,8 @@ static int cros_usbpd_notify_probe_acpi(struct platform_device *pdev)
 		return -ENOMEM;
 
 	/* Get the EC device pointer needed to talk to the EC. */
-	ec_dev = dev_get_drvdata(dev->parent);
-	if (!ec_dev) {
+	ec_device = dev_get_drvdata(dev->parent);
+	if (!ec_device) {
 		/*
 		 * We continue even for older devices which don't have the
 		 * correct device heirarchy, namely, GOOG0003 is a child
@@ -119,7 +119,7 @@ static int cros_usbpd_notify_probe_acpi(struct platform_device *pdev)
 	}
 
 	pdnotify->dev = dev;
-	pdnotify->ec = ec_dev;
+	pdnotify->ec_dev = dev_get_drvdata(&ec_device->ec->dev);
 
 	status = acpi_install_notify_handler(adev->handle,
 					     ACPI_ALL_NOTIFY,
@@ -168,15 +168,15 @@ static int cros_usbpd_notify_plat(struct notifier_block *nb,
 {
 	struct cros_usbpd_notify_data *pdnotify = container_of(nb,
 			struct cros_usbpd_notify_data, nb);
-	struct cros_ec_device *ec_dev = (struct cros_ec_device *)data;
-	u32 host_event = cros_ec_get_host_event(ec_dev);
+	struct cros_ec_device *ec_device = (struct cros_ec_device *)data;
+	u32 host_event = cros_ec_get_host_event(ec_device);
 
 	if (!host_event)
 		return NOTIFY_DONE;
 
 	if (host_event & (EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU) |
 			  EC_HOST_EVENT_MASK(EC_HOST_EVENT_USB_MUX))) {
-		cros_usbpd_get_event_and_notify(pdnotify->dev, ec_dev);
+		cros_usbpd_get_event_and_notify(pdnotify->dev, pdnotify->ec_dev);
 		return NOTIFY_OK;
 	}
 	return NOTIFY_DONE;
@@ -194,7 +194,7 @@ static int cros_usbpd_notify_probe_plat(struct platform_device *pdev)
 		return -ENOMEM;
 
 	pdnotify->dev = dev;
-	pdnotify->ec = ecdev->ec_dev;
+	pdnotify->ec_dev = ecdev;
 	pdnotify->nb.notifier_call = cros_usbpd_notify_plat;
 
 	dev_set_drvdata(dev, pdnotify);

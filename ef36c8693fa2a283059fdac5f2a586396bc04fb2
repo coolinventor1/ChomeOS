@@ -16,6 +16,24 @@
       "message": "Do we have this change landed on ToT already?",
       "revId": "ef36c8693fa2a283059fdac5f2a586396bc04fb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e201e2_34086d02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2023-01-05T08:19:04Z",
+      "side": 1,
+      "message": "It\u0027s merged with https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4127599",
+      "parentUuid": "7597d8b5_c60a774e",
+      "revId": "ef36c8693fa2a283059fdac5f2a586396bc04fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

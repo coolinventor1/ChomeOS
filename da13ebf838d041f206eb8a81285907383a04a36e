@@ -22,6 +22,30 @@
       },
       "revId": "da13ebf838d041f206eb8a81285907383a04a36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "769da34e_cbd1ab4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2023-01-05T04:30:31Z",
+      "side": 1,
+      "message": "No - the conflicts are because of\n54a96af06ae6 (\"CHROMIUM: platform/x86: amd-pmc: Disable RTC workaround\")",
+      "parentUuid": "e4b06a07_daf96905",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "da13ebf838d041f206eb8a81285907383a04a36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

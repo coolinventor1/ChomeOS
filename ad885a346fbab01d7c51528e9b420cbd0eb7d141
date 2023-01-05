@@ -34,6 +34,29 @@
       "parentUuid": "047f2b08_7cb8060d",
       "revId": "ad885a346fbab01d7c51528e9b420cbd0eb7d141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b5873e_63ec48a6",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-05T08:41:14Z",
+      "side": 0,
+      "message": "I think there\u0027s no need to rename the function name to it6505_stop_delayed_hdcp.",
+      "range": {
+        "startLine": 1863,
+        "startChar": 12,
+        "endLine": 1863,
+        "endChar": 28
+      },
+      "revId": "ad885a346fbab01d7c51528e9b420cbd0eb7d141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

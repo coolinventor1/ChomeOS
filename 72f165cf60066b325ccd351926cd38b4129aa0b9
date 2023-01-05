@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2277ab89_39f43611",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-05T08:41:14Z",
+      "side": 1,
+      "message": "Is it necessary to have 2 version? it6505_start_hdcp and it6505_start_delayed_hdcp? can you set the delayed time as a parameter? so: it6505_start_delayed_hdcp(it6505, delay_time)",
+      "range": {
+        "startLine": 1894,
+        "startChar": 12,
+        "endLine": 1894,
+        "endChar": 29
+      },
+      "revId": "72f165cf60066b325ccd351926cd38b4129aa0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b1ead6_15f34ced",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-05T08:41:14Z",
+      "side": 1,
+      "message": "no need to delcare retry \u003d 3 here.",
+      "range": {
+        "startLine": 2053,
+        "startChar": 14,
+        "endLine": 2053,
+        "endChar": 17
+      },
+      "revId": "72f165cf60066b325ccd351926cd38b4129aa0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a492f87_1bfa17e7",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2056,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-05T08:41:14Z",
+      "side": 1,
+      "message": "please remove this line",
+      "revId": "72f165cf60066b325ccd351926cd38b4129aa0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f340f6cc_506560f7",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-05T08:41:14Z",
+      "side": 1,
+      "message": "why not set timeout \u003d 50 when declaring it? Why set to 5000 then /100?",
+      "range": {
+        "startLine": 2103,
+        "startChar": 1,
+        "endLine": 2103,
+        "endChar": 16
+      },
+      "revId": "72f165cf60066b325ccd351926cd38b4129aa0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

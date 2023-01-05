@@ -181,6 +181,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6cce17b_79c8a1be",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-05T08:41:14Z",
+      "side": 1,
+      "message": "Ack. Per offline chat, this is describe as part of the spec to retry 2 times (total 3).",
+      "parentUuid": "4e1d15f7_013afef4",
+      "range": {
+        "startLine": 2052,
+        "startChar": 8,
+        "endLine": 2052,
+        "endChar": 13
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a25ed4f_a0b0376a",
@@ -392,6 +416,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8477280a_04d0515e",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2136,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-05T08:41:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb0b1c6d_4d9a2aad",
+      "range": {
+        "startLine": 2135,
+        "startChar": 1,
+        "endLine": 2136,
+        "endChar": 27
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3a08950_fc4edeee",
@@ -427,6 +475,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa554f66_0f28b3ee",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-05T08:41:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b5d50c9_ffe50c25",
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a526a3d3_a66b7fc0",
@@ -458,6 +524,24 @@
       "side": 1,
       "message": "for testing, in order to start HDCP by default",
       "parentUuid": "a526a3d3_a66b7fc0",
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc39105e_53654e1c",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3231,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-05T08:41:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "538d07fe_346581e3",
       "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -44,13 +44,19 @@ struct pgt_sync_walk_data {
 	 * it is set as a non-zero did value.
 	 */
 	u16 did;
+	/*
+	 * Used for passing additional data needed when syncing
+	 * some types of shadow entries.
+	 */
+	void *const arg;
 };
 
-#define DEFINE_PGT_SYNC_WALK_DATA(name, _iommu, domain_id)	\
+#define DEFINE_PGT_SYNC_WALK_DATA(name, _iommu, _did, _arg)	\
 	struct pgt_sync_walk_data (name) = {			\
 		.iommu = (_iommu),				\
 		.shadow_pa = {0},				\
-		.did = (domain_id),				\
+		.did = (_did),					\
+		.arg = (_arg),					\
 	}
 
 /*
@@ -71,6 +77,12 @@ struct pgt_sync_data {
 	u64 shadow_pa;
 	struct pkvm_pgtable *spgt;
 	unsigned long vaddr;
+	void *arg;
+};
+
+struct shadow_pgt_sync_data {
+	unsigned long vaddr;
+	unsigned long vaddr_end;
 };
 
 static inline void *iommu_zalloc_pages(size_t size)
@@ -376,9 +388,11 @@ static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 	struct pkvm_iommu *iommu = pgt_to_pkvm_iommu(sdata->spgt);
 	struct pkvm_ptdev *ptdev;
 	struct pkvm_pgtable_cap cap;
+	struct shadow_pgt_sync_data *spgt_data = sdata->arg;
 	bool updated = false;
 	u8 aw;
 	u16 bdf;
+	int ret;
 
 	if (sdata->guest_ptep) {
 		if (ecap_smts(sdata->iommu_ecap) && sdata->shadow_pa) {
@@ -414,8 +428,17 @@ static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 					pkvm_err("pkvm: failed to get shadow pgt for bdf=%04x\n", bdf);
 					goto out;
 				}
-				if (pkvm_pgtable_sync_map(&ptdev->vpgt, ptdev->pgt, NULL, shadow_pgt_map_leaf))
-					pkvm_err("pkvm: failed to sync shadow pgt for pdf=%04x\n", bdf);
+
+				if (spgt_data)
+					ret = pkvm_pgtable_sync_map_range(&ptdev->vpgt, ptdev->pgt,
+									  spgt_data->vaddr,
+									  spgt_data->vaddr_end - spgt_data->vaddr,
+									  NULL, shadow_pgt_map_leaf);
+				else
+					ret = pkvm_pgtable_sync_map(&ptdev->vpgt, ptdev->pgt,
+								    NULL, shadow_pgt_map_leaf);
+				if (ret)
+					pkvm_err("pkvm: failed to sync shadow pgt for bdf=%04x\n", bdf);
 				break;
 			case CONTEXT_TT_PASS_THROUGH:
 				break;
@@ -880,6 +903,7 @@ static int init_sync_id_data(struct pgt_sync_data *sync_data,
 	sync_data->iommu_ecap = iommu->iommu.ecap;
 	sync_data->shadow_pa = 0;
 	sync_data->vaddr = vaddr;
+	sync_data->arg = data->arg;
 
 	return 0;
 }
@@ -1030,9 +1054,9 @@ static int free_shadow_id(struct pkvm_iommu *iommu, unsigned long vaddr,
 }
 
 static int sync_shadow_id(struct pkvm_iommu *iommu, unsigned long vaddr,
-		       unsigned long vaddr_end, u16 did)
+		       unsigned long vaddr_end, u16 did, void *sync_arg)
 {
-	DEFINE_PGT_SYNC_WALK_DATA(arg, iommu, did);
+	DEFINE_PGT_SYNC_WALK_DATA(arg, iommu, did, sync_arg);
 	struct pkvm_pgtable_walker walker = {
 		.cb = sync_shadow_id_cb,
 		.flags = PKVM_PGTABLE_WALK_TABLE_PRE |
@@ -1397,7 +1421,7 @@ static int activate_iommu(struct pkvm_iommu *iommu)
 
 	initialize_viommu_reg(iommu);
 
-	ret = sync_shadow_id(iommu, vaddr, vaddr_end, 0);
+	ret = sync_shadow_id(iommu, vaddr, vaddr_end, 0, NULL);
 	if (ret)
 		goto out;
 
@@ -1442,7 +1466,7 @@ static int context_cache_invalidate(struct pkvm_iommu *iommu, struct qi_desc *de
 		start = 0;
 		end = MAX_NUM_OF_ADDRESS_SPACE(iommu);
 		pkvm_dbg("pkvm: %s: iommu%d: global\n", __func__, iommu->iommu.seq_id);
-		ret = sync_shadow_id(iommu, start, end, 0);
+		ret = sync_shadow_id(iommu, start, end, 0, NULL);
 		break;
 	case DMA_CCMD_DOMAIN_INVL:
 		/*
@@ -1454,7 +1478,7 @@ static int context_cache_invalidate(struct pkvm_iommu *iommu, struct qi_desc *de
 		end = MAX_NUM_OF_ADDRESS_SPACE(iommu);
 		pkvm_dbg("pkvm: %s: iommu%d: domain selective\n",
 			 __func__, iommu->iommu.seq_id);
-		ret = sync_shadow_id(iommu, start, end, did);
+		ret = sync_shadow_id(iommu, start, end, did, NULL);
 		break;
 	case DMA_CCMD_DEVICE_INVL:
 		if (ecap_smts(iommu->iommu.ecap)) {
@@ -1466,7 +1490,7 @@ static int context_cache_invalidate(struct pkvm_iommu *iommu, struct qi_desc *de
 		}
 		pkvm_dbg("pkvm: %s: iommu%d: device selective sid 0x%x\n",
 			 __func__, iommu->iommu.seq_id, sid);
-		ret = sync_shadow_id(iommu, start, end, did);
+		ret = sync_shadow_id(iommu, start, end, did, NULL);
 		break;
 	default:
 		pkvm_err("pkvm: %s: iommu%d: invalidate granu %lld\n",
@@ -1499,7 +1523,7 @@ static int pasid_cache_invalidate(struct pkvm_iommu *iommu, struct qi_desc *desc
 			 __func__, iommu->iommu.seq_id, did);
 		start = 0;
 		end = IOMMU_MAX_VADDR;
-		ret = sync_shadow_id(iommu, start, end, did);
+		ret = sync_shadow_id(iommu, start, end, did, NULL);
 		break;
 	case QI_PC_PASID_SEL: {
 		/*
@@ -1512,7 +1536,7 @@ static int pasid_cache_invalidate(struct pkvm_iommu *iommu, struct qi_desc *desc
 		for (bdf = 0; bdf < end_bdf; bdf++) {
 			start = (bdf << DEVFN_SHIFT) + pasid;
 			end = start + 1;
-			ret = sync_shadow_id(iommu, start, end, did);
+			ret = sync_shadow_id(iommu, start, end, did, NULL);
 			if (ret)
 				break;
 		}
@@ -1522,7 +1546,7 @@ static int pasid_cache_invalidate(struct pkvm_iommu *iommu, struct qi_desc *desc
 		start = 0;
 		end = IOMMU_MAX_VADDR;
 		pkvm_dbg("pkvm: %s: iommu%d: global\n", __func__, iommu->iommu.seq_id);
-		ret = sync_shadow_id(iommu, start, end, 0);
+		ret = sync_shadow_id(iommu, start, end, 0, NULL);
 		break;
 	default:
 		pkvm_err("pkvm: %s: iommu%d: invalid granularity %d 0x%llx\n",
@@ -1540,7 +1564,42 @@ static int pasid_cache_invalidate(struct pkvm_iommu *iommu, struct qi_desc *desc
 
 static int iotlb_lm_invalidate(struct pkvm_iommu *iommu, struct qi_desc *desc)
 {
-	return sync_shadow_id(iommu, 0, IOMMU_LM_MAX_VADDR, 0);
+	u16 did = QI_DESC_IOTLB_DID(desc->qw0);
+	u64 granu = QI_DESC_IOTLB_GRANU(desc->qw0) << DMA_TLB_FLUSH_GRANU_OFFSET;
+	u64 addr = QI_DESC_IOTLB_ADDR(desc->qw1);
+	u64 mask = ((u64)-1) << (VTD_PAGE_SHIFT + QI_DESC_IOTLB_AM(desc->qw1));
+	struct shadow_pgt_sync_data data;
+	int ret;
+
+	switch (granu) {
+	case DMA_TLB_GLOBAL_FLUSH:
+		pkvm_dbg("pkvm: %s: iommu%d: global\n", __func__, iommu->iommu.seq_id);
+		ret = sync_shadow_id(iommu, 0, IOMMU_LM_MAX_VADDR, 0, NULL);
+		break;
+	case DMA_TLB_DSI_FLUSH:
+		pkvm_dbg("pkvm: %s: iommu%d: domain selective did %u\n",
+			 __func__, iommu->iommu.seq_id, did);
+		ret = sync_shadow_id(iommu, 0, IOMMU_LM_MAX_VADDR, did, NULL);
+		break;
+	case DMA_TLB_PSI_FLUSH:
+		data.vaddr = addr & mask;
+		data.vaddr_end = (addr | ~mask) + 1;
+		pkvm_dbg("pkvm: %s: iommu%d: page selective did %u start 0x%lx end 0x%lx\n",
+			 __func__, iommu->iommu.seq_id, did, data.vaddr, data.vaddr_end);
+		ret = sync_shadow_id(iommu, 0, IOMMU_LM_MAX_VADDR, did, &data);
+		break;
+	default:
+		pkvm_err("pkvm: %s: iommu%d: invalid granularity %lld\n",
+			__func__, iommu->iommu.seq_id, granu >> DMA_TLB_FLUSH_GRANU_OFFSET);
+		ret = -EINVAL;
+		break;
+	}
+
+	if (ret)
+		pkvm_err("pkvm: %s: iommu%d: granularity %lld failed with ret %d\n",
+			__func__, iommu->iommu.seq_id, granu >> DMA_TLB_FLUSH_GRANU_OFFSET, ret);
+
+	return ret;
 }
 
 static int handle_descriptor(struct pkvm_iommu *iommu, struct qi_desc *desc)
@@ -1686,7 +1745,7 @@ static void handle_gcmd_te(struct pkvm_iommu *iommu, bool en)
 		/*
 		 * Sync shadow page table to emulate Translation enable.
 		 */
-		if (sync_shadow_id(iommu, vaddr, vaddr_end, 0))
+		if (sync_shadow_id(iommu, vaddr, vaddr_end, 0, NULL))
 			return;
 		pkvm_dbg("pkvm: %s: enable TE\n", __func__);
 		goto out;
@@ -1726,7 +1785,7 @@ static void handle_gcmd_srtp(struct pkvm_iommu *iommu)
 		unsigned long vaddr = 0, vaddr_end = MAX_NUM_OF_ADDRESS_SPACE(iommu);
 
 		/* TE is already enabled, sync shadow */
-		if (sync_shadow_id(iommu, vaddr, vaddr_end, 0))
+		if (sync_shadow_id(iommu, vaddr, vaddr_end, 0, NULL))
 			return;
 
 		flush_context_cache(iommu, 0, 0, 0, DMA_CCMD_GLOBAL_INVL);
@@ -2063,7 +2122,7 @@ int pkvm_iommu_sync(u16 bdf, u32 pasid)
 	}
 
 	pkvm_spin_lock(&iommu->lock);
-	ret = sync_shadow_id(iommu, id_addr, id_addr_end, 0);
+	ret = sync_shadow_id(iommu, id_addr, id_addr_end, 0, NULL);
 	if (!ret) {
 		if (old_did != ptdev->did) {
 			/* Flush pasid cache and IOTLB for the valid old_did */

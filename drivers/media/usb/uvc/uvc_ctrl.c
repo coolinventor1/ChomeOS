@@ -2441,8 +2441,15 @@ static void uvc_ctrl_prune_entity(struct uvc_device *dev,
 		{ { USB_DEVICE(0x0bda, 0x5539) }, 21 },
 		/* Realtek Semiconductor Corp. Integrated_Webcam_HD */
 		{ { USB_DEVICE(0x0bda, 0x565c) }, 21 },
+<<<<<<< HEAD   (003b16 FROMGIT: HID: Add Mapping for System Microphone Mute)
 		/* Lenovo Integrated Camera */
 		{ { USB_DEVICE(0x30c9, 0x0093) }, 21 },
+=======
+		/* Realtek Semiconductor Corp. Integrated_Webcam_HD */
+		{ { USB_DEVICE(0x0bda, 0x5676) }, 21 },
+		/* Syntek Integrated Camera */
+		{ { USB_DEVICE(0x174f, 0x244f) }, 21 },
+>>>>>>> CHANGE (c0327d CHROMIUM: media: uvcvideo: disable a Realtek camera ROI)
 	};
 
 	const struct uvc_ctrl_blacklist *blacklist;

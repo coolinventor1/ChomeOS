@@ -16,6 +16,23 @@
       "message": "All these patches need to specify UPSTREAM/FROMGIT/FROMLIST etc. ",
       "revId": "145e56447a65ab2d633726007cb1846dcbe46c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3adc22f6_de9fd985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-01-05T19:31:25Z",
+      "side": 1,
+      "message": "Need to be sent upstream first",
+      "revId": "145e56447a65ab2d633726007cb1846dcbe46c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "382c5574_16aa40b0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-05T08:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996f27da_4e0670ee",
+      "range": {
+        "startLine": 948,
+        "startChar": 1,
+        "endLine": 953,
+        "endChar": 14
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8410dd58_458d10d7",
@@ -123,6 +147,30 @@
       "writtenOn": "2023-01-04T10:58:56Z",
       "side": 1,
       "message": "can you explain why this needs to retry?",
+      "range": {
+        "startLine": 2052,
+        "startChar": 8,
+        "endLine": 2052,
+        "endChar": 13
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1d15f7_013afef4",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-05T08:24:07Z",
+      "side": 1,
+      "message": "according to HDCP cts, if v\u0027 is invalid need to read two times additional",
+      "parentUuid": "eef696c1_662f0e1b",
       "range": {
         "startLine": 2052,
         "startChar": 8,
@@ -275,6 +323,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "392a85f7_e2b06001",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-05T08:24:07Z",
+      "side": 1,
+      "message": "according to HDCP cts, need to poll status within 5 seconds",
+      "parentUuid": "d58e4fc8_9ebf713d",
+      "range": {
+        "startLine": 2104,
+        "startChar": 1,
+        "endLine": 2104,
+        "endChar": 15
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3e52c28_d254598d",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 1
@@ -286,6 +358,30 @@
       "writtenOn": "2023-01-04T10:58:56Z",
       "side": 1,
       "message": "why call stop then start again?",
+      "range": {
+        "startLine": 2135,
+        "startChar": 1,
+        "endLine": 2136,
+        "endChar": 27
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0b1c6d_4d9a2aad",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2136,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-05T08:24:07Z",
+      "side": 1,
+      "message": "according to HDCP cts, if ksvlist check timeout need to disable HDCP and restart HDCP",
+      "parentUuid": "b3e52c28_d254598d",
       "range": {
         "startLine": 2135,
         "startChar": 1,
@@ -315,6 +411,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b5d50c9_ffe50c25",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-05T08:24:07Z",
+      "side": 1,
+      "message": "for test",
+      "parentUuid": "e3a08950_fc4edeee",
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a526a3d3_a66b7fc0",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 1
@@ -326,6 +440,24 @@
       "writtenOn": "2023-01-04T10:58:56Z",
       "side": 1,
       "message": "Can you explain why removing this? If this is removed, userspace can\u0027t request HDCP.",
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "538d07fe_346581e3",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3231,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-05T08:24:07Z",
+      "side": 1,
+      "message": "for testing, in order to start HDCP by default",
+      "parentUuid": "a526a3d3_a66b7fc0",
       "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

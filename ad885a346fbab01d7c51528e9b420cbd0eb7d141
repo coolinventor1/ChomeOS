@@ -16,6 +16,24 @@
       "message": "don\u0027t remove this line.",
       "revId": "ad885a346fbab01d7c51528e9b420cbd0eb7d141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3113781_9637587c",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-05T08:24:07Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "047f2b08_7cb8060d",
+      "revId": "ad885a346fbab01d7c51528e9b420cbd0eb7d141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

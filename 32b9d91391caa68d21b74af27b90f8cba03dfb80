@@ -324,6 +324,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdc68517_2b10f64f",
+        "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam.c",
+        "patchSetId": 89
+      },
+      "lineNbr": 3572,
+      "author": {
+        "id": 1384774
+      },
+      "writtenOn": "2023-01-05T07:15:45Z",
+      "side": 1,
+      "message": "Yes, we will upstream per-request link change together when we upstream CAMSYS driver.",
+      "parentUuid": "b1f0aa8a_212b28cf",
+      "range": {
+        "startLine": 3572,
+        "startChar": 1,
+        "endLine": 3572,
+        "endChar": 35
+      },
+      "revId": "32b9d91391caa68d21b74af27b90f8cba03dfb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3aa3d76e_1dc6cc6a",
         "filename": "drivers/media/platform/mtk-isp/isp_70/camsys/src/mtk_cam.c",
         "patchSetId": 89

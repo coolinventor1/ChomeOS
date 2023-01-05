@@ -66,6 +66,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8410dd58_458d10d7",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-01-05T06:57:12Z",
+      "side": 1,
+      "message": "This condition appears so many times in the driver. Can we introduce a function so we don\u0027t need to copy-paste it multiple times?",
+      "range": {
+        "startLine": 971,
+        "startChar": 5,
+        "endLine": 973,
+        "endChar": 51
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27329226_7b7fb256",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-01-05T06:57:12Z",
+      "side": 1,
+      "message": "Can we define a constant for this, so it can have a name?",
+      "range": {
+        "startLine": 1212,
+        "startChar": 22,
+        "endLine": 1212,
+        "endChar": 23
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eef696c1_662f0e1b",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 1
@@ -112,6 +158,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69d4cc29_d8acf6f1",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-01-05T06:57:12Z",
+      "side": 1,
+      "message": "Or, just `while (retry--)`, and remove all the `retry--` inside the loop.",
+      "parentUuid": "9a25ed4f_a0b0376a",
+      "range": {
+        "startLine": 2063,
+        "startChar": 1,
+        "endLine": 2063,
+        "endChar": 20
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67fe49a_5658e064",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-01-05T06:57:12Z",
+      "side": 1,
+      "message": "Missing space?",
+      "range": {
+        "startLine": 2077,
+        "startChar": 32,
+        "endLine": 2077,
+        "endChar": 33
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "638e12e8_4b456332",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-01-05T06:57:12Z",
+      "side": 1,
+      "message": "Can we define a constant for this, so it can have a name?",
+      "range": {
+        "startLine": 2083,
+        "startChar": 11,
+        "endLine": 2083,
+        "endChar": 12
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d58e4fc8_9ebf713d",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 1
@@ -123,6 +239,30 @@
       "writtenOn": "2023-01-04T10:58:56Z",
       "side": 1,
       "message": "then why not just set timeout \u003d 500 when declaring it?",
+      "range": {
+        "startLine": 2104,
+        "startChar": 1,
+        "endLine": 2104,
+        "endChar": 15
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a41d1d6a_64965ab9",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-01-05T06:57:12Z",
+      "side": 1,
+      "message": "Do you mean 100?",
+      "parentUuid": "d58e4fc8_9ebf713d",
       "range": {
         "startLine": 2104,
         "startChar": 1,

@@ -18,6 +18,7 @@
 #define PEXTP_ANA_GLB_00_REG		0x9000
 #define PEXTP_ANA_LN0_TRX_REG		0xa000
 #define PEXTP_ANA_TX_OFFSET		0x04
+#define PEXTP_ANA_TX_CMDRV_OFFSET	0x08
 #define PEXTP_ANA_RX_OFFSET		0x3c
 #define PEXTP_ANA_LANE_OFFSET		0x100
 
@@ -116,6 +117,14 @@ static int mtk_pcie_phy_init(struct phy *phy)
 {
 	struct mtk_pcie_phy *pcie_phy = phy_get_drvdata(phy);
 	int i;
+	u32 val;
+
+	val = readl_relaxed(pcie_phy->sif_base + PEXTP_ANA_LN0_TRX_REG +
+			    PEXTP_ANA_TX_CMDRV_OFFSET);
+	val &= ~GENMASK(13, 10);
+	val |= 0x7 << 10;
+	writel_relaxed(val, pcie_phy->sif_base + PEXTP_ANA_LN0_TRX_REG +
+		       PEXTP_ANA_TX_CMDRV_OFFSET);
 
 	if (!pcie_phy->sw_efuse_en)
 		return 0;

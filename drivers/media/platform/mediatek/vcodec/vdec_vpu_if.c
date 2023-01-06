@@ -135,7 +135,8 @@ static int vcodec_vpu_send_msg(struct vdec_vpu_inst *vpu, void *msg, int len)
 {
 	int err, id, msgid;
 	struct mtk_vdec_optee_data_to_shm *optee_data;
-	void *ack_msg;
+	void *ack_msg, *data_msg;
+	int data_size;
 
 	msgid = *(uint32_t *)msg;
 	mtk_vcodec_debug(vpu, "id=%X", msgid);
@@ -157,16 +158,29 @@ static int vcodec_vpu_send_msg(struct vdec_vpu_inst *vpu, void *msg, int len)
 		id = vpu->id;
 	}
 
-	if (!vpu->ctx->is_svp_mode)
+	if (!vpu->ctx->is_svp_mode) {
 		err = mtk_vcodec_fw_ipi_send(vpu->ctx->dev->fw_handler, id, msg,
-				     len, 2000);
-	else {
+					     len, 2000);
+	} else {
 		if (id == SCP_IPI_VDEC_LAT)
 			id = MTK_VDEC_LAT0;
 		else
 			id = MTK_VDEC_CORE;
 
 		mtk_vdec_fw_optee_set_data(optee_data, msg, len, OPTEE_MSG_INDEX);
+
+		/* No need copy data(vsi) msg to share memory, set the buffer size to non zero
+		 * value.
+		 */
+		if (msgid == AP_IPIMSG_DEC_CORE || msgid == AP_IPIMSG_DEC_START) {
+			data_msg = mtk_vdec_fw_get_shm_buffer_va(vpu->ctx->dev->optee_private, id,
+								 OPTEE_DATA_INDEX);
+			data_size = mtk_vdec_fw_get_shm_buffer_size(vpu->ctx->dev->optee_private,
+								    id, OPTEE_DATA_INDEX);
+			mtk_vdec_fw_optee_set_data(optee_data, data_msg, data_size,
+						   OPTEE_DATA_INDEX);
+		}
+
 		err = mtk_vdec_fw_optee_invokd_cmd(vpu->ctx->dev->optee_private, id, optee_data);
 		vpu->failure = err;
 
@@ -222,7 +236,7 @@ int vpu_dec_init(struct vdec_vpu_inst *vpu)
 	}
 
 	if (vpu->ctx->dev->vdec_pdata->hw_arch == MTK_VDEC_LAT_SINGLE_CORE &&
-		!vpu->ctx->is_svp_mode) {
+	    !vpu->ctx->is_svp_mode) {
 		err = mtk_vcodec_fw_ipi_register(vpu->ctx->dev->fw_handler,
 						 vpu->core_id, vpu->handler,
 						 "vdec", NULL);

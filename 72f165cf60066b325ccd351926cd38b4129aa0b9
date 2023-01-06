@@ -109,6 +109,30 @@
       },
       "revId": "72f165cf60066b325ccd351926cd38b4129aa0b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7feea3a7_c72d91f3",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-06T04:52:37Z",
+      "side": 1,
+      "message": "consider using readx_poll_timeout(), instead of writing polling by yourself.",
+      "parentUuid": "4a2ae0bf_d01cc47d",
+      "range": {
+        "startLine": 2103,
+        "startChar": 1,
+        "endLine": 2103,
+        "endChar": 16
+      },
+      "revId": "72f165cf60066b325ccd351926cd38b4129aa0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

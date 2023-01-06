@@ -2039,10 +2039,13 @@
 	status = "okay";
 };
 
-
 &uart0 {
 	status = "okay";
 };
+
+&watchdog {
+	mediatek,reset-by-toprgu;
+}
 
 &xhci0 {
 	status = "okay";

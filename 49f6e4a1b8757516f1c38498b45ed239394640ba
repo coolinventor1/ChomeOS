@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa9b5c9f_b3889524",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2023-01-06T21:58:26Z",
+      "side": 1,
+      "message": "Hmm, I think in order to make the review-o-matic bot happy, you might have to specify the \"fixes\" branch after the git repo url.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 76
+      },
+      "revId": "49f6e4a1b8757516f1c38498b45ed239394640ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

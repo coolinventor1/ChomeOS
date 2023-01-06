@@ -85,6 +85,30 @@
       },
       "revId": "72f165cf60066b325ccd351926cd38b4129aa0b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2ae0bf_d01cc47d",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2103,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-06T01:33:18Z",
+      "side": 1,
+      "message": "It can understand that timeout unit is ms not times.\nIf want to set 5000ms, we can set 5000 directly",
+      "parentUuid": "f340f6cc_506560f7",
+      "range": {
+        "startLine": 2103,
+        "startChar": 1,
+        "endLine": 2103,
+        "endChar": 16
+      },
+      "revId": "72f165cf60066b325ccd351926cd38b4129aa0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

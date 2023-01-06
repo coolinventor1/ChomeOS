@@ -372,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "004f4e1d_8b645746",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-01-06T08:30:07Z",
+      "side": 1,
+      "message": "I personally think it\u0027s still better to define a constant. Just like you declared `VPRIME_RETRY_CNT`, I it makes the code more readable.",
+      "parentUuid": "afe58cb3_a5b1dd08",
+      "range": {
+        "startLine": 2083,
+        "startChar": 11,
+        "endLine": 2083,
+        "endChar": 12
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d58e4fc8_9ebf713d",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 1

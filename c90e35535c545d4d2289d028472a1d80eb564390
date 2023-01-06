@@ -16,6 +16,23 @@
       "message": "Hi Curtis,\n\nCould you please have a look at this series? thanks",
       "revId": "c90e35535c545d4d2289d028472a1d80eb564390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f391d854_adf9f03b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-01-06T18:54:33Z",
+      "side": 1,
+      "message": "Hi Terry, please review and merge, thanks",
+      "revId": "c90e35535c545d4d2289d028472a1d80eb564390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

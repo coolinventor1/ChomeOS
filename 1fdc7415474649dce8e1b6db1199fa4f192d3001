@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025d9a71_5491798b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-06T07:51:46Z",
+      "side": 1,
+      "message": "from",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 8
+      },
+      "revId": "1fdc7415474649dce8e1b6db1199fa4f192d3001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850124f5_abc14e7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-06T07:51:46Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK\u003db:264628013",
+      "revId": "1fdc7415474649dce8e1b6db1199fa4f192d3001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ecad268_d5c7fea2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-06T07:51:46Z",
+      "side": 1,
+      "message": "please also add your signed off",
+      "revId": "1fdc7415474649dce8e1b6db1199fa4f192d3001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

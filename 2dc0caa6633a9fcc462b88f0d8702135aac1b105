@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7c33fc_e81b5d4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184653
+      },
+      "writtenOn": "2023-01-08T05:25:54Z",
+      "side": 1,
+      "message": "This patch is merged with https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4127599 on ToT",
+      "revId": "2dc0caa6633a9fcc462b88f0d8702135aac1b105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

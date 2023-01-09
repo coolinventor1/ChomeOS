@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eeac7b6_e786b484",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2023-01-09T09:17:47Z",
+      "side": 1,
+      "message": "This CL breaks factory builder \n```\nchromeos-kernel-5_15-5.15.74-r1094: \u001b[1m/build/nissa/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.74-r1094/work/chromeos-kernel-5_15-5.15.74/drivers/net/wireless/mediatek/mt76/mt7921/pci.c:515:26: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mstatic declaration of \u0027mt7921_pci_driver\u0027 follows non-static declaration\u001b[0m\nchromeos-kernel-5_15-5.15.74-r1094: static struct pci_driver mt7921_pci_driver \u003d {\nchromeos-kernel-5_15-5.15.74-r1094: \u001b[0;1;32m                         ^\nchromeos-kernel-5_15-5.15.74-r1094: \u001b[0m\u001b[1m/build/nissa/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.74-r1094/work/chromeos-kernel-5_15-5.15.74/drivers/net/wireless/mediatek/mt76/mt7921/mt7921.h:275:26: \u001b[0m\u001b[0;1;30mnote: \u001b[0mprevious declaration is here\u001b[0m\nchromeos-kernel-5_15-5.15.74-r1094: extern struct pci_driver mt7921_pci_driver;\nchromeos-kernel-5_15-5.15.74-r1094: \u001b[0;1;32m                         ^\nchromeos-kernel-5_15-5.15.74-r1094: \u001b[0m1 error generated.\nchromeos-kernel-5_15-5.15.74-r1094: make[7]: *** [/build/nissa/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.74-r1094/work/chromeos-kernel-5_15-5.15.74/scripts/Makefile.build:289: drivers/net/wireless/mediatek/mt76/mt7921/pci.o] Error 1\n```",
+      "revId": "355f21baf67e446305f6fad26172f2d34105f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

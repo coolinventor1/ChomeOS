@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feec17cb_f6f1fcfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-09T21:05:39Z",
+      "side": 1,
+      "message": "I didn\u0027t review this myself, but giving +2 based on the fact that there are no important changes between v2 (which had a +2) and v4.",
+      "revId": "29321a1bdf53e5c9187c94b0a27e138af4176e65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

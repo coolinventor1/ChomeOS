@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb30a8c_3d6fafbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2023-01-09T00:48:11Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4141481\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4141482\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4142358\nWith the 3 CLs, the testing result with power off/on is as follows at 2023/1/7:\nKakadu: BOE_TV105WUM_NW0, 2 DUTs x 50 cycles, pass\nKatsu: STA_2081101QFH032011_53G, 1 DUT x 50 cycles, pass\nKodama: AUO_B101UAN08_3, 1 DUT x 50 cycles, pass\nKodama: BOE_TV101WUM_N53, 1 DUT x 50 cycles, pass",
+      "revId": "c7d7f291bdb00d93a00e59e8ac916d202f7d8b34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9a57be_b0b164c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-01-09T03:45:32Z",
+      "side": 1,
+      "message": "we won\u0027t merge any non upstream patches. Please upstream this patch. Since adding this one-time flag seems hack, we might need to wait for the maintainer\u0027s reply, or please work on other fixes.",
+      "revId": "f4354fc7eaf86c2d50cc3ad45c3d34d8a9b158f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

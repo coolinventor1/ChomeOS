@@ -33,6 +33,24 @@
       "message": "You may need this CL as well\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3966210\n\nI will revert this one first, please make sure local build pass on factory branch before doing cherry-pick.",
       "revId": "355f21baf67e446305f6fad26172f2d34105f302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c1d518_39798f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2023-01-09T09:28:22Z",
+      "side": 1,
+      "message": "I did the cherry-pick, let\u0027s see how it goes first.",
+      "parentUuid": "9b4ef8a2_5254c684",
+      "revId": "355f21baf67e446305f6fad26172f2d34105f302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

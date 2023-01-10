@@ -34,6 +34,24 @@
       "parentUuid": "ea5f316b_23351b29",
       "revId": "62ccf4b06e0e8cfcdebe74513e03eb52961ced13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5f0146_94482f45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-01-10T09:25:56Z",
+      "side": 1,
+      "message": "I generally prefet to keep IPU6 codebase in sync between 5.15, 5.10, 5.4, and now 6.1 kernels.",
+      "parentUuid": "330ba9a0_b7ed1af4",
+      "revId": "62ccf4b06e0e8cfcdebe74513e03eb52961ced13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

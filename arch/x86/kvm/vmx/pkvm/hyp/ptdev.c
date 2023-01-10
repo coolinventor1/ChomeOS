@@ -16,8 +16,11 @@ static DECLARE_BITMAP(ptdevs_bitmap, MAX_PTDEV_NUM);
 static struct pkvm_ptdev pkvm_ptdev[MAX_PTDEV_NUM];
 static pkvm_spinlock_t ptdev_lock = { __ARCH_PKVM_SPINLOCK_UNLOCKED };
 
-// FIXME for now just one global table
-static struct pkvm_ptdev_shadow_pgt ptdev_spgt;
+/* Shadow IOMMU page tables for ptdevs in legacy IOMMU mode */
+static DEFINE_HASHTABLE(ptdev_spgt_hasht, 8);
+static DECLARE_BITMAP(ptdev_spgt_bitmap, PKVM_MAX_PDEV_NUM);
+static struct pkvm_ptdev_shadow_pgt pkvm_ptdev_spgt[PKVM_MAX_PDEV_NUM];
+static pkvm_spinlock_t ptdev_spgt_lock = { __ARCH_PKVM_SPINLOCK_UNLOCKED };
 
 struct pkvm_ptdev *pkvm_get_ptdev(u16 bdf, u32 pasid)
 {
@@ -151,18 +154,65 @@ struct pkvm_ptdev *pkvm_attach_ptdev(u16 bdf, u32 pasid, struct pkvm_shadow_vm *
 	return ptdev;
 }
 
-struct pkvm_pgtable *pkvm_ptdev_get_shadow_pgt(u16 did)
+
+struct pkvm_pgtable *pkvm_ptdev_get_shadow_pgt(unsigned long root_gpa)
 {
+	struct pkvm_ptdev_shadow_pgt *spgt = NULL, *tmp;
+	unsigned long index;
 	int ret;
 
-	if (atomic_add_return(1, &ptdev_spgt.refcount) == 1) {
-		// Use host_ept_mm_ops because flush_cache is needed!!!!!
-		ret = pkvm_pgtable_init(&ptdev_spgt.pgt, &host_ept_mm_ops, &ept_ops,
-					&pkvm_hyp->ept_cap, true);
-		if (ret) {
-			pkvm_err("pkvm: ptdev shadow pgt init failed\n");
-			return NULL;
+	pkvm_spin_lock(&ptdev_spgt_lock);
+
+	hash_for_each_possible(ptdev_spgt_hasht, tmp, hnode, root_gpa) {
+		if (tmp->root_gpa == root_gpa) {
+			spgt = atomic_inc_not_zero(&tmp->refcount) ? tmp : NULL;
+			if (spgt)
+				break;
 		}
 	}
-	return &ptdev_spgt.pgt;
+
+	if (spgt)
+		goto out;
+
+	index = find_next_zero_bit(ptdev_spgt_bitmap, PKVM_MAX_PDEV_NUM, 0);
+	if (index < PKVM_MAX_PDEV_NUM) {
+		spgt = &pkvm_ptdev_spgt[index];
+
+		/* Use host_ept_mm_ops because flush_cache is needed!!!!! */
+		ret = pkvm_pgtable_init(&spgt->pgt, &host_ept_mm_ops, &ept_ops,
+					&pkvm_hyp->ept_cap, true);
+		if (ret) {
+			pkvm_err("%s: shadow pgtable init failed err=%d\n", __func__, ret);
+			spgt = NULL;
+			goto out;
+		}
+
+		__set_bit(index, ptdev_spgt_bitmap);
+		spgt->root_gpa = root_gpa;
+		spgt->index = index;
+		atomic_set(&spgt->refcount, 1);
+		hash_add(ptdev_spgt_hasht, &spgt->hnode, root_gpa);
+	}
+out:
+	pkvm_spin_unlock(&ptdev_spgt_lock);
+
+	return spgt ? &spgt->pgt : NULL;
+}
+
+void pkvm_ptdev_put_shadow_pgt(struct pkvm_ptdev_shadow_pgt *spgt)
+{
+	if (!atomic_dec_and_test(&spgt->refcount))
+		return;
+
+	pkvm_spin_lock(&ptdev_spgt_lock);
+
+	hash_del(&spgt->hnode);
+
+	__clear_bit(spgt->index, ptdev_spgt_bitmap);
+
+	pkvm_pgtable_destroy(&spgt->pgt, NULL);
+
+	memset(spgt, 0, sizeof(struct pkvm_ptdev_shadow_pgt));
+
+	pkvm_spin_unlock(&ptdev_spgt_lock);
 }

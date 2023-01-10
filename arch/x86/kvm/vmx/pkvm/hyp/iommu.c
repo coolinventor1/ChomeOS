@@ -423,7 +423,7 @@ static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 
 				pkvm_setup_ptdev_did(ptdev, context_lm_get_did(guest_ce));
 
-				ptdev->pgt = pkvm_ptdev_get_shadow_pgt(ptdev->did);
+				ptdev->pgt = pkvm_ptdev_get_shadow_pgt(ptdev->vpgt.root_pa);
 				if (!ptdev->pgt) {
 					pkvm_err("pkvm: failed to get shadow pgt for bdf=%04x\n", bdf);
 					goto out;

@@ -70,6 +70,24 @@
       "parentUuid": "6a5f0146_94482f45",
       "revId": "62ccf4b06e0e8cfcdebe74513e03eb52961ced13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db9b900_75a0d980",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277279
+      },
+      "writtenOn": "2023-01-10T09:58:56Z",
+      "side": 1,
+      "message": "The media_entity_pipeline API is a new API added in kernel 6.1.",
+      "parentUuid": "81116e3d_d1b4b64a",
+      "revId": "62ccf4b06e0e8cfcdebe74513e03eb52961ced13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

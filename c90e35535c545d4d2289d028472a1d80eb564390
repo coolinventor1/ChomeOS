@@ -50,6 +50,23 @@
       "message": "Hi Terry Cheong,\n\nCould you also review other 4 patches, totally have 5 patches in the series, thanks",
       "revId": "c90e35535c545d4d2289d028472a1d80eb564390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f325ae8_ffb66baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2023-01-10T10:32:06Z",
+      "side": 1,
+      "message": "Hi Terry\n\nCould you cq+2 this series again? thanks",
+      "revId": "c90e35535c545d4d2289d028472a1d80eb564390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

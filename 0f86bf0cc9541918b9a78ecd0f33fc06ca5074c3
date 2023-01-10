@@ -87,6 +87,24 @@
       "parentUuid": "fcb984d8_9f7cdcfd",
       "revId": "0f86bf0cc9541918b9a78ecd0f33fc06ca5074c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7cc120_9a63759e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-01-10T08:16:07Z",
+      "side": 1,
+      "message": "depends, if it is not critical patch, then we should not land FROMLIST patch.",
+      "parentUuid": "65e4931f_eb1f2b71",
+      "revId": "0f86bf0cc9541918b9a78ecd0f33fc06ca5074c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1238,6 +1238,11 @@
 			bias-disable;
 			input-enable;
 		};
+		pins_uart {
+			pinmux = <PINMUX_GPIO102__FUNC_TP_UTXD1_AO>,
+				 <PINMUX_GPIO103__FUNC_TP_URXD1_AO>;
+			bias-pull-up;
+		};
 	};
 
 	spi_pins_0: spi0@0 {

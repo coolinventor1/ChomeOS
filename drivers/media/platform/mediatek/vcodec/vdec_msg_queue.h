@@ -80,7 +80,6 @@ struct vdec_lat_buf {
  *
  * @lat_list_cnt: used to record each instance lat list count
  * @core_list_cnt: used to record each instance core list count
- * @list_cnt_mutex: mutex used to protect list cnt
  * @core_dec_done: core work queue decode done event
  * @int in_core_queue: the count of buffer in core work queue
  */
@@ -97,7 +96,6 @@ struct vdec_msg_queue {
 
 	atomic_t lat_list_cnt;
 	atomic_t core_list_cnt;
-	struct mutex list_cnt_mutex;
 	wait_queue_head_t core_dec_done;
 
 	int in_core_queue;

@@ -57,26 +57,18 @@ static struct list_head *vdec_get_buf_list(int hardware_index, struct vdec_lat_b
 
 static void vdec_msg_queue_inc(struct vdec_msg_queue *msg_queue, int hardware_index)
 {
-	mutex_lock(&msg_queue->list_cnt_mutex);
-
 	if (hardware_index == MTK_VDEC_CORE)
 		atomic_inc(&msg_queue->core_list_cnt);
 	else
 		atomic_inc(&msg_queue->lat_list_cnt);
-
-	mutex_unlock(&msg_queue->list_cnt_mutex);
 }
 
 static void vdec_msg_queue_dec(struct vdec_msg_queue *msg_queue, int hardware_index)
 {
-	mutex_lock(&msg_queue->list_cnt_mutex);
-
 	if (hardware_index == MTK_VDEC_CORE)
 		atomic_dec(&msg_queue->core_list_cnt);
 	else
 		atomic_dec(&msg_queue->lat_list_cnt);
-
-	mutex_unlock(&msg_queue->list_cnt_mutex);
 }
 
 int vdec_msg_queue_qbuf(struct vdec_msg_queue_ctx *msg_ctx, struct vdec_lat_buf *buf)
@@ -193,21 +185,25 @@ void vdec_msg_queue_update_ube_wptr(struct vdec_msg_queue *msg_queue, uint64_t u
 bool vdec_msg_queue_wait_lat_buf_full(struct vdec_msg_queue *msg_queue)
 {
 	struct vdec_lat_buf *buf, *tmp;
+	struct list_head *list_core[3];
 	struct vdec_msg_queue_ctx *core_ctx;
 	long timeout_jiff;
-	int ret, count = 0;
+	int ret, count = 0, in_core_count = 0, i;
 
 	core_ctx = &msg_queue->ctx->dev->msg_queue_core_ctx;
 	spin_lock(&core_ctx->ready_lock);
 	list_for_each_entry_safe(buf, tmp, &core_ctx->ready_queue, core_list) {
 		if (buf && buf->ctx == msg_queue->ctx) {
-			spin_lock(&msg_queue->lat_ctx.ready_lock);
-			list_move(&buf->core_list, &core_ctx->ready_queue);
-			spin_unlock(&msg_queue->lat_ctx.ready_lock);
-			queue_work(buf->ctx->dev->core_workqueue,
-				   &buf->ctx->msg_queue.core_work);
+			list_core[in_core_count++] = &buf->core_list;
+			list_del(&buf->core_list);
 		}
 	}
+
+	for (i = 0; i < in_core_count; i++) {
+		list_add(list_core[in_core_count - (1 + i)], &core_ctx->ready_queue);
+		queue_work(msg_queue->ctx->dev->core_workqueue, &msg_queue->core_work);
+	}
+
 	spin_unlock(&core_ctx->ready_lock);
 
 	timeout_jiff = msecs_to_jiffies(1000 * (NUM_BUFFER_COUNT + 2));
@@ -223,9 +219,7 @@ bool vdec_msg_queue_wait_lat_buf_full(struct vdec_msg_queue *msg_queue)
 	list_for_each_entry_safe(buf, tmp, &core_ctx->ready_queue, core_list) {
 		if (buf && buf->ctx == msg_queue->ctx) {
 			count++;
-			spin_lock(&msg_queue->lat_ctx.ready_lock);
 			list_del(&buf->core_list);
-			spin_unlock(&msg_queue->lat_ctx.ready_lock);
 		}
 	}
 	spin_unlock(&core_ctx->ready_lock);
@@ -323,7 +317,6 @@ int vdec_msg_queue_init(struct vdec_msg_queue *msg_queue,
 
 	atomic_set(&msg_queue->lat_list_cnt, 0);
 	atomic_set(&msg_queue->core_list_cnt, 0);
-	mutex_init(&msg_queue->list_cnt_mutex);
 	init_waitqueue_head(&msg_queue->core_dec_done);
 	msg_queue->ctx = ctx;
 	msg_queue->in_core_queue = 0;

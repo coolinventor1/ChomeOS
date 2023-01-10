@@ -52,6 +52,24 @@
       "parentUuid": "330ba9a0_b7ed1af4",
       "revId": "62ccf4b06e0e8cfcdebe74513e03eb52961ced13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81116e3d_d1b4b64a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277279
+      },
+      "writtenOn": "2023-01-10T09:40:10Z",
+      "side": 1,
+      "message": "there are flow and API changes in media control framework, so this change can\u0027t be cherry-picked to kernel 5.x directly.",
+      "parentUuid": "6a5f0146_94482f45",
+      "revId": "62ccf4b06e0e8cfcdebe74513e03eb52961ced13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

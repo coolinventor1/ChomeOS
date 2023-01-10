@@ -34,6 +34,24 @@
       "parentUuid": "1eee56b2_a06647d6",
       "revId": "d76948809fb15ac1eca045447c593d7a9606b676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce62b1b6_bc4bc638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2023-01-10T08:25:49Z",
+      "side": 1,
+      "message": "What mean for upstream version?\nNow title is: \"BACKPORT: UPSTREAM: wifi: ath11k: xxx\".",
+      "parentUuid": "b5e4cf3d_ed8d82e8",
+      "revId": "d76948809fb15ac1eca045447c593d7a9606b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

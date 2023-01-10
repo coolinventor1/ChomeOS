@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9121bda_825d98ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-01-10T17:57:04Z",
+      "side": 1,
+      "message": "chromeos-5.10 patch for stable branch.",
+      "revId": "c4b2fbd2a30ec8c1d8d52549751d7b31ce1b0127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

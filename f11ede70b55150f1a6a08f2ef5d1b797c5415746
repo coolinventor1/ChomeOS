@@ -16,6 +16,24 @@
       "message": "Can you please confirm it was \"verified\"? And do we need to cherry-pick this to other kernels?",
       "revId": "f11ede70b55150f1a6a08f2ef5d1b797c5415746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2541eb24_f7b16c01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277279
+      },
+      "writtenOn": "2023-01-10T09:10:55Z",
+      "side": 1,
+      "message": "CL had been verified on MTL RVP. yes, CL needs to be ported to chromeos-6.1 branch also.",
+      "parentUuid": "6174a811_0e3dbeec",
+      "revId": "f11ede70b55150f1a6a08f2ef5d1b797c5415746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

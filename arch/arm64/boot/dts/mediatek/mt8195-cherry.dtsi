@@ -1296,9 +1296,13 @@
 	interrupts = <222 IRQ_TYPE_LEVEL_HIGH>;
 };
 
+/* &scp_cluster { */
+	/* status = "okay"; */
+/* }; */
+
 &scp {
-	memory-region = <&scp_mem_reserved>;
 	status = "okay";
+	memory-region = <&scp_mem_reserved>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&scp_pins>;
 
@@ -1308,16 +1312,16 @@
 	};
 };
 
-&scp_c1 {
-	status = "okay";
-	memory-region = <&scp_c1_mem_reserved>;
-	firmware-name = "scp-dual.img";
-
-	cros_ec {
-		compatible = "google,cros-ec-rpmsg";
-		mediatek,rpmsg-name = "cros-ec-rpmsg";
-	};
-};
+/* &scp_c1 { */
+	/* status = "okay"; */
+	/* memory-region = <&scp_c1_mem_reserved>; */
+	/* firmware-name = "scp-dual.img"; */
+/*  */
+	/* cros_ec { */
+		/* compatible = "google,cros-ec-rpmsg"; */
+		/* mediatek,rpmsg-name = "cros-ec-rpmsg"; */
+	/* }; */
+/* }; */
 
 &sound {
 	pinctrl-names = "default";

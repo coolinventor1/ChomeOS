@@ -1470,53 +1470,6 @@ next_descriptor:
  * Privacy GPIO
  */
 
-void uvc_gpio_event(struct uvc_device *dev)
-{
-	struct uvc_entity *unit = dev->gpio_unit;
-	struct uvc_video_chain *chain;
-	u8 new_val;
-
-	if (!unit)
-		return;
-
-	mutex_lock(&unit->gpio.event_mutex);
-
-	new_val = gpiod_get_value_cansleep(unit->gpio.gpio_privacy);
-	if (unit->gpio.last_event_val != new_val) {
-		/* GPIO entities are always on the first chain. */
-		chain = list_first_entry(&dev->chains,
-					 struct uvc_video_chain, list);
-		uvc_ctrl_status_event(chain, unit->controls, &new_val);
-	}
-	unit->gpio.last_event_val = new_val;
-
-	mutex_unlock(&unit->gpio.event_mutex);
-}
-
-static int uvc_gpio_get_cur(struct uvc_device *dev, struct uvc_entity *entity,
-			    u8 cs, void *data, u16 size)
-{
-	if (cs != UVC_CT_PRIVACY_CONTROL || size < 1 || !dev->gpio_unit)
-		return -EINVAL;
-
-	if (!dev->gpio_unit->gpio.is_gpio_ready)
-		return -EBUSY;
-
-	*(u8 *)data = gpiod_get_value_cansleep(entity->gpio.gpio_privacy);
-
-	return 0;
-}
-
-static int uvc_gpio_get_info(struct uvc_device *dev, struct uvc_entity *entity,
-			     u8 cs, u8 *caps)
-{
-	if (cs != UVC_CT_PRIVACY_CONTROL)
-		return -EINVAL;
-
-	*caps = UVC_CONTROL_CAP_GET | UVC_CONTROL_CAP_AUTOUPDATE;
-	return 0;
-}
-
 static irqreturn_t uvc_gpio_irq(int irq, void *data)
 {
 	struct uvc_device *dev = data;
@@ -1570,15 +1523,11 @@ static int uvc_gpio_parse(struct uvc_device *dev)
 		return -ENOMEM;
 
 	unit->gpio.gpio_privacy = gpio_privacy;
-	unit->gpio.last_event_val = -1;
 	unit->gpio.irq = irq;
 	unit->gpio.bControlSize = 1;
 	unit->gpio.bmControls = (u8 *)unit + sizeof(*unit);
 	unit->gpio.bmControls[0] = 1;
-	unit->get_cur = uvc_gpio_get_cur;
-	unit->get_info = uvc_gpio_get_info;
 	strscpy(unit->name, "GPIO", sizeof(unit->name));
-	mutex_init(&unit->gpio.event_mutex);
 
 	/*
 	 * Note: This quirk will not match external UVC cameras,
@@ -2520,6 +2469,11 @@ static int uvc_probe(struct usb_interface *intf,
 	if (media_device_register(&dev->mdev) < 0)
 		goto error;
 #endif
+
+	/* Expose all subdev's nodes*/
+	if (v4l2_device_register_subdev_nodes(&dev->vdev) < 0)
+		goto error;
+
 	/* Save our data pointer in the interface data. */
 	usb_set_intfdata(intf, dev);
 

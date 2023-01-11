@@ -16,7 +16,7 @@
 #define ENABLE_SOC_CLK_MUX	(0) /* 1: enable soc clk in rpm resume */
 #define DEBUG_DUMP_REG		(0) /* dump overall apu registers for debug */
 #define APMCU_REQ_RPC_SLEEP	(0) /* rpm suspend trigger sleep req to rpc */
-#define THERMAL_TEMP_UPDATE	(1) /* 1: update apu temperature periodically */
+#define THERMAL_TEMP_UPDATE	(0) /* 1: update apu temperature periodically */
 #define APUPW_DUMP_FROM_APMCU	(0) /* 1: dump reg from APMCU, 0: from ATF */
 
 #define VAPU_DEF_VOLT		(opp_tbl->opp[0].vapu)

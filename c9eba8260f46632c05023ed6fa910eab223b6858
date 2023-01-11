@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab25599_875b71cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-01-11T03:11:14Z",
+      "side": 1,
+      "message": "Makes sense, since atomics are already used.\n\nI believe this was also mentioned upstream?",
+      "revId": "c9eba8260f46632c05023ed6fa910eab223b6858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

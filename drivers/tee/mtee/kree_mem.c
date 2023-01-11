@@ -13,6 +13,9 @@
 /* #define DBG_KREE_MEM */
 
 /* notiec: handle type is the same */
+
+static int init_alloc = 0 ;
+
 static inline int _allocFunc(uint32_t cmd, KREE_SESSION_HANDLE session,
 				uint32_t *mem_handle, uint32_t type, uint32_t alignment,
 				uint32_t size, const char *dbg, const char *tag)
@@ -32,18 +35,39 @@ static inline int _allocFunc(uint32_t cmd, KREE_SESSION_HANDLE session,
 	p[1].value.a = size;
 	switch (cmd) {
 	case TZCMD_MEM_SECUREMEM_ALLOC:
-	case TZCMD_MEM_SECURECM_ALLOC:
 		ret = KREE_TeeServiceCall(session, cmd,
 					TZ_ParamTypes3(TZPT_VALUE_INPUT,
 							TZPT_VALUE_INPUT,
 							TZPT_VALUE_OUTPUT),
 					p);
+
 		handle = p[2].value.a;
+
+		break;
+	case TZCMD_MEM_SECURECM_ALLOC:
+		p[2].value.a = NULL;
+		p[2].value.b = NULL;
+		if (init_alloc == 0 && type == KREE_MEM_SEC_CM_CMA)
+		{
+			ret = KREE_ServChunkmemPoolSetup(REE_SERV_GET_CHUNK_MEMPOOL);
+			if (ret == TZ_RESULT_SUCCESS){
+				p[2].value.a = KREE_ServGetCmaAllocPA(); //cma_pa
+				p[2].value.b = KREE_ServGetCmaAllocSize(); //cma_size
+				init_alloc = 1;
+			}
+		}
+
+		ret = KREE_TeeServiceCall(session, cmd,
+			TZ_ParamTypes3(TZPT_VALUE_INPUT,
+						TZPT_VALUE_INPUT,
+						TZPT_VALUE_INOUT), //input are cma_pa and size
+			p);
+
+		handle = p[2].value.a;
+
 		break;
 	case TZCMD_MEM_SECUREMEM_ALLOC_WITH_TAG:
-	case TZCMD_MEM_SECURECM_ALLOC_WITH_TAG:
 	case TZCMD_MEM_SECUREMEM_ZALLOC_WITH_TAG:
-	case TZCMD_MEM_SECURECM_ZALLOC_WITH_TAG:
 		if (tag == NULL)
 			param.size = 1;
 		else
@@ -65,11 +89,56 @@ static inline int _allocFunc(uint32_t cmd, KREE_SESSION_HANDLE session,
 		p[2].memref.offset = 0;
 
 		ret = KREE_TeeServiceCall(session, cmd,
-					TZ_ParamTypes4(TZPT_VALUE_INPUT,
-							TZPT_VALUE_INPUT,
-							TZPT_MEMREF_INPUT,
-							TZPT_VALUE_OUTPUT),
-					p);
+			TZ_ParamTypes4(TZPT_VALUE_INPUT,
+					TZPT_VALUE_INPUT,
+					TZPT_MEMREF_INPUT,
+					TZPT_VALUE_OUTPUT),
+			p);
+
+		KREE_UnregisterSharedmem(session, shh);
+		kfree(tagbuff);
+		handle = p[3].value.a;
+		break;
+	case TZCMD_MEM_SECURECM_ALLOC_WITH_TAG:
+	case TZCMD_MEM_SECURECM_ZALLOC_WITH_TAG:
+		p[3].value.a = NULL;
+		p[3].value.b = NULL;
+		if (init_alloc == 0 && type == KREE_MEM_SEC_CM_CMA){
+			ret = KREE_ServChunkmemPoolSetup(REE_SERV_GET_CHUNK_MEMPOOL);
+			if (ret == TZ_RESULT_SUCCESS){
+				p[3].value.a = KREE_ServGetCmaAllocPA(); //cma_pa
+				p[3].value.b = KREE_ServGetCmaAllocSize(); //cma_size
+				init_alloc = 1;
+			}
+		}
+
+		if (tag == NULL)
+			param.size = 1;
+		else
+			param.size = strlen(tag)+1;
+
+		tagbuff = kzalloc(param.size, GFP_KERNEL);
+		if (tagbuff == NULL)
+			return TZ_RESULT_ERROR_OUT_OF_MEMORY;
+		param.buffer = tagbuff;
+		ret = KREE_RegisterSharedmem(session, &shh, &param);
+		if (ret != TZ_RESULT_SUCCESS) {
+			kfree(tagbuff);
+			return ret;
+		}
+		if (tag != NULL)
+			memcpy(tagbuff, tag, param.size);
+		p[2].memref.handle = shh;
+		p[2].memref.size = param.size;
+		p[2].memref.offset = 0;
+
+		ret = KREE_TeeServiceCall(session, cmd,
+			TZ_ParamTypes4(TZPT_VALUE_INPUT,
+					TZPT_VALUE_INPUT,
+					TZPT_MEMREF_INPUT,
+					TZPT_VALUE_INOUT),
+			p);
+
 		KREE_UnregisterSharedmem(session, shh);
 		kfree(tagbuff);
 		handle = p[3].value.a;
@@ -131,6 +200,11 @@ static inline int _handleOpFunc_1(uint32_t cmd,
 
 	*count = p[1].value.a;
 
+	if (init_alloc == 1)
+	{
+		KREE_ServChunkmemPoolSetup(REE_SERV_REL_CHUNK_MEMPOOL);
+		init_alloc = 0;
+	}
 	return TZ_RESULT_SUCCESS;
 }
 

@@ -508,6 +508,14 @@ int KREE_ServGetChunkmemPool(u32 op,
  */
 int KREE_ServReleaseChunkmemPool(u32 op,
 				       u8 uparam[REE_SERVICE_BUFFER_SIZE]);
+
+
+
+int KREE_ServChunkmemPoolSetup(int cmd);
+uint32_t KREE_ServGetCmaAllocPA(void);
+uint32_t KREE_ServGetCmaAllocSize(void);
+
+
 #endif  /* CONFIG_MTEE_CMA_SECURE_MEMORY */
 
 #endif	/* CONFIG_MTK_IN_HOUSE_TEE_SUPPORT || CONFIG_TRUSTY*/

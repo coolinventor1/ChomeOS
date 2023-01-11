@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4f75e9_a0417468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-01-11T01:36:23Z",
+      "side": 1,
+      "message": "part of a 4 patch series, we pick 3, don\u0027t care about sm8150 and sm8250 DT bits",
+      "revId": "eae2db15d1e7eff1fa88e5367237f0a1a7b34cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

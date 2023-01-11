@@ -16,6 +16,23 @@
       "message": "sorry need one more V+1",
       "revId": "40f7f435d292a1383472dd001a3b4ba18d964108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c92279_db90a5ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-01-11T19:51:03Z",
+      "side": 1,
+      "message": "@jairaj.arava@intel.com is this in 6.1? We will need this in that kernel",
+      "revId": "40f7f435d292a1383472dd001a3b4ba18d964108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

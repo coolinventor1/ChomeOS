@@ -480,9 +480,12 @@ static int compare_netdev_and_ip(int ifindex_a, struct sockaddr *sa,
 		return sa->sa_family - sb->sa_family;
 
 	if (sa->sa_family == AF_INET)
+		return 0;
+		/*
 		return memcmp((char *)&((struct sockaddr_in *)sa)->sin_addr,
 			      (char *)&((struct sockaddr_in *)sb)->sin_addr,
 			      sizeof(((struct sockaddr_in *)sa)->sin_addr));
+		*/
 
 	return ipv6_addr_cmp(&((struct sockaddr_in6 *)sa)->sin6_addr,
 			     &((struct sockaddr_in6 *)sb)->sin6_addr);

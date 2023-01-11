@@ -453,6 +453,52 @@ static struct shrinker tz_cm_shrinker = {
 
 #endif
 
+int KREE_ServChunkmemPoolSetup(int cmd)
+{
+	int ret;
+	struct KREE_SHAREDMEM_PARAM shmparam;
+	struct ree_service_chunk_mem *chunk_mem;
+
+	shmparam.size = 512;
+	shmparam.buffer = kmalloc(shmparam.size, GFP_KERNEL);
+	if (shmparam.buffer == NULL) {
+		pr_warn("%s: out of memory!\n", __func__);
+		return -ENOMEM;
+	}
+
+	switch (cmd) {
+	case REE_SERV_GET_CHUNK_MEMPOOL:
+		ret = KREE_ServGetChunkmemPool(REE_SERV_GET_CHUNK_MEMPOOL,
+				      shmparam.buffer);
+	break;
+	case REE_SERV_REL_CHUNK_MEMPOOL:
+		ret = KREE_ServReleaseChunkmemPool(REE_SERV_REL_CHUNK_MEMPOOL,
+				      shmparam.buffer);
+	break;
+	}
+
+	chunk_mem = shmparam.buffer;
+	pr_debug("chunkmem_pa = %x, size= %x\n", chunk_mem->chunkmem_pa, chunk_mem->size);
+
+
+	return ret;
+}
+
+
+uint32_t KREE_ServGetCmaAllocPA(void)
+{
+	pr_debug("%s (%d) : page_to_phys(secure_pages) = %x\n", __func__, __LINE__, page_to_phys(secure_pages));
+	return (uint32_t)page_to_phys(secure_pages);  //pa all are uint32_t currently.
+}
+
+
+uint32_t KREE_ServGetCmaAllocSize(void)
+{
+	pr_debug("%s (%d) : secure_size = %x\n",  __func__, __LINE__, secure_size);
+	return secure_size;
+}
+
+
 static int ree_service(void *data)
 {
 	int ret;
@@ -501,6 +547,7 @@ static int ree_service(void *data)
 		}
 		switch (param[0].value.a) {
 #if IS_ENABLED(CONFIG_MTEE_CMA_SECURE_MEMORY)
+#if 0
 		case REE_SERV_GET_CHUNK_MEMPOOL:
 			KREE_ServGetChunkmemPool(REE_SERV_GET_CHUNK_MEMPOOL,
 					      shmparam.buffer);
@@ -509,6 +556,7 @@ static int ree_service(void *data)
 			KREE_ServReleaseChunkmemPool(REE_SERV_REL_CHUNK_MEMPOOL,
 					      shmparam.buffer);
 		break;
+#endif
 #endif
 		}
 	}

@@ -11,6 +11,112 @@
 
 #include "hda_dsp_common.h"
 
+#define NAME_SIZE 32
+
+int hda_dsp_hdmi_late_probe(struct snd_soc_card *card)
+{
+	struct sof_card_private *ctx = snd_soc_card_get_drvdata(card);
+	struct snd_soc_component *component = NULL;
+	char jack_name[NAME_SIZE];
+	struct sof_hdmi_pcm *pcm;
+	int ret;
+
+	/* iDisp codec is disabled */
+	if (!ctx->idisp_codec)
+		return 0;
+
+	if (list_empty(&ctx->hdmi_pcm_list))
+		return -EINVAL;
+
+	/* use hda driver */
+	if (ctx->common_hdmi_codec_drv) {
+		pcm = list_first_entry(&ctx->hdmi_pcm_list, struct sof_hdmi_pcm,
+				       head);
+		component = pcm->codec_dai->component;
+
+		return hda_dsp_hdmi_build_controls(card, component);
+	}
+
+	/* use hdac driver */
+	list_for_each_entry(pcm, &ctx->hdmi_pcm_list, head) {
+		component = pcm->codec_dai->component;
+		snprintf(jack_name, sizeof(jack_name), "HDMI/DP, pcm=%d Jack",
+			 pcm->device);
+
+		ret = snd_soc_card_jack_new(card, jack_name, SND_JACK_AVOUT,
+					    &pcm->hdmi_jack);
+		if (ret)
+			return ret;
+
+		ret = hdac_hdmi_jack_init(pcm->codec_dai, pcm->device,
+					  &pcm->hdmi_jack);
+		if (ret < 0)
+			return ret;
+	}
+
+	return hdac_hdmi_jack_port_init(component, &card->dapm);
+}
+EXPORT_SYMBOL_NS(hda_dsp_hdmi_late_probe, SND_SOC_INTEL_HDA_DSP_COMMON);
+
+static int hdmi_init(struct snd_soc_pcm_runtime *rtd)
+{
+	struct sof_card_private *ctx = snd_soc_card_get_drvdata(rtd->card);
+	struct snd_soc_dai *dai = asoc_rtd_to_codec(rtd, 0);
+	struct sof_hdmi_pcm *pcm;
+
+	pcm = devm_kzalloc(rtd->card->dev, sizeof(struct sof_hdmi_pcm),
+			   GFP_KERNEL);
+	if (!pcm)
+		return -ENOMEM;
+
+	/* dai_link id is 1:1 mapped to the PCM device */
+	pcm->device = rtd->dai_link->id;
+	pcm->codec_dai = dai;
+
+	list_add_tail(&pcm->head, &ctx->hdmi_pcm_list);
+
+	return 0;
+}
+
+int hda_dsp_hdmi_dai_link(struct device *dev, struct snd_soc_dai_link *link,
+			  int hdmi_num, bool idisp_codec)
+{
+	struct snd_soc_dai_link_component *components;
+	int i;
+
+	if (hdmi_num <= 0)
+		return -EINVAL;
+
+	components = devm_kcalloc(dev, hdmi_num,
+				  sizeof(struct snd_soc_dai_link_component),
+				  GFP_KERNEL);
+	if (!components)
+		return -ENOMEM;
+
+	for (i = 0; i < hdmi_num; i++) {
+		if (idisp_codec) {
+			components[i].name = "ehdaudio0D2";
+			components[i].dai_name = devm_kasprintf(dev, GFP_KERNEL,
+								"intel-hdmi-hifi%d",
+								i + 1);
+			if (!components[i].dai_name)
+				return -ENOMEM;
+		} else {
+			components[i].name = "snd-soc-dummy";
+			components[i].dai_name = "snd-soc-dummy-dai";
+		}
+
+		link->codecs = &components[i];
+		link->num_codecs = 1;
+		link->init = hdmi_init;
+
+		link++;
+	}
+
+	return 0;
+}
+EXPORT_SYMBOL_NS(hda_dsp_hdmi_dai_link, SND_SOC_INTEL_HDA_DSP_COMMON);
+
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_HDA_AUDIO_CODEC)
 
 /*

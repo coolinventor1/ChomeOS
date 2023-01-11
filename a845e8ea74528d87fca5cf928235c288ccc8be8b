@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "724cabb3_9055929a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-01-11T01:29:13Z",
+      "side": 1,
+      "message": "We are not permitted to land CLs into 6.1 yet",
+      "revId": "a845e8ea74528d87fca5cf928235c288ccc8be8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

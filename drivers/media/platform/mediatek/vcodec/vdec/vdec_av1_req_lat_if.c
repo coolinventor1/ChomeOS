@@ -1985,10 +1985,10 @@ static int vdec_av1_slice_flush(void *h_vdec, struct mtk_vcodec_mem *bs,
 
 	mtk_vcodec_debug(instance, "flush ...\n");
 
+	vdec_msg_queue_wait_lat_buf_full(&instance->ctx->msg_queue);
 	for (i = 0; i < AV1_MAX_FRAME_BUF_COUNT; i++)
 		vdec_av1_slice_clear_fb(&instance->slots.frame_info[i]);
 
-	vdec_msg_queue_wait_lat_buf_full(&instance->ctx->msg_queue);
 	return vpu_dec_reset(&instance->vpu);
 }
 

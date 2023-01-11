@@ -70,6 +70,24 @@
       "parentUuid": "5d90b025_88894939",
       "revId": "36d54dfc98a2a630b33f1edbba1ddbdd3dcb2cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0065dd12_9a89e892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381907
+      },
+      "writtenOn": "2023-01-11T11:24:48Z",
+      "side": 1,
+      "message": "Functionality is verified on ADL-N device.",
+      "parentUuid": "80e25883_dbb992ec",
+      "revId": "36d54dfc98a2a630b33f1edbba1ddbdd3dcb2cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

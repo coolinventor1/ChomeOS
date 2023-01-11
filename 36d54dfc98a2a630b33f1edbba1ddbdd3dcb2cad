@@ -52,6 +52,24 @@
       "parentUuid": "e92af9eb_faa36590",
       "revId": "36d54dfc98a2a630b33f1edbba1ddbdd3dcb2cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e25883_dbb992ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381907
+      },
+      "writtenOn": "2023-01-11T09:48:32Z",
+      "side": 1,
+      "message": "@cujomalainey@chromium.org @jairaj.arava@intel.com gerrit bot has already merged these changes to 5.15 \nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4124280",
+      "parentUuid": "5d90b025_88894939",
+      "revId": "36d54dfc98a2a630b33f1edbba1ddbdd3dcb2cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

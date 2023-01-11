@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac890fe_d6b18f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-11T00:12:39Z",
+      "side": 1,
+      "message": "In case it\u0027s useful, my notes are in b/256754176\n\nI\u0027ve tried to match the order things landed upstream roughly other than putting the sc7280 dts files near the top and trying to group all the \"Fixes\" next to the patch they fixed.",
+      "revId": "5ca29bfe0fee50ea0ccf16f1ebdb8eece46b9508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

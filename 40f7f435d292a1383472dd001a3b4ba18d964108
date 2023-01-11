@@ -33,6 +33,24 @@
       "message": "@jairaj.arava@intel.com is this in 6.1? We will need this in that kernel",
       "revId": "40f7f435d292a1383472dd001a3b4ba18d964108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f37c37cf_a29ccce1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-01-11T19:58:45Z",
+      "side": 1,
+      "message": "nvm it landed as part of a stable merge",
+      "parentUuid": "47c92279_db90a5ae",
+      "revId": "40f7f435d292a1383472dd001a3b4ba18d964108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

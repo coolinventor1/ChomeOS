@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ff9c11_cc1b9603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528512
+      },
+      "writtenOn": "2023-01-12T01:03:03Z",
+      "side": 1,
+      "message": "If no further comment to be addressed, we might need the fix to relax the DFers who still see the issue. Thanks",
+      "revId": "8f6b7c668599b9107a9af5cbbfcc62d08fd57743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

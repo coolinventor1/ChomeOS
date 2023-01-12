@@ -313,6 +313,11 @@ static const struct snd_soc_acpi_codecs adl_nau8318_amp = {
 struct snd_soc_acpi_mach snd_soc_acpi_intel_adl_machines[] = {
 	{
 		.comp_ids = &adl_rt5682_rt5682s_hp,
+		.machine_quirk = snd_soc_acpi_intel_codec_search,
+		.quirk_data = "adl",
+	},
+	{
+		.comp_ids = &adl_rt5682_rt5682s_hp,
 		.drv_name = "adl_mx98373_rt5682",
 		.machine_quirk = snd_soc_acpi_codec_list,
 		.quirk_data = &adl_max98373_amp,

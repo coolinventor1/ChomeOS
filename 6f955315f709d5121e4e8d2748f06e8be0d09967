@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6404e8e0_2083f456",
+        "filename": "drivers/base/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-01-12T19:04:17Z",
+      "side": 1,
+      "message": "\u0026wake_capable",
+      "range": {
+        "startLine": 166,
+        "startChar": 54,
+        "endLine": 166,
+        "endChar": 66
+      },
+      "revId": "6f955315f709d5121e4e8d2748f06e8be0d09967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1634fb_0768c4cb",
+        "filename": "drivers/base/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-01-12T19:04:17Z",
+      "side": 1,
+      "message": "This looks like it\u0027s only used once. Can you keep it as `dev-\u003edev.of_node` to keep the diff smaller?",
+      "range": {
+        "startLine": 191,
+        "startChar": 24,
+        "endLine": 191,
+        "endChar": 28
+      },
+      "revId": "6f955315f709d5121e4e8d2748f06e8be0d09967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

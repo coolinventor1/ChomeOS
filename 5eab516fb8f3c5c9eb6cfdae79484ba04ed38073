@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b79e93_93b053da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438826
+      },
+      "writtenOn": "2023-01-12T02:23:25Z",
+      "side": 1,
+      "message": "Testing with Kakadu (5 PCs) and Katsu (5 PCs) by power off/on, the display is normal.",
+      "revId": "5eab516fb8f3c5c9eb6cfdae79484ba04ed38073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

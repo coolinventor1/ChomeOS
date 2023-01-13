@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96ff73b_00a2b007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-01-13T02:34:58Z",
+      "side": 1,
+      "message": "This is a release candidate, don\u0027t submit.\nUpdate sound/soc/qcom/sm8250.c in accordance with the change of \"22a2996b876c5 ASoC/SoundWire: dai: expand \u0027stream\u0027 concept beyond SoundWire\"",
+      "revId": "94ba203904616b1f4aac7ad5d047e721b7af536d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

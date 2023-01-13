@@ -358,6 +358,28 @@ static void iommu_del_ptdev(struct pkvm_iommu *iommu, struct pkvm_ptdev *ptdev)
 	pkvm_put_ptdev(ptdev);
 }
 
+static int iommu_audit_did(struct pkvm_iommu *iommu, u16 did, int shadow_vm_handle)
+{
+	struct pkvm_ptdev *tmp;
+	int ret = 0;
+
+
+	list_for_each_entry(tmp, &iommu->ptdev_head, iommu_node) {
+		if (tmp->shadow_vm_handle != shadow_vm_handle) {
+			if (tmp->did == did) {
+				/*
+				 * The devices belong to different VMs but behind
+				 * the same IOMMU, cannot use the same did.
+				 */
+				ret = -EPERM;
+				break;
+			}
+		}
+	}
+
+	return ret;
+}
+
 static int shadow_pgt_map_leaf(struct pkvm_pgtable *pgt, unsigned long vaddr, int level,
 			       void *ptep, struct pgt_flush_data *flush_data, void *arg)
 {
@@ -423,22 +445,27 @@ static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 
 				pkvm_setup_ptdev_did(ptdev, context_lm_get_did(guest_ce));
 
-				ptdev->pgt = pkvm_ptdev_get_shadow_pgt(ptdev->vpgt.root_pa);
-				if (!ptdev->pgt) {
-					pkvm_err("pkvm: failed to get shadow pgt for bdf=%04x\n", bdf);
+				if (iommu_audit_did(iommu, ptdev->did, ptdev->shadow_vm_handle))
 					goto out;
-				}
 
-				if (spgt_data)
-					ret = pkvm_pgtable_sync_map_range(&ptdev->vpgt, ptdev->pgt,
-									  spgt_data->vaddr,
-									  spgt_data->vaddr_end - spgt_data->vaddr,
-									  NULL, shadow_pgt_map_leaf);
-				else
-					ret = pkvm_pgtable_sync_map(&ptdev->vpgt, ptdev->pgt,
-								    NULL, shadow_pgt_map_leaf);
-				if (ret)
-					pkvm_err("pkvm: failed to sync shadow pgt for bdf=%04x\n", bdf);
+				if (!ptdev_attached_to_vm(ptdev)) {
+					ptdev->pgt = pkvm_ptdev_get_shadow_pgt(ptdev->vpgt.root_pa);
+					if (!ptdev->pgt) {
+						pkvm_err("pkvm: failed to get shadow pgt for bdf=%04x\n", bdf);
+						goto out;
+					}
+
+					if (spgt_data)
+						ret = pkvm_pgtable_sync_map_range(&ptdev->vpgt, ptdev->pgt,
+										  spgt_data->vaddr,
+										  spgt_data->vaddr_end - spgt_data->vaddr,
+										  NULL, shadow_pgt_map_leaf);
+					else
+						ret = pkvm_pgtable_sync_map(&ptdev->vpgt, ptdev->pgt,
+									    NULL, shadow_pgt_map_leaf);
+					if (ret)
+						pkvm_err("pkvm: failed to sync shadow pgt for bdf=%04x\n", bdf);
+				}
 				break;
 			case CONTEXT_TT_PASS_THROUGH:
 				break;
@@ -492,27 +519,6 @@ static bool sync_shadow_pasid_dir_entry(struct pgt_sync_data *sdata)
 	}
 
 	return false;
-}
-
-static int iommu_audit_did(struct pkvm_iommu *iommu, u16 did, int shadow_vm_handle)
-{
-	struct pkvm_ptdev *tmp;
-	int ret = 0;
-
-	list_for_each_entry(tmp, &iommu->ptdev_head, iommu_node) {
-		if (tmp->shadow_vm_handle != shadow_vm_handle) {
-			if (tmp->did == did) {
-				/*
-				 * The devices belong to different VMs but behind
-				 * the same IOMMU, cannot use the same did.
-				 */
-				ret = -EPERM;
-				break;
-			}
-		}
-	}
-
-	return ret;
 }
 
 /* sync pasid table entry when guest_ptep valid, otherwise un-present it */
@@ -2121,9 +2127,8 @@ int pkvm_iommu_sync(u16 bdf, u32 pasid)
 			  ((unsigned long)pasid & ((1UL << MAX_NR_PASID_BITS) - 1));
 		id_addr_end = id_addr + 1;
 	} else {
-		pkvm_err("%s: No support for legacy IOMMU.\n", __func__);
-		ret = -EOPNOTSUPP;
-		goto out;
+		id_addr = (unsigned long)bdf << LM_DEVFN_SHIFT;
+		id_addr_end = ((unsigned long)bdf + 1) << LM_DEVFN_SHIFT;
 	}
 
 	pkvm_spin_lock(&iommu->lock);
@@ -2133,16 +2138,20 @@ int pkvm_iommu_sync(u16 bdf, u32 pasid)
 			/* Flush pasid cache and IOTLB for the valid old_did */
 			if (ecap_smts(iommu->iommu.ecap))
 				flush_pasid_cache(iommu, old_did, QI_PC_PASID_SEL, pasid);
+			else
+				flush_context_cache(iommu, old_did, 0, 0, DMA_CCMD_DOMAIN_INVL);
 			flush_iotlb(iommu, old_did, 0, 0, DMA_TLB_DSI_FLUSH);
 		}
 
 		/* Flush pasid cache and IOTLB to make sure no stale TLB for the new did */
 		if (ecap_smts(iommu->iommu.ecap))
 			flush_pasid_cache(iommu, ptdev->did, QI_PC_PASID_SEL, pasid);
+		else
+			flush_context_cache(iommu, ptdev->did, 0, 0, DMA_CCMD_DOMAIN_INVL);
 		flush_iotlb(iommu, ptdev->did, 0, 0, DMA_TLB_DSI_FLUSH);
 	}
 	pkvm_spin_unlock(&iommu->lock);
-out:
+
 	pkvm_put_ptdev(ptdev);
 	return ret;
 }

@@ -2116,9 +2116,8 @@ int pkvm_iommu_sync(u16 bdf, u32 pasid)
 			  ((unsigned long)pasid & ((1UL << MAX_NR_PASID_BITS) - 1));
 		id_addr_end = id_addr + 1;
 	} else {
-		pkvm_err("%s: No support for legacy IOMMU.\n", __func__);
-		ret = -EOPNOTSUPP;
-		goto out;
+		id_addr = (unsigned long)bdf << LM_DEVFN_SHIFT;
+		id_addr_end = ((unsigned long)bdf + 1) << LM_DEVFN_SHIFT;
 	}
 
 	pkvm_spin_lock(&iommu->lock);
@@ -2128,16 +2127,20 @@ int pkvm_iommu_sync(u16 bdf, u32 pasid)
 			/* Flush pasid cache and IOTLB for the valid old_did */
 			if (ecap_smts(iommu->iommu.ecap))
 				flush_pasid_cache(iommu, old_did, QI_PC_PASID_SEL, pasid);
+			else
+				flush_context_cache(iommu, old_did, 0, 0, DMA_CCMD_DOMAIN_INVL);
 			flush_iotlb(iommu, old_did, 0, 0, DMA_TLB_DSI_FLUSH);
 		}
 
 		/* Flush pasid cache and IOTLB to make sure no stale TLB for the new did */
 		if (ecap_smts(iommu->iommu.ecap))
 			flush_pasid_cache(iommu, ptdev->did, QI_PC_PASID_SEL, pasid);
+		else
+			flush_context_cache(iommu, ptdev->did, 0, 0, DMA_CCMD_DOMAIN_INVL);
 		flush_iotlb(iommu, ptdev->did, 0, 0, DMA_TLB_DSI_FLUSH);
 	}
 	pkvm_spin_unlock(&iommu->lock);
-out:
+
 	pkvm_put_ptdev(ptdev);
 	return ret;
 }

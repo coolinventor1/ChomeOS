@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed28b049_846155dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-01-13T10:31:25Z",
+      "side": 1,
+      "message": "This is a release candidate, don\u0027t submit.\nModified sound/soc/codecs/wcd938x.c for the change of \"22a2996b876c5 ASoC/SoundWire: dai: expand \u0027stream\u0027 concept beyond SoundWire\"",
+      "revId": "3c0a7069613d5787fab4e2fceadaf805f258282d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "raging, ptal.",
       "revId": "6ee2b28384e1332f438445b4607124e138055aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e6bc5d_6653c5a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414348
+      },
+      "writtenOn": "2023-01-13T22:15:41Z",
+      "side": 1,
+      "message": "What\u0027s the current state of this CR?  @raging@google.com Is this verified?",
+      "revId": "6ee2b28384e1332f438445b4607124e138055aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

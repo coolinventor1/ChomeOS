@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aae95c5_8b07639b",
+        "filename": "drivers/base/platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-14T01:03:40Z",
+      "side": 1,
+      "message": "Only set this if ret \u003e\u003d 0?",
+      "revId": "7be6426b84d0710be53f4867347275447d0d724c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

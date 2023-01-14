@@ -1075,5 +1075,5 @@
 #define CMDQ_SYNC_TOKEN_DISP_VA_END			1013
 
 /* end of hw event */
-#define CMDQ_MAX_HW_EVENT					1013
+//#define CMDQ_MAX_HW_EVENT					1013
 #endif

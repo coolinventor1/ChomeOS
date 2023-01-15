@@ -2350,6 +2350,41 @@ hw_dump:
 				dump_info->buf_handle, buf_len, rc);
 			return rc;
 		}
+
+
+
+
+		if (buf_len <= dump_info->offset) {
+			CAM_WARN(CAM_ISP, "Dump buffer overshoot len %zu offset %zu",
+				buf_len, dump_info->offset);
+			return -ENOSPC;
+		}
+
+
+		CAM_ERR(CAM_ISP, "Shardul: remain_len: %d, CAM_ISP_CTX_DUMP_NUM_WORDS: %d, sizeof(uint64_t): %d, sizeof(struct cam_isp_context_dump_header): %d",
+			buf_len - dump_info->offset, 5, sizeof(uint64_t), sizeof(struct cam_isp_context_dump_header));
+/*
+		remain_len = buf_len - dump_info->offset;
+		min_len = sizeof(struct cam_isp_context_dump_header) +
+			(CAM_ISP_CTX_DUMP_NUM_WORDS * sizeof(uint64_t));
+
+		if (remain_len < min_len) {
+			CAM_WARN(CAM_ISP, "Dump buffer exhaust remain %zu min %u",
+				remain_len, min_len);
+			return -ENOSPC;
+		}
+*/
+
+
+
+
+
+
+
+
+
+
+
 		/* we take for isp sw information to be max as 2048*/
 		if ((buf_len - dump_info->offset) <
 			CAM_ISP_CTX_DUMP_MIN_LENGTH) {

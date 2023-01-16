@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1700b265_2fc2d546",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-01-16T04:28:59Z",
+      "side": 1,
+      "message": "Mostly nits  (marked resolved) and it\u0027s okay to leave them along. I can fix them when rebasing this to the r40p0 release.",
+      "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7a8665_a7594bce",
+        "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-01-16T04:28:59Z",
+      "side": 1,
+      "message": "Prefer `kbase_adjust_opp_voltage_supply`. `dev_pm_opp_` should only be used when it\u0027s a function in drviers/opp/",
+      "range": {
+        "startLine": 456,
+        "startChar": 11,
+        "endLine": 456,
+        "endChar": 43
+      },
+      "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b03fa7_d4dd560f",
+        "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-01-16T04:28:59Z",
+      "side": 1,
+      "message": "Use void if we don\u0027t check the return value. Instead the logging in this function should have good coverage.",
+      "range": {
+        "startLine": 456,
+        "startChar": 7,
+        "endLine": 456,
+        "endChar": 10
+      },
+      "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e9dfa1_f399616b",
+        "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-01-16T04:28:59Z",
+      "side": 1,
+      "message": "nit: Use tab indentation.",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 8
+      },
+      "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b395ee_770f595e",
+        "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-01-16T04:28:59Z",
+      "side": 1,
+      "message": "nit: prefer adding a dev_info.",
+      "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb4d550_b6aa381c",
+        "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-01-16T04:28:59Z",
+      "side": 1,
+      "message": "nit: probably not needed. The OPP table should have always been the one we\u0027ve found in the beginning.",
+      "range": {
+        "startLine": 488,
+        "startChar": 21,
+        "endLine": 488,
+        "endChar": 26
+      },
+      "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d74561_7e8ea9db",
+        "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-01-16T04:28:59Z",
+      "side": 1,
+      "message": "nit: prefer adding a dev_info.",
+      "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f7a249_621b928a",
+        "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-01-16T04:28:59Z",
+      "side": 1,
+      "message": "Does that mean `blocking_notifier_call_chain` takes `opp_table-\u003elock`? I don\u0027t see that but maybe I missed something.",
+      "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

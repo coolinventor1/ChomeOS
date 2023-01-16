@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8b5ddb_96aba11a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-01-16T17:41:35Z",
+      "side": 1,
+      "message": "Commit 73737a5833ac (\"clocksource/drivers/arm_arch_timer: Do not use timer namespace for timer_shutdown() function\") is missing from the series, causing the compile failure.",
+      "revId": "bdb67a2f1263218ca2656b24bbf2b0b41519b740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

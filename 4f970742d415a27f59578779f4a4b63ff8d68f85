@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9da3167_2dccf6f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-01-16T02:18:10Z",
+      "side": 1,
+      "message": "Conflicts:\nfs/overlayfs/dir.c\nThe incoming patch 56abf8046bc1e ovl: Use ovl mounter\u0027s fsuid and fsgid in ovl_link()\nconflicts with “c0eac000d8f8f FROMLIST: overlayfs: override_creds\u003doff option bypass creator_cred”\nResolution: Keep both changes.\n\ninclude/sound/hdaudio.h\nsound/hda/hdac_stream.c\nIncoming patches:\n72c0e552bc863 ALSA: hda: add snd_hdac_stop_streams() helper\nd3a8925d6c1de ALSA/ASoC: hda: move/rename snd_hdac_ext_stop_streams to hdac_stream.c\nResolution: Since d3a8925d6c1de is already in cros branch, use cros version as the basis and cherry pick  72c0e552bc863.\n\nsound/soc/intel/skylake/skl.c\nThe incoming patches:\nc2eb1a3877f59 ASoC: Intel: Skylake: Fix driver hang during shutdown\nd3a8925d6c1de ALSA/ASoC: hda: move/rename snd_hdac_ext_stop_streams to hdac_stream.c\nResolution: Since d3a8925d6c1de is already in cros branch, use cros version as the basis and cherry pick c2eb1a3877f59\n\nAlso Modified sound/soc/codecs/wcd938x.c and sound/soc/qcom/sm8250.c to fix compile errors because of \"8b20aab8cfd0f ASoC/SoundWire: dai: expand  \u0027stream\u0027 concept beyond SoundWire\"",
+      "revId": "4f970742d415a27f59578779f4a4b63ff8d68f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

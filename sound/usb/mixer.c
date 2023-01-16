@@ -1205,6 +1205,12 @@ static void volume_control_quirks(struct usb_mixer_elem_info *cval,
 			cval->res = 16;
 		}
 		break;
+	case USB_ID(0x17ef, 0x60ea):         /* Thankpad X1 ANC */
+		if (!strcmp(kctl->id.name, "PCM Playback Volume") ) {
+			cval->max = 0;
+			cval->min = -7400;
+		}
+		break;
 	}
 }
 

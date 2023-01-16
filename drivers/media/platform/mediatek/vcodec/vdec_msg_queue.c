@@ -21,6 +21,10 @@
 #define VDEC_ERR_MAP_SZ_AVC         (17 * SZ_1K)
 
 #define VDEC_RD_MV_BUFFER_SZ        (((SZ_4K * 2304 >> 4) + SZ_1K) << 1)
+
+/* the size used to store hevc wrap information */
+#define VDEC_HEVC_WRAP_SZ           (532 * SZ_1K)
+
 #define VDEC_LAT_TILE_SZ            (64 * V4L2_AV1_MAX_TILE_COUNT)
 
 /* core will read the trans buffer which decoded by lat to decode again.
@@ -305,6 +309,13 @@ static void vdec_msg_queue_core_work(struct work_struct *work)
 		if (status)
 			lat_buf->ctx->msg_queue.in_core_queue++;
 	}
+/*
+	if (!list_empty(&dev->msg_queue_core_ctx.ready_queue)) {
+		mtk_v4l2_debug(3, "re-schedule to decode for core: %d",
+			       dev->msg_queue_core_ctx.ready_num);
+		queue_work(dev->core_workqueue, &msg_queue->core_work);
+	}
+*/
 	spin_unlock(&dev->msg_queue_core_ctx.ready_lock);
 }
 
@@ -340,6 +351,15 @@ int vdec_msg_queue_init(struct vdec_msg_queue *msg_queue,
 	}
 	msg_queue->wdma_rptr_addr = msg_queue->wdma_addr.dma_addr;
 	msg_queue->wdma_wptr_addr = msg_queue->wdma_addr.dma_addr;
+
+	if (ctx->current_codec == V4L2_PIX_FMT_HEVC_SLICE) {
+		msg_queue->wrap_addr.size = VDEC_HEVC_WRAP_SZ;
+		err = mtk_vcodec_mem_alloc(ctx, &msg_queue->wrap_addr);
+		if (err) {
+			mtk_v4l2_err("failed to allocate wrap_addr buf");
+			return -ENOMEM;
+		}
+	}
 
 	for (i = 0; i < NUM_BUFFER_COUNT; i++) {
 		lat_buf = &msg_queue->lat_buf[i];

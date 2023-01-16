@@ -14,7 +14,7 @@
 
 #include "mtk_vcodec_util.h"
 
-#define NUM_BUFFER_COUNT 3
+#define NUM_BUFFER_COUNT 1
 
 struct vdec_lat_buf;
 struct mtk_vcodec_ctx;
@@ -101,6 +101,7 @@ struct vdec_msg_queue {
 	wait_queue_head_t core_dec_done;
 
 	int in_core_queue;
+	struct mtk_vcodec_mem wrap_addr;
 };
 
 /**

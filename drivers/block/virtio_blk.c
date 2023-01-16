@@ -201,12 +201,12 @@ static void virtblk_cleanup_cmd(struct request *req)
 		kfree(bvec_virt(&req->special_vec));
 }
 
-static int virtblk_setup_cmd(struct virtio_device *vdev, struct request *req,
+static int virtblk_setup_cmd(struct virtio_blk *vblk, struct request *req,
 		struct virtblk_req *vbr)
 {
+	struct virtio_device *vdev = vblk->vdev;
 	bool unmap = false;
 	u32 type;
-	struct virtio_blk *vblk = container_of(&vdev, struct virtio_blk, vdev);
 
 	vbr->out_hdr.sector = 0;
 
@@ -318,7 +318,7 @@ static blk_status_t virtio_queue_rq(struct blk_mq_hw_ctx *hctx,
 	int err;
 	bool notify = false;
 
-	err = virtblk_setup_cmd(vblk->vdev, req, vbr);
+	err = virtblk_setup_cmd(vblk, req, vbr);
 	if (unlikely(err))
 		return err;
 

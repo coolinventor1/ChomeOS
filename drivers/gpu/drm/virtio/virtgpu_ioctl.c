@@ -365,10 +365,22 @@ static int virtio_gpu_resource_create_ioctl(struct drm_device *dev, void *data,
 		drm_gem_object_release(obj);
 		return ret;
 	}
+<<<<<<< HEAD   (8d9798 UPSTREAM: KVM: VMX: Execute IBPB on emulated VM-exit when gu)
 	drm_gem_object_put(obj);
+=======
+>>>>>>> BRANCH (b3b34c Linux 5.4.229-rc1)
 
 	rc->res_handle = qobj->hw_res_handle; /* similiar to a VM address */
 	rc->bo_handle = handle;
+
+	/*
+	 * The handle owns the reference now.  But we must drop our
+	 * remaining reference *after* we no longer need to dereference
+	 * the obj.  Otherwise userspace could guess the handle and
+	 * race closing it from another thread.
+	 */
+	drm_gem_object_put_unlocked(obj);
+
 	return 0;
 }
 

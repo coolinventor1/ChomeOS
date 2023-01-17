@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73654884_b9418107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-01-17T16:38:56Z",
+      "side": 1,
+      "message": "One reason given when applying this to chromeos-5.15 was that the code in chromeos-6.1 would have diverged too much to wait for upstream. Curious to see that the \"diverged\" code would still accept this CL without substantial change. Either case, upstreaming process was bypassed. As with the other skyrim patch, I am inclined to revert the patch from chromeos-5.15, and we should hold back on this one until upstreaming plans have been made available.",
+      "revId": "3960de228a8968eb63dbcb1ed73c99d5c880e76c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

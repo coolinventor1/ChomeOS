@@ -159,6 +159,24 @@
       "message": "Does that mean `blocking_notifier_call_chain` takes `opp_table-\u003elock`? I don\u0027t see that but maybe I missed something.",
       "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e761fcf1_f22fb605",
+        "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2023-01-17T03:44:22Z",
+      "side": 1,
+      "message": "No, the mutex lock is only for update opp voltages.\nAnd the call chain is used to notify the voltage change.\nIt does not need a lock for notify.",
+      "parentUuid": "d9f7a249_621b928a",
+      "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

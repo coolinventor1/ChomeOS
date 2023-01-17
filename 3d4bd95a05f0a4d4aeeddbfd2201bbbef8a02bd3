@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "3d4bd95a05f0a4d4aeeddbfd2201bbbef8a02bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5508a4d7_28919536",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2023-01-17T17:22:00Z",
+      "side": 1,
+      "message": "@Paz / @Sven, pls review the patch series. All of these are upstream and part of Chrome kernel v5.15",
+      "revId": "3d4bd95a05f0a4d4aeeddbfd2201bbbef8a02bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

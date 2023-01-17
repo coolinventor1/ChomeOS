@@ -68,24 +68,29 @@ static void cam_buffer_release(struct cam_obj *nsobj)
  * @parent_id: ID of parent entity object
  * @dev: pointer to device
  * @fd: file descriptor the of the imported DMA buffer
+ * @id: ID of a new namespace object
  *
- * Return: NULL on error or CAM buffer pointer otherwise.
+ * Return: 0 on success or negative value on error.
  */
-struct cam_obj_buffer *cam_buffer_register(struct cam_device *cam,
-					   u32 parent_id,
-					   struct device *dev,
-					   u32 fd)
+int cam_buffer_register(struct cam_device *cam,
+			u32 parent_id,
+			struct device *dev,
+			u32 fd,
+			unsigned long *id)
 {
 	struct cam_obj_buffer *buffer;
 	struct cam_obj_entity *link;
+	int ret;
 
 	buffer = kzalloc(sizeof(*buffer), GFP_KERNEL);
 	if (!buffer)
-		return NULL;
+		return -ENOMEM;
 
 	link = cam_entity_lookup(cam, parent_id);
-	if (!link)
+	if (!link) {
+		ret = -EINVAL;
 		goto error;
+	}
 
 	cam_obj_init(&buffer->nsobj,
 		     CAM_OBJ_TYPE_BUFFER,
@@ -93,49 +98,58 @@ struct cam_obj_buffer *cam_buffer_register(struct cam_device *cam,
 		     &cam->ns);
 
 	buffer->dma_buf = dma_buf_get(fd);
-	if (IS_ERR(buffer->dma_buf))
+	if (IS_ERR(buffer->dma_buf)) {
+		ret = PTR_ERR(buffer->dma_buf);
 		goto error;
+	}
 
 	buffer->dma_attach = dma_buf_attach(buffer->dma_buf, dev);
-	if (IS_ERR(buffer->dma_attach))
+	if (IS_ERR(buffer->dma_attach)) {
+		ret = PTR_ERR(buffer->dma_attach);
 		goto error;
+	}
 
 	buffer->dma_sgt = dma_buf_map_attachment(buffer->dma_attach,
 						 DMA_TO_DEVICE);
-	if (IS_ERR(buffer->dma_sgt))
+	if (IS_ERR(buffer->dma_sgt)) {
+		ret = PTR_ERR(buffer->dma_sgt);
 		goto error;
+	}
 
 	buffer->phys = sg_dma_address(buffer->dma_sgt->sgl);
 	buffer->va = sg_virt(buffer->dma_sgt->sgl);
 
-	if (cam_obj_link(cam, &buffer->nsobj, &link->nsobj))
+	if (cam_obj_link(cam, &buffer->nsobj, &link->nsobj)) {
+		ret = -EINVAL;
 		goto error;
+	}
 
 	/* Link increments ref-counter of the object we link to */
 	cam_entity_put(link);
 
-	if (cam_obj_insert(&buffer->nsobj))
+	ret = cam_obj_move(&buffer->nsobj, id);
+	if (ret)
 		goto error;
 
-	return buffer;
+	return 0;
 
 error:
 	cam_entity_put(link);
 	cam_buffer_release(&buffer->nsobj);
-	return NULL;
+	return ret;
 }
 EXPORT_SYMBOL_GPL(cam_buffer_register);
-ALLOW_ERROR_INJECTION(cam_buffer_register, NULL);
+ALLOW_ERROR_INJECTION(cam_buffer_register, ERRNO);
 
 /**
  * cam_buffer_unregister() - Unregister (remove from namespace and possibly
  * release) imported DMA buffer
- * @buffer: pointer to CAM buffer
+ * @cam: pointer to CAM
+ * @id: ID of the namespace object
  */
-void cam_buffer_unregister(struct cam_obj_buffer *buffer)
+void cam_buffer_unregister(struct cam_device *cam, u32 id)
 {
-	cam_obj_remove(&buffer->nsobj);
-	cam_obj_deinit(&buffer->nsobj);
+	cam_obj_remove_id(&cam->ns, CAM_OBJ_TYPE_BUFFER, id);
 }
 EXPORT_SYMBOL_GPL(cam_buffer_unregister);
 

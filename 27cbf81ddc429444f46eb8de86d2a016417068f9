@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4e57f84f_275e2dae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-01-17T04:19:19Z",
+      "side": 1,
+      "message": "I think it\u0027s functionally fine though there are some style issues that can be improved. You can fix them if you have spare time, or I\u0027ll fix them in the next uprev.\n\nOn the other hand, could you run some GPU benchmarks to check if there are any performance impact?",
+      "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3e7a8665_a7594bce",
         "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
         "patchSetId": 5
@@ -175,6 +192,24 @@
       "side": 1,
       "message": "No, the mutex lock is only for update opp voltages.\nAnd the call chain is used to notify the voltage change.\nIt does not need a lock for notify.",
       "parentUuid": "d9f7a249_621b928a",
+      "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a30e4ac_a1dfcb88",
+        "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-01-17T04:19:19Z",
+      "side": 1,
+      "message": "Okay then swapping L501 and L502 sets clearer demarcation between the code blocks, though that should not make functional difference. I\u0027ll address that in the r40p0 uprev as well.",
+      "parentUuid": "e761fcf1_f22fb605",
       "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -67,6 +67,24 @@
       "message": "Through bisecting, \"df02234e6b87d ALSA: pcm: Move rwsem lock inside snd_ctl_elem_read to prevent UAF” is responsible for the failure.\" is responsible for the failure.",
       "revId": "4f970742d415a27f59578779f4a4b63ff8d68f85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f09e01_d1e223c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-01-17T16:21:16Z",
+      "side": 1,
+      "message": "Great find. How did you bisect that so quickly ?",
+      "parentUuid": "ab8cc449_61a30730",
+      "revId": "4f970742d415a27f59578779f4a4b63ff8d68f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

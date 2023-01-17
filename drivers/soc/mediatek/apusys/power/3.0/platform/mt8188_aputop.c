@@ -22,7 +22,7 @@
 #include <linux/timer.h>
 #include <linux/jiffies.h>
 
-#include "apusys_secure.h"
+#include <linux/soc/mediatek/mtk_apu_secure.h>
 #include "aputop_rpmsg.h"
 #include "apu_top.h"
 #include "mt8188_apupwr.h"

@@ -25,12 +25,12 @@
 #include <mt-plat/aee.h>
 #endif
 
-#include "apu.h"
-#include "apu_debug.h"
-#include "apu_excep.h"
-#include "apu_config.h"
-#include "apusys_core.h"
-#include "apu_regdump.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_core.h>
 
 
 struct mtk_apu *g_apu_struct;
@@ -44,12 +44,12 @@ static void *apu_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iome
 
 	if (da < DRAM_OFFSET + CODE_BUF_SIZE) {
 		ptr = apu->code_buf + (da - DRAM_OFFSET);
-		dev_info(apu->dev, "%s: (DRAM): da = 0x%llx, len = 0x%x\n",
+		dev_info(apu->dev, "%s: (DRAM): da = 0x%llx, len = 0x%lx\n",
 			__func__, da, len);
 	} else if (da >= TCM_OFFSET && da < TCM_OFFSET + TCM_SIZE) {
 		if (apu->md32_tcm)
 			ptr = apu->md32_tcm + (da - TCM_OFFSET);
-		dev_info(apu->dev, "%s: (TCM): da = 0x%llx, len = 0x%x\n",
+		dev_info(apu->dev, "%s: (TCM): da = 0x%llx, len = 0x%lx\n",
 			__func__, da, len);
 	}
 	return ptr;

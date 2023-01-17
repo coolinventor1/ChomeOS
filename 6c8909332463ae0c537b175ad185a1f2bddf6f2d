@@ -16,6 +16,23 @@
       "message": "This submission is for your help checking only．",
       "revId": "6c8909332463ae0c537b175ad185a1f2bddf6f2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb42396_9e6b7d3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-17T21:06:16Z",
+      "side": 1,
+      "message": "Please pick FROMLIST",
+      "revId": "6c8909332463ae0c537b175ad185a1f2bddf6f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -475,6 +475,7 @@ int snd_hdac_ext_stream_get_spbmaxfifo(struct hdac_bus *bus,
 }
 EXPORT_SYMBOL_GPL(snd_hdac_ext_stream_get_spbmaxfifo);
 
+<<<<<<< HEAD   (d6b519 BACKPORT: media: videobuf2: revert "get_userptr: buffers are)
 
 /**
  * snd_hdac_ext_stop_streams - stop all stream if running
@@ -491,6 +492,8 @@ void snd_hdac_ext_stop_streams(struct hdac_bus *bus)
 }
 EXPORT_SYMBOL_GPL(snd_hdac_ext_stop_streams);
 
+=======
+>>>>>>> BRANCH (11f723 Linux 5.4.229-rc2)
 /**
  * snd_hdac_ext_stream_drsm_enable - enable DMA resume for a stream
  * @bus: HD-audio core bus

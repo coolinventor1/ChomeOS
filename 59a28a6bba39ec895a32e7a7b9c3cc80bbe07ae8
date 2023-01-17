@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a21455da_9fbe7e9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-01-17T16:35:03Z",
+      "side": 1,
+      "message": "It looks like the submitter managed to bypass upstreaming requirements in the original commit. I would like to know how they did that and what the upstreaming plans are before approving this CL, and I wonder if we should revert the CL in chromeos-5.15.",
+      "revId": "59a28a6bba39ec895a32e7a7b9c3cc80bbe07ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

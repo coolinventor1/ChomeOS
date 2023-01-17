@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996994d3_1ddab3cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-01-17T18:59:46Z",
+      "side": 1,
+      "message": "Since rmad has moved to iioservice, does any other client access \u0027location\u0027 attribute directly?",
+      "revId": "ae768b116e394dded5a570f8e2d375b4a56f733c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

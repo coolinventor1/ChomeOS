@@ -50,6 +50,23 @@
       "message": "Yes, there seems to be some issues with the audio code, let me check, thanks.",
       "revId": "4f970742d415a27f59578779f4a4b63ff8d68f85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8cc449_61a30730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-01-17T10:30:08Z",
+      "side": 1,
+      "message": "Through bisecting, \"df02234e6b87d ALSA: pcm: Move rwsem lock inside snd_ctl_elem_read to prevent UAF” is responsible for the failure.\" is responsible for the failure.",
+      "revId": "4f970742d415a27f59578779f4a4b63ff8d68f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

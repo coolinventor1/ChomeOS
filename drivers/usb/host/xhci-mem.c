@@ -1000,7 +1000,11 @@ int xhci_alloc_virt_device(struct xhci_hcd *xhci, int slot_id,
 	for (i = 0; i < 31; i++) {
 		dev->eps[i].ep_index = i;
 		dev->eps[i].vdev = dev;
+<<<<<<< HEAD   (aa472d FROMGIT: drm/i915/display: Check source height is > 0)
 		dev->eps[i].xhci = xhci;
+=======
+		xhci_init_endpoint_timer(xhci, &dev->eps[i]);
+>>>>>>> BRANCH (eeaac3 Linux 5.10.164-rc2)
 		INIT_LIST_HEAD(&dev->eps[i].cancelled_td_list);
 		INIT_LIST_HEAD(&dev->eps[i].bw_endpoint_list);
 	}

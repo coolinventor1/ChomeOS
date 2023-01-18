@@ -34,6 +34,24 @@
       "parentUuid": "a21455da_9fbe7e9c",
       "revId": "59a28a6bba39ec895a32e7a7b9c3cc80bbe07ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "100d96af_627ea401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-01-18T15:30:26Z",
+      "side": 1,
+      "message": "The bug documenting the upstreaming plan should have been created when the patch was first submitted, if not earlier, and a reference to it should have been added to the commit message. This is not a matter of \"if it helps\", it is to ensure that patches are sent upstream and that we don\u0027t add even more to the pile of non-upstream patches, aka technical debt.",
+      "parentUuid": "3de6c888_b2849980",
+      "revId": "59a28a6bba39ec895a32e7a7b9c3cc80bbe07ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

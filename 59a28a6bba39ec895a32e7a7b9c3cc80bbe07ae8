@@ -52,6 +52,24 @@
       "parentUuid": "3de6c888_b2849980",
       "revId": "59a28a6bba39ec895a32e7a7b9c3cc80bbe07ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8dea03_17887461",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152408
+      },
+      "writtenOn": "2023-01-18T16:23:06Z",
+      "side": 1,
+      "message": "There is no plan to continue this as technical debt. We can open bug and add details on that.",
+      "parentUuid": "100d96af_627ea401",
+      "revId": "59a28a6bba39ec895a32e7a7b9c3cc80bbe07ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

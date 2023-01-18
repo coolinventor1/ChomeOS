@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd6bd106_5243dc5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2023-01-18T17:51:34Z",
+      "side": 1,
+      "message": "Submitting directly with sheriff\u0027s approval",
+      "revId": "a7d7cc9bb96cb2f09a6983184105f95d837d708b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

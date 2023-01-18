@@ -85,6 +85,24 @@
       "parentUuid": "ab8cc449_61a30730",
       "revId": "4f970742d415a27f59578779f4a4b63ff8d68f85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f2e04e_f46b39f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-01-18T00:09:30Z",
+      "side": 1,
+      "message": "I did the bisecting by running \"tast run \u003ctarget\u003e audio.ALSAConformance\" (in chroot) where the target is the device from crosfleet 😊",
+      "parentUuid": "96f09e01_d1e223c1",
+      "revId": "4f970742d415a27f59578779f4a4b63ff8d68f85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

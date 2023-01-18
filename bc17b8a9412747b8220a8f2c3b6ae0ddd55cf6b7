@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c4d748_c2f63c44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-01-18T13:49:23Z",
+      "side": 1,
+      "message": "conflict resolutions by: mfaltesek\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\ndrivers/gpu/drm/drm_connector.c\n\nbuild error issue, not a conflict:\n\n$ g lom v4.19.269..linux-4.19-rc-reference -- drivers/gpu/drm/drm_connector.c\nf8a92abf4fe1 contact@emersion.fr       2023-01-17  drm/connector: send hotplug uevent on connector cleanup\n\n/usr/local/google/home/mfaltesek/src/kernels/builds/v4.19/drivers/gpu/drm/drm_connector.c: In function ‘drm_connector_cleanup’:\n/usr/local/google/home/mfaltesek/src/kernels/builds/v4.19/drivers/gpu/drm/drm_connector.c:425:17: error: implicit declaration of function ‘drm_sysfs_hotplug_event’; did you mean ‘drm_sysfs_lease_event’? [-Werror\u003dimplicit-function-declaration]\n  425 |                 drm_sysfs_hotplug_event(dev);\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~\n      |                 drm_sysfs_lease_event\n\nSince this is a non-conflict file resolutions, it forces us to do a manual merge.\nResolution: at the top, add the missing drm_sysfs.h file:\n\n#include \u003cdrm/drm_connector.h\u003e\n#include \u003cdrm/drm_edid.h\u003e\n#include \u003cdrm/drm_encoder.h\u003e\n#include \u003cdrm/drm_utils.h\u003e\n#include \u003cdrm/drm_print.h\u003e\n#include \u003cdrm/drm_drv.h\u003e\n#include \u003cdrm/drm_file.h\u003e\n#include \u003cdrm/drm_sysfs.h\u003e\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/gpu/drm/virtio/virtgpu_ioctl.c\n\nIncoming patch 1:\n5878f65024ad robdclark@chromium.org    2023-01-17  drm/virtio: Fix GEM handle creation UAF\n\nmoves drm_gem_object_put_unlocked down a bit to skip f (vgdev-\u003ehas_virgl_3d) but that if, does not exist\non cros side, hence the conflict. but still move it down anyway to just before the return so that it more matches\nstable.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nfs/ext4/super.c\n\nIncoming patch 1:\nb793631968b1 enwlinux@gmail.com        2023-01-17  ext4: add new pending reservation mechanism\n\nconflicts with cros side which has  ext4_init_post_read_processing.  keep both sides, but also need to adjust\nthe cleanup labels since goto label 6 conflicts for both sides.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nfs/libfs.c\n\nIncoming patch 1:\n751c1726f73d akinobu.mita@gmail.com    2023-01-03  libfs: add DEFINE_SIMPLE_ATTRIBUTE_SIGNED for signed value\n\ndoes not apply cleanly because a dependent patch from stable was reverted in this CL:\nhttps://crrev.com/c/2558027\n\nThe problem seems to have been subsequently fixed here:\nhttps://crrev.com/c/3259354\n\nSo I think it\u0027s safe to apply the previously unreverted patch. It was small enough so going to apply it\nin-line with the merge resolutions. Taking the stable fixes from this conflict will take care of most of\nit, only need to change tyep of val to unsigned long long.",
+      "revId": "bc17b8a9412747b8220a8f2c3b6ae0ddd55cf6b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

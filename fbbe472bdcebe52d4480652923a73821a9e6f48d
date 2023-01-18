@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2af1009_62816094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-01-18T01:17:06Z",
+      "side": 1,
+      "message": "looks good to me\nlet me ask a few questions for clarification",
+      "revId": "fbbe472bdcebe52d4480652923a73821a9e6f48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a06cd6_11af2b62",
+        "filename": "include/linux/cam/cam-pipeline.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-01-18T01:17:06Z",
+      "side": 1,
+      "message": "where do we use this?",
+      "revId": "fbbe472bdcebe52d4480652923a73821a9e6f48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86274b46_18b0d3a3",
+        "filename": "tools/kcam/vcam-test/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-01-18T01:17:06Z",
+      "side": 1,
+      "message": "is this strictly necessary? i.e. do we ask the caller to set this always?",
+      "revId": "fbbe472bdcebe52d4480652923a73821a9e6f48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c0e773_4ab831ee",
+        "filename": "tools/kcam/vcam-test/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2030,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-01-18T01:17:06Z",
+      "side": 1,
+      "message": "what\u0027s the change here? tab to space?",
+      "revId": "fbbe472bdcebe52d4480652923a73821a9e6f48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f3e88b_ae9fbc71",
+        "filename": "tools/kcam/vcam-test/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-01-18T01:17:06Z",
+      "side": 1,
+      "message": "is this strictly necessary? i.e. do we ask the caller to set this always?",
+      "revId": "fbbe472bdcebe52d4480652923a73821a9e6f48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

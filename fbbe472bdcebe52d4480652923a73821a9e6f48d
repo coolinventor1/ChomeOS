@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52c49158_ec709f06",
+        "filename": "include/linux/cam/cam-pipeline.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-01-18T03:53:42Z",
+      "side": 1,
+      "message": "Oh, that\u0027s from another patches. Let me remove it.",
+      "parentUuid": "37a06cd6_11af2b62",
+      "revId": "fbbe472bdcebe52d4480652923a73821a9e6f48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86274b46_18b0d3a3",
         "filename": "tools/kcam/vcam-test/main.c",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2023-01-18T01:17:06Z",
       "side": 1,
       "message": "is this strictly necessary? i.e. do we ask the caller to set this always?",
+      "revId": "fbbe472bdcebe52d4480652923a73821a9e6f48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328f9c28_3868afb3",
+        "filename": "tools/kcam/vcam-test/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-01-18T03:53:42Z",
+      "side": 1,
+      "message": "Well, not required but generally nice to do.",
+      "parentUuid": "86274b46_18b0d3a3",
       "revId": "fbbe472bdcebe52d4480652923a73821a9e6f48d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88d4b809_9ab16f42",
+        "filename": "tools/kcam/vcam-test/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2030,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-01-18T03:53:42Z",
+      "side": 1,
+      "message": "This should not be in the patch",
+      "parentUuid": "87c0e773_4ab831ee",
+      "revId": "fbbe472bdcebe52d4480652923a73821a9e6f48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68f3e88b_ae9fbc71",
         "filename": "tools/kcam/vcam-test/main.c",
         "patchSetId": 2
@@ -82,6 +136,24 @@
       "writtenOn": "2023-01-18T01:17:06Z",
       "side": 1,
       "message": "is this strictly necessary? i.e. do we ask the caller to set this always?",
+      "revId": "fbbe472bdcebe52d4480652923a73821a9e6f48d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7530ca2d_4c61668b",
+        "filename": "tools/kcam/vcam-test/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-01-18T03:53:42Z",
+      "side": 1,
+      "message": "Not a requirement, but probably nice to have.",
+      "parentUuid": "68f3e88b_ae9fbc71",
       "revId": "fbbe472bdcebe52d4480652923a73821a9e6f48d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

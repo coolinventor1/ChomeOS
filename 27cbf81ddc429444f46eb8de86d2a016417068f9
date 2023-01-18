@@ -55,6 +55,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b6f750eb_69df2c2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-01-18T11:14:39Z",
+      "side": 1,
+      "message": "Ack, thanks for confirming.",
+      "parentUuid": "f98c5c0e_63b435ab",
+      "revId": "27cbf81ddc429444f46eb8de86d2a016417068f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3e7a8665_a7594bce",
         "filename": "drivers/gpu/arm/mali/backend/gpu/mali_kbase_devfreq.c",
         "patchSetId": 5

@@ -16,6 +16,24 @@
       "message": "See $BUG comment #10, there\u0027s no approval for this project.",
       "revId": "73fd6f9e6f25cf64ecf547478022a1fa58913959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e61961_b9217a10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2023-01-18T07:58:30Z",
+      "side": 1,
+      "message": "Yes, you are right and sorry for confuse you. I set all kernel driver patches and linux-firmware patches as WIP and pending for this task.\nNow, Waiting for OEM\u0027s feedback about the cut-in plan. Thank you for your soft-remind.",
+      "parentUuid": "73de93b5_a03a6930",
+      "revId": "73fd6f9e6f25cf64ecf547478022a1fa58913959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

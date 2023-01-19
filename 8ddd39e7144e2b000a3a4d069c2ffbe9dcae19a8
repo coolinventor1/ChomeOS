@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1201d8_f4368be4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-01-19T01:39:19Z",
+      "side": 1,
+      "message": "Just to confirm, does this contain all the fixes to the feature that were added as separate commits?",
+      "revId": "8ddd39e7144e2b000a3a4d069c2ffbe9dcae19a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

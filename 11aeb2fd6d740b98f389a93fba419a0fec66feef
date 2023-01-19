@@ -16,6 +16,23 @@
       "message": "ping for requesting review.",
       "revId": "11aeb2fd6d740b98f389a93fba419a0fec66feef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb66af9a_3533d2f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384633
+      },
+      "writtenOn": "2023-01-19T05:07:34Z",
+      "side": 1,
+      "message": "Please let me know if anything is pending from my side for this patch to get it review and merge. Thanks.",
+      "revId": "11aeb2fd6d740b98f389a93fba419a0fec66feef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

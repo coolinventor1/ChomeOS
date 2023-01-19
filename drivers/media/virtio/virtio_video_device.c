@@ -17,6 +17,7 @@
  * along with this program; if not, see <http://www.gnu.org/licenses/>.
  */
 
+#include "media/v4l2-dev.h"
 #include <linux/dma-buf.h>
 #include <linux/virtio_dma_buf.h>
 #include <media/v4l2-event.h>
@@ -1334,7 +1335,7 @@ static int virtio_video_device_register(struct virtio_video_device *vvd)
 		return ret;
 	}
 
-	ret = video_register_device(vd, VFL_TYPE_VIDEO, 0);
+	ret = video_register_device_no_warn(vd, VFL_TYPE_VIDEO, 0);
 	if (ret) {
 		v4l2_err(&vv->v4l2_dev, "failed to register video device\n");
 		return ret;

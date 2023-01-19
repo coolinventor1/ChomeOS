@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07223c67_f6f27691",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-01-19T17:34:27Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with these structures or what their members mean.\n\nHow do these values relate to each other? Is `size` meant to represent the size of the `coreboot_table_entry` structure itself (if so, why wasn\u0027t `sizeof(coreboot_table_entry)` good enough?), or something else?\n\n```\n/* List of coreboot entry structures that is used */\n/* Generic */\nstruct coreboot_table_entry {\n\tu32 tag;\n\tu32 size;\n};\n```\n\nAssuming `entry-\u003esize` is meant to indicate how large `coreboot_table_entry` is, why doesn\u0027t this use `\u003d\u003d` to enforce this? When would these values not match?",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "c1a9a180d598201c8edb213fbcdba5a9df2154eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

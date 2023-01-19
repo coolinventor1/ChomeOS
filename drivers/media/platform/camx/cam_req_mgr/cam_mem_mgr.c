@@ -43,6 +43,38 @@ static int cam_mem_util_get_dma_dir(uint32_t flags)
 	return rc;
 }
 
+/*
+ * Updates refcount to indicate that the buffer is currently in use
+ * TODO: Ensure the following: Call this function inside lock: tbl.bufq[idx].q_lock
+ */
+static int cam_mem_getrefcount(int idx)
+{
+	int rc = 0;
+
+	if (tbl.bufq[idx].refcount == -1) {
+		return -ENOMEM;
+	}
+
+	tbl.bufq[idx].refcount++;
+	return rc;
+}
+
+/*
+ * Updates refcount to indicate that we are not using the buffer anymore
+ * TODO: Ensure the following: Call this function inside lock: tbl.bufq[idx].q_lock
+ */
+static int cam_mem_putrefcount(int idx)
+{
+	int rc = 0;
+
+	if (tbl.bufq[idx].refcount == -1) {
+		return -ENOMEM;
+	}
+
+	tbl.bufq[idx].refcount--;
+	return rc;
+}
+
 static int cam_mem_util_map_cpu_va(struct dma_buf *dmabuf,
 	uintptr_t *vaddr,
 	size_t *len)
@@ -198,6 +230,14 @@ int cam_mem_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr, size_t *len)
 		goto end;
 	}
 
+	rc = cam_mem_getrefcount(idx);
+	if (rc) {
+		CAM_ERR(CAM_MEM,
+			"failed to get mem access, buf_handle: %u, rc: %d",
+			buf_handle, rc);
+		goto end;
+	}
+
 	if (!(tbl.bufq[idx].flags & CAM_MEM_FLAG_KMD_ACCESS)) {
 		CAM_ERR(CAM_MEM, "idx: %d Invalid flag 0x%x",
 					idx, tbl.bufq[idx].flags);
@@ -245,6 +285,14 @@ int cam_mem_put_cpu_buf(int32_t buf_handle)
 		CAM_ERR(CAM_MEM, "idx: %d Invalid buf handle %d",
 				idx, buf_handle);
 		rc = -EINVAL;
+		goto end;
+	}
+
+	rc = cam_mem_putrefcount(idx);
+	if (rc) {
+		CAM_ERR(CAM_MEM,
+			"failed to update refcount for buf_handle: %u, rc: %d",
+			buf_handle, rc);
 		goto end;
 	}
 
@@ -492,6 +540,8 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd)
 	memcpy(tbl.bufq[idx].hdls, cmd->mmu_hdls,
 		sizeof(int32_t) * cmd->num_hdl);
 	tbl.bufq[idx].is_imported = false;
+	if (cam_mem_getrefcount(idx))
+		cam_mem_putrefcount(idx);
 	mutex_unlock(&tbl.bufq[idx].q_lock);
 
 	cmd->out.buf_handle = tbl.bufq[idx].buf_handle;
@@ -671,6 +721,10 @@ static int cam_mem_util_unmap(int32_t idx,
 
 	lockdep_assert_held(&tbl.m_lock);
 
+	if (tbl.bufq[idx].refcount > 0) {
+		return -EBUSY;
+	}
+
 	CAM_DBG(CAM_MEM, "Flags = %X idx %d", tbl.bufq[idx].flags, idx);
 
 	if ((!tbl.bufq[idx].active) &&
@@ -733,6 +787,7 @@ static int cam_mem_util_unmap(int32_t idx,
 	tbl.bufq[idx].num_hdl = 0;
 	tbl.bufq[idx].active = false;
 	tbl.bufq[idx].kmdvaddr = 0;
+	tbl.bufq[idx].refcount = -1;
 	clear_bit(idx, tbl.bitmap);
 
 	return rc;
@@ -884,6 +939,8 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
 	memcpy(tbl.bufq[idx].hdls, &smmu_hdl,
 		sizeof(int32_t));
 	tbl.bufq[idx].is_imported = false;
+	if (cam_mem_getrefcount(idx))
+		cam_mem_putrefcount(idx);
 	mutex_unlock(&tbl.bufq[idx].q_lock);
 
 	out->kva = kvaddr;
@@ -973,6 +1030,7 @@ static int cmm_slot_table_create(struct cam_mem_table *table)
 		table->bufq[i].fd	  = -1;
 		table->bufq[i].buf_handle = -1;
 		mutex_init(&table->bufq[i].q_lock);
+		tbl.bufq[idx].refcount = -1;
 	}
 	mutex_unlock(&table->m_lock);
 

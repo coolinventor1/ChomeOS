@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df10559_308afcb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-01-20T04:51:26Z",
+      "side": 1,
+      "message": "Just adding for reference, in sean\u0027s review script it was mentioned to take another patch so .  Is is already taken here https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4170787/2",
+      "revId": "22bf47d4982a821e37cf4a6dee573cc10c16434e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

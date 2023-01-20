@@ -46,6 +46,30 @@
       },
       "revId": "c1a9a180d598201c8edb213fbcdba5a9df2154eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8557e25c_b64ba7b2",
+        "filename": "drivers/firmware/google/coreboot_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-01-20T16:53:35Z",
+      "side": 1,
+      "message": "Great. Thank you for the details explanation.",
+      "parentUuid": "e0698e0a_d21ea67c",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "c1a9a180d598201c8edb213fbcdba5a9df2154eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

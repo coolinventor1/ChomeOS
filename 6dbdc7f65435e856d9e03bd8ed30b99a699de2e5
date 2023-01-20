@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e60ab46_a6b8ba49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2023-01-20T23:13:24Z",
+      "side": 1,
+      "message": "Verified:\n\nTEST\u003d./make_netboot.sh --board\u003dherobrine\n     builds successfully.\nTEST\u003dbuild_image --board\u003dherobrine\n     and boot on herobrine successfully.\n     And rndis_wlan.ko.gz presents under /lib/modules/\u003cVERSION\u003e\\\n     /kernel/drivers/net/wireless",
+      "revId": "6dbdc7f65435e856d9e03bd8ed30b99a699de2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

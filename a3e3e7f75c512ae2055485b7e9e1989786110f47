@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cab72b7b_bf0c9a99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-01-20T21:14:34Z",
+      "side": 1,
+      "message": "Is this patch urgent enough to be taken as FROMLIST or it can wait for this to be UPSTREAMED ? I guess, the answer to the other comment will confirm this.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0231724_9b512776",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-01-20T21:14:34Z",
+      "side": 1,
+      "message": "What is the impact of this race ? e.g. Deadlock, crash etc",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cf8675e_2f0db78d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +60,24 @@
       "writtenOn": "2023-01-20T19:34:42Z",
       "side": 1,
       "message": "Is this dependent on a firmware update, or is the command already there?  I just want to make sure that this will work correctly with the firmware chromeos currently has from upstream.",
+      "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ace278_6de73997",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-01-20T21:14:34Z",
+      "side": 1,
+      "message": "+1, seems like based on the description, this requires the new command MCU_CE_CMD_SET_RX_FILTER supported in the FW. Should go along with FW if not already done.",
+      "parentUuid": "7cf8675e_2f0db78d",
       "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

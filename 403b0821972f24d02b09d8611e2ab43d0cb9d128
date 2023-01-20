@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "4e68f82b_da2f5a16",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
@@ -20,10 +21,10 @@
         "endChar": 70
       },
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "ac106f62_42a47ce1",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
@@ -44,10 +45,10 @@
         "endChar": 70
       },
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "eeb0fed4_92420ac5",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
@@ -68,10 +69,10 @@
         "endChar": 70
       },
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "2fc51909_0ce65355",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
@@ -92,10 +93,10 @@
         "endChar": 70
       },
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "953e1784_562f655c",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
@@ -109,10 +110,10 @@
       "side": 1,
       "message": "shouldn\u0027t these two be in bind/unbind?",
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "13587d88_00ce0424",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
@@ -127,10 +128,10 @@
       "message": "No, because the connector isn\u0027t initialized in bind. Thus the connector-\u003edebugfs_entry value is NULL at that point. Since the file has to be added in late_register, I remove the file in early_unregister.",
       "parentUuid": "953e1784_562f655c",
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "7658c636_8ac013fd",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
@@ -145,10 +146,10 @@
       "message": "Hmm that sounds fragile since you rely on ordering of driver initialization, and encoder-\u003econnector mapping. It might be simpler to just expose it in rockchip\u0027s global debugfs file.",
       "parentUuid": "13587d88_00ce0424",
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "4384eb07_167ff10f",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
@@ -163,10 +164,10 @@
       "message": "DRM ensures that the driver load function is completed for the drm_device struct before any of the late_register functions are called. Can the connector be registered after the load function?",
       "parentUuid": "7658c636_8ac013fd",
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "887a20f4_ffc8380f",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
@@ -181,10 +182,10 @@
       "message": "Also, there isn\u0027t a rockchip specific drm directory in debugfs. Are you suggesting we add that?",
       "parentUuid": "4384eb07_167ff10f",
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "c7a32abc_cf9c3422",
         "filename": "drivers/gpu/drm/rockchip/analogix_dp-rockchip.c",
@@ -199,8 +200,139 @@
       "message": "Just read through how everything happens. The rockchip_dp_bind function in this file calls the bind function for the connector directly (analogix_dp_bind). This creates the connector, but it doesn\u0027t add the debugfs directory, yet. That\u0027s added in drm_connector_register. Since a previous patch in this series makes multiple calls to register safe, we could call drm_connector_register at the end of rockchip_dp_bind to prevent a call to drm_encoder_register being added somewhere and breaking the ordering. The ordering would be entirely contained within this file, then.",
       "parentUuid": "887a20f4_ffc8380f",
       "revId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
+  "submitRequirementResults": [
+    {
+      "submitRequirement": {
+        "name": "Code-Owners",
+        "description": {
+          "value": "User with the code owner override approved the change"
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "has:enabled_code-owners"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "has:approval_code-owners"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Owners-Override\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:enabled_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:enabled_code-owners"],"failingAtoms":[]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"has:approval_code-owners"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["has:approval_code-owners"],"failingAtoms":[]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Owners-Override=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Owners-Override=+1"]}
+      },
+      "patchSetCommitId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Code-Review",
+        "description": {
+          "value": "Submit requirement for the \u0027Code-Review\u0027 label"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Code-Review\u003dMAX,user\u003dnon_uploader -label:Code-Review\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1 AND -label:Code-Review\u003dMIN"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Code-Review=MAX,user=non_uploader","label:Code-Review=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1 AND -label:Code-Review=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1","label:Code-Review=MIN"]}
+      },
+      "patchSetCommitId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Review-Enforcement",
+        "description": {
+          "value": "Two Google employees must approve the change. Uploading the change or voting positively on Code-Review count as approval."
+        },
+        "applicabilityExpression": {
+          "value": {
+            "expressionString": "is:review-enforced_gerrit"
+          }
+        },
+        "submittabilityExpression": {
+          "expressionString": "is:review-enforcement-satisfied_gerrit"
+        },
+        "overrideExpression": {},
+        "allowOverrideInChildProjects": false
+      },
+      "applicabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforced_gerrit"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:review-enforced_gerrit"]}
+      },
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"is:review-enforcement-satisfied_gerrit"},"status":"NOT_EVALUATED","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":[]}
+      },
+      "overrideExpressionResult": {},
+      "patchSetCommitId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
+    },
+    {
+      "submitRequirement": {
+        "name": "Verified",
+        "description": {
+          "value": "CI or human verified the change"
+        },
+        "applicabilityExpression": {},
+        "submittabilityExpression": {
+          "expressionString": "label:Verified\u003dMAX AND -label:Verified\u003dMIN"
+        },
+        "overrideExpression": {
+          "value": {
+            "expressionString": "label:Bot-Commit\u003d+1"
+          }
+        },
+        "allowOverrideInChildProjects": true
+      },
+      "applicabilityExpressionResult": {},
+      "submittabilityExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Verified=MAX AND -label:Verified=MIN"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Verified=MAX","label:Verified=MIN"]}
+      },
+      "overrideExpressionResult": {
+        "value": {"expression":{"expressionString":"label:Bot-Commit=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1"]}
+      },
+      "patchSetCommitId": "403b0821972f24d02b09d8611e2ab43d0cb9d128",
+      "legacy": {
+        "value": false
+      },
+      "forced": {},
+      "hidden": {}
     }
   ]
 }

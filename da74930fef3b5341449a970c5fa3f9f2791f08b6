@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1abe4b12_24ad3a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1316058
+      },
+      "writtenOn": "2023-01-21T03:57:22Z",
+      "side": 1,
+      "message": "code check and verify ok.  \nPlease help to merge.\nThanks",
+      "revId": "da74930fef3b5341449a970c5fa3f9f2791f08b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

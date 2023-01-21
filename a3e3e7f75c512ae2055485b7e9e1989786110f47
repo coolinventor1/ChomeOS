@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97254b54_941ef765",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1445620
+      },
+      "writtenOn": "2023-01-21T00:03:04Z",
+      "side": 1,
+      "message": "The OEM has urgently requested that this be resolved by the end of this month, so it should be considered a FROMLIST, but I\u0027ll use another issue to follow the upstream review process to make sure the drivers and firmware are up-streamed.",
+      "parentUuid": "cab72b7b_bf0c9a99",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0231724_9b512776",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-20T21:14:34Z",
       "side": 1,
       "message": "What is the impact of this race ? e.g. Deadlock, crash etc",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ae4b62_b9217f53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1445620
+      },
+      "writtenOn": "2023-01-21T00:03:04Z",
+      "side": 1,
+      "message": "The race causes the driver(the Host) and firmware(mt7921 MCU) may alter the Rx filter simultaneously. so the patch offloads the setup Rx filter into the firmware to ensure the race wouldn\u0027t happen again.",
+      "parentUuid": "b0231724_9b512776",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -78,6 +126,24 @@
       "side": 1,
       "message": "+1, seems like based on the description, this requires the new command MCU_CE_CMD_SET_RX_FILTER supported in the FW. Should go along with FW if not already done.",
       "parentUuid": "7cf8675e_2f0db78d",
+      "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa02a81_4cca907d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445620
+      },
+      "writtenOn": "2023-01-21T00:03:04Z",
+      "side": 1,
+      "message": "Yes, the driver changes should go along with FW which can be seen in\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/linux-firmware/+/4177499",
+      "parentUuid": "61ace278_6de73997",
       "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

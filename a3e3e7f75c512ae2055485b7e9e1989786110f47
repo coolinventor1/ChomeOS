@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff101c9_2403f6e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-01-23T23:27:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "97254b54_941ef765",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0231724_9b512776",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "The race causes the driver(the Host) and firmware(mt7921 MCU) may alter the Rx filter simultaneously. so the patch offloads the setup Rx filter into the firmware to ensure the race wouldn\u0027t happen again.",
       "parentUuid": "b0231724_9b512776",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e961ade_fa250f8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-01-23T23:27:26Z",
+      "side": 1,
+      "message": "I think it is clear that what is the race, but how it impacts e.g. deadlock, rx queue is not flushed leading to disconnections etc.?",
+      "parentUuid": "68ae4b62_b9217f53",
       "range": {
         "startLine": 10,
         "startChar": 0,

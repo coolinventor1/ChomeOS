@@ -70,6 +70,30 @@
       },
       "revId": "2449e79da77e81da738f23028b3677a423d551d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7819528_0ffbc7eb",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1414348
+      },
+      "writtenOn": "2023-01-23T16:32:56Z",
+      "side": 1,
+      "message": "Yes we could mount from init instead.",
+      "parentUuid": "a1a7aae2_9af2bca1",
+      "range": {
+        "startLine": 845,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 45
+      },
+      "revId": "2449e79da77e81da738f23028b3677a423d551d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

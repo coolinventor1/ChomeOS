@@ -425,7 +425,11 @@ static const char * const pin_assignments[] = {
  */
 static u8 get_current_pin_assignments(struct dp_altmode *dp)
 {
+<<<<<<< HEAD   (ddc085 UPSTREAM: wifi: brcmfmac: fix regression for Broadcom PCIe w)
 	if (DP_CONF_CURRENTLY(dp->data.conf) == DP_CONF_UFP_U_AS_DFP_D)
+=======
+	if (DP_CONF_CURRENTLY(dp->data.conf) == DP_CONF_DFP_D)
+>>>>>>> BRANCH (9096aa Linux 5.10.165-rc2)
 		return DP_CAP_PIN_ASSIGN_DFP_D(dp->alt->vdo);
 	else
 		return DP_CAP_PIN_ASSIGN_UFP_D(dp->alt->vdo);

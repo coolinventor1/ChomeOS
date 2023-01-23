@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12572ac5_8e7694bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-01-23T12:32:29Z",
+      "side": 1,
+      "message": "conflict resolutions by: mfaltesek\n\nfs/ext4/super.c\n\nncoming patch 1:\nddccb480a172 gregkh@linuxfoundation... 2023-01-22  Revert \"ext4: add new pending reservation mechanism\"\n\n\nconflicts due to adjustments that had to be made when patch was intalled in previous stable update. which was\nthat we had unrelated code neraby that caused the numeric goto labels to need to be shifted by 1.  just do the\nreverse and make it look like the code did prior to v4.14.270",
+      "revId": "f0d097386a3bff856a871a20697ba1029d70d66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

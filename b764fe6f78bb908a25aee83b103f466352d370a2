@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a9e01d_99465349",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-01-23T12:35:58Z",
+      "side": 1,
+      "message": "conflict resolutions by: mfaltesek\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/usb/host/xhci.c\n\nIncoming patch 1:\nbd58f574d2a1 mathias.nyman@linux.int.. 2023-01-22  xhci: Add a flag to disable USB3 lpm on a xhci root port level.\n\n\nconflict due to unrelated adjacent code:\n467d33349312 mathias.nyman@linux.int.. 2022-09-14  UPSTREAM: xhci: prevent U2 link power state if Intel tier policy prevented U1\n\nresolution:  Keep both sides.\n\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ndrivers/usb/typec/altmodes/displayport.c\n\n\n\nIncoming patch 2:\nde7fd76d7d83 pmalani@chromium.org      2023-01-22  usb: typec: altmodes/displayport: Add pin assignment helper\n\nwas already previously cherry picked, and slightly modified on cros side like this:\n\n\u003c       if (DP_CONF_CURRENTLY(dp-\u003edata.conf) \u003d\u003d DP_CONF_UFP_U_AS_DFP_D)\n---\n\u003e       if (DP_CONF_CURRENTLY(dp-\u003edata.conf) \u003d\u003d DP_CONF_DFP_D)\n\nresolution:  keep cros side as-is.",
+      "revId": "b764fe6f78bb908a25aee83b103f466352d370a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

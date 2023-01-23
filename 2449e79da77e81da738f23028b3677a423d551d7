@@ -22,6 +22,30 @@
       },
       "revId": "2449e79da77e81da738f23028b3677a423d551d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b5750f_c7e6299a",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1414348
+      },
+      "writtenOn": "2023-01-23T08:19:05Z",
+      "side": 1,
+      "message": "Technically, ureadahead is also a divergence from upstream.  If we want to use ureadahead, we will need debugfs mounted with tracefs at least in dev mode.",
+      "parentUuid": "257d8950_6ddce56f",
+      "range": {
+        "startLine": 845,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 45
+      },
+      "revId": "2449e79da77e81da738f23028b3677a423d551d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

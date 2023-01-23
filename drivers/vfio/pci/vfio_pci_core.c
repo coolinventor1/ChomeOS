@@ -2249,6 +2249,7 @@ static void vfio_pci_core_acpi_notify(acpi_handle handle,
 	struct acpi_device *adev = ACPI_COMPANION(dev);
 
 	printk("DDD vfio_pci_core_acpi_notify %08X", event);
+	strcpy(acpi_device_class(adev), "vfio_pci");
 	
 	acpi_bus_generate_netlink_event(adev->pnp.device_class,
 					dev_name(dev),

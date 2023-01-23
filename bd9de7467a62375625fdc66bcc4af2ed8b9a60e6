@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06cd8ffc_f19d0f95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-01-23T00:04:40Z",
+      "side": 1,
+      "message": "conflict resolutions by: mfaltesek\n\ndrivers/usb/gadget/configfs.c\n\nIncoming patch 1:\n702ea3b2e6ad chanh@os.amperecomputin.. 2023-01-22  USB: gadget: Add ID numbers to configfs-gadget driver names\n\n\nconfict caused because cros side has preceeding code:\n        if (android_device_create(gi) \u003c 0)\n                goto err;\n\n\nresolution:  keep both sides.",
+      "revId": "bd9de7467a62375625fdc66bcc4af2ed8b9a60e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

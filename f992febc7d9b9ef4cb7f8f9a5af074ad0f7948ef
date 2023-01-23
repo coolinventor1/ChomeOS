@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfe6edb_f1efa2a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-01-23T05:01:14Z",
+      "side": 1,
+      "message": "v5.15.90\nConflicts:\n    drivers/gpu/drm/amd/amdgpu/amdgpu_device.c\nThe incoming patch conflicts with cdd3bd2d48b768 and d4cd62a218f71b\nResolution: they are unrelated, keep all changes.\n\n    drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c\nThe incoming patch conflicts with 12ac3b184715e because of the diff boundary detection of the git merge tool.\nResolution: Apply the incoming change. \n\n    drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c\nThe incoming patch is already in the cros branch, keep using the cros version.\n\n    drivers/usb/host/xhci.c\nThe incoming patches conflict with c917e22a2dc2f0 because of the diff boundary detection of the git merge tool.\nResolution: Apply the incoming changes.\n \n    drivers/usb/typec/altmodes/displayport.c\nThe incoming patches are already in the cros branch, keep using the cros version.\n\n    sound/pci/hda/patch_realtek.c\nThe conflict is caused by the diff boundary detection of the git merge tool.\nResolution: Apply the incoming changes.",
+      "revId": "f992febc7d9b9ef4cb7f8f9a5af074ad0f7948ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257d8950_6ddce56f",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-01-23T03:04:17Z",
+      "side": 1,
+      "message": "as this is a divergence from upstream, maybe we should fix the other way around and fix make x86_64 match GKI.",
+      "range": {
+        "startLine": 845,
+        "startChar": 0,
+        "endLine": 845,
+        "endChar": 45
+      },
+      "revId": "2449e79da77e81da738f23028b3677a423d551d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

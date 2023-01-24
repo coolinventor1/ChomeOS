@@ -22,6 +22,30 @@
       },
       "revId": "b68fb1ee9d1edf1ab720436d6f6efdab9a9e7f9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72272b12_2097d8f1",
+        "filename": "sound/pci/hda/patch_realtek.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 9416,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-01-24T14:40:01Z",
+      "side": 1,
+      "message": "No. Same subject, but different commits (and PCI IDs)",
+      "parentUuid": "4301c72c_0ffa40e0",
+      "range": {
+        "startLine": 9416,
+        "startChar": 23,
+        "endLine": 9416,
+        "endChar": 29
+      },
+      "revId": "b68fb1ee9d1edf1ab720436d6f6efdab9a9e7f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

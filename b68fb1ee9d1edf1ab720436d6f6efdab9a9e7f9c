@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4301c72c_0ffa40e0",
+        "filename": "sound/pci/hda/patch_realtek.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 9416,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-01-24T14:16:03Z",
+      "side": 1,
+      "message": "Incoming patch 2:\n6de8b1520717 andy.chi@canonical.com    2023-01-22  ALSA: hda/realtek: fix mute/micmute LEDs for a HP ProBook\n\nPreviously cherry-picked as:\n417e6ee4df64 jeremy.szu@canonical.com 2021-12-29 ALSA: hda/realtek: fix mute/micmute LEDs for a HP ProBook\nCAUTION: Upstream and cherry-pick patches differ by 5 out of 1 lines\ndiff of /tmp/upstream_patch_2 and /tmp/cherry_pick_patch_2:\n1,2c1\n\u003c +     SND_PCI_QUIRK(0x103c, 0x8b5d, \"HP\", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),\n\u003c +     SND_PCI_QUIRK(0x103c, 0x8b5e, \"HP\", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),\n---\n\u003e +     SND_PCI_QUIRK(0x103c, 0x89ca, \"HP\", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),\n\n\nSo does this line need to be removed?",
+      "range": {
+        "startLine": 9416,
+        "startChar": 23,
+        "endLine": 9416,
+        "endChar": 29
+      },
+      "revId": "b68fb1ee9d1edf1ab720436d6f6efdab9a9e7f9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

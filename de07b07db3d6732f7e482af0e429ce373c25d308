@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613c1297_c443a4e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414348
+      },
+      "writtenOn": "2023-01-24T00:03:06Z",
+      "side": 1,
+      "message": "Hi @hikalium@chromium.org, this is the cleanup we discussed.  PTAL, thanks!",
+      "revId": "de07b07db3d6732f7e482af0e429ce373c25d308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

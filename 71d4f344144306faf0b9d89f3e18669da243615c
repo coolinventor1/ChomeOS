@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad6382d1_f87d4b12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414348
+      },
+      "writtenOn": "2023-01-24T22:25:05Z",
+      "side": 1,
+      "message": "Looks like there is a filed P1 bug (http://b/182843985) for the Luci infra failures.  Will wait for that to be fixed.",
+      "revId": "71d4f344144306faf0b9d89f3e18669da243615c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

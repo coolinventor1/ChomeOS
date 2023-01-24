@@ -16,6 +16,24 @@
       "message": "Looks like there is a filed P1 bug (http://b/182843985) for the Luci infra failures.  Will wait for that to be fixed.",
       "revId": "71d4f344144306faf0b9d89f3e18669da243615c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7461b4e_a9c62c2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414348
+      },
+      "writtenOn": "2023-01-24T23:17:13Z",
+      "side": 1,
+      "message": "The earlier mentioned bug is too old and not relevant.  Also recent CrOS-wide infra failure on chromite.api.SysrootService/InstallPackages has a revert that already landed http://go/crrv/c/4182902.\n\nAnd it looks like `make menuconfig` and `make savedefconfig` made some non-trivial changes.  This could be from upstream patches. \n\n- CONFIG_INIT_STACK_ALL_ZERO\u003dy  \u003c- Probably not related unless there are some missing var initialization that could cause random behavior.  Good to have none-the-less.\n- CONFIG_KFENCE_STATIC_KEYS\u003dy  \u003c- Using static keys can have performance impacts if not evaluated properly and thus maybe why was auto-removed from make options.\n- CONFIG_KFENCE_STRESS_TEST_FAULTS\u003d0  \u003c-  This is just stress testing and we can still set 0 here if we want to disable it.  Not disabling the test should not cause an issue.",
+      "parentUuid": "ad6382d1_f87d4b12",
+      "revId": "71d4f344144306faf0b9d89f3e18669da243615c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -39,6 +39,30 @@
       },
       "revId": "8369f45167594eea6dba5912f6e4fa2814618552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e72fc3f_c44c84d4",
+        "filename": "tools/kcam/koa/src/kcam.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-01-24T05:13:08Z",
+      "side": 1,
+      "message": "this should be possible with rust-bindgen.rs\nI\u0027ll look into that next",
+      "parentUuid": "e20a384e_3eaedd51",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "8369f45167594eea6dba5912f6e4fa2814618552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

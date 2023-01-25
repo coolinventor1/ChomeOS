@@ -87,6 +87,30 @@
       },
       "revId": "8369f45167594eea6dba5912f6e4fa2814618552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c05ff3_704ef643",
+        "filename": "tools/kcam/koa/src/kcam.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-01-25T01:50:58Z",
+      "side": 1,
+      "message": "\u003e I think a better approach would be to convert the values to strings when the log is generated.\n\n\nSounds good.",
+      "parentUuid": "bfaa215d_a87ad439",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "8369f45167594eea6dba5912f6e4fa2814618552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

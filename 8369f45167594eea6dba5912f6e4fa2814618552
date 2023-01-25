@@ -63,6 +63,30 @@
       },
       "revId": "8369f45167594eea6dba5912f6e4fa2814618552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfaa215d_a87ad439",
+        "filename": "tools/kcam/koa/src/kcam.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-01-25T00:53:00Z",
+      "side": 1,
+      "message": "Ah, I had forgotten that cam_obj_type (for ObjTypeName) is defined in linux/cam/cam-namespace.h. For kernel headers, I don\u0027t think we can do without handling files under asm directory.\n\nI think a better approach would be to convert the values to strings when the log is generated. That basically means we need to implement a formatter for ftrace log.\n\nThis approach could be better indeed, since we don\u0027t have to introduce a dependency on an external crate.\n\n---\nAlso for the record, there is a suggestion from aliceryhl@ that these normally should be a free-standing function.",
+      "parentUuid": "9e72fc3f_c44c84d4",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "8369f45167594eea6dba5912f6e4fa2814618552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "864a0e3a_c60b39b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-01-25T17:13:29Z",
+      "side": 1,
+      "message": "Can you make sure to get merge approval on M102 in b/262448137?",
+      "revId": "28e33dab5d43a39c13209ca4afeaec2043afdd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "Verified on Skolas - functionality and stability",
       "revId": "8173df1392af6b9eb3e9baf637edc523200ae78d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea093623_d9b31f1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2023-01-25T02:17:38Z",
+      "side": 1,
+      "message": "Verified functionality and stability on skolas since couple of weeks",
+      "revId": "8173df1392af6b9eb3e9baf637edc523200ae78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

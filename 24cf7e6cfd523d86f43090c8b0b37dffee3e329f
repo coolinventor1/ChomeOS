@@ -16,6 +16,24 @@
       "message": "Not that I mind, but I am not sure if it makes sense to push anything into chromeos-4.4 nowadays. AFAIK there are no platforms left using it.",
       "revId": "24cf7e6cfd523d86f43090c8b0b37dffee3e329f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c00794_994e3fc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2023-01-25T16:17:55Z",
+      "side": 1,
+      "message": "Ah yes I see, thank you! I\u0027ll abandon this CL.",
+      "parentUuid": "e017789d_6f52d124",
+      "revId": "24cf7e6cfd523d86f43090c8b0b37dffee3e329f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

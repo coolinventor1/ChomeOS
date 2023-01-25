@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95b5735_6d669060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-01-25T10:28:26Z",
+      "side": 1,
+      "message": "just nits; otherwise looks good to me",
+      "revId": "4adfa0ea75fa953a1725976394b39d95b48a1a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0facd4b4_9f9824ca",
+        "filename": "tools/kcam/vcam-test/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1989,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-01-25T10:28:26Z",
+      "side": 1,
+      "message": "compound -\u003e add?\n\nor test ADD buffer? if you want to match it with the function name",
+      "revId": "4adfa0ea75fa953a1725976394b39d95b48a1a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c700e7c2_697af808",
+        "filename": "tools/kcam/vcam-test/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2079,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-01-25T10:28:26Z",
+      "side": 1,
+      "message": "maybe not intentional?",
+      "revId": "4adfa0ea75fa953a1725976394b39d95b48a1a9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

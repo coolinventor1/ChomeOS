@@ -1270,7 +1270,7 @@ static int test_add_valid_rw_operations(struct libkc *cam,
 				rw->type	= CAM_READ_INSTRUCTION;
 				rw->rd.reg	= 42;
 				rw->rd.size	= READ_BUFFER_SIZE;
-				rw->rd.buf_id	= CAM_RW_INSTRUCTION_NO_BUFFER;
+				rw->rd.dbuf	= CAM_RW_INSTRUCTION_NO_BUFFER;
 				rw->rd.ptr	= (uint64_t)read_buffer;
 			}
 			continue;
@@ -1287,7 +1287,7 @@ static int test_add_valid_rw_operations(struct libkc *cam,
 				rw->type	= CAM_WRITE_INSTRUCTION;
 				rw->wr.reg	= 42;
 				rw->wr.size	= sizeof(write_buffer);
-				rw->wr.buf_id	= CAM_RW_INSTRUCTION_NO_BUFFER;
+				rw->wr.dbuf	= CAM_RW_INSTRUCTION_NO_BUFFER;
 				rw->wr.ptr	= (uint64_t)write_buffer;
 			}
 			continue;

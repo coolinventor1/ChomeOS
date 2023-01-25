@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77ac30f_5bd99341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-01-25T21:33:37Z",
+      "side": 1,
+      "message": "Vishwanatha, please set Verified+1 to indicate that you\u0027ve tested and confirmed this change.",
+      "revId": "dd887083ea457ffb5a9afbefce6b646b486eed47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

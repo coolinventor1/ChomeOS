@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b81b06_2f9c7c27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414348
+      },
+      "writtenOn": "2023-01-26T00:33:08Z",
+      "side": 1,
+      "message": "Missed `CONFIG_SHADOW_CALL_STACK\u003dy` which was also removed as part of `make savedevconfig` and `menuconfig`.  Now there should be zero functional changes.  Let\u0027s see if dry run passes.",
+      "revId": "4df556e36437b5cd4a7f5943e628dc3e590d8b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

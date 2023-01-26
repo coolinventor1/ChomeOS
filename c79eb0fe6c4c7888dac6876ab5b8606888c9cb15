@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e4313e_f886273e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414348
+      },
+      "writtenOn": "2023-01-26T19:09:12Z",
+      "side": 1,
+      "message": "CC kimjae@ (Shieriff on-call) who permission to chump this CL.  Filed http://b/266833878 as follow-up for non-related CQ failures (Failed to initialize UI Automator).",
+      "revId": "c79eb0fe6c4c7888dac6876ab5b8606888c9cb15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

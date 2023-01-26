@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ab71577_83913b72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2023-01-26T08:44:08Z",
+      "side": 1,
+      "message": "because RX filter is not applied correctly the setup of RX filter would not be the expectation from the point of view of the upper layer (mac80211 or higher) so sometime the random disconnect issue would happen from time to time I guess.",
+      "parentUuid": "0e961ade_fa250f8b",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cf8675e_2f0db78d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -210,6 +234,24 @@
       "side": 1,
       "message": "Can you please add that dependency in the commit message (see: https://chromium.googlesource.com/chromiumos/docs/+/master/contributing.md#cq-depend)?\n\nIf a driver change requires an updated firmware, the dependency should be made formal and clear through the tooling available.",
       "parentUuid": "3aa02a81_4cca907d",
+      "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f352e7_6a2ea96c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2023-01-26T08:44:08Z",
+      "side": 1,
+      "message": "ok, I would take a look the link and add the dependency in the commit message.",
+      "parentUuid": "cfa2f2d9_b643ca09",
       "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

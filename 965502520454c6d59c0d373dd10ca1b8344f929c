@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926732e4_6b579ee0",
+        "filename": "kernel/time/timekeeping.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1543862
+      },
+      "writtenOn": "2023-01-26T04:14:14Z",
+      "side": 1,
+      "message": "The variable is not needed and the build failed due to that. Removed it.",
+      "revId": "965502520454c6d59c0d373dd10ca1b8344f929c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

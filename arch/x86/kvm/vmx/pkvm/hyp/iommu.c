@@ -412,7 +412,7 @@ static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 	struct pkvm_pgtable_cap cap;
 	struct shadow_pgt_sync_data *spgt_data = sdata->arg;
 	bool updated = false;
-	u8 aw;
+	u8 tt, aw;
 	u16 bdf;
 	int ret;
 
@@ -435,18 +435,20 @@ static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 				}
 			}
 
-			switch (context_lm_get_tt(guest_ce)) {
+			tt = context_lm_get_tt(guest_ce);
+			switch (tt) {
 			case CONTEXT_TT_MULTI_LEVEL:
 			case CONTEXT_TT_DEV_IOTLB:
-				cap.level = 4;	// TODO
-				cap.allowed_pgsz = pkvm_hyp->mmu_cap.allowed_pgsz;
-				pkvm_setup_ptdev_vpgt(ptdev, context_lm_get_slptr(guest_ce),
-						      &viommu_mm_ops, &mmu_ops, &cap);
-
-				pkvm_setup_ptdev_did(ptdev, context_lm_get_did(guest_ce));
-
-				if (iommu_audit_did(iommu, ptdev->did, ptdev->shadow_vm_handle))
+				aw = context_lm_get_aw(guest_ce);
+				if (aw != 1 && aw != 2 && aw != 3) {
+					pkvm_err("pkvm: unsupported address width %u\n", aw);
 					goto out;
+				}
+				cap.level = (aw == 1) ? 3 :
+					    (aw == 2) ? 4 : 5;
+				cap.allowed_pgsz = pkvm_hyp->ept_cap.allowed_pgsz;
+				pkvm_setup_ptdev_vpgt(ptdev, context_lm_get_slptr(guest_ce),
+						      &viommu_mm_ops, &ept_ops, &cap);
 
 				if (!ptdev_attached_to_vm(ptdev)) {
 					ptdev->pgt = pkvm_ptdev_get_shadow_pgt(ptdev->vpgt.root_pa);
@@ -466,12 +468,22 @@ static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 					if (ret)
 						pkvm_err("pkvm: failed to sync shadow pgt for bdf=%04x\n", bdf);
 				}
+
 				break;
 			case CONTEXT_TT_PASS_THROUGH:
 				break;
 			default:
+				pkvm_err("pkvm: unsupported translation type %u\n", tt);
 				goto out;
 			}
+
+			pkvm_setup_ptdev_did(ptdev, context_lm_get_did(guest_ce));
+
+			if (iommu_audit_did(iommu, ptdev->did, ptdev->shadow_vm_handle))
+				return false;
+
+			if (!is_pgt_ops_ept(ptdev->pgt))
+				return false;
 
 			tmp = *guest_ce;
 
@@ -481,7 +493,8 @@ static bool sync_shadow_context_entry(struct pgt_sync_data *sdata)
 			 */
 			context_lm_set_tt(&tmp, CONTEXT_TT_MULTI_LEVEL);
 			context_lm_set_slptr(&tmp, ptdev->pgt->root_pa);
-			aw = (ptdev->pgt->level == 4) ? 2 : 3;	// TODO?
+			aw = (ptdev->pgt->level == 3) ? 1 :
+			     (ptdev->pgt->level == 4) ? 2 : 3;
 			context_lm_set_aw(&tmp, aw);
 		}
 	}

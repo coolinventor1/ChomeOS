@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8645eb8_53f25eae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2023-01-26T20:32:53Z",
+      "side": 1,
+      "message": "It\u0027s hard to judge the severity of a disconnect without understanding the recovery mode.  Do you have information regarding that?  If the driver and firmware recover quickly and userspace correctly reconnects, it\u0027s different from a situation in which no recovery is possible without a reboot.",
+      "parentUuid": "5ab71577_83913b72",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cf8675e_2f0db78d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

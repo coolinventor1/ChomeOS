@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e0e5a0_72b5679f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2023-01-27T16:55:53Z",
+      "side": 1,
+      "message": "Also I forgot to mention that keeping this as a BACKPORT should make it easier to cherry-pick back to older kernels (not sure how far back we need to go for mtk devices)",
+      "parentUuid": "51161e29_070fdbe9",
+      "revId": "e7836ff9584f044f0d696345a21167ce8c4a69c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bc6efa42_4da40030",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-01-27T16:03:00Z",
       "side": 1,
       "message": "I think this can also be removed. Responded to the upstream lists.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "e7836ff9584f044f0d696345a21167ce8c4a69c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e12856e_b2ca2e39",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2023-01-27T16:55:53Z",
+      "side": 1,
+      "message": "https://patchwork.freedesktop.org/series/113438/",
+      "parentUuid": "f2dc4b59_49ca299f",
       "range": {
         "startLine": 13,
         "startChar": 0,

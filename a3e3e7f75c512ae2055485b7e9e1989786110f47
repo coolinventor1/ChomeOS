@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb70db3c_4f25c08c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2023-01-27T09:15:31Z",
+      "side": 1,
+      "message": "Sorry for the given wrong direction with that was disconnection issue.\nI discussed this with the related colleagues and they said that the issue Lenovo was concerned about was not relevant to the disconnection, and instead, if the RX filter has inconsistent setups would probably cause an FW fatal error (with a low possibility but that indeed happened in manufacturing stage) that requires chip reset or reboot to recover the error.",
+      "parentUuid": "a8645eb8_53f25eae",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "a3e3e7f75c512ae2055485b7e9e1989786110f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cf8675e_2f0db78d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

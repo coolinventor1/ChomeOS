@@ -24,4 +24,9 @@ int intel_pxp_tee_stream_message(struct intel_pxp *pxp,
 int intel_pxp_tee_ioctl_io_message(struct intel_pxp *pxp,
 				   struct prelim_drm_i915_pxp_tee_io_message_params *params);
 
+int intel_pxp_tee_io_message(struct intel_pxp *pxp,
+			     void *msg_in, u32 msg_in_size,
+			     void *msg_out, u32 msg_out_max_size,
+			     u32 *msg_out_rcv_size);
+
 #endif /* __INTEL_PXP_TEE_H__ */

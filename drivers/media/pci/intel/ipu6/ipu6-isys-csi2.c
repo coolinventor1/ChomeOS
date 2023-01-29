@@ -577,6 +577,12 @@ int ipu_isys_csi2_set_stream(struct v4l2_subdev *sd,
 			return ret;
 		}
 	} else if (ipu_ver == IPU_VER_6EP_MTL) {
+		if (!isys->phy_termcal_val && port != 4)
+			writel(((nlanes - 1) <<
+				PPI_INTF_CONFIG_NOF_ENABLED_DATALANES_SHIFT) |
+			       (0 << PPI_INTF_CONFIG_RX_AUTO_CLKGATING_SHIFT),
+			       isys->pdata->base + CSI2_PORT_E_PPI2CSI_PPI_INF);
+
 		/* Enable DWC DPHY power */
 		ret = ipu6_csi2_dwc_phy_power_set(isys, cfg, true);
 		if (ret) {

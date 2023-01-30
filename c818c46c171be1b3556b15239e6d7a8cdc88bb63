@@ -135,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a91815_5d1507ce",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-30T10:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8410dd58_458d10d7",
+      "range": {
+        "startLine": 971,
+        "startChar": 5,
+        "endLine": 973,
+        "endChar": 51
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27329226_7b7fb256",
@@ -323,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c232d5_01a4b216",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-30T10:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e67fe49a_5658e064",
+      "range": {
+        "startLine": 2077,
+        "startChar": 32,
+        "endLine": 2077,
+        "endChar": 33
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "638e12e8_4b456332",
@@ -384,6 +432,30 @@
       "side": 1,
       "message": "I personally think it\u0027s still better to define a constant. Just like you declared `VPRIME_RETRY_CNT`, I it makes the code more readable.",
       "parentUuid": "afe58cb3_a5b1dd08",
+      "range": {
+        "startLine": 2083,
+        "startChar": 11,
+        "endLine": 2083,
+        "endChar": 12
+      },
+      "revId": "c818c46c171be1b3556b15239e6d7a8cdc88bb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41874516_d06d226a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-30T10:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "004f4e1d_8b645746",
       "range": {
         "startLine": 2083,
         "startChar": 11,

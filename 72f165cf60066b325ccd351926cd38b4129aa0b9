@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f49c2d_6474eee0",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-30T10:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2277ab89_39f43611",
+      "range": {
+        "startLine": 1894,
+        "startChar": 12,
+        "endLine": 1894,
+        "endChar": 29
+      },
+      "revId": "72f165cf60066b325ccd351926cd38b4129aa0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12b1ead6_15f34ced",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6543a5_c7dbfe53",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-30T10:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12b1ead6_15f34ced",
+      "range": {
+        "startLine": 2053,
+        "startChar": 14,
+        "endLine": 2053,
+        "endChar": 17
+      },
+      "revId": "72f165cf60066b325ccd351926cd38b4129aa0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a492f87_1bfa17e7",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-01-05T08:41:14Z",
       "side": 1,
       "message": "please remove this line",
+      "revId": "72f165cf60066b325ccd351926cd38b4129aa0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8612ccd9_28f7c250",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2056,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-01-30T10:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a492f87_1bfa17e7",
       "revId": "72f165cf60066b325ccd351926cd38b4129aa0b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

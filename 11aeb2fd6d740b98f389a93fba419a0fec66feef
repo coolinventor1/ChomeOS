@@ -50,6 +50,23 @@
       "message": "@Rajat and @Alex please help to review this. If any other people requires to review this change please add them. We need to get this merge asap due to our internal work on RFIM. Thanks.",
       "revId": "11aeb2fd6d740b98f389a93fba419a0fec66feef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0d9ca8_e681eb87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386300
+      },
+      "writtenOn": "2023-01-30T05:24:17Z",
+      "side": 1,
+      "message": "Ping for Google review and provide +2 to take it forward for merge. Thanks.",
+      "revId": "11aeb2fd6d740b98f389a93fba419a0fec66feef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

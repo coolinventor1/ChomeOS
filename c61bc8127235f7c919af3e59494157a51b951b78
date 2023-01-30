@@ -16,6 +16,23 @@
       "message": "comment#28 is base on the factory image to manually import this CL for test,the result is pass",
       "revId": "c61bc8127235f7c919af3e59494157a51b951b78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50aae3c_59d40aa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2023-01-30T01:42:17Z",
+      "side": 1,
+      "message": "Hi Knox \u0026\u0026 Hsin,\n\nNeed your help to review+2",
+      "revId": "c61bc8127235f7c919af3e59494157a51b951b78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

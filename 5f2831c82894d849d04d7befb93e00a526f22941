@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b44071_59490dc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-01-31T18:19:36Z",
+      "side": 1,
+      "message": "Fix is part of relation chain:\n12dc8cc8ff54 UPSTREAM: drm/i915/mtl: Add missing steering table terminators (https://chromium-review.googlesource.com/#/c/4170865",
+      "revId": "5f2831c82894d849d04d7befb93e00a526f22941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

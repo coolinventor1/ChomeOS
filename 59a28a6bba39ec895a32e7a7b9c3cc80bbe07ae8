@@ -70,6 +70,24 @@
       "parentUuid": "100d96af_627ea401",
       "revId": "59a28a6bba39ec895a32e7a7b9c3cc80bbe07ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4629991d_b4dcb4ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1563807
+      },
+      "writtenOn": "2023-01-31T12:19:16Z",
+      "side": 1,
+      "message": "Deepak, any updates on upstreaming this path? We won\u0027t be able to switch to v6.1 on Skyrim without this.",
+      "parentUuid": "5b8dea03_17887461",
+      "revId": "59a28a6bba39ec895a32e7a7b9c3cc80bbe07ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

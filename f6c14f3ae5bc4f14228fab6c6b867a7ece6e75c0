@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9b5ce2_04ed3e5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-01-31T09:35:03Z",
+      "side": 1,
+      "message": "This patchset was re-uploaded from CL:4203228. Allen cannot make change to the this series after some rebases.\n\nThe depending dts change is actually needed after I replace the FROMLIST it6505 patches with FROMGIT ones. I somehow didn\u0027t test that before landing them. I\u0027ll create a fix for this.",
+      "revId": "f6c14f3ae5bc4f14228fab6c6b867a7ece6e75c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

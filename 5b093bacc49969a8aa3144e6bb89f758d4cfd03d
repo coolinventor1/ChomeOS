@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d60f93f_32d7c0ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-01-31T17:52:45Z",
+      "side": 1,
+      "message": "One minor suggestion. I think having patchset 1 with v3, and patchset 2 with v4 will show the update from v3 to v4 more clearly. Otherwise, it\u0027s hard to see what changed from v3 to v4.",
+      "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

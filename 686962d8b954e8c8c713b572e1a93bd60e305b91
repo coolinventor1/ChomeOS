@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af94365c_ac75e855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-01-31T18:35:01Z",
+      "side": 1,
+      "message": "Please cherry-pick the fix identified by the bot:\n\n58fc14e14d28 drm/i915/gt: Cover rest of SVG unit MCR registers",
+      "revId": "686962d8b954e8c8c713b572e1a93bd60e305b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

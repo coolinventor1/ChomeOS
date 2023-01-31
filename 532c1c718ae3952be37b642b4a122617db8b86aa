@@ -16,6 +16,29 @@
       "message": "Fix is part of the chain:\n\n642c6a142a7d UPSTREAM: drm/i915: Use graphics ver, rel info for media on old platforms (https://chromium-review.googlesource.com/#/c/4170787)",
       "revId": "532c1c718ae3952be37b642b4a122617db8b86aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833f7170_cf00e85f",
+        "filename": "drivers/gpu/drm/i915/gt/intel_gt_regs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-01-31T21:57:46Z",
+      "side": 1,
+      "message": "This #define is not part of the upstream patch. Should it be removed? If not, where did it come from?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "532c1c718ae3952be37b642b4a122617db8b86aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

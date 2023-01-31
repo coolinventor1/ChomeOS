@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8451b336_d718473b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-01-31T18:35:20Z",
+      "side": 1,
+      "message": "Fix already in chain:\n\n28e533ebb625 UPSTREAM: drm/i915/gt: Manage uncore-\u003elock while waiting on MCR register (https://chromium-review.googlesource.com/#/c/4170981)",
+      "revId": "1750d42229446200acdf25e1530a6ec9a332c34e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ae7af6_12aa44c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-01-31T21:35:55Z",
+      "side": 1,
+      "message": "Fixes are part of the relation chain:\n\n48ecb0d3f823 UPSTREAM: drm/i915/psr: Remove inappropriate DSC slice alignment warning (https://chromium-review.googlesource.com/#/c/4170880)\n                e9c5ffeab781 UPSTREAM: drm/i915/mtl: Fix PSR2_MAN_TRK_CTL bit getter functions for MTL (https://chromium-review.googlesource.com/#/c/4170869)",
+      "revId": "cdb86babc7b1a741f3994b6112291b7ef3ddd6f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

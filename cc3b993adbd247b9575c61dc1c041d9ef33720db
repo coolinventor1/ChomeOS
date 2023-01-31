@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c4acb3f_48485343",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-01-31T17:51:03Z",
+      "side": 1,
+      "message": "Also, please add the specific bug for the crash here as well.",
+      "revId": "cc3b993adbd247b9575c61dc1c041d9ef33720db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e739ed_ca23e0ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-01-31T17:51:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we use different bug for upstreaming this fix?\n\nDid we already have one for the purpose?",
+      "revId": "cc3b993adbd247b9575c61dc1c041d9ef33720db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1608,6 +1608,31 @@ intel_engine_coredump_add_vma(struct intel_engine_coredump *ee,
 			 "WA context", compress);
 }
 
+static void context_dump_all_requests(struct intel_context *ce)
+{
+	struct intel_context *parent = intel_context_to_parent(ce);
+	struct i915_request *rq;
+	unsigned long flags;
+
+	GEM_BUG_ON(!intel_engine_uses_guc(ce->engine));
+
+	drm_info(&ce->engine->gt->i915->drm, "%s:%d> [%s] Searching on 0x%04X\n",
+		 __func__, __LINE__, ce->engine->name, ce->guc_id.id);
+
+	spin_lock_irqsave(&parent->guc_state.lock, flags);
+	list_for_each_entry_reverse(rq, &parent->guc_state.requests,
+				    sched.link) {
+		if (rq->context != ce)
+			continue;
+		drm_info(&ce->engine->gt->i915->drm, "%s:%d> [%s]   testing %lld:%lld - %s, %s\n",
+			 __func__, __LINE__, ce->engine->name,
+			 rq->fence.context, rq->fence.seqno,
+			 i915_request_started(rq) ? "started" : "waiting",
+			 i915_request_completed(rq) ? "completed" : "pending");
+	}
+	spin_unlock_irqrestore(&parent->guc_state.lock, flags);
+}
+
 static struct intel_engine_coredump *
 capture_engine(struct intel_engine_cs *engine,
 	       struct i915_vma_compress *compress,
@@ -1626,6 +1651,7 @@ capture_engine(struct intel_engine_cs *engine,
 	ce = intel_engine_get_hung_context(engine);
 	if (ce) {
 		intel_engine_clear_hung_context(engine);
+		context_dump_all_requests(ce);
 		/* This will reference count the request (if found) */
 		rq = intel_context_find_active_request(ce);
 		if (rq && !i915_request_started(rq))

@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6105b6e_2cf46fa9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-01T17:16:34Z",
+      "side": 1,
+      "message": "Thank you Yunfei. Yes, I understand why this patch is here together. \n\nI am just suggesting to add that bug info here as well for reference.",
+      "parentUuid": "88257686_f0d1d169",
+      "revId": "cc3b993adbd247b9575c61dc1c041d9ef33720db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86e739ed_ca23e0ff",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1

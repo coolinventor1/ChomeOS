@@ -16,6 +16,24 @@
       "message": "I will follow up with MTK and figure out why this is still chromium",
       "revId": "18a3933af7eefda877bd653e47738993cc4309b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75dbcc20_31c74e90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2023-02-01T03:56:03Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "0c6c0993_42378ae7",
+      "revId": "18a3933af7eefda877bd653e47738993cc4309b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

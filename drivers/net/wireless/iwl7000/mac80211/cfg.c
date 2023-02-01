@@ -4963,7 +4963,7 @@ ieeee80211_obss_color_collision_notify(struct ieee80211_vif *vif,
 	if (sdata->vif.bss_conf.color_change_active || sdata->vif.bss_conf.csa_active)
 		return;
 
-#if CFG80211_VERSION >= KERNEL_VERSION(5,19,0)
+#if CFG80211_VERSION >= KERNEL_VERSION(5, 19, 0) && CFG80211_VERSION < KERNEL_VERSION(6, 1, 0)
 	cfg80211_obss_color_collision_notify(sdata->dev, color_bitmap, gfp);
 #else
 	cfg80211_obss_color_collision_notify(sdata->dev, color_bitmap);

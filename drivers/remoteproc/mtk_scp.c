@@ -928,6 +928,7 @@ static void scp_remove_rpmsg_subdev(struct mtk_scp *scp)
 	}
 }
 
+#if 0
 static int scp_core_subdev_start(struct rproc_subdev *subdev)
 {
 	struct scp_subdev_core *subdev_core = to_subdev_core(subdev);
@@ -966,6 +967,7 @@ static int scp_core_subdev_register(struct mtk_scp *scp)
 
 	return 0;
 }
+#endif
 
 static void scp_core_subdev_unregister(struct mtk_scp *scp)
 {
@@ -976,14 +978,16 @@ static void scp_core_subdev_unregister(struct mtk_scp *scp)
 	}
 }
 
-static int scp_probe(struct platform_device *pdev)
+static int scp_rproc_init(struct platform_device *pdev,
+			  const struct mtk_scp_of_data *of_data,
+			  struct mtk_scp_of_regs *of_regs)
 {
+	const char *fw_name = "scp.img";
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
+	struct resource *res;
 	struct mtk_scp *scp;
 	struct rproc *rproc;
-	struct resource *res;
-	const char *fw_name = "scp.img";
 	int ret, i;
 
 	ret = rproc_of_parse_firmware(dev, 0, &fw_name);
@@ -997,8 +1001,13 @@ static int scp_probe(struct platform_device *pdev)
 	scp = (struct mtk_scp *)rproc->priv;
 	scp->rproc = rproc;
 	scp->dev = dev;
-	scp->data = of_device_get_match_data(dev);
+	scp->data = of_data;
 	platform_set_drvdata(pdev, scp);
+
+	scp->reg_base = of_regs->reg_base;
+	scp->l1tcm_base = of_regs->l1tcm_base;
+	scp->l1tcm_size = of_regs->l1tcm_size;
+	scp->l1tcm_phys = of_regs->l1tcm_phys;
 
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "sram");
 	scp->sram_base = devm_ioremap_resource(dev, res);
@@ -1009,19 +1018,7 @@ static int scp_probe(struct platform_device *pdev)
 	scp->sram_size = resource_size(res);
 	scp->sram_phys = res->start;
 
-	/* l1tcm is an optional memory region */
-	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "l1tcm");
-	scp->l1tcm_base = devm_ioremap_resource(dev, res);
-	if (IS_ERR(scp->l1tcm_base)) {
-		ret = PTR_ERR(scp->l1tcm_base);
-		if (ret != -EINVAL) {
-			return dev_err_probe(dev, ret, "Failed to map l1tcm memory\n");
-		}
-	} else {
-		scp->l1tcm_size = resource_size(res);
-		scp->l1tcm_phys = res->start;
-	}
-
+#if 0
 	if (of_device_is_compatible(np, "mediatek,mt8195-scp-core")) {
 		struct device_node *pnp;
 		struct platform_device *scp_pdev;
@@ -1036,15 +1033,8 @@ static int scp_probe(struct platform_device *pdev)
 			return dev_err_probe(dev, -ENODEV, "Failed to get scp core 0 pdev\n");
 
 		scp->main_scp = platform_get_drvdata(scp_pdev);
-		scp->reg_base = scp->main_scp->reg_base;
-	} else {
-		res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "cfg");
-		scp->reg_base = devm_ioremap_resource(dev, res);
-
-		if (IS_ERR(scp->reg_base))
-			return dev_err_probe(dev, PTR_ERR(scp->reg_base),
-					     "Failed to parse and map cfg memory\n");
 	}
+#endif
 
 	ret = scp->data->scp_clk_get(scp);
 	if (ret)
@@ -1070,6 +1060,7 @@ static int scp_probe(struct platform_device *pdev)
 
 	scp_add_rpmsg_subdev(scp);
 
+	dev_err(dev, "platform_get_irq %d\n", platform_get_irq(pdev, 0));
 	ret = devm_request_threaded_irq(dev, platform_get_irq(pdev, 0), NULL,
 					scp_irq_handler, IRQF_ONESHOT,
 					pdev->name, scp);
@@ -1079,6 +1070,7 @@ static int scp_probe(struct platform_device *pdev)
 		goto remove_subdev;
 	}
 
+#if 0
 	if (of_device_is_compatible(np, "mediatek,mt8195-scp-core")) {
 		ret = scp_core_subdev_register(scp);
 		if (ret) {
@@ -1095,6 +1087,7 @@ static int scp_probe(struct platform_device *pdev)
 			goto remove_subdev;
 		}
 	}
+#endif
 
 	ret = rproc_add(rproc);
 	if (ret)
@@ -1111,6 +1104,41 @@ release_dev_mem:
 	for (i = 0; i < SCP_IPI_MAX; i++)
 		mutex_destroy(&scp->ipi_desc[i].lock);
 	mutex_destroy(&scp->send_lock);
+
+	return ret;
+}
+
+static int scp_probe(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	/* struct device_node *np = dev->of_node; */
+	/* struct mtk_scp *scp; */
+	/* struct rproc *rproc; */
+	struct resource *res;
+	/* int ret, i; */
+	int ret;
+	struct mtk_scp_of_regs scp_regs;
+
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "cfg");
+	scp_regs.reg_base = devm_ioremap_resource(dev, res);
+	if (IS_ERR(scp_regs.reg_base))
+		return dev_err_probe(dev, PTR_ERR(scp_regs.reg_base),
+				     "Failed to parse and map cfg memory\n");
+
+	/* l1tcm is an optional memory region */
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "l1tcm");
+	scp_regs.l1tcm_base = devm_ioremap_resource(dev, res);
+	if (IS_ERR(scp_regs.l1tcm_base)) {
+		ret = PTR_ERR(scp_regs.l1tcm_base);
+		if (ret != -EINVAL) {
+			return dev_err_probe(dev, ret, "Failed to map l1tcm memory\n");
+		}
+	} else {
+		scp_regs.l1tcm_size = resource_size(res);
+		scp_regs.l1tcm_phys = res->start;
+	}
+
+	ret = scp_rproc_init(pdev, of_device_get_match_data(dev), &scp_regs);
 
 	return ret;
 }

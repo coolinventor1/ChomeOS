@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b6bfdb_19df7ca4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307440
+      },
+      "writtenOn": "2023-02-01T16:56:15Z",
+      "side": 1,
+      "message": "drivers/gpu/drm/i915/intel_pm.c  \n\nhandled here\n\nBACKPORT: drm/i915/gt: Always use MCR functions on multicast registers\n\n@@ -4325,22 +4327,22 @@ static void gen8_set_l3sqc_credits(struct drm_i915_private *dev_priv,\n \tu32 val;\n \n \t/* WaTempDisableDOPClkGating:bdw */\n-\tmisccpctl \u003d intel_uncore_read(\u0026dev_priv-\u003euncore, GEN8_MISCCPCTL);\n-\tintel_uncore_write(\u0026dev_priv-\u003euncore, GEN8_MISCCPCTL, misccpctl \u0026 ~GEN8_DOP_CLOCK_GATE_ENABLE);\n+\tmisccpctl \u003d intel_gt_mcr_multicast_rmw(to_gt(dev_priv), GEN8_MISCCPCTL,\n+\t\t\t\t\t       GEN8_DOP_CLOCK_GATE_ENABLE, 0);",
+      "revId": "4db20faf53b7695e0ca9e4230431665d001f77a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

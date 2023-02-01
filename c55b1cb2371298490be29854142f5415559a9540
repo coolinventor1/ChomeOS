@@ -16,6 +16,24 @@
       "message": "Please backport the fix: f74354670fc6 drm/i915: fix clear mask in GEN7_MISCCPCTL update",
       "revId": "c55b1cb2371298490be29854142f5415559a9540",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c877d48_1bb74c97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307440
+      },
+      "writtenOn": "2023-02-01T16:09:31Z",
+      "side": 1,
+      "message": "Thanks Drew\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003df74354670fc6dfc2ac3fcf2ec2c4e5ae9155433c\n\nI will add the patch only for drivers/gpu/drm/i915/i915_irq.c \n\nbecause drivers/gpu/drm/i915/intel_pm.c  already handled in below patch. Also i will add to top of all patches to simplify backport\n\nBACKPORT: drm/i915/gt: Always use MCR functions on multicast registers\n\n@@ -4325,22 +4327,22 @@ static void gen8_set_l3sqc_credits(struct drm_i915_private *dev_priv,\n \tu32 val;\n \n \t/* WaTempDisableDOPClkGating:bdw */\n-\tmisccpctl \u003d intel_uncore_read(\u0026dev_priv-\u003euncore, GEN8_MISCCPCTL);\n-\tintel_uncore_write(\u0026dev_priv-\u003euncore, GEN8_MISCCPCTL, misccpctl \u0026 ~GEN8_DOP_CLOCK_GATE_ENABLE);\n+\tmisccpctl \u003d intel_gt_mcr_multicast_rmw(to_gt(dev_priv), GEN8_MISCCPCTL,\n+\t\t\t\t\t       GEN8_DOP_CLOCK_GATE_ENABLE, 0);",
+      "parentUuid": "809d45dc_413ea651",
+      "revId": "c55b1cb2371298490be29854142f5415559a9540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

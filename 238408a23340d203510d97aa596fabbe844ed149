@@ -16,6 +16,24 @@
       "message": "this looks like a backport because we are missing https://lore.kernel.org/all/20210928103516.8066-1-peter.ujfalusi@linux.intel.com/",
       "revId": "238408a23340d203510d97aa596fabbe844ed149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "171ea35f_fe113f1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228204
+      },
+      "writtenOn": "2023-02-01T03:54:46Z",
+      "side": 1,
+      "message": "we have a CHROMIUM version in v5.10 and it was complicated to revert that land this. will give 1 more shot !",
+      "parentUuid": "e3795118_423d7699",
+      "revId": "238408a23340d203510d97aa596fabbe844ed149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

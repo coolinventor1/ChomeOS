@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3323ca0_c81fe81d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-02-01T04:33:53Z",
+      "side": 1,
+      "message": "because of mismatch in between INTEL_INFO(i915 ) and RUNTIME_INFO(i915) va",
+      "revId": "6ceeafc85ae89bfddd70699aa0efecb0d17d938f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

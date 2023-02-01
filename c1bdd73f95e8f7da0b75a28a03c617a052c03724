@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28361a0_2c445f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 97
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384774
+      },
+      "writtenOn": "2023-02-01T08:01:46Z",
+      "side": 1,
+      "message": "#97 Cherry pick to 8188 branch (CL:4119831)",
+      "revId": "c1bdd73f95e8f7da0b75a28a03c617a052c03724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "fac2a13e_4d4e2c3a",
       "revId": "cb8bf4994b144a139e776d4d44743df1b5fd594a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88d7e18_6b9e20b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-02T16:37:44Z",
+      "side": 1,
+      "message": "BTW: please do not CQ+2 till final decision for using of this workaround.",
+      "parentUuid": "708af599_013f8ae8",
+      "revId": "cb8bf4994b144a139e776d4d44743df1b5fd594a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

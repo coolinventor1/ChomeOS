@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d643e0a9_f1c4f525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-02-02T07:02:27Z",
+      "side": 1,
+      "message": "This CL passed CQ but Gerrit failed to submit it due to timeout issue, so I\u0027ll submit them manually.",
+      "revId": "18c12ac4a7fb3895a54c5c57548ba5d75de7ab0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

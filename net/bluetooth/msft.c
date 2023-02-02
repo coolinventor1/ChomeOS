@@ -91,18 +91,64 @@ struct msft_ev_le_monitor_device {
 struct msft_monitor_advertisement_handle_data {
 	__u8  msft_handle;
 	__u16 mgmt_handle;
+	__s8 rssi_high;
+	__s8 rssi_low;
+	__u8 rssi_low_interval;
+	__u8 rssi_sampling_period;
+	__u8 cond_type;
 	struct list_head list;
 };
+
+struct msft_monitor_addr_filter_data {
+	__u8     active;
+	__u8     msft_handle;
+	__u16    mgmt_handle;
+	__s8     rssi_high;
+	__s8     rssi_low;
+	__u8     rssi_low_interval;
+	__u8     rssi_sampling_period;
+	__u8     addr_type;
+	bdaddr_t bdaddr;
+	struct list_head list;
+};
+
+#define MSFT_CMD_ADD_ADDRESS_FILTER	0x01
+#define MSFT_CMD_CANCEL_ADDRESS_FILTER	0x02
+struct addr_ctrl {
+	u8       addr_type;
+	bdaddr_t bdaddr;
+};
+
+struct msft_cmd_skb_cb {
+	u16 cmd;
+	union {
+		struct addr_ctrl addr_ctrl;
+	};
+};
+
+#define msft_cmd_cb(skb) ((struct msft_cmd_skb_cb *)((skb)->cb))
+
+struct msft_device_addr {
+	u8       addr_type;
+	bdaddr_t bdaddr;
+} __packed;
 
 struct msft_data {
 	__u64 features;
 	__u8  evt_prefix_len;
 	__u8  *evt_prefix;
 	struct list_head handle_map;
+	struct list_head address_filters;
 	__u8 resuming;
 	__u8 suspending;
 	__u8 active_scan;
 	__u8 filter_enabled;
+#ifdef NEW_MSFT_CMD_EXECUTION_POLICY
+	struct work_struct cmd_sync_work;
+	struct sk_buff_head cmd_q;
+#endif
+	struct mutex filter_lock;
+	struct hci_dev *hdev;
 };
 
 bool msft_monitor_supported(struct hci_dev *hdev)
@@ -158,6 +204,21 @@ failed:
 	return false;
 }
 
+static struct msft_monitor_addr_filter_data *msft_find_address_data
+			(struct hci_dev *hdev, u8 addr_type, bdaddr_t *addr)
+{
+	struct msft_monitor_addr_filter_data *entry;
+	struct msft_data *msft = hdev->msft_data;
+
+	list_for_each_entry(entry, &msft->address_filters, list) {
+		if (addr_type == entry->addr_type &&
+		    !bacmp(addr, &entry->bdaddr))
+			return entry;
+	}
+
+	return NULL;
+}
+
 /* is_mgmt = true matches the handle exposed to userspace via mgmt.
  * is_mgmt = false matches the handle used by the msft controller.
  * This function requires the caller holds hdev->lock
@@ -211,10 +272,12 @@ static int msft_monitor_device_del(struct hci_dev *hdev, __u16 mgmt_handle,
 
 static int msft_le_monitor_advertisement_cb(struct hci_dev *hdev, u16 opcode,
 					    struct adv_monitor *monitor,
-					    struct sk_buff *skb)
+					    struct sk_buff *skb,
+					    void *data)
 {
 	struct msft_rp_le_monitor_advertisement *rp;
 	struct msft_monitor_advertisement_handle_data *handle_data;
+	struct msft_cp_le_monitor_advertisement *cp = data;
 	struct msft_data *msft = hdev->msft_data;
 	int status = 0;
 
@@ -238,6 +301,11 @@ static int msft_le_monitor_advertisement_cb(struct hci_dev *hdev, u16 opcode,
 
 	handle_data->mgmt_handle = monitor->handle;
 	handle_data->msft_handle = rp->handle;
+	handle_data->rssi_high	 = cp->rssi_high;
+	handle_data->rssi_low	 = cp->rssi_low;
+	handle_data->rssi_low_interval	  = cp->rssi_low_interval;
+	handle_data->rssi_sampling_period = cp->rssi_sampling_period;
+	handle_data->cond_type	 = MSFT_MONITOR_ADVERTISEMENT_TYPE_PATTERN;
 	INIT_LIST_HEAD(&handle_data->list);
 	list_add(&handle_data->list, &msft->handle_map);
 
@@ -402,6 +470,7 @@ static int msft_add_monitor_sync(struct hci_dev *hdev,
 	ptrdiff_t offset = 0;
 	u8 pattern_count = 0;
 	struct sk_buff *skb;
+	int err;
 
 	if (!msft_monitor_pattern_valid(monitor))
 		return -EINVAL;
@@ -447,13 +516,19 @@ static int msft_add_monitor_sync(struct hci_dev *hdev,
 
 	skb = __hci_cmd_sync(hdev, hdev->msft_opcode, total_size, cp,
 			     HCI_CMD_TIMEOUT);
+
+	if (IS_ERR(skb)) {
+		kfree(cp);
+		if (!skb)
+			return -EIO;
+		return PTR_ERR(skb);
+	}
+
+	err = msft_le_monitor_advertisement_cb(hdev, hdev->msft_opcode,
+					       monitor, skb, cp);
 	kfree(cp);
 
-	if (IS_ERR(skb))
-		return PTR_ERR(skb);
-
-	return msft_le_monitor_advertisement_cb(hdev, hdev->msft_opcode,
-						monitor, skb);
+	return err;
 }
 
 /* This function requires the caller holds hci_req_sync_lock */
@@ -546,6 +621,7 @@ void msft_do_close(struct hci_dev *hdev)
 {
 	struct msft_data *msft = hdev->msft_data;
 	struct msft_monitor_advertisement_handle_data *handle_data, *tmp;
+	struct msft_monitor_addr_filter_data *address_filter, *n;
 	struct adv_monitor *monitor;
 
 	if (!msft)
@@ -567,6 +643,14 @@ void msft_do_close(struct hci_dev *hdev)
 		kfree(handle_data);
 	}
 
+	mutex_lock(&msft->filter_lock);
+	list_for_each_entry_safe(address_filter, n, &msft->address_filters,
+				 list) {
+		list_del(&address_filter->list);
+		kfree(address_filter);
+	}
+	mutex_unlock(&msft->filter_lock);
+
 	hci_dev_lock(hdev);
 
 	/* Clear any devices that are being monitored and notify device lost */
@@ -575,6 +659,229 @@ void msft_do_close(struct hci_dev *hdev)
 
 	hci_dev_unlock(hdev);
 }
+
+static void msft_cmd_add_address_filter(struct hci_dev *hdev,
+					struct sk_buff *skb)
+{
+	struct msft_monitor_addr_filter_data *address_filter = NULL;
+	u8 addr_type;
+	bdaddr_t *bda;
+	struct sk_buff *nskb;
+	struct msft_rp_le_monitor_advertisement *rp;
+	u8 remove = 1;
+	struct msft_data *msft = hdev->msft_data;
+
+	if (!msft) {
+		bt_dev_err(hdev, "%s: MSFT: msft data is freed", __func__);
+		return;
+	}
+
+	addr_type = msft_cmd_cb(skb)->addr_ctrl.addr_type;
+	bda       = &msft_cmd_cb(skb)->addr_ctrl.bdaddr;
+
+	mutex_lock(&msft->filter_lock);
+
+	address_filter = msft_find_address_data(hdev, addr_type, bda);
+	if (!address_filter) {
+		bt_dev_warn(hdev, "MSFT: No addr filter for adding (%pMR, %u)",
+			    bda, addr_type);
+		mutex_unlock(&msft->filter_lock);
+		return;
+	}
+
+	mutex_unlock(&msft->filter_lock);
+
+#ifdef NEW_MSFT_CMD_EXECUTION_POLICY
+	hci_req_sync_lock(hdev);
+#endif
+
+	nskb = __hci_cmd_sync(hdev, hdev->msft_opcode, skb->len, skb->data,
+			      HCI_CMD_TIMEOUT);
+	if (IS_ERR_OR_NULL(nskb)) {
+		if (!nskb)
+			nskb = ERR_PTR(-EIO);
+
+		bt_dev_err(hdev, "Failed to MSFT add address filter (%ld)",
+			   PTR_ERR(nskb));
+		nskb = NULL;
+		goto done;
+	}
+	if (nskb->len < sizeof(*rp)) {
+		bt_dev_err(hdev, "MSFT add address filter length mismatch");
+		goto done;
+	}
+
+	rp = (struct msft_rp_le_monitor_advertisement *)nskb->data;
+
+	if (rp->sub_opcode != MSFT_OP_LE_MONITOR_ADVERTISEMENT) {
+		remove = 1;
+		goto done;
+	}
+
+	if (rp->status) {
+		remove = 1;
+		goto done;
+	}
+
+	remove = 0;
+
+done:
+	mutex_lock(&msft->filter_lock);
+
+	address_filter = msft_find_address_data(hdev, addr_type, bda);
+	if (!address_filter) {
+		bt_dev_warn(hdev, "MSFT: Addr filter for (%pMR, %u) has been "
+			    "removed", bda, addr_type);
+		mutex_unlock(&msft->filter_lock);
+
+		kfree_skb(nskb);
+#ifdef NEW_MSFT_CMD_EXECUTION_POLICY
+		hci_req_sync_unlock(hdev);
+#endif
+		return;
+	}
+	if (remove) {
+		bt_dev_warn(hdev, "MSFT: Remove address (%pMR) filter", bda);
+		list_del(&address_filter->list);
+		kfree(address_filter);
+	} else {
+		address_filter->active = 1;
+		address_filter->msft_handle = rp->handle;
+		bt_dev_info(hdev, "%s: MSFT add device %pMR address filter %p",
+			    __func__, &address_filter->bdaddr, address_filter);
+	}
+
+	mutex_unlock(&msft->filter_lock);
+
+	kfree_skb(nskb);
+#ifdef NEW_MSFT_CMD_EXECUTION_POLICY
+	hci_req_sync_unlock(hdev);
+#endif
+	bt_dev_info(hdev, "MSFT: succeed to add address (%pMR) filter", bda);
+}
+
+static void msft_cmd_cancel_address_filter(struct hci_dev *hdev,
+					   struct sk_buff *skb)
+{
+	struct msft_monitor_addr_filter_data *address_filter = NULL;
+	u8 addr_type;
+	bdaddr_t *bda;
+	struct msft_cp_le_cancel_monitor_advertisement cp;
+	struct msft_data *msft = hdev->msft_data;
+	struct sk_buff *nskb;
+
+	if (!msft) {
+		bt_dev_err(hdev, "%s: MSFT: msft data is freed", __func__);
+		return;
+	}
+
+	addr_type = msft_cmd_cb(skb)->addr_ctrl.addr_type;
+	bda       = &msft_cmd_cb(skb)->addr_ctrl.bdaddr;
+
+	mutex_lock(&msft->filter_lock);
+
+	address_filter = msft_find_address_data(hdev, addr_type, bda);
+	if (!address_filter) {
+		bt_dev_warn(hdev, "MSFT: No addr filter for cancelling (%pMR)",
+			    bda);
+		mutex_unlock(&msft->filter_lock);
+		return;
+	}
+	list_del(&address_filter->list);
+
+	mutex_unlock(&msft->filter_lock);
+
+	if (!address_filter->active) {
+		bt_dev_warn(hdev, "MSFT: Address (%pMR) filter is not active",
+			    bda);
+		kfree(address_filter);
+		return;
+	}
+
+	cp.sub_opcode = MSFT_OP_LE_CANCEL_MONITOR_ADVERTISEMENT;
+	cp.handle = address_filter->msft_handle;
+
+#ifdef NEW_MSFT_CMD_EXECUTION_POLICY
+	hci_req_sync_lock(hdev);
+#endif
+
+	nskb = __hci_cmd_sync(hdev, hdev->msft_opcode, sizeof(cp), &cp,
+			      HCI_CMD_TIMEOUT);
+	if (IS_ERR_OR_NULL(nskb))
+		bt_dev_err(hdev, "MSFT: Failed to send the cmd of cancelling "
+				 "addr (%pMR) filter", bda);
+	else
+		kfree_skb(nskb);
+
+#ifdef NEW_MSFT_CMD_EXECUTION_POLICY
+	hci_req_sync_unlock(hdev);
+#endif
+	bt_dev_info(hdev, "%s: MSFT add device %pMR address filter %p",
+		    __func__, &address_filter->bdaddr, address_filter);
+
+	kfree(address_filter);
+
+	bt_dev_info(hdev, "MSFT: succeed to cancel address (%pMR) filter", bda);
+}
+
+#ifdef NEW_MSFT_CMD_EXECUTION_POLICY
+static void msft_cmd_sync_work(struct work_struct *work)
+{
+	struct sk_buff *skb;
+	struct msft_data *msft = container_of(work, struct msft_data,
+					      cmd_sync_work);
+	struct hci_dev *hdev = msft->hdev;
+
+	while ((skb = skb_dequeue(&msft->cmd_q))) {
+		switch (msft_cmd_cb(skb)->cmd) {
+		case MSFT_CMD_ADD_ADDRESS_FILTER:
+			msft_cmd_add_address_filter(hdev, skb);
+			break;
+		case MSFT_CMD_CANCEL_ADDRESS_FILTER:
+			msft_cmd_cancel_address_filter(hdev, skb);
+			break;
+		default:
+			bt_dev_warn(hdev, "MSFT: Unknown cmd %u of sync",
+				    msft_cmd_cb(skb)->cmd);
+			break;
+		}
+
+		kfree_skb(skb);
+	}
+}
+#else
+static int msft_add_address_filter_sync(struct hci_dev *hdev, void *data)
+{
+	msft_cmd_add_address_filter(hdev, data);
+
+	return 0;
+}
+
+static void msft_manipulate_addr_filter_complete(struct hci_dev *hdev,
+						 void *data,
+						 int err)
+{
+	struct sk_buff *skb = data;
+
+	kfree_skb(skb);
+}
+
+static int msft_add_address_filter(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	int err;
+
+	err = hci_cmd_sync_queue(hdev, msft_add_address_filter_sync, skb,
+				 msft_manipulate_addr_filter_complete);
+	return err;
+}
+
+static int msft_cancel_address_filter_sync(struct hci_dev *hdev, void *data)
+{
+	msft_cmd_cancel_address_filter(hdev, data);
+
+	return 0;
+}
+#endif
 
 void msft_register(struct hci_dev *hdev)
 {
@@ -589,7 +896,15 @@ void msft_register(struct hci_dev *hdev)
 	}
 
 	INIT_LIST_HEAD(&msft->handle_map);
+	INIT_LIST_HEAD(&msft->address_filters);
 	hdev->msft_data = msft;
+
+	msft->hdev = hdev;
+#ifdef NEW_MSFT_CMD_EXECUTION_POLICY
+	INIT_WORK(&msft->cmd_sync_work, msft_cmd_sync_work);
+	skb_queue_head_init(&msft->cmd_q);
+#endif
+	mutex_init(&msft->filter_lock);
 }
 
 void msft_unregister(struct hci_dev *hdev)
@@ -601,9 +916,15 @@ void msft_unregister(struct hci_dev *hdev)
 
 	bt_dev_dbg(hdev, "Unregister MSFT extension");
 
+#ifdef NEW_MSFT_CMD_EXECUTION_POLICY
+	cancel_work_sync(&msft->cmd_sync_work);
+#else
+	cancel_work_sync(&hdev->cmd_sync_work);
+#endif
 	hdev->msft_data = NULL;
 
 	kfree(msft->evt_prefix);
+	mutex_destroy(&msft->filter_lock);
 	kfree(msft);
 }
 
@@ -653,11 +974,45 @@ static void *msft_skb_pull(struct hci_dev *hdev, struct sk_buff *skb,
 	return data;
 }
 
+int msft_cancel_monitor_adv_by_addr(struct hci_dev *hdev, u8 addr_type,
+				bdaddr_t *bda)
+{
+	struct sk_buff *skb;
+#ifdef NEW_MSFT_CMD_EXECUTION_POLICY
+	struct msft_data *msft = hdev->msft_data;
+#endif
+	int err;
+
+	skb = alloc_skb(1, GFP_ATOMIC);
+	if (!skb) {
+		bt_dev_err(hdev, "MSFT: No mem for cancel addr (%pMR) filter",
+			   bda);
+		return -ENOMEM;
+	}
+	msft_cmd_cb(skb)->cmd = MSFT_CMD_CANCEL_ADDRESS_FILTER;
+	msft_cmd_cb(skb)->addr_ctrl.addr_type = addr_type;
+	bacpy(&msft_cmd_cb(skb)->addr_ctrl.bdaddr, bda);
+
+#ifdef NEW_MSFT_CMD_EXECUTION_POLICY
+	skb_queue_tail(&msft->cmd_q, skb);
+	queue_work(hdev->req_workqueue, &msft->cmd_sync_work);
+#else
+	err = hci_cmd_sync_queue(hdev, msft_cancel_address_filter_sync, skb,
+				 msft_manipulate_addr_filter_complete);
+#endif
+	return err;
+}
+EXPORT_SYMBOL_GPL(msft_cancel_monitor_adv_by_addr);
+
 /* This function requires the caller holds hdev->lock */
 static void msft_monitor_device_evt(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	struct msft_ev_le_monitor_device *ev;
 	struct msft_monitor_advertisement_handle_data *handle_data;
+	struct msft_monitor_addr_filter_data *address_filter = NULL;
+	struct msft_data *msft = hdev->msft_data;
+	size_t size;
+	u16 mgmt_handle = 0;
 	u8 addr_type;
 
 	ev = msft_skb_pull(hdev, skb, MSFT_EV_LE_MONITOR_DEVICE, sizeof(*ev));
@@ -670,8 +1025,92 @@ static void msft_monitor_device_evt(struct hci_dev *hdev, struct sk_buff *skb)
 		   ev->monitor_state, &ev->bdaddr);
 
 	handle_data = msft_find_handle_data(hdev, ev->monitor_handle, false);
-	if (!handle_data)
+
+	/* Try to find out the address filter. */
+	address_filter = msft_find_address_data(hdev, ev->addr_type,
+						&ev->bdaddr);
+
+	if (ev->monitor_state && !address_filter && handle_data &&
+	    handle_data->cond_type == MSFT_MONITOR_ADVERTISEMENT_TYPE_PATTERN) {
+		struct sk_buff *skb;
+		struct msft_cp_le_monitor_advertisement *cp;
+		struct msft_device_addr *addr;
+
+		size = sizeof(*cp) + sizeof(*addr);
+		skb = alloc_skb(size, GFP_KERNEL);
+		if (!skb) {
+			bt_dev_err(hdev, "MSFT: alloc skb err in device evt");
+			goto report_state;
+		}
+
+		cp = skb_put(skb, size);
+		cp->sub_opcode		 = MSFT_OP_LE_MONITOR_ADVERTISEMENT;
+		cp->rssi_high		 = handle_data->rssi_high;
+		cp->rssi_low		 = handle_data->rssi_low;
+		cp->rssi_low_interval	 = handle_data->rssi_low_interval;
+		cp->rssi_sampling_period = handle_data->rssi_sampling_period;
+		cp->cond_type		 = 0x04; /* address */
+
+		addr = (void *)cp->data;
+		addr->addr_type          = ev->addr_type;
+		bacpy(&addr->bdaddr, &ev->bdaddr);
+
+		address_filter = kzalloc(sizeof(*address_filter), GFP_KERNEL);
+		if (!address_filter) {
+			kfree_skb(skb);
+			goto report_state;
+		}
+
+		/* It will be updated when receiving monitored device evt. */
+		address_filter->active            = 0;
+		address_filter->msft_handle	  = 0xff;
+		address_filter->mgmt_handle	  = handle_data->mgmt_handle;
+		address_filter->rssi_high	  = cp->rssi_high;
+		address_filter->rssi_low	  = cp->rssi_low;
+		address_filter->rssi_low_interval = cp->rssi_low_interval;
+		address_filter->rssi_sampling_period =
+			cp->rssi_sampling_period;
+		address_filter->addr_type	  = ev->addr_type;
+		bacpy(&address_filter->bdaddr, &ev->bdaddr);
+		list_add_tail(&address_filter->list, &msft->address_filters);
+
+		msft_cmd_cb(skb)->cmd = MSFT_CMD_ADD_ADDRESS_FILTER;
+		msft_cmd_cb(skb)->addr_ctrl.addr_type = ev->addr_type;
+		bacpy(&msft_cmd_cb(skb)->addr_ctrl.bdaddr, &ev->bdaddr);
+
+		bt_dev_info(hdev, "MSFT device %pMR event, address filter %p",
+			    &address_filter->bdaddr, address_filter);
+#ifdef NEW_MSFT_CMD_EXECUTION_POLICY
+		skb_queue_tail(&msft->cmd_q, skb);
+		queue_work(hdev->req_workqueue, &msft->cmd_sync_work);
+#else
+
+		if (msft_add_address_filter(hdev, skb) < 0) {
+			bt_dev_err(hdev, "MSFT: Add address %pMR filter",
+				   &ev->bdaddr);
+			list_del(&address_filter->list);
+			kfree(address_filter);
+			kfree_skb(skb);
+			address_filter = NULL;
+		}
+#endif
+	}
+report_state:
+	if (!handle_data && !address_filter) {
+		bt_dev_err(hdev, "MSFT monitored device %pMR without handle",
+			   &ev->bdaddr);
 		return;
+	}
+
+	if (handle_data) {
+		mgmt_handle = handle_data->mgmt_handle;
+	} else if (address_filter && address_filter->active) {
+		mgmt_handle = address_filter->mgmt_handle;
+	} else {
+		bt_dev_err(hdev, "MSFT monitored device %pMR with no handle",
+			   &ev->bdaddr);
+		return;
+	}
 
 	switch (ev->addr_type) {
 	case ADDR_LE_DEV_PUBLIC:
@@ -690,11 +1129,13 @@ static void msft_monitor_device_evt(struct hci_dev *hdev, struct sk_buff *skb)
 	}
 
 	if (ev->monitor_state)
-		msft_device_found(hdev, &ev->bdaddr, addr_type,
-				  handle_data->mgmt_handle);
-	else
-		msft_device_lost(hdev, &ev->bdaddr, addr_type,
-				 handle_data->mgmt_handle);
+		msft_device_found(hdev, &ev->bdaddr, addr_type, mgmt_handle);
+	else {
+		if (address_filter && address_filter->active && !handle_data)
+			msft_cancel_monitor_adv_by_addr(hdev, ev->addr_type,
+							&ev->bdaddr);
+		msft_device_lost(hdev, &ev->bdaddr, addr_type, mgmt_handle);
+	}
 }
 
 void msft_vendor_evt(struct hci_dev *hdev, void *data, struct sk_buff *skb)
@@ -732,7 +1173,9 @@ void msft_vendor_evt(struct hci_dev *hdev, void *data, struct sk_buff *skb)
 
 	switch (*evt) {
 	case MSFT_EV_LE_MONITOR_DEVICE:
+		mutex_lock(&msft->filter_lock);
 		msft_monitor_device_evt(hdev, skb);
+		mutex_unlock(&msft->filter_lock);
 		break;
 
 	default:

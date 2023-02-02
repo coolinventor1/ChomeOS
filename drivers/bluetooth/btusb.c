@@ -63,6 +63,7 @@ static struct usb_driver btusb_driver;
 #define BTUSB_INTEL_BROKEN_SHUTDOWN_LED	0x2000000
 #define BTUSB_INTEL_BROKEN_INITIAL_NCMD 0x4000000
 #define BTUSB_INTEL_NO_WBS_SUPPORT	0x8000000
+#define BTUSB_REALTEK_MONITOR_ADV	0x10000000
 
 static const struct usb_device_id btusb_table[] = {
 	/* Generic Bluetooth USB device */
@@ -394,29 +395,40 @@ static const struct usb_device_id blacklist_table[] = {
 
 	/* Realtek 8852AE Bluetooth devices */
 	{ USB_DEVICE(0x0bda, 0x2852), .driver_info = BTUSB_REALTEK |
-						     BTUSB_WIDEBAND_SPEECH },
+						     BTUSB_WIDEBAND_SPEECH |
+						     BTUSB_REALTEK_MONITOR_ADV },
 	{ USB_DEVICE(0x0bda, 0xc852), .driver_info = BTUSB_REALTEK |
-						     BTUSB_WIDEBAND_SPEECH },
+						     BTUSB_WIDEBAND_SPEECH |
+						     BTUSB_REALTEK_MONITOR_ADV },
 	{ USB_DEVICE(0x0bda, 0x385a), .driver_info = BTUSB_REALTEK |
-						     BTUSB_WIDEBAND_SPEECH },
+						     BTUSB_WIDEBAND_SPEECH |
+						     BTUSB_REALTEK_MONITOR_ADV },
 	{ USB_DEVICE(0x0bda, 0x4852), .driver_info = BTUSB_REALTEK |
-						     BTUSB_WIDEBAND_SPEECH },
+						     BTUSB_WIDEBAND_SPEECH |
+						     BTUSB_REALTEK_MONITOR_ADV },
 	{ USB_DEVICE(0x04c5, 0x165c), .driver_info = BTUSB_REALTEK |
-						     BTUSB_WIDEBAND_SPEECH },
+						     BTUSB_WIDEBAND_SPEECH |
+						     BTUSB_REALTEK_MONITOR_ADV },
 	{ USB_DEVICE(0x04ca, 0x4006), .driver_info = BTUSB_REALTEK |
-						     BTUSB_WIDEBAND_SPEECH },
+						     BTUSB_WIDEBAND_SPEECH |
+						     BTUSB_REALTEK_MONITOR_ADV },
 
 	/* Realtek 8852CE Bluetooth devices */
 	{ USB_DEVICE(0x04ca, 0x4007), .driver_info = BTUSB_REALTEK |
-						     BTUSB_WIDEBAND_SPEECH },
+						     BTUSB_WIDEBAND_SPEECH |
+						     BTUSB_REALTEK_MONITOR_ADV },
 	{ USB_DEVICE(0x04c5, 0x1675), .driver_info = BTUSB_REALTEK |
-						     BTUSB_WIDEBAND_SPEECH },
+						     BTUSB_WIDEBAND_SPEECH |
+						     BTUSB_REALTEK_MONITOR_ADV },
 	{ USB_DEVICE(0x0cb8, 0xc558), .driver_info = BTUSB_REALTEK |
-						     BTUSB_WIDEBAND_SPEECH },
+						     BTUSB_WIDEBAND_SPEECH |
+						     BTUSB_REALTEK_MONITOR_ADV },
 	{ USB_DEVICE(0x13d3, 0x3587), .driver_info = BTUSB_REALTEK |
-						     BTUSB_WIDEBAND_SPEECH },
+						     BTUSB_WIDEBAND_SPEECH |
+						     BTUSB_REALTEK_MONITOR_ADV },
 	{ USB_DEVICE(0x13d3, 0x3586), .driver_info = BTUSB_REALTEK |
-						     BTUSB_WIDEBAND_SPEECH },
+						     BTUSB_WIDEBAND_SPEECH |
+						     BTUSB_REALTEK_MONITOR_ADV },
 
 	/* Realtek Bluetooth devices */
 	{ USB_VENDOR_AND_INTERFACE_INFO(0x0bda, 0xe0, 0x01, 0x01),
@@ -3552,6 +3564,50 @@ static int btusb_shutdown_qca(struct hci_dev *hdev)
 	return 0;
 }
 
+static int btusb_send_frame_realtek(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct hci_command_hdr *cmd;
+	__u16  opcode;
+	struct hci_cp_le_create_conn *cp;
+	struct hci_cp_le_ext_create_conn *ext_cp;
+
+	if (hci_skb_pkt_type(skb) != HCI_COMMAND_PKT)
+		goto done;
+
+	cmd = (void *)skb->data;
+	opcode = le16_to_cpu(cmd->opcode);
+
+	switch (opcode) {
+	case HCI_OP_LE_CREATE_CONN:
+		cp = (void *)(skb->data + sizeof(*cmd));
+		bt_dev_info(hdev, "RTL: LE create conn to (%pMR), type %u",
+			    &cp->peer_addr, cp->peer_addr_type);
+		if (cp->filter_policy == HCI_LE_USE_ACCEPT_LIST) {
+			bt_dev_warn(hdev, "RTL: Whitelist is used for le create conn");
+			break;
+		}
+		msft_cancel_monitor_adv_by_addr(hdev, cp->peer_addr_type, &cp->peer_addr);
+
+		break;
+	case HCI_OP_LE_EXT_CREATE_CONN:
+		ext_cp = (void *)(skb->data + sizeof(*cmd));
+		bt_dev_info(hdev, "RTL: LE ext create conn to (%pMR), type %u",
+			    &ext_cp->peer_addr, ext_cp->peer_addr_type);
+		if (ext_cp->filter_policy == HCI_LE_USE_ACCEPT_LIST) {
+			bt_dev_warn(hdev, "RTL: Whitelist is used for le ext create conn");
+			break;
+		}
+		msft_cancel_monitor_adv_by_addr(hdev, ext_cp->peer_addr_type, &ext_cp->peer_addr);
+
+		break;
+	default:
+		break;
+	}
+
+done:
+	return btusb_send_frame(hdev, skb);
+}
+
 static int btusb_probe(struct usb_interface *intf,
 		       const struct usb_device_id *id)
 {
@@ -3836,6 +3892,9 @@ static int btusb_probe(struct usb_interface *intf,
 		hdev->setup = btrtl_setup_realtek;
 		hdev->shutdown = btrtl_shutdown_realtek;
 		hdev->cmd_timeout = btusb_rtl_cmd_timeout;
+
+		if (id->driver_info & BTUSB_REALTEK_MONITOR_ADV)
+			hdev->send = btusb_send_frame_realtek;
 
 		/* Realtek devices need to set remote wakeup on auto-suspend */
 		set_bit(BTUSB_WAKEUP_AUTOSUSPEND, &data->flags);

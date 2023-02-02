@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ddb1aa1_3e03d685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-02T15:47:42Z",
+      "side": 1,
+      "message": "Cosmetic fixes. Otherwise ok.",
+      "revId": "64ea6bb25fe6a9d53469f05e8aa6ea582f02d29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefeed5d_aeb70a6e",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-02T15:47:42Z",
+      "side": 1,
+      "message": "Stray new line",
+      "revId": "64ea6bb25fe6a9d53469f05e8aa6ea582f02d29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7beb6c8_0e4a0816",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-02T15:47:42Z",
+      "side": 1,
+      "message": "Stray new line",
+      "revId": "64ea6bb25fe6a9d53469f05e8aa6ea582f02d29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38ba146_de512377",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-02T15:47:42Z",
+      "side": 1,
+      "message": "line",
+      "revId": "64ea6bb25fe6a9d53469f05e8aa6ea582f02d29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aab3611_6a4c85c6",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci_rescan.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-02T15:47:42Z",
+      "side": 1,
+      "message": "cold +_reboot ?",
+      "revId": "64ea6bb25fe6a9d53469f05e8aa6ea582f02d29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

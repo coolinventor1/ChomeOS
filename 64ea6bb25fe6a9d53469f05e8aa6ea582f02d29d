@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffa7a7e_69335551",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1413497
+      },
+      "writtenOn": "2023-02-02T15:59:45Z",
+      "side": 1,
+      "message": "Add example command to perform this action.",
+      "revId": "64ea6bb25fe6a9d53469f05e8aa6ea582f02d29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4ddb1aa1_3e03d685",

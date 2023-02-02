@@ -67,6 +67,24 @@
       "message": "Xiaoyong, these are valid errors. \n\nhttps://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8790335370686516097/+/u/install_packages/call_chromite.api.SysrootService_InstallPackages/call_response:_chromeos-kernel-5_10/sys-kernel_chromeos-kernel-5_10_log\n\n```\n\u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-5_10-5.10.165-r2698/work/chromeos-kernel-5_10-5.10.165/drivers/media/platform/mediatek/vcodec/mtk_vcodec_dec_stateless.c:134:10: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1muse of undeclared identifier \u0027V4L2_CID_MPEG_VIDEO_AV1_PROFILE\u0027\u001b[0m\n                        .id \u003d V4L2_CID_MPEG_VIDEO_AV1_PROFILE,\n\u001b[0;1;32m   \n                           ^\n```",
       "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "457e4590_b06ed17e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-02T17:14:00Z",
+      "side": 1,
+      "message": "This is why I requested this change. \n\nhttps://b.corp.google.com/issues/265074518#comment2\n\n\n```\n#ifndef V4L2_CID_MPEG_VIDEO_AV1_PROFILE\n#define V4L2_CID_MPEG_VIDEO_AV1_PROFILE V4L2_CID_STATELESS_AV1_PROFILE\n```",
+      "parentUuid": "2e7c4e48_2b805cb3",
+      "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

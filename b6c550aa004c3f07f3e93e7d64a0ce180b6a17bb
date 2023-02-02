@@ -51,6 +51,23 @@
       "parentUuid": "fe2c7c46_ca2ade87",
       "revId": "b6c550aa004c3f07f3e93e7d64a0ce180b6a17bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65491902_78412e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381907
+      },
+      "writtenOn": "2023-02-02T06:05:59Z",
+      "side": 1,
+      "message": "verified 1000 cycles in skolas board.",
+      "revId": "b6c550aa004c3f07f3e93e7d64a0ce180b6a17bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

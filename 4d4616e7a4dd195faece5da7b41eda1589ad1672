@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00553578_e0fc11f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-02T23:58:59Z",
+      "side": 1,
+      "message": "If this patchset is ready for reviewing? If so, please remote the WIP prefix.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233bf8b0_364c616f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-02T23:58:59Z",
+      "side": 1,
+      "message": "monmitor",
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc1b74f_163a635e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-02T23:58:59Z",
+      "side": 1,
+      "message": "There\u0027re several models impacted by this patch, please list all of them. You might use `b:200993792` as an aumbrella bug.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb123ce4_8ab43c30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-02T23:58:59Z",
+      "side": 1,
+      "message": "Please provide test reports and list all relevant CUJ verified.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd04c8ee_91a294a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-02T23:58:59Z",
+      "side": 1,
+      "message": "-2 as it\u0027s marked as WIP.",
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03513620_ba4e4708",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-02T23:58:59Z",
+      "side": 1,
+      "message": "Loop in chharry@ and mmandlik@ for vis.",
+      "range": {
+        "startLine": 760,
+        "startChar": 2,
+        "endLine": 760,
+        "endChar": 36
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d392659_b88ba685",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-02T23:58:59Z",
+      "side": 1,
+      "message": "filter_policy is not a bool type. Would you please make this condition more clear? For example: if (cp-\u003efilter_policy !\u003d WHAT_EVER_POLICY)",
+      "range": {
+        "startLine": 3573,
+        "startChar": 6,
+        "endLine": 3573,
+        "endChar": 23
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d4911f_93ee96de",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3585,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-02T23:58:59Z",
+      "side": 1,
+      "message": "Same as line 3573.",
+      "range": {
+        "startLine": 3585,
+        "startChar": 2,
+        "endLine": 3585,
+        "endChar": 28
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86fa209_3c3d8c46",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3885,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-02T23:58:59Z",
+      "side": 1,
+      "message": "If Realtek will be fixing this in future generations, can you please have a white list for the models that actually need this quirk instead of `CONFIG_BT_HCIBTUSB_RTL`?",
+      "range": {
+        "startLine": 3880,
+        "startChar": 0,
+        "endLine": 3885,
+        "endChar": 40
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

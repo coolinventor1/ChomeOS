@@ -85,6 +85,41 @@
       "parentUuid": "2e7c4e48_2b805cb3",
       "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c87e03d8_74b6a2ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-02T17:15:30Z",
+      "side": 1,
+      "message": "Xiaoyong, I think this is needed to avoid and catch these errors we missed. Please provide an easy way to diff against the previous revision.",
+      "parentUuid": "2d60f93f_32d7c0ce",
+      "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47047b81_528ab050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-02T17:15:30Z",
+      "side": 1,
+      "message": "Daniel confirmed that v5 shouldn\u0027t affect driver.",
+      "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

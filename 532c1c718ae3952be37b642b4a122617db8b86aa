@@ -122,6 +122,30 @@
       },
       "revId": "532c1c718ae3952be37b642b4a122617db8b86aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce61892e_d30fb280",
+        "filename": "drivers/gpu/drm/i915/gt/intel_gt_regs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-02-03T19:10:10Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right. It differs from the change on patchwork. Thanks for checking.",
+      "parentUuid": "603e3ecf_eb0749ca",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "532c1c718ae3952be37b642b4a122617db8b86aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

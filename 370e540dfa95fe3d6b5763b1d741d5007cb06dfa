@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ed7aca_30b0079d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-02-03T13:24:30Z",
+      "side": 1,
+      "message": "I think in previous kernels, this is a functional bug. For instance in 5.15, the assignment of [path](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/security/keys/big_key.c;l\u003d122) will overwrite the length [here](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/security/keys/big_key.c;l\u003d72), because the enums [here](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/security/keys/big_key.c;l\u003d23) don\u0027t correctly represent the \u0027struct path\u0027 when CONFIG_SECURITY_CHROMIUMOS_NO_SYMLINK_MOUNT is selected.",
+      "revId": "370e540dfa95fe3d6b5763b1d741d5007cb06dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

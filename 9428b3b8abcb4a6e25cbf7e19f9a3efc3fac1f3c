@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373fb725_a761e452",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409379
+      },
+      "writtenOn": "2023-02-03T01:42:42Z",
+      "side": 1,
+      "message": "This patch is no longer needed as https://crrev.com/c/4207989 is merged.",
+      "revId": "9428b3b8abcb4a6e25cbf7e19f9a3efc3fac1f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

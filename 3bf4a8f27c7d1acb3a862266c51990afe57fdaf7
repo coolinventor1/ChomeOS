@@ -16,6 +16,23 @@
       "message": "I think you still need to make the updates suggested by Sean\u0027s bot (see the review above where he gave you a CR-1).\n\nhttp://go/chromium-os-docs-kernel-development#upstream_backport_fromlist_and-you\n\nWithout the link to the source repo, I have no way of comparing this patch against the upstream patch in git.",
       "revId": "3bf4a8f27c7d1acb3a862266c51990afe57fdaf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03bd3280_650aa22b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-03T16:43:33Z",
+      "side": 1,
+      "message": "Why was this patch never sent upstream ? Besides, it is a functional change, and hiding it under \"FIXUP:\" seems inappropriate.",
+      "revId": "3bf4a8f27c7d1acb3a862266c51990afe57fdaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

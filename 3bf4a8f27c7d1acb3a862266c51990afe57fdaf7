@@ -33,6 +33,42 @@
       "message": "Why was this patch never sent upstream ? Besides, it is a functional change, and hiding it under \"FIXUP:\" seems inappropriate.",
       "revId": "3bf4a8f27c7d1acb3a862266c51990afe57fdaf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b679a3eb_e2404d84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550677
+      },
+      "writtenOn": "2023-02-03T16:49:50Z",
+      "side": 1,
+      "message": "I believe the issue is due to the Patch label i selected because this is not from a cherry pick but an added functionality.",
+      "parentUuid": "ae60c13e_3c5d091d",
+      "revId": "3bf4a8f27c7d1acb3a862266c51990afe57fdaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95cc7580_ad2e4db9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550677
+      },
+      "writtenOn": "2023-02-03T16:49:50Z",
+      "side": 1,
+      "message": "This patch is a needed functionality for Kernel 5.4. If there is a more appropriate patch for a functional change. Let me know and I will update the commit accordingly.",
+      "parentUuid": "03bd3280_650aa22b",
+      "revId": "3bf4a8f27c7d1acb3a862266c51990afe57fdaf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

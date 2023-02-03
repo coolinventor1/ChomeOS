@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf4fbbc9_df85f9e6",
+        "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-02-03T06:50:37Z",
+      "side": 1,
+      "message": "Packet_handle is uint64_t, put_cpu_buf needs int32_t as an arg.",
+      "parentUuid": "6dd76bb0_62807f39",
+      "range": {
+        "startLine": 311,
+        "startChar": 28,
+        "endLine": 311,
+        "endChar": 35
+      },
+      "revId": "0fd1cc5a25a0eeae2e790fd66df9d3cf8b6449e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f35873d5_1be83057",
         "filename": "drivers/media/platform/camx/cam_icp/cam_icp_context.c",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2023-02-03T03:46:26Z",
       "side": 1,
       "message": "can we use goto and have put_cpu_buf only in one place in function.",
+      "revId": "0fd1cc5a25a0eeae2e790fd66df9d3cf8b6449e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b8d75f_e87c0afb",
+        "filename": "drivers/media/platform/camx/cam_icp/cam_icp_context.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-02-03T06:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f35873d5_1be83057",
       "revId": "0fd1cc5a25a0eeae2e790fd66df9d3cf8b6449e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +96,24 @@
       "writtenOn": "2023-02-03T03:46:26Z",
       "side": 1,
       "message": "This call is again decreasing refcount, If it expects recount to be zero then there may be a warning or panic in this call.",
+      "revId": "0fd1cc5a25a0eeae2e790fd66df9d3cf8b6449e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d3404f_fdfe1dd6",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-02-03T06:50:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf6931e_22b0467a",
       "revId": "0fd1cc5a25a0eeae2e790fd66df9d3cf8b6449e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

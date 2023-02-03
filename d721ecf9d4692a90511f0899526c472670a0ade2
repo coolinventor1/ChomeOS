@@ -58,6 +58,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81204b99_2a7144f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550677
+      },
+      "writtenOn": "2023-02-03T16:56:02Z",
+      "side": 1,
+      "message": "That\u0027s true, the choice to keep it this way is because this is how it was done for the 4.4 kernel I am CP from.",
+      "parentUuid": "36543e98_ee9a2dab",
+      "revId": "d721ecf9d4692a90511f0899526c472670a0ade2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b989b816_04c289c0",

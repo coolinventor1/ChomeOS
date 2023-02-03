@@ -123,11 +123,20 @@ struct mtk_scp_of_data {
 	size_t ipi_buf_offset;
 };
 
+struct mtk_scp_of_data_cores {
+	const struct mtk_scp_of_data *core_data;
+};
+
 struct mtk_scp_of_regs {
 	void __iomem *reg_base;
 	void __iomem *l1tcm_base;
 	size_t l1tcm_size;
 	phys_addr_t l1tcm_phys;
+};
+
+struct mtk_scp_cluster {
+	struct device *dev;
+	struct list_head cores;
 };
 
 struct mtk_scp {
@@ -159,6 +168,8 @@ struct mtk_scp {
 
 	struct rproc_subdev *rpmsg_subdev;
 
+	struct list_head elem;
+	struct mtk_scp_cluster *cluster;
 	struct mtk_scp *main_scp;
 	struct rproc_subdev *core_subdev;
 };

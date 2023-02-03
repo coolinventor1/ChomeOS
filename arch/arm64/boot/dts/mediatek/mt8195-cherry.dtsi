@@ -1296,9 +1296,9 @@
 	interrupts = <222 IRQ_TYPE_LEVEL_HIGH>;
 };
 
-/* &scp_cluster { */
-	/* status = "okay"; */
-/* }; */
+&scp_cluster {
+	status = "okay";
+};
 
 &scp {
 	status = "okay";

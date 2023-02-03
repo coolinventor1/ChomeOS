@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443c59ac_de5fed98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-03T03:04:27Z",
+      "side": 1,
+      "message": "LGTM, Thanks!\nBtw I\u0027m also listed as the owner, not sure whether this CR+2 counts.",
+      "revId": "92e72f5a0942717cd67ee9a9dce95dd949646f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

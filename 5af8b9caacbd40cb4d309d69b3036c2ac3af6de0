@@ -51,6 +51,24 @@
       "parentUuid": "a6ae65e2_d91dc8cb",
       "revId": "5af8b9caacbd40cb4d309d69b3036c2ac3af6de0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "248cfe1f_4eefcc93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-02-03T09:19:41Z",
+      "side": 1,
+      "message": "I don\u0027t think that there could be such a bad state, but it might be better if someone from Fibocom/Intel could confirm this.",
+      "parentUuid": "af945d8e_f6b3cb32",
+      "revId": "5af8b9caacbd40cb4d309d69b3036c2ac3af6de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

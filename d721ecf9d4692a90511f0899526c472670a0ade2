@@ -73,6 +73,24 @@
       "message": "Following upstream guidance, this should actually be \"select CEC_NOTIFIER\". I am currently checking why a similar change was not made to (or is not needed in) the upstream driver.\n\nAnyway, I hope you are aware that v5.4 is more than three years old, that v5.4.y EOL (and with it chomeos-5.4 EOL) will be in December 2025, ie in less than two years from now. Adding new functionality / platforms to it now seems kind of late. If anything, platforms would work on getting away from chromeos-5.4 at this time.",
       "revId": "d721ecf9d4692a90511f0899526c472670a0ade2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef689d6_b04f77df",
+        "filename": "drivers/media/cec/i2c/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2023-02-03T16:53:32Z",
+      "side": 1,
+      "message": "Though this can be true our devices were only recently moved to the 5.4 kernel from the 4.4 kernel as they were missed during the and these changes are meant to keep the same functionality for our Endeavour devices.\n\nNote our Endeavour-C devices can use the normal CEC driver but we need the chrontel driver for our Endeavour devices.",
+      "parentUuid": "b989b816_04c289c0",
+      "revId": "d721ecf9d4692a90511f0899526c472670a0ade2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

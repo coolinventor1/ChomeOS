@@ -123,10 +123,6 @@ struct mtk_scp_of_data {
 	size_t ipi_buf_offset;
 };
 
-struct mtk_scp_of_data_cores {
-	const struct mtk_scp_of_data *core_data;
-};
-
 struct mtk_scp_of_regs {
 	void __iomem *reg_base;
 	void __iomem *l1tcm_base;

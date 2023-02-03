@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd76bb0_62807f39",
+        "filename": "drivers/media/platform/camx/cam_core/cam_context_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-02-03T03:46:26Z",
+      "side": 1,
+      "message": "Why do we need casting?",
+      "range": {
+        "startLine": 311,
+        "startChar": 28,
+        "endLine": 311,
+        "endChar": 35
+      },
+      "revId": "0fd1cc5a25a0eeae2e790fd66df9d3cf8b6449e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f35873d5_1be83057",
+        "filename": "drivers/media/platform/camx/cam_icp/cam_icp_context.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-02-03T03:46:26Z",
+      "side": 1,
+      "message": "can we use goto and have put_cpu_buf only in one place in function.",
+      "revId": "0fd1cc5a25a0eeae2e790fd66df9d3cf8b6449e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf6931e_22b0467a",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-02-03T03:46:26Z",
+      "side": 1,
+      "message": "This call is again decreasing refcount, If it expects recount to be zero then there may be a warning or panic in this call.",
+      "revId": "0fd1cc5a25a0eeae2e790fd66df9d3cf8b6449e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

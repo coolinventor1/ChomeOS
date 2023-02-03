@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d916f7_2902380f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-02-03T18:49:35Z",
+      "side": 1,
+      "message": "Fix is part of the relation chain:\n\n0855af8ca696 UPSTREAM: drm/i915/uc: Fix two issues with over-size firmware files (https://chromium-review.googlesource.com/#/c/4170996)",
+      "revId": "ef6a05e550f907b7cec9b0f9ec8f054f50bb833b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

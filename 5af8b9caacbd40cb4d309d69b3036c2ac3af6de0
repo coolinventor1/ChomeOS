@@ -69,6 +69,40 @@
       "parentUuid": "af945d8e_f6b3cb32",
       "revId": "5af8b9caacbd40cb4d309d69b3036c2ac3af6de0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd082f1_e94489dc",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1425110
+      },
+      "writtenOn": "2023-02-03T17:34:33Z",
+      "side": 1,
+      "message": "Revert whatever was done during interrupt init (see t7xx_pci_remove())?\nLooks like we do not have a helper function to do that, other option might be to create the sysfs group before calling t7xx_interrupt_init() and do sysfs_remove_group in case t7xx_interrupt_init() fails.",
+      "revId": "5af8b9caacbd40cb4d309d69b3036c2ac3af6de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7f1baf_97b8fa99",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1425110
+      },
+      "writtenOn": "2023-02-03T17:34:33Z",
+      "side": 1,
+      "message": "Remove the group created during probe?\n\nsysfs_remove_group(\u0026t7xx_dev-\u003epdev-\u003edev.kobj, \u0026cold_reboot_attribute_group);",
+      "revId": "5af8b9caacbd40cb4d309d69b3036c2ac3af6de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

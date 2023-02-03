@@ -43,8 +43,6 @@ static int __init apusys_init(void)
 	/* init apusys_dev */
 	create_dbg_root();
 
-	apu_power_top_on();
-
 	/* call init func */
 	for (i = 0; i < func_num; i++) {
 		if (apusys_init_func[i] == NULL)
@@ -62,8 +60,6 @@ static int __init apusys_init(void)
 			break;
 		}
 	}
-
-	apu_power_top_off();
 
 	return ret;
 }

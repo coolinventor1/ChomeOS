@@ -177,6 +177,11 @@ struct mtk_apu {
 	struct mtk_apu_platdata	*platdata;
 	struct device *power_dev;
 	struct device *apu_iommu0, *apu_iommu1;
+
+	/* power status */
+	bool boot_done;
+	struct work_struct pwr_work;
+	bool top_genpd;
 };
 
 #define TCM_SIZE (128UL * 1024UL)

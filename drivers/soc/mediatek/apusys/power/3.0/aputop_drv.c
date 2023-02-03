@@ -16,7 +16,6 @@
 #include <linux/uaccess.h>
 
 #include "apu_top.h"
-#include "aputop_log.h"
 #include "aputop_rpmsg.h"
 #include <apu_top_entry.h>
 
@@ -30,7 +29,6 @@ static DEFINE_MUTEX(aputop_func_mtx);
 struct wakeup_source *ws;
 #endif
 
-uint32_t log_lvl = APUSYS_PWR_LOG_OFF;
 int fpga_type;
 module_param(fpga_type, int, 0444);
 MODULE_PARM_DESC(fpga_type,
@@ -86,6 +84,8 @@ static int aputop_pwr_on_rpm_cb(struct device *dev)
 		return 0;
 	}
 
+	dev_info(dev, "%s %s\n", __func__, pwr_data->plat_name);
+
 	apu_pwr_wake_lock();
 	ret =  pwr_data->plat_aputop_on(dev);
 
@@ -104,7 +104,7 @@ static int aputop_pwr_off_rpm_cb(struct device *dev)
 		return 0;
 	}
 
-	apu_info_ratelimited(dev, "%s %s\n", __func__, pwr_data->plat_name);
+	dev_info(dev, "%s %s\n", __func__, pwr_data->plat_name);
 
 	ret = pwr_data->plat_aputop_off(dev);
 	apu_pwr_wake_unlock();

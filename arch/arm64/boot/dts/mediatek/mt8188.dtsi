@@ -2482,7 +2482,7 @@
 					"apu_ao_ctl",
 					"md32_debug_apb";
 
-			mediatek,apusys_power = <&apu_top_3>;
+			power-domains = <&apuspm 0>;
 			// apu_iommu0 = <&apu_iommu0>;
 			// apu_iommu1 = <&apu_iommu1>;
 
@@ -2544,6 +2544,19 @@
 			mdla_rx_rpmsg {
 				compatible = "mediatek,mdla-rx-rpmsg";
 				mediatek,rpmsg-name = "mdla-rx-rpmsg";
+			};
+		};
+
+		apuspm: power-domain@190f0000 {
+			compatible = "mediatek,mt8188-apu-pm", "syscon";
+			reg = <0 0x190f0000 0 0x1000>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			#power-domain-cells = <1>;
+
+			apu_top: power-domain@0 {
+				reg = <0>;
+				#power-domain-cells = <0>;
 			};
 		};
 

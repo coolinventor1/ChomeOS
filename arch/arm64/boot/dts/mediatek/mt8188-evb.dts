@@ -178,6 +178,14 @@
 	};
 };
 
+&apuspm {
+	vsram-supply = <&mt6359_vsram_md_ldo_reg>;
+	status = "okay";
+	apu_top: power-domain@0 {
+		domain-supply = <&mt6359_vmodem_buck_reg>;
+	};
+};
+
 // &apu_iommu0 {
 // 	status = "okay";
 // };

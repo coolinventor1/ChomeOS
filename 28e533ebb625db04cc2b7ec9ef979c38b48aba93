@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d17a51_8bd5408f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-02-03T18:48:46Z",
+      "side": 1,
+      "message": "Fix is part of the relation chain:\n\n22c07e8836be UPSTREAM: drm/i915/gt: Correct kerneldoc for intel_gt_mcr_wait_for_reg() (https://chromium-review.googlesource.com/#/c/4170989)",
+      "revId": "28e533ebb625db04cc2b7ec9ef979c38b48aba93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

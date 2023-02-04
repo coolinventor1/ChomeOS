@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1676857_612ecd46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395692
+      },
+      "writtenOn": "2023-02-04T08:47:48Z",
+      "side": 1,
+      "message": "Do not know why I am added to this CL. I do not have any domain knowledge in this area or capable of reviewing this CL. Moved myself to CC.",
+      "revId": "28e9c49eaf2ff2195edffd9827303530f5ca5d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

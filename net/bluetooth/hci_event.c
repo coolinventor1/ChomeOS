@@ -4723,7 +4723,11 @@ static void hci_sync_conn_complete_evt(struct hci_dev *hdev, void *data,
 		return;
 	}
 
+<<<<<<< HEAD   (951d7d UPSTREAM: ASoC: Intel: avs: Implement PCI shutdown)
 	bt_dev_dbg(hdev, "status 0x%2.2x", status);
+=======
+	BT_DBG("%s status 0x%2.2x", hdev->name, ev->status);
+>>>>>>> BRANCH (34c96f Linux 5.10.167-rc1)
 
 	hci_dev_lock(hdev);
 

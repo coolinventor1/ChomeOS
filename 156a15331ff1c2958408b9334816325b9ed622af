@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "492cbf71_3b36b060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-02-04T08:16:15Z",
+      "side": 1,
+      "message": "Not required for kernels prior to 5.10 as they already don\u0027t have the extra field in \"struct path\".",
+      "revId": "156a15331ff1c2958408b9334816325b9ed622af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

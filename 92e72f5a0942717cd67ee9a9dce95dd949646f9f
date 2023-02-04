@@ -16,6 +16,24 @@
       "message": "LGTM, Thanks!\nBtw I\u0027m also listed as the owner, not sure whether this CR+2 counts.",
       "revId": "92e72f5a0942717cd67ee9a9dce95dd949646f9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9e74bc_befcf7b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-02-04T00:17:55Z",
+      "side": 1,
+      "message": "I think your vote does not count here. I will ask Manish for help.",
+      "parentUuid": "443c59ac_de5fed98",
+      "revId": "92e72f5a0942717cd67ee9a9dce95dd949646f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

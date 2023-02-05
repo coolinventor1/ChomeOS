@@ -7,7 +7,7 @@
  */
 
 #include "sc7280-herobrine-villager.dtsi"
-#include "sc7280-herobrine-audio-wcd9385.dtsi"
+#include "sc7280-herobrine-audioreach-wcd9385.dtsi"
 
 &lpass_va_macro {
 	vdd-micb-supply = <&pp1800_l2c>;

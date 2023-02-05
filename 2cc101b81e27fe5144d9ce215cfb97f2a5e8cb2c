@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc9f5b2_a90ebfae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-02-05T19:21:48Z",
+      "side": 1,
+      "message": "Hi Joshua, did you add me as a reviewer by mistake? I\u0027m not sure how I can be of assistance here. Who is the kernel lead for the device you are targeting?",
+      "revId": "2cc101b81e27fe5144d9ce215cfb97f2a5e8cb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

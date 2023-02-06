@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e82087_6df452c7",
+        "filename": "PRESUBMIT.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2023-02-06T19:23:06Z",
+      "side": 1,
+      "message": "the default unmatched behavior is include, so you need an explicit `--exclude \u0027*\u0027` after your include rules",
+      "revId": "99504c8f08f738673061a5f146dc47601bba087c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

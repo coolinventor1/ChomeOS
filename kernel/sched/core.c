@@ -3795,7 +3795,14 @@ static noinline void __schedule_bug(struct task_struct *prev)
 		print_ip_sym(preempt_disable_ip);
 		pr_cont("\n");
 	}
+<<<<<<< HEAD   (280065 FROMGIT: Bluetooth: Free potentially unfreed SCO connection)
 	BUG();
+=======
+	check_panic_on_warn("scheduling while atomic");
+
+	dump_stack();
+	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
+>>>>>>> BRANCH (53b696 Linux 4.19.272)
 }
 
 /*

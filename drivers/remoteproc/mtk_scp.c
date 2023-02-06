@@ -536,7 +536,6 @@ static int mt8195_scp_c1_before_load(struct mtk_scp *scp)
 	writel(scp->sram_size, scp->reg_base + MT8195_L2TCM_OFFSET_RANGE_0_HIGH);
 
 	/* configure the offset value */
-	/* TODO: check the offset value */
 	scp_c0 = list_first_entry(&scp->cluster->cores, struct mtk_scp, elem);
 	writel(scp->sram_phys - scp_c0->sram_phys, scp->reg_base + MT8195_L2TCM_OFFSET);
 
@@ -931,7 +930,6 @@ static void scp_remove_rpmsg_subdev(struct mtk_scp *scp)
 	}
 }
 
-#if 1
 static int scp_core_subdev_start(struct rproc_subdev *subdev)
 {
 	struct scp_subdev_core *subdev_core = to_subdev_core(subdev);
@@ -976,7 +974,6 @@ static int scp_core_subdev_register(struct mtk_scp *scp)
 
 	return 0;
 }
-#endif
 
 static void scp_core_subdev_unregister(struct mtk_scp *scp)
 {
@@ -1001,7 +998,6 @@ static int scp_rproc_init(struct platform_device *pdev,
 	struct resource *res;
 	struct mtk_scp *scp;
 	struct rproc *rproc;
-	struct resource sram_res;
 	int ret, i;
 
 	ret = rproc_of_parse_firmware(dev, 0, &fw_name);
@@ -1010,7 +1006,7 @@ static int scp_rproc_init(struct platform_device *pdev,
 
 	rproc = devm_rproc_alloc(dev, np->name, &scp_ops, fw_name, sizeof(*scp));
 	if (!rproc)
-		return dev_err_probe(dev, -ENOMEM, "unable to allocate remoteproc\n");
+		return dev_err_probe(dev, -ENOMEM, "Unable to allocate remoteproc\n");
 
 	scp = (struct mtk_scp *)rproc->priv;
 	scp->rproc = rproc;
@@ -1024,17 +1020,11 @@ static int scp_rproc_init(struct platform_device *pdev,
 	scp->l1tcm_size = of_regs->l1tcm_size;
 	scp->l1tcm_phys = of_regs->l1tcm_phys;
 
-	if (cluster == NULL) {
-		res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "sram");
-	} else {
-		ret = of_address_to_resource(np, 0, &sram_res);
-		of_node_put(np);
-		if (ret)
-			return -EINVAL;
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "sram");
+	if (!res)
+		return dev_err_probe(dev, -EINVAL, "Not found scp sram settings\n");
 
-		res = &sram_res;
-		dev_info(dev, "sram_phys %x sram_size %x\n", res->start, resource_size(res));
-	}
+	dev_info(dev, "sram_phys %x sram_size %x\n", res->start, resource_size(res));
 
 	scp->sram_base = devm_ioremap_resource(dev, res);
 	if (IS_ERR(scp->sram_base))
@@ -1072,36 +1062,23 @@ static int scp_rproc_init(struct platform_device *pdev,
 	ret = devm_request_threaded_irq(dev, platform_get_irq(pdev, 0), NULL,
 					scp_irq_handler, IRQF_ONESHOT,
 					pdev->name, scp);
-
 	if (ret) {
 		dev_err(dev, "Failed to request irq\n");
 		goto remove_subdev;
 	}
 
 	if (scp->cluster) {
-		if (!list_empty(&scp->cluster->cores)) {
-			ret = scp_core_subdev_register(scp);
-			if (ret) {
-				dev_err_probe(dev, ret, "Failed to register subdev\n");
-				goto remove_subdev;
-			}
-
-			/* sub cores are booted as subdevices of core 0. */
-			rproc->auto_boot = false;
-		}
-
 		list_add_tail(&scp->elem, &scp->cluster->cores);
 	}
-
-	/* ret = rproc_add(rproc); */
-	/* if (ret) */
-		/* goto remove_subdev; */
+	else {
+		ret = rproc_add(rproc);
+		if (ret)
+			goto remove_subdev;
+	}
 
 	return 0;
 
-/* TODO: fail handling for single/cluster exit */
 remove_subdev:
-	scp_core_subdev_unregister(scp);
 	scp_remove_rpmsg_subdev(scp);
 	scp_ipi_unregister(scp, SCP_IPI_INIT);
 release_dev_mem:
@@ -1113,37 +1090,42 @@ release_dev_mem:
 	return ret;
 }
 
-static void scp_cluster_exit(struct platform_device *pdev)
+static void scp_rproc_free(struct mtk_scp *scp)
 {
-	/* struct mtk_scp_cluster *cluster = platform_get_drvdata(pdev); */
-	/* struct platform_device *cpdev; */
+	int i;
 
+	dev_err(scp->dev, "%s %d\n", __func__, __LINE__);
+	scp_core_subdev_unregister(scp);
+	scp_remove_rpmsg_subdev(scp);
+	scp_ipi_unregister(scp, SCP_IPI_INIT);
+	scp_unmap_memory_region(scp);
+	for (i = 0; i < SCP_IPI_MAX; i++)
+		mutex_destroy(&scp->ipi_desc[i].lock);
+	mutex_destroy(&scp->send_lock);
 }
 
-static const struct mtk_scp_of_data mt8195_of_data = {
-	.scp_clk_get = mt8195_scp_clk_get,
-	.scp_before_load = mt8195_scp_before_load,
-	.scp_irq_handler = mt8195_scp_irq_handler,
-	.scp_reset_assert = mt8192_scp_reset_assert,
-	.scp_reset_deassert = mt8192_scp_reset_deassert,
-	.scp_stop = mt8195_scp_stop,
-	.scp_da_to_va = mt8192_scp_da_to_va,
-	.host_to_scp_reg = MT8192_GIPC_IN_SET,
-	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
-};
+static void scp_rproc_exit(void *data)
+{
+	struct mtk_scp *scp = platform_get_drvdata(data);
 
-static const struct mtk_scp_of_data mt8195_of_data_c1 = {
-	.scp_clk_get = mt8195_scp_clk_get,
-	.scp_before_load = mt8195_scp_c1_before_load,
-	.scp_irq_handler = mt8195_scp_c1_irq_handler,
-	.scp_reset_assert = mt8195_scp_c1_reset_assert,
-	.scp_reset_deassert = mt8195_scp_c1_reset_deassert,
-	.scp_stop = mt8195_scp_c1_stop,
-	.scp_da_to_va = mt8192_scp_da_to_va,
-	.host_to_scp_reg = MT8192_GIPC_IN_SET,
-	.host_to_scp_int_bit = MT8195_CORE1_HOST_IPC_INT_BIT,
-};
+	dev_err(scp->dev, "%s %d\n", __func__, __LINE__);
+	rproc_del(scp->rproc);
+	scp_rproc_free(scp);
+}
 
+static void scp_cluster_exit(void *data)
+{
+	struct mtk_scp_cluster *cluster = platform_get_drvdata(data);
+	struct platform_device *cpdev;
+	struct mtk_scp *scp, *temp;
+
+	list_for_each_entry_safe_reverse(scp, temp, &cluster->cores, elem) {
+		dev_err(cluster->dev, "%s %d\n", __func__, __LINE__);
+		list_del(&scp->elem);
+		cpdev = to_platform_device(scp->dev);
+		scp_rproc_exit(cpdev);
+	}
+}
 
 static int scp_cluster_init(struct platform_device *pdev,
 			  struct mtk_scp_of_regs *of_regs)
@@ -1154,39 +1136,74 @@ static int scp_cluster_init(struct platform_device *pdev,
 	struct platform_device *cpdev;
 	struct device_node *child;
 	const struct mtk_scp_of_data **cluster_data;
+	struct mtk_scp *scp, *temp;
+	int core_id, num_cores;
 	int ret;
-	int core_num = 0;
 
 	(void)cluster;
 
 	cluster_data = (const struct mtk_scp_of_data **)of_device_get_match_data(dev);
 
+	for (num_cores = 0; cluster_data[num_cores]; num_cores++);
+
+	core_id = 0;
 	for_each_available_child_of_node(np, child) {
+		if (core_id >= num_cores) {
+			ret = -EINVAL;
+			dev_err(dev, "Not support core %d\n", core_id);
+			of_node_put(child);
+			goto init_fail;
+		}
+
 		cpdev = of_find_device_by_node(child);
 		if (!cpdev) {
 			ret = -ENODEV;
-			dev_err(dev, "no scp core platform device\n");
+			dev_err(dev, "Not found platform device for core %d\n", core_id);
 			of_node_put(child);
-			goto fail;
+			goto init_fail;
 		}
 
-		dev_info(dev, "data %px data_c1 %px\n", &mt8195_of_data, &mt8195_of_data_c1);
-		dev_info(dev, "core %d core_data %px\n", core_num, cluster_data[core_num]);
-
-		ret = scp_rproc_init(cpdev, cluster_data[core_num], of_regs, cluster);
+		ret = scp_rproc_init(cpdev, cluster_data[core_id], of_regs, cluster);
 		put_device(&cpdev->dev);
 		if (ret) {
-			dev_err(dev, "init scp core %d failed\n", core_num);
+			dev_err(dev, "Failed to initialize core %d rproc\n", core_id);
 			of_node_put(child);
-			goto fail;
+			goto init_fail;
 		}
+
+		of_node_put(child);
+		core_id++;
 	}
 
-	/* TODO */
-	return -ENODEV;
+	list_for_each_entry_safe_reverse(scp, temp, &cluster->cores, elem) {
+		if (!list_is_first(&scp->elem, &scp->cluster->cores)) {
+			ret = scp_core_subdev_register(scp);
+			if (ret) {
+				dev_err_probe(scp->dev, ret, "Failed to register as subdev\n");
+				goto add_fail;
+			}
 
-fail:
-	scp_cluster_exit(pdev);
+			/* sub cores are booted as subdevices of core 0 */
+			scp->rproc->auto_boot = false;
+		}
+
+		ret = rproc_add(scp->rproc);
+		if (ret)
+			goto add_fail;
+	}
+
+	return 0;
+
+add_fail:
+	list_for_each_entry_continue(scp, &cluster->cores, elem) {
+		rproc_del(scp->rproc);
+	}
+init_fail:
+	list_for_each_entry_safe_reverse(scp, temp, &cluster->cores, elem) {
+		list_del(&scp->elem);
+		cpdev = to_platform_device(scp->dev);
+		scp_rproc_free(scp);
+	}
 	return ret;
 }
 
@@ -1201,7 +1218,7 @@ static int scp_probe(struct platform_device *pdev)
 	int ret;
 	struct mtk_scp_of_regs scp_regs;
 	struct mtk_scp_cluster *cluster;
-	int num_cores;
+	struct device_node *core_node;
 
 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "cfg");
 	scp_regs.reg_base = devm_ioremap_resource(dev, res);
@@ -1222,52 +1239,44 @@ static int scp_probe(struct platform_device *pdev)
 		scp_regs.l1tcm_phys = res->start;
 	}
 
-	num_cores = of_get_available_child_count(np);
-	if (num_cores == 0) {
-		/* single core scp */
+	ret = devm_of_platform_populate(dev);
+	if (ret)
+		return dev_err_probe(dev, ret, "Failed at devm_of_platform_populate\n");
+
+	core_node = of_get_child_by_name(np, "scp");
+	of_node_put(core_node);
+
+	if (!core_node) {
+		dev_info(dev, "single-core scp\n");
+
 		ret = scp_rproc_init(pdev, of_device_get_match_data(dev), &scp_regs, NULL);
+		if (ret)
+			return dev_err_probe(dev, ret, "Failed to init single core scp\n");
+
+		ret = devm_add_action_or_reset(dev, scp_rproc_exit, pdev);
+		if (ret)
+			return ret;
 	} else {
+		dev_info(dev, "multi-core scp\n");
+
 		cluster = devm_kzalloc(dev, sizeof(*cluster), GFP_KERNEL);
 		if (!cluster)
-			return dev_err_probe(dev, -ENOMEM, "unable to allocate scp cluster\n");
+			return dev_err_probe(dev, -ENOMEM, "Unable to allocate scp cluster\n");
 
 		cluster->dev = dev;
 		INIT_LIST_HEAD(&cluster->cores);
 		platform_set_drvdata(pdev, cluster);
 
-		ret = devm_of_platform_populate(dev);
-		if (ret) {
-			return dev_err_probe(dev, ret, "devm_of_platform_populate failed\n");
-		}
-
 		ret = scp_cluster_init(pdev, &scp_regs);
-		if (ret) {
-			return dev_err_probe(dev, ret, "scp_cluster_init failed\n");
-		}
+		if (ret)
+			return dev_err_probe(dev, ret, "Failed to initialize scp cluster\n");
+
+		ret = devm_add_action_or_reset(dev, scp_cluster_exit, pdev);
+		if (ret)
+			return ret;
 	}
 
 	return ret;
-}
-
-static int scp_remove(struct platform_device *pdev)
-{
-	struct mtk_scp *scp = platform_get_drvdata(pdev);
-	int i;
-
-	if (of_device_is_compatible(scp->dev->of_node, "mediatek,mt8195-scp-core"))
-		scp_core_subdev_unregister(scp);
-	else
-		devm_of_platform_depopulate(scp->dev);
-
-	rproc_del(scp->rproc);
-	scp_remove_rpmsg_subdev(scp);
-	scp_ipi_unregister(scp, SCP_IPI_INIT);
-	scp_unmap_memory_region(scp);
-	for (i = 0; i < SCP_IPI_MAX; i++)
-		mutex_destroy(&scp->ipi_desc[i].lock);
-	mutex_destroy(&scp->send_lock);
-
-	return 0;
 }
 
 static const struct mtk_scp_of_data mt8183_of_data = {
@@ -1308,9 +1317,34 @@ static const struct mtk_scp_of_data mt8192_of_data = {
 	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
 };
 
+static const struct mtk_scp_of_data mt8195_of_data = {
+	.scp_clk_get = mt8195_scp_clk_get,
+	.scp_before_load = mt8195_scp_before_load,
+	.scp_irq_handler = mt8195_scp_irq_handler,
+	.scp_reset_assert = mt8192_scp_reset_assert,
+	.scp_reset_deassert = mt8192_scp_reset_deassert,
+	.scp_stop = mt8195_scp_stop,
+	.scp_da_to_va = mt8192_scp_da_to_va,
+	.host_to_scp_reg = MT8192_GIPC_IN_SET,
+	.host_to_scp_int_bit = MT8192_HOST_IPC_INT_BIT,
+};
+
+static const struct mtk_scp_of_data mt8195_of_data_c1 = {
+	.scp_clk_get = mt8195_scp_clk_get,
+	.scp_before_load = mt8195_scp_c1_before_load,
+	.scp_irq_handler = mt8195_scp_c1_irq_handler,
+	.scp_reset_assert = mt8195_scp_c1_reset_assert,
+	.scp_reset_deassert = mt8195_scp_c1_reset_deassert,
+	.scp_stop = mt8195_scp_c1_stop,
+	.scp_da_to_va = mt8192_scp_da_to_va,
+	.host_to_scp_reg = MT8192_GIPC_IN_SET,
+	.host_to_scp_int_bit = MT8195_CORE1_HOST_IPC_INT_BIT,
+};
+
 static const struct mtk_scp_of_data *mt8195_of_data_cores[] = {
 	&mt8195_of_data,
 	&mt8195_of_data_c1,
+	NULL
 };
 
 static const struct of_device_id mtk_scp_of_match[] = {
@@ -1325,7 +1359,6 @@ MODULE_DEVICE_TABLE(of, mtk_scp_of_match);
 
 static struct platform_driver mtk_scp_driver = {
 	.probe = scp_probe,
-	.remove = scp_remove,
 	.driver = {
 		.name = "mtk-scp",
 		.of_match_table = mtk_scp_of_match,

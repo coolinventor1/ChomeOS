@@ -166,7 +166,6 @@ struct mtk_scp {
 
 	struct list_head elem;
 	struct mtk_scp_cluster *cluster;
-	struct mtk_scp *main_scp;
 	struct rproc_subdev *core_subdev;
 };
 

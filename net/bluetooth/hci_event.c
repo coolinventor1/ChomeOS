@@ -4682,7 +4682,11 @@ static void hci_sync_conn_complete_evt(struct hci_dev *hdev, void *data,
 		return;
 	}
 
+<<<<<<< HEAD   (fad2de FROMGIT: Bluetooth: Free potentially unfreed SCO connection)
 	bt_dev_dbg(hdev, "status 0x%2.2x", status);
+=======
+	BT_DBG("%s status 0x%2.2x", hdev->name, ev->status);
+>>>>>>> BRANCH (593423 Linux 5.4.231)
 
 	hci_dev_lock(hdev);
 

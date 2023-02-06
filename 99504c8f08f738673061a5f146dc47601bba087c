@@ -16,6 +16,24 @@
       "message": "the default unmatched behavior is include, so you need an explicit `--exclude \u0027*\u0027` after your include rules",
       "revId": "99504c8f08f738673061a5f146dc47601bba087c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "888317f7_22137f29",
+        "filename": "PRESUBMIT.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-02-06T19:28:15Z",
+      "side": 1,
+      "message": "ugh, thanks. I guess I only checked on files that `cros lint` ignores anyway. I double-checked with some upstream .py files this time.",
+      "parentUuid": "47e82087_6df452c7",
+      "revId": "99504c8f08f738673061a5f146dc47601bba087c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83352a70_ca2176e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2023-02-06T18:12:44Z",
+      "side": 1,
+      "message": "Give my +1 and add Ofer for approval as he\u0027s maintaining this factory branch.",
+      "revId": "594c8ad3785d56615cb2df1b015af7f1c593e1fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

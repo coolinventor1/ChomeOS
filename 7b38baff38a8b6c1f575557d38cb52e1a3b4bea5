@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711f3631_74a17b88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2023-02-06T19:08:25Z",
+      "side": 1,
+      "message": "Restating my question for Intel reviewers:\n\nThe question I have for Intel is whether these ACPI methods are sufficient to fully recover the modem from any state?\n\nIf the answer is yes, then let\u0027s land this ASAP.",
+      "revId": "7b38baff38a8b6c1f575557d38cb52e1a3b4bea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

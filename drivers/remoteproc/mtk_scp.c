@@ -231,36 +231,16 @@ static void mt8195_scp_irq_handler(struct mtk_scp *scp)
 	if (scp_to_host & MT8192_SCP_IPC_INT_BIT) {
 		scp_ipi_handler(scp);
 	} else {
-		if (readl(scp->reg_base + MT8195_SYS_STATUS) & MT8195_CORE1_WDT) {
-			struct device_node *c1_np;
-			struct platform_device *c1_pdev;
-			struct mtk_scp *c1_scp;
+		u32 reason = readl(scp->reg_base + MT8195_SYS_STATUS);
 
+		if (reason & MT8195_CORE1_WDT)
 			writel(1, scp->reg_base + MT8195_CORE1_WDT_IRQ);
-
-			c1_np = of_get_compatible_child(scp->dev->of_node,
-							"mediatek,mt8195-scp-core");
-			if (!c1_np) {
-				dev_err(scp->dev, "cannot find core 1 node\n");
-				goto clear_irq;
-			}
-
-			c1_pdev = of_find_device_by_node(c1_np);
-			of_node_put(c1_np);
-			if (!c1_pdev) {
-				dev_err(scp->dev, "cannot find core 1 pdev\n");
-				goto clear_irq;
-			}
-
-			c1_scp = platform_get_drvdata(c1_pdev);
-			scp_wdt_handler(c1_scp, scp_to_host);
-		} else {
+		else
 			writel(1, scp->reg_base + MT8192_CORE0_WDT_IRQ);
-			scp_wdt_handler(scp, scp_to_host);
-		}
+
+		scp_wdt_handler(scp, reason);
 	}
 
-clear_irq:
 	writel(scp_to_host, scp->reg_base + MT8192_SCP2APMCU_IPC_CLR);
 }
 

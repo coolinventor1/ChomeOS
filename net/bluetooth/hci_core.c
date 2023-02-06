@@ -550,6 +550,7 @@ int hci_dev_do_close(struct hci_dev *hdev)
 
 	hci_req_sync_lock(hdev);
 
+	BT_ERR("BTCHECK %s() hdev %p", __func__, hdev);
 	err = hci_dev_close_sync(hdev);
 
 	hci_req_sync_unlock(hdev);
@@ -574,6 +575,7 @@ int hci_dev_close(__u16 dev)
 	if (hci_dev_test_and_clear_flag(hdev, HCI_AUTO_OFF))
 		cancel_delayed_work(&hdev->power_off);
 
+	BT_ERR("BTCHECK %s() hdev %p", __func__, hdev);
 	err = hci_dev_do_close(hdev);
 
 done:
@@ -1021,6 +1023,7 @@ static void hci_power_off(struct work_struct *work)
 
 	BT_DBG("%s", hdev->name);
 
+	BT_ERR("BTCHECK %s() hdev %p", __func__, hdev);
 	hci_dev_do_close(hdev);
 }
 
@@ -1035,6 +1038,7 @@ static void hci_error_reset(struct work_struct *work)
 	else
 		bt_dev_err(hdev, "hardware error 0x%2.2x", hdev->hw_error_code);
 
+	BT_ERR("BTCHECK %s() hdev %p", __func__, hdev);
 	if (hci_dev_do_close(hdev))
 		return;
 
@@ -2668,12 +2672,14 @@ void hci_unregister_dev(struct hci_dev *hdev)
 
 	cancel_work_sync(&hdev->power_on);
 
-	hci_cmd_sync_clear(hdev);
+	BT_ERR("BTCHECK %s() hdev %p", __func__, hdev);
+//	hci_cmd_sync_clear(hdev);
 
 	hci_unregister_suspend_notifier(hdev);
 
 	msft_unregister(hdev);
 
+	BT_ERR("BTCHECK %s() hdev %p", __func__, hdev);
 	hci_dev_do_close(hdev);
 
 	if (!test_bit(HCI_INIT, &hdev->flags) &&

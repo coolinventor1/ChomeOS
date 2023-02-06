@@ -1330,12 +1330,16 @@ static void cmd_status_rsp(struct mgmt_pending_cmd *cmd, void *data)
 {
 	u8 *status = data;
 
+	BT_ERR("BTCHECK %s() cmd %p", __func__, cmd);
+
 	mgmt_cmd_status(cmd->sk, cmd->index, cmd->opcode, *status);
 	mgmt_pending_remove(cmd);
 }
 
 static void cmd_complete_rsp(struct mgmt_pending_cmd *cmd, void *data)
 {
+	BT_ERR("BTCHECK %s() cmd %p", __func__, cmd);
+
 	if (cmd->cmd_complete) {
 		u8 *status = data;
 
@@ -4570,6 +4574,8 @@ void mgmt_adv_monitor_removed(struct hci_dev *hdev, u16 handle)
 	struct mgmt_cp_remove_adv_monitor *cp;
 
 	cmd = pending_find(MGMT_OP_REMOVE_ADV_MONITOR, hdev);
+	BT_ERR("BTCHECK %s() cmd %p", __func__, cmd);
+
 	if (cmd) {
 		cp = cmd->param;
 
@@ -4851,6 +4857,9 @@ static void mgmt_remove_adv_monitor_complete(struct hci_dev *hdev,
 {
 	struct mgmt_rp_remove_adv_monitor rp;
 	struct mgmt_pending_cmd *cmd = data;
+	BT_ERR("BTCHECK %s() cmd %p", __func__, cmd);
+
+	{
 	struct mgmt_cp_remove_adv_monitor *cp = cmd->param;
 
 	hci_dev_lock(hdev);
@@ -4867,11 +4876,15 @@ static void mgmt_remove_adv_monitor_complete(struct hci_dev *hdev,
 	hci_dev_unlock(hdev);
 	bt_dev_dbg(hdev, "remove monitor %d complete, status %d",
 		   rp.monitor_handle, status);
+	}
 }
 
 static int mgmt_remove_adv_monitor_sync(struct hci_dev *hdev, void *data)
 {
 	struct mgmt_pending_cmd *cmd = data;
+	BT_ERR("BTCHECK %s() cmd %p", __func__, cmd);
+
+	{
 	struct mgmt_cp_remove_adv_monitor *cp = cmd->param;
 	u16 handle = __le16_to_cpu(cp->monitor_handle);
 
@@ -4879,6 +4892,7 @@ static int mgmt_remove_adv_monitor_sync(struct hci_dev *hdev, void *data)
 		return hci_remove_all_adv_monitor(hdev);
 
 	return hci_remove_single_adv_monitor(hdev, handle);
+	}
 }
 
 static int remove_adv_monitor(struct sock *sk, struct hci_dev *hdev,
@@ -4898,6 +4912,8 @@ static int remove_adv_monitor(struct sock *sk, struct hci_dev *hdev,
 	}
 
 	cmd = mgmt_pending_add(sk, MGMT_OP_REMOVE_ADV_MONITOR, hdev, data, len);
+	BT_ERR("BTCHECK %s() cmd %p", __func__, cmd);
+
 	if (!cmd) {
 		status = MGMT_STATUS_NO_RESOURCES;
 		goto unlock;
@@ -9057,6 +9073,7 @@ void mgmt_index_removed(struct hci_dev *hdev)
 
 	switch (hdev->dev_type) {
 	case HCI_PRIMARY:
+		BT_ERR("BTCHECK %s() hdev %p", __func__, hdev);
 		mgmt_pending_foreach(0, hdev, cmd_complete_rsp, &status);
 
 		if (hci_dev_test_flag(hdev, HCI_UNCONFIGURED)) {
@@ -9124,6 +9141,7 @@ void __mgmt_power_off(struct hci_dev *hdev)
 	else
 		status = MGMT_STATUS_NOT_POWERED;
 
+	BT_ERR("BTCHECK %s() hdev %p", __func__, hdev);
 	mgmt_pending_foreach(0, hdev, cmd_complete_rsp, &status);
 
 	if (memcmp(hdev->dev_class, zero_cod, sizeof(zero_cod)) != 0) {

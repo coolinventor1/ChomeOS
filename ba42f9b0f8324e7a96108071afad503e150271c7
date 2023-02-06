@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8655e855_687ccf60",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4518,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-06T15:00:03Z",
+      "side": 1,
+      "message": "Same as with other branches: Pick alternate code.",
+      "revId": "ba42f9b0f8324e7a96108071afad503e150271c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

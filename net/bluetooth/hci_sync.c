@@ -4201,6 +4201,7 @@ int hci_dev_close_sync(struct hci_dev *hdev)
 
 	auto_off = hci_dev_test_and_clear_flag(hdev, HCI_AUTO_OFF);
 
+	BT_ERR("BTCHECK %s() hdev %p", __func__, hdev);
 	if (!auto_off && hdev->dev_type == HCI_PRIMARY &&
 	    !hci_dev_test_flag(hdev, HCI_USER_CHANNEL) &&
 	    hci_dev_test_flag(hdev, HCI_MGMT))
@@ -4574,6 +4575,7 @@ static int hci_power_off_sync(struct hci_dev *hdev)
 	if (err)
 		return err;
 
+	BT_ERR("BTCHECK %s() hdev %p", __func__, hdev);
 	return hci_dev_close_sync(hdev);
 }
 

@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa02c6c_2ae68f98",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1425110
+      },
+      "writtenOn": "2023-02-06T18:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd082f1_e94489dc",
+      "revId": "5af8b9caacbd40cb4d309d69b3036c2ac3af6de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca7f1baf_97b8fa99",

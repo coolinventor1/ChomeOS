@@ -37,6 +37,8 @@ intel_pxp_gsccs_client_io_msg(struct intel_pxp *pxp, struct drm_file *drmfile,
 			      void *msg_out, size_t msg_out_size_max,
 			      u32 *msg_out_len);
 
+void intel_pxp_gsccs_end_all_fw_sessions(struct intel_pxp *pxp, u32 sessions_mask);
+
 #else
 static inline void intel_pxp_gsccs_fini(struct intel_pxp *pxp)
 {

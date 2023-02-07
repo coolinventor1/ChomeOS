@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ff75e0_c7fad8ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-02-07T02:20:40Z",
+      "side": 1,
+      "message": "modified `kernel/sched/core.c`, chose alternate (stable) path now.",
+      "revId": "05462f6a810c7a7dd2ed5d01125486e9b9fffb2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

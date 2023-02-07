@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8973f00_7ba9f55a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-07T13:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00553578_e0fc11f6",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "233bf8b0_364c616f",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-02-02T23:58:59Z",
       "side": 1,
       "message": "monmitor",
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b5239c1_c208490f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-07T13:01:29Z",
+      "side": 1,
+      "message": "It\u0027s a typo. Thanks for your friendly reminder.",
+      "parentUuid": "233bf8b0_364c616f",
       "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb778b51_b53a07c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-07T13:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cc1b74f_163a635e",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb123ce4_8ab43c30",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-02-02T23:58:59Z",
       "side": 1,
       "message": "Please provide test reports and list all relevant CUJ verified.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08db0b47_064c050c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-07T13:01:29Z",
+      "side": 1,
+      "message": "The verified the SW patch with Dewatt that HCI log \u0026 kernel log attached in the b:267641212.\nAnd the \"bluetooth_AdapterAdvMonitor\" autotest will provide to tracker later.",
+      "parentUuid": "eb123ce4_8ab43c30",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -150,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b897d788_44a1afea",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-07T13:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d392659_b88ba685",
+      "range": {
+        "startLine": 3573,
+        "startChar": 6,
+        "endLine": 3573,
+        "endChar": 23
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85d4911f_93ee96de",
@@ -173,6 +287,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "064b72d7_530b3361",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3585,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-07T13:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85d4911f_93ee96de",
+      "range": {
+        "startLine": 3585,
+        "startChar": 2,
+        "endLine": 3585,
+        "endChar": 28
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d86fa209_3c3d8c46",
@@ -186,6 +324,30 @@
       "writtenOn": "2023-02-02T23:58:59Z",
       "side": 1,
       "message": "If Realtek will be fixing this in future generations, can you please have a white list for the models that actually need this quirk instead of `CONFIG_BT_HCIBTUSB_RTL`?",
+      "range": {
+        "startLine": 3880,
+        "startChar": 0,
+        "endLine": 3885,
+        "endChar": 40
+      },
+      "revId": "4d4616e7a4dd195faece5da7b41eda1589ad1672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db688a95_b54387db",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3885,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-07T13:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d86fa209_3c3d8c46",
       "range": {
         "startLine": 3880,
         "startChar": 0,

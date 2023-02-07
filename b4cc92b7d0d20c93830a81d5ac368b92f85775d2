@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9634780_d2087528",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci_rescan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-07T14:15:53Z",
+      "side": 1,
+      "message": "Proposing to move this to pci.c and keep in the same static driver kind of structure as \"acpi_handle handle\"",
+      "revId": "b4cc92b7d0d20c93830a81d5ac368b92f85775d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

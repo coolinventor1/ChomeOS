@@ -802,9 +802,7 @@ static irqreturn_t mtk_spi_interrupt(int irq, void *dev_id)
 				writel(reg_val, mdata->base + SPI_TX_DATA_REG);
 			}
 		}
-
 		mtk_spi_enable_transfer(master);
-
 		return IRQ_HANDLED;
 	}
 

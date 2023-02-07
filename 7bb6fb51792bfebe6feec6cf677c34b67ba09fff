@@ -16,6 +16,24 @@
       "message": "Sorry, I added the bug (b:268143137) to track cherry-picks in the original CL. Could you update this CL as well, please?\nThanks for cherry-picking.",
       "revId": "7bb6fb51792bfebe6feec6cf677c34b67ba09fff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a075a0cd_196148ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-07T17:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d7ae133_d16bcd60",
+      "revId": "7bb6fb51792bfebe6feec6cf677c34b67ba09fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

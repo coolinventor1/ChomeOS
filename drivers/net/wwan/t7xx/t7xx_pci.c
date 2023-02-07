@@ -16,6 +16,7 @@
  *  Moises Veleta <moises.veleta@intel.com>
  */
 
+#include <linux/acpi.h>
 #include <linux/atomic.h>
 #include <linux/bits.h>
 #include <linux/completion.h>
@@ -59,6 +60,34 @@ enum t7xx_pm_state {
 	MTK_PM_SUSPENDED,
 	MTK_PM_RESUMED,
 };
+
+static acpi_handle handle = NULL;
+
+static ssize_t poweron_store(struct device_driver *drv, const char *buf,
+			 size_t count)
+{
+	acpi_status status;
+
+	if (handle == NULL)
+		return -1;
+
+	status = acpi_execute_simple_method(handle, "FHRF", 1);
+	if (ACPI_FAILURE(status)) {
+		pr_err("Failed to call _FHRF: %d\n", status);
+		return -1;
+	}
+	status = acpi_evaluate_object(handle, "SHRF", NULL, NULL);
+	if (ACPI_FAILURE(status)) {
+		pr_err("Failed to call _SHRF: %d\n", status);
+		return -1;
+	}
+
+	t7xx_rescan_queue_work(NULL);
+
+	return count;
+}
+
+DRIVER_ATTR_WO(poweron);
 
 static void t7xx_dev_set_sleep_capability(struct t7xx_pci_dev *t7xx_dev, bool enable)
 {
@@ -728,6 +757,8 @@ static int t7xx_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	if (!t7xx_dev->hp_enable)
 		pci_ignore_hotplug(pdev);
 
+	handle = ACPI_HANDLE(&pdev->dev);
+
 	return 0;
 
 err_devlink_unregister:
@@ -780,7 +811,20 @@ static int __init t7xx_pci_init(void)
 		return ret;
 	}
 
-	return pci_register_driver(&t7xx_pci_driver);
+	ret = pci_register_driver(&t7xx_pci_driver);
+	if (ret != 0) {
+		pr_err("Failed to register t7xx driver\n");
+		return ret;
+	}
+
+	ret = driver_create_file(&t7xx_pci_driver.driver, &driver_attr_poweron);
+	if (ret != 0) {
+		pci_unregister_driver(&t7xx_pci_driver);
+		pr_err("Failed to create driver sysfs file\n");
+		return ret;
+	}
+
+	return ret;
 }
 module_init(t7xx_pci_init);
 
@@ -793,6 +837,8 @@ static void __exit t7xx_pci_cleanup(void)
 {
 	int remove_flag = 0;
 	struct device *dev;
+
+	driver_remove_file(&t7xx_pci_driver.driver, &driver_attr_poweron);
 
 	dev = driver_find_device(&t7xx_pci_driver.driver, NULL, NULL, t7xx_always_match);
 	if (dev) {

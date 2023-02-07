@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3804ded0_027ca7a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-02-07T15:45:12Z",
+      "side": 1,
+      "message": "commit available https://cgit.freedesktop.org/drm-intel/commit/?h\u003ddrm-intel-next\u0026id\u003df0ce5178a38918adfef728f43dd544616b05e3e3 . looks some mistake in review script",
+      "revId": "c216cccb4bcac2a50e99592823797f1560746e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

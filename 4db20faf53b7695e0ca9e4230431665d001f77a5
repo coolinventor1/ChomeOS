@@ -33,6 +33,24 @@
       "message": "Please re-order the commits so this is the child of https://crrev.com/c/4170757/3. I expect it will apply cleanly if you do so.\n\nGenerally speaking, try to keep commits in the same order as they are upstream. This means that FROMGIT changes should be descendents of all the UPSTREAM changes.",
       "revId": "4db20faf53b7695e0ca9e4230431665d001f77a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28554905_e307941c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-02-07T16:42:55Z",
+      "side": 1,
+      "message": "done added here https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4227300/1  .  I missed putting same change ID . So to avoid duplicate , abandoning this patch",
+      "parentUuid": "acdee31d_b20991fc",
+      "revId": "4db20faf53b7695e0ca9e4230431665d001f77a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

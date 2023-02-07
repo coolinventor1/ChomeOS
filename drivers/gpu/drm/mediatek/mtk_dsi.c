@@ -879,12 +879,16 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
 	int ret;
 	struct drm_device *drm = data;
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
+	void *clk_reg_base = ioremap(0x1C01D190,0x4);
 
 	ret = mtk_dsi_encoder_init(drm, dsi);
 	if (ret)
 		return ret;
 
-	return device_reset_optional(dev);
+	writel(0xFFDFFFFF,clk_reg_base );
+	writel(0xFFFFFFFF,clk_reg_base );
+
+	return ret;//device_reset_optional(dev);
 }
 
 static void mtk_dsi_unbind(struct device *dev, struct device *master,

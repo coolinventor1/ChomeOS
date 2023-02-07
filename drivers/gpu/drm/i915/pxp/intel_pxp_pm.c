@@ -16,7 +16,6 @@ void intel_pxp_suspend_prepare(struct intel_pxp *pxp)
 
 	intel_pxp_end(pxp);
 
-	intel_pxp_invalidate(pxp);
 
 }
 

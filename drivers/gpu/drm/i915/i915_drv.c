@@ -1721,7 +1721,7 @@ static void i915_drm_complete(struct drm_device *dev)
 {
 	struct drm_i915_private *i915 = to_i915(dev);
 
-	intel_pxp_resume_complete(&(i915->gt0.pxp));
+	intel_pxp_resume_complete(&(i915->gt.pxp));
 }
 
 static int i915_drm_prepare(struct drm_device *dev)

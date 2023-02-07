@@ -105,11 +105,8 @@ static int i915_pxp_tee_component_bind(struct device *i915_kdev,
 	struct intel_pxp *pxp = i915_dev_to_pxp(i915_kdev);
 	intel_wakeref_t wakeref;
 
-	if (!HAS_HECI_PXP(i915)) {
-		pxp->dev_link = device_link_add(i915_kdev, tee_kdev, DL_FLAG_STATELESS);
-		if (drm_WARN_ON(&i915->drm, !pxp->dev_link))
-			return -ENODEV;
-	}
+	if (drm_WARN_ON(&i915->drm, !device_link_add(i915_kdev, tee_kdev, DL_FLAG_STATELESS)))
+		return -ENOMEM;
 
 	mutex_lock(&pxp->tee_mutex);
 	pxp->pxp_component = data;

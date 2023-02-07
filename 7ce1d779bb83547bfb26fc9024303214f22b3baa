@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26dba9f_9e608830",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-02-07T03:37:12Z",
+      "side": 1,
+      "message": "Nit: don\u0027t include the original commit message in a revert. Just say why it was reverted, like you did below.",
+      "revId": "7ce1d779bb83547bfb26fc9024303214f22b3baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1c2e6f_3a65746a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-02-07T14:44:14Z",
+      "side": 1,
+      "message": "Conflict:\nnet/bluetooth/hci_event.c\nThe incoming patch “c1aa0dd52db4c Bluetooth: fix null ptr deref on hci_sync_conn_complete_evt” conflicts with “28e8af9922453 UPSTREAM: Bluetooth: hci_event: Fix checking for invalid handle on error status” in cros branch. The two patches are unrelated, to retain 28e8af9922453 picking the cros branch version of the conflict.",
+      "revId": "86441c958f890c7bc58b833ed6c626dbc796097b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

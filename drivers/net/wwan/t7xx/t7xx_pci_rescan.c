@@ -69,16 +69,22 @@ static void t7xx_remove_rescan(struct work_struct *work)
 		spin_unlock_irqrestore(&g_mtk_rescan_context.dev_lock, flags);
 		msleep(DELAY_RESCAN_MTIME);
 	} while (num_retries--);
+
+	if (num_retries == 0) {
+		spin_lock_irqsave(&g_mtk_rescan_context.dev_lock, flags);
+		g_mtk_rescan_context.rescan_done = 1;
+		spin_lock_irqsave(&g_mtk_rescan_context.dev_lock, flags);
+	}
 }
 
 void t7xx_rescan_queue_work(struct pci_dev *pdev)
 {
 	unsigned long flags;
 
-	dev_info(&pdev->dev, "start queue_mtk_rescan_work\n");
+	pr_info("start queue_mtk_rescan_work\n");
 	spin_lock_irqsave(&g_mtk_rescan_context.dev_lock, flags);
 	if (!g_mtk_rescan_context.rescan_done) {
-		dev_err(&pdev->dev, "rescan failed because last rescan undone\n");
+		pr_err("rescan failed because last rescan undone\n");
 		spin_unlock_irqrestore(&g_mtk_rescan_context.dev_lock, flags);
 		return;
 	}

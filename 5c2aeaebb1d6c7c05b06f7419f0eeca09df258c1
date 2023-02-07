@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bc4507_a751fb5d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-02-07T03:39:36Z",
+      "side": 1,
+      "message": "Same. Don\u0027t include the original commit message.\n\nIf you really do need to for context, include them with quotes so that it is obvious it was from the reverted commit, and not this commit.",
+      "revId": "5c2aeaebb1d6c7c05b06f7419f0eeca09df258c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

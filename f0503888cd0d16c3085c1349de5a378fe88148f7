@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea247bd4_8f790aab",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-02-07T04:54:05Z",
+      "side": 1,
+      "message": "rc is zero here.",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 13
+      },
+      "revId": "f0503888cd0d16c3085c1349de5a378fe88148f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5d2217_ffb75fa6",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-02-07T04:54:05Z",
+      "side": 1,
+      "message": "This does not look clean, better to create a new function for unmap and decrease refcount.\n\nWe may also call unmap here and print defer warning.",
+      "revId": "f0503888cd0d16c3085c1349de5a378fe88148f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd32fe1_50f85420",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-02-07T04:54:05Z",
+      "side": 1,
+      "message": "Do not use magic number -1, use macro like MAPPING_CLIENT_UNKNOWN",
+      "revId": "f0503888cd0d16c3085c1349de5a378fe88148f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d95937_43369f8c",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-02-07T04:54:05Z",
+      "side": 1,
+      "message": "Documentation",
+      "revId": "f0503888cd0d16c3085c1349de5a378fe88148f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b9cfab_df58c2e3",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-02-07T04:54:05Z",
+      "side": 1,
+      "message": "when refcount is 0, everything should be unmapped, why do we need to know user/kernel?",
+      "revId": "f0503888cd0d16c3085c1349de5a378fe88148f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

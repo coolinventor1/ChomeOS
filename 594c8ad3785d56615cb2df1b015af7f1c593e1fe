@@ -16,6 +16,23 @@
       "message": "Give my +1 and add Ofer for approval as he\u0027s maintaining this factory branch.",
       "revId": "594c8ad3785d56615cb2df1b015af7f1c593e1fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a989faa8_28315c14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544342
+      },
+      "writtenOn": "2023-02-07T00:38:08Z",
+      "side": 1,
+      "message": "Hi Ofer, can you please give +2 if it looks good to you?",
+      "revId": "594c8ad3785d56615cb2df1b015af7f1c593e1fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

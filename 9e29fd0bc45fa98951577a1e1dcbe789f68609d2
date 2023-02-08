@@ -16,6 +16,23 @@
       "message": "I don\u0027t know what was done here, but this patch now includes the entire driver which is obviously wrong. Anyway, the code itself is wrong as well. PRP0001 is supposed to also provide a devicetree compatible property, and the driver should provide that property to enable matching. So the big question is if that property exists and how it looks like.",
       "revId": "9e29fd0bc45fa98951577a1e1dcbe789f68609d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39f1e93_7f5fa170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-08T16:50:50Z",
+      "side": 1,
+      "message": "As far as I can see from the dsdt source in coreboot, there should be a devicetree match against \"chrontel,ch7322\" which is already there, at least in the upstream driver. The problem may simply be\n    .of_match_table \u003d of_match_ptr(ch7322_of_match),\nwhich drops the reference if devicetree is disabled. Drop the of_match_ptr() and the driver should instantiate (if the dsdt contains what it should contain).",
+      "revId": "9e29fd0bc45fa98951577a1e1dcbe789f68609d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

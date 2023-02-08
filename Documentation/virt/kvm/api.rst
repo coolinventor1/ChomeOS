@@ -6412,3 +6412,14 @@ regardless of what has actually been exposed through the CPUID leaf.
 This capability indicates that the KVM virtual PTP service is
 supported in the host. A VMM can check whether the service is
 available to the guest on migration.
+
+8.40 KVM_CAP_GET_CPUFREQ
+------------------------
+
+:Architectures: arm64
+
+This capability indicates that the KVM supports getting the
+frequency of the current CPU that the vCPU thread is running on.
+The information is useful for guests to be able to track utilization
+of tasks that are running on the vCPUs and make better task placement
+decisions.

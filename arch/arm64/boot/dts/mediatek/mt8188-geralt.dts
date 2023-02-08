@@ -1018,4 +1018,5 @@
 
 &xhci2 {
 	status = "okay";
+	usb2-lpm-disable;
 };

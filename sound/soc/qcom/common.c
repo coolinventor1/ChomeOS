@@ -17,6 +17,7 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 	struct snd_soc_dai_link_component *dlc;
 	int ret, num_links;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = snd_soc_of_parse_card_name(card, "model");
 	if (ret == 0 && !card->name)
 		/* Deprecated, only for compatibility with old device trees */
@@ -26,12 +27,15 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 		return ret;
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	/* DAPM routes */
 	if (of_property_read_bool(dev->of_node, "audio-routing")) {
 		ret = snd_soc_of_parse_audio_routing(card, "audio-routing");
 		if (ret)
 			return ret;
 	}
+
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	/* Deprecated, only for compatibility with old device trees */
 	if (of_property_read_bool(dev->of_node, "qcom,audio-routing")) {
 		ret = snd_soc_of_parse_audio_routing(card, "qcom,audio-routing");
@@ -39,6 +43,7 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 			return ret;
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = snd_soc_of_parse_aux_devs(card, "aux-devs");
 	if (ret)
 		return ret;
@@ -46,6 +51,7 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 	/* Populate links */
 	num_links = of_get_child_count(dev->of_node);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	/* Allocate the DAI link array */
 	card->dai_link = devm_kcalloc(dev, num_links, sizeof(*link), GFP_KERNEL);
 	if (!card->dai_link)
@@ -54,6 +60,7 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 	card->num_links = num_links;
 	link = card->dai_link;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	for_each_child_of_node(dev->of_node, np) {
 		dlc = devm_kzalloc(dev, 2 * sizeof(*dlc), GFP_KERNEL);
 		if (!dlc) {
@@ -67,12 +74,14 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 		link->num_cpus		= 1;
 		link->num_platforms	= 1;
 
+		pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 		ret = of_property_read_string(np, "link-name", &link->name);
 		if (ret) {
 			dev_err(card->dev, "error getting codec dai_link name\n");
 			goto err_put_np;
 		}
 
+		pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 		cpu = of_get_child_by_name(np, "cpu");
 		platform = of_get_child_by_name(np, "platform");
 		codec = of_get_child_by_name(np, "codec");
@@ -83,6 +92,7 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 			goto err;
 		}
 
+		pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 		ret = of_parse_phandle_with_args(cpu, "sound-dai",
 					"#sound-dai-cells", 0, &args);
 		if (ret) {
@@ -92,6 +102,7 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 		link->cpus->of_node = args.np;
 		link->id = args.args[0];
 
+		pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 		ret = snd_soc_of_get_dai_name(cpu, &link->cpus->dai_name);
 		if (ret) {
 			if (ret != -EPROBE_DEFER)
@@ -100,6 +111,7 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 			goto err;
 		}
 
+		pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 		if (platform) {
 			link->platforms->of_node = of_parse_phandle(platform,
 					"sound-dai",
@@ -113,6 +125,7 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 			link->platforms->of_node = link->cpus->of_node;
 		}
 
+		pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 		if (codec) {
 			ret = snd_soc_of_get_dai_link_codecs(dev, codec, link);
 			if (ret < 0) {
@@ -157,7 +170,7 @@ int qcom_snd_parse_of(struct snd_soc_card *card)
 		of_node_put(codec);
 		of_node_put(platform);
 	}
-
+	pr_err("Debug:%s[%d]----------\n",__func__, __LINE__);
 	return 0;
 err:
 	of_node_put(cpu);
@@ -165,6 +178,7 @@ err:
 	of_node_put(platform);
 err_put_np:
 	of_node_put(np);
+	pr_err("Debug:%s[%d]--------\n",__func__, __LINE__);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(qcom_snd_parse_of);

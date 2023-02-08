@@ -1429,6 +1429,7 @@ int msm_pinctrl_probe(struct platform_device *pdev,
 	int ret;
 	int i;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	pctrl = devm_kzalloc(&pdev->dev, sizeof(*pctrl), GFP_KERNEL);
 	if (!pctrl)
 		return -ENOMEM;
@@ -1441,7 +1442,7 @@ int msm_pinctrl_probe(struct platform_device *pdev,
 					"qcom,ipq8064-pinctrl");
 
 	raw_spin_lock_init(&pctrl->lock);
-
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	if (soc_data->tiles) {
 		for (i = 0; i < soc_data->ntiles; i++) {
 			res = platform_get_resource_byname(pdev, IORESOURCE_MEM,
@@ -1460,7 +1461,7 @@ int msm_pinctrl_probe(struct platform_device *pdev,
 	}
 
 	msm_pinctrl_setup_pm_reset(pctrl);
-
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	pctrl->irq = platform_get_irq(pdev, 0);
 	if (pctrl->irq < 0)
 		return pctrl->irq;
@@ -1473,20 +1474,21 @@ int msm_pinctrl_probe(struct platform_device *pdev,
 	pctrl->desc.pins = pctrl->soc->pins;
 	pctrl->desc.npins = pctrl->soc->npins;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	pctrl->pctrl = devm_pinctrl_register(&pdev->dev, &pctrl->desc, pctrl);
 	if (IS_ERR(pctrl->pctrl)) {
 		dev_err(&pdev->dev, "Couldn't register pinctrl driver\n");
 		return PTR_ERR(pctrl->pctrl);
 	}
-
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = msm_gpio_init(pctrl);
 	if (ret)
 		return ret;
-
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	platform_set_drvdata(pdev, pctrl);
 
 	dev_dbg(&pdev->dev, "Probed Qualcomm pinctrl driver\n");
-
+	pr_err("Debug:%s[%d]-------\n",__func__, __LINE__);
 	return 0;
 }
 EXPORT_SYMBOL(msm_pinctrl_probe);

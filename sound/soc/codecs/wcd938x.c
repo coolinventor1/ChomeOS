@@ -4081,6 +4081,7 @@ static int wcd938x_soc_codec_probe(struct snd_soc_component *component)
 	struct device *dev = component->dev;
 	int ret, i;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	snd_soc_component_init_regmap(component, wcd938x->regmap);
 
 	wcd938x->variant = snd_soc_component_read_field(component,
@@ -4089,6 +4090,7 @@ static int wcd938x_soc_codec_probe(struct snd_soc_component *component)
 
 	wcd938x->clsh_info = wcd_clsh_ctrl_alloc(component, WCD938X);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	wcd938x_io_init(wcd938x);
 	/* Set all interrupts as edge triggered */
 	for (i = 0; i < wcd938x_regmap_irq_chip.num_regs; i++) {
@@ -4103,6 +4105,7 @@ static int wcd938x_soc_codec_probe(struct snd_soc_component *component)
 	wcd938x->aux_pdm_wd_int = regmap_irq_get_virq(wcd938x->irq_chip,
 						       WCD938X_IRQ_AUX_PDM_WD_INT);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	/* Request for watchdog interrupt */
 	ret = request_threaded_irq(wcd938x->hphr_pdm_wd_int, NULL, wcd938x_wd_handle_irq,
 				   IRQF_ONESHOT | IRQF_TRIGGER_RISING,
@@ -4110,12 +4113,14 @@ static int wcd938x_soc_codec_probe(struct snd_soc_component *component)
 	if (ret)
 		dev_err(dev, "Failed to request HPHR WD interrupt (%d)\n", ret);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = request_threaded_irq(wcd938x->hphl_pdm_wd_int, NULL, wcd938x_wd_handle_irq,
 				   IRQF_ONESHOT | IRQF_TRIGGER_RISING,
 				   "HPHL PDM WD INT", wcd938x);
 	if (ret)
 		dev_err(dev, "Failed to request HPHL WD interrupt (%d)\n", ret);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = request_threaded_irq(wcd938x->aux_pdm_wd_int, NULL, wcd938x_wd_handle_irq,
 				   IRQF_ONESHOT | IRQF_TRIGGER_RISING,
 				   "AUX PDM WD INT", wcd938x);
@@ -4127,6 +4132,7 @@ static int wcd938x_soc_codec_probe(struct snd_soc_component *component)
 	disable_irq_nosync(wcd938x->hphl_pdm_wd_int);
 	disable_irq_nosync(wcd938x->aux_pdm_wd_int);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	switch (wcd938x->variant) {
 	case WCD9380:
 		ret = snd_soc_add_component_controls(component, wcd9380_snd_controls,
@@ -4135,6 +4141,7 @@ static int wcd938x_soc_codec_probe(struct snd_soc_component *component)
 			dev_err(component->dev,
 				"%s: Failed to add snd ctrls for variant: %d\n",
 				__func__, wcd938x->variant);
+			pr_err("Debug:%s[%d]------------\n",__func__, __LINE__);
 			goto err;
 		}
 		break;
@@ -4146,16 +4153,18 @@ static int wcd938x_soc_codec_probe(struct snd_soc_component *component)
 				"%s: Failed to add snd ctrls for variant: %d\n",
 				__func__, wcd938x->variant);
 			goto err;
+			pr_err("Debug:%s[%d]---------\n",__func__, __LINE__);
 		}
 		break;
 	default:
 		break;
 	}
-
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = wcd938x_mbhc_init(component);
 	if (ret)
 		dev_err(component->dev,  "mbhc initialization failed\n");
 err:
+	pr_err("Debug:%s[%d]--------\n",__func__, __LINE__);
 	return ret;
 }
 
@@ -4507,37 +4516,44 @@ static int wcd938x_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	int ret;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	wcd938x = devm_kzalloc(dev, sizeof(struct wcd938x_priv),
 				GFP_KERNEL);
 	if (!wcd938x)
 		return -ENOMEM;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	dev_set_drvdata(dev, wcd938x);
 	mutex_init(&wcd938x->micb_lock);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = wcd938x_populate_dt_data(wcd938x, dev);
 	if (ret) {
 		dev_err(dev, "%s: Fail to obtain platform data\n", __func__);
 		return -EINVAL;
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = wcd938x_add_slave_components(wcd938x, dev, &match);
 	if (ret)
 		return ret;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	wcd938x_reset(wcd938x);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = component_master_add_with_match(dev, &wcd938x_comp_ops, match);
 	if (ret)
 		return ret;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	pm_runtime_set_autosuspend_delay(dev, 1000);
 	pm_runtime_use_autosuspend(dev);
 	pm_runtime_mark_last_busy(dev);
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
 	pm_runtime_idle(dev);
-
+	pr_err("Debug:%s[%d]-----------\n",__func__, __LINE__);
 	return 0;
 }
 

@@ -375,6 +375,7 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
 	struct lpi_pinctrl *pctrl;
 	int ret;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	pctrl = devm_kzalloc(dev, sizeof(*pctrl), GFP_KERNEL);
 	if (!pctrl)
 		return -ENOMEM;
@@ -390,17 +391,19 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
 
 	pctrl->clks[0].id = "core";
 	pctrl->clks[1].id = "audio";
-
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	pctrl->tlmm_base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(pctrl->tlmm_base))
 		return dev_err_probe(dev, PTR_ERR(pctrl->tlmm_base),
 				     "TLMM resource not provided\n");
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	pctrl->slew_base = devm_platform_ioremap_resource(pdev, 1);
 	if (IS_ERR(pctrl->slew_base))
 		return dev_err_probe(dev, PTR_ERR(pctrl->slew_base),
 				     "Slew resource not provided\n");
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	if (of_property_read_bool(dev->of_node, "qcom,adsp-bypass-mode"))
 		ret = devm_clk_bulk_get_optional(dev, MAX_LPI_NUM_CLKS, pctrl->clks);
 	else
@@ -409,10 +412,12 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = clk_bulk_prepare_enable(MAX_LPI_NUM_CLKS, pctrl->clks);
 	if (ret)
 		return dev_err_probe(dev, ret, "Can't enable clocks\n");
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	pctrl->desc.pctlops = &lpi_gpio_pinctrl_ops;
 	pctrl->desc.pmxops = &lpi_gpio_pinmux_ops;
 	pctrl->desc.confops = &lpi_gpio_pinconf_ops;
@@ -428,6 +433,7 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
 	pctrl->chip.of_gpio_n_cells = 2;
 	pctrl->chip.can_sleep = false;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	mutex_init(&pctrl->slew_access_lock);
 
 	pctrl->ctrl = devm_pinctrl_register(dev, &pctrl->desc, pctrl);
@@ -437,22 +443,24 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
 		goto err_pinctrl;
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = lpi_build_pin_desc_groups(pctrl);
 	if (ret)
 		goto err_pinctrl;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = devm_gpiochip_add_data(dev, &pctrl->chip, pctrl);
 	if (ret) {
 		dev_err(pctrl->dev, "can't add gpio chip\n");
 		goto err_pinctrl;
 	}
-
+	pr_err("Debug:%s[%d]------------\n",__func__, __LINE__);
 	return 0;
 
 err_pinctrl:
 	mutex_destroy(&pctrl->slew_access_lock);
 	clk_bulk_disable_unprepare(MAX_LPI_NUM_CLKS, pctrl->clks);
-
+	pr_err("Debug:%s[%d]Err------------\n",__func__, __LINE__);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(lpi_pinctrl_probe);

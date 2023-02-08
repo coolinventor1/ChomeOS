@@ -1406,6 +1406,7 @@ static int va_macro_probe(struct platform_device *pdev)
 	u32 sample_rate = 0;
 	int ret;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	va = devm_kzalloc(dev, sizeof(*va), GFP_KERNEL);
 	if (!va)
 		return -ENOMEM;
@@ -1416,6 +1417,7 @@ static int va_macro_probe(struct platform_device *pdev)
 	if (IS_ERR(va->macro))
 		return PTR_ERR(va->macro);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	va->dcodec = devm_clk_get_optional(dev, "dcodec");
 	if (IS_ERR(va->dcodec))
 		return PTR_ERR(va->dcodec);
@@ -1428,6 +1430,7 @@ static int va_macro_probe(struct platform_device *pdev)
 	if (IS_ERR(va->pds))
 		return PTR_ERR(va->pds);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = of_property_read_u32(dev->of_node, "qcom,dmic-sample-rate",
 				   &sample_rate);
 	if (ret) {
@@ -1441,6 +1444,7 @@ static int va_macro_probe(struct platform_device *pdev)
 		}
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(base)) {
 		ret = PTR_ERR(base);
@@ -1453,6 +1457,7 @@ static int va_macro_probe(struct platform_device *pdev)
 		goto err;
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	dev_set_drvdata(dev, va);
 
 	/* mclk rate */
@@ -1480,6 +1485,7 @@ static int va_macro_probe(struct platform_device *pdev)
 		goto err_clkout;
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = devm_snd_soc_register_component(dev, &va_macro_component_drv,
 					      va_macro_dais,
 					      ARRAY_SIZE(va_macro_dais));
@@ -1492,6 +1498,7 @@ static int va_macro_probe(struct platform_device *pdev)
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
 
+	pr_err("Debug:%s[%d]---------\n",__func__, __LINE__);
 	return 0;
 
 err_clkout:
@@ -1502,7 +1509,7 @@ err_dcodec:
 	clk_disable_unprepare(va->macro);
 err:
 	lpass_macro_pds_exit(va->pds);
-
+	pr_err("Debug:%s[%d]Err----------\n",__func__, __LINE__);
 	return ret;
 }
 

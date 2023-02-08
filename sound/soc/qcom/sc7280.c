@@ -366,6 +366,7 @@ static int sc7280_snd_platform_probe(struct platform_device *pdev)
 	struct snd_soc_dai_link *link;
 	int ret, i;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
 	if (!data)
 		return -ENOMEM;
@@ -380,6 +381,7 @@ static int sc7280_snd_platform_probe(struct platform_device *pdev)
 	card->dapm_widgets = sc7280_snd_widgets;
 	card->num_dapm_widgets = ARRAY_SIZE(sc7280_snd_widgets);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = qcom_snd_parse_of(card);
 	if (ret)
 		return ret;
@@ -389,6 +391,7 @@ static int sc7280_snd_platform_probe(struct platform_device *pdev)
 		link->ops = &sc7280_ops;
 	}
 
+	pr_err("Debug:%s[%d]------\n",__func__, __LINE__);
 	return devm_snd_soc_register_card(dev, card);
 }
 

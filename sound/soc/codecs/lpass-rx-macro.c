@@ -3533,6 +3533,7 @@ static int rx_macro_probe(struct platform_device *pdev)
 	void __iomem *base;
 	int ret;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	rx = devm_kzalloc(dev, sizeof(*rx), GFP_KERNEL);
 	if (!rx)
 		return -ENOMEM;
@@ -3561,6 +3562,7 @@ static int rx_macro_probe(struct platform_device *pdev)
 	if (IS_ERR(rx->pds))
 		return PTR_ERR(rx->pds);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(base)) {
 		ret = PTR_ERR(base);
@@ -3576,7 +3578,7 @@ static int rx_macro_probe(struct platform_device *pdev)
 	dev_set_drvdata(dev, rx);
 
 	rx->dev = dev;
-
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	/* set MCLK and NPL rates */
 	clk_set_rate(rx->mclk, 2 * MCLK_FREQ);
 	clk_set_rate(rx->npl, 2 * MCLK_FREQ);
@@ -3605,6 +3607,7 @@ static int rx_macro_probe(struct platform_device *pdev)
 	if (ret)
 		goto err_clkout;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = devm_snd_soc_register_component(dev, &rx_macro_component_drv,
 					      rx_macro_dai,
 					      ARRAY_SIZE(rx_macro_dai));
@@ -3617,7 +3620,7 @@ static int rx_macro_probe(struct platform_device *pdev)
 	pm_runtime_mark_last_busy(dev);
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
-
+	pr_err("Debug:%s[%d]-----------\n",__func__, __LINE__);
 	return 0;
 
 err_clkout:
@@ -3633,6 +3636,7 @@ err_dcodec:
 err:
 	lpass_macro_pds_exit(rx->pds);
 
+	pr_err("Debug:%s[%d]----------\n",__func__, __LINE__);
 	return ret;
 }
 

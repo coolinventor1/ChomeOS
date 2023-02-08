@@ -1313,10 +1313,12 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 	int ret;
 	u32 val;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ctrl = devm_kzalloc(dev, sizeof(*ctrl), GFP_KERNEL);
 	if (!ctrl)
 		return -ENOMEM;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	data = of_device_get_match_data(dev);
 	ctrl->rows_index = sdw_find_row_index(data->default_rows);
 	ctrl->cols_index = sdw_find_col_index(data->default_cols);
@@ -1337,7 +1339,7 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 		if (IS_ERR(ctrl->mmio))
 			return PTR_ERR(ctrl->mmio);
 	}
-
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	if (data->sw_clk_gate_required) {
 		ctrl->audio_cgcr = devm_reset_control_get_optional_exclusive(dev, "swr_audio_cgcr");
 		if (IS_ERR(ctrl->audio_cgcr)) {
@@ -1347,18 +1349,21 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 		}
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ctrl->irq = of_irq_get(dev->of_node, 0);
 	if (ctrl->irq < 0) {
 		ret = ctrl->irq;
 		goto err_init;
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ctrl->hclk = devm_clk_get(dev, "iface");
 	if (IS_ERR(ctrl->hclk)) {
 		ret = PTR_ERR(ctrl->hclk);
 		goto err_init;
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	clk_prepare_enable(ctrl->hclk);
 
 	ctrl->dev = dev;
@@ -1372,6 +1377,7 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 	ctrl->bus.compute_params = &qcom_swrm_compute_params;
 	ctrl->bus.clk_stop_timeout = 300;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = qcom_swrm_get_port_config(ctrl);
 	if (ret)
 		goto err_clk;
@@ -1395,6 +1401,7 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 
 	ctrl->reg_read(ctrl, SWRM_COMP_HW_VERSION, &ctrl->version);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = devm_request_threaded_irq(dev, ctrl->irq, NULL,
 					qcom_swrm_irq_handler,
 					IRQF_TRIGGER_RISING |
@@ -1405,6 +1412,7 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 		goto err_clk;
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ctrl->wake_irq = of_irq_get(dev->of_node, 1);
 	if (ctrl->wake_irq > 0) {
 		ret = devm_request_threaded_irq(dev, ctrl->wake_irq, NULL,
@@ -1417,6 +1425,7 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 		}
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = sdw_bus_master_add(&ctrl->bus, dev, dev->fwnode);
 	if (ret) {
 		dev_err(dev, "Failed to register Soundwire controller (%d)\n",
@@ -1424,6 +1433,7 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 		goto err_clk;
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	qcom_swrm_init(ctrl);
 	wait_for_completion_timeout(&ctrl->enumeration,
 				    msecs_to_jiffies(TIMEOUT_MS));
@@ -1441,6 +1451,7 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	/* Clk stop is not supported on WSA Soundwire masters */
 	if (ctrl->version <= 0x01030000) {
 		ctrl->clock_stop_not_supported = true;
@@ -1456,6 +1467,7 @@ static int qcom_swrm_probe(struct platform_device *pdev)
 			    &swrm_reg_fops);
 #endif
 
+	pr_err("Debug:%s[%d]--------\n",__func__, __LINE__);
 	return 0;
 
 err_master_add:
@@ -1463,6 +1475,7 @@ err_master_add:
 err_clk:
 	clk_disable_unprepare(ctrl->hclk);
 err_init:
+	pr_err("Debug:%s[%d]Err--------\n",__func__, __LINE__);
 	return ret;
 }
 

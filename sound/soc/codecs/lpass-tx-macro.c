@@ -1954,6 +1954,7 @@ static int tx_macro_probe(struct platform_device *pdev)
 	void __iomem *base;
 	int ret, reg;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	tx = devm_kzalloc(dev, sizeof(*tx), GFP_KERNEL);
 	if (!tx)
 		return -ENOMEM;
@@ -1988,6 +1989,7 @@ static int tx_macro_probe(struct platform_device *pdev)
 		goto err;
 	}
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	/* Update defaults for lpass sc7280 */
 	if (of_device_is_compatible(np, "qcom,sc7280-lpass-tx-macro")) {
 		for (reg = 0; reg < ARRAY_SIZE(tx_defaults); reg++) {
@@ -2001,7 +2003,7 @@ static int tx_macro_probe(struct platform_device *pdev)
 			}
 		}
 	}
-
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	tx->regmap = devm_regmap_init_mmio(dev, base, &tx_regmap_config);
 	if (IS_ERR(tx->regmap)) {
 		ret = PTR_ERR(tx->regmap);
@@ -2040,6 +2042,7 @@ static int tx_macro_probe(struct platform_device *pdev)
 	if (ret)
 		goto err_clkout;
 
+	pr_err("Debug:%s[%d]+++++++++++\n",__func__, __LINE__);
 	ret = devm_snd_soc_register_component(dev, &tx_macro_component_drv,
 					      tx_macro_dai,
 					      ARRAY_SIZE(tx_macro_dai));
@@ -2052,6 +2055,7 @@ static int tx_macro_probe(struct platform_device *pdev)
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
 
+	pr_err("Debug:%s[%d]---------\n",__func__, __LINE__);
 	return 0;
 
 err_clkout:
@@ -2066,7 +2070,7 @@ err_dcodec:
 	clk_disable_unprepare(tx->macro);
 err:
 	lpass_macro_pds_exit(tx->pds);
-
+	pr_err("Debug:%s[%d]Err----------\n",__func__, __LINE__);
 	return ret;
 }
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea321da_141a9e0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-08T01:15:08Z",
+      "side": 1,
+      "message": "Patchset 2 looks good to me. I was wondering if we can have this upstream first once issues in b/267641212 are clarified?",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

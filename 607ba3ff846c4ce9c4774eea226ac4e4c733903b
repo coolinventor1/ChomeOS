@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb98aa8_79b403f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-02-08T17:34:57Z",
+      "side": 1,
+      "message": "https://crrev.com/c/4213166/1 should be a direct descendent of this change",
+      "revId": "607ba3ff846c4ce9c4774eea226ac4e4c733903b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

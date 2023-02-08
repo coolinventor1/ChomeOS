@@ -16,6 +16,24 @@
       "message": "Please take out any downstream additions from the backport and append a CHROMIUM CL to the end of this series with downstream changes.",
       "revId": "2287fad1fed53b5716c4b1c342bd3b8260ceb947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84717553_23e0274b",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1517447
+      },
+      "writtenOn": "2023-02-08T05:25:42Z",
+      "side": 1,
+      "message": "There are 3 parts of downstream changes\n1. Data structural changes to compile the v7 series\n2. Multi session modifications of v7 series\n3. Few header file modifications like intel_pxp_cmd_interface_42.h and intel_pxp_cmd_interface_cmn.h which are not present in 5.15 but are modified by v7 series.\n\nWhich part of downstream additions do you want me to add as a new CHROMIUM patch only the multi session ones?",
+      "parentUuid": "7b8af5ce_cb5e187e",
+      "revId": "2287fad1fed53b5716c4b1c342bd3b8260ceb947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b09897f_f98e270b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543862
+      },
+      "writtenOn": "2023-02-08T07:48:38Z",
+      "side": 1,
+      "message": "Verified the host kernel with this patch passes `platform.MemoryPressure.vm` on a 4GB RAM brya (primus). The older change caused a kernel crash. Given the length of the running time of the test, even though just one run, it is enough to mark the change as non-WIP.",
+      "revId": "528633b2de76a0cc25c667e73d8b386c74e72894",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

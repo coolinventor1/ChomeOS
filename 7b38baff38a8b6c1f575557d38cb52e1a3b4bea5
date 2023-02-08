@@ -39,6 +39,30 @@
       },
       "revId": "7b38baff38a8b6c1f575557d38cb52e1a3b4bea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610a45bf_153826a0",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci_rescan.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-02-08T09:26:54Z",
+      "side": 1,
+      "message": "I do agree that using MRST._RST is a more elegant solution.\nThe problem is that both _RST and MRST._RST increment the RTD3.OFSK ref count.\nIf I just call `t7xx_acpi_reset` from here the ref count will be incremented twice.\nI\u0027ll look into modifying the `t7xx_acpi_reset` logic so that we can choose whether to do a cold or warm reset there.\nThis way the reset logic will be executed once from t7xx_md_exit.\nWhat do you think?",
+      "parentUuid": "2b0093e9_c80a081e",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "7b38baff38a8b6c1f575557d38cb52e1a3b4bea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

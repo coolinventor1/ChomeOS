@@ -186,13 +186,13 @@
 	};
 };
 
-// &apu_iommu0 {
-// 	status = "okay";
-// };
+&iommu_apu0 {
+	status = "okay";
+};
 
-// &apu_iommu1 {
-// 	status = "okay";
-// };
+&iommu_apu1 {
+	status = "okay";
+};
 
 &apu_top_3 {
 	vapu-supply = <&mt6359_vmodem_buck_reg>;

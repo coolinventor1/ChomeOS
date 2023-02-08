@@ -14,6 +14,16 @@ config MTK_APUSYS_SUPPORT
 	  Support multiple, multicore APU command scheduling and
 	  execution in low level driver.
 
+config MTK_APUSYS_PM
+	tristate "MediaTek APUSYS Power Driver"
+	select REGMAP
+	select PM_GENERIC_DOMAINS if PM
+	help
+	  Enable Mediatek APU_TOP mtcmos control.
+	  Support APU_TOP generic power domain multi-user use.
+	  APU RPC HW for power on/off flow control and
+	  execution in low level driver.
+
 config MTK_APUSYS_DEBUG
 	bool "MediaTek APUSYS debug"
 	depends on MTK_APUSYS_SUPPORT

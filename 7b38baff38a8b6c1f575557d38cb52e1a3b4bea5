@@ -87,6 +87,30 @@
       },
       "revId": "7b38baff38a8b6c1f575557d38cb52e1a3b4bea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f4bcd46_87823113",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci_rescan.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-02-08T14:27:43Z",
+      "side": 1,
+      "message": "TL;DR Doing the modifications you proposed will require some debugging and possibly more intrusive changes to the driver. Considering this is a time sensitive bug I propose to go with the current version of the patch.\n\nI\u0027ve looked into this and it turned out to be a rabbit hole.\nChanging the code to use the existing ACPI API was straightforward, see crrev.com/c/4231837.\nThe problem is that I\u0027ve run into some issues with the driver state machine.\n\nThe driver resume logic reads a modem register to learn its previous state.\nWhen the modem is in invalid state, the \"previous state\" \u003d\u003d (u32)-1.\nNow the problem is that the resume routine will put the state machine into \"FSM_STATE_STOPPED\" state - https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4218573/5/drivers/net/wwan/t7xx/t7xx_pci.c#493.\n\nThe state machine will then ignore the reset request sent from `t7xx_md_exit`: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4218573/5/drivers/net/wwan/t7xx/t7xx_state_monitor.c#300.\n\nThis looks like a separate bug in the resume logic.\nSince we\u0027re time constrained here I propose to go with the current version of the patch.\nAny thoughts?",
+      "parentUuid": "39db6250_045c8804",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "7b38baff38a8b6c1f575557d38cb52e1a3b4bea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

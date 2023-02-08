@@ -589,7 +589,11 @@ MODULE_DEVICE_TABLE(of, ch7322_of_match);
 static struct i2c_driver ch7322_i2c_driver = {
 	.driver = {
 		.name = "ch7322",
+<<<<<<< PATCH SET (ed234e BACKPORT: FROMLIST: media: cec: i2c: ch7322: Drop of_match_p)
+		.of_match_table = ch7322_of_match,
+=======
 		.of_match_table = of_match_ptr(ch7322_of_match),
+>>>>>>> BASE      (893cf9 BACKPORT: media: cec: i2c: ch7322: Add ch7322 CEC controller)
 	},
 	.probe_new	= ch7322_probe,
 	.remove		= ch7322_remove,

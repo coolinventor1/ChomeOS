@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0f0c0f_efdb6d1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-08T16:38:27Z",
+      "side": 1,
+      "message": "I don\u0027t know what was done here, but this patch now includes the entire driver which is obviously wrong. Anyway, the code itself is wrong as well. PRP0001 is supposed to also provide a devicetree compatible property, and the driver should provide that property to enable matching. So the big question is if that property exists and how it looks like.",
+      "revId": "9e29fd0bc45fa98951577a1e1dcbe789f68609d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

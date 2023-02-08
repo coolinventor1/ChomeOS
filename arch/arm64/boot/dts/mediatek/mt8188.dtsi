@@ -2393,22 +2393,22 @@
 			compatible = "mediatek,mt8188-iommu-apu";
 			reg = <0 0x19010000 0 0x1000>;
 			interrupts = <GIC_SPI 433 IRQ_TYPE_LEVEL_HIGH 0>;
-			/* mediatek,apu_power = <&apusys_rv>; */
 			clocks = <&clk26m>;
 			clock-names = "bclk";
 			#iommu-cells = <1>;
-			/* status = "disabled"; */
+			power-domains = <&apuspm 0>;
+			status = "disabled";
 		};
 
 		iommu_apu1: iommu@19015000 {
 			compatible = "mediatek,mt8188-iommu-apu";
 			reg = <0 0x19015000 0 0x1000>;
 			interrupts = <GIC_SPI 438 IRQ_TYPE_LEVEL_HIGH 0>;
-			/* mediatek,apu_power = <&apusys_rv>; */
 			clocks = <&clk26m>;
 			clock-names = "bclk";
 			#iommu-cells = <1>;
-			/* status = "disabled"; */
+			power-domains = <&apuspm 0>;
+			status = "disabled";
 		};
 
 		apu_mailbox: apu_mailbox@190e1000 {
@@ -2427,7 +2427,7 @@
 			interrupts = <GIC_SPI 424 IRQ_TYPE_LEVEL_HIGH 0>;
 			interrupt-names = "apu_logtop";
 			dma-ranges = <0x0 0x40000000 0x0 0x40000000 0x0 0xc0000000>;
-			// iommus = <&apu_iommu1 M4U_PORT_L1_APU_CODE>;
+			iommus = <&iommu_apu1 M4U_PORT_L1_APU_CODE>;
 			status = "disabled";
 		};
 
@@ -2480,7 +2480,7 @@
 				"apu_are2",
 				"apu_acx0",
 				"apu_acx0_rpc_lite";
-			// consumer = <&apu_iommu0>, <&apu_iommu1>;
+			consumer = <&iommu_apu0>, <&iommu_apu1>;
 			apusys,thermal-zones = "apu";
 			status = "disabled";
 		};
@@ -2505,11 +2505,11 @@
 					"md32_debug_apb";
 
 			power-domains = <&apuspm 0>;
-			// apu_iommu0 = <&apu_iommu0>;
-			// apu_iommu1 = <&apu_iommu1>;
+			iommu_apu0 = <&iommu_apu0>;
+			iommu_apu1 = <&iommu_apu1>;
 
 			dma-ranges = <0x0 0x40000000 0x0 0x40000000 0x0 0xc0000000>;
-			// iommus = <&apu_iommu0 M4U_PORT_L0_APU_CODE>;
+			iommus = <&iommu_apu0 M4U_PORT_L0_APU_CODE>;
 
 			interrupts = <GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>,
 					<GIC_SPI 412 IRQ_TYPE_LEVEL_HIGH 0>;

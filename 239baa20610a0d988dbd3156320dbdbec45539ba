@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b38c95_a344d1c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-02-08T13:59:32Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nnet/bluetooth/hci_core.c\n\ndo nothing, keep cros side. This function was moved off to net/bluetooth/hci_sync.c info function\nhci_dev_open_sync().\n\nand the same fix was made there already in this patch:\n83b7aaca1b85 apusaka@chromium.org      2022-10-18  FROMGIT: Bluetooth: hci_sync: cancel cmd_timer if hci_open failed\n\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nkernel/exit.c\n\nIncoming patch 3:\nbad855964ec4 keescook@chromium.org     2023-02-06  exit: Expose \"oops_count\" to sysfs\n\ncreates conflict because cros side has another include next to it.\nresolution: keep both sides.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nkernel/sched/core.c\n\nIncoming patch 1:\ndcdce952196c keescook@chromium.org     2023-02-06  panic: Consolidate open-coded panic_on_warn checks\n\ntake the incoming side and discard cros side, since it\u0027s now obsolete, and taking the stable code\nallows the system to panic due to default settings we have, which is what our previous cros side was doing.",
+      "revId": "239baa20610a0d988dbd3156320dbdbec45539ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

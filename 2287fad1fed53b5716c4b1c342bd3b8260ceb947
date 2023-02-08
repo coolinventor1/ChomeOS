@@ -34,6 +34,24 @@
       "parentUuid": "7b8af5ce_cb5e187e",
       "revId": "2287fad1fed53b5716c4b1c342bd3b8260ceb947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c0fa9f_ecf31e5a",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2023-02-08T17:13:23Z",
+      "side": 1,
+      "message": "1\u00263 I consider BACKPORT changes.\n\nSo yes, only the multi session changes #2 needs a new CHROMIUM patch on top.",
+      "parentUuid": "84717553_23e0274b",
+      "revId": "2287fad1fed53b5716c4b1c342bd3b8260ceb947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

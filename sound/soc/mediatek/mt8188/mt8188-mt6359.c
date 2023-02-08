@@ -19,6 +19,15 @@
 #include "../common/mtk-dsp-sof-common.h"
 #include "../common/mtk-soc-card.h"
 
+/*
+ * Maxim MAX98390
+ */
+#define MAX_98390_CODEC_DAI     "max98390-aif1"
+#define MAX_98390_DEV0_NAME     "max98390.0-0038" /* rear right */
+#define MAX_98390_DEV1_NAME     "max98390.0-0039" /* rear left */
+#define MAX_98390_DEV2_NAME     "max98390.0-003a" /* front right */
+#define MAX_98390_DEV3_NAME     "max98390.0-003b" /* front left */
+
 #define SOF_DMA_DL2 "SOF_DMA_DL2"
 #define SOF_DMA_DL3 "SOF_DMA_DL3"
 #define SOF_DMA_UL4 "SOF_DMA_UL4"
@@ -185,6 +194,37 @@ struct mt8188_card_data {
 	unsigned long quirk;
 };
 
+static const struct snd_kcontrol_new mt8188_dual_speaker_kcontrols[] = {
+	SOC_DAPM_PIN_SWITCH("Left Spk"),
+	SOC_DAPM_PIN_SWITCH("Right Spk"),
+};
+
+static const struct snd_soc_dapm_widget mt8188_dual_speaker_dapm_widgets[] = {
+	SND_SOC_DAPM_SPK("Left Spk", NULL),
+	SND_SOC_DAPM_SPK("Right Spk", NULL),
+};
+
+static const struct snd_soc_dapm_route mt8188_dual_speaker_dapm_routes[] = {
+	/* speaker */
+	{ "Left Spk", NULL, "Front Left BE_OUT" },
+	{ "Right Spk", NULL, "Front Right BE_OUT" },
+};
+
+static const struct snd_kcontrol_new mt8188_max98390_rear_kcontrols[] = {
+	SOC_DAPM_PIN_SWITCH("RL Spk"),
+	SOC_DAPM_PIN_SWITCH("RR Spk"),
+};
+
+static const struct snd_soc_dapm_widget mt8188_max98390_rear_dapm_widgets[] = {
+	SND_SOC_DAPM_SPK("RL Spk", NULL),
+	SND_SOC_DAPM_SPK("RR Spk", NULL),
+};
+
+static const struct snd_soc_dapm_route mt8188_max98390_rear_dapm_routes[] = {
+	{ "RL Spk", NULL, "Rear Left BE_OUT" },
+	{ "RR Spk", NULL, "Rear Right BE_OUT" },
+};
+
 static const struct snd_soc_dapm_widget mt8188_mt6359_widgets[] = {
 	SND_SOC_DAPM_HP("Headphone", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
@@ -192,7 +232,6 @@ static const struct snd_soc_dapm_widget mt8188_mt6359_widgets[] = {
 	SND_SOC_DAPM_MIXER(SOF_DMA_DL3, SND_SOC_NOPM, 0, 0, NULL, 0),
 	SND_SOC_DAPM_MIXER(SOF_DMA_UL4, SND_SOC_NOPM, 0, 0, NULL, 0),
 	SND_SOC_DAPM_MIXER(SOF_DMA_UL5, SND_SOC_NOPM, 0, 0, NULL, 0),
-
 };
 
 static const struct snd_kcontrol_new mt8188_mt6359_controls[] = {
@@ -489,6 +528,141 @@ static int mt8188_dptx_codec_init(struct snd_soc_pcm_runtime *rtd)
 	return ret;
 }
 
+static struct snd_soc_codec_conf max_98390_4spk_codec_conf[] = {
+	{
+		.dlc = COMP_CODEC_CONF(MAX_98390_DEV0_NAME),
+		.name_prefix = "Rear Right",
+	},
+	{
+		.dlc = COMP_CODEC_CONF(MAX_98390_DEV1_NAME),
+		.name_prefix = "Rear Left",
+	},
+	{
+		.dlc = COMP_CODEC_CONF(MAX_98390_DEV2_NAME),
+		.name_prefix = "Front Right",
+	},
+	{
+		.dlc = COMP_CODEC_CONF(MAX_98390_DEV3_NAME),
+		.name_prefix = "Front Left",
+	},
+};
+
+struct snd_soc_dai_link_component max_98390_4spk_components[] = {
+	{
+		.name = MAX_98390_DEV0_NAME,
+		.dai_name = MAX_98390_CODEC_DAI,
+	},
+	{
+		.name = MAX_98390_DEV1_NAME,
+		.dai_name = MAX_98390_CODEC_DAI,
+	},
+	{
+		.name = MAX_98390_DEV2_NAME,
+		.dai_name = MAX_98390_CODEC_DAI,
+	},
+	{
+		.name = MAX_98390_DEV3_NAME,
+		.dai_name = MAX_98390_CODEC_DAI,
+	},
+};
+
+static int mt8188_max98390_hw_params(struct snd_pcm_substream *substream,
+				     struct snd_pcm_hw_params *params)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	unsigned int bit_width = params_width(params);
+	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
+	struct snd_soc_dai *codec_dai;
+	int i;
+
+	snd_soc_dai_set_tdm_slot(cpu_dai, 0xf, 0xf, 4, bit_width);
+
+	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+		if (i >= ARRAY_SIZE(max_98390_4spk_components)) {
+			dev_err(codec_dai->dev, "invalid codec index %d\n", i);
+			return -ENODEV;
+		}
+
+		if (!strcmp(codec_dai->component->name, MAX_98390_DEV0_NAME)) {
+			/* DEV0 tdm slot configuration Right */
+			snd_soc_dai_set_tdm_slot(codec_dai, 0x8, 0x3, 4, bit_width);
+		}
+		if (!strcmp(codec_dai->component->name, MAX_98390_DEV1_NAME)) {
+			/* DEV1 tdm slot configuration Left */
+			snd_soc_dai_set_tdm_slot(codec_dai, 0x4, 0x3, 4, bit_width);
+		}
+
+		if (!strcmp(codec_dai->component->name, MAX_98390_DEV2_NAME)) {
+			/* DEV2 tdm slot configuration Tweeter Right */
+			snd_soc_dai_set_tdm_slot(codec_dai, 0x2, 0x3, 4, bit_width);
+		}
+		if (!strcmp(codec_dai->component->name, MAX_98390_DEV3_NAME)) {
+			/* DEV3 tdm slot configuration Tweeter Left */
+			snd_soc_dai_set_tdm_slot(codec_dai, 0x1, 0x3, 4, bit_width);
+		}
+	}
+	return 0;
+}
+
+static const struct snd_soc_ops mt8188_max98390_ops = {
+	.hw_params = mt8188_max98390_hw_params,
+};
+
+int mt8188_max98390_codec_init(struct snd_soc_pcm_runtime *rtd)
+{
+	struct snd_soc_card *card = rtd->card;
+	int ret = 0;
+
+	/* add regular speakers dapm route */
+	ret = snd_soc_dapm_new_controls(&card->dapm, mt8188_dual_speaker_dapm_widgets,
+				      ARRAY_SIZE(mt8188_dual_speaker_dapm_widgets));
+	if (ret) {
+		dev_err(rtd->dev, "unable to add Left/Right Speaker dapm, ret %d\n", ret);
+		return ret;
+	}
+
+
+	ret = snd_soc_add_card_controls(card, mt8188_dual_speaker_kcontrols,
+					ARRAY_SIZE(mt8188_dual_speaker_kcontrols));
+	if (ret) {
+		dev_err(rtd->dev, "unable to add Left/Right card controls, ret %d\n", ret);
+		return ret;
+	}
+
+	ret = snd_soc_dapm_add_routes(&card->dapm, mt8188_dual_speaker_dapm_routes,
+				      ARRAY_SIZE(mt8188_dual_speaker_dapm_routes));
+	if (ret) {
+		dev_err(rtd->dev,
+			"unable to add Left/Right Speaker dapm, ret %d\n", ret);
+	}
+
+	/* add widgets/controls/dapm for rear speakers */
+	ret = snd_soc_dapm_new_controls(&card->dapm, mt8188_max98390_rear_dapm_widgets,
+					ARRAY_SIZE(mt8188_max98390_rear_dapm_widgets));
+	if (ret) {
+		dev_err(rtd->dev, "unable to add Rear dapm controls, ret %d\n", ret);
+		/* Don't need to add routes if widget addition failed */
+		return ret;
+	}
+
+	ret = snd_soc_add_card_controls(card, mt8188_max98390_rear_kcontrols,
+					ARRAY_SIZE(mt8188_max98390_rear_kcontrols));
+	if (ret) {
+		dev_err(rtd->dev, "unable to add Rear card controls, ret %d\n", ret);
+		return ret;
+	}
+
+	ret = snd_soc_dapm_add_routes(&card->dapm, mt8188_max98390_rear_dapm_routes,
+				      ARRAY_SIZE(mt8188_max98390_rear_dapm_routes));
+	if (ret) {
+		dev_err(rtd->dev,
+			"unable to add Rear Left/Right Speaker dapm, ret %d\n", ret);
+	}
+
+	return ret;
+}
+
+
 static struct snd_soc_dai_link mt8188_mt6359_dai_links[] = {
 	/* FE */
 	[DAI_LINK_DL2_FE] = {
@@ -687,9 +861,9 @@ static struct snd_soc_dai_link mt8188_mt6359_dai_links[] = {
 	[DAI_LINK_ETDM1_IN_BE] = {
 		.name = "ETDM1_IN_BE",
 		.no_pcm = 1,
-		.dai_fmt = SND_SOC_DAIFMT_I2S |
+		.dai_fmt = SND_SOC_DAIFMT_DSP_B |
 			SND_SOC_DAIFMT_NB_NF |
-			SND_SOC_DAIFMT_CBP_CFP,
+			SND_SOC_DAIFMT_CBC_CFC,
 		.dpcm_capture = 1,
 		.ignore_suspend = 1,
 		SND_SOC_DAILINK_REG(etdm1_in),
@@ -699,14 +873,14 @@ static struct snd_soc_dai_link mt8188_mt6359_dai_links[] = {
 		.no_pcm = 1,
 		.dai_fmt = SND_SOC_DAIFMT_I2S |
 			SND_SOC_DAIFMT_NB_NF |
-			SND_SOC_DAIFMT_CBP_CFP,
+			SND_SOC_DAIFMT_CBC_CFC,
 		.dpcm_capture = 1,
 		SND_SOC_DAILINK_REG(etdm2_in),
 	},
 	[DAI_LINK_ETDM1_OUT_BE] = {
 		.name = "ETDM1_OUT_BE",
 		.no_pcm = 1,
-		.dai_fmt = SND_SOC_DAIFMT_I2S |
+		.dai_fmt = SND_SOC_DAIFMT_DSP_B |
 			SND_SOC_DAIFMT_NB_NF |
 			SND_SOC_DAIFMT_CBC_CFC,
 		.dpcm_playback = 1,
@@ -818,7 +992,7 @@ static int mt8188_mt6359_dev_probe(struct platform_device *pdev)
 
 	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
-		return  -ENOMEM;
+		return -ENOMEM;
 
 	soc_card_data = devm_kzalloc(&pdev->dev, sizeof(*card_data), GFP_KERNEL);
 	if (!soc_card_data)
@@ -890,7 +1064,15 @@ static int mt8188_mt6359_dev_probe(struct platform_device *pdev)
 		} else if (strcmp(dai_link->name, "ETDM3_OUT_BE") == 0) {
 			if (strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai"))
 				dai_link->init = mt8188_hdmi_codec_init;
+		} else if (strcmp(dai_link->name, "ETDM1_OUT_BE") == 0) {
+			if (strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai")) {
+				dai_link->init = mt8188_max98390_codec_init;
+				dai_link->ops = &mt8188_max98390_ops;
+				card->codec_conf = max_98390_4spk_codec_conf;
+				card->num_configs = ARRAY_SIZE(max_98390_4spk_codec_conf);
+			}
 		}
+
 	}
 
 	snd_soc_card_set_drvdata(card, soc_card_data);
@@ -914,10 +1096,26 @@ static struct mt8188_card_data mt8188_evb_card = {
 	.name = "mt8188_mt6359",
 };
 
+static struct mt8188_card_data mt8188_max98390_nau8825_card = {
+	.name = "mt8188_m98390_n88l25",
+};
+
+static struct mt8188_card_data mt8188_nau8318_nau8825_card = {
+	.name = "mt8188_n8318_n88l25",
+};
+
 static const struct of_device_id mt8188_mt6359_dt_match[] = {
 	{
 		.compatible = "mediatek,mt8188-mt6359-evb",
 		.data = &mt8188_evb_card,
+	},
+	{
+		.compatible = "mediatek,mt8188-max98390-nau8825",
+		.data = &mt8188_max98390_nau8825_card,
+	},
+	{
+		.compatible = "mediatek,mt8188-nau8318-nau8825",
+		.data = &mt8188_nau8318_nau8825_card,
 	},
 	{},
 };

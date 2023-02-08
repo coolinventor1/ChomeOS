@@ -295,67 +295,6 @@ static int mt8188_rproc_stop(struct mtk_apu *apu)
 	return 0;
 }
 
-static int mt8188_apu_power_init(struct mtk_apu *apu)
-{
-	// // Commented by Karl because apu iommu is not ready
-	// struct device *dev = apu->dev;
-	// struct device_node *np;
-	// struct platform_device *pdev;
-
-	// /* apu iommu 0 */
-	// np = of_parse_phandle(dev->of_node, "apu_iommu0", 0);
-	// if (!np) {
-	// 	dev_info(dev, "failed to parse apu_iommu0 node\n");
-	// 	return -EINVAL;
-	// }
-
-	// if (!of_device_is_available(np)) {
-	// 	dev_info(dev, "unable to find apu_iommu0 node\n");
-	// 	of_node_put(np);
-	// 	return -ENODEV;
-	// }
-
-	// pdev = of_find_device_by_node(np);
-	// if (!pdev) {
-	// 	dev_info(dev, "apu_iommu0 is not ready yet\n");
-	// 	of_node_put(np);
-	// 	return -EPROBE_DEFER;
-	// }
-
-	// dev_info(dev, "%s: get apu_iommu0 device, name=%s\n", __func__, pdev->name);
-
-	// apu->apu_iommu0 = &pdev->dev;
-	// of_node_put(np);
-
-
-	// /* apu iommu 1 */
-	// np = of_parse_phandle(dev->of_node, "apu_iommu1", 0);
-	// if (!np) {
-	// 	dev_info(dev, "failed to parse apu_iommu1 node\n");
-	// 	return -EINVAL;
-	// }
-
-	// if (!of_device_is_available(np)) {
-	// 	dev_info(dev, "unable to find apu_iommu1 node\n");
-	// 	of_node_put(np);
-	// 	return -ENODEV;
-	// }
-
-	// pdev = of_find_device_by_node(np);
-	// if (!pdev) {
-	// 	dev_info(dev, "apu_iommu1 is not ready yet\n");
-	// 	of_node_put(np);
-	// 	return -EPROBE_DEFER;
-	// }
-
-	// dev_info(dev, "%s: get apu_iommu1 device, name=%s\n", __func__, pdev->name);
-
-	// apu->apu_iommu1 = &pdev->dev;
-	// of_node_put(np);
-
-	return 0;
-}
-
 static int mt8188_apu_power_on(struct mtk_apu *apu)
 {
 	int ret;
@@ -583,7 +522,6 @@ const struct mtk_apu_platdata mt8188_platdata = {
 		.cg_gating = mt8188_rv_cg_gating,
 		.cg_ungating = mt8188_rv_cg_ungating,
 		.rv_cachedump = mt8188_rv_cachedump,
-		.power_init = mt8188_apu_power_init,
 		.power_on = mt8188_apu_power_on,
 		.power_off = mt8188_apu_power_off,
 		.irq_affin_init = mt8188_irq_affin_init,

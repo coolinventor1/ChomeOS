@@ -15,3 +15,5 @@ ccflags-y += -I$(srctree)/drivers/soc/mediatek/include/mt-plat/
 ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/power/3.0/inc/
 ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/power/3.0/inc/platform/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += power/
+
+obj-$(CONFIG_MTK_APUSYS_PM) += mtk_apu_pm.o

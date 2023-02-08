@@ -120,6 +120,24 @@
       "message": "Daniel confirmed that v5 shouldn\u0027t affect driver.",
       "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f3f98a_74d66c9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-08T00:47:13Z",
+      "side": 1,
+      "message": "Xiaoyong, there shouldn\u0027t be any build failures without my uAPI v4 change. And #ifndef was one way to do that. \n\nSo please update the change and do commit-queue +1 to verify.",
+      "parentUuid": "457e4590_b06ed17e",
+      "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

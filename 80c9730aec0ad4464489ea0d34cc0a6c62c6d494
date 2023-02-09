@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1d5f425_b4bcca1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-09T19:07:32Z",
+      "side": 1,
+      "message": "FROMGIT ? Seriously ?",
+      "revId": "80c9730aec0ad4464489ea0d34cc0a6c62c6d494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70b3a629_de2aa774",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-09T19:07:32Z",
+      "side": 1,
+      "message": "No it doesn\u0027t because there is no means to really enable and build it.",
+      "revId": "80c9730aec0ad4464489ea0d34cc0a6c62c6d494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1039039_3828cdbb",
         "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
         "patchSetId": 2

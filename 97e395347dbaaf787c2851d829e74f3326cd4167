@@ -16,6 +16,23 @@
       "message": "Conflicts:\ndrivers/gpu/drm/i915/gt/uc/intel_guc_submission.c:\n+ [960f20d8582e drm/i915/guc: Fix locking when searching for a hung request]\nthe incoming patch “abcad256faf5 drm/i915/guc: Fix locking when searching for a hung request” conflicts with\n“d68dcb9ee6314 UPSTREAM: drm/i915/guc: Proper xarray usage for contexts_lookup” and \n“5bb4cf92ac926 UPSTREAM: drm/i915/guc: Drop guc_active move everything into guc_state”\nResolution: resolve to keep the changes made by d68dcb9ee6314 and 5bb4cf92ac926\n\n\nsound/soc/intel/boards/bytcht_es8316.c:\n+ [41d323c352acf ASoC: Intel: bytcht_es8316: Drop reference count of ACPI device after use]\n- [6a9990e1d92b0 ASoC: Intel: bytcht_es8316: move comment to the right place] \u003d\u003d [4fd05fe070c6 UPSTREAM: ASoC: Intel: bytcht_es8316: move comment to the right place]\n- [ffcdf354555b8 ASoC: Intel: boards: fix spelling in comments] \u003d\u003d [4e707aca7518 UPSTREAM: ASoC: Intel: boards: fix spelling in comments]\nResolution: Use CrOS version as the base and cherry-pick 94257089ab06.\n\n\nsound/soc/intel/boards/cht_bsw_max98090_ti.c:\n- [ffcdf354555b8 ASoC: Intel: boards: fix spelling in comments] \u003d\u003d [4e707aca7518 UPSTREAM: ASoC: Intel: boards: fix spelling in comments]\nResolution: Keep using CrOS version.",
       "revId": "97e395347dbaaf787c2851d829e74f3326cd4167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5956f79_831f4dc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-02-09T13:59:26Z",
+      "side": 1,
+      "message": "Correcting some commit SHAs:\nConflicts:\ndrivers/gpu/drm/i915/gt/uc/intel_guc_submission.c:\n+ [960f20d8582e drm/i915/guc: Fix locking when searching for a hung request]\nthe incoming patch “abcad256faf5 drm/i915/guc: Fix locking when searching for a hung request” conflicts with\n“d68dcb9ee6314 UPSTREAM: drm/i915/guc: Proper xarray usage for contexts_lookup” and \n“5bb4cf92ac926 UPSTREAM: drm/i915/guc: Drop guc_active move everything into guc_state”\nResolution: resolve to keep the changes made by d68dcb9ee6314 and 5bb4cf92ac926\n\n\nsound/soc/intel/boards/bytcht_es8316.c:\n+ [41d323c352acf ASoC: Intel: bytcht_es8316: Drop reference count of ACPI device after use]\n- [6a9990e1d92b0 ASoC: Intel: bytcht_es8316: move comment to the right place] \u003d\u003d [4fd05fe070c6 UPSTREAM: ASoC: Intel: bytcht_es8316: move comment to the right place]\n- [ffcdf354555b8 ASoC: Intel: boards: fix spelling in comments] \u003d\u003d [4e707aca7518 UPSTREAM: ASoC: Intel: boards: fix spelling in comments]\nResolution: Use CrOS version as the base and cherry-pick 41d323c352acf.\n\n\nsound/soc/intel/boards/cht_bsw_max98090_ti.c:\n- [ffcdf354555b8 ASoC: Intel: boards: fix spelling in comments] \u003d\u003d [4e707aca7518 UPSTREAM: ASoC: Intel: boards: fix spelling in comments]\nResolution: Keep using CrOS version.",
+      "revId": "97e395347dbaaf787c2851d829e74f3326cd4167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

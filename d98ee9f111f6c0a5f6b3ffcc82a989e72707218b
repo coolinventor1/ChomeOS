@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e435a914_97dd701d",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2023-02-09T19:13:31Z",
+      "side": 1,
+      "message": "nit: where did this comment come from? seems out of context",
+      "revId": "d98ee9f111f6c0a5f6b3ffcc82a989e72707218b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

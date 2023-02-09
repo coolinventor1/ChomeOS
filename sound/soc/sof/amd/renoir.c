@@ -262,7 +262,6 @@ const struct snd_sof_dsp_ops sof_renoir_ops = {
 	/* DAI drivers */
 	.drv			= renoir_sof_dai,
 	.num_drv		= ARRAY_SIZE(renoir_sof_dai),
-
 	/* stream callbacks */
 	.pcm_open		= acp_pcm_open,
 	.pcm_close		= acp_pcm_close,

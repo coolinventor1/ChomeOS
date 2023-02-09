@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eac71df_8ffc1754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384633
+      },
+      "writtenOn": "2023-02-09T07:49:20Z",
+      "side": 1,
+      "message": "Thanks Puthikorn for this above help and information.",
+      "revId": "d5c64ca829addefc787ea57d7d7e359dc594f1de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

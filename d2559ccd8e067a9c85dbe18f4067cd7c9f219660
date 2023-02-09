@@ -46,6 +46,30 @@
       },
       "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38531bb7_b86e415e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2023-02-09T18:49:58Z",
+      "side": 1,
+      "message": "I thought you were going to make this change depend on other config changes for kernel 6.1",
+      "parentUuid": "fc731e47_4cf5fcf4",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

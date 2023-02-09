@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce111e07_1b727ac5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2023-02-09T08:05:35Z",
+      "side": 1,
+      "message": "I think we can refactor this code a bit to have implementation of address_filter similar to pattern_filter - msft_add_monitor_sync()/msft_remove_monitor_sync(). And then these functions can be invoked only when needed or only when a controller has a limitation.\n\nAlso, since an address filter is also another type of monitor like a pattern filter, how many devices can it track at a time?\n\nIf I understand this correctly, a device will first match a pattern filter, and then we add an address filter for that found device. What will happen if another device matches the pattern filter after that?",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca12dc31_21a08a05",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2
@@ -153,6 +170,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6af050a_b6918ea9",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2023-02-09T08:05:35Z",
+      "side": 1,
+      "message": "when a pattern monitor is removed by the user, do we need to remove any corresponding address monitors as well?",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb16b5d2_f44d9ccf",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2023-02-09T08:05:35Z",
+      "side": 1,
+      "message": "instead of modifying `msft_le_monitor_advertisement_cb()`, we can update the handle_data here once the `msft_le_monitor_advertisement_cb()` call succeeds.\n\nwe can find handle_data like this: `handle_data \u003d msft_find_handle_data(hdev, monitor-\u003ehandle, true);`",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89bb145e_76456930",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 2
@@ -222,6 +273,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74cc3138_b2eff3f0",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2023-02-09T08:05:35Z",
+      "side": 1,
+      "message": "+1\n\nI guess the following `if` block is not required as the address_filter is expected to be present at this point.",
+      "parentUuid": "2fc07262_111c288c",
+      "range": {
+        "startLine": 731,
+        "startChar": 18,
+        "endLine": 731,
+        "endChar": 40
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0f09d61_86f69853",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 2
@@ -233,6 +308,120 @@
       "writtenOn": "2023-02-09T05:28:12Z",
       "side": 1,
       "message": "This is potentially misleading after `MSFT: Remove address (%pMR) filter`, let\u0027s just remove it entirely?",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5137dc7c_01df0b05",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2023-02-09T08:05:35Z",
+      "side": 1,
+      "message": "we probably don\u0027t need to print `__func__` since we are using bt_dev_err.",
+      "range": {
+        "startLine": 774,
+        "startChar": 51,
+        "endLine": 774,
+        "endChar": 59
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9815d087_627ddc5e",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2023-02-09T08:05:35Z",
+      "side": 1,
+      "message": "As Archie mentioned in an earlier comment, this is also misleading especially after Failed to send the cancel command.",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a8817b9_de66be19",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2023-02-09T08:05:35Z",
+      "side": 1,
+      "message": "I\u0027m not very sure if it\u0027s a good idea to create a different sync work queue. Perhaps we can use just the hci_cmd_sync_queue?",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "642bcf35_4fe8b2d9",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2023-02-09T08:05:35Z",
+      "side": 1,
+      "message": "I feel this entire code block should be moved to a different function.",
+      "range": {
+        "startLine": 1029,
+        "startChar": 0,
+        "endLine": 1113,
+        "endChar": 2
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b118fed_5de8a1da",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2023-02-09T08:05:35Z",
+      "side": 1,
+      "message": "since the address_monitor is also a type of monitor. So, as soon as it is added, we are going to receive another MONITOR_DEVICE event. Will it generate multiple DeviceFound events for the same device?",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1697b416_ba0ea143",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2023-02-09T08:05:35Z",
+      "side": 1,
+      "message": "similarly, I\u0027m not sure how the MONITOR_DEVICE event will work when a device is lost? Will we get multiple DeviceLost for a device?",
       "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

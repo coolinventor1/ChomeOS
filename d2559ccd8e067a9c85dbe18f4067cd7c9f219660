@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc731e47_4cf5fcf4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-02-09T18:40:05Z",
+      "side": 1,
+      "message": "nit:Although kernel 6.1 will be caught in the wildstar case in the linux_firmware ebuild for the .so fw, would it make sense to have an explicit entry for 6.1 in the linux_firmware ebuild? If we have a QuZ supported device bumped up to 6.1 without modifications, we will have warnings emitted for \"Unexpected kernel version\".\n\nFor rex, this will be a no-op, but such a change may future proof against async uprevs. Lmk what you think",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

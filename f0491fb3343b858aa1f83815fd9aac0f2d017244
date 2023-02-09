@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d8eda70_67217d40",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1517447
+      },
+      "writtenOn": "2023-02-09T05:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f68373a_0147be31",
+      "revId": "f0491fb3343b858aa1f83815fd9aac0f2d017244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97ae636f_6208c84c",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-08T17:44:45Z",
       "side": 1,
       "message": "missing the empty function definition if CONFIG_DRM_I915_PXP is not enabled\n\n\n+static inline void intel_pxp_terminate(struct intel_pxp *pxp, bool post_invalidation_needs_restart)\n+{\n+}",
+      "revId": "f0491fb3343b858aa1f83815fd9aac0f2d017244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e05022f_e862ac3f",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1517447
+      },
+      "writtenOn": "2023-02-09T05:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ae636f_6208c84c",
       "revId": "f0491fb3343b858aa1f83815fd9aac0f2d017244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6340d0_48bc131e",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_pm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1517447
+      },
+      "writtenOn": "2023-02-09T05:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5b26182_934e82b6",
+      "revId": "f0491fb3343b858aa1f83815fd9aac0f2d017244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1abad74_d7dfc64c",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-02-08T17:44:45Z",
       "side": 1,
       "message": "this was renamed post_invalidation_needs_restart",
+      "revId": "f0491fb3343b858aa1f83815fd9aac0f2d017244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6340ef8_7cfa6a3d",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_session.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1517447
+      },
+      "writtenOn": "2023-02-09T05:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1abad74_d7dfc64c",
       "revId": "f0491fb3343b858aa1f83815fd9aac0f2d017244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,24 @@
       "message": "This seems unrelated to the change in question and needs to be dropped from the CL.",
       "revId": "237d60ad841b5a33098b79250a457753dbcf1038",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a05210_7b607d2f",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-goodix.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-02-09T17:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26a4a278_4bb9d3d1",
+      "revId": "237d60ad841b5a33098b79250a457753dbcf1038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

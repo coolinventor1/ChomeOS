@@ -70,6 +70,108 @@
       },
       "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100b705f_eaeec6ca",
+        "filename": "1",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-09T19:04:48Z",
+      "side": 1,
+      "message": "What is this file supposed to be for ?",
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed6e9bd_f93b76d4",
+        "filename": "comp.log",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-09T19:04:48Z",
+      "side": 1,
+      "message": "What is this file supposed to be used for ?",
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b343103_8837134a",
+        "filename": "drivers/net/wireless/iwl7000/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-09T19:04:48Z",
+      "side": 1,
+      "message": "This file is not included from any Kconfig file, making it impossible to enable IWL7000. Conclusion is that this code wasn\u0027t even compile tested.",
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666c94fe_d4880a74",
+        "filename": "drivers/net/wireless/iwl7000/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-09T19:04:48Z",
+      "side": 1,
+      "message": "This file is not included from any Makefile. Did you try to compile this ?",
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218d0d26_1b7de8a0",
+        "filename": "err.log",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-09T19:04:48Z",
+      "side": 1,
+      "message": "Sigh",
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31df8595_5be74639",
+        "filename": "hist",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-09T19:04:48Z",
+      "side": 1,
+      "message": "And another sigh.",
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

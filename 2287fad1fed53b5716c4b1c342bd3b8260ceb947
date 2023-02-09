@@ -52,6 +52,24 @@
       "parentUuid": "84717553_23e0274b",
       "revId": "2287fad1fed53b5716c4b1c342bd3b8260ceb947",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42740827_8b6581a3",
+        "filename": "drivers/gpu/drm/i915/pxp/intel_pxp_tee.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1517447
+      },
+      "writtenOn": "2023-02-09T05:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5c0fa9f_ecf31e5a",
+      "revId": "2287fad1fed53b5716c4b1c342bd3b8260ceb947",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bc78659_20c7cc56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-02-09T05:37:53Z",
+      "side": 1,
+      "message": "Remove below CLs\nCL:4011148\nCL:4011149\nCL:4011150\nand add \nCL:4235840\n\nThe powey keys are controlled by EC on geralt, so we remove mtk-pmic-keys driver.",
+      "revId": "da1b804e260a75555fa8ae0b7ac0267eb03f4958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

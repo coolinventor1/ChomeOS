@@ -123,6 +123,8 @@ intel_ring_set_tail(struct intel_ring *ring, unsigned int tail)
 	 * switch hasn't been seen.
 	 */
 	assert_ring_tail_valid(ring, tail);
+	/* Ensure all buffer writes complete before poking the hardware to start reading */
+	wmb();
 	ring->tail = tail;
 	return tail;
 }

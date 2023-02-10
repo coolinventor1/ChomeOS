@@ -55,6 +55,11 @@
 		enable-active-high;
 	};
 
+	btsco: bt-sco {
+		status = "okay";
+		compatible = "linux,bt-sco";
+	};
+
 	/* chosen */
 	chosen: chosen {
 		stdout-path = "serial0:115200n8";

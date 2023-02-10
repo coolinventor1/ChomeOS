@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91bff09_a4e06e5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560477
+      },
+      "writtenOn": "2023-02-10T15:03:19Z",
+      "side": 1,
+      "message": "Verified VPU. Working as expected with some minor failures",
+      "revId": "559102d5d9378e83fd59544f8524ede335b8d9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

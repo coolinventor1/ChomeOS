@@ -33,6 +33,23 @@
       "message": "Intel\u0027s confirmation should be good to go.",
       "revId": "ce00ca88245168b27b0337207d5ddc051880464d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f6da85_d0c62ed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-02-10T22:45:16Z",
+      "side": 1,
+      "message": "There\u0027s a build error which needs to be addressed:\n\n\u001b[1m/build/amd64-generic/tmp/portage/sys-kernel/chromeos-kernel-6_1-6.1.11-r65/work/chromeos-kernel-6_1-6.1.11/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c:591:25: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mno member named \u0027num_pages\u0027 in \u0027struct ttm_resource\u0027\u001b[0m\n                        if (cm_bo-\u003eresource-\u003enum_pages * PAGE_SIZE \u003c size) {\n\u001b[0;1;32m                            ~~~~~~~~~~~~~~~  ^\n\u001b[0m1 error generated.",
+      "revId": "ce00ca88245168b27b0337207d5ddc051880464d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

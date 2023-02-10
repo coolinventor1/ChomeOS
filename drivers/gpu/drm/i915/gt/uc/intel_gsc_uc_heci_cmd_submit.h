@@ -37,6 +37,7 @@ struct intel_gsc_mtl_header {
 	u64 host_session_handle;
 #define HOST_SESSION_MASK	REG_GENMASK64(63, 60)
 #define HOST_SESSION_PXP_SINGLE BIT_ULL(60)
+
 	u64 gsc_message_handle;
 
 	u32 message_size; /* lower 20 bits only, upper 12 are reserved */

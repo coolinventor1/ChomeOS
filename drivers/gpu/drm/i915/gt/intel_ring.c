@@ -55,6 +55,8 @@ int intel_ring_pin(struct intel_ring *ring, struct i915_gem_ww_ctx *ww)
 		addr = (void __force *)i915_vma_pin_iomap(vma);
 	} else {
 		int type = i915_coherent_map_type(vma->vm->i915, vma->obj, false);
+		if (IS_ALDERLAKE_P(vma->vm->i915))
+			type = I915_MAP_WC;
 
 		addr = i915_gem_object_pin_map(vma->obj, type);
 	}
@@ -120,6 +122,9 @@ static struct i915_vma *create_ring_vma(struct i915_ggtt *ggtt, int size)
 		obj = i915_gem_object_create_internal(i915, size);
 	if (IS_ERR(obj))
 		return ERR_CAST(obj);
+
+	if (IS_ALDERLAKE_P(i915))
+		i915_gem_object_set_cache_coherency(obj, I915_CACHE_NONE);
 
 	/*
 	 * Mark ring buffers as read-only from GPU side (so no stray overwrites)

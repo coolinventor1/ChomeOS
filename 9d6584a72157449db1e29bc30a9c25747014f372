@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb26f9ce_ae7fc1bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-02-10T18:10:15Z",
+      "side": 1,
+      "message": "Fix is in the relation chain:\n\nUPSTREAM: drm/i915/dg2: Incorporate Wa_16014892111 into DRAW_WATERMARK tuning (https://chromium-review.googlesource.com/#/c/4238418)",
+      "revId": "9d6584a72157449db1e29bc30a9c25747014f372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

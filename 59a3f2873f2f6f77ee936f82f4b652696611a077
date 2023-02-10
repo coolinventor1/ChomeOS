@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8d35f9_db9fe40b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-02-10T18:09:50Z",
+      "side": 1,
+      "message": "Fix is in the relation chain: UPSTREAM: drm/i915/slpc: Fix inconsistent locked return (https://chromium-review.googlesource.com/#/c/4238421)",
+      "revId": "59a3f2873f2f6f77ee936f82f4b652696611a077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

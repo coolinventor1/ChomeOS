@@ -323,6 +323,31 @@
 	clock-frequency = <400000>;
 	status = "okay";
 
+	nau8825: nau8825@1a {
+		#sound-dai-cells = <0>;
+		compatible = "nuvoton,nau8825";
+		reg = <0x1a>;
+		interrupt-parent = <&pio>;
+		interrupts = <108 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&nau8825_pins_default>;
+
+		nuvoton,jkdet-enable;
+		nuvoton,jkdet-polarity = <1>;
+		nuvoton,vref-impedance = <2>;
+		nuvoton,micbias-voltage = <6>;
+		nuvoton,sar-threshold-num = <4>;
+		nuvoton,sar-threshold = <0xc 0x1e 0x38 0x60>;
+		nuvoton,sar-hysteresis = <1>;
+		nuvoton,sar-voltage = <0>;
+		nuvoton,sar-compare-time = <0>;
+		nuvoton,sar-sampling-time = <0>;
+		nuvoton,short-key-debounce = <2>;
+		nuvoton,jack-insert-debounce = <7>;
+		nuvoton,jack-eject-debounce = <7>;
+		status = "okay";
+	};
+
 	max98390_rr: max98390@38 {
 		#sound-dai-cells = <0>;
 		compatible = "maxim,max98390";
@@ -945,6 +970,14 @@
 		};
 	};
 
+	nau8825_pins_default: nau8825_irq {
+		pins-irq {
+			pinmux = <PINMUX_GPIO108__FUNC_B_GPIO108>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
 	nor_pins_default: nor-pins {
 		pins0 {
 			pinmux = <PINMUX_GPIO127__FUNC_B0_SPINOR_IO0>,
@@ -1067,9 +1100,9 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&aud_pins_default>;
 	audio-routing =
-		"Headphone", "Headphone L",
-		"Headphone", "Headphone R",
-		"AIN1", "Headset Mic";
+		"Headphone", "HPOL",
+		"Headphone", "HPOR",
+		"MIC", "Headset Mic";
 	status = "okay";
 
 	dai-link-0 {
@@ -1079,6 +1112,20 @@
 				    <&max98390_rl>,
 				    <&max98390_fr>,
 				    <&max98390_fl>;
+		};
+	};
+
+	dai-link-1 {
+		link-name = "ETDM2_OUT_BE";
+		codec {
+			sound-dai = <&nau8825>;
+		};
+	};
+
+	dai-link-2 {
+		link-name = "ETDM2_IN_BE";
+		codec {
+			sound-dai = <&nau8825>;
 		};
 	};
 };

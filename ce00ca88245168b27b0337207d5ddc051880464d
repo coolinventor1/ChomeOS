@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38408f02_d96dde72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2023-02-10T21:20:46Z",
+      "side": 1,
+      "message": "Hi Drew,\n\nIntel said they already verified this patchset. Should I just carry forward their V+1? Or would you like to wait for them?",
+      "revId": "ce00ca88245168b27b0337207d5ddc051880464d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

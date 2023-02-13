@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1e72e87_6533c8b9",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-13T16:06:51Z",
+      "side": 1,
+      "message": "Stray line",
+      "revId": "0f12dcb257bc7483fbb9a67d7a67150da9a03509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5926527_11e9799c",
         "filename": "drivers/net/wwan/t7xx/t7xx_pci.c",
         "patchSetId": 3
@@ -31,6 +48,23 @@
       "writtenOn": "2023-02-13T15:35:26Z",
       "side": 1,
       "message": "IMO it will explode when building without CONFIG_ACPI\u003dy - this routine is defined and declared under ifdef.",
+      "revId": "0f12dcb257bc7483fbb9a67d7a67150da9a03509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9257dcc_c22dd5f4",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci_rescan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-13T16:06:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we implement Power on/off instead of hard reset?",
       "revId": "0f12dcb257bc7483fbb9a67d7a67150da9a03509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +99,40 @@
       "writtenOn": "2023-02-13T15:35:26Z",
       "side": 1,
       "message": "Move bracket to the next line. Please run checkpatch.pl and make it clean.",
+      "revId": "0f12dcb257bc7483fbb9a67d7a67150da9a03509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6b600a_206c2e4a",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci_rescan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-13T16:06:51Z",
+      "side": 1,
+      "message": "It is a bug fix too?",
+      "revId": "0f12dcb257bc7483fbb9a67d7a67150da9a03509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb945d54_4a51f1af",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci_rescan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-13T16:06:51Z",
+      "side": 1,
+      "message": "It should be separate patch if this is a BUG fix.",
       "revId": "0f12dcb257bc7483fbb9a67d7a67150da9a03509",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

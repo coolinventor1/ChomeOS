@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "171a03c1_ae666112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-02-13T19:56:10Z",
+      "side": 1,
+      "message": "Please resurrect/apply this patch to chromeos-5.4 branch.\nWe are seeing several other platforms (dedede, volteer) routinely failing when running GtsMediaTestCases.",
+      "revId": "2ced9767a506da2d07f34fefce6bbc4d4adf6ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97fe6292_328bbbbb",

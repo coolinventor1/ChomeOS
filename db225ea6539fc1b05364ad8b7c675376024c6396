@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dcecdef_7c1bc271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2023-02-13T00:34:39Z",
+      "side": 1,
+      "message": "Fix is in the relation chain:\n\nUPSTREAM: drm/i915/perf: Do not parse context image for HSW\n(https://chromium-review.googlesource.com/#/c/4243620)",
+      "revId": "db225ea6539fc1b05364ad8b7c675376024c6396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

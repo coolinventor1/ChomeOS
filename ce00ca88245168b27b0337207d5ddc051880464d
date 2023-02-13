@@ -67,6 +67,23 @@
       "message": "Verify +1 from MTL side",
       "revId": "ce00ca88245168b27b0337207d5ddc051880464d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ee1baa_690d0c1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-02-13T16:47:52Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be sent through to CQ until it\u0027s respun - it fails to build on some configurations.\n\nIntel, you can reproduce the build error by building the `amd64-generic` board with `USE\u003dbuildtest`.",
+      "revId": "ce00ca88245168b27b0337207d5ddc051880464d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

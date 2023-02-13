@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1335dc0a_41f2501a",
+        "filename": "1",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-02-13T06:46:05Z",
+      "side": 1,
+      "message": "THis was incorrectly pushed by Intel, removed in latest patchset.",
+      "parentUuid": "100b705f_eaeec6ca",
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ed6e9bd_f93b76d4",
         "filename": "comp.log",
         "patchSetId": 1
@@ -102,6 +120,24 @@
       "writtenOn": "2023-02-09T19:04:48Z",
       "side": 1,
       "message": "What is this file supposed to be used for ?",
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de031882_7351cab4",
+        "filename": "comp.log",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-02-13T06:46:05Z",
+      "side": 1,
+      "message": "THis was incorrectly pushed by Intel, removed in latest patchset.",
+      "parentUuid": "3ed6e9bd_f93b76d4",
       "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -125,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ed82202_35f82a68",
+        "filename": "drivers/net/wireless/iwl7000/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-02-13T06:46:05Z",
+      "side": 1,
+      "message": "Added in the subsequent CL in the chain.",
+      "parentUuid": "1b343103_8837134a",
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "666c94fe_d4880a74",
         "filename": "drivers/net/wireless/iwl7000/Makefile",
         "patchSetId": 1
@@ -136,6 +190,24 @@
       "writtenOn": "2023-02-09T19:04:48Z",
       "side": 1,
       "message": "This file is not included from any Makefile. Did you try to compile this ?",
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41dcc65a_a2b232e8",
+        "filename": "drivers/net/wireless/iwl7000/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-02-13T06:46:05Z",
+      "side": 1,
+      "message": "added in subsequent CL,  I depended mostly on Intel to ensure the change won\u0027t break build. Is there specific guideline to build changes that do not have any build target (e.g. a completely new platform)",
+      "parentUuid": "666c94fe_d4880a74",
       "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -159,6 +231,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad483b7b_2b4a0a05",
+        "filename": "err.log",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-02-13T06:46:05Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "218d0d26_1b7de8a0",
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31df8595_5be74639",
         "filename": "hist",
         "patchSetId": 1
@@ -170,6 +260,24 @@
       "writtenOn": "2023-02-09T19:04:48Z",
       "side": 1,
       "message": "And another sigh.",
+      "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07bbb90f_a85a3155",
+        "filename": "hist",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-02-13T06:46:05Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "31df8595_5be74639",
       "revId": "d2559ccd8e067a9c85dbe18f4067cd7c9f219660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

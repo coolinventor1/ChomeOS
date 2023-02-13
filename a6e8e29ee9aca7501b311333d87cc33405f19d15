@@ -69,6 +69,24 @@
       "parentUuid": "b7228edf_ff555764",
       "revId": "a6e8e29ee9aca7501b311333d87cc33405f19d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c837ca_32ced6e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-13T17:36:04Z",
+      "side": 1,
+      "message": "Yes, that is how it _should_ be. However, that change is included in _this_ CL now.",
+      "parentUuid": "8895250f_e9944404",
+      "revId": "a6e8e29ee9aca7501b311333d87cc33405f19d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

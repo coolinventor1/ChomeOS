@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb425f5_afdc0890",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-13T19:11:19Z",
+      "side": 1,
+      "message": "Did \"git pull --rebase\" for rebasing successfully, but it didn\u0027t fix \"Merge Conflict\".",
+      "revId": "f9f2c119c8685f3b019068e38ce85fa41e3ae162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

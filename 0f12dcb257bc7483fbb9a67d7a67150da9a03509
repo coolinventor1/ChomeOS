@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01230f50_f769626c",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1413497
+      },
+      "writtenOn": "2023-02-13T15:35:26Z",
+      "side": 1,
+      "message": "Unrelated whitespace change.",
+      "revId": "0f12dcb257bc7483fbb9a67d7a67150da9a03509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5926527_11e9799c",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1413497
+      },
+      "writtenOn": "2023-02-13T15:35:26Z",
+      "side": 1,
+      "message": "IMO it will explode when building without CONFIG_ACPI\u003dy - this routine is defined and declared under ifdef.",
+      "revId": "0f12dcb257bc7483fbb9a67d7a67150da9a03509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935b41fc_eded92d0",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci_rescan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1413497
+      },
+      "writtenOn": "2023-02-13T15:35:26Z",
+      "side": 1,
+      "message": "Is it aligned to parenthesis opening?",
+      "revId": "0f12dcb257bc7483fbb9a67d7a67150da9a03509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b356f58_2af990c9",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci_rescan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1413497
+      },
+      "writtenOn": "2023-02-13T15:35:26Z",
+      "side": 1,
+      "message": "Move bracket to the next line. Please run checkpatch.pl and make it clean.",
+      "revId": "0f12dcb257bc7483fbb9a67d7a67150da9a03509",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

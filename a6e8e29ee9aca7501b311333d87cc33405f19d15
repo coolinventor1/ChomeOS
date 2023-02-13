@@ -16,6 +16,23 @@
       "message": "Intel provided a cleaned up version of iwlwifi for 6.1, hopefully this looks good this time.",
       "revId": "a6e8e29ee9aca7501b311333d87cc33405f19d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84ddd6b_7c31fabd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-13T15:59:56Z",
+      "side": 1,
+      "message": "Changes to ChromeOS configuration files must be made in separate patches.",
+      "revId": "a6e8e29ee9aca7501b311333d87cc33405f19d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

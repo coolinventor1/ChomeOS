@@ -49,12 +49,20 @@ static int mtk_imgsys_larb_probe(struct platform_device *pdev)
 	larb_dev = devm_kzalloc(dev, sizeof(*dev), GFP_KERNEL);
 	if (!larb_dev)
 		return -ENOMEM;
-#ifdef CONFIG_MTK_IOMMU_PGTABLE_EXT
-#if (CONFIG_MTK_IOMMU_PGTABLE_EXT > 32)
+
+    pr_info("[Bruce][imgsys][%s][%d] KK0000KK \n",  __FUNCTION__, __LINE__);
+//#ifdef CONFIG_MTK_IOMMU_PGTABLE_EXT  // Bruce
+    pr_info("[Bruce][imgsys][%s][%d] KK1111KK \n",  __FUNCTION__, __LINE__);
+//#if (CONFIG_MTK_IOMMU_PGTABLE_EXT > 32)
+    pr_info("[Bruce][imgsys][%s][%d] KK2222KK \n",  __FUNCTION__, __LINE__);
 	if (dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34)))
+    {
 		dev_info(dev, "%s: No suitable DMA available\n", __func__);
-#endif
-#endif
+        pr_info("[Bruce][imgsys][%s][%d] KK3333KK \n",  __FUNCTION__, __LINE__);
+    }
+//#endif
+//#endif
+    pr_info("[Bruce][imgsys][%s][%d] KK4444KK \n",  __FUNCTION__, __LINE__);
 
 	if (!dev->dma_parms) {
 		dev->dma_parms =
@@ -361,16 +369,25 @@ static int mtk_imgsys_vb2_video_buf_prepare(struct vb2_buffer *vb)
 	unsigned int size;
 	int i;
 
+
+    pr_info("[Bruce][imgsys][%s][%d] PP0000PP \n",  __FUNCTION__, __LINE__);
+
 	for (i = 0; i < vb->num_planes; i++) {
 		size = fmt->fmt.pix_mp.plane_fmt[i].sizeimage;
-		if (vb->planes[i].length < size) {
-			dev_dbg(dev,
-				"%s:%s:%s: size error(user:%d, max:%d)\n",
+        pr_info("[Bruce][imgsys][%s][%d] PP1111PP i = %d  size = 0x%x \n",  __FUNCTION__, __LINE__, i, size);
+        pr_info("[Bruce][imgsys][%s][%d] PP1111PP vb->planes[%d].length = 0x%x \n",  __FUNCTION__, __LINE__, i, vb->planes[i].length);
+
+        if (vb->planes[i].length < size) {
+            pr_info("[Bruce][imgsys][%s][%d] PP2222PP \n",  __FUNCTION__, __LINE__);
+			dev_info(dev,
+				"[Bruce]%s:%s:%s: size error(user:%d, max:%d)\n",
 				__func__, pipe->desc->name, node->desc->name,
 				vb->planes[i].length, size);
-			return -EINVAL;
+			return -EINVAL;  //Bruce_TEMP
 		}
 	}
+
+    pr_info("[Bruce][imgsys][%s][%d] PP3333PP \n",  __FUNCTION__, __LINE__);
 
 	return 0;
 }
@@ -1870,7 +1887,13 @@ long mtk_imgsys_subdev_ioctl(struct v4l2_subdev *subdev, unsigned int cmd,
 								void *arg)
 {
 
-	pr_debug("%s cmd: %d\n", __func__, cmd);
+	pr_info("[Bruce]%s cmd: 0x%x\n", __func__, cmd);
+    pr_info("[Bruce]%s MTKDIP_IOC_ADD_KVA:     0x%x\n", __func__, MTKDIP_IOC_ADD_KVA);
+    pr_info("[Bruce]%s MTKDIP_IOC_DEL_KVA:     0x%x\n", __func__, MTKDIP_IOC_DEL_KVA);
+    pr_info("[Bruce]%s MTKDIP_IOC_ADD_IOVA:    0x%x\n", __func__, MTKDIP_IOC_ADD_IOVA);
+    pr_info("[Bruce]%s MTKDIP_IOC_DEL_IOVA:    0x%x\n", __func__, MTKDIP_IOC_DEL_IOVA);
+    pr_info("[Bruce]%s MTKDIP_IOC_S_INIT_INFO: 0x%x\n", __func__, MTKDIP_IOC_S_INIT_INFO);
+    pr_info("[Bruce]%s MTKDIP_IOC_SET_CONTROL: 0x%x\n", __func__, MTKDIP_IOC_SET_CONTROL);
 
 	switch (cmd) {
 	case MTKDIP_IOC_ADD_KVA:
@@ -1886,7 +1909,7 @@ long mtk_imgsys_subdev_ioctl(struct v4l2_subdev *subdev, unsigned int cmd,
 	case MTKDIP_IOC_SET_CONTROL:
 		return mtkdip_ioc_set_control(subdev, arg);
 	default:
-		pr_info("%s: non-supported cmd(%x)\n", __func__, cmd);
+		pr_info("[Bruce]%s: non-supported cmd(0x%x)\n", __func__, cmd);
 		return -ENOTTY;
 	}
 
@@ -1894,11 +1917,12 @@ long mtk_imgsys_subdev_ioctl(struct v4l2_subdev *subdev, unsigned int cmd,
 }
 
 #ifdef CONFIG_COMPAT
+
 long mtk_imgsys_subdev_compat_ioctl(struct v4l2_subdev *subdev, unsigned int cmd,
 								unsigned long arg)
 {
 	struct fd_info fd_data32;
-	struct fd_tbl_compat fdtbl_data32;
+	//struct fd_tbl_compat fdtbl_data32;
 	struct fd_tbl fdtbl_data;
 	struct init_info init_data;
 	struct ctrl_info ctrl_data;
@@ -1915,13 +1939,13 @@ long mtk_imgsys_subdev_compat_ioctl(struct v4l2_subdev *subdev, unsigned int cmd
 		return subdev->ops->core->ioctl(subdev, cmd, &fd_data32);
 	case MTKDIP_IOC_ADD_IOVA:
 	case MTKDIP_IOC_DEL_IOVA:
-		if (copy_from_user(&fdtbl_data32, (void __user *)arg, sizeof(fdtbl_data32))) {
+		if (copy_from_user(&fdtbl_data, (void __user *)arg, sizeof(fdtbl_data))) {
 			pr_info("Failed to copy from user_ptr=%pK size=%zu\n",
-				(void __user *)arg, sizeof(fdtbl_data32));
+				(void __user *)arg, sizeof(fdtbl_data));
 			return -EFAULT;
 		}
-		fdtbl_data.fd_num = fdtbl_data32.fd_num;
-		fdtbl_data.fds = compat_ptr(fdtbl_data32.fds);
+		//fdtbl_data.fd_num = fdtbl_data32.fd_num;
+		//fdtbl_data.fds = compat_ptr(fdtbl_data32.fds);
 		return subdev->ops->core->ioctl(subdev, cmd, &fdtbl_data);
 	case MTKDIP_IOC_S_INIT_INFO:
 		if (copy_from_user(&init_data, (void __user *)arg, sizeof(init_data))) {
@@ -1992,8 +2016,12 @@ static int mtk_imgsys_vb2_request_validate(struct media_request *req)
 	imgsys_req->buf_va_daddr = 0;
 	imgsys_req->buf_same = false;
 
+    pr_info("[Bruce][imgsys][%s][%d] JJ0000JJ \n",  __FUNCTION__, __LINE__);
+
 	for (i = 0; i < imgsys_dev->imgsys_pipe[0].desc->total_queues; i++)
 		buf_map[i] = NULL;
+
+    pr_info("[Bruce][imgsys][%s][%d] JJ1111JJ \n",  __FUNCTION__, __LINE__);
 
 	list_for_each_entry(obj, &req->objects, list) {
 		struct vb2_buffer *vb;
@@ -2006,32 +2034,48 @@ static int mtk_imgsys_vb2_request_validate(struct media_request *req)
 		vb = container_of(obj, struct vb2_buffer, req_obj);
 		node = mtk_imgsys_vbq_to_node(vb->vb2_queue);
 		pipe = vb2_get_drv_priv(vb->vb2_queue);
+
+
+        pr_info("[Bruce][imgsys][%s][%d] JJ2222JJ \n",  __FUNCTION__, __LINE__);
+
 		if (pipe_prev && pipe != pipe_prev) {
-			dev_dbg(imgsys_dev->dev,
-				"%s:%s:%s:found buf of different pipes(%p,%p)\n",
+			dev_info(imgsys_dev->dev,
+				"[Bruce]%s:%s:%s:found buf of different pipes(%p,%p)\n",
 				__func__, node->desc->name,
 				req->debug_str, pipe, pipe_prev);
+
+            pr_info("[Bruce][imgsys][%s][%d] JJ3333JJ \n",  __FUNCTION__, __LINE__);
 			return -EINVAL;
 		}
+
+        pr_info("[Bruce][imgsys][%s][%d] JJ4444JJ \n",  __FUNCTION__, __LINE__);
 
 		pipe_prev = pipe;
 		dev_buf = mtk_imgsys_vb2_buf_to_dev_buf(vb);
 		imgsys_req->buf_map[node->desc->id] = dev_buf;
 		buf_count++;
 
-		dev_dbg(pipe->imgsys_dev->dev,
-			"%s:%s: added buf(%p) to pipe-job(%p), buf_count(%d)\n",
+        pr_info("[Bruce][imgsys][%s][%d] JJ5555JJ \n",  __FUNCTION__, __LINE__);
+
+		dev_info(pipe->imgsys_dev->dev,
+			"[Bruce]%s:%s: added buf(%p) to pipe-job(%p), buf_count(%d)\n",
 			pipe->desc->name, node->desc->name, dev_buf,
 			imgsys_req, buf_count);
 	}
 
+    pr_info("[Bruce][imgsys][%s][%d] JJ6666JJ \n",  __FUNCTION__, __LINE__);
+
 	if (!pipe) {
-		dev_dbg(imgsys_dev->dev,
-			"%s: no buffer in the request(%p)\n",
+
+        pr_info("[Bruce][imgsys][%s][%d] JJ7777JJ \n",  __FUNCTION__, __LINE__);
+		dev_info(imgsys_dev->dev,
+			"[Bruce]%s: no buffer in the request(%p)\n",
 			req->debug_str, req);
 
 		return -EINVAL;
 	}
+
+    pr_info("[Bruce][imgsys][%s][%d] JJ8888JJ \n",  __FUNCTION__, __LINE__);
 
 	atomic_set(&imgsys_req->buf_count, buf_count);
 	atomic_set(&imgsys_req->swfrm_cnt, 0);
@@ -2041,6 +2085,8 @@ static int mtk_imgsys_vb2_request_validate(struct media_request *req)
 	init_completion(&imgsys_req->done);
 	imgsys_req->used = true;
 	mtk_imgsys_pipe_debug_job(pipe, imgsys_req);
+
+    pr_info("[Bruce][imgsys][%s][%d] JJ9999J \n",  __FUNCTION__, __LINE__);
 
 	return vb2_request_validate(req);
 }
@@ -2337,12 +2383,16 @@ int mtk_imgsys_pipe_v4l2_register(struct mtk_imgsys_pipe *pipe,
 			       struct media_device *media_dev,
 			       struct v4l2_device *v4l2_dev)
 {
-	int i, ret;
+	int i, ret = 0;
+
+    pr_info("[Bruce][20230213][%s][%d] KK 0000 KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
 
 	ret = mtk_imgsys_pipe_v4l2_ctrl_init(pipe);
+
+    pr_info("[Bruce][20230213][%s][%d] KK 1111 KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
 	if (ret) {
 		dev_info(pipe->imgsys_dev->dev,
-			"%s: failed(%d) to initialize ctrls\n",
+			"[Bruce][20230213]%s: failed(%d) to initialize ctrls\n",
 			pipe->desc->name, ret);
 
 		return ret;
@@ -2355,23 +2405,33 @@ int mtk_imgsys_pipe_v4l2_register(struct mtk_imgsys_pipe *pipe,
 					 pipe->desc->total_queues,
 					 sizeof(*pipe->subdev_pads),
 					 GFP_KERNEL);
+
+    pr_info("[Bruce][20230213][%s][%d] KK 2222 KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
 	if (!pipe->subdev_pads) {
 		dev_info(pipe->imgsys_dev->dev,
-			"failed to alloc pipe->subdev_pads (%d)\n", ret);
+			"[Bruce][20230213]failed to alloc pipe->subdev_pads (%d)\n", ret);
 		ret = -ENOMEM;
 		goto err_release_ctrl;
 	}
+
+    pr_info("[Bruce][20230213][%s][%d] KK 3333 KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
 	ret = media_entity_pads_init(&pipe->subdev.entity,
 				     pipe->desc->total_queues,
 				     pipe->subdev_pads);
+
+    pr_info("[Bruce][20230213][%s][%d] KK 4444 KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
 	if (ret) {
 		dev_info(pipe->imgsys_dev->dev,
-			"failed initialize subdev media entity (%d)\n", ret);
+			"[Bruce][20230213]failed initialize subdev media entity (%d)\n", ret);
 		goto err_free_subdev_pads;
 	}
 
+    pr_info("[Bruce][20230213][%s][%d] KK 5555 KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
+
 	/* Initialize subdev */
 	v4l2_subdev_init(&pipe->subdev, &mtk_imgsys_subdev_ops);
+
+    pr_info("[Bruce][20230213][%s][%d] KK 6666 KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
 
 	pipe->subdev.entity.function =
 		MEDIA_ENT_F_PROC_VIDEO_PIXEL_FORMATTER;
@@ -2380,35 +2440,48 @@ int mtk_imgsys_pipe_v4l2_register(struct mtk_imgsys_pipe *pipe,
 		V4L2_SUBDEV_FL_HAS_DEVNODE | V4L2_SUBDEV_FL_HAS_EVENTS;
 	pipe->subdev.ctrl_handler = NULL;
 
+    pr_info("[Bruce][20230213][%s][%d] KK 7777 KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
+
 	for (i = 0; i < pipe->desc->total_queues; i++)
 		pipe->subdev_pads[pipe->nodes[i].desc->id].flags =
 			V4L2_TYPE_IS_OUTPUT(pipe->nodes[i].desc->buf_type) ?
 			MEDIA_PAD_FL_SINK : MEDIA_PAD_FL_SOURCE;
+    pr_info("[Bruce][20230213][%s][%d] KK 8888 KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
 
 	snprintf(pipe->subdev.name, sizeof(pipe->subdev.name),
 		 "%s", pipe->desc->name);
 	v4l2_set_subdevdata(&pipe->subdev, pipe);
 
+    pr_info("[Bruce][20230213][%s][%d] KK 9999 KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
+
 	ret = v4l2_device_register_subdev(&pipe->imgsys_dev->v4l2_dev,
 					  &pipe->subdev);
+
+    pr_info("[Bruce][20230213][%s][%d] KK AAAA KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
+
 	if (ret) {
 		dev_info(pipe->imgsys_dev->dev,
-			"failed initialize subdev (%d)\n", ret);
+			"[Bruce][20230213]failed initialize subdev (%d)\n", ret);
 		goto err_media_entity_cleanup;
 	}
 
-	dev_dbg(pipe->imgsys_dev->dev,
-		"register subdev: %s, ctrl_handler %p\n",
+    pr_info("[Bruce][20230213][%s][%d] KK BBBB KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
+
+	dev_info(pipe->imgsys_dev->dev,
+		"[Bruce][20230213]register subdev: %s, ctrl_handler %p\n",
 		 pipe->subdev.name, pipe->subdev.ctrl_handler);
 
 	/* Create video nodes and links */
 	for (i = 0; i < pipe->desc->total_queues; i++) {
+
+        pr_info("[Bruce][20230213][%s][%d] KK CCCC KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
 		ret = mtk_imgsys_video_device_v4l2_register(pipe,
 							 &pipe->nodes[i]);
+        pr_info("[Bruce][20230213][%s][%d] KK DDDD KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
 		if (ret)
 			goto err_unregister_subdev;
 	}
-
+    pr_info("[Bruce][20230213][%s][%d] KK EEEE KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
 	return 0;
 
 err_unregister_subdev:
@@ -2422,6 +2495,8 @@ err_free_subdev_pads:
 
 err_release_ctrl:
 	mtk_imgsys_pipe_v4l2_ctrl_release(pipe);
+
+    pr_info("[Bruce][20230213][%s][%d] KK FFFF KK  ret = %d\n",  __FUNCTION__, __LINE__,ret);
 
 	return ret;
 }

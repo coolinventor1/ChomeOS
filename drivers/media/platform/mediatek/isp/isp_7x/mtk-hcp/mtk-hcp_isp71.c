@@ -467,8 +467,11 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 	unsigned int block_num;
 	struct sg_table *sgt;
 	struct dma_buf_attachment *attach;
-	//struct dma_heap *pdma_heap;
-	void *buf_ptr;
+	struct dma_heap *pdma_heap;
+	//void *buf_ptr;
+        int ret;
+
+    pr_info("[Bruce][imgsys][%s][%d] QQQQ\n",  __FUNCTION__, __LINE__);
 
 	if (mode)
 		mblock = hcp_dev->data->smblock;
@@ -478,6 +481,9 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 	mb = mblock;
 	block_num = hcp_dev->data->block_num;
 	for (id = 0; id < block_num; id++) {
+
+        pr_info("[Bruce][imgsys][%s][%d] id = %u  block_num = %u\n",  __FUNCTION__, __LINE__, id, block_num);
+
 		if (mblock[id].is_dma_buf) {
 			switch (id) {
 			case IMG_MEM_FOR_HW_ID:
@@ -486,50 +492,60 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 			case IMG_MEM_G_ID:
 				/* all supported heap name you can find with cmd */
 				/* (ls /dev/dma_heap/) in shell */
-				//pdma_heap = dma_heap_find("mtk_mm");
-				//if (!pdma_heap) {
-				//	pr_info("pdma_heap find fail\n");
-				//	return -1;
-				//}
-				//mblock[id].d_buf = dma_heap_buffer_alloc(
-					//pdma_heap,
-					//mblock[id].size, O_RDWR | O_CLOEXEC,
-					//DMA_HEAP_VALID_HEAP_FLAGS);
+				pdma_heap = dma_heap_find("system");
+				if (!pdma_heap) {
+					pr_info("pdma_heap find fail\n");
+					return -1;
+				}
+				mblock[id].d_buf = dma_heap_buffer_alloc(
+					pdma_heap,
+					mblock[id].size, O_RDWR | O_CLOEXEC,
+					DMA_HEAP_VALID_HEAP_FLAGS);
 				if (IS_ERR(mblock[id].d_buf)) {
-					pr_info("dma_heap_buffer_alloc fail :%ld\n",
+					pr_info("dma_heap_buffer_alloc fail :%lld\n",
 					PTR_ERR(mblock[id].d_buf));
 					return -1;
 				}
 
 				//mtk_dma_buf_set_name(mblock[id].d_buf, mblock[id].name);
-
+                pr_info("[Bruce][imgsys][%s][%d] 0000 \n",  __FUNCTION__, __LINE__);
 				mblock[id].attach = dma_buf_attach(
 				mblock[id].d_buf, hcp_dev->dev);
+                pr_info("[Bruce][imgsys][%s][%d] 1111 \n",  __FUNCTION__, __LINE__);
 				attach = mblock[id].attach;
 				if (IS_ERR(attach)) {
-					pr_info("dma_buf_attach fail :%ld\n",
+					pr_info("dma_buf_attach fail :%lld\n",
 					PTR_ERR(attach));
 					return -1;
 				}
 
+                pr_info("[Bruce][imgsys][%s][%d] 2222 \n",  __FUNCTION__, __LINE__);
 				mblock[id].sgt = dma_buf_map_attachment(attach,
 				DMA_BIDIRECTIONAL);
 				sgt = mblock[id].sgt;
+
+                pr_info("[Bruce][imgsys][%s][%d] 3333 \n",  __FUNCTION__, __LINE__);
 				if (IS_ERR(sgt)) {
 					dma_buf_detach(mblock[id].d_buf, attach);
 					pr_info("dma_buf_map_attachment fail sgt:%ld\n",
 					PTR_ERR(sgt));
 					return -1;
 				}
+
+                pr_info("[Bruce][imgsys][%s][%d] 4444 \n",  __FUNCTION__, __LINE__);
 				mblock[id].start_phys = sg_dma_address(sgt->sgl);
 				mblock[id].start_dma =
 				mblock[id].start_phys;
-				buf_ptr = dma_buf_vmap(mblock[id].d_buf, &(mblock[id].map));
-				if (!buf_ptr) {
+
+                pr_info("[Bruce][imgsys][%s][%d] 5555 \n",  __FUNCTION__, __LINE__);
+				ret = dma_buf_vmap(mblock[id].d_buf, &(mblock[id].map));
+				if (ret) {
 					pr_info("sg_dma_address fail\n");
-					return -1;
+					return -EFAULT;
 				}
-				mblock[id].start_virt = buf_ptr;
+
+                pr_info("[Bruce][imgsys][%s][%d] 6666 \n",  __FUNCTION__, __LINE__);
+				mblock[id].start_virt =  mblock[id].map.vaddr;
 				get_dma_buf(mblock[id].d_buf);
 				mblock[id].fd =
 				dma_buf_fd(mblock[id].d_buf,
@@ -549,54 +565,86 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 
 				/* all supported heap name you can find with cmd */
 				/* (ls /dev/dma_heap/) in shell */
-				//pdma_heap = dma_heap_find("mtk_mm-uncached");
-				//if (!pdma_heap) {
-				//	pr_info("pdma_heap find fail\n");
-				//	return -1;
-				//}
-				//mblock[id].d_buf = dma_heap_buffer_alloc(
-					//pdma_heap,
-					//mblock[id].size, O_RDWR | O_CLOEXEC,
-					//DMA_HEAP_VALID_HEAP_FLAGS);
-				if (IS_ERR(mblock[id].d_buf)) {
-					pr_info("dma_heap_buffer_alloc fail :%ld\n",
-					PTR_ERR(mblock[id].d_buf));
+
+                pr_info("[Bruce][imgsys][%s][%d] KKKK0000 \n",  __FUNCTION__, __LINE__);
+				pdma_heap = dma_heap_find("system");
+
+                pr_info("[Bruce][imgsys][%s][%d] KKKK1111 \n",  __FUNCTION__, __LINE__);
+				if (!pdma_heap) {
+					pr_info("pdma_heap find fail\n");
+                    pr_info("[Bruce][imgsys][%s][%d] KKKK2222 \n",  __FUNCTION__, __LINE__);
 					return -1;
 				}
+				mblock[id].d_buf = dma_heap_buffer_alloc(
+					pdma_heap,
+					mblock[id].size, O_RDWR | O_CLOEXEC,
+					DMA_HEAP_VALID_HEAP_FLAGS);
+
+                pr_info("[Bruce][imgsys][%s][%d] 0000 \n",  __FUNCTION__, __LINE__);
+
+                pr_info("[Bruce][imgsys][%s][%d] mblock[%u].d_buf = 0x%lx\n",  __FUNCTION__, __LINE__,
+                          id, mblock[id].d_buf);
+
+				if (IS_ERR(mblock[id].d_buf)) {
+					pr_info("dma_heap_buffer_alloc fail :%lld\n",
+					PTR_ERR(mblock[id].d_buf));
+                    pr_info("[Bruce][imgsys][%s][%d] 1111 \n",  __FUNCTION__, __LINE__);
+					return -1;
+				}
+
+                pr_info("[Bruce][imgsys][%s][%d] 2222 \n",  __FUNCTION__, __LINE__);
 
 				//mtk_dma_buf_set_name(mblock[id].d_buf, mblock[id].name);
 
 				mblock[id].attach = dma_buf_attach(
 				mblock[id].d_buf, hcp_dev->dev);
+
+                pr_info("[Bruce][imgsys][%s][%d] 3333 \n",  __FUNCTION__, __LINE__);
 				attach = mblock[id].attach;
+
+                pr_info("[Bruce][imgsys][%s][%d] attach = 0x%llx \n",  __FUNCTION__, __LINE__,attach);
+
 				if (IS_ERR(attach)) {
 					pr_info("dma_buf_attach fail :%ld\n",
 					PTR_ERR(attach));
+                    pr_info("[Bruce][imgsys][%s][%d] 4444 \n",  __FUNCTION__, __LINE__);
 					return -1;
 				}
+
+                pr_info("[Bruce][imgsys][%s][%d] 5555 \n",  __FUNCTION__, __LINE__);
 
 				mblock[id].sgt = dma_buf_map_attachment(attach,
 				DMA_TO_DEVICE);
 				sgt = mblock[id].sgt;
+
+                pr_info("[Bruce][imgsys][%s][%d] sgt = 0x%llx \n",  __FUNCTION__, __LINE__,sgt);
+
 				if (IS_ERR(sgt)) {
 					dma_buf_detach(mblock[id].d_buf, attach);
 					pr_info("dma_buf_map_attachment fail sgt:%ld\n",
 					PTR_ERR(sgt));
+                    pr_info("[Bruce][imgsys][%s][%d] 6666 \n",  __FUNCTION__, __LINE__);
 					return -1;
 				}
 				mblock[id].start_phys = sg_dma_address(sgt->sgl);
 				mblock[id].start_dma =
 				mblock[id].start_phys;
-				buf_ptr = dma_buf_vmap(mblock[id].d_buf, &(mblock[id].map));
-				if (!buf_ptr) {
+
+                pr_info("[Bruce][imgsys][%s][%d] 7777 \n",  __FUNCTION__, __LINE__);
+				ret = dma_buf_vmap(mblock[id].d_buf, &(mblock[id].map));
+				if (ret) {
 					pr_info("sg_dma_address fail\n");
-					return -1;
+                    pr_info("[Bruce][imgsys][%s][%d] 8888 \n",  __FUNCTION__, __LINE__);
+					return -EFAULT;
 				}
-				mblock[id].start_virt = buf_ptr;
-				get_dma_buf(mblock[id].d_buf);
+				mblock[id].start_virt = mblock[id].map.vaddr;
+				//get_dma_buf(mblock[id].d_buf); // Bruce_TEMP
 				mblock[id].fd =
 				dma_buf_fd(mblock[id].d_buf,
 				O_RDWR | O_CLOEXEC);
+
+                pr_info("[Bruce][imgsys][%s][%d] 9999 \n",  __FUNCTION__, __LINE__);
+                dma_buf_get(mblock[id].fd); // Bruce_TEMP
 				break;
 			}
 		} else {
@@ -608,8 +656,8 @@ int isp71_allocate_working_buffer(struct mtk_hcp *hcp_dev, unsigned int mode)
 					mblock[id].start_virt);
 			mblock[id].start_dma = 0;
 		}
-		pr_debug(
-			"%s: [HCP][mem_reserve-%d] phys:0x%llx, virt:0x%p, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%p\n",
+		pr_info(
+			"%s: [HCP][Bruce][imgsys][mem_reserve-%d] phys:0x%llx, virt:0x%p, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%p\n",
 			__func__, id, isp71_get_reserve_mem_phys(id),
 			isp71_get_reserve_mem_virt(id),
 			isp71_get_reserve_mem_dma(id),
@@ -628,7 +676,8 @@ static void gce_release(struct kref *ref)
 	struct mtk_hcp_reserve_mblock *mblock =
 		container_of(ref, struct mtk_hcp_reserve_mblock, kref);
 
-	dma_buf_vunmap(mblock->d_buf, mblock->start_virt);
+	//dma_buf_vunmap(mblock->d_buf, mblock->start_virt);
+        dma_buf_vunmap(mblock->d_buf, &(mblock->map));  // Bruce_TEMP
 	/* free iova */
 	dma_buf_unmap_attachment(mblock->attach, mblock->sgt, DMA_BIDIRECTIONAL);
 	dma_buf_detach(mblock->d_buf, mblock->attach);
@@ -681,8 +730,8 @@ int isp71_release_working_buffer(struct mtk_hcp *hcp_dev)
 				break;
 			default:
 				/* free va */
-				dma_buf_vunmap(mblock[id].d_buf,
-				mblock[id].start_virt);
+				//dma_buf_vunmap(mblock[id].d_buf, mblock[id].start_virt);
+                                dma_buf_vunmap(mblock[id].d_buf, &(mblock[id].map)); // Bruce_TEMP
 				/* free iova */
 				dma_buf_unmap_attachment(mblock[id].attach,
 				mblock[id].sgt, DMA_TO_DEVICE);
@@ -712,8 +761,8 @@ int isp71_release_working_buffer(struct mtk_hcp *hcp_dev)
 			mblock[id].start_dma = 0x0;
 			mblock[id].mmap_cnt = 0;
 		}
-		pr_debug(
-			"%s: [HCP][mem_reserve-%d] phys:0x%llx, virt:0x%p, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d\n",
+		pr_info(
+			"%s: [HCP][Bruce][imgsys][mem_reserve-%d] phys:0x%llx, virt:0x%p, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d\n",
 			__func__, id, isp71_get_reserve_mem_phys(id),
 			isp71_get_reserve_mem_virt(id),
 			isp71_get_reserve_mem_dma(id),

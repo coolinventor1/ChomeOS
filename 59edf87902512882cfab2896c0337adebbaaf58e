@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8defbf5_5d763c63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-02-14T02:29:10Z",
+      "side": 1,
+      "message": "This is a release candidate, do not submit.",
+      "revId": "59edf87902512882cfab2896c0337adebbaaf58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1825,9 +1825,13 @@ static int mtk_hcp_probe(struct platform_device *pdev)
 	int i = 0;
 
 	dev_info(&pdev->dev, "- E. hcp driver probe.\n");
+
+    dev_info(&pdev->dev, "[Bruce][imgsys][%s][%d] @@0000@@\n", __FUNCTION__, __LINE__);
 	hcp_dev = devm_kzalloc(&pdev->dev, sizeof(*hcp_dev), GFP_KERNEL);
 	if (hcp_dev == NULL)
 		return -ENOMEM;
+
+    dev_info(&pdev->dev, "[Bruce][imgsys][%s][%d] @@1111@@\n", __FUNCTION__, __LINE__);
 
 	hcp_mtkdev = hcp_dev;
 	hcp_dev->dev = &pdev->dev;
@@ -1906,6 +1910,7 @@ static int mtk_hcp_probe(struct platform_device *pdev)
 	ret = alloc_chrdev_region(&hcp_dev->hcp_devno, 0, 1, HCP_DEVNAME);
 	if (ret < 0) {
 		dev_info(&pdev->dev, "alloc_chrdev_region failed err= %d", ret);
+        dev_info(&pdev->dev, "[Bruce][imgsys][%s][%d] @@2222@@\n", __FUNCTION__, __LINE__);
 		goto err_alloc;
 	}
 
@@ -1915,6 +1920,7 @@ static int mtk_hcp_probe(struct platform_device *pdev)
 	ret = cdev_add(&hcp_dev->hcp_cdev, hcp_dev->hcp_devno, 1);
 	if (ret < 0) {
 		dev_info(&pdev->dev, "cdev_add fail  err= %d", ret);
+        dev_info(&pdev->dev, "[Bruce][imgsys][%s][%d] @@3333@@\n", __FUNCTION__, __LINE__);
 		goto err_add;
 	}
 
@@ -1922,6 +1928,7 @@ static int mtk_hcp_probe(struct platform_device *pdev)
 	if (IS_ERR(hcp_dev->hcp_class) == true) {
 		ret = (int)PTR_ERR(hcp_dev->hcp_class);
 		dev_info(&pdev->dev, "class create fail  err= %d", ret);
+        dev_info(&pdev->dev, "[Bruce][imgsys][%s][%d] @@4444@@\n", __FUNCTION__, __LINE__);
 		goto err_add;
 	}
 
@@ -1930,6 +1937,7 @@ static int mtk_hcp_probe(struct platform_device *pdev)
 	if (IS_ERR(hcp_dev->hcp_device) == true) {
 		ret = (int)PTR_ERR(hcp_dev->hcp_device);
 		dev_info(&pdev->dev, "device create fail  err= %d", ret);
+        dev_info(&pdev->dev, "[Bruce][imgsys][%s][%d] @@5555@@\n", __FUNCTION__, __LINE__);
 		goto err_device;
 	}
 
@@ -1950,6 +1958,7 @@ static int mtk_hcp_probe(struct platform_device *pdev)
 	mtk_hcp_reserve_mblock[IMG_MEM_FOR_HW_ID].size = rmem_size;
 
 #endif
+    dev_info(&pdev->dev, "[Bruce][imgsys][%s][%d] @@6666@@\n", __FUNCTION__, __LINE__);
 	return 0;
 
 err_device:

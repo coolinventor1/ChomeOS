@@ -1975,6 +1975,8 @@ static int mtk_imgsys_hw_connect(struct mtk_imgsys_dev *imgsys_dev)
 		info.full_wd = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_wd;
 		info.full_ht = imgsys_dev->imgsys_pipe[0].init_info.sensor.full_ht;
 		info.smvr_mode = imgsys_dev->imgsys_pipe[0].init_info.is_smvr;
+        // Bruce
+        pr_info("[Bruce][imgsys][%s][%d] imgsys_send \n",  __FUNCTION__, __LINE__);
 		ret = imgsys_send(imgsys_dev->scp_pdev, HCP_IMGSYS_INIT_ID,
 			(void *)&info, sizeof(info), 0, 1);
 	}

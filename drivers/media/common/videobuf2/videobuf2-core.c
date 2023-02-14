@@ -434,6 +434,10 @@ static int __vb2_queue_alloc(struct vb2_queue *q, enum vb2_memory memory,
 		for (plane = 0; plane < num_planes; ++plane) {
 			vb->planes[plane].length = plane_sizes[plane];
 			vb->planes[plane].min_length = plane_sizes[plane];
+
+            pr_info("[Bruce][imgsys][%s][%d] plane = %u\n",  __FUNCTION__, __LINE__, plane );
+            pr_info("[Bruce][imgsys][%s][%d] vb->planes[%u].length= 0x%x\n",  __FUNCTION__, __LINE__, plane, vb->planes[plane].length );
+            pr_info("[Bruce][imgsys][%s][%d] vb->planes[%u].min_length = 0x%x\n",  __FUNCTION__, __LINE__, plane,vb->planes[plane].min_length );
 		}
 		call_void_bufop(q, init_buffer, vb);
 
@@ -1201,36 +1205,52 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 	int ret = 0;
 	bool reacquired = vb->planes[0].mem_priv == NULL;
 
+    pr_info("[Bruce][imgsys][%s][%d] $$ 0000 $$  ret = %d\n",  __FUNCTION__, __LINE__,ret );
+
 	memset(planes, 0, sizeof(planes[0]) * vb->num_planes);
 	/* Copy relevant information provided by the userspace */
 	ret = call_bufop(vb->vb2_queue, fill_vb2_buffer,
 			 vb, planes);
+
+    pr_info("[Bruce][imgsys][%s][%d] $$ 1111 $$  ret = %d\n",  __FUNCTION__, __LINE__,ret );
 	if (ret)
 		return ret;
 
 	for (plane = 0; plane < vb->num_planes; ++plane) {
 		struct dma_buf *dbuf = dma_buf_get(planes[plane].m.fd);
 
+        pr_info("[Bruce][imgsys][%s][%d] $$ 2222 $$  ret = %d\n",  __FUNCTION__, __LINE__,ret );
+
 		if (IS_ERR_OR_NULL(dbuf)) {
 			dprintk(q, 1, "invalid dmabuf fd for plane %d\n",
 				plane);
 			ret = -EINVAL;
+
+            pr_info("[Bruce][imgsys][%s][%d] $$ 3333 $$  ret = %d plane = %d\n",  __FUNCTION__, __LINE__,ret,plane );
 			goto err;
 		}
+
+        pr_info("[Bruce][imgsys][%s][%d] planes[%u].length = 0x%x\n",  __FUNCTION__, __LINE__,plane, planes[plane].length );
 
 		/* use DMABUF size if length is not provided */
 		if (planes[plane].length == 0)
 			planes[plane].length = dbuf->size;
 
+        pr_info("[Bruce][imgsys][%s][%d] planes[%u].length = 0x%x\n",  __FUNCTION__, __LINE__,plane, planes[plane].length );
+
+    #if 1  // Bruce_TEMP
 		if (planes[plane].length < vb->planes[plane].min_length) {
 			dprintk(q, 1, "invalid dmabuf length %u for plane %d, minimum length %u\n",
 				planes[plane].length, plane,
 				vb->planes[plane].min_length);
-			dma_buf_put(dbuf);
-			ret = -EINVAL;
-			goto err;
+			dma_buf_put(dbuf); //Bruce_TEMP
+			ret = -EINVAL;  // Bruce_TEMP
+            pr_info("[Bruce][imgsys][%s][%d] $$ 4444 $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
+            pr_info("[Bruce][imgsys][%s][%d] invalid dmabuf length %u for plane %d, minimum length %u\n",
+                      __FUNCTION__, __LINE__,planes[plane].length, plane, vb->planes[plane].min_length);
+			goto err;  // Bruce_TEMP
 		}
-
+    #endif
 		/* Skip the plane if already verified */
 		if (dbuf == vb->planes[plane].dbuf &&
 			vb->planes[plane].length == planes[plane].length) {
@@ -1246,6 +1266,8 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 			call_void_vb_qop(vb, buf_cleanup, vb);
 		}
 
+        pr_info("[Bruce][imgsys][%s][%d] $$ 5555 $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
+
 		/* Release previously acquired memory if present */
 		__vb2_plane_dmabuf_put(vb, &vb->planes[plane]);
 		vb->planes[plane].bytesused = 0;
@@ -1259,15 +1281,20 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 					  q->alloc_devs[plane] ? : q->dev,
 					  dbuf,
 					  planes[plane].length);
+
+        pr_info("[Bruce][imgsys][%s][%d] $$ 6666 $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
 		if (IS_ERR(mem_priv)) {
 			dprintk(q, 1, "failed to attach dmabuf\n");
 			ret = PTR_ERR(mem_priv);
 			dma_buf_put(dbuf);
+            pr_info("[Bruce][imgsys][%s][%d] $$ 7777 $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
 			goto err;
 		}
 
 		vb->planes[plane].dbuf = dbuf;
 		vb->planes[plane].mem_priv = mem_priv;
+
+        pr_info("[Bruce][imgsys][%s][%d] $$ 8888 $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
 	}
 
 	/*
@@ -1275,14 +1302,19 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 	 * here instead just before the DMA, while queueing the buffer(s) so
 	 * userspace knows sooner rather than later if the dma-buf map fails.
 	 */
+
+    pr_info("[Bruce][imgsys][%s][%d] $$ 9999 $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
 	for (plane = 0; plane < vb->num_planes; ++plane) {
 		if (vb->planes[plane].dbuf_mapped)
 			continue;
 
 		ret = call_memop(vb, map_dmabuf, vb->planes[plane].mem_priv);
+
+        pr_info("[Bruce][imgsys][%s][%d] $$ AAAA $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
 		if (ret) {
 			dprintk(q, 1, "failed to map dmabuf for plane %d\n",
 				plane);
+            pr_info("[Bruce][imgsys][%s][%d] $$ BBBB $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
 			goto err;
 		}
 		vb->planes[plane].dbuf_mapped = 1;
@@ -1305,24 +1337,31 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
 		 * if provided.
 		 */
 		ret = call_vb_qop(vb, buf_init, vb);
+        pr_info("[Bruce][imgsys][%s][%d] $$ CCCC $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
 		if (ret) {
 			dprintk(q, 1, "buffer initialization failed\n");
+            pr_info("[Bruce][imgsys][%s][%d] $$ DDDD $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
 			goto err;
 		}
 	}
 
 	ret = call_vb_qop(vb, buf_prepare, vb);
+
+    pr_info("[Bruce][imgsys][%s][%d] $$ EEEE $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
 	if (ret) {
 		dprintk(q, 1, "buffer preparation failed\n");
 		call_void_vb_qop(vb, buf_cleanup, vb);
+        pr_info("[Bruce][imgsys][%s][%d] $$ FFFF $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
 		goto err;
 	}
+
+    pr_info("[Bruce][imgsys][%s][%d] $$ GGGG $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
 
 	return 0;
 err:
 	/* In case of errors, release planes that were already acquired */
 	__vb2_buf_dmabuf_put(vb);
-
+    pr_info("[Bruce][imgsys][%s][%d] $$ HHHH $$  ret = %d \n",  __FUNCTION__, __LINE__,ret );
 	return ret;
 }
 
@@ -1347,8 +1386,11 @@ static int __buf_prepare(struct vb2_buffer *vb)
 	enum vb2_buffer_state orig_state = vb->state;
 	int ret;
 
+    pr_info("[Bruce][imgsys][%s][%d] LL 0000 LL \n",  __FUNCTION__, __LINE__);
+
 	if (q->error) {
 		dprintk(q, 1, "fatal error occurred on queue\n");
+        pr_info("[Bruce][imgsys][%s][%d] LL 1111 LL \n",  __FUNCTION__, __LINE__);
 		return -EIO;
 	}
 
@@ -1356,15 +1398,23 @@ static int __buf_prepare(struct vb2_buffer *vb)
 		return 0;
 	WARN_ON(vb->synced);
 
+    pr_info("[Bruce][imgsys][%s][%d] LL 2222 LL \n",  __FUNCTION__, __LINE__);
+
 	if (q->is_output) {
+        pr_info("[Bruce][imgsys][%s][%d] LL 3333 LL \n",  __FUNCTION__, __LINE__);
 		ret = call_vb_qop(vb, buf_out_validate, vb);
+        pr_info("[Bruce][imgsys][%s][%d] LL 4444 LL  ret = %d\n",  __FUNCTION__, __LINE__, ret);
 		if (ret) {
+            pr_info("[Bruce][imgsys][%s][%d] LL 5555 LL \n",  __FUNCTION__, __LINE__);
 			dprintk(q, 1, "buffer validation failed\n");
 			return ret;
 		}
 	}
 
+
 	vb->state = VB2_BUF_STATE_PREPARING;
+
+    pr_info("[Bruce][imgsys][%s][%d] LL 6666 LL  q->memory = %d VB2_MEMORY_DMABUF = %d\n",  __FUNCTION__, __LINE__, q->memory, VB2_MEMORY_DMABUF );
 
 	switch (q->memory) {
 	case VB2_MEMORY_MMAP:
@@ -1374,23 +1424,29 @@ static int __buf_prepare(struct vb2_buffer *vb)
 		ret = __prepare_userptr(vb);
 		break;
 	case VB2_MEMORY_DMABUF:
-		ret = __prepare_dmabuf(vb);
+		ret = __prepare_dmabuf(vb); // Bruce
 		break;
 	default:
 		WARN(1, "Invalid queue type\n");
 		ret = -EINVAL;
+        pr_info("[Bruce][imgsys][%s][%d] LL 7777 LL  ret = %d\n",  __FUNCTION__, __LINE__, ret);
 		break;
 	}
+
+    pr_info("[Bruce][imgsys][%s][%d] LL 8888 LL  ret = %d\n",  __FUNCTION__, __LINE__, ret);
 
 	if (ret) {
 		dprintk(q, 1, "buffer preparation failed: %d\n", ret);
 		vb->state = orig_state;
+         pr_info("[Bruce][imgsys][%s][%d] LL 9999 LL  ret = %d\n",  __FUNCTION__, __LINE__, ret);
 		return ret;
 	}
 
 	__vb2_buf_mem_prepare(vb);
 	vb->prepared = 1;
 	vb->state = orig_state;
+
+    pr_info("[Bruce][imgsys][%s][%d] LL AAAA LL  ret = %d\n",  __FUNCTION__, __LINE__, ret);
 
 	return 0;
 }
@@ -1400,11 +1456,17 @@ static int vb2_req_prepare(struct media_request_object *obj)
 	struct vb2_buffer *vb = container_of(obj, struct vb2_buffer, req_obj);
 	int ret;
 
-	if (WARN_ON(vb->state != VB2_BUF_STATE_IN_REQUEST))
-		return -EINVAL;
+    pr_info("[Bruce][imgsys][%s][%d] EE 0000 EE \n",  __FUNCTION__, __LINE__);
 
+	if (WARN_ON(vb->state != VB2_BUF_STATE_IN_REQUEST))
+    {
+        pr_info("[Bruce][imgsys][%s][%d] EE 1111 EE \n",  __FUNCTION__, __LINE__);
+		return -EINVAL;
+    }
 	mutex_lock(vb->vb2_queue->lock);
+    pr_info("[Bruce][imgsys][%s][%d] EE 2222 EE \n",  __FUNCTION__, __LINE__);
 	ret = __buf_prepare(vb);
+    pr_info("[Bruce][imgsys][%s][%d] EE 3333 EE  ret = %d\n",  __FUNCTION__, __LINE__,ret);
 	mutex_unlock(vb->vb2_queue->lock);
 	return ret;
 }
@@ -1539,6 +1601,8 @@ static int vb2_start_streaming(struct vb2_queue *q)
 	struct vb2_buffer *vb;
 	int ret;
 
+    pr_info("[Bruce][imgsys][%s][%d] NN 0000 NN \n",  __FUNCTION__, __LINE__);
+
 	/*
 	 * If any buffers were queued before streamon,
 	 * we can now pass them to driver for processing.
@@ -1546,13 +1610,22 @@ static int vb2_start_streaming(struct vb2_queue *q)
 	list_for_each_entry(vb, &q->queued_list, queued_entry)
 		__enqueue_in_driver(vb);
 
+    pr_info("[Bruce][imgsys][%s][%d] NN 1111 NN \n",  __FUNCTION__, __LINE__);
+
 	/* Tell the driver to start streaming */
 	q->start_streaming_called = 1;
+
+    pr_info("[Bruce][imgsys][%s][%d] NN 2222 NN \n",  __FUNCTION__, __LINE__);
 	ret = call_qop(q, start_streaming, q,
 		       atomic_read(&q->owned_by_drv_count));
-	if (!ret)
-		return 0;
 
+    pr_info("[Bruce][imgsys][%s][%d] NN 3333 NN \n",  __FUNCTION__, __LINE__);
+
+    if (!ret)
+    {
+        pr_info("[Bruce][imgsys][%s][%d] NN 4444 NN \n",  __FUNCTION__, __LINE__);
+		return 0;
+    }
 	q->start_streaming_called = 0;
 
 	dprintk(q, 1, "driver refused to start streaming\n");
@@ -1562,6 +1635,9 @@ static int vb2_start_streaming(struct vb2_queue *q)
 	 * documentation in videobuf2-core.h for more information how buffers
 	 * should be returned to vb2 in start_streaming().
 	 */
+
+    pr_info("[Bruce][imgsys][%s][%d] NN 5555 NN \n",  __FUNCTION__, __LINE__);
+
 	if (WARN_ON(atomic_read(&q->owned_by_drv_count))) {
 		unsigned i;
 
@@ -1569,20 +1645,35 @@ static int vb2_start_streaming(struct vb2_queue *q)
 		 * Forcefully reclaim buffers if the driver did not
 		 * correctly return them to vb2.
 		 */
+
+        pr_info("[Bruce][imgsys][%s][%d] NN 6666 NN \n",  __FUNCTION__, __LINE__);
+
 		for (i = 0; i < q->num_buffers; ++i) {
+
+            pr_info("[Bruce][imgsys][%s][%d] NN 7777 NN \n",  __FUNCTION__, __LINE__);
 			vb = q->bufs[i];
+
 			if (vb->state == VB2_BUF_STATE_ACTIVE)
+            {
+                pr_info("[Bruce][imgsys][%s][%d] NN 8888 NN \n",  __FUNCTION__, __LINE__);
 				vb2_buffer_done(vb, VB2_BUF_STATE_QUEUED);
+            }
 		}
+
+        pr_info("[Bruce][imgsys][%s][%d] NN 9999 NN \n",  __FUNCTION__, __LINE__);
 		/* Must be zero now */
 		WARN_ON(atomic_read(&q->owned_by_drv_count));
 	}
+
+    pr_info("[Bruce][imgsys][%s][%d] NN AAAA NN \n",  __FUNCTION__, __LINE__);
 	/*
 	 * If done_list is not empty, then start_streaming() didn't call
 	 * vb2_buffer_done(vb, VB2_BUF_STATE_QUEUED) but STATE_ERROR or
 	 * STATE_DONE.
 	 */
 	WARN_ON(!list_empty(&q->done_list));
+
+    pr_info("[Bruce][imgsys][%s][%d] NN BBBB NN \n",  __FUNCTION__, __LINE__);
 	return ret;
 }
 
@@ -2070,41 +2161,63 @@ int vb2_core_streamon(struct vb2_queue *q, unsigned int type)
 {
 	int ret;
 
+    pr_info("[Bruce][imgsys][%s][%d] SS 0000 SS \n",  __FUNCTION__, __LINE__);
+
 	if (type != q->type) {
 		dprintk(q, 1, "invalid stream type\n");
+        pr_info("[Bruce][imgsys][%s][%d] SS 1111 SS \n",  __FUNCTION__, __LINE__);
 		return -EINVAL;
 	}
 
 	if (q->streaming) {
 		dprintk(q, 3, "already streaming\n");
+        pr_info("[Bruce][imgsys][%s][%d] SS 2222 SS \n",  __FUNCTION__, __LINE__);
 		return 0;
 	}
 
 	if (!q->num_buffers) {
 		dprintk(q, 1, "no buffers have been allocated\n");
+        pr_info("[Bruce][imgsys][%s][%d] SS 3333 SS \n",  __FUNCTION__, __LINE__);
 		return -EINVAL;
 	}
 
 	if (q->num_buffers < q->min_buffers_needed) {
 		dprintk(q, 1, "need at least %u allocated buffers\n",
 				q->min_buffers_needed);
+        pr_info("[Bruce][imgsys][%s][%d] SS 4444 SS \n",  __FUNCTION__, __LINE__);
 		return -EINVAL;
 	}
+
+    pr_info("[Bruce][imgsys][%s][%d] SS 5555 SS \n",  __FUNCTION__, __LINE__);
 
 	/*
 	 * Tell driver to start streaming provided sufficient buffers
 	 * are available.
 	 */
 	if (q->queued_count >= q->min_buffers_needed) {
+
+        pr_info("[Bruce][imgsys][%s][%d] SS 6666 SS \n",  __FUNCTION__, __LINE__);
 		ret = v4l_vb2q_enable_media_source(q);
+        pr_info("[Bruce][imgsys][%s][%d] SS 7777 SS \n",  __FUNCTION__, __LINE__);
+
 		if (ret)
+        {
+            pr_info("[Bruce][imgsys][%s][%d] SS 8888 SS \n",  __FUNCTION__, __LINE__);
 			return ret;
+        }
+
+        pr_info("[Bruce][imgsys][%s][%d] SS 9999 SS \n",  __FUNCTION__, __LINE__);
+
 		ret = vb2_start_streaming(q);
+
+        pr_info("[Bruce][imgsys][%s][%d] SS AAAA SS \n",  __FUNCTION__, __LINE__);
 		if (ret)
 			return ret;
 	}
 
 	q->streaming = 1;
+
+    pr_info("[Bruce][imgsys][%s][%d] SS BBBB SS \n",  __FUNCTION__, __LINE__);
 
 	dprintk(q, 3, "successful\n");
 	return 0;

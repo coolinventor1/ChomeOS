@@ -825,13 +825,33 @@ dma_buf_dynamic_attach(struct dma_buf *dmabuf, struct device *dev,
 	struct dma_buf_attachment *attach;
 	int ret;
 
+    pr_info("[Bruce][imgsys][%s][%d] AAAA \n",  __FUNCTION__, __LINE__);
+
+#if 0
 	if (WARN_ON(!dmabuf || !dev))
 		return ERR_PTR(-EINVAL);
+
+
+#else
+    if (WARN_ON(!dev))
+		return ERR_PTR(-EINVAL);
+
+    pr_info("[Bruce][imgsys][%s][%d] BBBB \n",  __FUNCTION__, __LINE__);
+
+
+    if (WARN_ON(!dmabuf))
+		return ERR_PTR(-EINVAL);
+
+#endif
+
+    pr_info("[Bruce][imgsys][%s][%d] CCCC \n",  __FUNCTION__, __LINE__);
 
 	if (WARN_ON(importer_ops && !importer_ops->move_notify))
 		return ERR_PTR(-EINVAL);
 
 	attach = kzalloc(sizeof(*attach), GFP_KERNEL);
+
+    pr_info("[Bruce][imgsys][%s][%d] DDDD \n",  __FUNCTION__, __LINE__);
 	if (!attach)
 		return ERR_PTR(-ENOMEM);
 
@@ -841,6 +861,8 @@ dma_buf_dynamic_attach(struct dma_buf *dmabuf, struct device *dev,
 		attach->peer2peer = importer_ops->allow_peer2peer;
 	attach->importer_ops = importer_ops;
 	attach->importer_priv = importer_priv;
+
+
 
 	if (dmabuf->ops->attach) {
 		ret = dmabuf->ops->attach(dmabuf, attach);
@@ -1040,11 +1062,15 @@ struct sg_table *dma_buf_map_attachment(struct dma_buf_attachment *attach,
 	might_sleep();
 
 	if (WARN_ON(!attach || !attach->dmabuf))
+    {
+        pr_info("[Bruce][imgsys][%s][%d] GG0000 \n",  __FUNCTION__, __LINE__);
 		return ERR_PTR(-EINVAL);
-
+    }
 	if (dma_buf_attachment_is_dynamic(attach))
+    {   pr_info("[Bruce][imgsys][%s][%d] GG1111 \n",  __FUNCTION__, __LINE__);
 		dma_resv_assert_held(attach->dmabuf->resv);
-
+        pr_info("[Bruce][imgsys][%s][%d] GG2222 \n",  __FUNCTION__, __LINE__);
+    }
 	if (attach->sgt) {
 		/*
 		 * Two mappings with different directions for the same
@@ -1052,8 +1078,12 @@ struct sg_table *dma_buf_map_attachment(struct dma_buf_attachment *attach,
 		 */
 		if (attach->dir != direction &&
 		    attach->dir != DMA_BIDIRECTIONAL)
+        {
+            pr_info("[Bruce][imgsys][%s][%d] GG3333 \n",  __FUNCTION__, __LINE__);
 			return ERR_PTR(-EBUSY);
+        }
 
+        pr_info("[Bruce][imgsys][%s][%d] GG4444 \n",  __FUNCTION__, __LINE__);
 		return attach->sgt;
 	}
 
@@ -1062,7 +1092,10 @@ struct sg_table *dma_buf_map_attachment(struct dma_buf_attachment *attach,
 		if (!IS_ENABLED(CONFIG_DMABUF_MOVE_NOTIFY)) {
 			r = attach->dmabuf->ops->pin(attach);
 			if (r)
+            {
+                pr_info("[Bruce][imgsys][%s][%d] GG5555 \n",  __FUNCTION__, __LINE__);
 				return ERR_PTR(r);
+            }
 		}
 	}
 
@@ -1079,7 +1112,8 @@ struct sg_table *dma_buf_map_attachment(struct dma_buf_attachment *attach,
 		attach->dir = direction;
 	}
 
-#ifdef CONFIG_DMA_API_DEBUG
+//#ifdef CONFIG_DMA_API_DEBUG
+#if 1
 	if (!IS_ERR(sg_table)) {
 		struct scatterlist *sg;
 		u64 addr;
@@ -1090,12 +1124,13 @@ struct sg_table *dma_buf_map_attachment(struct dma_buf_attachment *attach,
 			addr = sg_dma_address(sg);
 			len = sg_dma_len(sg);
 			if (!PAGE_ALIGNED(addr) || !PAGE_ALIGNED(len)) {
-				pr_debug("%s: addr %llx or len %x is not page aligned!\n",
+				pr_info("Bruce][imgsys][%s]: addr %llx or len %x is not page aligned!\n",
 					 __func__, addr, len);
 			}
 		}
 	}
 #endif /* CONFIG_DMA_API_DEBUG */
+    pr_info("[Bruce][imgsys][%s][%d] GG6666 \n",  __FUNCTION__, __LINE__);
 	return sg_table;
 }
 EXPORT_SYMBOL_NS_GPL(dma_buf_map_attachment, DMA_BUF);

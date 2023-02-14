@@ -123,7 +123,9 @@ static long media_request_ioctl_queue(struct media_request *req)
 	unsigned long flags;
 	int ret;
 
-	dev_dbg(mdev->dev, "request: queue %s\n", req->debug_str);
+	dev_info(mdev->dev, "[Bruce][mc][%s][%d] request: queue %s\n", __FUNCTION__, __LINE__, req->debug_str);
+
+    dev_info(mdev->dev, "[Bruce][mc][%s][%d] @@0000@@\n", __FUNCTION__, __LINE__);
 
 	/*
 	 * Ensure the request that is validated will be the one that gets queued
@@ -135,21 +137,30 @@ static long media_request_ioctl_queue(struct media_request *req)
 
 	media_request_get(req);
 
+    dev_info(mdev->dev, "[Bruce][mc][%s][%d] @@1111@@\n", __FUNCTION__, __LINE__);
+
 	spin_lock_irqsave(&req->lock, flags);
 	if (req->state == MEDIA_REQUEST_STATE_IDLE)
 		req->state = MEDIA_REQUEST_STATE_VALIDATING;
 	state = req->state;
 	spin_unlock_irqrestore(&req->lock, flags);
+
+    dev_info(mdev->dev, "[Bruce][mc][%s][%d] @@2222@@\n", __FUNCTION__, __LINE__);
+
 	if (state != MEDIA_REQUEST_STATE_VALIDATING) {
-		dev_dbg(mdev->dev,
+		dev_info(mdev->dev,
 			"request: unable to queue %s, request in state %s\n",
 			req->debug_str, media_request_state_str(state));
 		media_request_put(req);
 		mutex_unlock(&mdev->req_queue_mutex);
+        dev_info(mdev->dev, "[Bruce][mc][%s][%d] @@3333@@\n", __FUNCTION__, __LINE__);
 		return -EBUSY;
 	}
 
+    dev_info(mdev->dev, "[Bruce][mc][%s][%d] @@4444@@\n", __FUNCTION__, __LINE__);
 	ret = mdev->ops->req_validate(req);
+
+    dev_info(mdev->dev, "[Bruce][mc][%s][%d] @@5555@@\n", __FUNCTION__, __LINE__);
 
 	/*
 	 * If the req_validate was successful, then we mark the state as QUEUED
@@ -171,17 +182,26 @@ static long media_request_ioctl_queue(struct media_request *req)
 			 : MEDIA_REQUEST_STATE_QUEUED;
 	spin_unlock_irqrestore(&req->lock, flags);
 
-	if (!ret)
-		mdev->ops->req_queue(req);
+    dev_info(mdev->dev, "[Bruce][mc][%s][%d] @@6666@@\n", __FUNCTION__, __LINE__);
 
+	if (!ret)
+    {
+        dev_info(mdev->dev, "[Bruce][mc][%s][%d] @@7777@@\n", __FUNCTION__, __LINE__);
+		mdev->ops->req_queue(req);
+    }
 	mutex_unlock(&mdev->req_queue_mutex);
 
+    dev_info(mdev->dev, "[Bruce][mc][%s][%d] @@8888@@\n", __FUNCTION__, __LINE__);
+
 	if (ret) {
-		dev_dbg(mdev->dev, "request: can't queue %s (%d)\n",
+		dev_info(mdev->dev, "request: can't queue %s (%d)\n",
 			req->debug_str, ret);
+        dev_info(mdev->dev, "[Bruce][mc][%s][%d] @@9999@@\n", __FUNCTION__, __LINE__);
 		media_request_put(req);
+        dev_info(mdev->dev, "[Bruce][mc][%s][%d] @@AAAA@@\n", __FUNCTION__, __LINE__);
 	}
 
+    dev_info(mdev->dev, "[Bruce][mc][%s][%d] @@BBBB@@\n", __FUNCTION__, __LINE__);
 	return ret;
 }
 

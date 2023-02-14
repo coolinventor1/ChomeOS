@@ -877,10 +877,15 @@ EXPORT_SYMBOL_GPL(vb2_dqbuf);
 
 int vb2_streamon(struct vb2_queue *q, enum v4l2_buf_type type)
 {
+    pr_info("[Bruce][imgsys][%s][%d] ZZ 0000 ZZ \n",  __FUNCTION__, __LINE__);
+
 	if (vb2_fileio_is_active(q)) {
+        pr_info("[Bruce][imgsys][%s][%d] ZZ 1111 ZZ \n",  __FUNCTION__, __LINE__);
 		dprintk(q, 1, "file io in progress\n");
 		return -EBUSY;
 	}
+
+    pr_info("[Bruce][imgsys][%s][%d] ZZ 2222 ZZ \n",  __FUNCTION__, __LINE__);
 	return vb2_core_streamon(q, type);
 }
 EXPORT_SYMBOL_GPL(vb2_streamon);
@@ -1310,24 +1315,39 @@ int vb2_request_validate(struct media_request *req)
 	struct media_request_object *obj;
 	int ret = 0;
 
+    pr_info("[Bruce][imgsys][%s][%d] TT 0000 TT \n",  __FUNCTION__, __LINE__);
+
 	if (!vb2_request_buffer_cnt(req))
 		return -ENOENT;
+
+    pr_info("[Bruce][imgsys][%s][%d] TT 1111 TT \n",  __FUNCTION__, __LINE__);
 
 	list_for_each_entry(obj, &req->objects, list) {
 		if (!obj->ops->prepare)
 			continue;
+        pr_info("[Bruce][imgsys][%s][%d] TT 2222 TT \n",  __FUNCTION__, __LINE__);
 
 		ret = obj->ops->prepare(obj);
+
+        pr_info("[Bruce][imgsys][%s][%d] TT 3333 TT \n",  __FUNCTION__, __LINE__);
 		if (ret)
 			break;
 	}
 
+    pr_info("[Bruce][imgsys][%s][%d] TT 4444 TT \n",  __FUNCTION__, __LINE__);
+
 	if (ret) {
+
+        pr_info("[Bruce][imgsys][%s][%d] TT 5555 TT \n",  __FUNCTION__, __LINE__);
 		list_for_each_entry_continue_reverse(obj, &req->objects, list)
 			if (obj->ops->unprepare)
 				obj->ops->unprepare(obj);
+
+        pr_info("[Bruce][imgsys][%s][%d] TT 6666 TT \n",  __FUNCTION__, __LINE__);
 		return ret;
 	}
+
+    pr_info("[Bruce][imgsys][%s][%d] TT 7777 TT \n",  __FUNCTION__, __LINE__);
 	return 0;
 }
 EXPORT_SYMBOL_GPL(vb2_request_validate);

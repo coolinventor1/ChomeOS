@@ -225,6 +225,40 @@ wait_for_space(struct intel_ring *ring,
 	return 0;
 }
 
+void intel_ring_advance(struct i915_request *rq, u32 *cs)
+{
+	u32 cs_offset;
+
+	/* Dummy function.
+	 *
+	 * This serves as a placeholder in the code so that the reader
+	 * can compare against the preceding intel_ring_begin() and
+	 * check that the number of dwords emitted matches the space
+	 * reserved for the command packet (i.e. the value passed to
+	 * intel_ring_begin()).
+	 */
+	GEM_BUG_ON((rq->ring->vaddr + rq->ring->emit) != cs);
+	GEM_BUG_ON(!IS_ALIGNED(rq->ring->emit, 8)); /* RING_TAIL qword align */
+	cs_offset = ((void *)cs) - rq->ring->vaddr;
+	if (I915_REQUEST_POISON_2_SIZE) {
+		u32 remain, i, pad_bytes, pad_words;
+
+		remain = rq->ring->size - cs_offset;
+		pad_bytes = min_t(u32, remain, I915_REQUEST_POISON_2_SIZE);
+		pad_words = pad_bytes / sizeof(u32);
+
+		if (pad_words) {
+			for (i = 0; i < pad_words; i++)
+				cs[i] = 0xDEADBE00 | i;
+		} else {
+			drm_err(&rq->engine->i915->drm, "[%s] Out of space for poison 2 [CS:0x%04X, H:0x%04X, T:0x%04X, E:0x%04X, S:0x%04X]\n",
+				rq->engine->name, cs_offset, rq->ring->head, rq->ring->tail,
+				rq->ring->emit, rq->ring->size);
+		}
+	}
+}
+EXPORT_SYMBOL(intel_ring_advance);
+
 static u32 *__intel_ring_begin(struct i915_request *rq, unsigned int num_dwords)
 {
 	struct intel_ring *ring = rq->ring;

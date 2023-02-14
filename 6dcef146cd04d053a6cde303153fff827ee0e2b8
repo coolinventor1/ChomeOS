@@ -16,6 +16,24 @@
       "message": "This patch was merged in commit 5e9ab5e3e40666df948c0ada4dd77e9f0bbc9480",
       "revId": "6dcef146cd04d053a6cde303153fff827ee0e2b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa7ce12_6bef0694",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477752
+      },
+      "writtenOn": "2023-02-14T09:21:02Z",
+      "side": 1,
+      "message": "Thanks for the reference.",
+      "parentUuid": "e90db3fb_ec11e14a",
+      "revId": "6dcef146cd04d053a6cde303153fff827ee0e2b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -161,6 +161,7 @@ struct hubp_funcs {
 		bool enable);
 #endif
 
+	void (*hubp_wait_pipe_read_start)(struct hubp *hubp);
 };
 
 #endif

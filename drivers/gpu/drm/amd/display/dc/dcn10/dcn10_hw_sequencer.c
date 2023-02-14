@@ -2676,7 +2676,7 @@ static void dcn10_apply_ctx_for_surface(
 	if ((stream->num_wb_info > 0) && (dc->hwss.program_all_writeback_pipes_in_tree))
 		dc->hwss.program_all_writeback_pipes_in_tree(dc, stream, context);
 #endif
-	if (interdependent_update)
+	if (interdependent_update) {
 		for (i = 0; i < dc->res_pool->pipe_count; i++) {
 			struct pipe_ctx *pipe_ctx = &context->res_ctx.pipe_ctx[i];
 			/* Skip inactive pipes and ones already updated */
@@ -2689,6 +2689,20 @@ static void dcn10_apply_ctx_for_surface(
 				&pipe_ctx->dlg_regs,
 				&pipe_ctx->ttu_regs);
 		}
+
+		/* Avoid underflow by check of pipe line read when adding 2nd plane. */
+		for (i = 0; i < dc->res_pool->pipe_count; i++) {
+			struct pipe_ctx *pipe_ctx = &context->res_ctx.pipe_ctx[i];
+			if (dc->hwseq->wa.wait_hubpret_read_start_during_mpo_transition &&
+				!pipe_ctx->top_pipe &&
+				pipe_ctx->stream &&
+				pipe_ctx->plane_res.hubp->funcs->hubp_wait_pipe_read_start &&
+				dc->current_state->stream_status[0].plane_count == 1 &&
+				context->stream_status[0].plane_count > 1) {
+				pipe_ctx->plane_res.hubp->funcs->hubp_wait_pipe_read_start(pipe_ctx->plane_res.hubp);
+			}
+		}
+	}
 
 	if (interdependent_update)
 		lock_all_pipes(dc, context, false);

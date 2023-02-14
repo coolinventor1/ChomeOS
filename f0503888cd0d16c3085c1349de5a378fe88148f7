@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17a7feb1_46c3d57b",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-02-14T00:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea247bd4_8f790aab",
+      "range": {
+        "startLine": 207,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 13
+      },
+      "revId": "f0503888cd0d16c3085c1349de5a378fe88148f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a5d2217_ffb75fa6",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-02-07T04:54:05Z",
       "side": 1,
       "message": "This does not look clean, better to create a new function for unmap and decrease refcount.\n\nWe may also call unmap here and print defer warning.",
+      "revId": "f0503888cd0d16c3085c1349de5a378fe88148f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a3a65e_81dadf81",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-02-14T00:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a5d2217_ffb75fa6",
       "revId": "f0503888cd0d16c3085c1349de5a378fe88148f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "729c80d3_8bd7f7c3",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-02-14T00:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fd32fe1_50f85420",
+      "revId": "f0503888cd0d16c3085c1349de5a378fe88148f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2d95937_43369f8c",
@@ -75,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "069c9a70_1cc0953b",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-02-14T00:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2d95937_43369f8c",
+      "revId": "f0503888cd0d16c3085c1349de5a378fe88148f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19b9cfab_df58c2e3",
@@ -88,6 +166,24 @@
       "writtenOn": "2023-02-07T04:54:05Z",
       "side": 1,
       "message": "when refcount is 0, everything should be unmapped, why do we need to know user/kernel?",
+      "revId": "f0503888cd0d16c3085c1349de5a378fe88148f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a0fe81_c371eb5e",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-02-14T00:38:57Z",
+      "side": 1,
+      "message": "Need to know the smmu_mapping_client to check if the buffer list being used is of kernel or user (smmu_buf_kernel_list or smmu_buf_list). In the new patchset, we are getting this info during the map call itself, which is cleaner.",
+      "parentUuid": "19b9cfab_df58c2e3",
       "revId": "f0503888cd0d16c3085c1349de5a378fe88148f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f699db0_4a479d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2023-02-14T19:21:01Z",
+      "side": 1,
+      "message": "Hi all, we aligned last thursday that this implementation using FHRF/SHRF calls will be the short-term solution while we fix and deploy coreboot logic to allow us to use the final MRST solution. Partners confirmed that the underlying GPIO calls of FHRF/SHRF and MRST._RST are the same, so there should be no delta in recovery capabilities between these two solutions.\n\nGiven partner sign-off, marking as LGTM here.",
+      "revId": "7b38baff38a8b6c1f575557d38cb52e1a3b4bea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b0093e9_c80a081e",

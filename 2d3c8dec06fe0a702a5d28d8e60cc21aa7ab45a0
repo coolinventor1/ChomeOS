@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a4a21b_1fe570ae",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3586,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "104de91a_50216ed4",
+      "range": {
+        "startLine": 3586,
+        "startChar": 27,
+        "endLine": 3586,
+        "endChar": 36
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2448175_8e9dfc08",
@@ -146,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9537b0cb_167a23b2",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3589,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e31e5fe9_cbbf4614",
+      "range": {
+        "startLine": 3589,
+        "startChar": 2,
+        "endLine": 3589,
+        "endChar": 33
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ab1299b_7e000fe6",
@@ -183,6 +231,30 @@
       "side": 1,
       "message": "This structure has been removed in the new patch.",
       "parentUuid": "1ab1299b_7e000fe6",
+      "range": {
+        "startLine": 131,
+        "startChar": 7,
+        "endLine": 131,
+        "endChar": 23
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a2b6530_5b7d7119",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ef5c085_d5a1bdde",
       "range": {
         "startLine": 131,
         "startChar": 7,
@@ -264,6 +336,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1948f7_dddd7122",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84db0197_c8ab9944",
+      "range": {
+        "startLine": 146,
+        "startChar": 7,
+        "endLine": 146,
+        "endChar": 36
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6af050a_b6918ea9",
@@ -299,6 +395,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b50ca2_f6de9197",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a278951_bb4c1e54",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb16b5d2_f44d9ccf",
@@ -330,6 +444,24 @@
       "side": 1,
       "message": "Ok, we have followed your suggestion in the new patch.\nThanks.",
       "parentUuid": "eb16b5d2_f44d9ccf",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1c0a6c_e3b815a3",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afbc86dd_140c5f1e",
       "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -381,6 +513,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0270f7ee_92c86c5a",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09356dca_59d9584f",
+      "range": {
+        "startLine": 671,
+        "startChar": 13,
+        "endLine": 671,
+        "endChar": 14
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c49ba14_198ce4f3",
@@ -418,6 +574,30 @@
       "side": 1,
       "message": "Ok, we have merged the ifs in the new patch.",
       "parentUuid": "3c49ba14_198ce4f3",
+      "range": {
+        "startLine": 717,
+        "startChar": 2,
+        "endLine": 717,
+        "endChar": 13
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c76c9eb9_3b8918ed",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef07b5ac_53633b3c",
       "range": {
         "startLine": 717,
         "startChar": 2,
@@ -499,6 +679,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b265f67_ed7afe11",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f3a660d_6abb6b87",
+      "range": {
+        "startLine": 731,
+        "startChar": 18,
+        "endLine": 731,
+        "endChar": 40
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0f09d61_86f69853",
@@ -530,6 +734,24 @@
       "side": 1,
       "message": "Okay, we have removed it in the new patch.",
       "parentUuid": "d0f09d61_86f69853",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dcf34c8_79414dbd",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2319a91b_3b2c2e7f",
       "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -581,6 +803,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df269dba_21d1209b",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d8820c3_211c45e5",
+      "range": {
+        "startLine": 774,
+        "startChar": 51,
+        "endLine": 774,
+        "endChar": 59
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9815d087_627ddc5e",
@@ -616,6 +862,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad60ca45_adf66ccf",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ce1911_5871462c",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a8817b9_de66be19",
@@ -647,6 +911,24 @@
       "side": 1,
       "message": "Yes, we have deleted this flag and its related code in the new patch.",
       "parentUuid": "6a8817b9_de66be19",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b98ac3e_2d225402",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f71f2a7c_f6bb90bd",
       "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -698,6 +980,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae9d1424_ab75db7a",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06f610da_87fd6db4",
+      "range": {
+        "startLine": 1029,
+        "startChar": 0,
+        "endLine": 1113,
+        "endChar": 2
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b118fed_5de8a1da",
@@ -733,6 +1039,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "050cdb3e_68287d2c",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96c490f0_f6e14808",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1697b416_ba0ea143",
@@ -764,6 +1088,24 @@
       "side": 1,
       "message": "Yes, the possible flow might be like this.\na) dev1 is found by pattern monitor,\nb) Add a address monitor for dev1\nc) dev1 is found by address monitor,\nd) dev1 is lost by pattern monitor when this monitor switches to track other devices,\ne) dev1 is lost by address monitor",
       "parentUuid": "1697b416_ba0ea143",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6f6902_4e909cbf",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-14T13:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b94ec1_5b60d585",
       "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

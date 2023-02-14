@@ -39,19 +39,7 @@ static inline void intel_ring_put(struct intel_ring *ring)
 	kref_put(&ring->ref, intel_ring_free);
 }
 
-static inline void intel_ring_advance(struct i915_request *rq, u32 *cs)
-{
-	/* Dummy function.
-	 *
-	 * This serves as a placeholder in the code so that the reader
-	 * can compare against the preceding intel_ring_begin() and
-	 * check that the number of dwords emitted matches the space
-	 * reserved for the command packet (i.e. the value passed to
-	 * intel_ring_begin()).
-	 */
-	GEM_BUG_ON((rq->ring->vaddr + rq->ring->emit) != cs);
-	GEM_BUG_ON(!IS_ALIGNED(rq->ring->emit, 8)); /* RING_TAIL qword align */
-}
+void intel_ring_advance(struct i915_request *rq, u32 *cs);
 
 static inline u32 intel_ring_wrap(const struct intel_ring *ring, u32 pos)
 {

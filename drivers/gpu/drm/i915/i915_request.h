@@ -45,6 +45,7 @@
 
 #define I915_REQUEST_POISON_ENABLE	1
 #define I915_REQUEST_PAD_SIZE		0 //SZ_1K
+#define I915_REQUEST_POISON_2_SIZE	(16 * sizeof(u32))
 
 struct drm_file;
 struct drm_i915_gem_object;

@@ -43,6 +43,8 @@
 
 #include <uapi/drm/i915_drm.h>
 
+#define I915_REQUEST_POISON_ENBLE	1
+
 struct drm_file;
 struct drm_i915_gem_object;
 struct drm_printer;

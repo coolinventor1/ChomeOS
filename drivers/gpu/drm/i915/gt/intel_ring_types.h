@@ -25,6 +25,7 @@ struct intel_ring {
 	struct kref ref;
 	struct i915_vma *vma;
 	void *vaddr;
+	u32 poison;
 
 	/*
 	 * As we have two types of rings, one global to the engine used

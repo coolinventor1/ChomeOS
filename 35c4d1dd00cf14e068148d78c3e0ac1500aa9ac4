@@ -16,6 +16,24 @@
       "message": "I assume \u003chttps://crrev.com/c/4249597\u003e fixes this?",
       "revId": "35c4d1dd00cf14e068148d78c3e0ac1500aa9ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ee435f_f51683fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-02-14T15:25:43Z",
+      "side": 1,
+      "message": "oh yes! thanks for backporting it 😊",
+      "parentUuid": "e3970401_2fd59eb6",
+      "revId": "35c4d1dd00cf14e068148d78c3e0ac1500aa9ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

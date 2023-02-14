@@ -597,6 +597,7 @@ static int device_resume_noirq(struct device *dev, pm_message_t state, bool asyn
 	const char *info = NULL;
 	bool skip_resume;
 	int error = 0;
+	DECLARE_DPM_WATCHDOG_ON_STACK(wd);
 
 	TRACE_DEVICE(dev);
 	TRACE_RESUME(0);
@@ -610,6 +611,7 @@ static int device_resume_noirq(struct device *dev, pm_message_t state, bool asyn
 	if (!dpm_wait_for_superior(dev, async))
 		goto Out;
 
+	dpm_watchdog_set(&wd, dev);
 	skip_resume = dev_pm_skip_resume(dev);
 	/*
 	 * If the driver callback is skipped below or by the middle layer
@@ -655,6 +657,7 @@ Run:
 
 Skip:
 	dev->power.is_noirq_suspended = false;
+	dpm_watchdog_clear(&wd);
 
 Out:
 	complete_all(&dev->power.completion);
@@ -767,6 +770,7 @@ static int device_resume_early(struct device *dev, pm_message_t state, bool asyn
 	pm_callback_t callback = NULL;
 	const char *info = NULL;
 	int error = 0;
+	DECLARE_DPM_WATCHDOG_ON_STACK(wd);
 
 	TRACE_DEVICE(dev);
 	TRACE_RESUME(0);
@@ -780,6 +784,7 @@ static int device_resume_early(struct device *dev, pm_message_t state, bool asyn
 	if (!dpm_wait_for_superior(dev, async))
 		goto Out;
 
+	dpm_watchdog_set(&wd, dev);
 	if (dev->pm_domain) {
 		info = "early power domain ";
 		callback = pm_late_early_op(&dev->pm_domain->ops, state);
@@ -809,6 +814,7 @@ Run:
 
 Skip:
 	dev->power.is_late_suspended = false;
+	dpm_watchdog_clear(&wd);
 
 Out:
 	TRACE_RESUME(error);

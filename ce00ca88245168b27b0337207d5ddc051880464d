@@ -84,6 +84,23 @@
       "message": "This shouldn\u0027t be sent through to CQ until it\u0027s respun - it fails to build on some configurations.\n\nIntel, you can reproduce the build error by building the `amd64-generic` board with `USE\u003dbuildtest`.",
       "revId": "ce00ca88245168b27b0337207d5ddc051880464d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aaa6b0f_7a46d765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307440
+      },
+      "writtenOn": "2023-02-14T09:47:12Z",
+      "side": 1,
+      "message": "Hi drew, i just rebased the upstream patches (no new patches added ) and tried amd64_generic build  sandbox here :   https://chrome-internal.googlesource.com/chromeos/vendor/kernel-intel-staging/+log/refs/sandbox/kamal.ap/mtl/i915/rex-amd64-build-working-upstream\n\ntop commit:   96a072badf9bc FROMGIT: drm/i915/xehp: Annotate a couple more workaround registers as MCR\nCommand:   USE\u003d\"-apply_patches buildtest\" emerge-amd64-generic  sys-kernel/chromeos-kernel-6_1    . Logs i added to chat",
+      "revId": "ce00ca88245168b27b0337207d5ddc051880464d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

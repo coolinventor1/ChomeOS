@@ -138,6 +138,24 @@
       "parentUuid": "457e4590_b06ed17e",
       "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9164ac89_e52adcf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-14T17:54:58Z",
+      "side": 1,
+      "message": "We discussed over the chat later and decided to put all CLs (kernel headers \u0026 driver) in the same relation chain. \n\nSo above comments are no longer relevant.",
+      "parentUuid": "20f3f98a_74d66c9e",
+      "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

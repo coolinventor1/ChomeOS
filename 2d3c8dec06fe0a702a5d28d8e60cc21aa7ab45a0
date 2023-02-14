@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "104de91a_50216ed4",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3586,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll change the Whitelist to Accept list in the new patch, thanks.",
+      "parentUuid": "ca12dc31_21a08a05",
+      "range": {
+        "startLine": 3586,
+        "startChar": 27,
+        "endLine": 3586,
+        "endChar": 36
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2448175_8e9dfc08",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2
@@ -100,6 +124,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e31e5fe9_cbbf4614",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3589,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "In the new patch, we\u0027ll remove the address monitors when the corresponding pattern monitor is canceled.",
+      "parentUuid": "d2448175_8e9dfc08",
+      "range": {
+        "startLine": 3589,
+        "startChar": 2,
+        "endLine": 3589,
+        "endChar": 33
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ab1299b_7e000fe6",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 2
@@ -111,6 +159,30 @@
       "writtenOn": "2023-02-09T05:28:12Z",
       "side": 1,
       "message": "just use addr_ctrl?",
+      "range": {
+        "startLine": 131,
+        "startChar": 7,
+        "endLine": 131,
+        "endChar": 23
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ef5c085_d5a1bdde",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "This structure has been removed in the new patch.",
+      "parentUuid": "1ab1299b_7e000fe6",
       "range": {
         "startLine": 131,
         "startChar": 7,
@@ -170,6 +242,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84db0197_c8ab9944",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "It is for the kernel that doesn\u0027t support hci_cmd_sync_queue().\nThis compile flag and related code have been removed in the new patch.",
+      "parentUuid": "87d38b76_85bfeb31",
+      "range": {
+        "startLine": 146,
+        "startChar": 7,
+        "endLine": 146,
+        "endChar": 36
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6af050a_b6918ea9",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 2
@@ -187,6 +283,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a278951_bb4c1e54",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "Yes, the corresponding address monitors should be removed.\nWe have done the change in the new patch.",
+      "parentUuid": "a6af050a_b6918ea9",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb16b5d2_f44d9ccf",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 2
@@ -198,6 +312,24 @@
       "writtenOn": "2023-02-09T08:05:35Z",
       "side": 1,
       "message": "instead of modifying `msft_le_monitor_advertisement_cb()`, we can update the handle_data here once the `msft_le_monitor_advertisement_cb()` call succeeds.\n\nwe can find handle_data like this: `handle_data \u003d msft_find_handle_data(hdev, monitor-\u003ehandle, true);`",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afbc86dd_140c5f1e",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "Ok, we have followed your suggestion in the new patch.\nThanks.",
+      "parentUuid": "eb16b5d2_f44d9ccf",
       "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -227,6 +359,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09356dca_59d9584f",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "Ok, we have changed the code according to your suggestion in the new patch.",
+      "parentUuid": "89bb145e_76456930",
+      "range": {
+        "startLine": 671,
+        "startChar": 13,
+        "endLine": 671,
+        "endChar": 14
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c49ba14_198ce4f3",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 2
@@ -238,6 +394,30 @@
       "writtenOn": "2023-02-09T05:28:12Z",
       "side": 1,
       "message": "nit: unnecessary since remove is always 1 at this point. Likewise below.\nMaybe just merge the two ifs.",
+      "range": {
+        "startLine": 717,
+        "startChar": 2,
+        "endLine": 717,
+        "endChar": 13
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef07b5ac_53633b3c",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "Ok, we have merged the ifs in the new patch.",
+      "parentUuid": "3c49ba14_198ce4f3",
       "range": {
         "startLine": 717,
         "startChar": 2,
@@ -297,6 +477,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f3a660d_6abb6b87",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "No, we don\u0027t need to find it again.\nWe have changed the code in the new patch.\nAnd we added a comment that we should be careful about the address_filter that is not protected by the filter_lock when the __hci_cmd_sync() is running.",
+      "parentUuid": "74cc3138_b2eff3f0",
+      "range": {
+        "startLine": 731,
+        "startChar": 18,
+        "endLine": 731,
+        "endChar": 40
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0f09d61_86f69853",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 2
@@ -308,6 +512,24 @@
       "writtenOn": "2023-02-09T05:28:12Z",
       "side": 1,
       "message": "This is potentially misleading after `MSFT: Remove address (%pMR) filter`, let\u0027s just remove it entirely?",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2319a91b_3b2c2e7f",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "Okay, we have removed it in the new patch.",
+      "parentUuid": "d0f09d61_86f69853",
       "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -337,6 +559,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d8820c3_211c45e5",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "Ok, we have removed this identifier in the new patch.",
+      "parentUuid": "5137dc7c_01df0b05",
+      "range": {
+        "startLine": 774,
+        "startChar": 51,
+        "endLine": 774,
+        "endChar": 59
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9815d087_627ddc5e",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 2
@@ -354,6 +600,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66ce1911_5871462c",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "Ok, we have removed the code in the new patch.",
+      "parentUuid": "9815d087_627ddc5e",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a8817b9_de66be19",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 2
@@ -365,6 +629,24 @@
       "writtenOn": "2023-02-09T08:05:35Z",
       "side": 1,
       "message": "I\u0027m not very sure if it\u0027s a good idea to create a different sync work queue. Perhaps we can use just the hci_cmd_sync_queue?",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71f2a7c_f6bb90bd",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 904,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "Yes, we have deleted this flag and its related code in the new patch.",
+      "parentUuid": "6a8817b9_de66be19",
       "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -394,6 +676,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06f610da_87fd6db4",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "Ok, we have added a new function for this code block in the new patch.",
+      "parentUuid": "642bcf35_4fe8b2d9",
+      "range": {
+        "startLine": 1029,
+        "startChar": 0,
+        "endLine": 1113,
+        "endChar": 2
+      },
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b118fed_5de8a1da",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 2
@@ -411,6 +717,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96c490f0_f6e14808",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "Yes, there might be two DeviceFound events for the same device.\nWhen an address monitor is added, it might receive the DeviceFound event for the same device which has been reported by pattern monitor.\nBut on the contrary, the DeviceFound will be dropped.\nFor example, when a device is found by pattern monitor, it will be searched in the existed address monitors by means of device address. If the device address is matched, then this device event will be dropped.",
+      "parentUuid": "6b118fed_5de8a1da",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1697b416_ba0ea143",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 2
@@ -422,6 +746,24 @@
       "writtenOn": "2023-02-09T08:05:35Z",
       "side": 1,
       "message": "similarly, I\u0027m not sure how the MONITOR_DEVICE event will work when a device is lost? Will we get multiple DeviceLost for a device?",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b94ec1_5b60d585",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-14T11:19:14Z",
+      "side": 1,
+      "message": "Yes, the possible flow might be like this.\na) dev1 is found by pattern monitor,\nb) Add a address monitor for dev1\nc) dev1 is found by address monitor,\nd) dev1 is lost by pattern monitor when this monitor switches to track other devices,\ne) dev1 is lost by address monitor",
+      "parentUuid": "1697b416_ba0ea143",
       "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

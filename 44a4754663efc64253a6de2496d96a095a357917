@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83784b8_abec8d6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T21:16:45Z",
+      "side": 1,
+      "message": "Should have:\n```\nCq-Depend: chromium:4252630\n```\n\n...and move that patch closer (either after the series or after this patch)\n\nOther than that, LGTM:\n- 3 patches in a 4-patch series. 4th patch is bindings.\n- Bindings patch is later in series. Commit aa27597e594c (\"dt-bindings: phy: qcom,qmp: Add compatible for SC8280XP USB phys\"); could move down here?\n- Fine to take to make matchy.",
+      "revId": "44a4754663efc64253a6de2496d96a095a357917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

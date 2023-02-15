@@ -362,10 +362,6 @@
 	status = "okay";
 };
 
-// &apusys_reviser {
-// 	status = "okay";
-// };
-
 &apusys_rv {
 	status = "okay";
 };
@@ -761,6 +757,14 @@
 
 &mt6359_vpa_buck_reg {
 	regulator-max-microvolt = <3100000>;
+};
+
+&mtk_apu_mem_code {
+	status = "okay";
+};
+
+&mtk_apu_mem_data {
+	status = "okay";
 };
 
 &nor_flash {

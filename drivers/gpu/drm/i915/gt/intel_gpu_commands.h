@@ -38,7 +38,14 @@
 /* Many MI commands use bit 22 of the header dword for GGTT vs PPGTT */
 #define  MI_GLOBAL_GTT    (1<<22)
 
-#define MI_NOOP			MI_INSTR(0, 0)
+extern u32 i915_noop_count;
+static inline u32 i915_get_noop_count(void)
+{
+	i915_noop_count = (i915_noop_count + 1) & (BIT(21) - 1);
+	return i915_noop_count | BIT(22);
+}
+#define __MI_NOOP		MI_INSTR(0, 0)
+#define MI_NOOP			(__MI_NOOP | i915_get_noop_count())
 #define MI_USER_INTERRUPT	MI_INSTR(0x02, 0)
 #define MI_WAIT_FOR_EVENT       MI_INSTR(0x03, 0)
 #define   MI_WAIT_FOR_OVERLAY_FLIP	(1<<16)

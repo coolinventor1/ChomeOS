@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af2dd04_168fdcb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-02-15T10:16:05Z",
+      "side": 1,
+      "message": "Verified that this aligns with go/mt8188g-ap-pinmux, but with nit",
+      "revId": "755db9d951b10db3de99241b1c800a3ba1d46332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19b74e8_a50b0452",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-02-15T10:16:05Z",
+      "side": 1,
+      "message": "https://www.kernel.org/doc/Documentation/devicetree/bindings/gpio/gpio.txt\n\nPlaceholders are discouraged: rather use the \"\" (blank string) if the use of the GPIO line is undefined in your design.",
+      "revId": "755db9d951b10db3de99241b1c800a3ba1d46332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "IRQ type might need to confirm",
       "revId": "b1ce1ab1918f03d306a0667033bd77cc319f88ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa27277_bf2d86e2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188-geralt.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-02-15T08:13:19Z",
+      "side": 1,
+      "message": "Note after the discussion:\nwe believe edge rising is the proper way to handle TPM interrupt, which aligns with MT8186\u0027s decision - there are HW glitches on MT8186 that may trigger edge falling at bad timings, b/263531882#comment130 for more information.",
+      "revId": "b1ce1ab1918f03d306a0667033bd77cc319f88ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

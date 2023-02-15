@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3bd93c_61eb8912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T21:33:58Z",
+      "side": 1,
+      "message": "- 7 part cleanup series upstream; we have them all",
+      "revId": "f57d854fcfe9b0c180ac22013a29735aa72dcca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

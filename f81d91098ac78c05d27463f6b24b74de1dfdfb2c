@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e817c158_4a954686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-15T18:05:41Z",
+      "side": 1,
+      "message": "Hi Benson and Prashant,\ncan you take a look at this CL to add error reporting from the xhci.c driver? I expect this may change based on what we are able to upstream, but for M112 and the milestones after, this will allow us to begin reporting metrics on error returned by important xhci driver functions. Let me know if you have any questions.",
+      "revId": "f81d91098ac78c05d27463f6b24b74de1dfdfb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

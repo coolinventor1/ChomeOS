@@ -16,6 +16,24 @@
       "message": "Nit: don\u0027t include the original commit message in a revert. Just say why it was reverted, like you did below.",
       "revId": "7ce1d779bb83547bfb26fc9024303214f22b3baa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe7b148_348440fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1525402
+      },
+      "writtenOn": "2023-02-15T09:51:57Z",
+      "side": 1,
+      "message": "It has original commit message.Original patch link is\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4091390\n\nNo need to add core work_struct to workqueue_struct when queue\nlat_buf to core list, just according to the count of lat_buf in\ncore list.\n\nWhen there are many instance running at the same time, may get\nlat_buf fail, need to get lat_buf again.",
+      "parentUuid": "a26dba9f_9e608830",
+      "revId": "7ce1d779bb83547bfb26fc9024303214f22b3baa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

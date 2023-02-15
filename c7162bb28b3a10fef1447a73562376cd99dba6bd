@@ -16,6 +16,24 @@
       "message": "- 2 of 3 patches in the series (missing bindings). Would be nice to take them. Commit 85d43a69db2d (\"dt-bindings: phy: qcom,qmp: add IPQ8074 PCIe Gen3 PHY binding\")\n- Small optional feature for IPQ8074; fine to take to make upstream picks easier.",
       "revId": "c7162bb28b3a10fef1447a73562376cd99dba6bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3401e4bf_0050cb0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-02-15T21:57:34Z",
+      "side": 1,
+      "message": "Done plus d8b951abd7ff (\"dt-bindings: phy: qcom,qmp: IPQ6018 and IPQ8074 PCIe PHY require no supply\")",
+      "parentUuid": "82387003_d8c22b99",
+      "revId": "c7162bb28b3a10fef1447a73562376cd99dba6bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

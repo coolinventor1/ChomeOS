@@ -43,6 +43,9 @@
 
 #include <uapi/drm/i915_drm.h>
 
+#define I915_REQUEST_POISON_ENABLE	1
+#define I915_REQUEST_PAD_SIZE		0 //SZ_1K
+
 struct drm_file;
 struct drm_i915_gem_object;
 struct drm_printer;
@@ -265,6 +268,8 @@ struct i915_request {
 
 	/** Preallocate space in the ring for the emitting the request */
 	u32 reserved_space;
+
+	bool padded;
 
 	/** Batch buffer related to this request if any (used for
 	 * error state dump only).

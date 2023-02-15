@@ -213,6 +213,44 @@ static void __i915_request_fill(struct i915_request *rq, u8 val)
 	memset(vaddr + head, val, rq->postfix - head);
 }
 
+static void __i915_request_poison(struct i915_request *rq)
+{
+	void *vaddr = rq->ring->vaddr;
+	u32 start, end, *ptr, len, i;
+
+	start = rq->ring->poison;
+	end = rq->ring->head;
+
+	if (end < start) {
+		ptr = vaddr + start;
+		len = (rq->ring->size - start) / sizeof(*ptr);
+		for (i = 0; i < len; i++)
+			ptr[i] = 0xDEADBEEF;
+		start = 0;
+	}
+	ptr = vaddr + start;
+	len = (end - start) / sizeof(*ptr);
+	for (i = 0; i < len; i++)
+		ptr[i] = 0xDEADBEEF;
+	rq->ring->poison = end;
+}
+
+static void __i915_request_clear(struct i915_request *rq)
+{
+	void *vaddr = rq->ring->vaddr;
+	u32 start, end;
+
+	start = rq->ring->poison;
+	end = rq->ring->head;
+
+	if (end < start) {
+		memset(vaddr + start, 0, rq->ring->size - start);
+		start = 0;
+	}
+	memset(vaddr + start, 0, end - start);
+	rq->ring->poison = end;
+}
+
 /**
  * i915_request_active_engine
  * @rq: request to inspect
@@ -328,10 +366,14 @@ bool i915_request_retire(struct i915_request *rq)
 	 */
 	GEM_BUG_ON(!list_is_first(&rq->link,
 				  &i915_request_timeline(rq)->requests));
-	if (IS_ENABLED(CONFIG_DRM_I915_DEBUG_GEM))
+//	if (IS_ENABLED(CONFIG_DRM_I915_DEBUG_GEM))
 		/* Poison before we release our space in the ring */
-		__i915_request_fill(rq, POISON_FREE);
+//		__i915_request_fill(rq, POISON_FREE);
 	rq->ring->head = rq->postfix;
+	if (I915_REQUEST_POISON_ENABLE)
+		__i915_request_poison(rq);
+	else
+		__i915_request_clear(rq);
 
 	if (!i915_request_signaled(rq)) {
 		spin_lock_irq(&rq->lock);
@@ -903,6 +945,7 @@ __i915_request_create(struct intel_context *ce, gfp_t gfp)
 	rq->engine = ce->engine;
 	rq->ring = ce->ring;
 	rq->execution_mask = ce->engine->mask;
+	rq->padded = false;
 
 	ret = intel_timeline_get_seqno(tl, rq, &seqno);
 	if (ret)

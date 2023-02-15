@@ -16,6 +16,24 @@
       "message": "Fix Sean-bot yell by adding:\n```\n4c6b3af3906d phy: qcom-qmp-usb: fix sc8280xp PCS_USB offset\n```\n...to the series.",
       "revId": "9a36ad80bb41c223a5b53e4628876f44b4739918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74327f0c_f4a36185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-02-15T23:49:59Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "18e8a83f_1e397b81",
+      "revId": "9a36ad80bb41c223a5b53e4628876f44b4739918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

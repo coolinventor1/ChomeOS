@@ -156,6 +156,42 @@
       "parentUuid": "20f3f98a_74d66c9e",
       "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab796d30_da1d3221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525402
+      },
+      "writtenOn": "2023-02-15T09:50:33Z",
+      "side": 1,
+      "message": "reorder the patch together with uvapi v4, then merger at the same time",
+      "parentUuid": "20f3f98a_74d66c9e",
+      "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b6fe77_595ee7fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525402
+      },
+      "writtenOn": "2023-02-15T09:50:33Z",
+      "side": 1,
+      "message": "you can have see difference with uapi v3 and uapi v4 with my patchset v3-\u003ev4.",
+      "parentUuid": "c87e03d8_74b6a2ab",
+      "revId": "5b093bacc49969a8aa3144e6bb89f758d4cfd03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

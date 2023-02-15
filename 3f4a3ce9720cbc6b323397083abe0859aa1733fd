@@ -16,6 +16,24 @@
       "message": "Same. Don\u0027t include the original commit message.",
       "revId": "3f4a3ce9720cbc6b323397083abe0859aa1733fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e091ab_b5c1e04c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1525402
+      },
+      "writtenOn": "2023-02-15T09:51:44Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "002a926f_13bfc044",
+      "revId": "3f4a3ce9720cbc6b323397083abe0859aa1733fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

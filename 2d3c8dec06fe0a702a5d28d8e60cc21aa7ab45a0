@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eda0949d_3e60d417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-15T01:14:18Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll refactor this code in the next version.\nOne address filter can only tracks a device.\nIf another device matches the pattern filter, firmware will report device lost for the previous device firstly, then report device found event for the newly found device.",
+      "parentUuid": "ce111e07_1b727ac5",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca12dc31_21a08a05",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 2

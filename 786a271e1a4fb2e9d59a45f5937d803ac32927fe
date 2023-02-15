@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e789f42e_964d7b0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543862
+      },
+      "writtenOn": "2023-02-15T03:04:32Z",
+      "side": 1,
+      "message": "Build failure log:\nhttps://paste.googleplex.com/5783692428443648",
+      "revId": "786a271e1a4fb2e9d59a45f5937d803ac32927fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

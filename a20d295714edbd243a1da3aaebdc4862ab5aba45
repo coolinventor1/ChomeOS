@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55e08ea_622fb64c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T20:46:20Z",
+      "side": 1,
+      "message": "- Patch #3 of a series, but patch #1 and #2 are just bindings. Not really critical to take them.\n- We want this for the header file.",
+      "revId": "a20d295714edbd243a1da3aaebdc4862ab5aba45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

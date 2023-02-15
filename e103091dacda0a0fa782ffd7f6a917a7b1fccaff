@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "865624fc_e9acd176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T21:49:41Z",
+      "side": 1,
+      "message": "- 14 out of a 16-patch series; lacking bindings.\n  306382305c5c dt-bindings: phy: qcom,qmp-pcie: add sc8280xp bindings\n  dcb93f47dd14 dt-bindings: phy: qcom,qmp-pcie: rename current bindings",
+      "revId": "e103091dacda0a0fa782ffd7f6a917a7b1fccaff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

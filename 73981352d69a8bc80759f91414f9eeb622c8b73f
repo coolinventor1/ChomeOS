@@ -16,6 +16,24 @@
       "message": "Should probably have \"Cq-Depend: chromium:4252685\" and then move that patch closer; we don\u0027t care that much but it\u0027ll keep the patches robot from noticing and then posting something up.\n\nOther than that:\n\n- 2 of 3 patches in the series (missing bindings). Would be nice to take them. Commit 85d43a69db2d (\"dt-bindings: phy: qcom,qmp: add IPQ8074 PCIe Gen3 PHY binding\")\n- Small optional feature for IPQ8074; fine to take to make upstream picks easier.",
       "revId": "73981352d69a8bc80759f91414f9eeb622c8b73f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a0da48_d5a87448",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-02-15T23:21:26Z",
+      "side": 1,
+      "message": "It has the depend. Moved the CL right after.",
+      "parentUuid": "b30e9301_ec7e5835",
+      "revId": "73981352d69a8bc80759f91414f9eeb622c8b73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

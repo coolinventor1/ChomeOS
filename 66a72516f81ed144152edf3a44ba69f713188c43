@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08390581_899ee8df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-02-15T09:10:13Z",
+      "side": 1,
+      "message": "In the latest patched I\u0027ve:\n\n1. Rebased on top of m/main.\n2. Verified that the reset is successfull.\n3. Created an upstream task. (see commit message)",
+      "revId": "66a72516f81ed144152edf3a44ba69f713188c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

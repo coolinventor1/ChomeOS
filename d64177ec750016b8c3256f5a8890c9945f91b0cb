@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535f8459_b7e16a73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-02-15T17:08:42Z",
+      "side": 1,
+      "message": "Hide ACPI specific logic under CONFIG_ACPI to fix arm-generic build.",
+      "revId": "d64177ec750016b8c3256f5a8890c9945f91b0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

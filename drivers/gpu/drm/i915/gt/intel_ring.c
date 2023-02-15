@@ -85,6 +85,7 @@ void intel_ring_reset(struct intel_ring *ring, u32 tail)
 	ring->tail = tail;
 	ring->head = tail;
 	ring->emit = tail;
+	ring->poison = tail;
 	intel_ring_update_space(ring);
 }
 
@@ -222,7 +223,7 @@ wait_for_space(struct intel_ring *ring,
 	return 0;
 }
 
-u32 *intel_ring_begin(struct i915_request *rq, unsigned int num_dwords)
+static u32 *__intel_ring_begin(struct i915_request *rq, unsigned int num_dwords)
 {
 	struct intel_ring *ring = rq->ring;
 	const unsigned int remain_usable = ring->effective_size - ring->emit;
@@ -300,6 +301,28 @@ u32 *intel_ring_begin(struct i915_request *rq, unsigned int num_dwords)
 	ring->space -= bytes;
 
 	return cs;
+}
+
+u32 *intel_ring_begin(struct i915_request *rq, unsigned int num_dwords)
+{
+	if (I915_REQUEST_PAD_SIZE && !rq->padded && rq->reserved_space) {
+		u32 *cs;
+
+		cs = __intel_ring_begin(rq, I915_REQUEST_PAD_SIZE / sizeof(*cs));
+		if (IS_ERR(cs)) {
+			drm_info(&rq->engine->i915->drm, "[%s] Ring begin(%d) failed: %pe! [H:0x%05X, T:0x%05X, S:0x%05X]\n",
+				rq->engine->name, I915_REQUEST_PAD_SIZE, cs, rq->ring->head,
+				rq->ring->tail, rq->ring->size);
+			return cs;
+		}
+
+		memset(cs, 0, I915_REQUEST_PAD_SIZE);
+		cs += I915_REQUEST_PAD_SIZE / sizeof(*cs);
+		intel_ring_advance(rq, cs);
+		rq->padded = true;
+	}
+
+	return __intel_ring_begin(rq, num_dwords);
 }
 
 /* Align the ring tail to a cacheline boundary */

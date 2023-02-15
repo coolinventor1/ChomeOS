@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5600e850_3cdc76e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-15T05:06:30Z",
+      "side": 1,
+      "message": "Hi Benson, PTAL. Thanks!",
+      "revId": "83ce2bfab6fef046f07dabfd0a5827692dbd3250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

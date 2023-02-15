@@ -342,6 +342,14 @@
 	regulator-always-on;
 };
 
+&mtk_apu_mem_code {
+	status = "okay";
+};
+
+&mtk_apu_mem_data {
+	status = "okay";
+};
+
 &nor_flash {
 	status = "okay";
 	pinctrl-names = "default";

@@ -225,10 +225,6 @@
 	status = "okay";
 };
 
-// &apusys_reviser {
-// 	status = "okay";
-// };
-
 &apusys_rv {
 	status = "okay";
 };
@@ -340,6 +336,14 @@
 
 &mt6359_vufs_ldo_reg {
 	regulator-always-on;
+};
+
+&mtk_apu_mem_code {
+	status = "okay";
+};
+
+&mtk_apu_mem_data {
+	status = "okay";
 };
 
 &nor_flash {

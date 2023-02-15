@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cad9b00_49e97fe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 48
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-02-15T08:50:37Z",
+      "side": 1,
+      "message": "Add CL:4252302 and CL:4253174 for TPM/Ti50 node and GPIO line names.",
+      "revId": "6d8eecd754cc27e9f2aeb9b6e396931a19e556e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

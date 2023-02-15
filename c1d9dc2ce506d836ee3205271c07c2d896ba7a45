@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39f4aec_7de51f4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330854
+      },
+      "writtenOn": "2023-02-15T08:31:03Z",
+      "side": 1,
+      "message": "abandonded this patch set and replacing with upstream version of patch set.",
+      "revId": "c1d9dc2ce506d836ee3205271c07c2d896ba7a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

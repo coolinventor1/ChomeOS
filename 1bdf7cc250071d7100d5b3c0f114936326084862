@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01dd2580_8c32fc12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T21:58:45Z",
+      "side": 1,
+      "message": "- The driver bit from a 3-part series. We don\u0027t need the dts; could take the bindings:\n  1446d03ec290 dt-bindings: phy: qcom,sc8280xp-qmp-usb3-uni: drop reference-clock source",
+      "revId": "1bdf7cc250071d7100d5b3c0f114936326084862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

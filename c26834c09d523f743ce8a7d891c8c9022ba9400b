@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d88d88_c742a826",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T21:47:57Z",
+      "side": 1,
+      "message": "- 13-patch series upstream; we didn\u0027t pick the bindings:\n- Doesn\u0027t have the bindings\n  e8e58e29a0c9 dt-bindings: phy: qcom,qmp-usb: fix sc8280xp binding\n  500e9d37fb9e dt-bindings: phy: qcom,qmp-usb: rename current bindings",
+      "revId": "c26834c09d523f743ce8a7d891c8c9022ba9400b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

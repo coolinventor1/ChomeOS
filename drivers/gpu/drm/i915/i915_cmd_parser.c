@@ -209,7 +209,7 @@ struct drm_i915_cmd_table {
 /*            Command                          Mask   Fixed Len   Action
 	      ---------------------------------------------------------- */
 static const struct drm_i915_cmd_descriptor gen7_common_cmds[] = {
-	CMD(  MI_NOOP,                          SMI,    F,  1,      S  ),
+	CMD(  __MI_NOOP,                          SMI,    F,  1,      S  ),
 	CMD(  MI_USER_INTERRUPT,                SMI,    F,  1,      R  ),
 	CMD(  MI_WAIT_FOR_EVENT,                SMI,    F,  1,      R  ),
 	CMD(  MI_ARB_CHECK,                     SMI,    F,  1,      S  ),
@@ -463,7 +463,7 @@ static const struct drm_i915_cmd_descriptor hsw_blt_cmds[] = {
  *
  */
 static const struct drm_i915_cmd_descriptor gen9_blt_cmds[] = {
-	CMD(  MI_NOOP,                          SMI,    F,  1,      S  ),
+	CMD(  __MI_NOOP,                          SMI,    F,  1,      S  ),
 	CMD(  MI_USER_INTERRUPT,                SMI,    F,  1,      S  ),
 	CMD(  MI_WAIT_FOR_EVENT,                SMI,    F,  1,      S  ),
 	CMD(  MI_FLUSH,                         SMI,    F,  1,      S  ),
@@ -500,7 +500,7 @@ static const struct drm_i915_cmd_descriptor gen9_blt_cmds[] = {
 };
 
 static const struct drm_i915_cmd_descriptor noop_desc =
-	CMD(MI_NOOP, SMI, F, 1, S);
+	CMD(__MI_NOOP, SMI, F, 1, S);
 
 #undef CMD
 #undef SMI

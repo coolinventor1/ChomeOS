@@ -9,6 +9,9 @@
 #include "intel_gpu_commands.h"
 #include "intel_ring.h"
 
+u32 i915_noop_count;
+EXPORT_SYMBOL(i915_noop_count);
+
 int gen8_emit_flush_rcs(struct i915_request *rq, u32 mode)
 {
 	bool vf_flush_wa = false, dc_flush_wa = false;

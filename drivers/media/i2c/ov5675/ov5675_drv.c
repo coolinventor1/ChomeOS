@@ -538,6 +538,13 @@ struct ov5675 {
 	bool identified;
 };
 #endif
+
+// MTK mbus_fmt_code
+#define to_std_fmt_code(code) \
+	((code) & 0xFFFF)
+#define to_mtk_ext_fmt_code(stdcode, mode) \
+	(0x10000000 | (((mode) & 0xF) << 16) | to_std_fmt_code(stdcode))
+
 u64 to_pixel_rate(u32 f_index)
 {
 	u64 pixel_rate = link_freq_menu_items[f_index] * 2 * OV5675_DATA_LANES;
@@ -1282,7 +1289,8 @@ static int ov5675_enum_mbus_code(struct v4l2_subdev *sd,
 	if (code->index > 0)
 		return -EINVAL;
 
-	code->code = MEDIA_BUS_FMT_SGRBG10_1X10;
+	//code->code = MEDIA_BUS_FMT_SGRBG10_1X10;
+	code->code = to_mtk_ext_fmt_code(MEDIA_BUS_FMT_SGRBG10_1X10, code->index);
 
 	return 0;
 }
@@ -1298,7 +1306,7 @@ static int ov5675_enum_frame_size(struct v4l2_subdev *sd,
 	if (fse->index >= ARRAY_SIZE(supported_modes))
 		return -EINVAL;
 
-	if (fse->code != MEDIA_BUS_FMT_SGRBG10_1X10)
+	if (to_std_fmt_code(fse->code) != MEDIA_BUS_FMT_SGRBG10_1X10)
 		return -EINVAL;
 
 	fse->min_width = supported_modes[fse->index].width;

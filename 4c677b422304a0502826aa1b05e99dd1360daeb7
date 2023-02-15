@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a9cd6c_399e2f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T20:48:13Z",
+      "side": 1,
+      "message": "- 2 patch cleanup series just to keep the directory matchy and make future picks easier",
+      "revId": "4c677b422304a0502826aa1b05e99dd1360daeb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

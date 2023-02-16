@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10812da3_d030406c",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-16T23:46:10Z",
+      "side": 1,
+      "message": "Not getting this error",
+      "parentUuid": "5d5a951f_22777eed",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 10
+      },
+      "revId": "31df90e3b6286dd0504048bcf9977b6b9b5c52c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f62a0100_8e823d6d",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-02-16T23:27:01Z",
       "side": 1,
       "message": "nit: #endif /* CONFIG_USB_HUB_ERROR_REPORTING */",
+      "revId": "31df90e3b6286dd0504048bcf9977b6b9b5c52c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39e00ce_d5594cce",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-16T23:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f62a0100_8e823d6d",
       "revId": "31df90e3b6286dd0504048bcf9977b6b9b5c52c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdbadaf0_c42e814b",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3432,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-16T23:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1bddb0d_1b7e0a1c",
+      "range": {
+        "startLine": 3432,
+        "startChar": 0,
+        "endLine": 3432,
+        "endChar": 12
+      },
+      "revId": "31df90e3b6286dd0504048bcf9977b6b9b5c52c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e17ad38_f124f1c9",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-02-16T23:27:01Z",
       "side": 1,
       "message": "nit: Don\u0027t need curly braces.",
+      "range": {
+        "startLine": 6067,
+        "startChar": 0,
+        "endLine": 6069,
+        "endChar": 2
+      },
+      "revId": "31df90e3b6286dd0504048bcf9977b6b9b5c52c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae9269e2_0e6436c4",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 6069,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-16T23:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e17ad38_f124f1c9",
       "range": {
         "startLine": 6067,
         "startChar": 0,

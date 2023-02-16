@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64d0a55_fc5e6a99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 49
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-02-16T02:24:49Z",
+      "side": 1,
+      "message": "Add these CLs to bring up Wi-Fi and BT interfaces.\nCL:4259007\nCL:4216089\nCL:4230233",
+      "revId": "2ff3b324a74202e655a8871b9856936beaac4463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

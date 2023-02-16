@@ -26,6 +26,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe8c7f27_3a2bfcab",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-16T05:26:18Z",
+      "side": 1,
+      "message": "I thought msft_find_address_data() needs to be protected by the filter_lock or there\u0027s a use-after-free risk. If so, please add a comment about this and check all use cases of msft_find_address_data() again.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 67
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475898f3_f5945d60",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-16T05:26:18Z",
+      "side": 1,
+      "message": "Calling __hci_cmd_sync needs a hci_req_sync_lock protection. Please add a comment to address this.",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 73
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ab9131_85e52906",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-16T05:26:18Z",
+      "side": 1,
+      "message": "Calling __hci_cmd_sync() with filter_lock could be risky. You may avoid this by moving the address_filter to another local link list in this stage and deal with the cancellation in next stage without holding the filter_lock.",
+      "range": {
+        "startLine": 327,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 22
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4061cf9_80e24195",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-02-16T05:26:18Z",
+      "side": 1,
+      "message": "Please add a comment explaining the need for hci_req_sync_lock.",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 59
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49eacaa7_0ddb0136",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4

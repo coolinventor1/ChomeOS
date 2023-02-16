@@ -16,6 +16,23 @@
       "message": "also CQ+2 to land the below CL together.\n\n4167050: sys-kernel/linux-headers: Update AV1 stateless decoder header to v4 | https://chromium-review.googlesource.com/c/chromiumos/overlays/chromiumos-overlay/+/4167050",
       "revId": "c80a04db81256fa2dbf97f033db46785f608597e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00b2f25_21732884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-16T17:15:33Z",
+      "side": 1,
+      "message": "checked with ChromeOS gardner josephsussman@ that CQ failures are expected due to existing issue b/269481589. \n\ntrying to get approval to land as it is expected to fail again due to above issue.",
+      "revId": "c80a04db81256fa2dbf97f033db46785f608597e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

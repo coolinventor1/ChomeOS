@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f0de648_4e970433",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3581,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-16T10:17:26Z",
+      "side": 1,
+      "message": "Sorry, I might be missing something obvious, but why we need to cancel here?",
+      "range": {
+        "startLine": 3581,
+        "startChar": 2,
+        "endLine": 3581,
+        "endChar": 33
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0efa73f8_161cfb62",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -19,6 +42,29 @@
         "startChar": 1,
         "endLine": 107,
         "endChar": 17
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50bd5190_393359d1",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-16T10:17:26Z",
+      "side": 1,
+      "message": "Please use boolean to represent true/false state.",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 5
       },
       "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -112,6 +158,46 @@
         "endLine": 627,
         "endChar": 59
       },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620e7030_742d262c",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-16T10:17:26Z",
+      "side": 1,
+      "message": "This function seems to be RTK specific.\nPlease update the function name to indicate this.\nAlso, it is preferred to move RTK specific function to btrtl.c if possible.",
+      "range": {
+        "startLine": 627,
+        "startChar": 10,
+        "endLine": 627,
+        "endChar": 37
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89fdc2bf_28ebe591",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-16T10:17:26Z",
+      "side": 1,
+      "message": "Please provide comment to explain the chip_id.",
       "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -215,6 +301,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9ed3452_12964b9a",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-16T10:17:26Z",
+      "side": 1,
+      "message": "Isn\u0027t it possible for two different `pattern monitor` to monitor one same peer address? Looks like it is gated behind the `!address_filter` check. In this case, the `address monitor` can only report to one pattern.\n\nMaybe we want either of these:\n(1) register another `address monitor` as long as the `pattern_handle` is different. Note that we also likely need to modify `msft_find_address_data()` this way. Or,\n(2) have a list of `pattern_handle`s on `msft_monitor_addr_filter_data`. This might be difficult or impossible since the monitor parameters might be different.",
+      "range": {
+        "startLine": 1080,
+        "startChar": 27,
+        "endLine": 1080,
+        "endChar": 41
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b75bf1f_7186b61f",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -226,6 +335,24 @@
       "writtenOn": "2023-02-16T00:35:24Z",
       "side": 1,
       "message": "I feel this might send multiple Device Found events for a device - one for pattern filter match, another for addr filter match.",
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b4a691c_36c8ea33",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-16T10:17:26Z",
+      "side": 1,
+      "message": "Agree - maybe just report for the `address monitor`?",
+      "parentUuid": "8b75bf1f_7186b61f",
       "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -248,6 +375,29 @@
         "startChar": 3,
         "endLine": 1123,
         "endChar": 34
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabcae3c_651bd9a1",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-16T10:17:26Z",
+      "side": 1,
+      "message": "Should this be put under the if statement as well?\nI think device lost should be triggered for the `address monitor` only, not the `pattern monitor`.",
+      "range": {
+        "startLine": 1125,
+        "startChar": 2,
+        "endLine": 1125,
+        "endChar": 18
       },
       "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

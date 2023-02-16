@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d5a951f_22777eed",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-16T23:29:11Z",
+      "side": 1,
+      "message": "Are you getting unused return value errors when this compiles?\n\nIF you are, then add the `__maybe_unused` compiler attribute to quiesce those. Otherwise, please ignore.",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 10
+      },
+      "revId": "31df90e3b6286dd0504048bcf9977b6b9b5c52c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f62a0100_8e823d6d",
         "filename": "drivers/usb/core/hub.c",
         "patchSetId": 4

@@ -1,6 +1,75 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "610cbfc8_a41380d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-16T17:30:51Z",
+      "side": 1,
+      "message": "even though it is CHROMIUM, let\u0027s please use the right tags for this subsystem.\n\n(usb: core: ...)",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "7aeac30979d11598c7eaa138a82fb4f28fe9c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95330c59_b2969d76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-16T17:30:51Z",
+      "side": 1,
+      "message": "Add (please use imperative form).",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 5
+      },
+      "revId": "7aeac30979d11598c7eaa138a82fb4f28fe9c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72259a9_a5907f5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-16T17:30:51Z",
+      "side": 1,
+      "message": "Any addditional testing beyond just build test? Does the system boot? Are uevents getting generated?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "7aeac30979d11598c7eaa138a82fb4f28fe9c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2d4a37aa_99b229e9",
@@ -14,6 +83,52 @@
       "writtenOn": "2023-02-15T18:04:54Z",
       "side": 1,
       "message": "Hi Benson and Prashant,\ncan you take a look at this CL to add error reporting from the hub.c driver? I expect this may change based on what we are able to upstream, but for M112 and the milestones after, this will allow us to begin reporting metrics on errors returned by important hub driver functions. Let me know if you have any questions.",
+      "revId": "7aeac30979d11598c7eaa138a82fb4f28fe9c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19890e70_2603981b",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-16T17:30:51Z",
+      "side": 1,
+      "message": "What do these environment variables mean? Can you document it so that someone reading this code (in Chrome OS) can understand what they mean?",
+      "range": {
+        "startLine": 143,
+        "startChar": 34,
+        "endLine": 143,
+        "endChar": 48
+      },
+      "revId": "7aeac30979d11598c7eaa138a82fb4f28fe9c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f13d511_b00c9e71",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-16T17:30:51Z",
+      "side": 1,
+      "message": "nit: The ay I\u0027ve seen this done in the kernel is:\n\n#ifdef FOO\nreal implementation\n#else\nstub implementation\n#endif /* FOO */\n\nhttps://source.corp.google.com/chromeos_public/src/third_party/kernel/upstream/include/linux/usb/typec_mux.h;l\u003d61",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 1
+      },
       "revId": "7aeac30979d11598c7eaa138a82fb4f28fe9c355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9287fb7a_c5850014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2023-02-16T14:52:29Z",
+      "side": 1,
+      "message": "Fix is in the relation chain:\n\nUPSTREAM: drm/i915/display: remove ipc_enabled from struct drm_i915_private\n(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4260940)",
+      "revId": "17309bebe6b42251852adacd69386992b2420012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

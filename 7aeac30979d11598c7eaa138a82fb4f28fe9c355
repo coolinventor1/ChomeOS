@@ -206,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc3da8a6_edb1e5ac",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-16T23:27:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2a1c0223_abd03e64",
+      "range": {
+        "startLine": 143,
+        "startChar": 34,
+        "endLine": 143,
+        "endChar": 48
+      },
+      "revId": "7aeac30979d11598c7eaa138a82fb4f28fe9c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f13d511_b00c9e71",

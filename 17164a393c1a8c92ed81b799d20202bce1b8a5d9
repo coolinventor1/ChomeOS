@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38420b2a_e935a2fd",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-16T23:27:01Z",
+      "side": 0,
+      "message": "nit: Unnecessary change to this line.",
+      "revId": "17164a393c1a8c92ed81b799d20202bce1b8a5d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

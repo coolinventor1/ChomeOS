@@ -101,6 +101,24 @@
       "message": "Hi drew, i just rebased the upstream patches (no new patches added ) and tried amd64_generic build  sandbox here :   https://chrome-internal.googlesource.com/chromeos/vendor/kernel-intel-staging/+log/refs/sandbox/kamal.ap/mtl/i915/rex-amd64-build-working-upstream\n\ntop commit:   96a072badf9bc FROMGIT: drm/i915/xehp: Annotate a couple more workaround registers as MCR\nCommand:   USE\u003d\"-apply_patches buildtest\" emerge-amd64-generic  sys-kernel/chromeos-kernel-6_1    . Logs i added to chat",
       "revId": "ce00ca88245168b27b0337207d5ddc051880464d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5a9b8b_9de6edf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-02-16T18:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18ee1baa_690d0c1b",
+      "revId": "ce00ca88245168b27b0337207d5ddc051880464d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

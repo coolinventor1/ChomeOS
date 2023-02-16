@@ -16,6 +16,23 @@
       "message": "Please update the \"(am from XX)\" that is appropriate for FROMLIST patches to \"(cherry picked from XX)\" that is appropriate for UPSTREAM patches.",
       "revId": "bc25cff2d48c286c95720915021b36714911f3c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac3c4cf_ab33dc13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-02-16T09:39:51Z",
+      "side": 1,
+      "message": "Please update BUG to b/269563588",
+      "revId": "bc25cff2d48c286c95720915021b36714911f3c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

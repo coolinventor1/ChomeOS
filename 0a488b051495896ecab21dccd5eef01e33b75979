@@ -16,6 +16,23 @@
       "message": "cp: cannot stat \u0027/mnt/host/source/src/build/images/hatch/R112-15351.0.0-d2023_02_16_032310-a1/boot_images/vmlinuz\u0027: No such file or directory\nknown issue",
       "revId": "0a488b051495896ecab21dccd5eef01e33b75979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6dd8fb_7ad77f8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-16T16:12:05Z",
+      "side": 1,
+      "message": "Please keep using CQ+2. CQ+1 does not affect CQ failure statistics.",
+      "revId": "0a488b051495896ecab21dccd5eef01e33b75979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

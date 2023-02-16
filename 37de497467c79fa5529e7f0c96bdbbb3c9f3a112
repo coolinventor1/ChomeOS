@@ -123,6 +123,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b75bf1f_7186b61f",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1373697
+      },
+      "writtenOn": "2023-02-16T00:35:24Z",
+      "side": 1,
+      "message": "I feel this might send multiple Device Found events for a device - one for pattern filter match, another for addr filter match.",
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c4eaf2e_d5f5661d",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4

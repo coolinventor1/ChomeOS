@@ -160,6 +160,12 @@ extern void timers_update_migration(bool update_nohz);
 static inline void timers_update_migration(bool update_nohz) { }
 #endif
 
+#ifdef CONFIG_NO_HZ_COMMON
+extern void tick_nohz_switch_to_nohz(void);
+#else
+static inline void tick_nohz_switch_to_nohz(void) { }
+#endif
+
 DECLARE_PER_CPU(struct hrtimer_cpu_base, hrtimer_bases);
 
 extern u64 get_next_timer_interrupt(unsigned long basej, u64 basem);

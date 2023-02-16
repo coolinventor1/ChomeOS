@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4cfd3b_e491a5fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-02-16T23:43:11Z",
+      "side": 1,
+      "message": "`use of undeclared identifier \u0027qmp_dp_v3_voltage_swing_hbr_rbr\u0027`",
+      "revId": "97ed301c80e0c58e9b644131df6458df732aeb77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

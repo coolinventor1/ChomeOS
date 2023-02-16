@@ -16,6 +16,23 @@
       "message": "Hi Benson and Prashant,\ncan you help me take a look at this CL. While the error reporting functions I am trying to add to hub.c and xhci.c are unconditionally going to be called when an important kernel function returns an error, the contents of the error reporting functions are behind a config. Meaning the error reporting kernel CLs will have no functional impact unless the configs are enabled. This CL enables hub and xhci error reporting for intel pineview boards.",
       "revId": "85b0e800f2477b8dae7c428893bb1d06b86ed18d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "666134e5_6125d25d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-16T17:38:10Z",
+      "side": 1,
+      "message": "Have you regenerated the configs using the kernelconfig scripts? Please mention that in the Commit message text.",
+      "revId": "85b0e800f2477b8dae7c428893bb1d06b86ed18d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d19756e0_aca0a475",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3581,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "There is an assumption that when a device is connected, there is no adv for that device.\nSo we cancel the corresponding address filter timely once a device is connected.\nIt seems that we should move the canceling to connection complete event handler?\n\nActually, because there is no adv for the connected device, address filter will also report device lost event, then we will cancel the address filter in msft layer.",
+      "parentUuid": "5f0de648_4e970433",
+      "range": {
+        "startLine": 3581,
+        "startChar": 2,
+        "endLine": 3581,
+        "endChar": 33
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0efa73f8_161cfb62",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-16T00:23:54Z",
       "side": 1,
       "message": "This can be `bool`.",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 17
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3ba8a3_0553bf81",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll use bool in the next patch.",
+      "parentUuid": "0efa73f8_161cfb62",
       "range": {
         "startLine": 107,
         "startChar": 1,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9078ffcc_ad011971",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll use boolean in the next patch.",
+      "parentUuid": "50bd5190_393359d1",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 5
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe8c7f27_3a2bfcab",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-16T05:26:18Z",
       "side": 1,
       "message": "I thought msft_find_address_data() needs to be protected by the filter_lock or there\u0027s a use-after-free risk. If so, please add a comment about this and check all use cases of msft_find_address_data() again.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 67
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6355fae6_cefdfb91",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok,this function requires the caller holds filter_lock.\nWe\u0027ll add this comment above the function and check all use cases of this function again.\nThanks.",
+      "parentUuid": "fe8c7f27_3a2bfcab",
       "range": {
         "startLine": 212,
         "startChar": 0,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2f60d33_3b6ef151",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll add a comment like this \"This function requires the caller holds hci_req_sync_lock.\"",
+      "parentUuid": "475898f3_f5945d60",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 73
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84ab9131_85e52906",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -129,6 +249,30 @@
       "writtenOn": "2023-02-16T05:26:18Z",
       "side": 1,
       "message": "Calling __hci_cmd_sync() with filter_lock could be risky. You may avoid this by moving the address_filter to another local link list in this stage and deal with the cancellation in next stage without holding the filter_lock.",
+      "range": {
+        "startLine": 327,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 22
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203bc81b_1fef2c69",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok,it\u0027s a good idea.\nWe\u0027ll change the code according to your suggestion.\nThanks.",
+      "parentUuid": "84ab9131_85e52906",
       "range": {
         "startLine": 327,
         "startChar": 8,
@@ -187,6 +331,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32f65cd8_425154d8",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll change the function name to msft_address_monitor_assist_realtek().\nPlease let\u0027s know if it is okay, thanks.\nIt seems different to move this function to btrtl.c, because msft doesn\u0027t seem to call any function from drivers/bluetooth/.",
+      "parentUuid": "620e7030_742d262c",
+      "range": {
+        "startLine": 627,
+        "startChar": 10,
+        "endLine": 627,
+        "endChar": 37
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5bbda83_b05e4efd",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll add a comment like \"This function requires the caller holds hci_req_sync_lock\"",
+      "parentUuid": "b4061cf9_80e24195",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 59
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89fdc2bf_28ebe591",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -198,6 +390,24 @@
       "writtenOn": "2023-02-16T10:17:26Z",
       "side": 1,
       "message": "Please provide comment to explain the chip_id.",
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b99fffb_bc1edd87",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll add a comment for chip_id here.",
+      "parentUuid": "89fdc2bf_28ebe591",
       "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -221,6 +431,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "468a9ebb_368bed8f",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Yes, we\u0027ll do it as you recommend. Thanks.",
+      "parentUuid": "49eacaa7_0ddb0136",
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75ee379f_f072de28",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -232,6 +460,24 @@
       "writtenOn": "2023-02-16T00:23:54Z",
       "side": 1,
       "message": "Not sure if we should cancel cmd_sync_work here.",
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ba149d_30e55523",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "This code will be removed in the next patch.\nBecause the hci_unregister_dev() will call hci_cmd_sync_clear() first before it calls msft_unregister().\nSo canceling cmd_sync_work here is redundant.",
+      "parentUuid": "75ee379f_f072de28",
       "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -255,6 +501,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d094309e_4dd4f883",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll change the code according to your suggestion.\nWe\u0027ll also release filter_lock before calling this function in msft_monitor_device_evt().\nBecause we need filter_lock to protect the msft_find_address_data() here.",
+      "parentUuid": "2152552a_5cd5f956",
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67a08157_f9b9b040",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -266,6 +530,30 @@
       "writtenOn": "2023-02-16T00:23:54Z",
       "side": 1,
       "message": "Can we rename this to `msft_cancel_address_filter_complete`?",
+      "range": {
+        "startLine": 979,
+        "startChar": 5,
+        "endLine": 979,
+        "endChar": 41
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "248f3658_aca5b6ea",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll use NULL instead of msft_manipulate_addr_filter_complete.\nAs you suggested before, we can free skb once the command is complete in msft_cancel_address_filter_sync().",
+      "parentUuid": "67a08157_f9b9b040",
       "range": {
         "startLine": 979,
         "startChar": 5,
@@ -301,6 +589,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3ee9c6c_73f2276d",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll use NULL instead of msft_manipulate_addr_filter_complete.\nAs you suggested before, we can free skb once the command is complete in msft_add_address_filter_sync().",
+      "parentUuid": "458c3849_913d911b",
+      "range": {
+        "startLine": 1037,
+        "startChar": 5,
+        "endLine": 1037,
+        "endChar": 41
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9ed3452_12964b9a",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -312,6 +624,30 @@
       "writtenOn": "2023-02-16T10:17:26Z",
       "side": 1,
       "message": "Isn\u0027t it possible for two different `pattern monitor` to monitor one same peer address? Looks like it is gated behind the `!address_filter` check. In this case, the `address monitor` can only report to one pattern.\n\nMaybe we want either of these:\n(1) register another `address monitor` as long as the `pattern_handle` is different. Note that we also likely need to modify `msft_find_address_data()` this way. Or,\n(2) have a list of `pattern_handle`s on `msft_monitor_addr_filter_data`. This might be difficult or impossible since the monitor parameters might be different.",
+      "range": {
+        "startLine": 1080,
+        "startChar": 27,
+        "endLine": 1080,
+        "endChar": 41
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e83f86c_1783f166",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right.\nWe\u0027ll add another address monitor as long as the pattern_handle is different.",
+      "parentUuid": "c9ed3452_12964b9a",
       "range": {
         "startLine": 1080,
         "startChar": 27,
@@ -359,6 +695,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2adfb180_b7caa9e8",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll just report for the address_monitor. Thanks.",
+      "parentUuid": "5b4a691c_36c8ea33",
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c4eaf2e_d5f5661d",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -382,6 +736,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f316201_cccc4f98",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll rename this function",
+      "parentUuid": "2c4eaf2e_d5f5661d",
+      "range": {
+        "startLine": 1123,
+        "startChar": 3,
+        "endLine": 1123,
+        "endChar": 34
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eabcae3c_651bd9a1",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -393,6 +771,30 @@
       "writtenOn": "2023-02-16T10:17:26Z",
       "side": 1,
       "message": "Should this be put under the if statement as well?\nI think device lost should be triggered for the `address monitor` only, not the `pattern monitor`.",
+      "range": {
+        "startLine": 1125,
+        "startChar": 2,
+        "endLine": 1125,
+        "endChar": 18
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57bf4940_6761578a",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-16T12:05:00Z",
+      "side": 1,
+      "message": "Yes, we\u0027ll follow your suggestion, thanks.",
+      "parentUuid": "eabcae3c_651bd9a1",
       "range": {
         "startLine": 1125,
         "startChar": 2,

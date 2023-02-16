@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c10a433_6fa5c98c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-02-16T07:18:45Z",
+      "side": 1,
+      "message": "Add CLs to communicate with EC through SPI\nCL:4259392\nCL:4259393",
+      "revId": "95dfd667ffc2172a8472b77c6eb827755f9c4ee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

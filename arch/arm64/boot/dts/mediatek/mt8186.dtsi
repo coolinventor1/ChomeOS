@@ -1475,6 +1475,7 @@
 				clocks = <&clk26m>;
 				clock-names = "ref";
 				#phy-cells = <1>;
+				mediatek,pre-emphasis = <2>;
 			};
 
 			u3port1: usb-phy@700 {
@@ -1499,6 +1500,7 @@
 				clock-names = "ref";
 				#phy-cells = <1>;
 				mediatek,discth = <0x8>;
+				mediatek,pre-emphasis = <2>;
 			};
 		};
 

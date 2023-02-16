@@ -16,6 +16,69 @@
       "message": "Hi Benson and Prashant,\ncan you take a look at this CL to add error reporting from the xhci.c driver? I expect this may change based on what we are able to upstream, but for M112 and the milestones after, this will allow us to begin reporting metrics on error returned by important xhci driver functions. Let me know if you have any questions.",
       "revId": "f81d91098ac78c05d27463f6b24b74de1dfdfb2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2255402_1408e818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-16T17:35:51Z",
+      "side": 1,
+      "message": "It\u0027s impossible for me to review the actual code locations (since xHCI is very labrynthine), but left some comments about style/structure.",
+      "revId": "f81d91098ac78c05d27463f6b24b74de1dfdfb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf5e27a_e628420d",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-16T17:35:51Z",
+      "side": 1,
+      "message": "If this is going to be CHROMIUM, it is better to have this return the error. So, you can just return this function call directly.\n\nSo:\n\n```\nstatic int xhci_report_error(..., ...)\n{\n}\n```\n\nand then in the places you want to report the error, just do\n```\nreturn xhci_report_error(..., ret);\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 63
+      },
+      "revId": "f81d91098ac78c05d27463f6b24b74de1dfdfb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663e5b2c_2fec386f",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-16T17:35:51Z",
+      "side": 1,
+      "message": "Same ifdef comment as the other patch. Use the way commonly used in the kernel to implement stub functions.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "f81d91098ac78c05d27463f6b24b74de1dfdfb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46cd1619_d1c9ddf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-16T22:58:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "610cbfc8_a41380d3",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "7aeac30979d11598c7eaa138a82fb4f28fe9c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95330c59_b2969d76",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fddf72a_d20d3249",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-16T22:58:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95330c59_b2969d76",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 5
+      },
+      "revId": "7aeac30979d11598c7eaa138a82fb4f28fe9c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e72259a9_a5907f5b",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-02-16T17:30:51Z",
       "side": 1,
       "message": "Any addditional testing beyond just build test? Does the system boot? Are uevents getting generated?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "7aeac30979d11598c7eaa138a82fb4f28fe9c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "314cf1e6_a9e7b6ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-16T22:58:34Z",
+      "side": 1,
+      "message": "Yes, I used a slightly different version of hub.c which reported an error when a hub gets connected and confirmed that usb_bouncer is receiving the uevents and able to pass the devpath and error code to a new method. I updated the commit message and am marking as resolved.",
+      "parentUuid": "e72259a9_a5907f5b",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a1c0223_abd03e64",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-16T22:58:34Z",
+      "side": 1,
+      "message": "I was using this \"ERROR_REPORT\" variable for the udev rule to filter out non-error change uevents. But, that can be done with the ERROR_CODE variable, so I\u0027ve changed it to only assign the ERROR_CODE. \n\nThis ERROR_CODE is just the error which triggered the uevent. I think this environment variable is a little more self explanatory. But, let me know if you want me to leave a comment. \n\nPassing it as an environment variable matches the implementation of overcurrent uevents further down in this file.",
+      "parentUuid": "19890e70_2603981b",
+      "range": {
+        "startLine": 143,
+        "startChar": 34,
+        "endLine": 143,
+        "endChar": 48
+      },
+      "revId": "7aeac30979d11598c7eaa138a82fb4f28fe9c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f13d511_b00c9e71",
         "filename": "drivers/usb/core/hub.c",
         "patchSetId": 2
@@ -123,6 +219,30 @@
       "writtenOn": "2023-02-16T17:30:51Z",
       "side": 1,
       "message": "nit: The ay I\u0027ve seen this done in the kernel is:\n\n#ifdef FOO\nreal implementation\n#else\nstub implementation\n#endif /* FOO */\n\nhttps://source.corp.google.com/chromeos_public/src/third_party/kernel/upstream/include/linux/usb/typec_mux.h;l\u003d61",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 1
+      },
+      "revId": "7aeac30979d11598c7eaa138a82fb4f28fe9c355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d7a846_8744bb0b",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-16T22:58:34Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "8f13d511_b00c9e71",
       "range": {
         "startLine": 135,
         "startChar": 0,

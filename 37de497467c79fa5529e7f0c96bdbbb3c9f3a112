@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8abef84_42a6f95c",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3581,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-16T12:20:48Z",
+      "side": 1,
+      "message": "I see, thanks for the explanation.\n\nI do think cancelling the adv monitor here is \"jumping the gun\", because even if most probably there is no adv for that device, IIUC it doesn\u0027t restrict the peer device from continue advertising.\nFurthermore, as you mentioned, we will naturally cancel the filter in msft layer, so removing this function might be a cleaner solution.",
+      "parentUuid": "d19756e0_aca0a475",
+      "range": {
+        "startLine": 3581,
+        "startChar": 2,
+        "endLine": 3581,
+        "endChar": 33
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0efa73f8_161cfb62",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4
@@ -372,6 +396,30 @@
         "startChar": 0,
         "endLine": 627,
         "endChar": 59
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e2eacf_5ac36235",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-16T12:20:48Z",
+      "side": 1,
+      "message": "It\u0027s OK, thanks. We can keep the function here if no one raises an objection.",
+      "parentUuid": "32f65cd8_425154d8",
+      "range": {
+        "startLine": 627,
+        "startChar": 10,
+        "endLine": 627,
+        "endChar": 37
       },
       "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

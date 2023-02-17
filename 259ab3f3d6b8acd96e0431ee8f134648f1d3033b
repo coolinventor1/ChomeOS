@@ -16,6 +16,23 @@
       "message": "Replace IOMMU v5 CLs\nCL:4151116\nCL:4151117\nCL:4151118\nCL:4151119\nwith IOMMU v6 CLs\nCL:4259473\nCL:4259474\nCL:4259475\nCL:4259476\n\nKernel and ATF must sync the config flow so that IOMMU work properly.",
       "revId": "259ab3f3d6b8acd96e0431ee8f134648f1d3033b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "033bc812_c11d0aa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-02-17T05:53:27Z",
+      "side": 1,
+      "message": "Add CL:4263190 and CL:4263191 for TPM/Ti50 node and GPIO line names.",
+      "revId": "259ab3f3d6b8acd96e0431ee8f134648f1d3033b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

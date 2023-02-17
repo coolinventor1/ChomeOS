@@ -152,6 +152,30 @@
       },
       "revId": "7b38baff38a8b6c1f575557d38cb52e1a3b4bea5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45169546_e1c80aad",
+        "filename": "drivers/net/wwan/t7xx/t7xx_pci_rescan.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-17T16:07:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "852e8471_62c8b425",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "7b38baff38a8b6c1f575557d38cb52e1a3b4bea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

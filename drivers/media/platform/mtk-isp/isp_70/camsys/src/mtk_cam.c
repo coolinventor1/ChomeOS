@@ -1772,6 +1772,117 @@ static int mtk_cam_req_set_fmt(struct mtk_cam_device *cam,
 	return 0;
 }
 
+int mtk_cam_req_save_raw_vfmts(struct mtk_raw_pipeline *pipe,
+			       struct mtk_cam_request *cam_req,
+			       struct mtk_cam_request_stream_data *s_data)
+{
+	int i;
+	struct mtk_cam_video_device *node;
+	struct v4l2_format *vfmt;
+
+	for (i = MTK_RAW_SINK_NUM + 1; i < MTK_RAW_META_OUT_BEGIN; i++) {
+		if (!(pipe->req_vfmt_update & 1 << i))
+			continue;
+
+		node = &pipe->vdev_nodes[i - MTK_RAW_SINK_NUM];
+		s_data->vdev_fmt_update |= (1 << node->desc.id);
+		vfmt = mtk_cam_s_data_get_vfmt(s_data, node->desc.id);
+		if (!vfmt) {
+			dev_info(pipe->subdev.v4l2_dev->dev, "error: %s: vfmt = NULL\n",
+				__func__);
+			return -EINVAL;
+		}
+		*vfmt = node->pending_fmt;
+	}
+
+	pipe->req_vfmt_update = 0;
+
+	return 0;
+}
+
+int mtk_cam_req_save_raw_vsels(struct mtk_raw_pipeline *pipe,
+			       struct mtk_cam_request *cam_req,
+			       struct mtk_cam_request_stream_data *s_data)
+{
+	struct mtk_cam_video_device *node;
+	struct v4l2_selection *s;
+	int i;
+
+	s_data->vdev_selection_update = pipe->req_vsel_update;
+
+	/* force update format to every video device before re-streamon */
+	for (i = MTK_RAW_SINK_NUM + 1; i < MTK_RAW_META_OUT_BEGIN; i++) {
+		node = &pipe->vdev_nodes[i - MTK_RAW_SINK_NUM];
+		s = mtk_cam_s_data_get_vsel(s_data, node->desc.id);
+		if (!s) {
+			dev_info(pipe->subdev.v4l2_dev->dev,
+				 "%s:%s:%s:%s: can't find the vsel field to save\n",
+				 __func__, pipe->subdev.name,
+				 cam_req->req.debug_str, node->desc.name);
+			continue;
+		}
+
+		*s = node->pending_crop;
+		if (s_data->vdev_selection_update & (1 << node->desc.id))
+			dev_dbg(pipe->subdev.v4l2_dev->dev,
+				"%s:%s:%s:%s: update selection (%d,%d,%d,%d)\n",
+				__func__, pipe->subdev.name,
+				cam_req->req.debug_str, node->desc.name,
+				s->r.left, s->r.top,
+				s->r.width, s->r.height);
+	}
+
+	return 0;
+}
+
+int mtk_cam_req_save_raw_pfmt(struct mtk_raw_pipeline *pipe,
+			      struct mtk_cam_request *cam_req,
+			      struct mtk_cam_request_stream_data *s_data)
+{
+	int pad;
+
+	s_data->pad_fmt_update = pipe->req_pfmt_update;
+	/* save MEDIA_PAD_FL_SINK pad's fmt to request */
+	for (pad = MTK_RAW_SINK_BEGIN; pad < MTK_RAW_SOURCE_BEGIN; pad++) {
+		if (s_data->pad_fmt_update & 1 << pad)
+			s_data->pad_fmt[pad] = pipe->req_pad_fmt[pad];
+	}
+
+	/* save MEDIA_PAD_FL_SOURCE pad's fmt to request */
+	for (pad = MTK_RAW_SOURCE_BEGIN; pad < MTK_RAW_PIPELINE_PADS_NUM; pad++) {
+		if (s_data->pad_fmt_update & 1 << pad)
+			s_data->pad_fmt[pad] = pipe->req_pad_fmt[pad];
+	}
+
+	pipe->req_pfmt_update = 0;
+
+	return 0;
+}
+
+int mtk_cam_req_save_raw_psel(struct mtk_raw_pipeline *pipe,
+			      struct mtk_cam_request *cam_req,
+			      struct mtk_cam_request_stream_data *s_data)
+{
+	int pad;
+
+	s_data->pad_selection_update = pipe->req_psel_update;
+	/* save MEDIA_PAD_FL_SINK pad's selection to request */
+	for (pad = MTK_RAW_SINK_BEGIN; pad < MTK_RAW_SOURCE_BEGIN; pad++) {
+		if (s_data->pad_selection_update & 1 << pad)
+			s_data->pad_selection[pad] = pipe->req_psel[pad].r;
+	}
+
+	/* save MEDIA_PAD_FL_SOURCE pad's selection to request */
+	for (pad = MTK_RAW_SOURCE_BEGIN; pad < MTK_RAW_PIPELINE_PADS_NUM; pad++) {
+		if (s_data->pad_selection_update & 1 << pad)
+			s_data->pad_selection[pad] = pipe->req_psel[pad].r;
+	}
+
+	pipe->req_psel_update = 0;
+
+	return 0;
+}
+
 static int mtk_cam_req_update_ctrl(struct mtk_raw_pipeline *raw_pipe,
 	struct mtk_cam_request_stream_data *s_data)
 {
@@ -2710,9 +2821,9 @@ static int mtk_cam_req_update(struct mtk_cam_device *cam,
 	struct mtk_cam_video_device *node;
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_request_stream_data *req_stream_data, *req_stream_data_mstream;
-	struct mtk_cam_req_raw_pipe_data *raw_pipe_data;
 	int i, ctx_cnt;
 	int raw_feature;
+	int res_feature;
 	int ret;
 
 	dev_info(cam->dev, "update request:%s\n", req->req.debug_str);
@@ -2821,9 +2932,10 @@ static int mtk_cam_req_update(struct mtk_cam_device *cam,
 
 		ctx = &cam->ctxs[i];
 		req_stream_data = mtk_cam_req_get_s_data(req, ctx->stream_id, 0);
-		raw_pipe_data = mtk_cam_s_data_get_raw_pipe_data(req_stream_data);
-
-		if (mtk_cam_feature_is_time_shared(raw_pipe_data->res.raw_res.feature))
+		if (!req_stream_data)
+			continue;
+		res_feature = mtk_cam_s_data_get_res_feature(req_stream_data);
+		if (mtk_cam_feature_is_time_shared(res_feature))
 			check_timeshared_buffer(cam, ctx, req);
 
 		if (mtk_cam_feature_is_mstream(req_stream_data->feature.raw_feature) ||
@@ -3129,7 +3241,7 @@ void mtk_cam_dev_req_try_queue(struct mtk_cam_device *cam)
 				if (raw_hdl_obj) {
 					s_data->flags |= MTK_CAM_REQ_S_DATA_FLAG_RAW_HDL_EN;
 					s_data->raw_hdl_obj = raw_hdl_obj;
-					dev_info(cam->dev,
+					dev_dbg(cam->dev,
 						"%s:%s:ctx(%d): find pipe hdl\n",
 						__func__, req->req.debug_str, i);
 				}
@@ -3141,7 +3253,7 @@ void mtk_cam_dev_req_try_queue(struct mtk_cam_device *cam)
 				if (s_data->sensor && s_data->sensor->ctrl_handler &&
 				    sensor_hdl_obj) {
 					s_data->sensor_hdl_obj = sensor_hdl_obj;
-					dev_info(cam->dev,
+					dev_dbg(cam->dev,
 						"%s:%s:ctx(%d): find sensor(%s) hdl\n",
 						__func__, req->req.debug_str, i,
 						s_data->sensor->name);
@@ -3358,9 +3470,12 @@ static unsigned int mtk_cam_req_get_pipe_used(struct media_request *req)
 
 static void mtk_cam_req_queue(struct media_request *req)
 {
+	int i;
 	struct mtk_cam_request *cam_req = to_mtk_cam_req(req);
 	struct mtk_cam_device *cam =
 		container_of(req->mdev, struct mtk_cam_device, media_dev);
+	struct mtk_raw_pipeline *raw_pipeline;
+	struct mtk_cam_request_stream_data *s_data;
 
 	/* reset done status */
 	cam_req->done_status = 0;
@@ -3371,6 +3486,21 @@ static void mtk_cam_req_queue(struct media_request *req)
 
 	/* update frame_params's dma_bufs in mtk_cam_vb2_buf_queue */
 	vb2_request_queue(req);
+
+	for (i = MTKCAM_SUBDEV_RAW_0; i < MTKCAM_SUBDEV_RAW_END; i++) {
+		if (cam_req->pipe_used & 1 << i) {
+			if (i - MTKCAM_SUBDEV_RAW_0 >= RAW_PIPELINE_NUM) {
+				dev_dbg(cam->dev,
+					 "error: %s: Invalid parameter\n", __func__);
+				return;
+			}
+			raw_pipeline = &cam->raw.pipelines[i - MTKCAM_SUBDEV_RAW_0];
+			s_data = mtk_cam_req_get_s_data_no_chk(cam_req, i, 0);
+			mtk_cam_req_save_raw_vsels(raw_pipeline, cam_req, s_data);
+			mtk_cam_req_save_raw_pfmt(raw_pipeline, cam_req, s_data);
+			mtk_cam_req_save_raw_psel(raw_pipeline, cam_req, s_data);
+		}
+	}
 
 	/* add to pending job list */
 	spin_lock(&cam->pending_job_lock);
@@ -3393,6 +3523,94 @@ static void mtk_cam_req_queue(struct media_request *req)
 	mutex_unlock(&cam->queue_lock);
 }
 
+/* to save the link change information in request */
+static int mtk_cam_collect_link_change(struct mtk_raw_pipeline *pipe,
+				       struct v4l2_subdev *req_sensor_new,
+				       struct v4l2_subdev *req_seninf_old,
+				       struct v4l2_subdev *req_seninf_new)
+{
+	char warn_desc[48];
+
+	int ret = snprintf(warn_desc, 48, "prev: sensor_new(%p)/seninf_old(%p)/seninf_new(%p)",
+		 pipe->subdev.name, pipe->req_sensor_new,
+		 pipe->req_seninf_old, pipe->req_seninf_new);
+	if (ret < 0 || (unsigned int) ret >= sizeof(warn_desc)) {
+		dev_info(pipe->subdev.v4l2_dev->dev,
+			 "error: %s: failed to write warn_desc\n",
+			 __func__);
+		return -EINVAL;
+	}
+
+	if (!pipe->req_sensor_new || !pipe->req_seninf_old || !pipe->req_seninf_new) {
+		dev_info(pipe->subdev.v4l2_dev->dev,
+			 "%s:%s:the prev link change has not been queued. %s\n",
+			 __func__, pipe->subdev.name, warn_desc);
+#if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
+		aee_kernel_warning_api(__FILE__, __LINE__, DB_OPT_DEFAULT,
+				       "the prev link change has not been queued",
+				       warn_desc);
+#else
+		WARN_ON(1);
+#endif
+		return -EINVAL;
+	}
+
+	pipe->req_sensor_new = req_sensor_new;
+	pipe->req_seninf_old = req_seninf_old;
+	pipe->req_seninf_new = req_seninf_new;
+
+	return 0;
+}
+
+int mtk_cam_req_save_link_change(struct mtk_raw_pipeline *pipe,
+				 struct mtk_cam_request *cam_req,
+				 struct mtk_cam_request_stream_data *s_data)
+{
+	char warn_desc[48];
+
+	if (pipe->req_sensor_new || pipe->req_seninf_old || pipe->req_seninf_new) {
+		if (pipe->req_sensor_new && pipe->req_seninf_old && pipe->req_seninf_new) {
+			s_data->seninf_old = pipe->req_seninf_old;
+			s_data->seninf_new = pipe->req_seninf_new;
+			s_data->sensor = pipe->req_sensor_new;
+			cam_req->ctx_link_update |= 1 << pipe->id;
+			dev_info(pipe->subdev.v4l2_dev->dev,
+				 "%s:%s:%s: queued link setup: senor_n:%s,seninf_n:%s), seninf_o:%s\n",
+				 __func__, pipe->subdev.name, cam_req->req.debug_str,
+				 s_data->sensor, s_data->seninf_old->name,
+				 s_data->seninf_new->name);
+			/* clear the setting after it is alrady saved in request */
+			pipe->req_sensor_new = NULL;
+			pipe->req_seninf_old = NULL;
+			pipe->req_seninf_new = NULL;
+		} else {
+			int ret = snprintf(warn_desc, 48,
+				 "%s:%s:param's can't be null:sensor_n(%p)/seninf_o(%p)/seninf_n(%p)",
+				 pipe->subdev.name, cam_req->req.debug_str,
+				 pipe->req_sensor_new, pipe->req_seninf_old,
+				 pipe->req_seninf_new);
+			if (ret < 0 || (unsigned int) ret >= sizeof(warn_desc)) {
+				dev_info(pipe->subdev.v4l2_dev->dev,
+					"error: %s: failed to write warn_desc\n",
+					__func__);
+				return -EINVAL;
+			}
+			dev_info(pipe->subdev.v4l2_dev->dev,
+				 "%s:%s\n", __func__, warn_desc);
+#if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
+			aee_kernel_warning_api(__FILE__, __LINE__, DB_OPT_DEFAULT,
+					       "invalid link setup param",
+					       warn_desc);
+#else
+			WARN_ON(1);
+#endif
+			return -EINVAL;
+		}
+	}
+	/* not link setup need to be handled*/
+	return 0;
+}
+
 static int mtk_cam_link_notify(struct media_link *link, u32 flags,
 							unsigned int notification)
 {
@@ -3401,10 +3619,8 @@ static int mtk_cam_link_notify(struct media_link *link, u32 flags,
 	struct v4l2_subdev *subdev;
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_device *cam;
-	int request_fd = link->request_fd;
-	struct media_request *req;
-	struct mtk_cam_request *cam_req;
-	struct mtk_cam_request_stream_data *stream_data;
+	struct mtk_raw_pipeline *pipe;
+	struct v4l2_subdev *req_sensor_new, *req_seninf_old, *req_seninf_new;
 
 	if (source->function != MEDIA_ENT_F_VID_IF_BRIDGE ||
 		notification != MEDIA_DEV_NOTIFY_POST_LINK_CH)
@@ -3417,24 +3633,14 @@ static int mtk_cam_link_notify(struct media_link *link, u32 flags,
 	if (!ctx || !ctx->streaming || !(flags & MEDIA_LNK_FL_ENABLED))
 		return v4l2_pipeline_link_notify(link, flags, notification);
 
-	req = media_request_get_by_fd(&cam->media_dev, request_fd);
-	if (IS_ERR(req)) {
-		dev_info(cam->dev, "%s:req fd(%d) is invalid\n", __func__, request_fd);
-		return v4l2_pipeline_link_notify(link, flags, notification);
-	}
+	pipe = container_of(subdev, struct mtk_raw_pipeline, subdev);
+	req_seninf_old = ctx->seninf;
+	req_seninf_new = media_entity_to_v4l2_subdev(source);
+	req_sensor_new = mtk_cam_find_sensor(ctx, &req_seninf_new->entity);
+	mtk_cam_collect_link_change(pipe, req_sensor_new, req_seninf_old, req_seninf_new);
 
-	cam_req = to_mtk_cam_req(req);
-	stream_data = mtk_cam_req_get_s_data_no_chk(cam_req, ctx->stream_id, 0);
-	stream_data->seninf_old = ctx->seninf;
-	stream_data->seninf_new = media_entity_to_v4l2_subdev(source);
-	stream_data->sensor = mtk_cam_find_sensor(ctx, &stream_data->seninf_new->entity);
-	cam_req->ctx_link_update |= 1 << ctx->stream_id;
-	media_request_put(req);
-
-	dev_dbg(cam->dev, "link_change ctx:%d, req:%s, old seninf:%s, new seninf:%s\n",
-		ctx->stream_id, req->debug_str,
-		stream_data->seninf_old->name,
-		stream_data->seninf_new->name);
+	dev_dbg(cam->dev, "link_change ctx:%d, old seninf:%s, new seninf:%s\n",
+		ctx->stream_id, req_seninf_old,	req_seninf_new);
 
 	return v4l2_pipeline_link_notify(link, flags, notification);
 }
@@ -5210,11 +5416,8 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 		node->uid.pipe_id < MTKCAM_SUBDEV_CAMSV_END) {
 		switch (node->uid.pipe_id) {
 		case MTKCAM_SUBDEV_CAMSV_0:
-		case MTKCAM_SUBDEV_CAMSV_1:
-		case MTKCAM_SUBDEV_CAMSV_4:
-#ifdef ISP7_1
-		case MTKCAM_SUBDEV_CAMSV_5:
-#endif
+		case MTKCAM_SUBDEV_CAMSV_2:
+		case MTKCAM_SUBDEV_CAMSV_3:
 			dev = find_larb(&cam->larb, 13);
 			break;
 		default:
@@ -5368,22 +5571,19 @@ void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node
 {
 	struct mtk_cam_device *cam = ctx->cam;
 	struct media_entity *entity = &node->vdev.entity;
-	struct device *dev;
+	struct device *dev, *mem_dev;
 	unsigned int i, j;
 
 	if (node->uid.pipe_id >= MTKCAM_SUBDEV_CAMSV_START &&
 		node->uid.pipe_id < MTKCAM_SUBDEV_CAMSV_END) {
 		switch (node->uid.pipe_id) {
 		case MTKCAM_SUBDEV_CAMSV_0:
-		case MTKCAM_SUBDEV_CAMSV_1:
-		case MTKCAM_SUBDEV_CAMSV_4:
-#ifdef ISP7_1
-		case MTKCAM_SUBDEV_CAMSV_5:
-#endif
-			dev = find_larb(&cam->larb, 13);
+		case MTKCAM_SUBDEV_CAMSV_2:
+		case MTKCAM_SUBDEV_CAMSV_3:
+			mem_dev = find_larb(&cam->larb, 13);
 			break;
 		default:
-			dev = find_larb(&cam->larb, 14);
+			mem_dev = find_larb(&cam->larb, 14);
 			break;
 		}
 	} else {
@@ -6192,48 +6392,6 @@ static int mtk_cam_create_links(struct mtk_cam_device *cam)
 	return ret;
 }
 
-int mtk_cam_link_validate(struct v4l2_subdev *sd,
-			  struct media_link *link,
-			  struct v4l2_subdev_format *source_fmt,
-			  struct v4l2_subdev_format *sink_fmt)
-{
-	struct device *dev = sd->entity.graph_obj.mdev->dev;
-	bool pass = true;
-
-	if (source_fmt->format.width != sink_fmt->format.width) {
-		dev_dbg(dev, "%s: width does not match (source %u, sink %u)\n",
-			__func__, source_fmt->format.width,
-			sink_fmt->format.width);
-		pass = false;
-	}
-
-	if (source_fmt->format.height != sink_fmt->format.height) {
-		dev_dbg(dev, "%s: height does not match (source %u, sink %u)\n",
-			__func__, source_fmt->format.height,
-			sink_fmt->format.height);
-		pass = false;
-	}
-
-	if (source_fmt->format.code != sink_fmt->format.code) {
-		dev_dbg(dev, "%s: media bus code does not match (source 0x%8.8x, sink 0x%8.8x)\n",
-			__func__, source_fmt->format.code,
-			sink_fmt->format.code);
-		pass = false;
-	}
-
-	if (pass)
-		return 0;
-
-	dev = sd->v4l2_dev->dev;
-	dev_err(dev, "Fail to link validate pad/code/w/h\n");
-	dev_err(dev, "%s: SRC(%d/0x%x/%d/%d), SINK(%d:0x%x/%d/%d)\n",
-		sd->name, source_fmt->pad, source_fmt->format.code,
-		source_fmt->format.width, source_fmt->format.height,
-		sink_fmt->pad, sink_fmt->format.code,
-		sink_fmt->format.width, sink_fmt->format.height);
-
-	return -EPIPE;
-}
 
 static int compare_dev(struct device *dev, void *data)
 {
@@ -6592,6 +6750,69 @@ static void mtk_cam_ctx_init(struct mtk_cam_ctx *ctx,
 	spin_lock_init(&ctx->first_cq_lock);
 
 	mtk_ctx_watchdog_init(ctx);
+}
+
+static int mtk_cam_v4l2_subdev_link_validate(struct v4l2_subdev *sd,
+				      struct media_link *link,
+				      struct v4l2_subdev_format *source_fmt,
+				      struct v4l2_subdev_format *sink_fmt)
+{
+	bool pass = true;
+
+	/* The width, height and code must match. */
+	if (source_fmt->format.width != sink_fmt->format.width) {
+		dev_dbg(sd->entity.graph_obj.mdev->dev,
+			"%s: width does not match (source %u, sink %u)\n",
+			__func__,
+			source_fmt->format.width, sink_fmt->format.width);
+		pass = false;
+	}
+
+	if (source_fmt->format.height != sink_fmt->format.height) {
+		dev_dbg(sd->entity.graph_obj.mdev->dev,
+			"%s: height does not match (source %u, sink %u)\n",
+			__func__,
+			source_fmt->format.height, sink_fmt->format.height);
+		pass = false;
+	}
+
+	if (source_fmt->format.code != sink_fmt->format.code) {
+		dev_info(sd->entity.graph_obj.mdev->dev,
+			"%s: warn: media bus code does not match (source 0x%8.8x, sink 0x%8.8x)\n",
+			__func__,
+			source_fmt->format.code, sink_fmt->format.code);
+	}
+
+	if (pass)
+		return 0;
+
+	dev_dbg(sd->entity.graph_obj.mdev->dev,
+		"%s: link was \"%s\":%u -> \"%s\":%u\n", __func__,
+		link->source->entity->name, link->source->index,
+		link->sink->entity->name, link->sink->index);
+
+	return -EPIPE;
+}
+
+int mtk_cam_link_validate(struct v4l2_subdev *sd,
+			  struct media_link *link,
+			  struct v4l2_subdev_format *source_fmt,
+			  struct v4l2_subdev_format *sink_fmt)
+{
+	struct device *dev;
+	int ret = 0;
+
+	dev = sd->v4l2_dev->dev;
+
+	ret = mtk_cam_v4l2_subdev_link_validate(sd, link, source_fmt, sink_fmt);
+	if (ret)
+		dev_info(dev, "%s: link validate failed pad/code/w/h: SRC(%d/0x%x/%d/%d), SINK(%d:0x%x/%d/%d)\n",
+			 sd->name, source_fmt->pad, source_fmt->format.code,
+			 source_fmt->format.width, source_fmt->format.height,
+			 sink_fmt->pad, sink_fmt->format.code,
+			 sink_fmt->format.width, sink_fmt->format.height);
+
+	return ret;
 }
 
 static int mtk_cam_debug_fs_init(struct mtk_cam_device *cam)

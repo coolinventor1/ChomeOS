@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef39b21_53b10a92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-02-17T10:49:48Z",
+      "side": 1,
+      "message": "Add below CLs to bring up Wi-Fi and BT function\nCL:4263136\nCL:4263137\nCL:4263138\nCL:4263139",
+      "revId": "ec9e229ea9bd44291e508eb77ac4d130fd35971f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

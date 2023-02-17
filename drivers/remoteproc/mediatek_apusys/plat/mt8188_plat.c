@@ -360,9 +360,9 @@ static int mt8188_apu_power_off(struct mtk_apu *apu)
 	/* polling APU TOP rpm state till suspended */
 	dev_info(dev, "start polling power off\n");
 	timeout = 500;
-	/* TODO: Eric: Need add apu power work func */
 	while (apu->top_genpd && timeout-- > 0)
 		msleep(20);
+
 	if (timeout <= 0) {
 		dev_info(dev, "%s: polling power off timeout!!\n",
 			 __func__);

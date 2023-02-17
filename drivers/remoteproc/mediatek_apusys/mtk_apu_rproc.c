@@ -19,6 +19,7 @@
 #include <linux/device.h>
 #include <linux/sched/clock.h>
 #include <linux/of_device.h>
+#include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
@@ -33,6 +34,8 @@ MODULE_IMPORT_NS(MTK_APU_HW_LOGGER);
 
 struct mtk_apu *g_apu_struct;
 uint32_t g_apu_log;
+static struct work_struct *apu_pwr_work;
+static struct workqueue_struct *apu_pwr_wq;
 
 static void *apu_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem)
 {
@@ -93,6 +96,7 @@ static int __apu_run(struct rproc *rproc)
 	if (ret == -ERESTARTSYS)
 		dev_info(dev, "wait APU interrupted by a signal!!\n");
 
+	apu->boot_done = true;
 	delta = timespec64_sub(end, begin);
 	dev_info(dev,
 		 "APU uP boot done. boot time: %llu s, %llu ns. fw_ver: %s\n",
@@ -263,6 +267,48 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 
 	return ret;
 }
+
+static void apu_power_work_fn(struct work_struct *work)
+{
+	// Karl: Currently we skip stopping here, need to check whether we need this function
+	;
+
+	// struct mtk_apu *apu = container_of(work, struct mtk_apu, pwr_work);
+	// struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
+
+	// if (!apu->boot_done) {
+	// 	pr_info("%s: uP not boot yet, skip pm nfy\n", __func__);
+	// 	return;
+	// }
+	// hw_ops->stop(apu);
+}
+
+static int apu_power_genpd_notifier(struct notifier_block *nb,
+				    unsigned long event, void *data)
+{
+	struct mtk_apu *apu = container_of(apu_pwr_work,
+					   struct mtk_apu, pwr_work);
+
+	switch (event) {
+	case GENPD_NOTIFY_OFF:
+		apu->top_genpd = false;
+		pr_info("%s: apu top off\n", __func__);
+		queue_work(apu_pwr_wq, apu_pwr_work);
+		break;
+	case GENPD_NOTIFY_ON:
+		apu->top_genpd = true;
+		pr_info("%s: apu top on\n", __func__);
+		break;
+	default:
+		break;
+	}
+
+	return NOTIFY_OK;
+}
+
+static struct notifier_block apu_genpd_nb = {
+	.notifier_call = apu_power_genpd_notifier,
+};
 
 static int apu_probe(struct platform_device *pdev)
 {
@@ -466,7 +512,18 @@ static int apu_probe(struct platform_device *pdev)
 			goto del_rproc;
 	}
 
+	apu_pwr_wq = alloc_workqueue("apu_pwr_wq",
+				     WQ_UNBOUND | WQ_HIGHPRI, 0);
+	if (!apu_pwr_wq) {
+		dev_info(dev, "%s: failed to allocate wq for rv power\n",
+			 __func__);
+		goto del_rproc;
+	}
+	INIT_WORK(&apu->pwr_work, apu_power_work_fn);
+	apu_pwr_work = &apu->pwr_work;
+
 	pm_runtime_put_sync(&pdev->dev);
+	dev_pm_genpd_add_notifier(dev, &apu_genpd_nb);
 
 	return 0;
 
@@ -525,6 +582,10 @@ static int apu_remove(struct platform_device *pdev)
 
 	if (hw_ops->exit)
 		hw_ops->exit(apu);
+
+	dev_pm_genpd_remove_notifier(&pdev->dev);
+	pm_runtime_put_sync(&pdev->dev);
+	destroy_workqueue(apu_pwr_wq);
 
 	rproc_del(apu->rproc);
 

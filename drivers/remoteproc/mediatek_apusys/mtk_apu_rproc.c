@@ -19,6 +19,7 @@
 #include <linux/device.h>
 #include <linux/sched/clock.h>
 #include <linux/of_device.h>
+#include <linux/pm_domain.h>
 #include <linux/pm_runtime.h>
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
@@ -93,6 +94,7 @@ static int __apu_run(struct rproc *rproc)
 	if (ret == -ERESTARTSYS)
 		dev_info(dev, "wait APU interrupted by a signal!!\n");
 
+	apu->boot_done = true;
 	delta = timespec64_sub(end, begin);
 	dev_info(dev,
 		 "APU uP boot done. boot time: %llu s, %llu ns. fw_ver: %s\n",
@@ -263,6 +265,29 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 
 	return ret;
 }
+
+static int apu_power_genpd_notifier(struct notifier_block *nb,
+				    unsigned long event, void *data)
+{
+	switch (event) {
+	case GENPD_NOTIFY_OFF:
+		g_apu_struct->top_genpd = false;
+		pr_info("%s: apu top off\n", __func__);
+		break;
+	case GENPD_NOTIFY_ON:
+		g_apu_struct->top_genpd = true;
+		pr_info("%s: apu top on\n", __func__);
+		break;
+	default:
+		break;
+	}
+
+	return NOTIFY_OK;
+}
+
+static struct notifier_block apu_genpd_nb = {
+	.notifier_call = apu_power_genpd_notifier,
+};
 
 static int apu_probe(struct platform_device *pdev)
 {
@@ -467,6 +492,7 @@ static int apu_probe(struct platform_device *pdev)
 	}
 
 	pm_runtime_put_sync(&pdev->dev);
+	dev_pm_genpd_add_notifier(dev, &apu_genpd_nb);
 
 	return 0;
 
@@ -526,6 +552,9 @@ static int apu_remove(struct platform_device *pdev)
 	if (hw_ops->exit)
 		hw_ops->exit(apu);
 
+	dev_pm_genpd_remove_notifier(&pdev->dev);
+	pm_runtime_put_sync(&pdev->dev);
+
 	rproc_del(apu->rproc);
 
 	apu_deepidle_exit(apu);
@@ -546,6 +575,7 @@ static int apu_remove(struct platform_device *pdev)
 	hw_ops->apu_memmap_remove(apu);
 
 	rproc_free(apu->rproc);
+	g_apu_struct = NULL;
 
 	return 0;
 }

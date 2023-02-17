@@ -78,7 +78,9 @@ static void media_request_release(struct kref *kref)
 
 void media_request_put(struct media_request *req)
 {
+    pr_info("[Bruce][%s][%d] YY 0000 YY\n",  __FUNCTION__, __LINE__);
 	kref_put(&req->kref, media_request_release);
+    pr_info("[Bruce][%s][%d] YY 1111 YY\n",  __FUNCTION__, __LINE__);
 }
 EXPORT_SYMBOL_GPL(media_request_put);
 

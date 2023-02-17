@@ -31,7 +31,7 @@
 
 #include <trace/events/vb2.h>
 
-static int debug;
+static int debug = 7;
 module_param(debug, int, 0644);
 
 #define dprintk(q, level, fmt, arg...)					\
@@ -1935,9 +1935,10 @@ int vb2_core_dqbuf(struct vb2_queue *q, unsigned int *pindex, void *pb,
 		*pindex = vb->index;
 
 	/* Fill buffer information for the userspace */
+    pr_info("[Bruce][%s][%d] CC 0000 CC\n",  __FUNCTION__, __LINE__);
 	if (pb)
 		call_void_bufop(q, fill_user_buffer, vb, pb);
-
+    pr_info("[Bruce][%s][%d] CC 1111 CC\n",  __FUNCTION__, __LINE__);
 	/* Remove from videobuf queue */
 	list_del(&vb->queued_entry);
 	q->queued_count--;

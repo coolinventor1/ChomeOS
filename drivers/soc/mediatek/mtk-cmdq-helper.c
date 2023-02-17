@@ -114,27 +114,68 @@ struct cmdq_pkt *cmdq_pkt_create(struct cmdq_client *client, size_t size)
 	struct device *dev;
 	dma_addr_t dma_addr;
 
+    pr_info("[Bruce_CMDQ][%s][%d][0] \n",  __FUNCTION__, __LINE__);
+    pr_info("[Bruce_CMDQ][%s][%d][0] \n",  __FUNCTION__, __LINE__);
+
 	pkt = kzalloc(sizeof(*pkt), GFP_KERNEL);
 	if (!pkt)
 		return ERR_PTR(-ENOMEM);
+
+    pr_info("[Bruce_CMDQ][%s][%d][1] \n",  __FUNCTION__, __LINE__);
 	pkt->va_base = kzalloc(size, GFP_KERNEL);
+
+    pr_info("[Bruce_CMDQ][%s][%d][2] \n",  __FUNCTION__, __LINE__);
 	if (!pkt->va_base) {
 		kfree(pkt);
 		return ERR_PTR(-ENOMEM);
 	}
+
+    pr_info("[Bruce_CMDQ][%s][%d][3] \n",  __FUNCTION__, __LINE__);
 	pkt->buf_size = size;
 	pkt->cl = (void *)client;
 
+    if( (pkt->cl)== NULL )
+    {
+        pr_info("[Bruce_CMDQ][%s][%d][3] GG \n",  __FUNCTION__, __LINE__);
+        return NULL;
+    }
+
+    if( (client->chan)== NULL )
+    {
+        pr_info("[Bruce_CMDQ][%s][%d][3] client->chan == NULL \n",  __FUNCTION__, __LINE__);
+        return NULL;
+    }
+
+    if( (client->chan->mbox)== NULL )
+    {
+        pr_info("[Bruce_CMDQ][%s][%d][3] client->chan->mbox == NULL \n",  __FUNCTION__, __LINE__);
+        return NULL;
+    }
+
+
+    pr_info("[Bruce_CMDQ][%s][%d][4] \n",  __FUNCTION__, __LINE__);
+    pr_info("[Bruce_CMDQ][%s][%d][4] pkt->va_base  = 0x%llx\n",  __FUNCTION__, __LINE__,pkt->va_base);
+    pr_info("[Bruce_CMDQ][%s][%d][4] pkt->buf_size = 0x%llx\n",  __FUNCTION__, __LINE__,pkt->buf_size);
+    //pr_info("[Bruce_CMDQ][%s][%d][4] dev = 0x%llx\n",  __FUNCTION__, __LINE__,client->chan->mbox->dev);
+
 	dev = client->chan->mbox->dev;
+
+    pr_info("[Bruce_CMDQ][%s][%d][4-1] \n",  __FUNCTION__, __LINE__);
+
 	dma_addr = dma_map_single(dev, pkt->va_base, pkt->buf_size,
 				  DMA_TO_DEVICE);
+
+    pr_info("[Bruce_CMDQ][%s][%d][4] dma_addr = 0x%llx\n",  __FUNCTION__, __LINE__,dma_addr);
+    pr_info("[Bruce_CMDQ][%s][%d][5] \n",  __FUNCTION__, __LINE__);
+
 	if (dma_mapping_error(dev, dma_addr)) {
+        pr_info("[Bruce_CMDQ][%s][%d][6] \n",  __FUNCTION__, __LINE__);
 		dev_err(dev, "dma map failed, size=%u\n", (u32)(u64)size);
 		kfree(pkt->va_base);
 		kfree(pkt);
 		return ERR_PTR(-ENOMEM);
 	}
-
+    pr_info("[Bruce_CMDQ][%s][%d][7] \n",  __FUNCTION__, __LINE__);
 	pkt->pa_base = dma_addr;
 
 	return pkt;

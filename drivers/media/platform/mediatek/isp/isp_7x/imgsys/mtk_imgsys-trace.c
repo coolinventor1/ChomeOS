@@ -8,7 +8,7 @@
 
 #include "mtk_imgsys-trace.h"
 
-int imgsys_ftrace_en;
+int imgsys_ftrace_en = true;
 module_param(imgsys_ftrace_en, int, 0644);
 
 static noinline int tracing_mark_write(const char *buf)

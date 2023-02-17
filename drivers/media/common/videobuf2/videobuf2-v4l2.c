@@ -33,7 +33,7 @@
 
 #include <media/videobuf2-v4l2.h>
 
-static int debug;
+static int debug = 7;
 module_param(debug, int, 0644);
 
 #define dprintk(q, level, fmt, arg...)					      \
@@ -829,17 +829,22 @@ int vb2_qbuf(struct vb2_queue *q, struct media_device *mdev,
 	struct media_request *req = NULL;
 	int ret;
 
+    pr_info("[Bruce][%s][%d] XX 1111 XX\n",  __FUNCTION__, __LINE__);
 	if (vb2_fileio_is_active(q)) {
 		dprintk(q, 1, "file io in progress\n");
 		return -EBUSY;
 	}
-
+    pr_info("[Bruce][%s][%d] XX 2222 XX\n",  __FUNCTION__, __LINE__);
 	ret = vb2_queue_or_prepare_buf(q, mdev, b, false, &req);
+    pr_info("[Bruce][%s][%d] XX 3333 ret = %d XX\n",  __FUNCTION__, __LINE__,ret);
 	if (ret)
 		return ret;
+    pr_info("[Bruce][%s][%d] XX 4444 ret = %d XX\n",  __FUNCTION__, __LINE__,ret);
 	ret = vb2_core_qbuf(q, b->index, b, req);
+    pr_info("[Bruce][%s][%d] XX 5555 ret = %d XX\n",  __FUNCTION__, __LINE__,ret);
 	if (req)
 		media_request_put(req);
+    pr_info("[Bruce][%s][%d] XX 6666 ret = %d XX\n",  __FUNCTION__, __LINE__,ret);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(vb2_qbuf);
@@ -1086,9 +1091,10 @@ EXPORT_SYMBOL_GPL(vb2_ioctl_qbuf);
 int vb2_ioctl_dqbuf(struct file *file, void *priv, struct v4l2_buffer *p)
 {
 	struct video_device *vdev = video_devdata(file);
-
+    pr_info("[Bruce][%s][%d] GG 0000 GG\n",  __FUNCTION__, __LINE__);
 	if (vb2_queue_is_busy(vdev->queue, file))
 		return -EBUSY;
+    pr_info("[Bruce][%s][%d] GG 1111 GG\n",  __FUNCTION__, __LINE__);
 	return vb2_dqbuf(vdev->queue, p, file->f_flags & O_NONBLOCK);
 }
 EXPORT_SYMBOL_GPL(vb2_ioctl_dqbuf);

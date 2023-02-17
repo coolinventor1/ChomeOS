@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f129227e_4a0b22e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-17T17:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb2a74b5_1eedd090",
+      "range": {
+        "startLine": 7,
+        "startChar": 44,
+        "endLine": 7,
+        "endChar": 67
+      },
+      "revId": "a956c18a6ad122b5f4f9dd7eb5b906a6a63638a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8fc6744_971e6334",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-17T05:38:13Z",
       "side": 1,
       "message": "Here and elsewhere: Please use the same capitalization that is used elsewhere in the file: \"xHCI\"",
+      "range": {
+        "startLine": 108,
+        "startChar": 53,
+        "endLine": 108,
+        "endChar": 57
+      },
+      "revId": "a956c18a6ad122b5f4f9dd7eb5b906a6a63638a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d010ee_2770363e",
+        "filename": "drivers/usb/host/Kconfig",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-17T17:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "080a9173_3878cda9",
       "range": {
         "startLine": 108,
         "startChar": 53,

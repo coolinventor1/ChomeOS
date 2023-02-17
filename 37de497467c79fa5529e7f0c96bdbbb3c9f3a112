@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b915925_0eecab00",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3581,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-17T01:25:44Z",
+      "side": 1,
+      "message": "Ok, we will remove this function, REALTEK_LE_ADV_ADDR_MONITOR_ASSIST and the exported symbol for canceling addr filter.\nThis will make the patch clearer.",
+      "parentUuid": "a8abef84_42a6f95c",
+      "range": {
+        "startLine": 3581,
+        "startChar": 2,
+        "endLine": 3581,
+        "endChar": 33
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0efa73f8_161cfb62",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 4

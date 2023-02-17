@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f47a8db_d90ca767",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-17T00:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cf5e27a_e628420d",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 63
+      },
+      "revId": "f81d91098ac78c05d27463f6b24b74de1dfdfb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "663e5b2c_2fec386f",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-02-16T17:35:51Z",
       "side": 1,
       "message": "Same ifdef comment as the other patch. Use the way commonly used in the kernel to implement stub functions.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 38
+      },
+      "revId": "f81d91098ac78c05d27463f6b24b74de1dfdfb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27dfed6e_7ee77e58",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-02-17T00:04:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "663e5b2c_2fec386f",
       "range": {
         "startLine": 57,
         "startChar": 0,

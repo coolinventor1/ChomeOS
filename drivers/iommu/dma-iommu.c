@@ -816,16 +816,24 @@ static struct page **__iommu_dma_alloc_noncontiguous(struct device *dev,
 	count = PAGE_ALIGN(size) >> PAGE_SHIFT;
 	pages = __iommu_dma_alloc_pages(dev, count, alloc_sizes >> PAGE_SHIFT,
 					gfp);
-	if (!pages)
+	if (!pages) {
+		dev_err(dev, "% %d: __iommu_dma_alloc_pages pages %p count %d size %zu\n",
+			__func__, __LINE__, pages, count, alloc_sizes);
 		return NULL;
+	}
 
 	size = iova_align(iovad, size);
 	iova = iommu_dma_alloc_iova(domain, size, dev->coherent_dma_mask, dev);
-	if (!iova)
+	if (!iova) {
+		dev_err(dev, "% %d: iommu_dma_alloc_iova iova %pad size %zu mask 0x%llx\n",
+			__func__, __LINE__, iova, size, dev->coherent_dma_mask);
 		goto out_free_pages;
+	}
 
-	if (sg_alloc_table_from_pages(sgt, pages, count, 0, size, GFP_KERNEL))
+	if (sg_alloc_table_from_pages(sgt, pages, count, 0, size, GFP_KERNEL)) {
+		dev_err(dev, "% %d: sg_alloc_table_from_pages\n", __func__, __LINE__);
 		goto out_free_iova;
+	}
 
 	if (!(ioprot & IOMMU_CACHE)) {
 		struct scatterlist *sg;
@@ -836,8 +844,10 @@ static struct page **__iommu_dma_alloc_noncontiguous(struct device *dev,
 	}
 
 	ret = iommu_map_sg_atomic(domain, iova, sgt->sgl, sgt->orig_nents, ioprot);
-	if (ret < 0 || ret < size)
+	if (ret < 0 || ret < size) {
+		dev_err(dev, "% %d: iommu_map_sg_atomic ret %zu\n", __func__, __LINE__, ret);
 		goto out_free_sg;
+	}
 
 	sgt->sgl->dma_address = iova;
 	sgt->sgl->dma_length = size;
@@ -862,14 +872,20 @@ static void *iommu_dma_alloc_remap(struct device *dev, size_t size,
 
 	pages = __iommu_dma_alloc_noncontiguous(dev, size, &sgt, gfp, prot,
 						attrs);
-	if (!pages)
+	if (!pages) {
+		dev_err(dev, "%s %d: __iommu_dma_alloc_noncontiguous pages %p size %zu\n",
+			__func__, __LINE__, pages, size);
 		return NULL;
+	}
 	*dma_handle = sgt.sgl->dma_address;
 	sg_free_table(&sgt);
 	vaddr = dma_common_pages_remap(pages, size, prot,
 			__builtin_return_address(0));
-	if (!vaddr)
+	if (!vaddr) {
+		dev_err(dev, "%s %d: dma_common_pages_remap vaddr %p\n",
+			__func__, __LINE__, vaddr);
 		goto out_unmap;
+	}
 	return vaddr;
 
 out_unmap:
@@ -1448,6 +1464,9 @@ static void *iommu_dma_alloc(struct device *dev, size_t size,
 
 	gfp |= __GFP_ZERO;
 
+	dev_err(dev, "%s %d: size %zx gfp 0x%lx attrs 0x%lx coh %d ioprot 0x%x\n",
+		__func__, __LINE__, size, gfp, attrs, coherent, ioprot);
+
 	if (gfpflags_allow_blocking(gfp) &&
 	    !(attrs & DMA_ATTR_FORCE_CONTIGUOUS)) {
 		return iommu_dma_alloc_remap(dev, size, handle, gfp,
@@ -1455,16 +1474,20 @@ static void *iommu_dma_alloc(struct device *dev, size_t size,
 	}
 
 	if (IS_ENABLED(CONFIG_DMA_DIRECT_REMAP) &&
-	    !gfpflags_allow_blocking(gfp) && !coherent)
+	    !gfpflags_allow_blocking(gfp) && !coherent) {
 		page = dma_alloc_from_pool(dev, PAGE_ALIGN(size), &cpu_addr,
 					       gfp, NULL);
-	else
+		dev_err(dev, "%s %d: dma_alloc_from_pool cpu_addr %p\n", __func__, __LINE__, cpu_addr);
+	} else {
 		cpu_addr = iommu_dma_alloc_pages(dev, size, &page, gfp, attrs);
+		dev_err(dev, "%s %d: iommu_dma_alloc_pages cpu_addr %p\n", __func__, __LINE__, cpu_addr);
+	}
 	if (!cpu_addr)
 		return NULL;
 
 	*handle = __iommu_dma_map(dev, page_to_phys(page), size, ioprot,
 			dev->coherent_dma_mask);
+	dev_err(dev, "%s %d: __iommu_dma_map dma_addr %pad\n",__func__, __LINE__, handle);
 	if (*handle == DMA_MAPPING_ERROR) {
 		__iommu_dma_free(dev, size, cpu_addr);
 		return NULL;

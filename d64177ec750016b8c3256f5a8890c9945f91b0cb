@@ -16,6 +16,23 @@
       "message": "Hide ACPI specific logic under CONFIG_ACPI to fix arm-generic build.",
       "revId": "d64177ec750016b8c3256f5a8890c9945f91b0cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06134304_d46cd8b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-02-17T16:08:29Z",
+      "side": 1,
+      "message": "After merge to 5.10 we can request for cherry pick to release R110",
+      "revId": "d64177ec750016b8c3256f5a8890c9945f91b0cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

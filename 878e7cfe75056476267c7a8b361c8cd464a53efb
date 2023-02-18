@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5864497_1acc1bf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2023-02-18T02:51:06Z",
+      "side": 1,
+      "message": "ix is in the relation chain:\n\nUPSTREAM: drm/i915: Use graphics ver, rel info for media on old platforms\n(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4266560)",
+      "revId": "878e7cfe75056476267c7a8b361c8cd464a53efb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

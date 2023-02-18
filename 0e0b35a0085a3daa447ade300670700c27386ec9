@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0e2e53_68971e58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-18T16:38:31Z",
+      "side": 1,
+      "message": "Needs to come after commit 099155615ac2 (\"phy: qcom-qmp-combo: consolidate lane config\")",
+      "revId": "0e0b35a0085a3daa447ade300670700c27386ec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

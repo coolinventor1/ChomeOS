@@ -16,6 +16,24 @@
       "message": "I assume this was reverted to make ensuing backports apply cleanly, but it doesn\u0027t look like it\u0027s been re-applied anywhere in the relation chain.",
       "revId": "548a527fc3cbe3c4496eb7c56bb3ea47854942e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9aad299_5714f825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2023-02-18T02:59:08Z",
+      "side": 1,
+      "message": "Bring this CL back into this series. Thanks for remind!\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4266554/1",
+      "parentUuid": "f9c397ee_01d931c4",
+      "revId": "548a527fc3cbe3c4496eb7c56bb3ea47854942e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

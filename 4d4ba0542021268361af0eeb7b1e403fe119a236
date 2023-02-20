@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee5282f_50959a17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-02-20T12:25:26Z",
+      "side": 1,
+      "message": "Add CL:4271023 to enable XHCI hub detection.\nIf EC includes CL:4247784, we may need CL:4271023 to make USB type-c port works.",
+      "revId": "4d4ba0542021268361af0eeb7b1e403fe119a236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

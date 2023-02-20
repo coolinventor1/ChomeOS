@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c41a70b_234c79f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 55
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-02-20T09:33:57Z",
+      "side": 1,
+      "message": "Add CL:4271013 to enable EC keyboard and battery.",
+      "revId": "d2a756242a588f40d5e5b57c7ffa18b5999abe38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -263,7 +263,7 @@ static int rpm_check_suspend_allowed(struct device *dev)
 		retval = -EINVAL;
 	else if (dev->power.disable_depth > 0)
 		retval = -EACCES;
-	else if (atomic_read(&dev->power.usage_count))
+	else if (atomic_read(&dev->power.usage_count) > 0)
 		retval = -EAGAIN;
 	else if (!dev->power.ignore_children &&
 			atomic_read(&dev->power.child_count))
@@ -1036,33 +1036,13 @@ int pm_schedule_suspend(struct device *dev, unsigned int delay)
 }
 EXPORT_SYMBOL_GPL(pm_schedule_suspend);
 
-static int rpm_drop_usage_count(struct device *dev)
-{
-	int ret;
-
-	ret = atomic_sub_return(1, &dev->power.usage_count);
-	if (ret >= 0)
-		return ret;
-
-	/*
-	 * Because rpm_resume() does not check the usage counter, it will resume
-	 * the device even if the usage counter is 0 or negative, so it is
-	 * sufficient to increment the usage counter here to reverse the change
-	 * made above.
-	 */
-	atomic_inc(&dev->power.usage_count);
-	dev_warn(dev, "Runtime PM usage count underflow!\n");
-	return -EINVAL;
-}
-
 /**
  * __pm_runtime_idle - Entry point for runtime idle operations.
  * @dev: Device to send idle notification for.
  * @rpmflags: Flag bits.
  *
  * If the RPM_GET_PUT flag is set, decrement the device's usage count and
- * return immediately if it is larger than zero (if it becomes negative, log a
- * warning, increment it, and return an error).  Then carry out an idle
+ * return immediately if it is larger than zero.  Then carry out an idle
  * notification, either synchronous or asynchronous.
  *
  * This routine may be called in atomic context if the RPM_ASYNC flag is set,
@@ -1074,10 +1054,7 @@ int __pm_runtime_idle(struct device *dev, int rpmflags)
 	int retval;
 
 	if (rpmflags & RPM_GET_PUT) {
-		retval = rpm_drop_usage_count(dev);
-		if (retval < 0) {
-			return retval;
-		} else if (retval > 0) {
+		if (!atomic_dec_and_test(&dev->power.usage_count)) {
 			trace_rpm_usage_rcuidle(dev, rpmflags);
 			return 0;
 		}
@@ -1099,8 +1076,7 @@ EXPORT_SYMBOL_GPL(__pm_runtime_idle);
  * @rpmflags: Flag bits.
  *
  * If the RPM_GET_PUT flag is set, decrement the device's usage count and
- * return immediately if it is larger than zero (if it becomes negative, log a
- * warning, increment it, and return an error).  Then carry out a suspend,
+ * return immediately if it is larger than zero.  Then carry out a suspend,
  * either synchronous or asynchronous.
  *
  * This routine may be called in atomic context if the RPM_ASYNC flag is set,
@@ -1112,10 +1088,7 @@ int __pm_runtime_suspend(struct device *dev, int rpmflags)
 	int retval;
 
 	if (rpmflags & RPM_GET_PUT) {
-		retval = rpm_drop_usage_count(dev);
-		if (retval < 0) {
-			return retval;
-		} else if (retval > 0) {
+		if (!atomic_dec_and_test(&dev->power.usage_count)) {
 			trace_rpm_usage_rcuidle(dev, rpmflags);
 			return 0;
 		}
@@ -1552,17 +1525,14 @@ EXPORT_SYMBOL_GPL(pm_runtime_forbid);
  */
 void pm_runtime_allow(struct device *dev)
 {
-	int ret;
-
 	spin_lock_irq(&dev->power.lock);
 	if (dev->power.runtime_auto)
 		goto out;
 
 	dev->power.runtime_auto = true;
-	ret = rpm_drop_usage_count(dev);
-	if (ret == 0)
+	if (atomic_dec_and_test(&dev->power.usage_count))
 		rpm_idle(dev, RPM_AUTO | RPM_ASYNC);
-	else if (ret > 0)
+	else
 		trace_rpm_usage_rcuidle(dev, RPM_AUTO | RPM_ASYNC);
 
  out:

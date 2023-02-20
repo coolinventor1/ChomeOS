@@ -16,6 +16,24 @@
       "message": "Please revert changes to upstream patch, or mark as BACKPORT if appropriate",
       "revId": "6cec4d2a838409593e7fd61e0e3555f682993a53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0623d2_fc71755c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2023-02-20T06:57:16Z",
+      "side": 1,
+      "message": "After revert below CLs. This CL can be merged without conflict now.\n\nRevert \"drm/i915: Fix watermark calculations for gen12+ RC CCS modifier\"\n(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4266552)\nRevert \"drm/i915: Fix watermark calculations for gen12+ MC CCS modifier\"(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4266551)\nRevert \"drm/i915: Fix watermark calculations for gen12+ CCS+CC modifier\"\n(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4266550)\n\n\nAnd all of CLs are backport in this series.\nUPSTREAM: drm/i915: Fix watermark calculations for gen12+ CCS+CC modifier\n(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4270033)\nUPSTREAM: drm/i915: Fix watermark calculations for gen12+ MC CCS modifier\n(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4270032)\nUPSTREAM: drm/i915: Fix watermark calculations for gen12+ RC CCS modifier\n(https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4270031)",
+      "parentUuid": "c3590208_23102cce",
+      "revId": "6cec4d2a838409593e7fd61e0e3555f682993a53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

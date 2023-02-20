@@ -267,8 +267,8 @@ static void mtk_vdec_worker(struct work_struct *work)
 		return;
 	}
 
-	mtk_v4l2_debug(3, "[%d] Bitstream VA=%p DMA=%pad Size=%zx vb=%p",
-		       ctx->id, bs_src->va, &bs_src->dma_addr, bs_src->size, vb2_src);
+	mtk_v4l2_err("[%d] Bitstream VA=%p DMA=0x%lx Size=%zx vb=%p",
+		       ctx->id, bs_src->va, (unsigned long)bs_src->dma_addr, bs_src->size, vb2_src);
 	/* Apply request controls. */
 	src_buf_req = vb2_src->req_obj.req;
 	if (src_buf_req)

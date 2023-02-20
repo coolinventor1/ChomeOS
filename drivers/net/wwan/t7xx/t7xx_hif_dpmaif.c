@@ -32,6 +32,44 @@
 #include "t7xx_pci.h"
 #include "t7xx_pcie_mac.h"
 #include "t7xx_state_monitor.h"
+#define dpmaif_read32(a)  readl((void __iomem *)(a))
+
+void t7xx_dump_device_register(struct dpmaif_hw_info *hw_info, unsigned long start_addr, int len,
+			       const char* caller)
+{
+         unsigned char line_data[128] = {0};
+         int b4_fix_num = (len + 4) / 4;
+         int b16_fix_num = b4_fix_num / 4;
+         int b16_tail_num = b4_fix_num % 4;
+         unsigned long base_addr = 0;
+         int i = 0;
+
+         if ((len <= 0) || (!hw_info)) {
+                  pr_err("mtk_t7xx: the dump len err!");
+                  return;
+          }
+          pr_info("mtk_t7xx: [%s] -> [%s] !!!", caller, __func__);
+          pr_info("mtk_t7xx: ===start address:0x%lx, len(32bit):0x%x===", start_addr, len);
+
+         for (i = 0; i < b16_fix_num; i++) {
+                 base_addr = (u64)hw_info->pcie_base + start_addr + i * 16;
+
+                 pr_info( "mtk_t7xx: 0x%04X: %08X %08X %08X %08X\n",
+                         i * 16, dpmaif_read32(base_addr + 0), dpmaif_read32(base_addr + 4),
+                         dpmaif_read32(base_addr + 8), dpmaif_read32(base_addr + 12));
+         }
+
+         if (b16_tail_num) {
+                 base_addr = (u64)hw_info->pcie_base + start_addr + i * 16;
+                 sprintf(line_data, "0x%04X:", i * 16);
+                 for (i = 0; i < b16_tail_num; i++) {
+                         sprintf((line_data + 7 + i * 9), " %08X", dpmaif_read32(base_addr + i * 4));
+                 }
+
+                 pr_info("mtk_t7xx: %s\n", line_data);
+         }
+}
+
 
 unsigned int t7xx_ring_buf_get_next_wr_idx(unsigned int buf_len, unsigned int buf_idx)
 {
@@ -137,6 +175,8 @@ static void t7xx_dpmaif_irq_cb(struct dpmaif_isr_para *isr_para)
 		default:
 			dev_err_ratelimited(dev, "DL interrupt error: unknown type : %d\n",
 					    intr_status.intr_types[i]);
+			t7xx_dump_device_register(hw_info, BASE_DPMAIF_PD_SRAM_DL,
+						  (BASE_DPMAIF_PD_SRAM_MISC - BASE_DPMAIF_PD_SRAM_DL), __func__);
 		}
 	}
 }

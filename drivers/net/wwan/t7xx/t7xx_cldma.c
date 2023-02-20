@@ -148,7 +148,6 @@ unsigned int t7xx_cldma_hw_queue_status(struct t7xx_cldma_hw *hw_info, unsigned 
 void t7xx_cldma_hw_tx_done(struct t7xx_cldma_hw *hw_info, unsigned int bitmask)
 {
 	unsigned int ch_id;
-
 	ch_id = ioread32(hw_info->ap_pdn_base + REG_CLDMA_L2TISAR0);
 	ch_id &= bitmask;
 	/* Clear the ch IDs in the TX interrupt status register */

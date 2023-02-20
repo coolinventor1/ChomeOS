@@ -175,5 +175,7 @@ unsigned int t7xx_dpmaif_dl_get_bat_wr_idx(struct dpmaif_hw_info *hw_info, unsig
 unsigned int t7xx_dpmaif_dl_get_frg_rd_idx(struct dpmaif_hw_info *hw_info, unsigned int q_num);
 unsigned int t7xx_dpmaif_dl_dlq_pit_get_wr_idx(struct dpmaif_hw_info *hw_info,
 					       unsigned int dlq_pit_idx);
+void t7xx_dump_device_register(struct dpmaif_hw_info *hw_info, unsigned long start_addr, int len,
+			       const char* caller);
 
 #endif /* __T7XX_DPMAIF_H__ */

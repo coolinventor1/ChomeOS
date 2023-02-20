@@ -818,7 +818,6 @@ static int t7xx_dpmaif_napi_rx_data_collect(struct dpmaif_ctrl *dpmaif_ctrl,
 	struct dpmaif_rx_queue *rxq = &dpmaif_ctrl->rxq[q_num];
 	unsigned int cnt;
 	int ret = 0;
-
 	cnt = t7xx_dpmaifq_poll_pit(rxq);
 
 	if (cnt) {
@@ -1080,7 +1079,7 @@ static void t7xx_dpmaif_bat_release_work(struct work_struct *work)
 
 	/* ALL RXQ use one BAT table, so choose DPF_RX_QNO_DFT */
 	rxq = &dpmaif_ctrl->rxq[DPF_RX_QNO_DFT];
-	if (t7xx_pci_sleep_disable_complete(dpmaif_ctrl->t7xx_dev)) {
+	if (t7xx_pci_sleep_disable_complete(dpmaif_ctrl->t7xx_dev, __func__)) {
 		t7xx_dpmaif_bat_release_and_add(rxq);
 		t7xx_dpmaif_frag_bat_release_and_add(rxq);
 	}

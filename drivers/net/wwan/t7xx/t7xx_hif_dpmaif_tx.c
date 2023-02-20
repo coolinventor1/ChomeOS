@@ -168,7 +168,7 @@ static void t7xx_dpmaif_tx_done(struct work_struct *work)
 
 	/* The device may be in low power state. Disable sleep if needed */
 	t7xx_pci_disable_sleep(dpmaif_ctrl->t7xx_dev);
-	if (t7xx_pci_sleep_disable_complete(dpmaif_ctrl->t7xx_dev)) {
+	if (t7xx_pci_sleep_disable_complete(dpmaif_ctrl->t7xx_dev, __func__)) {
 		hw_info = &dpmaif_ctrl->hw_info;
 		ret = t7xx_dpmaif_tx_release(dpmaif_ctrl, txq->index, txq->drb_size_cnt);
 		if (ret == -EAGAIN ||
@@ -429,7 +429,7 @@ static void t7xx_do_tx_hw_push(struct dpmaif_ctrl *dpmaif_ctrl)
 
 		/* Wait for the PCIe resource to unlock */
 		if (wait_disable_sleep) {
-			if (!t7xx_pci_sleep_disable_complete(dpmaif_ctrl->t7xx_dev))
+			if (!t7xx_pci_sleep_disable_complete(dpmaif_ctrl->t7xx_dev, __func__))
 				return;
 
 			wait_disable_sleep = false;

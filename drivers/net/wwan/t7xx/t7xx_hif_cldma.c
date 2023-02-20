@@ -955,7 +955,7 @@ int t7xx_cldma_send_skb(struct cldma_ctrl *md_ctrl, int qno, struct sk_buff *skb
 			queue->tx_next = list_next_entry_circular(tx_req, gpd_ring, entry);
 			spin_unlock_irqrestore(&queue->ring_lock, flags);
 
-			if (!t7xx_pci_sleep_disable_complete(md_ctrl->t7xx_dev)) {
+			if (!t7xx_pci_sleep_disable_complete(md_ctrl->t7xx_dev, __func__)) {
 				ret = -ETIMEDOUT;
 				break;
 			}
@@ -972,7 +972,7 @@ int t7xx_cldma_send_skb(struct cldma_ctrl *md_ctrl, int qno, struct sk_buff *skb
 		}
 		spin_unlock_irqrestore(&queue->ring_lock, flags);
 
-		if (!t7xx_pci_sleep_disable_complete(md_ctrl->t7xx_dev)) {
+		if (!t7xx_pci_sleep_disable_complete(md_ctrl->t7xx_dev, __func__)) {
 			ret = -ETIMEDOUT;
 			break;
 		}

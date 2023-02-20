@@ -160,6 +160,7 @@ enum t7xx_int {
 /* DPMA definitions */
 
 #define DPMAIF_PD_BASE				0x1022d000
+#define BASE_DPMAIF_PD_SRAM_MISC                (DPMAIF_PD_BASE + 0xe00)
 #define BASE_DPMAIF_UL				DPMAIF_PD_BASE
 #define BASE_DPMAIF_DL				(DPMAIF_PD_BASE + 0x100)
 #define BASE_DPMAIF_AP_MISC			(DPMAIF_PD_BASE + 0x400)

@@ -75,6 +75,8 @@ static int t7xx_dpmaif_init_intr(struct dpmaif_hw_info *hw_info)
 	value |= DPMAIF_DL_INT_Q2APTOP | DPMAIF_DL_INT_Q2TOQ1;
 	iowrite32(value, hw_info->pcie_base + DPMAIF_AO_UL_AP_L1TIMR0);
 	iowrite32(DPMA_HPC_ALL_INT_MASK, hw_info->pcie_base + DPMAIF_HPC_INTR_MASK);
+	t7xx_dump_device_register(hw_info, BASE_DPMAIF_PD_SRAM_DL,
+				  (BASE_DPMAIF_PD_SRAM_MISC - BASE_DPMAIF_PD_SRAM_DL), __func__);
 
 	return 0;
 }
@@ -93,10 +95,13 @@ static void t7xx_dpmaif_mask_ulq_intr(struct dpmaif_hw_info *hw_info, unsigned i
 	ret = ioread32_poll_timeout_atomic(hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMR0,
 					   value, (value & ul_int_que_done) == ul_int_que_done, 0,
 					   DPMAIF_CHECK_TIMEOUT_US);
-	if (ret)
+	if (ret) {
 		dev_err(hw_info->dev,
-			"Could not mask the UL interrupt. DPMAIF_AO_UL_AP_L2TIMR0 is 0x%x\n",
-			value);
+			"Could not mask the UL interrupt. DPMAIF_AO_UL_AP_L2TIMR0 is 0x%x, ul_int_que_done is 0x%x\n",
+			value, ul_int_que_done);
+		t7xx_dump_device_register(hw_info, BASE_DPMAIF_PD_SRAM_DL,
+					  (BASE_DPMAIF_PD_SRAM_MISC - BASE_DPMAIF_PD_SRAM_DL), __func__);
+	}
 }
 
 void t7xx_dpmaif_unmask_ulq_intr(struct dpmaif_hw_info *hw_info, unsigned int q_num)
@@ -113,10 +118,13 @@ void t7xx_dpmaif_unmask_ulq_intr(struct dpmaif_hw_info *hw_info, unsigned int q_
 	ret = ioread32_poll_timeout_atomic(hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMR0,
 					   value, (value & ul_int_que_done) != ul_int_que_done, 0,
 					   DPMAIF_CHECK_TIMEOUT_US);
-	if (ret)
+	if (ret) {
 		dev_err(hw_info->dev,
-			"Could not unmask the UL interrupt. DPMAIF_AO_UL_AP_L2TIMR0 is 0x%x\n",
-			value);
+			"Could not unmask the UL interrupt. DPMAIF_AO_UL_AP_L2TIMR0 is 0x%x, ul_int_que_done is 0x%x\n",
+			value, ul_int_que_done);
+		t7xx_dump_device_register(hw_info, BASE_DPMAIF_PD_SRAM_DL,
+					  (BASE_DPMAIF_PD_SRAM_MISC - BASE_DPMAIF_PD_SRAM_DL), __func__);
+	}
 }
 
 void t7xx_dpmaif_dl_unmask_batcnt_len_err_intr(struct dpmaif_hw_info *hw_info)
@@ -750,7 +758,7 @@ static void t7xx_dpmaif_dl_dlq_pit_init_done(struct dpmaif_hw_info *hw_info,
 					       DPMAIF_CHECK_DELAY_US,
 					       DPMAIF_CHECK_INIT_TIMEOUT_US);
 	if (timeout) {
-		dev_err(hw_info->dev, "Data plane modem DL PIT is not ready\n");
+		dev_err(hw_info->dev, "Data plane modem DL PIT is not ready 0x%x\n",value);
 		return;
 	}
 
@@ -760,7 +768,7 @@ static void t7xx_dpmaif_dl_dlq_pit_init_done(struct dpmaif_hw_info *hw_info,
 					       DPMAIF_CHECK_DELAY_US,
 					       DPMAIF_CHECK_INIT_TIMEOUT_US);
 	if (timeout)
-		dev_err(hw_info->dev, "Data plane modem DL PIT initialization failed\n");
+		dev_err(hw_info->dev, "Data plane modem DL PIT initialization failed 0x%x\n", value);
 }
 
 static void t7xx_dpmaif_config_dlq_pit_hw(struct dpmaif_hw_info *hw_info, unsigned int q_num,
@@ -799,15 +807,18 @@ static void t7xx_dpmaif_dl_all_q_en(struct dpmaif_hw_info *hw_info, bool enable)
 	timeout = ioread32_poll_timeout_atomic(hw_info->pcie_base + DPMAIF_DL_BAT_INIT,
 					       value, !(value & DPMAIF_DL_BAT_INIT_NOT_READY), 0,
 					       DPMAIF_CHECK_TIMEOUT_US);
-	if (timeout)
-		dev_err(hw_info->dev, "Timeout updating BAT setting to HW\n");
+	if (timeout) {
+		dev_err(hw_info->dev, "Timeout updating BAT setting to HW 0x%x\n",value);
+		t7xx_dump_device_register(hw_info, BASE_DPMAIF_PD_SRAM_DL,
+					  (BASE_DPMAIF_PD_SRAM_MISC - BASE_DPMAIF_PD_SRAM_DL), __func__);
+	}
 
 	iowrite32(dl_bat_init, hw_info->pcie_base + DPMAIF_DL_BAT_INIT);
 	timeout = ioread32_poll_timeout_atomic(hw_info->pcie_base + DPMAIF_DL_BAT_INIT,
 					       value, !(value & DPMAIF_DL_BAT_INIT_NOT_READY), 0,
 					       DPMAIF_CHECK_TIMEOUT_US);
 	if (timeout)
-		dev_err(hw_info->dev, "Data plane modem DL BAT is not ready\n");
+		dev_err(hw_info->dev, "Data plane modem DL BAT is not ready 0x%x\n",value);
 }
 
 static int t7xx_dpmaif_config_dlq_hw(struct dpmaif_hw_info *hw_info)
@@ -984,6 +995,8 @@ void t7xx_dpmaif_ul_update_hw_drb_cnt(struct dpmaif_hw_info *hw_info, unsigned i
 					   DPMAIF_CHECK_TIMEOUT_US);
 	if (err) {
 		dev_err(hw_info->dev, "UL add is not ready\n");
+		t7xx_dump_device_register(hw_info, BASE_DPMAIF_PD_SRAM_DL,
+					  (BASE_DPMAIF_PD_SRAM_MISC - BASE_DPMAIF_PD_SRAM_DL), __func__);
 		return;
 	}
 

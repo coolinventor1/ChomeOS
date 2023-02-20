@@ -55,7 +55,7 @@ static void t7xx_remove_rescan(struct work_struct *work)
 
 	if (pdev) {
 		pci_stop_and_remove_bus_device_locked(pdev);
-		pr_debug("start remove and rescan flow\n");
+		pr_info("Device removed\n");
 	}
 
 	do {

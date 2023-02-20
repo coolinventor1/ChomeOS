@@ -182,15 +182,17 @@ int t7xx_pci_pm_entity_unregister(struct t7xx_pci_dev *t7xx_dev, struct md_pm_en
 	return -ENXIO;
 }
 
-int t7xx_pci_sleep_disable_complete(struct t7xx_pci_dev *t7xx_dev)
+int t7xx_pci_sleep_disable_complete(struct t7xx_pci_dev *t7xx_dev, const char *caller)
 {
 	struct device *dev = &t7xx_dev->pdev->dev;
 	int ret;
 
 	ret = wait_for_completion_timeout(&t7xx_dev->sleep_lock_acquire,
 					  msecs_to_jiffies(PM_SLEEP_DIS_TIMEOUT_MS));
-	if (!ret)
-		dev_err_ratelimited(dev, "Resource wait complete timed out\n");
+	if (!ret) {
+		dev_err_ratelimited(dev, "[%s]->[%s] : Resource wait complete timed out\n",
+				    caller, __func__);
+	}
 
 	return ret;
 }
@@ -718,6 +720,7 @@ static int t7xx_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 
 	ret = t7xx_interrupt_init(t7xx_dev);
 	if (ret) {
+		dev_err(&pdev->dev,"Probe failed calling md_exit");
 		t7xx_md_exit(t7xx_dev);
 		goto err_devlink_unregister;
 	}
@@ -728,6 +731,7 @@ static int t7xx_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	if (!t7xx_dev->hp_enable)
 		pci_ignore_hotplug(pdev);
 
+	dev_info(&pdev->dev,"MTK PCIE probe done");
 	return 0;
 
 err_devlink_unregister:

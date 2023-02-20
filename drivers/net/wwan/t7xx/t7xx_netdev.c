@@ -123,7 +123,6 @@ static int t7xx_ccmni_start_xmit(struct sk_buff *skb, struct net_device *dev)
 {
 	struct t7xx_ccmni *ccmni = wwan_netdev_drvpriv(dev);
 	int skb_len = skb->len;
-
 	/* If MTU is changed or there is no headroom, drop the packet */
 	if (skb->len > dev->mtu || skb_headroom(skb) < sizeof(struct ccci_header)) {
 		dev_kfree_skb(skb);

@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e26d9a4_96c0cc0f",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-02-21T06:37:21Z",
+      "side": 1,
+      "message": "If you do the below thing, no need to use of_device_is_compatible.",
+      "revId": "4da01d25b0abfcf83cdb3cb688dcde10e53a1235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1dcfe17_508b15b8",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-02-21T06:37:21Z",
+      "side": 1,
+      "message": "no need.",
+      "revId": "4da01d25b0abfcf83cdb3cb688dcde10e53a1235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d1ae4d_1e1a4a31",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1740,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-02-21T06:37:21Z",
+      "side": 1,
+      "message": "Whether you needn\u0027t to define enc_hw_wq and dec_hw_wq? Looks hw_wq can be used well. In face, you need to separate enc and dec, for the parameter do the same thing. is_jpgdec_multihw and dechw_rdy the same.",
+      "revId": "4da01d25b0abfcf83cdb3cb688dcde10e53a1235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a95cd4_d8a03507",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1743,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-02-21T06:37:21Z",
+      "side": 1,
+      "message": "No need.",
+      "revId": "4da01d25b0abfcf83cdb3cb688dcde10e53a1235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9964b2_fd55808a",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-02-21T06:37:21Z",
+      "side": 1,
+      "message": "EPROBE_DEFER -\u003e EINVAL ?",
+      "revId": "4da01d25b0abfcf83cdb3cb688dcde10e53a1235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603dc9cf_cbbc7609",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_dec_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-02-21T06:37:21Z",
+      "side": 1,
+      "message": "still exist lock issue.",
+      "revId": "4da01d25b0abfcf83cdb3cb688dcde10e53a1235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f91aaf_97073e8e",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_enc_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-02-21T06:37:21Z",
+      "side": 1,
+      "message": "maybe exist lock issue.",
+      "revId": "4da01d25b0abfcf83cdb3cb688dcde10e53a1235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

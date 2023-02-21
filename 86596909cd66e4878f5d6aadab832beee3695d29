@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "055b3425_6a28d227",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:36:58Z",
+      "side": 1,
+      "message": "Sorry you\u0027re right, I mean use `list_for_each_entry` instead of `list_for_each_entry_safe`.",
+      "parentUuid": "dea74661_55a32a8a",
+      "range": {
+        "startLine": 847,
+        "startChar": 1,
+        "endLine": 847,
+        "endChar": 25
+      },
+      "revId": "86596909cd66e4878f5d6aadab832beee3695d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0aad5a12_d0555265",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 6

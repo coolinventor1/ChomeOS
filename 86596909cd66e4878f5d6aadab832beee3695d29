@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5a48e1_1b764799",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Overall looks good to me, thanks!",
+      "revId": "86596909cd66e4878f5d6aadab832beee3695d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ebcc20_8e330dd7",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Looks like we need to free skb in all cases. However, if before executing this line we execute goto or return, skb will not be freed.\n\nMaybe put `free(skb)` just before `return 0` and have the above `return` handlers executes goto to the `free` instead?\nOtherwise just free the skb before every early return.",
+      "revId": "86596909cd66e4878f5d6aadab832beee3695d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e00d40_679bef54",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Probably just use `msft_add_address_filter` if the content of the list is not going to be changed when iterating?",
+      "range": {
+        "startLine": 847,
+        "startChar": 1,
+        "endLine": 847,
+        "endChar": 25
+      },
+      "revId": "86596909cd66e4878f5d6aadab832beee3695d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aad5a12_d0555265",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Let\u0027s use `list_for_each_entry` if the list is not modified when iterating.",
+      "range": {
+        "startLine": 1082,
+        "startChar": 1,
+        "endLine": 1082,
+        "endChar": 25
+      },
+      "revId": "86596909cd66e4878f5d6aadab832beee3695d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

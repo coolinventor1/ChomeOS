@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d0492b_f96027b9",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3581,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b915925_0eecab00",
+      "range": {
+        "startLine": 3581,
+        "startChar": 2,
+        "endLine": 3581,
+        "endChar": 33
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0efa73f8_161cfb62",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Ok, we\u0027ll use bool in the next patch.",
       "parentUuid": "0efa73f8_161cfb62",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 17
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6bf507_33be6725",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd3ba8a3_0553bf81",
       "range": {
         "startLine": 107,
         "startChar": 1,
@@ -190,6 +238,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9424e245_392116bd",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9078ffcc_ad011971",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 5
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe8c7f27_3a2bfcab",
@@ -227,6 +299,30 @@
       "side": 1,
       "message": "Ok,this function requires the caller holds filter_lock.\nWe\u0027ll add this comment above the function and check all use cases of this function again.\nThanks.",
       "parentUuid": "fe8c7f27_3a2bfcab",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 67
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b02394_44d04092",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6355fae6_cefdfb91",
       "range": {
         "startLine": 212,
         "startChar": 0,
@@ -284,6 +380,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8faf20b_15d862e8",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2f60d33_3b6ef151",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 73
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84ab9131_85e52906",
@@ -321,6 +441,30 @@
       "side": 1,
       "message": "Ok,it\u0027s a good idea.\nWe\u0027ll change the code according to your suggestion.\nThanks.",
       "parentUuid": "84ab9131_85e52906",
+      "range": {
+        "startLine": 327,
+        "startChar": 8,
+        "endLine": 327,
+        "endChar": 22
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d37f12b_5115a805",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "203bc81b_1fef2c69",
       "range": {
         "startLine": 327,
         "startChar": 8,
@@ -449,6 +593,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74963c32_7a150cc9",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e2eacf_5ac36235",
+      "range": {
+        "startLine": 627,
+        "startChar": 10,
+        "endLine": 627,
+        "endChar": 37
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a7a373_9ba16b1e",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5bbda83_b05e4efd",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 59
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89fdc2bf_28ebe591",
@@ -480,6 +672,24 @@
       "side": 1,
       "message": "Ok, we\u0027ll add a comment for chip_id here.",
       "parentUuid": "89fdc2bf_28ebe591",
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124d3b88_abc326c1",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b99fffb_bc1edd87",
       "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -519,6 +729,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04bb6ef5_dca311ec",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "468a9ebb_368bed8f",
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75ee379f_f072de28",
@@ -554,6 +782,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ae4b02_fac8afdd",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8ba149d_30e55523",
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2152552a_5cd5f956",
@@ -585,6 +831,24 @@
       "side": 1,
       "message": "Ok, we\u0027ll change the code according to your suggestion.\nWe\u0027ll also release filter_lock before calling this function in msft_monitor_device_evt().\nBecause we need filter_lock to protect the msft_find_address_data() here.",
       "parentUuid": "2152552a_5cd5f956",
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d945da13_3886348d",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d094309e_4dd4f883",
       "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -626,6 +890,30 @@
       "side": 1,
       "message": "Ok, we\u0027ll use NULL instead of msft_manipulate_addr_filter_complete.\nAs you suggested before, we can free skb once the command is complete in msft_cancel_address_filter_sync().",
       "parentUuid": "67a08157_f9b9b040",
+      "range": {
+        "startLine": 979,
+        "startChar": 5,
+        "endLine": 979,
+        "endChar": 41
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4901fd_40828d95",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done by not using skb",
+      "parentUuid": "248f3658_aca5b6ea",
       "range": {
         "startLine": 979,
         "startChar": 5,
@@ -683,6 +971,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "225a1ef2_1a8cfcfa",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3ee9c6c_73f2276d",
+      "range": {
+        "startLine": 1037,
+        "startChar": 5,
+        "endLine": 1037,
+        "endChar": 41
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9ed3452_12964b9a",
@@ -720,6 +1032,30 @@
       "side": 1,
       "message": "Yes, you\u0027re right.\nWe\u0027ll add another address monitor as long as the pattern_handle is different.",
       "parentUuid": "c9ed3452_12964b9a",
+      "range": {
+        "startLine": 1080,
+        "startChar": 27,
+        "endLine": 1080,
+        "endChar": 41
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34d75bd_d01a0016",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e83f86c_1783f166",
       "range": {
         "startLine": 1080,
         "startChar": 27,
@@ -783,6 +1119,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ce5708_ef6e5529",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2adfb180_b7caa9e8",
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c4eaf2e_d5f5661d",
@@ -820,6 +1174,30 @@
       "side": 1,
       "message": "Ok, we\u0027ll rename this function",
       "parentUuid": "2c4eaf2e_d5f5661d",
+      "range": {
+        "startLine": 1123,
+        "startChar": 3,
+        "endLine": 1123,
+        "endChar": 34
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3387150_70515cea",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f316201_cccc4f98",
       "range": {
         "startLine": 1123,
         "startChar": 3,
@@ -890,6 +1268,30 @@
       "writtenOn": "2023-02-21T11:18:35Z",
       "side": 1,
       "message": "If msft-\u003eaddr_monitor_assist is false, device lost should be triggered by pattern monitor. So the msft_device_lost() is still put out of if statement.",
+      "parentUuid": "57bf4940_6761578a",
+      "range": {
+        "startLine": 1125,
+        "startChar": 2,
+        "endLine": 1125,
+        "endChar": 18
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ac2fe6_1f9c4d64",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-02-21T11:21:22Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "57bf4940_6761578a",
       "range": {
         "startLine": 1125,

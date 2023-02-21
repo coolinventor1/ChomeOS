@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2f80224_0e10c15a",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-21T11:32:55Z",
+      "side": 1,
+      "message": "We\u0027ll fix this issue in the next patch. Thanks.",
+      "parentUuid": "77ebcc20_8e330dd7",
+      "revId": "86596909cd66e4878f5d6aadab832beee3695d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13e00d40_679bef54",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 6
@@ -60,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dea74661_55a32a8a",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-21T11:32:55Z",
+      "side": 1,
+      "message": "Ok, do you mean using list_for_each_entry() instead for iterating ?",
+      "parentUuid": "13e00d40_679bef54",
+      "range": {
+        "startLine": 847,
+        "startChar": 1,
+        "endLine": 847,
+        "endChar": 25
+      },
+      "revId": "86596909cd66e4878f5d6aadab832beee3695d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0aad5a12_d0555265",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 6
@@ -71,6 +113,30 @@
       "writtenOn": "2023-02-21T11:21:22Z",
       "side": 1,
       "message": "Let\u0027s use `list_for_each_entry` if the list is not modified when iterating.",
+      "range": {
+        "startLine": 1082,
+        "startChar": 1,
+        "endLine": 1082,
+        "endChar": 25
+      },
+      "revId": "86596909cd66e4878f5d6aadab832beee3695d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57ea2c3d_060a767d",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-21T11:32:55Z",
+      "side": 1,
+      "message": "Ok, we\u0027ll change the code in the next patch.",
+      "parentUuid": "0aad5a12_d0555265",
       "range": {
         "startLine": 1082,
         "startChar": 1,

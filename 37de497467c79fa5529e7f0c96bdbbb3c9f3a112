@@ -875,6 +875,30 @@
       },
       "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebfd3a2a_3444013b",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1376213
+      },
+      "writtenOn": "2023-02-21T11:18:35Z",
+      "side": 1,
+      "message": "If msft-\u003eaddr_monitor_assist is false, device lost should be triggered by pattern monitor. So the msft_device_lost() is still put out of if statement.",
+      "parentUuid": "57bf4940_6761578a",
+      "range": {
+        "startLine": 1125,
+        "startChar": 2,
+        "endLine": 1125,
+        "endChar": 18
+      },
+      "revId": "37de497467c79fa5529e7f0c96bdbbb3c9f3a112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -356,6 +356,7 @@ int request_cpd_fw(const struct firmware **firmware_p, const char *name,
 }
 EXPORT_SYMBOL(request_cpd_fw);
 
+#define IPU_FW_AUTH_RETRY		2
 static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 {
 	struct ipu_device *isp;
@@ -369,6 +370,7 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	u32 is_es;
 	int rval;
 	u32 val;
+	u32 retry = IPU_FW_AUTH_RETRY;
 
 	if (!fwnode || fwnode_property_read_u32(fwnode, "is_es", &is_es))
 		is_es = 0;
@@ -565,6 +567,33 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	}
 
 	rval = ipu_buttress_authenticate(isp);
+	if (rval)
+		dev_warn(&isp->pdev->dev, "1st FW authentication failed(%d)\n",
+			 rval);
+
+	while (retry-- && rval) {
+		rval = ipu_buttress_reset_authentication(isp);
+		if (rval) {
+			dev_err(&isp->pdev->dev,
+				"Failed to reset authentication!\n");
+			goto out_ipu_bus_del_devices;
+		}
+
+		rval = ipu_buttress_ipc_reset(isp, &isp->buttress.cse);
+		if (rval) {
+			dev_err(&isp->pdev->dev, "IPC reset failed!\n");
+			goto out_ipu_bus_del_devices;
+		}
+
+		rval = ipu_buttress_authenticate(isp);
+		if (rval) {
+			dev_err(&isp->pdev->dev,
+				"FW authentication retry %d failed(%d)\n",
+				retry, rval);
+			continue;
+		}
+	}
+
 	if (rval) {
 		dev_err(&isp->pdev->dev, "FW authentication failed(%d)\n",
 			rval);

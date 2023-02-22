@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3865ac_5dc90aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-02-22T07:05:03Z",
+      "side": 1,
+      "message": "patches are landed using merge CL : https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4241748 .",
+      "revId": "3dceb8d7f74fb96661df80aad23fc4ee46e55348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

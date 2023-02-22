@@ -51,6 +51,24 @@
       "parentUuid": "3b3f5ff7_f0c35a23",
       "revId": "74c38366f0262ebdf123a81294dedf273effbae0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfbe914e_775e9fa1",
+        "filename": "drivers/nvmem/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-22T15:33:59Z",
+      "side": 0,
+      "message": "The change to device_reegister was undone with upstream commit ab3428cfd9aa (\"nvmem: core: fix registration vs use race\", so this looks wrong.",
+      "parentUuid": "ff13a3f9_c47842eb",
+      "revId": "74c38366f0262ebdf123a81294dedf273effbae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -61,6 +61,12 @@
 		kaslr-seed = <0 0>;
 	};
 
+	dmic-codec {
+		compatible = "dmic-codec";
+		num-channels = <2>;
+		wakeup-delay-ms = <50>;
+	};
+
 	dx_pp3300: regulator3 {
 		compatible = "regulator-fixed";
 		regulator-name = "dx_pp3300";

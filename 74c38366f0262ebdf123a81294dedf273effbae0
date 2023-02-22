@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93abfdc9_83bf6009",
+        "filename": "drivers/nvmem/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-02-22T15:16:44Z",
+      "side": 0,
+      "message": "Commit 2dcb474af1d5d06c1e343a0d7248219bb87a08b7 has moved it to line 863",
+      "revId": "74c38366f0262ebdf123a81294dedf273effbae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3f5ff7_f0c35a23",
+        "filename": "drivers/nvmem/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-02-22T15:16:44Z",
+      "side": 0,
+      "message": "See commit f60442ddc40c21a99720ee990d5924 in linux upstream. Pairs with `device_unregister` at line 896 same file.",
+      "revId": "74c38366f0262ebdf123a81294dedf273effbae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

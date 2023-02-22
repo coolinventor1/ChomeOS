@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8385ab6_f7c7847c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-22T15:41:19Z",
+      "side": 1,
+      "message": "Never mind, I see that was fixed in patchset 3",
+      "revId": "20d7c5d7973fa28d15296ea9033290488434ea05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

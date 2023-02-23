@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba402db_54d56282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2023-02-23T22:45:43Z",
+      "side": 1,
+      "message": "Running CQ to have images built instead of locally building them all.",
+      "revId": "4e5fc6a200cd0e217ee78cb8f28ca323f618962e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

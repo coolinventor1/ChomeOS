@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1c0073_fc9bc083",
+        "filename": "drivers/media/platform/camx/cam_icp/cam_icp_context.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-02-23T09:19:27Z",
+      "side": 1,
+      "message": "rc is over written.",
+      "revId": "eecbc65ff8724aa9b18e7f27427e33285cc40df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7950f5b4_fefc487f",
+        "filename": "drivers/media/platform/camx/cam_icp/cam_icp_context.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-02-23T09:19:27Z",
+      "side": 1,
+      "message": "rc is over written.",
+      "revId": "eecbc65ff8724aa9b18e7f27427e33285cc40df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

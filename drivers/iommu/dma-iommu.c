@@ -619,7 +619,11 @@ static struct page **__iommu_dma_alloc_noncontiguous(struct device *dev,
 			arch_dma_prep_coherent(sg_page(sg), sg->length);
 	}
 
+<<<<<<< HEAD   (244eee UPSTREAM: net: ipa: generic command param fix)
 	if (iommu_map_sg_atomic(domain, iova, sgt->sgl, sgt->orig_nents, ioprot)
+=======
+	if (iommu_map_sg_atomic(domain, iova, sgt.sgl, sgt.orig_nents, ioprot)
+>>>>>>> BRANCH (64121e Linux 5.4.232)
 			< size)
 		goto out_free_sg;
 

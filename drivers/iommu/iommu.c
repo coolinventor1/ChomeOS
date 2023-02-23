@@ -2190,6 +2190,7 @@ out_set_count:
 	return pgsize;
 }
 
+<<<<<<< HEAD   (244eee UPSTREAM: net: ipa: generic command param fix)
 static int __iommu_map_pages(struct iommu_domain *domain, unsigned long iova,
 			     phys_addr_t paddr, size_t size, int prot,
 			     gfp_t gfp, size_t *mapped)
@@ -2216,6 +2217,10 @@ static int __iommu_map_pages(struct iommu_domain *domain, unsigned long iova,
 
 static int __iommu_map(struct iommu_domain *domain, unsigned long iova,
 		       phys_addr_t paddr, size_t size, int prot, gfp_t gfp)
+=======
+int __iommu_map(struct iommu_domain *domain, unsigned long iova,
+	      phys_addr_t paddr, size_t size, int prot, gfp_t gfp)
+>>>>>>> BRANCH (64121e Linux 5.4.232)
 {
 	const struct iommu_ops *ops = domain->ops;
 	unsigned long orig_iova = iova;
@@ -2250,6 +2255,7 @@ static int __iommu_map(struct iommu_domain *domain, unsigned long iova,
 	while (size) {
 		size_t mapped = 0;
 
+<<<<<<< HEAD   (244eee UPSTREAM: net: ipa: generic command param fix)
 		ret = __iommu_map_pages(domain, iova, paddr, size, prot, gfp,
 					&mapped);
 		/*
@@ -2257,6 +2263,11 @@ static int __iommu_map(struct iommu_domain *domain, unsigned long iova,
 		 * so we should account for those so they can be unmapped.
 		 */
 		size -= mapped;
+=======
+		pr_debug("mapping: iova 0x%lx pa %pa pgsize 0x%zx\n",
+			 iova, &paddr, pgsize);
+		ret = ops->map(domain, iova, paddr, pgsize, prot, gfp);
+>>>>>>> BRANCH (64121e Linux 5.4.232)
 
 		if (ret)
 			break;
@@ -2274,6 +2285,7 @@ static int __iommu_map(struct iommu_domain *domain, unsigned long iova,
 	return ret;
 }
 
+<<<<<<< HEAD   (244eee UPSTREAM: net: ipa: generic command param fix)
 static int _iommu_map(struct iommu_domain *domain, unsigned long iova,
 		      phys_addr_t paddr, size_t size, int prot, gfp_t gfp)
 {
@@ -2292,12 +2304,20 @@ int iommu_map(struct iommu_domain *domain, unsigned long iova,
 {
 	might_sleep();
 	return _iommu_map(domain, iova, paddr, size, prot, GFP_KERNEL);
+=======
+int iommu_map(struct iommu_domain *domain, unsigned long iova,
+	      phys_addr_t paddr, size_t size, int prot)
+{
+	might_sleep();
+	return __iommu_map(domain, iova, paddr, size, prot, GFP_KERNEL);
+>>>>>>> BRANCH (64121e Linux 5.4.232)
 }
 EXPORT_SYMBOL_GPL(iommu_map);
 
 int iommu_map_atomic(struct iommu_domain *domain, unsigned long iova,
 	      phys_addr_t paddr, size_t size, int prot)
 {
+<<<<<<< HEAD   (244eee UPSTREAM: net: ipa: generic command param fix)
 	return _iommu_map(domain, iova, paddr, size, prot, GFP_ATOMIC);
 }
 EXPORT_SYMBOL_GPL(iommu_map_atomic);
@@ -2314,6 +2334,11 @@ static size_t __iommu_unmap_pages(struct iommu_domain *domain,
 	       ops->unmap_pages(domain, iova, pgsize, count, iotlb_gather) :
 	       ops->unmap(domain, iova, pgsize, iotlb_gather);
 }
+=======
+	return __iommu_map(domain, iova, paddr, size, prot, GFP_ATOMIC);
+}
+EXPORT_SYMBOL_GPL(iommu_map_atomic);
+>>>>>>> BRANCH (64121e Linux 5.4.232)
 
 static size_t __iommu_unmap(struct iommu_domain *domain,
 			    unsigned long iova, size_t size,
@@ -2391,9 +2416,15 @@ size_t iommu_unmap_fast(struct iommu_domain *domain,
 }
 EXPORT_SYMBOL_GPL(iommu_unmap_fast);
 
+<<<<<<< HEAD   (244eee UPSTREAM: net: ipa: generic command param fix)
 static size_t __iommu_map_sg(struct iommu_domain *domain, unsigned long iova,
 			     struct scatterlist *sg, unsigned int nents, int prot,
 			     gfp_t gfp)
+=======
+size_t __iommu_map_sg(struct iommu_domain *domain, unsigned long iova,
+		    struct scatterlist *sg, unsigned int nents, int prot,
+		    gfp_t gfp)
+>>>>>>> BRANCH (64121e Linux 5.4.232)
 {
 	const struct iommu_ops *ops = domain->ops;
 	size_t len = 0, mapped = 0;

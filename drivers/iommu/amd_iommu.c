@@ -2599,7 +2599,13 @@ static int amd_iommu_map(struct iommu_domain *dom, unsigned long iova,
 	if (iommu_prot & IOMMU_WRITE)
 		prot |= IOMMU_PROT_IW;
 
+<<<<<<< HEAD   (244eee UPSTREAM: net: ipa: generic command param fix)
 	ret = iommu_map_page(domain, iova, paddr, page_size, prot, gfp);
+=======
+	mutex_lock(&domain->api_lock);
+	ret = iommu_map_page(domain, iova, paddr, page_size, prot, gfp);
+	mutex_unlock(&domain->api_lock);
+>>>>>>> BRANCH (64121e Linux 5.4.232)
 
 	domain_flush_np_cache(domain, iova, page_size);
 

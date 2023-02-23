@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ea30e8_a4557ee8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-02-23T11:22:20Z",
+      "side": 1,
+      "message": "Add CL:4285362 to enable SCP_VREQ_VAO pin.",
+      "revId": "c6645900f895ecf24e1634fbe2751a7c8b11d560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

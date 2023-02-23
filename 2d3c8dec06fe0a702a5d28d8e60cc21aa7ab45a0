@@ -70,6 +70,60 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e4b7e7_fc33eb5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-23T09:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eda0949d_3e60d417",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5be9bb_e19b00d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-23T09:40:39Z",
+      "side": 1,
+      "message": "Once issues in b/267641212 are clarified, this can try to submit upstream.",
+      "parentUuid": "fea321da_141a9e0c",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5849f8d7_d29f78d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-23T09:40:39Z",
+      "side": 1,
+      "message": "(1) The original quirk has been removed.\nWe use the chip ID to check in msft_address_monitor_assist_realtek() and the \"if statement hdev-\u003emanufacturer \u003d\u003d 0x005d\". \nLet the affect only on the RTK controller.\n\n(2) The SW workaround can mitigate this A,B,C issue, and the fw also need updating.",
+      "parentUuid": "9f99c88f_bf3fd8bb",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca12dc31_21a08a05",

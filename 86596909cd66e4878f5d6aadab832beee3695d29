@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89bd6e50_e92b7111",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-23T09:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2f80224_0e10c15a",
+      "revId": "86596909cd66e4878f5d6aadab832beee3695d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13e00d40_679bef54",
@@ -124,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2081a200_edb7f59c",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-23T09:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "055b3425_6a28d227",
+      "range": {
+        "startLine": 847,
+        "startChar": 1,
+        "endLine": 847,
+        "endChar": 25
+      },
+      "revId": "86596909cd66e4878f5d6aadab832beee3695d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aad5a12_d0555265",
@@ -161,6 +203,30 @@
       "side": 1,
       "message": "Ok, we\u0027ll change the code in the next patch.",
       "parentUuid": "0aad5a12_d0555265",
+      "range": {
+        "startLine": 1082,
+        "startChar": 1,
+        "endLine": 1082,
+        "endChar": 25
+      },
+      "revId": "86596909cd66e4878f5d6aadab832beee3695d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d365e01_1f9ce876",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-23T09:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57ea2c3d_060a767d",
       "range": {
         "startLine": 1082,
         "startChar": 1,

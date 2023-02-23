@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0950b997_79852495",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-02-23T10:41:45Z",
+      "side": 1,
+      "message": "Replenish (2): FW can find device A,B,C by pattern filter, and SW can add new address filter for tracking each device, so three devices can be reported to host. SW and FW need updating.",
+      "parentUuid": "5849f8d7_d29f78d3",
+      "revId": "2d3c8dec06fe0a702a5d28d8e60cc21aa7ab45a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca12dc31_21a08a05",

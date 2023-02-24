@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a923b6_8dd27e77",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1547312
+      },
+      "writtenOn": "2023-02-24T02:10:57Z",
+      "side": 1,
+      "message": "this code should move to line 1287 @yong.wu",
+      "range": {
+        "startLine": 1306,
+        "startChar": 0,
+        "endLine": 1313,
+        "endChar": 0
+      },
+      "revId": "823e75af4d8195512405a5c9c3c650b91d438cf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

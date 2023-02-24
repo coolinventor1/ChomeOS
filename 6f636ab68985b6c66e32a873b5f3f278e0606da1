@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79197f07_f61c3423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-02-24T09:16:38Z",
+      "side": 1,
+      "message": "I\u0027m not sure but do you need other upstream patches in the relation chain of https://crrev.com/c/4025448?",
+      "revId": "6f636ab68985b6c66e32a873b5f3f278e0606da1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

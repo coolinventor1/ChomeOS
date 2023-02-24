@@ -5589,22 +5589,31 @@ void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node
 
 	if (!cam->streaming_ctx) {
 		struct v4l2_subdev *sd;
-
 		v4l2_device_for_each_subdev(sd, &cam->v4l2_dev) {
 			if (sd->entity.function == MEDIA_ENT_F_VID_IF_BRIDGE) {
 				int ret;
-
 				ret = v4l2_subdev_call(sd, video, s_stream, 0);
 				if (ret)
-					dev_info(cam->dev,
+					dev_err(cam->dev,
 						"failed to streamoff %s:%d\n",
 						sd->name, ret);
-				sd->entity.pipe->streaming_count = 0;
-				sd->entity.pipe = NULL;
+
+				if(!sd->entity.pipe) {
+					dev_err(cam->dev, "%s() entity.pipe is empty for vid IF bridge\n", __func__);
+				}
+				else {
+					sd->entity.pipe->streaming_count = 0;
+					sd->entity.pipe = NULL;
+				}
 			} else if (sd->entity.function ==
 						MEDIA_ENT_F_CAM_SENSOR) {
-				sd->entity.pipe->streaming_count = 0;
-				sd->entity.pipe = NULL;
+				if(!sd->entity.pipe) {
+					dev_err(cam->dev, "%s() entity.pipe is empty for sensor\n", __func__);
+				}
+				else {
+					sd->entity.pipe->streaming_count = 0;
+					sd->entity.pipe = NULL;
+				}
 			}
 		}
 	}

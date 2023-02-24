@@ -3053,12 +3053,24 @@ int mtk_cam_raw_select(struct mtk_cam_ctx *ctx,
 
 static int mtk_raw_sd_s_stream(struct v4l2_subdev *sd, int enable)
 {
-	struct mtk_raw_pipeline *pipe =
-		container_of(sd, struct mtk_raw_pipeline, subdev);
-	struct mtk_raw *raw = pipe->raw;
-	struct mtk_cam_device *cam = dev_get_drvdata(raw->cam_dev);
-	struct mtk_cam_ctx *ctx = mtk_cam_find_ctx(cam, &sd->entity);
+	struct mtk_raw_pipeline *pipe;
+	struct mtk_raw *raw;
+	struct mtk_cam_device *cam;
+	struct mtk_cam_ctx *ctx;
 	unsigned int i;
+
+	pipe = container_of(sd, struct mtk_raw_pipeline, subdev);
+	if(!pipe)
+	{
+		return -1;
+	}
+	raw = pipe->raw;
+	if(!raw)
+	{
+		return -1;
+	}
+	cam = dev_get_drvdata(raw->cam_dev);
+	ctx = mtk_cam_find_ctx(cam, &sd->entity);
 
 	if (WARN_ON(!ctx))
 		return -EINVAL;

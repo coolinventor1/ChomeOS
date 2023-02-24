@@ -4138,6 +4138,9 @@ static void isp_composer_handler(void *data, unsigned int len, void *priv)
 
 	ipi_msg = (struct mtkcam_ipi_event *)data;
 
+dev_err(dev, "%s: cmd_id = %d(ack = %d), ack_cmd_id = %d(frame = %d)",
+                 __func__, ipi_msg->cmd_id, CAM_CMD_ACK, ipi_msg->ack_data.ack_cmd_id, CAM_CMD_FRAME);
+
 	if (len < offsetofend(struct mtkcam_ipi_event, ack_data)) {
 		dev_dbg(dev, "wrong IPI len:%d\n", len);
 		return;
@@ -4699,6 +4702,15 @@ int isp_composer_create_session(struct mtk_cam_ctx *ctx)
 	struct mtkcam_ipi_session_cookie *session = &event.cookie;
 	struct mtkcam_ipi_session_param	*session_data = &event.session_data;
 
+
+    dev_info(cam->dev, "%s(): size of mtkcam_ipi_event = %ld, mtkcam_ipi_session_param = %ld\n", __func__, sizeof(struct mtkcam_ipi_event), sizeof(struct mtkcam_ipi_session_param));
+    dev_info(cam->dev, "IPI send size mtkcam_ipi_sw_buffer = %ld\n", sizeof(struct mtkcam_ipi_sw_buffer));
+	dev_info(cam->dev, "IPI send working_buf_iova = 0x%llx, size = 0x%x\n", ctx->buf_pool.working_buf_iova, ctx->buf_pool.working_buf_size);
+	dev_info(cam->dev, "IPI send msg_buf_scp_addr = 0x%llx, size = 0x%x\n", ctx->buf_pool.msg_buf_scp_addr, ctx->buf_pool.msg_buf_size);
+	dev_info(cam->dev, "IPI send raw_workbuf_size = 0x%llx, size = 0x%x\n", ctx->buf_pool.raw_workbuf_scp_addr, ctx->buf_pool.raw_workbuf_size);
+	dev_info(cam->dev, "IPI send priv_workbuf_scp_addr = 0x%llx, size = 0x%x\n", ctx->buf_pool.priv_workbuf_scp_addr, ctx->buf_pool.priv_workbuf_size);
+	dev_info(cam->dev, "IPI send session_buf_scp_addr = 0x%llx, size = 0x%x\n", ctx->buf_pool.session_buf_scp_addr, ctx->buf_pool.session_buf_size);
+
 	memset(&event, 0, sizeof(event));
 	event.cmd_id = CAM_CMD_CREATE_SESSION;
 	session->session_id = ctx->stream_id;
@@ -4716,6 +4728,7 @@ int isp_composer_create_session(struct mtk_cam_ctx *ctx)
 
 	scp_ipi_send(cam->scp, SCP_IPI_ISP_CMD, &event,
 		     sizeof(event), MTK_CAM_IPI_SEND_TIMEOUT);
+
 	dev_dbg(cam->dev,
 		"%s: IPI send id: %d, cq_buf(scp addr:%x,sz:%d, msg_buf(scp addr:%x,sz%d)\n",
 		__func__, event.cmd_id, session_data->workbuf.scp_addr,
@@ -5527,10 +5540,44 @@ fail_shutdown:
 
 void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node)
 {
+#if 0
 	struct mtk_cam_device *cam = ctx->cam;
 	struct media_entity *entity = &node->vdev.entity;
 	struct device *dev;
 	unsigned int i, j;
+#else
+	struct mtk_cam_device *cam = NULL;
+	struct media_entity *entity = NULL;
+	struct device *dev;
+	unsigned int i, j;
+
+    if(ctx == NULL)
+    {
+        dev_err(cam->dev, "%s(%d)ctx is empty\n", __func__, __LINE__);
+        return;
+    }
+
+    if(node == NULL)
+    {
+        dev_err(cam->dev, "%s(%d)node is empty\n", __func__, __LINE__);
+        return;
+    }
+
+    cam = ctx->cam;
+
+    if(cam == NULL)
+    {
+        dev_err(cam->dev, "%s(%d)cam is empty\n", __func__, __LINE__);
+        return;
+    }
+
+    entity = &node->vdev.entity;
+    if(entity == NULL)
+    {
+        dev_err(cam->dev, "%s(%d)entity is empty\n", __func__, __LINE__);
+        return;
+    }
+#endif
 
 	if (node->uid.pipe_id >= MTKCAM_SUBDEV_CAMSV_START &&
 		node->uid.pipe_id < MTKCAM_SUBDEV_CAMSV_END) {
@@ -5590,21 +5637,64 @@ void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node
 	if (!cam->streaming_ctx) {
 		struct v4l2_subdev *sd;
 
+        dev_info(cam->dev, "%s(%d) check subdev for dev = %s\n", __func__, __LINE__, cam->v4l2_dev.name);
 		v4l2_device_for_each_subdev(sd, &cam->v4l2_dev) {
+			if(!sd)
+			{
+				dev_info(cam->dev, "%s(%d) sd is empty for dev name = %s\n", __func__, __LINE__, cam->v4l2_dev.name);
+				return;
+			}
+			dev_info(cam->dev, "%s(%d) sd name = %s\n", __func__, __LINE__, sd->name);
 			if (sd->entity.function == MEDIA_ENT_F_VID_IF_BRIDGE) {
 				int ret;
+
+
+#if 1
+                struct mtk_raw_pipeline *pipe;
+                struct mtk_raw *raw;
+                pipe = container_of(sd, struct mtk_raw_pipeline, subdev);
+                if(!pipe) {
+                    dev_err(cam->dev, "%s(%d), pipe is empty for sd name = %s, for dev name = %s\n", __func__, __LINE__, sd->name, cam->v4l2_dev.name);
+                }
+                else {
+                    raw = pipe->raw;
+                    if(!raw) {
+                        dev_err(cam->dev, "%s(%d), raw is empty for sd name = %s, for dev name = %s\n", __func__, __LINE__, sd->name, cam->v4l2_dev.name);
+                    }
+                }
+#endif
 
 				ret = v4l2_subdev_call(sd, video, s_stream, 0);
 				if (ret)
 					dev_info(cam->dev,
 						"failed to streamoff %s:%d\n",
 						sd->name, ret);
+#if 0
 				sd->entity.pipe->streaming_count = 0;
 				sd->entity.pipe = NULL;
+#else
+				if(!sd->entity.pipe) {
+					dev_err(cam->dev, "%s(%d) sd->entity.pipe is empty\n", __func__, __LINE__);
+				}
+				else {
+					sd->entity.pipe->streaming_count = 0;
+					sd->entity.pipe = NULL;
+				}
+#endif
 			} else if (sd->entity.function ==
 						MEDIA_ENT_F_CAM_SENSOR) {
+#if 0
 				sd->entity.pipe->streaming_count = 0;
 				sd->entity.pipe = NULL;
+#else
+				if(!sd->entity.pipe) {
+					dev_err(cam->dev, "%s(%d) sd->entity.pipe is empty\n", __func__, __LINE__);
+				}
+				else {
+					sd->entity.pipe->streaming_count = 0;
+					sd->entity.pipe = NULL;
+				}
+#endif
 			}
 		}
 	}

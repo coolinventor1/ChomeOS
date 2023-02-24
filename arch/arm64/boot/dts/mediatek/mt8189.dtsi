@@ -933,6 +933,7 @@
 			reset-names = "usbrst0";
 			mediatek,syscon-wakeup = <&pericfg_ao_clk 0x214 110>;
 			wakeup-source;
+			mediatek,phy-regs = <0x11e80000>;
 			status = "disabled";
 		};
 
@@ -959,6 +960,7 @@
 			#size-cells = <0>;
 			mediatek,syscon-wakeup = <&pericfg_ao_clk 0x21c 110>;
 			wakeup-source;
+			mediatek,phy-regs = <0x11e90000>;
 			status = "disabled";
 		};
 
@@ -985,6 +987,7 @@
 			#size-cells = <0>;
 			mediatek,syscon-wakeup = <&pericfg_ao_clk 0x27c 110>;
 			wakeup-source;
+			mediatek,phy-regs = <0x11ef0000>;
 			status = "disabled";
 		};
 
@@ -1012,6 +1015,7 @@
 			#size-cells = <0>;
 			mediatek,syscon-wakeup = <&pericfg_ao_clk 0x284 110>;
 			wakeup-source;
+			mediatek,phy-regs = <0x11b00000>;
 			status = "disabled";
 		};
 
@@ -1037,6 +1041,7 @@
 			#size-cells = <0>;
 			mediatek,syscon-wakeup = <&pericfg_ao_clk 0x28c 110>;
 			wakeup-source;
+			mediatek,phy-regs = <0x11b10000>;
 			status = "disabled";
 		};
 

@@ -370,3 +370,31 @@ void snd_sof_complete(struct device *dev)
 	sdev->system_suspend_target = SOF_SUSPEND_NONE;
 }
 EXPORT_SYMBOL(snd_sof_complete);
+
+int snd_sof_send_pm_clk_req_ipc(struct snd_sof_dev *sdev, u32 clk_id, bool enable)
+{
+	struct sof_ipc_pm_clk_req pm_clk_req;
+	struct sof_ipc_reply reply;
+	int ret;
+
+	memset(&pm_clk_req, 0, sizeof(pm_clk_req));
+
+	/* set IPC DAI clock control */
+	pm_clk_req.hdr.size = sizeof(pm_clk_req);
+	pm_clk_req.hdr.cmd = SOF_IPC_GLB_PM_MSG | SOF_IPC_PM_CLK_REQ;
+
+	pm_clk_req.clk_id = clk_id;
+	pm_clk_req.clk_en = enable ? 1 : 0;
+
+	/* send IPC to the DSP */
+	ret = sof_ipc_tx_message(sdev->ipc, pm_clk_req.hdr.cmd, &pm_clk_req,
+				 pm_clk_req.hdr.size, &reply, sizeof(reply));
+	if (ret < 0) {
+		dev_err(sdev->dev, "failed to request clock %s, clk_id 0x%x\n",
+			enable ? "enabled" : "disabled", clk_id);
+		return ret;
+	}
+
+	return 0;
+}
+EXPORT_SYMBOL(snd_sof_send_pm_clk_req_ipc);

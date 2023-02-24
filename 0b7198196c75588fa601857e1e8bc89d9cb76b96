@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4100e18e_5681deea",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-02-24T12:33:41Z",
+      "side": 1,
+      "message": "Have you tried to reorder the functions to avoid this declaration?",
+      "revId": "0b7198196c75588fa601857e1e8bc89d9cb76b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7045d4c_b656cd61",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-02-24T12:33:41Z",
+      "side": 1,
+      "message": "Do we need this function? Maybe we could just add the extra functionality to\ncam_mem_util_unmap()",
+      "revId": "0b7198196c75588fa601857e1e8bc89d9cb76b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfb6cba_0f4ee942",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-02-24T12:33:41Z",
+      "side": 1,
+      "message": "I think you are dumplicating a lot of the code from kref. Maybe you could simply use kref.",
+      "revId": "0b7198196c75588fa601857e1e8bc89d9cb76b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

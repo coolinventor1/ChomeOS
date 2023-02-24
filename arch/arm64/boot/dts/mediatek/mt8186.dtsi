@@ -1352,6 +1352,7 @@
 			power-domains = <&spm MT8186_POWER_DOMAIN_SSUSB>;
 			mediatek,syscon-wakeup = <&pericfg 0x420 2>;
 			wakeup-source;
+			mediatek,phy-regs = <0x11ca0000>;
 			status = "disabled";
 		};
 
@@ -1465,6 +1466,7 @@
 			power-domains = <&spm MT8186_POWER_DOMAIN_SSUSB_P1>;
 			mediatek,syscon-wakeup = <&pericfg 0x424 2>;
 			wakeup-source;
+			mediatek,phy-regs = <0x11c80000>;
 			status = "disabled";
 		};
 

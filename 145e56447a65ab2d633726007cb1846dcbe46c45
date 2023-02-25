@@ -68,6 +68,24 @@
       "message": "Any updates? Does this still need to be merged?",
       "revId": "145e56447a65ab2d633726007cb1846dcbe46c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc6b1c0_0f66214c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2023-02-25T23:25:21Z",
+      "side": 1,
+      "message": "This patch is required for Power \u0026 performance optimization. Analysis need to complete using ES1 silicon, activity is still on. This does not block any S0ix functionality. hence we can wait.",
+      "parentUuid": "c1b54312_b5dcec8e",
+      "revId": "145e56447a65ab2d633726007cb1846dcbe46c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

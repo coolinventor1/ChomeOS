@@ -16,6 +16,24 @@
       "message": "Hmm, there is already v4l2_ctrl_handler_free() in ov2740_probe(), the problem is that ov2740_init_controls() doesn\u0027t return an error.",
       "revId": "160b647c032e67422e5bd89094ef90f8485e5677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60937d9c_fb283a09",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-02-27T02:27:00Z",
+      "side": 1,
+      "message": "No, never mind, it freed a different control. I\u0027ll reply to original patches.",
+      "parentUuid": "eef418ee_389865ab",
+      "revId": "160b647c032e67422e5bd89094ef90f8485e5677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

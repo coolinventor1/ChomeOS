@@ -642,7 +642,7 @@ static int hook_path_rename(const struct path *const old_dir,
 	return check_access_path(
 		dom, old_dir,
 		maybe_remove(old_dentry) | maybe_remove(new_dentry) |
-			exchange_access |
+			
 			get_mode_access(d_backing_inode(old_dentry)->i_mode));
 }
 

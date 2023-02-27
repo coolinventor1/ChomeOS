@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c34340_d78e90e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-27T19:08:57Z",
+      "side": 1,
+      "message": "This matches what you have, which is good:\n\n```\ngit checkout ${THIS_CL}~\ngit revert --no-edit 667347e338cb # CL from stable\ngit cherry-pick 2e52ddf045a0      # Clean version of ${THIS_CL}\ngit cherry-pick 7a7d86d14d07      # Clean version of CL from stable resolving conflicts\n```\n\nI guess upstream this CL landed _after_ \"phy: qcom-qmp-combo: drop start and pwrdn-ctrl abstraction\". We could try to play with the ordering, but it\u0027s not really worth it since the end result is the same.",
+      "revId": "fa2e231c5a8b512c53d015781ede44f4d85fc2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae3337a_8f4b59b4",
+        "filename": "drivers/phy/qualcomm/phy-qcom-qmp-combo.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-27T19:08:57Z",
+      "side": 1,
+      "message": "In theory this could move to the previous line. The original CL from upstream moved it and then we wouldn\u0027t need to move it in CL:4289790. It doesn\u0027t really matter though and the end result is the same so let\u0027s just leave it.",
+      "range": {
+        "startLine": 2034,
+        "startChar": 3,
+        "endLine": 2034,
+        "endChar": 51
+      },
+      "revId": "fa2e231c5a8b512c53d015781ede44f4d85fc2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

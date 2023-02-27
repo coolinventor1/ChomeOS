@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3e37a4_55f1acb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-27T20:46:19Z",
+      "side": 1,
+      "message": "- Fine to match upstream; patch 1 of 2 and we don\u0027t need patch 2 (dts)",
+      "revId": "132c1cadc9ef16547e81f7d4565d1c16ab17daf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

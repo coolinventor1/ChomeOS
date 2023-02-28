@@ -1637,7 +1637,8 @@ int usb_resume(struct device *dev, pm_message_t msg)
  */
 void usb_enable_autosuspend(struct usb_device *udev)
 {
-	pm_runtime_allow(&udev->dev);
+	if (!(udev->quirks & USB_QUIRK_DISABLE_AUTOSUSPEND))
+		pm_runtime_allow(&udev->dev);
 }
 EXPORT_SYMBOL_GPL(usb_enable_autosuspend);
 

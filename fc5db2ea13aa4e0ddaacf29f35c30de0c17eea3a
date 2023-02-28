@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d453dd27_53ca6640",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-02-28T05:19:25Z",
+      "side": 1,
+      "message": "Hi Ricardo,\n\nCan you help taking a look at this first before I send it upstream? It feels a bit weird to me... I wonder if we should try to implement a quirk in HAL instead.\n\nThanks!",
+      "revId": "fc5db2ea13aa4e0ddaacf29f35c30de0c17eea3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,40 @@
       "message": "@jeffxu@google.com could you take a look and let me know if this is going in the right direction in your view?\n\nI\u0027m planning on perfecting it here before sending it upstream for review and feedback...",
       "revId": "7366b03c856dcad053b16df81eacda99639b4b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3127bda_f6a81929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405027
+      },
+      "writtenOn": "2023-02-28T01:42:20Z",
+      "side": 1,
+      "message": "The pattern I followed is based on smack, apparmor and selinux implementation of getters:\n\nSmack: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/upstream/security/smack/smack_lsm.c;l\u003d3565\n\nApparmor: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/upstream/security/apparmor/lsm.c;l\u003d634\n\nSeLinux: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/upstream/security/selinux/hooks.c;l\u003d6356",
+      "revId": "7366b03c856dcad053b16df81eacda99639b4b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580ec57c_5ffb43ee",
+        "filename": "security/landlock/fs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1405027
+      },
+      "writtenOn": "2023-02-28T01:42:20Z",
+      "side": 1,
+      "message": "Looking at other LSM modules that implement this, there is usually some sort of operation with `cred`, but not sure how/if this should be done here.",
+      "revId": "7366b03c856dcad053b16df81eacda99639b4b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

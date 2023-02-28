@@ -526,6 +526,8 @@ static int virtio_pci_probe(struct pci_dev *pci_dev,
 	INIT_LIST_HEAD(&vp_dev->virtqueues);
 	spin_lock_init(&vp_dev->lock);
 
+	pr_notice("hikalium: virtio_pci_probe\n");
+
 	/* enable the device */
 	rc = pci_enable_device(pci_dev);
 	if (rc)

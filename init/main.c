@@ -1421,6 +1421,8 @@ static int __ref kernel_init(void *unused)
 	system_state = SYSTEM_RUNNING;
 	numa_default_policy();
 
+	pr_notice("hikalium: kernel_init!!\n");
+
 	rcu_end_inkernel_boot();
 
 	do_sysctl_args();

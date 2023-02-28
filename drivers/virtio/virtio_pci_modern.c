@@ -684,6 +684,8 @@ int virtio_pci_modern_probe(struct virtio_pci_device *vp_dev)
 
 	check_offsets();
 
+	pr_notice("hikalium: virtio_pci_modern_probe\n");
+
 	/* We only own devices >= 0x1000 and <= 0x107f: leave the rest. */
 	if (pci_dev->device < 0x1000 || pci_dev->device > 0x107f)
 		return -ENODEV;
@@ -698,6 +700,7 @@ int virtio_pci_modern_probe(struct virtio_pci_device *vp_dev)
 		vp_dev->vdev.id.device = pci_dev->device - 0x1040;
 	}
 	vp_dev->vdev.id.vendor = pci_dev->subsystem_vendor;
+	pr_notice("hikalium: vdev.id.device=%ld\n", vp_dev->vdev.id.device);
 
 	/* check for a common config: if not, use legacy mode (bar 0). */
 	common = virtio_pci_find_capability(pci_dev, VIRTIO_PCI_CAP_COMMON_CFG,

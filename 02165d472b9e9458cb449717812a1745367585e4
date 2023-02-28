@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "816b9bf2_730a0b42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-02-28T00:15:46Z",
+      "side": 1,
+      "message": "IIUC, this is the SoF -\u003e github -\u003e broonie flow we\u0027ve talked about before. I trust that it\u0027s been pushed there (as $BUG says), so CR+1 for debt-review. It\u0027d be nice to still include some github reference (that a debt-reviewer can check against), even if we don\u0027t really have that formalized like we do for `FROMLIST`",
+      "revId": "02165d472b9e9458cb449717812a1745367585e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

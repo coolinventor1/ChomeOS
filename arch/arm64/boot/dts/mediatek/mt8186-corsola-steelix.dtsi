@@ -39,61 +39,59 @@
 	};
 };
 
-&dpi0 {
-	pinctrl-names = "sleep", "default";
-	pinctrl-0 = <&dpi_pin_default>;
-	pinctrl-1 = <&dpi_pin_func>;
-};
+// &dpi0 {
+// 	pinctrl-names = "sleep", "default";
+// 	pinctrl-0 = <&dpi_pin_default>;
+// 	pinctrl-1 = <&dpi_pin_func>;
+// };
 
-&dsi_out {
-	remote-endpoint = <&anx7625_in_>;
+
+&dsi0 {
+	port{
+		dsi_out: endpoint {
+			remote-endpoint = <&anx7625_in>;
+		};
+	};
 };
 
 &i2c0 {
-	clock-frequency = <400000>;
+	#address-cells = <1>;
+	#size-cells = <0>;
 
-	anx_bridge: anx7625@58 {
+	anx7625@58 {
 		compatible = "analogix,anx7625";
 		reg = <0x58>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&anx7625_pins>;
-		panel_flags = <1>;
 		enable-gpios = <&pio 96 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 98 GPIO_ACTIVE_HIGH>;
 		vdd10-supply = <&pp1000_edpbrdg>;
 		vdd18-supply = <&pp1800_edpbrdg_dx>;
 		vdd33-supply = <&pp3300_edp_dx>;
-		#address-cells = <1>;
-		#size-cells = <0>;
-		analogix,lane0-swing = /bits/ 8 <0x70 0x30>;
-		analogix,lane1-swing = /bits/ 8 <0x70 0x30>;
-
-		port@0 {
-			reg = <0>;
-
-			anx7625_in_: endpoint {
-				remote-endpoint = <&dsi_out>;
-				data-lanes = <0 1 2 3>;
+		pinctrl-0 = <&anx7625_pins>;
+		ports {
+			mipi2dp_bridge_in: port@0 {
+				reg = <0>;
+				anx7625_in: endpoint {
+					remote-endpoint = <&dsi_out>;
+				};
 			};
-		};
 
-		port@1 {
-			reg = <1>;
-
-			anx7625_out: endpoint {
-				remote-endpoint = <&panel_in>;
+			mipi2dp_bridge_out: port@1 {
+				reg = <1>;
+				anx7625_out: endpoint {
+					remote-endpoint = <&panel_in>;
+				};
 			};
 		};
 
 		aux-bus {
-			panel: panel {
+			panel {
 				compatible = "auo,b116xw03";
 				power-supply = <&pp3300_disp_x>;
 				backlight = <&backlight_lcd0>;
 
 				port {
 					panel_in: endpoint {
-						remote-endpoint = <&anx7625_out>;
+					remote-endpoint = <&anx7625_out>;
 					};
 				};
 			};
@@ -103,40 +101,27 @@
 
 &i2c1 {
 	touchscreen: touchscreen@5d {
-		status = "okay";
+		// status = "okay";
 
-		compatible = "goodix,gt7375p";
-		reg = <0x5d>;
-		interrupt-parent = <&pio>;
-		interrupts = <12 IRQ_TYPE_EDGE_FALLING>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&touchscreen_pins>;
-		reset-gpios = <&pio 60 GPIO_ACTIVE_LOW>;
-		vdd-supply = <&pp3300_s3>;
+		// compatible = "goodix,gt7375p";
+		// reg = <0x5d>;
+		// interrupt-parent = <&pio>;
+		// interrupts = <12 IRQ_TYPE_EDGE_FALLING>;
+		// pinctrl-names = "default";
+		// pinctrl-0 = <&touchscreen_pins>;
+		// reset-gpios = <&pio 60 GPIO_ACTIVE_LOW>;
+		// vdd-supply = <&pp3300_s3>;
 	};
 };
 
 &i2c2 {
-	i2c-scl-internal-delay-ns = <22000>;
-	pinctrl-0 = <&i2c2_pins &trackpad_pins>;
-	pinctrl-names = "default";
-
-	touchpad@15 {
-		compatible = "elan,ekth3000";
-		reg = <0x15>;
-		interrupt-parent = <&pio>;
-		interrupts = <11 IRQ_TYPE_LEVEL_LOW>;
-		vcc-supply = <&pp3300_s3>;
-		wakeup-source;
-	};
-
-	touchpad@2c {
+	touchpad:i2c-hid-dev@2c {
 		compatible = "hid-over-i2c";
 		reg = <0x2c>;
-		hid-descr-addr = <0x20>;
-		interrupts-extended = <&pio 11 IRQ_TYPE_LEVEL_LOW>;
-		vcc-supply = <&pp3300_s3>;
-		wakeup-source;
+		hid-descr-addr = <0x0020>;
+		interrupt-parent = <&pio>;
+		interrupts = <11 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-0 = <&trackpad_pins>;
 	};
 };
 
@@ -182,88 +167,81 @@
 	>;
 };
 
-&mmc1_pins_default {
-	pins-clk {
-		drive-strength = <MTK_DRIVE_8mA>;
-	};
+// &mmc1_pins_default {
+// 	pins-clk {
+// 		drive-strength = <MTK_DRIVE_8mA>;
+// 	};
 
-	pins-cmd-dat {
-		drive-strength = <MTK_DRIVE_8mA>;
-	};
-};
+// 	pins-cmd-dat {
+// 		drive-strength = <MTK_DRIVE_8mA>;
+// 	};
+// };
 
-&mmc1_pins_uhs {
-	pins-clk {
-		drive-strength = <MTK_DRIVE_8mA>;
-	};
+// &mmc1_pins_uhs {
+// 	pins-clk {
+// 		drive-strength = <MTK_DRIVE_8mA>;
+// 	};
 
-	pins-cmd-dat {
-		drive-strength = <MTK_DRIVE_8mA>;
-	};
-};
+// 	pins-cmd-dat {
+// 		drive-strength = <MTK_DRIVE_8mA>;
+// 	};
+// };
 
-&pio {
-	dpi_pin_default: dpi-pin-default {
-		pins-cmd-dat {
-			pinmux = <PINMUX_GPIO103__FUNC_GPIO103>,
-				 <PINMUX_GPIO104__FUNC_GPIO104>,
-				 <PINMUX_GPIO105__FUNC_GPIO105>,
-				 <PINMUX_GPIO106__FUNC_GPIO106>,
-				 <PINMUX_GPIO107__FUNC_GPIO107>,
-				 <PINMUX_GPIO108__FUNC_GPIO108>,
-				 <PINMUX_GPIO109__FUNC_GPIO109>,
-				 <PINMUX_GPIO110__FUNC_GPIO110>,
-				 <PINMUX_GPIO111__FUNC_GPIO111>,
-				 <PINMUX_GPIO112__FUNC_GPIO112>,
-				 <PINMUX_GPIO113__FUNC_GPIO113>,
-				 <PINMUX_GPIO114__FUNC_GPIO114>,
-				 <PINMUX_GPIO101__FUNC_GPIO101>,
-				 <PINMUX_GPIO100__FUNC_GPIO100>,
-				 <PINMUX_GPIO102__FUNC_GPIO102>,
-				 <PINMUX_GPIO99__FUNC_GPIO99>;
-			drive-strength = <MTK_DRIVE_10mA>;
-			output-low;
-		};
-	};
+// &pio {
+// 	dpi_pin_default: dpi-pin-default {
+// 		pins-cmd-dat {
+// 			pinmux = <PINMUX_GPIO103__FUNC_GPIO103>,
+// 				 <PINMUX_GPIO104__FUNC_GPIO104>,
+// 				 <PINMUX_GPIO105__FUNC_GPIO105>,
+// 				 <PINMUX_GPIO106__FUNC_GPIO106>,
+// 				 <PINMUX_GPIO107__FUNC_GPIO107>,
+// 				 <PINMUX_GPIO108__FUNC_GPIO108>,
+// 				 <PINMUX_GPIO109__FUNC_GPIO109>,
+// 				 <PINMUX_GPIO110__FUNC_GPIO110>,
+// 				 <PINMUX_GPIO111__FUNC_GPIO111>,
+// 				 <PINMUX_GPIO112__FUNC_GPIO112>,
+// 				 <PINMUX_GPIO113__FUNC_GPIO113>,
+// 				 <PINMUX_GPIO114__FUNC_GPIO114>,
+// 				 <PINMUX_GPIO101__FUNC_GPIO101>,
+// 				 <PINMUX_GPIO100__FUNC_GPIO100>,
+// 				 <PINMUX_GPIO102__FUNC_GPIO102>,
+// 				 <PINMUX_GPIO99__FUNC_GPIO99>;
+// 			drive-strength = <MTK_DRIVE_10mA>;
+// 			output-low;
+// 		};
+// 	};
 
-	dpi_pin_func: dpi-pin-func {
-		pins-cmd-dat {
-			pinmux = <PINMUX_GPIO103__FUNC_DPI_DATA0>,
-				 <PINMUX_GPIO104__FUNC_DPI_DATA1>,
-				 <PINMUX_GPIO105__FUNC_DPI_DATA2>,
-				 <PINMUX_GPIO106__FUNC_DPI_DATA3>,
-				 <PINMUX_GPIO107__FUNC_DPI_DATA4>,
-				 <PINMUX_GPIO108__FUNC_DPI_DATA5>,
-				 <PINMUX_GPIO109__FUNC_DPI_DATA6>,
-				 <PINMUX_GPIO110__FUNC_DPI_DATA7>,
-				 <PINMUX_GPIO111__FUNC_DPI_DATA8>,
-				 <PINMUX_GPIO112__FUNC_DPI_DATA9>,
-				 <PINMUX_GPIO113__FUNC_DPI_DATA10>,
-				 <PINMUX_GPIO114__FUNC_DPI_DATA11>,
-				 <PINMUX_GPIO101__FUNC_DPI_HSYNC>,
-				 <PINMUX_GPIO100__FUNC_DPI_VSYNC>,
-				 <PINMUX_GPIO102__FUNC_DPI_DE>,
-				 <PINMUX_GPIO99__FUNC_DPI_PCLK>;
-			drive-strength = <MTK_DRIVE_10mA>;
-		};
-	};
+// 	dpi_pin_func: dpi-pin-func {
+// 		pins-cmd-dat {
+// 			pinmux = <PINMUX_GPIO103__FUNC_DPI_DATA0>,
+// 				 <PINMUX_GPIO104__FUNC_DPI_DATA1>,
+// 				 <PINMUX_GPIO105__FUNC_DPI_DATA2>,
+// 				 <PINMUX_GPIO106__FUNC_DPI_DATA3>,
+// 				 <PINMUX_GPIO107__FUNC_DPI_DATA4>,
+// 				 <PINMUX_GPIO108__FUNC_DPI_DATA5>,
+// 				 <PINMUX_GPIO109__FUNC_DPI_DATA6>,
+// 				 <PINMUX_GPIO110__FUNC_DPI_DATA7>,
+// 				 <PINMUX_GPIO111__FUNC_DPI_DATA8>,
+// 				 <PINMUX_GPIO112__FUNC_DPI_DATA9>,
+// 				 <PINMUX_GPIO113__FUNC_DPI_DATA10>,
+// 				 <PINMUX_GPIO114__FUNC_DPI_DATA11>,
+// 				 <PINMUX_GPIO101__FUNC_DPI_HSYNC>,
+// 				 <PINMUX_GPIO100__FUNC_DPI_VSYNC>,
+// 				 <PINMUX_GPIO102__FUNC_DPI_DE>,
+// 				 <PINMUX_GPIO99__FUNC_DPI_PCLK>;
+// 			drive-strength = <MTK_DRIVE_10mA>;
+// 		};
+// 	};
 
-	pen_eject: peneject {
-		pen-eject {
-			pinmux = <PINMUX_GPIO18__FUNC_GPIO18>;
-			input-enable;
-			/* External pull-up. */
-			bias-disable;
-		};
-	};
-};
-
-&anx7625_pins {
-	pins2 {
-		/delete-property/ bias-pull-up;
-		bias-disable;
-	};
-};
+// 	pen_eject: peneject {
+// 		pen-eject {
+// 			pinmux = <PINMUX_GPIO18__FUNC_GPIO18>;
+// 			input-enable;
+// 			/* External pull-up. */
+// 			bias-disable;
+// 		};
+// 	};
+// };
 
 &sound {
 	status = "okay";

@@ -16,6 +16,23 @@
       "message": "Hi Ricardo,\n\nCan you help taking a look at this first before I send it upstream? It feels a bit weird to me... I wonder if we should try to implement a quirk in HAL instead.\n\nThanks!",
       "revId": "fc5db2ea13aa4e0ddaacf29f35c30de0c17eea3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1f3ccc_28d3fb0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-02-28T09:48:41Z",
+      "side": 1,
+      "message": "Seems like there used to be already a USB_QUIRK_NO_AUTOSUSPEND but it got removed:\nhttps://lore.kernel.org/lkml/20071115064457.GU19218@kroah.com/\n\nCan you try using some of this quirks:\n\n- USB_QUIRK_RESET_RESUME \n- USB_QUIRK_DISCONNECT_SUSPEND\n\nTo see if that works?\n\nActually, could you repro this bug or was only on the device from Shik that we can repro?\n\nThanks!",
+      "revId": "fc5db2ea13aa4e0ddaacf29f35c30de0c17eea3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

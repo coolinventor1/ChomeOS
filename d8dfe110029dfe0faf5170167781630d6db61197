@@ -52,6 +52,24 @@
       "parentUuid": "9ed2017d_56d8602a",
       "revId": "d8dfe110029dfe0faf5170167781630d6db61197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b84fd2cb_a19b7b44",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2023-03-01T21:42:45Z",
+      "side": 1,
+      "message": "`CONFIG_IWL7000\u003dn` is not needed here as it would be the default.\nRunning `chromeos/scripts/kernelconfig olddefconfig` should remove it.",
+      "parentUuid": "aaa9d2cf_cf97e754",
+      "revId": "d8dfe110029dfe0faf5170167781630d6db61197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

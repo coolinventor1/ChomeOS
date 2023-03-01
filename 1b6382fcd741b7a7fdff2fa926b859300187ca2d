@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70060f84_4d27bc00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 58
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-01T08:56:07Z",
+      "side": 1,
+      "message": "Add CL:4296719 to remove regulator-always-on for some regulators.",
+      "revId": "1b6382fcd741b7a7fdff2fa926b859300187ca2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3be3fea_943545e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1197299
+      },
+      "writtenOn": "2023-03-01T01:37:40Z",
+      "side": 1,
+      "message": "Shoudn\u0027t we want to modify chromeos/config/base.config?\n\nLooking at src/third_party/kernel/v4.19/chromeos/config/base.config, CONFIG_DRM_VGEM\u003dy is set to true",
+      "revId": "766dae51c165571b3f840f29fe34a5ecfa9ea2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

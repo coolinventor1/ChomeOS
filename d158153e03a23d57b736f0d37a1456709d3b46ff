@@ -16,6 +16,24 @@
       "message": "You will also have to remove IWL7000 and enable IWLMVM and IWLDVM\n\nDid you test this on one of the devices that was listed as broken in b/266457687?",
       "revId": "d158153e03a23d57b736f0d37a1456709d3b46ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba10d248_db4aa9ff",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1549142
+      },
+      "writtenOn": "2023-03-01T18:56:18Z",
+      "side": 1,
+      "message": "I added those configs and tested on asset 197 listed on the ticket. The dut can successfully connected to CR-24 using iwlwifi. https://b.corp.google.com/issues/266123774",
+      "parentUuid": "665ed4e6_a2f943b2",
+      "revId": "d158153e03a23d57b736f0d37a1456709d3b46ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

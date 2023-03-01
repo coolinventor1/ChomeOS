@@ -16,6 +16,24 @@
       "message": "CONFIG_IWL7000 is set in the common config.\nYou will need to regenerate the split configs via the `chromeos/scripts/kernelconfig olddefconfig` script script mentioned in [generate-a-new-splitconfig-after-adding-new-kconfig-options].\n\n\n[generate-a-new-splitconfig-after-adding-new-kconfig-options]: https://chromium.googlesource.com/website/+/HEAD/site/chromium-os/how-tos-and-troubleshooting/kernel-configuration/index.md#generate-a-new-splitconfig-after-adding-new-kconfig-options",
       "revId": "d8dfe110029dfe0faf5170167781630d6db61197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed2017d_56d8602a",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1549142
+      },
+      "writtenOn": "2023-03-01T20:17:36Z",
+      "side": 1,
+      "message": "I tested it with removing iwl7000 from base config and add it to all other configs in x86_64, the iwlwifi worked on the dut after running chromeos/scripts/kernelconfig olddefconfig",
+      "parentUuid": "2eddfce4_52fdef77",
+      "revId": "d8dfe110029dfe0faf5170167781630d6db61197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

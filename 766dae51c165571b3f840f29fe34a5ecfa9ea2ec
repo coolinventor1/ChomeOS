@@ -16,6 +16,24 @@
       "message": "Shoudn\u0027t we want to modify chromeos/config/base.config?\n\nLooking at src/third_party/kernel/v4.19/chromeos/config/base.config, CONFIG_DRM_VGEM\u003dy is set to true",
       "revId": "766dae51c165571b3f840f29fe34a5ecfa9ea2ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e6f914_184c84ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2023-03-01T15:20:54Z",
+      "side": 1,
+      "message": "oh, I see what happened, I had the 6.1 branch checked out",
+      "parentUuid": "a3be3fea_943545e6",
+      "revId": "766dae51c165571b3f840f29fe34a5ecfa9ea2ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

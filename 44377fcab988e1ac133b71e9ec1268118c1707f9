@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e3f34c_91d8a058",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-01T21:25:57Z",
+      "side": 1,
+      "message": "Not really needed, but harmless and avoids a merge conflict in later patches.",
+      "revId": "44377fcab988e1ac133b71e9ec1268118c1707f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

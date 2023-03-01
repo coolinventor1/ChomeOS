@@ -34,6 +34,24 @@
       "parentUuid": "2eddfce4_52fdef77",
       "revId": "d8dfe110029dfe0faf5170167781630d6db61197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa9d2cf_cf97e754",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2023-03-01T21:39:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ed2017d_56d8602a",
+      "revId": "d8dfe110029dfe0faf5170167781630d6db61197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

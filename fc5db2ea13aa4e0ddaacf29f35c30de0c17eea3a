@@ -51,6 +51,24 @@
       "parentUuid": "1d1f3ccc_28d3fb0f",
       "revId": "fc5db2ea13aa4e0ddaacf29f35c30de0c17eea3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "217d3be7_1782a794",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-03-01T09:15:29Z",
+      "side": 1,
+      "message": "I agree that userspace should worry when the default is autosuspend off, but when uvc decides to make it default on, then it is not the work of userspace to fix it.\n\nLet me ask on the ML. Thanks for testing this out.",
+      "parentUuid": "f1856191_5ffebbf5",
+      "revId": "fc5db2ea13aa4e0ddaacf29f35c30de0c17eea3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

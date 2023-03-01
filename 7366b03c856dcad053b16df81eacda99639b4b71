@@ -91,6 +91,24 @@
       "message": "Looking at other LSM modules that implement this, there is usually some sort of operation with `cred`, but not sure how/if this should be done here.",
       "revId": "7366b03c856dcad053b16df81eacda99639b4b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c96301_f0ad3eef",
+        "filename": "security/landlock/fs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2023-03-01T19:52:17Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to do anything extra with cred. `landlocked(task)` is from `landlock/cred.h` and understands how to handle the task struct correctly whether task is the current task or not.",
+      "parentUuid": "580ec57c_5ffb43ee",
+      "revId": "7366b03c856dcad053b16df81eacda99639b4b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

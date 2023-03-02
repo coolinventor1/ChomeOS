@@ -104,6 +104,24 @@
       "message": "huh, I don\u0027t know what rubber stamper is talking about",
       "revId": "29a4ae7a543fbe3e03d47088bab1361189cbd36f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3069c8_22d6ca31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-03-02T20:36:21Z",
+      "side": 1,
+      "message": "wow, now gerrit is acting up. it must have saved my previous post as a draft to re-send? fun",
+      "parentUuid": "369e095f_43c79821",
+      "revId": "29a4ae7a543fbe3e03d47088bab1361189cbd36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

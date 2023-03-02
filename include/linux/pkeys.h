@@ -25,7 +25,7 @@ static inline bool mm_pkey_is_allocated(struct mm_struct *mm, int pkey)
 	return (pkey == 0);
 }
 
-static inline int mm_pkey_alloc(struct mm_struct *mm)
+static inline int mm_pkey_alloc(struct mm_struct *mm, unsigned long flags)
 {
 	return -1;
 }
@@ -44,6 +44,11 @@ static inline int arch_set_user_pkey_access(struct task_struct *tsk, int pkey,
 static inline bool arch_pkeys_enabled(void)
 {
 	return false;
+}
+
+static inline int arch_check_vma_pkey_for_write(struct vm_area_struct *vma)
+{
+	return 0;
 }
 
 #endif /* ! CONFIG_ARCH_HAS_PKEYS */

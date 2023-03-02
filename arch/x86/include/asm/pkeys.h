@@ -46,6 +46,15 @@ extern int __arch_set_user_pkey_access(struct task_struct *tsk, int pkey,
 
 #define ARCH_VM_PKEY_FLAGS (VM_PKEY_BIT0 | VM_PKEY_BIT1 | VM_PKEY_BIT2 | VM_PKEY_BIT3)
 
+#define mm_pkey_enforce_api_map(mm)	(mm->context.pkey_enforce_api_map)
+#define mm_set_pkey_enforce_api(mm, pkey) do {		\
+	mm_pkey_enforce_api_map(mm) |= (1U << pkey);	\
+} while (0)
+#define mm_clear_pkey_enforce_api(mm, pkey) do {	\
+	mm_pkey_enforce_api_map(mm) &= ~(1U << pkey);	\
+} while (0)
+
+
 #define mm_pkey_allocation_map(mm)	(mm->context.pkey_allocation_map)
 #define mm_set_pkey_allocated(mm, pkey) do {		\
 	mm_pkey_allocation_map(mm) |= (1U << pkey);	\
@@ -77,11 +86,20 @@ bool mm_pkey_is_allocated(struct mm_struct *mm, int pkey)
 	return mm_pkey_allocation_map(mm) & (1U << pkey);
 }
 
+static inline
+bool mm_pkey_enforce_api(struct mm_struct *mm, int pkey)
+{
+	if (mm_pkey_is_allocated(mm, pkey)) {
+		return mm_pkey_enforce_api_map(mm) & (1U << pkey);
+	}
+	return false;
+}
+
 /*
  * Returns a positive, 4-bit key on success, or -1 on failure.
  */
 static inline
-int mm_pkey_alloc(struct mm_struct *mm)
+int mm_pkey_alloc(struct mm_struct *mm, unsigned long flags)
 {
 	/*
 	 * Note: this is the one and only place we make sure
@@ -103,6 +121,9 @@ int mm_pkey_alloc(struct mm_struct *mm)
 	ret = ffz(mm_pkey_allocation_map(mm));
 
 	mm_set_pkey_allocated(mm, ret);
+	if (flags == 1) {
+		mm_set_pkey_enforce_api(mm, ret);
+	}
 
 	return ret;
 }
@@ -114,6 +135,9 @@ int mm_pkey_free(struct mm_struct *mm, int pkey)
 		return -EINVAL;
 
 	mm_set_pkey_free(mm, pkey);
+	if (mm_pkey_enforce_api(mm, pkey)) {
+		mm_clear_pkey_enforce_api(mm, pkey);
+	}
 
 	return 0;
 }
@@ -129,6 +153,25 @@ static inline int vma_pkey(struct vm_area_struct *vma)
 				      VM_PKEY_BIT2 | VM_PKEY_BIT3;
 
 	return (vma->vm_flags & vma_pkey_mask) >> VM_PKEY_SHIFT;
+}
+
+//TODO: add range.
+static inline int arch_check_vma_pkey_for_write(struct vm_area_struct *vma)
+{
+	int pkey;
+	if (arch_pkeys_enabled()) {
+		pkey = vma_pkey(vma);
+		// pkey is allocated, and has enforce_api set
+		if (mm_pkey_is_allocated(vma->vm_mm, pkey) && 
+		    mm_pkey_enforce_api(vma->vm_mm, pkey)) {
+			if (!__pkru_allows_write(read_pkru(), pkey)) {
+				printk_ratelimited(KERN_DEBUG "arch_check_vma_pkey:detected pkey vialotation: pkey=%d, pid=%d",
+					pkey, task_pid_nr(current));
+			return -EACCES;
+			}
+		}
+	}
+	return 0;
 }
 
 #endif /*_ASM_X86_PKEYS_H */

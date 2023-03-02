@@ -82,7 +82,7 @@ static inline bool mm_pkey_is_allocated(struct mm_struct *mm, int pkey)
  * Relies on the mmap_lock to protect against concurrency in mm_pkey_alloc() and
  * mm_pkey_free().
  */
-static inline int mm_pkey_alloc(struct mm_struct *mm)
+static inline int mm_pkey_alloc(struct mm_struct *mm, unsigned long flags)
 {
 	/*
 	 * Note: this is the one and only place we make sure that the pkey is
@@ -166,6 +166,11 @@ static inline int arch_set_user_pkey_access(struct task_struct *tsk, int pkey,
 static inline bool arch_pkeys_enabled(void)
 {
 	return mmu_has_feature(MMU_FTR_PKEY);
+}
+
+static inline int arch_check_vma_pkey_for_write(struct vm_area_struct *vma)
+{
+	return 0;
 }
 
 extern void pkey_mm_init(struct mm_struct *mm);

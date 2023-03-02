@@ -384,7 +384,10 @@ void security_file_free(struct file *file);
 int security_file_ioctl(struct file *file, unsigned int cmd, unsigned long arg);
 int security_mmap_file(struct file *file, unsigned long prot,
 			unsigned long flags);
+
 int security_mmap_addr(unsigned long addr);
+int security_munmap(unsigned long, size_t);
+
 int security_file_mprotect(struct vm_area_struct *vma, unsigned long reqprot,
 			   unsigned long prot);
 int security_file_lock(struct file *file, unsigned int cmd);
@@ -972,6 +975,11 @@ static inline int security_mmap_file(struct file *file, unsigned long prot,
 static inline int security_mmap_addr(unsigned long addr)
 {
 	return cap_mmap_addr(addr);
+}
+
+static inline int security_munmap(struct mm_struct *, unsigned long, size_t, bool)
+{
+	return 0;
 }
 
 static inline int security_file_mprotect(struct vm_area_struct *vma,

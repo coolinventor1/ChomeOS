@@ -65,6 +65,12 @@ enum virtio_balloon_config_read {
 
 #define VIRTIO_BALLOON_MESSAGE_DEFLATE 1
 
+
+extern int register_wss_receiver(void *receiver);
+extern void unregister_wss_receiver(void *receiver);
+extern bool balloon_driver_request(struct pglist_data *pgdat);
+
+
 static char mybuf[500];
 
 struct virtio_balloon {
@@ -534,7 +540,6 @@ static void stats_request(struct virtqueue *vq)
 {
 	struct virtio_balloon *vb = vq->vdev->priv;
 
-	printk(KERN_WARNING "virtio-balloon: stats request kicked off\n");
 	spin_lock(&vb->stop_update_lock);
 	if (!vb->stop_update)
 		queue_work(system_freezable_wq, &vb->update_balloon_stats_work);
@@ -653,7 +658,7 @@ static inline bool wss_report_is_init(struct virtio_balloon *vb)
 	return !((vb->wss_timestamp == 0 || vb->staleness_idx < 0));
 }
 
-static bool wss_report_is_stale(struct virtio_balloon *vb)
+/*static bool wss_report_is_stale(struct virtio_balloon *vb)
 {
 	unsigned long age;
 
@@ -669,14 +674,35 @@ static bool wss_report_is_stale(struct virtio_balloon *vb)
 	}
 	printk(KERN_WARNING "virtio-balloon: wss report is NOT stale");
 	return false;
+}*/
+
+void balloon_driver_notify(void *wss_receiver, struct wss_bin *bins) {
+	u64 bytes_nr;
+	struct virtio_balloon *vb = wss_receiver;
+	int idx = 0;
+	// Copy the data
+	for (; idx < vb->wss_num_bins; idx++) {
+		bytes_nr = bins[idx].nr_pages * PAGE_SIZE;
+		printk("BIN: %d idle_age %lu nr_bytes %llu \n", idx, jiffies_to_msecs(bins[idx].idle_age), bytes_nr);
+		update_wss(vb, idx, jiffies_to_msecs(bins[idx].idle_age), bytes_nr);
+	}
+	// queue up the reporting function.
+	if (can_send_wss_report(vb)) {
+		spin_lock(&vb->stop_update_lock);
+		if (!vb->stop_update)
+			queue_work(system_freezable_wq, &vb->update_balloon_wss_work);
+		spin_unlock(&vb->stop_update_lock);
+	}
 }
 
+EXPORT_SYMBOL(balloon_driver_notify);
 
 static void update_balloon_command_func(struct work_struct *work)
 {
 	// Executing this callback means we have a new value for the bucket.
 	struct virtio_balloon *vb;
 	struct scatterlist sg_in;
+	struct pglist_data *pgdat;
 	int16_t tag;
 	int err, len, i;
 	char *buf;
@@ -694,16 +720,18 @@ static void update_balloon_command_func(struct work_struct *work)
 		// Time to send the WSS!
 		printk(KERN_WARNING "virtio-balloon: got COMMAND for sending WSS!");
 		// Send cached version if its not too old.
-		spin_lock(&vb->stop_update_lock);
-			if (wss_report_is_stale(vb)) {
-				sysfs_notify(&(vb->vdev->dev.kobj), NULL, "vballoon");
+	        pgdat = NODE_DATA(NUMA_NO_NODE);
+		balloon_driver_request(pgdat);
+			/*if (wss_report_is_stale(vb)) {
+				// Get the WSS from the kernel interface.
+				//sysfs_notify(&(vb->vdev->dev.kobj), NULL, "vballoon");
+				balloon_driver_request(pgdat);
 			} else {
 				// Send the message.
 				if (!vb->stop_update)
 					queue_work(system_freezable_wq,
 					&vb->update_balloon_wss_work);
-			}
-		spin_unlock(&vb->stop_update_lock);
+			}*/
 	} else if (tag == VIRTIO_BALLOON_WSS_INTERVALS) {
 		printk(KERN_WARNING "virtio-balloon: COMMAND for setting bin_intervals!");
 		spin_lock(&vb->wss_lock);
@@ -1209,6 +1237,16 @@ static int virtio_balloon_register_shrinker(struct virtio_balloon *vb)
 	return register_shrinker(&vb->shrinker);
 }
 
+static void virtio_balloon_unregister_wss_receiver(struct virtio_balloon *vb)
+{
+	unregister_wss_receiver(vb);
+}
+
+static int virtio_balloon_register_wss_receiver(struct virtio_balloon *vb)
+{
+	return register_wss_receiver(vb);
+}
+
 static int virtballoon_probe(struct virtio_device *vdev)
 {
 	struct virtio_balloon *vb;
@@ -1259,6 +1297,11 @@ static int virtballoon_probe(struct virtio_device *vdev)
 		reset_wss(vb);
 		vb->staleness_idx = -1;
 		vb->wss_timestamp = 0;
+		err = virtio_balloon_register_wss_receiver(vb);
+		if (err < 0)
+			goto out_unregister_wss_receiver;
+
+
 	}
 	vb->vdev = vdev;
 
@@ -1387,6 +1430,10 @@ out_unregister_oom:
 out_unregister_shrinker:
 	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
 		virtio_balloon_unregister_shrinker(vb);
+out_unregister_wss_receiver:
+	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_WSS_REPORTING))
+		virtio_balloon_unregister_wss_receiver(vb);
+
 out_del_balloon_wq:
 	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
 		destroy_workqueue(vb->balloon_wq);

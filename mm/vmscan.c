@@ -223,6 +223,8 @@ int min_filelist_kbytes_handler(struct ctl_table *table, int write,
 static LIST_HEAD(shrinker_list);
 static DECLARE_RWSEM(shrinker_rwsem);
 
+static void *wss_receiver;
+
 #ifdef CONFIG_MEMCG
 static int shrinker_nr_max;
 
@@ -639,6 +641,22 @@ static unsigned long lruvec_lru_size(struct lruvec *lruvec, enum lru_list lru,
 	}
 	return size;
 }
+
+/*
+ * Register/unregister an receiver of wss notifications
+ */
+int register_wss_receiver(void *receiver)
+{
+	wss_receiver = receiver;
+	return 0;
+}
+EXPORT_SYMBOL(register_wss_receiver);
+
+void unregister_wss_receiver(void *receiver)
+{
+	wss_receiver = NULL;
+}
+EXPORT_SYMBOL(unregister_wss_receiver);
 
 /*
  * Add a shrinker callback to be called from the vm.
@@ -4274,35 +4292,27 @@ static void collect_wss(struct lruvec *lruvec, bool can_swap)
 	}
 }
 
-static void refresh_wss(struct pglist_data *pgdat, unsigned long threshold)
+static void refresh_wss(struct pglist_data *pgdat, struct scan_control *sc, unsigned long threshold)
 {
-	unsigned int flags;
 	struct wss_bin *bin;
 	struct mem_cgroup *memcg;
-	struct scan_control sc = {
-		.may_writepage = true,
-		.may_unmap = true,
-	.may_swap = true,
-	.reclaim_idx = MAX_NR_ZONES - 1,
-		.gfp_mask = GFP_KERNEL,
-	};
 
 	lockdep_assert_held(&pgdat->wss.lock);
 	VM_WARN_ON_ONCE(pgdat->wss.bins->idle_age == -1);
 
-	set_task_reclaim_state(current, &sc.reclaim_state);
-	flags = memalloc_noreclaim_save();
 	set_mm_walk(NULL);
 
-	for (bin = pgdat->wss.bins; bin->idle_age != -1; bin++)
+	for (bin = pgdat->wss.bins; bin->idle_age != -1; bin++) {
+		printk(KERN_WARNING "bin is %p!\n", bin);
 		bin->nr_pages = 0;
+	}
 	// the last used bin has idle_age == -1.
 	bin->nr_pages = 0;
 
 	memcg = mem_cgroup_iter(NULL, NULL, NULL);
 	do {
 		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, pgdat);
-		bool can_swap = get_swappiness(lruvec, &sc);
+		bool can_swap = get_swappiness(lruvec, sc);
 		DEFINE_MAX_SEQ(lruvec);
 		DEFINE_MIN_SEQ(lruvec);
 
@@ -4315,17 +4325,15 @@ static void refresh_wss(struct pglist_data *pgdat, unsigned long threshold)
 			unsigned long birth = READ_ONCE(lruvec->lrugen.timestamps[gen]);
 
 			if (time_is_before_jiffies(birth + threshold))
-				try_to_inc_max_seq(lruvec, max_seq, &sc, can_swap, false);
+				try_to_inc_max_seq(lruvec, max_seq, sc, can_swap, false);
 		}
 
+		printk(KERN_WARNING "about to collect WSS!\n");
 		collect_wss(lruvec, can_swap);
 
 		cond_resched();
 	} while ((memcg = mem_cgroup_iter(NULL, memcg, NULL)));
 
-	clear_mm_walk();
-	memalloc_noreclaim_restore(flags);
-	set_task_reclaim_state(current, NULL);
 }
 
 static void report_wss(struct pglist_data *pgdat, struct scan_control *sc)
@@ -4349,11 +4357,62 @@ static void report_wss(struct pglist_data *pgdat, struct scan_control *sc)
 	if (!__ratelimit(&rate))
 		return;
 
+	if (!mutex_trylock(&wss->lock))
+		return;
+
+	refresh_wss(pgdat, sc, 0);
 	WRITE_ONCE(wss->timestamp, jiffies);
 
-	if (wss->notifier)
+	if (wss_receiver)
+		balloon_driver_notify(wss_receiver, wss->bins);
+
+	mutex_unlock(&wss->lock);
+
+	if (wss->notifier) {
+		printk(KERN_WARNING "REPORT WSS kernfs notify\n");
 		kernfs_notify(wss->notifier);
+	}
 }
+
+bool balloon_driver_request(struct pglist_data *pgdat)
+{
+	unsigned int flags;
+	struct scan_control sc = {
+		.may_writepage = true,
+		.may_unmap = true,
+	.may_swap = true,
+	.reclaim_idx = MAX_NR_ZONES - 1,
+		.gfp_mask = GFP_KERNEL,
+	};
+	struct wss *wss = &pgdat->wss;
+
+	printk(KERN_WARNING "BALLOON DRIVER REQUEST\n");
+	if (!mutex_trylock(&wss->lock))
+		return false;
+	if (wss->bins->idle_age != -1) {
+		unsigned long timestamp = READ_ONCE(wss->timestamp);
+		unsigned long threshold = READ_ONCE(wss->refresh_threshold);
+
+		if (time_is_before_jiffies(timestamp + threshold)) {
+			// We might need to refresh the report.
+			set_task_reclaim_state(current, &sc.reclaim_state);
+			flags = memalloc_noreclaim_save();
+			refresh_wss(container_of(wss, struct pglist_data, wss), &sc, threshold);
+			memalloc_noreclaim_restore(flags);
+			set_task_reclaim_state(current, NULL);
+		}
+	}
+
+	if (wss_receiver) {
+		printk(KERN_WARNING "BALLOON DRIVER NOTIFY\n");
+		balloon_driver_notify(wss_receiver, wss->bins);
+	}
+
+	mutex_unlock(&wss->lock);
+	return true;
+
+}
+EXPORT_SYMBOL(balloon_driver_request);
 
 static struct wss *kobj_to_wss(struct kobject *kobj)
 {
@@ -4505,20 +4564,32 @@ static struct kobj_attribute intervals_ms_attr = __ATTR_RW(intervals_ms);
 static ssize_t histogram_show(struct kobject *kobj, struct kobj_attribute *attr,
 			      char *buf)
 {
+	unsigned int flags;
+	struct scan_control sc = {
+		.may_writepage = true,
+		.may_unmap = true,
+	.may_swap = true,
+	.reclaim_idx = MAX_NR_ZONES - 1,
+		.gfp_mask = GFP_KERNEL,
+	};
 	struct wss_bin *bin;
 	int len = 0;
 	struct wss *wss = kobj_to_wss(kobj);
 
+	printk(KERN_WARNING "HISTOGRAM SHOW");
 	mutex_lock(&wss->lock);
 
 	if (wss->bins->idle_age != -1) {
 		unsigned long timestamp = READ_ONCE(wss->timestamp);
 		unsigned long threshold = READ_ONCE(wss->refresh_threshold);
 
-		if (time_is_after_jiffies(timestamp + threshold))
-			threshold = 0;
-
-		refresh_wss(container_of(wss, struct pglist_data, wss), threshold);
+		if (time_is_before_jiffies(timestamp + threshold)) {
+			set_task_reclaim_state(current, &sc.reclaim_state);
+			flags = memalloc_noreclaim_save();
+			refresh_wss(container_of(wss, struct pglist_data, wss), &sc, threshold);
+			memalloc_noreclaim_restore(flags);
+			set_task_reclaim_state(current, NULL);
+		}
 	}
 
 	for (bin = wss->bins; bin->idle_age != -1; bin++)

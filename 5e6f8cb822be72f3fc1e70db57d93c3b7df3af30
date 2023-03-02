@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb8cccd_b300c4cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-02T18:32:27Z",
+      "side": 1,
+      "message": "I\u0027ll rubber-stamp this to all of our other kernels after it lands.",
+      "revId": "5e6f8cb822be72f3fc1e70db57d93c3b7df3af30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b732d77b_bf55ceec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529272
+      },
+      "writtenOn": "2023-03-02T09:10:29Z",
+      "side": 1,
+      "message": "Have submitted along\nUPSTREAM: drm/i915/guc: fix NULL vs IS_ERR() checking\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4286687\nUPSTREAM: drm/i915: Fix possible uninitialized variable in parallel extension\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4286712/4",
+      "revId": "15fe29b87cf85df9ee0e94f27264530eab5dbf38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

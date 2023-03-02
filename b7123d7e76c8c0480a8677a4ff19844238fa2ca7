@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2563f6_533ccbd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-03-02T03:48:59Z",
+      "side": 1,
+      "message": "This should not be done in the kernel. KVM exposes sysfs knobs for this.",
+      "revId": "b7123d7e76c8c0480a8677a4ff19844238fa2ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

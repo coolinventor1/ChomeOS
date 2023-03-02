@@ -33,6 +33,24 @@
       "message": "huh, I don\u0027t know what rubber stamper is talking about",
       "revId": "29a4ae7a543fbe3e03d47088bab1361189cbd36f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d270d529_fc45833c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-02T20:30:34Z",
+      "side": 1,
+      "message": "Yes, I know. I\u0027ll wait with CQ+2 until I get approval, I just wanted to be ready.",
+      "parentUuid": "3528df5d_c6a69b74",
+      "revId": "29a4ae7a543fbe3e03d47088bab1361189cbd36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -131,4 +131,22 @@ static inline int vma_pkey(struct vm_area_struct *vma)
 	return (vma->vm_flags & vma_pkey_mask) >> VM_PKEY_SHIFT;
 }
 
+//TODO: add range.
+static inline int arch_check_vma_pkey_for_write(struct vm_area_struct *vma)
+{
+	int pkey;
+	if (arch_pkeys_enabled()) {
+		pkey = vma_pkey(vma);
+		// pkey is allocated, and not the default pkey
+		if (mm_pkey_is_allocated(vma->vm_mm, pkey) && pkey != ARCH_DEFAULT_PKEY) {
+			if (!__pkru_allows_write(read_pkru(), pkey)) {
+				printk_ratelimited(KERN_DEBUG "arch_check_vma_pkey:detected pkey vialotation: pkey=%d, pid=%d",
+					pkey, task_pid_nr(current));
+			return -EACCES;
+			}
+		}
+	}
+	return 0;
+}
+
 #endif /*_ASM_X86_PKEYS_H */

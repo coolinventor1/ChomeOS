@@ -1606,6 +1606,11 @@ int security_mmap_addr(unsigned long addr)
 	return call_int_hook(mmap_addr, 0, addr);
 }
 
+int security_munmap(unsigned long addr, size_t size)
+{
+	return call_int_hook(munmap, 0, addr, size);
+}
+
 int security_file_mprotect(struct vm_area_struct *vma, unsigned long reqprot,
 			    unsigned long prot)
 {

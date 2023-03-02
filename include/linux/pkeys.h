@@ -46,6 +46,11 @@ static inline bool arch_pkeys_enabled(void)
 	return false;
 }
 
+static inline int arch_check_vma_pkey_for_write(struct vm_area_struct *vma)
+{
+	return 0;
+}
+
 #endif /* ! CONFIG_ARCH_HAS_PKEYS */
 
 #endif /* _LINUX_PKEYS_H */

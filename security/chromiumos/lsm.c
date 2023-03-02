@@ -287,6 +287,24 @@ static int chromiumos_locked_down(enum lockdown_reason what)
 	return 0;
 }
 
+static int chromiumos_munmap(unsigned long addr, size_t size)
+{
+	char *cmdline;
+	cmdline = printable_cmdline(current);
+	pr_notice_ratelimited("lsm:munmap: addr= %p size:%d pid=%d cmdline=%s\n", addr, size,
+			task_pid_nr(current), cmdline);
+	kfree(cmdline);
+
+	return 0;
+}
+
+static int chromiumos_mmap_addr(unsigned long addr)
+{
+	pr_notice_ratelimited("lsm:mmap_addr: addr= %p pid=%d", addr,
+			task_pid_nr(current));
+	return 0;
+}
+
 static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(sb_mount, chromiumos_security_sb_mount),
 	LSM_HOOK_INIT(inode_follow_link, chromiumos_security_inode_follow_link),
@@ -294,6 +312,8 @@ static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(sb_eat_lsm_opts, chromiumos_sb_eat_lsm_opts),
 	LSM_HOOK_INIT(bprm_creds_for_exec, chromiumos_bprm_creds_for_exec),
 	LSM_HOOK_INIT(locked_down, chromiumos_locked_down),
+	LSM_HOOK_INIT(munmap, chromiumos_munmap),
+	LSM_HOOK_INIT(mmap_addr, chromiumos_mmap_addr),
 };
 
 static int __init chromiumos_security_init(void)

@@ -201,6 +201,7 @@ SYSCALL_DEFINE1(brk, unsigned long, brk)
 	bool downgraded = false;
 	LIST_HEAD(uf);
 
+	printk_ratelimited(KERN_DEBUG "syscall:brk, pid=%d", task_pid_nr(current));
 	if (mmap_write_lock_killable(mm))
 		return -EINTR;
 
@@ -1408,7 +1409,7 @@ static inline bool file_mmap_ok(struct file *file, struct inode *inode,
 }
 
 /*
- * The caller must write-lock current->mm->mmap_lock.
+ * The calleraddr must write-lock current->mm->mmap_lock.
  */
 unsigned long do_mmap(struct file *file, unsigned long addr,
 			unsigned long len, unsigned long prot,
@@ -1423,6 +1424,8 @@ unsigned long do_mmap(struct file *file, unsigned long addr,
 
 	if (!len)
 		return -EINVAL;
+
+	printk_ratelimited(KERN_DEBUG "do_mmap addr%p len:%d pid=%d", addr, len, task_pid_nr(current));
 
 	/*
 	 * Does the application expect PROT_READ to imply PROT_EXEC?
@@ -1597,6 +1600,9 @@ unsigned long ksys_mmap_pgoff(unsigned long addr, unsigned long len,
 	struct file *file = NULL;
 	unsigned long retval;
 
+	pr_notice_ratelimited("ksys_mmap_pgoff: addr= %p len=%d pid=%d", addr, len,
+			task_pid_nr(current));
+
 	if (!(flags & MAP_ANONYMOUS)) {
 		audit_mmap_fd(fd, flags);
 		file = fget(fd);
@@ -1642,6 +1648,7 @@ SYSCALL_DEFINE6(mmap_pgoff, unsigned long, addr, unsigned long, len,
 		unsigned long, prot, unsigned long, flags,
 		unsigned long, fd, unsigned long, pgoff)
 {
+	printk_ratelimited(KERN_DEBUG "syscall:mmap_pgoff addr%p len:%d pid=%d", addr, len , task_pid_nr(current));
 	return ksys_mmap_pgoff(addr, len, prot, flags, fd, pgoff);
 }
 
@@ -1659,11 +1666,13 @@ SYSCALL_DEFINE1(old_mmap, struct mmap_arg_struct __user *, arg)
 {
 	struct mmap_arg_struct a;
 
+
 	if (copy_from_user(&a, arg, sizeof(a)))
 		return -EFAULT;
 	if (offset_in_page(a.offset))
 		return -EINVAL;
 
+	printk_ratelimited(KERN_DEBUG "syscall:old_mmap addr%p len:%d pid:%d", a.addr, a.len, task_pid_nr(current));
 	return ksys_mmap_pgoff(a.addr, a.len, a.prot, a.flags, a.fd,
 			       a.offset >> PAGE_SHIFT);
 }
@@ -2822,8 +2831,10 @@ unlock_range(struct vm_area_struct *start, unsigned long limit)
 int __do_munmap(struct mm_struct *mm, unsigned long start, size_t len,
 		struct list_head *uf, bool downgrade)
 {
+
 	unsigned long end;
 	struct vm_area_struct *vma, *prev, *last;
+	int pkey;
 
 	if ((offset_in_page(start)) || start > TASK_SIZE || len > TASK_SIZE-start)
 		return -EINVAL;
@@ -2840,11 +2851,22 @@ int __do_munmap(struct mm_struct *mm, unsigned long start, size_t len,
 	 */
 	arch_unmap(mm, start, end);
 
+
 	/* Find the first overlapping VMA where start < vma->vm_end */
 	vma = find_vma_intersection(mm, start, end);
 	if (!vma)
 		return 0;
 	prev = vma->vm_prev;
+
+	pkey = vma_pkey(vma);
+	// pkey is allocated, and not the default execute_only_pkey
+	if ((pkey != -1) && mm_pkey_is_allocated(mm, pkey) && pkey != vma->vm_mm->context.execute_only_pkey) {
+		if (!__pkru_allows_write(read_pkru(), pkey)) {
+			pr_notice_ratelimited("munmap:detected pkey vialotation: start=%p, len=%d, pkey=%d, pid=%d",
+				start, len, pkey, task_pid_nr(current));
+			return -EINVAL;
+		}
+	}
 
 	/*
 	 * If we need to split any vma, do it now to save pain later.
@@ -2918,6 +2940,7 @@ int __do_munmap(struct mm_struct *mm, unsigned long start, size_t len,
 int do_munmap(struct mm_struct *mm, unsigned long start, size_t len,
 	      struct list_head *uf)
 {
+	printk_ratelimited(KERN_DEBUG "do_munmap addr:%p len:%d pid:%d", start, len, task_pid_nr(current));
 	return __do_munmap(mm, start, len, uf, false);
 }
 
@@ -2929,6 +2952,8 @@ static int __vm_munmap(unsigned long start, size_t len, bool downgrade)
 
 	if (mmap_write_lock_killable(mm))
 		return -EINTR;
+
+	printk_ratelimited(KERN_DEBUG "__vm_munmap addr%p len:%d pid:%d", start, len, task_pid_nr(current));
 
 	ret = __do_munmap(mm, start, len, &uf, downgrade);
 	/*
@@ -2948,14 +2973,22 @@ static int __vm_munmap(unsigned long start, size_t len, bool downgrade)
 
 int vm_munmap(unsigned long start, size_t len)
 {
+	printk_ratelimited(KERN_DEBUG "vm_munmap addr%p len:%d pid=%d", start, len, task_pid_nr(current));
 	return __vm_munmap(start, len, false);
 }
 EXPORT_SYMBOL(vm_munmap);
 
 SYSCALL_DEFINE2(munmap, unsigned long, addr, size_t, len)
 {
+	int error;
 	addr = untagged_addr(addr);
 	profile_munmap(addr);
+
+	printk_ratelimited(KERN_DEBUG "syscall:munmap addr%p len:%d pid=%d", addr, len, task_pid_nr(current));
+	error = security_munmap(addr, len);
+	if (error)
+		return error;
+
 	return __vm_munmap(addr, len, true);
 }
 
@@ -2972,6 +3005,8 @@ SYSCALL_DEFINE5(remap_file_pages, unsigned long, start, unsigned long, size,
 	unsigned long populate = 0;
 	unsigned long ret = -EINVAL;
 	struct file *file;
+
+	printk_ratelimited(KERN_DEBUG "syscall:remap_file_pages addr%p len:%d pid:%d", start, size, task_pid_nr(current));
 
 	pr_warn_once("%s (%d) uses deprecated remap_file_pages() syscall. See Documentation/vm/remap_file_pages.rst.\n",
 		     current->comm, current->pid);

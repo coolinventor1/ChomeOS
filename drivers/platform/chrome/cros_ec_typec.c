@@ -92,6 +92,7 @@ struct cros_typec_data {
 	struct work_struct port_work;
 	bool typec_cmd_supported;
 	bool needs_mux_ack;
+	bool typec_dp21_supported;
 };
 
 static int cros_typec_parse_port_props(struct typec_capability *cap,
@@ -525,6 +526,45 @@ static int cros_typec_enable_tbt(struct cros_typec_data *typec,
 	return typec_mux_set(port->mux, &port->state);
 }
 
+static int cros_typec_dp21_support(struct cros_typec_data *typec,
+				   struct cros_typec_port *port,
+				   struct typec_displayport_data dp21_data,
+				   int port_num)
+{
+	struct ec_response_usb_dp21_cable_info dp21_resp;
+	struct ec_params_usb_pd_control dp21_req;
+	int ret;
+
+	dp21_req.port = port_num;
+
+	ret = cros_ec_cmd(typec->ec, 0,
+			  EC_CMD_USB_PD_DP21_CABLE_DISCOVERY, &dp21_req, sizeof(dp21_req),
+			  &dp21_resp, sizeof(dp21_resp));
+	if (ret < 0) {
+		dev_err(typec->dev, "Failed to get DP2.1 cable data for port: %d, err = %d\n",
+			port_num, ret);
+		return ret;
+	}
+
+	dp21_data.conf |= DP_CONF_DPAM_VERSION;
+
+	/* Cable Speed */
+	dp21_data.conf |= dp21_resp.cable_speed << DP_CONF_SIGNALLING_SHIFT;
+
+	/* Cable Type */
+	if (dp21_resp.cable_type & USB_DP_OPTICAL_CABLE)
+		dp21_data.conf |= DP_CONF_CABLE_TYPE_OPTICAL << DP_CONF_CABLE_TYPE_SHIFT;
+	else if (dp21_resp.cable_type & USB_DP_RETIMER_CABLE)
+		dp21_data.conf |= DP_CONF_CABLE_TYPE_RE_TIMER << DP_CONF_CABLE_TYPE_SHIFT;
+	else if (!(dp21_resp.cable_type & USB_DP_RETIMER_CABLE) &&
+		  (dp21_resp.cable_type & USB_DP_ACTIVE_CABLE))
+		dp21_data.conf |= DP_CONF_CABLE_TYPE_RE_DRIVER << DP_CONF_CABLE_TYPE_SHIFT;
+
+	port->state.data = &dp21_data;
+
+	return typec_mux_set(port->mux, &port->state);
+}
+
 /* Spoof the VDOs that were likely communicated by the partner. */
 static int cros_typec_enable_dp(struct cros_typec_data *typec,
 				int port_num,
@@ -563,6 +603,9 @@ static int cros_typec_enable_dp(struct cros_typec_data *typec,
 
 	port->state.data = &dp_data;
 	port->state.mode = TYPEC_MODAL_STATE(ffs(pd_ctrl->dp_mode));
+
+	if (typec->typec_dp21_supported)
+		return cros_typec_dp21_support(typec, port, dp_data, port_num);
 
 	ret = cros_typec_retimer_set(port->retimer, port->state);
 	if (!ret)
@@ -1219,6 +1262,7 @@ static int cros_typec_probe(struct platform_device *pdev)
 
 	typec->typec_cmd_supported = cros_ec_check_features(ec_dev, EC_FEATURE_TYPEC_CMD);
 	typec->needs_mux_ack = cros_ec_check_features(ec_dev, EC_FEATURE_TYPEC_MUX_REQUIRE_AP_ACK);
+	typec->typec_dp21_supported = cros_ec_check_features(ec_dev, EC_FEATURE_TYPEC_DP2_1);
 
 	ret = cros_ec_cmd(typec->ec, 0, EC_CMD_USB_PD_PORTS, NULL, 0,
 			  &resp, sizeof(resp));

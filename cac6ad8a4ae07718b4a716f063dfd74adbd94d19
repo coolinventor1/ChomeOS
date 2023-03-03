@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1bc7f4e_5b630af7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-03-03T06:39:09Z",
+      "side": 1,
+      "message": "Quick note: the Gerrit UI reports Merge Conflict for this CL, but no conflict markers are present or were present when the CL was first cherrypicked.",
+      "revId": "cac6ad8a4ae07718b4a716f063dfd74adbd94d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

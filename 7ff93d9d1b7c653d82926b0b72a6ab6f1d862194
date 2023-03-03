@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e99f3f8_bc30c007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-03-03T03:25:13Z",
+      "side": 1,
+      "message": "conflict:\nkernel/power/process.c\nThe incoming path “PM: sleep: Avoid using pr_cont() in the tasks freezing code”\nconflicts with “8f2f81663f47 REVISIT: ANDROID: power: wakeup_reason: add an API to log wakeup reasons”\nResolution: remove pr_cont() from “ours version” to resolve.",
+      "revId": "7ff93d9d1b7c653d82926b0b72a6ab6f1d862194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

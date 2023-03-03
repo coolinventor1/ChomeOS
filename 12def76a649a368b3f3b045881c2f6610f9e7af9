@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2accf9aa_c94413c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-03-03T08:04:10Z",
+      "side": 1,
+      "message": "The patches in between are landed in 5.15 and carried to 6.1.",
+      "revId": "12def76a649a368b3f3b045881c2f6610f9e7af9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

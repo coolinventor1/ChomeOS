@@ -34,6 +34,24 @@
       "parentUuid": "ea2563f6_533ccbd4",
       "revId": "b7123d7e76c8c0480a8677a4ff19844238fa2ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1517fcf9_47ee483b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365585
+      },
+      "writtenOn": "2023-03-03T04:32:54Z",
+      "side": 1,
+      "message": "@senozhatsky@chromium.org agree with your comment, please suggest an alternate place to set these configurations. Changes submitted earlier in below patch are not getting reflected.\n\nhttps://chromium-review.googlesource.com/c/chromiumos/platform2/+/3061764",
+      "parentUuid": "ee6e5b60_b023b40c",
+      "revId": "b7123d7e76c8c0480a8677a4ff19844238fa2ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

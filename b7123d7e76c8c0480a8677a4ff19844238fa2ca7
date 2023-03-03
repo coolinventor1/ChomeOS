@@ -52,6 +52,24 @@
       "parentUuid": "ee6e5b60_b023b40c",
       "revId": "b7123d7e76c8c0480a8677a4ff19844238fa2ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6498c40_9a1ec36a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-03-03T07:02:23Z",
+      "side": 1,
+      "message": "For some reason we don\u0027t run init scripts that tweak KVM anymore. Need to investigate further.",
+      "parentUuid": "1517fcf9_47ee483b",
+      "revId": "b7123d7e76c8c0480a8677a4ff19844238fa2ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

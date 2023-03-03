@@ -16,6 +16,24 @@
       "message": "Can we happen to add the upstream patch link in the comment?",
       "revId": "7b0a851a36ef80ff0253ccc7b8edbb1c605efbd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b5b3ed_176ab378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-03-03T03:35:14Z",
+      "side": 1,
+      "message": "https://lore.kernel.org/linux-media/20220512021950.29087-5-yunfei.dong@mediatek.com/",
+      "parentUuid": "a1cf872a_243fa4d5",
+      "revId": "7b0a851a36ef80ff0253ccc7b8edbb1c605efbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

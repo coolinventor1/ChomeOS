@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "429e9876_c7b1464c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-03-06T18:18:22Z",
+      "side": 1,
+      "message": "Fix: https://chromium-review.googlesource.com/#/c/4309687\n\nRemoving the original and revert from the forklift resulted in conflicts.",
+      "revId": "e94f85609cc2b2d634bf55047d92029767919c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

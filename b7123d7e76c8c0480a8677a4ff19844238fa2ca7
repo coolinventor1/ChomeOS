@@ -88,6 +88,24 @@
       "parentUuid": "f6498c40_9a1ec36a",
       "revId": "b7123d7e76c8c0480a8677a4ff19844238fa2ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43452dc_565bf409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365585
+      },
+      "writtenOn": "2023-03-06T05:26:04Z",
+      "side": 1,
+      "message": "@senozhatsky@chromium.org, acceptance of these tweaked values upstream will be very difficult since it has to be tested for not only client platforms but wide range of server and different form factor devices where ever KVM is used.\nSo instead of earlier init scripts, are there any other scripts or place where we can set these sysfs values?\nHow about having these values set as kernel cmdline parameters? But these scripts are board specific, will have to change for individual boards. Any better suggestion?\ne.g. baseboard-brya/scripts/build_kernel_image.sh",
+      "parentUuid": "5d9f0b30_16351b7c",
+      "revId": "b7123d7e76c8c0480a8677a4ff19844238fa2ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

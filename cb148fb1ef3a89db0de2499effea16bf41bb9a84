@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd28022_93068e80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-03-06T17:51:13Z",
+      "side": 1,
+      "message": "Fix in forklift: https://chromium-review.googlesource.com/#/c/4309729",
+      "revId": "cb148fb1ef3a89db0de2499effea16bf41bb9a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

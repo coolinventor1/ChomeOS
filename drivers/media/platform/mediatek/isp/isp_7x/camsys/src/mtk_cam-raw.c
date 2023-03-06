@@ -2118,6 +2118,21 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 				 * (compared with pixel rate)
 				 */
 				pixel_mode[idx] = tgo_pxl_mode;
+
+#ifdef ISP7_1/* only support 1-pixel mode */
+				if (p == 1 &&
+    				lb_chk_res == LB_CHECK_OK) {
+    				if (!res_found) {
+        				res->bin_enable = bin_en;
+        				res->frz_enable = frz_en;
+        				res->raw_num_used = twin_en + 1;
+        				clk_res = clk_cur;
+        				idx_res = idx;
+        				res_found = true;
+        				break;
+        			}
+    			}
+#endif
 			}
 		}
 		dev_dbg(cam->dev, "Res-%d B/F/H/C=%d/%d/%d/%d -> %d/%d/%d/%d (%d)(%d)\n",

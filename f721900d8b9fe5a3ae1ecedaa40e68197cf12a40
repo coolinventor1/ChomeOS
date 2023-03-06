@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2efae9_58adc8be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2023-03-06T23:23:22Z",
+      "side": 1,
+      "message": "I tested this on my Octopus device running 5.15:\n```\nlocalhost ~ # dmesg -c \u003e /dev/null\nlocalhost ~ # rmmod asix\nlocalhost ~ # modprobe asix\nlocalhost ~ # dmesg\n[  193.144591] usbcore: deregistering interface driver asix\n[  193.155212] asix 1-2.3:1.0 eth1: unregister \u0027asix\u0027 usb-0000:00:15.0-2.3, ASIX AX88772B USB 2.0 Ethernet\n[  193.177274] asix 1-2.3:1.0 eth1: Link is Down\n[  195.648770] mdio_bus usb-001:004: GPIO lookup for consumer reset\n[  195.648778] mdio_bus usb-001:004: using lookup tables for GPIO lookup\n[  195.648780] mdio_bus usb-001:004: No GPIO consumer reset found\n[  195.710742] mdio_bus usb-001:004:10: GPIO lookup for consumer reset\n[  195.710750] mdio_bus usb-001:004:10: using lookup tables for GPIO lookup\n[  195.710752] mdio_bus usb-001:004:10: No GPIO consumer reset found\n[  195.827731] Asix Electronics AX88772C usb-001:004:10: attached PHY driver (mii_bus:phy_addr\u003dusb-001:004:10, irq\u003dPOLL)\n[  195.845950] asix 1-2.3:1.0 eth1: register \u0027asix\u0027 at usb-0000:00:15.0-2.3, ASIX AX88772B USB 2.0 Ethernet, 78:2d:7e:14:56:09\n[  195.860016] usbcore: registered new interface driver asix\n[  195.894430] asix 1-2.3:1.0 eth1: Link is Down\n[  197.986386] IPv6: ADDRCONF(NETDEV_CHANGE): eth1: link becomes ready\n[  197.993473] asix 1-2.3:1.0 eth1: Link is Up - 100Mbps/Full - flow control off\n```",
+      "revId": "f721900d8b9fe5a3ae1ecedaa40e68197cf12a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

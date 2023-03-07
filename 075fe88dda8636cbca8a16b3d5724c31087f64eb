@@ -16,6 +16,29 @@
       "message": "Marking this WIP for now because I\u0027m not going to land this directly.\nThis is for preliminary review and confidence check to make sure I won\u0027t break other ARM devices, and after that I\u0027ll send this to upstream.",
       "revId": "075fe88dda8636cbca8a16b3d5724c31087f64eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7692434_3ae1ea46",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-goodix.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-07T09:35:55Z",
+      "side": 1,
+      "message": "Not sure if putting these under the if branch makes more sense, but I guess the current approach is also okay?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "075fe88dda8636cbca8a16b3d5724c31087f64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9585fba6_486ad4eb",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/cam_ife_hw_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6276,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-07T04:14:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "01b5ff4a_b96ac166",
+      "range": {
+        "startLine": 6276,
+        "startChar": 24,
+        "endLine": 6276,
+        "endChar": 30
+      },
+      "revId": "eb96b87e467db93695533f75914e422cf68cd9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9afa8119_8d8f950e",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-01T04:12:10Z",
       "side": 1,
       "message": "need to free memory here",
+      "range": {
+        "startLine": 6458,
+        "startChar": 15,
+        "endLine": 6458,
+        "endChar": 25
+      },
+      "revId": "eb96b87e467db93695533f75914e422cf68cd9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e56693f_356eb676",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/cam_ife_hw_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6458,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-07T04:14:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9afa8119_8d8f950e",
       "range": {
         "startLine": 6458,
         "startChar": 15,

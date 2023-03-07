@@ -124,6 +124,24 @@
       "parentUuid": "f43452dc_565bf409",
       "revId": "b7123d7e76c8c0480a8677a4ff19844238fa2ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3b59e46_13254874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365585
+      },
+      "writtenOn": "2023-03-07T05:47:59Z",
+      "side": 1,
+      "message": "These 17% gains in average fps are reported in certain Borealis games. These gains vary from workload to workload and range is different for different games as well.\n\nIn ARCVM category, we have assessed geekbench sc and mc, where gain was very minimal, so clang subtest will not show any major gain. We have checked memory (stream handopt), storage (fio) and productivity (apps and games) workloads as well, you can give a try with one of those workloads if possible.\n\nResults for both Borealis and ARCVM are attached to partner-issue:\nhttps://partnerissuetracker.corp.google.com/issues/268126527#comment3",
+      "parentUuid": "8588ee51_073ee2f0",
+      "revId": "b7123d7e76c8c0480a8677a4ff19844238fa2ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

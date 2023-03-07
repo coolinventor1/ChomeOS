@@ -20,6 +20,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6ce8753c_8716dc9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-07T09:56:39Z",
+      "side": 1,
+      "message": "BTW this handles the always-on regulator case but not the shared regulator one, however I don\u0027t think we\u0027ve ever used that design on MTK platform the 3.3V power rail is always on during suspend. \nI think it\u0027s probably fine to ignore that for now and let someone handle that when it\u0027s needed.",
+      "parentUuid": "d94fdcc4_05d2a3a7",
+      "revId": "075fe88dda8636cbca8a16b3d5724c31087f64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf76936_ba99dffd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-07T09:56:39Z",
+      "side": 1,
+      "message": "BTW this handles the always-on regulator case only and not the shared one, however I think the MTK platform has never used that design (the 3.3V power supply is always on in suspend), so it\u0027s should be fine for now. (Leave it to someone with the need and the actual hardware to worry :p)",
+      "parentUuid": "d94fdcc4_05d2a3a7",
+      "revId": "075fe88dda8636cbca8a16b3d5724c31087f64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c7692434_3ae1ea46",
         "filename": "drivers/hid/i2c-hid/i2c-hid-of-goodix.c",
         "patchSetId": 1

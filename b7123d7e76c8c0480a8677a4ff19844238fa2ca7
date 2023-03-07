@@ -106,6 +106,24 @@
       "parentUuid": "5d9f0b30_16351b7c",
       "revId": "b7123d7e76c8c0480a8677a4ff19844238fa2ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8588ee51_073ee2f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-03-07T05:17:28Z",
+      "side": 1,
+      "message": "A 17% performance gain should not be difficult to land upstream.\n\nI, however, doubt that these changes lead to 17% or any gains at all for that matter. I have tested that halt poll shrink thing a whole bunch of times and had never observed any statistically significant differences.\n\nThe most recent test was last night (geekbench clang)\n\n```\n    N           Min           Max        Median           Avg        Stddev\nx   7          5720          6050          5771     5797.7143     114.33243\n+   7          5600          5969          5762     5765.1429     112.56469\n\nNo difference proven at 95.0% confidence\n```",
+      "parentUuid": "f43452dc_565bf409",
+      "revId": "b7123d7e76c8c0480a8677a4ff19844238fa2ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c1391311_729f4474",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-07T09:59:11Z",
+      "side": 1,
+      "message": "(I thought the first draft was disappeared... please ignore the redundant message)",
+      "parentUuid": "aaf76936_ba99dffd",
+      "revId": "075fe88dda8636cbca8a16b3d5724c31087f64eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c7692434_3ae1ea46",
         "filename": "drivers/hid/i2c-hid/i2c-hid-of-goodix.c",
         "patchSetId": 1

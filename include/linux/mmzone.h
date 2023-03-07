@@ -295,6 +295,7 @@ struct zone_reclaim_stat {
 	unsigned long		recent_scanned[ANON_AND_FILE];
 };
 
+struct node;
 struct lruvec;
 struct page_vma_mapped_walk;
 
@@ -389,6 +390,26 @@ void *lru_gen_eviction(struct page *page);
 void lru_gen_refault(struct page *page, void *shadow);
 void lru_gen_scan_around(struct page_vma_mapped_walk *pvmw);
 
+#define MIN_NR_BINS 4
+#define MAX_NR_BINS 16
+
+struct wss_bin {
+	unsigned long idle_age;
+	unsigned long nr_pages;
+};
+
+struct wss {
+	struct mutex lock;
+	struct kernfs_node *notifier;
+	unsigned long timestamp;
+	unsigned long report_threshold;
+	unsigned long refresh_threshold;
+	struct wss_bin bins[MAX_NR_BINS];
+};
+
+void wss_register_node(struct node *node);
+void wss_unregister_node(struct node *node);
+
 #else /* CONFIG_LRU_GEN */
 
 static inline void lru_gen_init_lruvec(struct lruvec *lruvec)
@@ -409,6 +430,15 @@ static inline void lru_gen_refault(struct page *page, void *shadow)
 }
 
 static inline void lru_gen_scan_around(struct page_vma_mapped_walk *pvmw)
+{
+}
+
+static inline void wss_register_node(struct node *node)
+{
+}
+
+
+static inline void wss_unregister_node(struct node *node)
 {
 }
 
@@ -904,6 +934,8 @@ typedef struct pglist_data {
 
 #ifdef CONFIG_LRU_GEN
 	struct mm_walk_args	*mm_walk_args;
+	/* working set size */
+	struct wss wss;
 #endif
 	ZONE_PADDING(_pad2_)
 

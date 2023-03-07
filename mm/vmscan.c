@@ -3987,6 +3987,379 @@ out:
 		set_page_dirty(pte_page(pte[i]));
 }
 
+static int get_swappiness(struct lruvec *lruvec)
+{
+	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
+	int swappiness = mem_cgroup_get_nr_swap_pages(memcg) >= (long)SWAP_CLUSTER_MAX ?
+			 mem_cgroup_swappiness(memcg) : 0;
+
+	VM_BUG_ON(swappiness > 200U);
+
+	return swappiness;
+}
+
+/******************************************************************************
+ *                          working set monitoring
+ ******************************************************************************/
+
+static void collect_wss(struct lruvec *lruvec, bool can_swap)
+{
+	int gen, type, zone;
+	struct lrugen *lrugen = &lruvec->evictable;
+	DEFINE_MAX_SEQ();
+	DEFINE_MIN_SEQ();
+
+	for (type = !can_swap; type < ANON_AND_FILE; type++) {
+		unsigned long seq;
+		struct wss_bin *bin = lruvec_pgdat(lruvec)->wss.bins;
+
+		for (seq = max_seq; seq + 1 > min_seq[type]; seq--) {
+			unsigned long size = 0;
+
+			gen = lru_gen_from_seq(seq);
+
+			for (zone = 0; zone < MAX_NR_ZONES; zone++)
+				size += max(READ_ONCE(lrugen->sizes[gen][type][zone]), 0UL);
+
+			for (; seq != max_seq && bin->idle_age != -1; bin++) {
+				unsigned long birth;
+
+				gen = lru_gen_from_seq(seq + 1);
+				birth = READ_ONCE(lruvec->evictable.timestamps[gen]);
+
+				if (time_is_after_jiffies(birth + bin->idle_age))
+					break;
+			}
+
+			bin->nr_pages += size;
+		}
+	}
+}
+
+static void refresh_wss(struct pglist_data *pgdat, unsigned long threshold)
+{
+	unsigned int flags;
+	struct wss_bin *bin;
+	struct mem_cgroup *memcg;
+	struct scan_control sc = {
+		.may_writepage = true,
+		.may_unmap = true,
+	.may_swap = true,
+	.reclaim_idx = MAX_NR_ZONES - 1,
+		.gfp_mask = GFP_KERNEL,
+	};
+
+	lockdep_assert_held(&pgdat->wss.lock);
+	VM_WARN_ON_ONCE(pgdat->wss.bins->idle_age == -1);
+
+	set_task_reclaim_state(current, &sc.reclaim_state);
+	flags = memalloc_noreclaim_save();
+	//set_mm_walk(NULL);
+
+	for (bin = pgdat->wss.bins; bin->idle_age != -1; bin++) {
+		bin->nr_pages = 0;
+	}
+
+	memcg = mem_cgroup_iter(NULL, NULL, NULL);
+	do {
+		struct lruvec *lruvec = mem_cgroup_lruvec(pgdat, memcg);
+		bool can_swap = get_swappiness(lruvec) > 0 ? true: false;
+		DEFINE_MAX_SEQ();
+		DEFINE_MIN_SEQ();
+
+		//mem_cgroup_calculate_protection(NULL, memcg);
+		//if (mem_cgroup_below_min(memcg))
+		//	continue;
+
+		enum mem_cgroup_protection prot = mem_cgroup_protected(sc.target_mem_cgroup,
+								       memcg);
+
+		if (prot == MEMCG_PROT_MIN || (prot == MEMCG_PROT_LOW && !sc.memcg_low_reclaim))
+			continue;
+
+
+		if (threshold && min_seq[!can_swap] + MAX_NR_GENS - 1 > max_seq) {
+			int gen = lru_gen_from_seq(max_seq);
+			unsigned long birth = READ_ONCE(lruvec->evictable.timestamps[gen]);
+
+			if (time_is_before_jiffies(birth + threshold))
+				inc_max_seq(lruvec, max_seq);
+		}
+
+		printk(KERN_WARNING "about to collect WSS!\n");
+		collect_wss(lruvec, can_swap);
+
+		cond_resched();
+	} while ((memcg = mem_cgroup_iter(NULL, memcg, NULL)));
+	memalloc_noreclaim_restore(flags);
+	set_task_reclaim_state(current, NULL);
+}
+
+static void report_wss(struct pglist_data *pgdat, struct scan_control *sc)
+{
+	static DEFINE_RATELIMIT_STATE(rate, HZ, 3);
+
+	struct wss *wss = &pgdat->wss;
+	unsigned long threshold = READ_ONCE(wss->report_threshold);
+
+	VM_WARN_ON_ONCE(!current_is_kswapd());
+
+	printk(KERN_WARNING "REPORT WSS\n");
+	if (sc->priority == DEF_PRIORITY)
+		return;
+
+	if (READ_ONCE(wss->bins->idle_age) == -1)
+		return;
+
+	if (!threshold || time_is_after_jiffies(wss->timestamp + threshold))
+		return;
+
+	if (!__ratelimit(&rate))
+		return;
+
+	WRITE_ONCE(wss->timestamp, jiffies);
+
+	if (wss->notifier) {
+		printk(KERN_WARNING "REPORT WSS kernfs notify\n");
+		kernfs_notify(wss->notifier);
+	}
+}
+
+static struct wss *kobj_to_wss(struct kobject *kobj)
+{
+#ifdef CONFIG_NUMA
+	int nid = IS_ENABLED(CONFIG_NUMA) ? kobj_to_dev(kobj)->id : first_memory_node;
+	return &NODE_DATA(nid)->wss;
+#else
+	return &NODE_DATA(first_memory_node)->wss;
+#endif
+}
+
+static ssize_t report_ms_show(struct kobject *kobj, struct kobj_attribute *attr,
+			      char *buf)
+{
+	struct wss *wss = kobj_to_wss(kobj);
+	unsigned long threshold = READ_ONCE(wss->report_threshold);
+
+	printk(KERN_WARNING "REPORT MS SHOW\n");
+	return sysfs_emit(buf, "%u\n", jiffies_to_msecs(threshold));
+}
+
+static ssize_t report_ms_store(struct kobject *kobj, struct kobj_attribute *attr,
+			       const char *buf, size_t len)
+{
+	unsigned int msecs;
+	struct wss *wss = kobj_to_wss(kobj);
+
+	printk(KERN_WARNING "REPORT MS STORE");
+	if (kstrtouint(buf, 0, &msecs))
+		return -EINVAL;
+
+	WRITE_ONCE(wss->report_threshold, msecs_to_jiffies(msecs));
+
+	return len;
+}
+
+static struct kobj_attribute report_ms_attr = __ATTR_RW(report_ms);
+
+static ssize_t refresh_ms_show(struct kobject *kobj, struct kobj_attribute *attr,
+			       char *buf)
+{
+	struct wss *wss = kobj_to_wss(kobj);
+	unsigned long threshold = READ_ONCE(wss->refresh_threshold);
+
+	printk(KERN_WARNING "REFRESH MS SHOW");
+	return sysfs_emit(buf, "%u\n", jiffies_to_msecs(threshold));
+}
+
+static ssize_t refresh_ms_store(struct kobject *kobj, struct kobj_attribute *attr,
+				const char *buf, size_t len)
+{
+	unsigned int msecs;
+	struct wss *wss = kobj_to_wss(kobj);
+
+	printk(KERN_WARNING "REFRESH MS STORE");
+	if (kstrtouint(buf, 0, &msecs))
+		return -EINVAL;
+
+	WRITE_ONCE(wss->refresh_threshold, msecs_to_jiffies(msecs));
+
+	return len;
+}
+
+static struct kobj_attribute refresh_ms_attr = __ATTR_RW(refresh_ms);
+
+static ssize_t intervals_ms_show(struct kobject *kobj, struct kobj_attribute *attr,
+				 char *buf)
+{
+	struct wss_bin *bin;
+	int len = 0;
+	struct wss *wss = kobj_to_wss(kobj);
+
+	printk(KERN_WARNING "INTERVALS MS SHOW");
+	mutex_lock(&wss->lock);
+
+	for (bin = wss->bins; bin->idle_age != -1; bin++)
+		len += sysfs_emit_at(buf, len, "%u ", jiffies_to_msecs(bin->idle_age));
+
+	len += sysfs_emit_at(buf, len, "%lld\n", LLONG_MAX);
+
+	mutex_unlock(&wss->lock);
+
+	return len;
+}
+
+static ssize_t intervals_ms_store(struct kobject *kobj, struct kobj_attribute *attr,
+				  const char *src, size_t len)
+{
+	char *buf, *cur, *next;
+	struct wss_bin *bins;
+	int i = 0;
+	int err = 0;
+	struct wss *wss = kobj_to_wss(kobj);
+
+	printk(KERN_WARNING "INTERVALS MS STORE");
+	bins = kzalloc(sizeof(wss->bins), GFP_KERNEL);
+	if (!bins)
+		return -ENOMEM;
+
+	buf = kstrdup(src, GFP_KERNEL);
+	if (!buf) {
+		err = -ENOMEM;
+		goto failed;
+	}
+
+	next = strim(buf);
+
+	while ((cur = strsep(&next, " \t\n"))) {
+		unsigned int msecs;
+
+		cur = skip_spaces(cur);
+		if (!*cur)
+			continue;
+
+		err = kstrtouint(cur, 0, &msecs);
+		if (err)
+			goto failed;
+
+		bins[i].idle_age = msecs_to_jiffies(msecs);
+		if (i && bins[i].idle_age <= bins[i - 1].idle_age) {
+			err = -EINVAL;
+			goto failed;
+		}
+
+		if (++i == MAX_NR_BINS) {
+			err = -ERANGE;
+			goto failed;
+		}
+	}
+
+	if (i && i < MIN_NR_BINS - 1) {
+		err = -ERANGE;
+		goto failed;
+	}
+
+	bins[i].idle_age = -1;
+
+	mutex_lock(&wss->lock);
+
+	memcpy(wss->bins, bins, sizeof(wss->bins));
+
+	mutex_unlock(&wss->lock);
+failed:
+	kfree(buf);
+	kfree(bins);
+
+	return err ? : len;
+}
+
+static struct kobj_attribute intervals_ms_attr = __ATTR_RW(intervals_ms);
+
+static ssize_t histogram_show(struct kobject *kobj, struct kobj_attribute *attr,
+			      char *buf)
+{
+	struct wss_bin *bin;
+	int len = 0;
+	struct wss *wss = kobj_to_wss(kobj);
+
+	printk(KERN_WARNING "HISTOGRAM SHOW");
+	mutex_lock(&wss->lock);
+
+	if (wss->bins->idle_age != -1) {
+		unsigned long timestamp = READ_ONCE(wss->timestamp);
+		unsigned long threshold = READ_ONCE(wss->refresh_threshold);
+
+		if (time_is_after_jiffies(timestamp + threshold))
+			threshold = 0;
+
+		refresh_wss(container_of(wss, struct pglist_data, wss), threshold);
+	}
+
+	for (bin = wss->bins; bin->idle_age != -1; bin++)
+		len += sysfs_emit_at(buf, len, "%u %lu\n",
+				     jiffies_to_msecs(bin->idle_age), bin->nr_pages);
+
+	len += sysfs_emit_at(buf, len, "%lld %lu\n", LLONG_MAX, bin->nr_pages);
+
+	mutex_unlock(&wss->lock);
+
+	return len;
+}
+
+static struct kobj_attribute histogram_attr = __ATTR_RO(histogram);
+
+static struct attribute *wss_attrs[] = {
+	&report_ms_attr.attr,
+	&refresh_ms_attr.attr,
+	&intervals_ms_attr.attr,
+	&histogram_attr.attr,
+	NULL
+};
+
+static const struct attribute_group wss_attr_group = {
+	.name = "wss",
+	.attrs = wss_attrs,
+};
+
+void wss_register_node(struct node *node)
+{
+	struct kobject *kobj = node ? &node->dev.kobj : mm_kobj;
+	struct wss *wss = kobj_to_wss(kobj);
+
+	printk(KERN_WARNING "WSS REGISTER NODE");
+	if (IS_ENABLED(CONFIG_NUMA) && !node)
+		return;
+
+	mutex_init(&wss->lock);
+	wss->bins->idle_age = -1;
+
+	if (sysfs_create_group(kobj, &wss_attr_group))
+		return;
+
+	wss->notifier = kernfs_walk_and_get(kobj->sd, "wss/histogram");
+}
+
+void wss_unregister_node(struct node *node)
+{
+	struct kobject *kobj = node ? &node->dev.kobj : mm_kobj;
+	struct wss *wss = kobj_to_wss(kobj);
+
+	printk(KERN_WARNING "WSS UNREGISTER NODE");
+	if (IS_ENABLED(CONFIG_NUMA) && !node)
+		return;
+
+	kernfs_put(wss->notifier);
+
+	sysfs_remove_group(&node->dev.kobj, &wss_attr_group);
+
+	memset(wss, 0, sizeof(*wss));
+}
+
+/*******************************************************************************/
+
+
+
+
 /******************************************************************************
  *                          the eviction
  ******************************************************************************/
@@ -4324,17 +4697,6 @@ done:
  *                          page reclaim
  ******************************************************************************/
 
-static int get_swappiness(struct lruvec *lruvec)
-{
-	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
-	int swappiness = mem_cgroup_get_nr_swap_pages(memcg) >= (long)SWAP_CLUSTER_MAX ?
-			 mem_cgroup_swappiness(memcg) : 0;
-
-	VM_BUG_ON(swappiness > 200U);
-
-	return swappiness;
-}
-
 static long get_nr_to_scan(struct lruvec *lruvec, struct scan_control *sc, int swappiness)
 {
 	int gen, type, zone;
@@ -4454,6 +4816,8 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
 	struct mem_cgroup *memcg;
 
 	VM_BUG_ON(!current_is_kswapd());
+
+	report_wss(pgdat, sc);
 
 	if (!arch_has_hw_pte_young())
 		return;
@@ -5276,6 +5640,8 @@ static int __init init_lru_gen(void)
 
 	if (sysfs_create_group(mm_kobj, &lru_gen_attr_group))
 		pr_err("lru_gen: failed to create sysfs group\n");
+
+	wss_register_node(NULL);
 
 	debugfs_create_file("lru_gen", 0644, NULL, NULL, &lru_gen_rw_fops);
 	debugfs_create_file("lru_gen_full", 0444, NULL, NULL, &lru_gen_ro_fops);

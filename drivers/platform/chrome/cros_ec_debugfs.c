@@ -23,6 +23,27 @@
 #define LOG_SIZE		(1 << LOG_SHIFT)
 #define LOG_POLL_SEC		10
 
+/* The source of truth for the EC panic flags is panic.h in the CrOS EC repo */
+/* panic_data.frame is valid */
+#define PANIC_DATA_FLAG_FRAME_VALID BIT(0)
+/* Already printed at console */
+#define PANIC_DATA_FLAG_OLD_CONSOLE BIT(1)
+/* Already returned via host command */
+#define PANIC_DATA_FLAG_OLD_HOSTCMD BIT(2)
+/* Already reported via host event */
+#define PANIC_DATA_FLAG_OLD_HOSTEVENT BIT(3)
+/* The data was truncated to fit panic info host cmd */
+#define PANIC_DATA_FLAG_TRUNCATED BIT(4)
+/* System safe mode was started after a panic */
+#define PANIC_DATA_FLAG_SAFE_MODE_STARTED BIT(5)
+/* System safe mode failed to start */
+#define PANIC_DATA_FLAG_SAFE_MODE_FAIL_PRECONDITIONS BIT(6)
+struct panic_data_header {
+	uint8_t arch; /* Architecture (PANIC_ARCH_*) */
+	uint8_t struct_version; /* Structure version (currently 2) */
+	uint8_t flags; /* Flags (PANIC_DATA_FLAG_*) */
+};
+
 #define CIRC_ADD(idx, size, value)	(((idx) + (value)) & ((size) - 1))
 
 /* waitqueue for log readers */
@@ -400,24 +421,48 @@ static void cros_ec_cleanup_console_log(struct cros_ec_debugfs *debug_info)
 	}
 }
 
-static int cros_ec_create_panicinfo(struct cros_ec_debugfs *debug_info)
+/**
+ * Returns the size of the panicinfo data fetched from the EC
+ */
+static int cros_ec_get_panicinfo(struct cros_ec_device *ec_dev, uint8_t *data,
+				 int data_size)
 {
-	struct cros_ec_device *ec_dev = debug_info->ec->ec_dev;
-	int ret;
+	int ret = 0;
 	struct cros_ec_command *msg;
-	int insize;
 
-	insize = ec_dev->max_response;
-
-	msg = devm_kzalloc(debug_info->ec->dev,
-			sizeof(*msg) + insize, GFP_KERNEL);
+	msg = devm_kzalloc(ec_dev->dev,
+			sizeof(*msg) + data_size, GFP_KERNEL);
 	if (!msg)
 		return -ENOMEM;
 
 	msg->command = EC_CMD_GET_PANIC_INFO;
-	msg->insize = insize;
+	msg->insize = data_size;
 
 	ret = cros_ec_cmd_xfer_status(ec_dev, msg);
+
+	if (ret < 0)
+		goto free;
+
+	memcpy(data, msg->data, data_size);
+
+free:
+	devm_kfree(ec_dev->dev, msg);
+	return ret;
+}
+
+static int cros_ec_create_panicinfo(struct cros_ec_debugfs *debug_info)
+{
+	struct cros_ec_device *ec_dev = debug_info->ec->ec_dev;
+	int ret;
+
+	debug_info->panicinfo_blob.data = devm_kzalloc(debug_info->ec->dev,
+			ec_dev->max_response, GFP_KERNEL);
+	if (!debug_info->panicinfo_blob.data)
+		return -ENOMEM;
+
+	ret = cros_ec_get_panicinfo(ec_dev, debug_info->panicinfo_blob.data,
+				ec_dev->max_response);
+
 	if (ret < 0) {
 		ret = 0;
 		goto free;
@@ -427,7 +472,6 @@ static int cros_ec_create_panicinfo(struct cros_ec_debugfs *debug_info)
 	if (ret == 0)
 		goto free;
 
-	debug_info->panicinfo_blob.data = msg->data;
 	debug_info->panicinfo_blob.size = ret;
 
 	debugfs_create_blob("panicinfo", S_IFREG | 0444, debug_info->dir,
@@ -436,15 +480,43 @@ static int cros_ec_create_panicinfo(struct cros_ec_debugfs *debug_info)
 	return 0;
 
 free:
-	devm_kfree(debug_info->ec->dev, msg);
+	devm_kfree(debug_info->ec->dev, debug_info->panicinfo_blob.data);
 	return ret;
 }
 
 static int cros_ec_debugfs_panic_event(struct notifier_block *nb,
 				       unsigned long queued_during_suspend, void *_notify)
 {
+	int ret;
+	uint8_t *panicinfo_data;
+	struct panic_data_header *panicinfo_header;
 	struct cros_ec_debugfs *debug_info =
 		container_of(nb, struct cros_ec_debugfs, notifier_panic);
+
+	panicinfo_data =
+		devm_kzalloc(debug_info->ec->dev,
+			     debug_info->ec->ec_dev->max_response, GFP_KERNEL);
+
+	if (!panicinfo_data)
+		goto stop;
+
+	ret = cros_ec_get_panicinfo(debug_info->ec->ec_dev, panicinfo_data,
+				    debug_info->ec->ec_dev->max_response);
+
+	if (ret < sizeof(panicinfo_header))
+		goto stop;
+
+	panicinfo_header = (struct panic_data_header *)panicinfo_data;
+
+	if (panicinfo_header->struct_version != 2 ||
+	    !(panicinfo_header->flags & PANIC_DATA_FLAG_FRAME_VALID))
+		/* Panicinfo is not valid */
+		goto stop;
+
+	if (panicinfo_header->flags &
+	    (PANIC_DATA_FLAG_OLD_HOSTCMD | PANIC_DATA_FLAG_OLD_HOSTEVENT))
+		/* Old panic event */
+		goto stop;
 
 	if (debug_info->log_buffer.buf) {
 		/* Force log poll work to run immediately */
@@ -453,7 +525,11 @@ static int cros_ec_debugfs_panic_event(struct notifier_block *nb,
 		flush_delayed_work(&debug_info->log_poll_work);
 	}
 
+	devm_kfree(debug_info->ec->dev, panicinfo_data);
 	return NOTIFY_DONE;
+stop:
+	devm_kfree(debug_info->ec->dev, panicinfo_data);
+	return NOTIFY_STOP;
 }
 
 static int cros_ec_debugfs_probe(struct platform_device *pd)

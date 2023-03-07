@@ -16,6 +16,24 @@
       "message": "The fixup patch mentioned in Seanbot\u0027s feedback is not part of the series.",
       "revId": "5a2a5c1b847463bb02fa23637fd2767099a3d46f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f9df9b_b9e2618a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523833
+      },
+      "writtenOn": "2023-03-07T07:30:31Z",
+      "side": 1,
+      "message": "It\u0027s because of\n54a96af06ae6 (\"CHROMIUM: platform/x86: amd-pmc: Disable RTC workaround\")",
+      "parentUuid": "d5c2044b_682371a7",
+      "revId": "5a2a5c1b847463bb02fa23637fd2767099a3d46f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

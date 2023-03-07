@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28261f6_91e7ebb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-07T17:36:40Z",
+      "side": 1,
+      "message": "This property is OK w/ me, but the real question is what upstream thinks. You will need to justify why this property is description of the hardware and not just a convenient way to hack around software limitations.",
+      "revId": "0d9297a4f98a98ff6b7de748c6adf1f8b52385c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a0a397_6c1fae02",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-goodix.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-07T17:36:40Z",
+      "side": 1,
+      "message": "It feels like if the device was powered in suspend that you should _assert_ reset at the start of the function. It\u0027s not truly necessary, but it has the advantage of perhaps fixing a device if it somehow got wedged.\n\nIf you don\u0027t want to do this, you should probably remove the `post_gpio_reset_delay_ms` at resume time since it\u0027s useless in your case.",
+      "revId": "0d9297a4f98a98ff6b7de748c6adf1f8b52385c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c13a23ec_99bd7400",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-goodix.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-07T17:36:40Z",
+      "side": 1,
+      "message": "To have the property make sense, it seems like you\u0027d want to avoid these, too.\n\n...and you\u0027d want to avoid the \"enables\" in the power_up function. You\u0027d basically just want to power the regulators at probe time.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "0d9297a4f98a98ff6b7de748c6adf1f8b52385c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac12eaba_581ab5d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-08T23:50:24Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:4322376",
+      "revId": "6507f9797e3beca532d81cea12a59f91db9275b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5966fd_d8031bce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-08T23:50:24Z",
+      "side": 1,
+      "message": "- We don\u0027t need, but nice to match upstream.",
+      "revId": "6507f9797e3beca532d81cea12a59f91db9275b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

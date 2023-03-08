@@ -38,6 +38,10 @@
 #include <linux/shmem_fs.h>
 #include <uapi/linux/mount.h>
 
+#ifdef CONFIG_SECURITY_CHROMIUMOS_NO_MKNOD_HIBERIMAGE
+#include <linux/device-mapper.h>
+#endif
+
 #include "inode_mark.h"
 #include "utils.h"
 
@@ -243,12 +247,75 @@ static int chromiumos_locked_down(enum lockdown_reason what)
 	return 0;
 }
 
+static int chromiumos_security_path_mknod(const struct path *const dir,
+			   struct dentry *const dentry, const umode_t mode,
+			   const unsigned int dev)
+{
+	int ret = 0;
+#ifdef CONFIG_SECURITY_CHROMIUMOS_NO_MKNOD_HIBERIMAGE
+	struct mapped_device *md = NULL;
+	const char *device_name = NULL;
+	void *mdptr = NULL;
+	dev_t md_dev;
+	if (!S_ISBLK(mode)) /* we only care about block devices */
+		return 0;
+
+	md_dev = new_decode_dev(dev);
+	md = dm_get_md(md_dev);
+	if (likely(!md))
+		return 0;
+
+	device_name = dm_device_name(md);
+	pr_warn("mknod on dm device %s", device_name);
+
+	mdptr = dm_get_mdptr(md);
+	if (mdptr)
+		ret = -EPERM;
+	else
+		dm_set_mdptr(md, (void*)1);
+	dm_put(md);
+#endif
+	return ret;
+}
+
+static int chromiumos_security_inode_mknod(struct inode *dir, struct dentry *dentry,
+		umode_t mode, dev_t dev)
+{
+	int ret = 0;
+#ifdef CONFIG_SECURITY_CHROMIUMOS_NO_MKNOD_HIBERIMAGE
+	struct mapped_device *md = NULL;
+	const char* device_name = NULL;
+	void *mdptr = NULL;
+	if (!S_ISBLK(mode)) /* we only care about block devices */
+		return 0;
+
+	/* Poke into the dm device to see if it's the one we care about */
+	md = dm_get_md(dev);
+	if (likely(!md))
+		return 0;
+
+	device_name = dm_device_name(md);
+	pr_warn("mknod (inode) on dm device %s", device_name);
+
+	mdptr = dm_get_mdptr(md);
+	if (mdptr)
+		ret = -EPERM;
+	else
+		dm_set_mdptr(md, (void*)1);
+	dm_put(md);
+#endif
+	return ret;
+}
+
+
 static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(sb_mount, chromiumos_security_sb_mount),
 	LSM_HOOK_INIT(inode_follow_link, chromiumos_security_inode_follow_link),
 	LSM_HOOK_INIT(file_open, chromiumos_security_file_open),
 	LSM_HOOK_INIT(bprm_creds_for_exec, chromiumos_bprm_creds_for_exec),
 	LSM_HOOK_INIT(locked_down, chromiumos_locked_down),
+	LSM_HOOK_INIT(path_mknod, chromiumos_security_path_mknod),
+	LSM_HOOK_INIT(inode_mknod, chromiumos_security_inode_mknod),
 };
 
 static int __init chromiumos_security_init(void)

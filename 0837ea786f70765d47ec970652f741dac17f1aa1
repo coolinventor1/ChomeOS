@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e147397_a1432ca3",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1470933
+      },
+      "writtenOn": "2023-03-08T01:42:27Z",
+      "side": 1,
+      "message": "is it ok to use \u0027y\u0027? we have some built-in drivers (e.g. display) needs the optee CMA service when probed.",
+      "revId": "0837ea786f70765d47ec970652f741dac17f1aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

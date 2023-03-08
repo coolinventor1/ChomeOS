@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b83531f_84b90faa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-08T02:43:40Z",
+      "side": 1,
+      "message": "There is no technical debt. This is a fix of a non-upstream patch which is from Android, has been removed there, and is only needed in ChromeOS because of the antique Android versions supported by ChromeOS.",
+      "revId": "e43fae00284e3cddebad974df4a0e4cc20335854",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

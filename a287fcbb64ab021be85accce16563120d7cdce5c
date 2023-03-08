@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcfc7fb4_b660693c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-08T23:48:24Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:4322372",
+      "revId": "a287fcbb64ab021be85accce16563120d7cdce5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd183971_ba994e4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-08T23:48:24Z",
+      "side": 1,
+      "message": "- git log --oneline 95ec6bce2a0b^..95ec6bce2a0b \u0026\u0026 git show 95ec6bce2a0b\n- Moar cleanup / prep work",
+      "revId": "a287fcbb64ab021be85accce16563120d7cdce5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

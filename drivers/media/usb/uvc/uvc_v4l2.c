@@ -42,12 +42,21 @@ static int uvc_ioctl_ctrl_map(struct uvc_video_chain *chain,
 	map->id = xmap->id;
 	/* Non standard control id. */
 	if (v4l2_ctrl_get_name(map->id) == NULL) {
+<<<<<<< HEAD   (00a7f5 UPSTREAM: soc: mediatek: mtk-svs: Use pm_runtime_resume_and_)
 		if (xmap->name[0] == '\0') {
 			ret = -EINVAL;
 			goto free_map;
 		}
 		xmap->name[sizeof(xmap->name) - 1] = '\0';
 		map->name = xmap->name;
+=======
+		map->name = kmemdup(xmap->name, sizeof(xmap->name),
+				    GFP_KERNEL);
+		if (!map->name) {
+			ret = -ENOMEM;
+			goto free_map;
+		}
+>>>>>>> BRANCH (954177 Linux 5.15.99-rc2)
 	}
 	memcpy(map->entity, xmap->entity, sizeof(map->entity));
 	map->selector = xmap->selector;
@@ -1059,8 +1068,12 @@ static int uvc_ctrl_check_access(struct uvc_video_chain *chain,
 	int ret = 0;
 
 	for (i = 0; i < ctrls->count; ++ctrl, ++i) {
+<<<<<<< HEAD   (00a7f5 UPSTREAM: soc: mediatek: mtk-svs: Use pm_runtime_resume_and_)
 		ret = uvc_ctrl_is_accessible(chain, ctrl->id,
 					    ioctl == VIDIOC_G_EXT_CTRLS);
+=======
+		ret = uvc_ctrl_is_accessible(chain, ctrl->id, ctrls, ioctl);
+>>>>>>> BRANCH (954177 Linux 5.15.99-rc2)
 		if (ret)
 			break;
 	}
@@ -1147,7 +1160,11 @@ static int uvc_ioctl_s_try_ext_ctrls(struct uvc_fh *handle,
 	ctrls->error_idx = 0;
 
 	if (ioctl == VIDIOC_S_EXT_CTRLS)
+<<<<<<< HEAD   (00a7f5 UPSTREAM: soc: mediatek: mtk-svs: Use pm_runtime_resume_and_)
 		return uvc_ctrl_commit(handle, ctrls);
+=======
+		return uvc_ctrl_commit(handle, ctrls->controls, ctrls->count);
+>>>>>>> BRANCH (954177 Linux 5.15.99-rc2)
 	else
 		return uvc_ctrl_rollback(handle);
 }

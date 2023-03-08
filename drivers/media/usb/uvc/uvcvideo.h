@@ -920,7 +920,12 @@ static inline int uvc_ctrl_rollback(struct uvc_fh *handle)
 int uvc_ctrl_get(struct uvc_video_chain *chain, struct v4l2_ext_control *xctrl);
 int uvc_ctrl_set(struct uvc_fh *handle, struct v4l2_ext_control *xctrl);
 int uvc_ctrl_is_accessible(struct uvc_video_chain *chain, u32 v4l2_id,
+<<<<<<< HEAD   (00a7f5 UPSTREAM: soc: mediatek: mtk-svs: Use pm_runtime_resume_and_)
 			   bool read);
+=======
+			   const struct v4l2_ext_controls *ctrls,
+			   unsigned long ioctl);
+>>>>>>> BRANCH (954177 Linux 5.15.99-rc2)
 
 int uvc_xu_ctrl_query(struct uvc_video_chain *chain,
 		      struct uvc_xu_control_query *xqry);

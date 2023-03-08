@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa8e25d_75736aa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-08T17:45:02Z",
+      "side": 1,
+      "message": "Seems OK, but the real question is what upstream device bindings guys are going to think of this. It\u0027s adding a property in the device tree that\u0027s not truly describing the hardware. The property is just working around the fact that in Linux it\u0027s tricky to get this right. That\u0027s the kind of thing that the device tree bindings guys hate. Certainly you can see if they\u0027re OK with this and if you can convince them. Personally I couldn\u0027t come up with a compelling argument which is the reason I didn\u0027t add a property like this originally.",
+      "revId": "88a231547a591ec4fb439d3ace18367069538d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c833dc_a29a03bb",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-goodix.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-08T17:45:02Z",
+      "side": 1,
+      "message": "I would write this as \"if we\u0027re keeping the device powered in suspend\".",
+      "range": {
+        "startLine": 86,
+        "startChar": 50,
+        "endLine": 87,
+        "endChar": 48
+      },
+      "revId": "88a231547a591ec4fb439d3ace18367069538d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96dff3ee_050a2364",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-goodix.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-08T06:41:33Z",
+      "side": 1,
+      "message": "Added and also handled the regulator_enable() for both cases.\n\nI think regulator_{disable,enable} take no effect on always-on regulators, but it\u0027s never a bad thing to take extra care of that I guess.",
+      "parentUuid": "50a0a397_6c1fae02",
+      "revId": "0d9297a4f98a98ff6b7de748c6adf1f8b52385c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c13a23ec_99bd7400",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-03-07T17:36:40Z",
       "side": 1,
       "message": "To have the property make sense, it seems like you\u0027d want to avoid these, too.\n\n...and you\u0027d want to avoid the \"enables\" in the power_up function. You\u0027d basically just want to power the regulators at probe time.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "0d9297a4f98a98ff6b7de748c6adf1f8b52385c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e4f17a_f68de27f",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-goodix.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-08T06:41:33Z",
+      "side": 1,
+      "message": "That\u0027s fair. Essentially I only need to assert and dessert the reset for once on boot.",
+      "parentUuid": "c13a23ec_99bd7400",
       "range": {
         "startLine": 67,
         "startChar": 0,

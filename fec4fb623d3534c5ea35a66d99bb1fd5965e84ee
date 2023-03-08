@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ef3e56_bc589510",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-08T23:49:42Z",
+      "side": 1,
+      "message": "- git log --oneline a452d30f3f17^..a452d30f3f17 \u0026\u0026 git show a452d30f3f17\n- MISSING a49c3ab7d75f dt-bindings: net: qcom,ipa: support skipping GSI firmware load\n- MISSING 4ca0c6474f71 dt-bindings: net: qcom,ipa: deprecate modem-init",
+      "revId": "fec4fb623d3534c5ea35a66d99bb1fd5965e84ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

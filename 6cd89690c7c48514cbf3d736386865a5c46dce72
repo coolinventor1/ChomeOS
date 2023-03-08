@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67094f5f_708efabf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-08T23:46:38Z",
+      "side": 1,
+      "message": "- git log --oneline eb288cbde814^..eb288cbde814 \u0026\u0026 git show eb288cbde814\n- Nice to take to match upstream and make future picks easier.",
+      "revId": "6cd89690c7c48514cbf3d736386865a5c46dce72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

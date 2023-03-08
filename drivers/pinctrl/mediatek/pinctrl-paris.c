@@ -574,7 +574,11 @@ static int mtk_hw_get_value_wrap(struct mtk_pinctrl *hw, unsigned int gpio, int 
 ssize_t mtk_pctrl_show_one_pin(struct mtk_pinctrl *hw,
 	unsigned int gpio, char *buf, unsigned int buf_len)
 {
+<<<<<<< HEAD   (00a7f5 UPSTREAM: soc: mediatek: mtk-svs: Use pm_runtime_resume_and_)
 	int pinmux, pullup, pullen, len = 0, r1 = -1, r0 = -1, rsel = -1;
+=======
+	int pinmux, pullup = 0, pullen = 0, len = 0, r1 = -1, r0 = -1;
+>>>>>>> BRANCH (455812 Linux 5.15.99-rc2)
 	const struct mtk_pin_desc *desc;
 	u32 try_all_type = 0;
 
@@ -637,10 +641,19 @@ ssize_t mtk_pctrl_show_one_pin(struct mtk_pinctrl *hw,
 			pullen,
 			pullup);
 
+<<<<<<< HEAD   (00a7f5 UPSTREAM: soc: mediatek: mtk-svs: Use pm_runtime_resume_and_)
 	if (r1 != -1)
 		len += scnprintf(buf + len, buf_len - len, " (%1d %1d)", r1, r0);
 	else if (rsel != -1)
 		len += scnprintf(buf + len, buf_len - len, " (%1d)", rsel);
+=======
+	if (r1 != -1) {
+		len += scnprintf(buf + len, buf_len - len, " (%1d %1d)\n",
+			r1, r0);
+	} else {
+		len += scnprintf(buf + len, buf_len - len, "\n");
+	}
+>>>>>>> BRANCH (455812 Linux 5.15.99-rc2)
 
 	return len;
 }
@@ -651,7 +664,7 @@ static void mtk_pctrl_dbg_show(struct pinctrl_dev *pctldev, struct seq_file *s,
 			  unsigned int gpio)
 {
 	struct mtk_pinctrl *hw = pinctrl_dev_get_drvdata(pctldev);
-	char buf[PIN_DBG_BUF_SZ];
+	char buf[PIN_DBG_BUF_SZ] = { 0 };
 
 	(void)mtk_pctrl_show_one_pin(hw, gpio, buf, PIN_DBG_BUF_SZ);
 

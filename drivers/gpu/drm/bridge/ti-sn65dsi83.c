@@ -338,6 +338,7 @@ static void sn65dsi83_atomic_enable(struct drm_bridge *bridge,
 	u16 val;
 	int ret;
 
+<<<<<<< HEAD   (00a7f5 UPSTREAM: soc: mediatek: mtk-svs: Use pm_runtime_resume_and_)
 	ret = regulator_enable(ctx->vcc);
 	if (ret) {
 		dev_err(ctx->dev, "Failed to enable vcc: %d\n", ret);
@@ -347,6 +348,9 @@ static void sn65dsi83_atomic_enable(struct drm_bridge *bridge,
 	/* Deassert reset */
 	gpiod_set_value_cansleep(ctx->enable_gpio, 1);
 	usleep_range(1000, 1100);
+=======
+	usleep_range(10000, 11000);
+>>>>>>> BRANCH (455812 Linux 5.15.99-rc2)
 
 	/* Get the LVDS format from the bridge state. */
 	bridge_state = drm_atomic_get_new_bridge_state(state, bridge);

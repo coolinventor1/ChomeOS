@@ -2826,6 +2826,9 @@ static int snd_pcm_open(struct file *file, struct snd_pcm *pcm, int stream)
 		err = -ENODEV;
 		goto __error1;
 	}
+
+	mdelay(500);
+
 	err = snd_card_file_add(pcm->card, file);
 	if (err < 0)
 		goto __error1;

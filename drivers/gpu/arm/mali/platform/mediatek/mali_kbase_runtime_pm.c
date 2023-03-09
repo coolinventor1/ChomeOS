@@ -25,12 +25,6 @@ int mtk_set_frequency(struct kbase_device *kbdev, unsigned long freq)
 	if (kbdev->current_freqs[0] == freq)
 		return 0;
 
-	err = clk_set_parent(ctx->clks[mux].clk, ctx->clks[sub].clk);
-	if (err) {
-		dev_err(kbdev->dev, "Failed to set sub clock as src: %d\n", err);
-		return err;
-	}
-
 	/* Hard-coded rules about which clock should be used for freq setting */
 	switch (cfg->num_clks) {
 	case 5: /* there's pll clock */
@@ -48,12 +42,6 @@ int mtk_set_frequency(struct kbase_device *kbdev, unsigned long freq)
 		return err;
 	}
 	kbdev->current_freqs[0] = freq;
-
-	err = clk_set_parent(ctx->clks[mux].clk, ctx->clks[main].clk);
-	if (err) {
-		dev_err(kbdev->dev, "Failed to set main clock as src: %d\n", err);
-		return err;
-	}
 
 	return 0;
 }

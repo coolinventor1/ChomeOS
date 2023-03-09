@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74d99ed_9866bb1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-09T14:32:27Z",
+      "side": 1,
+      "message": "I\u0027m not extremely confident about that but it still worth a try. Appreciate the review and thoughts on this. I\u0027ll get back to upstreaming this next week.",
+      "parentUuid": "9aa8e25d_75736aa1",
+      "revId": "88a231547a591ec4fb439d3ace18367069538d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75c833dc_a29a03bb",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-08T17:45:02Z",
       "side": 1,
       "message": "I would write this as \"if we\u0027re keeping the device powered in suspend\".",
+      "range": {
+        "startLine": 86,
+        "startChar": 50,
+        "endLine": 87,
+        "endChar": 48
+      },
+      "revId": "88a231547a591ec4fb439d3ace18367069538d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fade37_5d817b43",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-goodix.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-09T14:32:27Z",
+      "side": 1,
+      "message": "I will fix it when sending upstream.",
+      "parentUuid": "75c833dc_a29a03bb",
       "range": {
         "startLine": 86,
         "startChar": 50,

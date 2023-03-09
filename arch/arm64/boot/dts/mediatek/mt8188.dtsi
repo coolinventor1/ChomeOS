@@ -2545,8 +2545,7 @@
 		};
 
 		disp_dsi0: disp_dsi0@1c008000 {
-			compatible = "mediatek,mt8188-dsi",
-				     "mediatek,mt8186-dsi";
+			compatible = "mediatek,mt8188-dsi";
 			reg = <0 0x1c008000 0 0x1000>, <0 0x1c01d000 0 0x1000>;
 			interrupts = <GIC_SPI 644 IRQ_TYPE_LEVEL_HIGH 0>;
 			power-domains = <&spm MT8188_POWER_DOMAIN_VDOSYS0>;

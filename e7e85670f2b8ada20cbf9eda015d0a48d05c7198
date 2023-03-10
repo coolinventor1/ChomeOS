@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e026e22_11036e62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-03-10T10:20:17Z",
+      "side": 1,
+      "message": "Commit mentioned by Seanbot is backported as CL:4328055.",
+      "revId": "e7e85670f2b8ada20cbf9eda015d0a48d05c7198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

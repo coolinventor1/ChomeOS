@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "551e3bbb_af130d14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-03-10T18:13:25Z",
+      "side": 1,
+      "message": "Assume we are going to stick to \"CHROMIUM\" as this is only needed on kernel 5.15 for our VMs. (no intention of upstreaming here.)",
+      "revId": "21f3e6559f63f3a20160ccf74ab88517fcfe29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62d972bb_95f271fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-03-10T18:13:25Z",
+      "side": 1,
+      "message": "Do we need something for \"arm\" as well?\n\nOutside the scope of this CL though. Just checking whether we need a follow up CL for \"arm\".",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "21f3e6559f63f3a20160ccf74ab88517fcfe29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

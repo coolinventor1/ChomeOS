@@ -16,6 +16,23 @@
       "message": "we no longer need this patch now.",
       "revId": "66d013cffe7dc1e0cd0c80b92b4fdea6604faf00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67aa3af_ba0bf2b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-10T07:30:34Z",
+      "side": 1,
+      "message": "Yes, I will abandon this later after picking CL:4305461",
+      "revId": "66d013cffe7dc1e0cd0c80b92b4fdea6604faf00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7224a295_373bc1e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-10T04:08:03Z",
+      "side": 1,
+      "message": "Add CL:4328188 and CL:4328189 to enable CPU DVFS driver.",
+      "revId": "6dd75d75363bc294b0ef1889e1e8af8503b74e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

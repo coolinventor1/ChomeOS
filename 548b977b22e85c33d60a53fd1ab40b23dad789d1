@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bda016_5bd78893",
+        "filename": "drivers/media/platform/camx/cam_icp/cam_icp_context.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-03-10T15:06:35Z",
+      "side": 1,
+      "message": "if get fails, why do you have to put?",
+      "revId": "548b977b22e85c33d60a53fd1ab40b23dad789d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ca4dd9_12077e07",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-03-10T15:06:35Z",
+      "side": 1,
+      "message": "If Put fails, there is nothing the caller can do. I would declare put as void, and add a print message on all the error conditions, so we can fix them when they are found on runtime.",
+      "revId": "548b977b22e85c33d60a53fd1ab40b23dad789d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975efed1_32877f8e",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-03-10T15:06:35Z",
+      "side": 1,
+      "message": "dont you have to hold the mutex befoe you get the hdl_idx?",
+      "revId": "548b977b22e85c33d60a53fd1ab40b23dad789d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

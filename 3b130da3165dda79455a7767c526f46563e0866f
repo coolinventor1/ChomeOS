@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "373fd0bf_b8b25526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-10T02:35:46Z",
+      "side": 1,
+      "message": "Add CL:4321590 and CL:4321591 to make GPU DVFS work.\n\nFor v6.1 kernel, CCF handles the parent change of GPU clock mux, so it should be\nunnecessary to call set_parent() in GPU driver.",
+      "revId": "3b130da3165dda79455a7767c526f46563e0866f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

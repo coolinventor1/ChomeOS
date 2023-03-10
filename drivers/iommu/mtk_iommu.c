@@ -305,6 +305,8 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 	u64 fault_iova = ~0ULL, fault_pa = ~0ULL;
 	struct arm_smccc_res res;
 	bool layer, write;
+	bool report_fault;
+	int ret;
 
 	if (bank->is_secure) {
 		/* Enter to secure world to Read fault status if it is secure bank. */
@@ -358,8 +360,15 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 		fault_larb = data->plat_data->larbid_remap[fault_larb][sub_comm];
 	}
 
-	if (report_iommu_fault(&dom->domain, bank->pdev, fault_iova,
-			       write ? IOMMU_FAULT_WRITE : IOMMU_FAULT_READ)) {
+	if (bank->is_secure) {
+		report_fault = true;
+	} else {
+		ret = report_iommu_fault(&dom->domain, bank->pdev, fault_iova,
+					 write ? IOMMU_FAULT_WRITE : IOMMU_FAULT_READ);
+		report_fault = ret == 0 ? false : true;
+	}
+
+	if (report_fault) {
 		dev_err_ratelimited(
 			bank->pdev,
 			"bank(%u) fault type=0x%x iova=0x%llx pa=0x%llx master=0x%x(larb=%d port=%d) layer=%d %s\n",

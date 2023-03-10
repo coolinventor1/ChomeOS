@@ -548,6 +548,9 @@ static int compare_dev(struct device *dev, void *data)
 	return dev == (struct device *)data;
 }
 
+struct mtk_drm_gem_obj *mtk_gem_svp;
+EXPORT_SYMBOL(mtk_gem_svp);
+
 static int mtk_drm_bind(struct device *dev)
 {
 	struct mtk_drm_private *private = dev_get_drvdata(dev);
@@ -591,6 +594,9 @@ static int mtk_drm_bind(struct device *dev)
 		goto err_deinit;
 
 	drm_fbdev_generic_setup(drm, 32);
+
+	/* for svp buffer teseting */
+	mtk_gem_svp = mtk_drm_gem_create_from_heap(drm, "mtk_svp", 2256*1504*4);
 
 	return 0;
 

@@ -100,6 +100,9 @@ static bool mtk_drm_crtc_fb_secure(struct drm_framebuffer *fb)
 	struct drm_gem_object *gem = NULL;
 	struct mtk_drm_gem_obj *mtk_gem = NULL;
 
+	/*for svp testing */
+	return true;
+
 	if (!fb)
 		return false;
 
@@ -140,7 +143,8 @@ static void mtk_crtc_set_secure_state(struct drm_crtc *crtc)
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct drm_framebuffer *fb = plane->state->fb;
 
-		sec_port |= mtk_ddp_comp_layer_get_sec_port(ddp_first_comp, i);
+		if (i == 3)
+			sec_port |= mtk_ddp_comp_layer_get_sec_port(ddp_first_comp, i);
 
  		/* make sure secure layer off before switching secure state */
 		if (!mtk_drm_crtc_fb_secure(fb)) {
@@ -188,6 +192,7 @@ static void mtk_drm_crtc_plane_check_sec_state(struct drm_crtc *crtc,
 		if (plane->state->crtc) {
 			if (plane->state->fb &&
 				plane->state->fb->format->format != DRM_FORMAT_C8 &&
+				i == 3 &&
 				mtk_drm_crtc_fb_secure(plane->state->fb) &&
 				mtk_crtc->sec_cmdq_client.chan)
 				mtk_crtc->new_sec_on = true;
@@ -603,6 +608,8 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 	}
 }
 
+extern struct mtk_drm_gem_obj *mtk_gem_svp;
+
 static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 				struct cmdq_pkt *cmdq_handle)
 {
@@ -635,6 +642,15 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 			plane_state = to_mtk_plane_state(plane->state);
 			if (!plane_state->pending.config)
 				continue;
+			/* for svp testing */
+			if (i == 3) {
+				if (mtk_gem_svp) {
+					plane_state->pending.is_sec = true;
+					plane_state->pending.addr = mtk_gem_svp->dma_addr;
+				} else {
+					pr_err("mtk_gem_svp is NULL\n");
+				}
+			}
 
 			comp = mtk_drm_ddp_comp_for_plane(crtc, plane,
 							  &local_layer);
@@ -659,7 +675,17 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 			plane_state = to_mtk_plane_state(plane->state);
 
 			if (!plane_state->pending.async_config)
+
 				continue;
+			/* for svp testing */
+			if (i == 3) {
+				if (mtk_gem_svp) {
+					plane_state->pending.is_sec = true;
+					plane_state->pending.addr = mtk_gem_svp->dma_addr;
+				} else {
+					pr_err("mtk_gem_svp is NULL\n");
+				}
+			}
 
 			comp = mtk_drm_ddp_comp_for_plane(crtc, plane,
 							  &local_layer);
@@ -699,6 +725,7 @@ static void mtk_drm_crtc_initial_cmdq(struct drm_crtc *crtc)
 			sec_data->addrMetadataCount = 0;
 		}
 
+		mtk_crtc->new_sec_on = true;
 		mtk_crtc_set_secure_state(&mtk_crtc->base);
 	}
 }
@@ -746,6 +773,7 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 		mtk_mutex_release(mtk_crtc->mutex);
 	}
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
+	/* for svp testing */
 	mtk_drm_crtc_initial_cmdq(crtc);
 
 	cmdq_client = (mtk_crtc->sec_on) ?

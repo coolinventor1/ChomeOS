@@ -16,6 +16,23 @@
       "message": "It looks like the color_commit_arm function uses the FW register PIPE_CSC_MODE to set the mode : \nintel_de_write_fw(i915, PIPE_CSC_MODE(crtc-\u003epipe),                                                                                                                                                          \n                          crtc_state-\u003ecsc_mode);\n\nI think that is why when no DMC is loaded, CSC doesnt get set and no flicker is observed. So could only be reproduced with the downstream patch that koads the DMC firmware.",
       "revId": "39ecabdb0488a8d6d7229be628e23738b0fe8483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ed8ae5_56968a0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2023-03-10T20:14:35Z",
+      "side": 1,
+      "message": "LGTM, but could you please add TODO comments with bug references around these checks?",
+      "revId": "39ecabdb0488a8d6d7229be628e23738b0fe8483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

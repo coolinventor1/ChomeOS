@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07147116_aa0b25b6",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-11T16:06:26Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "de161d16_914c1002",
+      "revId": "2fdcdfc43be2eddabedc76fe2f26fe416a568a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33ad7e9b_b26c9290",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-10T19:34:13Z",
       "side": 0,
       "message": "Upstream changes a number of \"select\" in this configuration to \"depends\". We can not just disable it. Instead, we have to generate the pre-merge configuration, do the merge, and then generate the updated configuration from it. Result should be several added configuration lines, and both CONFIG_CROS_EC_RPMSG and CONFIG_VIDEO_MEDIATEK_MDP3 should still be enabled.",
+      "revId": "2fdcdfc43be2eddabedc76fe2f26fe416a568a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4bab19_d176a6c2",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-mediatek.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-11T16:06:26Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "33ad7e9b_b26c9290",
       "revId": "2fdcdfc43be2eddabedc76fe2f26fe416a568a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

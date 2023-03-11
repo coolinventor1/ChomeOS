@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0003e71f_54eb959f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-11T16:44:53Z",
+      "side": 1,
+      "message": "irqdomain files were generated with the following sequence of patches on top of chromeos-5.15 prior to the merge:\n\n907e85f0067e (HEAD -\u003e chromeos-5.15-irq) irqdomain: Fix mapping-creation race\n9c71e68d4f5c irqdomain: Fix domain registration race\n12993bebd4ba irqdomain: Drop bogus fwspec-mapping error handling\na63fdd064075 irqdomain: Look for existing mapping only once\n3ba43a4e2ccc irqdomain: Fix disassociation race\nd1cd7c7843a5 irqdomain: Fix association race\nc89241e8d435 Revert \"FROMLIST: irqdomain: Look for existing mapping only once\"\n86d1dc2dc8da Revert \"FROMLIST: irqdomain: Fix mapping-creation race\"\nd070e6df72c6 Revert \"FROMLIST: irqdomain: Fix domain-association race\"\neb7a96e4d228 Revert \"FROMLIST: irqdomain: use per-domain mutex for associations\"\n\nwhere the added irqdomain patches are from v5.15.99, except for the last one which was from upstream.",
+      "revId": "a517494da55fc9c740d39ce9e6a8556438573aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "I think we need to revert all private patches from this file, then do the merge and pick up the missing patches from upstream (not the FROMLIST patches). Especially map_mutex never made it upstream, so we only get more divergence from upstream if we try to keep that code.",
       "revId": "1e7fc7da7e1c1fb667fb7983acfcccd86a602d32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b428e0e1_07cbbf1d",
+        "filename": "kernel/irq/irqdomain.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-11T16:33:30Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "be7cf76e_dd54ec57",
+      "revId": "1e7fc7da7e1c1fb667fb7983acfcccd86a602d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

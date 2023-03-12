@@ -544,7 +544,11 @@ unsigned long vm_mmap_pgoff(struct file *file, unsigned long addr,
 	unsigned long populate;
 	LIST_HEAD(uf);
 
+	pr_notice_ratelimited("vm_mmap_pgoff: addr= %p len=%d pid=%d", addr, len,
+			task_pid_nr(current));
+
 	ret = security_mmap_file(file, prot, flag);
+
 	if (!ret) {
 		if (mmap_write_lock_killable(mm))
 			return -EINTR;
@@ -562,6 +566,9 @@ unsigned long vm_mmap(struct file *file, unsigned long addr,
 	unsigned long len, unsigned long prot,
 	unsigned long flag, unsigned long offset)
 {
+	pr_notice_ratelimited("vm_mmap: addr= %p len=%d pid=%d", addr, len,
+			task_pid_nr(current));
+
 	if (unlikely(offset + PAGE_ALIGN(len) < offset))
 		return -EINVAL;
 	if (unlikely(offset_in_page(offset)))

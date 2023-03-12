@@ -529,6 +529,9 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 	const bool rier = (current->personality & READ_IMPLIES_EXEC) &&
 				(prot & PROT_READ);
 
+	pr_notice_ratelimited("do_mprotect_pkey: addr= %p len=%d prot=%x, pkey=%d pid=%d", start, len,
+			prot, pkey, task_pid_nr(current));
+
 	start = untagged_addr(start);
 
 	prot &= ~(PROT_GROWSDOWN|PROT_GROWSUP);
@@ -551,6 +554,11 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 	if (mmap_write_lock_killable(current->mm))
 		return -EINTR;
 
+	if (arch_check_pkey_for_write(current->mm, start, end) < 0) {
+		error = -EACCES;
+		goto out;
+	}
+
 	/*
 	 * If userspace did not allocate the pkey, do not let
 	 * them use it here.
@@ -563,6 +571,7 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 	error = -ENOMEM;
 	if (!vma)
 		goto out;
+
 	prev = vma->vm_prev;
 	if (unlikely(grows & PROT_GROWSDOWN)) {
 		if (vma->vm_start >= end)
@@ -675,15 +684,19 @@ SYSCALL_DEFINE2(pkey_alloc, unsigned long, flags, unsigned long, init_val)
 	int pkey;
 	int ret;
 
+	pr_notice_ratelimited("syscall:pkey_alloc: pid=%d",
+			task_pid_nr(current));
+
 	/* No flags supported yet. */
-	if (flags)
+	if (flags != 1 && flags != 0) {
 		return -EINVAL;
+	}
 	/* check for unsupported init values */
 	if (init_val & ~PKEY_ACCESS_MASK)
 		return -EINVAL;
 
 	mmap_write_lock(current->mm);
-	pkey = mm_pkey_alloc(current->mm);
+	pkey = mm_pkey_alloc(current->mm, flags);
 
 	ret = -ENOSPC;
 	if (pkey == -1)
@@ -703,6 +716,9 @@ out:
 SYSCALL_DEFINE1(pkey_free, int, pkey)
 {
 	int ret;
+
+	pr_notice_ratelimited("syscall:pkey_free: pid=%d",
+			task_pid_nr(current));
 
 	mmap_write_lock(current->mm);
 	ret = mm_pkey_free(current->mm, pkey);

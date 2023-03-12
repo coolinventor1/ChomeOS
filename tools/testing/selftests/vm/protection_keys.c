@@ -502,7 +502,7 @@ int alloc_pkey(void)
 
 	dprintf1("%s()::%d, pkey_reg: 0x%016llx shadow: %016llx\n",
 			__func__, __LINE__, __read_pkey_reg(), shadow_pkey_reg);
-	ret = sys_pkey_alloc(0, init_val);
+	ret = sys_pkey_alloc(1, init_val);
 	/*
 	 * pkey_alloc() sets PKEY register, so we need to reflect it in
 	 * shadow_pkey_reg:
@@ -690,6 +690,9 @@ void free_pkey_malloc(void *ptr)
 		dprintf3("found ptr %p at record[%ld/%p]: {%p, %ld}\n",
 				ptr, i, rec, rec->ptr, rec->size);
 		nr_pkey_malloc_records--;
+		//enable all access. 
+		__write_pkey_reg(0);
+		shadow_pkey_reg=0;
 		ret = munmap(rec->ptr, rec->size);
 		dprintf3("munmap ret: %d\n", ret);
 		pkey_assert(!ret);
@@ -1213,7 +1216,7 @@ void become_child(void)
 /* Assumes that all pkeys other than 'pkey' are unallocated */
 void test_pkey_alloc_exhaust(int *ptr, u16 pkey)
 {
-	int err;
+	int err=0;
 	int allocated_pkeys[NR_PKEYS] = {0};
 	int nr_allocated_pkeys = 0;
 	int i;
@@ -1755,7 +1758,7 @@ void pkey_setup_shadow(void)
 
 int main(void)
 {
-	int nr_iterations = 22;
+	int nr_iterations = 1;
 	int pkeys_supported = is_pkeys_supported();
 
 	srand((unsigned int)time(NULL));

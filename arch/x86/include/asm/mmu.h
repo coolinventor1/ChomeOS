@@ -54,6 +54,13 @@ typedef struct {
 	 */
 	u16 pkey_allocation_map;
 	s16 execute_only_pkey;
+	/*
+	 * One bit per protection key, when set,
+	 * thread must have writeable PKRU in order to
+	 * make change on memory mapping through api,
+	 * such as munmap, mremap,etc.
+	 */
+	u16 pkey_enforce_api_map;
 #endif
 } mm_context_t;
 

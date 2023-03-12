@@ -909,6 +909,8 @@ SYSCALL_DEFINE5(mremap, unsigned long, addr, unsigned long, old_len,
 	LIST_HEAD(uf_unmap_early);
 	LIST_HEAD(uf_unmap);
 
+	printk_ratelimited(KERN_DEBUG "mremap addr%p len:%d pid=%d", addr, old_len, task_pid_nr(current));
+
 	/*
 	 * There is a deliberate asymmetry here: we strip the pointer tag
 	 * from the old address but leave the new address alone. This is

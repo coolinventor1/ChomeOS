@@ -33,6 +33,23 @@
       "message": "I have no error what that build error is about. It builds just fine when trying locally.",
       "revId": "a517494da55fc9c740d39ce9e6a8556438573aa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e407cd7c_cd803373",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-12T16:29:19Z",
+      "side": 1,
+      "message": "Also applying commit d55f7f4c58c0 (\"irqdomain: Refactor __irq_domain_alloc_irqs()\") fixes the build problem, as does dropping \"irqdomain: Fix mapping-creation race\". I\u0027ll do the latter and open a bug to apply the missing patches separately.",
+      "revId": "a517494da55fc9c740d39ce9e6a8556438573aa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

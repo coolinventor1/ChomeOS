@@ -16,6 +16,24 @@
       "message": "I don\u0027t think this is a great idea. I worry that it will cause problems on homestar where the panel really likes things to be power cycled after a true disable.",
       "revId": "961f7e1cd9d311eafc3ebd369813595990b0674a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a667c1f_925ac2ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-03-13T15:31:35Z",
+      "side": 1,
+      "message": "I see, thanks for the review!\nThen, do you think it makes sense to add an EDID cache in this function? A similar cache existed in the old FROMLIST version, but somehow dropped in v22 of the upstream process without any related comment in v21[1].\n[1]: https://patchwork.kernel.org/project/dri-devel/patch/20191216135834.27775-3-enric.balletbo@collabora.com/",
+      "parentUuid": "467d2f15_d886e10f",
+      "revId": "961f7e1cd9d311eafc3ebd369813595990b0674a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

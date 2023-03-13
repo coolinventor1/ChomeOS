@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "641f3e81_a9aa74bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-13T02:34:46Z",
+      "side": 1,
+      "message": "Add CL:4332399 to keep VCN18 always on for S/R testing\nThis will be removed later.",
+      "revId": "be58997cc9b7645aa7cb61c6890aa1114e3f997b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

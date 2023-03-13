@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd14876_a9b13b5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-03-13T04:38:07Z",
+      "side": 1,
+      "message": "I can pick that last patch. `ASoC: apple: mca: Improve handling of unavailable DMA channels`",
+      "revId": "c655562613232956074d985eb410691f57a7f0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

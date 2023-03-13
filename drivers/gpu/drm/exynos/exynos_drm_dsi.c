@@ -1392,11 +1392,15 @@ static void exynos_dsi_enable(struct drm_encoder *encoder)
 		if (ret < 0)
 			goto err_put_sync;
 	} else {
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 		list_for_each_entry_reverse(iter, &dsi->bridge_chain,
 					    chain_node) {
 			if (iter->funcs->pre_enable)
 				iter->funcs->pre_enable(iter);
 		}
+=======
+		drm_bridge_chain_pre_enable(dsi->out_bridge);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 	}
 
 	exynos_dsi_set_display_mode(dsi);
@@ -1407,10 +1411,14 @@ static void exynos_dsi_enable(struct drm_encoder *encoder)
 		if (ret < 0)
 			goto err_display_disable;
 	} else {
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 		list_for_each_entry(iter, &dsi->bridge_chain, chain_node) {
 			if (iter->funcs->enable)
 				iter->funcs->enable(iter);
 		}
+=======
+		drm_bridge_chain_enable(dsi->out_bridge);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 	}
 
 	dsi->state |= DSIM_STATE_VIDOUT_AVAILABLE;
@@ -1436,20 +1444,28 @@ static void exynos_dsi_disable(struct drm_encoder *encoder)
 	dsi->state &= ~DSIM_STATE_VIDOUT_AVAILABLE;
 
 	drm_panel_disable(dsi->panel);
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 
 	list_for_each_entry_reverse(iter, &dsi->bridge_chain, chain_node) {
 		if (iter->funcs->disable)
 			iter->funcs->disable(iter);
 	}
 
+=======
+	drm_bridge_chain_disable(dsi->out_bridge);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 	exynos_dsi_set_display_enable(dsi, false);
 	drm_panel_unprepare(dsi->panel);
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 
 	list_for_each_entry(iter, &dsi->bridge_chain, chain_node) {
 		if (iter->funcs->post_disable)
 			iter->funcs->post_disable(iter);
 	}
 
+=======
+	drm_bridge_chain_post_disable(dsi->out_bridge);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 	dsi->state &= ~DSIM_STATE_ENABLED;
 	pm_runtime_put_sync(dsi->dev);
 }

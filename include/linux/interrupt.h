@@ -605,13 +605,21 @@ struct tasklet_struct
 	unsigned long data;
 };
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 #define DECLARE_TASKLET(name, _callback)		\
 struct tasklet_struct name = {				\
 	.count = ATOMIC_INIT(0),			\
 	.callback = _callback,				\
 	.use_callback = true,				\
+=======
+#define DECLARE_TASKLET_OLD(name, _func)		\
+struct tasklet_struct name = {				\
+	.count = ATOMIC_INIT(0),			\
+	.func = _func,					\
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 }
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 #define DECLARE_TASKLET_DISABLED(name, _callback)	\
 struct tasklet_struct name = {				\
 	.count = ATOMIC_INIT(1),			\
@@ -628,6 +636,8 @@ struct tasklet_struct name = {				\
 	.func = _func,					\
 }
 
+=======
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 #define DECLARE_TASKLET_DISABLED_OLD(name, _func)	\
 struct tasklet_struct name = {				\
 	.count = ATOMIC_INIT(1),			\

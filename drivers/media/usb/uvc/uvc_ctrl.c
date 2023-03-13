@@ -6,6 +6,7 @@
  *          Laurent Pinchart (laurent.pinchart@ideasonboard.com)
  */
 
+#include <asm/barrier.h>
 #include <linux/kernel.h>
 #include <linux/list.h>
 #include <linux/module.h>
@@ -1436,6 +1437,13 @@ static void uvc_ctrl_status_event_work(struct work_struct *work)
 	int ret;
 
 	uvc_ctrl_status_event(w->chain, w->ctrl, w->data);
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
+=======
+
+	/* The barrier is needed to synchronize with uvc_status_stop(). */
+	if (smp_load_acquire(&dev->flush_status))
+		return;
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 
 	/* Resubmit the URB. */
 	w->urb->interval = dev->int_ep->desc.bInterval;

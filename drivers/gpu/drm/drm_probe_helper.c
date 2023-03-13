@@ -113,8 +113,12 @@ drm_mode_validate_pipeline(struct drm_display_mode *mode,
 			continue;
 		}
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 		bridge = drm_bridge_chain_get_first_bridge(encoder);
 		ret = drm_bridge_chain_mode_valid(bridge, mode);
+=======
+		ret = drm_bridge_chain_mode_valid(encoder->bridge, mode);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 		if (ret != MODE_OK) {
 			/* There is also no point in continuing for crtc check
 			 * here. */

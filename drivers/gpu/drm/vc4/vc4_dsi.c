@@ -755,17 +755,25 @@ static void vc4_dsi_encoder_disable(struct drm_encoder *encoder)
 	struct device *dev = &dsi->pdev->dev;
 	struct drm_bridge *iter;
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 	list_for_each_entry_reverse(iter, &dsi->bridge_chain, chain_node) {
 		if (iter->funcs->disable)
 			iter->funcs->disable(iter);
 	}
 
+=======
+	drm_bridge_chain_disable(dsi->bridge);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 	vc4_dsi_ulps(dsi, true);
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 
 	list_for_each_entry_from(iter, &dsi->bridge_chain, chain_node) {
 		if (iter->funcs->post_disable)
 			iter->funcs->post_disable(iter);
 	}
+=======
+	drm_bridge_chain_post_disable(dsi->bridge);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 
 	clk_disable_unprepare(dsi->pll_phy_clock);
 	clk_disable_unprepare(dsi->escape_clock);
@@ -1064,10 +1072,14 @@ static void vc4_dsi_encoder_enable(struct drm_encoder *encoder)
 
 	vc4_dsi_ulps(dsi, false);
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 	list_for_each_entry_reverse(iter, &dsi->bridge_chain, chain_node) {
 		if (iter->funcs->pre_enable)
 			iter->funcs->pre_enable(iter);
 	}
+=======
+	drm_bridge_chain_pre_enable(dsi->bridge);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 
 	if (dsi->mode_flags & MIPI_DSI_MODE_VIDEO) {
 		DSI_PORT_WRITE(DISP0_CTRL,
@@ -1084,10 +1096,14 @@ static void vc4_dsi_encoder_enable(struct drm_encoder *encoder)
 			       DSI_DISP0_ENABLE);
 	}
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 	list_for_each_entry(iter, &dsi->bridge_chain, chain_node) {
 		if (iter->funcs->enable)
 			iter->funcs->enable(iter);
 	}
+=======
+	drm_bridge_chain_enable(dsi->bridge);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 
 	if (debug_dump_regs) {
 		struct drm_printer p = drm_info_printer(&dsi->pdev->dev);

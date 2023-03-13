@@ -365,9 +365,14 @@ bool drm_bridge_chain_mode_fixup(struct drm_bridge *bridge,
 		if (!bridge->funcs->mode_fixup)
 			continue;
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 		if (!bridge->funcs->mode_fixup(bridge, mode, adjusted_mode))
 			return false;
 	}
+=======
+	ret = ret && drm_bridge_chain_mode_fixup(bridge->next, mode,
+						 adjusted_mode);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 
 	return true;
 }
@@ -409,7 +414,14 @@ drm_bridge_chain_mode_valid(struct drm_bridge *bridge,
 			return ret;
 	}
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 	return MODE_OK;
+=======
+	if (ret != MODE_OK)
+		return ret;
+
+	return drm_bridge_chain_mode_valid(bridge->next, mode);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 }
 EXPORT_SYMBOL(drm_bridge_chain_mode_valid);
 
@@ -431,10 +443,14 @@ void drm_bridge_chain_disable(struct drm_bridge *bridge)
 	if (!bridge)
 		return;
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 	encoder = bridge->encoder;
 	list_for_each_entry_reverse(iter, &encoder->bridge_chain, chain_node) {
 		if (iter->funcs->disable)
 			iter->funcs->disable(iter);
+=======
+	drm_bridge_chain_disable(bridge->next);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 
 		if (iter == bridge)
 			break;
@@ -460,11 +476,18 @@ void drm_bridge_chain_post_disable(struct drm_bridge *bridge)
 	if (!bridge)
 		return;
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 	encoder = bridge->encoder;
 	list_for_each_entry_from(bridge, &encoder->bridge_chain, chain_node) {
 		if (bridge->funcs->post_disable)
 			bridge->funcs->post_disable(bridge);
 	}
+=======
+	if (bridge->funcs->post_disable)
+		bridge->funcs->post_disable(bridge);
+
+	drm_bridge_chain_post_disable(bridge->next);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 }
 EXPORT_SYMBOL(drm_bridge_chain_post_disable);
 
@@ -489,11 +512,18 @@ void drm_bridge_chain_mode_set(struct drm_bridge *bridge,
 	if (!bridge)
 		return;
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 	encoder = bridge->encoder;
 	list_for_each_entry_from(bridge, &encoder->bridge_chain, chain_node) {
 		if (bridge->funcs->mode_set)
 			bridge->funcs->mode_set(bridge, mode, adjusted_mode);
 	}
+=======
+	if (bridge->funcs->mode_set)
+		bridge->funcs->mode_set(bridge, mode, adjusted_mode);
+
+	drm_bridge_chain_mode_set(bridge->next, mode, adjusted_mode);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 }
 EXPORT_SYMBOL(drm_bridge_chain_mode_set);
 
@@ -516,10 +546,14 @@ void drm_bridge_chain_pre_enable(struct drm_bridge *bridge)
 	if (!bridge)
 		return;
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 	encoder = bridge->encoder;
 	list_for_each_entry_reverse(iter, &encoder->bridge_chain, chain_node) {
 		if (iter->funcs->pre_enable)
 			iter->funcs->pre_enable(iter);
+=======
+	drm_bridge_chain_pre_enable(bridge->next);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 
 		if (iter == bridge)
 			break;
@@ -544,11 +578,18 @@ void drm_bridge_chain_enable(struct drm_bridge *bridge)
 	if (!bridge)
 		return;
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 	encoder = bridge->encoder;
 	list_for_each_entry_from(bridge, &encoder->bridge_chain, chain_node) {
 		if (bridge->funcs->enable)
 			bridge->funcs->enable(bridge);
 	}
+=======
+	if (bridge->funcs->enable)
+		bridge->funcs->enable(bridge);
+
+	drm_bridge_chain_enable(bridge->next);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 }
 EXPORT_SYMBOL(drm_bridge_chain_enable);
 
@@ -565,7 +606,11 @@ EXPORT_SYMBOL(drm_bridge_chain_enable);
  * Note: the bridge passed should be the one closest to the encoder
  */
 void drm_atomic_bridge_chain_disable(struct drm_bridge *bridge,
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 				     struct drm_atomic_state *old_state)
+=======
+				     struct drm_atomic_state *state)
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 {
 	struct drm_encoder *encoder;
 	struct drm_bridge *iter;
@@ -573,10 +618,14 @@ void drm_atomic_bridge_chain_disable(struct drm_bridge *bridge,
 	if (!bridge)
 		return;
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 	encoder = bridge->encoder;
 	list_for_each_entry_reverse(iter, &encoder->bridge_chain, chain_node) {
 		if (iter->funcs->atomic_disable) {
 			struct drm_bridge_state *old_bridge_state;
+=======
+	drm_atomic_bridge_chain_disable(bridge->next, state);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 
 			old_bridge_state =
 				drm_atomic_get_old_bridge_state(old_state,
@@ -609,7 +658,11 @@ EXPORT_SYMBOL(drm_atomic_bridge_chain_disable);
  * Note: the bridge passed should be the one closest to the encoder
  */
 void drm_atomic_bridge_chain_post_disable(struct drm_bridge *bridge,
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 					  struct drm_atomic_state *old_state)
+=======
+					  struct drm_atomic_state *state)
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 {
 	struct drm_encoder *encoder;
 
@@ -621,6 +674,7 @@ void drm_atomic_bridge_chain_post_disable(struct drm_bridge *bridge,
 		if (bridge->funcs->atomic_post_disable) {
 			struct drm_bridge_state *old_bridge_state;
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 			old_bridge_state =
 				drm_atomic_get_old_bridge_state(old_state,
 								bridge);
@@ -633,6 +687,9 @@ void drm_atomic_bridge_chain_post_disable(struct drm_bridge *bridge,
 			bridge->funcs->post_disable(bridge);
 		}
 	}
+=======
+	drm_atomic_bridge_chain_post_disable(bridge->next, state);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 }
 EXPORT_SYMBOL(drm_atomic_bridge_chain_post_disable);
 
@@ -650,7 +707,11 @@ EXPORT_SYMBOL(drm_atomic_bridge_chain_post_disable);
  * Note: the bridge passed should be the one closest to the encoder
  */
 void drm_atomic_bridge_chain_pre_enable(struct drm_bridge *bridge,
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 					struct drm_atomic_state *old_state)
+=======
+					struct drm_atomic_state *state)
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 {
 	struct drm_encoder *encoder;
 	struct drm_bridge *iter;
@@ -658,10 +719,14 @@ void drm_atomic_bridge_chain_pre_enable(struct drm_bridge *bridge,
 	if (!bridge)
 		return;
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 	encoder = bridge->encoder;
 	list_for_each_entry_reverse(iter, &encoder->bridge_chain, chain_node) {
 		if (iter->funcs->atomic_pre_enable) {
 			struct drm_bridge_state *old_bridge_state;
+=======
+	drm_atomic_bridge_chain_pre_enable(bridge->next, state);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 
 			old_bridge_state =
 				drm_atomic_get_old_bridge_state(old_state,
@@ -693,7 +758,11 @@ EXPORT_SYMBOL(drm_atomic_bridge_chain_pre_enable);
  * Note: the bridge passed should be the one closest to the encoder
  */
 void drm_atomic_bridge_chain_enable(struct drm_bridge *bridge,
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 				    struct drm_atomic_state *old_state)
+=======
+				    struct drm_atomic_state *state)
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 {
 	struct drm_encoder *encoder;
 
@@ -705,6 +774,7 @@ void drm_atomic_bridge_chain_enable(struct drm_bridge *bridge,
 		if (bridge->funcs->atomic_enable) {
 			struct drm_bridge_state *old_bridge_state;
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 			old_bridge_state =
 				drm_atomic_get_old_bridge_state(old_state,
 								bridge);
@@ -716,8 +786,12 @@ void drm_atomic_bridge_chain_enable(struct drm_bridge *bridge,
 			bridge->funcs->enable(bridge);
 		}
 	}
+=======
+	drm_atomic_bridge_chain_enable(bridge->next, state);
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 }
 EXPORT_SYMBOL(drm_atomic_bridge_chain_enable);
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 
 static int drm_atomic_bridge_check(struct drm_bridge *bridge,
 				   struct drm_crtc_state *crtc_state,
@@ -1193,6 +1267,8 @@ void drm_bridge_hpd_notify(struct drm_bridge *bridge,
 	mutex_unlock(&bridge->hpd_mutex);
 }
 EXPORT_SYMBOL_GPL(drm_bridge_hpd_notify);
+=======
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 
 #ifdef CONFIG_OF
 /**

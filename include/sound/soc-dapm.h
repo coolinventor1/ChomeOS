@@ -16,6 +16,10 @@
 #include <sound/asoc.h>
 
 struct device;
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
+=======
+struct snd_pcm_substream;
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 struct snd_soc_pcm_runtime;
 struct soc_enum;
 

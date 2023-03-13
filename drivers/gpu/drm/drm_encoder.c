@@ -168,9 +168,22 @@ void drm_encoder_cleanup(struct drm_encoder *encoder)
 	 * the indices on the drm_encoder after us in the encoder_list.
 	 */
 
+<<<<<<< HEAD   (051097 CHROMIUM: media: intel/ipu6: Don't clear buffer when free pa)
 	list_for_each_entry_safe(bridge, next, &encoder->bridge_chain,
 				 chain_node)
 		drm_bridge_detach(bridge);
+=======
+	if (encoder->bridge) {
+		struct drm_bridge *bridge = encoder->bridge;
+		struct drm_bridge *next;
+
+		while (bridge) {
+			next = drm_bridge_get_next_bridge(bridge);
+			drm_bridge_detach(bridge);
+			bridge = next;
+		}
+	}
+>>>>>>> BRANCH (126ee8 Linux 5.4.235)
 
 	drm_mode_object_unregister(dev, &encoder->base);
 	kfree(encoder->name);

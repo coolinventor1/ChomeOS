@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "36207104_0839c538",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-03-13T05:00:11Z",
+      "side": 1,
+      "message": "I guess that depends on whether we want to the run tests for 32-bit arm kernels? The uAPI should be the same, and the spec is the same. Running it on one platform should be enough? Planning the tests is outside the scope of the backports, so I think it\u0027s up to you folks to decide on?",
+      "parentUuid": "62d972bb_95f271fd",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "21f3e6559f63f3a20160ccf74ab88517fcfe29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "036e538a_1142fe17",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,24 @@
       "writtenOn": "2023-03-10T18:15:57Z",
       "side": 1,
       "message": "Are we okay with \"\u003dy\" in the perspective of Brian\u0027s comment?\n\nhttps://buganizer.corp.google.com/issues/261593922#comment4",
+      "revId": "21f3e6559f63f3a20160ccf74ab88517fcfe29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6b81f4_972a4784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-03-13T05:00:11Z",
+      "side": 1,
+      "message": "(Adding @briannorris@chromium.org) I belive Brian\u0027s comment is against using `\u003dy`? So I\u0027ve used `\u003dm` for the modules in this CL.",
+      "parentUuid": "036e538a_1142fe17",
       "revId": "21f3e6559f63f3a20160ccf74ab88517fcfe29cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

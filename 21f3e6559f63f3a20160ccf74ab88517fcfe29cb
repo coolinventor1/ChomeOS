@@ -91,6 +91,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "394e6daa_0b93d6b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113991
+      },
+      "writtenOn": "2023-03-13T22:03:59Z",
+      "side": 1,
+      "message": "Seems like Chromium CQ has both arm and arm64, so let\u0027s start with\nthe one closest to our systems (MTK \u003d\u003d 32b?)\n\nhttps://screenshot.googleplex.com/7Gj9F5WXnuwLzDo (see\nhttps://ci.chromium.org/p/chromium/g/chromium.chromiumos/console \nthen tryserver --\u003e chromiumos).",
+      "parentUuid": "4745e912_abb41d5a",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "21f3e6559f63f3a20160ccf74ab88517fcfe29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "036e538a_1142fe17",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

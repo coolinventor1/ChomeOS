@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7d7fb9a_475e2840",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-03-13T03:54:23Z",
+      "side": 1,
+      "message": "2023-01-31  2:00 ` [PATCH v3 10/25] ASoC: cirrus: \" Kuninori Morimoto\n2023-01-31  2:00 ` [PATCH v3 11/25] ASoC: spear: \" Kuninori Morimoto\nThere are two patches that are not picked in this series. If this chain can be built successfully, I will be cherry-pick those later.",
+      "revId": "1a82953bd12374ed83082bcd92d47228f817b744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

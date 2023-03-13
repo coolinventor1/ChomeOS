@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daab16d9_cb88c624",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2023-03-13T19:39:29Z",
+      "side": 1,
+      "message": "Should this be FROMGIT?",
+      "revId": "c4b8710f51d3abb6cd4b43aa8a1e79ff29b2437a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

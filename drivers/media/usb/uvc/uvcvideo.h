@@ -75,9 +75,12 @@
 #define UVC_QUIRK_FORCE_Y8		0x00000800
 #define UVC_QUIRK_FORCE_BPP		0x00001000
 #define UVC_QUIRK_WAKE_AUTOSUSPEND	0x00002000
+<<<<<<< HEAD   (964dc9 UPSTREAM: ASoC: SOF: ipc4-topology: use different channel ma)
 
 #define UVC_QUIRK_DISABLE_AUTOSUSPEND	0x40000000
 #define UVC_QUIRK_PRIVACY_DURING_STREAM	0x80000000
+=======
+>>>>>>> BRANCH (1cc3fc Linux 6.1.18)
 
 /* Format flags */
 #define UVC_FMT_FLAG_COMPRESSED		0x00000001
@@ -278,8 +281,6 @@ struct uvc_format {
 	enum v4l2_ycbcr_encoding ycbcr_enc;
 	u32 fcc;
 	u32 flags;
-
-	char name[32];
 
 	unsigned int nframes;
 	struct uvc_frame *frame;
@@ -574,6 +575,7 @@ struct uvc_device {
 	/* Status Interrupt Endpoint */
 	struct usb_host_endpoint *int_ep;
 	struct urb *int_urb;
+	bool flush_status;
 	u8 *status;
 	atomic_t flush_status;
 	struct input_dev *input;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae52c8e_c527b07b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-03-13T04:40:36Z",
+      "side": 1,
+      "message": "Hi Curtis, do you think we need this patch in 5.10/5.15?",
+      "revId": "942d7f801747b15a6c503d2139b837b35a51172e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

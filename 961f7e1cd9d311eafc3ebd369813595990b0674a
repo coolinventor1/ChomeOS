@@ -34,6 +34,24 @@
       "parentUuid": "467d2f15_d886e10f",
       "revId": "961f7e1cd9d311eafc3ebd369813595990b0674a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "374d05ed_25ab7c88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-13T21:40:16Z",
+      "side": 1,
+      "message": "You could use an EDID cache, but I\u0027m curious why using the generic panel-edp is causing you such a boot time regression. \n\nAny chance that \u003chttps://crrev.com/c/4334820\u003e fixes your problem? At the moment that\u0027s causing pretty bad behaviors on trogdor, but that\u0027s a bug we should be able to fix.",
+      "parentUuid": "1a667c1f_925ac2ef",
+      "revId": "961f7e1cd9d311eafc3ebd369813595990b0674a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

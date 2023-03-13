@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "135d83be_21d506db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-03-13T09:04:26Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/media/usb/uvc/uvc_ctrl.c:\nResolution:\nrevert [4637125273ce FROMLIST: media: uvcvideo: Fix race condition with usb_kill_urb]\nand apply  [8e62139840c0 media: uvcvideo: Fix race condition with usb_kill_urb]\n\ndrivers/media/usb/uvc/uvc_status.c:\nrevert [4637125273ce FROMLIST: media: uvcvideo: Fix race condition with usb_kill_urb]\nand apply  [8e62139840c0 media: uvcvideo: Fix race condition with usb_kill_urb]\n\ndrivers/media/usb/uvc/uvcvideo.h:\nResolution:\nLeave [b2848b82e453 BACKPORT: media: uvcvideo: Quirk for autosuspend in Logitech B910 and C910] as it is, because the change has exactly the same change as the stable release patch [c1343a879cce media: uvcvideo: Quirk for autosuspend in Logitech B910 and C910] plus the change made for another patch.\nThe file was generated with the following sequence based on the CrOS version:\nrevert 4637125273ce FROMLIST: media: uvcvideo: Fix race condition with usb_kill_urb\napply 57b0ff53f4de media: uvcvideo: Remove format descriptions\napply 8e62139840c0 media: uvcvideo: Fix race condition with usb_kill_urb",
+      "revId": "c72454d02bca878d3d39d15285ae5f01129768aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

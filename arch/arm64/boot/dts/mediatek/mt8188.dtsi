@@ -1163,6 +1163,7 @@
 			clocks = <&clk26m>,
 				 <&apmixedsys CLK_APMIXED_APLL1>,
 				 <&apmixedsys CLK_APMIXED_APLL2>,
+				 <&topckgen CLK_TOP_APLL1_D4>,
 				 <&topckgen CLK_TOP_APLL12_CK_DIV0>,
 				 <&topckgen CLK_TOP_APLL12_CK_DIV1>,
 				 <&topckgen CLK_TOP_APLL12_CK_DIV2>,
@@ -1181,6 +1182,7 @@
 			clock-names = "clk26m",
 				      "apll1",
 				      "apll2",
+				      "apll1_d4",
 				      "apll12_div0",
 				      "apll12_div1",
 				      "apll12_div2",
@@ -1196,6 +1198,8 @@
 				      "top_i2si1",
 				      "top_i2si2",
 				      "adsp_audio_26m";
+			assigned-clocks = <&topckgen CLK_TOP_A1SYS_HP>;
+			assigned-clock-parents =  <&clk26m>;
 			status = "disabled";
 		};
 

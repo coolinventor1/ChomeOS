@@ -1742,8 +1742,8 @@ static int seninf_probe(struct platform_device *pdev)
 		&ctx->hs_trail_parameter);
 
 	dev_info(dev,
-		"seninf d_settlte/d_settle_ck/d_trail/c_settle= %u/%u/%u/%u\n",
-		ctx->seninf_dphy_settle_delay_dt,
+		"seninf d_settlte/d_settle_ck/d_trail/c_settle= 0x%x/0x%x/0x%x/0x%x\n",
+		ctx->dphy_settle_delay_dt,
 		ctx->settle_delay_ck,
 		ctx->hs_trail_parameter,
 		ctx->cphy_settle_delay_dt);

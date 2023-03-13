@@ -5,4 +5,3 @@ tee-objs += tee_shm.o
 tee-objs += tee_shm_pool.o
 obj-$(CONFIG_OPTEE) += optee/
 obj-$(CONFIG_AMDTEE) += amdtee/
-obj-$(CONFIG_MTK_IN_HOUSE_TEE_SUPPORT) += mtee/

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e297028_5ee24125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-03-13T08:07:09Z",
+      "side": 1,
+      "message": "LGTM, thanks for the patch!\n\nSince I don\u0027t know whether we should immediately merge or need to wait for something else, for now I only give CR+1 to prevent accidental submission.",
+      "revId": "885c69eea70a21375f071bb202dc57db28e873b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4ae223_d53143d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-03-13T08:45:41Z",
+      "side": 1,
+      "message": "While backporting all the HEVC stuff for v5.15, I realized these two fixes were missing from v5.10.\n\nThis particular control type isn\u0027t used for HEVC or AV1, so we\u0027re safe from any errors. I backported them for completeness.",
+      "revId": "1ef9f68dfda9a66f841e1b1b6792bfdfc280efed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

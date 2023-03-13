@@ -1490,7 +1490,10 @@ static int csirx_dphy_init(struct seninf_ctx *ctx)
 		bit_per_pixel = 10;
 		data_rate = ctx->mipi_pixel_rate * bit_per_pixel;
 		do_div(data_rate, ctx->num_data_lanes);
-		hs_trail_en = data_rate < 800000000;
+//		hs_trail_en = data_rate < 800000000;
+		hs_trail_en = 1;
+//		dev_info(ctx->dev, "---- port:%d,hs_trail_en=%d \n",
+//			 ctx->port, hs_trail_en);
 
 		SENINF_BITS(base, DPHY_RX_DATA_LANE0_HS_PARAMETER,
 			    RG_DPHY_RX_LD0_HS_TRAIL_EN, hs_trail_en);
@@ -3229,7 +3232,7 @@ struct mtk_cam_seninf_ops mtk_csi_phy_2_0 = {
 	._set_reg = mtk_cam_seninf_set_reg,
 #ifdef SCAN_SETTLE
 	._scan_settle = mtk_cam_scan_settle,
-#endif	
+#endif
 	.mux_num = 8,
 #ifdef ISP7_1
 	.seninf_num = 4,

@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4745e912_abb41d5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-03-13T21:42:25Z",
+      "side": 1,
+      "message": "Thank you Chen-Yu. I don\u0027t have an answer to your questions yet. I also heard today about 32bit to 64bit userspace transition for ARM even for MTK devices (heard also happened for trogdor). So it might also need to be considered together.",
+      "parentUuid": "36207104_0839c538",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "21f3e6559f63f3a20160ccf74ab88517fcfe29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "036e538a_1142fe17",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

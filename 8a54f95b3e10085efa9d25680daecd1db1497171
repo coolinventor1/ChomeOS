@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35bb611_bdfb605a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-13T10:51:38Z",
+      "side": 1,
+      "message": "Add CL:4332519 and remove CL:4259236 to disable TPS65132 kernel driver.",
+      "revId": "8a54f95b3e10085efa9d25680daecd1db1497171",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "467d2f15_d886e10f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-13T15:11:26Z",
+      "side": 1,
+      "message": "I don\u0027t think this is a great idea. I worry that it will cause problems on homestar where the panel really likes things to be power cycled after a true disable.",
+      "revId": "961f7e1cd9d311eafc3ebd369813595990b0674a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

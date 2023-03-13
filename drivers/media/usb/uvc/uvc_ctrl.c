@@ -6,6 +6,7 @@
  *          Laurent Pinchart (laurent.pinchart@ideasonboard.com)
  */
 
+#include <asm/barrier.h>
 #include <linux/bitops.h>
 #include <linux/kernel.h>
 #include <linux/list.h>
@@ -1547,7 +1548,12 @@ static void uvc_ctrl_status_event_work(struct work_struct *work)
 
 	uvc_ctrl_status_event(w->chain, w->ctrl, w->data);
 
+<<<<<<< HEAD   (964dc9 UPSTREAM: ASoC: SOF: ipc4-topology: use different channel ma)
 	if (atomic_read(&dev->flush_status))
+=======
+	/* The barrier is needed to synchronize with uvc_status_stop(). */
+	if (smp_load_acquire(&dev->flush_status))
+>>>>>>> BRANCH (1cc3fc Linux 6.1.18)
 		return;
 
 	/* Resubmit the URB. */

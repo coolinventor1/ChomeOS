@@ -1686,6 +1686,7 @@
 					 <&apmixedsys CLK_APMIXED_PLL_SSUSB26M_EN>;
 				clock-names = "ref", "da_ref";
 				#phy-cells = <1>;
+				mediatek,pre-emphasis = <2>;
 			};
 		};
 
@@ -1703,6 +1704,7 @@
 					 <&apmixedsys CLK_APMIXED_PLL_SSUSB26M_EN>;
 				clock-names = "ref", "da_ref";
 				#phy-cells = <1>;
+				mediatek,pre-emphasis = <2>;
 			};
 
 			u3port1: usb3-phy1@11e40700 {
@@ -1729,6 +1731,7 @@
 					 <&apmixedsys CLK_APMIXED_PLL_SSUSB26M_EN>;
 				clock-names = "ref", "da_ref";
 				#phy-cells = <1>;
+				mediatek,pre-emphasis = <2>;
 			};
 		};
 

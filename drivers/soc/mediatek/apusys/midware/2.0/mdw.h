@@ -20,10 +20,10 @@
 #include <linux/hashtable.h>
 #include <linux/genalloc.h>
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_core.h>
 #include <linux/soc/mediatek/mtk_apu_device.h>
 #include "mdw_ioctl.h"
 #include "mdw_import.h"
+#include "mdw_cmn.h"
 
 #define MDW_NAME "apusys"
 #define MDW_DEV_MAX (APUSYS_DEVICE_MAX)
@@ -398,7 +398,7 @@ void mdw_mem_deinit(struct mdw_device *mdev);
 int mdw_sysfs_init(struct mdw_device *mdev);
 void mdw_sysfs_deinit(struct mdw_device *mdev);
 
-int mdw_dbg_init(struct apusys_core_info *info);
+int mdw_dbg_init(struct dentry *dbg_root);
 void mdw_dbg_deinit(void);
 
 int mdw_dev_init(struct mdw_device *mdev);

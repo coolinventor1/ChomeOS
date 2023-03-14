@@ -17,7 +17,7 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/soc/mediatek/mtk_apu_secure.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw_logger.h>
+#include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
 
 static const uint32_t TaskContext[] = {

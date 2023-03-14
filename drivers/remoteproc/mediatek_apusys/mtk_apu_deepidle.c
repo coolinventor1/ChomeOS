@@ -21,7 +21,7 @@
 #include <linux/rpmsg/mtk_rpmsg.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw_logger.h>
+#include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
 
 #if IS_ENABLED(CONFIG_DEBUG_FS)
@@ -139,7 +139,7 @@ int apu_deepidle_power_on_aputop(struct mtk_apu *apu)
 		ret = hw_ops->power_on(apu);
 
 		if (ret == 0) {
-			hw_logger_deep_idle_leave();
+			apu_hw_logger_deep_idle_leave();
 			/* release runstall after pwr on aputop if need */
 			if ((hw_ops->resume) && (apu->platdata->flags & F_MT8195_PLAT))
 				hw_ops->resume(apu);
@@ -252,7 +252,7 @@ static void __apu_deepidle(struct mtk_apu *apu)
 		break;
 
 	case DPIDLE_CMD_PDN_UNLOCK:
-		hw_logger_deep_idle_enter_pre();
+		apu_hw_logger_deep_idle_enter_pre();
 
 		apu_deepidle_send_ack(apu, DPIDLE_CMD_PDN_UNLOCK,
 					DPIDLE_ACK_OK);
@@ -260,13 +260,13 @@ static void __apu_deepidle(struct mtk_apu *apu)
 		ret = hw_ops->power_off(apu);
 		if (ret) {
 			dev_info(apu->dev, "failed to power off ret=%d\n", ret);
-			hw_logger_deep_idle_enter_post();
+			apu_hw_logger_deep_idle_enter_post();
 			apu_ipi_unlock(apu);
 			WARN_ON(0);
 			return;
 		}
 
-		hw_logger_deep_idle_enter_post();
+		apu_hw_logger_deep_idle_enter_post();
 		apu_ipi_unlock(apu);
 		apu_info_ratelimited(apu->dev, "power off done\n");
 		break;

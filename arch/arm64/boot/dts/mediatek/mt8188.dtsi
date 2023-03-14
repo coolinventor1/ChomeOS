@@ -2188,6 +2188,7 @@
 			clock-names = "engine", "digital", "hs";
 			phys = <&mipi_tx_config0>;
 			phy-names = "dphy";
+			resets = <&vdosys0 MT8188_VDO0_RST_DSI0>;
 			status = "disabled";
 		};
 
@@ -2229,6 +2230,7 @@
 			reg = <0 0x1c01d000 0 0x1000>;
 			mboxes = <&gce0 0 CMDQ_THR_PRIO_4>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 			mediatek,gce-events =
 				<CMDQ_EVENT_VDO0_DISP_STREAM_DONE_0>;
 		};

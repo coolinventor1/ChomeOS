@@ -30,9 +30,10 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_core.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
 
+MODULE_IMPORT_NS(MTK_APU_MDW_RV);
+MODULE_IMPORT_NS(MTK_APU_HW_LOGGER);
 
 struct mtk_apu *g_apu_struct;
 uint32_t g_apu_log;
@@ -610,7 +611,7 @@ static struct platform_driver mtk_apu_driver = {
 	},
 };
 
-int apu_rproc_init(struct apusys_core_info *info)
+static int __init apu_rproc_init(void)
 {
 	int ret;
 
@@ -621,7 +622,12 @@ int apu_rproc_init(struct apusys_core_info *info)
 	return ret;
 }
 
-void apu_rproc_exit(void)
+static void __exit apu_rproc_exit(void)
 {
 	platform_driver_unregister(&mtk_apu_driver);
 }
+
+module_init(apu_rproc_init);
+module_exit(apu_rproc_exit);
+MODULE_DESCRIPTION("MTK APUSys Driver");
+MODULE_LICENSE("GPL");

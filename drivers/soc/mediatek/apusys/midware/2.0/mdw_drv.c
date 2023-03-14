@@ -9,16 +9,19 @@
 #include <linux/types.h>
 #include <linux/dma-direct.h>
 #include <linux/rpmsg.h>
+#include <linux/debugfs.h>
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_core.h>
 #include "mdw_cmn.h"
 #include "mdw_mem.h"
 #include "mdw_mem_pool.h"
+#include "mdw_mem_drv.h"
+
+#define APUSYS_DEV_NAME "apusys"
 
 MODULE_IMPORT_NS(DMA_BUF);
 
 struct mdw_device *mdw_dev;
-static struct apusys_core_info *g_info;
+struct dentry *g_dbg_root;
 static atomic_t g_inited;
 
 static void mdw_drv_priv_delete(struct kref *ref)
@@ -164,7 +167,7 @@ static int mdw_platform_probe(struct platform_device *pdev)
 	if (ret)
 		goto deinit_mem;
 
-	mdw_dbg_init(g_info);
+	mdw_dbg_init(g_dbg_root);
 
 	ret = mdw_dev_init(mdev);
 	if (ret)
@@ -254,7 +257,7 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 	if (ret)
 		goto deinit_mem;
 
-	mdw_dbg_init(g_info);
+	mdw_dbg_init(g_dbg_root);
 
 	ret = mdw_dev_init(mdev);
 	if (ret)
@@ -290,6 +293,20 @@ static void mdw_rpmsg_remove(struct rpmsg_device *rpdev)
 	pr_info("%s +\n", __func__);
 }
 
+static void create_dbg_root(void)
+{
+	g_dbg_root = debugfs_create_dir(APUSYS_DEV_NAME, NULL);
+
+	/* check dbg root create status */
+	if (IS_ERR_OR_NULL(g_dbg_root))
+		pr_info("failed to create debug dir.\n");
+}
+
+static void destroy_dbg_root(void)
+{
+	debugfs_remove_recursive(g_dbg_root);
+}
+
 static const struct of_device_id mdw_rpmsg_of_match[] = {
 	{ .compatible = "mediatek,apu-mdw-rpmsg", },
 	{ },
@@ -306,11 +323,18 @@ static struct rpmsg_driver mdw_rpmsg_driver = {
 };
 
 //----------------------------------------
-int mdw_init(struct apusys_core_info *info)
+static int __init mdw_init(void)
 {
 	int ret = 0;
 
-	g_info = info;
+	create_dbg_root();
+
+	pr_info("%s register mdw_mem...\n", __func__);
+	ret = apumem_init();
+	if (ret) {
+		pr_info("failed to register apu mdw mem driver\n");
+		goto out;
+	}
 
 	/* john temp mark due to build fail, and 8188 t do not need this check ( this is for ap solution) */
 	// if (!mdw_pwr_check()) {
@@ -350,10 +374,16 @@ out:
 	return ret;
 }
 
-void mdw_exit(void)
+static void __exit mdw_exit(void)
 {
 	unregister_rpmsg_driver(&mdw_rpmsg_driver);
 	platform_driver_unregister(&mdw_platform_driver);
 	misc_deregister(&mdw_misc_dev);
-	g_info = NULL;
+	apumem_exit();
+	destroy_dbg_root();
 }
+
+module_init(mdw_init);
+module_exit(mdw_exit);
+MODULE_DESCRIPTION("APU Middleware Driver");
+MODULE_LICENSE("GPL v2");

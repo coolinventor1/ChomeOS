@@ -12,6 +12,9 @@
 
 #define MDW_IS_HIGHADDR(addr) ((addr & 0xffffffff00000000) ? true : false)
 
+static int (*apu_ipi_affin_enable_ptr)(void);
+static int (*apu_ipi_affin_disable_ptr)(void);
+
 struct mdw_rv_msg_cmd {
 	/* ids */
 	uint64_t session_id;
@@ -22,7 +25,7 @@ struct mdw_rv_msg_cmd {
 	uint32_t priority;
 	uint32_t hardlimit;
 	uint32_t softlimit;
-	uint32_t fastmem_ms;
+	uint32_t power_save;
 	uint32_t power_plcy;
 	uint32_t power_dtime;
 	uint32_t app_type;
@@ -63,24 +66,16 @@ struct mdw_rv_msg_cb {
 	uint32_t size;
 } __packed;
 
-struct mdw_rv_sc_link {
-	uint32_t producer_idx;
-	uint32_t consumer_idx;
-	uint32_t vid;
-	uint64_t va;
-	uint64_t x;
-	uint64_t y;
-} __packed;
 
 static void mdw_rv_cmd_print(struct mdw_rv_msg_cmd *rc)
 {
 	mdw_cmd_debug("-------------------------\n");
 	mdw_cmd_debug("rc kid(0x%llx)\n", rc->cmd_id);
-	mdw_cmd_debug(" session = 0x%llx\n", rc->session_id);
+	mdw_cmd_debug(" sesion = 0x%llx\n", rc->session_id);
 	mdw_cmd_debug(" priority = %u\n", rc->priority);
 	mdw_cmd_debug(" hardlimit = %u\n", rc->hardlimit);
 	mdw_cmd_debug(" softlimit = %u\n", rc->softlimit);
-	mdw_cmd_debug(" fastmem_ms = %u\n", rc->fastmem_ms);
+	mdw_cmd_debug(" power_save = %u\n", rc->power_save);
 	mdw_cmd_debug(" power_plcy = %u\n", rc->power_plcy);
 	mdw_cmd_debug(" power_dtime = %u\n", rc->power_dtime);
 	mdw_cmd_debug(" app_type = %u\n", rc->app_type);
@@ -90,10 +85,14 @@ static void mdw_rv_cmd_print(struct mdw_rv_msg_cmd *rc)
 	mdw_cmd_debug(" cmdbuf_infos_offset = 0x%x\n", rc->cmdbuf_infos_offset);
 	mdw_cmd_debug(" adj_matrix_offset = 0x%x\n", rc->adj_matrix_offset);
 	mdw_cmd_debug(" exec_infos_offset = 0x%x\n", rc->exec_infos_offset);
-	mdw_cmd_debug(" num_links = %u\n", rc->num_links);
-	mdw_cmd_debug(" link_offset = 0x%x\n", rc->link_offset);
 	mdw_cmd_debug("-------------------------\n");
 }
+
+void apu_mdw_register_ipi_affin_en_disable_v2(int (*affin_enable)(void), int (*affin_disable)(void)){
+	apu_ipi_affin_enable_ptr = affin_enable;
+	apu_ipi_affin_disable_ptr = affin_disable;
+}
+EXPORT_SYMBOL_NS(apu_mdw_register_ipi_affin_en_disable_v2, MTK_APU_MDW_RV);
 
 static void mdw_rv_cmd_set_affinity(struct mdw_cmd *c, bool enable)
 {
@@ -101,11 +100,21 @@ static void mdw_rv_cmd_set_affinity(struct mdw_cmd *c, bool enable)
 		return;
 
 	if (enable) {
-		mdw_flw_debug("enable affinity\n");
-		apu_ipi_affin_enable();
+		if(apu_ipi_affin_enable_ptr){
+			mdw_flw_debug("enable affinity\n");
+			apu_ipi_affin_enable_ptr();
+		}
+		else{
+			mdw_drv_err("apu_ipi_affin_enable is not registered\n");
+		}
 	} else {
-		mdw_flw_debug("disable affinity\n");
-		apu_ipi_affin_disable();
+		if(apu_ipi_affin_disable_ptr){
+			mdw_flw_debug("disable affinity\n");
+			apu_ipi_affin_disable_ptr();
+		}
+		else{
+			mdw_drv_err("apu_ipi_affin_disable_ptr is not registered\n");
+		}
 	}
 }
 
@@ -127,7 +136,6 @@ static void mdw_rv_sc_print(struct mdw_rv_msg_sc *rsc,
 	mdw_cmd_debug(" driver_time = %u\n", rsc->driver_time);
 	mdw_cmd_debug(" ip_time = %u\n", rsc->ip_time);
 	mdw_cmd_debug(" pack_id = %u\n", rsc->pack_id);
-	mdw_cmd_debug(" affinity = 0x%x\n", rsc->affinity);
 	mdw_cmd_debug(" cmdbuf_start_idx = %u\n", rsc->cmdbuf_start_idx);
 	mdw_cmd_debug(" num_cmdbufs = %u\n", rsc->num_cmdbufs);
 	mdw_cmd_debug("-------------------------\n");
@@ -157,11 +165,10 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 	struct mdw_rv_cmd *rc = NULL;
 	uint32_t cb_size = 0, acc_cb = 0, i = 0, j = 0;
 	uint32_t subcmds_ofs = 0, cmdbuf_infos_ofs = 0, adj_matrix_ofs = 0;
-	uint32_t exec_infos_ofs = 0, link_ofs = 0;
+	uint32_t exec_infos_ofs = 0;
 	struct mdw_rv_msg_cmd *rmc = NULL;
 	struct mdw_rv_msg_sc *rmsc = NULL;
 	struct mdw_rv_msg_cb *rmcb = NULL;
-	struct mdw_rv_sc_link *rl = NULL;
 
 	mdw_trace_begin("apumdw:rv_cmd_create");
 
@@ -212,15 +219,6 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 			cb_size, c->exec_infos->size);
 		goto free_rc;
 	}
-	if (c->num_links) {
-		link_ofs = cb_size;
-		cb_size += (c->num_links * sizeof(struct mdw_rv_sc_link));
-		if (cb_size < (c->num_links * sizeof(struct mdw_rv_sc_link))) {
-			mdw_drv_err("cb_size overflow(%u) links(%u*%lu)\n",
-				cb_size, c->num_links, sizeof(struct mdw_rv_sc_link));
-			goto free_rc;
-		}
-	}
 
 	/* allocate communicate buffer */
 	rc->cb = mdw_mem_pool_alloc(&mpriv->cmd_buf_pool, cb_size,
@@ -240,7 +238,7 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 	rmc->priority = c->priority;
 	rmc->hardlimit = c->hardlimit;
 	rmc->softlimit = c->softlimit;
-	rmc->fastmem_ms = c->fastmem_ms;
+	rmc->power_save = c->power_save;
 	rmc->power_plcy = c->power_plcy;
 	rmc->power_dtime = c->power_dtime;
 	rmc->app_type = c->app_type;
@@ -250,20 +248,7 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 	rmc->cmdbuf_infos_offset = cmdbuf_infos_ofs;
 	rmc->adj_matrix_offset = adj_matrix_ofs;
 	rmc->exec_infos_offset = exec_infos_ofs;
-	rmc->num_links = c->num_links;
-	rmc->link_offset = link_ofs;
 	mdw_rv_cmd_print(rmc);
-
-	/* copy links */
-	rl = (void *)rmc + rmc->link_offset;
-	for (i = 0; i < c->num_links; i++) {
-		rl[i].producer_idx = c->links[i].producer_idx;
-		rl[i].consumer_idx = c->links[i].consumer_idx;
-		rl[i].vid = c->links[i].vid;
-		rl[i].va = c->links[i].va;
-		rl[i].x = c->links[i].x;
-		rl[i].y = c->links[i].y;
-	}
 
 	/* assign subcmds info */
 	rmsc = (void *)rmc + rmc->subcmds_offset;
@@ -283,7 +268,6 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 		rmsc[i].max_boost = c->subcmds[i].max_boost;
 		rmsc[i].hse_en = c->subcmds[i].hse_en;
 		rmsc[i].pack_id = c->subcmds[i].pack_id;
-		rmsc[i].affinity = c->subcmds[i].affinity;
 		rmsc[i].num_cmdbufs = c->subcmds[i].num_cmdbufs;
 		rmsc[i].cmdbuf_start_idx = acc_cb;
 		mdw_rv_sc_print(&rmsc[i], rmc->cmd_id, i);
@@ -346,26 +330,23 @@ static void mdw_rv_cmd_done(struct mdw_rv_cmd *rc, int ret)
 
 	/* copy exec infos */
 	rmc = (struct mdw_rv_msg_cmd *)rc->cb->vaddr;
-	if (rmc->exec_infos_offset + c->exec_infos->size == rc->cb->size ||
-		rmc->link_offset + c->num_links * sizeof(struct mdw_rv_sc_link)
-		== rc->cb->size) {
+	if (rmc->exec_infos_offset + c->exec_infos->size != rc->cb->size) {
+		mdw_drv_warn("c(0x%llx/0x%llx/0x%llx) execinfos size(%u/%u) not matched\n",
+			c->uid, c->kid, c->rvid,
+			rmc->exec_infos_offset + c->exec_infos->size,
+			rc->cb->size);
+	} else {
 		memcpy(c->exec_infos->vaddr,
 			rc->cb->vaddr + rmc->exec_infos_offset,
 			c->exec_infos->size);
-	} else {
-		mdw_drv_warn("c(0x%llx/0x%llx/0x%llx) execinfos(%u/%u) links(%u/%u) not matched\n",
-			c->uid, c->kid, c->rvid,
-			rmc->exec_infos_offset + c->exec_infos->size,
-			rmc->link_offset, c->num_links,
-			rc->cb->size);
 	}
 
 	/* complete cmd */
 	c->complete(c, ret);
 }
 
-/* kernel-tinysys version v3 */
-const struct mdw_rv_cmd_func mdw_rv_cmd_func_v3 = {
+/* kernel-tinysys version <= v2 */
+const struct mdw_rv_cmd_func mdw_rv_cmd_func_v2 = {
 	.create = mdw_rv_cmd_create,
 	.delete = mdw_rv_cmd_delete,
 	.done = mdw_rv_cmd_done,

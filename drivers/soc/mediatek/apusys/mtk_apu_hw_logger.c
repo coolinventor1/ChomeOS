@@ -31,8 +31,7 @@
 #include <mt-plat/mrdump.h>
 #endif
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_core.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw_logger.h>
+#include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
 #include <linux/sched/signal.h>
 
@@ -119,6 +118,8 @@ struct hw_log_level_data {
 };
 
 static struct hw_log_level_data hw_ipi_loglv_data = {IPI_DEBUG_LEVEL};
+
+static int (*apu_ipi_send_ptr)(struct mtk_apu*, u32, void*, u32, u32);
 
 #define APUSYS_HWLOG_WQ_NAME "apusys_hwlog_wq"
 
@@ -304,14 +305,15 @@ static void set_r_ptr(unsigned long long r_ptr)
 #endif
 }
 
-static void apu_hw_log_level_ipi_handler(void *data, unsigned int len, void *priv)
+void apu_hw_log_level_ipi_handler(void *data, unsigned int len, void *priv)
 {
 	unsigned int log_level = *(unsigned int *)data;
 
 	HWLOGR_INFO("log_level = 0x%x (%d)\n", log_level, len);
 }
+EXPORT_SYMBOL_NS(apu_hw_log_level_ipi_handler, MTK_APU_HW_LOGGER);
 
-int hw_logger_config_init(struct mtk_apu *apu)
+int apu_hw_logger_config_init(struct mtk_apu *apu)
 {
 	unsigned long flags;
 	struct logger_init_info *st_logger_init_info;
@@ -373,29 +375,18 @@ int hw_logger_config_init(struct mtk_apu *apu)
 
 	return 0;
 }
-EXPORT_SYMBOL(hw_logger_config_init);
+EXPORT_SYMBOL_NS(apu_hw_logger_config_init, MTK_APU_HW_LOGGER);
 
-int hw_logger_ipi_init(struct mtk_apu *apu)
+int apu_hw_logger_ipi_init(struct mtk_apu *apu)
 {
-	int ret = 0;
-
-	/* do nothing if not probed */
+	/* return 1 if not probed */
 	if (!apu_logtop)
-		return 0;
+		return 1;
 
 	g_apu = apu;
-
-	ret = apu_ipi_register(g_apu, APU_IPI_LOG_LEVEL,
-			apu_hw_log_level_ipi_handler, NULL);
-	if (ret)
-		HWLOGR_ERR("Fail in hw_log_level_ipi_init\n");
 	return 0;
 }
-
-void hw_logger_ipi_remove(struct mtk_apu *apu)
-{
-	apu_ipi_unregister(apu, APU_IPI_LOG_LEVEL);
-}
+EXPORT_SYMBOL_NS(apu_hw_logger_ipi_init, MTK_APU_HW_LOGGER);
 
 static int __apu_logtop_copy_buf(unsigned int w_ofs,
 	unsigned int r_ofs, unsigned int t_size, unsigned int st_addr)
@@ -623,7 +614,7 @@ out:
 	return ret;
 }
 
-int hw_logger_deep_idle_enter_pre(void)
+int apu_hw_logger_deep_idle_enter_pre(void)
 {
 	HWLOGR_DBG("in\n");
 
@@ -636,8 +627,9 @@ int hw_logger_deep_idle_enter_pre(void)
 
 	return 0;
 }
+EXPORT_SYMBOL_NS(apu_hw_logger_deep_idle_enter_pre, MTK_APU_HW_LOGGER);
 
-int hw_logger_deep_idle_enter_post(void)
+int apu_hw_logger_deep_idle_enter_post(void)
 {
 	HWLOGR_DBG("in\n");
 
@@ -648,8 +640,9 @@ int hw_logger_deep_idle_enter_post(void)
 
 	return 0;
 }
+EXPORT_SYMBOL_NS(apu_hw_logger_deep_idle_enter_post, MTK_APU_HW_LOGGER);
 
-int hw_logger_deep_idle_leave(void)
+int apu_hw_logger_deep_idle_leave(void)
 {
 	HWLOGR_DBG("in\n");
 
@@ -663,6 +656,7 @@ int hw_logger_deep_idle_leave(void)
 
 	return 0;
 }
+EXPORT_SYMBOL_NS(apu_hw_logger_deep_idle_leave, MTK_APU_HW_LOGGER);
 
 #ifdef HW_LOG_ISR
 /* copy data from ping-pong buffer to local log buffer */
@@ -729,6 +723,11 @@ static ssize_t show_debuglv(struct file *filp, char __user *buffer,
 	return simple_read_from_buffer(buffer, count, ppos, buf, len);
 }
 
+void apu_hw_register_apu_ipi_send(int (*func)(struct mtk_apu*, u32, void*, u32, u32)){
+	apu_ipi_send_ptr = func;
+}
+EXPORT_SYMBOL_NS(apu_hw_register_apu_ipi_send, MTK_APU_HW_LOGGER);
+
 static ssize_t set_debuglv(struct file *flip,
 						   const char __user *buffer,
 						   size_t count, loff_t *f_pos)
@@ -736,6 +735,11 @@ static ssize_t set_debuglv(struct file *flip,
 	char tmp[16] = {0};
 	int ret;
 	unsigned int input = 0;
+
+	if(apu_ipi_send_ptr == 0){
+		HWLOGR_ERR("apu_ipi_send is not registered\n");
+		goto out;
+	}
 
 	if (count + 1 >= 16)
 		return -ENOMEM;
@@ -758,7 +762,7 @@ static ssize_t set_debuglv(struct file *flip,
 	hw_ipi_loglv_data.level = input;
 
 pr_info("[Eric][%s][%d] level = %d +\n", __func__, __LINE__, input);
-	ret = apu_ipi_send(g_apu, APU_IPI_LOG_LEVEL,
+	ret = apu_ipi_send_ptr(g_apu, APU_IPI_LOG_LEVEL,
 			&hw_ipi_loglv_data, sizeof(hw_ipi_loglv_data), 1000);
 pr_info("[Eric][%s][%d] level = %d -\n", __func__, __LINE__, input);
 	if (ret)
@@ -1619,7 +1623,7 @@ static struct platform_driver hw_logger_driver = {
 	}
 };
 
-int hw_logger_init(struct apusys_core_info *info)
+static int __init hw_logger_init(void)
 {
 	int ret = 0;
 
@@ -1636,8 +1640,13 @@ int hw_logger_init(struct apusys_core_info *info)
 	return ret;
 }
 
-void hw_logger_exit(void)
+static void __exit hw_logger_exit(void)
 {
 	disallow_signal(SIGKILL);
 	platform_driver_unregister(&hw_logger_driver);
 }
+
+module_init(hw_logger_init);
+module_exit(hw_logger_exit);
+MODULE_DESCRIPTION("APU Hardware Logger Driver");
+MODULE_LICENSE("GPL v2");

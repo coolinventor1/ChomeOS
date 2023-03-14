@@ -70,6 +70,24 @@
       "parentUuid": "374d05ed_25ab7c88",
       "revId": "961f7e1cd9d311eafc3ebd369813595990b0674a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23f56cc_40f15fa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-14T21:15:01Z",
+      "side": 1,
+      "message": "It still seems strange that the 200 ms can\u0027t be somehow handled. In general most of the working happening here should be able to happen in parallel with probes of other drivers. We\u0027ve got to power things on and read the EDID at some point in time anyway... In any case, I guess we don\u0027t need to get to the bottom of it here.",
+      "parentUuid": "2326f8b0_b000b5b3",
+      "revId": "961f7e1cd9d311eafc3ebd369813595990b0674a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

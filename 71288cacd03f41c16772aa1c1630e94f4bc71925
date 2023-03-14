@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb90ea9_81bc9249",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 62
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-14T05:28:58Z",
+      "side": 1,
+      "message": "Add CL:4321512, CL:4321513 and CL:4321514 for below purpose.\n\nModify DSI Per Line LP to Per Frame LP to reduce the time of dsi entering and exiting LP, and adapt to the existing DSI_RX timing (Boe-tv110c9m)",
+      "revId": "71288cacd03f41c16772aa1c1630e94f4bc71925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

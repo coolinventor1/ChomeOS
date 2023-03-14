@@ -62,6 +62,10 @@
 	status = "disabled";
 };
 
+&soc_max_crit {
+	temperature = <94000>;
+};
+
 &sound {
 	status = "okay";
 

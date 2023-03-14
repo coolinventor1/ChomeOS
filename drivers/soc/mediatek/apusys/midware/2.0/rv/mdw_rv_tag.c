@@ -23,22 +23,6 @@ enum mdw_tag_type {
 	MDW_TAG_CMD,
 };
 
-void mdw_cmd_trace(struct mdw_cmd *c, uint32_t status)
-{
-	trace_mdw_rv_cmd(status,
-		c->pid,
-		c->tgid,
-		c->uid,
-		c->kid,
-		c->rvid,
-		c->num_subcmds,
-		c->num_cmdbufs,
-		c->priority,
-		c->softlimit,
-		c->power_dtime,
-		c->einfos->c.sc_rets);
-}
-
 /* The parameters must aligned with trace_mdw_rv_cmd() */
 static void
 probe_rv_mdw_cmd(void *data, uint32_t status, pid_t pid, pid_t tgid,
@@ -122,9 +106,26 @@ static struct apu_tp_tbl mdw_rv_tp_tbl[] = {
 	APU_TP_TBL_END
 };
 
+#if IS_ENABLED(CONFIG_MTK_APUSYS_DEBUG)
 void mdw_rv_tag_show(struct seq_file *s)
 {
 	apu_tags_seq(mdw_rv_tags, s);
+}
+
+void mdw_cmd_trace(struct mdw_cmd *c, uint32_t status)
+{
+	trace_mdw_rv_cmd(status,
+		c->pid,
+		c->tgid,
+		c->uid,
+		c->kid,
+		c->rvid,
+		c->num_subcmds,
+		c->num_cmdbufs,
+		c->priority,
+		c->softlimit,
+		c->power_dtime,
+		c->einfos->c.sc_rets);
 }
 
 int mdw_rv_tag_init(void)
@@ -149,4 +150,19 @@ void mdw_rv_tag_deinit(void)
 	apu_tp_exit(mdw_rv_tp_tbl);
 	apu_tags_free(mdw_rv_tags);
 }
+#else
+static inline int mdw_rv_tag_init(void)
+{
+	return 0;
+}
 
+static inline void mdw_rv_tag_deinit(void)
+{
+}
+static inline void mdw_rv_tag_show(struct seq_file *s)
+{
+}
+void mdw_cmd_trace(struct mdw_cmd *c, uint32_t status)
+{
+}
+#endif

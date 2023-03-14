@@ -15,8 +15,6 @@
 #include "mdw_cmn.h"
 #include "mdw_mem.h"
 
-struct apusys_core_info *g_apusys_core;
-
 static int apumem_probe(struct platform_device *pdev)
 {
 	int ret = 0;
@@ -93,11 +91,9 @@ static struct platform_driver apumem_driver = {
 	.remove = apumem_remove,
 };
 
-int apumem_init(struct apusys_core_info *info)
+int apumem_init(void)
 {
 	int ret = 0;
-
-	g_apusys_core = info;
 
 	mdw_mem_rsc_init();
 
@@ -120,8 +116,4 @@ void apumem_exit(void)
 	pr_info("%s:%d\n", __func__, __LINE__);
 	platform_driver_unregister(&apumem_driver);
 	mdw_mem_rsc_deinit();
-
-	g_apusys_core = NULL;
-
-
 }

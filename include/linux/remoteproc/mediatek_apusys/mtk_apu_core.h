@@ -9,14 +9,12 @@ struct apusys_core_info {
 };
 
 /* declare init/exit func at other module */
-int mdw_init(struct apusys_core_info *info);
-void mdw_exit(void);
-int apumem_init(struct apusys_core_info *info);
-void apumem_exit(void);
+// int mdw_init(struct apusys_core_info *info);
+// void mdw_exit(void);
+// int apumem_init(struct apusys_core_info *info);
+// void apumem_exit(void);
 int apu_power_drv_init(struct apusys_core_info *info);
 void apu_power_drv_exit(void);
-int hw_logger_init(struct apusys_core_info *info);
-void hw_logger_exit(void);
 int apu_rproc_init(struct apusys_core_info *info);
 void apu_rproc_exit(void);
 
@@ -25,10 +23,9 @@ void apu_rproc_exit(void);
  * call init function in order at apusys.ko init stage
  */
 static int (*apusys_init_func[])(struct apusys_core_info *) = {
-	hw_logger_init,
 	apu_power_drv_init,
-	apumem_init,
-	mdw_init,
+	// apumem_init,
+	// mdw_init,
 	apu_rproc_init,
 };
 
@@ -38,9 +35,8 @@ static int (*apusys_init_func[])(struct apusys_core_info *) = {
  */
 static void (*apusys_exit_func[])(void) = {
 	apu_rproc_exit,
-	mdw_exit,
-	apumem_exit,
+	// mdw_exit,
+	// apumem_exit,
 	apu_power_drv_exit,
-	hw_logger_exit,
 };
 #endif

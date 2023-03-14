@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0dde0dc_5fe18aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-14T09:06:19Z",
+      "side": 1,
+      "message": "Add CL:4337603, CL:4337605, CL:4337604 and remove CL:4259237\nto introduce vdosys0 reset function.",
+      "revId": "2dd451790865b217632520380c792cacdc8f361e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -11,7 +11,6 @@
 #include <uapi/linux/dma-buf.h>
 
 #include <linux/soc/mediatek/mtk_apu_device.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_core.h>
 #include "mdw_cmn.h"
 #include "mdw_mem.h"
 #include "mdw_mem_rsc.h"

@@ -53,12 +53,12 @@ static int min_dtime_get(void *data, u64 *val)
 DEFINE_DEBUGFS_ATTRIBUTE(fops_min_dtime, min_dtime_get, min_dtime_set, "%llu\n");
 DEFINE_DEBUGFS_ATTRIBUTE(fops_min_etime, min_etime_get, min_etime_set, "%llu\n");
 //----------------------------------------------
-int mdw_dbg_init(struct apusys_core_info *info)
+int mdw_dbg_init(struct dentry *dbg_root)
 {
 	g_mdw_klog = 0x0;
 
 	/* create debug root */
-	mdw_dbg_root = debugfs_create_dir("midware", info->dbg_root);
+	mdw_dbg_root = debugfs_create_dir("midware", dbg_root);
 
 	/* create log level */
 	debugfs_create_u32("klog", 0644,

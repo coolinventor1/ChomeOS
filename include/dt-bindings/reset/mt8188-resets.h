@@ -33,6 +33,9 @@
 
 #define MT8188_TOPRGU_SW_RST_NUM               24
 
+/* VDOSYS0 */
+#define MT8188_VDO0_RST_DSI0                    21
+
 /* VDOSYS1 */
 #define MT8188_VDO1_RST_MERGE0_DL_ASYNC         9
 #define MT8188_VDO1_RST_MERGE1_DL_ASYNC         10

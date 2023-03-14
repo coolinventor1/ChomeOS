@@ -14,7 +14,7 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw_logger.h>
+#include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
 void apu_config_user_ptr_init(const struct mtk_apu *apu)
 {
@@ -81,7 +81,7 @@ int apu_config_setup(struct mtk_apu *apu)
 		goto out;
 	}
 
-	ret = hw_logger_config_init(apu);
+	ret = apu_hw_logger_config_init(apu);
 	if (ret) {
 		dev_info(apu->dev, "hw logger config init failed\n");
 		goto out;

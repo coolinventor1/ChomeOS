@@ -322,12 +322,23 @@ static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
 	ec_dev->last_event_time = cros_ec_get_time_ns();
 
 	if (value == ACPI_NOTIFY_CROS_EC_PANIC) {
-		dev_emerg(ec_dev->dev, "CrOS EC Panic Reported. Shutdown is imminent!");
-		blocking_notifier_call_chain(&ec_dev->panic_notifier, 0, ec_dev);
-		/* Begin orderly shutdown. Force shutdown after 1 second. */
-		hw_protection_shutdown("CrOS EC Panic", 1000);
-		/* Do not query for other events after a panic is reported */
-		return;
+		ret = blocking_notifier_call_chain(&ec_dev->panic_notifier, 0,
+						   ec_dev);
+		/* If NOTIFY_STOP_MASK is returned, the panic event is either
+		 * old or invalid. In either case, no further action is needed.
+		 * Otherwise a new EC panic has just occurred, begin an orderly
+		 * shutdown before the EC forces a reset.
+		 */
+		if (!(ret & NOTIFY_STOP_MASK)) {
+			dev_emerg(
+				ec_dev->dev,
+				"CrOS EC Panic Reported. Shutdown is imminent!");
+			/* Begin orderly shutdown. Force shutdown after 1 second. */
+			hw_protection_shutdown("CrOS EC Panic", 1000);
+			/* Do not query for other events after a panic is reported */
+			return;
+		}
+		dev_dbg(ec_dev->dev, "Old or invalid CrOS EC Panic Reported.");
 	}
 
 	if (ec_dev->mkbp_event_supported)

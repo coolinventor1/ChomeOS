@@ -27,6 +27,7 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi_config.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
+#include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
 struct apu_mbox_hdr {
 	unsigned int id;
@@ -711,6 +712,8 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 	hw_ops->irq_affin_init(apu);
 
 	apu_ipi_dbg_init();
+
+	apu_hw_register_apu_ipi_send(&apu_ipi_send);
 
 	return 0;
 

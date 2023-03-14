@@ -163,6 +163,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6bb25a73_9584a132",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-03-14T16:35:02Z",
+      "side": 1,
+      "message": "Thanks Chen-Yu. I asked in the doc, and Gordon followed up and updated the table as follows.\n\nCorsola: M108\nCherry: M113\nAsurada: M114",
+      "parentUuid": "a2aa8656_cca73789",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "21f3e6559f63f3a20160ccf74ab88517fcfe29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "036e538a_1142fe17",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

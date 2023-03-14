@@ -139,6 +139,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a2aa8656_cca73789",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-03-14T06:09:16Z",
+      "side": 1,
+      "message": "8186 already launched with 64-bit userspace. 8195 is in the process of switching, with dev channel M113 being on 64-bit right now. 8192 is pending, and probably might happen with uprev?\n\nNote that kernels are all 64-bit.\n\nAnyway, I\u0027ll add another CL to enable them on arm-generic. I see no reason not to enable them together?",
+      "parentUuid": "425e09d0_333cbbe9",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "21f3e6559f63f3a20160ccf74ab88517fcfe29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "036e538a_1142fe17",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

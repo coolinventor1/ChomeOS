@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3bc98bf_4d8a65c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 63
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-14T07:02:53Z",
+      "side": 1,
+      "message": "Add CL:4321192, CL:4321193, CL:4321194 and remove CL:4238099\nfor coding style improvement. No functional change.",
+      "revId": "09afe4b6e8bafce91af604bfd2c1eb951a0fa30e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

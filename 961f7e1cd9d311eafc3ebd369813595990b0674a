@@ -52,6 +52,24 @@
       "parentUuid": "1a667c1f_925ac2ef",
       "revId": "961f7e1cd9d311eafc3ebd369813595990b0674a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2326f8b0_b000b5b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-03-14T08:11:53Z",
+      "side": 1,
+      "message": "\u003e I\u0027m curious why using the generic panel-edp is causing you such a boot time regression.\n\nThere are two places that affect the boot time:\n1. Generic `\"edp-panel\"` compatible tries to read EDID to get the panel model at driver probing, and `_ps8640_wait_hpd_asserted` takes ~200ms in this process.\n2. Some (if not all) panels used by Oak is not included in `panel-edp.c`, so it would use the default conservative delays. Sometimes the device waits for 2000ms of `unprepared_time` if the panel is suspended during boot.\n\nThe 2. probably can be fixed by adding that panel config to the driver, but the 200ms from 1. is still there.\n\n\u003e Any chance that \u003chttps://crrev.com/c/4334820\u003e fixes your problem?\n\nI deployed the changed to my Oak device, and it doesn\u0027t seem to have any difference. Probably because ps8640 is already one of the slowest driver at probing time?",
+      "parentUuid": "374d05ed_25ab7c88",
+      "revId": "961f7e1cd9d311eafc3ebd369813595990b0674a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

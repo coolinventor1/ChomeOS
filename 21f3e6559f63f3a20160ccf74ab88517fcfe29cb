@@ -115,6 +115,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "425e09d0_333cbbe9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-03-14T01:17:01Z",
+      "side": 1,
+      "message": "Checking schedule for user space transition to 64 bit for MTK.  No detailed schedule yet. (checking)\n\nPhase 1: 8186, Phase 2: 8195, 8192\n\ngo/cros-arm64-plan\n\nSo I think it\u0027s safe to do 32bit first as Miguel mentioned.",
+      "parentUuid": "394e6daa_0b93d6b5",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "21f3e6559f63f3a20160ccf74ab88517fcfe29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "036e538a_1142fe17",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3

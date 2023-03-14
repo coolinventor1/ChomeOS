@@ -468,8 +468,26 @@ free:
 static int cros_ec_debugfs_panic_event(struct notifier_block *nb,
 				       unsigned long queued_during_suspend, void *_notify)
 {
+	int ret;
+	struct panic_data panic_data;
 	struct cros_ec_debugfs *debug_info =
 		container_of(nb, struct cros_ec_debugfs, notifier_panic);
+
+	ret = cros_ec_get_panicinfo(debug_info->ec->ec_dev,
+				    (uint8_t *)&panic_data, sizeof(panic_data));
+
+	if (ret != sizeof(panic_data))
+		goto stop;
+
+	if (panic_data.struct_version != 2 || panic_data.magic != PANIC_DATA_MAGIC ||
+	    !(panic_data.flags & PANIC_DATA_FLAG_FRAME_VALID))
+		/* Panicinfo is not valid */
+		goto stop;
+
+	if (panic_data.flags &
+	    (PANIC_DATA_FLAG_OLD_HOSTCMD | PANIC_DATA_FLAG_OLD_HOSTEVENT))
+		/* Old panic event */
+		goto stop;
 
 	if (debug_info->log_buffer.buf) {
 		/* Force log poll work to run immediately */
@@ -479,6 +497,8 @@ static int cros_ec_debugfs_panic_event(struct notifier_block *nb,
 	}
 
 	return NOTIFY_DONE;
+stop:
+	return NOTIFY_STOP;
 }
 
 static int cros_ec_debugfs_probe(struct platform_device *pd)

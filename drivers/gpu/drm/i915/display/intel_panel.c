@@ -666,7 +666,10 @@ void intel_panel_init_alloc(struct intel_connector *connector)
 	struct intel_panel *panel = &connector->panel;
 
 	connector->panel.vbt.panel_type = -1;
+<<<<<<< HEAD   (2a49c6 FROMLIST: media: uvcvideo: Ignore empty TS packets)
 	connector->panel.vbt.backlight.controller = -1;
+=======
+>>>>>>> BRANCH (4b77c9 Linux 6.1.20-rc1)
 	INIT_LIST_HEAD(&panel->fixed_modes);
 }
 

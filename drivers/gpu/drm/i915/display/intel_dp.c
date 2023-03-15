@@ -5224,6 +5224,7 @@ static bool intel_edp_init_connector(struct intel_dp *intel_dp,
 	intel_bios_init_panel_early(dev_priv, &intel_connector->panel,
 				    encoder->devdata);
 
+<<<<<<< HEAD   (2a49c6 FROMLIST: media: uvcvideo: Ignore empty TS packets)
 	if (!intel_pps_init(intel_dp)) {
 		drm_info(&dev_priv->drm,
 			 "[ENCODER:%d:%s] unusable PPS, disabling eDP\n",
@@ -5235,6 +5236,9 @@ static bool intel_edp_init_connector(struct intel_dp *intel_dp,
 		 */
 		goto out_vdd_off;
 	}
+=======
+	intel_pps_init(intel_dp);
+>>>>>>> BRANCH (4b77c9 Linux 6.1.20-rc1)
 
 	/* Cache DPCD and EDID for edp. */
 	has_dpcd = intel_edp_init_dpcd(intel_dp);

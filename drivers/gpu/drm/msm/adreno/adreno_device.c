@@ -558,7 +558,12 @@ static void adreno_unbind(struct device *dev, struct device *master,
 	struct msm_drm_private *priv = dev_get_drvdata(master);
 	struct msm_gpu *gpu = dev_to_gpu(dev);
 
+<<<<<<< HEAD   (2a49c6 FROMLIST: media: uvcvideo: Ignore empty TS packets)
 	WARN_ON_ONCE(adreno_system_suspend(dev));
+=======
+	if (pm_runtime_enabled(dev))
+		WARN_ON_ONCE(adreno_system_suspend(dev));
+>>>>>>> BRANCH (4b77c9 Linux 6.1.20-rc1)
 	gpu->funcs->destroy(gpu);
 
 	priv->gpu_pdev = NULL;

@@ -88,6 +88,24 @@
       "parentUuid": "2326f8b0_b000b5b3",
       "revId": "961f7e1cd9d311eafc3ebd369813595990b0674a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "128c2822_f378a54c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-03-15T03:11:09Z",
+      "side": 1,
+      "message": "My guessing is that the probe of ps8640 driver starts late, so it is still the blocker even if it can run in parallel.\n\n\u003e We\u0027ve got to power things on and read the EDID at some point in time anyway... \n\nYes. But it is deferred to after the `init` process starts, instead of driver probes.",
+      "parentUuid": "f23f56cc_40f15fa1",
+      "revId": "961f7e1cd9d311eafc3ebd369813595990b0674a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

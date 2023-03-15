@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure why it showed merge conflict though I can locally emerge \u0026 build the images without problem.",
       "revId": "cd16ac98666353b09a849db230c7f7bd6533fd25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ace4fe_9f1b3ce2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-03-15T04:08:26Z",
+      "side": 1,
+      "message": "I am going to ignore this warning this time. The same CL for chromeos-5.15 branch also has this warning and I can\u0027t explain it either.",
+      "parentUuid": "1b817673_68b961a5",
+      "revId": "cd16ac98666353b09a849db230c7f7bd6533fd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

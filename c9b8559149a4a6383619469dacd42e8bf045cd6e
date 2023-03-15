@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca78857_80ac8127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-15T08:48:21Z",
+      "side": 1,
+      "message": "Add CL:4338999, CL:4339000, CL:4339001 to the CL:4339014\nto enable thermal driver.",
+      "revId": "c9b8559149a4a6383619469dacd42e8bf045cd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "205c3c95_78c46e20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-03-15T13:37:18Z",
+      "side": 1,
+      "message": "The actual bug is:\n\nBUG\u003db195930887",
+      "revId": "703952ab96d420b216cfad2bc541632d27c60a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

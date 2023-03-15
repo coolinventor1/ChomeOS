@@ -16,6 +16,23 @@
       "message": "Actually, let me confirm this doesn\u0027t mess up the generated configs.",
       "revId": "77344bc1216716a0f6513d1b89452472b8b45842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "533c1aeb_dec9301a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-03-15T14:09:13Z",
+      "side": 1,
+      "message": "Confirmed it makes no difference.",
+      "revId": "77344bc1216716a0f6513d1b89452472b8b45842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

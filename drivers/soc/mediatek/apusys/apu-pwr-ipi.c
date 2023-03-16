@@ -95,7 +95,7 @@ static int apu_power_tx_callback(struct rpmsg_device *rpdev, void *data,
 	int ret = 0;
 
 	if (!len) {
-		dev_err(dev, "apu power rpmsg received empty rply");
+		dev_err(dev, "apu power rpmsg received empty rply\n");
 		complete(&power_rpmsg->comp);
 		return -EINVAL;
 	}
@@ -103,6 +103,7 @@ static int apu_power_tx_callback(struct rpmsg_device *rpdev, void *data,
 	if (apupwr->plat_data != NULL &&
 	    apupwr->plat_data->plat_rpmsg_callback != NULL) {
 		ret = apupwr->plat_data->plat_rpmsg_callback(
+					rpdev,
 					(int)power_rpmsg->curr_rpmsg_cmd,
 					data, len, priv, src);
 	}
@@ -114,12 +115,10 @@ void test_ipi_wakeup_apu(struct apu_power *apupwr)
 {
 	struct apupwr_rpmsg_data rpmsg_data;
 
-	pr_info("%s ++\n", __func__);
 	memset(&rpmsg_data, 0, sizeof(struct apupwr_rpmsg_data));
 	rpmsg_data.cmd = APUPWR_CURR_STATUS;
-	rpmsg_data.data0 = 0x0; // pseudo data
+	rpmsg_data.data0 = 0x0; /* pseudo data */
 	apu_power_tx_send(apupwr, &rpmsg_data, 100);
-	pr_info("%s --\n", __func__);
 }
 
 static int apu_power_tx_probe(struct rpmsg_device *rpdev)
@@ -188,7 +187,7 @@ static struct rpmsg_driver pwr_tx_rpmsg_drv = {
 
 int apu_power_ipi_init(struct apu_power *apupwr)
 {
-        apupwr->tx_rpmsg_driver = pwr_tx_rpmsg_drv;
+	apupwr->tx_rpmsg_driver = pwr_tx_rpmsg_drv;
 	return register_rpmsg_driver(&apupwr->tx_rpmsg_driver);
 }
 

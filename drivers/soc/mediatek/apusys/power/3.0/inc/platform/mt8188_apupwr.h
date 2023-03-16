@@ -62,34 +62,6 @@ enum smc_pwr_dump {
 	SMC_PWR_DUMP_ALL,
 };
 
-enum t_acx_id {
-	ACX0 = 0,
-	CLUSTER_NUM,
-	RCX,
-};
-
-enum t_dev_id {
-	VPU0 = 0,
-	DLA0,
-	DLA1,
-	DEVICE_NUM,
-};
-
-enum apu_clksrc_id {
-	PLL_CONN = 0, /* MNOC */
-	PLL_UP,
-	PLL_VPU,
-	PLL_DLA,
-	PLL_NUM,
-};
-
-enum apu_buck_id {
-	BUCK_VAPU = 0,
-	BUCK_VSRAM,
-	BUCK_VCORE,
-	BUCK_NUM,
-};
-
 enum dvfs_device_id {
 	DVFS_DEV_MVPU = 0,
 	DVFS_DEV_MDLA,
@@ -102,7 +74,8 @@ struct rpc_status_dump {
 	uint32_t vcore_reg_status;	/* rpc_lite bypss this */
 };
 
-void mt8188_apu_dump_rpc_status(enum t_acx_id id, struct rpc_status_dump *dump);
+void mt8188_apu_dump_rpc_status(struct apu_power *apupwr,
+				enum t_acx_id id, struct rpc_status_dump *dump);
 
 /* RPC offset define */
 #define APU_RPC_INTF_PWR_RDY      0x0044

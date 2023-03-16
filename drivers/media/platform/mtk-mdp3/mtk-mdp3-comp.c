@@ -32,6 +32,7 @@
 #define byte2pixel(byte) ((byte) / 2)
 
 static struct mdp_comp_list comp_list;
+extern int mtk_mdp_debug;
 
 enum mdp_comp_id get_comp_camin(void)
 {
@@ -1157,8 +1158,14 @@ static int config_wrot_frame(struct mdp_comp_ctx *ctx,
 	}
 
 	/* Write frame related registers */
-	MM_REG_WRITE(cmd, subsys_id, base, VIDO_CTRL, wrot->control,
-		     0xF131510F);
+	if (mtk_mdp_debug & BIT(4)) {
+		printk("moudy dbg %s bit 4: %x\n", __func__, wrot->control | BIT(30));
+		MM_REG_WRITE(cmd, subsys_id, base, VIDO_CTRL, wrot->control | BIT(30),
+			     0xF131510F);
+	} else {
+		MM_REG_WRITE(cmd, subsys_id, base, VIDO_CTRL, wrot->control,
+			     0xF131510F);
+	}
 
 	/* Write pre-ultra threshold */
 	MM_REG_WRITE(cmd, subsys_id, base, VIDO_DMA_PREULTRA, wrot->pre_ultra,
@@ -1190,6 +1197,15 @@ static int config_wrot_frame(struct mdp_comp_ctx *ctx,
 			MM_REG_WRITE(cmd, subsys_id, base, VIDO_MAIN_BUF_SIZE,
 				     wrot->filter, 0x77);
 
+		if (mtk_mdp_debug & BIT(5)) {
+			printk("moudy dbg %s bit 5: %x\n", __func__, wrot->filter | BIT(4) | BIT(5));
+			MM_REG_WRITE(cmd, subsys_id, base, VIDO_MAIN_BUF_SIZE,
+				     wrot->filter | BIT(4) | BIT(5), 0x77);
+		} else if (mtk_mdp_debug & BIT(6)) {
+			printk("moudy dbg %s bit 6: %x\n", __func__, wrot->filter | BIT(6));
+			MM_REG_WRITE(cmd, subsys_id, base, VIDO_MAIN_BUF_SIZE,
+				     wrot->filter | BIT(6), 0x77);
+		}
 		if (mdp_cfg->mdp_version_8195) {
 			/* Turn off WROT dma dcm */
 			MM_REG_WRITE(cmd, subsys_id, base, VIDO_ROT_EN,
@@ -1323,8 +1339,14 @@ static int config_wdma_frame(struct mdp_comp_ctx *ctx,
 		     0xFFFFFFFF);
 
 	/* Setup frame information */
-	MM_REG_WRITE(cmd, subsys_id, base, WDMA_CFG, wdma->wdma_cfg,
+	if (mtk_mdp_debug & BIT(3)) {
+		printk("moudy dbg %s bit 3: %x\n", __func__, wdma->wdma_cfg | BIT(12));
+		MM_REG_WRITE(cmd, subsys_id, base, WDMA_CFG, wdma->wdma_cfg | BIT(12),
 		     0x0F01B8F0);
+	} else {
+		MM_REG_WRITE(cmd, subsys_id, base, WDMA_CFG, wdma->wdma_cfg,
+			     0x0F01B8F0);
+	}
 	/* Setup frame base address */
 	MM_REG_WRITE(cmd, subsys_id, base, WDMA_DST_ADDR,   wdma->iova[0],
 		     0xFFFFFFFF);

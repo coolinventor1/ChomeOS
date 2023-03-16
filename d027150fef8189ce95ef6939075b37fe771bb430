@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37150203_992a4beb",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2023-03-16T19:03:02Z",
+      "side": 1,
+      "message": "It might be interesting to include in secanomalyd.",
+      "parentUuid": "a54da432_63acb0cf",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 17
+      },
+      "revId": "d027150fef8189ce95ef6939075b37fe771bb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d9a3bf7_bf411e13",
         "filename": "security/chromiumos/lsm.c",
         "patchSetId": 3

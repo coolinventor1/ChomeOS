@@ -160,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48c9488d_8c6a7d1e",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-03-16T11:42:23Z",
+      "side": 1,
+      "message": "Hi , v4l2_fourcc(\u0027M\u0027, \u0027T\u0027, \u0027f\u0027, \u0027d\u0027) is not defined in include/uapi/linux/videodev2.h . It\u0027s our fourcc. Something I missed ?",
+      "parentUuid": "552968c4_daffabdc",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05fe5d28_d125d7e4",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie.h",
         "patchSetId": 43

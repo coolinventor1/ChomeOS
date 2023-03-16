@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf7d2319_3e9f84cf",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1494,
+      "author": {
+        "id": 1570593
+      },
+      "writtenOn": "2023-03-16T03:16:23Z",
+      "side": 1,
+      "message": "//\t\ths_trail_en \u003d data_rate \u003c 800000000;\n\t\ths_trail_en \u003d 1;\nchange to \n\t\ths_trail_en \u003d data_rate \u003c 850000000;",
+      "range": {
+        "startLine": 1494,
+        "startChar": 0,
+        "endLine": 1494,
+        "endChar": 1
+      },
+      "revId": "a7957575c7c64ab85ba0611002f87638f50b30a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776e4741_9059f451",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1495,
+      "author": {
+        "id": 1570593
+      },
+      "writtenOn": "2023-03-16T03:16:23Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 1495,
+        "startChar": 4,
+        "endLine": 1495,
+        "endChar": 12
+      },
+      "revId": "a7957575c7c64ab85ba0611002f87638f50b30a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6645d39_d8edc3a4",
         "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c",
         "patchSetId": 1

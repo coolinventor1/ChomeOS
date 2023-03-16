@@ -27,18 +27,123 @@ enum apupw_reg {
 	APUPW_MAX_REGS,
 };
 
+enum t_acx_id {
+	ACX0 = 0,
+	CLUSTER_NUM,
+	RCX,
+};
+
+enum t_dev_id {
+	VPU0 = 0,
+	DLA0,
+	DLA1,
+	DEVICE_NUM,
+};
+
+enum apu_buck_id {
+	BUCK_VAPU = 0,
+	BUCK_VSRAM,
+	BUCK_VCORE,
+	BUCK_NUM,
+};
+
+enum apu_clksrc_id {
+	PLL_CONN = 0, /* MNOC */
+	PLL_UP,
+	PLL_VPU,
+	PLL_DLA,
+	PLL_NUM,
+};
+
+/*
+ * due to this struct will be used to do data exchange through rpmsg
+ * so the struct size can't over than 256 bytes
+ * 4 bytes * 14 struct members = 56 bytes
+ */
+struct apu_power_curr_info {
+	int buck_volt[BUCK_NUM];
+	int buck_opp[BUCK_NUM];
+	int pll_freq[PLL_NUM];
+	int pll_opp[PLL_NUM];
+};
+
+struct device_opp_limit {
+	int32_t vpu_max: 6,
+		vpu_min: 6,
+		dla_max: 6,
+		dla_min: 6,
+		lmt_type: 8; /* limit reason */
+};
+
+struct apu_power_opp_lmt_info {
+	uint32_t opp_lmt_reg;
+	struct device_opp_limit dev_opp_lmt;
+};
+
+enum apu_power_func_id {
+	APUPWR_FUNC_PWR_OFF = 0,
+	APUPWR_FUNC_PWR_ON,
+	APUPWR_FUNC_OPP_LIMIT_HAL,
+	APUPWR_FUNC_OPP_LIMIT_DBG,
+	APUPWR_FUNC_DUMP_REG,
+	APUPWR_FUNC_DRV_CFG, /* 5 */
+	APUPWR_FUNC_IPI_TEST,	// test for wakeup apu through ipi flow
+	APUPWR_FUNC_ARE_DUMP1, /* 7 */
+	APUPWR_FUNC_ARE_DUMP2,
+	APUPWR_FUNC_BOOT_HOST,	// to support multi-user
+	APUPWR_FUNC_MAX_ID,
+};
+
+struct aputop_func_param {
+	enum apu_power_func_id func_id;
+	int param1;
+	int param2;
+	int param3;
+	int param4;
+};
+
+struct apupwr_plat_data {
+	const char *plat_name;
+	int (*plat_aputop_on)(struct device *dev);
+	int (*plat_aputop_off)(struct device *dev);
+	int (*plat_aputop_pb)(struct platform_device *pdev);
+	int (*plat_aputop_rm)(struct platform_device *pdev);
+	int (*plat_aputop_func)(struct platform_device *pdev,
+				enum apu_power_func_id func_id,
+				struct aputop_func_param *aputop);
+	int (*plat_rpmsg_callback)(struct rpmsg_device *rpdev,
+				   int cmd, void *data, int len,
+				   void *priv, u32 src);
+
+	void (*plat_apu_thermal_timer_func)(struct timer_list *t);
+};
+
+extern const struct apupwr_plat_data *pwr_data; // john todo: remove it
+extern const struct apupwr_plat_data mt8188_plat_data; // john todo: remove it
+
+/* john: save all need member in this struct */
 struct apu_power {
 	struct device *dev;
+
 	const struct apupwr_plat_data *plat_data;
+
+	/* reg */
 	void __iomem *regs[APUPW_MAX_REGS];
 	unsigned int phy_addr[APUPW_MAX_REGS];
 
-	/* rpmsg struct for power ipi */
+	/* power ipi */
 	struct rpmsg_driver tx_rpmsg_driver;
 	struct rpmsg_device *tx_rpmsg_device;
 
+	/* thermal */
+	const char *tz_name;
+	struct work_struct thermal_work;
+	struct timer_list thermal_timer;
+
 	/* debug */
 	struct dentry *dbg_root;
+	struct apu_power_curr_info curr_info;
+	struct apu_power_opp_lmt_info opp_lmt_tbl[CLUSTER_NUM];
 };
 
 /* request send from AP to uP */

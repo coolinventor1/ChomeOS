@@ -32,12 +32,11 @@ ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/power/3.0/inc/platform/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mtk_apu_pwr.o
 mtk_apu_pwr-objs += power/apu_top_entry.o
 mtk_apu_pwr-objs += power/3.0/aputop_drv.o
+
 mtk_apu_pwr-objs += apu-pwr-ipi.o
+mtk_apu_pwr-$(CONFIG_MTK_APUSYS_DEBUG) += apu-pwr-dbg.o
 
 ifneq ($(wildcard $(srctree)/drivers/soc/mediatek/apusys/power/3.0/platform/mt8188_aputop.c),)
 subdir-ccflags-y += -DMT8188_PLAT_DATA
 mtk_apu_pwr-objs += power/3.0/platform/mt8188_aputop.o
-endif
-ifneq ($(wildcard $(srctree)/drivers/soc/mediatek/apusys/power/3.0/platform/mt8188_pwr_func.c),)
-mtk_apu_pwr-objs += power/3.0/platform/mt8188_pwr_func.o
 endif

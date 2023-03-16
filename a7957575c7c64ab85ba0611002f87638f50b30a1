@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7460b5_0316759c",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1384774
+      },
+      "writtenOn": "2023-03-16T02:19:03Z",
+      "side": 1,
+      "message": "directly remove it",
+      "revId": "a7957575c7c64ab85ba0611002f87638f50b30a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6645d39_d8edc3a4",
+        "filename": "drivers/media/platform/mediatek/isp/isp_7x/camsys/src/mtk_csi_phy_2_0/mtk_cam-seninf-hw_phy_2_0.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1384774
+      },
+      "writtenOn": "2023-03-16T02:19:03Z",
+      "side": 1,
+      "message": "directly remove it",
+      "range": {
+        "startLine": 1495,
+        "startChar": 0,
+        "endLine": 1496,
+        "endChar": 30
+      },
+      "revId": "a7957575c7c64ab85ba0611002f87638f50b30a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

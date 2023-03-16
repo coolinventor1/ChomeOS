@@ -32,6 +32,7 @@
 #define byte2pixel(byte) ((byte) / 2)
 
 static struct mdp_comp_list comp_list;
+extern int mtk_mdp_debug;
 
 enum mdp_comp_id get_comp_camin(void)
 {
@@ -1125,6 +1126,7 @@ static int config_wrot_frame(struct mdp_comp_ctx *ctx,
 	bool comp;
 	u32 colorformat = ctx->outputs[0]->buffer.format.colorformat;
 	u32 alias_id;
+	u32 reg;
 
 	/* Write frame base address */
 	MM_REG_WRITE(cmd, subsys_id, base, VIDO_BASE_ADDR, wrot->iova[0],
@@ -1157,8 +1159,14 @@ static int config_wrot_frame(struct mdp_comp_ctx *ctx,
 	}
 
 	/* Write frame related registers */
-	MM_REG_WRITE(cmd, subsys_id, base, VIDO_CTRL, wrot->control,
-		     0xF131510F);
+	reg = wrot->control;
+	if (mtk_mdp_debug & BIT(4))
+		reg |= (BIT(28) | BIT(30));
+
+	printk("moudy dbg %s %x->%x\n", __func__, wrot->control, reg);
+
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_CTRL, reg,
+			     0xF131510F);
 
 	/* Write pre-ultra threshold */
 	MM_REG_WRITE(cmd, subsys_id, base, VIDO_DMA_PREULTRA, wrot->pre_ultra,
@@ -1214,6 +1222,24 @@ static int config_wrot_frame(struct mdp_comp_ctx *ctx,
 			}
 		}
 	}
+
+	reg = 0;
+	if (mtk_mdp_debug & BIT(5))
+		reg |= (BIT(4) | BIT(0));
+	else if (mtk_mdp_debug & BIT(6))
+		reg |= (BIT(0) | BIT(1) | BIT(4) | BIT(5));
+	else if (mtk_mdp_debug & BIT(7))
+		reg |= (BIT(5) | BIT(1));
+	else if (mtk_mdp_debug & BIT(8))
+		reg |= (BIT(6) | BIT(2));
+	else if (mtk_mdp_debug & BIT(9))
+		reg |= (BIT(1) | BIT(4) | BIT(5));
+	else if (mtk_mdp_debug & BIT(10))
+		reg |= (BIT(0) | BIT(1) | BIT(4));
+
+	MM_REG_WRITE(cmd, subsys_id, base, VIDO_MAIN_BUF_SIZE,
+				     reg, 0x77);
+	printk("moudy dbg %s filter %x\n", __func__, reg);
 	return 0;
 }
 
@@ -1318,13 +1344,18 @@ static int config_wdma_frame(struct mdp_comp_ctx *ctx,
 	const struct mdp_wdma_data *wdma = &ctx->param->wdma;
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
+	u32 reg;
 
 	MM_REG_WRITE(cmd, subsys_id, base, WDMA_BUF_CON2, 0x10101050,
 		     0xFFFFFFFF);
 
 	/* Setup frame information */
-	MM_REG_WRITE(cmd, subsys_id, base, WDMA_CFG, wdma->wdma_cfg,
+	reg = wdma->wdma_cfg;
+	if (mtk_mdp_debug & BIT(3))
+		reg |= (BIT(12) | BIT(15));
+	MM_REG_WRITE(cmd, subsys_id, base, WDMA_CFG, reg,
 		     0x0F01B8F0);
+	printk("moudy dbg %s %x->%x\n", __func__, wdma->wdma_cfg, reg);
 	/* Setup frame base address */
 	MM_REG_WRITE(cmd, subsys_id, base, WDMA_DST_ADDR,   wdma->iova[0],
 		     0xFFFFFFFF);

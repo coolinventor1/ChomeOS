@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 // Copyright (C) 2015 - 2020 Intel Corporation
 
+#include <asm/cacheflush.h>
 #include <linux/dma-mapping.h>
 #include <linux/module.h>
 
@@ -281,6 +282,11 @@ void *ipu_cpd_create_pkg_dir(struct ipu_bus_device *adev,
 
 	dma_sync_single_range_for_device(&adev->dev, *dma_addr,
 					 0, *pkg_dir_size, DMA_TO_DEVICE);
+
+	dev_info(&isp->pdev->dev, "clflush pkg_dir %px %pad with size %u\n",
+		 pkg_dir, dma_addr, *pkg_dir_size);
+
+	clflush_cache_range(pkg_dir, *pkg_dir_size);
 
 	return pkg_dir;
 }

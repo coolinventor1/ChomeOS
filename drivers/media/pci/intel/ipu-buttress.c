@@ -729,6 +729,7 @@ int ipu_buttress_map_fw_image(struct ipu_bus_device *sys,
 	int rval, i;
 
 	n_pages = PAGE_ALIGN(fw->size) >> PAGE_SHIFT;
+	dev_info(&sys->dev, "map fw image with %u pages\n", n_pages);
 
 	pages = kmalloc_array(n_pages, sizeof(*pages), GFP_KERNEL);
 	if (!pages)
@@ -807,9 +808,12 @@ int ipu_buttress_authenticate(struct ipu_device *isp)
 	 */
 	data = lower_32_bits(isp->pkg_dir_dma_addr);
 	writel(data, isp->base + BUTTRESS_REG_FW_SOURCE_BASE_LO);
+	dev_info(&isp->pdev->dev, "IPU Main at low 0x%x\n", data);
 
 	data = upper_32_bits(isp->pkg_dir_dma_addr);
 	writel(data, isp->base + BUTTRESS_REG_FW_SOURCE_BASE_HI);
+	/* should be 0x0, just for confirm */
+	dev_info(&isp->pdev->dev, "IPU Main at high 0x%x\n", data);
 
 	/*
 	 * Write boot_load into IU2CSEDATA0

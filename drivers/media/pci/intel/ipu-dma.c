@@ -148,8 +148,13 @@ static void ipu_dma_sync_sg_for_cpu(struct device *dev,
 	struct scatterlist *sg;
 	int i;
 
-	for_each_sg(sglist, sg, nents, i)
+	for_each_sg(sglist, sg, nents, i) {
+		pr_info("ipu-dma: clflush virt %px phys %pad with len %u\n",
+			page_to_virt(sg_page(sg)), &sg_dma_address(sg),
+			sg_dma_len(sg));
 		clflush_cache_range(page_to_virt(sg_page(sg)), sg->length);
+		clflush_cache_range(page_to_virt(sg_page(sg)), sg->length);
+	}
 }
 
 static void *ipu_dma_alloc(struct device *dev, size_t size,
@@ -399,7 +404,7 @@ static int ipu_dma_map_sg(struct device *dev, struct scatterlist *sglist,
 	u32 iova_addr;
 	int i, count;
 
-	dev_dbg(dev, "pci_dma_map_sg trying to map %d ents\n", nents);
+	dev_info(dev, "pci_dma_map_sg trying to map %d ents\n", nents);
 	count  = dma_map_sg_attrs(&pdev->dev, sglist, nents, dir, attrs);
 	if (count <= 0) {
 		dev_err(dev, "pci_dma_map_sg %d ents failed\n", nents);

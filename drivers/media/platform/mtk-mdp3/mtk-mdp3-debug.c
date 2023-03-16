@@ -493,7 +493,7 @@ static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 
 static void mdp_dump_rot_common(void __iomem *base, const char *label)
 {
-	uint32_t value[47];
+	uint32_t value[48];
 
 	if (!base) {
 		mdp_err("=============== [MDP] %s Status ===============\n",
@@ -583,6 +583,7 @@ static void mdp_dump_rot_common(void __iomem *base, const char *label)
 	value[44] = MDP_REG_GET32(base + 0x07C);
 	value[45] = MDP_REG_GET32(base + 0x010);
 	value[46] = MDP_REG_GET32(base + 0x014);
+	value[47] = MDP_REG_GET32(base + 0x084);
 
 	mdp_err("=============== [MDP] %s Status ===============\n",
 		label);
@@ -634,6 +635,8 @@ static void mdp_dump_rot_common(void __iomem *base, const char *label)
 		value[43], value[44]);
 	mdp_err("VIDO_SOFT_RST: 0x%08x, VIDO_SOFT_RST_STAT: 0x%08x\n",
 		value[45], value[46]);
+	mdp_err("VIDO_MAT_CTRL: 0x%08x\n",
+		value[47]);
 }
 
 static void mdp_dump_color_common(void __iomem *base, const char *label)
@@ -681,7 +684,7 @@ static void mdp_dump_color_common(void __iomem *base, const char *label)
 
 static void mdp_dump_wdma_common(void __iomem *base, const char *label)
 {
-	uint32_t value[56];
+	uint32_t value[58];
 	uint32_t state;
 	/* grep bit = 1, WDMA has sent request to SMI,
 	 *and not receive done yet
@@ -751,6 +754,11 @@ static void mdp_dump_wdma_common(void __iomem *base, const char *label)
 	mdp_err("WDMA grep:%d, FIFO full:%d\n", grep, isFIFOFull);
 	mdp_err("WDMA suggest: Need SMI help:%d, Need check WDMA config:%d\n",
 		(grep), ((grep == 0) && (isFIFOFull == 1)));
+
+	value[56] = MDP_REG_GET32(base + 0x038);
+	value[57] = MDP_REG_GET32(base + 0x03C);
+	mdp_err("[MDP]WDMA_BUF_CON1: 0x%08x, WDMA_BUF_CON2: 0x%08x\n",
+		value[56], value[57]);
 }
 
 static void mdp_dump_rsz(void __iomem *base, const char *label)
@@ -874,7 +882,7 @@ static void mdp_dump_aal(void __iomem *base, const char *label)
 
 static void mdp_dump_ccorr(void __iomem *base, const char *label)
 {
-	uint32_t value[5];
+	uint32_t value[7];
 
 	if (!base) {
 		mdp_err("=============== [MDP] %s Status ===============\n",
@@ -883,19 +891,23 @@ static void mdp_dump_ccorr(void __iomem *base, const char *label)
 		return;
 	}
 
-	value[0] = MDP_REG_GET32(base + 0x00C);/* MDP_CCORR_INTSTA         */
-	value[1] = MDP_REG_GET32(base + 0x010);/* MDP_CCORR_STATUS         */
-	value[2] = MDP_REG_GET32(base + 0x024);/* MDP_CCORR_INPUT_COUNT    */
-	value[3] = MDP_REG_GET32(base + 0x028);/* MDP_CCORR_OUTPUT_COUNT   */
-	value[4] = MDP_REG_GET32(base + 0x030);/* MDP_CCORR_SIZE       */
+	value[0] = MDP_REG_GET32(base + 0x000);/* MDP_CCORR_EN         */
+	value[1] = MDP_REG_GET32(base + 0x00C);/* MDP_CCORR_INTSTA         */
+	value[2] = MDP_REG_GET32(base + 0x010);/* MDP_CCORR_STATUS         */
+	value[3] = MDP_REG_GET32(base + 0x020);/* MDP_CCORR_CFG         */
+	value[4] = MDP_REG_GET32(base + 0x024);/* MDP_CCORR_INPUT_COUNT    */
+	value[5] = MDP_REG_GET32(base + 0x028);/* MDP_CCORR_OUTPUT_COUNT   */
+	value[6] = MDP_REG_GET32(base + 0x030);/* MDP_CCORR_SIZE       */
 	mdp_err("=============== [MDP] %s Status ===============\n",
 		label);
-	mdp_err("CCORR_INTSTA: 0x%08x, CCORR_STATUS: 0x%08x\n",
+	mdp_err("CCORR_EN: 0x%08x, CCORR_INTSTA: 0x%08x\n",
 		value[0], value[1]);
-	mdp_err("CCORR_INPUT_COUNT: 0x%08x, CCORR_OUTPUT_COUNT: 0x%08x\n",
+	mdp_err(", CCORR_STATUS: 0x%08x, MDP_CCORR_CFG: 0x%08x\n",
 		value[2], value[3]);
+	mdp_err("CCORR_INPUT_COUNT: 0x%08x, CCORR_OUTPUT_COUNT: 0x%08x\n",
+		value[4], value[5]);
 	mdp_err("CCORR_SIZE: 0x%08x\n",
-		value[4]);
+		value[6]);
 }
 
 static uint32_t mdp_rdma_get_reg_offset_src_addr(void)

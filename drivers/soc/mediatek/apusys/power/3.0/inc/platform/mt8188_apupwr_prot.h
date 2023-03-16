@@ -65,31 +65,6 @@ struct plat_cfg_data {
 	uint8_t  fix_volt;
 };
 
-struct device_opp_limit {
-	int32_t vpu_max:6,
-		vpu_min:6,
-		dla_max:6,
-		dla_min:6,
-		lmt_type:8; /* limit reason */
-};
-
-struct cluster_dev_opp_info {
-	uint32_t opp_lmt_reg;
-	struct device_opp_limit dev_opp_lmt;
-};
-
-/*
- * due to this struct will be used to do data exchange through rpmsg
- * so the struct size can't over than 256 bytes
- * 4 bytes * 14 struct members = 56 bytes
- */
-struct apu_pwr_curr_info {
-	int buck_volt[BUCK_NUM];
-	int buck_opp[BUCK_NUM];
-	int pll_freq[PLL_NUM];
-	int pll_opp[PLL_NUM];
-};
-
 /*
  * for satisfy size limitation of rpmsg data exchange is 256 bytes
  * we only put necessary information for opp table here
@@ -106,24 +81,6 @@ struct tiny_dvfs_opp_tbl {
 	int tbl_size;   /* entry number */
 	struct tiny_dvfs_opp_entry opp[];   /* entry data */
 };
-
-void mt8188_aputop_opp_limit(struct aputop_func_param *aputop,
-		enum apu_opp_limit_type type);
-
-#if IS_ENABLED(CONFIG_DEBUG_FS)
-int mt8188_apu_top_dbg_open(struct inode *inode, struct file *file);
-ssize_t mt8188_apu_top_dbg_write(
-		struct file *flip, const char __user *buffer,
-		size_t count, loff_t *f_pos);
-#endif
-
-int mt8188_init_remote_data_sync(void __iomem *reg_base);
-int mt8188_drv_cfg_remote_sync(struct aputop_func_param *aputop);
-int mt8188_chip_data_remote_sync(struct plat_cfg_data *plat_cfg);
-int mt8188_apu_top_rpmsg_cb(int cmd, void *data, int len,
-				void *priv, u32 src);
-int mt8188_pwr_flow_remote_sync(uint32_t cfg);
-void mt8188_apu_temperature_sync(const char *tz_name);
 
 extern struct tiny_dvfs_opp_tbl *opp_tbl;
 extern int g_pwr_log_level;

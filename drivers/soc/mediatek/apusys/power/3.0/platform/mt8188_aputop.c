@@ -40,20 +40,11 @@ static const char *reg_name[APUPW_MAX_REGS] = {
 	"apu_acx0", "apu_acx0_rpc_lite",
 };
 
-static struct apu_power apupw;
-
-static void aputop_dump_pwr_res(void);
+static void aputop_dump_pwr_res(struct apu_power *apupwr);
 
 /* regulator id */
 static struct regulator *vapu_reg_id;
 static struct regulator *vsram_reg_id;
-
-/* apu thermal */
-#if THERMAL_TEMP_UPDATE
-static const char *tz_name;
-static struct work_struct apu_thermal_work;
-static struct timer_list apu_thermal_timer;
-#endif
 
 struct tiny_dvfs_opp_tbl *opp_tbl;
 
@@ -177,32 +168,63 @@ static int init_opp_table(struct platform_device *pdev)
 #if THERMAL_TEMP_UPDATE
 static void mt8188_apu_thermal_timer_func(struct timer_list *t)
 {
-	schedule_work(&apu_thermal_work);
+	struct apu_power *apupwr = container_of(t,
+						struct apu_power,
+						thermal_timer);
+	schedule_work(&apupwr->thermal_work);
 	mod_timer(t, jiffies + msecs_to_jiffies(TEMP_UPDATE_TIME));
 }
 
 static void mt8188_apu_update_temperature_work(struct work_struct *work)
 {
-	mt8188_apu_temperature_sync(tz_name);
+	struct apu_power *apupwr = container_of(work,
+						struct apu_power, thermal_work);
+	mt8188_apu_temperature_sync(apupwr->tz_name);
+}
+
+static void mt8188_apu_temperature_sync(struct apu_power *apupwr)
+{
+	struct thermal_zone_device *apu_tz;
+	int temp = 0;
+	int ret = 0;
+
+	apu_tz = thermal_zone_get_zone_by_name(apupwr->tz_name);
+	if (IS_ERR(apu_tz))
+		temp = THERMAL_TEMP_INVALID;
+
+	ret = thermal_zone_get_temp(apu_tz, &temp);
+	if (ret)
+		temp = THERMAL_TEMP_INVALID;
+
+
+#if LOCAL_DBG
+	LOG_DBG("%s apu current temperature: %d\n", __func__, temp);
+#endif
+	apu_writel(temp, apupwr->regs[apu_md32_mbox] + THERMAL_SYNC_TEMP_REG);
 }
 
 static int init_apu_thermal(struct platform_device *pdev)
 {
+	struct apu_power *apupwr = platform_get_drvdata(pdev);
 	struct device_node *node = pdev->dev.of_node;
 
-	INIT_WORK(&apu_thermal_work, &mt8188_apu_update_temperature_work);
+	INIT_WORK(&apupwr->thermal_work, &mt8188_apu_update_temperature_work);
 
-	if (of_property_read_string(node, "apusys,thermal-zones", &tz_name)) {
+	if (of_property_read_string(node,
+				    "apusys,thermal-zones",
+				    &apupwr->tz_name)) {
 		pr_info("%s: parse apu thermal-zones name failed\n", __func__);
 		return -EINVAL;
 	}
 	return 0;
 }
 
-static void destroy_apu_thermal(void)
+static void destroy_apu_thermal(struct platform_device *pdev)
 {
+	struct apu_power *apupwr = platform_get_drvdata(pdev);
+
 	/* make sure no work_func running after timer delete */
-	cancel_work_sync(&apu_thermal_work);
+	cancel_work_sync(&apupwr->thermal_work);
 }
 #endif /* THERMAL_TEMP_UPDATE */
 
@@ -236,47 +258,48 @@ static void destroy_plat_pwr_res(void)
 }
 
 #if DEBUG_DUMP_REG
-static void aputop_dump_all_reg(void)
+static void aputop_dump_all_reg(struct apu_power *apupwr)
 {
 	int idx = 0;
 	char buf[32];
 
 	for (idx = 0; idx < APUPW_MAX_REGS; idx++) {
 		memset(buf, 0, sizeof(buf));
-		snprintf(buf, 32, "phys 0x%08x ", (u32)(apupw.phy_addr[idx]));
+		snprintf(buf, 32, "phys 0x%08x ", (u32)(apupwr->phy_addr[idx]));
 		print_hex_dump(KERN_ERR, buf, DUMP_PREFIX_OFFSET, 16, 4,
-				apupw.regs[idx], 0x1000, true);
+				apupwr->regs[idx], 0x1000, true);
 	}
 }
 #endif
 
-void mt8188_apu_dump_rpc_status(enum t_acx_id id, struct rpc_status_dump *dump)
+void mt8188_apu_dump_rpc_status(struct apu_power *apupwr,
+				enum t_acx_id id, struct rpc_status_dump *dump)
 {
 	uint32_t status1 = 0x0;
 	uint32_t status2 = 0x0;
 	uint32_t status3 = 0x0;
 
 	if (id == ACX0) {
-		status1 = apu_readl(apupw.regs[apu_acx0_rpc_lite]
+		status1 = apu_readl(apupwr->regs[apu_acx0_rpc_lite]
 				+ APU_RPC_INTF_PWR_RDY);
-		status2 = apu_readl(apupw.regs[apu_acx0]
+		status2 = apu_readl(apupwr->regs[apu_acx0]
 				+ APU_ACX_CONN_CG_CON);
 		pr_info(
 		"%s ACX0 APU_RPC_INTF_PWR_RDY:0x%08x APU_ACX_CONN_CG_CON:0x%08x\n",
 				__func__, status1, status2);
 	} else {
-		status1 = apu_readl(apupw.regs[apu_rpc]
+		status1 = apu_readl(apupwr->regs[apu_rpc]
 				+ APU_RPC_INTF_PWR_RDY);
-		status2 = apu_readl(apupw.regs[apu_vcore]
+		status2 = apu_readl(apupwr->regs[apu_vcore]
 				+ APUSYS_VCORE_CG_CON);
-		status3 = apu_readl(apupw.regs[apu_rcx]
+		status3 = apu_readl(apupwr->regs[apu_rcx]
 				+ APU_RCX_CG_CON);
 		pr_info(
 		"%s RCX APU_RPC_INTF_PWR_RDY:0x%08x APU_VCORE_CG_CON:0x%08x APU_RCX_CG_CON:0x%08x\n",
 				__func__, status1, status2, status3);
 		/*
 		 * print_hex_dump(KERN_ERR, "rpc: ", DUMP_PREFIX_OFFSET,
-		 *		16, 4, apupw.regs[apu_rpc], 0x100, 1);
+		 *		16, 4, apupwr->regs[apu_rpc], 0x100, 1);
 		 */
 	}
 
@@ -289,7 +312,7 @@ void mt8188_apu_dump_rpc_status(enum t_acx_id id, struct rpc_status_dump *dump)
 }
 
 #if APUPW_DUMP_FROM_APMCU
-static void are_dump_entry(int are_hw)
+static void are_dump_entry(struct apu_power *apupwr, int are_hw)
 {
 	int are_id, are_entry_max_id;
 	uint32_t reg, data;
@@ -309,30 +332,30 @@ static void are_dump_entry(int are_hw)
 	}
 
 	pr_info("APU_ARE_DUMP are_hw:%d offset: 0x%03x = 0x%08x\n",
-			are_hw, 0x4, readl(apupw.regs[are_id] + 0x4));
+			are_hw, 0x4, readl(apupwr->regs[are_id] + 0x4));
 	pr_info("APU_ARE_DUMP are_hw:%d offset: 0x%03x = 0x%08x\n",
-			are_hw, 0x40, readl(apupw.regs[are_id] + 0x40));
+			are_hw, 0x40, readl(apupwr->regs[are_id] + 0x40));
 	pr_info("APU_ARE_DUMP are_hw:%d offset: 0x%03x = 0x%08x\n",
-			are_hw, 0x44, readl(apupw.regs[are_id] + 0x44));
+			are_hw, 0x44, readl(apupwr->regs[are_id] + 0x44));
 	pr_info("APU_ARE_DUMP are_hw:%d offset: 0x%03x = 0x%08x\n",
-			are_hw, 0x48, readl(apupw.regs[are_id] + 0x48));
+			are_hw, 0x48, readl(apupwr->regs[are_id] + 0x48));
 	pr_info("APU_ARE_DUMP are_hw:%d offset: 0x%03x = 0x%08x\n",
-			are_hw, 0x4C, readl(apupw.regs[are_id] + 0x4C));
+			are_hw, 0x4C, readl(apupwr->regs[are_id] + 0x4C));
 
 	for (entry = 0 ; entry <= 2 ; entry++) {
 		pr_info(
 		"APU_ARE_DUMP are_hw:%d cfg entry %d = H:0x%08x L:0x%08x\n",
 			are_hw, entry,
-			readl(apupw.regs[are_id] +
+			readl(apupwr->regs[are_id] +
 				APU_ARE_ETRY0_SRAM_H + entry * 4),
-			readl(apupw.regs[are_id] +
+			readl(apupwr->regs[are_id] +
 				APU_ARE_ETRY0_SRAM_L + entry * 4));
 	}
 
 	for (entry = 3 ; entry <= are_entry_max_id ; entry++) {
-		reg = readl(apupw.regs[are_id] +
+		reg = readl(apupwr->regs[are_id] +
 				APU_ARE_ETRY0_SRAM_H + entry * 4);
-		data = readl(apupw.regs[are_id] +
+		data = readl(apupwr->regs[are_id] +
 				APU_ARE_ETRY0_SRAM_L + entry * 4);
 		err_flag = 0;
 		target_addr = 0x0;
@@ -364,20 +387,23 @@ static void are_dump_entry(int are_hw)
 
 static int mt8188_apu_top_on(struct device *dev)
 {
+#if THERMAL_TEMP_UPDATE
+	struct apu_power *apupwr = dev_get_drvdata(dev);
+#endif
 	LOG_DBG("%s +\n", __func__);
 
 #if THERMAL_TEMP_UPDATE
 	/* always update apu temp once aputop pwr on */
-	mt8188_apu_temperature_sync(tz_name);
+	mt8188_apu_temperature_sync(apupwr);
 
 	/* use timer to schedule timer to get apu temperature periodically */
-	if (pwr_data->plat_apu_thermal_timer_func) {
-		timer_setup(&apu_thermal_timer,
-				pwr_data->plat_apu_thermal_timer_func, 0);
-		apu_thermal_timer.expires =
+	if (apupwr->plat_apu_thermal_timer_func) {
+		timer_setup(&apupwr->thermal_timer,
+				apupwr->plat_apu_thermal_timer_func, 0);
+		apupwr->thermal_timer.expires =
 			jiffies + msecs_to_jiffies(TEMP_UPDATE_TIME);
 
-		add_timer(&apu_thermal_timer);
+		add_timer(&apupwr->thermal_timer);
 	}
 #endif
 	pr_info("%s -\n", __func__);
@@ -386,24 +412,59 @@ static int mt8188_apu_top_on(struct device *dev)
 
 static int mt8188_apu_top_off(struct device *dev)
 {
+#if THERMAL_TEMP_UPDATE
+	struct apu_power *apupwr = dev_get_drvdata(dev);
+#endif
 	LOG_DBG("%s +\n", __func__);
 
 #if THERMAL_TEMP_UPDATE
-	if (pwr_data->plat_apu_thermal_timer_func)
-		del_timer_sync(&apu_thermal_timer);
+	if (apupwr->plat_apu_thermal_timer_func)
+		del_timer_sync(&apupwr->thermal_timer);
 #endif
 
-	/* mt8188_apu_dump_rpc_status(RCX, NULL); */
+	/* mt8188_apu_dump_rpc_status(apupwr, RCX, NULL); */
 
 	pr_info("%s -\n", __func__);
+	return 0;
+}
+
+static int mt8188_chip_data_remote_sync(struct apu_power *apupwr,
+				 struct plat_cfg_data *plat_cfg)
+{
+	uint32_t reg_data = 0x0;
+
+	LOG_DBG("%s %d ++\n", __func__, __LINE__);
+
+	reg_data = (plat_cfg->aging_flag & 0xf)
+		| ((plat_cfg->hw_id & 0xf) << 4);
+
+	LOG_DBG("%s 0x%08x\n", __func__, reg_data);
+	apu_writel(reg_data, apupwr->regs[apu_md32_mbox] + PLAT_CFG_SYNC_REG);
+
+	reg_data = (plat_cfg->freq[0] & 0xFFFF)
+			| ((plat_cfg->freq[1] & 0xFFFF) << 16);
+	apu_writel(reg_data, apupwr->regs[apu_md32_mbox] + OPP_SYNC_REG0);
+
+	reg_data = (plat_cfg->freq[2] & 0xFFFF)
+			| ((plat_cfg->freq[3] & 0xFFFF) << 16);
+	apu_writel(reg_data, apupwr->regs[apu_md32_mbox] + OPP_SYNC_REG1);
+
+	reg_data = (plat_cfg->fix_volt & 0xF);
+	apu_writel(reg_data, apupwr->regs[apu_md32_mbox] + OPP_SYNC_REG2);
+
+	LOG_DBG("%s %d --\n", __func__, __LINE__);
+
 	return 0;
 }
 
 static int init_plat_chip_data(struct platform_device *pdev)
 {
 	struct plat_cfg_data plat_cfg;
+	struct apu_power *apupwr;
 	uint32_t aging_attr = 0x0;
 	int i;
+
+	apupwr = platform_get_drvdata(pdev);
 
 	memset(&plat_cfg, 0, sizeof(plat_cfg));
 
@@ -425,10 +486,10 @@ static int init_plat_chip_data(struct platform_device *pdev)
 		plat_cfg.hw_id,
 		aging_attr);
 
-	return mt8188_chip_data_remote_sync(&plat_cfg);
+	return mt8188_chip_data_remote_sync(apupwr, &plat_cfg);
 }
 
-static int init_reg_base(struct platform_device *pdev)
+static int init_reg_base(struct platform_device *pdev, struct apu_power *apupwr)
 {
 	struct resource *res;
 	int idx = 0;
@@ -450,10 +511,10 @@ static int init_reg_base(struct platform_device *pdev)
 		LOG_DBG("%s: get resource \"%s\" pass\n",
 				__func__, reg_name[idx]);
 
-		apupw.regs[idx] = ioremap(res->start,
+		apupwr->regs[idx] = ioremap(res->start,
 				res->end - res->start + 1);
 
-		if (IS_ERR_OR_NULL(apupw.regs[idx])) {
+		if (IS_ERR_OR_NULL(apupwr->regs[idx])) {
 			pr_info("%s: %s remap base fail\n",
 					__func__, reg_name[idx]);
 			return -ENOMEM;
@@ -461,10 +522,40 @@ static int init_reg_base(struct platform_device *pdev)
 
 		LOG_DBG("%s: %s remap base 0x%llx to 0x%p\n",
 				__func__, reg_name[idx],
-				res->start, apupw.regs[idx]);
+				res->start, apupwr->regs[idx]);
 
-		apupw.phy_addr[idx] = res->start;
+		apupwr->phy_addr[idx] = res->start;
 	}
+
+	return 0;
+}
+
+static int mt8188_init_remote_data_sync(struct apu_power *apupwr)
+{
+	int i;
+	uint32_t reg_offset = 0x0;
+
+	LOG_DBG("%s %d ++\n", __func__, __LINE__);
+
+	for (i = 0 ; i < CLUSTER_NUM ; i++) {
+		memset(&apupwr->opp_lmt_tbl[i].dev_opp_lmt, -1,
+			sizeof(struct device_opp_limit));
+		reg_offset = apupwr->opp_lmt_tbl[i].opp_lmt_reg;
+#if LOCAL_DBG
+		LOG_DBG("%s apu_md32_mbox:0x%llx, offset:0x%08x\n",
+			__func__, (u64)apupwr->regs[apu_md32_mbox], reg_offset);
+#endif
+		apu_writel(0xffffffff, apupwr->regs[apu_md32_mbox] + reg_offset);
+	}
+
+	apu_writel(0x0, apupwr->regs[apu_md32_mbox] + DRV_CFG_SYNC_REG);
+	apu_writel(0x0, apupwr->regs[apu_md32_mbox] + PLAT_CFG_SYNC_REG);
+
+	apu_writel(0x0, apupwr->regs[apu_md32_mbox] + OPP_SYNC_REG0);
+	apu_writel(0x0, apupwr->regs[apu_md32_mbox] + OPP_SYNC_REG1);
+	apu_writel(0x0, apupwr->regs[apu_md32_mbox] + OPP_SYNC_REG2);
+
+	LOG_DBG("%s %d --\n", __func__, __LINE__);
 
 	return 0;
 }
@@ -473,6 +564,7 @@ static int mt8188_apu_top_pb(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct apu_power *apupwr;
+	int i;
 	int ret = 0;
 
 	apupwr = devm_kzalloc(dev, sizeof(struct apu_power), GFP_KERNEL);
@@ -484,14 +576,19 @@ static int mt8188_apu_top_pb(struct platform_device *pdev)
 	apupwr->dev = dev;
 	apupwr->plat_data = device_get_match_data(dev);
 
-	init_reg_base(pdev);
+	for (i = 0; i < CLUSTER_NUM; i++) {
+		apupwr->opp_lmt_tbl[i].opp_lmt_reg = ACX0_LIMIT_OPP_REG;
+		pr_info("[john] set reg: 0x%08x\n", apupwr->opp_lmt_tbl[i].opp_lmt_reg);
+	}
+
+
+	init_reg_base(pdev, apupwr);
 	init_opp_table(pdev);
 #if THERMAL_TEMP_UPDATE
 	init_apu_thermal(pdev);
 #endif
 	init_plat_pwr_res(pdev);
 
-if (0) { // john
 	/* enable vsram buck */
 	if (vsram_reg_id) {
 		ret = regulator_enable(vsram_reg_id);
@@ -549,12 +646,13 @@ if (0) { // john
 		udelay(10);
 	}
 
-	mt8188_init_remote_data_sync(apupw.regs[apu_md32_mbox]);
-	// mt8188_init_remote_data_sync(apupwr->regs[apu_md32_mbox]);
+	//----------------------------------------------------------------------
+	// john: below ok
+
+	mt8188_init_remote_data_sync(apupwr);
 	init_plat_chip_data(pdev);
 
-	aputop_dump_pwr_res();
-}
+	aputop_dump_pwr_res(apupwr);
 
 	/* debugfs */
 	pr_info("%s apu_power_debugfs_init +\n", __func__);
@@ -585,12 +683,12 @@ static int mt8188_apu_top_rm(struct platform_device *pdev)
 	LOG_DBG("%s +\n", __func__);
 
 #if THERMAL_TEMP_UPDATE
-	destroy_apu_thermal();
+	destroy_apu_thermal(pdev);
 #endif
 	destroy_plat_pwr_res();
 
 	for (idx = 0; idx < APUPW_MAX_REGS; idx++)
-		iounmap(apupw.regs[idx]);
+		iounmap(apupwr->regs[idx]);
 
 	kfree(opp_tbl);
 	opp_tbl = NULL;
@@ -603,7 +701,7 @@ static int mt8188_apu_top_rm(struct platform_device *pdev)
 	return 0;
 }
 
-static void aputop_dump_pwr_res(void)
+static void aputop_dump_pwr_res(struct apu_power *apupwr)
 {
 	int vapu_en = 0, vapu_mode = 0;
 	uint32_t vapu = 0;
@@ -621,15 +719,97 @@ static void aputop_dump_pwr_res(void)
 	pr_info("%s vapu:%u(en:%d,mode:%d) vsram:%u\n",
 			__func__, vapu, vapu_en, vapu_mode, vsram);
 
-	/* mt8188_apu_dump_rpc_status(RCX, NULL); */
+	/* mt8188_apu_dump_rpc_status(apupwr, RCX, NULL); */
 
 #if APU_POWER_BRING_UP
-	mt8188_apu_dump_rpc_status(ACX0, NULL);
+	mt8188_apu_dump_rpc_status(apupwr, ACX0, NULL);
 #endif
 }
 
+static int mt8188_drv_cfg_remote_sync(struct apu_power *apupwr,
+			       struct aputop_func_param *aputop)
+{
+	struct drv_cfg_data cfg;
+	uint32_t reg_data = 0x0;
+
+	cfg.log_level = aputop->param1 & 0xf;
+	cfg.dvfs_debounce = aputop->param2 & 0xf;
+	cfg.disable_hw_meter = aputop->param3 & 0xf;
+
+	reg_data = cfg.log_level |
+		(cfg.dvfs_debounce << 8) |
+		(cfg.disable_hw_meter << 16);
+
+	LOG_DBG("%s 0x%08x\n", __func__, reg_data);
+	apu_writel(reg_data, apupwr->regs[apu_md32_mbox] + DRV_CFG_SYNC_REG);
+
+	return 0;
+}
+
+static inline int over_range_check(int opp)
+{
+	/* we treat opp -1 as a special hint regard to unlimit opp ! */
+	if (opp == -1)
+		return -1;
+	else if (opp < USER_MAX_OPP_VAL)
+		return USER_MAX_OPP_VAL;
+	else if (opp > opp_tbl->tbl_size - 1)
+		return opp_tbl->tbl_size - 1;
+	else
+		return opp;
+}
+
+static void _opp_limiter(struct apu_power *apupwr,
+			 int vpu_max, int vpu_min, int dla_max, int dla_min,
+			 enum apu_opp_limit_type type)
+{
+	int i;
+	unsigned int reg_data;
+	unsigned int reg_offset;
+
+	vpu_max = over_range_check(vpu_max);
+	vpu_min = over_range_check(vpu_min);
+	dla_max = over_range_check(dla_max);
+	dla_min = over_range_check(dla_min);
+
+	for (i = 0 ; i < CLUSTER_NUM ; i++) {
+		apupwr->opp_lmt_tbl[i].dev_opp_lmt.vpu_max = vpu_max & 0x3f;
+		apupwr->opp_lmt_tbl[i].dev_opp_lmt.vpu_min = vpu_min & 0x3f;
+		apupwr->opp_lmt_tbl[i].dev_opp_lmt.dla_max = dla_max & 0x3f;
+		apupwr->opp_lmt_tbl[i].dev_opp_lmt.dla_min = dla_min & 0x3f;
+		apupwr->opp_lmt_tbl[i].dev_opp_lmt.lmt_type = type & 0xff;
+
+		reg_data = 0x0;
+		reg_data = (((vpu_max & 0x3f) << 0) |	/* [5:0] */
+			    ((vpu_min & 0x3f) << 6) |	/* [11:6] */
+			    ((dla_max & 0x3f) << 12) |	/* [17:12] */
+			    ((dla_min & 0x3f) << 18) |	/* [23:18] */
+			    ((type & 0xff) << 24));	/* dedicate 1 byte */
+
+		reg_offset = apupwr->opp_lmt_tbl[i].opp_lmt_reg;
+
+		apu_writel(reg_data, apupwr->regs[apu_md32_mbox] + reg_offset);
+	}
+
+}
+
+static void mt8188_aputop_opp_limit(struct apu_power *apupwr,
+			     struct aputop_func_param *aputop,
+			     enum apu_opp_limit_type type)
+{
+	int vpu_max, vpu_min, dla_max, dla_min;
+
+	vpu_max = aputop->param1;
+	vpu_min = aputop->param2;
+	dla_max = aputop->param3;
+	dla_min = aputop->param4;
+
+	_opp_limiter(apupwr, vpu_max, vpu_min, dla_max, dla_min, type);
+}
+
+
 static int mt8188_apu_top_func(struct platform_device *pdev,
-		enum aputop_func_id func_id, struct aputop_func_param *aputop)
+		enum apu_power_func_id func_id, struct aputop_func_param *aputop)
 {
 	struct apu_power *apupwr = platform_get_drvdata(pdev);
 	char buf[32];
@@ -645,51 +825,51 @@ static int mt8188_apu_top_func(struct platform_device *pdev,
 		pm_runtime_get_sync(&pdev->dev);
 		break;
 	case APUPWR_FUNC_OPP_LIMIT_HAL:
-		mt8188_aputop_opp_limit(aputop, OPP_LIMIT_HAL);
+		mt8188_aputop_opp_limit(apupwr, aputop, OPP_LIMIT_HAL);
 		break;
 	case APUPWR_FUNC_OPP_LIMIT_DBG:
-		mt8188_aputop_opp_limit(aputop, OPP_LIMIT_DEBUG);
+		mt8188_aputop_opp_limit(apupwr, aputop, OPP_LIMIT_DEBUG);
 		break;
 	case APUPWR_FUNC_DUMP_REG:
-		aputop_dump_pwr_res();
+		aputop_dump_pwr_res(apupwr);
 
 		memset(buf, 0, sizeof(buf));
 		ret = snprintf(buf, 32, "phys 0x%08x: ",
-				(u32)(apupw.phy_addr[apu_rpc]));
+				(u32)(apupwr->phy_addr[apu_rpc]));
 		if (ret <= 0)
 			pr_info("%s: snprintf fail\n", __func__);
 		print_hex_dump(KERN_ERR, buf, DUMP_PREFIX_OFFSET, 16, 4,
-				apupw.regs[apu_rpc], 0x300, true);
+				apupwr->regs[apu_rpc], 0x300, true);
 
 		memset(buf, 0, sizeof(buf));
 		ret = snprintf(buf, 32, "phys 0x%08x: ",
-				(u32)(apupw.phy_addr[apu_pcu]));
+				(u32)(apupwr->phy_addr[apu_pcu]));
 		if (ret <= 0)
 			pr_info("%s: snprintf fail\n", __func__);
 		print_hex_dump(KERN_ERR, buf, DUMP_PREFIX_OFFSET, 16, 4,
-				apupw.regs[apu_pcu], 0x100, true);
+				apupwr->regs[apu_pcu], 0x100, true);
 
 		apusys_pwr_smc_call(&pdev->dev,
 				MTK_APUSYS_KERNEL_OP_APUSYS_PWR_DUMP, 0);
 #if DEBUG_DUMP_REG
-		aputop_dump_all_reg();
+		aputop_dump_all_reg(apupwr);
 #endif
 		break;
 	case APUPWR_FUNC_DRV_CFG:
-		mt8188_drv_cfg_remote_sync(aputop);
+		mt8188_drv_cfg_remote_sync(apupwr, aputop);
 		break;
 	case APUPWR_FUNC_IPI_TEST:
 		test_ipi_wakeup_apu(apupwr);
 		break;
 	case APUPWR_FUNC_ARE_DUMP1:
 #if APUPW_DUMP_FROM_APMCU
-		are_dump_entry(0);
-		are_dump_entry(1);
+		are_dump_entry(apupwr, 0);
+		are_dump_entry(apupwr, 1);
 #endif
 		break;
 	case APUPWR_FUNC_ARE_DUMP2:
 #if APUPW_DUMP_FROM_APMCU
-		are_dump_entry(2);
+		are_dump_entry(apupwr, 2);
 #endif
 		break;
 	default:
@@ -700,6 +880,76 @@ static int mt8188_apu_top_func(struct platform_device *pdev,
 	return 0;
 }
 
+// john: tmp add below marco
+#define to_rpmsg_driver(__drv) container_of(__drv, struct rpmsg_driver, drv)
+#define tx_to_apu_power(__d) \
+	container_of(__d, struct apu_power, tx_rpmsg_driver)
+static int mt8188_apu_top_rpmsg_cb(struct rpmsg_device *rpdev,
+			    int cmd, void *data, int len, void *priv, u32 src)
+{
+	struct device *dev = &rpdev->dev;
+	struct rpmsg_driver *rpdrv = to_rpmsg_driver(rpdev->dev.driver);
+	struct apu_power *apupwr = tx_to_apu_power(rpdrv);
+	int ret = 0;
+	int tbl_size = 0;
+	int total_tbl_size = 0;
+	struct tiny_dvfs_opp_tbl *tmp_opp_tbl;
+
+	switch ((enum apupwr_rpmsg_cmd)cmd) {
+	case APUPWR_DEV_CTL:
+	case APUPWR_DEV_SET_OPP:
+	case APUPWR_PWR_PROFILING:
+	case APUPWR_DPIDLE_SKIP:
+		/* do nothing */
+		break;
+	case APUPWR_DUMP_OPP_TBL:
+		tbl_size = ((struct tiny_dvfs_opp_tbl *)data)->tbl_size;
+		total_tbl_size = sizeof(*opp_tbl) +
+				tbl_size * sizeof(struct tiny_dvfs_opp_entry);
+		if (len != total_tbl_size) {
+			dev_err(dev, "%s: invalid size: len=%d, total_tbl_size=%d\n",
+				__func__, len, total_tbl_size);
+			ret = -EINVAL;
+			break;
+		}
+
+		if (opp_tbl == NULL)
+			opp_tbl = kzalloc(sizeof(*opp_tbl) + total_tbl_size,
+					  GFP_KERNEL);
+		else if (opp_tbl->tbl_size < tbl_size) {
+			dev_info(dev, "%s: size mismatch, opp_tbl->tbl_size=%d, tbl_size=%d\n",
+				__func__, opp_tbl->tbl_size, tbl_size);
+			tmp_opp_tbl = kzalloc(total_tbl_size, GFP_KERNEL);
+			memcpy(tmp_opp_tbl, opp_tbl, sizeof(*opp_tbl));
+			kfree(opp_tbl);
+			opp_tbl = tmp_opp_tbl;
+		}
+
+		if (IS_ERR_OR_NULL(opp_tbl))
+			return -EINVAL;
+
+		memcpy(opp_tbl, data, total_tbl_size);
+
+		break;
+	case APUPWR_CURR_STATUS:
+		if (len == sizeof(apupwr->curr_info)) {
+			memcpy(&apupwr->curr_info,
+			       (struct apu_power_curr_info *)data, len);
+		} else {
+			dev_err(dev, "%s: invalid size: %d/%ld\n",
+				__func__, len, sizeof(apupwr->curr_info));
+			ret = -EINVAL;
+		}
+		break;
+	default:
+		dev_err(dev, "%s: invalid cmd: %d\n", __func__, cmd);
+		ret = -EINVAL;
+		break;
+	}
+
+	return ret;
+}
+
 const struct apupwr_plat_data mt8188_plat_data = {
 	.plat_name             = "mt8188_apupwr",
 	.plat_aputop_on        = mt8188_apu_top_on,
@@ -707,10 +957,6 @@ const struct apupwr_plat_data mt8188_plat_data = {
 	.plat_aputop_pb        = mt8188_apu_top_pb,
 	.plat_aputop_rm        = mt8188_apu_top_rm,
 	.plat_aputop_func      = mt8188_apu_top_func,
-#if IS_ENABLED(CONFIG_DEBUG_FS)
-	.plat_aputop_dbg_open  = mt8188_apu_top_dbg_open,
-	.plat_aputop_dbg_write = mt8188_apu_top_dbg_write,
-#endif
 	.plat_rpmsg_callback   = mt8188_apu_top_rpmsg_cb,
 
 #if THERMAL_TEMP_UPDATE

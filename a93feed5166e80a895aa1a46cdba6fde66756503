@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5befa153_4abe88ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-16T11:42:04Z",
+      "side": 1,
+      "message": "Add CL:4344303 and CL:4344304 to enable thermal throttle.",
+      "revId": "a93feed5166e80a895aa1a46cdba6fde66756503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

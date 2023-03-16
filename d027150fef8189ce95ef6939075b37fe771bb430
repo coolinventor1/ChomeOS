@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54da432_63acb0cf",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-16T18:57:52Z",
+      "side": 1,
+      "message": "side note: do you (or the security team) want to add an audit log to see if someone actually tries to access the device?",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 17
+      },
+      "revId": "d027150fef8189ce95ef6939075b37fe771bb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9a3bf7_bf411e13",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-03-16T18:57:52Z",
+      "side": 1,
+      "message": "pedantic nit: the rest of the LSM uses -EACCES for denials, which seems accurate (operation not permitted vs permission denied).",
+      "range": {
+        "startLine": 288,
+        "startChar": 10,
+        "endLine": 288,
+        "endChar": 15
+      },
+      "revId": "d027150fef8189ce95ef6939075b37fe771bb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

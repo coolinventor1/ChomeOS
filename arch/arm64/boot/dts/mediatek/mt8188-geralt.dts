@@ -100,6 +100,14 @@
 		reg = <0 0x40000000 0 0x80000000>;
 	};
 
+	nau8318: nau8318 {
+		#sound-dai-cells = <0>;
+		compatible = "nuvoton,nau8318";
+		enable-gpios = <&pio 111 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&nau8318_pins_default>;
+	};
+
 	panel: panel {
 		compatible = "samsung,atna33xc20";
 		status = "disabled";
@@ -379,28 +387,28 @@
 		reset-gpios = <&pio 118 1>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&max98390_pins_default>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	max98390_rl: max98390@39 {
 		#sound-dai-cells = <0>;
 		compatible = "maxim,max98390";
 		reg = <0x39>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	max98390_fr: max98390@3A {
 		#sound-dai-cells = <0>;
 		compatible = "maxim,max98390";
 		reg = <0x3A>;
-		status = "okay";
+		status = "disabled";
 	};
 
 	max98390_fl: max98390@3B {
 		#sound-dai-cells = <0>;
 		compatible = "maxim,max98390";
 		reg = <0x3B>;
-		status = "okay";
+		status = "disabled";
 	};
 };
 
@@ -752,20 +760,23 @@
 
 	aud_pins_default: audiodefault {
 		pins_cmd_dat {
-			pinmux = <PINMUX_GPIO11__FUNC_O_I2SO1_D0>,
-				 <PINMUX_GPIO101__FUNC_O_AUD_CLK_MOSI>,
+			pinmux = <PINMUX_GPIO101__FUNC_O_AUD_CLK_MOSI>,
 				 <PINMUX_GPIO102__FUNC_O_AUD_SYNC_MOSI>,
 				 <PINMUX_GPIO103__FUNC_O_AUD_DAT_MOSI0>,
 				 <PINMUX_GPIO104__FUNC_O_AUD_DAT_MOSI1>,
 				 <PINMUX_GPIO105__FUNC_I0_AUD_DAT_MISO0>,
 				 <PINMUX_GPIO106__FUNC_I0_AUD_DAT_MISO1>,
 				 <PINMUX_GPIO110__FUNC_I0_I2SIN_D0>,
-				 <PINMUX_GPIO113__FUNC_B0_TDMIN_BCK>,
 				 <PINMUX_GPIO115__FUNC_B0_I2SO2_BCK>,
 				 <PINMUX_GPIO116__FUNC_B0_I2SO2_WS>,
-				 <PINMUX_GPIO117__FUNC_O_I2SO2_D0>,
-				 <PINMUX_GPIO119__FUNC_B0_TDMIN_LRCK>,
-				 <PINMUX_GPIO120__FUNC_I0_TDMIN_DI>;
+				 <PINMUX_GPIO117__FUNC_O_I2SO2_D0>;
+		};
+
+		pins_nau8318_out {
+			pinmux = <PINMUX_GPIO11__FUNC_O_I2SO1_D0>,
+				 <PINMUX_GPIO113__FUNC_B0_TDMIN_BCK>,
+				 <PINMUX_GPIO119__FUNC_B0_TDMIN_LRCK>;
+			drive-strength = <MTK_DRIVE_8mA>;
 		};
 	};
 
@@ -968,6 +979,12 @@
 		};
 	};
 
+	nau8318_pins_default: nau8318_en {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO111__FUNC_B_GPIO111>;
+		};
+	};
+
 	nau8825_pins_default: nau8825_irq {
 		pins-irq {
 			pinmux = <PINMUX_GPIO108__FUNC_B_GPIO108>;
@@ -1095,13 +1112,14 @@
 
 &sound {
 	compatible = "mediatek,mt8188-nau8825";
-	model = "mt8188_m98390_8825";
+	model = "mt8188_n8318_8825";
 	pinctrl-names = "default";
 	pinctrl-0 = <&aud_pins_default>;
 	audio-routing =
 		"Headphone", "HPOL",
 		"Headphone", "HPOR",
-		"MIC", "Headset Mic";
+		"MIC", "Headset Mic",
+		"Ext Spk", "Speaker";
 	status = "okay";
 
 	dai-link-0 {
@@ -1122,19 +1140,14 @@
 
 	dai-link-2 {
 		link-name = "ETDM1_OUT_BE";
-		dai-format = "dsp_b";
 		mediatek,clk-provider = "cpu";
 		codec {
-			sound-dai = <&max98390_rr>,
-				    <&max98390_rl>,
-				    <&max98390_fr>,
-				    <&max98390_fl>;
+			sound-dai = <&nau8318>;
 		};
 	};
 
 	dai-link-3 {
 		link-name = "ETDM1_IN_BE";
-		dai-format = "dsp_b";
 		mediatek,clk-provider = "cpu";
 	};
 };

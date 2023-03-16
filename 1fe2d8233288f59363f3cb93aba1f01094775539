@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4cea16a_a5f7f122",
+        "filename": "drivers/media/platform/mtk-aie/Kconfig",
+        "patchSetId": 43
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-03-16T09:28:22Z",
+      "side": 1,
+      "message": "It\u0027s unused, has been removed",
+      "parentUuid": "b9279ada_d6d2a7b8",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34cc1c99_fe2b6b34",
         "filename": "drivers/media/platform/mtk-aie/Kconfig",
         "patchSetId": 43

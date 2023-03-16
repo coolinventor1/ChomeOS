@@ -16,6 +16,24 @@
       "message": "Add a test to check you get the 2 different signatures in crashdump, in case the kernel inlines the 2 static functions.",
       "revId": "3c7d70d6319ca944a703f9db691fd24f55305540",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7899e55_7a0a482c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-03-16T21:10:16Z",
+      "side": 1,
+      "message": "Added noinline tag, that should guarantee that.",
+      "parentUuid": "b8c83048_6fddba09",
+      "revId": "3c7d70d6319ca944a703f9db691fd24f55305540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

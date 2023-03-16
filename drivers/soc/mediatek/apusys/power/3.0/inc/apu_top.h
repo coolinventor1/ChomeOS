@@ -20,60 +20,6 @@
 #endif
 #include "apu_top_entry.h"
 
-extern const struct apupwr_plat_data *pwr_data;
-
-enum aputop_func_id {
-	APUPWR_FUNC_PWR_OFF = 0,
-	APUPWR_FUNC_PWR_ON,
-	APUPWR_FUNC_OPP_LIMIT_HAL,
-	APUPWR_FUNC_OPP_LIMIT_DBG,
-	APUPWR_FUNC_DUMP_REG,
-	APUPWR_FUNC_DRV_CFG, /* 5 */
-	APUPWR_FUNC_IPI_TEST,	// test for wakeup apu through ipi flow
-	APUPWR_FUNC_ARE_DUMP1, /* 7 */
-	APUPWR_FUNC_ARE_DUMP2,
-	APUPWR_FUNC_BOOT_HOST,	// to support multi-user
-	APUPWR_FUNC_MAX_ID,
-};
-
-struct aputop_func_param {
-	enum aputop_func_id func_id; //param0
-	int param1;
-	int param2;
-	int param3;
-	int param4;
-};
-
-struct apupwr_plat_data {
-	const char *plat_name;
-	int (*plat_aputop_on)(struct device *dev);
-	int (*plat_aputop_off)(struct device *dev);
-	int (*plat_aputop_pb)(struct platform_device *pdev);
-	int (*plat_aputop_rm)(struct platform_device *pdev);
-	int (*plat_aputop_func)(struct platform_device *pdev,
-			enum aputop_func_id func_id,
-			struct aputop_func_param *aputop);
-#if IS_ENABLED(CONFIG_DEBUG_FS)
-	int (*plat_aputop_dbg_open)(struct inode *inode,
-			struct file *file);
-	ssize_t (*plat_aputop_dbg_write)(struct file *flip,
-			const char __user *buffer,
-			size_t count, loff_t *f_pos);
-#endif
-	int (*plat_rpmsg_callback)(int cmd, void *data, int len,
-			void *priv, u32 src);
-
-	void (*plat_apu_thermal_timer_func)(struct timer_list *t);
-};
-
-struct apupwr_dbg {
-#if IS_ENABLED(CONFIG_DEBUG_FS)
-	/* below used for debugfs */
-	struct dentry *file;
-#endif
-};
-
-extern const struct apupwr_plat_data mt8188_plat_data;
 
 static inline void apu_writel(const unsigned int val,
 		void __force __iomem *regs)

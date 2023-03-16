@@ -900,6 +900,7 @@
 				 <PINMUX_GPIO125__FUNC_O_SPINOR_CK>,
 				 <PINMUX_GPIO128__FUNC_B0_SPINOR_IO1>;
 			bias-pull-down;
+			drive-strength = <MTK_DRIVE_8mA>;
 		};
 
 		pins1 {

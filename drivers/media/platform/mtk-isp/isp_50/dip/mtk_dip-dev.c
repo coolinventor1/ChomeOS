@@ -449,6 +449,16 @@ static void mtk_dip_fill_ipi_img_param_mp(struct mtk_dip_pipe *pipe,
 		b->iova[i] = b->iova[i - 1] + b->format.plane_fmt[i - 1].size;
 		total_plane_size += b->format.plane_fmt[i].size;
 	}
+
+	pr_info("%s: moudy t %d, fmt %c%c%c%c, clr %x, p %x, f(%d,%d), r %d, c(%d,%d,%d,%d)\n", __func__,
+				dev_buf->fmt.type,
+				(pix_mp->pixelformat & 0xff),
+				(pix_mp->pixelformat >>  8) & 0xff,
+				(pix_mp->pixelformat >> 16) & 0xff,
+				(pix_mp->pixelformat >> 24) & 0xff,
+				b->format.colorformat, b->format.ycbcr_prof,
+				dev_buf->hflip, dev_buf->vflip, dev_buf->rotation,
+				dev_buf->crop.c.left, dev_buf->crop.c.top, dev_buf->crop.c.width, dev_buf->crop.c.height);
 }
 
 static void mtk_dip_fill_input_ipi_param(struct mtk_dip_pipe *pipe,

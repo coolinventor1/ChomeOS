@@ -621,6 +621,7 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
 	/* Config path frame */
 	/* Reset components */
 	for (index = 0; index < config->num_components; index++) {
+		printk("moudy debug path cfg [%d-%d] type %d\n", config->num_components, index, config->components[index].type);
 		if (is_dummy_engine(mdp, config->components[index].type))
 			continue;
 
@@ -791,12 +792,10 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	mdp->stage_flag[cb_param->cmdq_user] |= MDP_STAGE_M2M_JOB_DONE;
 
 #ifdef MDP_DEBUG
-		if (data.sta < 0) {
-				struct mdp_func_struct *p_func = mdp_get_func();
-
-				p_func->mdp_dump_mmsys_config();
-				mdp_dump_info(~0, 1);
-		}
+		if (1)
+			mdp_dump_info(((1LL << MDP_CCORR0) | (1LL << MDP_WROT0) |
+				       (1LL << MDP_WDMA) | (1LL << MDP_RSZ0) |
+				       (1LL << MDP_RSZ1)), 1);
 #endif
 
 	if (cb_param->user_cmdq_cb) {

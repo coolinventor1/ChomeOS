@@ -14,6 +14,7 @@
 #include <linux/acpi.h>
 #include <linux/dmi.h>
 #include <linux/delay.h>
+#include <linux/fs.h>
 #include <linux/io.h>
 #include <linux/interrupt.h>
 #include <linux/module.h>
@@ -321,6 +322,8 @@ static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
 	if (value == ACPI_NOTIFY_CROS_EC_PANIC) {
 		dev_emerg(ec_dev->dev, "CrOS EC Panic Reported. Shutdown is imminent!");
 		blocking_notifier_call_chain(&ec_dev->panic_notifier, 0, ec_dev);
+		/* Sync filesystem before EC forces a reset */
+		emergency_sync();
 		/* Do not query for other events after a panic is reported */
 		return;
 	}

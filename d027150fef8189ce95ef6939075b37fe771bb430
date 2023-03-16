@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34dc02f5_64665c64",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-16T19:19:22Z",
+      "side": 1,
+      "message": "I\u0027m gonna send a second CL which can also block open on these devices, I can add these on that one.",
+      "parentUuid": "37150203_992a4beb",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 17
+      },
+      "revId": "d027150fef8189ce95ef6939075b37fe771bb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d9a3bf7_bf411e13",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-03-16T18:57:52Z",
       "side": 1,
       "message": "pedantic nit: the rest of the LSM uses -EACCES for denials, which seems accurate (operation not permitted vs permission denied).",
+      "range": {
+        "startLine": 288,
+        "startChar": 10,
+        "endLine": 288,
+        "endChar": 15
+      },
+      "revId": "d027150fef8189ce95ef6939075b37fe771bb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "467f5e47_cbad817a",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-03-16T19:19:22Z",
+      "side": 1,
+      "message": "I believe -EPERM makes the most sense here. Most of the other things in this file have to do with path traversal or the equivalent.\n\n```\n EACCES The  parent  directory  does not allow write permission to the process, or one of the directories in the path prefix of pathname did not allow search permission.  (See\n              also path_resolution(7).)\n EPERM  mode requested creation of something other than a regular file, FIFO (named pipe), or UNIX domain socket, and the caller is not privileged (Linux: does  not  have  the\n              CAP_MKNOD capability); also returned if the filesystem containing pathname does not support the type of node requested.\n\n```",
+      "parentUuid": "3d9a3bf7_bf411e13",
       "range": {
         "startLine": 288,
         "startChar": 10,

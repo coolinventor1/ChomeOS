@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a8cae4_4795a7db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-03-16T15:57:56Z",
+      "side": 1,
+      "message": "abandon: already brought in through stable merge commit",
+      "revId": "8aba2e123d2acf3a736649a1058d2ac3a5df2f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

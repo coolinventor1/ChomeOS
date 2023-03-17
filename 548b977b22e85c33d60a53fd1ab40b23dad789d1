@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58717a2c_7a01ff2e",
+        "filename": "drivers/media/platform/camx/cam_icp/cam_icp_context.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-17T08:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37bda016_5bd78893",
+      "revId": "548b977b22e85c33d60a53fd1ab40b23dad789d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74ca4dd9_12077e07",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c54a1f_93ee456a",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-17T08:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74ca4dd9_12077e07",
+      "revId": "548b977b22e85c33d60a53fd1ab40b23dad789d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "975efed1_32877f8e",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-03-10T15:06:35Z",
       "side": 1,
       "message": "dont you have to hold the mutex befoe you get the hdl_idx?",
+      "revId": "548b977b22e85c33d60a53fd1ab40b23dad789d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6fd86cc_34ba69ad",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-17T08:51:25Z",
+      "side": 1,
+      "message": "In the CAM_MEM_MGR_GET_HDL_IDX we are simply getting the idx from local variable by masking the value. We would get the hdl_idx anyway irrespective of whether we have a lock or not. The checks for it\u0027s validity start after the lock.",
+      "parentUuid": "975efed1_32877f8e",
       "revId": "548b977b22e85c33d60a53fd1ab40b23dad789d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

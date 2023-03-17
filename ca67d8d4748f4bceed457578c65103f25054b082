@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e00769_0b546fc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2023-03-17T09:54:53Z",
+      "side": 1,
+      "message": "I heard from Rui \"NAU8318 passed the HW test, and others are still testing.\".\nSo I add the 8mA driving change for NAU8318 to the following commit.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4344299",
+      "revId": "ca67d8d4748f4bceed457578c65103f25054b082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

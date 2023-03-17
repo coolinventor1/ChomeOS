@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2aa8a9_a8e544b2",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-17T17:39:07Z",
+      "side": 1,
+      "message": "bool is widely used in the kernel. Using a boolean type makes it evident that the function either returns true or false. Using true and false in the function body is also clearer.",
+      "range": {
+        "startLine": 189,
+        "startChar": 7,
+        "endLine": 189,
+        "endChar": 10
+      },
+      "revId": "33bcb96619cb463b01723c01835ef26be37be264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7a356e9_fc96c4c9",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-17T17:39:07Z",
+      "side": 1,
+      "message": "initialization is not needed",
+      "range": {
+        "startLine": 192,
+        "startChar": 23,
+        "endLine": 192,
+        "endChar": 32
+      },
+      "revId": "33bcb96619cb463b01723c01835ef26be37be264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "72c8041b_26d2c4ab",

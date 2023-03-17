@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "931228b2_fe9393d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-17T05:05:17Z",
+      "side": 1,
+      "message": "Add CL:4349652, CL:4349653 and CL:4349654 to enable systracker driver.",
+      "revId": "93738a04183a9f37c826a0eda1a822cb1b0c91c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

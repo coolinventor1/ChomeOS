@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c8041b_26d2c4ab",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2023-03-17T17:36:35Z",
+      "side": 1,
+      "message": "Just leaving a note that the length of dm_uuid is 129 so we don\u0027t have to worry about strlen(DM_LOCKED_PREFIX) being greater.",
+      "range": {
+        "startLine": 200,
+        "startChar": 10,
+        "endLine": 200,
+        "endChar": 17
+      },
+      "revId": "33bcb96619cb463b01723c01835ef26be37be264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a459495a_0de6e3a5",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2023-03-17T17:36:35Z",
+      "side": 1,
+      "message": "In the past I have treated strlen like a runtime operation and since open is called a lot more frequently than makenod we might want to use sizeof instead of strlen. If not, the kernel has something called str_has_prefix: \nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/upstream/include/linux/string.h;l\u003d341",
+      "range": {
+        "startLine": 200,
+        "startChar": 37,
+        "endLine": 200,
+        "endChar": 61
+      },
+      "revId": "33bcb96619cb463b01723c01835ef26be37be264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

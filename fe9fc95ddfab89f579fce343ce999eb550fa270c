@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b54459_8eeeb853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-17T09:15:19Z",
+      "side": 1,
+      "message": "Add CL:4349294 to fix DP low resolution issue.\nBUG\u003db:268164133",
+      "revId": "fe9fc95ddfab89f579fce343ce999eb550fa270c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

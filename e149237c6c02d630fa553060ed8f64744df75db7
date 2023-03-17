@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c472f083_908429ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 65
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-17T07:32:43Z",
+      "side": 1,
+      "message": "Add CL:4344291, CL:4344292, CL:4344293, CL:4242321, CL:4278903,\n    CL:4329351, CL:4329352, CL:4329354, CL:4344294, CL:4344295,\n    CL:4344296, CL:4344297, CL:4344298\n\nto support audio function for geralt board.",
+      "revId": "e149237c6c02d630fa553060ed8f64744df75db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

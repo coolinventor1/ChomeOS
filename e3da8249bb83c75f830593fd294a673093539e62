@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c501674_7ef69e46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365585
+      },
+      "writtenOn": "2023-03-17T07:11:15Z",
+      "side": 1,
+      "message": "@senozhatsky@chromium.org, we have started upstream process for kvm halt poll patch. We are first getting feedback from Intel kvm contributors on below patch before sharing with external maintainers.\n\nUpstreaming the patch might take time, hence our request is to incorporate below patch that sets kvm parameters in kernel cmdline.\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/4349675\nInitially we are setting it for only brya and volteer board since they are essential for gaming workloads.",
+      "revId": "e3da8249bb83c75f830593fd294a673093539e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

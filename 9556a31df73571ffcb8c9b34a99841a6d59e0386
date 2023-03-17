@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de698eb9_5d4766a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-17T15:06:44Z",
+      "side": 1,
+      "message": "\"drm/i915: Don\u0027t use BAR mappings for ring buffers with LLC\" is allegedly causing issues on some Intel systems. Moving forward since we don\u0027t have more details and presumably this should be checked in CQ. If there are regressions (display not coming up) revert this patch.",
+      "revId": "9556a31df73571ffcb8c9b34a99841a6d59e0386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

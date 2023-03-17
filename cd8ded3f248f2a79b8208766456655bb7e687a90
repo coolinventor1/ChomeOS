@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e66bdc2_af97d5ce",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-17T17:48:43Z",
+      "side": 1,
+      "message": "returning false here would be clearer, the reader doesn\u0027t have to backtrack to the initialization or possible assignments in between.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 12
+      },
+      "revId": "cd8ded3f248f2a79b8208766456655bb7e687a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1978,8 +1978,7 @@ static int aie_config_y2r(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg,
 
 	if (src_crop_w >= pym0_out_w) { /* down scale AIE1.0 by FRZ */
 		yuv2rgb_cfg[Y2R_RS_SEL_SRZ_EN] =
-			(yuv2rgb_cfg[Y2R_RS_SEL_SRZ_EN] & 0x00100070) |
-			FDRZ_BIT;
+			(yuv2rgb_cfg[Y2R_RS_SEL_SRZ_EN] & 0x00100070);
 		yuv2rgb_cfg[Y2R_SRZ_HORI_STEP] = 0;
 		yuv2rgb_cfg[Y2R_SRZ_VERT_STEP] = 0;
 	} else { /* SRZ */

@@ -666,7 +666,10 @@ void intel_panel_init_alloc(struct intel_connector *connector)
 	struct intel_panel *panel = &connector->panel;
 
 	connector->panel.vbt.panel_type = -1;
+<<<<<<< HEAD   (e7cbc5 UPSTREAM: drm/msm/a6xx: Make GPU destroy a bit safer)
 	connector->panel.vbt.backlight.controller = -1;
+=======
+>>>>>>> BRANCH (7eaef7 Linux 6.1.20)
 	INIT_LIST_HEAD(&panel->fixed_modes);
 }
 

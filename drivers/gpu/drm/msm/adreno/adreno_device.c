@@ -558,7 +558,12 @@ static void adreno_unbind(struct device *dev, struct device *master,
 	struct msm_drm_private *priv = dev_get_drvdata(master);
 	struct msm_gpu *gpu = dev_to_gpu(dev);
 
+<<<<<<< HEAD   (e7cbc5 UPSTREAM: drm/msm/a6xx: Make GPU destroy a bit safer)
 	WARN_ON_ONCE(adreno_system_suspend(dev));
+=======
+	if (pm_runtime_enabled(dev))
+		WARN_ON_ONCE(adreno_system_suspend(dev));
+>>>>>>> BRANCH (7eaef7 Linux 6.1.20)
 	gpu->funcs->destroy(gpu);
 
 	priv->gpu_pdev = NULL;

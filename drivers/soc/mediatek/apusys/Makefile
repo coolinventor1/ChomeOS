@@ -20,22 +20,18 @@ ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/midware/$(APUSYS_VERSION_M
 ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/midware/$(APUSYS_VERSION_MIDWARE)/rv/
 ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/$(UTIL_DIR)/
 
-# ccflags-y += -I$(srctree)/include/linux/remoteproc/mediatek_apusys/
-
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_drv.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_rsc.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_dma.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_pool.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_drv.o
-mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_ctx.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_dev.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_ioctl.o
 # john temp mark due to 8195 cros no this path, and this will call reviser api
 # apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_aram.o
 # apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_import.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_cmd.o
-mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_cmn.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_hs.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_sysfs.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_dbg.o

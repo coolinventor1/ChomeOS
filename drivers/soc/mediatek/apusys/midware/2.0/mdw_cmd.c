@@ -494,33 +494,6 @@ static void mdw_cmd_unvoke_map(struct mdw_cmd *c)
 	}
 }
 
-int mdw_cmd_invoke_map(struct mdw_cmd *c, struct mdw_mem_map *map)
-{
-	struct mdw_cmd_map_invoke *cm_invoke = NULL;
-
-	if (map == NULL)
-		return -EINVAL;
-
-	/* query */
-	list_for_each_entry(cm_invoke, &c->map_invokes, c_node) {
-		/* already invoked */
-		if (cm_invoke->map == map)
-			return 0;
-	}
-
-	cm_invoke = kzalloc(sizeof(*cm_invoke), GFP_KERNEL);
-	if (cm_invoke == NULL)
-		return -ENOMEM;
-
-	map->get(map);
-	cm_invoke->map = map;
-	list_add_tail(&cm_invoke->c_node, &c->map_invokes);
-	mdw_cmd_debug("s(0x%llx)c(0x%llx) invoke m(0x%llx/%u)\n",
-		(uint64_t)c->mpriv, (uint64_t)c, map->m->device_va, map->m->dva_size);
-
-	return 0;
-}
-
 static void mdw_cmd_release(struct kref *ref)
 {
 	struct mdw_cmd *c =
@@ -545,7 +518,7 @@ static void mdw_cmd_release(struct kref *ref)
 	mdw_trace_end();
 }
 
-void mdw_cmd_put(struct mdw_cmd *c)
+static void mdw_cmd_put(struct mdw_cmd *c)
 {
 	kref_put(&c->ref, mdw_cmd_release);
 }

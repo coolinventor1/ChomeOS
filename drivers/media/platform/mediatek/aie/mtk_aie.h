@@ -141,8 +141,7 @@
 #define FD_CON_OUT_BA_MSB 54		/* MSB */
 #define FD_CON_KERNEL_BA_MSB 55		/* MSB */
 
-#define FDRZ_BIT ((0x0 << 16) | (0x0 << 12) | (0x0 << 8) | 0x0)
-#define SRZ_BIT ((0x1 << 16) | (0x1 << 12) | (0x1 << 8) | 0x1)
+#define SRZ_BIT (BIT_MASK(16)|BIT_MASK(12)|BIT_MASK(8)|BIT_MASK(0))
 
 #define result_size 49152		/* 4*12*1024=49152 */
 

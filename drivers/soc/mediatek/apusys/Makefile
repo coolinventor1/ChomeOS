@@ -31,8 +31,6 @@ ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/midware/$(APUSYS_VERSION_M
 ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/midware/$(APUSYS_VERSION_MIDWARE)/rv/
 ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/$(UTIL_DIR)/
 
-# ccflags-y += -I$(srctree)/include/linux/remoteproc/mediatek_apusys/
-
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_drv.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_rsc.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem.o

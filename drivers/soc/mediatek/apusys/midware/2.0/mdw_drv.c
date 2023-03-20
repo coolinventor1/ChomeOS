@@ -337,12 +337,6 @@ static int __init mdw_init(void)
 		goto out;
 	}
 
-	/* john temp mark due to build fail, and 8188 t do not need this check ( this is for ap solution) */
-	// if (!mdw_pwr_check()) {
-	// 	pr_info("apusys mdw disable\n");
-	// 	return -ENODEV;
-	// }
-
 	pr_info("%s register misc...\n", __func__);
 	ret = misc_register(&mdw_misc_dev);
 	if (ret) {

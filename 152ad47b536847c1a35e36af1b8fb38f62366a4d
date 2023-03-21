@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d13b0f_77f351b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 67
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-21T11:03:05Z",
+      "side": 1,
+      "message": "Add CL:4357500 to keep MT7921 power on in S3 state.",
+      "revId": "152ad47b536847c1a35e36af1b8fb38f62366a4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

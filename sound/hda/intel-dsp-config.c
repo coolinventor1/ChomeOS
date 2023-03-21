@@ -360,6 +360,7 @@ static const struct config_entry config_table[] = {
 	},
 #endif
 
+<<<<<<< HEAD   (58e25d CHROMIUM: security: Block open on dm_locked devices)
 /* Alder Lake */
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_ALDERLAKE)
 	{
@@ -378,6 +379,14 @@ static const struct config_entry config_table[] = {
 	{
 		.flags = FLAG_SOF | FLAG_SOF_ONLY_IF_DMIC_OR_SOUNDWIRE,
 		.device = 0x51cb,
+=======
+/* Meteor Lake */
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_METEORLAKE)
+	/* Meteorlake-P */
+	{
+		.flags = FLAG_SOF | FLAG_SOF_ONLY_IF_DMIC_OR_SOUNDWIRE,
+		.device = 0x7e28,
+>>>>>>> BRANCH (1686e1 Linux 5.10.176-rc1)
 	},
 #endif
 

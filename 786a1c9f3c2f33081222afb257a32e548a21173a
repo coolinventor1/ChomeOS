@@ -16,6 +16,52 @@
       "message": "can you clean up the logs/prints?",
       "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6c9aed_77a2bcee",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-21T08:08:50Z",
+      "side": 1,
+      "message": "Can you just add mutex around REG_BANK_SEL? Adding the mutex here would cause each write frequently lock/unlock mutex, which would cause performance issue.",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 545,
+        "endChar": 11
+      },
+      "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dfce0e6_809fb675",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-21T08:08:50Z",
+      "side": 1,
+      "message": "only REG_BANK_SEL needs to be guarded. Other parts of the code set this to the same value.",
+      "range": {
+        "startLine": 1311,
+        "startChar": 27,
+        "endLine": 1311,
+        "endChar": 40
+      },
+      "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

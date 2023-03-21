@@ -554,20 +554,23 @@
 
 #define POSE_LOOP_NUM 3
 
+struct aie_static_info_element {
+	unsigned int fd_wdma_size[output_WDMA_WRA_num];
+	unsigned int out_xsize_plus_1;
+	unsigned int out_height;
+	unsigned int out_ysize_plus_1_stride2;
+	unsigned int out_stride;
+	unsigned int out_stride_stride2;
+	unsigned int out_width;
+	unsigned int img_width;
+	unsigned int img_height;
+	unsigned int stride2_out_width;
+	unsigned int stride2_out_height;
+	unsigned int out_xsize_plus_1_stride2;
+	unsigned int input_xsize_plus_1;
+};
 struct aie_static_info {
-	unsigned int fd_wdma_size[fd_loop_num][output_WDMA_WRA_num];
-	unsigned int out_xsize_plus_1[fd_loop_num];
-	unsigned int out_height[fd_loop_num];
-	unsigned int out_ysize_plus_1_stride2[fd_loop_num];
-	unsigned int out_stride[fd_loop_num];
-	unsigned int out_stride_stride2[fd_loop_num];
-	unsigned int out_width[fd_loop_num];
-	unsigned int img_width[fd_loop_num];
-	unsigned int img_height[fd_loop_num];
-	unsigned int stride2_out_width[fd_loop_num];
-	unsigned int stride2_out_height[fd_loop_num];
-	unsigned int out_xsize_plus_1_stride2[fd_loop_num];
-	unsigned int input_xsize_plus_1[fd_loop_num];
+	struct aie_static_info_element info_element[fd_loop_num];
 };
 
 enum aie_state {

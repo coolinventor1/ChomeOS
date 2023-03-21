@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc670330_0d64884e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-21T14:17:29Z",
+      "side": 1,
+      "message": "Please make a more generic statement, eg: When the i2c bank register (REG_BANK_SEL) is set to 1, only the registers belong to bank 1 can be written. There will be a race condition when a process is writing bank 0 registers while another process set the bank to 1....",
+      "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fde77339_fcefb69d",
@@ -60,6 +77,53 @@
         "startChar": 1,
         "endLine": 545,
         "endChar": 11
+      },
+      "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7f757b_b91a5832",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-21T14:17:29Z",
+      "side": 1,
+      "message": "After chat discussion, I understood that it\u0027s the issue is due to bank value set by different process instead of the section should be atomic.\n\nIn this case, the lock here is inevitable. \n\nIt might be more generic to write in the following case:\n```\nit6505_write(addr, val){ // same for it6505_set_bits()\n   lock(bank_lock)\n   if (addr is in bank1 \u0026\u0026 REG_BANK_SEL \u003d\u003d 0){\n     regmap_write(REG_BANK_SEL, 1)\n   } else if(addr is in bank0 \u0026\u0026 REG_BANK_SEL \u003d\u003d 1){\n     regmap_write(REG_BANK_SEL, 0)\n   }\n   regmap_write(addr, val)\n   unlock(bank_lock)\n}\n```\nAnd delete `it6505_write_bank(it6505, REG_BANK_SEL, X);` in the code.\n\nBut given that most of the registers are bank0 and only 2 places changed to bank1, the current code is also ok. (reviewers/maintainers might have different opinions though)",
+      "parentUuid": "fefc628f_32db6361",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 545,
+        "endChar": 11
+      },
+      "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357a9c48_2c2f243a",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-21T14:17:29Z",
+      "side": 1,
+      "message": "if you want to keep the current code, please rename this more meaningful, eg. it6505_write_bank1 or it6505_write_unlocked... so we know that these can only be used by registers in bank1.",
+      "range": {
+        "startLine": 557,
+        "startChar": 11,
+        "endLine": 557,
+        "endChar": 28
       },
       "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

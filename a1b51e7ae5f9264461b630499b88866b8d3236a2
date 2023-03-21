@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862b445e_06f92c2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-21T11:46:22Z",
+      "side": 1,
+      "message": "Add CL:4357560 to disable mt6359_vio28_ldo_reg\nfor saving power consumption.",
+      "revId": "a1b51e7ae5f9264461b630499b88866b8d3236a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

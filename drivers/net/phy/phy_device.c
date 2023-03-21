@@ -873,7 +873,6 @@ int fwnode_get_phy_id(struct fwnode_handle *fwnode, u32 *phy_id)
 	unsigned int upper, lower;
 	const char *cp;
 	int ret;
-
 	ret = fwnode_property_read_string(fwnode, "compatible", &cp);
 	if (ret)
 		return ret;

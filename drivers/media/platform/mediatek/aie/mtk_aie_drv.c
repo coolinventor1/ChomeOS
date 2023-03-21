@@ -382,120 +382,120 @@ static void aie_init_table(struct mtk_aie_dev *fd, u16 pym_width,
 
 	pstv = &fd->st_info;
 
-	pstv->img_width[pym2_start_loop] = pym_width / 4;
-	pstv->img_height[pym2_start_loop] = pym_height / 4;
+	pstv->info_element[pym2_start_loop].img_width = pym_width / 4;
+	pstv->info_element[pym2_start_loop].img_height = pym_height / 4;
 
-	pstv->img_width[pym1_start_loop] = pym_width / 2;
-	pstv->img_height[pym1_start_loop] = pym_height / 2;
+	pstv->info_element[pym1_start_loop].img_width = pym_width / 2;
+	pstv->info_element[pym1_start_loop].img_height = pym_height / 2;
 
-	pstv->img_width[pym0_start_loop] = pym_width;
-	pstv->img_height[pym0_start_loop] = pym_height;
+	pstv->info_element[pym0_start_loop].img_width = pym_width;
+	pstv->info_element[pym0_start_loop].img_height = pym_height;
 
 	for (i = 0; i < fd_loop_num; i++) {
 		if (i != pym2_start_loop && i != pym1_start_loop &&
 		    i != pym0_start_loop) {
 			if (fd_out_stride2_in[i] == 1) {
-				pstv->img_width[i] =
-					pstv->stride2_out_width[i - 1];
-				pstv->img_height[i] =
-					pstv->stride2_out_height[i - 1];
+				pstv->info_element[i].img_width =
+					pstv->info_element[i - 1].stride2_out_width;
+				pstv->info_element[i].img_height =
+					pstv->info_element[i - 1].stride2_out_height;
 			} else {
-				pstv->img_width[i] = pstv->out_width[i - 1];
-				pstv->img_height[i] = pstv->out_height[i - 1];
+				pstv->info_element[i].img_width = pstv->info_element[i - 1].out_width;
+				pstv->info_element[i].img_height = pstv->info_element[i - 1].out_height;
 			}
 		}
 
 		if (fd_maxpool[i] == 1 && fd_stride[i] == 1) {
-			pstv->out_width[i] =
-				(pstv->img_width[i] - 1) /
+			pstv->info_element[i].out_width =
+				(pstv->info_element[i].img_width - 1) /
 				(2 * fd_maxpool[i]) + 1;
-			pstv->out_height[i] = (pstv->img_height[i] - 1) /
+			pstv->info_element[i].out_height = (pstv->info_element[i].img_height - 1) /
 					      (2 * fd_maxpool[i]) + 1;
 		} else {
-			pstv->out_width[i] =
-				(pstv->img_width[i] - 1) /
+			pstv->info_element[i].out_width =
+				(pstv->info_element[i].img_width - 1) /
 					(fd_stride[i] + 2 * fd_maxpool[i]) + 1;
-			pstv->out_height[i] =
-				(pstv->img_height[i] - 1) /
+			pstv->info_element[i].out_height =
+				(pstv->info_element[i].img_height - 1) /
 					(fd_stride[i] + 2 * fd_maxpool[i]) + 1;
 		}
 
-		pstv->stride2_out_width[i] =
-			((pstv->out_width[i] - 1) / 2 + 1) * out_2size[i];
-		pstv->stride2_out_height[i] =
-			((pstv->out_height[i] - 1) / 2 + 1) * out_2size[i];
+		pstv->info_element[i].stride2_out_width =
+			((pstv->info_element[i].out_width - 1) / 2 + 1) * out_2size[i];
+		pstv->info_element[i].stride2_out_height =
+			((pstv->info_element[i].out_height - 1) / 2 + 1) * out_2size[i];
 
 		if (outlayer[i] == 1) {
-			pstv->out_xsize_plus_1[i] =
-				pstv->out_width[i] * out_ch_pack[i] * 2;
-			pstv->out_stride[i] = round_up(
-				pstv->out_xsize_plus_1[i] * anchor_en_num[i],
+			pstv->info_element[i].out_xsize_plus_1 =
+				pstv->info_element[i].out_width * out_ch_pack[i] * 2;
+			pstv->info_element[i].out_stride = round_up(
+				pstv->info_element[i].out_xsize_plus_1 * anchor_en_num[i],
 				16);
-			pstv->out_xsize_plus_1_stride2[i] =
-				((pstv->out_width[i] - 1) / 2 + 1) *
+			pstv->info_element[i].out_xsize_plus_1_stride2 =
+				((pstv->info_element[i].out_width - 1) / 2 + 1) *
 				out_ch_pack[i] * 2 * out_2size[i];
 		} else {
-			pstv->out_xsize_plus_1[i] =
-				pstv->out_width[i] * out_ch_pack[i];
-			pstv->out_stride[i] =
-				round_up(pstv->out_xsize_plus_1[i], 16);
-			pstv->out_xsize_plus_1_stride2[i] =
-				((pstv->out_width[i] - 1) / 2 + 1) *
+			pstv->info_element[i].out_xsize_plus_1 =
+				pstv->info_element[i].out_width * out_ch_pack[i];
+			pstv->info_element[i].out_stride =
+				round_up(pstv->info_element[i].out_xsize_plus_1, 16);
+			pstv->info_element[i].out_xsize_plus_1_stride2 =
+				((pstv->info_element[i].out_width - 1) / 2 + 1) *
 				out_ch_pack[i] * out_2size[i];
 		}
 
-		pstv->out_stride_stride2[i] =
-			round_up(pstv->out_xsize_plus_1_stride2[i], 16);
+		pstv->info_element[i].out_stride_stride2 =
+			round_up(pstv->info_element[i].out_xsize_plus_1_stride2, 16);
 
 		if (out_2size[i] == 1)
-			pstv->out_ysize_plus_1_stride2[i] =
-				(pstv->out_height[i] - 1) / 2 + 1;
+			pstv->info_element[i].out_ysize_plus_1_stride2 =
+				(pstv->info_element[i].out_height - 1) / 2 + 1;
 		else
-			pstv->out_ysize_plus_1_stride2[i] = pstv->out_height[i];
+			pstv->info_element[i].out_ysize_plus_1_stride2 = pstv->info_element[i].out_height;
 
 		if (fd_wdma_en[i][0]) {
 			if (i == rpn2_loop_num || i == rpn1_loop_num ||
 			    i == rpn0_loop_num) {
-				pstv->fd_wdma_size[i][0] = result_size;
+				pstv->info_element[i].fd_wdma_size[0] = result_size;
 			} else {
-				pstv->fd_wdma_size[i][0] = pstv->out_height[i] *
-							   pstv->out_stride[i];
+				pstv->info_element[i].fd_wdma_size[0] = pstv->info_element[i].out_height *
+							   pstv->info_element[i].out_stride;
 			}
 		}
 
 		if (outlayer[i] == 1) {
 			if (fd_wdma_en[i][1])
-				pstv->fd_wdma_size[i][1] =
-					pstv->fd_wdma_size[i][0];
+				pstv->info_element[i].fd_wdma_size[1] =
+					pstv->info_element[i].fd_wdma_size[0];
 			if (fd_wdma_en[i][2])
-				pstv->fd_wdma_size[i][2] =
-					pstv->fd_wdma_size[i][0];
+				pstv->info_element[i].fd_wdma_size[2] =
+					pstv->info_element[i].fd_wdma_size[0];
 			if (fd_wdma_en[i][3])
-				pstv->fd_wdma_size[i][3] =
-					pstv->fd_wdma_size[i][0];
+				pstv->info_element[i].fd_wdma_size[3] =
+					pstv->info_element[i].fd_wdma_size[0];
 		} else if (i == rpn2_loop_num || i == rpn1_loop_num ||
 			   i == rpn0_loop_num) {
-			pstv->fd_wdma_size[i][0] = result_size;
+			pstv->info_element[i].fd_wdma_size[0] = result_size;
 		} else {
 			if (fd_wdma_en[i][1])
-				pstv->fd_wdma_size[i][1] = pstv->out_height[i] *
-							   pstv->out_stride[i];
+				pstv->info_element[i].fd_wdma_size[1] = pstv->info_element[i].out_height *
+							   pstv->info_element[i].out_stride;
 			if (fd_wdma_en[i][2])
-				pstv->fd_wdma_size[i][2] =
-					pstv->out_ysize_plus_1_stride2[i] *
-					pstv->out_stride_stride2[i];
+				pstv->info_element[i].fd_wdma_size[2] =
+					pstv->info_element[i].out_ysize_plus_1_stride2 *
+					pstv->info_element[i].out_stride_stride2;
 			if (fd_wdma_en[i][3])
-				pstv->fd_wdma_size[i][3] =
-					pstv->out_ysize_plus_1_stride2[i] *
-					pstv->out_stride_stride2[i];
+				pstv->info_element[i].fd_wdma_size[3] =
+					pstv->info_element[i].out_ysize_plus_1_stride2 *
+					pstv->info_element[i].out_stride_stride2;
 		}
 
 		if (in_ch_pack[i] == 1)
-			pstv->input_xsize_plus_1[i] =
-				round_up(pstv->img_width[i], 8);
+			pstv->info_element[i].input_xsize_plus_1 =
+				round_up(pstv->info_element[i].img_width, 8);
 		else
-			pstv->input_xsize_plus_1[i] =
-				pstv->img_width[i] * in_ch_pack[i];
+			pstv->info_element[i].input_xsize_plus_1 =
+				pstv->info_element[i].img_width * in_ch_pack[i];
 	}
 }
 
@@ -507,83 +507,83 @@ static void aie_update_table(struct mtk_aie_dev *fd, u16 pym_width,
 
 	pstv = &fd->st_info;
 
-	pstv->img_width[pym2_start_loop] = pym_width / 4;
-	pstv->img_height[pym2_start_loop] = pym_height / 4;
+	pstv->info_element[pym2_start_loop].img_width = pym_width / 4;
+	pstv->info_element[pym2_start_loop].img_height = pym_height / 4;
 
-	pstv->img_width[pym1_start_loop] = pym_width / 2;
-	pstv->img_height[pym1_start_loop] = pym_height / 2;
+	pstv->info_element[pym1_start_loop].img_width = pym_width / 2;
+	pstv->info_element[pym1_start_loop].img_height = pym_height / 2;
 
-	pstv->img_width[pym0_start_loop] = pym_width;
-	pstv->img_height[pym0_start_loop] = pym_height;
+	pstv->info_element[pym0_start_loop].img_width = pym_width;
+	pstv->info_element[pym0_start_loop].img_height = pym_height;
 
 	for (i = 0; i < fd_loop_num; i++) {
 		if (i != pym2_start_loop && i != pym1_start_loop &&
 		    i != pym0_start_loop) {
 			if (fd_out_stride2_in[i] == 1) {
-				pstv->img_width[i] =
-					pstv->stride2_out_width[i - 1];
-				pstv->img_height[i] =
-					pstv->stride2_out_height[i - 1];
+				pstv->info_element[i].img_width =
+					pstv->info_element[i - 1].stride2_out_width;
+				pstv->info_element[i].img_height =
+					pstv->info_element[i - 1].stride2_out_height;
 			} else {
-				pstv->img_width[i] = pstv->out_width[i - 1];
-				pstv->img_height[i] = pstv->out_height[i - 1];
+				pstv->info_element[i].img_width = pstv->info_element[i - 1].out_width;
+				pstv->info_element[i].img_height = pstv->info_element[i - 1].out_height;
 			}
 		}
 
 		if (fd_maxpool[i] == 1 && fd_stride[i] == 1) {
-			pstv->out_width[i] =
-				(pstv->img_width[i] - 1) /
+			pstv->info_element[i].out_width =
+				(pstv->info_element[i].img_width - 1) /
 				(2 * fd_maxpool[i]) + 1;
-			pstv->out_height[i] = (pstv->img_height[i] - 1) /
+			pstv->info_element[i].out_height = (pstv->info_element[i].img_height - 1) /
 					      (2 * fd_maxpool[i]) + 1;
 		} else {
-			pstv->out_width[i] =
-				(pstv->img_width[i] - 1) /
+			pstv->info_element[i].out_width =
+				(pstv->info_element[i].img_width - 1) /
 					(fd_stride[i] + 2 * fd_maxpool[i]) + 1;
-			pstv->out_height[i] =
-				(pstv->img_height[i] - 1) /
+			pstv->info_element[i].out_height =
+				(pstv->info_element[i].img_height - 1) /
 					(fd_stride[i] + 2 * fd_maxpool[i]) + 1;
 		}
 
-		pstv->stride2_out_width[i] =
-			((pstv->out_width[i] - 1) / 2 + 1) * out_2size[i];
-		pstv->stride2_out_height[i] =
-			((pstv->out_height[i] - 1) / 2 + 1) * out_2size[i];
+		pstv->info_element[i].stride2_out_width =
+			((pstv->info_element[i].out_width - 1) / 2 + 1) * out_2size[i];
+		pstv->info_element[i].stride2_out_height =
+			((pstv->info_element[i].out_height - 1) / 2 + 1) * out_2size[i];
 
 		if (outlayer[i] == 1) {
-			pstv->out_xsize_plus_1[i] =
-				pstv->out_width[i] * out_ch_pack[i] * 2;
-			pstv->out_stride[i] = round_up(
-				pstv->out_xsize_plus_1[i] * anchor_en_num[i],
+			pstv->info_element[i].out_xsize_plus_1 =
+				pstv->info_element[i].out_width * out_ch_pack[i] * 2;
+			pstv->info_element[i].out_stride = round_up(
+				pstv->info_element[i].out_xsize_plus_1 * anchor_en_num[i],
 				16);
-			pstv->out_xsize_plus_1_stride2[i] =
-				((pstv->out_width[i] - 1) / 2 + 1) *
+			pstv->info_element[i].out_xsize_plus_1_stride2 =
+				((pstv->info_element[i].out_width - 1) / 2 + 1) *
 				out_ch_pack[i] * 2 * out_2size[i];
 		} else {
-			pstv->out_xsize_plus_1[i] =
-				pstv->out_width[i] * out_ch_pack[i];
-			pstv->out_stride[i] =
-				round_up(pstv->out_xsize_plus_1[i], 16);
-			pstv->out_xsize_plus_1_stride2[i] =
-				((pstv->out_width[i] - 1) / 2 + 1) *
+			pstv->info_element[i].out_xsize_plus_1 =
+				pstv->info_element[i].out_width * out_ch_pack[i];
+			pstv->info_element[i].out_stride =
+				round_up(pstv->info_element[i].out_xsize_plus_1, 16);
+			pstv->info_element[i].out_xsize_plus_1_stride2 =
+				((pstv->info_element[i].out_width - 1) / 2 + 1) *
 				out_ch_pack[i] * out_2size[i];
 		}
 
-		pstv->out_stride_stride2[i] =
-			round_up(pstv->out_xsize_plus_1_stride2[i], 16);
+		pstv->info_element[i].out_stride_stride2 =
+			round_up(pstv->info_element[i].out_xsize_plus_1_stride2, 16);
 
 		if (out_2size[i] == 1)
-			pstv->out_ysize_plus_1_stride2[i] =
-				(pstv->out_height[i] - 1) / 2 + 1;
+			pstv->info_element[i].out_ysize_plus_1_stride2 =
+				(pstv->info_element[i].out_height - 1) / 2 + 1;
 		else
-			pstv->out_ysize_plus_1_stride2[i] = pstv->out_height[i];
+			pstv->info_element[i].out_ysize_plus_1_stride2 = pstv->info_element[i].out_height;
 
 		if (in_ch_pack[i] == 1)
-			pstv->input_xsize_plus_1[i] =
-				round_up(pstv->img_width[i], 8);
+			pstv->info_element[i].input_xsize_plus_1 =
+				round_up(pstv->info_element[i].img_width, 8);
 		else
-			pstv->input_xsize_plus_1[i] =
-				pstv->img_width[i] * in_ch_pack[i];
+			pstv->info_element[i].input_xsize_plus_1 =
+				pstv->info_element[i].img_width * in_ch_pack[i];
 	}
 }
 
@@ -627,10 +627,10 @@ static void aie_get_data_size(struct mtk_aie_dev *fd, u16 max_img_width,
 				     i == rpn1_loop_num ||
 				     i == rpn0_loop_num) && (j == 0)) {
 					fd->fd_dma_rst_max_size +=
-						pstv->fd_wdma_size[i][j];
+						pstv->info_element[i].fd_wdma_size[j];
 				} else {
 					fd->fd_dma_max_size +=
-						pstv->fd_wdma_size[i][j];
+						pstv->info_element[i].fd_wdma_size[j];
 				}
 			}
 		}
@@ -797,7 +797,7 @@ static void aie_alloc_normal(struct mtk_aie_dev *fd, int start, int end)
 			if (fd_wdma_en[i][j]) {
 				fd->dma_para->fd_out_hw_pa[i][j] =
 					fd->dma_para->fd_out_hw_pa[pi][pj] +
-					pstv->fd_wdma_size[pi][pj];
+					pstv->info_element[pi].fd_wdma_size[pj];
 				pi = i;
 				pj = j;
 			}
@@ -881,161 +881,160 @@ static void aie_arrange_fddma_buf(struct mtk_aie_dev *fd)
 
 	/* 19~27 */
 	fd->dma_para->fd_out_hw_pa[19][0] =
-		fd->dma_para->fd_out_hw_pa[18][1] + pstv->fd_wdma_size[18][1];
+		fd->dma_para->fd_out_hw_pa[18][1] + pstv->info_element[18].fd_wdma_size[1];
 	fd->dma_para->fd_out_hw_pa[19][1] =
-		fd->dma_para->fd_out_hw_pa[19][0] + pstv->out_xsize_plus_1[19];
+		fd->dma_para->fd_out_hw_pa[19][0] + pstv->info_element[19].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[20][0] = fd->dma_para->fd_out_hw_pa[19][0] +
-					    2 * pstv->out_xsize_plus_1[20];
+					    2 * pstv->info_element[20].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[20][1] = fd->dma_para->fd_out_hw_pa[19][0] +
-					    3 * pstv->out_xsize_plus_1[20];
+					    3 * pstv->info_element[20].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[21][0] = fd->dma_para->fd_out_hw_pa[19][0] +
-					    4 * pstv->out_xsize_plus_1[21];
+					    4 * pstv->info_element[21].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[22][0] =
-		fd->dma_para->fd_out_hw_pa[19][0] + pstv->fd_wdma_size[19][0] +
-		pstv->fd_wdma_size[19][1] + pstv->fd_wdma_size[20][0] +
-		pstv->fd_wdma_size[20][1] + pstv->fd_wdma_size[21][0];
+		fd->dma_para->fd_out_hw_pa[19][0] + pstv->info_element[19].fd_wdma_size[0] +
+		pstv->info_element[19].fd_wdma_size[1] + pstv->info_element[20].fd_wdma_size[0] +
+		pstv->info_element[20].fd_wdma_size[1] + pstv->info_element[21].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[22][1] =
-		fd->dma_para->fd_out_hw_pa[22][0] + pstv->fd_wdma_size[22][0] +
-		pstv->fd_wdma_size[22][2] + pstv->fd_wdma_size[23][0] +
-		pstv->fd_wdma_size[23][2] + pstv->fd_wdma_size[24][0];
+		fd->dma_para->fd_out_hw_pa[22][0] + pstv->info_element[22].fd_wdma_size[0] +
+		pstv->info_element[22].fd_wdma_size[2] + pstv->info_element[23].fd_wdma_size[0];	
 	fd->dma_para->fd_out_hw_pa[22][2] =
-		fd->dma_para->fd_out_hw_pa[22][0] + pstv->out_xsize_plus_1[22];
+		fd->dma_para->fd_out_hw_pa[22][0] + pstv->info_element[22].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[22][3] =
-		fd->dma_para->fd_out_hw_pa[22][1] + pstv->out_xsize_plus_1[22];
+		fd->dma_para->fd_out_hw_pa[22][1] + pstv->info_element[22].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[23][0] = fd->dma_para->fd_out_hw_pa[22][0] +
-					    2 * pstv->out_xsize_plus_1[23];
+					    2 * pstv->info_element[23].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[23][1] = fd->dma_para->fd_out_hw_pa[22][1] +
-					    2 * pstv->out_xsize_plus_1[23];
+					    2 * pstv->info_element[23].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[23][2] = fd->dma_para->fd_out_hw_pa[22][0] +
-					    3 * pstv->out_xsize_plus_1[23];
+					    3 * pstv->info_element[23].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[23][3] = fd->dma_para->fd_out_hw_pa[22][1] +
-					    3 * pstv->out_xsize_plus_1[23];
+					    3 * pstv->info_element[23].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[24][0] = fd->dma_para->fd_out_hw_pa[22][0] +
-					    4 * pstv->out_xsize_plus_1[24];
+					    4 * pstv->info_element[24].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[24][1] = fd->dma_para->fd_out_hw_pa[22][1] +
-					    4 * pstv->out_xsize_plus_1[24];
+					    4 * pstv->info_element[24].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[25][0] =
-		fd->dma_para->fd_out_hw_pa[22][1] + pstv->fd_wdma_size[22][1] +
-		pstv->fd_wdma_size[22][3] + pstv->fd_wdma_size[23][1] +
-		pstv->fd_wdma_size[23][3] + pstv->fd_wdma_size[24][1];
+		fd->dma_para->fd_out_hw_pa[22][1] + pstv->info_element[22].fd_wdma_size[1] +
+		pstv->info_element[22].fd_wdma_size[3] + pstv->info_element[23].fd_wdma_size[1]+
+		pstv->info_element[23].fd_wdma_size[3] + pstv->info_element[24].fd_wdma_size[1];
 	fd->dma_para->fd_out_hw_pa[25][1] =
-		fd->dma_para->fd_out_hw_pa[25][0] + pstv->out_xsize_plus_1[25];
+		fd->dma_para->fd_out_hw_pa[25][0] + pstv->info_element[25].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[26][0] = fd->dma_para->fd_out_hw_pa[25][0] +
-					    2 * pstv->out_xsize_plus_1[26];
+					    2 * pstv->info_element[26].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[26][1] = fd->dma_para->fd_out_hw_pa[25][0] +
-					    3 * pstv->out_xsize_plus_1[26];
+					    3 * pstv->info_element[26].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[27][0] = fd->dma_para->fd_out_hw_pa[25][0] +
-					    4 * pstv->out_xsize_plus_1[27];
+					    4 * pstv->info_element[27].out_xsize_plus_1;
 
 	/* 29~47 */
 	fd->dma_para->fd_out_hw_pa[29][0] =
-		fd->dma_para->fd_out_hw_pa[25][0] + pstv->fd_wdma_size[25][0] +
-		pstv->fd_wdma_size[25][1] + pstv->fd_wdma_size[26][0] +
-		pstv->fd_wdma_size[26][1] + pstv->fd_wdma_size[27][0];
+		fd->dma_para->fd_out_hw_pa[25][0] + pstv->info_element[25].fd_wdma_size[0] +
+		pstv->info_element[25].fd_wdma_size[1] + pstv->info_element[26].fd_wdma_size[0]+
+		pstv->info_element[26].fd_wdma_size[1] + pstv->info_element[27].fd_wdma_size[0];
 	aie_alloc_normal(fd, 30, 47);
 
 	/* 48~56 */
 	fd->dma_para->fd_out_hw_pa[48][0] =
-		fd->dma_para->fd_out_hw_pa[47][1] + pstv->fd_wdma_size[47][1];
+		fd->dma_para->fd_out_hw_pa[47][1] + pstv->info_element[47].fd_wdma_size[1];
 	fd->dma_para->fd_out_hw_pa[48][1] =
-		fd->dma_para->fd_out_hw_pa[48][0] + pstv->out_xsize_plus_1[48];
+		fd->dma_para->fd_out_hw_pa[48][0] + pstv->info_element[48].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[49][0] = fd->dma_para->fd_out_hw_pa[48][0] +
-					    2 * pstv->out_xsize_plus_1[49];
+					    2 * pstv->info_element[49].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[49][1] = fd->dma_para->fd_out_hw_pa[48][0] +
-					    3 * pstv->out_xsize_plus_1[49];
+					    3 * pstv->info_element[49].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[50][0] = fd->dma_para->fd_out_hw_pa[48][0] +
-					    4 * pstv->out_xsize_plus_1[50];
+					    4 * pstv->info_element[50].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[51][0] =
-		fd->dma_para->fd_out_hw_pa[48][0] + pstv->fd_wdma_size[48][0] +
-		pstv->fd_wdma_size[48][1] + pstv->fd_wdma_size[49][0] +
-		pstv->fd_wdma_size[49][1] + pstv->fd_wdma_size[50][0];
+		fd->dma_para->fd_out_hw_pa[48][0] + pstv->info_element[48].fd_wdma_size[0] +
+		pstv->info_element[48].fd_wdma_size[1] + pstv->info_element[49].fd_wdma_size[0]+
+		pstv->info_element[49].fd_wdma_size[1] + pstv->info_element[50].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[51][1] =
-		fd->dma_para->fd_out_hw_pa[51][0] + pstv->fd_wdma_size[51][0] +
-		pstv->fd_wdma_size[51][2] + pstv->fd_wdma_size[52][0] +
-		pstv->fd_wdma_size[52][2] + pstv->fd_wdma_size[53][0];
+		fd->dma_para->fd_out_hw_pa[51][0] + pstv->info_element[51].fd_wdma_size[0] +
+		pstv->info_element[51].fd_wdma_size[2] + pstv->info_element[52].fd_wdma_size[0]+
+		pstv->info_element[52].fd_wdma_size[2] + pstv->info_element[53].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[51][2] =
-		fd->dma_para->fd_out_hw_pa[51][0] + pstv->out_xsize_plus_1[51];
+		fd->dma_para->fd_out_hw_pa[51][0] + pstv->info_element[51].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[51][3] =
-		fd->dma_para->fd_out_hw_pa[51][1] + pstv->out_xsize_plus_1[51];
+		fd->dma_para->fd_out_hw_pa[51][1] + pstv->info_element[51].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[52][0] = fd->dma_para->fd_out_hw_pa[51][0] +
-					    2 * pstv->out_xsize_plus_1[52];
+					    2 * pstv->info_element[52].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[52][1] = fd->dma_para->fd_out_hw_pa[51][1] +
-					    2 * pstv->out_xsize_plus_1[52];
+					    2 * pstv->info_element[52].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[52][2] = fd->dma_para->fd_out_hw_pa[51][0] +
-					    3 * pstv->out_xsize_plus_1[52];
+					    3 * pstv->info_element[52].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[52][3] = fd->dma_para->fd_out_hw_pa[51][1] +
-					    3 * pstv->out_xsize_plus_1[52];
+					    3 * pstv->info_element[52].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[53][0] = fd->dma_para->fd_out_hw_pa[51][0] +
-					    4 * pstv->out_xsize_plus_1[53];
+					    4 * pstv->info_element[53].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[53][1] = fd->dma_para->fd_out_hw_pa[51][1] +
-					    4 * pstv->out_xsize_plus_1[53];
+					    4 * pstv->info_element[53].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[54][0] =
-		fd->dma_para->fd_out_hw_pa[51][1] + pstv->fd_wdma_size[51][1] +
-		pstv->fd_wdma_size[51][3] + pstv->fd_wdma_size[52][1] +
-		pstv->fd_wdma_size[52][3] + pstv->fd_wdma_size[53][1];
+		fd->dma_para->fd_out_hw_pa[51][1] + pstv->info_element[51].fd_wdma_size[1] +
+		pstv->info_element[51].fd_wdma_size[3] + pstv->info_element[52].fd_wdma_size[1]+
+		pstv->info_element[52].fd_wdma_size[3] + pstv->info_element[53].fd_wdma_size[1];
 	fd->dma_para->fd_out_hw_pa[54][1] =
-		fd->dma_para->fd_out_hw_pa[54][0] + pstv->out_xsize_plus_1[54];
+		fd->dma_para->fd_out_hw_pa[54][0] + pstv->info_element[54].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[55][0] = fd->dma_para->fd_out_hw_pa[54][0] +
-					    2 * pstv->out_xsize_plus_1[55];
+					    2 * pstv->info_element[55].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[55][1] = fd->dma_para->fd_out_hw_pa[54][0] +
-					    3 * pstv->out_xsize_plus_1[55];
+					    3 * pstv->info_element[55].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[56][0] = fd->dma_para->fd_out_hw_pa[54][0] +
-					    4 * pstv->out_xsize_plus_1[56];
+					    4 * pstv->info_element[56].out_xsize_plus_1;
 
 	/* 58~76 */
 	fd->dma_para->fd_out_hw_pa[58][0] =
-		fd->dma_para->fd_out_hw_pa[54][0] + pstv->fd_wdma_size[54][0] +
-		pstv->fd_wdma_size[54][1] + pstv->fd_wdma_size[55][0] +
-		pstv->fd_wdma_size[55][1] + pstv->fd_wdma_size[56][0];
+		fd->dma_para->fd_out_hw_pa[54][0] + pstv->info_element[54].fd_wdma_size[0] +
+		pstv->info_element[54].fd_wdma_size[1] + pstv->info_element[55].fd_wdma_size[0]+
+		pstv->info_element[55].fd_wdma_size[1] + pstv->info_element[56].fd_wdma_size[0];
 	aie_alloc_normal(fd, 59, 76);
 
 	/* 77~85 */
 	fd->dma_para->fd_out_hw_pa[77][0] =
-		fd->dma_para->fd_out_hw_pa[76][1] + pstv->fd_wdma_size[76][1];
+		fd->dma_para->fd_out_hw_pa[76][1] + pstv->info_element[76].fd_wdma_size[1];
 	fd->dma_para->fd_out_hw_pa[77][1] =
-		fd->dma_para->fd_out_hw_pa[77][0] + pstv->out_xsize_plus_1[77];
+		fd->dma_para->fd_out_hw_pa[77][0] + pstv->info_element[77].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[78][0] = fd->dma_para->fd_out_hw_pa[77][0] +
-					    2 * pstv->out_xsize_plus_1[78];
+					    2 * pstv->info_element[78].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[78][1] = fd->dma_para->fd_out_hw_pa[77][0] +
-					    3 * pstv->out_xsize_plus_1[78];
+					    3 * pstv->info_element[78].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[79][0] = fd->dma_para->fd_out_hw_pa[77][0] +
-					    4 * pstv->out_xsize_plus_1[79];
+					    4 * pstv->info_element[79].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[80][0] =
-		fd->dma_para->fd_out_hw_pa[77][0] + pstv->fd_wdma_size[77][0] +
-		pstv->fd_wdma_size[77][1] + pstv->fd_wdma_size[78][0] +
-		pstv->fd_wdma_size[78][1] + pstv->fd_wdma_size[79][0];
+		fd->dma_para->fd_out_hw_pa[77][0] + pstv->info_element[77].fd_wdma_size[0] +
+		pstv->info_element[77].fd_wdma_size[1] + pstv->info_element[78].fd_wdma_size[0]+
+		pstv->info_element[78].fd_wdma_size[1] + pstv->info_element[79].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[80][1] =
-		fd->dma_para->fd_out_hw_pa[80][0] + pstv->fd_wdma_size[80][0] +
-		pstv->fd_wdma_size[80][2] + pstv->fd_wdma_size[81][0] +
-		pstv->fd_wdma_size[81][2] + pstv->fd_wdma_size[82][0];
+		fd->dma_para->fd_out_hw_pa[80][0] + pstv->info_element[80].fd_wdma_size[0] +
+		pstv->info_element[80].fd_wdma_size[2] + pstv->info_element[81].fd_wdma_size[0]+
+		pstv->info_element[81].fd_wdma_size[2] + pstv->info_element[82].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[80][2] =
-		fd->dma_para->fd_out_hw_pa[80][0] + pstv->out_xsize_plus_1[80];
+		fd->dma_para->fd_out_hw_pa[80][0] + pstv->info_element[80].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[80][3] =
-		fd->dma_para->fd_out_hw_pa[80][1] + pstv->out_xsize_plus_1[80];
+		fd->dma_para->fd_out_hw_pa[80][1] + pstv->info_element[80].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[81][0] = fd->dma_para->fd_out_hw_pa[80][0] +
-					    2 * pstv->out_xsize_plus_1[81];
+					    2 * pstv->info_element[81].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[81][1] = fd->dma_para->fd_out_hw_pa[80][1] +
-					    2 * pstv->out_xsize_plus_1[81];
+					    2 * pstv->info_element[81].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[81][2] = fd->dma_para->fd_out_hw_pa[80][0] +
-					    3 * pstv->out_xsize_plus_1[81];
+					    3 * pstv->info_element[81].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[81][3] = fd->dma_para->fd_out_hw_pa[80][1] +
-					    3 * pstv->out_xsize_plus_1[81];
+					    3 * pstv->info_element[81].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[82][0] = fd->dma_para->fd_out_hw_pa[80][0] +
-					    4 * pstv->out_xsize_plus_1[82];
+					    4 * pstv->info_element[82].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[82][1] = fd->dma_para->fd_out_hw_pa[80][1] +
-					    4 * pstv->out_xsize_plus_1[82];
+					    4 * pstv->info_element[82].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[83][0] =
-		fd->dma_para->fd_out_hw_pa[80][1] + pstv->fd_wdma_size[80][1] +
-		pstv->fd_wdma_size[80][3] + pstv->fd_wdma_size[81][1] +
-		pstv->fd_wdma_size[81][3] + pstv->fd_wdma_size[82][1];
+		fd->dma_para->fd_out_hw_pa[80][1] + pstv->info_element[80].fd_wdma_size[1] +
+		pstv->info_element[80].fd_wdma_size[3] + pstv->info_element[81].fd_wdma_size[1]+
+		pstv->info_element[81].fd_wdma_size[3] + pstv->info_element[82].fd_wdma_size[1];
 	fd->dma_para->fd_out_hw_pa[83][1] =
-		fd->dma_para->fd_out_hw_pa[83][0] + pstv->out_xsize_plus_1[83];
+		fd->dma_para->fd_out_hw_pa[83][0] + pstv->info_element[83].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[84][0] = fd->dma_para->fd_out_hw_pa[83][0] +
-					    2 * pstv->out_xsize_plus_1[84];
+					    2 * pstv->info_element[84].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[84][1] = fd->dma_para->fd_out_hw_pa[83][0] +
-					    3 * pstv->out_xsize_plus_1[84];
+					    3 * pstv->info_element[84].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[85][0] = fd->dma_para->fd_out_hw_pa[83][0] +
-					    4 * pstv->out_xsize_plus_1[85];
+					    4 * pstv->info_element[85].out_xsize_plus_1;
 
 	/* VA : except 28, 57, 86 */
 	/* 0~86 */
@@ -1055,13 +1054,13 @@ static void aie_arrange_fddma_buf(struct mtk_aie_dev *fd)
 	}
 
 	currentPA = fd->dma_para->fd_out_hw_pa[83][0] +
-		    pstv->fd_wdma_size[83][0] + pstv->fd_wdma_size[83][1] +
-		    pstv->fd_wdma_size[84][0] + pstv->fd_wdma_size[84][1] +
-		    pstv->fd_wdma_size[85][0];
+		    pstv->info_element[83].fd_wdma_size[0] + pstv->info_element[83].fd_wdma_size[1] +
+		    pstv->info_element[84].fd_wdma_size[0] + pstv->info_element[84].fd_wdma_size[1]+
+		    pstv->info_element[85].fd_wdma_size[0];
 	currentVA = fd->dma_para->fd_out_hw_va[83][0] +
-		    pstv->fd_wdma_size[83][0] + pstv->fd_wdma_size[83][1] +
-		    pstv->fd_wdma_size[84][0] + pstv->fd_wdma_size[84][1] +
-		    pstv->fd_wdma_size[85][0];
+			pstv->info_element[83].fd_wdma_size[0] + pstv->info_element[83].fd_wdma_size[1] +
+			pstv->info_element[84].fd_wdma_size[0] + pstv->info_element[84].fd_wdma_size[1]+
+		    pstv->info_element[85].fd_wdma_size[0];
 
 }
 
@@ -1131,16 +1130,16 @@ static void aie_arrange_result_dma_buf(struct mtk_aie_dev *fd)
 
 	fd->dma_para->fd_out_hw_pa[rpn2_loop_num][0] = currentResultPA;
 	fd->dma_para->fd_out_hw_va[rpn2_loop_num][0] = currentResultVA;
-	currentResultPA += pstv->fd_wdma_size[rpn2_loop_num][0];
-	currentResultVA += pstv->fd_wdma_size[rpn2_loop_num][0];
+	currentResultPA += pstv->info_element[rpn2_loop_num].fd_wdma_size[0];
+	currentResultVA += pstv->info_element[rpn2_loop_num].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[rpn1_loop_num][0] = currentResultPA;
 	fd->dma_para->fd_out_hw_va[rpn1_loop_num][0] = currentResultVA;
-	currentResultPA += pstv->fd_wdma_size[rpn1_loop_num][0];
-	currentResultVA += pstv->fd_wdma_size[rpn1_loop_num][0];
+	currentResultPA += pstv->info_element[rpn1_loop_num].fd_wdma_size[0];
+	currentResultVA += pstv->info_element[rpn1_loop_num].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[rpn0_loop_num][0] = currentResultPA;
 	fd->dma_para->fd_out_hw_va[rpn0_loop_num][0] = currentResultVA;
-	currentResultPA += pstv->fd_wdma_size[rpn0_loop_num][0];
-	currentResultVA += pstv->fd_wdma_size[rpn0_loop_num][0];
+	currentResultPA += pstv->info_element[rpn0_loop_num].fd_wdma_size[0];
+	currentResultVA += pstv->info_element[rpn0_loop_num].fd_wdma_size[0];
 
 	fd->dma_para->attr_out_hw_pa[age_out_rgs][0] = currentResultPA;
 	fd->dma_para->attr_out_hw_va[age_out_rgs][0] = currentResultVA;
@@ -1229,146 +1228,146 @@ static void aie_update_fddma_buf(struct mtk_aie_dev *fd)
 
 	/* 19~27 */
 	fd->dma_para->fd_out_hw_pa[19][0] =
-		fd->dma_para->fd_out_hw_pa[18][1] + pstv->fd_wdma_size[18][1];
+		fd->dma_para->fd_out_hw_pa[18][1] + pstv->info_element[18].fd_wdma_size[1];
 	fd->dma_para->fd_out_hw_pa[19][1] =
-		fd->dma_para->fd_out_hw_pa[19][0] + pstv->out_xsize_plus_1[19];
+		fd->dma_para->fd_out_hw_pa[19][0] + pstv->info_element[19].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[20][0] = fd->dma_para->fd_out_hw_pa[19][0] +
-					    2 * pstv->out_xsize_plus_1[20];
+					    2 * pstv->info_element[20].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[20][1] = fd->dma_para->fd_out_hw_pa[19][0] +
-					    3 * pstv->out_xsize_plus_1[20];
+					    3 * pstv->info_element[20].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[21][0] = fd->dma_para->fd_out_hw_pa[19][0] +
-					    4 * pstv->out_xsize_plus_1[21];
+					    4 * pstv->info_element[21].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[22][0] =
-		fd->dma_para->fd_out_hw_pa[19][0] + pstv->fd_wdma_size[19][0] +
-		pstv->fd_wdma_size[19][1] + pstv->fd_wdma_size[20][0] +
-		pstv->fd_wdma_size[20][1] + pstv->fd_wdma_size[21][0];
+		fd->dma_para->fd_out_hw_pa[19][0] + pstv->info_element[19].fd_wdma_size[0] +
+		pstv->info_element[19].fd_wdma_size[1] + pstv->info_element[20].fd_wdma_size[0]+
+		pstv->info_element[20].fd_wdma_size[1] + pstv->info_element[21].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[22][1] =
-		fd->dma_para->fd_out_hw_pa[22][0] + pstv->fd_wdma_size[22][0] +
-		pstv->fd_wdma_size[22][2] + pstv->fd_wdma_size[23][0] +
-		pstv->fd_wdma_size[23][2] + pstv->fd_wdma_size[24][0];
+		fd->dma_para->fd_out_hw_pa[22][0] + pstv->info_element[22].fd_wdma_size[0] +
+		pstv->info_element[22].fd_wdma_size[2] + pstv->info_element[23].fd_wdma_size[0]+
+		pstv->info_element[23].fd_wdma_size[2] + pstv->info_element[24].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[22][2] =
-		fd->dma_para->fd_out_hw_pa[22][0] + pstv->out_xsize_plus_1[22];
+		fd->dma_para->fd_out_hw_pa[22][0] + pstv->info_element[22].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[22][3] =
-		fd->dma_para->fd_out_hw_pa[22][1] + pstv->out_xsize_plus_1[22];
+		fd->dma_para->fd_out_hw_pa[22][1] + pstv->info_element[22].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[23][0] = fd->dma_para->fd_out_hw_pa[22][0] +
-					    2 * pstv->out_xsize_plus_1[23];
+					    2 * pstv->info_element[23].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[23][1] = fd->dma_para->fd_out_hw_pa[22][1] +
-					    2 * pstv->out_xsize_plus_1[23];
+					    2 * pstv->info_element[23].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[23][2] = fd->dma_para->fd_out_hw_pa[22][0] +
-					    3 * pstv->out_xsize_plus_1[23];
+					    3 * pstv->info_element[23].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[23][3] = fd->dma_para->fd_out_hw_pa[22][1] +
-					    3 * pstv->out_xsize_plus_1[23];
+					    3 * pstv->info_element[23].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[24][0] = fd->dma_para->fd_out_hw_pa[22][0] +
-					    4 * pstv->out_xsize_plus_1[24];
+					    4 * pstv->info_element[24].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[24][1] = fd->dma_para->fd_out_hw_pa[22][1] +
-					    4 * pstv->out_xsize_plus_1[24];
+					    4 * pstv->info_element[24].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[25][0] =
-		fd->dma_para->fd_out_hw_pa[22][1] + pstv->fd_wdma_size[22][1] +
-		pstv->fd_wdma_size[22][3] + pstv->fd_wdma_size[23][1] +
-		pstv->fd_wdma_size[23][3] + pstv->fd_wdma_size[24][1];
+		fd->dma_para->fd_out_hw_pa[22][1] + pstv->info_element[22].fd_wdma_size[1] +
+		pstv->info_element[22].fd_wdma_size[3] + pstv->info_element[23].fd_wdma_size[1]+
+		pstv->info_element[23].fd_wdma_size[3] + pstv->info_element[24].fd_wdma_size[1];
 	fd->dma_para->fd_out_hw_pa[25][1] =
-		fd->dma_para->fd_out_hw_pa[25][0] + pstv->out_xsize_plus_1[25];
+		fd->dma_para->fd_out_hw_pa[25][0] + pstv->info_element[25].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[26][0] = fd->dma_para->fd_out_hw_pa[25][0] +
-					    2 * pstv->out_xsize_plus_1[26];
+					    2 * pstv->info_element[26].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[26][1] = fd->dma_para->fd_out_hw_pa[25][0] +
-					    3 * pstv->out_xsize_plus_1[26];
+					    3 * pstv->info_element[26].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[27][0] = fd->dma_para->fd_out_hw_pa[25][0] +
-					    4 * pstv->out_xsize_plus_1[27];
+					    4 * pstv->info_element[27].out_xsize_plus_1;
 
 	/* 48~56 */
 	fd->dma_para->fd_out_hw_pa[48][0] =
-		fd->dma_para->fd_out_hw_pa[47][1] + pstv->fd_wdma_size[47][1];
+		fd->dma_para->fd_out_hw_pa[47][1] + pstv->info_element[47].fd_wdma_size[1];
 	fd->dma_para->fd_out_hw_pa[48][1] =
-		fd->dma_para->fd_out_hw_pa[48][0] + pstv->out_xsize_plus_1[48];
+		fd->dma_para->fd_out_hw_pa[48][0] + pstv->info_element[48].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[49][0] = fd->dma_para->fd_out_hw_pa[48][0] +
-					    2 * pstv->out_xsize_plus_1[49];
+					    2 * pstv->info_element[49].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[49][1] = fd->dma_para->fd_out_hw_pa[48][0] +
-					    3 * pstv->out_xsize_plus_1[49];
+					    3 * pstv->info_element[49].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[50][0] = fd->dma_para->fd_out_hw_pa[48][0] +
-					    4 * pstv->out_xsize_plus_1[50];
+					    4 * pstv->info_element[50].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[51][0] =
-		fd->dma_para->fd_out_hw_pa[48][0] + pstv->fd_wdma_size[48][0] +
-		pstv->fd_wdma_size[48][1] + pstv->fd_wdma_size[49][0] +
-		pstv->fd_wdma_size[49][1] + pstv->fd_wdma_size[50][0];
+		fd->dma_para->fd_out_hw_pa[48][0] + pstv->info_element[48].fd_wdma_size[0] +
+		pstv->info_element[48].fd_wdma_size[1] + pstv->info_element[49].fd_wdma_size[0]+
+		pstv->info_element[49].fd_wdma_size[1] + pstv->info_element[50].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[51][1] =
-		fd->dma_para->fd_out_hw_pa[51][0] + pstv->fd_wdma_size[51][0] +
-		pstv->fd_wdma_size[51][2] + pstv->fd_wdma_size[52][0] +
-		pstv->fd_wdma_size[52][2] + pstv->fd_wdma_size[53][0];
+		fd->dma_para->fd_out_hw_pa[51][0] + pstv->info_element[51].fd_wdma_size[0] +
+		pstv->info_element[51].fd_wdma_size[2] + pstv->info_element[52].fd_wdma_size[0]+
+		pstv->info_element[52].fd_wdma_size[2] + pstv->info_element[53].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[51][2] =
-		fd->dma_para->fd_out_hw_pa[51][0] + pstv->out_xsize_plus_1[51];
+		fd->dma_para->fd_out_hw_pa[51][0] + pstv->info_element[51].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[51][3] =
-		fd->dma_para->fd_out_hw_pa[51][1] + pstv->out_xsize_plus_1[51];
+		fd->dma_para->fd_out_hw_pa[51][1] + pstv->info_element[51].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[52][0] = fd->dma_para->fd_out_hw_pa[51][0] +
-					    2 * pstv->out_xsize_plus_1[52];
+					    2 * pstv->info_element[52].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[52][1] = fd->dma_para->fd_out_hw_pa[51][1] +
-					    2 * pstv->out_xsize_plus_1[52];
+					    2 * pstv->info_element[52].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[52][2] = fd->dma_para->fd_out_hw_pa[51][0] +
-					    3 * pstv->out_xsize_plus_1[52];
+					    3 * pstv->info_element[52].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[52][3] = fd->dma_para->fd_out_hw_pa[51][1] +
-					    3 * pstv->out_xsize_plus_1[52];
+					    3 * pstv->info_element[52].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[53][0] = fd->dma_para->fd_out_hw_pa[51][0] +
-					    4 * pstv->out_xsize_plus_1[53];
+					    4 * pstv->info_element[53].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[53][1] = fd->dma_para->fd_out_hw_pa[51][1] +
-					    4 * pstv->out_xsize_plus_1[53];
+					    4 * pstv->info_element[53].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[54][0] =
-		fd->dma_para->fd_out_hw_pa[51][1] + pstv->fd_wdma_size[51][1] +
-		pstv->fd_wdma_size[51][3] + pstv->fd_wdma_size[52][1] +
-		pstv->fd_wdma_size[52][3] + pstv->fd_wdma_size[53][1];
+		fd->dma_para->fd_out_hw_pa[51][1] + pstv->info_element[51].fd_wdma_size[1] +
+		pstv->info_element[51].fd_wdma_size[3] + pstv->info_element[52].fd_wdma_size[1]+
+		pstv->info_element[52].fd_wdma_size[3] + pstv->info_element[53].fd_wdma_size[1];
 	fd->dma_para->fd_out_hw_pa[54][1] =
-		fd->dma_para->fd_out_hw_pa[54][0] + pstv->out_xsize_plus_1[54];
+		fd->dma_para->fd_out_hw_pa[54][0] + pstv->info_element[54].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[55][0] = fd->dma_para->fd_out_hw_pa[54][0] +
-					    2 * pstv->out_xsize_plus_1[55];
+					    2 * pstv->info_element[55].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[55][1] = fd->dma_para->fd_out_hw_pa[54][0] +
-					    3 * pstv->out_xsize_plus_1[55];
+					    3 * pstv->info_element[55].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[56][0] = fd->dma_para->fd_out_hw_pa[54][0] +
-					    4 * pstv->out_xsize_plus_1[56];
+					    4 * pstv->info_element[56].out_xsize_plus_1;
 	/* 77~85 */
 	fd->dma_para->fd_out_hw_pa[77][0] =
-		fd->dma_para->fd_out_hw_pa[76][1] + pstv->fd_wdma_size[76][1];
+		fd->dma_para->fd_out_hw_pa[76][1] + pstv->info_element[76].fd_wdma_size[1];
 	fd->dma_para->fd_out_hw_pa[77][1] =
-		fd->dma_para->fd_out_hw_pa[77][0] + pstv->out_xsize_plus_1[77];
+		fd->dma_para->fd_out_hw_pa[77][0] + pstv->info_element[77].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[78][0] = fd->dma_para->fd_out_hw_pa[77][0] +
-					    2 * pstv->out_xsize_plus_1[78];
+					    2 * pstv->info_element[78].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[78][1] = fd->dma_para->fd_out_hw_pa[77][0] +
-					    3 * pstv->out_xsize_plus_1[78];
+					    3 * pstv->info_element[78].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[79][0] = fd->dma_para->fd_out_hw_pa[77][0] +
-					    4 * pstv->out_xsize_plus_1[79];
+					    4 * pstv->info_element[79].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[80][0] =
-		fd->dma_para->fd_out_hw_pa[77][0] + pstv->fd_wdma_size[77][0] +
-		pstv->fd_wdma_size[77][1] + pstv->fd_wdma_size[78][0] +
-		pstv->fd_wdma_size[78][1] + pstv->fd_wdma_size[79][0];
+		fd->dma_para->fd_out_hw_pa[77][0] + pstv->info_element[77].fd_wdma_size[0] +
+		pstv->info_element[77].fd_wdma_size[1] + pstv->info_element[78].fd_wdma_size[0]+
+		pstv->info_element[78].fd_wdma_size[1] + pstv->info_element[79].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[80][1] =
-		fd->dma_para->fd_out_hw_pa[80][0] + pstv->fd_wdma_size[80][0] +
-		pstv->fd_wdma_size[80][2] + pstv->fd_wdma_size[81][0] +
-		pstv->fd_wdma_size[81][2] + pstv->fd_wdma_size[82][0];
+		fd->dma_para->fd_out_hw_pa[80][0] + pstv->info_element[80].fd_wdma_size[0] +
+		pstv->info_element[80].fd_wdma_size[2] + pstv->info_element[81].fd_wdma_size[0]+
+		pstv->info_element[81].fd_wdma_size[2] + pstv->info_element[82].fd_wdma_size[0];
 	fd->dma_para->fd_out_hw_pa[80][2] =
-		fd->dma_para->fd_out_hw_pa[80][0] + pstv->out_xsize_plus_1[80];
+		fd->dma_para->fd_out_hw_pa[80][0] + pstv->info_element[80].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[80][3] =
-		fd->dma_para->fd_out_hw_pa[80][1] + pstv->out_xsize_plus_1[80];
+		fd->dma_para->fd_out_hw_pa[80][1] + pstv->info_element[80].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[81][0] = fd->dma_para->fd_out_hw_pa[80][0] +
-					    2 * pstv->out_xsize_plus_1[81];
+					    2 * pstv->info_element[81].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[81][1] = fd->dma_para->fd_out_hw_pa[80][1] +
-					    2 * pstv->out_xsize_plus_1[81];
+					    2 * pstv->info_element[81].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[81][2] = fd->dma_para->fd_out_hw_pa[80][0] +
-					    3 * pstv->out_xsize_plus_1[81];
+					    3 * pstv->info_element[81].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[81][3] = fd->dma_para->fd_out_hw_pa[80][1] +
-					    3 * pstv->out_xsize_plus_1[81];
+					    3 * pstv->info_element[81].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[82][0] = fd->dma_para->fd_out_hw_pa[80][0] +
-					    4 * pstv->out_xsize_plus_1[82];
+					    4 * pstv->info_element[82].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[82][1] = fd->dma_para->fd_out_hw_pa[80][1] +
-					    4 * pstv->out_xsize_plus_1[82];
+					    4 * pstv->info_element[82].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[83][0] =
-		fd->dma_para->fd_out_hw_pa[80][1] + pstv->fd_wdma_size[80][1] +
-		pstv->fd_wdma_size[80][3] + pstv->fd_wdma_size[81][1] +
-		pstv->fd_wdma_size[81][3] + pstv->fd_wdma_size[82][1];
+		fd->dma_para->fd_out_hw_pa[80][1] + pstv->info_element[80].fd_wdma_size[1] +
+		pstv->info_element[80].fd_wdma_size[3] + pstv->info_element[81].fd_wdma_size[1]+
+		pstv->info_element[81].fd_wdma_size[3] + pstv->info_element[82].fd_wdma_size[1];
 	fd->dma_para->fd_out_hw_pa[83][1] =
-		fd->dma_para->fd_out_hw_pa[83][0] + pstv->out_xsize_plus_1[83];
+		fd->dma_para->fd_out_hw_pa[83][0] + pstv->info_element[83].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[84][0] = fd->dma_para->fd_out_hw_pa[83][0] +
-					    2 * pstv->out_xsize_plus_1[84];
+					    2 * pstv->info_element[84].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[84][1] = fd->dma_para->fd_out_hw_pa[83][0] +
-					    3 * pstv->out_xsize_plus_1[84];
+					    3 * pstv->info_element[84].out_xsize_plus_1;
 	fd->dma_para->fd_out_hw_pa[85][0] = fd->dma_para->fd_out_hw_pa[83][0] +
-					    4 * pstv->out_xsize_plus_1[85];
+					    4 * pstv->info_element[85].out_xsize_plus_1;
 
 	/* VA : except 28, 57, 86 */
 	/* 0~86 */
@@ -2174,18 +2173,18 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 			conv_width = fd->base_para->img_width;
 			conv_height = fd->base_para->img_height;
 			fd_xsize[0] =
-				pstv->img_width[i] * 2 * 16 * anchor_en_num[i] -
+				pstv->info_element[i].img_width * 2 * 16 * anchor_en_num[i] -
 				1;
 			fd_xsize[1] = fd_xsize[2] = fd_xsize[3] =
-				pstv->img_width[i] * 2 * 32 * anchor_en_num[i] -
+				pstv->info_element[i].img_width * 2 * 32 * anchor_en_num[i]  -
 				1;
 		} else {
 			conv_width =
-				DIV_ROUND_UP(pstv->img_width[i], fd_stride[i]);
+				DIV_ROUND_UP(pstv->info_element[i].img_width, fd_stride[i]);
 			conv_height = DIV_ROUND_UP(input_height, fd_stride[i]);
 
 			fd_xsize[0] = fd_xsize[1] = fd_xsize[2] = fd_xsize[3] =
-				pstv->input_xsize_plus_1[i] - 1;
+				pstv->info_element[i].input_xsize_plus_1 - 1;
 		}
 
 		fd_cur_cfg[FD_CONV_WIDTH_MOD6] =
@@ -2195,9 +2194,9 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 			aie_combine_u16(conv_height, conv_width);
 
 		fd_cur_cfg[FD_IN_IMG_W_H] =
-			aie_combine_u16(input_height, pstv->img_width[i]);
+			aie_combine_u16(input_height, pstv->info_element[i].img_width);
 		fd_cur_cfg[FD_OUT_IMG_W_H] =
-			aie_combine_u16(out_height, pstv->out_width[i]);
+			aie_combine_u16(out_height, pstv->info_element[i].out_width);
 
 		if (fd_rdma_en[i][0][0] != -1) {
 			for (j = 0; j < 4; j++) {
@@ -2224,22 +2223,22 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 
 			if (out_stride_size[i][j] == 1) {
 				fd_cur_set[FD_OUT_X_Y_SIZE0] = aie_combine_u16(
-					pstv->out_xsize_plus_1[i] - 1,
+					pstv->info_element[i].out_xsize_plus_1 - 1,
 					out_ysize_plus_1);
 				fd_cur_set[FD_OUT_STRIDE0_BUS_SIZE0] =
 					aie_combine_stride(
 						fd_cur_set
 							[FD_OUT_STRIDE0_BUS_SIZE0],
-						pstv->out_stride[i]);
+						pstv->info_element[i].out_stride);
 			} else if (out_stride_size[i][j] == 2) {
 				fd_cur_set[FD_OUT_X_Y_SIZE0] = aie_combine_u16(
-					pstv->out_xsize_plus_1_stride2[i] - 1,
+					pstv->info_element[i].out_xsize_plus_1_stride2 - 1,
 					out_ysize_plus_1_stride2);
 				fd_cur_set[FD_OUT_STRIDE0_BUS_SIZE0] =
 					aie_combine_stride(
 						fd_cur_set
 							[FD_OUT_STRIDE0_BUS_SIZE0],
-						pstv->out_stride_stride2[i]);
+						pstv->info_element[i].out_stride_stride2);
 			}
 		}
 

@@ -261,12 +261,12 @@
 #define REG_AUD_INFOFRAM_SUM 0xFB
 
 /* the following six registers are in bank1 */
-#define REG_DRV_0_DB_800_MV 0x7E
-#define REG_PRE_0_DB_800_MV 0x7F
-#define REG_PRE_3P5_DB_800_MV 0x81
-#define REG_SSC_CTRL0 0x88
-#define REG_SSC_CTRL1 0x89
-#define REG_SSC_CTRL2 0x8A
+#define REG_DRV_0_DB_800_MV 0x17E
+#define REG_PRE_0_DB_800_MV 0x17F
+#define REG_PRE_3P5_DB_800_MV 0x181
+#define REG_SSC_CTRL0 0x188
+#define REG_SSC_CTRL1 0x189
+#define REG_SSC_CTRL2 0x18A
 
 #define RBR DP_LINK_BW_1_62
 #define HBR DP_LINK_BW_2_7
@@ -423,6 +423,7 @@ struct it6505 {
 	struct mutex extcon_lock;
 	struct mutex mode_lock; /* used to bridge_detect */
 	struct mutex aux_lock; /* used to aux data transfers */
+	struct mutex bank_lock; /* used to protect i2c bank access */
 	struct regmap *regmap;
 	struct drm_display_mode source_output_mode;
 	struct drm_display_mode video_info;
@@ -433,6 +434,7 @@ struct it6505 {
 	enum drm_connector_status connector_status;
 	enum link_train_status link_state;
 	struct work_struct link_works;
+	unsigned int cur_regbank;
 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
 	u8 lane_count;
 	u8 link_rate_bw_code;
@@ -513,8 +515,32 @@ static const struct regmap_config it6505_regmap_config = {
 	.val_bits = 8,
 	.volatile_table = &it6505_bridge_volatile_table,
 	.cache_type = REGCACHE_NONE,
+	.disable_locking = true; /* locking is controlled in this driver */
 };
 
+static int it6505_set_regbank(struct it6505 *it6505, unsigned int reg_addr)
+{
+	struct device *dev = &it6505->client->dev;
+	unsigned int new_bank;
+	int err;
+
+	new_bank = (reg_addr>0xFF)?1:0;
+
+	if ( it6505->cur_regbank == new_bank ){
+		return 0;
+	}
+	else{
+		err = regmap_write(it6505->regmap, REG_BANK_SEL, new_bank);
+		if (err < 0) {
+			dev_err(dev, "set bank failed bank%d err:%d", new_bank, err);
+		}
+		else{
+			err = regmap_read(it6505->regmap, REG_BANK_SEL, &it6505->cur_regbank);
+		}
+	}
+
+	return err;
+}
 static int it6505_read(struct it6505 *it6505, unsigned int reg_addr)
 {
 	unsigned int value;
@@ -524,15 +550,43 @@ static int it6505_read(struct it6505 *it6505, unsigned int reg_addr)
 	if (!it6505->powered)
 		return -ENODEV;
 
+	mutex_lock(&it6505->bank_lock);
+
+	it6505_set_regbank(it6505, reg_addr);
+
 	err = regmap_read(it6505->regmap, reg_addr, &value);
 	if (err < 0) {
 		dev_err(dev, "read failed reg[0x%x] err: %d", reg_addr, err);
-		return err;
+		value = err;
 	}
+
+	mutex_unlock(&it6505->bank_lock);
 
 	return value;
 }
 
+static int it6505_bulk_read(struct it6505 *it6505, unsigned int reg_addr,
+			void *val, size_t val_count)
+{
+	int err;
+	struct device *dev = &it6505->client->dev;
+
+	if (!it6505->powered)
+		return -ENODEV;
+
+	mutex_lock(&it6505->bank_lock);
+
+	it6505_set_regbank(it6505, reg_addr);
+
+	err = regmap_bulk_read(it6505->regmap, reg_addr, val, val_count);
+	if (err < 0) {
+		dev_err(dev, "read failed reg[0x%x] err: %d", reg_addr, err);
+	}
+
+	mutex_unlock(&it6505->bank_lock);
+
+	return err;
+}
 static int it6505_write(struct it6505 *it6505, unsigned int reg_addr,
 			unsigned int reg_val)
 {
@@ -542,18 +596,45 @@ static int it6505_write(struct it6505 *it6505, unsigned int reg_addr,
 	if (!it6505->powered)
 		return -ENODEV;
 
-	err = regmap_write(it6505->regmap, reg_addr, reg_val);
+	mutex_lock(&it6505->bank_lock);
 
+	it6505_set_regbank(it6505, reg_addr);
+
+	err = regmap_write(it6505->regmap, reg_addr, reg_val);
 	if (err < 0) {
 		dev_err(dev, "write failed reg[0x%x] = 0x%x err = %d",
 			reg_addr, reg_val, err);
-		return err;
 	}
 
-	return 0;
+	mutex_unlock(&it6505->bank_lock);
+
+	return err;
 }
 
-static int it6505_set_bits(struct it6505 *it6505, unsigned int reg,
+static int it6505_bulk_write(struct it6505 *it6505, unsigned int reg_addr,
+			const void *val, size_t val_count)
+{
+	int err;
+	struct device *dev = &it6505->client->dev;
+
+	if (!it6505->powered)
+		return -ENODEV;
+
+	mutex_lock(&it6505->bank_lock);
+
+	it6505_set_regbank(it6505, reg_addr);
+
+	err = regmap_bulk_write(it6505->regmap, reg_addr, val, val_count);
+	if (err < 0) {
+		dev_err(dev, "write failed reg[0x%x] err = %d",	reg_addr, err);
+	}
+
+	mutex_unlock(&it6505->bank_lock);
+
+	return err;
+}
+
+static int it6505_set_bits(struct it6505 *it6505, unsigned int reg_addr,
 			   unsigned int mask, unsigned int value)
 {
 	int err;
@@ -562,14 +643,19 @@ static int it6505_set_bits(struct it6505 *it6505, unsigned int reg,
 	if (!it6505->powered)
 		return -ENODEV;
 
-	err = regmap_update_bits(it6505->regmap, reg, mask, value);
+	mutex_lock(&it6505->bank_lock);
+
+	it6505_set_regbank(it6505, reg_addr);
+
+	err = regmap_update_bits(it6505->regmap, reg_addr, mask, value);
 	if (err < 0) {
 		dev_err(dev, "write reg[0x%x] = 0x%x mask = 0x%x failed err %d",
-			reg, value, mask, err);
-		return err;
+			reg_addr, value, mask, err);
 	}
 
-	return 0;
+	mutex_unlock(&it6505->bank_lock);
+
+	return err;
 }
 
 static void it6505_debug_print(struct it6505 *it6505, unsigned int reg,
@@ -903,7 +989,7 @@ static void it6505_aux_reset(struct it6505 *it6505)
 
 static void it6505_reset_logic(struct it6505 *it6505)
 {
-	regmap_write(it6505->regmap, REG_RESET_CTRL, ALL_LOGIC_RESET);
+	it6505_write(it6505, REG_RESET_CTRL, ALL_LOGIC_RESET);
 	usleep_range(1000, 1500);
 }
 
@@ -984,8 +1070,7 @@ aux_op_start:
 		     ((address >> 16) & 0x0F) | ((size - 1) << 4));
 
 	if (cmd == CMD_AUX_NATIVE_WRITE)
-		regmap_bulk_write(it6505->regmap, REG_AUX_OUT_DATA0, buffer,
-				  size);
+		it6505_bulk_write(it6505, REG_AUX_OUT_DATA0, buffer, size);
 
 	/* Aux Fire */
 	it6505_write(it6505, REG_AUX_CMD_REQ, cmd);
@@ -1208,7 +1293,7 @@ static int it6505_send_video_infoframe(struct it6505 *it6505,
 	if (err)
 		return err;
 
-	err = regmap_bulk_write(it6505->regmap, REG_AVI_INFO_DB1,
+	err = it6505_bulk_write(it6505->regmap, REG_AVI_INFO_DB1,
 				buffer + HDMI_INFOFRAME_HEADER_SIZE,
 				frame->length);
 	if (err)
@@ -1278,7 +1363,6 @@ static void it6505_init(struct it6505 *it6505)
 	it6505_write(it6505, REG_TIME_STMP_CTRL,
 		     EN_SSC_GAT | EN_ENHANCE_VID_STMP | EN_ENHANCE_AUD_STMP);
 	it6505_write(it6505, REG_INFOFRAME_CTRL, 0x00);
-	it6505_write(it6505, REG_BANK_SEL, 0x01);
 	it6505_write(it6505, REG_DRV_0_DB_800_MV,
 		     afe_setting_table[it6505->afe_setting][0]);
 	it6505_write(it6505, REG_PRE_0_DB_800_MV,
@@ -1288,7 +1372,6 @@ static void it6505_init(struct it6505 *it6505)
 	it6505_write(it6505, REG_SSC_CTRL0, 0x9E);
 	it6505_write(it6505, REG_SSC_CTRL1, 0x1C);
 	it6505_write(it6505, REG_SSC_CTRL2, 0x42);
-	it6505_write(it6505, REG_BANK_SEL, 0x00);
 }
 
 static void it6505_video_disable(struct it6505 *it6505)
@@ -1517,11 +1600,9 @@ static void it6505_setup_ssc(struct it6505 *it6505)
 	it6505_set_bits(it6505, REG_TRAIN_CTRL0, SPREAD_AMP_5,
 			it6505->enable_ssc ? SPREAD_AMP_5 : 0x00);
 	if (it6505->enable_ssc) {
-		it6505_write(it6505, REG_BANK_SEL, 0x01);
 		it6505_write(it6505, REG_SSC_CTRL0, 0x9E);
 		it6505_write(it6505, REG_SSC_CTRL1, 0x1C);
 		it6505_write(it6505, REG_SSC_CTRL2, 0x42);
-		it6505_write(it6505, REG_BANK_SEL, 0x00);
 		it6505_write(it6505, REG_SP_CTRL0, 0x07);
 		it6505_write(it6505, REG_IP_CTRL1, 0x29);
 		it6505_write(it6505, REG_IP_CTRL2, 0x03);
@@ -1994,7 +2075,7 @@ static int it6505_setup_sha1_input(struct it6505 *it6505, u8 *sha1_input)
 	it6505_set_bits(it6505, REG_HDCP_CTRL2, HDCP_EN_M0_READ,
 			HDCP_EN_M0_READ);
 
-	err = regmap_bulk_read(it6505->regmap, REG_M0_0_7,
+	err = it6505_bulk_read(it6505->regmap, REG_M0_0_7,
 			       sha1_input + msg_count, 8);
 
 	it6505_set_bits(it6505, REG_HDCP_CTRL2, HDCP_EN_M0_READ, 0x00);
@@ -3588,7 +3669,9 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	mutex_init(&it6505->extcon_lock);
 	mutex_init(&it6505->mode_lock);
 	mutex_init(&it6505->aux_lock);
+	mutex_init(&it6505->bank_lock);
 
+	it6505->cur_regbank = 0;
 	it6505->bridge.of_node = client->dev.of_node;
 	it6505->connector_status = connector_status_disconnected;
 	it6505->client = client;

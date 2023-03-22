@@ -34,6 +34,8 @@
 
 #define DM_MSG_PREFIX "verity-chromeos"
 #define DMVERROR "DMVERROR"
+#define	DMVRTRY1 "DMVRTRY1\02"
+#define	DMVRTRY2 "DMVRTRY2\02"
 
 static void chromeos_invalidate_kernel_endio(struct bio *bio)
 {
@@ -172,7 +174,9 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 	}
 
 	/* We have a page. Let's make sure it looks right. */
-	if (memcmp("CHROMEOS", page_address(page), 8)) {
+	if (memcmp("CHROMEOS", page_address(page), 8) && 
+		memcmp("DMVRTRY1", page_address(page), 8) &&
+		memcmp("DMVRTRY2", page_address(page), 8)) {
 		DMERR("invalidate_kernel called on non-kernel partition");
 		ret = -EINVAL;
 		goto invalid_header;
@@ -181,7 +185,20 @@ static int chromeos_invalidate_kernel_bio(struct block_device *root_bdev)
 	}
 
 	/* Stamp it and rewrite */
-	memcpy(page_address(page), DMVERROR, strlen(DMVERROR));
+	if (memcmp("CHROMEOS", page_address(page), 8) == 0) {
+		/* CHROMEOS -> Mark DMVRTRY1  */
+		memcpy(page_address(page), DMVRTRY1, 9);
+		DMERR("Mark successfully: Mark DMVERTRY1");
+	} else if (memcmp("DMVRTRY1", page_address(page), 8) == 0) {
+		/* DMVRTRY1 -> Mark DMVRTRY2  */
+		memcpy(page_address(page), DMVRTRY2, 9);
+		DMERR("Mark successfully: Mark DMVERTRY2");
+	} else {
+		/* Mark DMVERROR  */
+		memcpy(page_address(page), DMVERROR, 8);
+		DMERR("Mark successfully: Mark DMVERROR");
+		
+	}
 
 	/* The block dev was being changed on read. Let's reopen here. */
 	blkdev_put(bdev, dev_mode);

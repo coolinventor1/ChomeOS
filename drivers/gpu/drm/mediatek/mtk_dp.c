@@ -806,10 +806,9 @@ static int mtk_dp_aux_wait_for_completion(struct mtk_dp *mtk_dp, bool is_read)
 }
 
 static int mtk_dp_aux_do_transfer(struct mtk_dp *mtk_dp, bool is_read, u8 cmd,
-				  u32 addr, u8 *buf, size_t length)
+				  u32 addr, u8 *buf, size_t length, u8 *reply_cmd)
 {
 	int ret;
-	u32 reply_cmd;
 
 	if (is_read && (length > DP_AUX_MAX_PAYLOAD_BYTES ||
 			(cmd == DP_AUX_NATIVE_READ && !length)))
@@ -841,10 +840,10 @@ static int mtk_dp_aux_do_transfer(struct mtk_dp *mtk_dp, bool is_read, u8 cmd,
 	/* Wait for feedback from sink device. */
 	ret = mtk_dp_aux_wait_for_completion(mtk_dp, is_read);
 
-	reply_cmd = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3624) &
+	*reply_cmd = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3624) &
 		    AUX_RX_REPLY_COMMAND_AUX_TX_P0_MASK;
 
-	if (ret || reply_cmd) {
+	if (ret) {
 		u32 phy_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3628) &
 				 AUX_RX_PHY_STATE_AUX_TX_P0_MASK;
 		if (phy_status != AUX_RX_PHY_STATE_AUX_TX_P0_RX_IDLE) {
@@ -2032,7 +2031,7 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 	bool is_read;
 	u8 request;
 	size_t accessed_bytes = 0;
-	int retry = 32, ret;
+	int ret;
 
 	mtk_dp = container_of(mtk_aux, struct mtk_dp, aux);
 
@@ -2063,41 +2062,25 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 		goto err;
 	}
 
-	if (msg->size == 0) {
-		retry = 32;
-		while (retry--) {
-			ret = mtk_dp_aux_do_transfer(mtk_dp, is_read, request,
-						     msg->address + accessed_bytes,
-						     msg->buffer + accessed_bytes, 0);
-			if (ret == 0)
-				break;
-			usleep_range(500, 600);
+	do {
+		size_t to_access = min_t(size_t, DP_AUX_MAX_PAYLOAD_BYTES,
+					 msg->size - accessed_bytes);
+
+		ret = mtk_dp_aux_do_transfer(mtk_dp, is_read, request,
+					     msg->address + accessed_bytes,
+					     msg->buffer + accessed_bytes,
+					     to_access,&msg->reply);
+
+		if (ret) {
+			drm_info(mtk_dp->drm_dev,
+				 "Failed to do AUX transfer: %d\n", ret);
+			goto err;
 		}
-	} else {
-		do {
-			size_t to_access = min_t(size_t, DP_AUX_MAX_PAYLOAD_BYTES,
-						msg->size - accessed_bytes);
-			retry = 32;
-			while (retry--) {
-				ret = mtk_dp_aux_do_transfer(mtk_dp, is_read, request,
-							msg->address + accessed_bytes,
-							msg->buffer + accessed_bytes,
-							to_access);
-				if (ret == 0)
-					break;
-				usleep_range(500, 600);
-			}
+		accessed_bytes += to_access;
+	} while (accessed_bytes < msg->size);
 
-			if (!retry && ret) {
-				drm_info(mtk_dp->drm_dev,
-					"Failed to do AUX transfer: %d\n", ret);
-				goto err;
-			}
-			accessed_bytes += to_access;
-		} while (accessed_bytes < msg->size);
-	}
-
-	msg->reply = DP_AUX_NATIVE_REPLY_ACK | DP_AUX_I2C_REPLY_ACK;
+	if(!msg->reply)
+		pr_notice("xinlei: reply_cmd = %d", msg->reply);
 	return msg->size;
 err:
 	msg->reply = DP_AUX_NATIVE_REPLY_NACK | DP_AUX_I2C_REPLY_NACK;

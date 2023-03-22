@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "616eaa10_e5ac6318",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2023-03-22T03:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc670330_0d64884e",
+      "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fde77339_fcefb69d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -106,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42907bc4_304fafe6",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2023-03-22T03:38:16Z",
+      "side": 1,
+      "message": "if (addr is in bank1 \u0026\u0026 REG_BANK_SEL \u003d\u003d 0)\nREG_BANK_SEL --\u003e This register needs to be read once, reducing efficiency even more\naddr is in bank1 ——\u003e REG_BANK_SEL \u003d1 and 0x05 equals to 0x105, We can\u0027t tell if the register belongs to bank0 or bank1",
+      "parentUuid": "fd7f757b_b91a5832",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 545,
+        "endChar": 11
+      },
+      "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "357a9c48_2c2f243a",
@@ -119,6 +161,30 @@
       "writtenOn": "2023-03-21T14:17:29Z",
       "side": 1,
       "message": "if you want to keep the current code, please rename this more meaningful, eg. it6505_write_bank1 or it6505_write_unlocked... so we know that these can only be used by registers in bank1.",
+      "range": {
+        "startLine": 557,
+        "startChar": 11,
+        "endLine": 557,
+        "endChar": 28
+      },
+      "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b0cb03_f8cd2995",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2023-03-22T03:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "357a9c48_2c2f243a",
       "range": {
         "startLine": 557,
         "startChar": 11,

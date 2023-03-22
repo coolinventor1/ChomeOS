@@ -6,6 +6,7 @@
 #include <linux/device.h>
 #include <linux/iova.h>
 #include <linux/module.h>
+#include <linux/set_memory.h>
 #include <linux/sizes.h>
 
 #include "ipu.h"
@@ -133,6 +134,7 @@ static int get_dummy_page(struct ipu_mmu_info *mmu_info)
 	if (!pt)
 		return -ENOMEM;
 
+	set_memory_uc((unsigned long)pt, PHYS_PFN(ISP_PAGE_SIZE));
 	dev_dbg(mmu_info->dev, "%s get_zeroed_page() == %p\n", __func__, pt);
 
 	dma = map_single(mmu_info, pt);
@@ -156,6 +158,8 @@ static void free_dummy_page(struct ipu_mmu_info *mmu_info)
 	dma_unmap_single(mmu_info->dev,
 			 TBL_PHYS_ADDR(mmu_info->dummy_page_pteval),
 			 PAGE_SIZE, DMA_BIDIRECTIONAL);
+	set_memory_wb((unsigned long)mmu_info->dummy_page,
+		      PHYS_PFN(ISP_PAGE_SIZE));
 	free_page((unsigned long)mmu_info->dummy_page);
 }
 
@@ -168,6 +172,7 @@ static int alloc_dummy_l2_pt(struct ipu_mmu_info *mmu_info)
 	if (!pt)
 		return -ENOMEM;
 
+	set_memory_uc((unsigned long)pt, PHYS_PFN(ISP_PAGE_SIZE));
 	dev_dbg(mmu_info->dev, "%s get_zeroed_page() == %p\n", __func__, pt);
 
 	dma = map_single(mmu_info, pt);
@@ -194,6 +199,8 @@ static void free_dummy_l2_pt(struct ipu_mmu_info *mmu_info)
 	dma_unmap_single(mmu_info->dev,
 			 TBL_PHYS_ADDR(mmu_info->dummy_l2_pteval),
 			 PAGE_SIZE, DMA_BIDIRECTIONAL);
+	set_memory_wb((unsigned long)mmu_info->dummy_l2_pt,
+		      PHYS_PFN(ISP_PAGE_SIZE));
 	free_page((unsigned long)mmu_info->dummy_l2_pt);
 }
 
@@ -206,16 +213,17 @@ static u32 *alloc_l1_pt(struct ipu_mmu_info *mmu_info)
 	if (!pt)
 		return NULL;
 
+	set_memory_uc((unsigned long)pt, PHYS_PFN(ISP_PAGE_SIZE));
 	dev_dbg(mmu_info->dev, "%s get_zeroed_page() == %p\n", __func__, pt);
-
-	for (i = 0; i < ISP_L1PT_PTES; i++)
-		pt[i] = mmu_info->dummy_l2_pteval;
 
 	dma = map_single(mmu_info, pt);
 	if (!dma) {
 		dev_err(mmu_info->dev, "Failed to map l1pt page\n");
 		goto err_free_page;
 	}
+
+	for (i = 0; i < ISP_L1PT_PTES; i++)
+		pt[i] = mmu_info->dummy_l2_pteval;
 
 	mmu_info->l1_pt_dma = dma >> ISP_PADDR_SHIFT;
 	dev_dbg(mmu_info->dev, "l1 pt %p mapped at %llx\n", pt, dma);
@@ -235,6 +243,7 @@ static u32 *alloc_l2_pt(struct ipu_mmu_info *mmu_info)
 	if (!pt)
 		return NULL;
 
+	set_memory_uc((unsigned long)pt, PHYS_PFN(ISP_PAGE_SIZE));
 	dev_dbg(mmu_info->dev, "%s get_zeroed_page() == %p\n", __func__, pt);
 
 	for (i = 0; i < ISP_L1PT_PTES; i++)
@@ -263,11 +272,11 @@ static int l2_map(struct ipu_mmu_info *mmu_info, unsigned long iova,
 	if (l1_entry == mmu_info->dummy_l2_pteval) {
 		l2_virt = mmu_info->l2_pts[l1_idx];
 		if (likely(!l2_virt)) {
+			spin_unlock_irqrestore(&mmu_info->lock, flags);
 			l2_virt = alloc_l2_pt(mmu_info);
-			if (!l2_virt) {
-				spin_unlock_irqrestore(&mmu_info->lock, flags);
+			if (!l2_virt)
 				return -ENOMEM;
-			}
+			spin_lock_irqsave(&mmu_info->lock, flags);
 		}
 
 		dma = map_single(mmu_info, l2_virt);
@@ -284,8 +293,6 @@ static int l2_map(struct ipu_mmu_info *mmu_info, unsigned long iova,
 			l1_idx, l2_virt);
 		mmu_info->l1_pt[l1_idx] = l1_entry;
 		mmu_info->l2_pts[l1_idx] = l2_virt;
-		clflush_cache_range(&mmu_info->l1_pt[l1_idx],
-				    sizeof(mmu_info->l1_pt[l1_idx]));
 	}
 
 	l2_pt = mmu_info->l2_pts[l1_idx];
@@ -305,7 +312,6 @@ static int l2_map(struct ipu_mmu_info *mmu_info, unsigned long iova,
 
 	l2_pt[l2_idx] = paddr >> ISP_PADDR_SHIFT;
 
-	clflush_cache_range(&l2_pt[l2_idx], sizeof(l2_pt[l2_idx]));
 	spin_unlock_irqrestore(&mmu_info->lock, flags);
 
 	dev_dbg(mmu_info->dev, "l2 index %u mapped as 0x%8.8x\n", l2_idx,
@@ -358,7 +364,6 @@ static size_t l2_unmap(struct ipu_mmu_info *mmu_info, unsigned long iova,
 			l2_idx, TBL_PHYS_ADDR(l2_pt[l2_idx]));
 		l2_pt[l2_idx] = mmu_info->dummy_page_pteval;
 
-		clflush_cache_range(&l2_pt[l2_idx], sizeof(l2_pt[l2_idx]));
 		unmapped++;
 	}
 	spin_unlock_irqrestore(&mmu_info->lock, flags);
@@ -780,6 +785,8 @@ static void ipu_mmu_destroy(struct ipu_mmu *mmu)
 			dma_unmap_single(mmu_info->dev,
 					 TBL_PHYS_ADDR(mmu_info->l1_pt[l1_idx]),
 					 PAGE_SIZE, DMA_BIDIRECTIONAL);
+			set_memory_wb((unsigned long)mmu_info->l2_pts[l1_idx],
+				      PHYS_PFN(ISP_PAGE_SIZE));
 			free_page((unsigned long)mmu_info->l2_pts[l1_idx]);
 		}
 	}
@@ -787,6 +794,11 @@ static void ipu_mmu_destroy(struct ipu_mmu *mmu)
 	free_dummy_page(mmu_info);
 	dma_unmap_single(mmu_info->dev, mmu_info->l1_pt_dma << ISP_PADDR_SHIFT,
 			 PAGE_SIZE, DMA_BIDIRECTIONAL);
+
+	set_memory_wb((unsigned long)mmu_info->dummy_l2_pt,
+		      PHYS_PFN(ISP_PAGE_SIZE));
+	set_memory_wb((unsigned long)mmu_info->l1_pt,
+		      PHYS_PFN(ISP_PAGE_SIZE));
 	free_page((unsigned long)mmu_info->dummy_l2_pt);
 	free_page((unsigned long)mmu_info->l1_pt);
 	kfree(mmu_info);

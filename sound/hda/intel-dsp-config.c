@@ -360,6 +360,7 @@ static const struct config_entry config_table[] = {
 	},
 #endif
 
+<<<<<<< HEAD   (cd2ff2 FROMGIT: ASoC: mediatek: mt6359: fix UNINIT problem)
 /* Alder Lake */
 #if IS_ENABLED(CONFIG_SND_SOC_SOF_ALDERLAKE)
 	{
@@ -378,6 +379,14 @@ static const struct config_entry config_table[] = {
 	{
 		.flags = FLAG_SOF | FLAG_SOF_ONLY_IF_DMIC_OR_SOUNDWIRE,
 		.device = 0x51cb,
+=======
+/* Meteor Lake */
+#if IS_ENABLED(CONFIG_SND_SOC_SOF_METEORLAKE)
+	/* Meteorlake-P */
+	{
+		.flags = FLAG_SOF | FLAG_SOF_ONLY_IF_DMIC_OR_SOUNDWIRE,
+		.device = 0x7e28,
+>>>>>>> BRANCH (ca9787 Linux 5.10.176)
 	},
 #endif
 

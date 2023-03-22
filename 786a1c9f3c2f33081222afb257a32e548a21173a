@@ -150,6 +150,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98ef8061_a56b38b9",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-22T04:49:03Z",
+      "side": 1,
+      "message": "1. prevent reading everytime --\u003e use additional variable to store it.\n2. Yes you can. The datasheet may mention which register belongs to bank0/1\n\n```\n/* the following six registers are in bank1 */\n#define REG_DRV_0_DB_800_MV 0x7E\n#define REG_PRE_0_DB_800_MV 0x7F\n#define REG_PRE_3P5_DB_800_MV 0x81\n#define REG_SSC_CTRL0 0x88\n#define REG_SSC_CTRL1 0x89\n#define REG_SSC_CTRL2 0x8A\n```",
+      "parentUuid": "42907bc4_304fafe6",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 545,
+        "endChar": 11
+      },
+      "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "357a9c48_2c2f243a",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 2

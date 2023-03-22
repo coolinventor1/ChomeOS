@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bd8cc23_3c951fbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-22T10:01:58Z",
+      "side": 1,
+      "message": "\u003cnew line\u003e\nAdd a mutex to handle regmap read/write locking for registers in multiple i2c bank. Since the driver now owns the lock, there\u0027s no need to use regmap API\u0027s lock.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 39
+      },
+      "revId": "c8280f06004bf0847a7d18c57bd09b395206f428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2ed852e_027245b4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4

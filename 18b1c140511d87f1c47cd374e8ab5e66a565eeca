@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb31bd9_f6d68f21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-03-22T05:42:22Z",
+      "side": 1,
+      "message": "s/bu/by ?",
+      "revId": "18b1c140511d87f1c47cd374e8ab5e66a565eeca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

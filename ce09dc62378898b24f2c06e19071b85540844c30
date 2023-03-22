@@ -16,6 +16,23 @@
       "message": "Add CL:4357738 to keep MT7921 power on in S3 state.",
       "revId": "ce09dc62378898b24f2c06e19071b85540844c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65166d89_11059b33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-22T07:05:29Z",
+      "side": 1,
+      "message": "Hi Johnson, it\u0027s not urgent, so whenever you have spare time:\n\nFor the UPSTREAM/FROMGIT patches\n- Move them to the bottom of the chain so we can start landing them\n\nFor MT8188G GPU platform control part\n- Squash CL:4248845 into CL:4248840, and fix commit title, see in-thread comment\n- Replace CL:4321591 with CL:4357611\n- Put CL:4248840 and CL:4357611 to bottom, I prefer to land these two CLs for Mali first\n\nThanks!",
+      "revId": "ce09dc62378898b24f2c06e19071b85540844c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

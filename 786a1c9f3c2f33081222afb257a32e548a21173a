@@ -198,6 +198,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0aa84d2d_bc3e817e",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-03-22T06:15:43Z",
+      "side": 1,
+      "message": "Can we redefine the reg_addr ?\n\n\t/* the following six registers are in bank1 */\n\t#define REG_DRV_0_DB_800_MV 0x17E\n\t#define REG_PRE_0_DB_800_MV 0x17F\n\t#define REG_PRE_3P5_DB_800_MV 0x181\n\t#define REG_SSC_CTRL0 0x188\n\t#define REG_SSC_CTRL1 0x189\n\t#define REG_SSC_CTRL2 0x18A\n\nthen check bank 0/1 access in \u0027it6505_write\u0027\n\n\tstatic int it6505_write(struct it6505 *it6505, unsigned int reg_addr,\n\t\t\t\tunsigned int reg_val)\n\t{\n\t\tint err;\n\t\tstruct device *dev \u003d \u0026it6505-\u003eclient-\u003edev;\n\n\t\tif (reg_addr \u003e 0xFF)\t{\n\t\t\t// do bank1 write\n\t\t}\n\t\telse{\n\t\t\t// do bank0 write\n\t\t}",
+      "parentUuid": "0a5163b0_d746f26e",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 545,
+        "endChar": 11
+      },
+      "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "357a9c48_2c2f243a",
         "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
         "patchSetId": 2

@@ -63,7 +63,15 @@
 	};
 };
 
+&mt6359_vibr_ldo_reg {
+	regulator-min-microvolt = <2800000>;
+	regulator-max-microvolt = <2800000>;
+};
+
 &i2c6 {
+	status = "okay";
+	clock-frequency = <400000>;
+
 	sensor0 {
 		status = "okay";
 		compatible = "Hynix,hi1339";
@@ -96,9 +104,19 @@
 		};
 	};
 
+	eeprom@58 {
+		compatible = "atmel,24c64";
+		reg = <0x58>;
+		pagesize = <32>;
+		vcc-supply = <&mt6359_vibr_ldo_reg>;
+		device-id = <0>;
+	};
 };
 
 &i2c5 {
+	status = "okay";
+	clock-frequency = <400000>;
+
 	sensor1 {
 		status = "okay";
 		compatible = "GalaxyCore,gc08a3";
@@ -129,5 +147,13 @@
 				remote-endpoint = <&seninf_csi_port_1_in>;
 			};
 		};
+	};
+
+	eeprom@51 {
+		compatible = "atmel,24c64";
+		reg = <0x51>;
+		pagesize = <32>;
+		vcc-supply = <&mt6359_vcamio_ldo_reg>;
+		device-id = <0>;
 	};
 };

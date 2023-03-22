@@ -16,6 +16,24 @@
       "message": "We have the dt-bindings, but I don\u0027t see https://lore.kernel.org/all/20221025132953.81286-7-linux@fw-web.de/?",
       "revId": "a216bc16ad91779102178be15ffbc4cf90361239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3398e9_b4f139a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-22T12:53:27Z",
+      "side": 1,
+      "message": "Sorry, I missed this patch.\n\nCL:4360718",
+      "parentUuid": "5741723f_0f8d93a4",
+      "revId": "a216bc16ad91779102178be15ffbc4cf90361239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c245e0_77efba80",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-03-22T04:39:57Z",
+      "side": 1,
+      "message": "mutex_lock(\u0026it6505-\u003ebank_lock);\n\terr \u003d regmap_read(it6505-\u003eregmap, reg_addr, \u0026value);\n\tmutex_unlock(\u0026it6505-\u003ebank_lock);\n\n\t\n\t\nI think bank_lock may also be needed for read operation.",
+      "revId": "765119b88517562bf82c00fa4f8c0aa5f9ae8fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

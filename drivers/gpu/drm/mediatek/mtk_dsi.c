@@ -82,6 +82,8 @@
 #define DSI_HSA_WC		0x50
 #define DSI_HBP_WC		0x54
 #define DSI_HFP_WC		0x58
+#define DSI_BLLP_WC		0x5C
+
 
 #define DSI_CMDQ_SIZE		0x60
 #define CMDQ_SIZE			0x3f
@@ -151,6 +153,9 @@
 	(type == MIPI_DSI_GENERIC_READ_REQUEST_1_PARAM) || \
 	(type == MIPI_DSI_GENERIC_READ_REQUEST_2_PARAM) || \
 	(type == MIPI_DSI_DCS_READ))
+
+#define ALIGN_TO(x, n)  \
+	(((x) + ((n) - 1)) & ~((n) - 1))
 
 struct mtk_phy_timing {
 	u32 lpx;
@@ -513,15 +518,64 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 		horizontal_backporch_byte -=
 			(vm->hactive * dsi_tmp_buf_bpp + 2) % dsi->lanes;
 	}
-
-	writel(horizontal_sync_active_byte, dsi->regs + DSI_HSA_WC);
-	writel(horizontal_backporch_byte, dsi->regs + DSI_HBP_WC);
-	writel(horizontal_frontporch_byte, dsi->regs + DSI_HFP_WC);
+	pr_notice("[####111]hsa=0x%x hbp=0x%x hfp=0x%x %s\n", horizontal_sync_active_byte, horizontal_frontporch_byte, horizontal_backporch_byte, __func__);
 
 	if (dsi->vdo_per_frame_lp_enable) {
 		unsigned int lpx = 0, da_hs_exit = 0, da_hs_prep = 0;
 		unsigned int da_hs_zero = 0, ps_wc = 0, hs_vb_ps_wc = 0;
-		unsigned int value = 0;
+		u32 bllp_wc, v_active_roundup;
+
+		if (dsi->mode_flags & MIPI_DSI_MODE_VIDEO_SYNC_PULSE) {
+			horizontal_sync_active_byte =
+				ALIGN_TO((vm->hsync_len * dsi_tmp_buf_bpp - 10), 4);
+		
+			horizontal_backporch_byte =
+				ALIGN_TO((vm->hback_porch * dsi_tmp_buf_bpp - 10), 4);
+			horizontal_frontporch_byte =
+			ALIGN_TO((vm->hfront_porch * dsi_tmp_buf_bpp - 12), 4);
+		
+			ps_wc = readl(dsi->regs + DSI_PSCTRL) & 0x7fff;
+			pr_notice("[####] hsyn=0x%x chbp=0x%x hfp=0x%x ps_wc=0x%x lanes=%d\n", horizontal_sync_active_byte,
+				horizontal_backporch_byte, horizontal_frontporch_byte, ps_wc, dsi->lanes);
+			v_active_roundup = (32 + horizontal_sync_active_byte + horizontal_backporch_byte + ps_wc + 
+				horizontal_frontporch_byte) % dsi->lanes;
+			if (v_active_roundup)
+				horizontal_backporch_byte = horizontal_backporch_byte + dsi->lanes - v_active_roundup;
+		
+			pr_notice("[####]v_active_roundup=%d horizontal_backporch_byte=0x%x %s\n",
+				v_active_roundup, horizontal_backporch_byte, __func__);
+		} else {
+			horizontal_sync_active_byte = vm->hsync_len * dsi_tmp_buf_bpp - 4;
+		
+ 			horizontal_backporch_byte =(vm->hback_porch + vm->hsync_len) * dsi_tmp_buf_bpp - 10;
+			horizontal_frontporch_byte =(vm->hfront_porch * dsi_tmp_buf_bpp - 18 -24);
+
+			if (dsi->mode_flags & MIPI_DSI_MODE_VIDEO_BURST) {
+				ps_wc = readl(dsi->regs + DSI_PSCTRL) & 0x7fff;
+				bllp_wc = readl(dsi->regs + DSI_BLLP_WC) & 0xfff;
+				pr_notice("[####] hbp=0x%x hfp=0x%x ps_wc=0x%x bllp_wc=0x%x lanes=%d\n",
+					horizontal_backporch_byte, horizontal_frontporch_byte, ps_wc, bllp_wc, dsi->lanes);
+				v_active_roundup = (28 + horizontal_backporch_byte + ps_wc + 
+					horizontal_frontporch_byte + bllp_wc) % dsi->lanes;
+				if (v_active_roundup)
+					horizontal_backporch_byte = horizontal_backporch_byte + dsi->lanes - v_active_roundup;
+		
+				pr_notice("[####]v_active_roundup=%d horizontal_backporch_byte=0x%x %s\n",
+					v_active_roundup, horizontal_backporch_byte, __func__);
+			} else {
+				ps_wc = readl(dsi->regs + DSI_PSCTRL) & 0xffff;
+				pr_notice("[####] hbp=0x%x hfp=0x%x ps_wc=0x%x lanes=%d\n",
+					horizontal_backporch_byte, horizontal_frontporch_byte, ps_wc, dsi->lanes);
+				v_active_roundup = (22 + horizontal_backporch_byte + ps_wc + 
+					horizontal_frontporch_byte) % dsi->lanes;
+				if (v_active_roundup)
+					horizontal_backporch_byte = horizontal_backporch_byte + dsi->lanes - v_active_roundup;
+		
+				pr_notice("[####]v_active_roundup=%d horizontal_backporch_byte=0x%x %s\n",
+					v_active_roundup, horizontal_backporch_byte, __func__);
+			}
+		
+		}
 
 		lpx = readl(dsi->regs + DSI_PHY_TIMECON0) & 0xff;
 		da_hs_exit = (readl(dsi->regs + DSI_PHY_TIMECON1) >> 24) & 0xff;
@@ -531,12 +585,17 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 		hs_vb_ps_wc = ps_wc -
 			(lpx + da_hs_exit + da_hs_prep + da_hs_zero + 2)
 			* dsi->lanes;
-		value = (1 << 31)
+		horizontal_frontporch_byte = (1 << 31)
 			| (hs_vb_ps_wc << 16)
 			| (horizontal_frontporch_byte);
-
-		writel(value, dsi->regs + DSI_HFP_WC);
 	}
+	pr_notice("[####]110=0x%x 114=0x%x 118=0x%x 11c=0x%x%s\n", readl(dsi->regs + DSI_PHY_TIMECON0), readl(dsi->regs + DSI_PHY_TIMECON1),
+		readl(dsi->regs + DSI_PHY_TIMECON2), readl(dsi->regs + DSI_PHY_TIMECON3), __func__);
+	pr_notice("[####]18=0x%x %s\n", readl(dsi->regs + DSI_TXRX_CTRL), __func__);
+	pr_notice("[####222]hsa=0x%x hbp=0x%x hfp=0x%x %s\n", horizontal_sync_active_byte, horizontal_backporch_byte, horizontal_frontporch_byte, __func__);
+	writel(horizontal_sync_active_byte, dsi->regs + DSI_HSA_WC);
+	writel(horizontal_backporch_byte, dsi->regs + DSI_HBP_WC);
+	writel(horizontal_frontporch_byte, dsi->regs + DSI_HFP_WC);
 
 	mtk_dsi_ps_control(dsi);
 }
@@ -935,6 +994,9 @@ static int mtk_dsi_host_attach(struct mipi_dsi_host *host,
 	dsi->format = device->format;
 	dsi->mode_flags = device->mode_flags;
 	dsi->vdo_per_frame_lp_enable = device->vdo_per_frame_lp_enable;
+	
+	pr_notice("[####]per1=%d %s\n", device->vdo_per_frame_lp_enable, __func__);
+	pr_notice("[####]per=%d %s\n", dsi->vdo_per_frame_lp_enable, __func__);
 	dsi->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
 	if (IS_ERR(dsi->next_bridge))
 		return PTR_ERR(dsi->next_bridge);

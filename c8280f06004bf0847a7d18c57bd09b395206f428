@@ -57,6 +57,23 @@
       "parentUuid": "b2ed852e_027245b4",
       "revId": "c8280f06004bf0847a7d18c57bd09b395206f428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd58b53b_887a5143",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-22T10:15:10Z",
+      "side": 1,
+      "message": "If someone call set_bits()/read_bits() on bank1 registers, you will also need to update bank_state like it6505_write().. though currently there\u0027s no such usecase, it\u0027s better to make the bank config into another function, eg. it6505_config_bank(reg_addr), and call them before each regmap_ operations.\n--\u003e\nlock()\nconfig_bank()\nregmap_*()\nunlock().",
+      "revId": "c8280f06004bf0847a7d18c57bd09b395206f428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

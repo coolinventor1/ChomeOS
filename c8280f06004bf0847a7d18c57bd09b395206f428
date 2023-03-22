@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee64b00_857afe6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2023-03-22T11:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bd8cc23_3c951fbd",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 39
+      },
+      "revId": "c8280f06004bf0847a7d18c57bd09b395206f428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2ed852e_027245b4",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "all regmap_ related read/write now needs to be guarded with bank_lock if you enable .disable_locking in regmap config.",
       "parentUuid": "b2ed852e_027245b4",
+      "revId": "c8280f06004bf0847a7d18c57bd09b395206f428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b677a1c_91a9736f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2023-03-22T11:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47098401_b2973a44",
       "revId": "c8280f06004bf0847a7d18c57bd09b395206f428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

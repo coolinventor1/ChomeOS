@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6dc835c_555884fe",
+        "filename": "drivers/cam/cam-entity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-03-22T03:44:13Z",
+      "side": 1,
+      "message": "We decrement `nr_instances` here but `cam_instance_release` only increments it up when it has non-NULL driver_data pointer? What would happen if `goto error` from line 356?\n\nCan we also have a different name for `nr_instances`, if this changes over time? I\u0027d like something that implies remaining instances, or don\u0027t change this and add a different variable?",
+      "revId": "dc51213b62a96661f8f2b7a20bb75929e6dc7c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -631,7 +631,10 @@ static int mtk_sec_heap_init(void)
 
 	return 0;
 }
-
+#if IS_MODULE(CONFIG_DMABUF_HEAPS_MTK_SECURE)
 module_init(mtk_sec_heap_init);
+#else
+late_initcall(mtk_sec_heap_init);
+#endif
 MODULE_DESCRIPTION("MediaTek DMA Secure Heap Driver");
 MODULE_LICENSE("GPL v2");

@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f30fda_9c6bffbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-22T14:46:06Z",
+      "side": 1,
+      "message": "PS6 looks better now. There are some nits but you can test with this version. Please also test the function after suspend/resume too, thanks.",
+      "revId": "681a6d34abc1861f9a4ee6dd8e8bdce60c4f1a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac16f20_02ead119",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-22T14:46:06Z",
+      "side": 1,
+      "message": "blank space between /* and 1. same at the end.",
+      "range": {
+        "startLine": 441,
+        "startChar": 19,
+        "endLine": 441,
+        "endChar": 22
+      },
+      "revId": "681a6d34abc1861f9a4ee6dd8e8bdce60c4f1a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5ff1ca_b0f60ef7",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-22T14:46:06Z",
+      "side": 1,
+      "message": "extra space.",
+      "range": {
+        "startLine": 525,
+        "startChar": 15,
+        "endLine": 525,
+        "endChar": 16
+      },
+      "revId": "681a6d34abc1861f9a4ee6dd8e8bdce60c4f1a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1f7364_c7f0e2da",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-22T14:46:06Z",
+      "side": 1,
+      "message": "update this only when !err:\n\nif (!err)\n    it6505-\u003ebank_state \u003d target;",
+      "revId": "681a6d34abc1861f9a4ee6dd8e8bdce60c4f1a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d748d3_8fe4f36f",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1315,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-22T14:46:06Z",
+      "side": 1,
+      "message": "you can drop this comment since now we already generalized bank0 and bank1 read/write.",
+      "range": {
+        "startLine": 1315,
+        "startChar": 1,
+        "endLine": 1315,
+        "endChar": 24
+      },
+      "revId": "681a6d34abc1861f9a4ee6dd8e8bdce60c4f1a05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

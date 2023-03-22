@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a98155e1_de3f6ee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-22T10:46:54Z",
+      "side": 1,
+      "message": "Replace CL:4154043 ~ CL:4154047 and CL:4217274 ~ CL:4217283\nwith CL:4360273 ~ CL:4360287\n\nmt8188 vdosys0 mmsys FROMLIST patch -\u003e mt8188 vdosys0 mmsys UPSTREAM patch\nmt8195 vdosys1 mmsys FROMGIT patch -\u003e mt8195 vdosys1 mmsys UPSTREAM patch",
+      "revId": "b499795ef4eaf242c06c14ae63c91cf3db623b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

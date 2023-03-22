@@ -244,6 +244,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91dc7531_1c653b29",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2023-03-22T09:24:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb58c7c4_909f660e",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 545,
+        "endChar": 11
+      },
+      "revId": "786a1c9f3c2f33081222afb257a32e548a21173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "357a9c48_2c2f243a",

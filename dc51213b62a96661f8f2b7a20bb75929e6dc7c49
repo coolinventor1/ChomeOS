@@ -52,6 +52,24 @@
       "parentUuid": "64d2b8de_0e81f175",
       "revId": "dc51213b62a96661f8f2b7a20bb75929e6dc7c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84e1ea4_cff80b27",
+        "filename": "drivers/cam/cam-entity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-03-22T08:23:48Z",
+      "side": 1,
+      "message": "Thanks for changing the name in CL 4357418.",
+      "parentUuid": "b834b5c7_4b0099da",
+      "revId": "dc51213b62a96661f8f2b7a20bb75929e6dc7c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

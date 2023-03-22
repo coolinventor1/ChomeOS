@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccf2eb28_fb57a28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-03-22T01:06:43Z",
+      "side": 1,
+      "message": "Ditto.\n\nThis warning is expected. vcam root entity doesn\u0027t provide all ops callbacks, KCAM sets it to a dummy one that has WARN_ON() inside.",
+      "revId": "905353eecf8e9d9bf411e12839d5efe3806b47db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

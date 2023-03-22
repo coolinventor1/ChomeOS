@@ -45,8 +45,8 @@
 			interrupts = <GIC_SPI 547 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
 
-		mtee {
-			compatible = "mediatek,mtee";
+		mtk_svp_heap {
+			compatible = "mediatek,secure_heap";
 			memory-region = <&secure_cma_reserved>;
 		};
 	};
@@ -162,7 +162,7 @@
 		};
 
 		secure_cma_reserved: secure_cma_region {
-			compatible = "shared-dma-pool";
+			compatible = "mediatek,secure_cma_chunkmem";
 			reusable;
 			reg = <0 0x48000000 0 0x01400000>;
 		};

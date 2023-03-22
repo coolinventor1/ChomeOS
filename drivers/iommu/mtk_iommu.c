@@ -1311,14 +1311,6 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 		}
 	}
 
-	if (MTK_IOMMU_HAS_FLAG(data->plat_data, PGTABLE_PA_35_EN)) {
-		ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34));
-		if (ret) {
-			dev_err(dev, "set dma mask fail\n");
-			return ret;
-		}
-	}
-
 	platform_set_drvdata(pdev, data);
 	mutex_init(&data->mutex);
 

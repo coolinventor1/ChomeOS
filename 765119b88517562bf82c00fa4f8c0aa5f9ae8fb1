@@ -16,6 +16,23 @@
       "message": "mutex_lock(\u0026it6505-\u003ebank_lock);\n\terr \u003d regmap_read(it6505-\u003eregmap, reg_addr, \u0026value);\n\tmutex_unlock(\u0026it6505-\u003ebank_lock);\n\n\t\n\t\nI think bank_lock may also be needed for read operation.",
       "revId": "765119b88517562bf82c00fa4f8c0aa5f9ae8fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019aabf8_7a2def99",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1321515
+      },
+      "writtenOn": "2023-03-22T04:48:23Z",
+      "side": 1,
+      "message": "Considering the performance, can we disable the mutex_lock of regmap ?\n\nBy adding \".disable_locking \u003d true;\" to regmap_config\n\nstatic const struct regmap_config it6505_regmap_config \u003d {\n\t.reg_bits \u003d 8,\n\t.val_bits \u003d 8,\n\t.volatile_table \u003d \u0026it6505_bridge_volatile_table,\n\t.cache_type \u003d REGCACHE_NONE,\n\t.disable_locking \u003d true;\n};\n\nThen we take over the mutex control in this driver.",
+      "revId": "765119b88517562bf82c00fa4f8c0aa5f9ae8fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

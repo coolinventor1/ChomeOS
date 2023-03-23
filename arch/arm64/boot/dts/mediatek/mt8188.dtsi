@@ -2431,8 +2431,8 @@
 			status = "disabled";
 		};
 
-		apu_top_3: apu_top_3 {
-			compatible = "mt8188,apu_top_3";
+		apusys_power: apusys_power {
+			compatible = "mediatek,mt8188-apu-power";
 			clocks = <&topckgen CLK_TOP_DSP>,
 				<&topckgen CLK_TOP_DSP1>,
 				<&topckgen CLK_TOP_DSP2>,
@@ -2450,7 +2450,6 @@
 					"clk_top_dsp6",
 					"clk_top_dsp7";
 			reg = <0 0x10006000 0 0x1000>,		// sys_spm
-				<0 0x10276000 0 0x1000>,          // bcrm_fmem_pdn
 				<0 0x19020000 0 0x1000>,		// apu_rcx
 				<0 0x190e0000 0 0x1000>,		// apu_vcore
 				<0 0x190e1000 0 0x1000>,		// apu_md32_mbox
@@ -2466,7 +2465,6 @@
 				<0 0x19140000 0 0x1000>;		// apu_acx0_rpc_lite
 			reg-names =
 				"sys_spm",
-				"bcrm_fmem_pdn",
 				"apu_rcx",
 				"apu_vcore",
 				"apu_md32_mbox",
@@ -2480,8 +2478,8 @@
 				"apu_are2",
 				"apu_acx0",
 				"apu_acx0_rpc_lite";
-			consumer = <&iommu_apu0>, <&iommu_apu1>;
 			apusys,thermal-zones = "apu";
+			power-domains = <&apuspm 0>;
 			status = "disabled";
 		};
 
@@ -2534,10 +2532,9 @@
 				mediatek,rpmsg-name = "apu-ctrl-rpmsg";
 			};
 
-			apu_top_rpmsg {
+			apu_pwr_tx {
 				compatible = "mediatek,apupwr-tx-rpmsg";
-				// john todo: modify mediatek,rpmsg-name to apupwr-tx-rpmsg (need to modify fw code)
-				mediatek,rpmsg-name = "apu_top_3_rpmsg";
+				mediatek,rpmsg-name = "apupwr-tx-rpmsg";
 			};
 
 			apu_mdw {

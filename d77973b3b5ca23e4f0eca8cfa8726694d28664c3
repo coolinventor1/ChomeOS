@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a0dba1_e4f57103",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-23T02:11:30Z",
+      "side": 1,
+      "message": "Replace CL:4201503, CL:4201504, CL:4201505, CL:4203287\nwith CL:4364100, CL:4364101, CL:4364102, CL:4364103\n\nReplace FROMGIT CLs of power domain with UPSTREAM CLs.",
+      "revId": "d77973b3b5ca23e4f0eca8cfa8726694d28664c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

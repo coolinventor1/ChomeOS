@@ -16,6 +16,29 @@
       "message": "patch8 test 60 times, no problems",
       "revId": "e0c33fc840074d924734a0aa3bee5e34f277cd23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df502d69_73ba9d6c",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2621,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2023-03-23T12:05:42Z",
+      "side": 1,
+      "message": "1. Is there any process that calls it6505_poweron when the race scenario occurs?\n\n2. I was wondering whether you need to do the same thing for it6505-\u003ebank_state in it6505_poweroff?",
+      "range": {
+        "startLine": 2621,
+        "startChar": 0,
+        "endLine": 2621,
+        "endChar": 24
+      },
+      "revId": "e0c33fc840074d924734a0aa3bee5e34f277cd23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

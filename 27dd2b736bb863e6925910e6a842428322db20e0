@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba9fe1f_d31e2822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-23T12:23:29Z",
+      "side": 1,
+      "message": "Add CL:4365958 to complete the serie[1].\n\n[1]https://lore.kernel.org/all/20230113104434.28023-1-nancy.lin@mediatek.com/",
+      "revId": "27dd2b736bb863e6925910e6a842428322db20e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

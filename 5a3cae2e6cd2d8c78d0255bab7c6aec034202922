@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb05b42_53c7e75c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-03-23T00:48:59Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/gpu/drm/i915/display/intel_psr.c:\n- [eea001d88ffda drm/i915/display: Workaround cursor left overs with PSR2 selective fetch enabled] \u003d\u003d [6dcbbd808dbc5 UPSTREAM: drm/i915/display: Workaround cursor left overs with PSR2 selective fetch enabled]\n? [8c80b12e697f1 drm/i915/display/psr: Use drm damage helpers to calculate plane damaged area] !\u003d [c96f9297568f4 UPSTREAM: drm/i915/display/psr: Use drm damage helpers to calculate plane damaged area])\n- [21d679cb983e0 drm/i915/display/psr: Handle plane and pipe restrictions at every page flip] \u003d\u003d [d710e6c1759d5 UPSTREAM: drm/i915/display/psr: Handle plane and pipe restrictions at every page flip]\n- [297ae18bd2cd1 drm/i915/display: clean up comments] \u003d\u003d [10d9368f4bc8a UPSTREAM: drm/i915/display: clean up comments]\n+ [d59d2561da733 drm/i915/psr: Use calculated io and fast wake lines]\nThe incoming patch eea001d88ffda is already in CrOS branch as 6dcbbd808dbc5.\nKeep using CrOS patch 8c80b12e697f1 which is the same as the upstream patch af7ea1e22afc7.\nThe incoming patch 21d679cb983e0 is already in CrOS branch as d710e6c1759d5.\nThe incoming patchf 297ae18bd2cd1 is already in CrOS branch as 10d9368f4bc8a.\nResolution:\nApply d59d2561da733 on top of the CrOS version.\n\ndrivers/gpu/drm/i915/gt/intel_ring.c:\n- [71dffdd4764cb drm/i915: Don\u0027t use stolen memory for ring buffers with LLC] \u003d\u003d [b649bda5a90ce FROMGIT: drm/i915: Don\u0027t use stolen memory for ring buffers with LLC]\nResolution:\nThe incoming patch 71dffdd4764cb is already in the CrOS branch as b649bda5a90ce. Keep using the CrOS version.\n\ndrivers/gpu/drm/i915/i915_active.c:\nResolution:\nApply the upstream patch [e0e6b416b25ee] on top of the CrOS version.\n\ndrivers/pci/pci.h\nThe incoming patch “PCI: Unify delay handling for reset and resume” conflicts with “f26039acdeb57 UPSTREAM: PCI: Re-enable Downstream Port LTR after reset or hotplug” in the CrOS branch.\nResolution: They are not related, keep both changes.",
+      "revId": "5a3cae2e6cd2d8c78d0255bab7c6aec034202922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

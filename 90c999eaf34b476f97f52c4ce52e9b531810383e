@@ -16,6 +16,24 @@
       "message": "are you sure this actually affects any system that actually runs? In $BUG, you\u0027re talking about VMs, but I\u0027m not sure which VMs actually run for ARM(64). And the Chromium CQ you linked to seems to list just build targets; it\u0027s not clear we\u0027re actually running any integration tests on target machines -- whether HW or VM.\n\n(By contrast, I see chromeos-amd64-generic-rel builds that clearly shard out to run Tast tests on VMs.)\n\nI guess there\u0027s no harm to this, but I have a feeling it\u0027s not actually going to _help_ you anywhere either.",
       "revId": "90c999eaf34b476f97f52c4ce52e9b531810383e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6413c1_ec8ae006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-03-23T02:33:34Z",
+      "side": 1,
+      "message": "I believe that is the bigger part of $BUG-\u003eparent: getting the VM running and converting tests.",
+      "parentUuid": "539ff33b_a257f980",
+      "revId": "90c999eaf34b476f97f52c4ce52e9b531810383e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
+if MTK_APUSYS
 
 config MTK_APUSYS_SUPPORT
 	tristate "MediaTek APUSYS driver"
@@ -33,3 +34,4 @@ config MTK_APUSYS_DEBUG
 	  analysis resource issues, such as starvation.
 	  Disable, if you don't need them.
 
+endif # MTK_APUSYS

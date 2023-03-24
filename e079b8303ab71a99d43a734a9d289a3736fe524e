@@ -16,6 +16,24 @@
       "message": "all relands should describe why it\u0027s safe to reland.  what\u0027s changed such that it isn\u0027t reverted again ?",
       "revId": "e079b8303ab71a99d43a734a9d289a3736fe524e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cadd80a6_00ee2ca6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-03-24T14:12:42Z",
+      "side": 1,
+      "message": "Apologies, Mike.\n\nI\u0027ve added more details and added the VPU hang bug for more context. Please let me know if more details are needed.",
+      "parentUuid": "28364cfe_8e27fa6d",
+      "revId": "e079b8303ab71a99d43a734a9d289a3736fe524e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

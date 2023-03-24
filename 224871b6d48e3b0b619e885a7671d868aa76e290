@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb1636e_a2f8f8c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-24T09:22:15Z",
+      "side": 1,
+      "message": "Rebase onto \n916e37992805b UPSTREAM: net: wwan: t7xx: Fix Runtime PM resume sequence\n\nand add CL:4369166",
+      "revId": "224871b6d48e3b0b619e885a7671d868aa76e290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

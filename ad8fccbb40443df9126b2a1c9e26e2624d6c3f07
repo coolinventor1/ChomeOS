@@ -16,6 +16,24 @@
       "message": "Part of a 7 patch series. We pick the 2 that are relevant for us.",
       "revId": "ad8fccbb40443df9126b2a1c9e26e2624d6c3f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b4f581_6994f769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-24T13:59:17Z",
+      "side": 1,
+      "message": "Correction: part of a 3 part series, we pick all of them.",
+      "parentUuid": "51dccded_48726777",
+      "revId": "ad8fccbb40443df9126b2a1c9e26e2624d6c3f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

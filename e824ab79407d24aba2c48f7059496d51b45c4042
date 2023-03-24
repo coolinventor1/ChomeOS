@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f70c65f_7d536c23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-24T14:10:33Z",
+      "side": 1,
+      "message": "part of a 7 piece series, we pick the 6 that are relevant for v6.1",
+      "revId": "e824ab79407d24aba2c48f7059496d51b45c4042",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

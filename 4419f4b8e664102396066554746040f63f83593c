@@ -16,6 +16,23 @@
       "message": "Part of a 7 piece series, we pick all of them.",
       "revId": "4419f4b8e664102396066554746040f63f83593c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0274fe37_c9151825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-24T14:04:42Z",
+      "side": 1,
+      "message": "\u003e Part of a 7 piece series, we pick all of them.\n\nthe ones that are relevant for v5.15",
+      "revId": "4419f4b8e664102396066554746040f63f83593c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

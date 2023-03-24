@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8788ef9_4d4f1a7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-24T13:56:31Z",
+      "side": 1,
+      "message": "Part of a 7 patch series. We pick the 2 that are relevant for us.",
+      "revId": "49fdbc4c2c400c2be8d7ea15a1b7fef219222feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

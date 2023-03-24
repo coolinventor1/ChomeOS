@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a2fab9_03ef0d8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-03-24T10:24:48Z",
+      "side": 1,
+      "message": "For MT8188G GPU platform control part\n\nSquash CL:4248845 into CL:4248840, and fix commit title, see in-thread comment\nReplace CL:4321591 with CL:4357611\nPut CL:4248840 and CL:4357611 to bottom",
+      "revId": "de8f5d3ca17aca1469661b267183f9e14c36d050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

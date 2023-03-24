@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70813ff3_1810b67e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-03-24T13:51:50Z",
+      "side": 1,
+      "message": "Part of a 7 piece series. We pick the two regulator patches and already have some of the DSI patches.\n\nIn the context of this series we don\u0027t care about DSI. Since we didn\u0027t pick the DSI patches (from Doug) when they landed I guess they aren\u0027t super-important and picking them would require picking a whole bunch of other stuff.",
+      "revId": "3a72fd94a6d5861ee1bd29ea1d976bef78ea0c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -14,6 +14,8 @@
 #include "../ops.h"
 #include "acp.h"
 #include "acp-dsp-offset.h"
+unsigned int acp_pos = 0;
+//static int count=0;
 
 void acp_mailbox_write(struct snd_sof_dev *sdev, u32 offset, void *message, size_t bytes)
 {
@@ -144,6 +146,7 @@ out:
 irqreturn_t acp_sof_ipc_irq_thread(int irq, void *context)
 {
 	struct snd_sof_dev *sdev = context;
+	struct acp_dev_data *adata = sdev->pdata->hw_pdata;
 	unsigned int dsp_msg_write = sdev->debug_box.offset +
 				     offsetof(struct scratch_ipc_conf, sof_dsp_msg_write);
 	unsigned int dsp_ack_write = sdev->debug_box.offset +
@@ -151,6 +154,7 @@ irqreturn_t acp_sof_ipc_irq_thread(int irq, void *context)
 	bool ipc_irq = false;
 	int dsp_msg, dsp_ack;
 	unsigned int status;
+	unsigned int x;
 
 	if (sdev->first_boot && sdev->fw_state != SOF_FW_BOOT_COMPLETE) {
 		acp_mailbox_read(sdev, sdev->dsp_box.offset, &status, sizeof(status));
@@ -162,6 +166,24 @@ irqreturn_t acp_sof_ipc_irq_thread(int irq, void *context)
 		snd_sof_ipc_msgs_rx(sdev);
 		acp_dsp_ipc_host_done(sdev);
 		return IRQ_HANDLED;
+	}
+
+
+	//x = snd_sof_dsp_read(sdev, ACP_DSP_BAR, 0x1864);//rembrandt
+	x = snd_sof_dsp_read(sdev, ACP_DSP_BAR, 0x1868);
+	if (x == 0xaabbccdd) {
+
+//		acp_pos = snd_sof_dsp_read(sdev, ACP_DSP_BAR, 0x1858);//rembrandt
+		 acp_pos = snd_sof_dsp_read(sdev, ACP_DSP_BAR, 0x1864); //future_clk1
+	//	count++;
+	//	acp_pos = 8192*count;
+		pr_err("%s sujith acp_pos=%llu\n",__func__,acp_pos);
+//		snd_sof_dsp_write(sdev, ACP_DSP_BAR, 0x1864,0);//rembrandt
+		snd_sof_dsp_write(sdev, ACP_DSP_BAR, 0x1868,0);
+		if (adata ->probe_stream)
+			snd_compr_fragment_elapsed(adata->probe_stream->cstream);
+		ipc_irq = true;
+
 	}
 
 	dsp_msg = snd_sof_dsp_read(sdev, ACP_DSP_BAR, ACP_SCRATCH_REG_0 + dsp_msg_write);

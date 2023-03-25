@@ -23,7 +23,7 @@
 
 #define SOF_PROBES_INVALID_NODE_ID UINT_MAX
 
-static bool __read_mostly sof_probes_enabled;
+static bool __read_mostly sof_probes_enabled = 1;
 module_param_named(enable, sof_probes_enabled, bool, 0444);
 MODULE_PARM_DESC(enable, "Enable SOF probes support");
 
@@ -802,6 +802,7 @@ static void sof_probes_client_remove(struct auxiliary_device *auxdev)
 
 static const struct auxiliary_device_id sof_probes_client_id_table[] = {
 	{ .name = "snd_sof.hda-probes", },
+	{ .name = "snd_sof.acp-probes", },
 	{},
 };
 MODULE_DEVICE_TABLE(auxiliary, sof_probes_client_id_table);

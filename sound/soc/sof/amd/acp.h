@@ -140,6 +140,7 @@ struct acp_dsp_stream {
 	int active;
 	unsigned int reg_offset;
 	size_t posn_offset;
+	struct snd_compr_stream *cstream;
 };
 
 /* Common device data struct for ACP devices */
@@ -156,6 +157,7 @@ struct acp_dev_data {
 	struct acp_dsp_stream stream_buf[ACP_MAX_STREAM];
 	struct acp_dsp_stream *dtrace_stream;
 	struct pci_dev *smn_dev;
+	struct acp_dsp_stream *probe_stream;
 };
 
 void memcpy_to_scratch(struct snd_sof_dev *sdev, u32 offset, unsigned int *src, size_t bytes);
@@ -235,4 +237,18 @@ static inline const struct sof_amd_acp_desc *get_chip_info(struct snd_sof_pdata 
 
 	return desc->chip_info;
 }
+//#if IS_ENABLED(CONFIG_SND_SOC_SOF_ACP_PROBES)
+#if 1
+int acp_probes_register(struct snd_sof_dev *sdev);
+void acp_probes_unregister(struct snd_sof_dev *sdev);
+#else
+static int acp_probes_register(struct snd_sof_dev *sdev)
+{
+	return 0;
+}
+
+static void acp_probes_unregister(struct snd_sof_dev *sdev)
+{
+}
+#endif /* CONFIG_SND_SOC_SOF_ACP_PROBES */
 #endif

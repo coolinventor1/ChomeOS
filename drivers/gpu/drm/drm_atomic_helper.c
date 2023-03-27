@@ -902,12 +902,16 @@ drm_atomic_helper_check_planes(struct drm_device *dev,
 		if (!funcs || !funcs->atomic_check)
 			continue;
 
+		/*pr_err("%s %d: Before mtk_drm_plane_atomic_check(), planes[%d].new_state->visible=%d\n",
+			__func__, __LINE__, i, state->planes[i].new_state->visible);*/
 		ret = funcs->atomic_check(plane, state);
 		if (ret) {
 			DRM_DEBUG_ATOMIC("[PLANE:%d:%s] atomic driver check failed\n",
 					 plane->base.id, plane->name);
 			return ret;
 		}
+		/*pr_err("%s %d: After mtk_drm_plane_atomic_check(), planes[%d].new_state->visible=%d\n",
+			__func__, __LINE__, i, state->planes[i].new_state->visible);*/
 	}
 
 	for_each_new_crtc_in_state(state, crtc, new_crtc_state, i) {
@@ -1783,6 +1787,9 @@ void drm_atomic_helper_async_commit(struct drm_device *dev,
 		struct drm_framebuffer *new_fb = plane_state->fb;
 		struct drm_framebuffer *old_fb = plane->state->fb;
 
+		/*pr_err("%s %d: planes[%d]: old_state->visible=%d, new_state->visible=%d\n",
+			__func__, __LINE__, i, plane->state->visible, plane_state->visible);*/
+
 		funcs = plane->helper_private;
 		funcs->atomic_async_update(plane, state);
 
@@ -1829,6 +1836,8 @@ int drm_atomic_helper_commit(struct drm_device *dev,
 			     bool nonblock)
 {
 	int ret;
+
+	//pr_err("%s %d: state->async_update=%d, nonblock=%d\n", __func__, __LINE__, state->async_update, nonblock);
 
 	if (state->async_update) {
 		ret = drm_atomic_helper_prepare_planes(dev, state);

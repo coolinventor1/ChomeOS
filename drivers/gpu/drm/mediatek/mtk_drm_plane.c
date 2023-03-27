@@ -176,7 +176,9 @@ static void mtk_plane_update_new_state(struct drm_plane_state *new_state,
 		       (dma_addr_t)cpp * (x_offset_in_blocks + 1);
 	}
 
-	mtk_plane_state->pending.enable = true;
+	pr_err("[jason][%s %d]addr: 0x%x, plane_state->pending.enable = true, new_state->visible=%d\n", __func__, __LINE__, addr, new_state->visible);
+
+	mtk_plane_state->pending.enable = new_state->visible;
 	mtk_plane_state->pending.pitch = pitch;
 	mtk_plane_state->pending.hdr_pitch = hdr_pitch;
 	mtk_plane_state->pending.format = format;
@@ -189,6 +191,8 @@ static void mtk_plane_update_new_state(struct drm_plane_state *new_state,
 	mtk_plane_state->pending.height = drm_rect_height(&new_state->dst);
 	mtk_plane_state->pending.rotation = new_state->rotation;
 	mtk_plane_state->pending.color_encoding = new_state->color_encoding;
+
+	wmb(); /* Make sure the above parameter is set before update */
 }
 
 static void mtk_plane_atomic_async_update(struct drm_plane *plane,
@@ -197,6 +201,8 @@ static void mtk_plane_atomic_async_update(struct drm_plane *plane,
 	struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state,
 									   plane);
 	struct mtk_plane_state *new_plane_state = to_mtk_plane_state(plane->state);
+	struct drm_gem_object *gem, *gem_new;
+	struct mtk_drm_gem_obj *mtk_gem, *mtk_gem_new;
 
 	plane->state->crtc_x = new_state->crtc_x;
 	plane->state->crtc_y = new_state->crtc_y;
@@ -206,10 +212,38 @@ static void mtk_plane_atomic_async_update(struct drm_plane *plane,
 	plane->state->src_y = new_state->src_y;
 	plane->state->src_h = new_state->src_h;
 	plane->state->src_w = new_state->src_w;
-	swap(plane->state->fb, new_state->fb);
 
 	mtk_plane_update_new_state(new_state, new_plane_state);
-	wmb(); /* Make sure the above parameters are set before update */
+
+	gem = plane->state->fb->obj[0];
+	mtk_gem = to_mtk_gem_obj(gem);
+	gem_new = new_state->fb->obj[0];
+	mtk_gem_new = to_mtk_gem_obj(gem_new);
+	if (mtk_gem_new->dma_addr !=  mtk_gem->dma_addr)
+		pr_err("[jason][%s %d] fb changed !!!!!!!!!!!!!!!!!!!!!\n", __func__, __LINE__);
+
+	if (new_plane_state->pending.dma_buf) {
+		pr_err("[jason][%s %d]dma_buf_put addr=0x%x\n", __func__, __LINE__, mtk_gem->dma_addr);
+		dma_buf_put(new_plane_state->pending.dma_buf);
+		new_plane_state->pending.dma_buf = NULL;
+	}
+
+	if (gem && gem->dma_buf) {
+		pr_err("[jason][%s %d]get_dma_buf addr=0x%x\n", __func__, __LINE__, mtk_gem->dma_addr);
+		get_dma_buf(gem->dma_buf);
+		new_plane_state->pending.dma_buf = gem->dma_buf;
+	}
+
+	pr_err("[jason][%s %d]before swap (new_state->fb addr=0x%x, state->fb addr=0x%x)\n", __func__, __LINE__, mtk_gem_new->dma_addr, mtk_gem->dma_addr);
+
+	swap(plane->state->fb, new_state->fb);
+
+	gem = plane->state->fb->obj[0];
+	mtk_gem = to_mtk_gem_obj(gem);
+	gem_new = new_state->fb->obj[0];
+	mtk_gem_new = to_mtk_gem_obj(gem_new);
+	pr_err("[jason][%s %d]after swap (new_state->fb addr=0x%x, state->fb addr=0x%x)\n", __func__, __LINE__, mtk_gem_new->dma_addr, mtk_gem->dma_addr);
+
 	new_plane_state->pending.async_dirty = true;
 	mtk_drm_crtc_async_update(new_state->crtc, plane, state);
 }
@@ -259,11 +293,21 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 static void mtk_plane_atomic_disable(struct drm_plane *plane,
 				     struct drm_atomic_state *state)
 {
-	struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state,
-									   plane);
-	struct mtk_plane_state *mtk_plane_state = to_mtk_plane_state(new_state);
+	struct drm_plane_state *old_state, *new_state;
+	struct mtk_plane_state *mtk_plane_state;
+
+	if (state) {
+		old_state = drm_atomic_get_old_plane_state(state, plane);
+		new_state = drm_atomic_get_new_plane_state(state, plane);
+		mtk_plane_state = to_mtk_plane_state(new_state);
+		pr_err("[jason][%s %d]new_state->visible=%d, old_state->visible=%d\n", __func__, __LINE__, new_state->visible, old_state->visible);
+	} else {
+		old_state = plane->state;
+		mtk_plane_state = to_mtk_plane_state(old_state);
+		pr_err("[jason][%s %d]old_state->visible=%d\n", __func__, __LINE__, old_state->visible);
+	}
+
 	mtk_plane_state->pending.enable = false;
-	wmb(); /* Make sure the above parameter is set before update */
 	mtk_plane_state->pending.dirty = true;
 }
 
@@ -283,7 +327,6 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	}
 
 	mtk_plane_update_new_state(new_state, mtk_plane_state);
-	wmb(); /* Make sure the above parameters are set before update */
 	mtk_plane_state->pending.dirty = true;
 }
 

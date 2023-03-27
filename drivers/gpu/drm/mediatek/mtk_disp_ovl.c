@@ -418,6 +418,7 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	overlay_pitch.pitch = pitch;
 
 	if (!pending->enable) {
+		pr_err("[%s :%d] pkt:%p idx=%d  mtk_ovl_layer_off addr=0x%x\n", __func__, __LINE__, cmdq_pkt, idx, addr);
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
 		return;
 	}
@@ -465,6 +466,7 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 	}
 
 	mtk_ovl_set_bit_depth(dev, idx, fmt, cmdq_pkt);
+	pr_err("[%s :%d] pkt:%p idx=%d mtk_ovl_layer_on addr=0x%x\n", __func__, __LINE__, cmdq_pkt, idx, addr);
 	mtk_ovl_layer_on(dev, idx, cmdq_pkt);
 }
 

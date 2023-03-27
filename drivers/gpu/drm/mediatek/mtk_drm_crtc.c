@@ -300,8 +300,12 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	struct mtk_crtc_state *state;
 	unsigned int i;
 
-	if (data->sta < 0)
+	if (data->sta < 0) {
+		pr_err("[%s :%d] pkt:%p sta=%d\n", __func__, __LINE__, data->pkt, data->sta);
 		return;
+	}
+
+	pr_err("[%s :%d] pkt:%p sta=%d\n", __func__, __LINE__, data->pkt, data->sta);
 
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
@@ -408,23 +412,19 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc, struct drm_atomic
 
 	/* Initially configure all planes */
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
-		struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state = to_mtk_plane_state(plane->state);
 		struct mtk_ddp_comp *comp;
 		unsigned int local_layer;
 
-		/* should not enable layer before crtc enabled */
-		if (drm_atomic_helper_check_plane_state(plane->state, crtc_state,
-							DRM_PLANE_HELPER_NO_SCALING,
-							DRM_PLANE_HELPER_NO_SCALING,
-							true, false))
-			plane_state->pending.enable = false;
-
+		//plane_state->pending.enable = false;
 		comp = mtk_drm_ddp_comp_for_plane(crtc, plane, &local_layer);
-		if (comp)
+		if (comp) {
+			pr_err("[jason][%s %d] plane_state->base=0x%x, mtk_crtc->planes[%d].enable=%d, plane->state.visible=%d\n",
+				__func__, __LINE__, plane_state->base, i, plane_state->pending.enable, plane->state->visible);
 			mtk_ddp_comp_layer_config(comp, local_layer,
 						  plane_state, NULL);
+		}
 	}
 
 	return 0;
@@ -510,10 +510,14 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 			comp = mtk_drm_ddp_comp_for_plane(crtc, plane,
 							  &local_layer);
 
-			if (comp)
+			if (comp) {
+				pr_err("[jason][%s %d] plane_state->base=0x%x, pending_planes[%d].enable=%d\n",
+					__func__, __LINE__, plane_state->base, i, plane_state->pending.enable);
 				mtk_ddp_comp_layer_config(comp, local_layer,
 							  plane_state,
 							  cmdq_handle);
+			}
+
 			if (!cmdq_handle)
 				plane_state->pending.config = false;
 		}
@@ -535,10 +539,13 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 			comp = mtk_drm_ddp_comp_for_plane(crtc, plane,
 							  &local_layer);
 
-			if (comp)
+			if (comp) {
+				pr_err("[jason][%s %d] plane_state->base=0x%x, pending_async_planes[%d].enable=%d\n",
+					__func__, __LINE__, plane_state->base, i, plane_state->pending.enable);
 				mtk_ddp_comp_layer_config(comp, local_layer,
 							  plane_state,
 							  cmdq_handle);
+			}
 			if (!cmdq_handle)
 				plane_state->pending.async_config = false;
 		}
@@ -558,6 +565,8 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
 	unsigned int pending_planes = 0, pending_async_planes = 0;
 	int i;
+
+	pr_err("[%s :%d] pkt:%p, needs_vblank=%d\n", __func__, __LINE__, cmdq_handle, needs_vblank);
 
 	mutex_lock(&mtk_crtc->hw_lock);
 	mtk_crtc->config_updating = true;
@@ -685,7 +694,7 @@ static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 	int ret;
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	pr_err("%s %d\n", __func__, crtc->base.id);
 
 	ret = pm_runtime_resume_and_get(comp->dev);
 	if (ret < 0)
@@ -712,6 +721,9 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
 	if (!mtk_crtc->enabled)
 		return;
+
+	/* For updating drm_plane state */
+	//drm_atomic_helper_disable_planes_on_crtc(drm_atomic_get_old_crtc_state(state, crtc), false);
 
 	/* Set all pending plane state to disabled */
 	for (i = 0; i < mtk_crtc->layer_nr; i++) {
@@ -743,6 +755,15 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
 			      ret);
 
 	mtk_crtc->enabled = false;
+
+	/* jason debug print */
+	for (i = 0; i < mtk_crtc->layer_nr; i++) {
+		struct drm_plane *plane = &mtk_crtc->planes[i];
+		struct mtk_plane_state *plane_state;
+
+		plane_state = to_mtk_plane_state(plane->state);
+		pr_err("[jason][%s %d] plane->state=0x%x, mtk_crtc->planes[%d].enable=%d\n", __func__, __LINE__, plane_state->base, i, plane_state->pending.enable);
+	}
 }
 
 static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,

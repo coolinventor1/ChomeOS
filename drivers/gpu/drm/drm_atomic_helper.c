@@ -894,20 +894,22 @@ drm_atomic_helper_check_planes(struct drm_device *dev,
 		WARN_ON(!drm_modeset_is_locked(&plane->mutex));
 
 		funcs = plane->helper_private;
-
 		drm_atomic_helper_plane_changed(state, old_plane_state, new_plane_state, plane);
-
 		drm_atomic_helper_check_plane_damage(state, new_plane_state);
 
 		if (!funcs || !funcs->atomic_check)
 			continue;
 
+		pr_err("%s %d: Before mtk_drm_plane_atomic_check(), planes[%d].new_state->visible=%d\n",
+			__func__, __LINE__, i, state->planes[i].new_state->visible);
 		ret = funcs->atomic_check(plane, state);
 		if (ret) {
 			DRM_DEBUG_ATOMIC("[PLANE:%d:%s] atomic driver check failed\n",
 					 plane->base.id, plane->name);
 			return ret;
 		}
+		pr_err("%s %d: After mtk_drm_plane_atomic_check(), planes[%d].new_state->visible=%d\n",
+			__func__, __LINE__, i, state->planes[i].new_state->visible);
 	}
 
 	for_each_new_crtc_in_state(state, crtc, new_crtc_state, i) {
@@ -1367,8 +1369,13 @@ void drm_atomic_helper_commit_modeset_enables(struct drm_device *dev,
 		funcs = crtc->helper_private;
 
 		if (new_crtc_state->enable) {
-			DRM_DEBUG_ATOMIC("enabling [CRTC:%d:%s]\n",
-					 crtc->base.id, crtc->name);
+			pr_err("%s %d: enabling [CRTC:%d:%s]\n",
+				__func__, __LINE__, crtc->base.id, crtc->name);
+
+			if (old_state && old_state->planes[0].ptr)
+				pr_err("%s %d: Before atomic_enable old_state->planes[0].new_state.visible=%d \n",__func__, __LINE__, old_state->planes[0].new_state->visible);
+			if (old_state && old_state->planes[3].ptr)
+				pr_err("%s %d: Before atomic_enable old_state->planes[3].new_state.visible=%d \n",__func__, __LINE__, old_state->planes[3].new_state->visible);
 			if (funcs->atomic_enable)
 				funcs->atomic_enable(crtc, old_state);
 			else if (funcs->commit)
@@ -1591,6 +1598,8 @@ void drm_atomic_helper_commit_tail(struct drm_atomic_state *old_state)
 
 	drm_atomic_helper_commit_planes(dev, old_state, 0);
 
+	pr_err("%s %d: drm_atomic_helper_commit_planes(0)\n", __func__, __LINE__);
+
 	drm_atomic_helper_commit_modeset_enables(dev, old_state);
 
 	drm_atomic_helper_fake_vblank(old_state);
@@ -1670,6 +1679,11 @@ static void commit_tail(struct drm_atomic_state *old_state)
 	for_each_new_crtc_in_state(old_state, crtc, new_crtc_state, i)
 		if (new_crtc_state->self_refresh_active)
 			new_self_refresh_mask |= BIT(i);
+
+	if (old_state && old_state->planes[0].ptr)
+		pr_err("%s %d: old_state->planes[0].new_state.visible=%d \n",__func__, __LINE__, old_state->planes[0].new_state->visible);
+	if (old_state && old_state->planes[3].ptr)
+		pr_err("%s %d: old_state->planes[3].new_state.visible=%d \n",__func__, __LINE__, old_state->planes[3].new_state->visible);
 
 	if (funcs && funcs->atomic_commit_tail)
 		funcs->atomic_commit_tail(old_state);
@@ -1783,6 +1797,9 @@ void drm_atomic_helper_async_commit(struct drm_device *dev,
 		struct drm_framebuffer *new_fb = plane_state->fb;
 		struct drm_framebuffer *old_fb = plane->state->fb;
 
+		pr_err("%s %d: planes[%d]: old_state->visible=%d, new_state->visible=%d\n",
+			__func__, __LINE__, i, plane->state->visible, plane_state->visible);
+
 		funcs = plane->helper_private;
 		funcs->atomic_async_update(plane, state);
 
@@ -1830,6 +1847,8 @@ int drm_atomic_helper_commit(struct drm_device *dev,
 {
 	int ret;
 
+	pr_err("%s %d: state->async_update=%d, nonblock=%d\n", __func__, __LINE__, state->async_update, nonblock);
+
 	if (state->async_update) {
 		ret = drm_atomic_helper_prepare_planes(dev, state);
 		if (ret)
@@ -1862,7 +1881,6 @@ int drm_atomic_helper_commit(struct drm_device *dev,
 	 * when the hw goes bonghits. Which means we can commit the new state on
 	 * the software side now.
 	 */
-
 	ret = drm_atomic_helper_swap_state(state, true);
 	if (ret)
 		goto err;
@@ -2442,6 +2460,8 @@ fail:
 		if (funcs->cleanup_fb)
 			funcs->cleanup_fb(plane, new_plane_state);
 	}
+
+	pr_err("%s %d: return=%d\n", __func__, __LINE__, ret);
 
 	return ret;
 }

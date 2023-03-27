@@ -179,7 +179,9 @@ static void mtk_plane_update_new_state(struct drm_plane_state *new_state,
 		       fb->format->cpp[0] * (x_offset_in_blocks + 1);
 	}
 
-	mtk_plane_state->pending.enable = true;
+	pr_err("[jason][%s %d]addr: 0x%x, plane_state->pending.enable = true, new_state->visible=%d\n", __func__, __LINE__, addr, new_state->visible);
+
+	mtk_plane_state->pending.enable = true; //new_state->visible;
 	mtk_plane_state->pending.pitch = pitch;
 	mtk_plane_state->pending.hdr_pitch = hdr_pitch;
 	mtk_plane_state->pending.format = format;
@@ -247,8 +249,7 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 	if (ret)
 		return ret;
 
-	crtc_state = drm_atomic_get_crtc_state(state,
-					       new_plane_state->crtc);
+	crtc_state = drm_atomic_get_crtc_state(state, new_plane_state->crtc);
 	if (IS_ERR(crtc_state))
 		return PTR_ERR(crtc_state);
 
@@ -262,11 +263,13 @@ static int mtk_plane_atomic_check(struct drm_plane *plane,
 static void mtk_plane_atomic_disable(struct drm_plane *plane,
 				     struct drm_atomic_state *state)
 {
-	struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state,
-									   plane);
+	struct drm_plane_state *new_state = drm_atomic_get_new_plane_state(state, plane);
 	struct mtk_plane_state *mtk_plane_state = to_mtk_plane_state(new_state);
+
+	pr_err("[jason][%s %d]plane_state->base=%p, new_state->visible=%d\n", __func__, __LINE__, &mtk_plane_state->base, new_state->visible);
+
 	mtk_plane_state->pending.enable = false;
-	wmb(); /* Make sure the above parameter is set before update */
+	wmb(); /* Make sure the above parameter are set before update */
 	mtk_plane_state->pending.dirty = true;
 }
 

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb93d47_b42fa89e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-03-27T04:40:47Z",
+      "side": 1,
+      "message": "Add UPSTREAM clock patch CL:4372541 ~ CL:4372557, CL:4372658 ~ CL:4372676\n\nReplace CL:4150233 ~ CL:4150246, CL:4150827 ~ CL:4150831 (FROMLIST v3)\nwith CL:4372677 ~ CL:4372695 (FROMLIST v6)\n\nRemove CL:4259233 and CL:4321590.\n\nAdd CL:4372696 for v6 clock serie.",
+      "revId": "a4513e04af2c02ce2e5c77d3a72521d84067fb6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

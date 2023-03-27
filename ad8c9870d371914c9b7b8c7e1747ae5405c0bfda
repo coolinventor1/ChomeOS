@@ -51,6 +51,24 @@
       "parentUuid": "2025fcc1_bb99f26e",
       "revId": "ad8c9870d371914c9b7b8c7e1747ae5405c0bfda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88dc21eb_0c519bfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277279
+      },
+      "writtenOn": "2023-03-27T06:15:56Z",
+      "side": 1,
+      "message": "CL has been ported to kernel 5.4 and 6.1 as well. thanks.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4372440\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4372439",
+      "parentUuid": "0943d69f_e142b1ec",
+      "revId": "ad8c9870d371914c9b7b8c7e1747ae5405c0bfda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

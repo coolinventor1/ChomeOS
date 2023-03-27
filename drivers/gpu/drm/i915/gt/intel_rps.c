@@ -672,8 +672,8 @@ static void rps_set_power(struct intel_rps *rps, int new_power)
 	if (new_power == rps->power.mode)
 		return;
 
-	threshold_up = 95;
-	threshold_down = 85;
+	threshold_up = 70;
+	threshold_down = 50;
 
 	/* Note the units here are not exactly 1us, but 1280ns. */
 	switch (new_power) {

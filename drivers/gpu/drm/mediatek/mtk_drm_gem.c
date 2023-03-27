@@ -87,9 +87,8 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	if (alloc_kmap)
 		mtk_gem->kvaddr = mtk_gem->cookie;
 
-	DRM_DEBUG_DRIVER("cookie = %p dma_addr = %pad size = %zu\n",
-			 mtk_gem->cookie, &mtk_gem->dma_addr,
-			 size);
+	dev_err(priv->dma_dev, "[jason][%s %d]: cookie = %p, dma_addr = 0x%x, size = %zu, alloc_kmap = %d\n",
+		__func__, __LINE__, mtk_gem->cookie, mtk_gem->dma_addr, size, alloc_kmap);
 
 	return mtk_gem;
 
@@ -109,6 +108,9 @@ void mtk_drm_gem_free_object(struct drm_gem_object *obj)
 	else
 		dma_free_attrs(priv->dma_dev, obj->size, mtk_gem->cookie,
 			       mtk_gem->dma_addr, mtk_gem->dma_attrs);
+
+	dev_err(priv->dma_dev, "[jason][%s %d]: cookie = %p, dma_addr = 0x%x, size = %zu\n",
+		__func__, __LINE__, mtk_gem->cookie, mtk_gem->dma_addr, obj->size);
 
 	/* release file pointer to gem object. */
 	drm_gem_object_release(obj);

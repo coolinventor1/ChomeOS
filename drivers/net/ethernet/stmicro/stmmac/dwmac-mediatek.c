@@ -465,6 +465,16 @@ static void mt8195_fix_mac_speed(void *priv, unsigned int speed)
 	}
 }
 
+static const struct mediatek_dwmac_variant mt8188_gmac_variant = {
+               .dwmac_set_phy_interface = mt2712_set_interface,
+               .dwmac_set_delay = mt2712_set_delay,
+               .clk_list = mt2712_dwmac_clk_l,
+               .num_clks = ARRAY_SIZE(mt2712_dwmac_clk_l),
+               .dma_bit_mask = 33,
+               .rx_delay_max = 17600,
+               .tx_delay_max = 17600,
+};
+
 static const struct mediatek_dwmac_variant mt8195_gmac_variant = {
 	.dwmac_set_phy_interface = mt8195_set_interface,
 	.dwmac_set_delay = mt8195_set_delay,
@@ -654,6 +664,8 @@ static int mediatek_dwmac_probe(struct platform_device *pdev)
 	struct stmmac_resources stmmac_res;
 	int ret;
 
+	dev_err(&pdev->dev, "probe\n");
+
 	priv_plat = devm_kzalloc(&pdev->dev, sizeof(*priv_plat), GFP_KERNEL);
 	if (!priv_plat)
 		return -ENOMEM;
@@ -718,6 +730,8 @@ static int mediatek_dwmac_remove(struct platform_device *pdev)
 static const struct of_device_id mediatek_dwmac_match[] = {
 	{ .compatible = "mediatek,mt2712-gmac",
 	  .data = &mt2712_gmac_variant },
+	{ .compatible = "mediatek,mt8188-gmac",
+	.data = &mt8188_gmac_variant },
 	{ .compatible = "mediatek,mt8195-gmac",
 	  .data = &mt8195_gmac_variant },
 	{ }

@@ -319,6 +319,27 @@
 	};
 };
 
+&eth {
+        //phy-mode = "rgmii-rxid";
+        //phy-handle = <&eth_phy0>;
+        //mediatek,tx-delay-ps = <1530>;
+        snps,reset-gpio = <&pio 147 0>;
+        //snps,reset-delays-us = <0 10000 10000>;
+        //pinctrl-names = "default", "sleep";
+        //pinctrl-0 = <&eth_default>;
+        //pinctrl-1 = <&eth_sleep>;
+        status = "okay";
+
+        mdio {
+                compatible = "snps,dwmac-mdio";
+                #address-cells = <1>;
+                #size-cells = <0>;
+                eth_phy0: eth-phy@1 {
+                        compatible = "ethernet-phy-id001c.c916";
+                        reg = <0x1>;
+                };
+        };
+};
 
 &gpu {
 	supply-names = "mali","mali_sram";

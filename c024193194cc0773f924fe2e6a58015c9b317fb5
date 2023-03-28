@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d8a906_0172f444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2023-03-28T14:40:02Z",
+      "side": 1,
+      "message": "Note that ovl adaptor will need to be updated.",
+      "revId": "c024193194cc0773f924fe2e6a58015c9b317fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

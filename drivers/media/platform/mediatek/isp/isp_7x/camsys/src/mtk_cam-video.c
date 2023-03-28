@@ -1285,6 +1285,12 @@ int mtk_cam_video_register(struct mtk_cam_video_device *video,
 		case MTKCAM_SUBDEV_CAMSV_4:
 #ifdef ISP7_1
 		case MTKCAM_SUBDEV_CAMSV_5:
+#ifdef FULL_CAM_SUBDEV
+		case MTKCAM_SUBDEV_CAMSV_8:
+		case MTKCAM_SUBDEV_CAMSV_9:
+		case MTKCAM_SUBDEV_CAMSV_12:
+		case MTKCAM_SUBDEV_CAMSV_13:
+#endif
 #endif
 			q->dev = find_larb(&cam->larb, 13);
 			break;

@@ -33,6 +33,24 @@
       "message": "Hi Johnson, could you help cherry pick crrev/c/4374693 which moves the scp path to upstream preferred path.",
       "revId": "1732dfd89a7b4c1f014cb6665d2bb3518ddf8303",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e094983_0f5e7561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-28T12:52:54Z",
+      "side": 1,
+      "message": "Note that this depends on CL:4376180. I\u0027ll do this after the dependency gets merged.",
+      "parentUuid": "550eaa40_32033d3a",
+      "revId": "1732dfd89a7b4c1f014cb6665d2bb3518ddf8303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

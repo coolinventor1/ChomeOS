@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7703e2a6_bb964853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2023-03-28T05:42:19Z",
+      "side": 1,
+      "message": "Pls update the patch header/description that disable SWATS for for ES1 only.",
+      "revId": "c1e107c8636c3b85f0af9317282acef28f637bac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

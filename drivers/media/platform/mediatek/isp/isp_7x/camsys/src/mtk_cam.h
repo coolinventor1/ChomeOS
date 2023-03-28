@@ -241,6 +241,13 @@ enum mtk_cam_request_state {
 	NR_OF_MTK_CAM_REQ_STATE,
 };
 
+enum mtk_cam_pixel_mode {
+	PXL_MOD_1 = 0,
+	PXL_MOD_2,
+	PXL_MOD_4,
+	PXL_MOD_8,
+};
+
 /**
  * mtk_cam_frame_sync: the frame sync state of one request
  *
@@ -572,6 +579,16 @@ mtk_cam_s_data_get_res(struct mtk_cam_request_stream_data *s_data)
 		return NULL;
 
 	return &s_data->req->raw_pipe_data[s_data->pipe_id].res;
+}
+
+static inline int
+mtk_cam_s_data_get_res_feature(struct mtk_cam_request_stream_data *s_data)
+{
+	if (s_data == NULL)
+		return 0;
+	if (!is_raw_subdev(s_data->pipe_id))
+		return 0;
+	return s_data->req->raw_pipe_data[s_data->pipe_id].res.raw_res.feature;
 }
 
 static inline int

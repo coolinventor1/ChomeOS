@@ -246,6 +246,25 @@ static inline bool mtk_camsv_is_sv_pipe(int pipe_id)
 		(pipe_id < MTKCAM_SUBDEV_CAMSV_END);
 }
 
+static inline bool mtk_camsv_is_yuv_format(unsigned int fmt)
+{
+	bool ret = false;
+
+	switch (fmt) {
+	case V4L2_PIX_FMT_YUYV:
+	case V4L2_PIX_FMT_YVYU:
+	case V4L2_PIX_FMT_UYVY:
+	case V4L2_PIX_FMT_VYUY:
+		ret = true;
+		break;
+	default:
+		ret = false;
+		break;
+	}
+
+	return ret;
+}
+
 struct mtk_larb;
 int mtk_camsv_setup_dependencies(struct mtk_camsv *sv, struct mtk_larb *larb);
 int mtk_camsv_register_entities(

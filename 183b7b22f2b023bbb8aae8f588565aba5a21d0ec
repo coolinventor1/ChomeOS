@@ -16,6 +16,23 @@
       "message": "Remove CL:4154041, CL:4223656 ~ CL:4223662 and CL:4227365\nand add CL:4374225 ~ CL:4374236, CL:4376837, CL:4376838 and CL:4376839\n\nBackport mt8195 vdosys0/vdosys1 DRM patch and mt8188 vdosys0 DRM patch.",
       "revId": "183b7b22f2b023bbb8aae8f588565aba5a21d0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "defdcadc_49db9d5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353577
+      },
+      "writtenOn": "2023-03-28T09:39:17Z",
+      "side": 1,
+      "message": "Hi Johnson, can you help to cherry pick https://crrev.com/c/4374681 ?",
+      "revId": "183b7b22f2b023bbb8aae8f588565aba5a21d0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

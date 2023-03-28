@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55eab23_2ddecec5",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-03-28T08:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec42da6a_9a5330d5",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 57
+      },
+      "revId": "8249b1fada4e6b29b9ba741d95e872da3a733adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c798498e_b2d32bfd",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-28T06:29:42Z",
       "side": 1,
       "message": "extra blank line",
+      "revId": "8249b1fada4e6b29b9ba741d95e872da3a733adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba5b4948_cae92454",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-03-28T08:27:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c798498e_b2d32bfd",
       "revId": "8249b1fada4e6b29b9ba741d95e872da3a733adf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "680aab9a_0a1922cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445297
+      },
+      "writtenOn": "2023-03-28T07:30:02Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this affect `NL80211_IFTYPE_P2P_GO`, too?\nFor all intents and purposes, GO seems to be just a negotiated AP.",
+      "revId": "48e6ae3ac70cf6fc5b6ae2f623d1d9cf70fc89d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

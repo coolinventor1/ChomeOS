@@ -16,6 +16,23 @@
       "message": "Add CL:4374681 to disable duplicated bias-pull-up",
       "revId": "1732dfd89a7b4c1f014cb6665d2bb3518ddf8303",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "550eaa40_32033d3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549872
+      },
+      "writtenOn": "2023-03-28T12:42:21Z",
+      "side": 1,
+      "message": "Hi Johnson, could you help cherry pick crrev/c/4374693 which moves the scp path to upstream preferred path.",
+      "revId": "1732dfd89a7b4c1f014cb6665d2bb3518ddf8303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

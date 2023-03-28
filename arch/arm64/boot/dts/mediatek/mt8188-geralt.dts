@@ -879,7 +879,6 @@
 	dptx_pin: dptx-default-pins {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO46__FUNC_I0_DP_TX_HPD>;
-			bias-pull-up;
 		};
 	};
 
@@ -893,7 +892,6 @@
 	edp_pins_default: edp-default-pins {
 		pins-cmd-dat {
 			pinmux = <PINMUX_GPIO17__FUNC_I0_EDP_TX_HPD>;
-			bias-pull-up;
 		};
 	};
 
@@ -922,7 +920,6 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO56__FUNC_B1_SDA0>,
 				 <PINMUX_GPIO55__FUNC_B1_SCL0>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -930,7 +927,6 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO58__FUNC_B1_SDA1>,
 				 <PINMUX_GPIO57__FUNC_B1_SCL1>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -938,7 +934,6 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO60__FUNC_B1_SDA2>,
 				 <PINMUX_GPIO59__FUNC_B1_SCL2>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -946,7 +941,6 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO62__FUNC_B1_SDA3>,
 				 <PINMUX_GPIO61__FUNC_B1_SCL3>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -954,7 +948,6 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO64__FUNC_B1_SDA4>,
 				 <PINMUX_GPIO63__FUNC_B1_SCL4>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -962,7 +955,6 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO66__FUNC_B1_SDA5>,
 				 <PINMUX_GPIO65__FUNC_B1_SCL5>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -970,7 +962,6 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO68__FUNC_B1_SDA6>,
 				 <PINMUX_GPIO67__FUNC_B1_SCL6>;
-			bias-pull-up = <MTK_PULL_SET_RSEL_011>;
 		};
 	};
 
@@ -1056,7 +1047,6 @@
 		pins-irq {
 			pinmux = <PINMUX_GPIO108__FUNC_B_GPIO108>;
 			input-enable;
-			bias-pull-up;
 		};
 	};
 
@@ -1096,7 +1086,6 @@
 			pinmux = <PINMUX_GPIO47__FUNC_I1_WAKEN>,
 				 <PINMUX_GPIO48__FUNC_O_PERSTN>,
 				 <PINMUX_GPIO49__FUNC_B1_CLKREQN>;
-			bias-pull-up;
 		};
 	};
 

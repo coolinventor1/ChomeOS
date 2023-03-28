@@ -24,6 +24,12 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 
+enum APU_SMC_REVISER_CTRL {
+	REVISER_CTRL_INIT = 0,
+	REVISER_CTRL_BACKUP,
+	REVISER_CTRL_RESTORE,
+};
+
 /* for IPI IRQ affinity tuning*/
 static struct cpumask perf_cpus, normal_cpus;
 
@@ -74,8 +80,14 @@ static void apu_setup_reviser(struct mtk_apu *apu, int boundary, int ns, int dom
 {
 	struct device *dev = apu->dev;
 	unsigned long flags;
+	int ret;
 
 	if (apu->platdata->flags & F_SECURE_BOOT) {
+		/*
+		 * john todo: integrate
+		 * MTK_APUSYS_KERNEL_OP_APUSYS_RV_SETUP_REVISER into
+		 * MTK_APUSYS_KERNEL_OP_APUSYS_RV_CTRL_REVISER smc call
+		 */
 		apusys_rv_smc_call(dev,
 			MTK_APUSYS_KERNEL_OP_APUSYS_RV_SETUP_REVISER, 0);
 	} else {
@@ -147,6 +159,14 @@ static void apu_setup_reviser(struct mtk_apu *apu, int boundary, int ns, int dom
 				ioread32(apu->apu_sctrl_reviser + UP_CORE0_MVABASE1));
 		}
 	}
+
+	/* init reviser setting */
+	ret = apusys_rv_smc_call(dev,
+				 MTK_APUSYS_KERNEL_OP_APUSYS_RV_CTRL_REVISER,
+				 REVISER_CTRL_INIT);
+	if (ret)
+		dev_err(dev, "%s: reviser init failed, ret=%d\n",
+			__func__, ret);
 }
 
 // // Karl: temporarily comment
@@ -300,39 +320,55 @@ static int mt8188_rproc_stop(struct mtk_apu *apu)
 
 static int mt8188_apu_power_on(struct mtk_apu *apu)
 {
+	struct device *dev = apu->dev;
 	int ret;
 
-	ret = pm_runtime_get_sync(apu->dev);
+	ret = pm_runtime_get_sync(dev);
 	if (ret < 0) {
-		dev_info(apu->dev,
+		dev_info(dev,
 			 "%s: call to get_sync(dev) failed, ret=%d\n",
 			 __func__, ret);
 		return ret;
 	}
 
+	/* restore reviser setting */
+	ret = apusys_rv_smc_call(dev,
+				 MTK_APUSYS_KERNEL_OP_APUSYS_RV_CTRL_REVISER,
+				 REVISER_CTRL_RESTORE);
+	if (ret)
+		dev_err(dev, "%s: reviser restore failed, ret=%d\n",
+			__func__, ret);
 	return 0;
 }
 
 static int mt8188_apu_power_off(struct mtk_apu *apu)
 {
+	struct device *dev = apu->dev;
 	int ret, timeout;
 
-	ret = pm_runtime_put_sync(apu->dev);
+	/* backup reviser setting */
+	ret = apusys_rv_smc_call(dev,
+				 MTK_APUSYS_KERNEL_OP_APUSYS_RV_CTRL_REVISER,
+				 REVISER_CTRL_BACKUP);
+	if (ret)
+		dev_err(dev, "%s: reviser backup failed, ret=%d\n",
+			__func__, ret);
+
+	ret = pm_runtime_put_sync(dev);
 	if (ret) {
-		dev_info(apu->dev,
-			 "%s: call to put_sync(dev) failed, ret=%d\n",
+		dev_info(dev, "%s: call to put_sync(dev) failed, ret=%d\n",
 			 __func__, ret);
 		goto error_genpd;
 	}
 
 	/* polling APU TOP rpm state till suspended */
-	dev_info(apu->dev, "start polling power off\n");
+	dev_info(dev, "start polling power off\n");
 	timeout = 500;
 	/* TODO: Eric: Need add apu power work func */
 	while (apu->top_genpd && timeout-- > 0)
 		msleep(20);
 	if (timeout <= 0) {
-		dev_info(apu->dev, "%s: polling power off timeout!!\n",
+		dev_info(dev, "%s: polling power off timeout!!\n",
 			 __func__);
 		apu_ipi_unlock(apu);
 		WARN_ON(0);
@@ -340,12 +376,12 @@ static int mt8188_apu_power_off(struct mtk_apu *apu)
 		goto error_genpd;
 	}
 
-	dev_info(apu->dev, "polling power done\n");
+	dev_info(dev, "polling power done\n");
 
 	return 0;
 
 error_genpd:
-	pm_runtime_get_sync(apu->dev);
+	pm_runtime_get_sync(dev);
 
 	return ret;
 }

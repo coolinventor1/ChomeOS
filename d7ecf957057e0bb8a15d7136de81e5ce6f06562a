@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "516a84bc_241e1fad",
+        "filename": "drivers/media/platform/camx/cam_icp/cam_icp_context.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-28T07:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f24b14a_b6b8447d",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 17
+      },
+      "revId": "d7ecf957057e0bb8a15d7136de81e5ce6f06562a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11874087_a6ac5d6e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "613ef953_79d1ca15",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-28T07:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11874087_a6ac5d6e",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 12
+      },
+      "revId": "d7ecf957057e0bb8a15d7136de81e5ce6f06562a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00c9c25f_cb559b39",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-24T01:44:28Z",
       "side": 1,
       "message": "Should these two put the buffer?",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 3
+      },
+      "revId": "d7ecf957057e0bb8a15d7136de81e5ce6f06562a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f9df9d_1ea6c421",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_packet_util.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-03-28T07:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00c9c25f_cb559b39",
       "range": {
         "startLine": 240,
         "startChar": 0,

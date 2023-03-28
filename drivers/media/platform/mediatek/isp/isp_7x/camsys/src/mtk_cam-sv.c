@@ -52,9 +52,7 @@
 
 #define MTK_CAMSV_STOP_HW_TIMEOUT			(33 * USEC_PER_MSEC)
 
-
 static const struct of_device_id mtk_camsv_of_ids[] = {
-
 	{.compatible = "mediatek,camsv",},
 	{}
 };
@@ -184,6 +182,8 @@ static int mtk_camsv_sd_subscribe_event(struct v4l2_subdev *subdev,
 	case V4L2_EVENT_FRAME_SYNC:
 		return v4l2_event_subscribe(fh, sub, 0, NULL);
 	case V4L2_EVENT_REQUEST_DRAINED:
+		return v4l2_event_subscribe(fh, sub, 0, NULL);
+	case V4L2_EVENT_EOS:
 		return v4l2_event_subscribe(fh, sub, 0, NULL);
 	default:
 		return -EINVAL;
@@ -1229,7 +1229,9 @@ int mtk_cam_sv_dmao_config(
 	int raw_imgo_stride)
 {
 	int ret = 0;
-#ifndef ISP7_1
+#ifdef ISP7_1
+    union CAMSV_FMT_SEL fmt;
+#else //MT8195
 	unsigned int stride;
 #endif
 
@@ -1261,6 +1263,36 @@ int mtk_cam_sv_dmao_config(
 	CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CROP, 0);
 
 #ifdef ISP7_1
+	/* imgo stride */
+	fmt.Raw = cfg_in_param->fmt;
+	dev_info(sub_dev->dev, "fmt.Raw: 0x%x, pixel_mode: %d\n", fmt.Raw, cfg_in_param->pixel_mode);
+	if (fmt.Bits.TG1_FMT == SV_TG_FMT_YUV422) {
+		switch (cfg_in_param->pixel_mode) {
+		case PXL_MOD_1:
+			CAMSV_WRITE_BITS(sub_dev->base + REG_CAMSV_IMGO_BASIC,
+			CAMSV_IMGO_BASIC, BUS_SIZE_EN, 1);
+			CAMSV_WRITE_BITS(sub_dev->base + REG_CAMSV_IMGO_BASIC,
+			CAMSV_IMGO_BASIC, BUS_SIZE, 1);
+			break;
+		case PXL_MOD_2:
+			CAMSV_WRITE_BITS(sub_dev->base + REG_CAMSV_IMGO_BASIC,
+			CAMSV_IMGO_BASIC, BUS_SIZE_EN, 1);
+			CAMSV_WRITE_BITS(sub_dev->base + REG_CAMSV_IMGO_BASIC,
+			CAMSV_IMGO_BASIC, BUS_SIZE, 1);
+			break;
+		case PXL_MOD_4:
+			CAMSV_WRITE_BITS(sub_dev->base + REG_CAMSV_IMGO_BASIC,
+			CAMSV_IMGO_BASIC, BUS_SIZE_EN, 1);
+			CAMSV_WRITE_BITS(sub_dev->base + REG_CAMSV_IMGO_BASIC,
+			CAMSV_IMGO_BASIC, BUS_SIZE, 7);
+			break;
+		default:
+			dev_dbg(sub_dev->dev, "unknown pixel mode(%d)", cfg_in_param->pixel_mode);
+			ret = -1;
+			return ret;
+		}
+	}
+
 	/* imgo con */
 	if (sub_dev->id >= 0 && sub_dev->id < 10) {
 		CAMSV_WRITE_REG(sub_dev->base + REG_CAMSV_IMGO_CON0, 0x10000300);
@@ -1566,7 +1598,6 @@ int mtk_cam_sv_is_vf_on(struct mtk_camsv_device *dev)
 	else
 		return 0;
 }
-
 
 int mtk_cam_sv_enquehwbuf(
 	struct mtk_camsv_device *dev,
@@ -1957,7 +1988,10 @@ int mtk_cam_sv_dev_config(
 	cfg_in_param.in_crop.p.x = 0;
 	cfg_in_param.in_crop.p.y = 0;
 #ifdef ISP7_1 //TODO: why?
-	cfg_in_param.in_crop.s.w = img_fmt->fmt.pix_mp.width;
+	cfg_in_param.in_crop.s.w =
+		(mtk_camsv_is_yuv_format(img_fmt->fmt.pix_mp.pixelformat)) ?
+		ALIGN(img_fmt->fmt.pix_mp.width, 4) * 2 :
+		ALIGN(img_fmt->fmt.pix_mp.width, 4);
 	cfg_in_param.in_crop.s.h = img_fmt->fmt.pix_mp.height;
 #else
 	cfg_in_param.in_crop.s.w = ALIGN(img_fmt->fmt.pix_mp.width, 4);

@@ -2871,9 +2871,9 @@ static int mtk_cam_req_update(struct mtk_cam_device *cam,
 	struct mtk_cam_video_device *node;
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_request_stream_data *req_stream_data, *req_stream_data_mstream;
-	struct mtk_cam_req_raw_pipe_data *raw_pipe_data;
 	int i, ctx_cnt;
 	int raw_feature;
+	int res_feature;
 	int ret;
 
 	dev_info(cam->dev, "update request:%s\n", req->req.debug_str);
@@ -2982,9 +2982,10 @@ static int mtk_cam_req_update(struct mtk_cam_device *cam,
 
 		ctx = &cam->ctxs[i];
 		req_stream_data = mtk_cam_req_get_s_data(req, ctx->stream_id, 0);
-		raw_pipe_data = mtk_cam_s_data_get_raw_pipe_data(req_stream_data);
-
-		if (mtk_cam_feature_is_time_shared(raw_pipe_data->res.raw_res.feature))
+		if (!req_stream_data)
+			continue;
+		res_feature = mtk_cam_s_data_get_res_feature(req_stream_data);
+		if (mtk_cam_feature_is_time_shared(res_feature))
 			check_timeshared_buffer(cam, ctx, req);
 
 		if (mtk_cam_feature_is_mstream(req_stream_data->feature.raw_feature) ||
@@ -3262,6 +3263,11 @@ void mtk_cam_dev_req_try_queue(struct mtk_cam_device *cam)
 			s_data->frame_seq_no = atomic_inc_return(&ctx->enqueued_frame_seq_no);
 			mtk_cam_req_update_seq(ctx, req,
 					       ++(ctx->enqueued_request_cnt));
+			if (is_camsv_subdev(i)) {
+				stream_ctx = mtk_cam_find_ctx(cam,
+					&cam->sv.pipelines[i -
+					MTKCAM_SUBDEV_CAMSV_START].subdev.entity);
+			}
 			if (is_raw_subdev(i) && ctx->sensor) {
 				previous_feature = ctx->pipe->feature_pending;
 
@@ -3331,10 +3337,34 @@ void mtk_cam_dev_req_try_queue(struct mtk_cam_device *cam)
 						 "%s:req(%s): undefined s_data_1, raw_feature(%lld)\n",
 						 __func__, req->req.debug_str,
 						 ctx->pipe->feature_pending);
-			} else if (is_camsv_subdev(i)) {
-				stream_ctx = mtk_cam_find_ctx(cam,
-					&cam->sv.pipelines[i -
-					MTKCAM_SUBDEV_CAMSV_START].subdev.entity);
+			} else if (is_camsv_subdev(i) && stream_ctx &&
+				i == stream_ctx->stream_id) {
+				if (!(req->ctx_link_update & (1 << i)))
+					s_data->sensor = stream_ctx->sensor;
+
+				spin_lock_irqsave(&req->req.lock, flags);
+				list_for_each_entry(obj, &req->req.objects, list) {
+					if (vb2_request_object_is_buffer(obj))
+						continue;
+					hdl = (struct v4l2_ctrl_handler *)obj->priv;
+					if (stream_ctx->sensor && hdl ==
+						stream_ctx->sensor->ctrl_handler)
+						sensor_hdl_obj = obj;
+				}
+				spin_unlock_irqrestore(&req->req.lock, flags);
+
+				if (s_data->sensor && s_data->sensor->ctrl_handler &&
+					sensor_hdl_obj) {
+					s_data->sensor_hdl_obj = sensor_hdl_obj;
+					dev_dbg(cam->dev,
+						"%s:%s:ctx(%d): find sensor(%s) hdl\n",
+						__func__, req->req.debug_str, i,
+						s_data->sensor->name);
+					s_data->flags |=
+						MTK_CAM_REQ_S_DATA_FLAG_SENSOR_HDL_EN;
+				}
+			} else if (is_camsv_subdev(i) && stream_ctx &&
+				i != stream_ctx->stream_id) {
 				/* copy s_data content for mstream case */
 				if (mtk_cam_is_mstream(stream_ctx)) {
 					req->p_data[i].s_data_num = 2;
@@ -4225,6 +4255,10 @@ static void isp_tx_frame_worker(struct work_struct *work)
 		mtk_cam_s_data_sv_dev_config(req_stream_data);
 
 	/* handle stagger 1,2,3 exposure */
+	if (s_raw_pipe_data == NULL) {
+		dev_info(cam->dev, "error: %s: s_raw_pipe_data = NULL\n", __func__);
+		return;
+	}
 	if (mtk_cam_feature_is_stagger(s_raw_pipe_data->res.raw_res.feature))
 		check_stagger_buffer(cam, ctx, req);
 
@@ -5723,6 +5757,7 @@ int mtk_cam_call_seninf_set_pixelmode(struct mtk_cam_ctx *ctx,
 
 	return ret;
 }
+
 int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node)
 {
 	struct mtk_cam_device *cam = ctx->cam;
@@ -5767,6 +5802,12 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *
 			case MTKCAM_SUBDEV_CAMSV_4:
 #ifdef ISP7_1
 			case MTKCAM_SUBDEV_CAMSV_5:
+#ifdef FULL_CAM_SUBDEV
+			case MTKCAM_SUBDEV_CAMSV_8:
+			case MTKCAM_SUBDEV_CAMSV_9:
+			case MTKCAM_SUBDEV_CAMSV_12:
+			case MTKCAM_SUBDEV_CAMSV_13:
+#endif
 #endif
 				mem_dev = find_larb(&cam->larb, 13);
 				break;
@@ -5795,6 +5836,7 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *
 				break;
 			}
 		}
+
 		if (ctx->pipe->dynamic_exposure_num_max > 1 ||
 		    mtk_cam_feature_is_switchable_hdr(feature_active))
 			ret = mtk_cam_img_working_buf_pool_init(ctx,
@@ -5818,24 +5860,6 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *
 		}
 		raw_dev = dev_get_drvdata(dev);
 
-		/* Stagger */
-		if (mtk_cam_feature_is_stagger(feature_first_req))
-			stagger_enable(raw_dev);
-		/* Sub sample */
-		if (mtk_cam_feature_is_subsample(feature_active))
-			subsample_enable(raw_dev);
-		/* Twin */
-		if (ctx->pipe->res_config.raw_num_used != 1) {
-			struct mtk_raw_device *raw_dev_sub =
-				get_sub_raw_dev(cam, ctx->pipe);
-			initialize(raw_dev_sub, 1);
-			if (ctx->pipe->res_config.raw_num_used == 3) {
-				struct mtk_raw_device *raw_dev_sub2 =
-					get_sub2_raw_dev(cam, ctx->pipe);
-				initialize(raw_dev_sub2, 1);
-			}
-		}
-	}
 
 		/* stagger mode - use sv to output data to DRAM - online mode */
 		if (mtk_cam_feature_is_stagger(feature_active)) {
@@ -5966,6 +5990,7 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *
 			mtk_cam_seninf_set_camtg(ctx->seninf, PAD_SRC_RAW0,
 						 PipeIDtoTGIDX(raw_dev->id));
 		}
+	}
 
 	if (!mtk_cam_feature_is_m2m(feature_active)) {
 		for (i = 0 ; i < ctx->used_sv_num ; i++) {

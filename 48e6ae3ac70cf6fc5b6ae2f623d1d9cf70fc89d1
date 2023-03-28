@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t this affect `NL80211_IFTYPE_P2P_GO`, too?\nFor all intents and purposes, GO seems to be just a negotiated AP.",
       "revId": "48e6ae3ac70cf6fc5b6ae2f623d1d9cf70fc89d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce5f574_648fee6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2023-03-28T07:33:19Z",
+      "side": 1,
+      "message": "Not effect.\nNL80211_IFTYPE_AP and NL80211_IFTYPE_P2P_GO are two different type.\nThey do not effect each other.\n\nenum nl80211_iftype {\n\tNL80211_IFTYPE_UNSPECIFIED,\n\tNL80211_IFTYPE_ADHOC,\n\tNL80211_IFTYPE_STATION,\n\tNL80211_IFTYPE_AP,\n\tNL80211_IFTYPE_AP_VLAN,\n\tNL80211_IFTYPE_WDS,\n\tNL80211_IFTYPE_MONITOR,\n\tNL80211_IFTYPE_MESH_POINT,\n\tNL80211_IFTYPE_P2P_CLIENT,\n\tNL80211_IFTYPE_P2P_GO,\n\tNL80211_IFTYPE_P2P_DEVICE,\n\tNL80211_IFTYPE_OCB,\n\tNL80211_IFTYPE_NAN,\n\n\t/* keep last */\n\tNUM_NL80211_IFTYPES,\n\tNL80211_IFTYPE_MAX \u003d NUM_NL80211_IFTYPES - 1\n};",
+      "parentUuid": "680aab9a_0a1922cf",
+      "revId": "48e6ae3ac70cf6fc5b6ae2f623d1d9cf70fc89d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

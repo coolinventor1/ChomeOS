@@ -33,6 +33,23 @@
       "message": "FROMGIT: doesn\u0027t apply to this series of patches because the code is not upstream. The tag needs to be CHROMIUM:.",
       "revId": "4f5845fe2a4ecf8f26931dc2cf699f028374279c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83938d82_0927ff7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-28T15:01:41Z",
+      "side": 1,
+      "message": "The CQ failure is unrelated, but caused by the lack of HW testing of other patches, which caused the branch to be broken. If we take the remaining HW test away there would be none left.",
+      "revId": "4f5845fe2a4ecf8f26931dc2cf699f028374279c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

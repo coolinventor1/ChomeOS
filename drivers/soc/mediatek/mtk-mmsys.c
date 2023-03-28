@@ -89,6 +89,16 @@ static const struct mtk_mmsys_driver_data mt8188_vdosys1_driver_data = {
 	.num_resets = 96,
 };
 
+static const struct mtk_mmsys_driver_data mt8188_vppsys0_driver_data = {
+	.clk_driver = "clk-mt8188-vpp0",
+	.is_vppsys = true,
+};
+
+static const struct mtk_mmsys_driver_data mt8188_vppsys1_driver_data = {
+	.clk_driver = "clk-mt8188-vpp1",
+	.is_vppsys = true,
+};
+
 static const struct mtk_mmsys_driver_data mt8192_mmsys_driver_data = {
 	.clk_driver = "clk-mt8192-mm",
 	.routes = mmsys_mt8192_routing_table,
@@ -343,6 +353,9 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	if (IS_ERR(clks))
 		return PTR_ERR(clks);
 
+	if (mmsys->data->is_vppsys)
+		goto out_probe_done;
+
 	drm = platform_device_register_data(&pdev->dev, "mediatek-drm",
 					    PLATFORM_DEVID_AUTO, NULL, 0);
 	if (IS_ERR(drm)) {
@@ -350,6 +363,7 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 		return PTR_ERR(drm);
 	}
 
+out_probe_done:
 	return 0;
 }
 
@@ -393,6 +407,14 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 	{
 		.compatible = "mediatek,mt8188-vdosys1",
 		.data = &mt8188_vdosys1_driver_data,
+	},
+	{
+		.compatible = "mediatek,mt8188-vppsys0",
+		.data = &mt8188_vppsys0_driver_data,
+	},
+	{
+		.compatible = "mediatek,mt8188-vppsys1",
+		.data = &mt8188_vppsys1_driver_data,
 	},
 	{
 		.compatible = "mediatek,mt8192-mmsys",

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bebbdde_e93efd3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-29T09:42:58Z",
+      "side": 1,
+      "message": "Add CL:4379961 to rotate panel to landscape mode",
+      "revId": "68690040e02417e6de99cfd74ba1ca80e7831224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

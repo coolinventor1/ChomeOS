@@ -56,6 +56,8 @@ static int apu_top_power_on(struct generic_pm_domain *genpd)
 	pr_info("[APU_PM][%s][%d] ++\n", __func__, __LINE__);
 #endif
 
+	__pm_stay_awake(apusys->ws);
+
 	if (apusys->vsram_supply) {
 		ret = regulator_enable(apusys->vsram_supply);
 		if (ret)
@@ -140,6 +142,8 @@ static int apu_top_power_off(struct generic_pm_domain *genpd)
 		if (tmp)
 			ret = tmp;
 	}
+
+	__pm_relax(apusys->ws);
 
 #if LOCAL_DEBUG
 	pr_info("[APU_PM][%s][%d] --\n", __func__, __LINE__);
@@ -287,6 +291,7 @@ static int apu_pm_probe(struct platform_device *pdev)
 	apusys->data = data;
 	apusys->pd_data.domains = apusys->domains;
 	apusys->pd_data.num_domains = data->num_domains;
+	apusys->ws = wakeup_source_register(NULL, "apuspm");
 
 	apusys->vsram_supply = devm_regulator_get_optional(dev, "vsram");
 	if (IS_ERR(apusys->vsram_supply)) {
@@ -350,6 +355,7 @@ static int apu_pm_remove(struct platform_device *pdev)
 
 	of_genpd_del_provider(pdev->dev.of_node);
 	apu_domain_cleanup(apusys);
+	wakeup_source_unregister(apusys->ws);
 
 	return 0;
 }

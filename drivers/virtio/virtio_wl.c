@@ -884,32 +884,95 @@ static int encode_vfd_ids_foreign(struct virtwl_vfd **vfds,
 }
 #endif
 
-static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
-					       u32 len, int *vfd_fds)
-{
-	struct virtwl_vfd *vfd = filp->private_data;
-	struct virtwl_info *vi = vfd->vi;
-	struct fd vfd_files[VIRTWL_SEND_MAX_ALLOCS] = { { 0 } };
-	struct virtwl_vfd *vfds[VIRTWL_SEND_MAX_ALLOCS] = { 0 };
+struct send_work {
+	struct work_struct work;
+	struct virtwl_info *vi;
+	struct fd vfd_files[VIRTWL_SEND_MAX_ALLOCS];
+	struct virtwl_vfd *vfds[VIRTWL_SEND_MAX_ALLOCS];
 #ifdef SEND_VIRTGPU_RESOURCES
-	struct dma_buf *virtgpu_dma_bufs[VIRTWL_SEND_MAX_ALLOCS] = { 0 };
-	struct dma_fence *virtgpu_dma_fence[VIRTWL_SEND_MAX_ALLOCS] = { 0 };
-	bool foreign_id = false;
+	struct dma_buf *virtgpu_dma_bufs[VIRTWL_SEND_MAX_ALLOCS];
+	struct dma_fence *virtgpu_dma_fence[VIRTWL_SEND_MAX_ALLOCS];
 #endif
-	size_t vfd_count = 0;
-	size_t vfd_ids_size;
 	size_t ctrl_send_size;
 	struct virtio_wl_ctrl_vfd_send *ctrl_send;
-	u8 *vfd_ids;
-	u8 *out_buffer;
+	struct completion finish_completion;
+	bool vmalloced;
+	bool nonblock;
+};
+
+
+void send_work_fn(struct work_struct * work)
+{
+	struct send_work* swork = container_of(work, struct send_work, work);
 	struct completion finish_completion;
 	struct scatterlist out_sg;
 	struct scatterlist in_sg;
 	struct sg_table sgt;
 	struct vm_struct *area;
-	bool vmalloced;
+	int i;
+	int ret;
+
+	init_completion(&finish_completion);
+	if (!swork->vmalloced) {
+		sg_init_one(&out_sg, swork->ctrl_send, swork->ctrl_send_size);
+		sg_init_one(&in_sg, swork->ctrl_send,
+		    sizeof(struct virtio_wl_ctrl_hdr));
+		ret = vq_queue_out(swork->vi, &out_sg, &in_sg, &finish_completion,
+		    swork->nonblock);
+	} else {
+		area = find_vm_area(swork->ctrl_send);
+		ret = sg_alloc_table_from_pages(&sgt, area->pages,
+		    area->nr_pages, 0, swork->ctrl_send_size, GFP_KERNEL);
+		if (ret)
+			goto free_ctrl_send;
+
+		sg_init_table(&in_sg, 1);
+		sg_set_page(&in_sg, area->pages[0],
+		    sizeof(struct virtio_wl_ctrl_hdr), 0);
+
+		ret = vq_queue_out(swork->vi, sgt.sgl, &in_sg, &finish_completion,
+		    swork->nonblock);
+	}
+	if (ret)
+		goto free_sgt;
+
+	wait_for_completion(&finish_completion);
+
+free_sgt:
+	if (swork->vmalloced)
+		sg_free_table(&sgt);
+free_ctrl_send:
+	kvfree(swork->ctrl_send);
+	for (i = 0; i < VIRTWL_SEND_MAX_ALLOCS; i++) {
+		if (swork->vfd_files[i].file)
+			fdput(swork->vfd_files[i]);
+#ifdef SEND_VIRTGPU_RESOURCES
+		if (swork->virtgpu_dma_bufs[i])
+			dma_buf_put(swork->virtgpu_dma_bufs[i]);
+		if (swork->virtgpu_dma_fence[i])
+			dma_fence_put(swork->virtgpu_dma_fence[i]);
+#endif
+	}
+	kfree(swork);
+	return;
+}
+
+static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
+					       u32 len, int *vfd_fds)
+{
+	struct virtwl_vfd *vfd = filp->private_data;
+#ifdef SEND_VIRTGPU_RESOURCES
+	bool foreign_id = false;
+#endif
+	size_t vfd_count = 0;
+	size_t vfd_ids_size;
+	u8 *vfd_ids;
+	u8 *out_buffer;
 	int ret;
 	int i;
+	struct send_work*  work = kzalloc(sizeof(*work), GFP_KERNEL);
+
+	work->vi = vfd->vi;
 
 	if (vfd_fds) {
 		for (i = 0; i < VIRTWL_SEND_MAX_ALLOCS; i++) {
@@ -929,22 +992,22 @@ static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
 			}
 
 			if (vfd_file.file->f_op == &virtwl_vfd_fops) {
-				vfd_files[i] = vfd_file;
-				vfds[i] = vfd_file.file->private_data;
+				work->vfd_files[i] = vfd_file;
+				work->vfds[i] = vfd_file.file->private_data;
 				handled = true;
 			}
 
 			if (!handled) {
 				fence = sync_file_get_fence(vfd_fds[i]);
 				if (fence && is_local_fence(fence)) {
-					vfd_files[i] = vfd_file;
-					vfds[i] = to_virtwl_fence(fence)->vfd;
+					work->vfd_files[i] = vfd_file;
+					work->vfds[i] = to_virtwl_fence(fence)->vfd;
 					handled = true;
 				}
 			}
 
 			if (handled) {
-				if (vfds[i] && vfds[i]->id) {
+				if (work->vfds[i] && work->vfds[i]->id) {
 					vfd_count++;
 					continue;
 				}
@@ -959,9 +1022,9 @@ static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
 
 			handled = true;
 			if (!IS_ERR(dma_buf))
-				virtgpu_dma_bufs[i] = dma_buf;
-			else if (fence && vi->use_send_vfd_v2)
-				virtgpu_dma_fence[i] = fence;
+				work->virtgpu_dma_bufs[i] = dma_buf;
+			else if (fence && work->vi->use_send_vfd_v2)
+				work->virtgpu_dma_fence[i] = fence;
 			else
 				handled = false;
 
@@ -988,102 +1051,80 @@ static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
 	vfd_ids_size = vfd_count * sizeof(__le32);
 #ifdef SEND_VIRTGPU_RESOURCES
 	if (foreign_id) {
-		vfd_ids_size = vfd_count * (vi->use_send_vfd_v2
+		vfd_ids_size = vfd_count * (work->vi->use_send_vfd_v2
 			? sizeof(struct virtio_wl_ctrl_vfd_send_vfd_v2)
 			: sizeof(struct virtio_wl_ctrl_vfd_send_vfd));
 	}
 #endif
-	ctrl_send_size = sizeof(*ctrl_send) + vfd_ids_size + len;
-	vmalloced = false;
-	if (ctrl_send_size < PAGE_SIZE)
-		ctrl_send = kzalloc(ctrl_send_size, GFP_KERNEL);
+	work->ctrl_send_size = sizeof(*work->ctrl_send) + vfd_ids_size + len;
+	work->vmalloced = false;
+	if (work->ctrl_send_size < PAGE_SIZE)
+		work->ctrl_send = kmalloc(work->ctrl_send_size, GFP_KERNEL);
 	else {
-		vmalloced = true;
-		ctrl_send = vzalloc(ctrl_send_size);
+		work->vmalloced = true;
+		work->ctrl_send = vmalloc(work->ctrl_send_size);
 	}
-	if (!ctrl_send) {
+	if (!work->ctrl_send) {
 		ret = -ENOMEM;
 		goto put_files;
 	}
 
-	vfd_ids = (u8 *)ctrl_send + sizeof(*ctrl_send);
-	out_buffer = (u8 *)ctrl_send + ctrl_send_size - len;
+	vfd_ids = (u8 *)work->ctrl_send + sizeof(*work->ctrl_send);
+	out_buffer = (u8 *)work->ctrl_send + work->ctrl_send_size - len;
 
-	ctrl_send->hdr.type = VIRTIO_WL_CMD_VFD_SEND;
+	work->ctrl_send->hdr.type = VIRTIO_WL_CMD_VFD_SEND;
+	work->ctrl_send->hdr.flags = 0;
 #ifdef SEND_VIRTGPU_RESOURCES
 	if (foreign_id) {
 		struct virtio_wl_ctrl_vfd_send_vfd *v1 = NULL;
 		struct virtio_wl_ctrl_vfd_send_vfd_v2 *v2 = NULL;
 
-		if (vi->use_send_vfd_v2)
+		if (work->vi->use_send_vfd_v2)
 			v2 = (struct virtio_wl_ctrl_vfd_send_vfd_v2 *) vfd_ids;
 		else
 			v1 = (struct virtio_wl_ctrl_vfd_send_vfd *) vfd_ids;
 
-		ctrl_send->hdr.type = VIRTIO_WL_CMD_VFD_SEND_FOREIGN_ID;
-		ret = encode_vfd_ids_foreign(vfds,
-			virtgpu_dma_bufs, virtgpu_dma_fence, vfd_count,
+		work->ctrl_send->hdr.type = VIRTIO_WL_CMD_VFD_SEND_FOREIGN_ID;
+		ret = encode_vfd_ids_foreign(work->vfds,
+			work->virtgpu_dma_bufs, work->virtgpu_dma_fence, vfd_count,
 			v1, v2);
 	} else {
-		ret = encode_vfd_ids(vfds, vfd_count, (__le32 *)vfd_ids);
+		ret = encode_vfd_ids(work->vfds, vfd_count, (__le32 *)vfd_ids);
 	}
 #else
-	ret = encode_vfd_ids(vfds, vfd_count, (__le32 *)vfd_ids);
+	ret = encode_vfd_ids(work->vfds, vfd_count, (__le32 *)vfd_ids);
 #endif
 	if (ret)
 		goto free_ctrl_send;
-	ctrl_send->vfd_id = vfd->id;
-	ctrl_send->vfd_count = vfd_count;
+	work->ctrl_send->vfd_id = vfd->id;
+	work->ctrl_send->vfd_count = vfd_count;
 
 	if (copy_from_user(out_buffer, buffer, len)) {
 		ret = -EFAULT;
 		goto free_ctrl_send;
 	}
 
-	init_completion(&finish_completion);
-	if (!vmalloced) {
-		sg_init_one(&out_sg, ctrl_send, ctrl_send_size);
-		sg_init_one(&in_sg, ctrl_send,
-		    sizeof(struct virtio_wl_ctrl_hdr));
-		ret = vq_queue_out(vi, &out_sg, &in_sg, &finish_completion,
-		    filp->f_flags & O_NONBLOCK);
-	} else {
-		area = find_vm_area(ctrl_send);
-		ret = sg_alloc_table_from_pages(&sgt, area->pages,
-		    area->nr_pages, 0, ctrl_send_size, GFP_KERNEL);
-		if (ret)
-			goto free_ctrl_send;
+	work->nonblock = filp->f_flags & O_NONBLOCK;
 
-		sg_init_table(&in_sg, 1);
-		sg_set_page(&in_sg, area->pages[0],
-		    sizeof(struct virtio_wl_ctrl_hdr), 0);
+	INIT_WORK(&work->work, send_work_fn);
+	schedule_work(&work->work);
 
-		ret = vq_queue_out(vi, sgt.sgl, &in_sg, &finish_completion,
-		    filp->f_flags & O_NONBLOCK);
-	}
-	if (ret)
-		goto free_sgt;
+	return 0;
 
-	wait_for_completion(&finish_completion);
-
-	ret = virtwl_resp_err(ctrl_send->hdr.type);
-
-free_sgt:
-	if (vmalloced)
-		sg_free_table(&sgt);
 free_ctrl_send:
-	kvfree(ctrl_send);
+	kvfree(work->ctrl_send);
 put_files:
 	for (i = 0; i < VIRTWL_SEND_MAX_ALLOCS; i++) {
-		if (vfd_files[i].file)
-			fdput(vfd_files[i]);
+		if (work->vfd_files[i].file)
+			fdput(work->vfd_files[i]);
 #ifdef SEND_VIRTGPU_RESOURCES
-		if (virtgpu_dma_bufs[i])
-			dma_buf_put(virtgpu_dma_bufs[i]);
-		if (virtgpu_dma_fence[i])
-			dma_fence_put(virtgpu_dma_fence[i]);
+		if (work->virtgpu_dma_bufs[i])
+			dma_buf_put(work->virtgpu_dma_bufs[i]);
+		if (work->virtgpu_dma_fence[i])
+			dma_fence_put(work->virtgpu_dma_fence[i]);
 #endif
 	}
+	kfree(work);
 	return ret;
 }
 
@@ -1340,6 +1381,7 @@ free_ctrl_new:
 	kfree(ctrl_new);
 	return ERR_PTR(ret);
 }
+
 
 static long virtwl_ioctl_send(struct file *filp, void __user *ptr)
 {

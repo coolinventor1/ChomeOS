@@ -53,6 +53,7 @@ struct apusys {
 	struct regmap *fmem;
 	void __iomem *apu_mbox;
 	struct regulator *vsram_supply;
+	struct wakeup_source *ws;
 	const struct apu_pm_data *data;
 	struct genpd_onecell_data pd_data;
 	struct generic_pm_domain *domains[];

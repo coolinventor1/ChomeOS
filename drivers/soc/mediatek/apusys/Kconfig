@@ -26,7 +26,7 @@ config MTK_APUSYS_PM
 	  execution in low level driver.
 
 config MTK_APUSYS_DEBUG
-	bool "MediaTek APUSYS debug"
+	tristate "MediaTek APUSYS debug"
 	depends on MTK_APUSYS_SUPPORT && DEBUG_FS
 	help
 	  Enable debug facilities of APUSYS, including

@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/sound/ite,it68051.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: it68051 audio codec
+
+maintainers:
+  - Paweł Anikiel <pan@semihalf.com>
+
+properties:
+  compatible:
+    const: ite,it68051
+
+required:
+  - compatible
+
+examples:
+  - |
+    it68051: audio-codec {
+        compatible = "ite,it68051";
+    };

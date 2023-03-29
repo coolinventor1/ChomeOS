@@ -7,6 +7,7 @@
 #define __APUSYS_PM_H__
 
 #define APU_PD_DEFAULT_SLV		BIT(4)
+#define APU_PD_THERMAL_TIMER		BIT(5)
 #define APU_PD_CAPS(_pd, _x)		((_pd)->data->caps & (_x))
 
 /* apu_mbox spare register: mbox 4, spare 0..17 */
@@ -39,6 +40,7 @@ struct apu_top_domain {
 	u32 si21_ctrl_0;
 	u32 si22_ctrl_0;
 	u32 si24_ctrl_0;
+	u32 mbox_thermal_sync_temp;
 	const struct reg_sequence *rpc_sw_type;
 	int num_rpc_sw;
 };
@@ -49,11 +51,15 @@ struct apusys {
 	struct regmap *conn;
 	struct regmap *conn1;
 	struct regmap *vcore;
+	struct regmap *mbox;
 	struct regmap *rpc;
 	struct regmap *fmem;
-	void __iomem *apu_mbox;
+	struct regmap *apu_mbox;
 	struct regulator *vsram_supply;
 	struct wakeup_source *ws;
+	const char *tz_name;
+	struct work_struct thermal_work;
+	struct timer_list thermal_timer;
 	const struct apu_pm_data *data;
 	struct genpd_onecell_data pd_data;
 	struct generic_pm_domain *domains[];

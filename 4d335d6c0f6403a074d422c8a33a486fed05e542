@@ -16,6 +16,23 @@
       "message": "Hi Jian, Can you help to test this CL again and vote verified+1? Thanks.",
       "revId": "4d335d6c0f6403a074d422c8a33a486fed05e542",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85158a0a_e4769f15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-03-29T06:00:34Z",
+      "side": 1,
+      "message": "please merge after merge approval",
+      "revId": "4d335d6c0f6403a074d422c8a33a486fed05e542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "please reuse the Change-Id from 5.15, so we can link this cherry-pick.",
       "revId": "0415a6b7d2fc79d4064e7018c96920ccc2fdd133",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d1a8ed_fde29943",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-03-30T19:21:22Z",
+      "side": 1,
+      "message": "I’m open to exploring this further, but Gerrit shows an error if I update the Change-Id: “Error 409: wrong Change-Id footer”.\n\nScreenshot: https://screenshot.googleplex.com/BqezRzgeD2tKz7y\n\nI’d be interested if there’s examples of re-using Change-ID’s, but the Chromium Docs for CL footers only reference them as unique: https://www.chromium.org/developers/contributing-code/-bug-syntax/",
+      "parentUuid": "0c01d3c3_a409d3bc",
+      "revId": "0415a6b7d2fc79d4064e7018c96920ccc2fdd133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

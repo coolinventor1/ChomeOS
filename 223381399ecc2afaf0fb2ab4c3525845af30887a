@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12fedab_ddf49662",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2023-03-30T20:43:14Z",
+      "side": 1,
+      "message": "The upstream patch below changes the drm/drm_fb_helper.c file that gets called from nouveau/dispnv50/disp.c and in nouveau_drm.c\nSo the below patch also needs to be pulled in\n\ncommit d1d5101452ab04e5a3f010bdd200971d78956e5a\nAuthor: Thomas Zimmermann \u003ctzimmermann@suse.de\u003e\nDate:   Mon Jan 16 12:54:24 2023 +0100\n\n    drm/fb-helper: Set framebuffer for vga-switcheroo clients\n    \n    Set the framebuffer info for drivers that support VGA switcheroo. Only\n    affects the amdgpu and nouveau drivers, which use VGA switcheroo and\n    generic fbdev emulation. For other drivers, this does nothing.\n    \n    This fixes a potential regression in the console code. Both, amdgpu and\n    nouveau, invoked vga_switcheroo_client_fb_set() from their internal fbdev\n    code. But the call got lost when the drivers switched to the generic\n    emulation.\n    \n    Fixes: 087451f372bf (\"drm/amdgpu: use generic fb helpers instead of setting up AMD own\u0027s.\")\n    Fixes: 4a16dd9d18a0 (\"drm/nouveau/kms: switch to drm fbdev helpers\")",
+      "revId": "223381399ecc2afaf0fb2ab4c3525845af30887a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

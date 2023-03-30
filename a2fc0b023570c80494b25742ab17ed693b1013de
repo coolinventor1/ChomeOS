@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6464e337_cc35493b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-30T14:43:54Z",
+      "side": 1,
+      "message": "Do we have an upstream plan for cros_ec patches ? Downstream patches are again accumulating.",
+      "revId": "a2fc0b023570c80494b25742ab17ed693b1013de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

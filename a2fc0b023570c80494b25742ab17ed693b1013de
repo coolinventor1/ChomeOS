@@ -16,6 +16,24 @@
       "message": "Do we have an upstream plan for cros_ec patches ? Downstream patches are again accumulating.",
       "revId": "a2fc0b023570c80494b25742ab17ed693b1013de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1743dd46_212d1fe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-03-30T16:30:26Z",
+      "side": 1,
+      "message": "I dropped the ball on upstream the non-regular cros-ec sensors. I don\u0027t see traction to support RGB sensor in general.\nRegarding activity sensors, double tap has now been officially supported ( commit 835e699ef82a (\"iio: Add new event type gesture and use direction for single and double tap\"), since 6.1, it should be doable to up-streaming it.",
+      "parentUuid": "6464e337_cc35493b",
+      "revId": "a2fc0b023570c80494b25742ab17ed693b1013de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

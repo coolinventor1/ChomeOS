@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ce45ab_40e0eb65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-30T03:21:15Z",
+      "side": 1,
+      "message": "Add CL:4374693 to conform to SCP FW path change",
+      "revId": "5c88fecf49ca89d787c640c8cc143191ce785da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

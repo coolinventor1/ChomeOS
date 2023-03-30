@@ -16,6 +16,24 @@
       "message": "Sergey and Tomasz,\n\nDo you know who can help review?",
       "revId": "b369e246bc46873404d55ec6740626048fac42ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c24196_84c63563",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-03-30T03:03:05Z",
+      "side": 1,
+      "message": "It should be me. I\u0027ll do it today.",
+      "parentUuid": "8b2d97ec_645473c3",
+      "revId": "b369e246bc46873404d55ec6740626048fac42ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

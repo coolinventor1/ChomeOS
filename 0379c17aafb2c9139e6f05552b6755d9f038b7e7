@@ -16,6 +16,24 @@
       "message": "According Jun\u0027s comment that relates to the reg issue solution b/261373136 (https://buganizer.corp.google.com/issues/253099273#comment72), these two flags have been grouped as an ebuild flag. Grunt will be configured with this flag first and other slow scanning boards tbd.",
       "revId": "0379c17aafb2c9139e6f05552b6755d9f038b7e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76b58320_c5e6eda7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556272
+      },
+      "writtenOn": "2023-03-30T23:39:58Z",
+      "side": 1,
+      "message": "Also, revert of the `CONFIG_ATH_REG_DYNAMIC_USER_REG_HINTS ` flag for nipperkin (the existence of this flag discussed [here](https://buganizer.corp.google.com/issues/253099273#comment60)) is also scheduled ([link](https://b.corp.google.com/issues/261373136#comment59)).",
+      "parentUuid": "84a5acce_47c93bf8",
+      "revId": "0379c17aafb2c9139e6f05552b6755d9f038b7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

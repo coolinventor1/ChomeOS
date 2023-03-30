@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6c24ab_ad03e008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-30T10:21:09Z",
+      "side": 1,
+      "message": "Add CL:4383869 for panel AVEE ramp time delay",
+      "revId": "c3d39a4cb56f93efe0032dcdca0601f9efa7f3fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

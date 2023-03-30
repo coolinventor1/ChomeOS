@@ -22,6 +22,30 @@
       },
       "revId": "6901c48c8f8460f1b92b49a28989b89e11eadb59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d0839e_32dcd7c1",
+        "filename": "drivers/tty/serial/qcom_geni_serial.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-03-30T18:12:51Z",
+      "side": 1,
+      "message": "I wonder if that should be backported to stable kernels.",
+      "parentUuid": "4e42ea84_342dba02",
+      "range": {
+        "startLine": 937,
+        "startChar": 1,
+        "endLine": 937,
+        "endChar": 34
+      },
+      "revId": "6901c48c8f8460f1b92b49a28989b89e11eadb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

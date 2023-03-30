@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a5acce_47c93bf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556272
+      },
+      "writtenOn": "2023-03-30T23:29:45Z",
+      "side": 1,
+      "message": "According Jun\u0027s comment that relates to the reg issue solution b/261373136 (https://buganizer.corp.google.com/issues/253099273#comment72), these two flags have been grouped as an ebuild flag. Grunt will be configured with this flag first and other slow scanning boards tbd.",
+      "revId": "0379c17aafb2c9139e6f05552b6755d9f038b7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

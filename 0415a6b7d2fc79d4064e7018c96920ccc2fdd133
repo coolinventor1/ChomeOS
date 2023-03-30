@@ -34,6 +34,24 @@
       "parentUuid": "0c01d3c3_a409d3bc",
       "revId": "0415a6b7d2fc79d4064e7018c96920ccc2fdd133",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0d3076_4ed0656b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-03-30T20:20:04Z",
+      "side": 1,
+      "message": "I get this comment from Guenter before.\n\nExample:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3938901\n\nI usually do this in below steps for updating changeID.\n1\u003e git switch -c newbranch\n2\u003e git reset HEAD~5 // go to the first commit that needs to update\n3\u003e git stash\n4\u003e git commit --amend // copy and update the changeID.\n5\u003e For the remaining commits: download from gerrit and git commit --amend \n6\u003e repo upload .",
+      "parentUuid": "a2d1a8ed_fde29943",
+      "revId": "0415a6b7d2fc79d4064e7018c96920ccc2fdd133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

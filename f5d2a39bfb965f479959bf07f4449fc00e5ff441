@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd8e64e_f4741f98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-03-31T01:55:21Z",
+      "side": 1,
+      "message": "Add CL:4382930 to support SD card.",
+      "revId": "f5d2a39bfb965f479959bf07f4449fc00e5ff441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

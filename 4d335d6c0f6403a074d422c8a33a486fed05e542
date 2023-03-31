@@ -33,6 +33,24 @@
       "message": "please merge after merge approval",
       "revId": "4d335d6c0f6403a074d422c8a33a486fed05e542",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e0f7d4_b6c37a07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2023-03-31T08:50:01Z",
+      "side": 1,
+      "message": "approved in b/275446311 comment#14.",
+      "parentUuid": "85158a0a_e4769f15",
+      "revId": "4d335d6c0f6403a074d422c8a33a486fed05e542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

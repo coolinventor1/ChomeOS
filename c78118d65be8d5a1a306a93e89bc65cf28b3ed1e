@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559d963d_85eb46b0",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8183b_mali_kbase_runtime_pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-31T09:32:23Z",
+      "side": 1,
+      "message": "I know this will still work due to the new checks in the platform driver, but I think 0 would be clear to indicate that another driver (mtk-regulator-coupler in this case) does the reparenting?",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "c78118d65be8d5a1a306a93e89bc65cf28b3ed1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

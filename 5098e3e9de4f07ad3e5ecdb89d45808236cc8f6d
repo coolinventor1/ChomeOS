@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539871fa_58a64548",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-03-31T04:06:57Z",
+      "side": 1,
+      "message": "This chain of CL’s is backporting to 5.10 the LANDLOCK_ACCESS_FS_REFER feature that’s already been backported to 5.15.\n\nThree small (in terms of lines count \u003c 50) additional CL’s are needed to prevent merge-related errors.",
+      "revId": "5098e3e9de4f07ad3e5ecdb89d45808236cc8f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "I\u0027m the owner of this one so my CR+2 won\u0027t work. Need another +2.",
       "revId": "89eb6814bb740c38a0f72355816dea196689d00a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87563de_db803152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-03-31T10:34:06Z",
+      "side": 1,
+      "message": "Geralt kernel ToT also depends on CL:4248840 and CL:4357611.\nLet\u0027s rebase them to trunk and merge them anyway to avoid further issues.\n\nIf I override the uploader field I guess your CR+2 would become valid.",
+      "parentUuid": "c4c72f6c_1ccb3824",
+      "revId": "89eb6814bb740c38a0f72355816dea196689d00a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

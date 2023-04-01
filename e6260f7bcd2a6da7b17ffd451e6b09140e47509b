@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51bc2f4_3052264d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1537827
+      },
+      "writtenOn": "2023-04-01T17:24:44Z",
+      "side": 1,
+      "message": "Verified on Voxel/TGL platform",
+      "revId": "e6260f7bcd2a6da7b17ffd451e6b09140e47509b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

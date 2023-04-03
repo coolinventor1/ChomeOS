@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4707ff7b_8986aee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-04-03T19:41:31Z",
+      "side": 1,
+      "message": "resolutions by:mfaltesek\n\n\nkernel/cgroup/cgroup.c\n\nIncoming patch 1:\n9f90c00d9abe tj@kernel.org             2023-04-03  cgroup: Fix threadgroup_rwsem \u003c-\u003e cpus_read_lock() deadlock\n\nconflicts with unrelated patch:\ngCloud:~/src/chromiumos/src/third_party/kernel/v4.19$ g lom1 79a3efe6ed897\n79a3efe6ed89 hannes@cmpxchg.org        2019-12-12  UPSTREAM: psi: cgroup support\n\n\nunrelated changes, keep both as-is.",
+      "revId": "e5b8bec48e38cb10d9f6633b163ea90ded6f3d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

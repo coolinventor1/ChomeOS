@@ -35,6 +35,8 @@ struct cam_obj_buffer {
 	struct dma_buf_attachment	*dma_attach;
 	/** @dma_sgt: pointer to the sg_table object */
 	struct sg_table			*dma_sgt;
+	/** @release_work: Deferred buffer release */
+	struct work_struct	release_work;
 };
 
 struct cam_obj_entity;

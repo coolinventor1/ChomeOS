@@ -479,7 +479,7 @@ void lru_gen_exit_memcg(struct mem_cgroup *memcg);
 
 struct wss_bin {
 	unsigned long idle_age;
-	unsigned long nr_pages;
+	unsigned long nr_pages[ANON_AND_FILE];
 };
 
 struct wss {

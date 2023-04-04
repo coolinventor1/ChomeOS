@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7acbf1_a212759f",
+        "filename": "security/landlock/fs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1405027
+      },
+      "writtenOn": "2023-04-04T22:40:50Z",
+      "side": 1,
+      "message": "This uses the existing function in ptrace.c to make sure the task is from the same domain.",
+      "revId": "76c075bd24b9cd101237a1e9f767952106c12a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b655c281_b95ed66c",
+        "filename": "security/landlock/fs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1405027
+      },
+      "writtenOn": "2023-04-04T22:40:50Z",
+      "side": 1,
+      "message": "It was requested in the upstream thread that the file not exist when the process is not landlocked. This is the only way I know how to achieve that.",
+      "revId": "76c075bd24b9cd101237a1e9f767952106c12a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -155,7 +155,8 @@ struct virtio_balloon {
 	/* Working Set Size report */
 	spinlock_t wss_lock;
 	uint32_t wss_num_bins;
-	int staleness_idx;
+	__virtio64 refresh_threshold;
+	__virtio64 report_threshold;
 	unsigned long wss_timestamp;
 	struct virtio_balloon_wss *wss;
 };
@@ -169,19 +170,24 @@ static inline void reset_wss(struct virtio_balloon *vb)
 		vb->wss[i].tag = cpu_to_virtio16(vb->vdev, 0);
 		vb->wss[i].node_id = cpu_to_virtio16(vb->vdev, -1);
 		vb->wss[i].idle_age_ms = cpu_to_virtio64(vb->vdev, -1);
-		vb->wss[i].memory_size_bytes = cpu_to_virtio64(vb->vdev, -1);
+		vb->wss[i].memory_size_bytes[0] = cpu_to_virtio64(vb->vdev, -1);
+		vb->wss[i].memory_size_bytes[1] = cpu_to_virtio64(vb->vdev, -1);
 	}
 }
 
 // Must hold the wss_lock while calling this function.
 static inline void update_wss(struct virtio_balloon *vb, int idx,
-			       u64 idle_age, u64 bytes)
+			       u64 idle_age, u64 bytes_anon,
+			       u64 bytes_file)
 {
 	BUG_ON(idx >= 4);
 	vb->wss[idx].tag = cpu_to_virtio16(vb->vdev, 0);
 	vb->wss[idx].node_id = cpu_to_virtio16(vb->vdev, -1);
 	vb->wss[idx].idle_age_ms = cpu_to_virtio64(vb->vdev, idle_age);
-	vb->wss[idx].memory_size_bytes = cpu_to_virtio64(vb->vdev, bytes);
+	vb->wss[idx].memory_size_bytes[0] = cpu_to_virtio64(vb->vdev,
+	     bytes_anon);
+	vb->wss[idx].memory_size_bytes[1] = cpu_to_virtio64(vb->vdev,
+	     bytes_file);
 }
 
 static ssize_t vballoon_show(struct device *dev, struct device_attribute *attr,
@@ -211,22 +217,25 @@ int process_wss(struct virtio_balloon *vb, char *buf)
 
 	while ((cur = strsep(&buf, ",;\n"))) {
 		unsigned long age;
-		unsigned long bytes_nr;
+		unsigned long bytes_nr_file;
+		unsigned long bytes_nr_anon;
 
 		cur = skip_spaces(cur);
 		if (!*cur)
 			continue;
 
-		n = sscanf(cur, "%lu %lu", &age, &bytes_nr);
+		n = sscanf(cur, "%lu %lu %lu", &age, &bytes_nr_anon,
+		           &bytes_nr_file);
 		if (n < 2) {
 			err = -EINVAL;
 			printk(KERN_WARNING " Invalid write to sysfs.\n");
 			break;
 		}
 
-		printk(KERN_WARNING " hey idx: %d %lu %lu\n", idx, age, bytes_nr);
+		printk(KERN_WARNING " hey idx: %d %lu %lu %lu\n", idx, age,
+		       bytes_nr_anon, bytes_nr_file);
 		spin_lock(&vb->wss_lock);
-		update_wss(vb, idx, age, bytes_nr);
+		update_wss(vb, idx, age, bytes_nr_anon, bytes_nr_file);
 		spin_unlock(&vb->wss_lock);
 		idx += 1;
 	}
@@ -653,10 +662,10 @@ static void update_balloon_stats_func(struct work_struct *work)
 	stats_handle_request(vb);
 }
 
-static inline bool wss_report_is_init(struct virtio_balloon *vb)
+/*static inline bool wss_report_is_init(struct virtio_balloon *vb)
 {
 	return !((vb->wss_timestamp == 0 || vb->staleness_idx < 0));
-}
+}*/
 
 /*static bool wss_report_is_stale(struct virtio_balloon *vb)
 {
@@ -677,14 +686,17 @@ static inline bool wss_report_is_init(struct virtio_balloon *vb)
 }*/
 
 void balloon_driver_notify(void *wss_receiver, struct wss_bin *bins) {
-	u64 bytes_nr;
+	u64 bytes_nr_file, bytes_nr_anon;
 	struct virtio_balloon *vb = wss_receiver;
 	int idx = 0;
 	// Copy the data
 	for (; idx < vb->wss_num_bins; idx++) {
-		bytes_nr = bins[idx].nr_pages * PAGE_SIZE;
-		printk("BIN: %d idle_age %lu nr_bytes %llu \n", idx, jiffies_to_msecs(bins[idx].idle_age), bytes_nr);
-		update_wss(vb, idx, jiffies_to_msecs(bins[idx].idle_age), bytes_nr);
+		bytes_nr_anon = bins[idx].nr_pages[0] * PAGE_SIZE;
+		bytes_nr_file = bins[idx].nr_pages[1] * PAGE_SIZE;
+		printk("BIN: %d idle_age %lu nr_bytes_anon %llu nr_bytes_file \n", idx,
+		       jiffies_to_msecs(bins[idx].idle_age), bytes_nr_anon, bytes_nr_file);
+		update_wss(vb, idx, jiffies_to_msecs(bins[idx].idle_age), bytes_nr_anon,
+		           bytes_nr_file);
 	}
 	// queue up the reporting function.
 	if (can_send_wss_report(vb)) {
@@ -732,7 +744,7 @@ static void update_balloon_command_func(struct work_struct *work)
 					queue_work(system_freezable_wq,
 					&vb->update_balloon_wss_work);
 			}*/
-	} else if (tag == VIRTIO_BALLOON_WSS_INTERVALS) {
+	} else if (tag == VIRTIO_BALLOON_WSS_CONFIG) {
 		printk(KERN_WARNING "virtio-balloon: COMMAND for setting bin_intervals!");
 		spin_lock(&vb->wss_lock);
 		reset_wss(vb);
@@ -740,7 +752,9 @@ static void update_balloon_command_func(struct work_struct *work)
 			vb->wss[i].idle_age_ms =  *((__virtio64 *) (buf + offset));
 			offset += sizeof(__virtio64);
 		}
-		vb->staleness_idx = *((__virtio64 *) (buf + offset));
+		vb->refresh_threshold = *((__virtio64 *) (buf + offset));
+		offset += sizeof(uint64_t);
+		vb->report_threshold = *((__virtio64 *) (buf + offset));
 		offset += sizeof(uint64_t);
 		spin_unlock(&vb->wss_lock);
 	} else {
@@ -751,7 +765,8 @@ static void update_balloon_command_func(struct work_struct *work)
 	printk(KERN_WARNING "virtio-balloon: bin_intervals[0] %llu\n", vb->wss[0].idle_age_ms);
 	printk(KERN_WARNING "virtio-balloon: bin_intervals[1] %llu\n", vb->wss[1].idle_age_ms);
 	printk(KERN_WARNING "virtio-balloon: bin_intervals[2] %llu\n", vb->wss[2].idle_age_ms);
-	printk(KERN_WARNING "virtio-balloon: staleness[2] %llu\n", vb->staleness_idx);
+	printk(KERN_WARNING "virtio-balloon: refresh threshold %llu\n", vb->refresh_threshold);
+	printk(KERN_WARNING "virtio-balloon: report threshold %llu\n", vb->report_threshold);
 	virtqueue_get_buf(vb->command_vq, &len);
 	printk(KERN_WARNING "virtio-balloon: command func get_buf len: %d\n", len);
 	printk(KERN_WARNING "virtio-balloon: PROVIDING HOST COMMAND BUFFER\n");
@@ -1295,7 +1310,8 @@ static int virtballoon_probe(struct virtio_device *vdev)
 		vb->command_buf = kzalloc(vb->command_size, GFP_KERNEL);
 		printk(KERN_WARNING "VBALLOON: command_buf is %p\n", vb->command_buf);
 		reset_wss(vb);
-		vb->staleness_idx = -1;
+		vb->refresh_threshold = -1;
+		vb->report_threshold = -1;
 		vb->wss_timestamp = 0;
 		err = virtio_balloon_register_wss_receiver(vb);
 		if (err < 0)

@@ -122,7 +122,7 @@ struct virtio_balloon_stat {
 enum virtio_balloon_mm_op {
 	VIRTIO_BALLOON_INVALID = 0,
 	VIRTIO_BALLOON_WSS_REQUEST = 1, // a WSS request from the host
-	VIRTIO_BALLOON_WSS_INTERVALS = 2,  // histogram intervals from the host
+	VIRTIO_BALLOON_WSS_CONFIG = 2,  // histogram intervals from the host
 };
 
 #define VIRTIO_BALLOON_WSS_NAME "wss"
@@ -136,7 +136,8 @@ struct virtio_balloon_wss {
 	__virtio16 node_id;
 	uint8_t resserved1[6];
 	__virtio64 idle_age_ms;
-	__virtio64 memory_size_bytes;
+	// Track separately for ANON_AND_FILE.
+	__virtio64 memory_size_bytes[2];
 };
 
 struct virtio_balloon_request {

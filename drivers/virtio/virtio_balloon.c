@@ -169,19 +169,24 @@ static inline void reset_wss(struct virtio_balloon *vb)
 		vb->wss[i].tag = cpu_to_virtio16(vb->vdev, 0);
 		vb->wss[i].node_id = cpu_to_virtio16(vb->vdev, -1);
 		vb->wss[i].idle_age_ms = cpu_to_virtio64(vb->vdev, -1);
-		vb->wss[i].memory_size_bytes = cpu_to_virtio64(vb->vdev, -1);
+		vb->wss[i].memory_size_bytes[0] = cpu_to_virtio64(vb->vdev, -1);
+		vb->wss[i].memory_size_bytes[1] = cpu_to_virtio64(vb->vdev, -1);
 	}
 }
 
 // Must hold the wss_lock while calling this function.
 static inline void update_wss(struct virtio_balloon *vb, int idx,
-			       u64 idle_age, u64 bytes)
+			       u64 idle_age, u64 bytes_anon,
+			       u64 bytes_file)
 {
 	BUG_ON(idx >= 4);
 	vb->wss[idx].tag = cpu_to_virtio16(vb->vdev, 0);
 	vb->wss[idx].node_id = cpu_to_virtio16(vb->vdev, -1);
 	vb->wss[idx].idle_age_ms = cpu_to_virtio64(vb->vdev, idle_age);
-	vb->wss[idx].memory_size_bytes = cpu_to_virtio64(vb->vdev, bytes);
+	vb->wss[idx].memory_size_bytes[0] = cpu_to_virtio64(vb->vdev,
+	     bytes_anon);
+	vb->wss[idx].memory_size_bytes[1] = cpu_to_virtio64(vb->vdev,
+	     bytes_file);
 }
 
 static ssize_t vballoon_show(struct device *dev, struct device_attribute *attr,
@@ -211,22 +216,25 @@ int process_wss(struct virtio_balloon *vb, char *buf)
 
 	while ((cur = strsep(&buf, ",;\n"))) {
 		unsigned long age;
-		unsigned long bytes_nr;
+		unsigned long bytes_nr_file;
+		unsigned long bytes_nr_anon;
 
 		cur = skip_spaces(cur);
 		if (!*cur)
 			continue;
 
-		n = sscanf(cur, "%lu %lu", &age, &bytes_nr);
+		n = sscanf(cur, "%lu %lu %lu", &age, &bytes_nr_anon,
+		           &bytes_nr_file);
 		if (n < 2) {
 			err = -EINVAL;
 			printk(KERN_WARNING " Invalid write to sysfs.\n");
 			break;
 		}
 
-		printk(KERN_WARNING " hey idx: %d %lu %lu\n", idx, age, bytes_nr);
+		printk(KERN_WARNING " hey idx: %d %lu %lu %lu\n", idx, age,
+		       bytes_nr_anon, bytes_nr_file);
 		spin_lock(&vb->wss_lock);
-		update_wss(vb, idx, age, bytes_nr);
+		update_wss(vb, idx, age, bytes_nr_anon, bytes_nr_file);
 		spin_unlock(&vb->wss_lock);
 		idx += 1;
 	}
@@ -677,14 +685,17 @@ static inline bool wss_report_is_init(struct virtio_balloon *vb)
 }*/
 
 void balloon_driver_notify(void *wss_receiver, struct wss_bin *bins) {
-	u64 bytes_nr;
+	u64 bytes_nr_file, bytes_nr_anon;
 	struct virtio_balloon *vb = wss_receiver;
 	int idx = 0;
 	// Copy the data
 	for (; idx < vb->wss_num_bins; idx++) {
-		bytes_nr = bins[idx].nr_pages * PAGE_SIZE;
-		printk("BIN: %d idle_age %lu nr_bytes %llu \n", idx, jiffies_to_msecs(bins[idx].idle_age), bytes_nr);
-		update_wss(vb, idx, jiffies_to_msecs(bins[idx].idle_age), bytes_nr);
+		bytes_nr_anon = bins[idx].nr_pages[0] * PAGE_SIZE;
+		bytes_nr_file = bins[idx].nr_pages[1] * PAGE_SIZE;
+		printk("BIN: %d idle_age %lu nr_bytes_anon %llu nr_bytes_file \n", idx,
+		       jiffies_to_msecs(bins[idx].idle_age), bytes_nr_anon, bytes_nr_file);
+		update_wss(vb, idx, jiffies_to_msecs(bins[idx].idle_age), bytes_nr_anon,
+		           bytes_nr_file);
 	}
 	// queue up the reporting function.
 	if (can_send_wss_report(vb)) {

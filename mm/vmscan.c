@@ -4287,7 +4287,7 @@ static void collect_wss(struct lruvec *lruvec, bool can_swap)
 					break;
 			}
 
-			bin->nr_pages += size;
+			bin->nr_pages[type] += size;
 		}
 	}
 }
@@ -4303,11 +4303,13 @@ static void refresh_wss(struct pglist_data *pgdat, struct scan_control *sc, unsi
 	set_mm_walk(NULL);
 
 	for (bin = pgdat->wss.bins; bin->idle_age != -1; bin++) {
-		printk(KERN_WARNING "bin is %p!\n", bin);
-		bin->nr_pages = 0;
+		bin->nr_pages[0] = 0;
+		bin->nr_pages[1] = 0;
 	}
 	// the last used bin has idle_age == -1.
-	bin->nr_pages = 0;
+	bin->nr_pages[0] = 0;
+	bin->nr_pages[1] = 0;
+
 
 	memcg = mem_cgroup_iter(NULL, NULL, NULL);
 	do {
@@ -4593,10 +4595,12 @@ static ssize_t histogram_show(struct kobject *kobj, struct kobj_attribute *attr,
 	}
 
 	for (bin = wss->bins; bin->idle_age != -1; bin++)
-		len += sysfs_emit_at(buf, len, "%u %lu\n",
-				     jiffies_to_msecs(bin->idle_age), bin->nr_pages);
+		len += sysfs_emit_at(buf, len, "%u %lu %lu\n",
+				     jiffies_to_msecs(bin->idle_age), bin->nr_pages[0],
+				     bin->nr_pages[1]);
 
-	len += sysfs_emit_at(buf, len, "%lld %lu\n", LLONG_MAX, bin->nr_pages);
+	len += sysfs_emit_at(buf, len, "%lld %lu %lu\n", LLONG_MAX, bin->nr_pages[0],
+	                     bin->nr_pages[1]);
 
 	mutex_unlock(&wss->lock);
 

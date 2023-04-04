@@ -136,7 +136,8 @@ struct virtio_balloon_wss {
 	__virtio16 node_id;
 	uint8_t resserved1[6];
 	__virtio64 idle_age_ms;
-	__virtio64 memory_size_bytes;
+	// Track separately for ANON_AND_FILE.
+	__virtio64 memory_size_bytes[2];
 };
 
 struct virtio_balloon_request {

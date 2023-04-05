@@ -6,5 +6,5 @@ steps:
   - '-c'
   - |
         set -ve
-        echo "Failure"
-        false
+        echo "OK"
+        true

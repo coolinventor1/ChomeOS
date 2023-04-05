@@ -2160,6 +2160,10 @@ static int kvm_set_tsc_khz(struct kvm_vcpu *vcpu, u32 user_tsc_khz)
 			   &vcpu->arch.virtual_tsc_mult);
 	vcpu->arch.virtual_tsc_khz = user_tsc_khz;
 
+	/* DEBUG: print tsc_mult and tsc_shift to verify our method */
+	pr_info("pazz: virtual_tsc_shift - %lu\n", vcpu->arch.virtual_tsc_shift);
+	pr_info("pazz: virtual_tsc_mult - %lu\n", vcpu->arch.virtual_tsc_mult);
+
 	/*
 	 * Compute the variation in TSC rate which is acceptable
 	 * within the range of tolerance and decide if the

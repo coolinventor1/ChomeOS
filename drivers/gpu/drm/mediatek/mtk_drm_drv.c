@@ -199,7 +199,7 @@ static const unsigned int mt8188_mtk_ddp_main_routes_1[] = {
 
 static const struct mtk_drm_route mt8188_mtk_ddp_main_routes[] = {
 	{0, ARRAY_SIZE(mt8188_mtk_ddp_main_routes_0), mt8188_mtk_ddp_main_routes_0},
-	{0, ARRAY_SIZE(mt8188_mtk_ddp_main_routes_1), mt8188_mtk_ddp_main_routes_1}
+	{0, ARRAY_SIZE(mt8188_mtk_ddp_main_routes_1), mt8188_mtk_ddp_main_routes_1},
 };
 
 static const unsigned int mt8188_mtk_ddp_ext[] = {
@@ -406,15 +406,16 @@ static bool mtk_drm_get_all_drm_priv(struct device *dev)
 			continue;
 
 		temp_drm_priv = dev_get_drvdata(drm_dev);
-		if (temp_drm_priv && temp_drm_priv->mtk_drm_bound)
-			cnt++;
+		if (temp_drm_priv) {
+			if (temp_drm_priv->mtk_drm_bound)
+				cnt++;
 
-		if (temp_drm_priv && temp_drm_priv->data->main_len) {
-			all_drm_priv[0] = temp_drm_priv;
-		} else if (temp_drm_priv && temp_drm_priv->data->ext_len) {
-			all_drm_priv[1] = temp_drm_priv;
-		} else if (temp_drm_priv && temp_drm_priv->data->third_len) {
-			all_drm_priv[2] = temp_drm_priv;
+			if (temp_drm_priv->data->main_len)
+				all_drm_priv[0] = temp_drm_priv;
+			else if (temp_drm_priv->data->ext_len)
+				all_drm_priv[1] = temp_drm_priv;
+			else if (temp_drm_priv->data->third_len)
+				all_drm_priv[2] = temp_drm_priv;
 		}
 	}
 
@@ -450,11 +451,10 @@ static bool mtk_drm_find_mmsys_comp(struct mtk_drm_private *private, int comp_id
 				return true;
 
 	if (drv_data->conn_routes_num)
-		for (i = 0; i < drv_data->conn_routes_num; i++) {
+		for (i = 0; i < drv_data->conn_routes_num; i++)
 			for (j = 0; j < drv_data->conn_routes[i].route_len; j++)
 				if (drv_data->conn_routes[i].route_ddp[j] == comp_id)
 					return true;
-		}
 
 	return false;
 }

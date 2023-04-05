@@ -662,27 +662,26 @@ static unsigned int mtk_drm_crtc_max_num_route_comp(struct mtk_drm_crtc *mtk_crt
 	if (!mtk_crtc->conn_route_nr)
 		return 0;
 
-	for (i = 0; i < mtk_crtc->conn_route_nr; i++) {
-		max_num = (max_num > mtk_crtc->conn_routes[i].route_len) ? max_num :
-				mtk_crtc->conn_routes[i].route_len;
-	}
+	for (i = 0; i < mtk_crtc->conn_route_nr; i++)
+		max_num = (max_num > mtk_crtc->conn_routes[i].route_len) ?
+			  max_num : mtk_crtc->conn_routes[i].route_len;
+
 	return max_num;
 }
 
 static int mtk_drm_crtc_update_output(struct drm_crtc *crtc,
 				      struct drm_atomic_state *state)
 {
-	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	int crtc_index = drm_crtc_index(crtc);
+	struct drm_crtc_state *crtc_state = state->crtcs[crtc_index].new_state;
+	unsigned int encoder_mask = crtc_state->encoder_mask;
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
 	struct device *dev;
-	struct drm_crtc_state *crtc_state = state->crtcs[crtc_index].new_state;
-	u32 encoder_mask = crtc_state->encoder_mask;
-	int i;
-	int route_index;
-	int route_len;
-	unsigned int comp_id;
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	const struct mtk_drm_route *conn_routes;
+	unsigned int route_len = 0, route_index = 0;
+	unsigned int comp_id;
+	int i;
 
 	if (!mtk_crtc->conn_route_nr)
 		return 0;
@@ -767,9 +766,10 @@ static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
 
 	ret = mtk_drm_crtc_update_output(crtc, state);
-	if (ret < 0)
-		DRM_DEV_ERROR(comp->dev, "Failed to update crtc output: %d\n",
-			      ret);
+	if (ret < 0) {
+		DRM_DEV_ERROR(comp->dev, "Failed to update crtc output: %d\n", ret);
+		return;
+	}
 
 	ret = pm_runtime_resume_and_get(comp->dev);
 	if (ret < 0) {
@@ -989,8 +989,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	uint gamma_lut_size = 0;
 	struct drm_crtc *tmp;
 	int crtc_i = 0;
-	unsigned int max_route_comp_num;
-	unsigned int route_len;
+	unsigned int route_len = 0, max_route_comp_num = 0;
 
 	if (!path)
 		return 0;

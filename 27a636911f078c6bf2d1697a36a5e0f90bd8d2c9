@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d487458f_1cf6ea54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-04-06T07:00:54Z",
+      "side": 1,
+      "message": "v5.15.106 merge\nConflicts:\narch/arm64/kvm/mmu.c\n  The incoming patch [1dfccde646aad KVM: arm64: Disable interrupts while walking userspace PTs] conflicts with [9a5646b44de99 FROMLIST: KVM: arm64/mmu: use gfn_to_pfn_page] in CrOS.\nResolution:\n  Keep both changes.\n\ndrivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.h:\n  Failed to apply stable patch [25e74e728168e drm/amd/display: Add DSC Support for Synaptics Cascaded MST Hub].\nResolution:\n  Apply upstream patch [f4f3b7dedbe84 Add DSC Support for Synaptics Cascaded MST Hub].\n\nsound/soc/codecs/lpass-tx-macro.c:\n  [da35a4e6eee5d ASoC: codecs: tx-macro: Fix for KASAN: slab-out-of-bounds] \u003d\u003d [15d1f1ac5b2fd FROMGIT: ASoC: codecs: tx-macro: Fix for KASAN: slab-out-of-bounds]\nResolution:\n  The incoming patch da35a4e6eee5d is already in the CrOS branch as 15d1f1ac5b2fd, keep using CrOS version.",
+      "revId": "27a636911f078c6bf2d1697a36a5e0f90bd8d2c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

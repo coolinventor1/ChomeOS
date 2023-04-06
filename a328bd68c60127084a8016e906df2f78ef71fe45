@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "444ae825_af42f052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-06T01:22:19Z",
+      "side": 1,
+      "message": "Licensing issue:\n\nerror: /build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-6_1-6.1.22-r186/work/chromeos-kernel-6_1-6.1.22/include/uapi/drm/evdi_drm.h: missing \"WITH Linux-syscall-note\" for SPDX-License-Identifier",
+      "revId": "a328bd68c60127084a8016e906df2f78ef71fe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

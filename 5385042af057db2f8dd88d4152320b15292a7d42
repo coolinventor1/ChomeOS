@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08e296e8_7584f5c0",
+        "filename": "drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2023-04-06T15:40:32Z",
+      "side": 1,
+      "message": "The deflink field doesn\u0027t exist in the ieee80211_sta struct in our tree yet.  This is causing build failures across all boards.",
+      "range": {
+        "startLine": 748,
+        "startChar": 45,
+        "endLine": 748,
+        "endChar": 52
+      },
+      "revId": "5385042af057db2f8dd88d4152320b15292a7d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

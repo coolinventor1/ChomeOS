@@ -22,6 +22,30 @@
       },
       "revId": "753719a59cdabad2275cd46861e5aa2017c528f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1398cb53_abaaef2e",
+        "filename": "drivers/gpu/arm/mali/platform/mediatek/mt8183_mali_kbase_runtime_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-04-06T04:27:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeab6112_97df2f6b",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "753719a59cdabad2275cd46861e5aa2017c528f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d343d2c7_36dbfa8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-06T17:58:34Z",
+      "side": 1,
+      "message": "Same CQ failure seen in various other CLs. Keep trying.",
+      "revId": "c7780efba6fa60ddae16ee25c8871629a77a79fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -12,8 +12,6 @@
 
 #include "mdw.h"
 
-extern u8 cfg_apusys_trace;
-
 enum {
 	MDW_DBG_DRV = 0x01,
 	MDW_DBG_FLW = 0x02,

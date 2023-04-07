@@ -10,6 +10,7 @@
 #include <linux/uaccess.h>
 
 #include "mdw_cmn.h"
+#include "mdw_trace.h"
 
 static uint32_t g_sched_plcy_show;
 
@@ -263,7 +264,7 @@ static ssize_t tlog_show(struct device *dev,
 	int ret = 0;
 	uint32_t log_lv = 0;
 
-	log_lv = cfg_apusys_trace;
+	log_lv = mdw_get_cfg_apusys_trace();
 	ret = sprintf(buf, "%u\n", log_lv);
 	if (ret < 0)
 		dev_info(dev, "[warn] show tlog fail(%d)\n", log_lv);
@@ -279,7 +280,7 @@ static ssize_t tlog_store(struct device *dev,
 
 	if (!kstrtouint(buf, 0, &val)) {
 		dev_info(dev, "set tlog(%u)\n", val);
-		cfg_apusys_trace = val;
+		mdw_set_cfg_apusys_trace(val);
 	}
 
 	return count;

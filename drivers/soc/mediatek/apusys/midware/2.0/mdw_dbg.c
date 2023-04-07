@@ -17,7 +17,7 @@ static struct dentry *mdw_dbg_root;
 static struct dentry *mdw_dbg_device;
 static struct mdw_device *mdw_dbg_mdev;
 
-u8 cfg_apusys_trace;
+static uint8_t cfg_apusys_trace;
 
 static int min_etime_set(void *data, u64 val)
 {
@@ -51,7 +51,7 @@ static int min_dtime_get(void *data, u64 *val)
 
 DEFINE_DEBUGFS_ATTRIBUTE(fops_min_dtime, min_dtime_get, min_dtime_set, "%llu\n");
 DEFINE_DEBUGFS_ATTRIBUTE(fops_min_etime, min_etime_get, min_etime_set, "%llu\n");
-//----------------------------------------------
+
 int mdw_dbg_init(struct mdw_device *mdev, struct dentry *dbg_root)
 {
 	mdw_dbg_mdev = mdev;
@@ -85,4 +85,14 @@ void mdw_dbg_deinit(void)
 int mdw_check_log_level(int mask)
 {
 	return mdw_dbg_mdev->mdw_klog & mask;
+}
+
+uint8_t mdw_get_cfg_apusys_trace(void)
+{
+	return cfg_apusys_trace;
+}
+
+void mdw_set_cfg_apusys_trace(uint8_t val)
+{
+	cfg_apusys_trace = val;
 }

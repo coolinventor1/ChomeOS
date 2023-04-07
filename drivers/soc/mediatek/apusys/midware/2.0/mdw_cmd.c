@@ -10,7 +10,7 @@
 
 #include "mdw_trace.h"
 #include "mdw_cmn.h"
-#include "mdw_mem.h"
+#include "mdw_mem_dma.h"
 #include "mdw_mem_pool.h"
 #include "rv/mdw_rv_tag.h"
 
@@ -373,7 +373,6 @@ void mdw_cmd_mpriv_release(struct mdw_fpriv *mpriv)
 	}
 }
 
-//--------------------------------------------
 static uint64_t mdw_fence_ctx_alloc(struct mdw_device *mdev)
 {
 	uint64_t idx = 0, ctx = 0;
@@ -449,7 +448,6 @@ static const struct dma_fence_ops mdw_fence_ops = {
 	.release =  mdw_fence_release,
 };
 
-//--------------------------------------------
 static int mdw_fence_init(struct mdw_cmd *c, int fd)
 {
 	int ret = 0;
@@ -694,18 +692,6 @@ static void mdw_cmd_check_rets(struct mdw_cmd *c, int ret)
 
 		idx++;
 	} while (idx < c->num_subcmds);
-
-	/* trigger exception if dma */
-	if (is_dma) {
-		dma_exception("dma exec fail:%s:ret(%d/0x%llx)pid(%d/%d)c(0x%llx)\n",
-			c->comm, ret, c->einfos->c.sc_rets,
-			c->pid, c->tgid, c->kid);
-	}
-	if (is_aps) {
-		aps_exception("aps exec fail:%s:ret(%d/0x%llx)pid(%d/%d)c(0x%llx)\n",
-			c->comm, ret, c->einfos->c.sc_rets,
-			c->pid, c->tgid, c->kid);
-	}
 }
 
 static int mdw_cmd_complete(struct mdw_cmd *c, int ret)
@@ -738,10 +724,6 @@ static int mdw_cmd_complete(struct mdw_cmd *c, int ret)
 				ret, c->einfos->c.sc_rets,
 				c->einfos->c.total_us, c->pid, c->tgid);
 		dma_fence_set_error(f, ret);
-
-		if (mdw_check_log_level(MDW_DBG_EXP))
-			mdw_exception("exec fail:%s:ret(%d/0x%llx)pid(%d/%d)\n",
-				c->comm, ret, c->einfos->c.sc_rets, c->pid, c->tgid);
 	} else {
 		mdw_flw_debug("s(0x%llx) c(%s/0x%llx/0x%llx/0x%llx) ret(%d/0x%llx) time(%llu) pid(%d/%d)\n",
 			(uint64_t)mpriv, c->comm, c->uid, c->kid, c->rvid,
@@ -1021,7 +1003,7 @@ static int mdw_cmd_ioctl_run(struct mdw_fpriv *mpriv, union mdw_cmd_args *args)
 
 exec:
 	mutex_lock(&c->mtx);
-	// mdw_cmd_trace(c, MDW_CMD_ENQUE); /* john tmp mark due to no build mdw_rv_tag.c */
+	mdw_cmd_trace(c, MDW_CMD_ENQUE);
 	/* get sync_file fd */
 	fd = get_unused_fd_flags(O_CLOEXEC);
 	if (fd < 0) {

@@ -12,7 +12,7 @@
 
 #include <linux/soc/mediatek/mtk_apu_device.h>
 #include "mdw_cmn.h"
-#include "mdw_mem.h"
+#include "mdw_mem_dma.h"
 #include "mdw_mem_rsc.h"
 #include "mdw_trace.h"
 #include "mdw_mem_pool.h"
@@ -178,9 +178,6 @@ static int mdw_mem_alloc_internal(struct mdw_mem *m)
 	case MDW_MEM_TYPE_VLM:
 	case MDW_MEM_TYPE_SYSTEM_ISP:
 	case MDW_MEM_TYPE_SYSTEM_APU:
-		/* john temp mark due to 8195 cros has remove this path */
-		/* ret = mdw_mem_aram_alloc(m); */
-		break;
 	case MDW_MEM_TYPE_SYSTEM:
 	default:
 		ret = -EINVAL;
@@ -423,8 +420,6 @@ free_map:
 	kfree(map);
 out:
 	if (ret) {
-		mdw_exception("%s:map dva fail, type(%u) size(%u)\n",
-			current->comm, m->type, m->size);
 		dma_buf_put(m->dbuf);
 	}
 	mutex_unlock(&m->mtx);

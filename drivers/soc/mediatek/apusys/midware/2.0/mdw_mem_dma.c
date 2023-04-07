@@ -12,7 +12,7 @@
 
 #include "mdw_mem_rsc.h"
 #include "mdw_cmn.h"
-#include "mdw_mem.h"
+#include "mdw_mem_dma.h"
 #include "mdw_trace.h"
 
 struct mdw_mem_dma_attachment {

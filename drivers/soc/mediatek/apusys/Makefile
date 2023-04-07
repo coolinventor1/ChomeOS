@@ -13,12 +13,19 @@ obj-$(CONFIG_MTK_APUSYS_SUPPORT) += mtk_apu_mdw.o
 UTIL_DIR = util
 
 # declare apusys version
+APUSYS_VERSION_DEBUG = 1.0
 APUSYS_VERSION_MIDWARE = 2.0
 
 # middleware makefile
 ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/midware/$(APUSYS_VERSION_MIDWARE)/
 ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/midware/$(APUSYS_VERSION_MIDWARE)/rv/
 ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/$(UTIL_DIR)/
+ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/debug/
+
+# debug makefile
+ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/debug/$(APUSYS_VERSION_DEBUG)/common/
+ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/debug/$(APUSYS_VERSION_DEBUG)/interface/
+ccflags-y += -I$(srctree)/drivers/soc/mediatek/apusys/debug/$(APUSYS_VERSION_DEBUG)/platform/
 
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_drv.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_rsc.o
@@ -29,9 +36,6 @@ mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_drv.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_ctx.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_dev.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_ioctl.o
-# john temp mark due to 8195 cros no this path, and this will call reviser api
-# apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_mem_aram.o
-# apusys-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_import.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_cmd.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_cmn.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/mdw_hs.o
@@ -42,8 +46,13 @@ mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_cmd.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_cmd_v3.o
 mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_dev.o
-# john tmp mark due to cros build fail
-# mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_tag.o
+mtk_apu_mdw-objs += midware/$(APUSYS_VERSION_MIDWARE)/rv/mdw_rv_tag.o
+
+mtk_apu_mdw-$(CONFIG_MTK_APUSYS_DEBUG) += debug/apu_tags.o
+mtk_apu_mdw-$(CONFIG_MTK_APUSYS_DEBUG) += debug/apu_tp.o
+mtk_apu_mdw-$(CONFIG_MTK_APUSYS_DEBUG) += debug/$(APUSYS_VERSION_DEBUG)/common/debug_drv.o
+mtk_apu_mdw-$(CONFIG_MTK_APUSYS_DEBUG) += debug/$(APUSYS_VERSION_DEBUG)/platform/debug_plat_device.o
+mtk_apu_mdw-$(CONFIG_MTK_APUSYS_DEBUG) += debug/$(APUSYS_VERSION_DEBUG)/platform/debug_platform.o
 
 mtk_apu_mdw-$(CONFIG_FTRACE) += $(UTIL_DIR)/apusys_trace.o
 mtk_apu_mdw-objs += $(UTIL_DIR)/apu_bmap.o

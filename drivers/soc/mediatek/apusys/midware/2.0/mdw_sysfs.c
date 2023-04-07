@@ -122,7 +122,6 @@ static struct attribute_group mdw_devinfo_attr_group = {
 	.attrs	= mdw_task_attrs,
 };
 
-//------------------------------
 static ssize_t policy_show(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {
@@ -148,16 +147,10 @@ static struct attribute_group mdw_sched_attr_group = {
 	.attrs	= mdw_sched_attrs,
 };
 
-//------------------------------
 static ssize_t mem_statistics_show(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {
-	int n = 0;
-
-	//ToDo
-	//mdw_usr_sys_aee_mem(buf, &n);
-
-	return n;
+	return 0;
 }
 static DEVICE_ATTR_RO(mem_statistics);
 
@@ -171,7 +164,6 @@ static struct attribute_group mdw_mem_attr_group = {
 	.attrs	= mdw_mem_attrs,
 };
 
-//------------------------------
 static ssize_t ulog_show(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {
@@ -299,7 +291,6 @@ static struct attribute_group mdw_log_attr_group = {
 	.attrs	= mdw_log_attrs,
 };
 
-//------------------------------
 int mdw_sysfs_init(struct mdw_device *mdev)
 {
 	int ret = 0;

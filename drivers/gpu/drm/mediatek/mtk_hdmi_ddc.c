@@ -208,12 +208,18 @@ static int mtk_hdmi_ddc_write_msg(struct mtk_hdmi_ddc *ddc, struct i2c_msg *msg)
 static int mtk_hdmi_ddc_xfer(struct i2c_adapter *adapter,
 			     struct i2c_msg *msgs, int num)
 {
-	struct mtk_hdmi_ddc *ddc = adapter->algo_data;
-	struct device *dev = adapter->dev.parent;
+	struct mtk_hdmi_ddc *ddc;
+	struct device *dev;
 	int ret;
 	int i;
 
-	if (!ddc) {
+	if (!adapter || !msgs)
+		return -EINVAL;
+
+	ddc = adapter->algo_data;
+	dev = adapter->dev.parent;
+
+	if (!ddc || !ddc->regs) {
 		dev_err(dev, "invalid arguments\n");
 		return -EINVAL;
 	}
@@ -232,6 +238,9 @@ static int mtk_hdmi_ddc_xfer(struct i2c_adapter *adapter,
 
 	for (i = 0; i < num; i++) {
 		struct i2c_msg *msg = &msgs[i];
+
+		if (!msg->buf)
+			return -EINVAL;
 
 		dev_dbg(dev, "i2c msg, adr:0x%x, flags:%d, len :0x%x\n",
 			msg->addr, msg->flags, msg->len);
@@ -273,18 +282,15 @@ static int mtk_hdmi_ddc_probe(struct platform_device *pdev)
 
 	ddc = devm_kzalloc(dev, sizeof(struct mtk_hdmi_ddc), GFP_KERNEL);
 	if (!ddc)
+    {
 		return -ENOMEM;
+    }
 
 	ddc->clk = devm_clk_get(dev, "ddc-i2c");
 	if (IS_ERR(ddc->clk)) {
 		dev_err(dev, "get ddc_clk failed: %p ,\n", ddc->clk);
 		return PTR_ERR(ddc->clk);
 	}
-
-	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	ddc->regs = devm_ioremap_resource(&pdev->dev, mem);
-	if (IS_ERR(ddc->regs))
-		return PTR_ERR(ddc->regs);
 
 	ret = clk_prepare_enable(ddc->clk);
 	if (ret) {
@@ -333,6 +339,12 @@ static int mtk_hdmi_ddc_remove(struct platform_device *pdev)
 
 static const struct of_device_id mtk_hdmi_ddc_match[] = {
 	{ .compatible = "mediatek,mt8173-hdmi-ddc", },
+    {
+        .compatible = "mediatek,mt8195-hdmi-ddc",
+	},
+	{
+		.compatible = "mediatek,mt8188-hdmi-ddc",
+	},
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_hdmi_ddc_match);
@@ -349,3 +361,4 @@ struct platform_driver mtk_hdmi_ddc_driver = {
 MODULE_AUTHOR("Jie Qiu <jie.qiu@mediatek.com>");
 MODULE_DESCRIPTION("MediaTek HDMI DDC Driver");
 MODULE_LICENSE("GPL v2");
+

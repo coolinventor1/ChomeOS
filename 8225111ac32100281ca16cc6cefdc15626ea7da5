@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da500c2_cf791517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-04-07T02:52:08Z",
+      "side": 1,
+      "message": "CQ is applying the patches in a nonsense order.\n\nhttps://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8784550157120283937/+/u/check_for_merge_conflicts/git-test-submit/stderr\n\n4388478: FROMGIT: dt-bindings: gpu: mali-bifrost: Split out MediaTek power-domains variation\n4388479: FROMGIT: dt-bindings: gpu: mali-bifrost: Set power-domains maxItems to 5\n4388484: CHROMIUM: gpu: mali: Support single clock and regulator upstream binding\n4388491: FROMGIT: arm64: dts: mediatek: mt8183: Remove second opp-microvolt entries from gpu table (conflict)\n\nLet me rebase them to ToT.",
+      "revId": "8225111ac32100281ca16cc6cefdc15626ea7da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

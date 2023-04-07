@@ -8,7 +8,8 @@
 #include "apusys_trace.h"
 
 #if IS_ENABLED(CONFIG_FTRACE)
-extern u8 cfg_apusys_trace;
+uint8_t mdw_get_cfg_apusys_trace(void);
+void mdw_set_cfg_apusys_trace(uint8_t val);
 #ifdef mdw_trace_begin
 #undef mdw_trace_begin
 #endif
@@ -16,7 +17,7 @@ extern u8 cfg_apusys_trace;
 	{ \
 		char buf[256]; \
 		int len; \
-		if (cfg_apusys_trace) { \
+		if (mdw_get_cfg_apusys_trace()) { \
 			len = snprintf(buf, sizeof(buf), \
 				format "%s", args); \
 			trace_tag_begin(buf); \
@@ -29,7 +30,7 @@ extern u8 cfg_apusys_trace;
 #endif
 #define mdw_trace_end() \
 	{ \
-		if (cfg_apusys_trace) { \
+		if (mdw_get_cfg_apusys_trace()) { \
 			trace_tag_end(); \
 		} \
 	}

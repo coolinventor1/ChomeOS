@@ -12,7 +12,7 @@
 #include <linux/debugfs.h>
 
 #include "mdw_cmn.h"
-#include "mdw_mem.h"
+#include "mdw_mem_dma.h"
 #include "mdw_mem_pool.h"
 #include "mdw_mem_drv.h"
 

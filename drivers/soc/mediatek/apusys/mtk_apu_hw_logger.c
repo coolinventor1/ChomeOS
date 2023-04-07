@@ -27,9 +27,6 @@
 #include <linux/spinlock.h>
 #include <linux/mutex.h>
 #include <linux/workqueue.h>
-#if IS_ENABLED(CONFIG_MTK_AEE_IPANIC)
-#include <mt-plat/mrdump.h>
-#endif
 
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
@@ -195,24 +192,6 @@ static int hw_logger_buf_alloc(struct device *dev)
 			goto out;
 		}
 	}
-
-#if IS_ENABLED(CONFIG_MTK_AEE_IPANIC)
-	(void)mrdump_mini_add_extra_file(
-		(unsigned long)local_log_buf,
-		__pa_nodebug(local_log_buf),
-		LOCAL_LOG_SIZE, "APUSYS_LOG");
-
-	(void)mrdump_mini_add_extra_file(
-		(unsigned long)hw_log_buf,
-		__pa_nodebug(hw_log_buf),
-		HWLOGR_LOG_SIZE, "APUSYS_HW_LOG");
-
-	if (aov_hw_log_buf && aov_log_buf_sz != 0)
-		(void)mrdump_mini_add_extra_file(
-			(unsigned long)aov_hw_log_buf,
-			__pa_nodebug(aov_hw_log_buf),
-			aov_log_buf_sz, "APUSYS_AOV_LOG");
-#endif
 
 	HWLOGR_INFO("local_log_buf = 0x%llx\n", (unsigned long long)local_log_buf);
 	HWLOGR_INFO("hw_log_buf = 0x%llx, hw_log_buf_addr = 0x%llx\n",

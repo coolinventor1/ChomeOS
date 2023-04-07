@@ -273,18 +273,15 @@ static int mtk_hdmi_ddc_probe(struct platform_device *pdev)
 
 	ddc = devm_kzalloc(dev, sizeof(struct mtk_hdmi_ddc), GFP_KERNEL);
 	if (!ddc)
+    {
 		return -ENOMEM;
+    }
 
 	ddc->clk = devm_clk_get(dev, "ddc-i2c");
 	if (IS_ERR(ddc->clk)) {
 		dev_err(dev, "get ddc_clk failed: %p ,\n", ddc->clk);
 		return PTR_ERR(ddc->clk);
 	}
-
-	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	ddc->regs = devm_ioremap_resource(&pdev->dev, mem);
-	if (IS_ERR(ddc->regs))
-		return PTR_ERR(ddc->regs);
 
 	ret = clk_prepare_enable(ddc->clk);
 	if (ret) {
@@ -333,6 +330,12 @@ static int mtk_hdmi_ddc_remove(struct platform_device *pdev)
 
 static const struct of_device_id mtk_hdmi_ddc_match[] = {
 	{ .compatible = "mediatek,mt8173-hdmi-ddc", },
+    {
+        .compatible = "mediatek,mt8195-hdmi-ddc",
+	},
+	{
+		.compatible = "mediatek,mt8188-hdmi-ddc",
+	},
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_hdmi_ddc_match);

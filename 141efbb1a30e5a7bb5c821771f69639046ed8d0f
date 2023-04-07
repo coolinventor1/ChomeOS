@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2b0cca_1a9cde8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-04-07T16:35:17Z",
+      "side": 1,
+      "message": "Reapplied: https://crrev.com/c/4324995/3",
+      "revId": "141efbb1a30e5a7bb5c821771f69639046ed8d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

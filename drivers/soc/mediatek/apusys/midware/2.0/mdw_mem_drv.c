@@ -12,7 +12,7 @@
 
 #include "mdw_mem_rsc.h"
 #include "mdw_cmn.h"
-#include "mdw_mem.h"
+#include "mdw_mem_dma.h"
 
 static int apumem_probe(struct platform_device *pdev)
 {

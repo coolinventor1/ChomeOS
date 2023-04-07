@@ -22,7 +22,6 @@
 
 #include <linux/soc/mediatek/mtk_apu_device.h>
 #include "mdw_ioctl.h"
-#include "mdw_import.h"
 #include "mdw_cmn.h"
 
 #define MDW_NAME "apusys"
@@ -345,28 +344,6 @@ struct mdw_dev_func {
 	int (*set_param)(struct mdw_device *mdev, enum mdw_info_type type, uint32_t val);
 	uint32_t (*get_info)(struct mdw_device *mdev, enum mdw_info_type type);
 };
-
-#if IS_ENABLED(CONFIG_MTK_AEE_FEATURE)
-#include <aee.h>
-#define _mdw_exception(key, reason, args...) \
-	do { \
-		char info[150];\
-		pr_err(reason, args); \
-		if (snprintf(info, 150, "apu_mdw:" reason, args) > 0) { \
-			aee_kernel_exception(info, \
-				"\nCRDISPATCH_KEY:%s\n", key); \
-		} else { \
-			pr_err("apu_mdw: %s snprintf fail(%d)\n", __func__, __LINE__); \
-		} \
-	} while (0)
-#define mdw_exception(reason, args...) _mdw_exception("APUSYS_MIDDLEWARE", reason, ##args)
-#define dma_exception(reason, args...) _mdw_exception("APUSYS_EDMA", reason, ##args)
-#define aps_exception(reason, args...) _mdw_exception("APUSYS_APS", reason, ##args)
-#else
-#define mdw_exception(reason, args...)
-#define dma_exception(reason, args...)
-#define aps_exception(reason, args...)
-#endif
 
 void mdw_rv_set_func(struct mdw_device *mdev);
 

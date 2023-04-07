@@ -13,11 +13,10 @@
 
 #include "mdw_cmn.h"
 
-struct dentry *mdw_dbg_root;
-struct dentry *mdw_dbg_trace;
-struct dentry *mdw_dbg_device;
+static struct dentry *mdw_dbg_root;
+static struct dentry *mdw_dbg_device;
+static struct mdw_device *mdw_dbg_mdev;
 
-u32 g_mdw_klog;
 u8 cfg_apusys_trace;
 
 static int min_etime_set(void *data, u64 val)
@@ -55,14 +54,15 @@ DEFINE_DEBUGFS_ATTRIBUTE(fops_min_etime, min_etime_get, min_etime_set, "%llu\n")
 //----------------------------------------------
 int mdw_dbg_init(struct mdw_device *mdev, struct dentry *dbg_root)
 {
-	g_mdw_klog = 0x0;
+	mdw_dbg_mdev = mdev;
+	mdev->mdw_klog = 0x0;
 
 	/* create debug root */
 	mdw_dbg_root = debugfs_create_dir("midware", dbg_root);
 
 	/* create log level */
 	debugfs_create_u32("klog", 0644,
-		mdw_dbg_root, &g_mdw_klog);
+		mdw_dbg_root, &mdev->mdw_klog);
 
 	/* create log level */
 	cfg_apusys_trace = 0;
@@ -79,4 +79,10 @@ int mdw_dbg_init(struct mdw_device *mdev, struct dentry *dbg_root)
 
 void mdw_dbg_deinit(void)
 {
+	mdw_dbg_mdev = NULL;
+}
+
+int mdw_check_log_level(int mask)
+{
+	return mdw_dbg_mdev->mdw_klog & mask;
 }

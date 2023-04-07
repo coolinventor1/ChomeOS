@@ -739,7 +739,7 @@ static int mdw_cmd_complete(struct mdw_cmd *c, int ret)
 				c->einfos->c.total_us, c->pid, c->tgid);
 		dma_fence_set_error(f, ret);
 
-		if (mdw_debug_on(MDW_DBG_EXP))
+		if (mdw_check_log_level(MDW_DBG_EXP))
 			mdw_exception("exec fail:%s:ret(%d/0x%llx)pid(%d/%d)\n",
 				c->comm, ret, c->einfos->c.sc_rets, c->pid, c->tgid);
 	} else {
@@ -882,7 +882,7 @@ static struct mdw_cmd *mdw_cmd_create(struct mdw_fpriv *mpriv,
 		dev_err(mpriv->mdev->dev, "[error] copy adj matrix fail\n");
 		goto free_adj;
 	}
-	if (g_mdw_klog & MDW_DBG_CMD) {
+	if (mpriv->mdev->mdw_klog & MDW_DBG_CMD) {
 		print_hex_dump(KERN_INFO, "[apusys] adj matrix: ",
 			DUMP_PREFIX_OFFSET, 16, 1, c->adj_matrix,
 			c->num_subcmds * c->num_subcmds, 0);

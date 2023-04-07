@@ -12,7 +12,6 @@
 
 #include "mdw.h"
 
-extern u32 g_mdw_klog;
 extern u8 cfg_apusys_trace;
 
 enum {
@@ -26,13 +25,7 @@ enum {
 	MDW_DBG_EXP = 0x1000,
 };
 
-static inline
-int mdw_debug_on(int mask)
-{
-	return g_mdw_klog & mask;
-}
-
-#define mdw_debug(mask, x, ...) do { if (mdw_debug_on(mask)) \
+#define mdw_debug(mask, x, ...) do { if (mdw_check_log_level(mask)) \
 		pr_info("[debug] %s/%d " x, __func__, __LINE__, ##__VA_ARGS__); \
 	} while (0)
 

@@ -271,7 +271,7 @@ int mdw_rv_dev_set_param(struct mdw_rv_dev *mrdev, enum mdw_info_type type, uint
 	int ret = 0;
 
 	if (type == MDW_INFO_KLOG) {
-		g_mdw_klog = val;
+		mrdev->mdev->mdw_klog = val;
 		goto out;
 	} else if (type >= MDW_INFO_MAX) {
 		ret = -EINVAL;
@@ -299,7 +299,7 @@ int mdw_rv_dev_get_param(struct mdw_rv_dev *mrdev, enum mdw_info_type type, uint
 
 	switch (type) {
 	case MDW_INFO_KLOG:
-		*val = g_mdw_klog;
+		*val = mrdev->mdev->mdw_klog;
 		break;
 	case MDW_INFO_NORMAL_TASK_DLA:
 		*val = mrdev->stat->task_num[APUSYS_DEVICE_MDLA][MDW_QUEUE_NORMAL];

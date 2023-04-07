@@ -17,7 +17,7 @@ static struct dentry *mdw_dbg_root;
 static struct dentry *mdw_dbg_device;
 static struct mdw_device *mdw_dbg_mdev;
 
-u8 cfg_apusys_trace;
+static uint8_t cfg_apusys_trace;
 
 static int min_etime_set(void *data, u64 val)
 {
@@ -85,4 +85,16 @@ void mdw_dbg_deinit(void)
 int mdw_check_log_level(int mask)
 {
 	return mdw_dbg_mdev->mdw_klog & mask;
+}
+
+uint8_t mdw_get_cfg_apusys_trace(void)
+{
+	pr_info("[Karl] return cfg_apusys_trace = %d", cfg_apusys_trace);
+	return cfg_apusys_trace;
+}
+
+void mdw_set_cfg_apusys_trace(uint8_t val)
+{
+	pr_info("[Karl] set cfg_apusys_trace = %d", val);
+	cfg_apusys_trace = val;
 }

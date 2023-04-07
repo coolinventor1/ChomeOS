@@ -9,7 +9,7 @@
 #include <uapi/linux/dma-buf.h>
 #include "mdw.h"
 #include "mdw_cmn.h"
-#include "mdw_mem.h"
+#include "mdw_mem_dma.h"
 #include "mdw_mem_pool.h"
 #include "mdw_trace.h"
 #include "mdw_mem_rsc.h"

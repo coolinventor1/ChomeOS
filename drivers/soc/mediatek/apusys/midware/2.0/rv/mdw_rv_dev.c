@@ -185,7 +185,7 @@ static void mdw_rv_ipi_cmplt_cmd(struct mdw_ipi_msg_sync *s_msg)
 		pr_err("[error] %s: cmd(%p/0x%llx) ret(%d/0x%llx) time(%llu) pid(%d/%d)\n",
 				__func__, c->mpriv, c->kid, ret, c->einfos->c.sc_rets,
 				c->einfos->c.total_us, c->pid, c->tgid);
-	// mdw_cmd_trace(rc->c, MDW_CMD_DONE); /* john tmp mark due to no build mdw_rv_tag.c */
+	mdw_cmd_trace(rc->c, MDW_CMD_DONE);
 	mrdev->cmd_funcs->done(rc, ret);
 }
 
@@ -202,12 +202,12 @@ static int mdw_rv_dev_send_cmd(struct mdw_rv_dev *mrdev, struct mdw_rv_cmd *rc)
 	rc->s_msg.msg.c.size = rc->cb->size;
 	rc->s_msg.msg.c.start_ts_ns = rc->start_ts_ns;
 	rc->s_msg.complete = mdw_rv_ipi_cmplt_cmd;
-	// mdw_cmd_trace(rc->c, MDW_CMD_START); /* john tmp mark due to no build mdw_rv_tag.c */
+	mdw_cmd_trace(rc->c, MDW_CMD_START);
 
 	/* send */
 	ret = mdw_rv_dev_send_msg(mrdev, &rc->s_msg);
 	if (ret) {
-		// mdw_cmd_trace(rc->c, MDW_CMD_DONE); /* john tmp mark due to no build mdw_rv_tag.c */
+		mdw_cmd_trace(rc->c, MDW_CMD_DONE);
 		dev_err(mrdev->mdev->dev, "[error] pid(%d) send msg fail\n", task_pid_nr(current));
 	}
 
@@ -250,9 +250,7 @@ static int mdw_rv_callback(struct rpmsg_device *rpdev, void *data,
 
 	mutex_lock(&mrdev->msg_mtx);
 	s_msg = mdw_rv_dev_msg_find(mrdev, msg->sync_id);
-	if (!s_msg) {
-		mdw_exception("get ipi msg fail(0x%llx)", msg->sync_id);
-	} else {
+	if (s_msg) {
 		memcpy(&s_msg->msg, msg, sizeof(*msg));
 		list_del(&s_msg->ud_item);
 	}

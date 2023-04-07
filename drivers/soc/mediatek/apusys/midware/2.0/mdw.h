@@ -236,6 +236,9 @@ struct mdw_device {
 	uint32_t num_fence_ctx;
 	unsigned long fence_ctx_mask[BITS_TO_LONGS(MDW_FENCE_MAX_RINGS)];
 	struct mutex f_mtx;
+
+	/* mdw dbg log level */
+	uint32_t mdw_klog;
 };
 
 struct mdw_fpriv {
@@ -404,5 +407,7 @@ void mdw_dev_session_create(struct mdw_fpriv *mpriv);
 void mdw_dev_session_delete(struct mdw_fpriv *mpriv);
 int mdw_dev_validation(struct mdw_fpriv *mpriv, uint32_t dtype,
 	struct mdw_cmd *cmd, struct apusys_cmdbuf *cbs, uint32_t num);
+
+int mdw_check_log_level(int mask);
 
 #endif

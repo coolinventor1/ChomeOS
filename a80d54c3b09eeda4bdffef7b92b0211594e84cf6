@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d6785f_6faf76c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-04-07T08:42:23Z",
+      "side": 1,
+      "message": "Pending upstream review. Let\u0027s get back to this with the FROMGIT or UPSTREAM version.",
+      "revId": "a80d54c3b09eeda4bdffef7b92b0211594e84cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

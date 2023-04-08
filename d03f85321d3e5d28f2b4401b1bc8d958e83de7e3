@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3931a4da_36860d99",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2185,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-04-08T15:36:54Z",
+      "side": 1,
+      "message": "[pazz] user_tsc_khz: 2688000\n[pazz] vcpu-\u003earch.virtual_tsc_khz: 2688000\n[pazz] vcpu-\u003earch.tsc_scaling_ratio: 281474976710656\n[pazz] virtual_tsc_shift: 2\n[pazz] virtual_tsc_mult: 2886218022",
+      "range": {
+        "startLine": 2185,
+        "startChar": 0,
+        "endLine": 2185,
+        "endChar": 0
+      },
+      "revId": "d03f85321d3e5d28f2b4401b1bc8d958e83de7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -64,6 +64,13 @@
 };
 
 &i2c6 {
+	camera_main_af: camera_main_af {
+		compatible = "giantec,gt9768";
+		reg = <0x0c>;
+
+		vdd-supply = <&mt6359_vibr_ldo_reg>;
+	};
+
 	sensor0 {
 		status = "okay";
 		compatible = "Hynix,hi1339";
@@ -131,3 +138,4 @@
 		};
 	};
 };
+

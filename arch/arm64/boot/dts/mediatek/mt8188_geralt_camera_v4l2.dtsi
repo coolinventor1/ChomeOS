@@ -72,6 +72,13 @@
 	status = "okay";
 	clock-frequency = <400000>;
 
+	camera_main_af: camera_main_af {
+		compatible = "giantec,gt9768";
+		reg = <0x0c>;
+
+		vdd-supply = <&mt6359_vibr_ldo_reg>;
+	};
+
 	sensor0 {
 		status = "okay";
 		compatible = "Hynix,hi1339";
@@ -94,6 +101,8 @@
 
 		dovdd-supply = <&mt6359_vrf18_ldo_reg>;
 		avdd-supply = <&mt6359_vfe28_ldo_reg>;
+
+        lens-focus = <&camera_main_af>;
 
 		port {
 			sensor0_out: endpoint {
@@ -157,3 +166,4 @@
 		device-id = <0>;
 	};
 };
+

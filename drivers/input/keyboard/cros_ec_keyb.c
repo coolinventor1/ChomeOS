@@ -16,6 +16,7 @@
 #include <linux/bitops.h>
 #include <linux/i2c.h>
 #include <linux/input.h>
+#include <linux/input/mt.h>
 #include <linux/input/vivaldi-fmap.h>
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
@@ -60,6 +61,7 @@ struct cros_ec_keyb {
 
 	struct input_dev *idev;
 	struct input_dev *bs_idev;
+	struct input_dev *tp_idev;
 	struct notifier_block notifier;
 
 	struct vivaldi_data vdata;
@@ -228,6 +230,30 @@ static void cros_ec_keyb_report_bs(struct cros_ec_keyb *ckdev,
 	input_sync(idev);
 }
 
+static void cros_ec_keyb_report_tp(struct cros_ec_keyb *ckdev,
+				   union ec_response_get_next_data_v1 *data)
+{
+	struct input_dev *idev = ckdev->tp_idev;
+
+	if (data->hid_report.count >= 1 && data->hid_report.finger[0].pressure) {
+		input_report_abs(idev, ABS_MT_POSITION_X, data->hid_report.finger[0].x);
+		input_report_abs(idev, ABS_MT_POSITION_Y, data->hid_report.finger[0].y);
+		input_report_abs(idev, ABS_MT_PRESSURE, data->hid_report.finger[0].pressure);
+
+		input_report_abs(idev, ABS_MT_TRACKING_ID, 0);
+		input_report_abs(idev, ABS_DISTANCE, 1);
+		input_report_key(idev, BTN_TOUCH, 1);
+	} else {
+		input_report_abs(idev, ABS_MT_TRACKING_ID, -1);
+		input_report_abs(idev, ABS_DISTANCE, 0);
+		input_report_key(idev, BTN_TOUCH, 0);
+	}
+
+	input_report_key(idev, BTN_LEFT, data->hid_report.button);
+
+	input_sync(idev);
+}
+
 static int cros_ec_keyb_work(struct notifier_block *nb,
 			     unsigned long queued_during_suspend, void *_notify)
 {
@@ -281,6 +307,10 @@ static int cros_ec_keyb_work(struct notifier_block *nb,
 			ev_type = EV_SW;
 		}
 		cros_ec_keyb_report_bs(ckdev, ev_type, val);
+		break;
+
+	case EC_MKBP_EVENT_TOUCHPAD:
+		cros_ec_keyb_report_tp(ckdev, &ckdev->ec->event_data.data);
 		break;
 
 	default:
@@ -519,6 +549,66 @@ static int cros_ec_keyb_register_bs(struct cros_ec_keyb *ckdev,
 	return 0;
 }
 
+static int cros_ec_keyb_register_tp(struct cros_ec_keyb *ckdev)
+{
+	struct cros_ec_device *ec_dev = ckdev->ec;
+	struct device *dev = ckdev->dev;
+	struct input_dev *idev;
+	const char *phys;
+	int ret;
+
+	phys = devm_kasprintf(dev, GFP_KERNEL, "%s/input2", ec_dev->phys_name);
+	if (!phys)
+		return -ENOMEM;
+
+	idev = devm_input_allocate_device(dev);
+	if (!idev)
+		return -ENOMEM;
+
+	idev->name = "cros_ec_touchpad";
+	idev->phys = phys;
+
+	idev->id.bustype = BUS_VIRTUAL;
+	idev->id.version = 1;
+	idev->id.product = 0;
+	idev->dev.parent = dev;
+
+	input_set_drvdata(idev, ckdev);
+	ckdev->tp_idev = idev;
+
+	input_set_capability(idev, EV_ABS, ABS_MT_POSITION_X);
+	input_set_abs_params(idev, ABS_MT_POSITION_X, 0, 2925, 0, 0);
+
+	input_set_capability(idev, EV_ABS, ABS_MT_POSITION_Y);
+	input_set_abs_params(idev, ABS_MT_POSITION_Y, 0, 1440, 0, 0);
+
+	input_set_capability(idev, EV_ABS, ABS_MT_PRESSURE);
+	input_set_abs_params(idev, ABS_MT_PRESSURE, 0, 255, 0, 0);
+
+	input_set_capability(idev, EV_ABS, ABS_MT_TRACKING_ID);
+	input_set_abs_params(idev, ABS_MT_TRACKING_ID, 0, 15, 0, 0);
+
+	input_set_capability(idev, EV_ABS, ABS_DISTANCE);
+	input_set_abs_params(idev, ABS_DISTANCE, 0, 1, 0, 0);
+
+	input_set_capability(idev, EV_KEY, BTN_TOUCH);
+	input_set_capability(idev, EV_KEY, BTN_LEFT);
+	input_set_capability(idev, EV_KEY, BTN_TOOL_FINGER);
+
+	ret = input_mt_init_slots(ckdev->tp_idev, 1, INPUT_MT_POINTER);
+
+	input_abs_set_res(ckdev->tp_idev, ABS_MT_POSITION_X, 31);
+	input_abs_set_res(ckdev->tp_idev, ABS_MT_POSITION_Y, 31);
+
+	ret = input_register_device(ckdev->tp_idev);
+	if (ret) {
+		dev_err(dev, "cannot register input device\n");
+		return ret;
+	}
+
+	return 0;
+}
+
 static void cros_ec_keyb_parse_vivaldi_physmap(struct cros_ec_keyb *ckdev)
 {
 	u32 *physmap = ckdev->vdata.function_row_physmap;
@@ -707,6 +797,12 @@ static int cros_ec_keyb_probe(struct platform_device *pdev)
 				err);
 			return err;
 		}
+	}
+
+	err = cros_ec_keyb_register_tp(ckdev);
+	if (err) {
+		dev_err(dev, "cannot register touchpad inputs: %d\n", err);
+		return err;
 	}
 
 	err = cros_ec_keyb_register_bs(ckdev, buttons_switches_only);

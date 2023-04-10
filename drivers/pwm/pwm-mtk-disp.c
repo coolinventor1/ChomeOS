@@ -167,7 +167,7 @@ static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
 
 	mtk_disp_pwm_update_bits(mdp, DISP_PWM_EN, mdp->data->enable_mask,
 				 mdp->data->enable_mask);
-	mdp->enabled = true;
+	mdp->enabled = false;
 
 	return 0;
 }

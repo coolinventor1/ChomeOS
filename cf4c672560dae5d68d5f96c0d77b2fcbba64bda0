@@ -16,6 +16,24 @@
       "message": "Can you update the CL after resolving the merge conflicts?",
       "revId": "cf4c672560dae5d68d5f96c0d77b2fcbba64bda0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b249f06a_3c45aca4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2023-04-10T21:57:22Z",
+      "side": 1,
+      "message": "These is no merge conflicts if we apply the commits in order.",
+      "parentUuid": "4406e97d_2dfd66ba",
+      "revId": "cf4c672560dae5d68d5f96c0d77b2fcbba64bda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

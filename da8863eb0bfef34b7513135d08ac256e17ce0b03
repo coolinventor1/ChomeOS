@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99cc453_d892673c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-04-10T19:11:34Z",
+      "side": 1,
+      "message": "Note this patch will actually be a NOOP since IPC4 isnt shipped till 6.1",
+      "revId": "da8863eb0bfef34b7513135d08ac256e17ce0b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

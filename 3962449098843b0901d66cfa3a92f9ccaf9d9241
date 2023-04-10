@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27189b2_93fe2790",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531202
+      },
+      "writtenOn": "2023-04-10T01:50:50Z",
+      "side": 1,
+      "message": "Replace CL:4227593 with CL:4403012 and CL:4403013",
+      "revId": "3962449098843b0901d66cfa3a92f9ccaf9d9241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8694a6a_ee96119f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-04-10T10:56:36Z",
+      "side": 1,
+      "message": "Add CL:4408289 to support detachable base status report",
+      "revId": "6f11f8ffeac41786e74d97b00bb79c08392a64b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -122,6 +122,10 @@
 
 #include <trace/events/sock.h>
 
+#define CREATE_TRACE_POINTS
+#include <trace/events/cros.h>
+#undef CREATE_TRACE_POINTS
+
 /* The inetsw table contains everything that inet_create needs to
  * build a new socket.
  */
@@ -239,6 +243,10 @@ int inet_listen(struct socket *sock, int backlog)
 
 out:
 	release_sock(sk);
+
+	// Cros specific tracepoint to accommodate the lack of
+	// arm64 bpf-trampoline in v5.10, v5.15 kernels.
+	trace_cros_inet_listen(err, sock);
 	return err;
 }
 EXPORT_SYMBOL(inet_listen);

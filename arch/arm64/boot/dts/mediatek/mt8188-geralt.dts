@@ -1203,6 +1203,10 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 		};
+
+		cbas {
+			compatible = "google,cros-cbas";
+		};
 	};
 };
 

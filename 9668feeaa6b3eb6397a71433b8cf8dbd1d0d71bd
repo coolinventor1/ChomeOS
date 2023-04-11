@@ -34,6 +34,24 @@
       "parentUuid": "43a1cc52_16c4ea5f",
       "revId": "9668feeaa6b3eb6397a71433b8cf8dbd1d0d71bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2349c9b2_4310a0d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-11T03:01:38Z",
+      "side": 1,
+      "message": "The correct way to analyze problems like this would be to look at the panic message. Assuming that the function pointer can or should be used is flawed. I hope this doesn\u0027t mean that similar code (one function per error message) is proliferating through the ChromeOS kernels. The only accomplishment of such an approach would be to make the kernels even less maintainable than they already are.",
+      "parentUuid": "769f5273_cb62b5a9",
+      "revId": "9668feeaa6b3eb6397a71433b8cf8dbd1d0d71bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

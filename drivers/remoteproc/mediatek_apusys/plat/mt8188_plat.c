@@ -13,10 +13,6 @@
 #include <linux/pm_runtime.h>
 #include <linux/kernel.h>
 
-#if IS_ENABLED(CONFIG_MTK_AEE_AED)
-#include "mt-plat/aee.h"
-#endif
-
 #include <linux/soc/mediatek/mtk_apu_secure.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>

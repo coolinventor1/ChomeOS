@@ -91,28 +91,6 @@ struct apusys_secure_info_t {
 	unsigned int mvpu_sec_coredump_sz;
 };
 
-struct apusys_aee_coredump_info_t {
-	unsigned int up_coredump_ofs;
-	unsigned int up_coredump_sz;
-	unsigned int regdump_ofs;
-	unsigned int regdump_sz;
-	unsigned int mdla_coredump_ofs;
-	unsigned int mdla_coredump_sz;
-	unsigned int mvpu_coredump_ofs;
-	unsigned int mvpu_coredump_sz;
-	unsigned int mvpu_sec_coredump_ofs;
-	unsigned int mvpu_sec_coredump_sz;
-
-	unsigned int up_xfile_ofs;
-	unsigned int up_xfile_sz;
-	unsigned int mdla_xfile_ofs;
-	unsigned int mdla_xfile_sz;
-	unsigned int mvpu_xfile_ofs;
-	unsigned int mvpu_xfile_sz;
-	unsigned int mvpu_sec_xfile_ofs;
-	unsigned int mvpu_sec_xfile_sz;
-};
-
 struct mtk_apu {
 	struct rproc *rproc;
 	struct platform_device *pdev;
@@ -126,7 +104,6 @@ struct mtk_apu {
 	void *md32_debug_apb;
 	void *apu_mbox;
 	void *apu_sec_mem_base;
-	void *apu_aee_coredump_mem_base;
 	void *coredump_buf;
 	dma_addr_t coredump_da;
 	int wdt_irq_number;
@@ -134,11 +111,8 @@ struct mtk_apu {
 	spinlock_t reg_lock;
 
 	struct apusys_secure_info_t *apusys_sec_info;
-	struct apusys_aee_coredump_info_t *apusys_aee_coredump_info;
 	uint64_t apusys_sec_mem_start;
 	uint64_t apusys_sec_mem_size;
-	uint64_t apusys_aee_coredump_mem_start;
-	uint64_t apusys_aee_coredump_mem_size;
 
 	/* mailbox */
 	struct mbox_client cl;

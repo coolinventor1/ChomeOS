@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f142c4f8_694df4b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2023-04-11T13:53:48Z",
+      "side": 1,
+      "message": "There shouldn\u0027t be two Change-Ids",
+      "revId": "44fa0b34254c666cddd1c21ce54a579c4a749ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

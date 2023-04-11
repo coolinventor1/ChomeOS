@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d4c95ab_39fd114d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-04-11T16:56:16Z",
+      "side": 1,
+      "message": "wont block it, but we don\u0027t use this on anything earlier than 6.1",
+      "revId": "227847b6e2f30ee873fec2dd1dd38d2ad97ca8fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

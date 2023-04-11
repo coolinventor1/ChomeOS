@@ -52,6 +52,24 @@
       "parentUuid": "6779219a_2cfd8466",
       "revId": "9ac3150322e48b1b78cb703c137722f2f166d7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91cd921_7348995f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524593
+      },
+      "writtenOn": "2023-04-11T18:05:06Z",
+      "side": 1,
+      "message": "Ideally, as Kornel mentioned, it should wait till  b/266047267  is resovled. Otherwise, SIM can not be detected if a SIM swap has happened when the modem is in runtime suspend state. However, Fibocom is very slow to update in the bug, and given the scenario of SIM swap right in a runtime suspend is rare, thus its impact is small. I think it is OK to merge if there is no other issues.",
+      "parentUuid": "a091e24e_6647c2d5",
+      "revId": "9ac3150322e48b1b78cb703c137722f2f166d7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -12,10 +12,6 @@
 
 #include <linux/delay.h>
 
-#if IS_ENABLED(CONFIG_MTK_AEE_AED)
-#include <mt-plat/aee.h>
-#endif
-
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
@@ -165,8 +161,6 @@ wait_for_warm_boot:
 				 * so bypass power off timeout check
 				 */
 				apu->bypass_pwr_off_chk = true;
-				apusys_rv_aee_warn("APUSYS_RV",
-					"APUSYS_RV_TIMEOUT");
 				return -1;
 			}
 			if (retry % 50 == 0)
@@ -182,8 +176,6 @@ wait_for_warm_boot:
 			dev_info(dev, "APU warm boot timeout!!\n");
 			apu_regdump();
 			apu->bypass_pwr_off_chk = true;
-			apusys_rv_aee_warn("APUSYS_RV",
-				"APUSYS_RV_TIMEOUT");
 			return -1;
 		}
 

@@ -16,8 +16,6 @@
 #define UP_CORE0_MVABASE1 (0x18)
 #define USERFW_CTXT (0x1000)
 #define SECUREFW_CTXT (0x1004)
-#define USERFW_CTXT_MT8195 (0x100)
-#define SECUREFW_CTXT_MT8195 (0x104)
 
 /* md32_sysctrl register definition */
 #define MD32_SYS_CTRL (0x0)

@@ -33,7 +33,6 @@ MODULE_IMPORT_NS(MTK_APU_HW_LOGGER);
 
 struct mtk_apu *g_apu_struct;
 uint32_t g_apu_log;
-#define APU_SEC_FW_IOVA_MT8195 (0x00UL)
 
 static void *apu_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem)
 {
@@ -160,11 +159,7 @@ static void apu_dram_boot_remove(struct mtk_apu *apu)
 
 	if (apu->platdata->flags & F_PRELOAD_FIRMWARE) {
 		if (domain != NULL) {
-			if (apu->platdata->flags & F_MT8195_PLAT)
-				iommu_unmap(domain, APU_SEC_FW_IOVA_MT8195,
-					apu->apusys_sec_mem_size);
-			else
-				iommu_unmap(domain, APU_SEC_FW_IOVA, apu->apusys_sec_mem_size);
+			iommu_unmap(domain, APU_SEC_FW_IOVA, apu->apusys_sec_mem_size);
 		}
 	} else if ((apu->platdata->flags & F_BYPASS_IOMMU) == 0)
 		if (domain != NULL)
@@ -201,20 +196,15 @@ static int apu_dram_boot_init(struct mtk_apu *apu)
 		(apu->platdata->flags & F_BYPASS_IOMMU) == 0) {
 		apu->code_buf = (void *) apu->apu_sec_mem_base +
 			apu->apusys_sec_info->up_code_buf_ofs;
-		if (apu->platdata->flags & F_MT8195_PLAT) {
-			apu->code_da = APU_SEC_FW_IOVA_MT8195;
-			ret = iommu_map(domain, APU_SEC_FW_IOVA_MT8195,
-					apu->apusys_sec_mem_start,
-					apu->apusys_sec_mem_size, IOMMU_READ|IOMMU_WRITE);
-		} else {
-			apu->code_da = APU_SEC_FW_IOVA;
-			/* Map reserved code buffer to APU_SEC_FW_IOVA */
-			ret = iommu_map(domain, APU_SEC_FW_IOVA,
-					apu->apusys_sec_mem_start,
-					apu->apusys_sec_mem_size, IOMMU_READ|IOMMU_WRITE);
 
-			dma_sync_single_for_device(apu->dev, APU_SEC_FW_IOVA, apu->apusys_sec_mem_size, 0);
-		}
+		apu->code_da = APU_SEC_FW_IOVA;
+		/* Map reserved code buffer to APU_SEC_FW_IOVA */
+		ret = iommu_map(domain, APU_SEC_FW_IOVA,
+				apu->apusys_sec_mem_start,
+				apu->apusys_sec_mem_size, IOMMU_READ|IOMMU_WRITE);
+
+		dma_sync_single_for_device(apu->dev, APU_SEC_FW_IOVA, apu->apusys_sec_mem_size, 0);
+
 		if (ret) {
 			dev_info(dev, "%s: iommu_map fail(%d)\n", __func__, ret);
 			return ret;

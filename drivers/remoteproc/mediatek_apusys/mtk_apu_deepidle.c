@@ -75,21 +75,14 @@ static void apu_deepidle_pwron_dbg_fn(struct work_struct *work)
 	dev_info(dev, "%s: UP_PRI_DOMAIN_NS = 0x%x\n",
 		__func__,
 		ioread32(apu->apu_sctrl_reviser + UP_PRI_DOMAIN_NS));
-	if (apu->platdata->flags & F_MT8195_PLAT) {
-		dev_info(dev, "%s: USERFW_CTXT = 0x%x\n",
-			__func__,
-			ioread32(apu->apu_sctrl_reviser + USERFW_CTXT_MT8195));
-		dev_info(dev, "%s: SECUREFW_CTXT = 0x%x\n",
-			__func__,
-			ioread32(apu->apu_sctrl_reviser + SECUREFW_CTXT_MT8195));
-	} else {
-		dev_info(dev, "%s: USERFW_CTXT = 0x%x\n",
-			__func__,
-			ioread32(apu->apu_sctrl_reviser + USERFW_CTXT));
-		dev_info(dev, "%s: SECUREFW_CTXT = 0x%x\n",
-			__func__,
-			ioread32(apu->apu_sctrl_reviser + SECUREFW_CTXT));
-	}
+
+	dev_info(dev, "%s: USERFW_CTXT = 0x%x\n",
+		__func__,
+		ioread32(apu->apu_sctrl_reviser + USERFW_CTXT));
+	dev_info(dev, "%s: SECUREFW_CTXT = 0x%x\n",
+		__func__,
+		ioread32(apu->apu_sctrl_reviser + SECUREFW_CTXT));
+
 	dev_info(dev, "%s: MD32_SYS_CTRL = 0x%x\n",
 		__func__, ioread32(apu->md32_sysctrl + MD32_SYS_CTRL));
 
@@ -132,9 +125,6 @@ int apu_deepidle_power_on_aputop(struct mtk_apu *apu)
 
 		if (ret == 0) {
 			apu_hw_logger_deep_idle_leave();
-			/* release runstall after pwr on aputop if need */
-			if ((hw_ops->resume) && (apu->platdata->flags & F_MT8195_PLAT))
-				hw_ops->resume(apu);
 		} else {
 			return ret;
 		}

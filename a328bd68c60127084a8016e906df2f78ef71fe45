@@ -16,6 +16,23 @@
       "message": "Licensing issue:\n\nerror: /build/arm64-generic/tmp/portage/sys-kernel/chromeos-kernel-6_1-6.1.22-r186/work/chromeos-kernel-6_1-6.1.22/include/uapi/drm/evdi_drm.h: missing \"WITH Linux-syscall-note\" for SPDX-License-Identifier",
       "revId": "a328bd68c60127084a8016e906df2f78ef71fe45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b990cf_23abd2bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2023-04-11T11:08:11Z",
+      "side": 1,
+      "message": "Hi Guys,\n\nIMO that patch is fine, however it is missing some refactoring and cleanup changes from DisplayLink github page.\n\nFYI there is script \nhttps://github.com/DisplayLink/evdi/blob/devel/ci/build_against_kernel\n\nThat exports stripped ifdef\u0027s from evdi module sources, to separate directory. You can use that to help yourself. \n\nI have allowed myself to append patch to that MR with missed changes, please take a look. Imo it should be squashed.\n\nThis is building for me, but i had no time to build whole CrOS image with it.",
+      "revId": "a328bd68c60127084a8016e906df2f78ef71fe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

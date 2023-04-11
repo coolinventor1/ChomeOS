@@ -34,6 +34,24 @@
       "parentUuid": "6b44c581_27e56f4f",
       "revId": "9ac3150322e48b1b78cb703c137722f2f166d7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a091e24e_6647c2d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565377
+      },
+      "writtenOn": "2023-04-11T14:25:20Z",
+      "side": 1,
+      "message": "I believe that the issue mentioned above applies to all branches.\nThe modem team after consulting Intel has decided to apply it to other branches.\nWe should probably apply the patch to this branch too.\nNote that in order to get this modem into working condition some other CHROMIUM patches are needed.\nThis is likely why it was applied manually on other branches, from what I remember it needs to be adjusted to the CHROMIUM changes.\n\nDaniel,\n\nCould you share what was decided w.r.t the modem runtime suspend?",
+      "parentUuid": "6779219a_2cfd8466",
+      "revId": "9ac3150322e48b1b78cb703c137722f2f166d7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -52,6 +52,24 @@
       "parentUuid": "769f5273_cb62b5a9",
       "revId": "9668feeaa6b3eb6397a71433b8cf8dbd1d0d71bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbad1845_99e39111",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-04-11T03:33:49Z",
+      "side": 1,
+      "message": "While I agree that ideally the crash tool should be able to categorize crash dumps based on the panic message, that is not how it works today AFAIU. Presently, it categorizes the crash dumps by the stack trace signatures. In the long run there probably should be work to add the functionality, but in the short run we need to be able to assess the extent of the problems at hand (I am happy to discuss the specific situation over chat or GVC).",
+      "parentUuid": "2349c9b2_4310a0d7",
+      "revId": "9668feeaa6b3eb6397a71433b8cf8dbd1d0d71bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

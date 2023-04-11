@@ -19,10 +19,6 @@
 #include <linux/debugfs.h>
 #endif
 
-#if IS_ENABLED(CONFIG_MTK_AEE_AED)
-#include <mt-plat/aee.h>
-#endif
-
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi_config.h>

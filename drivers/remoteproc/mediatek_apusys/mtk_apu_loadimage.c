@@ -202,76 +202,6 @@ static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 	return 0;
 }
 
-static int apusys_rv_initialize_aee_coredump_buf(
-	struct apusys_aee_coredump_info_t *aee_coredump_info,
-	struct apusys_secure_info_t *sec_info, void *aee_coredump_mem_addr_va,
-	void *sec_mem_addr_va, unsigned int regdump_buf_sz)
-{
-	aee_coredump_info =
-		(struct apusys_aee_coredump_info_t *)aee_coredump_mem_addr_va;
-
-	aee_coredump_info->up_coredump_ofs = sizeof(*aee_coredump_info);
-	aee_coredump_info->up_coredump_sz = sec_info->up_coredump_sz;
-	aee_coredump_info->regdump_ofs = aee_coredump_info->up_coredump_ofs +
-					aee_coredump_info->up_coredump_sz;
-	aee_coredump_info->regdump_sz = regdump_buf_sz;
-	aee_coredump_info->mdla_coredump_ofs = aee_coredump_info->regdump_ofs +
-						aee_coredump_info->regdump_sz;
-	aee_coredump_info->mdla_coredump_sz = sec_info->mdla_coredump_sz;
-	aee_coredump_info->mvpu_coredump_ofs =
-		aee_coredump_info->mdla_coredump_ofs +
-		aee_coredump_info->mdla_coredump_sz;
-	aee_coredump_info->mvpu_coredump_sz = sec_info->mvpu_coredump_sz;
-	aee_coredump_info->mvpu_sec_coredump_ofs =
-		aee_coredump_info->mvpu_coredump_ofs +
-		aee_coredump_info->mvpu_coredump_sz;
-	aee_coredump_info->mvpu_sec_coredump_sz =
-		sec_info->mvpu_sec_coredump_sz;
-
-	aee_coredump_info->up_xfile_ofs =
-		aee_coredump_info->mvpu_sec_coredump_ofs +
-		aee_coredump_info->mvpu_sec_coredump_sz;
-	aee_coredump_info->up_xfile_sz = sec_info->up_xfile_sz;
-	aee_coredump_info->mdla_xfile_ofs =
-		aee_coredump_info->up_xfile_ofs +
-		aee_coredump_info->up_xfile_sz;
-	aee_coredump_info->mdla_xfile_sz = sec_info->mdla_xfile_sz;
-	aee_coredump_info->mvpu_xfile_ofs =
-		aee_coredump_info->mdla_xfile_ofs +
-		aee_coredump_info->mdla_xfile_sz;
-	aee_coredump_info->mvpu_xfile_sz = sec_info->mvpu_xfile_sz;
-	aee_coredump_info->mvpu_sec_xfile_ofs =
-		aee_coredump_info->mvpu_xfile_ofs +
-		aee_coredump_info->mvpu_xfile_sz;
-	aee_coredump_info->mvpu_sec_xfile_sz = sec_info->mvpu_sec_xfile_sz;
-
-	/* copy uP xfile to aee_coredump buffer */
-	memcpy((void *)(aee_coredump_mem_addr_va +
-				aee_coredump_info->up_xfile_ofs),
-	       (void *)(sec_mem_addr_va + sec_info->up_xfile_ofs),
-	       sec_info->up_xfile_sz);
-
-	/* copy mdla xfile to aee_coredump buffer */
-	memcpy((void *)(aee_coredump_mem_addr_va +
-				aee_coredump_info->mdla_xfile_ofs),
-	       (void *)(sec_mem_addr_va + sec_info->mdla_xfile_ofs),
-	       sec_info->mdla_xfile_sz);
-
-	/* copy mvpu xfile to aee_coredump buffer */
-	memcpy((void *)(aee_coredump_mem_addr_va +
-				aee_coredump_info->mvpu_xfile_ofs),
-	       (void *)(sec_mem_addr_va + sec_info->mvpu_xfile_ofs),
-	       sec_info->mvpu_xfile_sz);
-
-	/* copy mvpu_sec xfile to aee_coredump buffer */
-	memcpy((void *)(aee_coredump_mem_addr_va +
-				aee_coredump_info->mvpu_sec_xfile_ofs),
-	       (void *)(sec_mem_addr_va + sec_info->mvpu_sec_xfile_ofs),
-	       sec_info->mvpu_sec_xfile_sz);
-
-	return 0;
-}
-
 static int apusys_load_image(const char *part_name, struct mtk_apu *apu)
 {
 	int ret = 0;
@@ -357,18 +287,17 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 {
 	int ret = 0;
 	u64 resv_mem_pa, sec_mem_addr_pa, apu_img_base_pa;
-	u64 aee_coredump_mem_addr_pa, sec_info_pa;
+	u64 sec_info_pa;
 	void *resv_mem_va, *sec_mem_addr_va;
-	void *aee_coredump_mem_addr_va, *apu_img_base_va, *sec_info_va;
+	void *apu_img_base_va, *sec_info_va;
 #if IMAGE_VERIFICATION_READY
 	static const char part_name[16] = "apusys.sig.img";
 #else
 	static const char part_name[16] = "apusys.img";
 #endif
 	struct apusys_secure_info_t *sec_info = NULL;
-	struct apusys_aee_coredump_info_t *aee_coredump_info = NULL;
-	unsigned int coredump_buf_sz = 0, xfile_buf_sz = 0, regdump_buf_sz = 0;
-	off_t sec_mem_size = 0, aee_coredump_mem_size = 0;
+	unsigned int regdump_buf_sz = 0;
+	off_t sec_mem_size = 0;
 	off_t sec_info_mem_size = 0, sec_mem_addr_off;
 	off_t apusys_part_size = 0;
 	int out_value;
@@ -496,16 +425,6 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 
 	/* calc apu aee coredump mem info */
 	sec_mem_size = sec_info->total_sz;
-	coredump_buf_sz = sec_info->up_coredump_sz +
-				sec_info->mdla_coredump_sz +
-				sec_info->mvpu_coredump_sz +
-				sec_info->mvpu_sec_coredump_sz;
-
-	xfile_buf_sz = sec_info->up_xfile_sz + sec_info->mdla_xfile_sz +
-			sec_info->mvpu_xfile_sz + sec_info->mvpu_sec_xfile_sz;
-	pr_info("%s: xfile_buf_sz = 0x%x, sizeof(*aee_coredump_info) = 0x%x, coredump_buf_sz = 0x%x\n",
-		__func__, xfile_buf_sz,
-		(u32)sizeof(*aee_coredump_info), coredump_buf_sz);
 
 	ret = of_property_read_u32(np, "regdump_buf_sz", &out_value);
 	if (ret < 0)
@@ -513,35 +432,10 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 	regdump_buf_sz = out_value;
 	pr_info("%s: regdump_buf_sz is 0x%x\n", __func__, regdump_buf_sz);
 
-	aee_coredump_mem_size = ROUNDUP(sizeof(*aee_coredump_info) +
-					coredump_buf_sz + xfile_buf_sz +
-					regdump_buf_sz, APUSYS_MEM_ALIGN);
-	aee_coredump_mem_addr_va = sec_mem_addr_va +
-					ROUNDUP(sec_mem_size + APUSYS_IOVA_PAGE,
-						APUSYS_MEM_ALIGN);
-	aee_coredump_mem_addr_pa = sec_mem_addr_pa +
-					ROUNDUP(sec_mem_size + APUSYS_IOVA_PAGE,
-						APUSYS_MEM_ALIGN);
-
-	if (!(apu->platdata->flags & F_SECURE_BOOT)) {
-		/* init aee coredump buf info */
-		ret = apusys_rv_initialize_aee_coredump_buf(aee_coredump_info,
-					sec_info, aee_coredump_mem_addr_va,
-					sec_mem_addr_va, regdump_buf_sz);
-		if (ret != 0) {
-			pr_err("%s: apusys_rv_initialize_aee_coredump_buf fail(%d)\n",
-				__func__, ret);
-			goto err_apusys_rv_initialize_aee_coredump_buf;
-		}
-	}
-
 	/* set memory addr,size to mtk_apu */
 	apu->apusys_sec_mem_start = (unsigned int)sec_mem_addr_pa;
 	apu->apusys_sec_mem_size = (unsigned int)sec_mem_size;
 	apu->apu_sec_mem_base = sec_mem_addr_va;
-	apu->apusys_aee_coredump_mem_start = aee_coredump_mem_addr_pa;
-	apu->apusys_aee_coredump_mem_size = (unsigned int)aee_coredump_mem_size;
-	apu->apu_aee_coredump_mem_base = aee_coredump_mem_addr_va;
 	pr_info("%s: apu_apusys-rv_secure: start = 0x%llx, size = 0x%llx\n",
 		__func__, apu->apusys_sec_mem_start, apu->apusys_sec_mem_size);
 
@@ -549,7 +443,6 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 
 	return ret;
 
-err_apusys_rv_initialize_aee_coredump_buf:
 err_apusys_rv_get_regdump_buf_sz:
 err_load_partition:
 err_apusys_fill_sec_info:

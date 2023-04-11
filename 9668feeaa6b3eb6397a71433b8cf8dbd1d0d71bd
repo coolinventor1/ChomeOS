@@ -70,6 +70,24 @@
       "parentUuid": "2349c9b2_4310a0d7",
       "revId": "9668feeaa6b3eb6397a71433b8cf8dbd1d0d71bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa01cb87_0885ecc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-11T18:24:15Z",
+      "side": 1,
+      "message": "... and in the process making the kernel more and more unmaintainable ? Sorry, I consider hacking the kernel to address such deficiencies unacceptable. Besides, \"nothing is as permanent than a temporary solution\" most definitely applies here.\nWhat is next ? Are you going to clutter all code that gets stuck in  wait_on_page_bit_common() with similar out-of-tree patches ? The only result of changes like this is that we end up spending time on patches like this instead of being able to look into the real underlying problems (such as all the various conditions resulting in hung task crashes in wait_on_page_bit_common or, yes, all the various underlying reasons for verity crashes).",
+      "parentUuid": "cbad1845_99e39111",
+      "revId": "9668feeaa6b3eb6397a71433b8cf8dbd1d0d71bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

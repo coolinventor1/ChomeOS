@@ -76,6 +76,9 @@ EXPORT_SYMBOL_GPL(snd_hdac_i915_set_bclk);
 static int i915_component_master_match(struct device *dev, int subcomponent,
 				       void *data)
 {
+	if (WARN_ONCE(!dev->driver, "%s: Not attached to driver\n", dev_name(dev)))
+		return 0;
+
 	return !strcmp(dev->driver->name, "i915") &&
 	       subcomponent == I915_COMPONENT_AUDIO;
 }

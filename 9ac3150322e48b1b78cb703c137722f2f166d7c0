@@ -16,6 +16,24 @@
       "message": "Please wait with merging this until b/266047267 is resolved.",
       "revId": "9ac3150322e48b1b78cb703c137722f2f166d7c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6779219a_2cfd8466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-11T14:08:30Z",
+      "side": 1,
+      "message": "This patch has been applied to chromeos-5.10 and chromeos-6.1 (not by the patches robot), but not to chromeos-5.15 due to this hold-up. Please explain in more detail why it should not be applied to chromeos-5.15 while it is ok to have the patch in both 5.10 and 6.1.",
+      "parentUuid": "6b44c581_27e56f4f",
+      "revId": "9ac3150322e48b1b78cb703c137722f2f166d7c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

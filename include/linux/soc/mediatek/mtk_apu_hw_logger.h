@@ -144,7 +144,6 @@ enum {
 	print_hex_dump(KERN_ERR, prefix_str, DUMP_PREFIX_OFFSET, 16, 1, buf, len, false)
 
 #define APUSYS_HWLOGR_DIR      "apusys_logger"
-#define APUSYS_HWLOGR_AEE_DIR  "apusys_debug"
 #define HWLOGR_LOG_SIZE        (1024 * 1024)
 #define LOCAL_LOG_SIZE         (1024 * 1024)
 

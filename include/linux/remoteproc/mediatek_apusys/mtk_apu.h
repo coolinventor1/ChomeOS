@@ -48,7 +48,6 @@ struct mtk_apu_hw_ops {
 #define F_SECURE_COREDUMP	BIT(4)
 #define F_DEBUG_LOG_ON		BIT(5)
 #define F_KERNALLOAD_IMAGE	BIT(6)
-#define F_MT8195_PLAT		BIT(7)
 
 #define F_MAP_IOVA		BIT(30)
 
@@ -210,14 +209,7 @@ void apu_timesync_remove(struct mtk_apu *apu);
 int apu_debug_init(struct mtk_apu *apu);
 void apu_debug_remove(struct mtk_apu *apu);
 
-extern const struct mtk_apu_platdata mt6879_platdata;
-extern const struct mtk_apu_platdata mt6886_platdata;
-extern const struct mtk_apu_platdata mt6893_platdata;
-extern const struct mtk_apu_platdata mt6895_platdata;
-extern const struct mtk_apu_platdata mt6983_platdata;
-extern const struct mtk_apu_platdata mt6985_platdata;
 extern const struct mtk_apu_platdata mt8188_platdata;
-extern const struct mtk_apu_platdata mt8195_platdata;
 
 extern int reviser_set_init_info(struct mtk_apu *apu);
 extern int power_set_chip_info(struct mtk_apu *apu);

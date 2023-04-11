@@ -21,10 +21,6 @@
 #include <linux/of_device.h>
 #include <linux/pm_runtime.h>
 
-#if IS_ENABLED(CONFIG_MTK_AEE_AED)
-#include <mt-plat/aee.h>
-#endif
-
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
@@ -93,7 +89,6 @@ static int __apu_run(struct rproc *rproc)
 		 */
 		apu_regdump();
 		apu->bypass_pwr_off_chk = true;
-		apusys_rv_aee_warn("APUSYS_RV", "APUSYS_RV_TIMEOUT");
 		goto stop;
 	}
 	if (ret == -ERESTARTSYS)
@@ -283,10 +278,7 @@ static int apu_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
-	// Comment by Karl
 	struct device_node *apusys_sec_mem_node;
-	// struct device_node *apusys_sec_mem_node,
-	// 	*apusys_aee_coredump_mem_node;
 	struct rproc *rproc;
 	struct mtk_apu *apu;
 	struct mtk_apu_platdata *data;
@@ -400,31 +392,6 @@ static int apu_probe(struct platform_device *pdev)
 				apu->apusys_sec_info->up_xfile_ofs,
 				apu->apusys_sec_info->up_xfile_sz);
 		}
-
-		// // Comment by Karl
-		// if ((apu->platdata->flags & F_KERNALLOAD_IMAGE) == 0) {
-		// 	apusys_aee_coredump_mem_node = of_find_compatible_node(NULL, NULL,
-		// 		"mediatek,apu_apusys-rv_aee-coredump");
-		// 	if (!apusys_aee_coredump_mem_node) {
-		// 		dev_info(dev, "DT,mediatek,apu_apusys-rv_aee-coredump not found\n");
-		// 		ret = -EINVAL;
-		// 		goto out_free_rproc;
-		// 	}
-		// 	of_property_read_u64_index(apusys_aee_coredump_mem_node, "reg", 0,
-		// 		&(apu->apusys_aee_coredump_mem_start));
-		// 	of_property_read_u64_index(apusys_aee_coredump_mem_node, "reg", 1,
-		// 		&(apu->apusys_aee_coredump_mem_size));
-		// 	apu_drv_debug("%s: start = 0x%llx, size = 0x%llx\n",
-		// 		apusys_aee_coredump_mem_node->full_name,
-		// 		apu->apusys_aee_coredump_mem_start,
-		// 		apu->apusys_aee_coredump_mem_size);
-		// 	apu->apu_aee_coredump_mem_base =
-		// 		ioremap_cache(apu->apusys_aee_coredump_mem_start,
-		// 			apu->apusys_aee_coredump_mem_size);
-		// }
-
-		// apu->apusys_aee_coredump_info = (struct apusys_aee_coredump_info_t *)
-		// 	apu->apu_aee_coredump_mem_base;
 	}
 
 	apu_drv_debug("before pm_runtime_enable\n");

@@ -1576,7 +1576,7 @@ static int ctnetlink_change_timeout(struct nf_conn *ct,
 {
 	u_int32_t timeout = ntohl(nla_get_be32(cda[CTA_TIMEOUT]));
 
-	ct->timeout = nfct_time_stamp + timeout * HZ;
+	nf_ct_write_timeout(ct, timeout * HZ);
 
 	if (test_bit(IPS_DYING_BIT, &ct->status))
 		return -ETIME;

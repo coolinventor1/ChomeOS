@@ -88,11 +88,12 @@
 #define CAM_CC_SYS_TMR_CLK					78
 
 /* CAM_CC power domains */
-#define BPS_GDSC						0
-#define IFE_0_GDSC						1
-#define IFE_1_GDSC						2
-#define IPE_0_GDSC						3
-#define TITAN_TOP_GDSC						4
+#define TITAN_TOP_GDSC						0
+#define BPS_GDSC						1
+#define IFE_0_GDSC						2
+#define IFE_1_GDSC						3
+#define IPE_0_GDSC						4
+
 
 /* CAM_CC resets */
 #define CAM_CC_BPS_BCR						0

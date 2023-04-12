@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbba6da_16706f14",
+        "filename": "drivers/md/dm-thin.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3964,
+      "author": {
+        "id": 1345446
+      },
+      "writtenOn": "2023-04-12T00:09:29Z",
+      "side": 1,
+      "message": "This `dm_sm_get_nr_free` added directly after a semicolon looks suspicious, and I\u0027m not sure what it is supposed to do.\n\nDid you mean to call the function `dm_sm_get_nr_free()` here?",
+      "range": {
+        "startLine": 3964,
+        "startChar": 43,
+        "endLine": 3964,
+        "endChar": 60
+      },
+      "revId": "a16e28c4f68a71b5deeb244176da5824ec9e1270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

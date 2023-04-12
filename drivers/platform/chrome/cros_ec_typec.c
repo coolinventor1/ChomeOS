@@ -469,6 +469,8 @@ static int cros_typec_enable_dp(struct cros_typec_data *typec,
 	struct typec_displayport_data dp_data;
 	int ret;
 
+	return 0;
+
 	if (typec->pd_ctrl_ver < 2) {
 		dev_err(typec->dev,
 			"PD_CTRL version too old: %d\n", typec->pd_ctrl_ver);

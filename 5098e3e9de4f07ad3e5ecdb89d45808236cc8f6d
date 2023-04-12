@@ -33,6 +33,23 @@
       "message": "The 5 Landlock-related commits look good to me.",
       "revId": "5098e3e9de4f07ad3e5ecdb89d45808236cc8f6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c93ab8c_772f1e4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-04-12T20:24:02Z",
+      "side": 1,
+      "message": "Gwendal, I’ve updated the bug with a more specific doc: go/landlock-refer-5.10 \n\nThere is also now a tast test change that CQ-Depends on this CL: https://chromium-review.googlesource.com/c/chromiumos/platform/tast-tests/+/4409604",
+      "revId": "5098e3e9de4f07ad3e5ecdb89d45808236cc8f6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

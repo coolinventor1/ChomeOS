@@ -299,10 +299,15 @@ struct pwm_ops {
 		       struct pwm_capture *result, unsigned long timeout);
 	int (*apply)(struct pwm_chip *chip, struct pwm_device *pwm,
 		     const struct pwm_state *state);
+<<<<<<< HEAD   (856cc0 FROMGIT: drm/panel: support for STARRY 2081101QFH032011-53G )
 	void (*get_state)(struct pwm_chip *chip, struct pwm_device *pwm,
 			  struct pwm_state *state);
 	int (*get_output_type_supported)(struct pwm_chip *chip,
 			struct pwm_device *pwm);
+=======
+	int (*get_state)(struct pwm_chip *chip, struct pwm_device *pwm,
+			 struct pwm_state *state);
+>>>>>>> BRANCH (3ffd35 Linux 6.1.24-rc1)
 	struct module *owner;
 };
 

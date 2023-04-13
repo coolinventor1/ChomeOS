@@ -46,6 +46,30 @@
       },
       "revId": "71675ba17f50cbfee8d51bc1cbc1666cfb78cf24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a4ec2d_ee2664a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-04-13T07:17:50Z",
+      "side": 1,
+      "message": "but w/o the svs, it may have negative impact on power. Is the power impact on removing svs feature measured? (you might only need to verify on one device, no need to verify on all hana/elm for efficiency).",
+      "parentUuid": "ef8cdb37_3d8aca1a",
+      "range": {
+        "startLine": 11,
+        "startChar": 37,
+        "endLine": 11,
+        "endChar": 59
+      },
+      "revId": "71675ba17f50cbfee8d51bc1cbc1666cfb78cf24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

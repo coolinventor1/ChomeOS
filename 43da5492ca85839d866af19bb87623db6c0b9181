@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae8b93f4_2e089345",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-13T18:29:12Z",
+      "side": 1,
+      "message": "I think the __weak needs to be attached to the function. Also, the function declaration should really be in include/linux/kvm_host.h.",
+      "revId": "43da5492ca85839d866af19bb87623db6c0b9181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

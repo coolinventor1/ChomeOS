@@ -350,6 +350,10 @@
 	status = "okay";
 };
 
+&hdmi0 {
+	status = "okay";
+};
+
 &pio {
 	pinctrl-names = "default";
 

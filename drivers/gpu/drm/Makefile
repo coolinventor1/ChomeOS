@@ -128,6 +128,7 @@ obj-$(CONFIG_DRM_POWERVR_ROGUE_1_13) += img-rogue/1.13/
 obj-$(CONFIG_DRM_MESON)	+= meson/
 obj-y			+= i2c/
 obj-y			+= panel/
+obj-y			+= display/
 obj-y			+= bridge/
 obj-$(CONFIG_DRM_FSL_DCU) += fsl-dcu/
 obj-$(CONFIG_DRM_ETNAVIV) += etnaviv/

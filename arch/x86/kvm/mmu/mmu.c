@@ -6180,6 +6180,7 @@ static void kvm_clear_young_walk(struct kvm *kvm, struct mmu_notifier_walk *walk
 	}
 }
 
+void kvm_arch_mmu_clear_young_walk(struct kvm *kvm, struct mmu_notifier_walk *walk);
 void kvm_arch_mmu_clear_young_walk(struct kvm *kvm, struct mmu_notifier_walk *walk)
 {
 	struct kvm_mmu_page *sp;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a65903b_f707a152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-04-13T03:35:18Z",
+      "side": 1,
+      "message": "I do not intend to land this CL. This is only included for completeness.\nInstead we should revert the existing MTK AV1 CL, and land a new FROMLIST version once a new version matching uAPI v7 is sent.",
+      "revId": "31629da5069af239f4b30ce90cf1b3fae2715d14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

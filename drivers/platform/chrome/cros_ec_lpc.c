@@ -16,6 +16,7 @@
 #include <linux/delay.h>
 #include <linux/io.h>
 #include <linux/interrupt.h>
+#include <linux/kobject.h>
 #include <linux/module.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
@@ -313,6 +314,28 @@ static int cros_ec_lpc_readmem(struct cros_ec_device *ec, unsigned int offset,
 	return cnt;
 }
 
+/**
+ * cros_ec_handle_panic() - Handle EC panic event
+ * @ec_dev: Device that panic'd
+ *
+ * This handler should be called when an EC panic event is received.
+ *
+ * This handler will generate a uevent to notify userspace.
+ * Typically the system will be reset shortly after an EC panic occurs.
+ *
+ * Return: 0 on success or negative error code.
+ */
+static int cros_ec_report_panic(struct cros_ec_device *ec_dev)
+{
+	int rv;
+	struct device *dev = ec_dev->dev;
+	static char *env[] = { "ERROR=PANIC", NULL };
+
+	rv = kobject_uevent_env(&dev->kobj, KOBJ_CHANGE, env);
+
+	return rv;
+}
+
 static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
 {
 	struct cros_ec_device *ec_dev = data;
@@ -324,6 +347,8 @@ static void cros_ec_lpc_acpi_notify(acpi_handle device, u32 value, void *data)
 	if (value == ACPI_NOTIFY_CROS_EC_PANIC) {
 		dev_emerg(ec_dev->dev, "CrOS EC Panic Reported. Shutdown is imminent!");
 		blocking_notifier_call_chain(&ec_dev->panic_notifier, 0, ec_dev);
+		cros_ec_report_panic(ec_dev);
+
 		/* Begin orderly shutdown. Force shutdown after 1 second. */
 		hw_protection_shutdown("CrOS EC Panic", 1000);
 		/* Do not query for other events after a panic is reported */

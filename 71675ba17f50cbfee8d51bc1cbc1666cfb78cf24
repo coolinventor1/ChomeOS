@@ -70,6 +70,30 @@
       },
       "revId": "71675ba17f50cbfee8d51bc1cbc1666cfb78cf24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "949d4c96_1d1aaf5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-04-13T07:26:16Z",
+      "side": 1,
+      "message": "I didn\u0027t run many tests to lower the noise, but one power_LoadTest.powerqual result doesn\u0027t show obvious power regression.\nAlso, the SVS patch didn\u0027t make much difference on PLT hours when we landed it.",
+      "parentUuid": "22a4ec2d_ee2664a0",
+      "range": {
+        "startLine": 11,
+        "startChar": 37,
+        "endLine": 11,
+        "endChar": 59
+      },
+      "revId": "71675ba17f50cbfee8d51bc1cbc1666cfb78cf24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

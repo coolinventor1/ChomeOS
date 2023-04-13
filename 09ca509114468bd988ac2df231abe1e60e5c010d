@@ -16,6 +16,23 @@
       "message": "Rebased ToT onto\n53a5e03e4076a UPSTREAM: drm/i915/huc: Cancel HuC delayed load timer on reset.",
       "revId": "09ca509114468bd988ac2df231abe1e60e5c010d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c502de7_137a921c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-04-13T02:58:27Z",
+      "side": 1,
+      "message": "A note regarding the aux retry patch for DP: Once the FROMGIT version CL:4413946 merged we can drop the WIP CL:4349294 from ToT",
+      "revId": "09ca509114468bd988ac2df231abe1e60e5c010d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

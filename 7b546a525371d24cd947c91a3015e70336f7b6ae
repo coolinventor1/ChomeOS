@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7684ca57_c60df16a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-13T18:31:18Z",
+      "side": 1,
+      "message": "Hmm, that function should really be declared in an include file if it is used elsewhere.... oh, I see, this is from Android code, and they don\u0027t seem to care. Oh well.",
+      "revId": "7b546a525371d24cd947c91a3015e70336f7b6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

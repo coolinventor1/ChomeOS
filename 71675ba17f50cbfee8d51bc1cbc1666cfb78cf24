@@ -22,6 +22,30 @@
       },
       "revId": "71675ba17f50cbfee8d51bc1cbc1666cfb78cf24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8cdb37_3d8aca1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-04-13T07:13:51Z",
+      "side": 1,
+      "message": "Actually this wasn\u0027t caught by a performance test, but we observed a big (~30%) performance regression on `tast.printer.TestPPDs`; see b/274566579#comment4\nThanks for the reminding though. I should have include this in the commit message.",
+      "parentUuid": "cd201c8a_3096c389",
+      "range": {
+        "startLine": 11,
+        "startChar": 37,
+        "endLine": 11,
+        "endChar": 59
+      },
+      "revId": "71675ba17f50cbfee8d51bc1cbc1666cfb78cf24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

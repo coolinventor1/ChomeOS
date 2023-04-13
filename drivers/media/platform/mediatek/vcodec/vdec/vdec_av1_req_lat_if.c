@@ -1319,7 +1319,8 @@ static void vdec_av1_slice_setup_uh(struct vdec_av1_slice_instance *instance,
 	uh->mi_rows = ((uh->frame_height + 7) >> 3) << 1;
 	uh->reduced_tx_set = FH_FLAG(ctrl_fh, REDUCED_TX_SET);
 	uh->tx_mode = ctrl_fh->tx_mode;
-	uh->uniform_tile_spacing_flag = FH_FLAG(ctrl_fh, UNIFORM_TILE_SPACING);
+	uh->uniform_tile_spacing_flag =
+		BIT_FLAG(&ctrl_fh->tile_info, V4L2_AV1_TILE_INFO_FLAG_UNIFORM_TILE_SPACING);
 	uh->interpolation_filter = ctrl_fh->interpolation_filter;
 	uh->allow_warped_motion = FH_FLAG(ctrl_fh, ALLOW_WARPED_MOTION);
 	uh->is_motion_mode_switchable = FH_FLAG(ctrl_fh, IS_MOTION_MODE_SWITCHABLE);

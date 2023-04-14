@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "119299f9_27720c12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1525737
+      },
+      "writtenOn": "2023-04-14T07:38:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b190b06_2a5a6ddf",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "a6041e106036c5704bcaa4069fea5d8e3990ece5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ba6d28c0_7c858b3e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -112,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f53cf2_99e1aa9e",
+        "filename": "drivers/usb/host/ohci-pci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1525737
+      },
+      "writtenOn": "2023-04-14T07:38:31Z",
+      "side": 1,
+      "message": "Requested Patch author, Hope to see change in upstream patch",
+      "parentUuid": "87d34ac9_b9cdb578",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 49
+      },
+      "revId": "a6041e106036c5704bcaa4069fea5d8e3990ece5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6ed817f_23dd3642",
@@ -125,6 +173,30 @@
       "writtenOn": "2023-04-12T16:47:38Z",
       "side": 1,
       "message": "Recommend updating this comment to indicate why it is done only for runtime suspend now.",
+      "range": {
+        "startLine": 1273,
+        "startChar": 3,
+        "endLine": 1275,
+        "endChar": 59
+      },
+      "revId": "a6041e106036c5704bcaa4069fea5d8e3990ece5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e75eb7c_1b8b0564",
+        "filename": "drivers/usb/host/xhci.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1525737
+      },
+      "writtenOn": "2023-04-14T07:38:31Z",
+      "side": 1,
+      "message": "Requested Patch author, Hope to see change in upstream patch",
+      "parentUuid": "b6ed817f_23dd3642",
       "range": {
         "startLine": 1273,
         "startChar": 3,

@@ -649,7 +649,7 @@ static int kvm_mmu_notifier_clear_young(struct mmu_notifier *mn,
 }
 
 __weak void kvm_arch_mmu_clear_young_walk(struct kvm *kvm,
-					struct mmu_notifier_walk *walk)
+					  struct mmu_notifier_walk *walk)
 {
 }
 

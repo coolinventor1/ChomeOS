@@ -34,6 +34,24 @@
       "parentUuid": "096f3f23_cd34a887",
       "revId": "23ec10410d75c56cebe4a7867120ae168e6472d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8201911d_75957960",
+        "filename": "include/uapi/linux/fcntl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2023-04-14T14:57:42Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/chromiumos-overlay/sys-kernel/linux-headers/linux-headers-4.14.ebuild",
+      "parentUuid": "71d66069_df4d021a",
+      "revId": "23ec10410d75c56cebe4a7867120ae168e6472d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

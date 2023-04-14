@@ -16,6 +16,24 @@
       "message": "We will probably need to pick this to the linux headers.",
       "revId": "23ec10410d75c56cebe4a7867120ae168e6472d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d66069_df4d021a",
+        "filename": "include/uapi/linux/fcntl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-04-14T14:56:12Z",
+      "side": 1,
+      "message": "This is uapi header, right ? will check.",
+      "parentUuid": "096f3f23_cd34a887",
+      "revId": "23ec10410d75c56cebe4a7867120ae168e6472d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

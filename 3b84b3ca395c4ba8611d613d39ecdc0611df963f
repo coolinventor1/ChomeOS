@@ -22,6 +22,30 @@
       },
       "revId": "3b84b3ca395c4ba8611d613d39ecdc0611df963f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "496024ab_79c0578f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1525737
+      },
+      "writtenOn": "2023-04-14T15:40:55Z",
+      "side": 1,
+      "message": "It should be sent upstream by next week as internal testing on more platforms are at last phase and review is in last stage",
+      "parentUuid": "397baab2_01c86195",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "3b84b3ca395c4ba8611d613d39ecdc0611df963f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

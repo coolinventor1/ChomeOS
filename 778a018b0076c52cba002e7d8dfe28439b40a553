@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "285d9ecb_a699d468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-04-14T09:24:40Z",
+      "side": 1,
+      "message": "I received a mail from patchwork saying that my patch is changes to \"Accepted\", but it hasn\u0027t appeared in the git repo...\nLet\u0027s wait for a few more days.",
+      "revId": "778a018b0076c52cba002e7d8dfe28439b40a553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

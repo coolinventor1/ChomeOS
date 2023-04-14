@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6884fcb8_70ff1e5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-04-14T13:02:46Z",
+      "side": 1,
+      "message": "Can you expand on how you tested these CLs? (Applies to all the CLs in the series)",
+      "revId": "e12f1d33c6850274af144993d47fe05a5e543c7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

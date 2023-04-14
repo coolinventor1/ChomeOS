@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096f3f23_cd34a887",
+        "filename": "include/uapi/linux/fcntl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2023-04-14T13:19:53Z",
+      "side": 1,
+      "message": "We will probably need to pick this to the linux headers.",
+      "revId": "23ec10410d75c56cebe4a7867120ae168e6472d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

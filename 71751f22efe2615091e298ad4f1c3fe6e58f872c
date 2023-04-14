@@ -16,6 +16,24 @@
       "message": "This is showing a merge conflict.",
       "revId": "71751f22efe2615091e298ad4f1c3fe6e58f872c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcde534e_9edb942b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-04-14T15:36:31Z",
+      "side": 1,
+      "message": "I’m curious if this is another instance of Gerrit incorrectly showing Merge Conflicts (http://b/229638192)",
+      "parentUuid": "3a2f8524_e0824836",
+      "revId": "71751f22efe2615091e298ad4f1c3fe6e58f872c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

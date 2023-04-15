@@ -151,6 +151,7 @@
 		pinctrl-0 = <&en_pp3300_mipi>;
 		enable-active-high;
 		regulator-boot-on;
+		regulator-enable-ramp-delay = <100000>;
 		gpio = <&pio 144 GPIO_ACTIVE_HIGH>;
 		vin-supply = <&pp3300_mipi>;
 	};

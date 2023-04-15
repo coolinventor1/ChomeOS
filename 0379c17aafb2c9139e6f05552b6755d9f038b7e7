@@ -34,6 +34,23 @@
       "parentUuid": "84a5acce_47c93bf8",
       "revId": "0379c17aafb2c9139e6f05552b6755d9f038b7e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6faf335c_b8412585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556272
+      },
+      "writtenOn": "2023-04-15T01:52:49Z",
+      "side": 1,
+      "message": "Due to the new strategy in b/261373136 (crrev/c/4408789), it is important to introduce CONFIG_ATH_REG_DYNAMIC_USER_CERT_TESTING here so change -1 to +1 (however I can only give +1; someone else is needed)",
+      "revId": "0379c17aafb2c9139e6f05552b6755d9f038b7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

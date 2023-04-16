@@ -52,6 +52,24 @@
       "parentUuid": "fcde534e_9edb942b",
       "revId": "71751f22efe2615091e298ad4f1c3fe6e58f872c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc7c77f_f6e4534f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-04-16T02:46:24Z",
+      "side": 1,
+      "message": "Multiple chained CLs can show this incorrectly. There isn\u0027t conflict actually.",
+      "parentUuid": "a6d84f26_fcb08227",
+      "revId": "71751f22efe2615091e298ad4f1c3fe6e58f872c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

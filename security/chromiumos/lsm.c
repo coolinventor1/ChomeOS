@@ -185,22 +185,18 @@ static int chromiumos_security_inode_follow_link(struct dentry *dentry,
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
 }
 
-#define DM_LOCKED_PREFIX "dm_locked-"
 static bool chromiumos_locked_down_dm_device(dev_t dev)
 {
-	bool ret = false;
+	bool ret;
 	struct mapped_device *md;
-	char dm_uuid[DM_UUID_LEN]; /* 129 bytes */
 
 	md = dm_get_md(dev);
 	if (!md)
 		return false;
 
-	if (!dm_copy_name_and_uuid(md, NULL, dm_uuid) &&
-			str_has_prefix(dm_uuid, DM_LOCKED_PREFIX))
-			ret = true;
-
+	ret = dm_locked_down(md);
 	dm_put(md);
+
 	return ret;
 }
 

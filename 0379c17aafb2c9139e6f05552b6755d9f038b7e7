@@ -86,6 +86,23 @@
       "parentUuid": "4110d9ea_f281575a",
       "revId": "0379c17aafb2c9139e6f05552b6755d9f038b7e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c639950e_b77d2967",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-04-17T18:45:32Z",
+      "side": 1,
+      "message": "would it make sense to just put it in base.config at this point? it seems like we want this enabled everywhere",
+      "revId": "0379c17aafb2c9139e6f05552b6755d9f038b7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

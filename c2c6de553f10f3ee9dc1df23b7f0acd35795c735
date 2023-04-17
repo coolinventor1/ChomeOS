@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a52619d_1d154f5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-04-17T10:09:37Z",
+      "side": 1,
+      "message": "Add CL:4430150 to fix touchscreen issue after the ToT rebase.",
+      "revId": "c2c6de553f10f3ee9dc1df23b7f0acd35795c735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

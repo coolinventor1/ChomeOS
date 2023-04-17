@@ -38,6 +38,8 @@
 #define DM_COOKIE_ENV_VAR_NAME "DM_COOKIE"
 #define DM_COOKIE_LENGTH 24
 
+#define DM_LOCKED_PREFIX "dm_locked-"
+
 static const char *_name = DM_NAME;
 
 static unsigned int major = 0;
@@ -2909,6 +2911,19 @@ int dm_suspended(struct dm_target *ti)
 	return dm_suspended_md(ti->table->md);
 }
 EXPORT_SYMBOL_GPL(dm_suspended);
+
+bool dm_locked_down(struct mapped_device *md)
+{
+	char dm_uuid[DM_UUID_LEN]; /* 129 bytes */
+
+	if (!dm_copy_name_and_uuid(md, NULL, dm_uuid) &&
+	    str_has_prefix(dm_uuid, DM_LOCKED_PREFIX)) {
+		return true;
+	}
+
+	return false;
+}
+EXPORT_SYMBOL_GPL(dm_locked_down);
 
 int dm_post_suspending(struct dm_target *ti)
 {

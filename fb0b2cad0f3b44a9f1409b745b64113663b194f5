@@ -16,6 +16,23 @@
       "message": "M113 merge request is approved at https://buganizer.corp.google.com/issues/274059238#comment47",
       "revId": "fb0b2cad0f3b44a9f1409b745b64113663b194f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34965b7f_9c984de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547927
+      },
+      "writtenOn": "2023-04-17T15:54:37Z",
+      "side": 1,
+      "message": "M112 merge request is approved at https://buganizer.corp.google.com/issues/274059238#comment48",
+      "revId": "fb0b2cad0f3b44a9f1409b745b64113663b194f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

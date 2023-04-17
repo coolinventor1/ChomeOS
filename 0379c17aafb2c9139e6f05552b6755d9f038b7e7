@@ -68,6 +68,24 @@
       "message": "Hey Jun \u0026 Matthew, \nSame comment as https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4374812/comments/54990286_efb4698e, but for nipperkin (and self-managed phy)\n\nThis is one of the scan perf fixes to solve the issue that ch36 is passive because NL80211_RRF_NO_IR is not changed by reg domain setting. In particular, this CL deals with devices on self-managed phy of nipperkin. I confirmed the kernel flavour is correct by checking the parent of corresponding overlay files. IIRC in the nipperkin reg issue, Jun is not going to add new overlay flags for CONFIG_ATH_REG_DYNAMIC_USER_REG_HINTS so I think this CL should be ready to submit. Could you please confirm this? Also, I can only give a +1, so another +2 is needed from any of you. Thanks!",
       "revId": "0379c17aafb2c9139e6f05552b6755d9f038b7e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ddb39b3_420fccd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2023-04-17T17:50:57Z",
+      "side": 1,
+      "message": "Hi Yichen, thanks for checking! My changeset has nothing to do with non-self-managed wiphy. This CL looks good to me. +2 from me.",
+      "parentUuid": "4110d9ea_f281575a",
+      "revId": "0379c17aafb2c9139e6f05552b6755d9f038b7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

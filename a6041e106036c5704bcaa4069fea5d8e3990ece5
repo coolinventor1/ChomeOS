@@ -113,6 +113,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efbcc38_3c6d2cba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-04-17T21:34:38Z",
+      "side": 1,
+      "message": "This patch mentions it is changing xHCI resume time, however, changes are being made to eHCI, oHCI and uHCI drivers.\n\nSince this is a CHROMIUM patch, please limit the modifications to only the drivers you\u0027d like to modify.\n\nAside from that, as mentioned in other spaces, this patch modifies the common xHCI driver, which is extensively used on other ChromeOS platforms (not just internal to the system, but external too). As such, I would feel much more comfortable if it can get an upstream review (once there is general approval % nits, it is fine to take it as a FROMLIST patch).",
+      "revId": "a6041e106036c5704bcaa4069fea5d8e3990ece5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d34ac9_b9cdb578",

@@ -72,6 +72,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "40cee034_c1df81c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-04-17T14:56:36Z",
+      "side": 1,
+      "message": "You need to explain why the wait is only needed during runtime resume transition.",
+      "revId": "3b84b3ca395c4ba8611d613d39ecdc0611df963f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b37efa21_d61b82f7",

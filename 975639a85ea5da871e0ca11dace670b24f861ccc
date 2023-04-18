@@ -16,6 +16,23 @@
       "message": "This patch should apply first (move to the bottom of the stack) as the other 2 depend on the macros.",
       "revId": "975639a85ea5da871e0ca11dace670b24f861ccc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2046bbc4_c6921151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-04-18T13:39:47Z",
+      "side": 1,
+      "message": "The compilation is failing because of undefined MACROs. Need few more back-ports in this chain.",
+      "revId": "975639a85ea5da871e0ca11dace670b24f861ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48b494a_52feec1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 46
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-04-18T03:45:04Z",
+      "side": 1,
+      "message": "Update CL:4430150 - some devices need longer delay so extend it from 30ms to 50 ms.",
+      "revId": "38255830b51d292b3828c39748f250a154e6dd28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

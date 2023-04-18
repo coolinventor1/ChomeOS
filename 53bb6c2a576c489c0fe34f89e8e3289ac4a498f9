@@ -16,6 +16,24 @@
       "message": "could we have a more detailed TEST\u003d section here? i.e. could we artificially trigger the connection failure and check that the udev event is emitted?",
       "revId": "53bb6c2a576c489c0fe34f89e8e3289ac4a498f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0adbd3d5_b63e5b9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1110572
+      },
+      "writtenOn": "2023-04-18T06:16:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad88d6f6_a19c9215",
+      "revId": "53bb6c2a576c489c0fe34f89e8e3289ac4a498f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

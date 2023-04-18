@@ -336,7 +336,7 @@ static int snapshot_write_block_device(struct snapshot_data *data) {
 	if (!res) {
 		bio_init(&bio, &bio_vec, 0);
 		bio_set_dev(&bio, sbdev->bdev);
-		bio.bi_opf = REQ_OP_WRITE | REQ_SYNC | REQ_PREFLUSH;
+		bio.bi_opf = REQ_OP_WRITE | REQ_SYNC | REQ_FUA | REQ_PREFLUSH;
 		res = submit_bio_wait(&bio);
 		bio_uninit(&bio);
 	}

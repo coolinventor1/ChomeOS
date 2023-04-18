@@ -140,6 +140,24 @@
       "message": "This CL may be the cause of a system crash:\nb/273620322",
       "revId": "59a28a6bba39ec895a32e7a7b9c3cc80bbe07ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db39745_9691a5b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-04-18T16:16:21Z",
+      "side": 1,
+      "message": "Nevermind. Harsh explained how this patch is not directly causing the issue seen in the above bug.",
+      "parentUuid": "fa44a0e5_b1d97964",
+      "revId": "59a28a6bba39ec895a32e7a7b9c3cc80bbe07ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -481,15 +481,15 @@ static int gt9768_probe(struct i2c_client *client)
 	gt9768->clock_presc = GT9768_CLOCK_PRE_SCALE_DEFAULT;
 
 	/* Optional indication of AAC mode select */
-	fwnode_property_read_u32(dev_fwnode(dev), "dongwoon,aac-mode",
+	fwnode_property_read_u32(dev_fwnode(dev), "giantec,aac-mode",
 				 &gt9768->aac_mode);
 
 	/* Optional indication of clock pre-scale select */
-	fwnode_property_read_u32(dev_fwnode(dev), "dongwoon,clock-presc",
+	fwnode_property_read_u32(dev_fwnode(dev), "giantec,clock-presc",
 				 &gt9768->clock_presc);
 
 	/* Optional indication of AAC Timing */
-	fwnode_property_read_u32(dev_fwnode(dev), "dongwoon,aac-timing",
+	fwnode_property_read_u32(dev_fwnode(dev), "giantec,aac-timing",
 				 &gt9768->aac_timing);
 
 	gt9768->move_delay_us = gt9768_cal_move_delay(gt9768->aac_mode,
@@ -514,12 +514,24 @@ static int gt9768_probe(struct i2c_client *client)
 	/* Initialize subdev */
 	gt9768->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
 	gt9768->sd.internal_ops = &gt9768_int_ops;
+	gt9768->sd.entity.function = MEDIA_ENT_F_LENS;
+
+	dev_dbg(&client->dev, "gt9768->sd.name: %s, dev->of_node->name: %s\n",
+	        gt9768->sd.name, dev->of_node->name);
+	if (V4L2_SUBDEV_NAME_SIZE - strlen(gt9768->sd.name) - 2
+	    < strlen(dev->of_node->name)) {
+		dev_err(&client->dev,
+		        "the string length of (sd.name + of_node->name) is too long.\n");
+		return -EINVAL;
+	}
+	strncat(gt9768->sd.name, " ", 1);
+	strncat(gt9768->sd.name, dev->of_node->name,
+	        V4L2_SUBDEV_NAME_SIZE - strlen(gt9768->sd.name) - 2);
+	dev_dbg(&client->dev, "after: gt9768->sd.name: %s\n", gt9768->sd.name);
 
 	ret = media_entity_pads_init(&gt9768->sd.entity, 0, NULL);
 	if (ret < 0)
 		goto err_free_handler;
-
-	gt9768->sd.entity.function = MEDIA_ENT_F_LENS;
 
     /*power on and Initialize hw*/
 	ret = gt9768_runtime_resume(dev);

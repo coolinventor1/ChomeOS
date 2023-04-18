@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357f2735_0893f7c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2023-04-18T17:43:17Z",
+      "side": 1,
+      "message": "Don\u0027t need to specify both, you can b4 am from lore.",
+      "revId": "0df0063e8412a98eb6eb72610379041709a96ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -481,15 +481,15 @@ static int gt9768_probe(struct i2c_client *client)
 	gt9768->clock_presc = GT9768_CLOCK_PRE_SCALE_DEFAULT;
 
 	/* Optional indication of AAC mode select */
-	fwnode_property_read_u32(dev_fwnode(dev), "dongwoon,aac-mode",
+	fwnode_property_read_u32(dev_fwnode(dev), "giantec,aac-mode",
 				 &gt9768->aac_mode);
 
 	/* Optional indication of clock pre-scale select */
-	fwnode_property_read_u32(dev_fwnode(dev), "dongwoon,clock-presc",
+	fwnode_property_read_u32(dev_fwnode(dev), "giantec,clock-presc",
 				 &gt9768->clock_presc);
 
 	/* Optional indication of AAC Timing */
-	fwnode_property_read_u32(dev_fwnode(dev), "dongwoon,aac-timing",
+	fwnode_property_read_u32(dev_fwnode(dev), "giantec,aac-timing",
 				 &gt9768->aac_timing);
 
 	gt9768->move_delay_us = gt9768_cal_move_delay(gt9768->aac_mode,

@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aed1010_938e9ae2",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-04-19T14:35:27Z",
+      "side": 1,
+      "message": "sort in alphabetical order.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 62
+      },
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c934e8d6_12134f64",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie-sku1.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-04-19T14:35:27Z",
+      "side": 1,
+      "message": "is this 2nd source? Or all sku1 will use this instead of goodix?",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624a123b_dce8a874",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-04-19T14:35:27Z",
+      "side": 1,
+      "message": "please specify line numbers before this line. reference to corsola.dtsi",
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94722a71_1d5d8f18",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-04-19T14:35:27Z",
+      "side": 1,
+      "message": "new line after this",
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316bf760_cfc9534b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-04-19T14:35:27Z",
+      "side": 1,
+      "message": "keep with previous line?",
+      "range": {
+        "startLine": 388,
+        "startChar": 7,
+        "endLine": 388,
+        "endChar": 18
+      },
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0560fae8_bdd67c2a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-04-19T14:35:27Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 2
+      },
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

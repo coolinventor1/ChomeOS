@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b43b941_dc322755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 47
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-04-19T06:36:12Z",
+      "side": 1,
+      "message": "Add CL:4445578 for I2C2 SI",
+      "revId": "3b304b5ee449a259b4a43e2de612e42328e00c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

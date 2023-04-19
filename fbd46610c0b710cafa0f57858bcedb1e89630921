@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e2d6f1_42b2d8dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2023-04-19T07:30:41Z",
+      "side": 1,
+      "message": "Have you tried applying\n\"981b04d96856 drm/sched: improve docs around drm_sched_entity\" if it applies cleanly then bring that patch prior to this one, so that you can avoid BACKPORT tag.",
+      "revId": "fbd46610c0b710cafa0f57858bcedb1e89630921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e8e9d9_e2398189",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2023-04-19T07:30:41Z",
+      "side": 1,
+      "message": "You need to bring in below patches that have \"Fixes\" for this patch:\n\"f8ad757e40c9 drm/scheduler: quieten kernel-doc warnings\"\n\"9b04369b060f drm/scheduler: Don\u0027t kill jobs in interrupt context\"",
+      "revId": "fbd46610c0b710cafa0f57858bcedb1e89630921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

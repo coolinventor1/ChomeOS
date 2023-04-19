@@ -102,6 +102,8 @@
 		dovdd-supply = <&mt6359_vrf18_ldo_reg>;
 		avdd-supply = <&mt6359_vfe28_ldo_reg>;
 
+        lens-focus = <&camera_main_af>;
+
 		port {
 			sensor0_out: endpoint {
 				data-lanes = <1 2 3 4>;

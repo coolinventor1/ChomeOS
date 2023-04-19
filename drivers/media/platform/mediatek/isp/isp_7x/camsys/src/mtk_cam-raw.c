@@ -70,7 +70,11 @@ MODULE_PARM_DESC(debug_dump_fbc, "debug: dump fbc");
 #define TGO_MAX_PXLMODE		8
 #define FRZ_PXLMODE_THRES		71
 #define MHz		1000000
+#ifdef ISP7_1
+#define MTK_CAMSYS_PROC_DEFAULT_PIXELMODE 1
+#else
 #define MTK_CAMSYS_PROC_DEFAULT_PIXELMODE 2
+#endif
 
 #define sizeof_u32(__struct__) ((sizeof(__struct__) + sizeof(u32) - 1)/ \
 				sizeof(u32))
@@ -1437,6 +1441,12 @@ static int push_msgfifo(struct mtk_raw_device *dev,
 	(((FIFO_SIZE * HEIGHT_RATIO) & 0xFFF) << 16 | \
 	((FIFO_SIZE * LOW_RATIO) & 0xFFF))
 
+void set_fifo_size(void __iomem *dma_base, int fifo_size)
+{
+	writel_relaxed((0x1 << 28) | (fifo_size & 0xFFF),
+			dma_base + DMA_OFFSET_CON0);
+}
+
 static void set_fifo_threshold(void __iomem *dma_base)
 {
 	int fifo_size = 0;
@@ -1504,8 +1514,22 @@ void enable_tg_db(struct mtk_raw_device *dev, int en)
 
 static void init_dma_threshold(struct mtk_raw_device *dev)
 {
-	struct mtk_cam_device *cam_dev = dev->cam;
+	struct mtk_cam_device *cam_dev;
 
+	cam_dev = dev->cam;
+
+	/* work around mt8188 hw default fifo size value error */
+	set_fifo_size(dev->base + REG_IMGO_R1_BASE, 0x3C0);
+	set_fifo_size(dev->yuv_base + REG_YUVCO_R1_BASE, 0x200);
+	set_fifo_size(dev->yuv_base + REG_YUVDO_R1_BASE, 0x80);
+	set_fifo_size(dev->yuv_base + REG_YUVO_R3_BASE, 0xc0);
+	set_fifo_size(dev->yuv_base + REG_YUVBO_R3_BASE, 0x60);
+	set_fifo_size(dev->yuv_base + REG_YUVCO_R3_BASE, 0x40);
+	set_fifo_size(dev->yuv_base + REG_YUVO_R2_BASE, 0x80);
+	set_fifo_size(dev->yuv_base + REG_YUVBO_R2_BASE, 0x40);
+	set_fifo_size(dev->yuv_base + REG_YUVO_R4_BASE, 0x40);
+	set_fifo_size(dev->yuv_base + REG_YUVBO_R4_BASE, 0x40);
+	set_fifo_size(dev->yuv_base + REG_YUVO_R5_BASE, 0x40);
 	set_fifo_threshold(dev->base + REG_IMGO_R1_BASE);
 	set_fifo_threshold(dev->base + REG_FHO_R1_BASE);
 	set_fifo_threshold(dev->base + REG_AAHO_R1_BASE);

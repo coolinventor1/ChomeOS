@@ -16,6 +16,24 @@
       "message": "Could we use `MALI_MIDGARD_PRFCNT_SET_SECONDARY` instead to align with the other Mali configs? Otherwise it LGTM.",
       "revId": "998e4090461a00f54c42e6588cc41d49b679b35a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20f54cc_fa23c289",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-04-20T06:39:14Z",
+      "side": 1,
+      "message": "Done. thansk!",
+      "parentUuid": "af50c14a_eaf97c22",
+      "revId": "998e4090461a00f54c42e6588cc41d49b679b35a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

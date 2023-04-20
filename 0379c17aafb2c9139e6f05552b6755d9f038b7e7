@@ -103,6 +103,24 @@
       "message": "would it make sense to just put it in base.config at this point? it seems like we want this enabled everywhere",
       "revId": "0379c17aafb2c9139e6f05552b6755d9f038b7e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3077d4e1_be0571f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556272
+      },
+      "writtenOn": "2023-04-20T22:40:06Z",
+      "side": 1,
+      "message": "As per our offline discussion, it is worthwhile to move into the shared config files. I\u0027ll initiate a separate CL and obtain the opinions from the corresponding code owners:)",
+      "parentUuid": "c639950e_b77d2967",
+      "revId": "0379c17aafb2c9139e6f05552b6755d9f038b7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

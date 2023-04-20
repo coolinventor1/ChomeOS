@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9d7cf5_6b28d396",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-04-20T03:56:29Z",
+      "side": 1,
+      "message": "starmie, then steelix.",
+      "revId": "4fc5035aa91800a8f5dbe863a5e09ab9cbadde3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

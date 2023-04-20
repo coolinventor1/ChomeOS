@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f7c069_36bef6b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-04-20T23:01:12Z",
+      "side": 1,
+      "message": "I wanted to get some eyes on this patch before submitting it to linux-stable.\n\nThis is wrt to b/273620322. It fixes an issue where the system crashes after ASPM settings are reapplied to the root PCIe root.",
+      "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,24 @@
       "parentUuid": "8f41663d_68cada3b",
       "revId": "a567199bb621cb350944dadaef772da9b8395257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a2b1fd_f003926f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-20T18:27:40Z",
+      "side": 1,
+      "message": "\u003e OK, I\u0027ve rubber-stamped them into those kernels.\n\nperfect.\n\n\u003e Do we care about anything older?\n\nI don\u0027t at this point. Just too many differences and due to recent kernel uprevs, population of older kernels is significantly reduced.\n\nThanks!",
+      "parentUuid": "8f3a80ff_75c23b63",
+      "revId": "a567199bb621cb350944dadaef772da9b8395257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

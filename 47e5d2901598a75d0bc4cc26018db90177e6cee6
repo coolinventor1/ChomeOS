@@ -34,6 +34,23 @@
       "parentUuid": "2070653b_b7fbd24f",
       "revId": "47e5d2901598a75d0bc4cc26018db90177e6cee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b83441_5c2eeeea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-04-20T16:10:54Z",
+      "side": 1,
+      "message": "Verified that the cherry-pick is unchanged from the original. Looks like the diff-of-diffs didn\u0027t quite work correctly.",
+      "revId": "47e5d2901598a75d0bc4cc26018db90177e6cee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

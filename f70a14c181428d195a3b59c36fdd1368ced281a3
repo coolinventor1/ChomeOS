@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cef7902_feb68eb7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie-sku1.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-04-20T07:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76399705_6bd61f59",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a60665e_7c549aff",

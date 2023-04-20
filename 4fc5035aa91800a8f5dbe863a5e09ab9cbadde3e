@@ -16,6 +16,24 @@
       "message": "starmie, then steelix.",
       "revId": "4fc5035aa91800a8f5dbe863a5e09ab9cbadde3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd55e2d3_346dc545",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-04-20T07:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a9d7cf5_6b28d396",
+      "revId": "4fc5035aa91800a8f5dbe863a5e09ab9cbadde3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

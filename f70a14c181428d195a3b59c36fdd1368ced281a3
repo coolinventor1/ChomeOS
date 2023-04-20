@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd75664_ac914141",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-04-20T02:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aed1010_938e9ae2",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 62
+      },
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c934e8d6_12134f64",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-19T14:35:27Z",
       "side": 1,
       "message": "is this 2nd source? Or all sku1 will use this instead of goodix?",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd44698_4349124e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie-sku1.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-04-20T02:24:00Z",
+      "side": 1,
+      "message": "Yes,Sku1 use himax touch ic,need to use hid-descr-addr, SKU0 and SKU2 use ILITEK touch ic, then needs to control the rst pin, so use Goodix\u0027s hid driver.",
+      "parentUuid": "c934e8d6_12134f64",
       "range": {
         "startLine": 23,
         "startChar": 2,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ca08d70_34395f8c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie-sku2.dts",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-04-20T02:24:00Z",
+      "side": 1,
+      "message": "I haven\u0027t added to panel-boe-tv101wum-nl6.c for k\u0026d, ili9882t yet, I will put 3 panels upstream once verification is done.",
+      "parentUuid": "8a60665e_7c549aff",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "624a123b_dce8a874",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie.dtsi",
         "patchSetId": 12
@@ -83,6 +155,24 @@
       "writtenOn": "2023-04-19T14:35:27Z",
       "side": 1,
       "message": "please specify line numbers before this line. reference to corsola.dtsi",
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab47921_e2b69609",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-04-20T02:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "624a123b_dce8a874",
       "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -100,6 +190,24 @@
       "writtenOn": "2023-04-19T14:35:27Z",
       "side": 1,
       "message": "new line after this",
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb8c817_6a92c2a0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-04-20T02:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94722a71_1d5d8f18",
       "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb9dd96_0b9f7a07",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-04-20T02:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "316bf760_cfc9534b",
+      "range": {
+        "startLine": 388,
+        "startChar": 7,
+        "endLine": 388,
+        "endChar": 18
+      },
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0560fae8_bdd67c2a",
@@ -140,6 +272,30 @@
       "writtenOn": "2023-04-19T14:35:27Z",
       "side": 1,
       "message": "tab",
+      "range": {
+        "startLine": 401,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 2
+      },
+      "revId": "f70a14c181428d195a3b59c36fdd1368ced281a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58254610_bfadd120",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-04-20T02:24:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0560fae8_bdd67c2a",
       "range": {
         "startLine": 401,
         "startChar": 0,

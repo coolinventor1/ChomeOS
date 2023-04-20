@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a69df4d_ca8128a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-04-20T06:58:40Z",
+      "side": 1,
+      "message": "I have to explain why I changed the hypercall ID. This and followings changed the hypercall ID +1, because the hypercall ID 64 is already used by the uclamp hypercall which I reverted in this series. However, the host kernel also uses the same ID, and we can not control the release timing of the host kernel and guest kernel. To make it safer, it should avoid using 64. Thus I decided to increment the hypercall IDs.",
+      "revId": "a118299246e87c43ee790f7154ab687e72e7e1e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

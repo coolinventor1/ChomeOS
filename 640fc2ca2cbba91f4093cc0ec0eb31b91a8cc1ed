@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdaab12a_8ff61ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-04-20T07:36:38Z",
+      "side": 1,
+      "message": "we can\u0027t submit it now. Need to upstream \u0026 backport the panel configs then we can merge the dts",
+      "revId": "640fc2ca2cbba91f4093cc0ec0eb31b91a8cc1ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Hi Paz/sean,\ni downloaded  git fetch https://chromium.googlesource.com/chromiumos/third_party/kernel refs/change\ns/84/4447984/1 \u0026\u0026 git checkout -b change-4447984 FETCH_HEAD  and used /home/kraj/rex2-src/src/platform/dev/contrib/fromupstream.py -b\u003db:265114629 -t\u003d\"i915 driver loaded successfully\" https://anongit.freedesktop.org/git/drm-intel.git#drm-intel-next/1b2146de7c5bcc25b75484c6ff1c94971c7696e8     this is applying cleanly .",
       "revId": "47e5d2901598a75d0bc4cc26018db90177e6cee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91096125_ad8b3225",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-04-20T15:06:24Z",
+      "side": 1,
+      "message": "manual cherry-pick 1b2146de7c5bcc25b75484c6ff1c94971c7696e8 also working clean on parent patchset",
+      "parentUuid": "2070653b_b7fbd24f",
+      "revId": "47e5d2901598a75d0bc4cc26018db90177e6cee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

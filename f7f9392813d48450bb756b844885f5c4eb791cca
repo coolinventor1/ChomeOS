@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8ef524_491c04e1",
+        "filename": "include/net/netns/ipv4.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-20T14:50:06Z",
+      "side": 1,
+      "message": "This should be after the u8 to (potentially) reduce structure size, but I guess that doesn\u0027t really matter much. Actually, we should try to revert the tcp_default_init patch since android doesn\u0027t use it anymore.",
+      "revId": "f7f9392813d48450bb756b844885f5c4eb791cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

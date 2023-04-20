@@ -34,6 +34,23 @@
       "parentUuid": "dff1c7fa_5c9f8aa2",
       "revId": "a3fd045d913829cf7afbd149badcd94560aae035",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce394ab4_812aab49",
+        "filename": "net/netfilter/nf_conntrack_netlink.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2282,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-20T16:18:50Z",
+      "side": 1,
+      "message": "Same question as with chromeos-5.10: Should this code be moved ?",
+      "revId": "a3fd045d913829cf7afbd149badcd94560aae035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

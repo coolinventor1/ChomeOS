@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04dedf40_8667bb36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-04-21T08:28:17Z",
+      "side": 1,
+      "message": "Update CL:4430150, touchscreen post power-on delay 50ms -\u003e 500ms",
+      "revId": "ffa54ccee65e96291f45a3742cc535f550185c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

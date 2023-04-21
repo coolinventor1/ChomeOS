@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc572d8_3ca1ed41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-21T15:42:10Z",
+      "side": 1,
+      "message": "Unfortunately we can\u0027t do this. chromeos-5.10 still runs Android P, and CTS tests in Android P check for it. Also, swboyd@ objected to reverting this it in later releases. So just drop it; not worth the trouble.",
+      "revId": "38f47dcc4b2d7fc9a8e36ab302f7f2162dd9e0b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

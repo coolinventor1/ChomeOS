@@ -8581,6 +8581,26 @@ static int floss_get_sco_codec_capabilities(struct sock *sk,
 			if (wbs_supported)
 				total_size += sizeof(struct mgmt_bt_codec);
 			break;
+<<<<<<< HEAD   (e9d2d2 UPSTREAM: drm/i915/color: Fix typo for Plane CSC indexes)
+=======
+		case MGMT_SCO_CODEC_MSBC:
+			if (wbs_supported) {
+				hci_dev_lock(hdev);
+				list_for_each_entry(c, &hdev->local_codecs, list) {
+					/* 0x01 - HCI Transport (Codec supported over
+					 *          BR/EDR SCO and eSCO)
+					 * 0x05 - mSBC Codec ID
+					 */
+					if (c->transport != 0x01 || c->id != 0x05)
+						continue;
+
+					total_size += sizeof(struct mgmt_bt_codec) + c->caps->len;
+					break;
+				}
+				hci_dev_unlock(hdev);
+			}
+			break;
+>>>>>>> CHANGE (06d7b7 CHROMIUM: bluetooth: Check if WBS is supported for MGMT_SCO_)
 		default:
 			bt_dev_dbg(hdev, "Unknown codec %d", cp->codecs[i]);
 			break;
@@ -8613,6 +8633,36 @@ static int floss_get_sco_codec_capabilities(struct sock *sk,
 				num_rp_codecs++;
 			}
 			break;
+<<<<<<< HEAD   (e9d2d2 UPSTREAM: drm/i915/color: Fix typo for Plane CSC indexes)
+=======
+		case MGMT_SCO_CODEC_MSBC:
+			if (wbs_supported) {
+				hci_dev_lock(hdev);
+				list_for_each_entry(c, &hdev->local_codecs, list) {
+					if (c->transport != 0x01 || c->id != 0x05)
+						continue;
+
+					/* Need to read the support from the controller
+					 * and then assign to TRUE for now by default
+					 * enable it as TRUE
+					 */
+					rp->offload_capable = true;
+
+					if (hdev->get_data_path_id)
+						hdev->get_data_path_id(hdev, &rc->data_path);
+
+					rc->codec = cp->codecs[i];
+					rc->packet_size = c->len;
+					rc->data_length = c->caps->len;
+					memcpy(rc->data, c->caps, c->caps->len);
+					ptr += sizeof(struct mgmt_bt_codec) + c->caps->len;
+					num_rp_codecs++;
+					break;
+				}
+				hci_dev_unlock(hdev);
+			}
+			break;
+>>>>>>> CHANGE (06d7b7 CHROMIUM: bluetooth: Check if WBS is supported for MGMT_SCO_)
 		default:
 			break;
 		}

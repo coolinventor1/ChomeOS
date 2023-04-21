@@ -103,46 +103,30 @@ static void mtk_drm_plane_destroy_state(struct drm_plane *plane,
 static int mtk_plane_atomic_async_check(struct drm_plane *plane,
 					struct drm_atomic_state *state)
 {
-	struct drm_plane_state *new_plane_state;
+	struct drm_plane_state *new_plane_state = drm_atomic_get_new_plane_state(state,
+										 plane);
 	struct drm_crtc_state *crtc_state;
 	int ret;
 
-	if (!state) {
-		pr_err("%s %d: state is NULL \n", __func__, __LINE__);
+	if (plane != new_plane_state->crtc->cursor)
 		return -EINVAL;
-	}
 
-	new_plane_state = drm_atomic_get_new_plane_state(state, plane);
-
-	if (plane != new_plane_state->crtc->cursor) {
-		pr_err("%s %d: plane is not cursor \n", __func__, __LINE__);
+	if (!plane->state)
 		return -EINVAL;
-	}
 
-	if (!plane->state) {
-		pr_err("%s %d: plane->state is NULL \n", __func__, __LINE__);
+	if (!plane->state->fb)
 		return -EINVAL;
-	}
-
-	if (!plane->state->fb) {
-		pr_err("%s %d: plane->state->fb is NULL \n", __func__, __LINE__);
-		return -EINVAL;
-	}
 
 	ret = mtk_drm_crtc_plane_check(new_plane_state->crtc, plane,
 				       to_mtk_plane_state(new_plane_state));
-	if (ret) {
-		pr_err("%s %d: ret=%d \n", __func__, __LINE__, ret);
+	if (ret)
 		return ret;
-	}
 
-	if (plane->state->state) {
-		crtc_state = drm_atomic_get_existing_crtc_state(state, new_plane_state->crtc);
-		pr_err("%s %d: Normal case \n", __func__, __LINE__);
-	 } else { /* Special case for asynchronous cursor updates. */
+	if (state)
+		crtc_state = drm_atomic_get_existing_crtc_state(state,
+								new_plane_state->crtc);
+	else /* Special case for asynchronous cursor updates. */
 		crtc_state = new_plane_state->crtc->state;
-		pr_err("%s %d: Special case for asynchronous cursor updates\n", __func__, __LINE__);
-	 }
 
 	return drm_atomic_helper_check_plane_state(plane->state, crtc_state,
 						   DRM_PLANE_NO_SCALING,

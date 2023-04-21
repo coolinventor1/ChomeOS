@@ -16,6 +16,24 @@
       "message": "I wanted to get some eyes on this patch before submitting it to linux-stable.\n\nThis is wrt to b/273620322. It fixes an issue where the system crashes after ASPM settings are reapplied to the root PCIe root.",
       "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d52511_ad09e769",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1563807
+      },
+      "writtenOn": "2023-04-21T11:33:43Z",
+      "side": 1,
+      "message": "I understand from b/273620322 and this patch commit log that the cause of the crashes is that the ASPM settings are unnecessarily re-applied when the PCI is already D0 state. If that\u0027s the case (please correct me if I am wrong) I wonder if it wouldn\u0027t be enough to prevent that in the current (v5.15) version of the PCI code instead of backporting parts of the code from newer kernel version? For example, something like:\n\n```\ndiff --git a/drivers/pci/pci.c b/drivers/pci/pci.c\nindex ee3bea46cb615..2fcf01069f8ec 100644\n--- a/drivers/pci/pci.c\n+++ b/drivers/pci/pci.c\n@@ -1144,7 +1144,7 @@ static int pci_raw_set_power_state(struct pci_dev *dev, pci_power_t state)\n        if (need_restore)\n                pci_restore_bars(dev);\n \n-       if (dev-\u003ebus-\u003eself)\n+       if (dev-\u003ebus-\u003eself \u0026\u0026 dev-\u003ecurrent_state !\u003d PCI_D0)\n                pcie_aspm_pm_state_change(dev-\u003ebus-\u003eself);\n \n        return 0;\n```\n\nI am asking, because the changes added here to `pci_power_up()` seem to effectively do the same steps as `pci_raw_set_power_state()`, which is called by `pci_power_up()` anyway, does internally.\n\nMaybe you\u0027ve tried that and it does not fix the issue, then please ignore my comment. On the other hand, if such `if` adjustment fixes the failures, maybe it would be easier to justify the change and convince the upstream to integrate it, but I may be wrong, just thinking aloud.",
+      "parentUuid": "29f7c069_36bef6b0",
+      "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

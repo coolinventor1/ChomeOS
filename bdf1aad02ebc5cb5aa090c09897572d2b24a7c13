@@ -34,6 +34,24 @@
       "parentUuid": "29f7c069_36bef6b0",
       "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27b9523_576dc7cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-04-21T16:44:56Z",
+      "side": 1,
+      "message": "I think the patch you\u0027re suggesting would need to compare against the devices old state, but yes then it should fix the bug.\n```\nold_state \u003d dev-\u003ecurrent_state;\npci_read_config_word(dev, dev-\u003epm_cap + PCI_PM_CTRL, \u0026pmcsr);\ndev-\u003ecurrent_state \u003d (pmcsr \u0026 PCI_PM_CTRL_STATE_MASK);\n...\n...\nif (dev-\u003ebus-\u003eself \u0026\u0026 old_state !\u003d PCI_D0)\n                pcie_aspm_pm_state_change(dev-\u003ebus-\u003eself);\n```\nIt feels weird to go through the power up steps but skip ASPM. IMHO, it makes most sense to more closely match upstream\u0027s implementation. OTOH, it requires a few more lines of code.",
+      "parentUuid": "c7d52511_ad09e769",
+      "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

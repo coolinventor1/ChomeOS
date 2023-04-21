@@ -16,6 +16,23 @@
       "message": "Hi Shirish\nThis is for kernel 5.15 patch, would you help to +1",
       "revId": "a34be66777437c9e1604bf8d437ece92a3bb4b9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363516bd_64081cc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2023-04-21T07:39:50Z",
+      "side": 1,
+      "message": "\"9f1ecfc5dcb47 drm/scheduler: Fix lockup in drm_sched_entity_kill(\" is cherry-picked via https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4453145/2",
+      "revId": "a34be66777437c9e1604bf8d437ece92a3bb4b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

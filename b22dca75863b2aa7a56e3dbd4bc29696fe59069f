@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e14cd58_3863fb56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-04-21T04:29:06Z",
+      "side": 1,
+      "message": "this patch isn\u0027t just for trogdor",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "b22dca75863b2aa7a56e3dbd4bc29696fe59069f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b35bda_4cb0a0c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-04-21T04:29:06Z",
+      "side": 1,
+      "message": "why not just do this in common.config?",
+      "revId": "b22dca75863b2aa7a56e3dbd4bc29696fe59069f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -52,6 +52,24 @@
       "parentUuid": "c7d52511_ad09e769",
       "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d146615e_fdc92f85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-04-21T17:52:49Z",
+      "side": 1,
+      "message": "Nevermind! Found another patch upstream that just ditches the call. I missed it in all the suspend/resume refactoring. Thanks for probing me to dig into this more Michal.\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d08d0cc5f34265d1a1e3031f319f594bd1970976c\n\nL1 caps look okay before and after suspend/resume cycle.\n\nBefore:\n```\nlocalhost ~ # lspci -vvv -d 0x17a0: | grep L1Sub\n                L1SubCap: PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+ L1_PM_Substates+\n                L1SubCtl1: PCI-PM_L1.2- PCI-PM_L1.1+ ASPM_L1.2- ASPM_L1.1+\n                L1SubCtl2: T_PwrOn\u003d3100us\n\n```\nAfter:\n```\nlocalhost ~ # lspci -vvv -d 0x17a0: | grep L1Sub\n                L1SubCap: PCI-PM_L1.2+ PCI-PM_L1.1+ ASPM_L1.2+ ASPM_L1.1+ L1_PM_Substates+\n                L1SubCtl1: PCI-PM_L1.2- PCI-PM_L1.1+ ASPM_L1.2- ASPM_L1.1+\n                L1SubCtl2: T_PwrOn\u003d3100us\n```\nI\u0027ll stress test some more, and if all looks good I\u0027ll suggest the above patch to 5.15 stable.",
+      "parentUuid": "c27b9523_576dc7cd",
+      "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

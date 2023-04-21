@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "493b124d_91e7f5fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541924
+      },
+      "writtenOn": "2023-04-21T07:22:28Z",
+      "side": 1,
+      "message": "Hi Shirish\nThis is for kernel 5.15 patch, would you help to +1",
+      "revId": "a34be66777437c9e1604bf8d437ece92a3bb4b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

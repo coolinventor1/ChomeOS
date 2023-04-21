@@ -16,6 +16,24 @@
       "message": "The device I tested this series is behaving weird now. Let me figure that out before landing.",
       "revId": "6286d9f77ef76a33f489158d221a0847504d73f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1f9e17_f51a53d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-04-21T06:04:14Z",
+      "side": 1,
+      "message": "The device kept rebooting even when I boot to USB, but it came back to normal after the battery drains. I guess I messed up something with servo.",
+      "parentUuid": "62294513_8ae1c557",
+      "revId": "6286d9f77ef76a33f489158d221a0847504d73f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

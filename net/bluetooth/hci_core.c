@@ -2697,6 +2697,7 @@ void hci_unregister_dev(struct hci_dev *hdev)
 {
 	BT_DBG("%p name %s bus %d", hdev, hdev->name, hdev->bus);
 
+	mutex_lock(&hdev->cmd_sync_stop_lock);
 	hci_dev_set_flag(hdev, HCI_UNREGISTER);
 
 	write_lock(&hci_dev_list_lock);
@@ -2706,6 +2707,7 @@ void hci_unregister_dev(struct hci_dev *hdev)
 	cancel_work_sync(&hdev->power_on);
 
 	hci_cmd_sync_clear(hdev);
+	mutex_unlock(&hdev->cmd_sync_stop_lock);
 
 	hci_unregister_suspend_notifier(hdev);
 

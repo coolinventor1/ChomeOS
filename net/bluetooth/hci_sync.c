@@ -327,6 +327,7 @@ void hci_cmd_sync_init(struct hci_dev *hdev)
 	INIT_WORK(&hdev->cmd_sync_work, hci_cmd_sync_work);
 	INIT_LIST_HEAD(&hdev->cmd_sync_work_list);
 	mutex_init(&hdev->cmd_sync_work_lock);
+	mutex_init(&hdev->cmd_sync_stop_lock);
 
 	INIT_WORK(&hdev->cmd_sync_cancel_work, hci_cmd_sync_cancel_work);
 }
@@ -402,10 +403,12 @@ int hci_cmd_sync_queue(struct hci_dev *hdev, hci_cmd_sync_work_func_t func,
 	if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
 		return -ENODEV;
 
+	mutex_lock(&hdev->cmd_sync_stop_lock);
 	entry = kmalloc(sizeof(*entry), GFP_KERNEL);
-	if (!entry)
+	if (!entry) {
+		mutex_unlock(&hdev->cmd_sync_stop_lock);
 		return -ENOMEM;
-
+	}
 	entry->func = func;
 	entry->data = data;
 	entry->destroy = destroy;
@@ -415,6 +418,7 @@ int hci_cmd_sync_queue(struct hci_dev *hdev, hci_cmd_sync_work_func_t func,
 	mutex_unlock(&hdev->cmd_sync_work_lock);
 
 	queue_work(hdev->req_workqueue, &hdev->cmd_sync_work);
+	mutex_unlock(&hdev->cmd_sync_stop_lock);
 
 	return 0;
 }
@@ -4297,8 +4301,10 @@ int hci_dev_close_sync(struct hci_dev *hdev)
 	if (!auto_off && hdev->dev_type == HCI_PRIMARY &&
 	    !hci_dev_test_flag(hdev, HCI_USER_CHANNEL) &&
 	    hci_dev_test_flag(hdev, HCI_MGMT)) {
+		mutex_lock(&hdev->cmd_sync_stop_lock);
 		hci_pend_cmd_sync_clear(hdev);
 		__mgmt_power_off(hdev);
+		mutex_unlock(&hdev->cmd_sync_stop_lock);
 	}
 
 	hci_inquiry_cache_flush(hdev);

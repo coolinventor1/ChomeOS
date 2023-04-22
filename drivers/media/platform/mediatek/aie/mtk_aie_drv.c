@@ -244,9 +244,6 @@ static const unsigned int attr_out_2size[attr_loop_num] = {/* O */
 							   1, 0, 0, 0, 0, 0, 0,
 							   0, 0, 0, 0, 0, 0, 0,
 							   0, 0, 0, 0, 0};
-static const unsigned int attr_input_ch_pack[attr_loop_num] = {
-	1,  16, 16, 16, 16, 32, 32, 32, 32, 32, 32, 32, 32,
-	32, 32, 32, 32, 32, 32, 32, 16, 32, 32, 32, 32, 16};
 /* [loop][ch][output_index] */
 static const signed int attr_rdma_en[attr_loop_num][input_WDMA_WRA_num][2] = {
 	{{99, 99}, {99, 99}, {99, 99}, {-1, -1} },
@@ -1062,6 +1059,7 @@ static void aie_arrange_fddma_buf(struct mtk_aie_dev *fd)
 			pstv->info_element[84].fd_wdma_size[0] + pstv->info_element[84].fd_wdma_size[1]+
 		    pstv->info_element[85].fd_wdma_size[0];
 
+	dev_info(fd->dev, "%s: current VA = %p, PA = 0x%016llx\n", __func__, currentVA, currentPA);
 }
 
 static void aie_arrange_kernel_buf(struct mtk_aie_dev *fd)
@@ -1092,6 +1090,8 @@ static void aie_arrange_kernel_buf(struct mtk_aie_dev *fd)
 			currentVA += attr_ker_rdma_size[i][j];
 		}
 	}
+
+	dev_info(fd->dev, "%s: current VA = %p, PA = 0x%016llx\n", __func__, currentVA, currentPA);
 }
 
 static void aie_arrange_attrdma_buf(struct mtk_aie_dev *fd)
@@ -1114,6 +1114,8 @@ static void aie_arrange_attrdma_buf(struct mtk_aie_dev *fd)
 			}
 		}
 	}
+
+	dev_info(fd->dev, "%s: current VA = %p, PA = 0x%016llx\n", __func__, currentVA, currentPA);
 }
 
 static void aie_arrange_result_dma_buf(struct mtk_aie_dev *fd)
@@ -1197,6 +1199,7 @@ static void aie_arrange_result_dma_buf(struct mtk_aie_dev *fd)
 
 	memset(fd->fd_dma_result_hw.va, 0, fd->fd_dma_result_hw.size);
 
+	dev_info(fd->dev, "%s: current VA = %p, PA = 0x%016llx\n", __func__, currentResultVA, currentResultPA);
 }
 
 static void aie_arrange_fld_buf(struct mtk_aie_dev *fd)
@@ -3102,12 +3105,18 @@ void aie_execute_pose(struct mtk_aie_dev *fd)
 
 void aie_irqhandle(struct mtk_aie_dev *fd)
 {
-	int status;
-
 	writel(0x0, fd->fd_base + AIE_START_REG);
 
 	/* interrupt read clear */
-	status = readl(fd->fd_base + AIE_INT_REG);
+	readl(fd->fd_base + AIE_INT_REG);
+}
+
+static u16 aie_get_hi16(unsigned int value) {
+	return (value & 0xFFFF0000) >> 16;
+}
+
+static u16 aie_get_lo16(unsigned int value) {
+	return value & 0xFFFF;
 }
 
 /* return aie_cfg to user space */
@@ -3117,6 +3126,9 @@ void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	u32 fd_result_hw, fd_result_1_hw;
 	u32 fd_total_num;
 	u32 fd_pyramid_num[PYM_NUM];
+	unsigned int* pto12;
+	unsigned int i, j;
+	unsigned short x0,x1,y0,y1;
 
 	aie_cfg->sel_mode = fd->base_para->sel_mode;
 	aie_cfg->rotate_degree = fd->base_para->rotate_degree;
@@ -3140,6 +3152,19 @@ void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	fd_pyramid_num[0] = (fd_result_hw & 0xFFF0000) >> 16;
 	fd_pyramid_num[1] = fd_result_1_hw & 0xFFF;
 	fd_pyramid_num[2] = (fd_result_1_hw & 0xFFF0000) >> 16;
+
+	for (i = 0; i < 3; i++) {
+		for (j = 0; j < fd_pyramid_num[i]; j++) {
+			pto12 = (unsigned int*)fd_pym_result[i] + 12 * j;
+			x0 = aie_get_lo16(*(pto12 + 0));
+			y0 = aie_get_hi16(*(pto12 + 0));
+			x1 = aie_get_lo16(*(pto12 + 1));
+			y1 = aie_get_hi16(*(pto12 + 1));
+			if(x1 == 0 || y1 == 0 ) {
+				dev_dbg(fd->dev,"HW face i=%d j=%d M:%d %d %d %d\n",i,j,x0,x1,y0,y1);
+			}
+		}
+	}
 
 	aie_cfg->fd_out.fd_total_num = fd_total_num;
 	aie_cfg->fd_out.fd_pyramid0_num = fd_pyramid_num[0];

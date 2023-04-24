@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3ca3d23_63f74c97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1556272
+      },
+      "writtenOn": "2023-04-24T18:39:57Z",
+      "side": 1,
+      "message": "So far only trogdor uses 5.15 so I only specify for the least common ancester. For those in 5.10, I did similar thing and specified in the common.config for all architecture settings rather than as a global setting (which is [base.config](https://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.10/chromeos/config/chromeos/base.config)). Do you think it would be better to just add it in the common.config so that any potential kernel uprev from other boards will also be covered? If so, is it possible to add this flag in other kernel versions like 6.1? \nHere comes another issue, for 5.10, 2 of 3 architectures are affected. Should we also add this flag into the unaffected common.config (or just make it global at base.config)?",
+      "parentUuid": "4e14cd58_3863fb56",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 59
+      },
+      "revId": "b22dca75863b2aa7a56e3dbd4bc29696fe59069f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47b35bda_4cb0a0c7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2023-04-21T04:29:06Z",
       "side": 1,
       "message": "why not just do this in common.config?",
+      "revId": "b22dca75863b2aa7a56e3dbd4bc29696fe59069f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23a1b73_3357e2c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556272
+      },
+      "writtenOn": "2023-04-24T18:39:57Z",
+      "side": 1,
+      "message": "Making this thread resolved and further discussion see another comment thread https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4453775/comment/4e14cd58_3863fb56/",
+      "parentUuid": "47b35bda_4cb0a0c7",
       "revId": "b22dca75863b2aa7a56e3dbd4bc29696fe59069f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

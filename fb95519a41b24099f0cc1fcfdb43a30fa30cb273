@@ -16,6 +16,24 @@
       "message": "Why are there both CHROMIUM and FROMLIST? Isn\u0027t it supposed to be one or the other?",
       "revId": "fb95519a41b24099f0cc1fcfdb43a30fa30cb273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22cad94_3a51d52e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-04-24T08:20:52Z",
+      "side": 1,
+      "message": "Yes, the document below said https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#upstream_backport_fromlist_and-you\n\n```\nNOTE: If a patch is rejected on the list, and it is still suitable for inclusion in the chromium kernel, it must be labeled as “CHROMIUM: FROMLIST:”.\n```\nSo I added both.",
+      "parentUuid": "fc225186_e7d189cd",
+      "revId": "fb95519a41b24099f0cc1fcfdb43a30fa30cb273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

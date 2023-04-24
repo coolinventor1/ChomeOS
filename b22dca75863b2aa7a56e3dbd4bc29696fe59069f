@@ -165,6 +165,24 @@
       "parentUuid": "02b2fe53_06ce9d94",
       "revId": "b22dca75863b2aa7a56e3dbd4bc29696fe59069f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d69b81_ef660e1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-04-24T22:52:39Z",
+      "side": 1,
+      "message": "Depends what you\u0027re going for. When you\u0027re trying to just enable some new driver that only applies to hardware for a specific type of SoC (e.g., an Intel PCI controller driver), you might enable only on its generic flavor (chromiumos-x86_64; in case someone is running the \"amd64-generic\" type of board on it) and its specific target (e.g., chromeos-intel-pineview).\n\nBut if it\u0027s a potentially cross-platform thing like a generic cfg80211 feature, or a driver that is used for peripherals on many boards, it\u0027s best to go as close to \"base\" as possible. That would be:\n\n```\necho CONFIG_ATH_REG_DYNAMIC_USER_REG_HINTS\u003dy \u003e\u003e chromeos/config/chromeos/base.config \necho CONFIG_ATH_REG_DYNAMIC_USER_CERT_TESTING\u003dy \u003e\u003e chromeos/config/chromeos/base.config \nchromeos/scripts/kernelconfig olddefconfig\n```\n\nThis sounds like something you want for more than just arm64 users eventually; and probably all ath10k users. It sounds like you might as well put it in base.config, even if that\u0027s potentially overkill for ath11k users.",
+      "parentUuid": "ec53fe5e_d382c65c",
+      "revId": "b22dca75863b2aa7a56e3dbd4bc29696fe59069f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

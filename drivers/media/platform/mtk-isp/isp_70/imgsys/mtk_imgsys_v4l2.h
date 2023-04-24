@@ -255,6 +255,20 @@ static const struct v4l2_ioctl_ops mtk_imgsys_v4l2_video_out_ioctl_ops = {
 #endif
 };
 
+// static int my_vb2_ioctl_reqbufs(struct file *file, void *priv,
+// 				struct v4l2_requestbuffers *p) {
+// 	struct video_device *vdev = video_devdata(file);
+// 	printk("my_vb2_ioctl_reqbufs %d %d\n", p->type, p->memory);
+// 	printk("my_vb2_ioctl_reqbufs %s\n", vdev->name);
+// 	return vb2_ioctl_reqbufs(file, priv, p);
+// }
+
+// static int my_vb2_ioctl_create_bufs(struct file *file, void *priv,
+// 			  	    struct v4l2_create_buffers *p) {
+// 	printk("my_vb2_ioctl_create_bufs\n");
+// 	return vb2_ioctl_create_bufs(file, priv, p);
+// }
+
 static const struct v4l2_ioctl_ops mtk_imgsys_v4l2_video_cap_ioctl_ops = {
 	.vidioc_querycap = mtk_imgsys_videoc_querycap,
 

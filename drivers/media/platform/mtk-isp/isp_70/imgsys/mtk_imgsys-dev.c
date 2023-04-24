@@ -5,7 +5,7 @@
  * Author: Frederic Chen <frederic.chen@mediatek.com>
  *
  */
-
+#define DEBUG
 #include <linux/dma-buf.h>
 #include <linux/dma-direction.h>
 #include <linux/dma-mapping.h>
@@ -1129,6 +1129,7 @@ static void mtk_imgsys_desc_set_skip(struct mtk_imgsys_pipe *pipe,
 			if (!desc_sd_norm->dmas_enable[dma][t])
 				continue;
 
+			dev_dbg(pipe->imgsys_dev->dev, "%s: dma %d t: %d\n", __func__, dma, t);
 			for (j = 0; j < SCALE_MAX; j++) {
 				if (iova_need)
 					mtk_imgsys_desc_iova(pipe,
@@ -1198,7 +1199,7 @@ void mtk_imgsys_desc_map_iova(struct mtk_imgsys_request *req)
 
 void mtk_imgsys_sd_desc_map_iova(struct mtk_imgsys_request *req)
 {
-	unsigned int i;
+	unsigned int i, j;
 	struct mtk_imgsys_pipe *pipe = req->imgsys_pipe;
 	struct mtk_imgsys_dev_buffer *buf_sd;
 	struct img_ipi_frameparam *dip_param = req->working_buf->frameparam.vaddr;
@@ -1227,6 +1228,20 @@ void mtk_imgsys_sd_desc_map_iova(struct mtk_imgsys_request *req)
 		desc_sd_norm =
 			(struct singlenode_desc_norm *)buf_sd->va_daddr[0];
 		break;
+	}
+
+	if (desc_sd_norm) {
+		for (i = 0; i < IMG_MAX_HW_DMAS; i++) {
+			for (j = 0; j < TMAX; j++) {
+				if (desc_sd_norm->dmas_enable[i][j]) {
+					dev_dbg(pipe->imgsys_dev->dev,
+						"[%s] dma_enable %d %d, fparams_tnum: %d\n",
+						__func__,
+						i, j, desc_sd_norm->dmas[i].fparams_tnum
+						);
+				}
+			}
+		}
 	}
 
 	for (i = 0; i < IMG_MAX_HW_DMAS; i++) {
@@ -1482,9 +1497,11 @@ static void mtk_imgsys_singledevice_fill_ipi_param(struct mtk_imgsys_pipe *pipe,
 
 	if (input_norm) {
 		for (i = 0; i < tnum ; i++) {
-			for (j = 0; j < SCALE_MAX; j++)
+			for (j = 0; j < SCALE_MAX; j++) {
+				dev_dbg(pipe->imgsys_dev->dev, "%s: t: %d\n", __func__, i);
 				mtk_imgsys_desc_fill_dmabuf(pipe,
 					&input_norm->fparams[i][j], isMENode);
+			}
 		}
 	} else {
 		for (i = 0; i < tnum ; i++) {
@@ -1535,6 +1552,7 @@ static void mtk_imgsys_sd_fill_dmas(struct mtk_imgsys_pipe *pipe, int dma,
 		for (i = 0; i < tnum ; i++) {
 			if (!sd_desc_norm->dmas_enable[dma][i])
 				continue;
+			dev_dbg(pipe->imgsys_dev->dev, "%s: dma %d tnum %d\n", __func__, dma, i);
 			for (j = 0; j < SCALE_MAX; j++)
 				mtk_imgsys_desc_fill_dmabuf(pipe,
 					&input_norm->fparams[i][j], isMENode);

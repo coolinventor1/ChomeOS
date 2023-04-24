@@ -6,7 +6,7 @@
  *         Holmes Chiou <holmes.chiou@mediatek.com>
  *
  */
-
+#define DEBUG
 #include <linux/device.h>
 #include <linux/dma-iommu.h>
 #include <linux/freezer.h>
@@ -1409,79 +1409,6 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 	swfrm_info->req_sbuf_goft = swbuf_data->offset;
 	swfrm_info->req_sbuf_kva = gce_virt + (swbuf_data->offset);
 
-#if MTK_CM4_SUPPORT == 0
-
-	#ifdef BATCH_MODE_V3
-	// V3 batch mode added {
-	if (ipi_param->is_batch_mode) {
-		struct mtk_imgsys_hw_subframe *working_buf, *temp_wbuf;
-		struct mtk_runner_work *runner_work;
-
-		if (ipi_param->req_addr_va) {
-			req =
-			(struct mtk_imgsys_request *)ipi_param->req_addr_va;
-		} else {
-			dev_info(imgsys_dev->dev,
-				"%s: fail to get ipi_param.req_addr_va\n",
-				__func__);
-			return;
-		}
-
-		/* fill the frameparam with the returned one */
-		list_for_each_entry_safe(working_buf, temp_wbuf,
-					 &req->working_buf_list.list,
-					 list_entry) {
-			if (ipi_param->frm_param_offset ==
-				(working_buf->frameparam.scp_daddr -
-				imgsys_dev->working_buf_mem_scp_daddr)) {
-				/**
-				 * make use of the FIFO list, move the hw_buf
-				 * into the scp_done_list, and trigger the
-				 * imgsys_runner_func to handle it.
-				 */
-
-				spin_lock(&req->working_buf_list.lock);
-				list_del(&working_buf->list_entry);
-				req->working_buf_list.cnt--;
-				spin_unlock(&req->working_buf_list.lock);
-
-				spin_lock(&req->scp_done_list.lock);
-				list_add_tail(&working_buf->list_entry,
-					      &req->scp_done_list.list);
-				req->scp_done_list.cnt++;
-				spin_unlock(&req->scp_done_list.lock);
-
-				break;
-			}
-
-			dev_info(imgsys_dev->dev,
-				"%s: Fail to find working buffer, offset: 0x%llx\n",
-				__func__,
-				ipi_param->frm_param_offset);
-			return;
-		}
-
-		frameparam = (struct img_ipi_frameparam *)
-						working_buf->frameparam.vaddr;
-		if (!frameparam->dip_param.next_frame)
-			num = atomic_dec_return(&imgsys_dev->num_composing);
-		up(&imgsys_dev->sem);
-		dev_dbg(imgsys_dev->dev,
-			 "%s: frame_no(%d) back, idx(%d), composing num(%d)\n",
-			 __func__, frameparam->frame_no, frameparam->index,
-			 num);
-		runner_work = vzalloc(sizeof(struct mtk_mdpcb_work));
-		runner_work->req = req;
-		INIT_WORK(&runner_work->frame_work, dip_runner_func_batch);
-		queue_work(imgsys_dev->mdp_wq, &runner_work->frame_work);
-		dev_dbg(imgsys_dev->dev,
-			 "%s return batch_mode(-)\n", __func__);
-		return;
-	}
-	// } V3 batch mode added
-	#endif
-
-#endif
 	time_local_reddonescpStart = ktime_get_boottime_ns()/1000;
 	job_id = swfrm_info->handle;
 	pipe_id = mtk_imgsys_pipe_get_pipe_from_job_id(job_id);
@@ -1673,41 +1600,6 @@ static void imgsys_composer_workfunc(struct work_struct *work)
 		req->img_fparam.frameparam.frame_no);
 
 	down(&imgsys_dev->sem);
-#if MTK_CM4_SUPPORT == 0
-
-	#ifdef BATCH_MODE_V3
-	// V3 batch mode added {
-	if (is_batch_mode(req)) {
-		ipi_param.usage = IMG_IPI_FRAME;
-		ipi_param.frm_param.handle = req->id;
-
-		/* daemon use offset to access frameparam*/
-		ipi_param.frm_param_offset =
-					req->img_fparam.frameparam.self_data.pa;
-		ipi_param.req_addr_va = (u64)req;
-		ipi_param.is_batch_mode = 1;
-		ipi_param.num_frames = (u8)req->unprocessed_count;
-
-		mutex_lock(&imgsys_dev->hw_op_lock);
-		atomic_inc(&imgsys_dev->num_composing);
-
-		ret = imgsys_send(imgsys_dev->scp_pdev, HCP_DIP_FRAME_ID,
-			&ipi_param, sizeof(ipi_param),
-			req->tstate.req_fd, 0);
-
-		if (ret)
-			dev_info(imgsys_dev->dev,
-			"%s: frame_no(%d) send SCP_IPI_DIP_FRAME failed %d\n",
-				__func__,
-				req->img_fparam.frameparam.frame_no, ret);
-		mutex_unlock(&imgsys_dev->hw_op_lock);
-		return;
-	}
-	ipi_param.is_batch_mode = 0;
-	// } V3 batch mode added
-	#endif
-
-#endif
 	/* TODO: */
 	buf = req->working_buf;
 

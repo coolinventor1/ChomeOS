@@ -426,7 +426,9 @@ struct mtk_imgsys_request {
 	int buf_fd;
 	u64 buf_va_daddr;
 	bool buf_same;
-	//
+	// Populated in request_validate()
+	// buf_map[node->desc->id] = dev_buf;
+	// For single_dev, only one entry.
 	struct mtk_imgsys_dev_buffer
 				**buf_map;
 	struct list_head list;
@@ -435,6 +437,8 @@ struct mtk_imgsys_request {
 	struct work_struct iova_work;
 	/* It is used only in timeout handling flow */
 	struct work_struct mdpcb_work;
+
+	// Allocated in mtk_imgsys_hw_enqueue()
 	struct mtk_imgsys_hw_subframe *working_buf;
 	atomic_t buf_count;
 	atomic_t swfrm_cnt;

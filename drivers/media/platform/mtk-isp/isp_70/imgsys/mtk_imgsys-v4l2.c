@@ -5,7 +5,7 @@
  * Author: Frederic Chen <frederic.chen@mediatek.com>
  *
  */
-
+#define DEBUG
 #include <linux/platform_device.h>
 #include <linux/module.h>
 #include <linux/of_device.h>
@@ -995,6 +995,12 @@ static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 	imgsys_req->tstate.time_qbuf = ktime_get_boottime_ns()/1000;
 	media_request_put(req);
 	if (!is_desc_fmt(node->dev_q.dev_fmt)) {
+		dev_dbg(pipe->imgsys_dev->dev,
+			"[%s]%s:%s: fmt is not DESC or SingleDevice(%d)!\n",
+			__func__,
+			pipe->desc->name,
+			node->desc->name,
+			node->dev_q.dev_fmt->format);
 		user_ptr =
 			(((unsigned long)(buf->m.planes[0].reserved[0]) << 32) |
 			((unsigned long)buf->m.planes[0].reserved[1]));
@@ -1081,7 +1087,14 @@ static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 	} else {
 		dev_buf->dataofst = buf->m.planes[0].reserved[2];
 	}
-
+	dev_dbg(pipe->imgsys_dev->dev,
+		"[%s]%s:%s: fd(%x), mem_offset(%x), dataofst(%x)!\n",
+		__func__,
+		pipe->desc->name,
+		node->desc->name,
+		buf->m.planes[0].m.fd,
+		buf->m.planes[0].m.mem_offset,
+		dev_buf->dataofst);
 	ret =  vb2_ioctl_qbuf(file, priv, buf);
 	if (ret != 0) {
 		pr_info("[%s] %s:%s: vb2_ioctl_qbuf fail\n",
@@ -1528,6 +1541,7 @@ static int mtkdip_ioc_add_kva(struct v4l2_subdev *subdev, void *arg)
 			continue;
 		}
 
+		dev_dbg(imgsys_pipe->imgsys_dev->dev, "mtkdip_ioc_add_kva num: %d, fd %d\n", i, fd_info->fds[i]);
 		buf_va_info->buf_fd = fd_info->fds[i];
 		dmabuf = dma_buf_get(fd_info->fds[i]);
 
@@ -1686,7 +1700,7 @@ static int mtkdip_ioc_add_iova(struct v4l2_subdev *subdev, void *arg)
 			fd_info.fds_size[i] = 0;
 			continue;
 		}
-
+		dev_dbg(pipe->imgsys_dev->dev, "mtkdip_ioc_add_iova num: %d, kfd %d\n", i, kfd[i]);
 		dmabuf = dma_buf_get(kfd[i]);
 		if (IS_ERR(dmabuf))
 			continue;

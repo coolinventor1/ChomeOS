@@ -5,7 +5,7 @@
  * Author: Daniel Huang <daniel.huang@mediatek.com>
  *
  */
-
+#define DEBUG
 #include <linux/platform_device.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include <linux/pm_opp.h>
@@ -681,10 +681,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 	struct Command *cmd = NULL;
 	struct mtk_imgsys_cb_param *cb_param = NULL;
 	dma_addr_t pkt_ts_pa = 0;
-#ifdef CMDQ_EXT_TS
-	u32 *pkt_ts_va = NULL;
-	char logBuf_temp[MTK_IMGSYS_LOG_LENGTH];
-#endif
 	u32 pkt_ts_num = 0;
 	u32 pkt_ts_ofst = 0;
 	u32 cmd_num = 0;
@@ -709,17 +705,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 	IMGSYS_SYSTRACE_BEGIN("%s_%s|Imgsys MWFrame:#%d MWReq:#%d ReqFd:%d Own:%llx\n",
 		__func__, "dvfs_qos", frm_info->frame_no, frm_info->request_no,
 		frm_info->request_fd, frm_info->frm_owner);
-	mutex_lock(&(imgsys_dev->dvfs_qos_lock));
-	#if DVFS_QOS_READY
-	mtk_imgsys_mmdvfs_mmqos_cal(imgsys_dev, frm_info, 1);
-	mtk_imgsys_mmdvfs_set(imgsys_dev, frm_info, 1);
-	#if IMGSYS_QOS_SET_REAL
-	mtk_imgsys_mmqos_set(imgsys_dev, frm_info, 1);
-	#elif IMGSYS_QOS_SET_BY_SCEN
-	mtk_imgsys_mmqos_set_by_scen(imgsys_dev, frm_info, 1);
-	#endif
-	#endif
-	mutex_unlock(&(imgsys_dev->dvfs_qos_lock));
 	IMGSYS_SYSTRACE_END();
 	tsDvfsQosEnd = ktime_get_boottime_ns()/1000;
 
@@ -728,36 +713,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 	frm_info->cb_frmcnt = 0;
 	frm_info->total_taskcnt = 0;
 	cmd_ofst = sizeof(struct GCERecoder);
-
-	#if IMGSYS_SECURE_ENABLE
-	if (frm_info->is_secReq && (is_sec_task_create == 0)) {
-		imgsys_cmdq_sec_sendtask(imgsys_dev);
-		is_sec_task_create = 1;
-		pr_info(
-			"%s: create imgsys secure task is_secReq(%d)\n",
-			__func__, frm_info->is_secReq);
-	}
-	#endif
-
-#ifdef CMDQ_EXT_TS
-	/* Allocate cmdq buffer for task timestamp */
-	if (imgsys_cmdq_ts_enable() || imgsys_wpe_bwlog_enable()) {
-		pkt_ts_va = cmdq_mbox_buf_alloc(imgsys_clt[0], &pkt_ts_pa);
-		if (imgsys_cmdq_ts_dbg_enable()) {
-			frm_info->hw_ts_log = vzalloc(sizeof(char)*MTK_IMGSYS_LOG_LENGTH);
-			memset((char *)frm_info->hw_ts_log, 0x0, MTK_IMGSYS_LOG_LENGTH);
-			frm_info->hw_ts_log[strlen(frm_info->hw_ts_log)] = '\0';
-			memset((char *)logBuf_temp, 0x0, MTK_IMGSYS_LOG_LENGTH);
-			logBuf_temp[strlen(logBuf_temp)] = '\0';
-			snprintf(logBuf_temp, MTK_IMGSYS_LOG_LENGTH,
-				"own(%llx/%s)req fd/no(%d/%d) frame no(%d) gid(%d)",
-				frm_info->frm_owner, (char *)(&(frm_info->frm_owner)),
-				frm_info->request_fd, frm_info->request_no, frm_info->frame_no,
-				frm_info->group_id);
-			strncat(frm_info->hw_ts_log, logBuf_temp, strlen(logBuf_temp));
-		}
-	}
-#endif
 
 	for (frm_idx = 0; frm_idx < frm_num; frm_idx++) {
 		cmd_buf = (struct GCERecoder *)frm_info->user_info[frm_idx].g_swbuf;
@@ -849,13 +804,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					__func__, pkt, blk_idx, frm_idx, frm_num);
 				/* Reset pkt timestamp num */
 				pkt_ts_num = 0;
-#if CMDQ_EXT
-				/* Assign task priority according to is_time_shared */
-				if (frm_info->user_info[frm_idx].is_time_shared)
-					pkt->priority = IMGSYS_PRI_LOW;
-				else
-					pkt->priority = IMGSYS_PRI_HIGH;
-#endif
 			}
 
 			IMGSYS_SYSTRACE_BEGIN(
@@ -864,11 +812,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				frm_info->request_fd, frm_info->user_info[frm_idx].subfrm_idx,
 				frm_info->user_info[frm_idx].hw_comb, frm_info->frm_owner,
 				frm_idx, frm_num, blk_idx);
-			// Add secure token begin
-			#if IMGSYS_SECURE_ENABLE
-			if (frm_info->user_info[frm_idx].is_secFrm)
-				imgsys_cmdq_sec_cmd(pkt);
-			#endif
 
 			ret = imgsys_cmdq_parser(frm_info, pkt, &cmd[cmd_idx], hw_comb,
 				(pkt_ts_pa + 4 * pkt_ts_ofst), &pkt_ts_num, thd_idx);
@@ -882,12 +825,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 			}
 			cmd_idx += ret;
 
-			// Add secure token end
-			#if IMGSYS_SECURE_ENABLE
-			if (frm_info->user_info[frm_idx].is_secFrm)
-				imgsys_cmdq_sec_cmd(pkt);
-			#endif
-
 			IMGSYS_SYSTRACE_END();
 
 			/* Check for packing gce task */
@@ -897,9 +834,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 				|| (frm_info->user_info[frm_idx].is_secFrm)
 				|| (frm_info->user_info[frm_idx].is_earlycb)
 				|| ((frm_idx + 1) == frm_num)) {
-				#if DVFS_QOS_READY
-				mtk_imgsys_power_ctrl(imgsys_dev, true);
-				#endif
 				/* Prepare cb param */
 				cb_param =
 					vzalloc(sizeof(struct mtk_imgsys_cb_param));
@@ -962,16 +896,6 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					cb_param->pkt_ofst[0], cb_param->pkt_ofst[1],
 					cb_param->pkt_ofst[2], cb_param->pkt_ofst[3],
 					cb_param->pkt_ofst[4]);
-
-#ifdef CMDQ_EXT_TS
-				if (imgsys_cmdq_ts_enable() || imgsys_wpe_bwlog_enable()) {
-					cb_param->taskTs.dma_pa = pkt_ts_pa;
-					cb_param->taskTs.dma_va = pkt_ts_va;
-					cb_param->taskTs.num = pkt_ts_num;
-					cb_param->taskTs.ofst = pkt_ts_ofst;
-					pkt_ts_ofst += pkt_ts_num;
-				}
-#endif
 
 				/* flush synchronized, block API */
 				cb_param->cmdqTs.tsFlushStart = ktime_get_boottime_ns()/1000;

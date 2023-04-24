@@ -183,6 +183,24 @@
       "parentUuid": "ec53fe5e_d382c65c",
       "revId": "b22dca75863b2aa7a56e3dbd4bc29696fe59069f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33669e9b_f26ae753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556272
+      },
+      "writtenOn": "2023-04-24T23:02:26Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll add the configuration into base.config since it affects all ath10k users (and probably further). Hey @wgong@qti-qualcomm.corp-partner.google.com, is there any concerns to make these two flags global?",
+      "parentUuid": "85d69b81_ef660e1d",
+      "revId": "b22dca75863b2aa7a56e3dbd4bc29696fe59069f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

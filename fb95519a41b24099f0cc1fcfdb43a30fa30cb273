@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc225186_e7d189cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-04-24T02:19:26Z",
+      "side": 1,
+      "message": "Why are there both CHROMIUM and FROMLIST? Isn\u0027t it supposed to be one or the other?",
+      "revId": "fb95519a41b24099f0cc1fcfdb43a30fa30cb273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

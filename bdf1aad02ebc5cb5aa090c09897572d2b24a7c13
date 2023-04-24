@@ -88,6 +88,24 @@
       "parentUuid": "d146615e_fdc92f85",
       "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8606def9_2c123446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-04-24T23:35:03Z",
+      "side": 1,
+      "message": "KML for aspm backport:\nhttps://lore.kernel.org/stable/20230421184230.1468609-1-markhas@chromium.org/\n\nMeanwhile, I realized that this version of the patch can be beneficial for us as it improves resume time by 20-30ms on my local DUT. Waivers were issued for skyrim resume times, so this change will help bring those numbers down. Updated the commit message to better address the purpose of the patch.",
+      "parentUuid": "062db50b_3bb26ac4",
+      "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

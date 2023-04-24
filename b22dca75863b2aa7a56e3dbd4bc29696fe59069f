@@ -147,6 +147,24 @@
       "parentUuid": "a23a1b73_3357e2c1",
       "revId": "b22dca75863b2aa7a56e3dbd4bc29696fe59069f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec53fe5e_d382c65c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556272
+      },
+      "writtenOn": "2023-04-24T19:28:12Z",
+      "side": 1,
+      "message": "Hey @briannorris@chromium.org, may we get your advise on which layer should we add this configuration, the board level, arch level, or global? Context see https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4453775/comment/4e14cd58_3863fb56/ and another parallel CL for 5.10 http://crrev/c/4457275.\n\nThanks!",
+      "parentUuid": "02b2fe53_06ce9d94",
+      "revId": "b22dca75863b2aa7a56e3dbd4bc29696fe59069f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

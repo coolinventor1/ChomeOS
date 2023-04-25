@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c00f987_a5beeb30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-04-25T07:59:40Z",
+      "side": 1,
+      "message": "Archie, could you take a look?\n\nI think reverting this is the right thing.",
+      "revId": "2a1c374c58ad6977cb0420a7687c87418c42d447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -106,6 +106,24 @@
       "parentUuid": "062db50b_3bb26ac4",
       "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858ba536_0524906d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1563807
+      },
+      "writtenOn": "2023-04-25T07:09:22Z",
+      "side": 1,
+      "message": "Just to clarify: the patch from KML (complete removal of aspm call) does not improve the resume time? Only the version you are proposing here does?",
+      "parentUuid": "8606def9_2c123446",
+      "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

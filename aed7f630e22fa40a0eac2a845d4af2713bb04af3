@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98b7d90d_0794c3fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2023-04-25T07:18:46Z",
+      "side": 1,
+      "message": "reply sean paul feedback1, 4464883: UPSTREAM: r8169: fix DMA being used after buffer free if WoL is enabled | https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4464883",
+      "revId": "aed7f630e22fa40a0eac2a845d4af2713bb04af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0008b299_7034dc34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-04-25T04:14:34Z",
+      "side": 1,
+      "message": "Hi, I think the patch was wrongly backported.  See https://crrev.com/c/4472669 for a reference.",
+      "revId": "25fda83e80a0439c59b91a91a5dfede730f7218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

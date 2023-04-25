@@ -16,6 +16,24 @@
       "message": "this particular change is innocuous (sure, enable the code!), so CR+2\n\nI don\u0027t know if you\u0027re asking for a review of the whole stack though, or the debt-review aspects. e.g., the upstream threads sound like people want some fairly radical changes (MMIO vs hypercall; except that doesn\u0027t yet get you the performance you want?); I hope y\u0027all are keeping up with that eventually?",
       "revId": "01494616e4a8da28cc1c0c3e5acf03c2a5f29180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec4c054_93b64e26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-04-25T17:45:10Z",
+      "side": 1,
+      "message": "\u003e this particular change is innocuous (sure, enable the code!), so CR+2\n\u003e \n\u003e I don\u0027t know if you\u0027re asking for a review of the whole stack though, or the debt-review aspects. e.g., the upstream threads sound like people want some fairly radical changes (MMIO vs hypercall; except that doesn\u0027t yet get you the performance you want?); I hope y\u0027all are keeping up with that eventually?\n\nWe already have debt even without this series since we\u0027re currently relying on the \"uclamp hypercall\". The uclamp hypercall isn\u0027t getting quite as good of results as this series, though. So effectively we\u0027re swapping one debt for another.\n\nPros of the old debt (uclamp hypercall):\n* Simpler (fewer patches, less invasive)\n\nPros of the new debt (kvm cpufreq):\n* Better perf and perf per watt.\n* It\u0027s been at least posted upstream.\n\nThe understanding is that David and Saravana are going to continue to work with upstream to get something landable. If the benchmark numbers are much worse, though, then we\u0027ll have to figure out what to do.\n\nAs I mentioned in the bug, I think Suleiman is taking ownership of the review.",
+      "parentUuid": "56ca028c_202384a2",
+      "revId": "01494616e4a8da28cc1c0c3e5acf03c2a5f29180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,23 @@
       "message": "Hi, I think the patch was wrongly backported.  See https://crrev.com/c/4472669 for a reference.",
       "revId": "25fda83e80a0439c59b91a91a5dfede730f7218e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29ea062_8d351e57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181574
+      },
+      "writtenOn": "2023-04-25T04:30:27Z",
+      "side": 1,
+      "message": "@kshivasai@google.com I think we don\u0027t use chromeos-4.14 not chromeos-4.14-gw, can you confirm and CP https://crrev.com/c/4472669 to R94 branch ?",
+      "revId": "25fda83e80a0439c59b91a91a5dfede730f7218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

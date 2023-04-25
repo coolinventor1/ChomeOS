@@ -16,6 +16,23 @@
       "message": "fix gpu hang issue for b/269224625",
       "revId": "83b92165eb78f86a54c54d50824cf8047ea2b98a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea1ef5c_255868e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524442
+      },
+      "writtenOn": "2023-04-25T01:45:23Z",
+      "side": 1,
+      "message": "Hi Googler, would you help to vote CQ+2? thanks.",
+      "revId": "83b92165eb78f86a54c54d50824cf8047ea2b98a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

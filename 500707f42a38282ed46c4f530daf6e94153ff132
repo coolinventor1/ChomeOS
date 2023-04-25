@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f84460_e5cbdda3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-25T21:37:16Z",
+      "side": 1,
+      "message": "So why not backport the upstream patch(es) to reduce deviation from upstream and improve maintainability ?",
+      "revId": "500707f42a38282ed46c4f530daf6e94153ff132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

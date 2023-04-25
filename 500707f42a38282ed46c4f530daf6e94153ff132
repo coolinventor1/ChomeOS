@@ -34,6 +34,24 @@
       "parentUuid": "73f84460_e5cbdda3",
       "revId": "500707f42a38282ed46c4f530daf6e94153ff132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98857c1b_693c49ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-25T23:01:38Z",
+      "side": 1,
+      "message": "Yes. We are backporting hundreds (in case of drm thousands) of patches on a regular basis. For path sets like this I personally prefer a complete backport because that means the patches robot can catch subsequent fixes and we have at least some reassurance that the non-upstream patch doesn\u0027t introduce subtle problems.",
+      "parentUuid": "dd62cd45_3bbda8ac",
+      "revId": "500707f42a38282ed46c4f530daf6e94153ff132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

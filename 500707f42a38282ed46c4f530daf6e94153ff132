@@ -16,6 +16,24 @@
       "message": "So why not backport the upstream patch(es) to reduce deviation from upstream and improve maintainability ?",
       "revId": "500707f42a38282ed46c4f530daf6e94153ff132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd62cd45_3bbda8ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-04-25T21:50:08Z",
+      "side": 1,
+      "message": "Are you talking about backporting all of the upstream patches downstream to ChromeOS? Or suggesting they be backported to linux-stable? There are a minimum of 11 patches:\nhttps://lore.kernel.org/all/13038676.uLZWGnKmhe@kreacher/",
+      "parentUuid": "73f84460_e5cbdda3",
+      "revId": "500707f42a38282ed46c4f530daf6e94153ff132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

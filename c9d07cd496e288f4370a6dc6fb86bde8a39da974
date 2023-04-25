@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0922b56_18f4b88b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 52
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-04-25T06:58:04Z",
+      "side": 1,
+      "message": "Add CL:4474007 to extend panel AVEE delay. This is a fix-up of CL:4383869, but I added it separately to avoid non-trivial ToT rebase.",
+      "revId": "c9d07cd496e288f4370a6dc6fb86bde8a39da974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

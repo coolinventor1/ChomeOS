@@ -34,6 +34,24 @@
       "parentUuid": "6c00f987_a5beeb30",
       "revId": "2a1c374c58ad6977cb0420a7687c87418c42d447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "093ffe3d_fdc50141",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-04-25T08:53:23Z",
+      "side": 1,
+      "message": "Agree, the FROMLIST patch is also reverted on v5.4\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2885604",
+      "parentUuid": "45823dd6_5f26633c",
+      "revId": "2a1c374c58ad6977cb0420a7687c87418c42d447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

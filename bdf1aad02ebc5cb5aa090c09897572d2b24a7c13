@@ -124,6 +124,24 @@
       "parentUuid": "8606def9_2c123446",
       "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899a14c7_08b2bca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-04-25T15:50:16Z",
+      "side": 1,
+      "message": "Correct. I didn\u0027t see a notable difference in resume time by just removing the aspm call. I\u0027m still pursuing getting that patch (aspm removal) landed in linux-stable.",
+      "parentUuid": "858ba536_0524906d",
+      "revId": "bdf1aad02ebc5cb5aa090c09897572d2b24a7c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,42 @@
       "message": "@kshivasai@google.com I think we don\u0027t use chromeos-4.14 not chromeos-4.14-gw, can you confirm and CP https://crrev.com/c/4472669 to R94 branch ?",
       "revId": "25fda83e80a0439c59b91a91a5dfede730f7218e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe9d552_aaa233c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363006
+      },
+      "writtenOn": "2023-04-25T05:39:30Z",
+      "side": 1,
+      "message": "Hi Tzung-Bi, \n\nThank you for your reference CL.\n\nApplied changes in new patch set as you suggested. For mistral we are working R94 branch(i.e release-R94-14150.B-chromeos-4.14-gw).",
+      "parentUuid": "0008b299_7034dc34",
+      "revId": "25fda83e80a0439c59b91a91a5dfede730f7218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b90b6a3_a5585654",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363006
+      },
+      "writtenOn": "2023-04-25T05:39:30Z",
+      "side": 1,
+      "message": "Yes Raju, https://crrev.com/c/4472669 change is not correct for R94 . we are using release-R94-14150.B-chromeos-4.14-gw branch for R94",
+      "parentUuid": "d29ea062_8d351e57",
+      "revId": "25fda83e80a0439c59b91a91a5dfede730f7218e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -286,7 +286,8 @@ kimage_file_alloc_init(struct kimage **rimage, int kernel_fd,
 
 	if (kexec_on_panic) {
 		/* Enable special crash kernel control page alloc policy. */
-		image->control_page = crashk_res.start;
+		if (!crash_zone_enabled())
+			image->control_page = crashk_res.start;
 		image->type = KEXEC_TYPE_CRASH;
 	}
 
@@ -307,7 +308,7 @@ kimage_file_alloc_init(struct kimage **rimage, int kernel_fd,
 		goto out_free_post_load_bufs;
 	}
 
-	if (!kexec_on_panic) {
+	if (!kexec_on_panic || crash_zone_enabled()) {
 		image->swap_page = kimage_alloc_control_pages(image, 0);
 		if (!image->swap_page) {
 			pr_err("Could not allocate swap buffer\n");
@@ -350,7 +351,7 @@ SYSCALL_DEFINE5(kexec_file_load, int, kernel_fd, int, initrd_fd,
 
 	if (image_type == KEXEC_TYPE_CRASH) {
 		dest_image = &kexec_crash_image;
-		if (kexec_crash_image)
+		if (kexec_crash_image  && !crash_zone_enabled())
 			arch_kexec_unprotect_crashkres();
 	} else {
 		dest_image = &kexec_image;
@@ -365,7 +366,14 @@ SYSCALL_DEFINE5(kexec_file_load, int, kernel_fd, int, initrd_fd,
 	 * current crash dump kernel before we corrupt it.
 	 */
 	if (flags & KEXEC_FILE_ON_CRASH)
-		kimage_free(xchg(&kexec_crash_image, NULL));
+		if (!crash_zone_enabled()) {
+			/*
+			 * Loading another kernel to switch to if this one
+			 * crashes.  Free any current crash dump kernel before
+			 * we corrupt it.
+			 */
+			kimage_free(xchg(&kexec_crash_image, NULL));
+		}
 
 	ret = kimage_file_alloc_init(&image, kernel_fd, initrd_fd, cmdline_ptr,
 				     cmdline_len, flags);
@@ -415,7 +423,8 @@ SYSCALL_DEFINE5(kexec_file_load, int, kernel_fd, int, initrd_fd,
 exchange:
 	image = xchg(dest_image, image);
 out:
-	if ((flags & KEXEC_FILE_ON_CRASH) && kexec_crash_image)
+	if ((flags & KEXEC_FILE_ON_CRASH) && kexec_crash_image &&
+	    !crash_zone_enabled())
 		arch_kexec_protect_crashkres();
 
 	kexec_unlock();
@@ -586,9 +595,13 @@ static int kexec_walk_memblock(struct kexec_buf *kbuf,
 static int kexec_walk_resources(struct kexec_buf *kbuf,
 				int (*func)(struct resource *, void *))
 {
+	unsigned long flags = IORESOURCE_SYSTEM_RAM | IORESOURCE_BUSY;
+
+	if (crash_zone_enabled())
+		flags &= ~IORESOURCE_BUSY;
 	if (kbuf->image->type == KEXEC_TYPE_CRASH)
 		return walk_iomem_res_desc(crashk_res.desc,
-					   IORESOURCE_SYSTEM_RAM | IORESOURCE_BUSY,
+					   flags,
 					   crashk_res.start, crashk_res.end,
 					   kbuf, func);
 	else

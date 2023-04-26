@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe139af_06588d87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 54
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-04-26T07:16:03Z",
+      "side": 1,
+      "message": "Move UPSTREAM mtk vcodec patches to the bottom",
+      "revId": "d1021253cc40721c5daa49cff46c61f73f0d9969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

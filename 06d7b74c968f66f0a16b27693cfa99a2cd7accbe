@@ -121,6 +121,24 @@
       "parentUuid": "3b801e47_a2e8a421",
       "revId": "06d7b74c968f66f0a16b27693cfa99a2cd7accbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8adea040_6cc6ecf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553448
+      },
+      "writtenOn": "2023-04-26T23:19:59Z",
+      "side": 1,
+      "message": "I was curious about how `8087:0026` was reporting wide band speech support despite no mention of it in `btusb.c`. Found it being set at https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-5.10/drivers/bluetooth/btintel.c#2554",
+      "parentUuid": "e6e6cb8c_cfa4eb45",
+      "revId": "06d7b74c968f66f0a16b27693cfa99a2cd7accbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -50,6 +50,23 @@
       "message": "Hi Adrian, thanks for sending the patch! Could you also verify this patch on a DUT with WBS support to ensure that it does not has any negative impact?",
       "revId": "06d7b74c968f66f0a16b27693cfa99a2cd7accbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abcb4e6b_d3ab7b2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2023-04-26T06:04:57Z",
+      "side": 1,
+      "message": "What are the Qualcomm chips? And do you confirm that these chips do not support WBS?\n\nThe CVSD codec is a lower quality one that is used on controllers that do not support WBS.",
+      "revId": "06d7b74c968f66f0a16b27693cfa99a2cd7accbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

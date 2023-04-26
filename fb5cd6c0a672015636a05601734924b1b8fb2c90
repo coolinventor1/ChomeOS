@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7239a737_0b9abfd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2023-04-26T01:56:23Z",
+      "side": 1,
+      "message": "Just change the log level, please help to review again.\nWhen the upstream patch is accepted, will revert this patch again.\nhttps://patchwork.linuxtv.org/project/linux-media/cover/20230424060130.18395-1-yunfei.dong@mediatek.com/",
+      "revId": "fb5cd6c0a672015636a05601734924b1b8fb2c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

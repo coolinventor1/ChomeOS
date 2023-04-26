@@ -35,6 +35,8 @@
 
 #include "internal.h"
 
+#define DEBUG_MM 1
+
 static unsigned long change_pte_range(struct vm_area_struct *vma, pmd_t *pmd,
 		unsigned long addr, unsigned long end, pgprot_t newprot,
 		unsigned long cp_flags)
@@ -529,6 +531,11 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 	const bool rier = (current->personality & READ_IMPLIES_EXEC) &&
 				(prot & PROT_READ);
 
+	if (start >> 24 == 0x5) {
+		printk(KERN_DEBUG "do_mprotect_pkey: addr= %px len=%d prot=%x,X=%d W=%d, pkey=%d pid=%d\n", start, len,
+			prot, prot & PROT_EXEC, prot & PROT_WRITE, pkey, task_pid_nr(current));
+	}
+
 	start = untagged_addr(start);
 
 	prot &= ~(PROT_GROWSDOWN|PROT_GROWSUP);
@@ -563,6 +570,7 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 	error = -ENOMEM;
 	if (!vma)
 		goto out;
+
 	prev = vma->vm_prev;
 	if (unlikely(grows & PROT_GROWSDOWN)) {
 		if (vma->vm_start >= end)
@@ -584,6 +592,13 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 	if (start > vma->vm_start)
 		prev = vma;
 
+	if (arch_check_pkey_for_write(current->mm, start, end) < 0) {
+		printk(KERN_DEBUG "do_mprotect_pkey: modify protection is denied pkey=%d pid=%d\n",
+				pkey, task_pid_nr(current));
+		error = -EACCES;
+		goto out;
+	}
+
 	for (nstart = start ; ; ) {
 		unsigned long mask_off_old_flags;
 		unsigned long newflags;
@@ -591,6 +606,24 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 
 		/* Here we know that vma->vm_start <= nstart < vma->vm_end. */
 
+#if 0
+		printk_ratelimited(KERN_DEBUG "do_mprotect_pkey: start=%lx end=%lx vma_end=%lx, pid=%d",
+			nstart, end, vma->vm_end, task_pid_nr(current));
+
+		/* check if modification is allowed. */
+		if (arch_check_vma_pkey_for_write(vma) < 0) {
+			printk_ratelimited(KERN_DEBUG "do_mprotect_pkey: modify protection is denied pkey=%d pid=%d",
+					pkey, task_pid_nr(current));
+			/*
+			 *  Bailout, the change made in previous
+			 *  iteration will stay, this is consistent with 
+			 *  other error cases below.
+			 */
+			error = -EACCES;
+			goto out;
+		}
+
+#endif
 		/* Does the application expect PROT_READ to imply PROT_EXEC */
 		if (rier && (vma->vm_flags & VM_MAYEXEC))
 			prot |= PROT_EXEC;
@@ -670,20 +703,36 @@ SYSCALL_DEFINE4(pkey_mprotect, unsigned long, start, size_t, len,
 	return do_mprotect_pkey(start, len, prot, pkey);
 }
 
+static bool check_pkey_alloc_flags(unsigned long flags)
+{
+	unsigned long valid_flags = PKEY_ENFORCE_API;
+
+	if (flags & ~valid_flags) {
+		return false;
+	}
+	return true;
+}
+
 SYSCALL_DEFINE2(pkey_alloc, unsigned long, flags, unsigned long, init_val)
 {
 	int pkey;
 	int ret;
 
-	/* No flags supported yet. */
-	if (flags)
+#ifdef DEBUG_MM
+	printk_ratelimited(KERN_DEBUG "syscall:pkey_alloc: pid=%d",
+			task_pid_nr(current));
+#endif
+
+	if (!check_pkey_alloc_flags(flags)) {
 		return -EINVAL;
+	}
+
 	/* check for unsupported init values */
 	if (init_val & ~PKEY_ACCESS_MASK)
 		return -EINVAL;
 
 	mmap_write_lock(current->mm);
-	pkey = mm_pkey_alloc(current->mm);
+	pkey = mm_pkey_alloc(current->mm, flags);
 
 	ret = -ENOSPC;
 	if (pkey == -1)
@@ -704,6 +753,8 @@ SYSCALL_DEFINE1(pkey_free, int, pkey)
 {
 	int ret;
 
+	printk_ratelimited(KERN_DEBUG "syscall:pkey_free: pid=%d",
+			task_pid_nr(current));
 	mmap_write_lock(current->mm);
 	ret = mm_pkey_free(current->mm, pkey);
 	mmap_write_unlock(current->mm);

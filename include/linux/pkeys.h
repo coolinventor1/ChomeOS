@@ -3,6 +3,7 @@
 #define _LINUX_PKEYS_H
 
 #include <linux/mm.h>
+#include <linux/mman.h>
 
 #define ARCH_DEFAULT_PKEY	0
 
@@ -25,7 +26,7 @@ static inline bool mm_pkey_is_allocated(struct mm_struct *mm, int pkey)
 	return (pkey == 0);
 }
 
-static inline int mm_pkey_alloc(struct mm_struct *mm)
+static inline int mm_pkey_alloc(struct mm_struct *mm, unsigned long flags)
 {
 	return -1;
 }
@@ -44,6 +45,12 @@ static inline int arch_set_user_pkey_access(struct task_struct *tsk, int pkey,
 static inline bool arch_pkeys_enabled(void)
 {
 	return false;
+}
+
+static inline int arch_check_pkey_for_write(struct mm_struct *mm,
+	unsigned long start, unsigned long end)
+{
+	return -EINVAL;
 }
 
 #endif /* ! CONFIG_ARCH_HAS_PKEYS */

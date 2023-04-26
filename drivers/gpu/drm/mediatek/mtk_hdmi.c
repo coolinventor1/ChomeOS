@@ -2528,6 +2528,10 @@ static int mtk_drm_hdmi_probe(struct platform_device *pdev)
 
 	ret = mtk_hdmi_register_audio_driver(dev);
 
+    pm_runtime_enable(hdmi->dev);
+    mtk_hdmi_enable_disable(hdmi, true);
+    set_abist_pattern(hdmi->dev, MTK_ABIST_720P);
+
 	if (ret)
 		return ret;
 

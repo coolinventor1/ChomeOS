@@ -16,6 +16,24 @@
       "message": "Intel: I\u0027m assuing this is v6? Please confirm how was this patchset verified (and on which platform)?\n\nSarthak: Can you please help review and land this. Thanks!",
       "revId": "018b42341b8cbf950040eb9b791be930bd95e555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642508bd_34665e55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-04-26T18:35:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is v6 though, that was posted on 04/10: https://lore.kernel.org/lkml/20230410225936.8940-1-chang.seok.bae@intel.com/\n\nI\u0027ll wait for Intel to confirm.",
+      "parentUuid": "ea39c638_3d795b00",
+      "revId": "018b42341b8cbf950040eb9b791be930bd95e555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

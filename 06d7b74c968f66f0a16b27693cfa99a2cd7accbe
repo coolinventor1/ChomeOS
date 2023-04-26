@@ -67,6 +67,42 @@
       "message": "What are the Qualcomm chips? And do you confirm that these chips do not support WBS?\n\nThe CVSD codec is a lower quality one that is used on controllers that do not support WBS.",
       "revId": "06d7b74c968f66f0a16b27693cfa99a2cd7accbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b801e47_a2e8a421",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553448
+      },
+      "writtenOn": "2023-04-26T21:39:02Z",
+      "side": 1,
+      "message": "I\u0027m having trouble trying to test things at the moment on the latest builds since I\u0027m having trouble pairing or, if I am able to pair, the BT connection gets broken. This seems unrelated to my changes but I\u0027ll try to get some results",
+      "parentUuid": "4a8992d5_d9822373",
+      "revId": "06d7b74c968f66f0a16b27693cfa99a2cd7accbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e6cb8c_cfa4eb45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1553448
+      },
+      "writtenOn": "2023-04-26T21:39:02Z",
+      "side": 1,
+      "message": "(Pasting my reply, but with edits, from the Buganizer ticket since I first responded there.)\n\nThe chips are (in \"\u003cvid\u003e:\u003cpid\u003e\" format):\n- 13d3:3491\n- 0cf3:e007\n- 0cf3:e009\n\nI did some further digging (because I got confused while I was rechecking my findings before replying to you but found my source of confusion).\n\nThese chips *report* no wide band speech support in 5.10 https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-5.10/drivers/bluetooth/btusb.c#262 (for one of the adapters but the other 2 also don\u0027t report wide band speech support) but it appears that they really do have wide band speech support since the bit has been set as early as in kernel v5.15 https://github.com/torvalds/linux/blob/v5.15/drivers/bluetooth/btusb.c#L257-L261. I check for wide band speech support by printing `wbs_supported` here https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-5.10/net/bluetooth/mgmt.c#8647. (My confusion was that last week I was pretty sure that I saw that there was no wide band speech support when I was using printk statements while testing on ChromeOS Flex but then when I had checked the upstream kernel today, I saw that the bit was set indicating there is wide band speech support.) (Another bit of information that I haven\u0027t quite looked into yet but it might be important to note this: it looks like it\u0027s not necessary to have `BTUSB_WIDEBAND_SPEECH` be set in the `driver_info` in the kernel in order for wide band speech to be reported as being supported. It looks like there might be other ways for it to be set, since the X1 Carbon Gen 9 I have with me, has the BT adapter `8087:0026` and my print statement shows `wbs_supported` is true but I don\u0027t see `BTUSB_WIDEBAND_SPEECH` being set for it in `btusb.c`; I only see\n`USB_DEVICE(0x8087, 0x0026), .driver_info \u003d BTUSB_INTEL_COMBINED`.)\n\nInformation that might help to show why this change should not make things worse: in ChromeOS Flex BlueZ in kernel v5.10, the codec used was CVSD. When I switched to Floss, the BT microphone didn\u0027t work (no audio was picked up when I opened the voice app in ChromeOS). I expect this to be the same for all Chromebooks containing BT adapters that report no wide band speech support. However, I suspect that all BT adapters on our Chromebooks currently do report wide band speech support (because a post-submit test should have failed for Floss and/or users should have reported BT microphone issues on Chromebooks by now)",
+      "parentUuid": "abcb4e6b_d3ab7b2c",
+      "revId": "06d7b74c968f66f0a16b27693cfa99a2cd7accbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

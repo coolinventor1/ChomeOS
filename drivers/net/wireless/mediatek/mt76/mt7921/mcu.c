@@ -501,6 +501,7 @@ static int mt7921_load_firmware(struct mt7921_dev *dev)
 
 #ifdef CONFIG_PM
 	dev->mt76.hw->wiphy->wowlan = &mt76_connac_wowlan_support;
+	device_init_wakeup(dev->mt76.dev, true);
 #endif /* CONFIG_PM */
 
 	dev_dbg(dev->mt76.dev, "Firmware init done\n");

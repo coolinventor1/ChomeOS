@@ -18,6 +18,8 @@
 #include <media/v4l2-ioctl.h>
 #include <media/videobuf2-dma-contig.h>
 
+#include "chv3-core.h"
+
 #define MODULE_NAME	"chv3-fb"
 
 #define FB_EN		0x00
@@ -56,6 +58,8 @@ struct chv3_fb {
 	struct vb2_queue queue;
 	struct video_device vdev;
 	struct v4l2_pix_format fmt;
+
+	struct chv3_backend *backend;
 
 	u32 sequence;
 	bool streaming;
@@ -215,6 +219,23 @@ static int vidioc_enum_input(struct file *file, void *data,
 	return 0;
 }
 
+static int vidioc_g_edid(struct file *file, void *fh, struct v4l2_edid *edid)
+{
+	struct chv3_fb *fb = video_drvdata(file);
+
+	if (edid->start_block == 0 && edid->blocks == 0)
+		return CHV3_BACKEND_CALL(fb->backend, get_edid_blocks, &edid->blocks, 0);
+
+	return CHV3_BACKEND_CALL(fb->backend, get_edid, edid->edid, edid->start_block, &edid->blocks, 0);
+}
+
+static int vidioc_s_edid(struct file *file, void *fh, struct v4l2_edid *edid)
+{
+	struct chv3_fb *fb = video_drvdata(file);
+
+	return CHV3_BACKEND_CALL(fb->backend, set_edid, edid->edid, edid->blocks, 0);
+}
+
 static const struct v4l2_ioctl_ops fb_v4l2_ioctl_ops = {
 	.vidioc_querycap = vidioc_querycap,
 
@@ -236,6 +257,9 @@ static const struct v4l2_ioctl_ops fb_v4l2_ioctl_ops = {
 	.vidioc_dqbuf = vb2_ioctl_dqbuf,
 	.vidioc_streamon = vb2_ioctl_streamon,
 	.vidioc_streamoff = vb2_ioctl_streamoff,
+
+	.vidioc_g_edid = vidioc_g_edid,
+	.vidioc_s_edid = vidioc_s_edid,
 };
 
 /* videobuf2 operations */
@@ -466,6 +490,7 @@ static int fb_check_version(struct chv3_fb *fb)
 static int fb_probe(struct platform_device *pdev)
 {
 	struct chv3_fb *fb;
+	const char *backend_name = NULL;
 	int res;
 	int irq;
 
@@ -474,6 +499,15 @@ static int fb_probe(struct platform_device *pdev)
 		return -ENOMEM;
 	fb->dev = &pdev->dev;
 	platform_set_drvdata(pdev, fb);
+
+	res = of_property_read_string(fb->dev->of_node, "backend-name", &backend_name);
+	if (!res)
+		fb->backend = chv3_find_backend(backend_name);
+	else
+		fb->backend = NULL;
+
+	if (fb->backend)
+		dev_info(fb->dev, "registered with %s\n", backend_name);
 
 	/* map register space */
 	fb->iobase = devm_platform_ioremap_resource(pdev, 0);

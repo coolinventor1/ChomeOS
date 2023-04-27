@@ -98,6 +98,10 @@ void mtk_merge_stop_cmdq(struct device *dev, struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
 
+#if 1 // shawn: hdmi workaround
+	return;
+#endif
+
 	if (priv->mute_support)
 		mtk_ddp_write(cmdq_pkt, 0x1, &priv->cmdq_reg, priv->regs,
 			      DISP_REG_MERGE_MUTE_0);

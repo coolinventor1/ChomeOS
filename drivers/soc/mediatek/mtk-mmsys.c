@@ -268,6 +268,10 @@ static void mtk_mmsys_update_bits(struct mtk_mmsys *mmsys, u32 offset, u32 mask,
 		cmdq_pkt_write_mask(cmdq_pkt, mmsys->cmdq_base.subsys,
 				    mmsys->cmdq_base.offset + offset, val,
 				    mask);
+#if 1 // shawn: dpi workaround
+		cmdq_pkt_write_mask(cmdq_pkt, mmsys->cmdq_base.subsys,
+				    mmsys->cmdq_base.offset + 0x400, 1, 1);
+#endif
 		return;
 	}
 #endif

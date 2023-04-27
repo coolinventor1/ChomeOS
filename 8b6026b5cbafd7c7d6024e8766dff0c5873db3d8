@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44736685_0e9304b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-04-27T17:32:05Z",
+      "side": 1,
+      "message": "the 64 channel limitation seems problematic in general, but I don\u0027t think we have a use case for it (we will at most specify all legacy band channels + PSC channels), so something like this is probably a no-op for us.",
+      "revId": "8b6026b5cbafd7c7d6024e8766dff0c5873db3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

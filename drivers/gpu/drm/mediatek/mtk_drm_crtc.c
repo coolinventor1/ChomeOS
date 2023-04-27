@@ -688,7 +688,11 @@ static int mtk_drm_crtc_update_output(struct drm_crtc *crtc,
 	if (!mtk_crtc->conn_route_nr)
 		return 0;
 
+#if 1 // test: for chromecube only
+	priv = priv->all_drm_private[1];
+#else
 	priv = priv->all_drm_private[crtc_index];
+#endif
 	dev = priv->dev;
 
 	dev_dbg(dev, "connector change:%d, encoder mask0x%x for crtc%d",

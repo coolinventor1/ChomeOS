@@ -18,6 +18,9 @@
 #include <linux/uio.h>
 #include "fuse_i.h"
 
+#define CREATE_TRACE_POINTS
+#include <trace/events/virtio_fs.h>
+
 /* List of virtio-fs device instances and a lock for the list. Also provides
  * mutual exclusion in device removal and mounting path
  */
@@ -328,6 +331,7 @@ static void virtio_fs_hiprio_done_work(struct work_struct *work)
 		virtqueue_disable_cb(vq);
 
 		while ((req = virtqueue_get_buf(vq, &len)) != NULL) {
+		  // TODO(keiichiw)
 			kfree(req);
 			dec_in_flight_req(fsvq);
 		}
@@ -601,15 +605,18 @@ static void virtio_fs_requests_done_work(struct work_struct *work)
 	struct fuse_req *req;
 	struct fuse_req *next;
 	unsigned int len;
+	struct virtio_fs *fs;
 	LIST_HEAD(reqs);
 
 	/* Collect completed requests off the virtqueue */
 	spin_lock(&fsvq->lock);
+	fs = vq->vdev->priv;
 	do {
 		virtqueue_disable_cb(vq);
 
 		while ((req = virtqueue_get_buf(vq, &len)) != NULL) {
 			spin_lock(&fpq->lock);
+			trace_virtio_fs_request_done(fs->tag, vq->name, req);
 			list_move_tail(&req->list, &reqs);
 			spin_unlock(&fpq->lock);
 		}
@@ -1137,6 +1144,7 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
 	int ret;
 	bool notify;
 	struct fuse_pqueue *fpq;
+	struct virtio_fs *fs;
 
 	/* Does the sglist fit on the stack? */
 	total_sgs = sg_count_fuse_req(req);
@@ -1185,6 +1193,16 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
 	}
 
 	vq = fsvq->vq;
+	fs = vq->vdev->priv;
+	/*
+	keiichiw("tag=%s,vq_name=%s,opcode=%u,unique=%#llx,nodeid=%#llx,len=%u\n",
+		 fs->tag,
+		 fsvq->name,
+		 req->in.h.opcode, req->in.h.unique,
+		 req->in.h.nodeid, req->in.h.len);
+	*/
+	trace_virtio_fs_enqueue_req(fs->tag, fsvq->name, req);
+
 	ret = virtqueue_add_sgs(vq, sgs, out_sgs, in_sgs, req, GFP_ATOMIC);
 	if (ret < 0) {
 		spin_unlock(&fsvq->lock);
@@ -1267,6 +1285,7 @@ __releases(fiq->lock)
 
 		/* Can't end request in submission context. Use a worker */
 		spin_lock(&fsvq->lock);
+		// TODO(keiichiw)
 		list_add_tail(&req->list, &fsvq->end_reqs);
 		schedule_delayed_work(&fsvq->dispatch_work, 0);
 		spin_unlock(&fsvq->lock);

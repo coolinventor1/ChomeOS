@@ -52,6 +52,23 @@
       "parentUuid": "dd62cd45_3bbda8ac",
       "revId": "500707f42a38282ed46c4f530daf6e94153ff132",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743c0659_1fd1048e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-04-27T19:40:29Z",
+      "side": 1,
+      "message": "Abandoning this CL to properly backport upstream\u0027s PCI resume rework. CL chain here:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4484905",
+      "revId": "500707f42a38282ed46c4f530daf6e94153ff132",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

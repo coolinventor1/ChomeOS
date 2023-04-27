@@ -1033,9 +1033,11 @@ static int mtk_pcie_power_up(struct mtk_gen3_pcie *pcie)
 	int err;
 
 	/* Downstream Component power up before RC */
-	err = mtk_pcie_dsc_power_up(pcie);
-	if (err)
-		return err;
+	if (!device_wakeup_path(pcie->dev)) {
+		err = mtk_pcie_dsc_power_up(pcie);
+		if (err)
+			return err;
+	}
 
 	/* PHY power on and enable pipe clock */
 	err = reset_control_bulk_deassert(pcie->soc->phy_resets.num_resets, pcie->phy_resets);
@@ -1095,7 +1097,9 @@ static void mtk_pcie_power_down(struct mtk_gen3_pcie *pcie)
 	phy_power_off(pcie->phy);
 	phy_exit(pcie->phy);
 	reset_control_bulk_assert(pcie->soc->phy_resets.num_resets, pcie->phy_resets);
-	mtk_pcie_dsc_power_down(pcie);
+
+	if (!pcie->dev->power.is_suspended || !device_wakeup_path(pcie->dev))
+		mtk_pcie_dsc_power_down(pcie);
 }
 
 static int mtk_pcie_setup(struct mtk_gen3_pcie *pcie)

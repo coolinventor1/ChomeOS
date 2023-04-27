@@ -34,6 +34,24 @@
       "parentUuid": "ea39c638_3d795b00",
       "revId": "018b42341b8cbf950040eb9b791be930bd95e555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ee4813_15f13fab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305524
+      },
+      "writtenOn": "2023-04-27T03:41:28Z",
+      "side": 1,
+      "message": "@Rajat, @sarthak,\nthis is V5 series. \n\nV6 series backported here https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4456507/2\n\ni will abandon this series to avoid confusion.",
+      "parentUuid": "642508bd_34665e55",
+      "revId": "018b42341b8cbf950040eb9b791be930bd95e555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

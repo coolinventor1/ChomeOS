@@ -501,7 +501,7 @@ static int fb_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id fb_match_table[] = {
-	{ .compatible = "google,fb-chameleonv3" },
+	{ .compatible = "google,chv3-fb" },
 	{ },
 };
 

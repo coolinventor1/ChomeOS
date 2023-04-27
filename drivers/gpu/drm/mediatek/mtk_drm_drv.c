@@ -242,10 +242,28 @@ static const struct mtk_drm_route mt8188_mtk_ddp_main_routes[] = {
 	{0, ARRAY_SIZE(mt8188_mtk_ddp_main_routes_1), mt8188_mtk_ddp_main_routes_1}
 };
 
+static const unsigned int mt8188_mtk_ddp_ext_routes_0[] = {
+	DDP_COMPONENT_DP_INTF1
+};
+
+static const unsigned int mt8188_mtk_ddp_ext_routes_1[] = {
+	DDP_COMPONENT_DPI1
+};
+
+static const struct mtk_drm_route mt8188_mtk_ddp_ext_routes[] = {
+#if 1 // test: for chromecube only
+	{0, ARRAY_SIZE(mt8188_mtk_ddp_ext_routes_0), mt8188_mtk_ddp_ext_routes_0},
+	{0, ARRAY_SIZE(mt8188_mtk_ddp_ext_routes_1), mt8188_mtk_ddp_ext_routes_1},
+#else
+	{1, ARRAY_SIZE(mt8188_mtk_ddp_ext_routes_0), mt8188_mtk_ddp_ext_routes_0},
+	{1, ARRAY_SIZE(mt8188_mtk_ddp_ext_routes_1), mt8188_mtk_ddp_ext_routes_1},
+#endif
+};
+
+
 static const unsigned int mt8188_mtk_ddp_ext[] = {
 	DDP_COMPONENT_DRM_OVL_ADAPTOR,
 	DDP_COMPONENT_MERGE5,
-	DDP_COMPONENT_DP_INTF1,
 };
 
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
@@ -406,6 +424,8 @@ static const struct mtk_mmsys_driver_data mt8188_vdosys1_driver_data = {
 	.io_start = 0x1c100000,
 	.ext_path = mt8188_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8188_mtk_ddp_ext),
+	.conn_routes = mt8188_mtk_ddp_ext_routes,
+	.conn_routes_num = ARRAY_SIZE(mt8188_mtk_ddp_ext_routes),
 	.mmsys_id = 1,
 	.mmsys_dev_num = 2,
 };
@@ -579,6 +599,9 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 			priv_n = private->all_drm_private[j];
 
 			if (i == 0 && priv_n->data->main_len) {
+#if 1 // test: for chromecube only
+				continue;
+#endif
 				ret = mtk_drm_crtc_create(drm, priv_n->data->main_path,
 							  priv_n->data->main_len, j,
 							  priv_n->data->conn_routes,
@@ -589,7 +612,9 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 				continue;
 			} else if (i == 1 && priv_n->data->ext_len) {
 				ret = mtk_drm_crtc_create(drm, priv_n->data->ext_path,
-							  priv_n->data->ext_len, j, NULL, 0);
+							  priv_n->data->ext_len, j,
+							  priv_n->data->conn_routes,
+							  priv_n->data->conn_routes_num);
 				if (ret)
 					goto err_component_unbind;
 

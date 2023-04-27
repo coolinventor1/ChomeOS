@@ -139,6 +139,41 @@
       "parentUuid": "e6e6cb8c_cfa4eb45",
       "revId": "06d7b74c968f66f0a16b27693cfa99a2cd7accbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff1ec66_d8fd188e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2023-04-27T11:01:00Z",
+      "side": 1,
+      "message": "Right, different vendors have different ways to set the HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED bit. \n\nIn the very beginning, the WBS was set through something like below.\n\n\t{ USB_DEVICE(0x0cf3, 0xe600), .driver_info \u003d BTUSB_QCA_WCN6855 |\n\t\t\t\t\t\t     BTUSB_WIDEBAND_SPEECH |\n\t\t\t\t\t\t     BTUSB_VALID_LE_STATES },\n\t\t\t\t\t\t     \n\t\t\t\t\t\t     \nHowever, this became very heavy. Hence, the upstream maintainers determine to have a cleaner way. That is why you see the Intel way to set their controllers.",
+      "parentUuid": "8adea040_6cc6ecf0",
+      "revId": "06d7b74c968f66f0a16b27693cfa99a2cd7accbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83cdd63a_2469b3e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2023-04-27T11:01:00Z",
+      "side": 1,
+      "message": "Hi Adrian, thank you for having tested on an Intel chip that supports WBS!\n\nFor ChromeOS, we need to maintain the consistency in the kernel branches. So please also **cherry-pick this patch to the other kernel branches** about 1 week later. We will monitor it too in our test dashboard to make sure it works well. Thanks.",
+      "revId": "06d7b74c968f66f0a16b27693cfa99a2cd7accbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

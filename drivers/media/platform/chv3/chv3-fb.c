@@ -59,6 +59,8 @@ struct chv3_fb {
 	struct video_device vdev;
 	struct v4l2_pix_format fmt;
 
+	struct chv3_dma_format *default_dma_format;
+
 	struct chv3_backend *backend;
 
 	u32 sequence;
@@ -401,7 +403,7 @@ static int fb_open(struct file *file)
 	res = v4l2_fh_open(file);
 	if (!res) {
 		if (v4l2_fh_is_singular_file(file))
-			fb_set_dma_format(fb, &chv3_dma_formats[0]);
+			fb_set_dma_format(fb, fb->default_dma_format);
 	}
 	mutex_unlock(&fb->fb_lock);
 
@@ -508,6 +510,12 @@ static int fb_probe(struct platform_device *pdev)
 
 	if (fb->backend)
 		dev_info(fb->dev, "registered with %s\n", backend_name);
+
+	fb->default_dma_format = &chv3_dma_formats[0];
+	if (backend_name) {
+		if (!strcmp(backend_name, "it"))
+			fb->default_dma_format = &chv3_dma_formats[6];
+	}
 
 	/* map register space */
 	fb->iobase = devm_platform_ioremap_resource(pdev, 0);

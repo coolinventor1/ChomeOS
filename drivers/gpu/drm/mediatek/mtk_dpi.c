@@ -69,6 +69,7 @@ struct mtk_dpi {
 	struct device *dev;
 	struct clk *engine_clk;
 	struct clk *pixel_clk;
+	struct clk *dummy_clk;
 	struct clk *tvd_clk;
 	int irq;
 	struct drm_display_mode mode;
@@ -468,6 +469,8 @@ static void mtk_dpi_power_off(struct mtk_dpi *dpi)
 	mtk_dpi_disable(dpi);
 	clk_disable_unprepare(dpi->pixel_clk);
 	clk_disable_unprepare(dpi->engine_clk);
+	if (dpi->dummy_clk)
+		clk_disable_unprepare(dpi->dummy_clk);
 }
 
 static int mtk_dpi_power_on(struct mtk_dpi *dpi)
@@ -487,6 +490,14 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 	if (ret) {
 		dev_err(dpi->dev, "Failed to enable pixel clock: %d\n", ret);
 		goto err_pixel;
+	}
+
+	if (dpi->dummy_clk) {
+		ret = clk_prepare_enable(dpi->dummy_clk);
+		if (ret) {
+			dev_err(dpi->dev, "Failed to enable dummy clock: %d\n", ret);
+			goto err_pixel;
+		}
 	}
 
 	if (dpi->pinctrl && dpi->pins_dpi)
@@ -935,7 +946,7 @@ static const struct mtk_dpi_conf mt8183_conf = {
 	.dimension_mask = HPW_MASK,
 	.hvsize_mask = HSIZE_MASK,
 	.channel_swap_shift = CH_SWAP,
-	.yuv422_en_bit = YUV422_EN,
+	.yuv422_en_bit = DPINTF_YUV422_EN,
 	.csc_enable_bit = CSC_ENABLE,
 };
 
@@ -1043,6 +1054,12 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 			dev_err(dev, "Failed to get pixel clock: %d\n", ret);
 
 		return ret;
+	}
+
+	dpi->dummy_clk = devm_clk_get(dev, "dummy");
+	if (IS_ERR(dpi->dummy_clk)) {
+		ret = PTR_ERR(dpi->dummy_clk);
+		dpi->dummy_clk = NULL;
 	}
 
 	dpi->tvd_clk = devm_clk_get(dev, "pll");

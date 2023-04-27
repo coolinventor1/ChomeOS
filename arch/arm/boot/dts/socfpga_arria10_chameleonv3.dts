@@ -24,6 +24,12 @@
 			interrupts = <0 19 IRQ_TYPE_LEVEL_HIGH>;
 		};
 
+		hdmi@c0060b00 {
+			compatible = "google,chv3-hdmi";
+			reg = <0xc0060b00 0x100>,
+			      <0xc0060200 0x100>;
+		};
+
 		dp@c0062000 {
 			compatible = "google,chv3-dp";
 			reg = <0xc0062000 0x800>,

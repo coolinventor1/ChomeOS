@@ -21,22 +21,23 @@
 
 #define FB_BYTES_PER_PIXEL	4
 
-#define FB_HEIGHT	0x004
-#define FB_WIDTH	0x008
-#define FB_EN		0x080
-#define FB_BUFFERA	0x084
-#define FB_BUFFERB	0x088
-#define FB_BUFFERSIZE	0x08c
-#define FB_RESET	0x118
-#define FB_ERRORSTATUS	0x124
-#define FB_IOCOLOR	0x300
-#define FB_IODATARATE	0x304
-#define FB_IOPIXELMODE	0x308
-#define FB_VERSION	0xff0
-#define FB_VERSION_CURRENT	0xc0fb0000
-#define FB_IRQ_MASK	0x1008
-#define FB_IRQ_CLR	0x100c
-#define FB_IRQ_ALL		0xf
+#define FB_EN		0x00
+#define FB_HEIGHT	0x04
+#define FB_WIDTH	0x08
+#define FB_BUFFERA	0x0c
+#define FB_BUFFERB	0x10
+#define FB_BUFFERSIZE	0x14
+#define FB_RESET	0x18
+#define FB_ERRORSTATUS	0x1c
+#define FB_IOCOLOR	0x20
+#define FB_IODATARATE	0x24
+#define FB_IOPIXELMODE	0x28
+#define FB_SYNCPOLARITY	0x2c
+#define FB_VERSION	0x34
+#define FB_VERSION_CURRENT	0xc0fb0001
+#define FB_IRQ_MASK	0x8
+#define FB_IRQ_CLR	0xc
+#define FB_IRQ_ALL	0xf
 #define FB_IRQ_BUFF0		(1 << 0)
 #define FB_IRQ_BUFF1		(1 << 1)
 #define FB_IRQ_RESOLUTION	(1 << 2)
@@ -50,6 +51,7 @@ struct chv3_fb_buffer {
 struct chv3_fb {
 	struct device *dev;
 	void __iomem *iobase;
+	void __iomem *iobase_irq;
 	struct v4l2_device v4l2_dev;
 	struct vb2_queue queue;
 	struct video_device vdev;
@@ -370,7 +372,7 @@ static irqreturn_t fb_isr(int irq, void *data)
 	struct chv3_fb *fb = data;
 	unsigned int reg;
 
-	reg = readl(fb->iobase + FB_IRQ_CLR);
+	reg = readl(fb->iobase_irq + FB_IRQ_CLR);
 	if (!reg)
 		return IRQ_NONE;
 
@@ -383,7 +385,7 @@ static irqreturn_t fb_isr(int irq, void *data)
 		       readl(fb->iobase + FB_ERRORSTATUS));
 	}
 
-	writel(reg, fb->iobase + FB_IRQ_CLR);
+	writel(reg, fb->iobase_irq + FB_IRQ_CLR);
 
 	return IRQ_HANDLED;
 }
@@ -419,6 +421,10 @@ static int fb_probe(struct platform_device *pdev)
 	/* map register space */
 	fb->iobase = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(fb->iobase))
+		return -ENOMEM;
+
+	fb->iobase_irq = devm_platform_ioremap_resource(pdev, 1);
+	if (IS_ERR(fb->iobase_irq))
 		return -ENOMEM;
 
 	/* check hw version */
@@ -483,7 +489,7 @@ static int fb_probe(struct platform_device *pdev)
 	writel(1, fb->iobase + FB_RESET);
 	writel(1, fb->iobase + FB_IODATARATE);
 	writel(1, fb->iobase + FB_IOPIXELMODE);
-	writel(FB_IRQ_ALL, fb->iobase + FB_IRQ_MASK);
+	writel(FB_IRQ_ALL, fb->iobase_irq + FB_IRQ_MASK);
 
 	dev_info(fb->dev, "probed\n");
 	return 0;

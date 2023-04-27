@@ -18,7 +18,7 @@
 
 	soc {
 		video@c0050000 {
-			compatible = "google,fb-chameleonv3";
+			compatible = "google,chv3-fb";
 			reg = <0xc0050000 0x1010>;
 			interrupts = <0 19 IRQ_TYPE_LEVEL_HIGH>;
 		};

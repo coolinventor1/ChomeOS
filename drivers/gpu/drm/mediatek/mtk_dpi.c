@@ -390,8 +390,13 @@ static void mtk_dpi_config_channel_swap(struct mtk_dpi *dpi,
 
 static void mtk_dpi_config_yuv422_enable(struct mtk_dpi *dpi, bool enable)
 {
+#if 0
 	mtk_dpi_mask(dpi, DPI_CON, enable ? dpi->conf->yuv422_en_bit : 0,
 		     dpi->conf->yuv422_en_bit);
+#else
+	// fix me: force yuv422 on mt8188
+	mtk_dpi_mask(dpi, DPI_CON, DPINTF_YUV422_EN, DPINTF_YUV422_EN);
+#endif
 }
 
 static void mtk_dpi_config_csc_enable(struct mtk_dpi *dpi, bool enable)

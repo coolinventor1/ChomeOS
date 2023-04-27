@@ -247,6 +247,7 @@ void mtk_ethdr_stop(struct device *dev)
 	struct mtk_ethdr_comp *mixer = &priv->ethdr_comp[ETHDR_MIXER];
 
 	writel(0, mixer->regs + MIX_EN);
+
 	writel(1, mixer->regs + MIX_RST);
 	reset_control_reset(priv->reset_ctl);
 	writel(0, mixer->regs + MIX_RST);

@@ -491,6 +491,7 @@ static int fb_check_version(struct chv3_fb *fb)
 
 static int fb_probe(struct platform_device *pdev)
 {
+	char *name;
 	struct chv3_fb *fb;
 	const char *backend_name = NULL;
 	int res;
@@ -534,7 +535,10 @@ static int fb_probe(struct platform_device *pdev)
 	irq = platform_get_irq(pdev, 0);
 	if (irq < 0)
 		return -ENXIO;
-	res = devm_request_irq(fb->dev, irq, fb_isr, 0, MODULE_NAME, fb);
+	name = kmalloc(128, GFP_KERNEL);
+	sprintf(name, MODULE_NAME "-%s", backend_name ?: "null");
+	dev_info(fb->dev, "name = %s\n", name);
+	res = devm_request_irq(fb->dev, irq, fb_isr, 0, name, fb);
 	if (res)
 		return res;
 

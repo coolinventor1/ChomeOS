@@ -1,16 +1,19 @@
 // SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright 2022 Google LLC
+ */
 /dts-v1/;
-
-#include "socfpga_arria10_mercury_aa1.dts"
+#include "socfpga_arria10_mercury_aa1.dtsi"
 
 / {
 	model = "Google Chameleon V3";
-	compatible = "google,chameleon-v3",
-	             "altr,socfpga-arria10", "altr,socfpga";
+	compatible = "google,chameleon-v3", "enclustra,mercury-aa1",
+		     "altr,socfpga-arria10", "altr,socfpga";
 
 	aliases {
 		serial0 = &uart0;
 		i2c0 = &i2c0;
+		i2c1 = &i2c1;
 	};
 
 	soc {
@@ -22,18 +25,35 @@
 	};
 };
 
-&uart0 {
-	/* EC communications */
+&gmac0 {
+	status = "okay";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&gpio2 {
 	status = "okay";
 };
 
 &i2c0 {
 	status = "okay";
+
+	ssm2603: audio-codec@1a {
+		compatible = "adi,ssm2603";
+		reg = <0x1a>;
+	};
 };
 
 &i2c1 {
-	/* IO expander */
-	u80: u80@21 {
+	status = "okay";
+
+	u80: gpio@21 {
 		compatible = "nxp,pca9535";
 		reg = <0x21>;
 		gpio-controller;
@@ -58,4 +78,21 @@
 			"TP123",
 			"TP124";
 	};
+};
+
+&mmc {
+	status = "okay";
+};
+
+&uart0 {
+	status = "okay";
+};
+
+&uart1 {
+	status = "okay";
+};
+
+&usb0 {
+	status = "okay";
+	dr_mode = "host";
 };

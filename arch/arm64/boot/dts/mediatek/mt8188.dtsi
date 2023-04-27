@@ -24,6 +24,7 @@
 
 	aliases {
 		dp-intf1 = &dp_intf1;
+		dpi1 = &dpi1;
 		ethdr0 = &ethdr0;
 		gce0 = &gce0;
 		gce1 = &gce1;
@@ -2861,6 +2862,19 @@
 				 <&vdosys0 CLK_VDO0_DP_INTF0_DP_INTF>,
 				 <&apmixedsys CLK_APMIXED_TVDPLL1>;
 			clock-names = "engine", "pixel", "pll";
+		};
+
+		dpi1: dpi1@1c112000 {
+			compatible = "mediatek,mt8183-dpi";
+			reg = <0 0x1c112000 0 0x1000>;
+			mediatek,vdosys1-dpi = <&vdosys1 0x0>;
+			interrupts = <GIC_SPI 524 IRQ_TYPE_LEVEL_HIGH 0>;
+			power-domains = <&spm MT8188_POWER_DOMAIN_VDOSYS1>;
+			clocks = <&vdosys1 CLK_VDO1_DPI1_MM>,
+				 <&vdosys1 CLK_VDO1_DPI1>,
+				 <&apmixedsys CLK_APMIXED_TVDPLL2>;
+			clock-names = "engine", "pixel", "pll";
+			status = "disabled";
 		};
 
 		mutex: mutex0@1c016000 {

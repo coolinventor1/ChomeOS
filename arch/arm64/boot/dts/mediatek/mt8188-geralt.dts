@@ -241,6 +241,10 @@
 	};
 };
 
+&dpi1 {
+	status = "okay";
+};
+
 &dp_tx {
 	status = "okay";
 

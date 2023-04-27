@@ -8,6 +8,7 @@
 #include <linux/kernel.h>
 #include <linux/platform_device.h>
 #include <linux/of.h>
+#include <linux/delay.h> /* HACK */
 
 #include <linux/dma-mapping.h>
 #include <linux/interrupt.h>
@@ -18,8 +19,6 @@
 #include <media/videobuf2-dma-contig.h>
 
 #define MODULE_NAME	"chv3-fb"
-
-#define FB_BYTES_PER_PIXEL	4
 
 #define FB_EN		0x00
 #define FB_HEIGHT	0x04
@@ -33,6 +32,7 @@
 #define FB_IODATARATE	0x24
 #define FB_IOPIXELMODE	0x28
 #define FB_SYNCPOLARITY	0x2c
+#define FB_DMAFORMAT	0x30
 #define FB_VERSION	0x34
 #define FB_VERSION_CURRENT	0xc0fb0001
 #define FB_IRQ_MASK	0x8
@@ -67,6 +67,47 @@ struct chv3_fb {
 	struct mutex fb_lock;
 };
 
+struct chv3_dma_format {
+	u32 id;
+	u32 pixfmt;
+	int bpp;
+};
+
+struct chv3_dma_format chv3_dma_formats[] = {
+	{ 0, V4L2_PIX_FMT_RGB24 , 3 },
+	{ 1, V4L2_PIX_FMT_RGB30U, 6 },
+	{ 2, V4L2_PIX_FMT_RGB30L, 6 },
+	{ 3, V4L2_PIX_FMT_RGB36U, 6 },
+	{ 4, V4L2_PIX_FMT_RGB36L, 6 },
+	{ 5, V4L2_PIX_FMT_RGB48 , 6 },
+	{ 7, V4L2_PIX_FMT_BGRX32, 4 },
+};
+
+static void fb_read_resolution(struct chv3_fb *fb)
+{
+	fb->fmt.width  = readl(fb->iobase + FB_WIDTH);
+	fb->fmt.height = readl(fb->iobase + FB_HEIGHT);
+}
+
+static void fb_set_dma_format(struct chv3_fb *fb, struct chv3_dma_format *dmaf)
+{
+	dev_info(fb->dev, "setting dma format to %u\n", dmaf->id);
+
+	writel(dmaf->id, fb->iobase + FB_DMAFORMAT);
+
+	mdelay(50); /* HACK */
+
+	fb_read_resolution(fb);
+
+	fb->fmt.pixelformat = dmaf->pixfmt;
+	fb->fmt.field = V4L2_FIELD_NONE;
+	fb->fmt.bytesperline = fb->fmt.width * dmaf->bpp;
+	fb->fmt.sizeimage = fb->fmt.bytesperline * fb->fmt.height;
+	fb->fmt.colorspace = V4L2_COLORSPACE_SRGB;
+
+	writel(fb->fmt.sizeimage, fb->iobase + FB_BUFFERSIZE);
+}
+
 /* v4l2 ioctls */
 
 static int vidioc_querycap(struct file *file, void *data,
@@ -96,13 +137,33 @@ static int vidioc_g_fmt_vid_cap(struct file *file, void *data,
 	return 0;
 }
 
+static int vidioc_s_fmt_vid_cap(struct file *file, void *data,
+				struct v4l2_format *fmt)
+{
+	struct chv3_fb *fb = video_drvdata(file);
+
+	if (fmt->type == V4L2_BUF_TYPE_VIDEO_CAPTURE) {
+		struct chv3_dma_format *dmaf;
+
+		for (dmaf = chv3_dma_formats; dmaf < &chv3_dma_formats[ARRAY_SIZE(chv3_dma_formats)]; dmaf++) {
+			if (dmaf->pixfmt == fmt->fmt.pix.pixelformat) {
+				fb_set_dma_format(fb, dmaf);
+				break;
+			}
+		}
+	}
+
+	fmt->fmt.pix = fb->fmt;
+	return 0;
+}
+
 static int vidioc_enum_fmt_vid_cap(struct file *file, void *data,
 				   struct v4l2_fmtdesc *fmt)
 {
-	if (fmt->index > 0)
+	if (fmt->index >= ARRAY_SIZE(chv3_dma_formats))
 		return -EINVAL;
 	fmt->flags = 0;
-	fmt->pixelformat = V4L2_PIX_FMT_BGR32;
+	fmt->pixelformat = chv3_dma_formats[fmt->index].pixfmt;
 	return 0;
 }
 
@@ -110,10 +171,19 @@ static int vidioc_enum_framesizes(struct file *file, void *data,
 				  struct v4l2_frmsizeenum *frm)
 {
 	struct chv3_fb *fb = video_drvdata(file);
+	struct chv3_dma_format *dmaf;
+	bool fmt_ok = false;
 
 	if (frm->index != 0)
 		return -EINVAL;
-	if (frm->pixel_format != V4L2_PIX_FMT_BGR32)
+
+	for (dmaf = chv3_dma_formats; dmaf < &chv3_dma_formats[ARRAY_SIZE(chv3_dma_formats)]; dmaf++) {
+		if (dmaf->pixfmt == frm->pixel_format) {
+			fmt_ok = true;
+			break;
+		}
+	}
+	if (!fmt_ok)
 		return -EINVAL;
 
 	frm->type = V4L2_FRMSIZE_TYPE_DISCRETE;
@@ -150,7 +220,7 @@ static const struct v4l2_ioctl_ops fb_v4l2_ioctl_ops = {
 
 	.vidioc_enum_fmt_vid_cap = vidioc_enum_fmt_vid_cap,
 	.vidioc_g_fmt_vid_cap = vidioc_g_fmt_vid_cap,
-	.vidioc_s_fmt_vid_cap = vidioc_g_fmt_vid_cap,
+	.vidioc_s_fmt_vid_cap = vidioc_s_fmt_vid_cap,
 	.vidioc_try_fmt_vid_cap = vidioc_g_fmt_vid_cap,
 
 	.vidioc_enum_framesizes = vidioc_enum_framesizes,
@@ -298,17 +368,6 @@ static const struct vb2_ops fb_vb2_ops = {
 
 /* file operations */
 
-static void fb_update_fmt(struct chv3_fb *fb)
-{
-	fb->fmt.width  = readl(fb->iobase + FB_WIDTH);
-	fb->fmt.height = readl(fb->iobase + FB_HEIGHT);
-	fb->fmt.pixelformat = V4L2_PIX_FMT_BGR32;
-	fb->fmt.field = V4L2_FIELD_NONE;
-	fb->fmt.bytesperline = fb->fmt.width * FB_BYTES_PER_PIXEL;
-	fb->fmt.sizeimage = fb->fmt.bytesperline * fb->fmt.height;
-	fb->fmt.colorspace = V4L2_COLORSPACE_SRGB;
-}
-
 static int fb_open(struct file *file)
 {
 	struct chv3_fb *fb = video_drvdata(file);
@@ -317,10 +376,8 @@ static int fb_open(struct file *file)
 	mutex_lock(&fb->fb_lock);
 	res = v4l2_fh_open(file);
 	if (!res) {
-		if (v4l2_fh_is_singular_file(file)) {
-			fb_update_fmt(fb);
-			writel(fb->fmt.sizeimage, fb->iobase + FB_BUFFERSIZE);
-		}
+		if (v4l2_fh_is_singular_file(file))
+			fb_set_dma_format(fb, &chv3_dma_formats[0]);
 	}
 	mutex_unlock(&fb->fb_lock);
 

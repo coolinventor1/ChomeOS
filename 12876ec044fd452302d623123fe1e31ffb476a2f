@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f230436_91aafe1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2023-04-27T08:09:23Z",
+      "side": 1,
+      "message": "I think you can try upstream it.\nChromeos will take upstream CLs.",
+      "revId": "12876ec044fd452302d623123fe1e31ffb476a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

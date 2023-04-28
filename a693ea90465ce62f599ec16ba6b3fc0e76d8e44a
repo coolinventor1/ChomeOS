@@ -16,6 +16,24 @@
       "message": "There\u0027s an issue with the tlv command version of GEO_TX_POWER_LIMIT.",
       "revId": "a693ea90465ce62f599ec16ba6b3fc0e76d8e44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "620e457b_d0db2838",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-04-28T22:53:42Z",
+      "side": 1,
+      "message": "LGTM to revert.\n\nLooks like the fw was found but couldn\u0027t load properly.",
+      "parentUuid": "446b8305_e060ed54",
+      "revId": "a693ea90465ce62f599ec16ba6b3fc0e76d8e44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

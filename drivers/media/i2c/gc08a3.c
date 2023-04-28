@@ -1124,6 +1124,12 @@ static struct mtk_mbus_frame_desc_entry frame_desc_hs_vid[] = {
 	},
 };
 
+// MTK mbus_fmt_code
+#define to_std_fmt_code(code) \
+	((code) & 0xFFFF)
+#define to_mtk_ext_fmt_code(stdcode, mode) \
+	(0x10000000 | (((mode) & 0xF) << 16) | to_std_fmt_code(stdcode))
+
 static u64 to_pixel_rate(u32 f_index)
 {
 	u64 pixel_rate = link_freq_menu_items[f_index] * 2 * GC08A3_DATA_LANES;
@@ -1397,7 +1403,8 @@ static int gc08a3_enum_mbus_code(struct v4l2_subdev *sd,
 	if (code->index > 0)
 		return -EINVAL;
 
-	code->code = GC08A3_MBUS_CODE;
+	//code->code = GC08A3_MBUS_CODE;
+	code->code = to_mtk_ext_fmt_code(GC08A3_MBUS_CODE, code->index);
 
 	return 0;
 }
@@ -1406,7 +1413,7 @@ static int gc08a3_enum_frame_size(struct v4l2_subdev *subdev,
                                   struct v4l2_subdev_state *sd_state,
                                   struct v4l2_subdev_frame_size_enum *fse)
 {
-	if (fse->code != GC08A3_MBUS_CODE)
+	if (to_std_fmt_code(fse->code) != GC08A3_MBUS_CODE)
 		return -EINVAL;
 
 	if (fse->index >= ARRAY_SIZE(gc08a3_modes))

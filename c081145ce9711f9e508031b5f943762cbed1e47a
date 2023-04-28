@@ -16,6 +16,23 @@
       "message": "Doesn\u0027t actually affect anything since the rail needed is always on, but doesn\u0027t hurt to take and is definitely more correct.",
       "revId": "c081145ce9711f9e508031b5f943762cbed1e47a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8135262_03a5960d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-04-28T13:58:02Z",
+      "side": 1,
+      "message": "Maybe we need to disallow recycled builds? ...but then I lose my ability to +2 I think.",
+      "revId": "c081145ce9711f9e508031b5f943762cbed1e47a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

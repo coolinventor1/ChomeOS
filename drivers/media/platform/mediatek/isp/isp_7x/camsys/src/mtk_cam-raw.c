@@ -67,13 +67,14 @@ MODULE_PARM_DESC(debug_dump_fbc, "debug: dump fbc");
 #define MTK_CAMSYS_RES_CLK_TAG		0x40
 
 #define MTK_CAMSYS_RES_PLAN_NUM		10
-#define TGO_MAX_PXLMODE		8
 #define FRZ_PXLMODE_THRES		71
 #define MHz		1000000
 #ifdef ISP7_1
-#define MTK_CAMSYS_PROC_DEFAULT_PIXELMODE 1
+#define TGO_MAX_PXLMODE				1
+#define MTK_CAMSYS_PROC_DEFAULT_PIXELMODE 	1
 #else
-#define MTK_CAMSYS_PROC_DEFAULT_PIXELMODE 2
+#define TGO_MAX_PXLMODE				8
+#define MTK_CAMSYS_PROC_DEFAULT_PIXELMODE	2
 #endif
 
 #define sizeof_u32(__struct__) ((sizeof(__struct__) + sizeof(u32) - 1)/ \

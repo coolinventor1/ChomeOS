@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea7b73a_0e9dab8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-04-28T21:07:30Z",
+      "side": 1,
+      "message": "Plan for later kernel branches ? Upstream plan ?",
+      "revId": "4b058a63c216d223643878df20fdd9b15544f64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

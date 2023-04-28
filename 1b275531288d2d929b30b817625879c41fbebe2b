@@ -16,6 +16,24 @@
       "message": "Hi tzungbi@,\n\nCould you please review the CL . Thanks",
       "revId": "1b275531288d2d929b30b817625879c41fbebe2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a585fc7e_a399f13b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-04-28T06:09:31Z",
+      "side": 1,
+      "message": "The CL LGTM.  I will try to land the patch to chromeos-4.14.\n\nOn a related note, the patch aims to a release branch.  I guess you would need some approval from TPMs.",
+      "parentUuid": "96963a6b_5fb7b1b7",
+      "revId": "1b275531288d2d929b30b817625879c41fbebe2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

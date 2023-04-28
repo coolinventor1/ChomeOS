@@ -16,6 +16,23 @@
       "message": "Plan for later kernel branches ? Upstream plan ?",
       "revId": "4b058a63c216d223643878df20fdd9b15544f64f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdddee20_cef0f99f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-04-28T21:12:48Z",
+      "side": 1,
+      "message": "This one lgtm (for whatever that\u0027s worth). Please send upstream when you\u0027re ready.",
+      "revId": "4b058a63c216d223643878df20fdd9b15544f64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

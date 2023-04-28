@@ -16,6 +16,23 @@
       "message": "Can we wait to see if Mimo is able to resolve this in their firmware before cherry-picking this to CfM-M108? There\u0027s still a few weeks until we need to wrap up the M108 release.",
       "revId": "e4516fa3011389ce4a0d7b1228af933bec064fff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb812c10_0a7ffd3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1309227
+      },
+      "writtenOn": "2023-04-28T17:31:54Z",
+      "side": 1,
+      "message": "This is for our imminent R108 release.\nLets land this then continue our discussions with Mimo about a correct fix.",
+      "revId": "e4516fa3011389ce4a0d7b1228af933bec064fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

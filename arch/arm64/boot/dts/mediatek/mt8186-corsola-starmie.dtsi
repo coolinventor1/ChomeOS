@@ -136,6 +136,8 @@
 	touchscreen: touchscreen@41 {
 		status = "okay";
 
+		clock-frequency = <400000>;
+		i2c-scl-internal-delay-ns = <10000>;
 		compatible = "goodix,gt7375p";
 		reg = <0x41>;
 		interrupt-parent = <&pio>;

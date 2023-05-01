@@ -22,6 +22,30 @@
       },
       "revId": "e246b273e99c603102245b2d44e940d269adc8ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66bb823_a95ca849",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/cam_ife_hw_mgr.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 6477,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-05-01T09:42:27Z",
+      "side": 1,
+      "message": "One time we are freeing when init fails, in which case deinit also should not get called. And the free in line 6476 will be called in the isp dev\u0027s remove call just once: cam_isp_dev_remove",
+      "parentUuid": "c50a7ea7_2e4c3658",
+      "range": {
+        "startLine": 6470,
+        "startChar": 0,
+        "endLine": 6477,
+        "endChar": 1
+      },
+      "revId": "e246b273e99c603102245b2d44e940d269adc8ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

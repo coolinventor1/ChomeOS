@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ac688b_5ebb91a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-05-01T17:59:33Z",
+      "side": 1,
+      "message": "Before landing this seroes. please add more validation tests here:\n\n1) basic sanity on a dm-crypt device set up with aeskl (write, read...)\n2) login flow with keylocker enabled.\n\nTo test, you can create /run/cryptohome/.force_keylocker_for_testing: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/platform2/cryptohome/storage/homedirs.cc;l\u003d60?q\u003dkeylocker_for_testing \n\nthen login and check whether aeskl was in use.",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "131455b136bdf5d2e37bd9a38581b7291ddf5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

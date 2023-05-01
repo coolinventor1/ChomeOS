@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef01b08b_d16f5c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-05-01T18:23:52Z",
+      "side": 1,
+      "message": "It looks like the v6 patch doesn\u0027t apply cleanly to 5.15 and required changes. So, this one should be \"BACKPORT: FROMLIST:\". See https://chromium.googlesource.com/chromiumos/docs/+/refs/heads/stabilize-11217.B/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you for reference.\n\nThe other (now abandoned) 5.15 series has pointers on what to expect: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4341139",
+      "revId": "bd2ba7b33394c04c4d95d2cd89ca03e1219b5936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

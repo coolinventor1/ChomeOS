@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03483166_2bfbe35b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:34:16Z",
+      "side": 1,
+      "message": "Say why you want to be doing this, I\u0027m sure there\u0027s at least a certain mailing list link.",
+      "revId": "29d0427ac53b5c8ec322ccbdfc31c0f2095f7626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbc5cfe_ccdcf78f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:34:16Z",
+      "side": 1,
+      "message": "BUG\u003d\nTEST\u003d\nUPSTREAM-TASK\u003d",
+      "revId": "29d0427ac53b5c8ec322ccbdfc31c0f2095f7626",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

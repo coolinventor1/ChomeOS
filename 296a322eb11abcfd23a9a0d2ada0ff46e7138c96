@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f293628_554d63d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:29:06Z",
+      "side": 1,
+      "message": "Comments from https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4488644/2//COMMIT_MSG apply here too.",
+      "revId": "296a322eb11abcfd23a9a0d2ada0ff46e7138c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

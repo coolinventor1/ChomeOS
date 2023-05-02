@@ -1,6 +1,75 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a87d00c9_3ce29b08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-05-02T14:24:29Z",
+      "side": 1,
+      "message": "Please upload the latest version (v4): https://lore.kernel.org/lkml/20230406182005.1001883-1-bgeffon@google.com/",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 79
+      },
+      "revId": "a56d73a08b1eec4c00ec094c4b7d30c792fb27b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80322261_87f06991",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-05-02T14:24:29Z",
+      "side": 1,
+      "message": "Please describe briefly the nature of the conflicts. Could they be easily fixed by picking a limited number of CLs from upstream?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 26
+      },
+      "revId": "a56d73a08b1eec4c00ec094c4b7d30c792fb27b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a6c537_db35db4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-05-02T14:24:29Z",
+      "side": 1,
+      "message": "The bug doesn\u0027t follow the template linked in go/kernel-upstream-tracking-process. Please either create a new bug with the template or update the existing bug based on the template.",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 25
+      },
+      "revId": "a56d73a08b1eec4c00ec094c4b7d30c792fb27b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1a8cfd8e_d0eec093",

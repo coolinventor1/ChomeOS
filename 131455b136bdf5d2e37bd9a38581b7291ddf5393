@@ -22,6 +22,30 @@
       },
       "revId": "131455b136bdf5d2e37bd9a38581b7291ddf5393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74ec00f_46cebed3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1390623
+      },
+      "writtenOn": "2023-05-02T19:03:09Z",
+      "side": 1,
+      "message": "@Sarthak - Thanks for adding that note on testing. I was under the impression, we may want to retain the fromlist commit message.\nBut worth adding the tests that are done from my end.\n\n@George - could you please add these below tests\n\nTests:\n1. check whether Keylocker feature is enabled(dmesg log)\n2. Verify in the /proc/crypto that aeskl(xts) driver is listed\n3. Basic sanity on a dm-crypt device/thumbdrive setup with aeskl and perform read/write operations\n4. Login flow with Keylocker enabled in chrome disk encryption\n\nNegative testing:\nDisable Keylocker by adding \"nokeylocker\" kernel parameter and check whether feature is disabled.\nVerify in proc/crypt that aeskl(xts) driver is not listed\nVerify that cryptsetup/dmsetup commands to use aeskl results in error message that aeskl is not a valid cipher.",
+      "parentUuid": "18ac688b_5ebb91a4",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "131455b136bdf5d2e37bd9a38581b7291ddf5393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

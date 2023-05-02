@@ -48,11 +48,11 @@
 #include "../kselftest.h"
 #include <sys/prctl.h>
 
-#define dprintf0(args...) printf(args)
-#define dprintf1(args...) printf(args)
-#define dprintf2(args...) printf(args)
-#define dprintf3(args...) printf(args)
-#define dprintf4(args...) printf(args)
+#define dprintf0(args...)
+#define dprintf1(args...)
+#define dprintf2(args...)
+#define dprintf3(args...)
+#define dprintf4(args...)
 
 #ifndef u16
 #define u16 __u16
@@ -541,7 +541,7 @@ void test_mprotect_two_address_deny_second(bool enforce)
 
 void setup_4pages_fixed_protect_second_page(bool enforce, int size,
 					    int *pkeyOut, void **ptrOut,
-					    void **ptr2Out)
+					    void **ptr2Out, void **ptr3Out)
 {
 	int pkey;
 	int ret;
@@ -553,7 +553,6 @@ void setup_4pages_fixed_protect_second_page(bool enforce, int size,
 	ptr = mmap(addr1, size * 4, PROT_READ,
 		   MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED, -1, 0);
 	assert(ptr == addr1);
-	printf("ptr:%p\n", ptr);
 
 	// assign pkey to the second address.
 	ret = sys_mprotect_pkey(addr2, size, PROT_READ | PROT_WRITE | PROT_EXEC,
@@ -563,6 +562,7 @@ void setup_4pages_fixed_protect_second_page(bool enforce, int size,
 	*pkeyOut = pkey;
 	*ptrOut = ptr;
 	*ptr2Out = addr2;
+	*ptr3Out = addr3;
 }
 
 // mmap one address with 4 pages.
@@ -574,18 +574,22 @@ void test_mprotect_vma_middle_addr(bool enforce)
 {
 	int pkey;
 	int ret;
-	void *ptr, *ptr2;
+	void *ptr, *ptr2, *ptr3;
 	int size = PAGE_SIZE;
 	LOG_TEST_ENTER(enforce);
 
 	setup_4pages_fixed_protect_second_page(enforce, size, &pkey, &ptr,
-					       &ptr2);
+					       &ptr2, &ptr3);
 
 	// disable write through pkey.
 	pkey_write_deny(pkey);
 
 	// modify to the first page is allowed.
 	ret = sys_mprotect(ptr, size, PROT_READ | PROT_WRITE | PROT_EXEC);
+	assert(!ret);
+
+	// modify to the third page is allowed.
+	ret = sys_mprotect(ptr3, size, PROT_READ | PROT_WRITE | PROT_EXEC);
 	assert(!ret);
 
 	// modify to the second page is protected by pkey.
@@ -597,7 +601,7 @@ void test_mprotect_vma_middle_addr(bool enforce)
 	}
 
 	// modify to memory range that includes the second page is protected.
-	ret = sys_mprotect_pkey(addr1, size * 4,
+	ret = sys_mprotect_pkey(ptr, size * 4,
 				PROT_READ | PROT_WRITE | PROT_EXEC, pkey);
 	if (enforce) {
 		assert(ret < 0);
@@ -616,8 +620,82 @@ void test_mprotect_vma_middle_addr(bool enforce)
 	ret = sys_mprotect(addr2, size, PROT_READ | PROT_WRITE | PROT_EXEC);
 	assert(!ret);
 
-	ret = sys_mprotect_pkey(addr1, size * 4,
+	ret = sys_mprotect_pkey(ptr, size * 4,
 				PROT_READ | PROT_WRITE | PROT_EXEC, pkey);
+	assert(!ret);
+
+	clean_single_address_with_pkey(pkey, ptr, size * 4);
+}
+
+// mmap one address with 4 pages.
+// assign PKEY to the second page only.
+// mprotect on the second page, but size is unaligned.
+void test_mprotect_unaligned(bool enforce)
+{
+	int pkey;
+	int ret;
+	void *ptr, *ptr2, *ptr3;
+	int size = PAGE_SIZE;
+	LOG_TEST_ENTER(enforce);
+
+	setup_4pages_fixed_protect_second_page(enforce, size, &pkey, &ptr,
+					       &ptr2, &ptr3);
+
+	// disable write through pkey.
+	pkey_write_deny(pkey);
+
+	// modify to the first page is allowed.
+	ret = sys_mprotect(ptr, size, PROT_READ | PROT_WRITE | PROT_EXEC);
+	assert(!ret);
+
+	// modify to the second page is protected by pkey.
+	ret = sys_mprotect(ptr2, size - 1, PROT_READ | PROT_WRITE | PROT_EXEC);
+	if (enforce) {
+		assert(ret < 0);
+	} else {
+		assert(!ret);
+	}
+
+	pkey_write_allow(pkey);
+
+	ret = sys_mprotect(addr2, size - 1, PROT_READ | PROT_WRITE | PROT_EXEC);
+	assert(!ret);
+
+	clean_single_address_with_pkey(pkey, ptr, size * 4);
+}
+
+// mmap one address with 4 pages.
+// assign PKEY to the second page only.
+// mprotect on the second page, but size is unaligned.
+void test_mprotect_unaligned2(bool enforce)
+{
+	int pkey;
+	int ret;
+	void *ptr, *ptr2, *ptr3;
+	int size = PAGE_SIZE;
+	LOG_TEST_ENTER(enforce);
+
+	setup_4pages_fixed_protect_second_page(enforce, size, &pkey, &ptr,
+					       &ptr2, &ptr3);
+
+	// disable write through pkey.
+	pkey_write_deny(pkey);
+
+	// modify to the first page is allowed.
+	ret = sys_mprotect(ptr, size, PROT_READ | PROT_WRITE | PROT_EXEC);
+	assert(!ret);
+
+	// modify to the second page is protected by pkey.
+	ret = sys_mprotect(ptr2, size + 1, PROT_READ | PROT_WRITE | PROT_EXEC);
+	if (enforce) {
+		assert(ret < 0);
+	} else {
+		assert(!ret);
+	}
+
+	pkey_write_allow(pkey);
+
+	ret = sys_mprotect(addr2, size + 1, PROT_READ | PROT_WRITE | PROT_EXEC);
 	assert(!ret);
 
 	clean_single_address_with_pkey(pkey, ptr, size * 4);
@@ -705,26 +783,8 @@ void test_munmap_two_address_merge(bool enforce)
 	int size = PAGE_SIZE;
 	LOG_TEST_ENTER(enforce);
 
-	if (enforce) {
-		pkey = sys_pkey_alloc(PKEY_ENFORCE_API, 0);
-	} else {
-		pkey = sys_pkey_alloc(0, 0);
-	}
-	assert(pkey > 0);
-
-	ptr = mmap(addr1, size, PROT_READ,
-		   MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED, -1, 0);
-	assert(ptr == addr1);
-
-	ptr2 = mmap(addr2, size, PROT_READ,
-		    MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED, -1, 0);
-	assert(ptr2 != (void *)-1);
-	assert(ptr2 == addr2);
-
-	// assign PKEY to them with one mprotect_pkey call (merged).
-	ret = sys_mprotect_pkey(ptr, size * 2,
-				PROT_READ | PROT_WRITE | PROT_EXEC, pkey);
-	assert(!ret);
+	setup_two_continues_fixed_address_with_pkey(enforce, size, &pkey, &ptr,
+						    &ptr2);
 
 	// disable write.
 	pkey_write_deny(pkey);
@@ -760,43 +820,25 @@ void test_munmap_two_address_deny_second(bool enforce)
 	int size = PAGE_SIZE;
 	LOG_TEST_ENTER(enforce);
 
-	if (enforce) {
-		pkey = sys_pkey_alloc(PKEY_ENFORCE_API, 0);
-	} else {
-		pkey = sys_pkey_alloc(0, 0);
-	}
-	assert(pkey > 0);
-
-	ptr = mmap(addr1, size, PROT_READ,
-		   MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED, -1, 0);
-	assert(ptr == addr1);
-
-	ptr2 = mmap(addr2, size, PROT_READ,
-		    MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED, -1, 0);
-	assert(ptr2 != (void *)-1);
-	assert(ptr2 == addr2);
-
-	// assign pkey to the second page.
-	ret = sys_mprotect_pkey(addr2, size, PROT_READ | PROT_WRITE | PROT_EXEC,
-				pkey);
-	assert(!ret);
+	setup_two_continues_fixed_address_protect_second_with_pkey(
+		enforce, size, &pkey, &ptr, &ptr2);
 
 	// disable write through pkey.
 	pkey_write_deny(pkey);
 
-	ret = munmap(ptr, size * 2);
+	ret = munmap(ptr2, size);
 	if (enforce) {
 		assert(ret < 0);
 	} else {
 		assert(!ret);
 	}
 
+	ret = munmap(ptr, size);
+	assert(!ret);
+
 	pkey_write_allow(pkey);
 
 	if (enforce) {
-		ret = munmap(ptr, size);
-		assert(!ret);
-
 		ret = munmap(ptr2, size);
 		assert(!ret);
 	}
@@ -817,25 +859,8 @@ void test_munmap_two_address_deny_range(bool enforce)
 	int size = PAGE_SIZE;
 	LOG_TEST_ENTER(enforce);
 
-	if (enforce) {
-		pkey = sys_pkey_alloc(PKEY_ENFORCE_API, 0);
-	} else {
-		pkey = sys_pkey_alloc(0, 0);
-	}
-	assert(pkey > 0);
-
-	ptr = mmap(addr1, size, PROT_READ,
-		   MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED, -1, 0);
-	assert(ptr == addr1);
-
-	ptr2 = mmap(addr2, size, PROT_READ,
-		    MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED, -1, 0);
-	assert(ptr2 == addr2);
-
-	// assign pkey to the second page.
-	ret = sys_mprotect_pkey(addr2, size, PROT_READ | PROT_WRITE | PROT_EXEC,
-				pkey);
-	assert(!ret);
+	setup_two_continues_fixed_address_protect_second_with_pkey(
+		enforce, size, &pkey, &ptr, &ptr2);
 
 	// disable write through pkey.
 	pkey_write_deny(pkey);
@@ -860,19 +885,17 @@ void test_munmap_two_address_deny_range(bool enforce)
 
 // mmap one address with 4 pages.
 // assign PKEY to the second page only.
-// mprotect on the first page or second/third pages is allowed.
-// mprotect on the second page is protected in enforce mode.
-// mprotect on memory range that includes the second pages is protected.
+// munmap on memory range that includes the second pages is protected.
 void test_munmap_vma_middle_addr(bool enforce)
 {
 	int pkey;
 	int ret;
-	void *ptr, *ptr2;
+	void *ptr, *ptr2, *ptr3;
 	int size = PAGE_SIZE;
 	LOG_TEST_ENTER(enforce);
 
 	setup_4pages_fixed_protect_second_page(enforce, size, &pkey, &ptr,
-					       &ptr2);
+					       &ptr2, &ptr3);
 
 	// disable write through pkey.
 	pkey_write_deny(pkey);
@@ -903,12 +926,12 @@ void test_munmap_shrink(bool enforce)
 {
 	int pkey;
 	int ret;
-	void *ptr, *ptr2;
+	void *ptr, *ptr2, *ptr3;
 	int size = PAGE_SIZE;
 	LOG_TEST_ENTER(enforce);
 
 	setup_4pages_fixed_protect_second_page(enforce, size, &pkey, &ptr,
-					       &ptr2);
+					       &ptr2, &ptr3);
 
 	// disable write through pkey.
 	pkey_write_deny(pkey);
@@ -929,6 +952,84 @@ void test_munmap_shrink(bool enforce)
 	}
 
 	ret = munmap(ptr, size);
+	assert(!ret);
+
+	ret = sys_pkey_free(pkey);
+	assert(ret == 0);
+}
+
+// mmap one address with 4 pages.
+// assign PKEY to the second page only.
+// munmap from 2nd page but size is less than one page
+void test_munmap_unaligned(bool enforce)
+{
+	int pkey;
+	int ret;
+	void *ptr, *ptr2, *ptr3;
+	int size = PAGE_SIZE;
+	LOG_TEST_ENTER(enforce);
+
+	setup_4pages_fixed_protect_second_page(enforce, size, &pkey, &ptr,
+					       &ptr2, &ptr3);
+
+	// disable write through pkey.
+	pkey_write_deny(pkey);
+
+	// munmap support merge, we are going to make sure we don't regress.
+	ret = munmap(ptr2, size - 1);
+	if (enforce) {
+		assert(ret < 0);
+	} else {
+		assert(!ret);
+	}
+
+	pkey_write_allow(pkey);
+
+	if (enforce) {
+		ret = munmap(ptr2, size - 1);
+		assert(!ret);
+	}
+
+	ret = munmap(ptr, size * 4);
+	assert(!ret);
+
+	ret = sys_pkey_free(pkey);
+	assert(ret == 0);
+}
+
+// mmap one address with 4 pages.
+// assign PKEY to the second page only.
+// munmap from 2nd page but size is less than one page
+void test_munmap_unaligned2(bool enforce)
+{
+	int pkey;
+	int ret;
+	void *ptr, *ptr2, *ptr3;
+	int size = PAGE_SIZE;
+	LOG_TEST_ENTER(enforce);
+
+	setup_4pages_fixed_protect_second_page(enforce, size, &pkey, &ptr,
+					       &ptr2, &ptr3);
+
+	// disable write through pkey.
+	pkey_write_deny(pkey);
+
+	// munmap support merge, we are going to make sure we don't regress.
+	ret = munmap(ptr2, size + 1);
+	if (enforce) {
+		assert(ret < 0);
+	} else {
+		assert(!ret);
+	}
+
+	pkey_write_allow(pkey);
+
+	if (enforce) {
+		ret = munmap(ptr2, size + 1);
+		assert(!ret);
+	}
+
+	ret = munmap(ptr, size * 4);
 	assert(!ret);
 
 	ret = sys_pkey_free(pkey);
@@ -988,14 +1089,14 @@ void test_exit_munmap_disable_write()
 	printf("ptr:%p\n", ptr);
 
 	// assign pkey to the first address.
-	ret = sys_mprotect_pkey(addr1, size, PROT_READ | PROT_WRITE | PROT_EXEC,
+	ret = sys_mprotect_pkey(ptr, size, PROT_READ | PROT_WRITE | PROT_EXEC,
 				pkey);
 	assert(!ret);
 
 	// disable write through pkey.
 	pkey_write_deny(pkey);
 
-	ret = munmap(addr1, size);
+	ret = munmap(ptr, size);
 	assert(ret < 0);
 }
 
@@ -1012,13 +1113,13 @@ void test_exit_munmap_disable_all()
 	assert(pkey > 0);
 
 	// allocate 1 page.
-	ptr = mmap(addr1, size, PROT_READ,
+	ptr = mmap(addr2, size, PROT_READ,
 		   MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED, -1, 0);
-	assert(ptr == addr1);
+	assert(ptr == addr2);
 	printf("ptr:%p\n", ptr);
 
 	// assign pkey to the first address.
-	ret = sys_mprotect_pkey(addr1, size, PROT_READ | PROT_WRITE | PROT_EXEC,
+	ret = sys_mprotect_pkey(ptr, size, PROT_READ | PROT_WRITE | PROT_EXEC,
 				pkey);
 	assert(!ret);
 
@@ -1040,6 +1141,8 @@ void test_enforce_api()
 		test_mprotect_two_address_deny_second(enforce);
 		test_mprotect_vma_middle_addr(enforce);
 		test_mprotect_overflow_addr(enforce);
+		test_mprotect_unaligned(false);
+		test_mprotect_unaligned2(false);
 
 		test_munmap_single_address(enforce);
 		test_munmap_two_address_merge(enforce);
@@ -1048,10 +1151,12 @@ void test_enforce_api()
 		test_munmap_vma_middle_addr(enforce);
 		test_munmap_overflow_addr(enforce);
 		test_munmap_shrink(enforce);
+		test_munmap_unaligned(false);
+		test_munmap_unaligned2(false);
 	}
 
-	//test_exit_munmap_disable_write();
-	//test_exit_munmap_disable_all();
+	test_exit_munmap_disable_write();
+	test_exit_munmap_disable_all();
 }
 
 int main(void)

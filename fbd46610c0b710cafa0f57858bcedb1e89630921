@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "be1337d8_d41d5291",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1541924
+      },
+      "writtenOn": "2023-05-02T08:08:53Z",
+      "side": 1,
+      "message": "I tried this, it also need to backport",
+      "parentUuid": "51e2d6f1_42b2d8dc",
+      "revId": "fbd46610c0b710cafa0f57858bcedb1e89630921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d1e8e9d9_e2398189",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-19T07:30:41Z",
       "side": 1,
       "message": "You need to bring in below patches that have \"Fixes\" for this patch:\n\"f8ad757e40c9 drm/scheduler: quieten kernel-doc warnings\"\n\"9b04369b060f drm/scheduler: Don\u0027t kill jobs in interrupt context\"",
+      "revId": "fbd46610c0b710cafa0f57858bcedb1e89630921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3395c6fe_42a1faad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541924
+      },
+      "writtenOn": "2023-05-02T08:08:53Z",
+      "side": 1,
+      "message": "Hi Shirish\n\n\"9b04369b060f drm/scheduler: Don\u0027t kill jobs in interrupt context\" already sync with BUG\u003db:271644551\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4418809/2\n\nf8ad757e40c9 is only comment change, no need to cherry pick it",
+      "parentUuid": "d1e8e9d9_e2398189",
       "revId": "fbd46610c0b710cafa0f57858bcedb1e89630921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

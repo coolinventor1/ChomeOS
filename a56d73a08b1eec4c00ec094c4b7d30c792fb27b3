@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8cfd8e_d0eec093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-05-02T13:08:01Z",
+      "side": 1,
+      "message": "After discussion with mka@ we\u0027re going to pull this in to get more data to share with upstream. Ready for review.",
+      "revId": "a56d73a08b1eec4c00ec094c4b7d30c792fb27b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {

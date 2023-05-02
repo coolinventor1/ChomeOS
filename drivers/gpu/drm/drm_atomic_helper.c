@@ -1963,8 +1963,10 @@ int drm_atomic_helper_commit(struct drm_device *dev,
 
 	if (state->async_update) {
 		ret = drm_atomic_helper_prepare_planes(dev, state);
-		if (ret)
+		if (ret) {
+			printk("shawn: %s: %d: error %d\n", __func__, __LINE__, ret);
 			return ret;
+		}
 
 		drm_atomic_helper_async_commit(dev, state);
 		drm_atomic_helper_cleanup_planes(dev, state);
@@ -1973,19 +1975,25 @@ int drm_atomic_helper_commit(struct drm_device *dev,
 	}
 
 	ret = drm_atomic_helper_setup_commit(state, nonblock);
-	if (ret)
+	if (ret) {
+		printk("shawn: %s: %d: error %d\n", __func__, __LINE__, ret);
 		return ret;
+	}
 
 	INIT_WORK(&state->commit_work, commit_work);
 
 	ret = drm_atomic_helper_prepare_planes(dev, state);
-	if (ret)
+	if (ret) {
+		printk("shawn: %s: %d: error %d\n", __func__, __LINE__, ret);
 		return ret;
+	}
 
 	if (!nonblock) {
 		ret = drm_atomic_helper_wait_for_fences(dev, state, true);
-		if (ret)
+		if (ret) {
+			printk("shawn: %s: %d: error %d\n", __func__, __LINE__, ret);
 			goto err;
+		}
 	}
 
 	/*
@@ -1995,8 +2003,10 @@ int drm_atomic_helper_commit(struct drm_device *dev,
 	 */
 
 	ret = drm_atomic_helper_swap_state(state, true);
-	if (ret)
+	if (ret) {
+		printk("shawn: %s: %d: error %d\n", __func__, __LINE__, ret);
 		goto err;
+	}
 
 	/*
 	 * Everything below can be run asynchronously without the need to grab

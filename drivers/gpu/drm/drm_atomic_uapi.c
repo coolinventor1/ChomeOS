@@ -374,19 +374,27 @@ drm_atomic_replace_property_blob_from_id(struct drm_device *dev,
 
 	if (blob_id != 0) {
 		new_blob = drm_property_lookup_blob(dev, blob_id);
-		if (new_blob == NULL)
+		if (new_blob == NULL) {
+			printk("shawn: %s: blob not found\n", __func__);
 			return -EINVAL;
+		}
 
 		if (expected_size > 0 &&
 		    new_blob->length != expected_size) {
 			drm_property_blob_put(new_blob);
+			printk("shawn: %s: len(%zu) != expected(%zu)\n",
+				__func__, new_blob->length, expected_size);
 			return -EINVAL;
 		}
 		if (expected_elem_size > 0 &&
 		    new_blob->length % expected_elem_size != 0) {
 			drm_property_blob_put(new_blob);
+			printk("shawn: %s: invalid elem: len=%zu, elem=%zu\n",
+				__func__, new_blob->length, expected_elem_size);
 			return -EINVAL;
 		}
+		printk("shawn: %s: ok! len=%zu, expected=%zu, elem=%zu\n",
+			__func__, new_blob->length, expected_size, expected_elem_size);
 	}
 
 	*replaced |= drm_property_replace_blob(blob, new_blob);
@@ -990,6 +998,8 @@ int drm_atomic_set_property(struct drm_atomic_state *state,
 		ret = drm_atomic_connector_set_property(connector,
 				connector_state, file_priv,
 				prop, prop_value);
+		if (ret)
+			printk("shawn: %s: connector: error %d\n", __func__, ret);
 		break;
 	}
 	case DRM_MODE_OBJECT_CRTC: {
@@ -1004,6 +1014,8 @@ int drm_atomic_set_property(struct drm_atomic_state *state,
 
 		ret = drm_atomic_crtc_set_property(crtc,
 				crtc_state, prop, prop_value);
+		if (ret)
+			printk("shawn: %s: crtc: error %d\n", __func__, ret);
 		break;
 	}
 	case DRM_MODE_OBJECT_PLANE: {
@@ -1019,9 +1031,12 @@ int drm_atomic_set_property(struct drm_atomic_state *state,
 		ret = drm_atomic_plane_set_property(plane,
 				plane_state, file_priv,
 				prop, prop_value);
+		if (ret)
+			printk("shawn: %s: plane: error %d\n", __func__, ret);
 		break;
 	}
 	default:
+		printk("shawn: %s: unknown type %d\n", __func__, obj->type);
 		ret = -EINVAL;
 		break;
 	}

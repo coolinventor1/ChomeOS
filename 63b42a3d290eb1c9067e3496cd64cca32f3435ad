@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e860c6f3_a9fd6665",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:25:20Z",
+      "side": 1,
+      "message": "Please upstream or use appropriate tags if already done.",
+      "revId": "63b42a3d290eb1c9067e3496cd64cca32f3435ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dccbda5_59ece440",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:25:20Z",
+      "side": 1,
+      "message": "BUG\u003d",
+      "revId": "63b42a3d290eb1c9067e3496cd64cca32f3435ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

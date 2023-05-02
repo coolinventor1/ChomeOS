@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4da9167_894f87e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:39:48Z",
+      "side": 1,
+      "message": "BUG\u003d\nTEST\u003d\nUPSTREAM-TASK\u003d",
+      "revId": "0134a667ae723fd2b298287be8e7ae22604fb8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bb1f62e_d483aeb9",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_chameleonv3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:39:48Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure you need a documentation update CL too before you touch any dts to add a node in.",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "0134a667ae723fd2b298287be8e7ae22604fb8d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

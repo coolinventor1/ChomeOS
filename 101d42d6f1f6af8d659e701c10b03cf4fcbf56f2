@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ccc08c_712b6a0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:43:27Z",
+      "side": 1,
+      "message": "BUG\u003d\nTEST\u003d\nUPSTREAM-TASK\u003d",
+      "revId": "101d42d6f1f6af8d659e701c10b03cf4fcbf56f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a372a9_64f54b7e",
+        "filename": "arch/arm/boot/dts/socfpga_arria10_chameleonv3.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:43:27Z",
+      "side": 1,
+      "message": "documentation",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "101d42d6f1f6af8d659e701c10b03cf4fcbf56f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

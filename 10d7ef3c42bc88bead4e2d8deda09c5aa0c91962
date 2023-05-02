@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5473cb12_0259403e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-05-02T07:39:17Z",
+      "side": 1,
+      "message": "these properties belong to i2c, touchscreen won\u0027t read it.",
+      "range": {
+        "startLine": 139,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 38
+      },
+      "revId": "10d7ef3c42bc88bead4e2d8deda09c5aa0c91962",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

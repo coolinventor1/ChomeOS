@@ -70,6 +70,9 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 	if (!alloc_kmap)
 		mtk_gem->dma_attrs |= DMA_ATTR_NO_KERNEL_MAPPING;
 
+	if (size <= 64*64*4)
+		mtk_gem->dma_attrs |= DMA_ATTR_FORCE_CONTIGUOUS;
+
 	mtk_gem->cookie = dma_alloc_attrs(priv->dma_dev, obj->size,
 					  &mtk_gem->dma_addr, GFP_KERNEL,
 					  mtk_gem->dma_attrs);

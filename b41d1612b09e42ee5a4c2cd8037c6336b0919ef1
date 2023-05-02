@@ -16,6 +16,23 @@
       "message": "unrelated problem. Supposed to be fixed.",
       "revId": "b41d1612b09e42ee5a4c2cd8037c6336b0919ef1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e48c1d_280a4f65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516607
+      },
+      "writtenOn": "2023-05-02T21:14:02Z",
+      "side": 1,
+      "message": "Sorry for the failure, b/280492681 to address it.",
+      "revId": "b41d1612b09e42ee5a4c2cd8037c6336b0919ef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

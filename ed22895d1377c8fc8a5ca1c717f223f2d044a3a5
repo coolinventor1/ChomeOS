@@ -166,6 +166,30 @@
       },
       "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b653a70_8d35194c",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-03T17:03:06Z",
+      "side": 0,
+      "message": "Ohh, I get it. Since the `CONFIG_X86_AMD_PSTATE` config selects these by default now, we no longer need them in our config. I wonder why they were there in the first place and not pulled in as dependencies of another config option.",
+      "parentUuid": "6764a48b_2ba67864",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

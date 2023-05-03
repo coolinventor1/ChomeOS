@@ -118,6 +118,30 @@
       },
       "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58848773_7493c046",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-03T16:40:50Z",
+      "side": 0,
+      "message": "Sounds good. Just in the future if you spot strange things like this, regenerate the config as one CL, then make another CL where you add your changes. This avoids any red flags from popping up.",
+      "parentUuid": "e3021972_38737fa8",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

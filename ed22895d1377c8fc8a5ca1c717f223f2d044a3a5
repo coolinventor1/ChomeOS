@@ -70,6 +70,30 @@
       },
       "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ef142c_5d81d15e",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-05-03T16:14:13Z",
+      "side": 0,
+      "message": "I followed [this](https://www.chromium.org/chromium-os/how-tos-and-troubleshooting/kernel-configuration/#make-a-change-to-the-config) doc and used `chromeos/scripts/kernelconfig editconfig`. This diff is the result.\n\nInterestingly, `make menuconfig` on it\u0027s down doesn\u0027t drop these options.",
+      "parentUuid": "e5b4289e_d124e621",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

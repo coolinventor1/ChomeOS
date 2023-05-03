@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e15bf8b_afbaf0cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-05-03T15:27:03Z",
+      "side": 1,
+      "message": "I\u0027m surprised to see that this works well enough to test with. I know there was progress being made in b/265302592, but updates there seem to have slowed down in the last few months.\n\nHowever, it looks like this may not actually work as expected on Skyrim devices: b/253177174\n\nSpecifically, we know there are bugs on it, but AMD does not have plans to fix them. Have you tried some other things like suspend/resume to verify the values are still good (and that things like b/253177174 aren\u0027t still a problem)?",
+      "revId": "287f74753102986e89cfad5b833e68318d86958a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

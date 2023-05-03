@@ -34,6 +34,23 @@
       "parentUuid": "4e15bf8b_afbaf0cc",
       "revId": "287f74753102986e89cfad5b833e68318d86958a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e54dfbb_cbc2e554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1254233
+      },
+      "writtenOn": "2023-05-03T16:48:38Z",
+      "side": 1,
+      "message": "Thanks Mark. we can enable through config but lets keep pstate driver disabled for now ( Skyrim and MI)",
+      "revId": "287f74753102986e89cfad5b833e68318d86958a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

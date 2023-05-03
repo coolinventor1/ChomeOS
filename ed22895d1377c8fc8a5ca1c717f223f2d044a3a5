@@ -94,6 +94,30 @@
       },
       "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3021972_38737fa8",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-05-03T16:36:30Z",
+      "side": 0,
+      "message": "The kernelconfig script [calls savedefconfig](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/3db572fe2fad821375910d25b9ae03893dd05388:src/third_party/kernel/v6.1/chromeos/scripts/kernelconfig;l\u003d187) which saves the file as a minimal config.\n```\n  savedefconfig   - Save current config as ./defconfig (minimal config)\n```\nThis is why MAILBOX and PCC were stripped.",
+      "parentUuid": "52ef142c_5d81d15e",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

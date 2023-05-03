@@ -142,6 +142,30 @@
       },
       "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6764a48b_2ba67864",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-05-03T16:57:30Z",
+      "side": 0,
+      "message": "I\u0027m not sure I follow. The config file changes can\u0027t be broken up unless the config file is uploaded in a non-normalized (minimal) format. I will update the commit message explaining that MAILBOX and PPC were not actually dropped from the config.",
+      "parentUuid": "58848773_7493c046",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

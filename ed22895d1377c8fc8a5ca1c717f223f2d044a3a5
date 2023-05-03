@@ -22,6 +22,30 @@
       },
       "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b073f56b_6f1294a1",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-05-03T15:17:26Z",
+      "side": 0,
+      "message": "CONFIG_X86_AMD_PSTATE selects CONFIG_ACPI_CPPC_LIB which selects CONFIG_MAILBOX and CONFIG_PCC\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.1/drivers/acpi/Kconfig;l\u003d272",
+      "parentUuid": "e5417051_940b53f3",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

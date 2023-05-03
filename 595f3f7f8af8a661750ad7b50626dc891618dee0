@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf70402_999ac3b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-05-03T10:16:22Z",
+      "side": 1,
+      "message": "Change in the latest patchset: Remove the unused `struct device *dev` definition, so the reverts can merge separately.\n\nI had to do this because CQ didn\u0027t apply the entire chain at the same time, though it seems to be fixed recently: b/272828859",
+      "revId": "595f3f7f8af8a661750ad7b50626dc891618dee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

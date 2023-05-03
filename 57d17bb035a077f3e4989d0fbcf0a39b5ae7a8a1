@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9509b8fd_85e3fe4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-05-03T18:08:17Z",
+      "side": 1,
+      "message": "context patch is missing.\nerror: \u001bno member named \u0027core_list_cnt\u0027 in \u0027struct vdec_msg_queue\u0027\n        if (atomic_read(\u0026lat_buf-\u003ectx-\u003emsg_queue.core_list_cnt)) {",
+      "revId": "57d17bb035a077f3e4989d0fbcf0a39b5ae7a8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

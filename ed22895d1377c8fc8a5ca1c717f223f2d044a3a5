@@ -46,6 +46,30 @@
       },
       "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b4289e_d124e621",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-03T15:19:03Z",
+      "side": 0,
+      "message": "Wouldn\u0027t that mean they should stay if they are selected? Or is MAILBOX already in the base config so this is just a cleanup? Might be better to have 1 CL that just does a regen and then this CL to make it clear.",
+      "parentUuid": "b073f56b_6f1294a1",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "ed22895d1377c8fc8a5ca1c717f223f2d044a3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -274,9 +274,7 @@ int __ps2_command(struct ps2dev *ps2dev, u8 *param, unsigned int command)
 	if (rc)
 		goto out_reset_flags;
 
-	/* Now we are sending command parameters, if any */
-	ps2dev->flags &= ~PS2_FLAG_ACK_CMD;
-
+	/* Send command parameters, if any */
 	for (i = 0; i < send; i++) {
 		rc = ps2_do_sendbyte(ps2dev, param[i], 200, 2);
 		if (rc)
@@ -445,7 +443,7 @@ bool ps2_handle_ack(struct ps2dev *ps2dev, u8 data)
 	}
 
 	if (!ps2dev->nak)
-		ps2dev->flags &= ~PS2_FLAG_NAK;
+		ps2dev->flags &= ~(PS2_FLAG_NAK | PS2_FLAG_ACK_CMD);
 
 	ps2dev->flags &= ~PS2_FLAG_ACK;
 	wake_up(&ps2dev->wait);

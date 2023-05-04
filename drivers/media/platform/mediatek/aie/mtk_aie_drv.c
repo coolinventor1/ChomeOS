@@ -343,13 +343,13 @@ static int aie_imem_alloc(struct mtk_aie_dev *fd, u32 size,
 			  struct imem_buf_info *bufinfo)
 {
 	struct device *dev = fd->dev;
-	void *va;
-	dma_addr_t dma_handle;
+	void *va = NULL;
+	dma_addr_t dma_handle = 0;
 
 	fd->fd_mem_size += size;
 
 	va = dma_alloc_coherent(dev, size, &dma_handle, GFP_KERNEL);
-	if (!va)
+	if (!va || dma_handle == 0)
 		return -ENOMEM;
 
 	bufinfo->va = va;
@@ -374,8 +374,8 @@ static void aie_imem_free(struct mtk_aie_dev *fd, struct imem_buf_info *bufinfo)
 static void aie_init_table(struct mtk_aie_dev *fd, u16 pym_width,
 			   u16 pym_height)
 {
-	int i;
-	struct aie_static_info *pstv;
+	int i = 0;
+	struct aie_static_info *pstv = NULL;
 
 	pstv = &fd->st_info;
 
@@ -499,8 +499,8 @@ static void aie_init_table(struct mtk_aie_dev *fd, u16 pym_width,
 static void aie_update_table(struct mtk_aie_dev *fd, u16 pym_width,
 			   u16 pym_height)
 {
-	int i;
-	struct aie_static_info *pstv;
+	int i = 0;
+	struct aie_static_info *pstv = NULL;
 
 	pstv = &fd->st_info;
 
@@ -587,8 +587,8 @@ static void aie_update_table(struct mtk_aie_dev *fd, u16 pym_width,
 static void aie_get_data_size(struct mtk_aie_dev *fd, u16 max_img_width,
 			      u16 max_img_height)
 {
-	u8 i, j;
-	struct aie_static_info *pstv;
+	u8 i = 0, j = 0;
+	struct aie_static_info *pstv = NULL;
 
 	pstv = &fd->st_info;
 
@@ -677,9 +677,9 @@ static void aie_get_data_size(struct mtk_aie_dev *fd, u16 max_img_width,
 
 static int aie_alloc_dram_buf(struct mtk_aie_dev *fd)
 {
-	int ret;
-	u8 i;
-	u32 alloc_size;
+	int ret = 0;
+	u8 i = 0;
+	u32 alloc_size = 0;
 
 	/* RS DRAM */
 	alloc_size = fd->fd_rs_cfg_size;
@@ -751,7 +751,7 @@ free_rs:
 
 static int aie_alloc_output_buf(struct mtk_aie_dev *fd)
 {
-	int ret;
+	int ret = 0;
 	u32 alloc_size = 0;
 	int i, j, pa_off = 0, va_off = 0;
 
@@ -779,9 +779,9 @@ static int aie_alloc_output_buf(struct mtk_aie_dev *fd)
 
 static void aie_alloc_normal(struct mtk_aie_dev *fd, int start, int end)
 {
-	int i, j;
-	int pi, pj;
-	struct aie_static_info *pstv;
+	int i = 0, j = 0;
+	int pi = 0, pj = 0;
+	struct aie_static_info *pstv = NULL;
 
 	pstv = &fd->st_info;
 	if (start <= 0 || end <= start)
@@ -804,8 +804,8 @@ static void aie_alloc_normal(struct mtk_aie_dev *fd, int start, int end)
 
 static int aie_alloc_fddma_buf(struct mtk_aie_dev *fd)
 {
-	int ret;
-	u32 alloc_size;
+	int ret = 0;
+	u32 alloc_size = 0;
 
 	alloc_size = fd->fd_dma_max_size;
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_dma_hw);
@@ -843,8 +843,8 @@ free_kernel:
 
 static int aie_alloc_fld_buf(struct mtk_aie_dev *fd)
 {
-	int ret;
-	u32 alloc_size;
+	int ret = 0;
+	u32 alloc_size = 0;
 
 	alloc_size = fd->fld_step_size;
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_fld_step_data);
@@ -866,9 +866,9 @@ fld_step:
 static void aie_arrange_fddma_buf(struct mtk_aie_dev *fd)
 {
 	void *currentVA = NULL;
-	dma_addr_t currentPA;
-	struct aie_static_info *pstv;
-	u8 i, j;
+	dma_addr_t currentPA = 0;
+	struct aie_static_info *pstv = NULL;
+	u8 i = 0, j = 0;
 
 	pstv = &fd->st_info;
 
@@ -1065,8 +1065,8 @@ static void aie_arrange_fddma_buf(struct mtk_aie_dev *fd)
 static void aie_arrange_kernel_buf(struct mtk_aie_dev *fd)
 {
 	void *currentVA = NULL;
-	dma_addr_t currentPA;
-	u8 i, j;
+	dma_addr_t currentPA = 0;
+	u8 i = 0, j = 0;
 
 	currentPA = fd->fd_kernel_hw.pa;
 	currentVA = fd->fd_kernel_hw.va;
@@ -1097,8 +1097,8 @@ static void aie_arrange_kernel_buf(struct mtk_aie_dev *fd)
 static void aie_arrange_attrdma_buf(struct mtk_aie_dev *fd)
 {
 	void *currentVA = NULL;
-	dma_addr_t currentPA;
-	u8 i, j;
+	dma_addr_t currentPA = 0;
+	u8 i = 0, j = 0;
 
 	currentPA = fd->fd_attr_dma_hw.pa;
 	currentVA = fd->fd_attr_dma_hw.va;
@@ -1121,9 +1121,9 @@ static void aie_arrange_attrdma_buf(struct mtk_aie_dev *fd)
 static void aie_arrange_result_dma_buf(struct mtk_aie_dev *fd)
 {
 	void *currentResultVA = NULL;
-	dma_addr_t currentResultPA;
-	u8 i;
-	struct aie_static_info *pstv;
+	dma_addr_t currentResultPA = 0;
+	u8 i = 0;
+	struct aie_static_info *pstv = NULL;
 
 	pstv = &fd->st_info;
 
@@ -1204,7 +1204,7 @@ static void aie_arrange_result_dma_buf(struct mtk_aie_dev *fd)
 
 static void aie_arrange_fld_buf(struct mtk_aie_dev *fd)
 {
-	u8 i, j;
+	u8 i = 0, j = 0;
 	unsigned int offset = 0;
 
 	for (i = 0; i < fld_step_num; i++) {
@@ -1224,8 +1224,8 @@ static void aie_arrange_fld_buf(struct mtk_aie_dev *fd)
 
 static void aie_update_fddma_buf(struct mtk_aie_dev *fd)
 {
-	struct aie_static_info *pstv;
-	u8 i, j;
+	struct aie_static_info *pstv = NULL;
+	u8 i = 0, j = 0;
 
 	pstv = &fd->st_info;
 
@@ -1419,7 +1419,7 @@ static void aie_free_fld_buf(struct mtk_aie_dev *fd)
 static int aie_copy_fw(struct mtk_aie_dev *fd, const char *name, void *buf,
 		       unsigned int size)
 {
-	int ret;
+	int ret = 0;
 	const struct firmware *fw = NULL;
 
 	ret = request_firmware(&fw, name, fd->dev);
@@ -1446,16 +1446,16 @@ fw_error:
 
 static int aie_load_fw(struct mtk_aie_dev *fd)
 {
-	u8 i, j;
-	int ret;
-	char name[128];
-	char *sel_folder;
+	u8 i = 0, j = 0;
+	int ret = 0;
+	char name[128] = {};
+	char *sel_folder = NULL;
 	char *mp_fw30_folder = "aie_mp_fw";
 	char *mp_fw31_folder = "aie_mp_fw31";
 
 	if (fd->variant->hw_version == 30)
 		sel_folder = mp_fw30_folder;
-	else
+	else if (fd->variant->hw_version == 31)
 		sel_folder = mp_fw31_folder;
 
 	ret = sprintf(name, "%s/config/aie_fd_fd_config.bin", sel_folder);
@@ -1637,8 +1637,8 @@ static void aie_reset_output_buf(struct mtk_aie_dev *fd,
 
 static int aie_update_cfg(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
-	int crop_width;
-	int crop_height;
+	int crop_width = 0;
+	int crop_height = 0;
 
 	crop_width = aie_cfg->src_img_width;
 	crop_height = aie_cfg->src_img_height;
@@ -1705,18 +1705,18 @@ static u32 aie_combine_stride(u16 low, u16 high)
 static int aie_config_y2r(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg,
 			  int mode)
 {
-	u32 img_addr;
-	u32 img_addr_UV;
-	u32 img_off;
-	u32 img_off_uv;
-	u32 *yuv2rgb_cfg;
-	u32 srcbuf, srcbuf_UV;
-	u16 xmag_0, ymag_0;
-	u16 pym0_out_w;
-	u16 pym0_out_h;
-	u16 stride_pym0_out_w;
-	u16 src_crop_w;
-	u16 src_crop_h;
+	u32 img_addr = 0;
+	u32 img_addr_UV = 0;
+	u32 img_off = 0;
+	u32 img_off_uv = 0;
+	u32 *yuv2rgb_cfg = NULL;
+	u32 srcbuf, srcbuf_UV = 0;
+	u16 xmag_0 = 0, ymag_0 = 0;
+	u16 pym0_out_w = 0;
+	u16 pym0_out_h = 0;
+	u16 stride_pym0_out_w = 0;
+	u16 src_crop_w = 0;
+	u16 src_crop_h = 0;
 
 	if (aie_cfg->en_roi == false) {
 		img_off = 0;
@@ -2004,15 +2004,15 @@ static int aie_config_y2r(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg,
 
 static int aie_config_rs(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
-	u32 *rs_cfg;
-	u32 *rs_tbl[2];
-	u16 xmag_0, ymag_0;
-	u16 pym_out_w[3];
-	u16 pym_out_h[3];
-	u16 round_w;
-	u16 src_crop_w;
-	u16 src_crop_h;
-	int i;
+	u32 *rs_cfg = NULL;
+	u32 *rs_tbl[2] = {NULL,NULL};
+	u16 xmag_0 = 0, ymag_0 = 0;
+	u16 pym_out_w[3] = {0,0,0};
+	u16 pym_out_h[3] = {0,0,0};
+	u16 round_w = 0;
+	u16 src_crop_w = 0;
+	u16 src_crop_h = 0;
+	int i = 0;
 
 	if (aie_cfg->sel_mode == 0) {
 		src_crop_w = fd->base_para->crop_width;
@@ -2103,27 +2103,27 @@ static int aie_config_rs(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 static int aie_config_network(struct mtk_aie_dev *fd,
 			      struct aie_enq_info *aie_cfg)
 {
-	u16 conv_width;
-	u16 conv_height;
-	u8 i;
-	u8 j;
-	u8 uch;
-	u8 uloop;
-	u16 fd_xsize[4];
-	void *fd_cfg;
-	u32 *fd_cur_cfg;
-	u32 *fd_cur_set;
-	u16 pyramid0_out_w;
-	u16 pyramid0_out_h;
-	u16 pyramid1_out_h;
-	u16 pyramid2_out_h;
-	u16 input_height;
+	u16 conv_width = 0;
+	u16 conv_height = 0;
+	u8 i = 0;
+	u8 j = 0;
+	u8 uch = 0;
+	u8 uloop = 0;
+	u16 fd_xsize[4] = {0,0,0,0};
+	void *fd_cfg = NULL;
+	u32 *fd_cur_cfg = NULL;
+	u32 *fd_cur_set = NULL;
+	u16 pyramid0_out_w = 0;
+	u16 pyramid0_out_h = 0;
+	u16 pyramid1_out_h = 0;
+	u16 pyramid2_out_h = 0;
+	u16 input_height = 0;
 	u16 out_height = 0;
-	u16 out_ysize_plus_1;
-	u16 out_ysize_plus_1_stride2;
-	u32 src_crop_w;
-	u32 src_crop_h;
-	struct aie_static_info *pstv;
+	u16 out_ysize_plus_1 = 0;
+	u16 out_ysize_plus_1_stride2 = 0;
+	u32 src_crop_w = 0;
+	u32 src_crop_h = 0;
+	struct aie_static_info *pstv  = NULL;
 
 	pstv = &fd->st_info;
 
@@ -2361,16 +2361,16 @@ static int aie_config_attr_network(struct mtk_aie_dev *fd,
 				   struct aie_enq_info *aie_cfg)
 {
 	bool isRegressionLoop = false;
-	void *fd_cfg;
-	u32 *fd_cur_cfg;
-	u16 fd_input_ht, fd_output_ht = 0x0;
-	u16 fd_out_y[4];
-	u8 i, j;
-	u8 uloop, uch, uidx;
-	u16 pyramid0_out_w, pyramid0_out_h;
-	int fd_conv_ht;
-	u16 src_crop_w;
-	u16 src_crop_h;
+	void *fd_cfg = NULL;
+	u32 *fd_cur_cfg = NULL;
+	u16 fd_input_ht = 0, fd_output_ht = 0;
+	u16 fd_out_y[4] = {0,0,0,0};
+	u8 i = 0, j = 0;
+	u8 uloop = 0, uch = 0, uidx = 0;
+	u16 pyramid0_out_w = 0, pyramid0_out_h = 0;
+	int fd_conv_ht = 0;
+	u16 src_crop_w = 0;
+	u16 src_crop_h = 0;
 
 	src_crop_w = fd->attr_para->crop_width[fd->attr_para->w_idx];
 	src_crop_h = fd->attr_para->crop_height[fd->attr_para->w_idx];

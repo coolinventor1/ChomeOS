@@ -25,7 +25,7 @@ def is_chromium_only(files):
     for file in files:
         file = os.path.relpath(file, repo_path)
         if not file.startswith(('chromeos/', 'OWNERS', 'PRESUBMIT.cfg',
-                                'unblocked_terms.txt')):
+                                'unblocked_terms.txt', '.cop')):
             return False
 
     return True

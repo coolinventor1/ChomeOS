@@ -946,6 +946,8 @@ static bool iwl_mvm_reorder(struct iwl_mvm *mvm,
 	u16 nssn, sn;
 	u8 baid;
 
+	return false;
+
 	baid = (reorder & IWL_RX_MPDU_REORDER_BAID_MASK) >>
 		IWL_RX_MPDU_REORDER_BAID_SHIFT;
 

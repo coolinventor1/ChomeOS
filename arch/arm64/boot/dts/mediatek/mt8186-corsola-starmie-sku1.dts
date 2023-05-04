@@ -36,3 +36,11 @@
 		hid-descr-addr = <0x0001>;
   };
 };
+&pio {
+  panel_pins_default: panel-pins-default {
+	pins1 {
+		pinmux = <PINMUX_GPIO98__FUNC_GPIO98>;
+		output-low;
+	};
+  };
+};

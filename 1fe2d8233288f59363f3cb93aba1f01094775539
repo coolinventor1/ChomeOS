@@ -1014,6 +1014,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e93afcf_98357bb8",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-04T07:18:00Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "3621b27f_2c343bfa",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c036c1d_514b8995",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
         "patchSetId": 43
@@ -1031,6 +1049,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a477bab_ab121f28",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-04T07:18:00Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "8c036c1d_514b8995",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49be0fdf_5cfccd04",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
         "patchSetId": 43
@@ -1042,6 +1078,24 @@
       "writtenOn": "2022-05-10T15:33:31Z",
       "side": 1,
       "message": "What abot clk_bulk_prepare?",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb49c7cd_a8eddd49",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-04T07:18:00Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "49be0fdf_5cfccd04",
       "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

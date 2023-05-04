@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070ab610_7cd0934b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-05-04T13:57:26Z",
+      "side": 1,
+      "message": "Hey Drew, can you give it a look?",
+      "revId": "e421737a5e5dcc5c465a4e3b750d0e167d2906d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

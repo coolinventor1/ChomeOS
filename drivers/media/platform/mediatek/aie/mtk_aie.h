@@ -15,6 +15,7 @@
 #include <media/v4l2-device.h>
 #include <media/videobuf2-v4l2.h>
 
+// AIE 3.X
 #define MMDVFS_EN 0
 #define MMQOS_EN 0
 #define LARB_INIT 0
@@ -25,6 +26,7 @@
 
 #define V4L2_META_FMT_MTFD_RESULT  v4l2_fourcc('M', 'T', 'f', 'd')
 
+// AIE 3.X
 #define MTK_AIE_OPP_SET			1
 #define MTK_AIE_CLK_LEVEL_CNT		4
 
@@ -85,10 +87,11 @@
 #define RS_OUT_STRIDE1 19
 #define RS_OUT_X_Y_SIZE2 20
 #define RS_OUT_STRIDE2 21
+// AIE 3.X
 #define RS_CON_IN_BA_MSB 28	/* MSB */
 #define RS_CON_OUT_BA_MSB 29	/* MSB */
 
-#define FD_INPUT_ROTATE 1 /* AIE3.0 new */
+#define FD_INPUT_ROTATE 1
 #define FD_CONV_WIDTH_MOD6 2
 #define FD_CONV_IMG_W_H 4
 
@@ -137,6 +140,7 @@
 #define FD_SRZ_VERT_STEP 50	 /* AIE3.0 new */
 #define FD_SRZ_HORI_SUB_INT_OFST 51 /* AIE3.0 new */
 #define FD_SRZ_VERT_SUB_INT_OFST 52 /* AIE3.0 new */
+// AIE 3.X
 #define FD_CON_IN_BA_MSB 53		/* MSB */
 #define FD_CON_OUT_BA_MSB 54		/* MSB */
 #define FD_CON_KERNEL_BA_MSB 55		/* MSB */
@@ -171,7 +175,7 @@
 #define ATTR_MODE_PYRAMID_WIDTH 128
 #define ATTR_OUT_SIZE 32
 
-/* AIE 3.0 register offset */
+/* AIE 2.0 3.X register offset */
 #define AIE_START_REG 0x000
 #define AIE_ENABLE_REG 0x004
 #define AIE_LOOP_REG 0x008
@@ -183,6 +187,7 @@
 #define AIE_RESULT_0_REG 0x08c
 #define AIE_RESULT_1_REG 0x090
 #define AIE_DMA_CTL_REG 0x094
+/* AIE 3.0 register offset */
 
 #define AIE_YUV2RGB_CON_BASE_ADR_MSB    0x14C
 #define AIE_RS_CON_BASE_ADR_MSB         0x150
@@ -531,6 +536,7 @@
 #define MAGE_RST_NUM 2
 #define MINDIAN_RST_NUM 2
 
+// AIE 3.X
 #define fld_forest 14
 #define fld_point 500
 
@@ -589,6 +595,7 @@ enum aie_format {
 	FMT_UYVY = 5,
 	FMT_VYUY = 6,
 	FMT_MONO = 7,
+    // AIE 3.X	
 	FMT_YUV420_2P = 8,
 	FMT_YUV420_1P = 9
 };
@@ -603,11 +610,11 @@ enum aie_input_degree {
 struct aie_init_info {
 	u16 max_img_width;
 	u16 max_img_height;
-	s16 feature_threshold;
 	u16 pyramid_width;
 	u16 pyramid_height;
 	u32 is_secure;
 	u32 sec_mem_type;
+	s16 feature_threshold;	
 };
 
 /* align v4l2 user space interface */
@@ -629,6 +636,7 @@ struct attr_result {
 	u8 rpn25_rlt[GENDER_OUT];
 };
 
+// AIE 3.X
 struct fld_result {
 	u8 fld_rlt[fld_max_frame][fld_output_size];
 };
@@ -647,6 +655,7 @@ struct aie_padding {
 	u32 up;
 };
 
+// AIE 3.X
 struct fld_crop_rip_rop {
 	unsigned int fld_in_crop_x1;
 	unsigned int fld_in_crop_y1;
@@ -663,18 +672,16 @@ struct aie_enq_info {
 	u16 src_img_width;
 	u16 src_img_height;
 	u16 src_img_stride;
+	u16 reserved;	
 	u32 pyramid_base_width;
 	u32 pyramid_base_height;
 	u32 number_of_pyramid;
 	u32 rotate_degree;
 	u32 en_roi;
+	u32 en_padding;	
 	struct aie_roi src_roi;
-	u32 en_padding;
 	struct aie_padding src_padding;
 	u32 freq_level;
-	u32 fld_face_num;
-	struct fld_crop_rip_rop fld_input[fld_max_frame];
-
 	u32 src_img_addr;
 	u32 src_img_addr_uv;
 	u32 fd_version;
@@ -682,8 +689,11 @@ struct aie_enq_info {
 	u32 pose_version;
 	struct fd_result fd_out;
 	struct attr_result attr_out;
+// AIE 3.X	
+	u32 fld_face_num;
+	u32 irq_status;	
+	struct fld_crop_rip_rop fld_input[fld_max_frame];
 	struct fld_result fld_out;
-	u32 irq_status;
 };
 
 struct aie_reg_cfg {
@@ -691,9 +701,9 @@ struct aie_reg_cfg {
 	u32 yuv2rgb_adr;
 	u32 fd_adr;
 	u32 fd_pose_adr;
-	u32 fd_mode;
 	u32 hw_result;
 	u32 hw_result1;
+	u32 fd_mode;	
 };
 
 struct aie_para {
@@ -714,7 +724,7 @@ struct aie_para {
 	u16 number_of_pyramid;
 	u32 src_img_addr;
 	u32 src_img_addr_uv;
-
+	u32 reserved;
 	void *fd_fd_cfg_va;
 	void *fd_rs_cfg_va;
 	void *fd_yuv2rgb_cfg_va;
@@ -775,7 +785,7 @@ struct aie_fd_dma_para {
 
 	dma_addr_t fd_pose_out_hw_pa[POSE_LOOP_NUM][output_WDMA_WRA_num];
 };
-
+// AIE 3.X	
 struct aie_fd_fld_para {
 	void *fld_step_va[fld_step_num][fld_max_frame];
 	void *fld_output_va[fld_max_frame];
@@ -791,7 +801,7 @@ struct imem_buf_info {
 
 struct fd_buffer {
 	__u32 dma_addr; /* used by DMA HW */
-} __packed;
+} __attribute__((packed));
 
 struct user_init {
 	unsigned int max_img_width;
@@ -799,7 +809,7 @@ struct user_init {
 	unsigned int pyramid_width;
 	unsigned int pyramid_height;
 	unsigned int feature_thread;
-} __packed;
+} __attribute__((packed));
 
 struct user_param {
 	unsigned int fd_mode;
@@ -822,17 +832,18 @@ struct user_param {
 	unsigned int src_padding_down;
 	unsigned int src_padding_up;
 	unsigned int freq_level;
-
-	unsigned int fld_face_num;
+// AIE 3.X	
 	struct fld_crop_rip_rop fld_input[fld_max_frame];
-} __packed;
+	unsigned int fld_face_num;	
+} __attribute__((packed));
 
 struct fd_enq_param {
 	struct fd_buffer src_img[2];
 	struct fd_buffer user_result;
 	struct user_param user_param;
-} __packed;
+} __attribute__((packed));
 
+// AIE 3.X	
 struct mtk_aie_dvfs {
 	struct device *dev;
 	struct regulator *reg;
@@ -844,12 +855,14 @@ struct mtk_aie_dvfs {
 	unsigned int cur_volt;
 };
 
+// AIE 3.X	
 struct mtk_aie_qos_path {
 	struct icc_path *path;	/* cmdq event enum value */
 	char dts_name[256];
 	unsigned long long bw;
 };
 
+// AIE 3.X	
 struct mtk_aie_qos {
 	struct device *dev;
 	struct mtk_aie_qos_path *qos_path;
@@ -880,20 +893,18 @@ struct mtk_aie_dev {
 	struct v4l2_m2m_dev *m2m_dev;
 	struct media_device mdev;
 	struct video_device vfd;
-	struct clk *img_ipe;
-	struct clk *ipe_fdvt;
-	struct clk *ipe_smi_larb12;
-	struct clk *ipe_top;
+    // AIE 3.X
 	struct aie_clocks aie_clk;	
+
 	struct device *larb;
 	struct mtk_aie_variant *variant;
-	int irq;
 
 	/* Lock for V4L2 operations */
 	struct mutex vfd_lock;
 
 	void __iomem *fd_base;
 
+	int irq;
 	u32 fd_stream_count;
 	struct completion fd_job_finished;
 	struct delayed_work job_timeout_work;
@@ -913,6 +924,7 @@ struct mtk_aie_dev {
 	struct imem_buf_info fd_kernel_hw;
 	struct imem_buf_info fd_attr_dma_hw;
 
+	// AIE 3.X	
 	/* fld fw buffer */
 	struct imem_buf_info fd_fld_step_data;
 	struct imem_buf_info fd_fld_out_hw;
@@ -933,21 +945,22 @@ struct mtk_aie_dev {
 	unsigned int fd_attr_kernel_size;
 	unsigned int fd_attr_dma_max_size;
 	unsigned int fd_attr_dma_rst_max_size;
+	unsigned int pose_height;
 
+	// AIE 3.X	
 	/* fld size */
 	unsigned int fld_step_size;
 	unsigned int fld_out_size;
 
-	unsigned int pose_height;
 
 	struct aie_para *base_para;
 	struct aie_attr_para *attr_para;
 	struct aie_fd_dma_para *dma_para;
-
+	
+	// AIE 3.X	
 	struct aie_fd_fld_para *fld_para;
 
 	struct aie_static_info st_info;
-	unsigned int fd_state;
 	struct mtk_aie_dvfs dvfs_info;
 	struct mtk_aie_qos qos_info;
 
@@ -957,6 +970,7 @@ struct mtk_aie_dev {
 	struct workqueue_struct *frame_done_wq;
 	struct mtk_aie_req_work req_work;
 
+	unsigned int fd_state;
 	unsigned int fd_mem_size;
 };
 

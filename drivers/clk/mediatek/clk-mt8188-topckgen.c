@@ -500,7 +500,7 @@ static int mt8188_dp_clk_determine_rate(struct clk_hw *hw,
 	if (!strncmp(clk_hw_name, "top_edp", 7))
 		is_edp = 1;
 
-	if(req->rate < 7000000)
+	if(req->rate < 8000000)
 		pow = 4; //D16
 	else if (req->rate < 200000000)
 		pow = 3; //D8

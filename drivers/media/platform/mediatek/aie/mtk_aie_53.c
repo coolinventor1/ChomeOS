@@ -86,6 +86,13 @@ static struct mtk_aie_qos_path aie_qos_path[AIE_QOS_MAX] = {
 
 #define NUM_FORMATS ARRAY_SIZE(mtk_aie_img_fmts)
 
+struct clk_bulk_data aie_clks[] = {
+	{ .id = "IMG_IPE" },
+	{ .id = "IPE_FDVT" },
+	{ .id = "IPE_TOP" },
+	{ .id = "IPE_SMI_LARB12" },
+};
+
 static void *mtk_aie_get_drv_data(struct device *dev);
 
 static inline struct mtk_aie_ctx *fh_to_ctx(struct v4l2_fh *fh)
@@ -1307,28 +1314,12 @@ static int mtk_aie_probe(struct platform_device *pdev)
 		return ret;
 	}
 #endif
-	fd->img_ipe = devm_clk_get(dev, "IMG_IPE");
-	if (IS_ERR(fd->img_ipe)) {
-		dev_info(dev, "Failed to get img_ipe clock\n");
-		return PTR_ERR(fd->img_ipe);
-	}
 
-	fd->ipe_fdvt = devm_clk_get(dev, "IPE_FDVT");
-	if (IS_ERR(fd->ipe_fdvt)) {
-		dev_info(dev, "Failed to get ipe_fdvt clock\n");
-		return PTR_ERR(fd->ipe_fdvt);
-	}
-
-	fd->ipe_smi_larb12 = devm_clk_get(dev, "IPE_SMI_LARB12");
-	if (IS_ERR(fd->ipe_smi_larb12)) {
-		dev_info(dev, "Failed to get ipe_smi_larb12 clock\n");
-		return PTR_ERR(fd->ipe_smi_larb12);
-	}
-
-	fd->ipe_top = devm_clk_get(dev, "IPE_TOP");
-	if (IS_ERR(fd->ipe_top)) {
-		dev_info(dev, "Failed to get ipe_top clock\n");
-		return PTR_ERR(fd->ipe_top);
+	fd->aie_clk.clk_num = ARRAY_SIZE(aie_clks);
+	fd->aie_clk.clks = aie_clks;
+	ret = devm_clk_bulk_get(&pdev->dev, fd->aie_clk.clk_num, fd->aie_clk.clks);
+	if (ret) {
+		dev_info(dev,"failed to get raw clock:%d\n", ret);
 	}
 
 	mutex_init(&fd->vfd_lock);
@@ -1443,10 +1434,7 @@ static int mtk_aie_runtime_suspend(struct device *dev)
 
 	dev_dbg(dev, "%s: runtime suspend aie job start)\n", __func__);
 
-	clk_disable_unprepare(fd->ipe_top);
-	clk_disable_unprepare(fd->ipe_smi_larb12);
-	clk_disable_unprepare(fd->ipe_fdvt);
-	clk_disable_unprepare(fd->img_ipe);
+	clk_bulk_disable_unprepare(fd->aie_clk.clk_num, fd->aie_clk.clks);
 
 	disable_irq(fd->irq);
 
@@ -1464,30 +1452,12 @@ static int mtk_aie_runtime_resume(struct device *dev)
 
 	enable_irq(fd->irq);
 
-	ret = clk_prepare_enable(fd->img_ipe);
+	ret = clk_bulk_prepare_enable(fd->aie_clk.clk_num, fd->aie_clk.clks);
 	if (ret) {
-		dev_info(dev, "Failed to open img_ipe clk:%d\n", ret);
-		return ret;
+		dev_info(dev,"failed to enable clock:%d\n", ret);
+    	return ret;
 	}
 
-	ret = clk_prepare_enable(fd->ipe_fdvt);
-	if (ret) {
-		dev_info(dev, "Failed to open ipe_fdvt clk:%d\n", ret);
-		return ret;
-	}
-
-	ret = clk_prepare_enable(fd->ipe_smi_larb12);
-	if (ret) {
-		dev_info(dev, "Failed to open ipe_smi_larb12 clk:%d\n", ret);
-		return ret;
-	}
-
-	ret = clk_prepare_enable(fd->ipe_top);
-	if (ret) {
-		dev_info(dev, "Failed to open ipe_top clk:%d\n", ret);
-		return ret;
-	}
-	dev_dbg(dev, "%s: runtime resume aie job end)\n", __func__);
 
 	return 0;
 }

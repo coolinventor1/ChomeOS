@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d156935_ea184ef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-05-04T00:00:56Z",
+      "side": 1,
+      "message": "Actually, carrying cr+ forward from 5.4.",
+      "revId": "06ada5348dd841ff6369dceab04776f4d8e52f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

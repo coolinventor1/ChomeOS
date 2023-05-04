@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9dadf9_e2ec385a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-05-04T19:08:35Z",
+      "side": 1,
+      "message": "That\u0027s not correct, there is a another conflict in  unpack_orig_pfns() unless this CL is picked:\n\n3363e0adb393 PM: hibernate: Complain about memory map mismatches during resume\n\nIt applies cleanly, so let\u0027s pick it.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "6f21b0b5f0d4519d78119c8cffabdc23cd86c670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a29af1_c92cd63d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-05-04T19:08:35Z",
+      "side": 1,
+      "message": "I suppose you are referring to \"arch, mm: improve robustness of direct map manipulation\" (https://patchwork.kernel.org/project/linux-mm/list/?series\u003d376669\u0026state\u003d%2A\u0026archive\u003dboth).\n\nThe series consists in 4 patches, we\u0027d only need the first 2, which aren\u0027t super large and apply cleanly. So I\u0027d say let\u0027s pick them and land this patch as FROMLIST instead of BACKPORT.",
+      "range": {
+        "startLine": 73,
+        "startChar": 47,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "6f21b0b5f0d4519d78119c8cffabdc23cd86c670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

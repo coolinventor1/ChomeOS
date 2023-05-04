@@ -16,6 +16,24 @@
       "message": "You should reuse the same change-id when putting the same patch into different branches so that gerrit woudl tie it all together and one can easily see where the change utlimately landed.",
       "revId": "174b4abb3c28a62dd32e9bb1780f1065001b6d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e662980d_2c35f921",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1567277
+      },
+      "writtenOn": "2023-05-04T00:24:05Z",
+      "side": 1,
+      "message": "Done. Thanks for the comment. I use the same change id from branch chromeos-6.1. Please refer to this CL crrev/c/4442746.",
+      "parentUuid": "ef4070b4_c70ff7c9",
+      "revId": "174b4abb3c28a62dd32e9bb1780f1065001b6d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

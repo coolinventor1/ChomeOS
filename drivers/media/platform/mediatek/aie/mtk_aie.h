@@ -855,6 +855,11 @@ struct mtk_aie_qos {
 	struct mtk_aie_qos_path *qos_path;
 };
 
+struct aie_clocks {
+	struct clk_bulk_data *clks;
+	unsigned int clk_num;
+};
+
 struct mtk_aie_req_work {
 	struct work_struct work;
 	struct mtk_aie_dev *fd_dev;
@@ -879,6 +884,7 @@ struct mtk_aie_dev {
 	struct clk *ipe_fdvt;
 	struct clk *ipe_smi_larb12;
 	struct clk *ipe_top;
+	struct aie_clocks aie_clk;	
 	struct device *larb;
 	struct mtk_aie_variant *variant;
 	int irq;

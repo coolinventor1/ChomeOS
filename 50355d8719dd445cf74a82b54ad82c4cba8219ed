@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455fedb0_ac2f89ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 66
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-05-04T12:09:06Z",
+      "side": 1,
+      "message": "Add CL:4506533 to fix TOP_DP in 75hz issue",
+      "revId": "50355d8719dd445cf74a82b54ad82c4cba8219ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

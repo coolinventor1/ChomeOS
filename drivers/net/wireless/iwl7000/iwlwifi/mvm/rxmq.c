@@ -372,8 +372,14 @@ static int iwl_mvm_rx_crypto(struct iwl_mvm *mvm, struct ieee80211_sta *sta,
 	 */
 	if (phy_info & IWL_RX_MPDU_PHY_AMPDU &&
 	    (status & IWL_RX_MPDU_STATUS_SEC_MASK) ==
-	    IWL_RX_MPDU_STATUS_SEC_UNKNOWN && !mvm->monitor_on)
+	    IWL_RX_MPDU_STATUS_SEC_UNKNOWN && !mvm->monitor_on) {
+		u16 sc = le16_to_cpu(hdr->seq_ctrl);
+		u16 mpdu_seq_num = (sc & IEEE80211_SCTL_SEQ) >> 4;
+
+		IWL_ERR(mvm, "Dropping a frame because it couldn't be decrypted by the FW, seq_num = %d\n",
+			mpdu_seq_num);
 		return -1;
+	}
 
 	if (unlikely(ieee80211_is_mgmt(hdr->frame_control) &&
 		     !ieee80211_has_protected(hdr->frame_control)))

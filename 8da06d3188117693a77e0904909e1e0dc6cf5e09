@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8134be4c_59e5ffbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 65
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-05-04T10:49:24Z",
+      "side": 1,
+      "message": "Not sure why ps#63 rebase was not successful...\nrebase ToT onto 721fe9ce3066 UPSTREAM CHROMIUM: config: Enable AMD pstate driver",
+      "revId": "8da06d3188117693a77e0904909e1e0dc6cf5e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c849dd0_ab346e57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2023-05-04T01:26:46Z",
+      "side": 1,
+      "message": "Well, it looks like there is no chance of upstreaming it anytime soon if ever and we need it for crosvm to work.\nSo lets raise the technical debt ceiling.",
+      "revId": "11934ebe93b1434cff73b8a1ab1b08acd8b9a01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

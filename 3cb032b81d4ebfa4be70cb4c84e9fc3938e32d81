@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "083da229_ba6cbc18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-04T11:40:47Z",
+      "side": 1,
+      "message": "This is a long chain, b/236331460#comment44 has some info that might help you review.\n\nEssnetially I dropped all the patches for unrelated boards so that introduces a few conflicts in the BACKPORT CLs.",
+      "revId": "3cb032b81d4ebfa4be70cb4c84e9fc3938e32d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

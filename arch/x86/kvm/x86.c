@@ -125,6 +125,9 @@ module_param(min_timer_period_us, uint, S_IRUGO | S_IWUSR);
 static bool __read_mostly kvmclock_periodic_sync = true;
 module_param(kvmclock_periodic_sync, bool, S_IRUGO);
 
+static u32 __read_mostly interrupt_length_threshold_us = USEC_PER_MSEC * 2;
+module_param(interrupt_length_threshold_us, uint, 0644);
+
 bool __read_mostly kvm_has_tsc_control;
 EXPORT_SYMBOL_GPL(kvm_has_tsc_control);
 u32  __read_mostly kvm_max_guest_tsc_khz;
@@ -189,6 +192,10 @@ struct kvm_stats_debugfs_item debugfs_entries[] = {
 	{ "exits", VCPU_STAT(exits) },
 	{ "io_exits", VCPU_STAT(io_exits) },
 	{ "mmio_exits", VCPU_STAT(mmio_exits) },
+	{ "irq_exits_when_if_0", VCPU_STAT(irq_exits_when_if_0) },
+	{ "flagged_ext_ints_exits", VCPU_STAT(flagged_ext_int_exits) },
+	{ "flagged_preemptions", VCPU_STAT(flagged_preemptions) },
+	{ "active_preemptions", VCPU_STAT(active_preemptions) },
 	{ "signal_exits", VCPU_STAT(signal_exits) },
 	{ "irq_window", VCPU_STAT(irq_window_exits) },
 	{ "nmi_window", VCPU_STAT(nmi_window_exits) },
@@ -7509,6 +7516,87 @@ int kvm_vcpu_halt(struct kvm_vcpu *vcpu)
 }
 EXPORT_SYMBOL_GPL(kvm_vcpu_halt);
 
+void kvm_arch_vcpu_preempted(struct kvm_vcpu *vcpu,
+		struct task_struct *next,
+		u32 monitor_type)
+{
+	bool iflag = (kvm_x86_ops->get_rflags(vcpu) & X86_EFLAGS_IF);
+	bool triggered = false;
+
+	/* We only trigger the measurement when the vCPU is running */
+	if (current->state == TASK_RUNNING) {
+		vcpu->stat.active_preemptions++;
+		switch (monitor_type) {
+			case 0:
+				/* We monitor in all cases */
+				triggered = true;
+				break;
+
+			case 1:
+				/*
+				 * Monitor ONLY when the vCPU has its IF=1
+				 * This means that interrupts are not blocked on the vCPU.
+				 */
+				triggered = iflag;
+				break;
+
+			default:
+				/*
+				 * Monitor ONLY when the vCPU has its IF=0
+				 * This means that interrupts are blocked on the vCPU.
+				 */
+				triggered = !iflag;
+				break;
+		}
+	}
+
+	vcpu->arch.vcpu_preempt.triggered = triggered;
+
+	if (triggered) {
+		if (next) {
+			strlcpy(
+				vcpu->arch.vcpu_preempt.next_task_name,
+				next->comm,
+				sizeof(vcpu->arch.vcpu_preempt.next_task_name)
+			);
+			vcpu->arch.vcpu_preempt.next_task_pid = next->pid;
+		} else {
+			strlcpy(
+				vcpu->arch.vcpu_preempt.next_task_name,
+				"<TASK_IS_NULL>",
+				sizeof(vcpu->arch.vcpu_preempt.next_task_name)
+			);
+			vcpu->arch.vcpu_preempt.next_task_pid = 0;
+		}
+
+		vcpu->arch.vcpu_preempt.preempt_time = ktime_get();
+		vcpu->arch.vcpu_preempt.prev_run_cpu = smp_processor_id();
+	}
+}
+
+void kvm_arch_vcpu_returned(struct kvm_vcpu *vcpu, u32 threshold_us)
+{
+	ktime_t delta;
+	int current_cpu;
+
+	if (vcpu->arch.vcpu_preempt.triggered) {
+		delta = ktime_get() - vcpu->arch.vcpu_preempt.preempt_time;
+
+		if (delta >= (threshold_us * NSEC_PER_USEC)) {
+			current_cpu = smp_processor_id();
+			vcpu->stat.flagged_preemptions++;
+
+			trace_printk(
+				"VCPU_PREEMPT: stall=%lld us first_task=%s-%d prev_cpu:%d\n",
+				delta / NSEC_PER_USEC,
+				vcpu->arch.vcpu_preempt.next_task_name,
+				vcpu->arch.vcpu_preempt.next_task_pid,
+				vcpu->arch.vcpu_preempt.prev_run_cpu
+			);
+		}
+	}
+}
+
 int kvm_emulate_halt(struct kvm_vcpu *vcpu)
 {
 	int ret = kvm_skip_emulated_instruction(vcpu);
@@ -8539,6 +8627,24 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 	vcpu->mode = OUTSIDE_GUEST_MODE;
 	smp_wmb();
 
+	/*
+	 * The handle_exit_irqoff below could invoke an
+	 * IRQ handler (directly). So we need first part of the ISR accum
+	 * logic here.
+	 *
+	 * The functions below are relatively small.
+	 */
+	if (kvm_x86_ops->intr_exit_when_if_0(vcpu)) {
+		vcpu->arch.isr_accum.triggered = true;
+		vcpu->stat.irq_exits_when_if_0++;
+
+		/* Reset this CPU's APIC accumulator */
+		reset_apic_accum();
+		vcpu->arch.isr_accum.isr_block_enter = ktime_get();
+	} else {
+		vcpu->arch.isr_accum.triggered = false;
+	}
+
 	kvm_x86_ops->handle_exit_irqoff(vcpu);
 
 	/*
@@ -8552,6 +8658,26 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 	local_irq_enable();
 	++vcpu->stat.exits;
 	local_irq_disable();
+
+	if (vcpu->arch.isr_accum.triggered) {
+		vcpu->arch.isr_accum.isr_block_exit = ktime_get();
+
+		/*
+		 * Calculate the time difference and report it if it
+		 * exceeds the threshold. The CPU local apic_accum should have
+		 * a bit mask representing the interrupts the CPU
+		 * actually serviced.
+		 */
+		if (ktime_sub(vcpu->arch.isr_accum.isr_block_exit,
+				      vcpu->arch.isr_accum.isr_block_enter) >=
+			interrupt_length_threshold_us * NSEC_PER_USEC) {
+			dump_apic_accum(
+				ktime_sub(vcpu->arch.isr_accum.isr_block_exit,
+				      vcpu->arch.isr_accum.isr_block_enter));
+			vcpu->stat.flagged_ext_int_exits++;
+		}
+	}
+
 	kvm_after_interrupt(vcpu);
 
 	guest_exit_irqoff();

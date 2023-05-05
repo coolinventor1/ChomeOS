@@ -92,6 +92,14 @@ unsigned int halt_poll_ns_shrink;
 module_param(halt_poll_ns_shrink, uint, 0644);
 EXPORT_SYMBOL_GPL(halt_poll_ns_shrink);
 
+/* vCPU preemption length theshold (in us) */
+u32 vcpu_preempt_length_threshold_us = USEC_PER_MSEC * 2;
+module_param(vcpu_preempt_length_threshold_us, uint, 0644);
+
+/* vCPU premption monitor type: (0 = ALL, 1 = vCPU IF=1, 2= vCPU IF=0) */
+u32 vcpu_preempt_monitor_type = 0;
+module_param(vcpu_preempt_monitor_type, uint, 0644);
+
 /*
  * Ordering of locks:
  *
@@ -4703,6 +4711,7 @@ static void kvm_sched_in(struct preempt_notifier *pn, int cpu)
 	WRITE_ONCE(vcpu->preempted, false);
 	WRITE_ONCE(vcpu->ready, false);
 
+	kvm_arch_vcpu_returned(vcpu, vcpu_preempt_length_threshold_us);
 	kvm_arch_sched_in(vcpu, cpu);
 
 	kvm_arch_vcpu_load(vcpu, cpu);
@@ -4717,6 +4726,8 @@ static void kvm_sched_out(struct preempt_notifier *pn,
 		WRITE_ONCE(vcpu->preempted, true);
 		WRITE_ONCE(vcpu->ready, true);
 	}
+
+	kvm_arch_vcpu_preempted(vcpu, next, vcpu_preempt_monitor_type);
 	kvm_arch_vcpu_put(vcpu);
 }
 

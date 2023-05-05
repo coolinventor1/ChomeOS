@@ -749,6 +749,27 @@ struct kvm_vcpu_arch {
 		u64 status;
 	} osvw;
 
+	/* ISR accumulation structure */
+	struct {
+		ktime_t isr_block_enter;
+		ktime_t isr_block_exit;
+		bool triggered;
+	} isr_accum;
+
+	/*
+	 * Preemption information
+	 * Save relevant information about the task
+	 * that was chosen to preempt the vCPU when
+	 * it was actively running.
+	 */
+	struct {
+		bool triggered;
+		char next_task_name[32];
+		int prev_run_cpu;
+		pid_t next_task_pid;
+		ktime_t preempt_time;
+	} vcpu_preempt;
+
 	struct {
 		u64 msr_val;
 		struct gfn_to_hva_cache data;
@@ -978,6 +999,10 @@ struct kvm_vcpu_stat {
 
 	u64 exits;
 	u64 io_exits;
+	u64 irq_exits_when_if_0;
+	u64 flagged_ext_int_exits;
+	u64 flagged_preemptions;
+	u64 active_preemptions;
 	u64 mmio_exits;
 	u64 signal_exits;
 	u64 irq_window_exits;
@@ -1225,6 +1250,7 @@ struct kvm_x86_ops {
 	int (*mem_enc_unreg_region)(struct kvm *kvm, struct kvm_enc_region *argp);
 
 	int (*get_msr_feature)(struct kvm_msr_entry *entry);
+	bool (*intr_exit_when_if_0)(struct kvm_vcpu *vcpu);
 
 	int (*nested_enable_evmcs)(struct kvm_vcpu *vcpu,
 				   uint16_t *vmcs_version);

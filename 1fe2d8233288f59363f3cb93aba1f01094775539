@@ -951,6 +951,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c65bebbb_cf26da98",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-05T08:35:14Z",
+      "side": 1,
+      "message": "YES, It\u0027s correct. \nWe address DMA up to 34bits on DTS file",
+      "parentUuid": "0fd80a09_b883a241",
+      "range": {
+        "startLine": 1210,
+        "startChar": 49,
+        "endLine": 1210,
+        "endChar": 51
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f22cf0db_0b97f0b9",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
         "patchSetId": 43

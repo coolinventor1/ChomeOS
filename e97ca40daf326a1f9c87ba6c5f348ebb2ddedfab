@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c3253a_09ca4a27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-05-05T03:13:46Z",
+      "side": 1,
+      "message": "Probably better to do full backports for API changes. Even though I already merged a CL to disable clock drivers for the MTK SoCs we don\u0027t use, things might fall through and still get built, and then failing.",
+      "revId": "e97ca40daf326a1f9c87ba6c5f348ebb2ddedfab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

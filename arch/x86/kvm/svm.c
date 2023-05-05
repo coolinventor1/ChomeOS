@@ -7269,6 +7269,16 @@ static bool svm_apic_init_signal_blocked(struct kvm_vcpu *vcpu)
 		   (svm->vmcb->control.intercept & (1ULL << INTERCEPT_INIT));
 }
 
+static bool svm_likely_in_isr(struct kvm_vcpu *vcpu)
+{
+	bool iflag = (svm_get_rflags(vcpu) & X86_EFLAGS_IF_BIT);
+	struct vcpu_svm *svm = to_svm(vcpu);
+	u32 reason = svm->vmcb->control.exit_code;
+
+	/* Return true if vCPU has IF = 0 and ext int exit */
+	return (!iflag && reason == SVM_EXIT_INTR);
+}
+
 static struct kvm_x86_ops svm_x86_ops __ro_after_init = {
 	.name = "kvm_amd",
 
@@ -7324,6 +7334,7 @@ static struct kvm_x86_ops svm_x86_ops __ro_after_init = {
 	.cache_reg = svm_cache_reg,
 	.get_rflags = svm_get_rflags,
 	.set_rflags = svm_set_rflags,
+	.intr_exit_when_if_0 = svm_likely_in_isr,
 
 	.tlb_flush = svm_flush_tlb,
 	.tlb_flush_gva = svm_flush_tlb_gva,

@@ -7906,6 +7906,16 @@ static __exit void hardware_unsetup(void)
 	free_kvm_area();
 }
 
+static bool vmx_likely_in_isr(struct kvm_vcpu *vcpu)
+{
+	bool iflag = (vmx_get_rflags(vcpu) & X86_EFLAGS_IF_BIT);
+	struct vcpu_vmx *vmx = to_vmx(vcpu);
+	u32 reason = vmx->exit_reason;
+
+	/* Return true if vCPU has IF = 0 and ext int exit */
+	return (!iflag && reason == EXIT_REASON_EXTERNAL_INTERRUPT);
+}
+
 static struct kvm_x86_ops vmx_x86_ops __ro_after_init = {
 	.name = "kvm_intel",
 
@@ -7958,6 +7968,7 @@ static struct kvm_x86_ops vmx_x86_ops __ro_after_init = {
 	.cache_reg = vmx_cache_reg,
 	.get_rflags = vmx_get_rflags,
 	.set_rflags = vmx_set_rflags,
+	.intr_exit_when_if_0 = vmx_likely_in_isr,
 
 	.tlb_flush = vmx_flush_tlb,
 	.tlb_flush_gva = vmx_flush_tlb_gva,

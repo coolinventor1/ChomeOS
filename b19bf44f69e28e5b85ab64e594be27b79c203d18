@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b77aed_7b36cade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 67
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-05T10:06:15Z",
+      "side": 1,
+      "message": "ToT#66 was not based on the latest patchset of its sub-CLs, so refreshing ToT. No functional changes.",
+      "revId": "b19bf44f69e28e5b85ab64e594be27b79c203d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

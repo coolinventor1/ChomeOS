@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa17e33_6efd5bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1508185
+      },
+      "writtenOn": "2023-05-05T18:30:24Z",
+      "side": 1,
+      "message": "Hi Brian,\nCould you please review this CL that adds support for --board parameters in the kernelconfig? I would like to get your feedback before I make CL for other kernel versions and update the documentation.\n\nThanks",
+      "revId": "650ddbc003aeb58cd791ce4945cd06c12339b416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

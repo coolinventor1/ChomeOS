@@ -104,6 +104,8 @@ EXPORT_EARLY_PER_CPU_SYMBOL(x86_cpu_to_apicid);
 EXPORT_EARLY_PER_CPU_SYMBOL(x86_bios_cpu_apicid);
 EXPORT_EARLY_PER_CPU_SYMBOL(x86_cpu_to_acpiid);
 
+DEFINE_PER_CPU(struct apic_accum, apic_accum);
+
 #ifdef CONFIG_X86_32
 
 /*
@@ -457,6 +459,161 @@ int setup_APIC_eilvt(u8 offset, u8 vector, u8 msg_type, u8 mask)
 	return 0;
 }
 EXPORT_SYMBOL_GPL(setup_APIC_eilvt);
+
+void get_apic_accum(struct apic_accum *accum)
+{
+	u32 i;
+
+	for (i = 0; i < APIC_ISR_NR; i++) {
+		accum->accum_isr[i] =
+			__this_cpu_read(apic_accum.accum_isr[i]);
+	}
+}
+EXPORT_SYMBOL_GPL(get_apic_accum);
+
+void reset_apic_accum(void)
+{
+	for (u32 i = 0; i < APIC_ISR_NR; i++)
+		__this_cpu_write(apic_accum.accum_isr[i], 0);
+}
+EXPORT_SYMBOL_GPL(reset_apic_accum);
+
+void accum_apic_isr(void)
+{
+	u32 i;
+	u32 isr;
+	u32 isr_bit_count = 0;
+
+	for (i = 0; i < APIC_ISR_NR; i++) {
+		isr = apic_read(APIC_ISR + (i * 0x10));
+
+		isr_bit_count += hweight_long(isr);
+
+		/* Or with the accumulators */
+		isr |= __this_cpu_read(apic_accum.accum_isr[i]);
+
+		/* Write back the new value */
+		__this_cpu_write(apic_accum.accum_isr[i], isr);
+	}
+
+	if (isr_bit_count > 1)
+		inc_irq_stat(apic_isr_bitcnt_gt_1);
+	else if (isr_bit_count == 0)
+		inc_irq_stat(apic_isr_bitcnt_eq_0);
+}
+EXPORT_SYMBOL_GPL(accum_apic_isr);
+
+void dump_apic_accum(ktime_t delta)
+{
+	/* Dump the ISR accum */
+	u32 i;
+	u32 isr;
+	u32 vector_base = 0;
+	u32 current_vector = 0;
+	char dev_name[32];
+	char tmp[100] = { '\0' };
+	bool dev_name_retrieved;
+	int irq_number;
+
+	/*
+	 * For convenience, the set bits will include either a vector number
+	 * or a short symbolic representation.
+	 */
+	delta /= NSEC_PER_USEC;
+	snprintf(tmp, sizeof(tmp), "VCPU_EXT_INT: stalled=%lld us serviced: {", delta);
+
+	for (i = 0; i < 8; i++) {
+		isr = __this_cpu_read(apic_accum.accum_isr[i]);
+
+		if (hweight_long(isr) > 0) {
+			/* We have at least one bit set */
+			while (isr != 0) {
+				current_vector = __ffs(isr);
+				isr &= (~(1 << current_vector));
+
+				current_vector += vector_base;
+				switch (current_vector) {
+				case IRQ_WORK_VECTOR:
+					strlcat(tmp, "IWI ", sizeof(tmp));
+					break;
+
+				case SPURIOUS_APIC_VECTOR:
+					strlcat(tmp, "SPU ", sizeof(tmp));
+					break;
+
+				case LOCAL_TIMER_VECTOR:
+					strlcat(tmp, "TMR ", sizeof(tmp));
+					break;
+
+				case RESCHEDULE_VECTOR:
+					strlcat(tmp, "RES ", sizeof(tmp));
+					break;
+
+				case CALL_FUNCTION_VECTOR:
+					strlcat(tmp, "CFV ", sizeof(tmp));
+					break;
+
+				case CALL_FUNCTION_SINGLE_VECTOR:
+					strlcat(tmp, "CFSV ", sizeof(tmp));
+					break;
+
+				case THERMAL_APIC_VECTOR:
+					strlcat(tmp, "THM ", sizeof(tmp));
+					break;
+
+				case THRESHOLD_APIC_VECTOR:
+					strlcat(tmp, "THR ", sizeof(tmp));
+					break;
+
+				case X86_PLATFORM_IPI_VECTOR:
+					strlcat(tmp, "GIP ", sizeof(tmp));
+					break;
+
+				case DEFERRED_ERROR_VECTOR:
+					strlcat(tmp, "DFR ", sizeof(tmp));
+					break;
+
+				case HYPERVISOR_CALLBACK_VECTOR:
+					strlcat(tmp, "HVC ", sizeof(tmp));
+					break;
+
+				default:
+					dev_name_retrieved =
+						apic_retrieve_vector_name(
+							dev_name, sizeof(dev_name),
+							current_vector);
+					irq_number =
+						apic_retrieve_vector_irq(current_vector);
+
+					if (dev_name_retrieved && irq_number >= 0) {
+						/* Form <device_name>:<global_irq_number> */
+						strlcat(tmp, dev_name, sizeof(tmp));
+						strlcat(tmp, ":", sizeof(tmp));
+						snprintf(dev_name, sizeof(dev_name), "%d", irq_number);
+						strlcat(tmp, dev_name, sizeof(tmp));
+						strlcat(tmp, " ", sizeof(tmp));
+					} else if (dev_name_retrieved) {
+						strlcat(tmp, dev_name, sizeof(tmp));
+						strlcat(tmp, " ", sizeof(tmp));
+					} else if (irq_number >= 0) {
+						snprintf(dev_name, sizeof(dev_name), "irq:%d ",
+								 irq_number);
+						strlcat(tmp, dev_name, sizeof(tmp));
+					} else {
+						snprintf(dev_name, sizeof(dev_name), "vec:%d ",
+								 current_vector);
+					}
+					break;
+				}
+			}
+		}
+		vector_base += 32;
+	}
+
+	strlcat(tmp, "}\n", sizeof(tmp));
+	trace_printk(tmp);
+}
+EXPORT_SYMBOL_GPL(dump_apic_accum);
 
 /*
  * Program the next event, relative to now

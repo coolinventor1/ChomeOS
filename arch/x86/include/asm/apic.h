@@ -271,6 +271,16 @@ static inline int x2apic_enabled(void) { return 0; }
 struct irq_data;
 
 /*
+ * Accumulated bits from the ISR registers from the APIC
+ *
+ * This will allow us to see which vectors were actually
+ * serviced by the CPU (for offline analysis)
+ */
+struct apic_accum {
+	u32  accum_isr[APIC_ISR_NR];
+};
+
+/*
  * Copyright 2004 James Cleverdon, IBM.
  *
  * Generic APIC sub-arch data struct.
@@ -347,6 +357,19 @@ struct apic {
 #endif
 	char	*name;
 };
+
+/*
+ * APIC accumulator functions
+ */
+extern void get_apic_accum(struct apic_accum *accum);
+extern void reset_apic_accum(void);
+extern void accum_apic_isr(void);
+extern void dump_apic_accum(ktime_t delta);
+extern bool apic_retrieve_vector_name(
+	char *namebuffer,
+	unsigned int namebuffersz,
+	int vector);
+extern int apic_retrieve_vector_irq(int vector);
 
 /*
  * Pointer to the local APIC driver in use on this system (there's
@@ -443,6 +466,9 @@ static inline void ack_APIC_irq(void)
 	 * ack_APIC_irq() actually gets compiled as a single instruction
 	 * ... yummie.
 	 */
+
+	/* A hack here to record these values before sending an EOI */
+	accum_apic_isr();
 	apic_eoi();
 }
 

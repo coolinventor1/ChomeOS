@@ -938,6 +938,11 @@ void kvm_arch_vcpu_uninit(struct kvm_vcpu *vcpu);
 
 void kvm_arch_sched_in(struct kvm_vcpu *vcpu, int cpu);
 
+void kvm_arch_vcpu_preempted(struct kvm_vcpu *vcpu,
+					struct task_struct *next,
+					u32 monitor_type);
+void kvm_arch_vcpu_returned(struct kvm_vcpu *vcpu, u32 threshold_us);
+
 void kvm_arch_vcpu_free(struct kvm_vcpu *vcpu);
 void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu);
 void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu);

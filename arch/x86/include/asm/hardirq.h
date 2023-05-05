@@ -23,6 +23,8 @@ typedef struct {
 	unsigned int x86_platform_ipis;	/* arch dependent */
 	unsigned int apic_perf_irqs;
 	unsigned int apic_irq_work_irqs;
+	unsigned int apic_isr_bitcnt_gt_1;
+	unsigned int apic_isr_bitcnt_eq_0;
 #ifdef CONFIG_SMP
 	unsigned int irq_resched_count;
 	unsigned int irq_call_count;

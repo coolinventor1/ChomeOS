@@ -16,6 +16,24 @@
       "message": "Hi David,\nI cherry-pick this patch by \"UPSTREAM\",and another patch has been merged by linux-patches-robot,cl is 4494478",
       "revId": "2b21a857b6c6597ff2084acec271034a5322d7d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ecffd25_82b79ab9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2023-05-05T14:42:08Z",
+      "side": 1,
+      "message": "Thanks so much, Wang!",
+      "parentUuid": "7e066516_e03fdd3d",
+      "revId": "2b21a857b6c6597ff2084acec271034a5322d7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -222,6 +222,73 @@ to land together, consider using Cq-Depend to make a circular dependency.""",
     return error
 
 
+def find_first_in_file(pattern: str, path: str) -> str:
+    with open(path, mode="r", encoding="utf-8") as file:
+        for line in file:
+            matches = re.match(pattern, line)
+            if matches is not None:
+                return matches[1]
+    return None
+
+
+def find_config_for_board(board: str) -> str:
+    Base_dir = "~/chromiumos"
+    chipset = None
+
+    path = os.path.expanduser(
+        "%s/src/overlays/overlay-%s/profiles/base/make.defaults"
+        % (Base_dir, board)
+    )
+    if os.path.exists(path):
+        config = find_first_in_file(
+            r"CHROMEOS_KERNEL_SPLITCONFIG=.([\w-]+).$", path
+        )
+        if config is not None:
+            logging.debug("Config for %s is %s", board, config)
+            return config
+
+    path = os.path.expanduser(
+        "%s/src/overlays/overlay-%s/profiles/base/parent" % (Base_dir, board)
+    )
+    if not os.path.exists(path):
+        logging.debug("Can't find parent overaly dir for '%s' board", board)
+        return None
+
+    baseboard = find_first_in_file(r"^([\w-]+):base$", path)
+    if baseboard.startswith("chipset-"):
+        chipset = baseboard
+    else:
+        logging.debug("Baseboard for %s is %s", board, baseboard)
+
+        path = os.path.expanduser(
+            "%s/src/overlays/%s/profiles/base/parent" % (Base_dir, baseboard)
+        )
+        if not os.path.exists(path):
+            logging.debug(
+                "Can't find parent baseboard dir for '%s' board", board
+            )
+            return None
+
+        chipset = find_first_in_file(r"^([\w-]+):base$", path)
+
+    logging.debug("Chipset for %s is %s", board, chipset)
+
+    path = os.path.expanduser(
+        "%s/src/overlays/%s/profiles/base/make.defaults" % (Base_dir, chipset)
+    )
+    if not os.path.exists(path):
+        logging.debug("Can't find parent chipset dir for '%s' board", board)
+        return None
+
+    config = find_first_in_file(
+        r"^CHROMEOS_KERNEL_SPLITCONFIG=.([\w-]+).$", path
+    )
+
+    logging.debug("Config for %s is %s", board, config)
+
+    return config
+
+
 def build_one_arch(
     args, tmpdir: str, srcdir: str, family: str, arch: str
 ) -> List[subprocess.Popen]:
@@ -252,8 +319,30 @@ def build_one_arch(
         if args.mode == "genconfig":
             mode = "olddefconfig"
         elif args.mode == "editconfig":
+            config_name = args.filter
+            if args.board is not None:
+                if args.filter:
+                    logging.warning(
+                        "The -f|--filter parameter is discarded because of \
+the -b|--board parameter used."
+                    )
+                if not in_chroot():
+                    die(
+                        "Editing the kernel configuration by passing the \
+-b|--board parameter is only supported inside SDK chroot."
+                    )
+
+                config_name = find_config_for_board(args.board)
+                if config_name is None:
+                    die(
+                        """Can't find config for a given board.
+
+NOTE: Editing the kernel configuration by passing the -b|--board parameter is
+experimental. Please report if the given board name is correct and should be
+supported."""
+                    )
             interactive = is_editconfig_interactive(
-                family + "/" + arch + "/" + flavour, not args.yes, args.filter
+                family + "/" + arch + "/" + flavour, not args.yes, config_name
             )
             mode = "menuconfig" if interactive else "olddefconfig"
         elif args.mode == "checkconfig":
@@ -452,6 +541,12 @@ def main() -> int:
         "-f",
         default="",
         help="Only attempt to edit configs which match filter",
+    )
+    parser.add_argument(
+        "--board",
+        "-b",
+        default="",
+        help="Edit configs for a specific board [EXPERIMENTAL]",
     )
     parser.add_argument(
         "--yes",

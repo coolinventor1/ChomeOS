@@ -16,6 +16,29 @@
       "message": "Hi Brian,\nCould you please review this CL that adds support for --board parameters in the kernelconfig? I would like to get your feedback before I make CL for other kernel versions and update the documentation.\n\nThanks",
       "revId": "650ddbc003aeb58cd791ce4945cd06c12339b416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "320f5ab4_2a422fb6",
+        "filename": "chromeos/scripts/kernelconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-05-05T20:13:37Z",
+      "side": 1,
+      "message": "This function seems like a very bad idea. if we want this feature at all, we should use existing tooling, like one of `portageq` [1] or `cros query` [2].\n\nBut I\u0027m not so sold on this at all. For one, it doesn\u0027t really gel well with the \"family\" variants (termina, manatee), since more than one could be relevant for a given BOARD.\n\nI guess if the feature is less invasive/intrusive (e.g., not trying to poorly imitate portage) and obviously correct, then maybe it could be worthwhile.\n\n[1]\n\n```\n$ portageq-scarlet envvar CHROMEOS_KERNEL_SPLITCONFIG\nchromiumos-rockchip64\n```\n\n[2]\n```\n# I\u0027m sure there are better ways to do this; perhaps contact jrosenth@\n# or follow b/277149457. It\u0027s very new, but it\u0027s probably better than requiring\n# `setup_board --board\u003d...`.\n$ cros query profiles -b scarlet -f \u0027name \u003d\u003d \"base\"\u0027 -f \u0027\"CHROMEOS_KERNEL_SPLITCONFIG\" in make_defaults_vars\u0027 -o \u0027{make_defaults_vars[CHROMEOS_KERNEL_SPLITCONFIG]}\u0027\nchromiumos-rockchip64\n```",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 25
+      },
+      "revId": "650ddbc003aeb58cd791ce4945cd06c12339b416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "64c3253a_09ca4a27",
       "revId": "e97ca40daf326a1f9c87ba6c5f348ebb2ddedfab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "032190ea_0168bad9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-05T09:29:14Z",
+      "side": 1,
+      "message": "Rebased and backported most of the patches, except the trailing `mt8135` ones given they are not blocking any further API changes nor our concerns.",
+      "parentUuid": "4c5ddd96_839e3f04",
+      "revId": "e97ca40daf326a1f9c87ba6c5f348ebb2ddedfab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

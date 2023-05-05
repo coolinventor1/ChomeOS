@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e427006_80223270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-05-05T07:52:20Z",
+      "side": 1,
+      "message": "p2 -\u003e p3: \n1. disable usb_c1 port.\n2. panel reset pin (gpio98) output-low\n3. add hack CL:4495106",
+      "revId": "ddd98a9c53d6cdbc3781d8206447cb5cdd47b368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

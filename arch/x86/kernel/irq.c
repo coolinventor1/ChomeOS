@@ -182,6 +182,18 @@ int arch_show_interrupts(struct seq_file *p, int prec)
 			   irq_stats(j)->kvm_posted_intr_wakeup_ipis);
 	seq_puts(p, "  Posted-interrupt wakeup event\n");
 #endif
+	seq_printf(p, "%*s: ", prec, "C>1");
+	for_each_online_cpu(j)
+		seq_printf(p, "%10u ",
+			   irq_stats(j)->apic_isr_bitcnt_gt_1);
+	seq_puts(p, "  ISR Snapshot Set Bit Count > 1\n");
+
+
+	seq_printf(p, "%*s: ", prec, "C=0");
+	for_each_online_cpu(j)
+		seq_printf(p, "%10u ",
+			   irq_stats(j)->apic_isr_bitcnt_eq_0);
+	seq_puts(p, "  ISR Snapshot Set Bit Count = 0\n");
 	return 0;
 }
 

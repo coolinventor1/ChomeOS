@@ -94,6 +94,64 @@ struct irq_cfg *irqd_cfg(struct irq_data *irqd)
 }
 EXPORT_SYMBOL_GPL(irqd_cfg);
 
+
+static inline bool is_valid_irq_desc(struct irq_desc *desc)
+{
+	if (desc != VECTOR_UNUSED &&
+		desc != VECTOR_RETRIGGERED &&
+		desc != VECTOR_SHUTDOWN
+		) {
+		return true;
+	}
+	return false;
+}
+
+int apic_retrieve_vector_irq(int vector)
+{
+	unsigned long flags;
+	int irq_number = -1;
+	struct irq_desc *irqd;
+
+	raw_spin_lock_irqsave(&vector_lock, flags);
+	irqd = per_cpu(vector_irq, smp_processor_id())[vector];
+
+	if (is_valid_irq_desc(irqd))
+		irq_number = irq_desc_get_irq(irqd);
+
+	raw_spin_unlock_irqrestore(&vector_lock, flags);
+	return irq_number;
+}
+EXPORT_SYMBOL_GPL(apic_retrieve_vector_irq);
+
+bool apic_retrieve_vector_name(char *namebuffer,
+							   unsigned int namebuffersz,
+							   int vector)
+{
+	unsigned long flags;
+	bool found = false;
+	struct irq_desc *irqd;
+
+	raw_spin_lock_irqsave(&vector_lock, flags);
+	irqd = per_cpu(vector_irq, smp_processor_id())[vector];
+
+	if (is_valid_irq_desc(irqd)) {
+		if (irqd->action && irqd->action->name) {
+			/*
+			 * It is possible to have more than one action
+			 * in a linked list.
+			 * For our purposes, let's just get the name
+			 * of the first one
+			 */
+			strlcpy(namebuffer, irqd->action->name, namebuffersz);
+		}
+		found = true;
+	}
+
+	raw_spin_unlock_irqrestore(&vector_lock, flags);
+	return found;
+}
+EXPORT_SYMBOL_GPL(apic_retrieve_vector_name);
+
 struct irq_cfg *irq_cfg(unsigned int irq)
 {
 	return irqd_cfg(irq_get_irq_data(irq));

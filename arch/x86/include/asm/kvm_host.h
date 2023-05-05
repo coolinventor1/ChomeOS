@@ -749,6 +749,13 @@ struct kvm_vcpu_arch {
 		u64 status;
 	} osvw;
 
+	/* ISR accumulation structure */
+	struct {
+		ktime_t isr_block_enter;
+		ktime_t isr_block_exit;
+		bool triggered;
+	} isr_accum;
+
 	struct {
 		u64 msr_val;
 		struct gfn_to_hva_cache data;
@@ -978,6 +985,8 @@ struct kvm_vcpu_stat {
 
 	u64 exits;
 	u64 io_exits;
+	u64 irq_exits_when_if_0;
+	u64 flagged_ext_int_exits;
 	u64 mmio_exits;
 	u64 signal_exits;
 	u64 irq_window_exits;
@@ -1225,6 +1234,7 @@ struct kvm_x86_ops {
 	int (*mem_enc_unreg_region)(struct kvm *kvm, struct kvm_enc_region *argp);
 
 	int (*get_msr_feature)(struct kvm_msr_entry *entry);
+	bool (*intr_exit_when_if_0)(struct kvm_vcpu *vcpu);
 
 	int (*nested_enable_evmcs)(struct kvm_vcpu *vcpu,
 				   uint16_t *vmcs_version);

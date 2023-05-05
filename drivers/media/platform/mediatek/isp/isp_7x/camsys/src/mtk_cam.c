@@ -5356,7 +5356,7 @@ struct mtk_cam_ctx *mtk_cam_find_ctx(struct mtk_cam_device *cam,
 	unsigned int i;
 
 	for (i = 0;  i < cam->max_stream_num; i++) {
-		if (entity->pipe == &cam->ctxs[i].pipeline)
+		if (media_entity_pipeline(entity) == &cam->ctxs[i].pipeline)
 			return &cam->ctxs[i];
 	}
 
@@ -5368,10 +5368,10 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 {
 	struct mtk_cam_ctx *ctx = node->ctx;
 	struct device *dev;
-	struct media_graph *graph;
 	struct v4l2_subdev **target_sd;
 	int ret, i, is_first_ctx;
 	struct media_entity *entity = &node->vdev.entity;
+	struct media_pipeline_pad *ppad;
 
 	dev_info(cam->dev, "%s:ctx(%d): triggered by %s\n",
 		 __func__, ctx->stream_id, entity->name);
@@ -5481,7 +5481,7 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 	}
 
 	mtk_cam_sv_working_buf_pool_init(ctx);
-	ret = media_pipeline_start(entity, &ctx->pipeline);
+	ret = media_pipeline_start(&entity->pads[0], &ctx->pipeline);
 	if (ret) {
 		dev_info(cam->dev,
 			 "%s:pipe(%d):failed in media_pipeline_start:%d\n",
@@ -5490,11 +5490,9 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 	}
 
 	/* traverse to update used subdevs & number of nodes */
-	graph = &ctx->pipeline.graph;
-	media_graph_walk_start(graph, entity);
-
 	i = 0;
-	while ((entity = media_graph_walk_next(graph))) {
+	list_for_each_entry(ppad, &ctx->pipeline.pads, list) {
+		entity = ppad->pad->entity;
 		dev_dbg(cam->dev, "linked entity %s\n", entity->name);
 
 		target_sd = NULL;
@@ -5535,7 +5533,7 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 	return ctx;
 
 fail_stop_pipeline:
-	media_pipeline_stop(entity);
+	media_pipeline_stop(&entity->pads[0]);
 fail_uninit_sv_wq:
 	destroy_workqueue(ctx->sv_wq);
 fail_uninit_frame_done_wq:
@@ -5606,7 +5604,7 @@ void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node
 	dev_info(cam->dev, "%s:ctx(%d): triggered by %s\n",
 		 __func__, ctx->stream_id, entity->name);
 
-	media_pipeline_stop(entity);
+	media_pipeline_stop(&entity->pads[0]);
 	if (ctx->session_created) {
 		dev_dbg(cam->dev,
 			"%s:ctx(%d): session_created, wait for composer session destroy\n",
@@ -5632,22 +5630,22 @@ void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node
 						"failed to streamoff %s:%d\n",
 						sd->name, ret);
 
-				if(!sd->entity.pipe) {
+				/*if(!sd->entity.pipe) {
 					dev_err(cam->dev, "%s() entity.pipe is empty for vid IF bridge\n", __func__);
 				}
 				else {
 					sd->entity.pipe->streaming_count = 0;
 					sd->entity.pipe = NULL;
-				}
+				}*/
 			} else if (sd->entity.function ==
 						MEDIA_ENT_F_CAM_SENSOR) {
-				if(!sd->entity.pipe) {
+				/*if(!sd->entity.pipe) {
 					dev_err(cam->dev, "%s() entity.pipe is empty for sensor\n", __func__);
 				}
 				else {
 					sd->entity.pipe->streaming_count = 0;
 					sd->entity.pipe = NULL;
-				}
+				}*/
 			}
 		}
 	}

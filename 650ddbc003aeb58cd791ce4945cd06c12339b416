@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0466aa1_e1cf92a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-05-05T20:14:14Z",
+      "side": 1,
+      "message": "if you\u0027re going to go forward with this, please submit to the latest (chromeos-6.1) first",
+      "parentUuid": "5fa17e33_6efd5bff",
+      "revId": "650ddbc003aeb58cd791ce4945cd06c12339b416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "320f5ab4_2a422fb6",

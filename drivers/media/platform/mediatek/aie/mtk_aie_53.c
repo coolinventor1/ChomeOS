@@ -1269,7 +1269,6 @@ static int mtk_aie_probe(struct platform_device *pdev)
 	struct mtk_aie_dev *fd;
 	struct device *dev = &pdev->dev;
 
-	struct resource *res;
 	int irq;
 	int ret;
 
@@ -1294,15 +1293,14 @@ static int mtk_aie_probe(struct platform_device *pdev)
 	ret = devm_request_irq(dev, irq, mtk_aie_irq, IRQF_SHARED,
 			       dev_driver_string(dev), fd);
 	if (ret) {
-		dev_info(dev, "Failed to request irq\n");
+		dev_err(dev, "Failed to request irq\n");
 		return ret;
 	}
 
 	disable_irq(irq);
 	fd->irq = irq;
 
-	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-	fd->fd_base = devm_ioremap_resource(dev, res);
+	fd->fd_base = devm_platform_ioremap_resource(pdev, 0);
 	if (IS_ERR(fd->fd_base)) {
 		dev_info(dev, "Failed to get fd reg base\n");
 		return PTR_ERR(fd->fd_base);

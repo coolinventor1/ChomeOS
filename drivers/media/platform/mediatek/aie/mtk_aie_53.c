@@ -863,7 +863,7 @@ static struct v4l2_ctrl_config mtk_aie_controls[] = {
 	{
 		.id = V4L2_CID_MTK_AIE_FD_VER,
 		.name = "FD detection fd ver",
-		.type = V4L2_CTRL_TYPE_U32,
+		.type = V4L2_CTRL_TYPE_INTEGER64,
 		.min = 0,
 		.max = 0xffffffff,
 		.step = 1,
@@ -873,7 +873,7 @@ static struct v4l2_ctrl_config mtk_aie_controls[] = {
 	{
 		.id = V4L2_CID_MTK_AIE_ATTR_VER,
 		.name = "FD detection attr ver",
-		.type = V4L2_CTRL_TYPE_U32,
+		.type = V4L2_CTRL_TYPE_INTEGER64,
 		.min = 0,
 		.max = 0xffffffff,
 		.step = 1,

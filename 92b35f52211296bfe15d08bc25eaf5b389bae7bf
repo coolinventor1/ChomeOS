@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f44a69_47c30ac1",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/rxmq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2600,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-05-07T20:41:41Z",
+      "side": 1,
+      "message": "Compilation fails. Did you mean `rx_flags` ?\n\n```\n/mnt/host/source/src/third_party/kernel/v5.10/drivers/net/wireless/iwl7000/iwlwifi/mvm/rxmq.c:2606:14: error: no member named \u0027flags\u0027 in \u0027struct ieee80211_rx_status\u0027; did you mean \u0027flag\u0027?\n                rx_status-\u003eflags |\u003d RX_FLAG_AMSDU_MORE;\n                           ^~~~~\n                           flag\n/mnt/host/source/src/third_party/kernel/v5.10/drivers/net/wireless/iwl7000/hdrs/net/mac80211.h:1520:6: note: \u0027flag\u0027 declared here\n        u32 flag;\n            ^\n1 error generated.\n```",
+      "range": {
+        "startLine": 2600,
+        "startChar": 13,
+        "endLine": 2600,
+        "endChar": 18
+      },
+      "revId": "92b35f52211296bfe15d08bc25eaf5b389bae7bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

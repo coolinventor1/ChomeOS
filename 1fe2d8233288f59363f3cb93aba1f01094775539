@@ -998,6 +998,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d25b8a27_ed452ad1",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-07T06:19:42Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "f22cf0db_0b97f0b9",
+      "range": {
+        "startLine": 1218,
+        "startChar": 2,
+        "endLine": 1218,
+        "endChar": 10
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c089f8f6_1bfe4348",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
         "patchSetId": 43
@@ -1009,6 +1033,30 @@
       "writtenOn": "2022-05-10T15:33:31Z",
       "side": 1,
       "message": "devm_platform_ioremap_resource()",
+      "range": {
+        "startLine": 1229,
+        "startChar": 7,
+        "endLine": 1230,
+        "endChar": 46
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e650d42c_5b3b87d5",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-07T06:19:42Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "c089f8f6_1bfe4348",
       "range": {
         "startLine": 1229,
         "startChar": 7,

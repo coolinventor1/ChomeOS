@@ -555,7 +555,7 @@ static void mtk_aie_job_timeout_work(struct work_struct *work)
 	struct mtk_aie_dev *fd =
 		container_of(work, struct mtk_aie_dev, job_timeout_work.work);
 
-	dev_info(fd->dev, "FD Job timeout!");
+	dev_err(fd->dev, "FD Job timeout!");
 
 	dev_info(fd->dev, "AIE mode:%d fmt:%d w:%d h:%d s:%d pw%d ph%d np%d dg%d",
 		 fd->aie_cfg->sel_mode,
@@ -676,19 +676,21 @@ static void mtk_aie_fill_pixfmt_mp(struct v4l2_pix_format_mplane *dfmt,
 	if (sfmt->num_planes == 2) {
 		dfmt->plane_fmt[0].sizeimage =
 			dfmt->height * dfmt->plane_fmt[0].bytesperline;
-		dfmt->plane_fmt[1].sizeimage =
-			dfmt->height * dfmt->plane_fmt[1].bytesperline;
 		if (sfmt->pixelformat == V4L2_PIX_FMT_NV12M)
 			dfmt->plane_fmt[1].sizeimage =
 				dfmt->height * dfmt->plane_fmt[1].bytesperline /
 				2;
+		else
+                	dfmt->plane_fmt[1].sizeimage =
+				dfmt->height * dfmt->plane_fmt[1].bytesperline;
 	} else {
-		dfmt->plane_fmt[0].sizeimage =
-			dfmt->height * dfmt->plane_fmt[0].bytesperline;
 		if (sfmt->pixelformat == V4L2_PIX_FMT_NV12)
 			dfmt->plane_fmt[0].sizeimage =
 				dfmt->height * dfmt->plane_fmt[0].bytesperline *
 				3 / 2;
+		else
+			dfmt->plane_fmt[0].sizeimage =
+				dfmt->height * dfmt->plane_fmt[0].bytesperline;
 	}
 }
 

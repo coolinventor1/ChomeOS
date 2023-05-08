@@ -197,11 +197,18 @@ static inline int arch_check_pkey_enforce_api(struct mm_struct *mm,
 {
 	int error;
 	struct vm_area_struct *vma;
+	bool debug = start >> 24 == 5;
 
 	if (!arch_pkeys_enabled())
 		return 0;
 
 	while (true) {
+		if (debug) {
+			printk(KERN_DEBUG
+					"arch_check_pkey_enforce_api: start=%px end=%px mm=%px pid=%d\n",
+					(void*) start, (void*) end, mm, task_pid_nr(current));
+		}
+
 		vma = find_vma_intersection(mm, start, end);
 		if (!vma)
 			break;

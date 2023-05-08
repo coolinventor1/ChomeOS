@@ -37,6 +37,8 @@
 #define SMI_DUMMY			0x444
 
 /* SMI LARB */
+#define SMI_LARB_STAT			0x0
+
 #define SMI_LARB_SLP_CON                0xc
 #define SLP_PROT_EN                     BIT(0)
 #define SLP_PROT_RDY                    BIT(16)
@@ -462,6 +464,10 @@ static int mtk_smi_larb_sleep_ctrl_enable(struct mtk_smi_larb *larb)
 	if (ret) {
 		/* TODO: Reset this larb if it fails here. */
 		dev_err(larb->smi.dev, "sleep ctrl is not ready(0x%x).\n", tmp);
+		tmp = readl_relaxed(larb->base + SMI_LARB_SW_FLAG);
+		dev_err(larb->smi.dev, "software flag %d, expect %d\n", tmp, SMI_LARB_SW_FLAG_1);
+		tmp = readl_relaxed(larb->base + SMI_LARB_STAT);
+		dev_err(larb->smi.dev, "status %s\n", tmp ? "Busy" : "Idle");
 	}
 	return ret;
 }

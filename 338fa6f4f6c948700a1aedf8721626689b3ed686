@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5a58c0_5eded9e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 71
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-08T09:48:50Z",
+      "side": 1,
+      "message": "Add CL:4483915 for Roach touchpad support",
+      "revId": "338fa6f4f6c948700a1aedf8721626689b3ed686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

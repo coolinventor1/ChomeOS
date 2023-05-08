@@ -16,6 +16,24 @@
       "message": "Signed-off-by",
       "revId": "a5c4d2db5456fe80d3e37b4961f216e361238e63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8b248a_fcd419c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-05-08T12:10:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4ae8abc_1de2a9a5",
+      "revId": "a5c4d2db5456fe80d3e37b4961f216e361238e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

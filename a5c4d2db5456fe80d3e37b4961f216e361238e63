@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ae8abc_1de2a9a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2023-05-08T07:20:44Z",
+      "side": 1,
+      "message": "Signed-off-by",
+      "revId": "a5c4d2db5456fe80d3e37b4961f216e361238e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

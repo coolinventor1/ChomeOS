@@ -34,6 +34,24 @@
       "parentUuid": "710a8b6b_3dd754a4",
       "revId": "7ba73d583384bdfb8fb2509276853c674538dcd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63cd13e8_c9ec596f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2023-05-08T10:03:03Z",
+      "side": 1,
+      "message": "Covered in review https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4454878",
+      "parentUuid": "9be5e026_fc58068a",
+      "revId": "7ba73d583384bdfb8fb2509276853c674538dcd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

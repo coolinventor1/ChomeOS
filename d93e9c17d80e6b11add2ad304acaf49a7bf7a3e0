@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b2fd2b_f0754dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548612
+      },
+      "writtenOn": "2023-05-09T15:33:35Z",
+      "side": 1,
+      "message": "Series patches mentioned in the comments are cherrypicked in the current patch list\nRefer- https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4517560/1\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4517561/1",
+      "revId": "d93e9c17d80e6b11add2ad304acaf49a7bf7a3e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

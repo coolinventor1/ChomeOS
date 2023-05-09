@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a7bc67_087c82b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-05-09T02:59:43Z",
+      "side": 1,
+      "message": "Although I would love to pull down the whole chain, but this should be fine.",
+      "revId": "dd9b7f38871c10c8a50c49ee2a007501b254a59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

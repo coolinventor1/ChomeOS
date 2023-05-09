@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4669c3_c7b7484b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1454267
+      },
+      "writtenOn": "2023-05-09T18:04:25Z",
+      "side": 1,
+      "message": "Hi,\n\nI found this upstream patch fixes https://b.corp.google.com/issues/280068379 our octopus-kernelnext i915 regression. Please review at your convenience.",
+      "revId": "ea611e80b7240996d3166ed15382b867a7880898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

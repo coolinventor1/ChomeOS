@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bf11d6_be4197a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556272
+      },
+      "writtenOn": "2023-05-09T23:59:19Z",
+      "side": 1,
+      "message": "Hey Matthew \u0026 Brian, all CQ has passed now. I have verified on lazor/trogdor and the flag worked properly. Ch36 is active now and the foreground scan duration also improved. Could you please review this CL? Thanks!",
+      "revId": "003d3c7d46f9c3c783ea648ecacd4c30af0a405c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

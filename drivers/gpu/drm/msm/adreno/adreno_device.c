@@ -437,9 +437,12 @@ struct msm_gpu *adreno_load_gpu(struct drm_device *dev)
 	 * booting the gpu, go ahead and enable runpm:
 	 */
 	pm_runtime_enable(&pdev->dev);
+<<<<<<< HEAD   (e50c14 UPSTREAM: HID: Recognize "Digitizer" as a valid input applic)
 
 	/* Make sure pm runtime is active and reset any previous errors */
 	pm_runtime_set_active(&pdev->dev);
+=======
+>>>>>>> BRANCH (16cddd Linux 5.15.111-rc2)
 
 	ret = pm_runtime_get_sync(&pdev->dev);
 	if (ret < 0) {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "779da650_7239857e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-05-09T07:15:27Z",
+      "side": 1,
+      "message": "p3-\u003ep4:\n1. add CL:4512765\n2. squash CL:4505204 and CL:4505205 to CL:4374679",
+      "revId": "2da201b16a5096570cd2b8835cdb874278bd2faa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

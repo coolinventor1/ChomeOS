@@ -845,7 +845,7 @@ static void intel_dmc_runtime_pm_put(struct drm_i915_private *dev_priv)
 
 static void dmc_load_work_fn(struct work_struct *work)
 {
-	static const unsigned rootfs_timeout_ms = 60 * 1000;
+	static const unsigned rootfs_timeout_ms = 1 * 1000;
 	struct drm_i915_private *dev_priv;
 	struct intel_dmc *dmc;
 	const struct firmware *fw = NULL;

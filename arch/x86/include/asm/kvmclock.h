@@ -7,15 +7,6 @@
 
 extern struct clocksource kvm_clock;
 
-#ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING_GUEST
-u64 kvm_get_suspend_time(void);
-#else
-static inline u64 kvm_get_suspend_time(void)
-{
-	return 0;
-}
-#endif
-
 DECLARE_PER_CPU(struct pvclock_vsyscall_time_info *, hv_clock_per_cpu);
 
 static inline struct pvclock_vcpu_time_info *this_cpu_pvti(void)

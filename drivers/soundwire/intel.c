@@ -807,7 +807,11 @@ static int intel_hw_params(struct snd_pcm_substream *substream,
 	int ch, dir;
 	int ret;
 
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
 	dai_runtime = cdns->dai_runtime_array[dai->id];
+=======
+	dai_runtime = snd_soc_dai_get_dma_data(dai, substream);
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 	if (!dai_runtime)
 		return -EIO;
 
@@ -833,7 +837,10 @@ static int intel_hw_params(struct snd_pcm_substream *substream,
 	dai_runtime->paused = false;
 	dai_runtime->suspended = false;
 	dai_runtime->pdi = pdi;
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
 	dai_runtime->hw_params = params;
+=======
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 
 	/* Inform DSP about PDI stream number */
 	ret = intel_params_stream(sdw, substream->stream, dai, params,
@@ -878,7 +885,11 @@ static int intel_prepare(struct snd_pcm_substream *substream,
 	int ch, dir;
 	int ret = 0;
 
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
 	dai_runtime = cdns->dai_runtime_array[dai->id];
+=======
+	dai_runtime = snd_soc_dai_get_dma_data(dai, substream);
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 	if (!dai_runtime) {
 		dev_err(dai->dev, "failed to get dai runtime in %s\n",
 			__func__);
@@ -886,6 +897,14 @@ static int intel_prepare(struct snd_pcm_substream *substream,
 	}
 
 	if (dai_runtime->suspended) {
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
+=======
+		struct snd_soc_pcm_runtime *rtd = asoc_substream_to_rtd(substream);
+		struct snd_pcm_hw_params *hw_params;
+
+		hw_params = &rtd->dpcm[substream->stream].hw_params;
+
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 		dai_runtime->suspended = false;
 
 		/*
@@ -897,7 +916,11 @@ static int intel_prepare(struct snd_pcm_substream *substream,
 		 */
 
 		/* configure stream */
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
 		ch = params_channels(dai_runtime->hw_params);
+=======
+		ch = params_channels(hw_params);
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 		if (substream->stream == SNDRV_PCM_STREAM_CAPTURE)
 			dir = SDW_DATA_DIR_RX;
 		else
@@ -909,7 +932,11 @@ static int intel_prepare(struct snd_pcm_substream *substream,
 
 		/* Inform DSP about PDI stream number */
 		ret = intel_params_stream(sdw, substream->stream, dai,
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
 					  dai_runtime->hw_params,
+=======
+					  hw_params,
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 					  sdw->instance,
 					  dai_runtime->pdi->intel_alh_id);
 	}
@@ -925,7 +952,11 @@ intel_hw_free(struct snd_pcm_substream *substream, struct snd_soc_dai *dai)
 	struct sdw_cdns_dai_runtime *dai_runtime;
 	int ret;
 
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
 	dai_runtime = cdns->dai_runtime_array[dai->id];
+=======
+	dai_runtime = snd_soc_dai_get_dma_data(dai, substream);
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 	if (!dai_runtime)
 		return -EIO;
 
@@ -948,7 +979,10 @@ intel_hw_free(struct snd_pcm_substream *substream, struct snd_soc_dai *dai)
 		return ret;
 	}
 
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
 	dai_runtime->hw_params = NULL;
+=======
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 	dai_runtime->pdi = NULL;
 
 	return 0;
@@ -972,10 +1006,21 @@ static int intel_pcm_set_sdw_stream(struct snd_soc_dai *dai,
 static void *intel_get_sdw_stream(struct snd_soc_dai *dai,
 				  int direction)
 {
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
 	struct sdw_cdns *cdns = snd_soc_dai_get_drvdata(dai);
+=======
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 	struct sdw_cdns_dai_runtime *dai_runtime;
 
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
 	dai_runtime = cdns->dai_runtime_array[dai->id];
+=======
+	if (direction == SNDRV_PCM_STREAM_PLAYBACK)
+		dai_runtime = dai->playback_dma_data;
+	else
+		dai_runtime = dai->capture_dma_data;
+
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 	if (!dai_runtime)
 		return ERR_PTR(-EINVAL);
 
@@ -998,7 +1043,11 @@ static int intel_trigger(struct snd_pcm_substream *substream, int cmd, struct sn
 	if (res->ops && res->ops->trigger)
 		res->ops->trigger(dai, cmd, substream->stream);
 
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
 	dai_runtime = cdns->dai_runtime_array[dai->id];
+=======
+	dai_runtime = snd_soc_dai_get_dma_data(dai, substream);
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 	if (!dai_runtime) {
 		dev_err(dai->dev, "failed to get dai runtime in %s\n",
 			__func__);
@@ -1065,9 +1114,22 @@ static int intel_component_dais_suspend(struct snd_soc_component *component)
 		struct sdw_cdns *cdns = snd_soc_dai_get_drvdata(dai);
 		struct sdw_intel *sdw = cdns_to_intel(cdns);
 		struct sdw_cdns_dai_runtime *dai_runtime;
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
+=======
+		int stream;
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 		int ret;
 
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
 		dai_runtime = cdns->dai_runtime_array[dai->id];
+=======
+		dai_runtime = dai->playback_dma_data;
+		stream = SNDRV_PCM_STREAM_PLAYBACK;
+		if (!dai_runtime) {
+			dai_runtime = dai->capture_dma_data;
+			stream = SNDRV_PCM_STREAM_CAPTURE;
+		}
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 
 		if (!dai_runtime)
 			continue;

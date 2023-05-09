@@ -1511,9 +1511,17 @@
 				function = "qspi_data";
 			};
 
+<<<<<<< HEAD   (36e714 UPSTREAM: drm/i915: Check pipe source size when using skl+ s)
 			qspi_data1: qspi-data1-state {
 				pins = "gpio65";
 				function = "qspi_data";
+=======
+			qspi_data23: qspi-data23 {
+				pinmux-data {
+					pins = "gpio66", "gpio67";
+					function = "qspi_data";
+				};
+>>>>>>> BRANCH (2b7e1f Linux 6.1.28-rc2)
 			};
 
 			qspi_data23: qspi-data23-state {

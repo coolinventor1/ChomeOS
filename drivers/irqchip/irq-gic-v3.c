@@ -68,6 +68,12 @@ static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
 #define GIC_ESPI_NR	GICD_TYPER_ESPIS(gic_data.rdists.gicd_typer)
 
 /*
+ * Indicates that we've detected that we're on a Mediatek SoC with firmware
+ * that doesn't properly save/restore certain GICR registers.
+ */
+static bool mtk_gicr_save_quirk;
+
+/*
  * The behaviours of RPR and PMR registers differ depending on the value of
  * SCR_EL3.FIQ, and the behaviour of non-secure priority registers of the
  * distributor and redistributors depends on whether security is enabled in the
@@ -1661,6 +1667,9 @@ static void gic_enable_nmi_support(void)
 	if (!gic_prio_masking_enabled())
 		return;
 
+	if (mtk_gicr_save_quirk)
+		return;
+
 	ppi_nmi_refs = kcalloc(gic_data.ppi_nr, sizeof(*ppi_nmi_refs), GFP_KERNEL);
 	if (!ppi_nmi_refs)
 		return;
@@ -1715,6 +1724,44 @@ static void gic_enable_nmi_support(void)
 		gic_eoimode1_chip.flags |= IRQCHIP_SUPPORTS_NMI;
 	else
 		gic_chip.flags |= IRQCHIP_SUPPORTS_NMI;
+}
+
+static const struct of_device_id mtk_gicr_save_quirklist[] __initconst = {
+	{ .compatible = "mediatek,mt8173", },
+	{ .compatible = "mediatek,mt8183", },
+	{ .compatible = "mediatek,mt8186", },
+	{ .compatible = "mediatek,mt8192", },
+	{ .compatible = "mediatek,mt8195", },
+};
+
+/**
+ * detect_mtk_gicr_save_quirk() - Detect Mediatek firmware quirk w/ saving GICR
+ * @node: The OF node for the GIC.
+ *
+ * Detects whether the system is running Mediatek firmware that doesn't
+ * correctly save and restore several GICR registers when CPUs lose power, as
+ * they do in certain idle states.
+ *
+ * There is no Mediatek-specific GIC compatible we can key off of and, in fact,
+ * the bug isn't in the GIC hardware at all but in the firmware, which should
+ * be doing this work. The best we can do is key off the top-level SoC
+ * compatible for devices that are known to have affected firmware. We'll also
+ */
+static void __init detect_mtk_gicr_save_quirk(struct device_node *node)
+{
+	struct device_node *root_node;
+	const struct of_device_id *match;
+
+	root_node = of_find_node_by_path("/");
+	if (!root_node)
+		return;
+
+	match = of_match_node(mtk_gicr_save_quirklist, root_node);
+	if (match)
+		mtk_gicr_save_quirk =
+			!of_property_read_bool(node, "mediatek,gicr-save-quirk-fixed");
+
+	of_node_put(root_node);
 }
 
 static int __init gic_init_bases(void __iomem *dist_base,
@@ -1991,6 +2038,7 @@ static int __init gic_of_init(struct device_node *node, struct device_node *pare
 	if (of_property_read_u64(node, "redistributor-stride", &redist_stride))
 		redist_stride = 0;
 
+	detect_mtk_gicr_save_quirk(node);
 	gic_enable_of_quirks(node, gic_quirks, &gic_data);
 
 	err = gic_init_bases(dist_base, rdist_regs, nr_redist_regions,

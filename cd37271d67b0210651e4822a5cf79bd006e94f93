@@ -34,6 +34,24 @@
       "parentUuid": "dd4f46aa_3f5c6196",
       "revId": "cd37271d67b0210651e4822a5cf79bd006e94f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "227d6c59_06bee72e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-11T02:11:10Z",
+      "side": 1,
+      "message": "We didn\u0027t cherry-pick the series that added zsmalloc writeback functionality, hence the difference between patches.",
+      "parentUuid": "aa3ca8eb_89425f98",
+      "revId": "cd37271d67b0210651e4822a5cf79bd006e94f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1511,9 +1511,17 @@
 				function = "qspi_data";
 			};
 
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 			qspi_data1: qspi-data1-state {
 				pins = "gpio65";
 				function = "qspi_data";
+=======
+			qspi_data23: qspi-data23 {
+				pinmux-data {
+					pins = "gpio66", "gpio67";
+					function = "qspi_data";
+				};
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 			};
 
 			qspi_data23: qspi-data23-state {

@@ -17,6 +17,16 @@
 
 #include "acp63.h"
 
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
+=======
+struct acp63_dev_data {
+	void __iomem *acp63_base;
+	struct resource *res;
+	bool acp63_audio_mode;
+	struct platform_device *pdev[ACP6x_DEVS];
+};
+
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 static int acp63_power_on(void __iomem *acp_base)
 {
 	u32 val;
@@ -91,7 +101,10 @@ static int acp63_init(void __iomem *acp_base, struct device *dev)
 		dev_err(dev, "ACP reset failed\n");
 		return ret;
 	}
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	acp63_writel(0x03, acp_base + ACP_CLKMUX_SEL);
+=======
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 	acp63_enable_interrupts(acp_base);
 	return 0;
 }
@@ -106,7 +119,10 @@ static int acp63_deinit(void __iomem *acp_base, struct device *dev)
 		dev_err(dev, "ACP reset failed\n");
 		return ret;
 	}
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	acp63_writel(0, acp_base + ACP_CLKMUX_SEL);
+=======
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 	acp63_writel(0, acp_base + ACP_CONTROL);
 	return 0;
 }
@@ -124,8 +140,12 @@ static irqreturn_t acp63_irq_handler(int irq, void *dev_id)
 
 	val = acp63_readl(adata->acp63_base + ACP_EXTERNAL_INTR_STAT);
 	if (val & BIT(PDM_DMA_STAT)) {
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 		pdev_index = adata->pdm_dev_index;
 		ps_pdm_data = dev_get_drvdata(&adata->pdev[pdev_index]->dev);
+=======
+		ps_pdm_data = dev_get_drvdata(&adata->pdev[0]->dev);
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 		acp63_writel(BIT(PDM_DMA_STAT), adata->acp63_base + ACP_EXTERNAL_INTR_STAT);
 		if (ps_pdm_data->capture_stream)
 			snd_pcm_period_elapsed(ps_pdm_data->capture_stream);
@@ -134,6 +154,7 @@ static irqreturn_t acp63_irq_handler(int irq, void *dev_id)
 	return IRQ_NONE;
 }
 
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 static void get_acp63_device_config(u32 config, struct pci_dev *pci,
 				    struct acp63_dev_data *acp_data)
 {
@@ -244,10 +265,20 @@ de_init:
 	return ret;
 }
 
+=======
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 static int snd_acp63_probe(struct pci_dev *pci,
 			   const struct pci_device_id *pci_id)
 {
 	struct acp63_dev_data *adata;
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
+=======
+	struct platform_device_info pdevinfo[ACP6x_DEVS];
+	int index, ret;
+	int val = 0x00;
+	struct acpi_device *adev;
+	const union acpi_object *obj;
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 	u32 addr;
 	u32 irqflags;
 	int val;
@@ -288,10 +319,14 @@ static int snd_acp63_probe(struct pci_dev *pci,
 	}
 	pci_set_master(pci);
 	pci_set_drvdata(pci, adata);
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	mutex_init(&adata->acp_lock);
+=======
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 	ret = acp63_init(adata->acp63_base, &pci->dev);
 	if (ret)
 		goto release_regions;
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	ret = devm_request_irq(&pci->dev, pci->irq, acp63_irq_handler,
 			       irqflags, "ACP_PCI_IRQ", adata);
 	if (ret) {
@@ -304,6 +339,76 @@ static int snd_acp63_probe(struct pci_dev *pci,
 	if (ret < 0) {
 		dev_err(&pci->dev, "ACP platform devices creation failed\n");
 		goto de_init;
+=======
+	val = acp63_readl(adata->acp63_base + ACP_PIN_CONFIG);
+	switch (val) {
+	case ACP_CONFIG_0:
+	case ACP_CONFIG_1:
+	case ACP_CONFIG_2:
+	case ACP_CONFIG_3:
+	case ACP_CONFIG_9:
+	case ACP_CONFIG_15:
+		dev_info(&pci->dev, "Audio Mode %d\n", val);
+		break;
+	default:
+
+		/* Checking DMIC hardware*/
+		adev = acpi_find_child_device(ACPI_COMPANION(&pci->dev), 0x02, 0);
+
+		if (!adev)
+			break;
+
+		if (!acpi_dev_get_property(adev, "acp-audio-device-type",
+					   ACPI_TYPE_INTEGER, &obj) &&
+					   obj->integer.value == 2) {
+			adata->res = devm_kzalloc(&pci->dev, sizeof(struct resource), GFP_KERNEL);
+			if (!adata->res) {
+				ret = -ENOMEM;
+				goto de_init;
+			}
+
+			adata->res->name = "acp_iomem";
+			adata->res->flags = IORESOURCE_MEM;
+			adata->res->start = addr;
+			adata->res->end = addr + (ACP6x_REG_END - ACP6x_REG_START);
+			adata->acp63_audio_mode = ACP6x_PDM_MODE;
+
+			memset(&pdevinfo, 0, sizeof(pdevinfo));
+			pdevinfo[0].name = "acp_ps_pdm_dma";
+			pdevinfo[0].id = 0;
+			pdevinfo[0].parent = &pci->dev;
+			pdevinfo[0].num_res = 1;
+			pdevinfo[0].res = adata->res;
+
+			pdevinfo[1].name = "dmic-codec";
+			pdevinfo[1].id = 0;
+			pdevinfo[1].parent = &pci->dev;
+
+			pdevinfo[2].name = "acp_ps_mach";
+			pdevinfo[2].id = 0;
+			pdevinfo[2].parent = &pci->dev;
+
+			for (index = 0; index < ACP6x_DEVS; index++) {
+				adata->pdev[index] =
+					platform_device_register_full(&pdevinfo[index]);
+
+				if (IS_ERR(adata->pdev[index])) {
+					dev_err(&pci->dev,
+						"cannot register %s device\n",
+						 pdevinfo[index].name);
+					ret = PTR_ERR(adata->pdev[index]);
+					goto unregister_devs;
+				}
+				ret = devm_request_irq(&pci->dev, pci->irq, acp63_irq_handler,
+						       irqflags, "ACP_PCI_IRQ", adata);
+				if (ret) {
+					dev_err(&pci->dev, "ACP PCI IRQ request failed\n");
+					goto unregister_devs;
+				}
+			}
+		}
+		break;
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 	}
 	pm_runtime_set_autosuspend_delay(&pci->dev, ACP_SUSPEND_DELAY_MS);
 	pm_runtime_use_autosuspend(&pci->dev);
@@ -356,8 +461,15 @@ static void snd_acp63_remove(struct pci_dev *pci)
 	int ret, index;
 
 	adata = pci_get_drvdata(pci);
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	for (index = 0; index < adata->pdev_count; index++)
 		platform_device_unregister(adata->pdev[index]);
+=======
+	if (adata->acp63_audio_mode == ACP6x_PDM_MODE) {
+		for (index = 0; index < ACP6x_DEVS; index++)
+			platform_device_unregister(adata->pdev[index]);
+	}
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 	ret = acp63_deinit(adata->acp63_base, &pci->dev);
 	if (ret)
 		dev_err(&pci->dev, "ACP de-init failed\n");

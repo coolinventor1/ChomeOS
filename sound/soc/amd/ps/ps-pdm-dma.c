@@ -59,26 +59,50 @@ static void acp63_enable_pdm_clock(void __iomem *acp_base)
 	acp63_writel(pdm_ctrl, acp_base + ACP_WOV_MISC_CTRL);
 }
 
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 static void acp63_enable_pdm_interrupts(struct pdm_dev_data *adata)
+=======
+static void acp63_enable_pdm_interrupts(void __iomem *acp_base)
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 {
 	u32 ext_int_ctrl;
 
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	mutex_lock(adata->acp_lock);
 	ext_int_ctrl = acp63_readl(adata->acp63_base + ACP_EXTERNAL_INTR_CNTL);
+=======
+	ext_int_ctrl = acp63_readl(acp_base + ACP_EXTERNAL_INTR_CNTL);
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 	ext_int_ctrl |= PDM_DMA_INTR_MASK;
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	acp63_writel(ext_int_ctrl, adata->acp63_base + ACP_EXTERNAL_INTR_CNTL);
 	mutex_unlock(adata->acp_lock);
+=======
+	acp63_writel(ext_int_ctrl, acp_base + ACP_EXTERNAL_INTR_CNTL);
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 }
 
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 static void acp63_disable_pdm_interrupts(struct pdm_dev_data *adata)
+=======
+static void acp63_disable_pdm_interrupts(void __iomem *acp_base)
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 {
 	u32 ext_int_ctrl;
 
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	mutex_lock(adata->acp_lock);
 	ext_int_ctrl = acp63_readl(adata->acp63_base + ACP_EXTERNAL_INTR_CNTL);
+=======
+	ext_int_ctrl = acp63_readl(acp_base + ACP_EXTERNAL_INTR_CNTL);
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 	ext_int_ctrl &= ~PDM_DMA_INTR_MASK;
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	acp63_writel(ext_int_ctrl, adata->acp63_base + ACP_EXTERNAL_INTR_CNTL);
 	mutex_unlock(adata->acp_lock);
+=======
+	acp63_writel(ext_int_ctrl, acp_base + ACP_EXTERNAL_INTR_CNTL);
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 }
 
 static bool acp63_check_pdm_dma_status(void __iomem *acp_base)
@@ -200,7 +224,11 @@ static int acp63_pdm_dma_open(struct snd_soc_component *component,
 		return ret;
 	}
 
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	acp63_enable_pdm_interrupts(adata);
+=======
+	acp63_enable_pdm_interrupts(adata->acp63_base);
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 
 	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE)
 		adata->capture_stream = substream;
@@ -276,7 +304,11 @@ static int acp63_pdm_dma_close(struct snd_soc_component *component,
 	struct pdm_dev_data *adata = dev_get_drvdata(component->dev);
 	struct snd_pcm_runtime *runtime = substream->runtime;
 
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	acp63_disable_pdm_interrupts(adata);
+=======
+	acp63_disable_pdm_interrupts(adata->acp63_base);
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 	adata->capture_stream = NULL;
 	kfree(runtime->private_data);
 	return 0;
@@ -416,7 +448,11 @@ static int __maybe_unused acp63_pdm_resume(struct device *dev)
 		acp63_init_pdm_ring_buffer(PDM_MEM_WINDOW_START, buffer_len,
 					   period_bytes, adata->acp63_base);
 	}
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	acp63_enable_pdm_interrupts(adata);
+=======
+	acp63_enable_pdm_interrupts(adata->acp63_base);
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 	return 0;
 }
 
@@ -425,7 +461,11 @@ static int __maybe_unused acp63_pdm_suspend(struct device *dev)
 	struct pdm_dev_data *adata;
 
 	adata = dev_get_drvdata(dev);
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	acp63_disable_pdm_interrupts(adata);
+=======
+	acp63_disable_pdm_interrupts(adata->acp63_base);
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 	return 0;
 }
 
@@ -434,7 +474,11 @@ static int __maybe_unused acp63_pdm_runtime_resume(struct device *dev)
 	struct pdm_dev_data *adata;
 
 	adata = dev_get_drvdata(dev);
+<<<<<<< HEAD   (363bce FROMLIST: platform/x86: Add virtual PMC driver used for S2Id)
 	acp63_enable_pdm_interrupts(adata);
+=======
+	acp63_enable_pdm_interrupts(adata->acp63_base);
+>>>>>>> BRANCH (bf4ad6 Linux 6.1.28)
 	return 0;
 }
 

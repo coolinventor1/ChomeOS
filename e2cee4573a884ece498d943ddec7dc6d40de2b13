@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d1e5ce_91e20c26",
+        "filename": "drivers/irqchip/irq-gic-v3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2023-05-11T20:34:17Z",
+      "side": 1,
+      "message": "FWIW, if you don\u0027t want to hardcode these here, we could put that in the device tree as well. We could just put a `mediatek,gicr-save-quirk` property in `arm,gic-v3` node in the dtsi for these SoCs, and then the firmware that knows it is fixed can dynamically find and remove that on boot. Maybe a bit cleaner because then this code is contained to the DT node that belongs to it?",
+      "revId": "e2cee4573a884ece498d943ddec7dc6d40de2b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4f46aa_3f5c6196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-05-11T00:55:32Z",
+      "side": 1,
+      "message": "Same comment on the 6.1 patch, I don\u0027t understand why we changed from `\u003d\u003d` to `!\u003d`",
+      "revId": "cd37271d67b0210651e4822a5cf79bd006e94f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

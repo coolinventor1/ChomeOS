@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d12cf6_6a0bb061",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-05-12T08:00:57Z",
+      "side": 1,
+      "message": "Try again. \nRC2 passed dryrun, but the official release failed, the removed/added commits of the official release compared with RC2 are as below:\n- be647c8d55707 fs/ntfs3: Fix null-ptr-deref on inode-\u003ei_op in ntfs_lookup()\n+ 0a008c5098d8f sched: Fix DEBUG \u0026\u0026 !SCHEDSTATS warn\n+ 21c2a454486d5 netfilter: nf_tables: deactivate anonymous set from preparation phase",
+      "revId": "967401b66994a0a2183bc9d5cf40a53fd37d72da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

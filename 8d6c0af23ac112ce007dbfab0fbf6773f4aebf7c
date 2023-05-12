@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c1237c1_1f3df1e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-05-12T17:20:42Z",
+      "side": 1,
+      "message": "Fix in relation chain: https://chromium-review.googlesource.com/#/c/4524118",
+      "revId": "8d6c0af23ac112ce007dbfab0fbf6773f4aebf7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

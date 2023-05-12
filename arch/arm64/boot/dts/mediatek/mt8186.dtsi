@@ -2292,9 +2292,4 @@
 			};
 		};
 	};
-
-	socinfo {
-		nvmem-cells = <&socinfo_data1 &socinfo_data2>;
-		nvmem-cell-names = "socinfo-data1", "socinfo-data2";
-	};
 };

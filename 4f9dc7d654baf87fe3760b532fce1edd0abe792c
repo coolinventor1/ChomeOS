@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "655a17bf_1cbaaf8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2023-05-14T14:33:10Z",
+      "side": 1,
+      "message": "The CQ fail on kukui in bluetooth_AdapterSAHealth.sa_basic_test with \"Exception from client (RPC: bluetooth.start_bluetoothd)\". It is not clear to me if this is related to this patch or completely accidental.",
+      "revId": "4f9dc7d654baf87fe3760b532fce1edd0abe792c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

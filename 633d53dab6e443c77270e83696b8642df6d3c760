@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3870cb0f_b845c98d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-05-15T08:35:15Z",
+      "side": 1,
+      "message": "p5-\u003ep6: Add CL:4531773",
+      "revId": "633d53dab6e443c77270e83696b8642df6d3c760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

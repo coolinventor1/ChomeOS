@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3292db4d_d6a79a56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 73
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-05-15T05:56:58Z",
+      "side": 1,
+      "message": "1. rebase ToT onto 5d271868a7df UPSTREAM CHROMIUM: iwl7000: mvm: make \"pldr_sync\" mode effective\n2. backport clock related patches\ne0e3aca997f7 clk: mediatek: Use right match table, include mod_devicetable\n0d2f2cefba64 clk: mediatek: Add MT8188 adsp clock support\n1b5e5299dd35 clk: mediatek: Add MT8188 imp i2c wrapper clock support\nf42b9e9a43e3 clk: mediatek: Add MT8188 wpesys clock support\n4898e77f47e5 clk: mediatek: Add MT8188 vppsys1 clock support\neb48cccda095 clk: mediatek: Add MT8188 vppsys0 clock support\nbb87c1109ce2 clk: mediatek: Add MT8188 vencsys clock support\ncfa4609f9bbe clk: mediatek: Add MT8188 vdosys1 clock support\ne4aaa60eae16 clk: mediatek: Add MT8188 vdosys0 clock support\n72753163899d clk: mediatek: Add MT8188 vdecsys clock support\n3e26f30fe42d clk: mediatek: Add MT8188 mfgcfg clock support\n49c9abe1c892 clk: mediatek: Add MT8188 ipesys clock support\nb281039a7b49 clk: mediatek: Add MT8188 imgsys clock support\n87d06fa9d21e clk: mediatek: Add MT8188 ccusys clock support\n9b42835684a5 clk: mediatek: Add MT8188 camsys clock support\nfce4c7a22861 clk: mediatek: Add MT8188 infrastructure clock support\n643c06dc535b clk: mediatek: Add MT8188 peripheral clock support\n6c0d1dc233ee clk: mediatek: Add MT8188 topckgen clock support\n28b2bc99fa76 clk: mediatek: Add MT8188 apmixedsys clock support\n1086a5310f9c dt-bindings: clock: mediatek: Add new MT8188 clock",
+      "revId": "388c7df3b93790a776641462c04064fa192e9e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

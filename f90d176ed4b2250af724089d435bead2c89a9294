@@ -22,6 +22,30 @@
       },
       "revId": "f90d176ed4b2250af724089d435bead2c89a9294",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb76351_aa53004b",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-05-15T11:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d3846d1_520d6e0d",
+      "range": {
+        "startLine": 1088,
+        "startChar": 0,
+        "endLine": 1088,
+        "endChar": 12
+      },
+      "revId": "f90d176ed4b2250af724089d435bead2c89a9294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

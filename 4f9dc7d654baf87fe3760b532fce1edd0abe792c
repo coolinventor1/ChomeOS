@@ -34,6 +34,24 @@
       "parentUuid": "655a17bf_1cbaaf8f",
       "revId": "4f9dc7d654baf87fe3760b532fce1edd0abe792c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf9c3c7_12876474",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2023-05-15T07:11:34Z",
+      "side": 1,
+      "message": "Yeah I can\u0027t really think this CL affects Kukui, and the test is even for a host (not related to ARC).\n\nShould we chump and force submit the CL?",
+      "parentUuid": "b512579e_b6a0cc80",
+      "revId": "4f9dc7d654baf87fe3760b532fce1edd0abe792c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -991,7 +991,11 @@ int adreno_gpu_init(struct drm_device *drm, struct platform_device *pdev,
 
 	pm_runtime_set_autosuspend_delay(dev,
 		adreno_gpu->info->inactive_period);
+<<<<<<< HEAD   (160743 CHROMIUM: iwl7000: mvm: make "pldr_sync" mode effective)
 	pm_runtime_use_autosuspend(dev);
+=======
+	pm_runtime_use_autosuspend(&pdev->dev);
+>>>>>>> BRANCH (953456 Linux 5.4.243-rc1)
 
 	return msm_gpu_init(drm, pdev, &adreno_gpu->base, &funcs->base,
 			adreno_gpu->info->name, &adreno_gpu_config);
@@ -1007,6 +1011,11 @@ void adreno_gpu_cleanup(struct adreno_gpu *adreno_gpu)
 		release_firmware(adreno_gpu->fw[i]);
 
 	pm_runtime_disable(&priv->gpu_pdev->dev);
+<<<<<<< HEAD   (160743 CHROMIUM: iwl7000: mvm: make "pldr_sync" mode effective)
+=======
+
+	icc_put(gpu->icc_path);
+>>>>>>> BRANCH (953456 Linux 5.4.243-rc1)
 
 	msm_gpu_cleanup(&adreno_gpu->base);
 

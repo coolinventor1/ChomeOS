@@ -4155,7 +4155,7 @@
 		};
 
 		apu_mailbox: apu_mailbox@190e1000 {
-			compatible = "mediatek,mtk-apu-mailbox", "syscon";
+			compatible = "mediatek,mt8188-apu-mailbox", "syscon";
 			reg = <0 0x190e1000 0 0x1000>;
 			interrupts = <GIC_SPI 412 IRQ_TYPE_LEVEL_HIGH 0>;
 			#mbox-cells = <1>;

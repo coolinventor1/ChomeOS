@@ -1,0 +1,191 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+ * Copyright (c) 2023 MediaTek Inc.
+ */
+
+#ifndef MTK_APU_H
+#define MTK_APU_H
+#include <linux/platform_device.h>
+#include <linux/spinlock.h>
+#include <linux/mailbox_client.h>
+
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
+
+struct mtk_apu;
+
+struct mtk_apu_hw_ops {
+	int (*start)(struct mtk_apu *apu);
+	int (*stop)(struct mtk_apu *apu);
+	int (*mtk_apu_memmap_init)(struct mtk_apu *apu);
+
+	/* power related ops */
+	int (*power_on)(struct mtk_apu *apu);
+	int (*power_off)(struct mtk_apu *apu);
+
+	/* irq affinity tuning */
+	int (*irq_affin_init)(struct mtk_apu *apu);
+	int (*irq_affin_set)(struct mtk_apu *apu);
+	int (*irq_affin_unset)(struct mtk_apu *apu);
+};
+
+#define F_PRELOAD_FIRMWARE	BIT(0)
+#define F_AUTO_BOOT		BIT(1)
+#define F_BYPASS_IOMMU		BIT(2)
+#define F_SECURE_BOOT		BIT(3)
+#define F_SECURE_COREDUMP	BIT(4)
+#define F_DEBUG_LOG_ON		BIT(5)
+#define F_KERNALLOAD_IMAGE	BIT(6)
+
+#define F_MAP_IOVA		BIT(30)
+
+struct mtk_apu_plat_config {
+	uint64_t up_code_buf_sz;
+	uint64_t up_coredump_buf_sz;
+	uint64_t regdump_buf_sz;
+	uint64_t mdla_coredump_buf_sz;
+	uint64_t mvpu_coredump_buf_sz;
+	uint64_t mvpu_sec_coredump_buf_sz;
+};
+
+struct mtk_apu_platdata {
+	uint32_t flags;
+	struct mtk_apu_plat_config config;
+	struct mtk_apu_hw_ops ops;
+};
+
+struct apusys_secure_info_t {
+	unsigned int total_sz;
+	unsigned int up_code_buf_ofs;
+	unsigned int up_code_buf_sz;
+
+	unsigned int up_fw_ofs;
+	unsigned int up_fw_sz;
+	unsigned int up_xfile_ofs;
+	unsigned int up_xfile_sz;
+	unsigned int mdla_fw_boot_ofs;
+	unsigned int mdla_fw_boot_sz;
+	unsigned int mdla_fw_main_ofs;
+	unsigned int mdla_fw_main_sz;
+	unsigned int mdla_xfile_ofs;
+	unsigned int mdla_xfile_sz;
+	unsigned int mvpu_fw_ofs;
+	unsigned int mvpu_fw_sz;
+	unsigned int mvpu_xfile_ofs;
+	unsigned int mvpu_xfile_sz;
+	unsigned int mvpu_sec_fw_ofs;
+	unsigned int mvpu_sec_fw_sz;
+	unsigned int mvpu_sec_xfile_ofs;
+	unsigned int mvpu_sec_xfile_sz;
+
+	unsigned int up_coredump_ofs;
+	unsigned int up_coredump_sz;
+	unsigned int mdla_coredump_ofs;
+	unsigned int mdla_coredump_sz;
+	unsigned int mvpu_coredump_ofs;
+	unsigned int mvpu_coredump_sz;
+	unsigned int mvpu_sec_coredump_ofs;
+	unsigned int mvpu_sec_coredump_sz;
+};
+
+struct mtk_apu {
+	struct rproc *rproc;
+	struct platform_device *pdev;
+	struct device *dev;
+	void *md32_tcm;
+	void *apu_wdt;
+	void *apu_sec_mem_base;
+	int wdt_irq_number;
+	int mbox0_irq_number;
+	spinlock_t reg_lock;
+
+	struct apusys_secure_info_t *apusys_sec_info;
+	uint64_t apusys_sec_mem_start;
+	uint64_t apusys_sec_mem_size;
+
+	/* mailbox */
+	struct mbox_client cl;
+	struct mbox_chan *ch;
+
+	/* Buffer to place execution area */
+	void *code_buf;
+	dma_addr_t code_da;
+
+	/* Buffer to place config area */
+	struct config_v1 *conf_buf;
+	dma_addr_t conf_da;
+
+	/* to synchronize boot status of remote processor */
+	struct mtk_apu_run run;
+
+	/* to prevent multiple ipi_send run concurrently */
+	struct mutex send_lock;
+	spinlock_t usage_cnt_lock;
+	struct mtk_apu_ipi_desc ipi_desc[MTK_APU_IPI_MAX];
+	u32 ipi_id;
+	bool ipi_id_ack[MTK_APU_IPI_MAX]; /* per-ipi ack */
+	bool ipi_inbound_locked;
+	bool bypass_pwr_off_chk;
+	wait_queue_head_t ack_wq; /* for waiting for ipi ack */
+
+	/* ipi share buffer */
+	dma_addr_t recv_buf_da;
+	struct mtk_share_obj *recv_buf;
+	dma_addr_t send_buf_da;
+	struct mtk_share_obj *send_buf;
+	struct mtk_ipi_task ipi_task;
+
+	struct work_struct timesync_work;
+
+	struct rproc_subdev *rpmsg_subdev;
+
+	struct mtk_apu_platdata	*platdata;
+
+	/* power status */
+	bool boot_done;
+	bool top_genpd;
+
+	const struct firmware *fw;
+};
+
+#define TCM_SIZE (128UL * 1024UL)
+#define CODE_BUF_SIZE (1024UL * 1024UL)
+/* first 128kB is only for bootstrap */
+#define DRAM_DUMP_SIZE (CODE_BUF_SIZE - TCM_SIZE)
+#define CONFIG_SIZE (round_up(sizeof(struct config_v1), PAGE_SIZE))
+#define REG_SIZE (4UL * 151UL)
+#define TBUF_SIZE (4UL * 32UL)
+#define CACHE_DUMP_SIZE (37UL * 1024UL)
+#define DRAM_OFFSET (0x00000UL)
+#define DRAM_DUMP_OFFSET (TCM_SIZE)
+#define TCM_OFFSET (0x1d000000UL)
+#define CODE_BUF_DA (DRAM_OFFSET)
+#define MTK_APU_SEC_FW_IOVA (0x200000UL)
+
+int mtk_apu_mem_init(struct mtk_apu *apu);
+
+int mtk_apu_config_setup(struct mtk_apu *apu);
+void mtk_apu_config_remove(struct mtk_apu *apu);
+
+int mtk_apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu);
+int mtk_apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len, u32 wait_ms);
+
+int mtk_apu_procfs_init(struct platform_device *pdev);
+void mtk_apu_procfs_remove(struct platform_device *pdev);
+int mtk_apu_timesync_init(struct mtk_apu *apu);
+void mtk_apu_timesync_remove(struct mtk_apu *apu);
+int mtk_apu_debug_init(struct mtk_apu *apu);
+void mtk_apu_debug_remove(struct mtk_apu *apu);
+
+extern const struct mtk_apu_platdata mt8188_platdata;
+
+int reviser_set_init_info(struct mtk_apu *apu);
+int power_set_chip_info(struct mtk_apu *apu);
+
+int mtk_apu_deepidle_init(struct mtk_apu *apu);
+void mtk_apu_deepidle_exit(struct mtk_apu *apu);
+
+uint32_t mtk_apu_rv_smc_call(struct device *dev, uint32_t smc_id, uint32_t a2);
+
+#endif /* MTK_APU_H */

@@ -51,4 +51,11 @@ u32 libkc_query_num_ops(struct cam_query *q);
 	     (i)->offt < libkc_query_num_ops((q));			\
 	     (i)->offt++, (i)->base += sizeof(*e), (e) = (i)->base)
 
+u32 libkc_query_num_dmabufs(struct cam_query *q);
+
+#define for_each_query_dmabuf(q,i,e)					\
+	for ((i)->offt = 0, (e) = (i)->base;				\
+	     (i)->offt < libkc_query_num_dmabufs((q));			\
+	     (i)->offt++, (i)->base += sizeof(*e), (e) = (i)->base)
+
 #endif /* LIBKC_QUERY_H_ */

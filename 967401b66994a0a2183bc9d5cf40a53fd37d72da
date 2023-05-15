@@ -16,6 +16,23 @@
       "message": "Try again. \nRC2 passed dryrun, but the official release failed, the removed/added commits of the official release compared with RC2 are as below:\n- be647c8d55707 fs/ntfs3: Fix null-ptr-deref on inode-\u003ei_op in ntfs_lookup()\n+ 0a008c5098d8f sched: Fix DEBUG \u0026\u0026 !SCHEDSTATS warn\n+ 21c2a454486d5 netfilter: nf_tables: deactivate anonymous set from preparation phase",
       "revId": "967401b66994a0a2183bc9d5cf40a53fd37d72da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9494be_9f66bac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-05-15T08:35:27Z",
+      "side": 1,
+      "message": "After bisecting, \"2c62f4abd714b posix-cpu-timers: Implement the missing timer_wait_running callback\" in the stable release seems to be the culprit.",
+      "revId": "967401b66994a0a2183bc9d5cf40a53fd37d72da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

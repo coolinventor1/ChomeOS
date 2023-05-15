@@ -353,6 +353,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3d3f3b9_d0b32d94",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-15T03:31:52Z",
+      "side": 1,
+      "message": "All that we need to compare is pixelformat \u0026 num_planes \nSo only fill both of them",
+      "parentUuid": "39096d23_8e38dc81",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b582c3f_261e58ca",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
         "patchSetId": 43

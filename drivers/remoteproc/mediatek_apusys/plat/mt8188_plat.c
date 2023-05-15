@@ -1,0 +1,234 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2023 MediaTek Inc.
+ */
+
+#include <linux/delay.h>
+#include <linux/interrupt.h>
+#include <linux/pm_runtime.h>
+
+#include <linux/soc/mediatek/mtk_apu_secure.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+
+enum MTK_APU_SMC_REVISER_CTRL {
+	REVISER_CTRL_INIT = 0,
+	REVISER_CTRL_BACKUP,
+	REVISER_CTRL_RESTORE,
+};
+
+/* for IPI IRQ affinity tuning*/
+static struct cpumask perf_cpus, normal_cpus;
+
+static void mtk_apu_setup_reviser(struct mtk_apu *apu, int boundary, int ns, int domain)
+{
+	struct device *dev = apu->dev;
+
+	if (apu->platdata->flags & F_SECURE_BOOT)
+		mtk_apu_rv_smc_call(dev, MTK_APUSYS_KERNEL_OP_APUSYS_RV_SETUP_REVISER, 0);
+	else
+		dev_err(dev, "Not support non-secure boot\n");
+}
+
+static void mtk_apu_setup_devapc(struct mtk_apu *apu)
+{
+	int32_t ret;
+	struct device *dev = apu->dev;
+
+	ret = (int32_t)mtk_apu_rv_smc_call(dev, MTK_APUSYS_KERNEL_OP_DEVAPC_INIT_RCX, 0);
+
+	dev_info(dev, "%s: %d\n", __func__, ret);
+}
+
+static void mtk_apu_reset_mp(struct mtk_apu *apu)
+{
+	struct device *dev = apu->dev;
+
+	if (apu->platdata->flags & F_SECURE_BOOT)
+		mtk_apu_rv_smc_call(dev, MTK_APUSYS_KERNEL_OP_APUSYS_RV_RESET_MP, 0);
+	else
+		dev_err(dev, "Not support non-secure boot\n");
+}
+
+static void mtk_apu_setup_boot(struct mtk_apu *apu)
+{
+	struct device *dev = apu->dev;
+	int boot_from_tcm;
+
+	if (TCM_OFFSET == 0)
+		boot_from_tcm = 1;
+	else
+		boot_from_tcm = 0;
+
+	if (apu->platdata->flags & F_SECURE_BOOT)
+		mtk_apu_rv_smc_call(dev, MTK_APUSYS_KERNEL_OP_APUSYS_RV_SETUP_BOOT, 0);
+	else
+		dev_err(dev, "Not support non-secure boot\n");
+}
+
+static void mtk_apu_start_mp(struct mtk_apu *apu)
+{
+	struct device *dev = apu->dev;
+
+	if (apu->platdata->flags & F_SECURE_BOOT)
+		mtk_apu_rv_smc_call(dev, MTK_APUSYS_KERNEL_OP_APUSYS_RV_START_MP, 0);
+	else
+		dev_err(dev, "Not support non-secure boot\n");
+}
+
+static int mt8188_rproc_start(struct mtk_apu *apu)
+{
+	int ns = 1; /* Non Secure */
+	int domain = 0;
+	int boundary = (u32) upper_32_bits(apu->code_da);
+
+	mtk_apu_setup_devapc(apu);
+
+	mtk_apu_setup_reviser(apu, boundary, ns, domain);
+
+	mtk_apu_reset_mp(apu);
+
+	mtk_apu_setup_boot(apu);
+
+	mtk_apu_start_mp(apu);
+
+	return 0;
+}
+
+static int mt8188_rproc_stop(struct mtk_apu *apu)
+{
+	struct device *dev = apu->dev;
+
+	/* Hold runstall */
+	if (apu->platdata->flags & F_SECURE_BOOT)
+		mtk_apu_rv_smc_call(dev, MTK_APUSYS_KERNEL_OP_APUSYS_RV_STOP_MP, 0);
+	else
+		dev_err(dev, "Not support non-secure boot\n");
+
+	return 0;
+}
+
+static int mt8188_apu_power_on(struct mtk_apu *apu)
+{
+	struct device *dev = apu->dev;
+	int ret;
+
+	ret = pm_runtime_get_sync(dev);
+	if (ret < 0) {
+		dev_info(dev, "%s: call to get_sync(dev) failed, ret=%d\n", __func__, ret);
+		return ret;
+	}
+
+	return 0;
+}
+
+static int mt8188_apu_power_off(struct mtk_apu *apu)
+{
+	struct device *dev = apu->dev;
+	int ret, timeout;
+
+	ret = pm_runtime_put_sync(dev);
+	if (ret) {
+		dev_info(dev, "%s: call to put_sync(dev) failed, ret=%d\n", __func__, ret);
+		goto error_genpd;
+	}
+
+	/* polling APU TOP rpm state till suspended */
+	dev_info(dev, "start polling power off\n");
+	timeout = 500;
+	while (apu->top_genpd && timeout-- > 0)
+		msleep(20);
+
+	if (timeout <= 0) {
+		dev_info(dev, "%s: polling power off timeout!!\n", __func__);
+		mtk_apu_ipi_unlock(apu);
+		WARN_ON(0);
+		ret = -ETIMEDOUT;
+		goto error_genpd;
+	}
+
+	dev_info(dev, "polling power done\n");
+
+	return 0;
+
+error_genpd:
+	pm_runtime_get_sync(dev);
+
+	return ret;
+}
+
+static int mt8188_irq_affin_init(struct mtk_apu *apu)
+{
+	int i;
+
+	/* init perf_cpus mask 0x80, CPU7 only */
+	cpumask_clear(&perf_cpus);
+	cpumask_set_cpu(7, &perf_cpus);
+
+	/* init normal_cpus mask 0x0f, CPU0~CPU4 */
+	cpumask_clear(&normal_cpus);
+	for (i = 0; i < 4; i++)
+		cpumask_set_cpu(i, &normal_cpus);
+
+	irq_set_affinity_hint(apu->mbox0_irq_number, &normal_cpus);
+
+	return 0;
+}
+
+static int mt8188_irq_affin_set(struct mtk_apu *apu)
+{
+	irq_set_affinity_hint(apu->mbox0_irq_number, &perf_cpus);
+
+	return 0;
+}
+
+static int mt8188_irq_affin_unset(struct mtk_apu *apu)
+{
+	irq_set_affinity_hint(apu->mbox0_irq_number, &normal_cpus);
+
+	return 0;
+}
+
+static int mt8188_apu_memmap_init(struct mtk_apu *apu)
+{
+	struct platform_device *pdev = apu->pdev;
+	struct device *dev = apu->dev;
+	struct resource *res;
+
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "apu_wdt");
+	if (res == NULL) {
+		dev_info(dev, "%s: apu_wdt get resource fail\n", __func__);
+		return -ENODEV;
+	}
+	apu->apu_wdt = devm_ioremap_resource(dev, res);
+	if (IS_ERR((void const *)apu->apu_wdt)) {
+		dev_info(dev, "%s: apu_wdt remap base fail\n", __func__);
+		return -ENOMEM;
+	}
+
+	apu->md32_tcm = NULL;
+
+	return 0;
+}
+
+const struct mtk_apu_platdata mt8188_platdata = {
+	.flags	= F_PRELOAD_FIRMWARE | F_AUTO_BOOT | F_KERNALLOAD_IMAGE |
+			  F_MAP_IOVA | F_SECURE_BOOT,
+	.config = {
+		.up_code_buf_sz = 0x100000,
+		.up_coredump_buf_sz = 0x180000,
+		.regdump_buf_sz	= 0x10000,
+		.mdla_coredump_buf_sz = 0x0,
+		.mvpu_coredump_buf_sz = 0x0,
+		.mvpu_sec_coredump_buf_sz = 0x0,
+	},
+	.ops	= {
+		.start	= mt8188_rproc_start,
+		.stop	= mt8188_rproc_stop,
+		.mtk_apu_memmap_init = mt8188_apu_memmap_init,
+		.power_on = mt8188_apu_power_on,
+		.power_off = mt8188_apu_power_off,
+		.irq_affin_init = mt8188_irq_affin_init,
+		.irq_affin_set = mt8188_irq_affin_set,
+		.irq_affin_unset = mt8188_irq_affin_unset,
+	},
+};

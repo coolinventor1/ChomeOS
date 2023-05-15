@@ -76,7 +76,7 @@ static const struct v4l2_pix_format_mplane mtk_aie_img_fmts[] = {
 };
 
 #if MMQOS_EN
-static struct mtk_aie_qos_path aie_qos_path[AIE_QOS_MAX] = {
+static const struct mtk_aie_qos_path aie_qos_path[AIE_QOS_MAX] = {
 	{NULL, "l12_fdvt_rda", 0},
 	{NULL, "l12_fdvt_rdb", 0},
 	{NULL, "l12_fdvt_wra", 0},
@@ -995,10 +995,6 @@ static const struct v4l2_file_operations fd_video_fops = {
 	.poll = v4l2_m2m_fop_poll,
 	.unlocked_ioctl = video_ioctl2,
 	.mmap = v4l2_m2m_fop_mmap,
-#ifdef CONFIG_COMPAT
-	.compat_ioctl32 = v4l2_compat_ioctl32,
-#endif
-
 };
 
 static void mtk_aie_fill_user_param(struct mtk_aie_dev *fd,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f67cc07_38290ce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-15T17:08:18Z",
+      "side": 1,
+      "message": "I\u0027m really confused why this was needed, is not upstream and had to be submitted so quickly given we\u0027ve been using this driver for a year.\n\nIs this part of some bigger work? There should be a BUG\u003d if that\u0027s the case.\nCR-1",
+      "revId": "5e3e29788830569bf8ac81583c1906e65c851f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

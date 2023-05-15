@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Copyright (c) 2023 MediaTek Inc.
+ */
+
+#include <linux/dma-mapping.h>
+
+#include <linux/remoteproc/mtk_apu.h>
+#include "mtk_apu_rproc.h"
+
+int mtk_apu_mem_init(struct mtk_apu *apu)
+{
+	struct device *dev = apu->dev;
+	int ret;
+
+	if (!apu->platdata->flags.bypass_iommu) {
+		ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34));
+		if (ret) {
+			dev_info(dev, "%s: dma_set_mask_and_coherent fail(%d)\n", __func__, ret);
+			return -ENOMEM;
+		}
+	}
+
+	return 0;
+}

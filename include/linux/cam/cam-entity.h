@@ -10,6 +10,7 @@
 
 #include <linux/cam/cam-device.h>
 #include <linux/cam/cam-namespace.h>
+#include <linux/dma-buf.h>
 #include <linux/workqueue.h>
 
 struct cam_obj_entity;
@@ -71,6 +72,17 @@ struct cam_entity_ops {
 	 * instance_destroy(): callback to destroy entity instance
 	 */
 	void (*instance_destroy)(void *, void *);
+	/**
+	 * dmabuf_add(): callback to create device-specifc DMA-buffer mapping
+	 *
+	 * Return: pointer to buffer mapping or NULL
+	 */
+	void *(*dmabuf_add)(void *, struct dma_buf *dma_buf);
+	/**
+	 * dmabuf_remove(): callback to destroy device-specific DMA-buffer
+	 * mapping
+	 */
+	void (*dmabuf_remove)(void *, void *, struct dma_buf *);
 };
 
 /**

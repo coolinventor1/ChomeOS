@@ -16,6 +16,24 @@
       "message": "I\u0027m really confused why this was needed, is not upstream and had to be submitted so quickly given we\u0027ve been using this driver for a year.\n\nIs this part of some bigger work? There should be a BUG\u003d if that\u0027s the case.\nCR-1",
       "revId": "5e3e29788830569bf8ac81583c1906e65c851f45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a120ad64_e17c5ebe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529382
+      },
+      "writtenOn": "2023-05-16T11:50:39Z",
+      "side": 1,
+      "message": "It\u0027s a clear bug in the existing code - the kernel might end up reading nonexistent entries. It probably hasn\u0027t caused problems because there happened to be a zero byte after that, but I\u0027d rather fix such things.",
+      "parentUuid": "7f67cc07_38290ce9",
+      "revId": "5e3e29788830569bf8ac81583c1906e65c851f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

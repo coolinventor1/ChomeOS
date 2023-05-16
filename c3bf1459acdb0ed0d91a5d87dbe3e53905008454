@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8652129_d95bf6cd",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-05-16T07:13:51Z",
+      "side": 1,
+      "message": "static ssize_t set_debuglv(struct file *flip,\n\t\t\t   const char __user *buffer,\n\t\t\t   size_t count, loff_t *f_pos)",
+      "range": {
+        "startLine": 710,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 37
+      },
+      "revId": "c3bf1459acdb0ed0d91a5d87dbe3e53905008454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f762922_f0fea3a2",
         "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
         "patchSetId": 2
@@ -36,6 +59,29 @@
         "startChar": 1,
         "endLine": 718,
         "endChar": 4
+      },
+      "revId": "c3bf1459acdb0ed0d91a5d87dbe3e53905008454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64fc1c9_78a343a2",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-05-16T07:13:51Z",
+      "side": 1,
+      "message": ") {",
+      "range": {
+        "startLine": 718,
+        "startChar": 25,
+        "endLine": 718,
+        "endChar": 27
       },
       "revId": "c3bf1459acdb0ed0d91a5d87dbe3e53905008454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec46c60_76c1fbad",
+        "filename": "drivers/gpu/drm/mediatek/Makefile",
+        "patchSetId": 24
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-16T04:36:10Z",
+      "side": 1,
+      "message": "In sorted order.",
+      "revId": "d99dfb545b62137f6e6a8e8f5dd1b7ac2984b0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "238403a6_611944fa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_padding.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-16T04:36:10Z",
+      "side": 1,
+      "message": "maybe use the `devm_` version so you don\u0027t need to handle `pm_runtime_disable()`.",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "d99dfb545b62137f6e6a8e8f5dd1b7ac2984b0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d08e82f_0d640554",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-16T04:36:10Z",
+      "side": 1,
+      "message": "in sorted order",
+      "revId": "d99dfb545b62137f6e6a8e8f5dd1b7ac2984b0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

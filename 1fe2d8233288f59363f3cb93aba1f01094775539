@@ -388,6 +388,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5dedf55_21d00077",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-16T12:13:21Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "0b582c3f_261e58ca",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5270bf02_95ce8419",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
         "patchSetId": 43
@@ -399,6 +417,24 @@
       "writtenOn": "2022-05-10T15:33:31Z",
       "side": 1,
       "message": "why not const?\n\nAlso, maybe you only want a list of strings, not struct mtk_aie_qos_path",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c6e27a_3c5dae3f",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-16T12:13:21Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "5270bf02_95ce8419",
       "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -422,6 +458,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7563b8dd_76be8322",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-16T12:13:21Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "7c4cc17c_edea2811",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6124551b_159e0f82",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
         "patchSetId": 43
@@ -439,6 +493,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1a51a48_c62dfb39",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-16T12:13:21Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "6124551b_159e0f82",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c95a0f2e_292b4c80",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
         "patchSetId": 43
@@ -450,6 +522,24 @@
       "writtenOn": "2022-05-10T15:33:31Z",
       "side": 1,
       "message": "Isnt the structure kzalloec?",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5f296e_e247d710",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-16T12:13:21Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "c95a0f2e_292b4c80",
       "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -524,6 +614,24 @@
       "writtenOn": "2022-05-10T15:33:31Z",
       "side": 1,
       "message": "I wont review the rest of \n\n#if MMDVFS\n\ncode, as it will be removed.\n;)",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b1c1d4_1e18ea56",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-16T12:13:21Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "c99a066e_417e23da",
       "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -990,6 +1098,24 @@
       "writtenOn": "2022-05-10T15:33:31Z",
       "side": 1,
       "message": "Please remove LARB_INIT code",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ccff2e_c0c99bbc",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-16T12:13:21Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "c75bdce9_ed6e6d6f",
       "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

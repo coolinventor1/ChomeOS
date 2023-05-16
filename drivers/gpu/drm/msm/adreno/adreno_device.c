@@ -306,9 +306,12 @@ struct msm_gpu *adreno_load_gpu(struct drm_device *dev)
 	 * booting the gpu, go ahead and enable runpm:
 	 */
 	pm_runtime_enable(&pdev->dev);
+<<<<<<< HEAD   (160743 CHROMIUM: iwl7000: mvm: make "pldr_sync" mode effective)
 
 	/* Make sure pm runtime is active and reset any previous errors */
 	pm_runtime_set_active(&pdev->dev);
+=======
+>>>>>>> BRANCH (b6ac0a Linux 5.4.243-rc1)
 
 	ret = pm_runtime_get_sync(&pdev->dev);
 	if (ret < 0) {

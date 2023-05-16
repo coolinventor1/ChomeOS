@@ -750,8 +750,13 @@ static int mv_xor_v2_probe(struct platform_device *pdev)
 	}
 
 	xor_dev->clk = devm_clk_get(&pdev->dev, NULL);
+<<<<<<< HEAD   (160743 CHROMIUM: iwl7000: mvm: make "pldr_sync" mode effective)
 	if (PTR_ERR(xor_dev->clk) == -EPROBE_DEFER) {
 		ret = EPROBE_DEFER;
+=======
+	if (IS_ERR(xor_dev->clk) && PTR_ERR(xor_dev->clk) == -EPROBE_DEFER) {
+		ret = -EPROBE_DEFER;
+>>>>>>> BRANCH (b6ac0a Linux 5.4.243-rc1)
 		goto disable_reg_clk;
 	}
 	if (!IS_ERR(xor_dev->clk)) {

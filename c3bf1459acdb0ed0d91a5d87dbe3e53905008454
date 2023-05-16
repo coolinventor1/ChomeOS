@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da47e207_17653ea9",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-05-16T07:14:46Z",
+      "side": 1,
+      "message": "align to (",
+      "parentUuid": "b8652129_d95bf6cd",
+      "range": {
+        "startLine": 710,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 37
+      },
+      "revId": "c3bf1459acdb0ed0d91a5d87dbe3e53905008454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f762922_f0fea3a2",
         "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
         "patchSetId": 2

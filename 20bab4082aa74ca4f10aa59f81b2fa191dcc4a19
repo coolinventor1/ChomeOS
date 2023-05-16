@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fe9be3_65f61af6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_merge.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-16T04:22:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this mode change is for, will this affect the other existing MTK devices?",
+      "revId": "20bab4082aa74ca4f10aa59f81b2fa191dcc4a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b2e08d_4f7c2caa",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-16T04:22:40Z",
+      "side": 1,
+      "message": "A nit while you\u0027re at it, which is just a soft suggestion and optional:\n\nMaybe consider sending a follow-up series to refactor and align the style of all MTK DRM compatible tables, because from this patch I can already see a few variants:\n```\n{\n  .compatible \u003d \"...\",\n  .data \u003d ...,\n},\n```\n\n```\n{ .compatible \u003d \"...\",\n  .data \u003d ..., },\n```\n\n```\n{ .compatible \u003d \"...\",\n  .data \u003d ...},   // No comma or space before the ending brace\n```\n\n\n```\n{ .compatible \u003d \"...\",\n  .data \u003d ... },   // No comma before the ending brace\n```\n\nHowever that\u0027s all about visual consistency and it\u0027s totally up to you to fix them or not.",
+      "revId": "20bab4082aa74ca4f10aa59f81b2fa191dcc4a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

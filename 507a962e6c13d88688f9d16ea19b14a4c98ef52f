@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4460c972_5246e805",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/cam_ife_hw_mgr.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 3087,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-16T07:44:03Z",
+      "side": 1,
+      "message": "What happens to this counter on all the error handling paths in this function? Should it be decremented back?",
+      "range": {
+        "startLine": 3087,
+        "startChar": 0,
+        "endLine": 3087,
+        "endChar": 56
+      },
+      "revId": "507a962e6c13d88688f9d16ea19b14a4c98ef52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "987e2b91_2aad98dd",
+        "filename": "drivers/media/platform/camx/cam_isp/isp_hw_mgr/cam_ife_hw_mgr.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 4943,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-05-16T07:44:03Z",
+      "side": 1,
+      "message": "Put task if enqueue fails and kfree() recovery_data?",
+      "range": {
+        "startLine": 4940,
+        "startChar": 0,
+        "endLine": 4943,
+        "endChar": 0
+      },
+      "revId": "507a962e6c13d88688f9d16ea19b14a4c98ef52f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

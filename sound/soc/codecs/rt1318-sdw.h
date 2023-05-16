@@ -94,4 +94,11 @@ struct rt1318_sdw_priv {
 	bool first_hw_init;
 };
 
+<<<<<<< HEAD   (b5b014 UPSTREAM: Revert "drm/msm: Fix failure paths in msm_drm_init)
+=======
+struct sdw_stream_data {
+	struct sdw_stream_runtime *sdw_stream;
+};
+
+>>>>>>> BRANCH (b82733 Linux 6.1.29-rc1)
 #endif /* __RT1318_SDW_H__ */

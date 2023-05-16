@@ -887,6 +887,10 @@ static const struct dc_plane_cap plane_cap = {
 static const struct dc_debug_options debug_defaults_drv = {
 	.disable_z10 = false,
 	.enable_z9_disable_interface = true,
+<<<<<<< HEAD   (b5b014 UPSTREAM: Revert "drm/msm: Fix failure paths in msm_drm_init)
+=======
+	.minimum_z8_residency_time = 2000,
+>>>>>>> BRANCH (b82733 Linux 6.1.29-rc1)
 	.psr_skip_crtc_disable = true,
 	.disable_dmcu = true,
 	.force_abm_enable = false,

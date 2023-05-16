@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23722ee_ed296ee9",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_debug.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-05-16T07:38:49Z",
+      "side": 1,
+      "message": "if (",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "8e0cbbf0a414e19fc218df72887677b004984827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ded7c99_e4df1437",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_debug.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-05-16T07:38:49Z",
+      "side": 1,
+      "message": "return -EPROBE_DEFER？",
+      "revId": "8e0cbbf0a414e19fc218df72887677b004984827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

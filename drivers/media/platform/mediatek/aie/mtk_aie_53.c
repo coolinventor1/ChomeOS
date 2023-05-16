@@ -18,6 +18,7 @@
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
+#include <linux/version.h>
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-event.h>
 #include <media/v4l2-ioctl.h>
@@ -30,6 +31,11 @@
 
 #include "mtk_aie.h"
 
+#if LINUX_VERSION_CODE <= KERNEL_VERSION(5,7,0)
+#define VFL_TYPE_VIDEO VFL_TYPE_GRABBER
+#endif
+
+#ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
 #define AIE_QOS_MAX 4
 #define AIE_QOS_RA_IDX 0
 #define AIE_QOS_RB_IDX 1
@@ -37,6 +43,7 @@
 #define AIE_QOS_WB_IDX 3
 #define AIE_READ_AVG_BW 213
 #define AIE_WRITE_AVG_BW 145
+#endif
 
 #define V4L2_CID_MTK_AIE_INIT (V4L2_CID_USER_MTK_FD_BASE + 1)
 #define V4L2_CID_MTK_AIE_PARAM (V4L2_CID_USER_MTK_FD_BASE + 2)
@@ -75,7 +82,7 @@ static const struct v4l2_pix_format_mplane mtk_aie_img_fmts[] = {
 	},
 };
 
-#if MMQOS_EN
+#ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
 static const struct mtk_aie_qos_path aie_qos_path[AIE_QOS_MAX] = {
 	{NULL, "l12_fdvt_rda", 0},
 	{NULL, "l12_fdvt_rdb", 0},
@@ -100,50 +107,56 @@ static inline struct mtk_aie_ctx *fh_to_ctx(struct v4l2_fh *fh)
 	return container_of(fh, struct mtk_aie_ctx, fh);
 }
 
-static void mtk_aie_mmdvfs_init(struct mtk_aie_dev *fd)
+#ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
+static int mtk_aie_mmdvfs_init(struct mtk_aie_dev *fd)
 {
-#if MMDVFS_EN
-	struct mtk_aie_dvfs *dvfs_info = &fd->dvfs_info;
 	u64 freq = 0;
-	int ret = 0, opp_num = 0, opp_idx = 0, idx = 0, volt;
-	struct device_node *np, *child_np = NULL;
+	int ret = -ENOMEM;
+	int opp_num = 0, opp_idx = 0, idx = 0, volt = 0;
+	struct device_node *np = NULL, *child_np = NULL;
 	struct of_phandle_iterator it;
 
-	memset((void *)dvfs_info, 0x0, sizeof(struct mtk_aie_dvfs));
-	dvfs_info->dev = fd->dev;
-	ret = dev_pm_opp_of_add_table(dvfs_info->dev);
+    fd->dvfs_info = kzalloc(sizeof(struct mtk_aie_dvfs),GFP_KERNEL);
+	if(!fd->dvfs_info)
+		return ret;
+
+	fd->dvfs_info->dev = fd->dev;
+	ret = dev_pm_opp_of_add_table(fd->dvfs_info->dev);
 	if (ret < 0) {
-		dev_info(dvfs_info->dev, "fail to init opp table: %d\n", ret);
-		return;
-	}
-	dvfs_info->reg = devm_regulator_get(dvfs_info->dev, "dvfsrc-vcore");
-	if (IS_ERR(dvfs_info->reg)) {
-		dev_info(dvfs_info->dev, "can't get dvfsrc-vcore\n");
-		return;
+		dev_info(fd->dvfs_info->dev, "fail to init opp table: %d\n", ret);
+		return ret;
 	}
 
-	opp_num = regulator_count_voltages(dvfs_info->reg);
+	fd->dvfs_info->reg = devm_regulator_get(fd->dvfs_info->dev, "dvfsrc-vcore");
+	if (IS_ERR(fd->dvfs_info->reg)) {
+		dev_info(fd->dvfs_info->dev, "can't get dvfsrc-vcore\n");
+		ret = PTR_ERR(fd->dvfs_info->reg);
+		fd->dvfs_info->reg = NULL;
+		return ret;
+	}
+
+	opp_num = regulator_count_voltages(fd->dvfs_info->reg);
 	of_for_each_phandle(
-		&it, ret, dvfs_info->dev->of_node, "operating-points-v2", NULL, 0) {
+		&it, ret, fd->dvfs_info->dev->of_node, "operating-points-v2", NULL, 0) {
 		np = of_node_get(it.node);
 		if (!np) {
-			dev_info(dvfs_info->dev, "of_node_get fail\n");
-			return;
+			dev_info(fd->dvfs_info->dev, "of_node_get fail\n");
+			return ret;
 		}
 
 		do {
 			child_np = of_get_next_available_child(np, child_np);
 			if (child_np) {
 				of_property_read_u64(child_np, "opp-hz", &freq);
-				dvfs_info->clklv[opp_idx][idx] = freq;
+				fd->dvfs_info->clklv[opp_idx][idx] = freq;
 				of_property_read_u32(child_np, "opp-microvolt", &volt);
-				dvfs_info->voltlv[opp_idx][idx] = volt;
+				fd->dvfs_info->voltlv[opp_idx][idx] = volt;
 				idx++;
 			}
 		} while (child_np);
-		dvfs_info->clklv_num[opp_idx] = idx;
-		dvfs_info->clklv_target[opp_idx] = dvfs_info->clklv[opp_idx][0];
-		dvfs_info->clklv_idx[opp_idx] = 0;
+		fd->dvfs_info->clklv_num[opp_idx] = idx;
+		fd->dvfs_info->clklv_target[opp_idx] = fd->dvfs_info->clklv[opp_idx][0];
+		fd->dvfs_info->clklv_idx[opp_idx] = 0;
 		idx = 0;
 		opp_idx++;
 		of_node_put(np);
@@ -151,103 +164,101 @@ static void mtk_aie_mmdvfs_init(struct mtk_aie_dev *fd)
 
 	opp_num = opp_idx;
 	for (opp_idx = 0; opp_idx < opp_num; opp_idx++) {
-		for (idx = 0; idx < dvfs_info->clklv_num[opp_idx]; idx++) {
-			dev_dbg(dvfs_info->dev, "[%s] opp=%d, idx=%d, clk=%d volt=%d\n",
-				__func__, opp_idx, idx, dvfs_info->clklv[opp_idx][idx],
-				dvfs_info->voltlv[opp_idx][idx]);
+		for (idx = 0; idx < fd->dvfs_info->clklv_num[opp_idx]; idx++) {
+			dev_dbg(fd->dvfs_info->dev, "[%s] opp=%d, idx=%d, clk=%d volt=%d\n",
+				__func__, opp_idx, idx, fd->dvfs_info->clklv[opp_idx][idx],
+				fd->dvfs_info->voltlv[opp_idx][idx]);
 		}
 	}
-	dvfs_info->cur_volt = 0;
-#endif
+	fd->dvfs_info->cur_volt = 0;
+	
+	return 0;
 }
 
 static void mtk_aie_mmdvfs_uninit(struct mtk_aie_dev *fd)
 {
-#if MMDVFS_EN
-	struct mtk_aie_dvfs *dvfs_info = &fd->dvfs_info;
-	int volt = 0, ret = 0;
+	int volt = 0;
 
-	dev_dbg(dvfs_info->dev, "[%s]\n", __func__);
+    if(fd->dvfs_info) {
+		dev_dbg(fd->dvfs_info->dev, "[%s]\n", __func__);
 
-	dvfs_info->cur_volt = volt;
+		fd->dvfs_info->cur_volt = volt;
 
-	ret = regulator_set_voltage(dvfs_info->reg, volt, INT_MAX);
-#endif
+		regulator_set_voltage(fd->dvfs_info->reg, volt, INT_MAX);
+	
+		kfree(fd->dvfs_info);
+	}
 }
 
 static void mtk_aie_mmdvfs_set(struct mtk_aie_dev *fd,
 				bool isSet, unsigned int level)
 {
-#if MMDVFS_EN
-	struct mtk_aie_dvfs *dvfs_info = &fd->dvfs_info;
-	int volt = 0, ret = 0, idx = 0, opp_idx = 0;
+	int volt = 0, idx = 0, opp_idx = 0;
 
 	if (isSet) {
-		if (level < dvfs_info->clklv_num[opp_idx])
+		if (level < fd->dvfs_info->clklv_num[opp_idx])
 			idx = level;
 	}
-	volt = dvfs_info->voltlv[opp_idx][idx];
+	volt = fd->dvfs_info->voltlv[opp_idx][idx];
 
-	if (dvfs_info->cur_volt != volt) {
-		dev_dbg(dvfs_info->dev, "[%s] volt change opp=%d, idx=%d, clk=%d volt=%d\n",
-			__func__, opp_idx, idx, dvfs_info->clklv[opp_idx][idx],
-			dvfs_info->voltlv[opp_idx][idx]);
-		ret = regulator_set_voltage(dvfs_info->reg, volt, INT_MAX);
-		dvfs_info->cur_volt = volt;
+	if (fd->dvfs_info->cur_volt != volt) {
+		dev_dbg(fd->dvfs_info->dev, "[%s] volt change opp=%d, idx=%d, clk=%d volt=%d\n",
+			__func__, opp_idx, idx, fd->dvfs_info->clklv[opp_idx][idx],
+			fd->dvfs_info->voltlv[opp_idx][idx]);
+		regulator_set_voltage(fd->dvfs_info->reg, volt, INT_MAX);
+		fd->dvfs_info->cur_volt = volt;
 	}
-#endif
 }
 
-static void mtk_aie_mmqos_init(struct mtk_aie_dev *fd)
+static int mtk_aie_mmqos_init(struct mtk_aie_dev *fd)
 {
-#if MMQOS_EN
-	struct mtk_aie_qos *qos_info = &fd->qos_info;
-	//struct icc_path *path;
 	int idx = 0;
+	int ret = -ENOMEM;
 
-	memset((void *)qos_info, 0x0, sizeof(struct mtk_aie_qos));
-	qos_info->dev = fd->dev;
-	qos_info->qos_path = aie_qos_path;
+    fd->qos_info = kzalloc(sizeof(struct mtk_aie_qos),GFP_KERNEL);
+	if(!fd->qos_info)
+		return ret;
+
+	fd->qos_info->dev = fd->dev;
+	fd->qos_info->qos_path = (struct mtk_aie_qos_path*)aie_qos_path;
 
 	for (idx = 0; idx < AIE_QOS_MAX; idx++) {
-		qos_info->qos_path[idx].path =
-			of_mtk_icc_get(qos_info->dev, qos_info->qos_path[idx].dts_name);
-		qos_info->qos_path[idx].bw = 0;
-		dev_dbg(qos_info->dev, "[%s] idx=%d, path=%p, name=%s, bw=%llu\n",
+		fd->qos_info->qos_path[idx].path =
+			of_mtk_icc_get(fd->qos_info->dev, fd->qos_info->qos_path[idx].dts_name);
+		fd->qos_info->qos_path[idx].bw = 0;
+		dev_dbg(fd->qos_info->dev, "[%s] idx=%d, path=%p, name=%s, bw=%llu\n",
 			__func__, idx,
-			qos_info->qos_path[idx].path,
-			qos_info->qos_path[idx].dts_name,
-			qos_info->qos_path[idx].bw);
+			fd->qos_info->qos_path[idx].path,
+			fd->qos_info->qos_path[idx].dts_name,
+			fd->qos_info->qos_path[idx].bw);
 	}
-#endif
+	return 0;
 }
 
 static void mtk_aie_mmqos_uninit(struct mtk_aie_dev *fd)
 {
-#if MMQOS_EN
-	struct mtk_aie_qos *qos_info = &fd->qos_info;
 	int idx = 0;
 
-	for (idx = 0; idx < AIE_QOS_MAX; idx++) {
-		if (qos_info->qos_path[idx].path == NULL) {
-			dev_dbg(qos_info->dev, "[%s] path of idx(%d) is NULL\n", __func__, idx);
-			continue;
+	if(fd->qos_info) {
+		for (idx = 0; idx < AIE_QOS_MAX; idx++) {
+			if (fd->qos_info->qos_path[idx].path == NULL) {
+				dev_dbg(fd->qos_info->dev, "[%s] path of idx(%d) is NULL\n", __func__, idx);
+				continue;
+			}
+			dev_dbg(fd->qos_info->dev, "[%s] idx=%d, path=%p, bw=%llu\n",
+				__func__, idx,
+				fd->qos_info->qos_path[idx].path,
+				fd->qos_info->qos_path[idx].bw);
+			fd->qos_info->qos_path[idx].bw = 0;
+			mtk_icc_set_bw(fd->qos_info->qos_path[idx].path, 0, 0);
 		}
-		dev_dbg(qos_info->dev, "[%s] idx=%d, path=%p, bw=%llu\n",
-			__func__, idx,
-			qos_info->qos_path[idx].path,
-			qos_info->qos_path[idx].bw);
-		qos_info->qos_path[idx].bw = 0;
-		mtk_icc_set_bw(qos_info->qos_path[idx].path, 0, 0);
+		kfree(fd->qos_info);
 	}
-#endif
 }
 
 static void mtk_aie_mmqos_set(struct mtk_aie_dev *fd,
 				bool isSet)
 {
-#if MMQOS_EN
-	struct mtk_aie_qos *qos_info = &fd->qos_info;
 	int r_bw = 0;
 	int w_bw = 0;
 	int idx = 0;
@@ -258,42 +269,42 @@ static void mtk_aie_mmqos_set(struct mtk_aie_dev *fd,
 	}
 
 	for (idx = 0; idx < AIE_QOS_MAX; idx++) {
-		if (qos_info->qos_path[idx].path == NULL) {
-			dev_dbg(qos_info->dev, "[%s] path of idx(%d) is NULL\n",
+		if (fd->qos_info->qos_path[idx].path == NULL) {
+			dev_dbg(fd->qos_info->dev, "[%s] path of idx(%d) is NULL\n",
 				 __func__, idx);
 			continue;
 		}
 
 		if (idx == AIE_QOS_RA_IDX &&
-		    qos_info->qos_path[idx].bw != r_bw) {
-			dev_dbg(qos_info->dev, "[%s] idx=%d, path=%p, bw=%llu/%d,\n",
+		    fd->qos_info->qos_path[idx].bw != r_bw) {
+			dev_dbg(fd->qos_info->dev, "[%s] idx=%d, path=%p, bw=%llu/%d,\n",
 				__func__, idx,
-				qos_info->qos_path[idx].path,
-				qos_info->qos_path[idx].bw, r_bw);
-			qos_info->qos_path[idx].bw = r_bw;
-			mtk_icc_set_bw(qos_info->qos_path[idx].path,
-				       MBps_to_icc(qos_info->qos_path[idx].bw), 0);
+				fd->qos_info->qos_path[idx].path,
+				fd->qos_info->qos_path[idx].bw, r_bw);
+			fd->qos_info->qos_path[idx].bw = r_bw;
+			mtk_icc_set_bw(fd->qos_info->qos_path[idx].path,
+				       MBps_to_icc(fd->qos_info->qos_path[idx].bw), 0);
 		}
 
 		if (idx == AIE_QOS_WA_IDX &&
-		    qos_info->qos_path[idx].bw != w_bw) {
-			dev_dbg(qos_info->dev, "[%s] idx=%d, path=%p, bw=%llu/%d,\n",
+		    fd->qos_info->qos_path[idx].bw != w_bw) {
+			dev_dbg(fd->qos_info->dev, "[%s] idx=%d, path=%p, bw=%llu/%d,\n",
 				__func__, idx,
-				qos_info->qos_path[idx].path,
-				qos_info->qos_path[idx].bw, w_bw);
-			qos_info->qos_path[idx].bw = w_bw;
-			mtk_icc_set_bw(qos_info->qos_path[idx].path,
-				       MBps_to_icc(qos_info->qos_path[idx].bw), 0);
+				fd->qos_info->qos_path[idx].path,
+				fd->qos_info->qos_path[idx].bw, w_bw);
+			fd->qos_info->qos_path[idx].bw = w_bw;
+			mtk_icc_set_bw(fd->qos_info->qos_path[idx].path,
+				       MBps_to_icc(fd->qos_info->qos_path[idx].bw), 0);
 		}
 	}
-#endif
 }
+#endif
 
 static void mtk_aie_fill_init_param(struct mtk_aie_dev *fd,
 				    struct user_init *user_init,
 				    struct v4l2_ctrl_handler *hdl)
 {
-	struct v4l2_ctrl *ctrl;
+	struct v4l2_ctrl *ctrl = NULL;
 
 	ctrl = v4l2_ctrl_find(hdl, V4L2_CID_MTK_AIE_INIT);
 	if (ctrl) {
@@ -309,26 +320,40 @@ static void mtk_aie_fill_init_param(struct mtk_aie_dev *fd,
 static int mtk_aie_hw_enable(struct mtk_aie_dev *fd)
 {
 	struct mtk_aie_ctx *ctx = fd->ctx;
-	struct user_init user_init;
-	struct aie_init_info init_info;
+	struct user_init *user_init = NULL;
+	struct aie_init_info *init_info = NULL;
+	int ret = -EINVAL;	
+
+	init_info = kzalloc(sizeof(struct aie_init_info),GFP_KERNEL);
+	if(!init_info)
+		return -ENOMEM;
+
+	user_init = kzalloc(sizeof(struct user_init),GFP_KERNEL);
+	if(!user_init)
+		return -ENOMEM;
 
 	/* initial value */
-	mtk_aie_fill_init_param(fd, &user_init, &ctx->hdl);
-	init_info.max_img_width = user_init.max_img_width;
-	init_info.max_img_height = user_init.max_img_height;
-	init_info.is_secure = 0;
-	init_info.pyramid_height = user_init.pyramid_height;
-	init_info.pyramid_width = user_init.pyramid_width;
-	init_info.feature_threshold =
-		(signed short)(user_init.feature_thread & 0x0000FFFF);
+	mtk_aie_fill_init_param(fd, user_init, &ctx->hdl);
+	init_info->max_img_width = user_init->max_img_width;
+	init_info->max_img_height = user_init->max_img_height;
+	init_info->is_secure = 0;
+	init_info->pyramid_height = user_init->pyramid_height;
+	init_info->pyramid_width = user_init->pyramid_width;
+	init_info->feature_threshold =
+		(signed short)(user_init->feature_thread & 0x0000FFFF);
 
-	return aie_init(fd, init_info);
+	ret = aie_init(fd, init_info);
+	
+	kfree(init_info);
+	kfree(user_init);
+	
+	return ret;
 }
 
 static void mtk_aie_hw_job_finish(struct mtk_aie_dev *fd,
 				  enum vb2_buffer_state vb_state)
 {
-	struct mtk_aie_ctx *ctx;
+	struct mtk_aie_ctx *ctx = NULL;
 	struct vb2_v4l2_buffer *src_vbuf = NULL, *dst_vbuf = NULL;
 
 	pm_runtime_put(fd->dev);
@@ -362,8 +387,10 @@ static int mtk_aie_hw_connect(struct mtk_aie_dev *fd)
 	if (fd->fd_stream_count == 1) {
 		if (mtk_aie_hw_enable(fd))
 			return -EINVAL;
+#ifdef CONFIG_INTERCONNECT_MTK_EXTENSION			
 		mtk_aie_mmdvfs_set(fd, 1, 0);
 		mtk_aie_mmqos_set(fd, 1);
+#endif		
 	}
 	return 0;
 }
@@ -372,8 +399,10 @@ static void mtk_aie_hw_disconnect(struct mtk_aie_dev *fd)
 {
 	fd->fd_stream_count--;
 	if (fd->fd_stream_count == 0) {
+#ifdef CONFIG_INTERCONNECT_MTK_EXTENSION	
 		mtk_aie_mmqos_set(fd, 0);
 		mtk_aie_mmdvfs_set(fd, 0, 0);
+#endif		
 		aie_uninit(fd);
 	}
 }
@@ -408,7 +437,7 @@ static int mtk_aie_vb2_buf_prepare(struct vb2_buffer *vb)
 	struct vb2_queue *vq = vb->vb2_queue;
 	struct mtk_aie_ctx *ctx = vb2_get_drv_priv(vq);
 	struct device *dev = ctx->dev;
-	struct v4l2_pix_format_mplane *pixfmt;
+	struct v4l2_pix_format_mplane *pixfmt = NULL;
 
 	switch (vq->type) {
 	case V4L2_BUF_TYPE_META_CAPTURE:
@@ -465,8 +494,8 @@ static int mtk_aie_vb2_queue_setup(struct vb2_queue *vq,
 				   struct device *alloc_devs[])
 {
 	struct mtk_aie_ctx *ctx = vb2_get_drv_priv(vq);
-	unsigned int size[2];
-	unsigned int plane;
+	unsigned int size[2] = {0,0};
+	unsigned int plane = 0;
 
 	switch (vq->type) {
 	case V4L2_BUF_TYPE_META_CAPTURE:
@@ -512,7 +541,7 @@ static int mtk_aie_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 static void aie_dumpinfo(struct mtk_aie_dev *fd)
 {
 	unsigned int i = 0;
-	u32 *cfg_value;
+	u32 *cfg_value = NULL;
 
 	for (i = 0 ; i < 0x13C; i = i + 4)
 		dev_info(fd->dev, "Reg: %x, %x", i, readl(fd->fd_base + i));
@@ -612,7 +641,7 @@ static void mtk_aie_vb2_stop_streaming(struct vb2_queue *vq)
 {
 	struct mtk_aie_ctx *ctx = vb2_get_drv_priv(vq);
 	struct mtk_aie_dev *fd = ctx->fd_dev;
-	struct vb2_v4l2_buffer *vb;
+	struct vb2_v4l2_buffer *vb = NULL;
 	struct v4l2_m2m_ctx *m2m_ctx = ctx->fh.m2m_ctx;
 	struct v4l2_m2m_queue_ctx *queue_ctx;
 
@@ -696,7 +725,7 @@ static void mtk_aie_fill_pixfmt_mp(struct v4l2_pix_format_mplane *dfmt,
 
 static const struct v4l2_pix_format_mplane *mtk_aie_find_fmt(u32 format)
 {
-	unsigned int i;
+	unsigned int i = 0;
 
 	for (i = 0; i < NUM_FORMATS; i++) {
 		if (mtk_aie_img_fmts[i].pixelformat == format)
@@ -811,7 +840,7 @@ static int mtk_aie_queue_init(void *priv, struct vb2_queue *src_vq,
 			      struct vb2_queue *dst_vq)
 {
 	struct mtk_aie_ctx *ctx = priv;
-	int ret;
+	int ret = -EINVAL;
 
 	src_vq->type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
 	src_vq->io_modes = VB2_MMAP | VB2_DMABUF;
@@ -930,8 +959,8 @@ static int mtk_vfd_open(struct file *filp)
 {
 	struct mtk_aie_dev *fd = video_drvdata(filp);
 	struct video_device *vdev = video_devdata(filp);
-	struct mtk_aie_ctx *ctx;
-	int ret;
+	struct mtk_aie_ctx *ctx = NULL;
+	int ret = -EINVAL;
 
 	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
 	if (!ctx)
@@ -1012,75 +1041,85 @@ static void mtk_aie_device_run(void *priv)
 {
 	struct mtk_aie_ctx *ctx = priv;
 	struct mtk_aie_dev *fd = ctx->fd_dev;
-	struct vb2_v4l2_buffer *src_buf, *dst_buf;
-	struct fd_enq_param fd_param;
-	void *plane_vaddr;
-	int ret = 0;
+	struct vb2_v4l2_buffer *src_buf = NULL, *dst_buf = NULL;
+	struct fd_enq_param *fd_param = NULL;
+	void *plane_vaddr = NULL;
+	int ret = -EINVAL;
 
 	src_buf = v4l2_m2m_next_src_buf(ctx->fh.m2m_ctx);
 	dst_buf = v4l2_m2m_next_dst_buf(ctx->fh.m2m_ctx);
 
-	fd_param.src_img[0].dma_addr =
+	fd_param = kzalloc(sizeof(struct mtk_aie_dvfs),GFP_KERNEL);
+    if(!fd_param) {
+		dev_info(fd->dev, "NOMEM to allocate fd_param\n");
+		return;	
+	}
+		
+
+	fd_param->src_img[0].dma_addr =
 		vb2_dma_contig_plane_dma_addr(&src_buf->vb2_buf, 0);
 
 	if (ctx->src_fmt.num_planes == 2) {
-		fd_param.src_img[1].dma_addr =
+		fd_param->src_img[1].dma_addr =
 			vb2_dma_contig_plane_dma_addr(&src_buf->vb2_buf, 1);
 	}
 
-	mtk_aie_fill_user_param(fd, &fd_param.user_param, &ctx->hdl);
+	mtk_aie_fill_user_param(fd, &fd_param->user_param, &ctx->hdl);
 
 	plane_vaddr = vb2_plane_vaddr(&dst_buf->vb2_buf, 0);
 	fd->aie_cfg = (struct aie_enq_info *)plane_vaddr;
 
-	fd->aie_cfg->sel_mode = fd_param.user_param.fd_mode;
-	fd->aie_cfg->src_img_fmt = fd_param.user_param.src_img_fmt;
-	fd->aie_cfg->src_img_width = fd_param.user_param.src_img_width;
-	fd->aie_cfg->src_img_height = fd_param.user_param.src_img_height;
-	fd->aie_cfg->src_img_stride = fd_param.user_param.src_img_stride;
-	fd->aie_cfg->pyramid_base_width = fd_param.user_param.pyramid_base_width;
-	fd->aie_cfg->pyramid_base_height = fd_param.user_param.pyramid_base_height;
-	fd->aie_cfg->number_of_pyramid = fd_param.user_param.number_of_pyramid;
-	fd->aie_cfg->rotate_degree = fd_param.user_param.rotate_degree;
-	fd->aie_cfg->en_roi = fd_param.user_param.en_roi;
-	fd->aie_cfg->src_roi.x1 = fd_param.user_param.src_roi_x1;
-	fd->aie_cfg->src_roi.y1 = fd_param.user_param.src_roi_y1;
-	fd->aie_cfg->src_roi.x2 = fd_param.user_param.src_roi_x2;
-	fd->aie_cfg->src_roi.y2 = fd_param.user_param.src_roi_y2;
-	fd->aie_cfg->en_padding = fd_param.user_param.en_padding;
-	fd->aie_cfg->src_padding.left = fd_param.user_param.src_padding_left;
-	fd->aie_cfg->src_padding.right = fd_param.user_param.src_padding_right;
-	fd->aie_cfg->src_padding.down = fd_param.user_param.src_padding_down;
-	fd->aie_cfg->src_padding.up = fd_param.user_param.src_padding_up;
-	fd->aie_cfg->freq_level = fd_param.user_param.freq_level;
+	fd->aie_cfg->sel_mode = fd_param->user_param.fd_mode;
+	fd->aie_cfg->src_img_fmt = fd_param->user_param.src_img_fmt;
+	fd->aie_cfg->src_img_width = fd_param->user_param.src_img_width;
+	fd->aie_cfg->src_img_height = fd_param->user_param.src_img_height;
+	fd->aie_cfg->src_img_stride = fd_param->user_param.src_img_stride;
+	fd->aie_cfg->pyramid_base_width = fd_param->user_param.pyramid_base_width;
+	fd->aie_cfg->pyramid_base_height = fd_param->user_param.pyramid_base_height;
+	fd->aie_cfg->number_of_pyramid = fd_param->user_param.number_of_pyramid;
+	fd->aie_cfg->rotate_degree = fd_param->user_param.rotate_degree;
+	fd->aie_cfg->en_roi = fd_param->user_param.en_roi;
+	fd->aie_cfg->src_roi.x1 = fd_param->user_param.src_roi_x1;
+	fd->aie_cfg->src_roi.y1 = fd_param->user_param.src_roi_y1;
+	fd->aie_cfg->src_roi.x2 = fd_param->user_param.src_roi_x2;
+	fd->aie_cfg->src_roi.y2 = fd_param->user_param.src_roi_y2;
+	fd->aie_cfg->en_padding = fd_param->user_param.en_padding;
+	fd->aie_cfg->src_padding.left = fd_param->user_param.src_padding_left;
+	fd->aie_cfg->src_padding.right = fd_param->user_param.src_padding_right;
+	fd->aie_cfg->src_padding.down = fd_param->user_param.src_padding_down;
+	fd->aie_cfg->src_padding.up = fd_param->user_param.src_padding_up;
+	fd->aie_cfg->freq_level = fd_param->user_param.freq_level;
 
 	if (fd->variant->fld_enable) {
-		fd->aie_cfg->fld_face_num = fd_param.user_param.fld_face_num;
-		memcpy(fd->aie_cfg->fld_input, fd_param.user_param.fld_input,
+		fd->aie_cfg->fld_face_num = fd_param->user_param.fld_face_num;
+		memcpy(fd->aie_cfg->fld_input, fd_param->user_param.fld_input,
 		       fld_max_frame * sizeof(struct fld_crop_rip_rop));
 	}
 
 	if (((fd->aie_cfg->sel_mode == 0) || (fd->aie_cfg->sel_mode == 1)) &&
 	    (fd->aie_cfg->src_img_fmt == FMT_YUV420_1P)) {
-		fd_param.src_img[1].dma_addr = fd_param.src_img[0].dma_addr +
-			fd_param.user_param.src_img_stride *
-			fd_param.user_param.src_img_height;
+		fd_param->src_img[1].dma_addr = fd_param->src_img[0].dma_addr +
+			fd_param->user_param.src_img_stride *
+			fd_param->user_param.src_img_height;
 	}
 
-	fd->aie_cfg->src_img_addr = fd_param.src_img[0].dma_addr;
-	fd->aie_cfg->src_img_addr_uv = fd_param.src_img[1].dma_addr;
+	fd->aie_cfg->src_img_addr = fd_param->src_img[0].dma_addr;
+	fd->aie_cfg->src_img_addr_uv = fd_param->src_img[1].dma_addr;
 
 	ret = aie_prepare(fd, fd->aie_cfg);
 
-	/* mmdvfs */
+#ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
 	mtk_aie_mmdvfs_set(fd, 1, fd->aie_cfg->freq_level);
+#endif	
 
 	/* Complete request controls if any */
 	v4l2_ctrl_request_complete(src_buf->vb2_buf.req_obj.req, &ctx->hdl);
 
 	atomic_inc(&fd->num_composing);
 
-	mtk_aie_hw_job_exec(fd, &fd_param);
+	mtk_aie_hw_job_exec(fd, fd_param);
+	
+	kfree(fd_param);
 
 	if (ret) {
 		dev_info(fd->dev, "Failed to prepare aie setting\n");
@@ -1104,7 +1143,7 @@ static int mtk_aie_video_device_register(struct mtk_aie_dev *fd)
 	struct video_device *vfd = &(fd->vfd);
 	struct v4l2_m2m_dev *m2m_dev = fd->m2m_dev;
 	struct device *dev = fd->dev;
-	int ret;
+	int ret = -EINVAL;
 
 	vfd->fops = &fd_video_fops;
 	vfd->release = video_device_release_empty;
@@ -1138,32 +1177,11 @@ err_unreg_video:
 err_free_dev:
 	return ret;
 }
-#if LARB_INIT
-static int mtk_aie_dev_larb_init(struct mtk_aie_dev *fd)
-{
-	struct device_node *node;
-	struct platform_device *pdev;
-
-	node = of_parse_phandle(fd->dev->of_node, "mediatek,larb", 0);
-	if (!node)
-		return -EINVAL;
-	pdev = of_find_device_by_node(node);
-	if (WARN_ON(!pdev)) {
-		of_node_put(node);
-		return -EINVAL;
-	}
-	of_node_put(node);
-
-	fd->larb = &pdev->dev;
-
-	return 0;
-}
-#endif
 static int mtk_aie_dev_v4l2_init(struct mtk_aie_dev *fd)
 {
 	struct media_device *mdev = &fd->mdev;
 	struct device *dev = fd->dev;
-	int ret;
+	int ret = -EINVAL;
 
 	ret = v4l2_device_register(dev, &fd->v4l2_dev);
 	if (ret) {
@@ -1252,6 +1270,9 @@ static void mtk_aie_frame_done_worker(struct work_struct *work)
 		if (fd->variant->fld_enable)
 			aie_get_fld_result(fd, fd->aie_cfg);
 		break;
+	default:
+		dev_info(fd->dev, "Wrong sel_mode\n");
+		break;		
 	}
 
 	if (fd->aie_cfg->irq_status & 0x00010000 ||
@@ -1264,11 +1285,11 @@ static void mtk_aie_frame_done_worker(struct work_struct *work)
 
 static int mtk_aie_probe(struct platform_device *pdev)
 {
-	struct mtk_aie_dev *fd;
+	struct mtk_aie_dev *fd = NULL;
 	struct device *dev = &pdev->dev;
 
-	int irq;
-	int ret;
+	int irq = -1;
+	int ret = -EINVAL;
 
 	fd = devm_kzalloc(&pdev->dev, sizeof(*fd), GFP_KERNEL);
 	if (!fd)
@@ -1303,13 +1324,6 @@ static int mtk_aie_probe(struct platform_device *pdev)
 		dev_info(dev, "Failed to get fd reg base\n");
 		return PTR_ERR(fd->fd_base);
 	}
-#if LARB_INIT
-	ret = mtk_aie_dev_larb_init(fd);
-	if (ret) {
-		dev_info(dev, "Failed to init larb : %d\n", ret);
-		return ret;
-	}
-#endif
 
 	fd->aie_clk.clk_num = ARRAY_SIZE(aie_clks);
 	fd->aie_clk.clks = aie_clks;
@@ -1336,22 +1350,35 @@ static int mtk_aie_probe(struct platform_device *pdev)
 	INIT_WORK(&fd->req_work.work, mtk_aie_frame_done_worker);
 	fd->req_work.fd_dev = fd;
 
-	mtk_aie_mmdvfs_init(fd);
-	mtk_aie_mmqos_init(fd);
+#ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
+	ret = mtk_aie_mmdvfs_init(fd);
+	if (ret) {
+		dev_info(dev, "Failed to init mmdvfs: %d\n", ret);
+		goto err_destroy_mutex;
+	}
+	ret = mtk_aie_mmqos_init(fd);
+	if (ret) {
+		dev_info(dev, "Failed to init mmdvfs: %d\n", ret);
+		goto err_destroy_mutex;
+	}	
+#endif	
 	pm_runtime_enable(dev);
 	ret = mtk_aie_dev_v4l2_init(fd);
 	if (ret) {
 		dev_info(dev, "Failed to init v4l2 device: %d\n", ret);
-		goto err_destroy_mutex;
+		goto err_disable_pm;
 	}
 	dev_info(dev, "AIE : Success to %s\n", __func__);
 
 	return 0;
 
-err_destroy_mutex:
+err_disable_pm:
 	pm_runtime_disable(fd->dev);
+#ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
+err_destroy_mutex:
 	mtk_aie_mmdvfs_uninit(fd);
 	mtk_aie_mmqos_uninit(fd);
+#endif	
 	destroy_workqueue(fd->frame_done_wq);
 	mutex_destroy(&fd->vfd_lock);
 
@@ -1364,8 +1391,10 @@ static int mtk_aie_remove(struct platform_device *pdev)
 
 	mtk_aie_dev_v4l2_release(fd);
 	pm_runtime_disable(&pdev->dev);
+#ifdef CONFIG_INTERCONNECT_MTK_EXTENSION	
 	mtk_aie_mmdvfs_uninit(fd);
 	mtk_aie_mmqos_uninit(fd);
+#endif	
 	destroy_workqueue(fd->frame_done_wq);
 	fd->frame_done_wq = NULL;
 	mutex_destroy(&fd->vfd_lock);
@@ -1376,7 +1405,7 @@ static int mtk_aie_remove(struct platform_device *pdev)
 static int mtk_aie_suspend(struct device *dev)
 {
 	struct mtk_aie_dev *fd = dev_get_drvdata(dev);
-	int ret, num;
+	int ret = -EINVAL, num = 0;
 
 	if (pm_runtime_suspended(dev))
 		return 0;
@@ -1406,7 +1435,7 @@ static int mtk_aie_suspend(struct device *dev)
 
 static int mtk_aie_resume(struct device *dev)
 {
-	int ret;
+	int ret = -EINVAL;
 
 	dev_dbg(dev, "%s: resume aie job start)\n", __func__);
 
@@ -1442,7 +1471,7 @@ static int mtk_aie_runtime_suspend(struct device *dev)
 static int mtk_aie_runtime_resume(struct device *dev)
 {
 	struct mtk_aie_dev *fd = dev_get_drvdata(dev);
-	int ret;
+	int ret = -EINVAL;
 
 	dev_dbg(dev, "%s: runtime resume aie job start)\n", __func__);
 
@@ -1493,7 +1522,7 @@ MODULE_DEVICE_TABLE(of, mtk_aie_of_ids);
 static void *mtk_aie_get_drv_data(struct device *dev)
 {
 	struct mtk_aie_variant *driver_data = NULL;
-	const struct of_device_id *match;
+	const struct of_device_id *match = NULL;
 
 	if (!IS_ENABLED(CONFIG_OF) || !dev->of_node)
 		return &aie_30_drvdata;

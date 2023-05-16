@@ -368,7 +368,8 @@ static void aie_imem_free(struct mtk_aie_dev *fd, struct imem_buf_info *bufinfo)
 		 __func__, bufinfo->va, &(bufinfo->pa),
 		 bufinfo->size);
 
-	dma_free_coherent(fd->dev, bufinfo->size, bufinfo->va, bufinfo->pa);
+	if(bufinfo->va)
+		dma_free_coherent(fd->dev, bufinfo->size, bufinfo->va, bufinfo->pa);
 }
 
 static void aie_init_table(struct mtk_aie_dev *fd, u16 pym_width,
@@ -677,7 +678,7 @@ static void aie_get_data_size(struct mtk_aie_dev *fd, u16 max_img_width,
 
 static int aie_alloc_dram_buf(struct mtk_aie_dev *fd)
 {
-	int ret = 0;
+	int ret = -EINVAL;
 	u8 i = 0;
 	u32 alloc_size = 0;
 
@@ -685,7 +686,7 @@ static int aie_alloc_dram_buf(struct mtk_aie_dev *fd)
 	alloc_size = fd->fd_rs_cfg_size;
 	ret = aie_imem_alloc(fd, alloc_size, &fd->rs_cfg_data);
 	if (ret)
-		goto free_rs;
+		goto dma_alloc_fail;
 	/* FD MODE */
 	fd->base_para->fd_rs_cfg_pa = fd->rs_cfg_data.pa;
 	fd->base_para->fd_rs_cfg_va = fd->rs_cfg_data.va;
@@ -695,7 +696,7 @@ static int aie_alloc_dram_buf(struct mtk_aie_dev *fd)
 		fd->fd_fd_cfg_size + fd->attr_fd_cfg_size * MAX_ENQUE_FRAME_NUM;
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_cfg_data);
 	if (ret)
-		goto free_fd;
+		goto dma_alloc_fail;
 	/* FD MODE */
 	fd->base_para->fd_fd_cfg_pa = fd->fd_cfg_data.pa;
 	fd->base_para->fd_fd_cfg_va = fd->fd_cfg_data.va;
@@ -719,7 +720,7 @@ static int aie_alloc_dram_buf(struct mtk_aie_dev *fd)
 		     fd->attr_yuv2rgb_cfg_size * MAX_ENQUE_FRAME_NUM;
 	ret = aie_imem_alloc(fd, alloc_size, &fd->yuv2rgb_cfg_data);
 	if (ret)
-		goto free_yuv2rgb;
+		goto dma_alloc_fail;
 	/* FD MODE */
 	fd->base_para->fd_yuv2rgb_cfg_pa = fd->yuv2rgb_cfg_data.pa;
 	fd->base_para->fd_yuv2rgb_cfg_va = fd->yuv2rgb_cfg_data.va;
@@ -740,18 +741,16 @@ static int aie_alloc_dram_buf(struct mtk_aie_dev *fd)
 	}
 
 	return ret;
-
-free_yuv2rgb:
+dma_alloc_fail:
 	aie_imem_free(fd, &fd->fd_cfg_data);
-free_fd:
 	aie_imem_free(fd, &fd->rs_cfg_data);
-free_rs:
+
 	return ret;
 }
 
 static int aie_alloc_output_buf(struct mtk_aie_dev *fd)
 {
-	int ret = 0;
+	int ret = -EINVAL;
 	u32 alloc_size = 0;
 	int i, j, pa_off = 0, va_off = 0;
 
@@ -804,38 +803,34 @@ static void aie_alloc_normal(struct mtk_aie_dev *fd, int start, int end)
 
 static int aie_alloc_fddma_buf(struct mtk_aie_dev *fd)
 {
-	int ret = 0;
+	int ret = -EINVAL;
 	u32 alloc_size = 0;
 
 	alloc_size = fd->fd_dma_max_size;
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_dma_hw);
 	if (ret)
-		return ret;
+		goto dma_alloc_fail;
 
 	alloc_size = fd->fd_fd_kernel_size + fd->fd_attr_kernel_size;
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_kernel_hw);
 	if (ret)
-		goto free_kernel;
+		goto dma_alloc_fail;
 
 	alloc_size = fd->fd_attr_dma_max_size;
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_attr_dma_hw);
 	if (ret)
-		goto free_attr_dma;
+		goto dma_alloc_fail;
 
 	alloc_size = fd->fd_dma_rst_max_size + fd->fd_attr_dma_rst_max_size;
 	ret = aie_imem_alloc(fd, alloc_size, &fd->fd_dma_result_hw);
 	if (ret)
-		goto free_dma_result_hw;
+		goto dma_alloc_fail;
 
 	return 0;
-
-free_dma_result_hw:
+	
+dma_alloc_fail:
 	aie_imem_free(fd, &fd->fd_attr_dma_hw);
-
-free_attr_dma:
 	aie_imem_free(fd, &fd->fd_kernel_hw);
-
-free_kernel:
 	aie_imem_free(fd, &fd->fd_dma_hw);
 
 	return ret;
@@ -843,7 +838,7 @@ free_kernel:
 
 static int aie_alloc_fld_buf(struct mtk_aie_dev *fd)
 {
-	int ret = 0;
+	int ret = -EINVAL;
 	u32 alloc_size = 0;
 
 	alloc_size = fd->fld_step_size;
@@ -1419,7 +1414,7 @@ static void aie_free_fld_buf(struct mtk_aie_dev *fd)
 static int aie_copy_fw(struct mtk_aie_dev *fd, const char *name, void *buf,
 		       unsigned int size)
 {
-	int ret = 0;
+	int ret = -EINVAL;
 	const struct firmware *fw = NULL;
 
 	ret = request_firmware(&fw, name, fd->dev);
@@ -1447,7 +1442,7 @@ fw_error:
 static int aie_load_fw(struct mtk_aie_dev *fd)
 {
 	u8 i = 0, j = 0;
-	int ret = 0;
+	int ret = -EINVAL;
 	char name[128] = {};
 	char *sel_folder = NULL;
 	char *mp_fw30_folder = "aie_mp_fw";
@@ -1457,6 +1452,8 @@ static int aie_load_fw(struct mtk_aie_dev *fd)
 		sel_folder = mp_fw30_folder;
 	else if (fd->variant->hw_version == 31)
 		sel_folder = mp_fw31_folder;
+	else
+		return -EINVAL;
 
 	ret = sprintf(name, "%s/config/aie_fd_fd_config.bin", sel_folder);
 	if (ret < 0)
@@ -2506,7 +2503,7 @@ static int aie_config_attr_network(struct mtk_aie_dev *fd,
 
 static int aie_config_dram(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
-	int ret = 0;
+	int ret = -EINVAL;
 
 	if (aie_cfg->sel_mode == 0) { /* FDMODE */
 		ret = aie_config_y2r(fd, aie_cfg, aie_cfg->sel_mode);
@@ -2540,59 +2537,59 @@ void aie_reset(struct mtk_aie_dev *fd)
 	writel(0x0, fd->fd_base + AIE_START_REG);
 }
 
-int aie_init(struct mtk_aie_dev *fd, struct aie_init_info init_info)
+int aie_init(struct mtk_aie_dev *fd, struct aie_init_info *init_info)
 {
 	int ret = -ENOMEM;
-	int err_tag = 0;
 
 	fd->fd_state = STATE_NA;
 	fd->fd_mem_size = 0;
 
 	fd->base_para = kmalloc(sizeof(struct aie_para), GFP_KERNEL);
 	if (fd->base_para == NULL)
-		return ret;
+		goto kmalloc_fail;
 
 	fd->attr_para = kmalloc(sizeof(struct aie_attr_para), GFP_KERNEL);
 	if (fd->attr_para == NULL)
-		goto attr_para_fail;
+		goto kmalloc_fail;
+
 
 	fd->dma_para = kmalloc(sizeof(struct aie_fd_dma_para), GFP_KERNEL);
 	if (fd->dma_para == NULL)
-		goto dma_para_fail;
+		goto kmalloc_fail;
 
 	if (fd->variant->fld_enable) {
 		fd->fld_para = kmalloc(sizeof(struct aie_fd_fld_para), GFP_KERNEL);
 		if (fd->fld_para == NULL)
-			goto fld_para_fail;
+			goto kmalloc_fail;		
 	}
 
-	fd->base_para->rpn_anchor_thrd = init_info.feature_threshold;
-	fd->base_para->pyramid_width = init_info.pyramid_width;
-	fd->base_para->pyramid_height = init_info.pyramid_height;
-	fd->base_para->max_pyramid_width = init_info.pyramid_width;
-	fd->base_para->max_pyramid_height = init_info.pyramid_height;
+	fd->base_para->rpn_anchor_thrd = init_info->feature_threshold;
+	fd->base_para->pyramid_width = init_info->pyramid_width;
+	fd->base_para->pyramid_height = init_info->pyramid_height;
+	fd->base_para->max_pyramid_width = init_info->pyramid_width;
+	fd->base_para->max_pyramid_height = init_info->pyramid_height;
 
 	memset(&fd->st_info, 0, sizeof(fd->st_info));
 	aie_init_table(fd, fd->base_para->max_pyramid_width,
 		       fd->base_para->max_pyramid_height);
-	aie_get_data_size(fd, init_info.max_img_width,
-			  init_info.max_img_height);
+	aie_get_data_size(fd, init_info->max_img_width,
+			  init_info->max_img_height);
 	ret = aie_alloc_dram_buf(fd);
 	if (ret)
-		goto dram_fail;
+		goto free_all;
 
 	ret = aie_alloc_output_buf(fd);
 	if (ret)
-		goto output_fail;
+		goto free_all;
 
 	ret = aie_alloc_fddma_buf(fd);
 	if (ret)
-		goto fddma_fail;
+		goto free_all;
 
 	if (fd->variant->fld_enable) {
 		ret = aie_alloc_fld_buf(fd);
 		if (ret)
-			goto fdfld_fail;
+			goto free_all;
 	}
 
 	aie_arrange_fddma_buf(fd);
@@ -2605,7 +2602,7 @@ int aie_init(struct mtk_aie_dev *fd, struct aie_init_info init_info)
 
 	ret = aie_load_fw(fd);
 	if (ret)
-		goto load_fw_fail;
+		goto free_all;
 
 	fd->attr_para->r_idx = 0;
 	fd->attr_para->w_idx = 0;
@@ -2616,42 +2613,25 @@ int aie_init(struct mtk_aie_dev *fd, struct aie_init_info init_info)
 
 	return ret;
 
-load_fw_fail:
+free_all:
+	aie_free_dram_buf(fd);
+	aie_free_output_buf(fd);
+	aie_free_fddma_buf(fd);
 	if (fd->variant->fld_enable) {
 		aie_free_fld_buf(fd);
-		err_tag++;
-	}
-fdfld_fail:
-	aie_free_fddma_buf(fd);
-	err_tag++;
+	}	
 
-fddma_fail:
-	aie_free_output_buf(fd);
-	err_tag++;
-
-output_fail:
-	aie_free_dram_buf(fd);
-	err_tag++;
-
-dram_fail:
-	if (fd->variant->fld_enable) {
+kmalloc_fail:
+    if(fd->base_para)
+		kfree(fd->base_para);
+	if(fd->attr_para)
+		kfree(fd->attr_para);
+	if(fd->dma_para)
+		kfree(fd->dma_para);
+	if(fd->fld_para)
 		kfree(fd->fld_para);
-		err_tag++;
-	}
 
-fld_para_fail:
-	kfree(fd->dma_para);
-	err_tag++;
-
-dma_para_fail:
-	kfree(fd->attr_para);
-	err_tag++;
-
-attr_para_fail:
-	kfree(fd->base_para);
-	err_tag++;
-
-	dev_info(fd->dev, "Failed to init aie: %d\n", err_tag);
+	dev_info(fd->dev, "Failed to init aie\n");
 
 	return ret;
 }
@@ -2667,17 +2647,19 @@ void aie_uninit(struct mtk_aie_dev *fd)
 	if (fd->variant->fld_enable)
 		aie_free_fld_buf(fd);
 
-	kfree(fd->base_para);
-	kfree(fd->attr_para);
-	kfree(fd->dma_para);
-
-	if (fd->variant->fld_enable)
+    if(fd->base_para)
+		kfree(fd->base_para);
+    if(fd->attr_para)		
+		kfree(fd->attr_para);
+    if(fd->dma_para)		
+		kfree(fd->dma_para);
+	if(fd->fld_para)
 		kfree(fd->fld_para);
 }
 
 int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
-	int ret = 0;
+	int ret = -EINVAL;
 
 	if (fd->fd_state != STATE_INIT) {
 		dev_info(fd->dev, "%s fd state fail: %d\n",
@@ -3122,13 +3104,13 @@ static u16 aie_get_lo16(unsigned int value) {
 /* return aie_cfg to user space */
 void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
-	void *fd_pym_result[PYM_NUM];
-	u32 fd_result_hw, fd_result_1_hw;
-	u32 fd_total_num;
-	u32 fd_pyramid_num[PYM_NUM];
-	unsigned int* pto12;
-	unsigned int i, j;
-	unsigned short x0,x1,y0,y1;
+	void *fd_pym_result[PYM_NUM] = {NULL,NULL,NULL};
+	u32 fd_result_hw = 0, fd_result_1_hw = 0;
+	u32 fd_total_num = 0;
+	u32 fd_pyramid_num[PYM_NUM] = {0,0,0};
+	unsigned int* pto12 = NULL;
+	unsigned int i = 0, j = 0;
+	unsigned short x0 = 0,x1 = 0,y0 = 0,y1 = 0;
 
 	aie_cfg->sel_mode = fd->base_para->sel_mode;
 	aie_cfg->rotate_degree = fd->base_para->rotate_degree;
@@ -3184,8 +3166,8 @@ void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 
 void aie_get_attr_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
-	u32 *attr_race_result, *attr_gender_result;
-	u32 *attr_age_result, *attr_isIndian_result;
+	u32 *attr_race_result = NULL, *attr_gender_result = NULL;
+	u32 *attr_age_result = NULL, *attr_isIndian_result = NULL;
 
 	aie_cfg->sel_mode = fd->attr_para->sel_mode[fd->attr_para->r_idx];
 	aie_cfg->rotate_degree =

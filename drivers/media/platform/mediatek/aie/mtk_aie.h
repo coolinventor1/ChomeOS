@@ -16,11 +16,8 @@
 #include <media/videobuf2-v4l2.h>
 
 // AIE 3.X
-#define MMDVFS_EN 0
-#define MMQOS_EN 0
-#define LARB_INIT 0
 
-#if MMDVFS_EN
+#ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
 #include "mtk-interconnect.h"
 #endif
 
@@ -961,8 +958,8 @@ struct mtk_aie_dev {
 	struct aie_fd_fld_para *fld_para;
 
 	struct aie_static_info st_info;
-	struct mtk_aie_dvfs dvfs_info;
-	struct mtk_aie_qos qos_info;
+	struct mtk_aie_dvfs *dvfs_info;
+	struct mtk_aie_qos *qos_info;
 
 	wait_queue_head_t flushing_waitq;
 	atomic_t num_composing;
@@ -988,7 +985,7 @@ struct mtk_aie_ctx {
 /**************************************************************************/
 
 void aie_reset(struct mtk_aie_dev *fd);
-int aie_init(struct mtk_aie_dev *fd, struct aie_init_info init_info);
+int aie_init(struct mtk_aie_dev *fd, struct aie_init_info *init_info);
 void aie_uninit(struct mtk_aie_dev *fd);
 int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg);
 void aie_execute(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba23a5c4_b93f7d7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-05-16T06:49:34Z",
+      "side": 1,
+      "message": "2 commits are reverted to pass tast.secagentd.ProcessEvents:\nc3b9f95598b80 sched: Make struct sched_statistics independent of fair sched class\n2c62f4abd714b posix-cpu-timers: Implement the missing timer_wait_running callback\n\n2 other commits are also reverted because they depend on c3b9f95598b80:\n3e09b68fc520a sched/fair: Fix inaccurate tally of ttwu_move_affine\n0a008c5098d8f sched: Fix DEBUG \u0026\u0026 !SCHEDSTATS warn\n\nWill create a new bug to track the reverts.",
+      "revId": "b57be13b22a79b37eefcd99623f17feca03bc59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

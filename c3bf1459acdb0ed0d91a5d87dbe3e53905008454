@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a9b11f_be39b807",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1566917
+      },
+      "writtenOn": "2023-05-16T08:04:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7540d123_d39edac2",
+      "revId": "c3bf1459acdb0ed0d91a5d87dbe3e53905008454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8652129_d95bf6cd",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "align to (",
       "parentUuid": "b8652129_d95bf6cd",
+      "range": {
+        "startLine": 710,
+        "startChar": 0,
+        "endLine": 712,
+        "endChar": 37
+      },
+      "revId": "c3bf1459acdb0ed0d91a5d87dbe3e53905008454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d93e02_fab79832",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1566917
+      },
+      "writtenOn": "2023-05-16T08:04:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da47e207_17653ea9",
       "range": {
         "startLine": 710,
         "startChar": 0,
@@ -106,6 +148,54 @@
         "startChar": 25,
         "endLine": 718,
         "endChar": 27
+      },
+      "revId": "c3bf1459acdb0ed0d91a5d87dbe3e53905008454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92dcbb45_fff119cb",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1566917
+      },
+      "writtenOn": "2023-05-16T08:04:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a64fc1c9_78a343a2",
+      "range": {
+        "startLine": 718,
+        "startChar": 25,
+        "endLine": 718,
+        "endChar": 27
+      },
+      "revId": "c3bf1459acdb0ed0d91a5d87dbe3e53905008454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7de477_671b0eb4",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1566917
+      },
+      "writtenOn": "2023-05-16T08:04:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f762922_f0fea3a2",
+      "range": {
+        "startLine": 718,
+        "startChar": 1,
+        "endLine": 718,
+        "endChar": 4
       },
       "revId": "c3bf1459acdb0ed0d91a5d87dbe3e53905008454",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

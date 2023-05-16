@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20cf080_2c47f54b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487622
+      },
+      "writtenOn": "2023-05-16T23:22:53Z",
+      "side": 1,
+      "message": "This needs to be cherry-picked to the `chromeos-5.4` branch, not `firmware-dedede-13606.B-chromeos-5.4`.",
+      "revId": "b6f20d41905f06ae48f3e127a723636334ebade0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

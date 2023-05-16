@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#define DEBUG
 #include <linux/types.h>
 #include <linux/string.h>
 #include <linux/init.h>
@@ -842,7 +843,6 @@ static bool dmi_matches(const struct dmi_system_id *dmi)
 		if (s == DMI_OEM_STRING) {
 			/* DMI_OEM_STRING must be exact match */
 			const struct dmi_device *valid;
-
 			valid = dmi_find_device(DMI_DEV_TYPE_OEM_STRING,
 						dmi->matches[i].substr, NULL);
 			if (valid)
@@ -857,11 +857,13 @@ static bool dmi_matches(const struct dmi_system_id *dmi)
 					   dmi->matches[i].substr))
 					continue;
 			}
+			
 		}
 
 		/* No match */
 		return false;
 	}
+
 	return true;
 }
 
@@ -897,6 +899,7 @@ int dmi_check_system(const struct dmi_system_id *list)
 	for (d = list; !dmi_is_end_of_table(d); d++)
 		if (dmi_matches(d)) {
 			count++;
+			printk("aaaaa:%d\n",count);
 			if (d->callback && d->callback(d))
 				break;
 		}

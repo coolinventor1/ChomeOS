@@ -141,6 +141,29 @@
       "message": "no use",
       "revId": "8e0cbbf0a414e19fc218df72887677b004984827",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4edd210_aeaf3dd8",
+        "filename": "drivers/remoteproc/mediatek_apusys/mtk_apu_loadimage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-05-16T07:55:13Z",
+      "side": 1,
+      "message": "remove it",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "8e0cbbf0a414e19fc218df72887677b004984827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7540d123_d39edac2",
+        "filename": "drivers/soc/mediatek/apusys/mtk_apu_hw_logger.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-05-16T06:57:11Z",
+      "side": 1,
+      "message": "Move { to newline",
+      "revId": "c3bf1459acdb0ed0d91a5d87dbe3e53905008454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

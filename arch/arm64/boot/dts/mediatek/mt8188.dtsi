@@ -1295,6 +1295,7 @@
 		afe: afe@10b10000 {
 			compatible = "mediatek,mt8188-afe";
 			mediatek,topckgen = <&topckgen>;
+			mediatek,infracfg = <&infracfg_ao>;
 			power-domains = <&spm MT8188_POWER_DOMAIN_AUDIO>;
 			interrupts = <GIC_SPI 822 IRQ_TYPE_LEVEL_HIGH 0>;
 			resets = <&watchdog 14>;
@@ -1303,7 +1304,6 @@
 			clocks = <&clk26m>,
 				 <&apmixedsys CLK_APMIXED_APLL1>,
 				 <&apmixedsys CLK_APMIXED_APLL2>,
-				 <&topckgen CLK_TOP_APLL1_D4>,
 				 <&topckgen CLK_TOP_APLL12_CK_DIV0>,
 				 <&topckgen CLK_TOP_APLL12_CK_DIV1>,
 				 <&topckgen CLK_TOP_APLL12_CK_DIV2>,
@@ -1318,11 +1318,15 @@
 				 <&topckgen CLK_TOP_I2SO2>,
 				 <&topckgen CLK_TOP_I2SI1>,
 				 <&topckgen CLK_TOP_I2SI2>,
-				 <&adsp_audio26m CLK_AUDIODSP_AUDIO26M>;
+				 <&adsp_audio26m CLK_AUDIODSP_AUDIO26M>,
+				 <&topckgen CLK_TOP_APLL1_D4>,
+				 <&topckgen CLK_TOP_APLL2_D4>,
+				 <&topckgen CLK_TOP_APLL12_CK_DIV4>,
+				 <&topckgen CLK_TOP_A2SYS>,
+				 <&topckgen CLK_TOP_AUD_IEC>;
 			clock-names = "clk26m",
 				      "apll1",
 				      "apll2",
-				      "apll1_d4",
 				      "apll12_div0",
 				      "apll12_div1",
 				      "apll12_div2",
@@ -1337,7 +1341,12 @@
 				      "top_i2so2",
 				      "top_i2si1",
 				      "top_i2si2",
-				      "adsp_audio_26m";
+				      "adsp_audio_26m",
+				      "apll1_d4",
+				      "apll2_d4",
+				      "apll12_div4",
+				      "top_a2sys",
+				      "top_aud_iec";
 			assigned-clocks = <&topckgen CLK_TOP_A1SYS_HP>;
 			assigned-clock-parents =  <&clk26m>;
 			status = "disabled";

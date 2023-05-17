@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 
+ccflags-y += -Wno-attribute-warning
+
 ifneq ($(filter y m,$(CONFIG_INTERCONNECT_MTK_EXTENSION)),)
 ifeq ($(DEVICE_MODULES_PATH), )
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/mtk-interconnect/

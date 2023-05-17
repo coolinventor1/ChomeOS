@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9029ef1_d4d464d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-05-17T22:36:22Z",
+      "side": 1,
+      "message": "Please see the check config error here: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8780822215109062865/+/u/kernelconfig_checkconfig/stdout, you should normalize the config.",
+      "revId": "9997c35c32ca85cbb8ee79bb402dbd627baa2584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

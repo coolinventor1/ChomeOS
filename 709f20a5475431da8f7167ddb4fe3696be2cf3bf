@@ -22,6 +22,30 @@
       },
       "revId": "709f20a5475431da8f7167ddb4fe3696be2cf3bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4131985a_c7a07dd0",
+        "filename": "arch/x86/kernel/cpu/cpuid-deps.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2023-05-17T18:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38b6b379_30ed53bf",
+      "range": {
+        "startLine": 78,
+        "startChar": 25,
+        "endLine": 78,
+        "endChar": 41
+      },
+      "revId": "709f20a5475431da8f7167ddb4fe3696be2cf3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

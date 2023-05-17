@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab33d78_290d2403",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-05-17T05:52:56Z",
+      "side": 1,
+      "message": "The link in the am is from v5 not v6. Has the patch series not been updated? If it has, please update the commit messages for all the CLs",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 86
+      },
+      "revId": "71de51e2302fdff64bdc05102b0bcb89379f400b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e27540_aef8efe8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-05-17T05:52:56Z",
+      "side": 1,
+      "message": "Now it is too verbose, negative tests are not required :) Here\u0027s a suggestion:\n\nTEST\u003dBoot, check aeskl(xts) in /proc/crypto\nTEST\u003dBasic read/write sanity on dm-crypt device with aeskl\nTEST\u003dLogin flow with Keylocker enabled on user cryptohomes",
+      "range": {
+        "startLine": 29,
+        "startChar": 55,
+        "endLine": 36,
+        "endChar": 112
+      },
+      "revId": "71de51e2302fdff64bdc05102b0bcb89379f400b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

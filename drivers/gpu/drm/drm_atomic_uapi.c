@@ -1436,6 +1436,11 @@ out:
 			goto retry;
 	}
 
+	if (ret) {
+		struct drm_printer p = drm_debug_printer((arg->flags & DRM_MODE_ATOMIC_TEST_ONLY) ? "test_err_state" : "err_state");
+		drm_atomic_print_new_state(state, &p);
+	}
+
 	drm_atomic_state_put(state);
 
 	drm_modeset_drop_locks(&ctx);

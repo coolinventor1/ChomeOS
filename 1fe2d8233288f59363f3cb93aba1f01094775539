@@ -1361,6 +1361,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4b4f460_04fe75b2",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-17T12:24:31Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "e7bffdb3_e5b8999d",
+      "range": {
+        "startLine": 1132,
+        "startChar": 7,
+        "endLine": 1132,
+        "endChar": 36
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9aa213db_d47388bc",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
         "patchSetId": 43
@@ -1372,6 +1396,24 @@
       "writtenOn": "2022-05-10T15:33:31Z",
       "side": 1,
       "message": "media_device_register should be guarded by CONFIG_MEDIA_CONTROLLER or make it a dependency on Kconfig.\n\nvim2m.c is a good example.",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f033d360_bef5bd61",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-17T12:24:31Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "9aa213db_d47388bc",
       "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

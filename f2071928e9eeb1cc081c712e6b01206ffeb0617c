@@ -22,6 +22,30 @@
       },
       "revId": "f2071928e9eeb1cc081c712e6b01206ffeb0617c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b625ca_3cb64ea3",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2023-05-17T17:32:38Z",
+      "side": 1,
+      "message": "I believe this patch is ported from patch 09 and the link is  \nhttps://patchwork.kernel.org/project/linux-crypto/patch/20230410225936.8940-10-chang.seok.bae@intel.com/\n\nThe link you shared above is for patch 04 in the series.\nlet me know if thats not case",
+      "parentUuid": "583a7b40_87f1521e",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 0
+      },
+      "revId": "f2071928e9eeb1cc081c712e6b01206ffeb0617c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

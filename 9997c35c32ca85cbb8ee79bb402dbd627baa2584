@@ -16,6 +16,24 @@
       "message": "Please see the check config error here: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8780822215109062865/+/u/kernelconfig_checkconfig/stdout, you should normalize the config.",
       "revId": "9997c35c32ca85cbb8ee79bb402dbd627baa2584",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d2e8a4_2c125149",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2023-05-17T22:54:52Z",
+      "side": 1,
+      "message": "I don\u0027t have access to this log file.\nActually, i don\u0027t think we this patch should be merged unless we would like to enable keylocker by default",
+      "parentUuid": "f9029ef1_d4d464d3",
+      "revId": "9997c35c32ca85cbb8ee79bb402dbd627baa2584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

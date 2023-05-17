@@ -944,7 +944,7 @@ struct mtk_aie_dev {
 	unsigned int fd_attr_dma_rst_max_size;
 	unsigned int pose_height;
 
-	// AIE 3.X	
+	// AIE 3.X
 	/* fld size */
 	unsigned int fld_step_size;
 	unsigned int fld_out_size;
@@ -953,8 +953,8 @@ struct mtk_aie_dev {
 	struct aie_para *base_para;
 	struct aie_attr_para *attr_para;
 	struct aie_fd_dma_para *dma_para;
-	
-	// AIE 3.X	
+
+	// AIE 3.x
 	struct aie_fd_fld_para *fld_para;
 
 	struct aie_static_info st_info;
@@ -985,7 +985,7 @@ struct mtk_aie_ctx {
 /**************************************************************************/
 
 void aie_reset(struct mtk_aie_dev *fd);
-int aie_init(struct mtk_aie_dev *fd, struct aie_init_info *init_info);
+int aie_init(struct mtk_aie_dev *fd, struct user_init *user_init);
 void aie_uninit(struct mtk_aie_dev *fd);
 int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg);
 void aie_execute(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg);

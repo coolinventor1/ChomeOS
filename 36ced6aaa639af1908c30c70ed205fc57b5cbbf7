@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c56007b_d5be76da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-05-17T23:02:49Z",
+      "side": 1,
+      "message": "Please don\u0027t send to the commit queue yet. I\u0027m still waiting on Charishma to validate the series with tests",
+      "revId": "36ced6aaa639af1908c30c70ed205fc57b5cbbf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

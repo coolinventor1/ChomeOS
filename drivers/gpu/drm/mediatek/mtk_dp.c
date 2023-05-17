@@ -881,7 +881,8 @@ static int mtk_dp_aux_wait_for_completion(struct mtk_dp *mtk_dp, bool is_read)
 		}
 
 		aux_irq_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3640);
-		if (aux_irq_status & AUX_RX_RECV_COMPLETE_IRQ_TX_P0_MASK)
+		dev_info(mtk_dp->dev, "aux_irq_status = 0x%x\n", aux_irq_status);
+		if ((aux_irq_status & AUX_RX_RECV_COMPLETE_IRQ_TX_P0_MASK) && (aux_irq_status & 0x8))
 			return 0;
 
 		if (aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_MASK)

@@ -827,7 +827,7 @@ static int aie_alloc_fddma_buf(struct mtk_aie_dev *fd)
 		goto dma_alloc_fail;
 
 	return 0;
-	
+
 dma_alloc_fail:
 	aie_imem_free(fd, &fd->fd_attr_dma_hw);
 	aie_imem_free(fd, &fd->fd_kernel_hw);
@@ -2537,7 +2537,7 @@ void aie_reset(struct mtk_aie_dev *fd)
 	writel(0x0, fd->fd_base + AIE_START_REG);
 }
 
-int aie_init(struct mtk_aie_dev *fd, struct aie_init_info *init_info)
+int aie_init(struct mtk_aie_dev *fd, struct user_init *user_init)
 {
 	int ret = -ENOMEM;
 
@@ -2560,20 +2560,20 @@ int aie_init(struct mtk_aie_dev *fd, struct aie_init_info *init_info)
 	if (fd->variant->fld_enable) {
 		fd->fld_para = kmalloc(sizeof(struct aie_fd_fld_para), GFP_KERNEL);
 		if (fd->fld_para == NULL)
-			goto kmalloc_fail;		
+			goto kmalloc_fail;
 	}
 
-	fd->base_para->rpn_anchor_thrd = init_info->feature_threshold;
-	fd->base_para->pyramid_width = init_info->pyramid_width;
-	fd->base_para->pyramid_height = init_info->pyramid_height;
-	fd->base_para->max_pyramid_width = init_info->pyramid_width;
-	fd->base_para->max_pyramid_height = init_info->pyramid_height;
+	fd->base_para->rpn_anchor_thrd = (signed short)(user_init->feature_thread & 0x0000FFFF);
+	fd->base_para->pyramid_width = user_init->pyramid_width;
+	fd->base_para->pyramid_height = user_init->pyramid_height;
+	fd->base_para->max_pyramid_width =  user_init->pyramid_width;
+	fd->base_para->max_pyramid_height = user_init->pyramid_height;
 
 	memset(&fd->st_info, 0, sizeof(fd->st_info));
 	aie_init_table(fd, fd->base_para->max_pyramid_width,
 		       fd->base_para->max_pyramid_height);
-	aie_get_data_size(fd, init_info->max_img_width,
-			  init_info->max_img_height);
+	aie_get_data_size(fd, user_init->max_img_width,
+			  user_init->max_img_height);
 	ret = aie_alloc_dram_buf(fd);
 	if (ret)
 		goto free_all;
@@ -2619,7 +2619,7 @@ free_all:
 	aie_free_fddma_buf(fd);
 	if (fd->variant->fld_enable) {
 		aie_free_fld_buf(fd);
-	}	
+	}
 
 kmalloc_fail:
     if(fd->base_para)
@@ -2649,11 +2649,11 @@ void aie_uninit(struct mtk_aie_dev *fd)
 
     if(fd->base_para)
 		kfree(fd->base_para);
-    if(fd->attr_para)		
+    if(fd->attr_para)
 		kfree(fd->attr_para);
-    if(fd->dma_para)		
+    if(fd->dma_para)
 		kfree(fd->dma_para);
-	if(fd->fld_para)
+    if(fd->fld_para)
 		kfree(fd->fld_para);
 }
 

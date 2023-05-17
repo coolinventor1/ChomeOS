@@ -750,8 +750,13 @@ static int mv_xor_v2_probe(struct platform_device *pdev)
 	}
 
 	xor_dev->clk = devm_clk_get(&pdev->dev, NULL);
+<<<<<<< HEAD   (48ba22 BACKPORT: ext4: flush background discard kwork when retry al)
 	if (PTR_ERR(xor_dev->clk) == -EPROBE_DEFER) {
 		ret = EPROBE_DEFER;
+=======
+	if (IS_ERR(xor_dev->clk) && PTR_ERR(xor_dev->clk) == -EPROBE_DEFER) {
+		ret = -EPROBE_DEFER;
+>>>>>>> BRANCH (f53660 Linux 5.4.243)
 		goto disable_reg_clk;
 	}
 	if (!IS_ERR(xor_dev->clk)) {

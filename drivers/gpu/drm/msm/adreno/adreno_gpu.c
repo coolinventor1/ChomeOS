@@ -991,7 +991,11 @@ int adreno_gpu_init(struct drm_device *drm, struct platform_device *pdev,
 
 	pm_runtime_set_autosuspend_delay(dev,
 		adreno_gpu->info->inactive_period);
+<<<<<<< HEAD   (48ba22 BACKPORT: ext4: flush background discard kwork when retry al)
 	pm_runtime_use_autosuspend(dev);
+=======
+	pm_runtime_use_autosuspend(&pdev->dev);
+>>>>>>> BRANCH (f53660 Linux 5.4.243)
 
 	return msm_gpu_init(drm, pdev, &adreno_gpu->base, &funcs->base,
 			adreno_gpu->info->name, &adreno_gpu_config);
@@ -1000,13 +1004,24 @@ int adreno_gpu_init(struct drm_device *drm, struct platform_device *pdev,
 void adreno_gpu_cleanup(struct adreno_gpu *adreno_gpu)
 {
 	struct msm_gpu *gpu = &adreno_gpu->base;
+<<<<<<< HEAD   (48ba22 BACKPORT: ext4: flush background discard kwork when retry al)
 	struct msm_drm_private *priv = gpu->dev->dev_private;
+=======
+	struct msm_drm_private *priv = gpu->dev ? gpu->dev->dev_private : NULL;
+>>>>>>> BRANCH (f53660 Linux 5.4.243)
 	unsigned int i;
 
 	for (i = 0; i < ARRAY_SIZE(adreno_gpu->info->fw); i++)
 		release_firmware(adreno_gpu->fw[i]);
 
+<<<<<<< HEAD   (48ba22 BACKPORT: ext4: flush background discard kwork when retry al)
 	pm_runtime_disable(&priv->gpu_pdev->dev);
+=======
+	if (priv && pm_runtime_enabled(&priv->gpu_pdev->dev))
+		pm_runtime_disable(&priv->gpu_pdev->dev);
+
+	icc_put(gpu->icc_path);
+>>>>>>> BRANCH (f53660 Linux 5.4.243)
 
 	msm_gpu_cleanup(&adreno_gpu->base);
 

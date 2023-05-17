@@ -324,8 +324,18 @@ static int _genpd_set_performance_state(struct generic_pm_domain *genpd,
 	list_for_each_entry(link, &genpd->child_links, child_node) {
 		parent = link->parent;
 
+<<<<<<< HEAD   (48ba22 BACKPORT: ext4: flush background discard kwork when retry al)
 		/* Find parent's performance state */
 		ret = genpd_xlate_performance_state(genpd, parent, state);
+=======
+		if (!parent->set_performance_state)
+			continue;
+
+		/* Find parent's performance state */
+		ret = dev_pm_opp_xlate_performance_state(genpd->opp_table,
+							 parent->opp_table,
+							 state);
+>>>>>>> BRANCH (f53660 Linux 5.4.243)
 		if (unlikely(ret < 0))
 			goto err;
 
@@ -362,11 +372,26 @@ err:
 					     child_node) {
 		parent = link->parent;
 
+<<<<<<< HEAD   (48ba22 BACKPORT: ext4: flush background discard kwork when retry al)
 		genpd_lock_nested(parent, depth + 1);
+=======
+		if (!parent->set_performance_state)
+			continue;
+>>>>>>> BRANCH (f53660 Linux 5.4.243)
 
+<<<<<<< HEAD   (48ba22 BACKPORT: ext4: flush background discard kwork when retry al)
+		parent_state = link->prev_performance_state;
+		link->performance_state = parent_state;
+=======
+		genpd_lock_nested(parent, depth + 1);
+>>>>>>> BRANCH (f53660 Linux 5.4.243)
+
+<<<<<<< HEAD   (48ba22 BACKPORT: ext4: flush background discard kwork when retry al)
+=======
 		parent_state = link->prev_performance_state;
 		link->performance_state = parent_state;
 
+>>>>>>> BRANCH (f53660 Linux 5.4.243)
 		parent_state = _genpd_reeval_performance_state(parent,
 						parent_state);
 		if (_genpd_set_performance_state(parent, parent_state, depth + 1)) {
@@ -676,7 +701,24 @@ static int genpd_power_off(struct generic_pm_domain *genpd, bool one_dev_on,
 	if (ret)
 		return ret;
 
+<<<<<<< HEAD   (48ba22 BACKPORT: ext4: flush background discard kwork when retry al)
 	genpd->status = GENPD_STATE_OFF;
+=======
+		/*
+		 * If sd_count > 0 at this point, one of the subdomains hasn't
+		 * managed to call genpd_power_on() for the parent yet after
+		 * incrementing it.  In that case genpd_power_on() will wait
+		 * for us to drop the lock, so we can call .power_off() and let
+		 * the genpd_power_on() restore power for us (this shouldn't
+		 * happen very often).
+		 */
+		ret = _genpd_power_off(genpd, true);
+		if (ret)
+			return ret;
+	}
+
+	genpd->status = GPD_STATE_POWER_OFF;
+>>>>>>> BRANCH (f53660 Linux 5.4.243)
 	genpd_update_accounting(genpd);
 
 	list_for_each_entry(link, &genpd->child_links, child_node) {
@@ -3032,8 +3074,11 @@ static int genpd_summary_one(struct seq_file *s,
 	 * Also genpd->name is immutable.
 	 */
 	list_for_each_entry(link, &genpd->parent_links, parent_node) {
+<<<<<<< HEAD   (48ba22 BACKPORT: ext4: flush background discard kwork when retry al)
 		if (list_is_first(&link->parent_node, &genpd->parent_links))
 			seq_printf(s, "\n%48s", " ");
+=======
+>>>>>>> BRANCH (f53660 Linux 5.4.243)
 		seq_printf(s, "%s", link->child->name);
 		if (!list_is_last(&link->parent_node, &genpd->parent_links))
 			seq_puts(s, ", ");
@@ -3064,7 +3109,11 @@ static int summary_show(struct seq_file *s, void *data)
 	struct generic_pm_domain *genpd;
 	int ret = 0;
 
+<<<<<<< HEAD   (48ba22 BACKPORT: ext4: flush background discard kwork when retry al)
 	seq_puts(s, "domain                          status          children                           performance\n");
+=======
+	seq_puts(s, "domain                          status          children\n");
+>>>>>>> BRANCH (f53660 Linux 5.4.243)
 	seq_puts(s, "    /device                                             runtime status\n");
 	seq_puts(s, "----------------------------------------------------------------------------------------------\n");
 

@@ -312,6 +312,7 @@ enum venus_dec_state {
 	VENUS_DEC_STATE_DRAIN		= 5,
 	VENUS_DEC_STATE_DECODING	= 6,
 	VENUS_DEC_STATE_DRC		= 7,
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
 };
 
 enum venus_enc_state {
@@ -320,6 +321,8 @@ enum venus_enc_state {
 	VENUS_ENC_STATE_ENCODING	= 2,
 	VENUS_ENC_STATE_STOPPED		= 3,
 	VENUS_ENC_STATE_DRAIN		= 4,
+=======
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
 };
 
 struct venus_ts_metadata {
@@ -394,11 +397,15 @@ enum venus_inst_modes {
  * @priv:	a private for HFI operations callbacks
  * @session_type:	the type of the session (decoder or encoder)
  * @hprop:	a union used as a holder by get property
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
  * @core_acquired:	the Core has been acquired
  * @bit_depth:		current bitstream bit-depth
  * @pic_struct:		bitstream progressive vs interlaced
  * @next_buf_last: a flag to mark next queued capture buffer as last
  * @drain_active:	Drain sequence is in progress
+=======
+ * @next_buf_last: a flag to mark next queued capture buffer as last
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
  */
 struct venus_inst {
 	struct list_head list;
@@ -464,11 +471,16 @@ struct venus_inst {
 	union hfi_get_property hprop;
 	unsigned int core_acquired: 1;
 	unsigned int bit_depth;
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
 	unsigned int pic_struct;
 	bool next_buf_last;
 	bool drain_active;
 	enum venus_inst_modes flags;
 	struct ida dpb_ids;
+=======
+	bool next_buf_last;
+	bool drain_active;
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
 };
 
 #define IS_V1(core)	((core)->res->hfi_version == HFI_VERSION_1XX)

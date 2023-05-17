@@ -1487,7 +1487,11 @@ void venus_helper_vb2_buf_queue(struct vb2_buffer *vb)
 	if (inst->session_type == VIDC_SESSION_TYPE_DEC &&
 	    V4L2_TYPE_IS_CAPTURE(vb->vb2_queue->type) &&
 	    inst->codec_state == VENUS_DEC_STATE_DRC)
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
 		return;
+=======
+		goto unlock;
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
 
 	cache_payload(inst, vb);
 

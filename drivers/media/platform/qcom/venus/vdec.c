@@ -505,6 +505,7 @@ static int
 vdec_decoder_cmd(struct file *file, void *fh, struct v4l2_decoder_cmd *cmd)
 {
 	struct venus_inst *inst = to_inst(file);
+	struct vb2_queue *dst_vq;
 	struct hfi_frame_data fdata = {0};
 	int ret;
 
@@ -535,6 +536,16 @@ vdec_decoder_cmd(struct file *file, void *fh, struct v4l2_decoder_cmd *cmd)
 			inst->codec_state = VENUS_DEC_STATE_DRAIN;
 			inst->drain_active = true;
 		}
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
+=======
+	} else if (cmd->cmd == V4L2_DEC_CMD_START &&
+		   inst->codec_state == VENUS_DEC_STATE_STOPPED) {
+		dst_vq = v4l2_m2m_get_vq(inst->fh.m2m_ctx,
+					 V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+		vb2_clear_last_buffer_dequeued(dst_vq);
+
+		inst->codec_state = VENUS_DEC_STATE_DECODING;
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
 	}
 
 unlock:
@@ -765,6 +776,7 @@ static int vdec_output_conf(struct venus_inst *inst)
 			return ret;
 	}
 
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
 	if (IS_V3(core) || IS_V4(core) || IS_V6(core)) {
 		ret = venus_helper_get_bufreq(inst, HFI_BUFFER_OUTPUT, &bufreq);
 		if (ret)
@@ -775,6 +787,19 @@ static int vdec_output_conf(struct venus_inst *inst)
 
 		if (inst->dpb_fmt) {
 			ret = venus_helper_get_bufreq(inst, HFI_BUFFER_OUTPUT2, &bufreq);
+=======
+	if (IS_V3(core) || IS_V4(core)) {
+		ret = venus_helper_get_bufreq(inst, HFI_BUFFER_OUTPUT, &bufreq);
+		if (ret)
+			return ret;
+
+		if (bufreq.size > inst->output_buf_size)
+			return -EINVAL;
+
+		if (inst->dpb_fmt) {
+			ret = venus_helper_get_bufreq(inst, HFI_BUFFER_OUTPUT2,
+						      &bufreq);
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
 			if (ret)
 				return ret;
 
@@ -1027,6 +1052,17 @@ reconfigure:
 	if (ret)
 		goto free_dpb_bufs;
 
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
+=======
+	venus_pm_load_scale(inst);
+
+	inst->next_buf_last = false;
+
+	ret = hfi_session_continue(inst);
+	if (ret)
+		goto free_dpb_bufs;
+
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
 	inst->codec_state = VENUS_DEC_STATE_DECODING;
 
 	if (inst->drain_active)
@@ -1035,7 +1071,10 @@ reconfigure:
 	inst->streamon_cap = 1;
 	inst->sequence_cap = 0;
 	inst->reconfig = false;
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
 	inst->next_buf_last = false;
+=======
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
 	inst->drain_active = false;
 
 	return 0;
@@ -1167,7 +1206,11 @@ static int vdec_stop_capture(struct venus_inst *inst)
 	case VENUS_DEC_STATE_DRAIN:
 		inst->codec_state = VENUS_DEC_STATE_STOPPED;
 		inst->drain_active = false;
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
 		/* fallthrough */
+=======
+		fallthrough;
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
 	case VENUS_DEC_STATE_SEEK:
 		vdec_cancel_dst_buffers(inst);
 		break;
@@ -1319,6 +1362,11 @@ static void vdec_vb2_buf_queue(struct vb2_buffer *vb)
 		return;
 	}
 
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
+=======
+	mutex_unlock(&inst->lock);
+
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
 	venus_helper_vb2_buf_queue(vb);
 	mutex_unlock(&inst->lock);
 }
@@ -1457,6 +1505,10 @@ static void vdec_event_change(struct venus_inst *inst,
 		inst->codec_state = VENUS_DEC_STATE_CAPTURE_SETUP;
 		break;
 	case VENUS_DEC_STATE_DECODING:
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
+=======
+	case VENUS_DEC_STATE_DRAIN:
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
 		inst->codec_state = VENUS_DEC_STATE_DRC;
 		break;
 	default:
@@ -1470,15 +1522,26 @@ static void vdec_event_change(struct venus_inst *inst,
 	 */
 
 	if (inst->codec_state == VENUS_DEC_STATE_DRC) {
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
 		struct vb2_v4l2_buffer *last;
+=======
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
 		int ret;
 
+<<<<<<< HEAD   (087005 UPSTREAM: BACKPORT: Bluetooth: btrtl: Firmware format v2 sup)
 		last = v4l2_m2m_last_dst_buf(inst->m2m_ctx);
 		if (last) {
 			ret = hfi_session_flush(inst, HFI_FLUSH_OUTPUT, false);
 			if (ret)
 				dev_dbg(dev, VDBGH "flush output error %d\n", ret);
 		}
+=======
+		inst->next_buf_last = true;
+
+		ret = hfi_session_flush(inst, HFI_FLUSH_OUTPUT, false);
+		if (ret)
+			dev_dbg(dev, VDBGH "flush output error %d\n", ret);
+>>>>>>> BRANCH (065b69 Linux 5.10.180-rc1)
 	}
 
 	inst->next_buf_last = true;

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6dacc19_503cf3f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-05-17T07:38:03Z",
+      "side": 1,
+      "message": "This didn\u0027t look like a debug patch since it contains functional changes.",
+      "revId": "5a5381cdd655e5a01335d9749512397ae4d00084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

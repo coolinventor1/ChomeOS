@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583a7b40_87f1521e",
+        "filename": "arch/x86/kernel/cpu/common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-05-17T05:54:15Z",
+      "side": 1,
+      "message": "This seems to be from the original patch here (https://patchwork.kernel.org/project/linux-crypto/patch/20230410225936.8940-5-chang.seok.bae@intel.com/)\n\nThis chunk should have been similar to the above patch below L377",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 0
+      },
+      "revId": "f2071928e9eeb1cc081c712e6b01206ffeb0617c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

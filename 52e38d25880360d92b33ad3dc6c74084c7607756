@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf9ded6_7659612d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298800
+      },
+      "writtenOn": "2023-05-17T17:29:54Z",
+      "side": 1,
+      "message": "I see MTK is pulling a lot of upstream patches for HWDRM integration on 5.10 (we are only using 5.10 in development, so we may not ever land them)...so I\u0027m not going to merge this right now since w/ their patches it can be a straight pull from UPSTREAM w/ not BACKPORT.",
+      "revId": "52e38d25880360d92b33ad3dc6c74084c7607756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

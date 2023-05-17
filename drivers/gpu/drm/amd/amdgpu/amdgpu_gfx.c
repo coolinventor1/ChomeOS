@@ -26,8 +26,13 @@
 #include "amdgpu.h"
 #include "amdgpu_gfx.h"
 
+<<<<<<< HEAD   (ba2b33 UPSTREAM: netfilter: nf_tables: deactivate anonymous set fro)
 /* delay 0.1 second to enable gfx off feature */
 #define GFX_OFF_DELAY_ENABLE         msecs_to_jiffies(100)
+=======
+/* 0.5 second timeout */
+#define GFX_OFF_DELAY_ENABLE         msecs_to_jiffies(500)
+>>>>>>> BRANCH (373cdd Linux 4.19.283-rc1)
 
 /*
  * GPU GFX IP block helpers function.

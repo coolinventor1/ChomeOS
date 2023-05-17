@@ -351,9 +351,7 @@ static void mtk_aie_hw_job_finish(struct mtk_aie_dev *fd,
 {
 	struct mtk_aie_ctx *ctx = NULL;
 	struct vb2_v4l2_buffer *src_vbuf = NULL, *dst_vbuf = NULL;
-
 	pm_runtime_put(fd->dev);
-
 	ctx = v4l2_m2m_get_curr_priv(fd->m2m_dev);
 	src_vbuf = v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
 	dst_vbuf = v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
@@ -979,18 +977,15 @@ static int mtk_vfd_open(struct file *filp)
 		dev_info(ctx->dev, "Failed to set up controls:%d\n", ret);
 		goto err_fh_exit;
 	}
-
 	ctx->fh.m2m_ctx =
 		v4l2_m2m_ctx_init(fd->m2m_dev, ctx, &mtk_aie_queue_init);
 	if (IS_ERR(ctx->fh.m2m_ctx)) {
 		ret = PTR_ERR(ctx->fh.m2m_ctx);
 		goto err_free_ctrl_handler;
 	}
-
 	v4l2_fh_add(&ctx->fh);
 
 	return 0;
-
 err_free_ctrl_handler:
 	v4l2_ctrl_handler_free(&ctx->hdl);
 err_fh_exit:
@@ -1162,23 +1157,27 @@ static int mtk_aie_video_device_register(struct mtk_aie_dev *fd)
 		dev_info(dev, "Failed to register video device\n");
 		goto err_free_dev;
 	}
-
+#ifdef CONFIG_MEDIA_CONTROLLER
 	ret = v4l2_m2m_register_media_controller(
 		m2m_dev, vfd, MEDIA_ENT_F_PROC_VIDEO_STATISTICS);
 	if (ret) {
 		dev_info(dev, "Failed to init mem2mem media controller\n");
 		goto err_unreg_video;
 	}
+#endif
 	return 0;
-
+#ifdef CONFIG_MEDIA_CONTROLLER
 err_unreg_video:
 	video_unregister_device(vfd);
+#endif
 err_free_dev:
 	return ret;
 }
 static int mtk_aie_dev_v4l2_init(struct mtk_aie_dev *fd)
 {
+#ifdef CONFIG_MEDIA_CONTROLLER
 	struct media_device *mdev = &fd->mdev;
+#endif
 	struct device *dev = fd->dev;
 	int ret = -EINVAL;
 
@@ -1194,7 +1193,7 @@ static int mtk_aie_dev_v4l2_init(struct mtk_aie_dev *fd)
 		ret = PTR_ERR(fd->m2m_dev);
 		goto err_unreg_v4l2_dev;
 	}
-
+#ifdef CONFIG_MEDIA_CONTROLLER
 	mdev->dev = dev;
 	strscpy(mdev->model, dev_driver_string(dev), sizeof(mdev->model));
 	snprintf(mdev->bus_info, sizeof(mdev->bus_info), "platform:%s",
@@ -1202,6 +1201,7 @@ static int mtk_aie_dev_v4l2_init(struct mtk_aie_dev *fd)
 	media_device_init(mdev);
 	mdev->ops = &fd_m2m_media_ops;
 	fd->v4l2_dev.mdev = mdev;
+#endif
 
 	ret = mtk_aie_video_device_register(fd);
 	if (ret) {
@@ -1209,30 +1209,39 @@ static int mtk_aie_dev_v4l2_init(struct mtk_aie_dev *fd)
 		goto err_cleanup_mdev;
 	}
 
+#ifdef CONFIG_MEDIA_CONTROLLER
 	ret = media_device_register(mdev);
 	if (ret) {
 		dev_info(dev, "Failed to register mem2mem media device\n");
 		goto err_unreg_vdev;
 	}
-
+#endif
 	return 0;
 
+#ifdef CONFIG_MEDIA_CONTROLLER
 err_unreg_vdev:
 	v4l2_m2m_unregister_media_controller(fd->m2m_dev);
 	video_unregister_device(&fd->vfd);
+#endif
 err_cleanup_mdev:
+#ifdef CONFIG_MEDIA_CONTROLLER
 	media_device_cleanup(mdev);
+#endif
 	v4l2_m2m_release(fd->m2m_dev);
 err_unreg_v4l2_dev:
 	v4l2_device_unregister(&fd->v4l2_dev);
 	return ret;
 }
 
-static void mtk_aie_dev_v4l2_release(struct mtk_aie_dev *fd)
+static void mtk_aie_video_device_unregister(struct mtk_aie_dev *fd)
 {
+#ifdef CONFIG_MEDIA_CONTROLLER
 	v4l2_m2m_unregister_media_controller(fd->m2m_dev);
+#endif
 	video_unregister_device(&fd->vfd);
+#ifdef CONFIG_MEDIA_CONTROLLER
 	media_device_cleanup(&fd->mdev);
+#endif
 	v4l2_m2m_release(fd->m2m_dev);
 	v4l2_device_unregister(&fd->v4l2_dev);
 }
@@ -1393,7 +1402,7 @@ static int mtk_aie_remove(struct platform_device *pdev)
 {
 	struct mtk_aie_dev *fd = dev_get_drvdata(&pdev->dev);
 
-	mtk_aie_dev_v4l2_release(fd);
+	mtk_aie_video_device_unregister(fd);
 	pm_runtime_disable(&pdev->dev);
 #ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
 	mtk_aie_mmdvfs_uninit(fd);

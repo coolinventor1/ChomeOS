@@ -1175,6 +1175,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d9cecdb_dfc63198",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-18T08:01:59Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "9d29e739_3ac7b8ec",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ecf22d6_86837af7",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
         "patchSetId": 43
@@ -1186,6 +1204,24 @@
       "writtenOn": "2022-05-10T15:33:31Z",
       "side": 1,
       "message": "ditto",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cbc2be_702132e5",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-18T08:01:59Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "2ecf22d6_86837af7",
       "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1297,6 +1333,24 @@
       "writtenOn": "2022-05-10T15:33:31Z",
       "side": 1,
       "message": "If you keep a pointer to the control then you could simply memcpy(), if hw requires a specific layout then you could make a  helper function for that copy.",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc29e29c_c3da8fe3",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-18T08:01:59Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "98543efa_18251843",
       "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

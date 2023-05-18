@@ -1666,7 +1666,7 @@ static int aie_update_cfg(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 		fd->base_para->img_width = aie_cfg->src_img_width;
 		fd->base_para->img_height = aie_cfg->src_img_height;
 		fd->base_para->src_img_fmt = aie_cfg->src_img_fmt;
-		fd->base_para->rotate_degree = aie_cfg->rotate_degree;
+		fd->base_para->rotate_degree = aie_cfg->input_rotate_degree;
 	} else if (aie_cfg->sel_mode == 1) {
 		fd->attr_para->sel_mode[fd->attr_para->w_idx] =
 			aie_cfg->sel_mode;
@@ -1683,7 +1683,7 @@ static int aie_update_cfg(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 		fd->attr_para->src_img_fmt[fd->attr_para->w_idx] =
 			aie_cfg->src_img_fmt;
 		fd->attr_para->rotate_degree[fd->attr_para->w_idx] =
-			aie_cfg->rotate_degree;
+			aie_cfg->input_rotate_degree;
 	}
 
 	return 0;
@@ -2144,7 +2144,7 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 		fd_cur_cfg = (u32 *)fd_cfg + fd->variant->fd_cfg_size * i;
 		fd_cur_cfg[FD_INPUT_ROTATE] =
 			(fd_cur_cfg[FD_INPUT_ROTATE] & 0xFFFF0FFF) |
-			((aie_cfg->rotate_degree << 12) & 0x3000);
+			((aie_cfg->input_rotate_degree << 12) & 0x3000);
 
 		if (i == 0)
 			input_height = pyramid2_out_h;
@@ -2381,7 +2381,7 @@ static int aie_config_attr_network(struct mtk_aie_dev *fd,
 		fd_cur_cfg = (u32 *)fd_cfg + fd->variant->fd_cfg_size * i;
 		fd_cur_cfg[FD_INPUT_ROTATE] =
 			(fd_cur_cfg[FD_INPUT_ROTATE] & 0xFFFF0FFF) |
-			((aie_cfg->rotate_degree << 12) & 0x3000);
+			((aie_cfg->input_rotate_degree << 12) & 0x3000);
 		if (i == 0)
 			fd_input_ht = pyramid0_out_h;
 		else {
@@ -3104,7 +3104,7 @@ static u16 aie_get_lo16(unsigned int value) {
 /* return aie_cfg to user space */
 void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 {
-	void *fd_pym_result[PYM_NUM] = {NULL,NULL,NULL};
+	void *fd_pym_result[PYM_NUM] = {NULL, NULL, NULL};
 	u32 fd_result_hw = 0, fd_result_1_hw = 0;
 	u32 fd_total_num = 0;
 	u32 fd_pyramid_num[PYM_NUM] = {0,0,0};
@@ -3113,7 +3113,7 @@ void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	unsigned short x0 = 0,x1 = 0,y0 = 0,y1 = 0;
 
 	aie_cfg->sel_mode = fd->base_para->sel_mode;
-	aie_cfg->rotate_degree = fd->base_para->rotate_degree;
+	aie_cfg->input_rotate_degree = fd->base_para->rotate_degree;
 	aie_cfg->src_img_addr = fd->base_para->src_img_addr;
 	aie_cfg->src_img_addr_uv = fd->base_para->src_img_addr_uv;
 	aie_cfg->src_img_width = fd->base_para->img_width;
@@ -3170,7 +3170,7 @@ void aie_get_attr_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	u32 *attr_age_result = NULL, *attr_isIndian_result = NULL;
 
 	aie_cfg->sel_mode = fd->attr_para->sel_mode[fd->attr_para->r_idx];
-	aie_cfg->rotate_degree =
+	aie_cfg->input_rotate_degree =
 		fd->attr_para->rotate_degree[fd->attr_para->r_idx];
 	aie_cfg->src_img_addr =
 		fd->attr_para->src_img_addr[fd->attr_para->r_idx];

@@ -1419,8 +1419,9 @@
 						 <&topckgen CLK_TOP_UNIVPLL_D5_D4>;
 			clocks = <&pericfg_ao CLK_PERI_AO_SSUSB_BUS>,
 				 <&topckgen CLK_TOP_SSUSB_TOP_REF>,
-				 <&pericfg_ao CLK_PERI_AO_SSUSB_XHCI>;
-			clock-names = "sys_ck", "ref_ck", "mcu_ck";
+				 <&pericfg_ao CLK_PERI_AO_SSUSB_XHCI>,
+				 <&topckgen CLK_TOP_UNIVPLL_192M_D4>;
+			clock-names = "sys_ck", "ref_ck", "mcu_ck", "dma_ck";
 			mediatek,syscon-wakeup = <&pericfg 0x468 2>;
 			wakeup-source;
 			status = "disabled";
@@ -1528,8 +1529,11 @@
 						 <&topckgen CLK_TOP_UNIVPLL_D5_D4>;
 			clocks = <&pericfg_ao CLK_PERI_AO_SSUSB_3P_BUS>,
 				 <&topckgen CLK_TOP_SSUSB_TOP_P3_REF>,
-				 <&pericfg_ao CLK_PERI_AO_SSUSB_3P_XHCI>;
-			clock-names = "sys_ck", "ref_ck", "mcu_ck";
+				 <&pericfg_ao CLK_PERI_AO_SSUSB_3P_XHCI>,
+				 <&topckgen CLK_TOP_UNIVPLL_192M_D4>;
+			clock-names = "sys_ck", "ref_ck", "mcu_ck", "dma_ck";
+			mediatek,syscon-wakeup = <&pericfg 0x470 2>;
+			wakeup-source;
 			status = "disabled";
 		};
 
@@ -1547,8 +1551,9 @@
 						 <&topckgen CLK_TOP_UNIVPLL_D5_D4>;
 			clocks = <&pericfg_ao CLK_PERI_AO_SSUSB_2P_BUS>,
 				 <&topckgen CLK_TOP_SSUSB_TOP_P2_REF>,
-				 <&pericfg_ao CLK_PERI_AO_SSUSB_2P_XHCI>;
-			clock-names = "sys_ck", "ref_ck", "mcu_ck";
+				 <&pericfg_ao CLK_PERI_AO_SSUSB_2P_XHCI>,
+				 <&topckgen CLK_TOP_UNIVPLL_192M_D4>;
+			clock-names = "sys_ck", "ref_ck", "mcu_ck", "dma_ck";
 			mediatek,syscon-wakeup = <&pericfg 0x460 2>;
 			wakeup-source;
 			status = "disabled";

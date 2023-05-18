@@ -19,6 +19,9 @@
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
 #include <linux/version.h>
+#ifdef CONFIG_DEBUG_FS
+#include <linux/debugfs.h>
+#endif
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-event.h>
 #include <media/v4l2-ioctl.h>
@@ -30,6 +33,11 @@
 #include <soc/mediatek/smi.h>
 
 #include "mtk_aie.h"
+
+#ifdef CONFIG_DEBUG_FS
+#define AIE_DUMP_BUFFER_SIZE 4*1024*1024
+#define AIE_RESULT_BUFFER_SIZE 4*1024*1024
+#endif
 
 #if LINUX_VERSION_CODE <= KERNEL_VERSION(5,7,0)
 #define VFL_TYPE_VIDEO VFL_TYPE_GRABBER
@@ -583,28 +591,6 @@ static void mtk_aie_job_timeout_work(struct work_struct *work)
 
 	dev_err(fd->dev, "FD Job timeout!");
 
-	dev_info(fd->dev, "AIE mode:%d fmt:%d w:%d h:%d s:%d pw%d ph%d np%d dg%d",
-		 fd->aie_cfg->sel_mode,
-		 fd->aie_cfg->src_img_fmt,
-		 fd->aie_cfg->src_img_width,
-		 fd->aie_cfg->src_img_height,
-		 fd->aie_cfg->src_img_stride,
-		 fd->aie_cfg->pyramid_base_width,
-		 fd->aie_cfg->pyramid_base_height,
-		 fd->aie_cfg->number_of_pyramid,
-		 fd->aie_cfg->rotate_degree);
-	dev_info(fd->dev, "roi%d x1:%d y1:%d x2:%d y2:%d pad%d l%d r%d d%d u%d f%d",
-		 fd->aie_cfg->en_roi,
-		 fd->aie_cfg->src_roi.x1,
-		 fd->aie_cfg->src_roi.y1,
-		 fd->aie_cfg->src_roi.x2,
-		 fd->aie_cfg->src_roi.y2,
-		 fd->aie_cfg->en_padding,
-		 fd->aie_cfg->src_padding.left,
-		 fd->aie_cfg->src_padding.right,
-		 fd->aie_cfg->src_padding.down,
-		 fd->aie_cfg->src_padding.up,
-		 fd->aie_cfg->freq_level);
 
 	dev_info(fd->dev, "%s result result1: %x, %x, %x", __func__,
 		 readl(fd->fd_base + AIE_RESULT_0_REG),
@@ -867,65 +853,84 @@ static int mtk_aie_queue_init(void *priv, struct vb2_queue *src_vq,
 	return vb2_queue_init(dst_vq);
 }
 
-static struct v4l2_ctrl_config mtk_aie_controls[] = {
-	{
-		.id = V4L2_CID_MTK_AIE_INIT,
-		.name = "FD detection init",
-		.type = V4L2_CTRL_TYPE_U32,
-		.min = 0,
-		.max = 0xffffffff,
-		.step = 1,
-		.def = 0,
-		.dims = {sizeof(struct user_init) / 4},
-	},
-	{
-		.id = V4L2_CID_MTK_AIE_PARAM,
-		.name = "FD detection param",
-		.type = V4L2_CTRL_TYPE_U32,
-		.min = 0,
-		.max = 0xffffffff,
-		.step = 1,
-		.def = 0,
-		.dims = {sizeof(struct user_param) / 4},
-	},
-	{
-		.id = V4L2_CID_MTK_AIE_FD_VER,
-		.name = "FD detection fd ver",
-		.type = V4L2_CTRL_TYPE_INTEGER64,
-		.min = 0,
-		.max = 0xffffffff,
-		.step = 1,
-		.def = FD_VERSION,
-		.dims = {1},
-	},
-	{
-		.id = V4L2_CID_MTK_AIE_ATTR_VER,
-		.name = "FD detection attr ver",
-		.type = V4L2_CTRL_TYPE_INTEGER64,
-		.min = 0,
-		.max = 0xffffffff,
-		.step = 1,
-		.def = ATTR_VERSION,
-		.dims = {1},
-	},
+static const struct v4l2_ctrl_config mtk_aie_init_cfg = {
+	.id = V4L2_CID_MTK_AIE_INIT,
+	.name = "FD detection init",
+	.type = V4L2_CTRL_TYPE_U32,
+	.min = 0,
+	.max = 0xffffffff,
+	.step = 1,
+	.def = 0,
+	.dims = {sizeof(struct user_init) / 4},
+};
+
+static const struct v4l2_ctrl_config mtk_aie_param_cfg = {
+	.id = V4L2_CID_MTK_AIE_PARAM,
+	.name = "FD detection param",
+	.type = V4L2_CTRL_TYPE_U32,
+	.min = 0,
+	.max = 0xffffffff,
+	.step = 1,
+	.def = 0,
+	.dims = {sizeof(struct user_param) / 4},
+};
+
+static const struct v4l2_ctrl_config mtk_aie_fd_ver_cfg = {
+	.id = V4L2_CID_MTK_AIE_FD_VER,
+	.name = "FD detection fd ver",
+	.type = V4L2_CTRL_TYPE_INTEGER64,
+	.min = 0,
+	.max = 0xffffffff,
+	.step = 1,
+	.def = FD_VERSION,
+	.dims = {1},
+};
+
+static const struct v4l2_ctrl_config mtk_aie_attr_ver_cfg = {
+	.id = V4L2_CID_MTK_AIE_ATTR_VER,
+	.name = "FD detection attr ver",
+	.type = V4L2_CTRL_TYPE_INTEGER64,
+	.min = 0,
+	.max = 0xffffffff,
+	.step = 1,
+	.def = ATTR_VERSION,
+	.dims = {1},
 };
 
 static int mtk_aie_ctrls_setup(struct mtk_aie_ctx *ctx)
 {
 	struct v4l2_ctrl_handler *hdl = &ctx->hdl;
-	int i;
 
 	v4l2_ctrl_handler_init(hdl, V4L2_CID_MTK_AIE_MAX);
 	if (hdl->error)
 		return hdl->error;
 
-	for (i = 0; i < ARRAY_SIZE(mtk_aie_controls); i++) {
-		v4l2_ctrl_new_custom(hdl, &mtk_aie_controls[i], ctx);
-		if (hdl->error) {
-			v4l2_ctrl_handler_free(hdl);
-			dev_info(ctx->dev, "Failed to register controls:%d", i);
-			return hdl->error;
-		}
+	v4l2_ctrl_new_custom(hdl, &mtk_aie_init_cfg, ctx);
+ 	if (hdl->error) {
+ 		v4l2_ctrl_handler_free(hdl);
+ 		dev_info(ctx->dev, "Failed to register controls:%s", mtk_aie_init_cfg.name);
+ 		return hdl->error;
+	}
+
+	v4l2_ctrl_new_custom(hdl, &mtk_aie_param_cfg, ctx);
+ 	if (hdl->error) {
+ 		v4l2_ctrl_handler_free(hdl);
+ 		dev_info(ctx->dev, "Failed to register controls:%s", mtk_aie_param_cfg.name);
+ 		return hdl->error;
+	}
+
+	v4l2_ctrl_new_custom(hdl, &mtk_aie_fd_ver_cfg, ctx);
+ 	if (hdl->error) {
+ 		v4l2_ctrl_handler_free(hdl);
+ 		dev_info(ctx->dev, "Failed to register controls:%s", mtk_aie_fd_ver_cfg.name);
+ 		return hdl->error;
+	}
+
+	v4l2_ctrl_new_custom(hdl, &mtk_aie_attr_ver_cfg, ctx);
+ 	if (hdl->error) {
+ 		v4l2_ctrl_handler_free(hdl);
+ 		dev_info(ctx->dev, "Failed to register controls:%s", mtk_aie_attr_ver_cfg.name);
+ 		return hdl->error;
 	}
 
 	ctx->fh.ctrl_handler = &ctx->hdl;
@@ -1043,7 +1048,7 @@ static void mtk_aie_device_run(void *priv)
 	src_buf = v4l2_m2m_next_src_buf(ctx->fh.m2m_ctx);
 	dst_buf = v4l2_m2m_next_dst_buf(ctx->fh.m2m_ctx);
 
-	fd_param = kzalloc(sizeof(struct mtk_aie_dvfs),GFP_KERNEL);
+	fd_param = kzalloc(sizeof(struct fd_enq_param),GFP_KERNEL);
     if(!fd_param) {
 		dev_info(fd->dev, "NOMEM to allocate fd_param\n");
 		return;
@@ -1063,26 +1068,7 @@ static void mtk_aie_device_run(void *priv)
 	plane_vaddr = vb2_plane_vaddr(&dst_buf->vb2_buf, 0);
 	fd->aie_cfg = (struct aie_enq_info *)plane_vaddr;
 
-	fd->aie_cfg->sel_mode = fd_param->user_param.fd_mode;
-	fd->aie_cfg->src_img_fmt = fd_param->user_param.src_img_fmt;
-	fd->aie_cfg->src_img_width = fd_param->user_param.src_img_width;
-	fd->aie_cfg->src_img_height = fd_param->user_param.src_img_height;
-	fd->aie_cfg->src_img_stride = fd_param->user_param.src_img_stride;
-	fd->aie_cfg->pyramid_base_width = fd_param->user_param.pyramid_base_width;
-	fd->aie_cfg->pyramid_base_height = fd_param->user_param.pyramid_base_height;
-	fd->aie_cfg->number_of_pyramid = fd_param->user_param.number_of_pyramid;
-	fd->aie_cfg->rotate_degree = fd_param->user_param.rotate_degree;
-	fd->aie_cfg->en_roi = fd_param->user_param.en_roi;
-	fd->aie_cfg->src_roi.x1 = fd_param->user_param.src_roi_x1;
-	fd->aie_cfg->src_roi.y1 = fd_param->user_param.src_roi_y1;
-	fd->aie_cfg->src_roi.x2 = fd_param->user_param.src_roi_x2;
-	fd->aie_cfg->src_roi.y2 = fd_param->user_param.src_roi_y2;
-	fd->aie_cfg->en_padding = fd_param->user_param.en_padding;
-	fd->aie_cfg->src_padding.left = fd_param->user_param.src_padding_left;
-	fd->aie_cfg->src_padding.right = fd_param->user_param.src_padding_right;
-	fd->aie_cfg->src_padding.down = fd_param->user_param.src_padding_down;
-	fd->aie_cfg->src_padding.up = fd_param->user_param.src_padding_up;
-	fd->aie_cfg->freq_level = fd_param->user_param.freq_level;
+    memcpy(fd->aie_cfg, &fd_param->user_param, sizeof(struct user_param));
 
 	if (fd->variant->fld_enable) {
 		fd->aie_cfg->fld_face_num = fd_param->user_param.fld_face_num;
@@ -1295,6 +1281,146 @@ static void mtk_aie_frame_done_worker(struct work_struct *work)
 	mtk_aie_hw_job_finish(fd, VB2_BUF_STATE_DONE);
 	wake_up(&fd->flushing_waitq);
 }
+#ifdef CONFIG_DEBUG_FS
+static int aie_dbg_dump_open(struct inode *inode, struct file *file)
+{
+    file->private_data = inode->i_private;
+	return 0;
+}
+
+static ssize_t aie_dbg_dump_read(struct file *file, char __user *buf,
+                              size_t len, loff_t *ppos)
+{
+        struct mtk_aie_dev *fd = file->private_data;
+		struct aie_static_info *pstv;
+
+		int ret = 0;
+		int n = 0;
+		int i = 0;
+		pstv = &fd->st_info;
+
+		n += scnprintf(fd->trace_info.dump_buffer + n, 
+			       fd->trace_info.size_of_dump - n,
+				   "sel_mode:%d, pyramid_base_width:%d, pyramid_base_height:%d, number_of_pyramid:%d\n",
+            fd->aie_cfg->sel_mode,
+			fd->aie_cfg->pyramid_base_width,
+			fd->aie_cfg->pyramid_base_height,
+			fd->aie_cfg->number_of_pyramid);
+		n += scnprintf(fd->trace_info.dump_buffer + n, 
+			       fd->trace_info.size_of_dump - n,
+			       "max_pyramid_width:%d, max_pyramid_height:%d\n",
+			fd->base_para->max_pyramid_width,
+			fd->base_para->max_pyramid_height);
+
+		n += scnprintf(fd->trace_info.dump_buffer + n, 
+			       fd->trace_info.size_of_dump - n,
+			       "rs_output_hw.va:%p, rs_pym_rst_va[0][0]:%p, rs_pym_rst_va[0][1]:%p, rs_pym_rst_va[0][2]:%p\n",
+		fd->rs_output_hw.va,
+		fd->base_para->rs_pym_rst_va[0][0],
+		fd->base_para->rs_pym_rst_va[0][1],
+		fd->base_para->rs_pym_rst_va[0][2]);
+
+		for (i = 0; i < fd_loop_num; i++) {
+
+		n += scnprintf(fd->trace_info.dump_buffer + n, 
+			       fd->trace_info.size_of_dump - n,
+			       "[%d]img_width:%d, img_height:%d, out_width:%d, out_height:%d\n",
+		i,
+		pstv->info_element[i].img_width,
+		pstv->info_element[i].img_height,
+				pstv->info_element[i].out_width,
+				pstv->info_element[i].out_height);
+
+		n += scnprintf(fd->trace_info.dump_buffer + n, 
+			       fd->trace_info.size_of_dump - n,
+			       "[%d]stride2_out_width:%d, stride2_out_height:%d, out_xsize_plus_1:%d, out_stride:%d\n",
+            i,
+			pstv->info_element[i].stride2_out_width,
+			pstv->info_element[i].stride2_out_height,
+				pstv->info_element[i].out_xsize_plus_1,
+				pstv->info_element[i].out_stride);
+
+				n += scnprintf(fd->trace_info.dump_buffer + n, 
+						   fd->trace_info.size_of_dump - n,
+			   "[%d]out_xsize_plus_1_stride2:%d, out_stride_stride2:%d, out_ysize_plus_1_stride2:%d, input_xsize_plus_1:%d\n",
+			    i,
+				pstv->info_element[i].out_xsize_plus_1_stride2,
+			pstv->info_element[i].out_stride_stride2,
+				pstv->info_element[i].out_ysize_plus_1_stride2,
+				pstv->info_element[i].input_xsize_plus_1);
+		 n += scnprintf(fd->trace_info.dump_buffer + n, 
+					fd->trace_info.size_of_dump - n,
+		"fd_out_hw_pa[%d][0]:0x%016llx,va:%p,\nfd_out_hw_pa[%d][1]:0x%016llx,va:%p,\nfd_out_hw_pa[%d][2]:0x%016llx,va:%p,\nfd_out_hw_pa[%d][3]:0x%016llx,va:%p,\n",
+		 i,
+		fd->dma_para->fd_out_hw_pa[i][0],
+			 fd->dma_para->fd_out_hw_va[i][0],
+			 i,
+		 fd->dma_para->fd_out_hw_pa[i][1],
+			 fd->dma_para->fd_out_hw_va[i][1],
+			 i,
+		 fd->dma_para->fd_out_hw_pa[i][2],
+			 fd->dma_para->fd_out_hw_va[i][2],
+			 i,
+		 fd->dma_para->fd_out_hw_pa[i][3],
+			 fd->dma_para->fd_out_hw_va[i][3]);
+		}
+
+
+        ret =  simple_read_from_buffer(buf, len, ppos,
+                                       fd->trace_info.dump_buffer,
+                                       n);
+		return ret;
+}
+
+static int aie_dbg_result_open(struct inode *inode, struct file *file)
+{
+    file->private_data = inode->i_private;
+	return 0;
+}
+
+static ssize_t aie_dbg_result_read(struct file *file, char __user *buf,
+                              size_t len, loff_t *ppos)
+{
+        struct mtk_aie_dev *fd = file->private_data;
+		struct aie_static_info *pstv;
+
+		int ret = 0;
+		int n = 0;
+		int j=0,k=0;
+		pstv = &fd->st_info;
+        for(j=0;j<MAX_FACE_NUM;j++){
+        	for(k=0;k<RLT_NUM;k++){
+			n += scnprintf(fd->trace_info.result_buffer + n,
+							fd->trace_info.size_of_result - n,
+							"rpn31_rlt[%02d][%02d]=%d,rpn63_rlt[%02d][%02d]=%d,rpn95_rlt[%02d][%02d]=%d\n",
+							j,k,
+							fd->aie_cfg->fd_out.rpn31_rlt[j][k],
+							j,k,
+							fd->aie_cfg->fd_out.rpn63_rlt[j][k],
+							j,k,
+							fd->aie_cfg->fd_out.rpn95_rlt[j][k]);
+        	}
+        }
+        ret =  simple_read_from_buffer(buf, len, ppos,
+                                       fd->trace_info.result_buffer,
+                                       n);
+		return ret;
+}
+
+static const struct file_operations aie_debug_dump_fops = {
+	.owner = THIS_MODULE,
+	.open = aie_dbg_dump_open,
+	.read = aie_dbg_dump_read,
+};
+
+static const struct file_operations aie_debug_result_fops = {
+	.owner = THIS_MODULE,
+	.open = aie_dbg_result_open,
+	.read = aie_dbg_result_read,
+};
+
+static struct dentry *aie_debugfs_dump,*aie_debugfs_result,*aie_debugfs_root;
+#endif
 
 static int mtk_aie_probe(struct platform_device *pdev)
 {
@@ -1307,6 +1433,8 @@ static int mtk_aie_probe(struct platform_device *pdev)
 	fd = devm_kzalloc(&pdev->dev, sizeof(*fd), GFP_KERNEL);
 	if (!fd)
 		return -ENOMEM;
+
+	fd->aie_cfg = NULL;
 
 	fd->variant = mtk_aie_get_drv_data(dev);
 
@@ -1344,8 +1472,35 @@ static int mtk_aie_probe(struct platform_device *pdev)
 	if (ret) {
 		dev_info(dev,"failed to get raw clock:%d\n", ret);
 	}
-
 	mutex_init(&fd->vfd_lock);
+#ifdef CONFIG_DEBUG_FS
+	aie_debugfs_root = debugfs_create_dir("mtk_aie", NULL);
+	if (!aie_debugfs_root) {
+		return -ENOMEM;
+	}
+	aie_debugfs_dump = debugfs_create_file("dumpinfo", S_IRUGO, aie_debugfs_root, fd,
+					  &aie_debug_dump_fops);
+	if (!aie_debugfs_dump) {
+		return -ENOMEM;
+	}
+	aie_debugfs_result = debugfs_create_file("resultinfo", S_IRUGO, aie_debugfs_root, fd,
+					  &aie_debug_result_fops);
+	if (!aie_debugfs_result) {
+		return -ENOMEM;
+	}
+
+	fd->trace_info.size_of_dump = AIE_DUMP_BUFFER_SIZE;
+	fd->trace_info.dump_buffer = kmalloc(fd->trace_info.size_of_dump, GFP_KERNEL);
+	if (!fd->trace_info.dump_buffer)
+		return -ENOMEM;
+
+	fd->trace_info.size_of_result = AIE_RESULT_BUFFER_SIZE;
+	fd->trace_info.result_buffer = kmalloc(fd->trace_info.size_of_result, GFP_KERNEL);
+
+	if (!fd->trace_info.result_buffer)
+		return -ENOMEM;
+#endif
+
 	init_completion(&fd->fd_job_finished);
 	INIT_DELAYED_WORK(&fd->job_timeout_work, mtk_aie_job_timeout_work);
 	init_waitqueue_head(&fd->flushing_waitq);
@@ -1411,7 +1566,14 @@ static int mtk_aie_remove(struct platform_device *pdev)
 	destroy_workqueue(fd->frame_done_wq);
 	fd->frame_done_wq = NULL;
 	mutex_destroy(&fd->vfd_lock);
-
+#ifdef CONFIG_DEBUG_FS
+	if(fd->trace_info.dump_buffer){
+		kfree(fd->trace_info.dump_buffer);
+	}
+	if(fd->trace_info.result_buffer){
+		kfree(fd->trace_info.result_buffer);
+	}
+#endif
 	return 0;
 }
 
@@ -1495,7 +1657,7 @@ static int mtk_aie_runtime_resume(struct device *dev)
 		dev_info(dev,"failed to enable clock:%d\n", ret);
     	return ret;
 	}
-
+	dev_dbg(dev, "%s: runtime resume aie job end)\n", __func__);
 
 	return 0;
 }

@@ -80,7 +80,7 @@ static void *hcp_vb2_vmalloc_get_userptr(struct vb2_buffer *vb,
 	buf->dma_dir = vb->vb2_queue->dma_dir;
 	offset = vaddr & ~PAGE_MASK;
 	buf->size = size;
-	vec = vb2_create_framevec(vaddr, size);
+	vec = vb2_create_framevec(vaddr, size, true);
 	if (IS_ERR(vec)) {
 		ret = PTR_ERR(vec);
 		goto fail_pfnvec_create;
@@ -263,15 +263,17 @@ static struct sg_table *vb2_vmalloc_dmabuf_ops_map(
 {
 	struct vb2_vmalloc_attachment *attach = db_attach->priv;
 	/* stealing dmabuf mutex to serialize map/unmap operations */
-	struct mutex *lock = &db_attach->dmabuf->lock;
+	//struct mutex *lock = &db_attach->dmabuf->lock;
 	struct sg_table *sgt;
 
-	mutex_lock(lock);
+	//mutex_lock(lock);
+	spin_lock(&db_attach->dmabuf->name_lock);
 
 	sgt = &attach->sgt;
 	/* return previously mapped sg table */
 	if (attach->dma_dir == dma_dir) {
-		mutex_unlock(lock);
+		//mutex_unlock(lock);
+		spin_unlock(&db_attach->dmabuf->name_lock);
 		return sgt;
 	}
 
@@ -284,13 +286,15 @@ static struct sg_table *vb2_vmalloc_dmabuf_ops_map(
 	/* mapping to the client with new direction */
 	if (dma_map_sgtable(db_attach->dev, sgt, dma_dir, 0)) {
 		pr_info("failed to map scatterlist\n");
-		mutex_unlock(lock);
+		//mutex_unlock(lock);
+		spin_unlock(&db_attach->dmabuf->name_lock);
 		return ERR_PTR(-EIO);
 	}
 
 	attach->dma_dir = dma_dir;
 
-	mutex_unlock(lock);
+	//mutex_unlock(lock);
+	spin_unlock(&db_attach->dmabuf->name_lock);
 
 	return sgt;
 }

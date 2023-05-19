@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc1ad65_bb159405",
+        "filename": "arch/arm64/kvm/hypercalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-05-19T05:16:20Z",
+      "side": 1,
+      "message": "I\u0027ve made a mistake on this. This doesn\u0027t correctly set the feature bit.\nIt must be;\n```\nval[ARM_SMCCC_KVM_FUNC_GET_CPUFREQ_TBL / 32] |\u003d\n\t\tBIT(ARM_SMCCC_KVM_FUNC_GET_CPUFREQ_TBL % 32);\n```",
+      "revId": "056f679eda18ea89c2883c397e8400cbe3df3f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

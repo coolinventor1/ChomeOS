@@ -10,7 +10,7 @@
 #include <linux/module.h>
 #include <linux/device.h>
 #include <linux/of_address.h>
-#include <linux/dma-iommu.h>
+#include <dma-iommu.h>
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
 #include <linux/dma-mapping.h>
@@ -77,29 +77,45 @@ void ipesys_me_set_initial_value(struct mtk_imgsys_dev *imgsys_dev)
 
 	pr_info("%s: +\n", __func__);
 
+    pr_info("[Bruce][%s]: + 0000 \n", __func__);
+
 	#ifdef ME_CLK_CTRL
+    pr_info("[Bruce][%s]: + 1111 \n", __func__);
+    pr_info("[Bruce][%s]: + XXXX \n", __func__);
 	pm_runtime_get_sync(me_dev->dev);
+    pr_info("[Bruce][%s]: + YYYY \n", __func__);
 	ret = clk_bulk_prepare_enable(me_dev->me_clk.clk_num, me_dev->me_clk.clks);
+    pr_info("[Bruce][%s]: + ZZZZ \n", __func__);
 	if (ret) {
 		pr_info("failed to enable clock:%d\n", ret);
 		return;
 	}
+    pr_info("[Bruce][%s]: + 2222 \n", __func__);
 	#endif
+
+    pr_info("[Bruce][%s]: + 3333 \n", __func__);
 #if defined(TF_DUMP_71_1)
+    pr_info("[Bruce][%s]: + 4444 \n", __func__);
 	mtk_iommu_register_fault_callback(M4U_PORT_L12_IPE_ME_RDMA,
 	(mtk_iommu_fault_callback_t)ME_TranslationFault_callback,
 	NULL, false);
+    pr_info("[Bruce][%s]: + 5555 \n", __func__);
 	mtk_iommu_register_fault_callback(M4U_PORT_L12_IPE_ME_WDMA,
 	(mtk_iommu_fault_callback_t)ME_TranslationFault_callback,
 	NULL, false);
+    pr_info("[Bruce][%s]: + 6666 \n", __func__);
 #elif defined(TF_DUMP_71_2)
+    pr_info("[Bruce][%s]: + 7777 \n", __func__);
 	mtk_iommu_register_fault_callback(M4U_LARB12_PORT4,
 	(mtk_iommu_fault_callback_t)ME_TranslationFault_callback,
 	NULL, false);
+    pr_info("[Bruce][%s]: + 8888 \n", __func__);
 	mtk_iommu_register_fault_callback(M4U_LARB12_PORT5,
 	(mtk_iommu_fault_callback_t)ME_TranslationFault_callback,
 	NULL, false);
+    pr_info("[Bruce][%s]: + 9999 \n", __func__);
 #endif
+    pr_info("[Bruce][%s]: + AAAA \n", __func__);
 	pr_info("%s: -\n", __func__);
 }
 EXPORT_SYMBOL(ipesys_me_set_initial_value);

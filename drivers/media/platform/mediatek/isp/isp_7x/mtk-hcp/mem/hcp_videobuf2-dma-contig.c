@@ -279,15 +279,17 @@ static struct sg_table *hcp_vb2_dc_dmabuf_ops_map(
 {
 	struct vb2_dc_attachment *attach = db_attach->priv;
 	/* stealing dmabuf mutex to serialize map/unmap operations */
-	struct mutex *lock = &db_attach->dmabuf->lock;
+	//struct mutex *lock = &db_attach->dmabuf->lock;
 	struct sg_table *sgt;
 
-	mutex_lock(lock);
+	//mutex_lock(lock);
+	spin_lock(&db_attach->dmabuf->name_lock);
 
 	sgt = &attach->sgt;
 	/* return previously mapped sg table */
 	if (attach->dma_dir == dma_dir) {
-		mutex_unlock(lock);
+		//mutex_unlock(lock);
+		spin_unlock(&db_attach->dmabuf->name_lock);
 		return sgt;
 	}
 
@@ -305,13 +307,15 @@ static struct sg_table *hcp_vb2_dc_dmabuf_ops_map(
 	if (dma_map_sgtable(db_attach->dev, sgt, dma_dir,
 			    DMA_ATTR_SKIP_CPU_SYNC)) {
 		pr_info("failed to map scatterlist\n");
-		mutex_unlock(lock);
+		//mutex_unlock(lock);
+		spin_unlock(&db_attach->dmabuf->name_lock);
 		return ERR_PTR(-EIO);
 	}
 
 	attach->dma_dir = dma_dir;
 
-	mutex_unlock(lock);
+	//mutex_unlock(lock);
+        spin_unlock(&db_attach->dmabuf->name_lock);
 
 	return sgt;
 }

@@ -34,6 +34,24 @@
       "parentUuid": "680aab9a_0a1922cf",
       "revId": "48e6ae3ac70cf6fc5b6ae2f623d1d9cf70fc89d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bb959dc_aab67cee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445297
+      },
+      "writtenOn": "2023-05-19T18:57:28Z",
+      "side": 1,
+      "message": "So to double-check: you won\u0027t support AP, but will support still P2P_GO?",
+      "parentUuid": "dce5f574_648fee6b",
+      "revId": "48e6ae3ac70cf6fc5b6ae2f623d1d9cf70fc89d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

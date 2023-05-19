@@ -5503,13 +5503,17 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 			break;
 		case MEDIA_ENT_F_PROC_VIDEO_PIXEL_FORMATTER: /* pipeline */
 			if (i >= MAX_PIPES_PER_STREAM)
-				goto fail_stop_pipeline;
+				continue;
+				//goto fail_stop_pipeline;
 
 			target_sd = ctx->pipe_subdevs + i;
 			i++;
 			break;
 		case MEDIA_ENT_F_VID_IF_BRIDGE: /* seninf */
 			target_sd = &ctx->seninf;
+			if (*target_sd)
+				continue;
+
 			break;
 		case MEDIA_ENT_F_CAM_SENSOR:
 			target_sd = &ctx->sensor;

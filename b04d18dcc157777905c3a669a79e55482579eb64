@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7118b9_190de08a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379385
+      },
+      "writtenOn": "2023-05-19T07:54:42Z",
+      "side": 1,
+      "message": "MTK is conducting some test on the 7922 module with this PID/VID\nAs a result, we want to add this to Cros as well.",
+      "revId": "b04d18dcc157777905c3a669a79e55482579eb64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

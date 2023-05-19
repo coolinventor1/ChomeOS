@@ -10,7 +10,7 @@
 #include <linux/module.h>
 #include <linux/device.h>
 #include <linux/of_address.h>
-#include <linux/dma-iommu.h>
+#include <dma-iommu.h>
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
 #include <linux/dma-mapping.h>
@@ -85,6 +85,7 @@ void ipesys_me_set_initial_value(struct mtk_imgsys_dev *imgsys_dev)
 		return;
 	}
 	#endif
+
 #if defined(TF_DUMP_71_1)
 	mtk_iommu_register_fault_callback(M4U_PORT_L12_IPE_ME_RDMA,
 	(mtk_iommu_fault_callback_t)ME_TranslationFault_callback,

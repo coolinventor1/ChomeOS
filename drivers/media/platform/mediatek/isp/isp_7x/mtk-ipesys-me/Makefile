@@ -9,6 +9,7 @@ ccflags-$(CONFIG_MTK_CMDQ_MBOX_EXT) += -I$(srctree)/drivers/misc/mediatek/cmdq/m
 ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x/imgsys/
 ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x/imgsys/platforms/
 ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x/imgsys/platforms/isp_71/
+ccflags-y += -I$(srctree)/drivers/iommu
 
 # Utilities to provide frame-based streaming model
 # with v4l2 user interfaces and alloc context managing

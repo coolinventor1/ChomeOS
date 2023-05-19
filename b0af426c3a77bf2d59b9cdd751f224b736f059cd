@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3a8466_7d0720fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2023-05-19T12:12:34Z",
+      "side": 1,
+      "message": "Suleiman is OOO, so adding Masami as a primary reviewer",
+      "revId": "b0af426c3a77bf2d59b9cdd751f224b736f059cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

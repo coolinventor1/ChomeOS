@@ -42,7 +42,7 @@ struct frame_vector *hcp_vb2_create_framevec(unsigned long start,
 	vec = frame_vector_create(nr);
 	if (!vec)
 		return ERR_PTR(-ENOMEM);
-	ret = get_vaddr_frames(start & PAGE_MASK, nr, vec);
+	ret = get_vaddr_frames(start & PAGE_MASK, nr, true, vec);
     ret = 0;
 	if (ret < 0)
 		goto out_destroy;

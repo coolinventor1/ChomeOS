@@ -25,7 +25,7 @@
 #include <linux/freezer.h>
 #include <linux/pm_runtime.h>
 #include <linux/slab.h>
-#include <linux/dma-iommu.h>
+#include <dma-iommu.h>
 #include <linux/dma-mapping.h>
 //#include <asm/dma-contiguous.h>
 #include <linux/videodev2.h>

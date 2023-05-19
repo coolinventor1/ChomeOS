@@ -1933,6 +1933,14 @@ static int gc08a3_try_ctrl(struct v4l2_ctrl *ctrl)
 	int ret = 0;
 
 	switch (ctrl->id) {
+    case V4L2_CID_ANALOGUE_GAIN:
+	case V4L2_CID_DIGITAL_GAIN:
+	case V4L2_CID_EXPOSURE:
+	case V4L2_CID_VBLANK:
+	case V4L2_CID_TEST_PATTERN:
+	case V4L2_CID_HFLIP:
+	case V4L2_CID_VFLIP:
+        return 0;
 	default:
 		ret = try_ext_ctrl(ctrl);
 		break;

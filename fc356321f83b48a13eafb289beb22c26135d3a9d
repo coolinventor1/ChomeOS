@@ -34,6 +34,24 @@
       "parentUuid": "8d9004ea_de4d6a33",
       "revId": "fc356321f83b48a13eafb289beb22c26135d3a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b423b0ef_5764c791",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-19T09:56:12Z",
+      "side": 1,
+      "message": "Yeah we already have the `f045e9df6537 iommu/mediatek: Set dma_mask for PGTABLE_PA_35_EN` patch in CrOS 6.1 kernel:\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003df045e9df6537175d02565f21616ac1a9dd59b61c\n\nBut this FIXUP (?) is about `dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34))` so I wonder if it\u0027s intended. We can drop it if you can confirm it\u0027s not necessary.",
+      "parentUuid": "b880b696_608dda3c",
+      "revId": "fc356321f83b48a13eafb289beb22c26135d3a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

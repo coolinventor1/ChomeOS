@@ -16,6 +16,24 @@
       "message": "Trying to clean IOMMU patches up for b/236339614 and I saw this.\n\nQuestions:\n- This is for MT8188 only?\n- There\u0027s a same if statement in L1288. Can it be moved there?\n- Any plan to upstream this?",
       "revId": "fc356321f83b48a13eafb289beb22c26135d3a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b880b696_608dda3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2023-05-19T09:17:51Z",
+      "side": 1,
+      "message": "It has already been merged at v6.4-rc1.\nhttps://elixir.bootlin.com/linux/v6.4-rc1/source/drivers/iommu/mtk_iommu.c#L1304",
+      "parentUuid": "8d9004ea_de4d6a33",
+      "revId": "fc356321f83b48a13eafb289beb22c26135d3a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

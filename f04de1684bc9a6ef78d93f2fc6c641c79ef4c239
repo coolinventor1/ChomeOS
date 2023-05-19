@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf9ed71_9109ad63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-05-19T09:41:48Z",
+      "side": 1,
+      "message": "p7-\u003ep8:\n1. pull fromlist panel patches.\n2. rebase to Tot",
+      "revId": "f04de1684bc9a6ef78d93f2fc6c641c79ef4c239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

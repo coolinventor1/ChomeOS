@@ -225,6 +225,16 @@ config CROS_EC_SYSFS
 	  To compile this driver as a module, choose M here: the
 	  module will be called cros_ec_sysfs.
 
+config CROS_EC_ANX_RETIMER_UPDATE
+	tristate "ChromeOS EC Analogix Retimer Firmware Update"
+	depends on CROS_EC
+	select CROS_EC_PROTO
+	help
+	  Say Y here if you want to enable ANX retimer firmware update through
+	  this driver.
+
+	  To compile this driver as a module, choose M here.
+
 config CROS_EC_TYPEC
 	tristate "ChromeOS EC Type-C Connector Control"
 	depends on MFD_CROS_EC_DEV && TYPEC

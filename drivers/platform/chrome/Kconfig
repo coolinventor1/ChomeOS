@@ -225,6 +225,16 @@ config CROS_EC_SYSFS
 	  To compile this driver as a module, choose M here: the
 	  module will be called cros_ec_sysfs.
 
+config CROS_EC_ANX_RETIMER_DEV
+	tristate "ChromeOS EC Analogix Retimer device Control"
+	depends on CROS_EC
+	select CROS_EC_PROTO
+	help
+	  Say Y here if you want to enable retimer control through EC
+	  EC can directly control retimer through I2C bus, this module allow
+	  user space utility to check whether retimer exist, and send EC host
+	  I2C command.
+
 config CROS_EC_TYPEC
 	tristate "ChromeOS EC Type-C Connector Control"
 	depends on MFD_CROS_EC_DEV && TYPEC

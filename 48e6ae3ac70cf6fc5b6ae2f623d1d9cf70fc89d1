@@ -110,6 +110,24 @@
       "parentUuid": "2bb959dc_aab67cee",
       "revId": "48e6ae3ac70cf6fc5b6ae2f623d1d9cf70fc89d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1860abd9_7902a9ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1445297
+      },
+      "writtenOn": "2023-05-22T18:59:39Z",
+      "side": 1,
+      "message": "What I mean: if we know QCA6174 doesn\u0027t support AP, and you don\u0027t disable P2P-GO, does this mean you support P2P-GO or do you plan to remove P2P-GO support in another CL?",
+      "parentUuid": "6acfd360_425ba257",
+      "revId": "48e6ae3ac70cf6fc5b6ae2f623d1d9cf70fc89d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

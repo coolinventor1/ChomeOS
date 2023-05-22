@@ -52,6 +52,24 @@
       "parentUuid": "dce5f574_648fee6b",
       "revId": "48e6ae3ac70cf6fc5b6ae2f623d1d9cf70fc89d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acfd360_425ba257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2023-05-22T03:08:14Z",
+      "side": 1,
+      "message": "The BN 250007749(\"[WiFi][external-Qualcomm] Failed to set up AP on QCA6174 using WPA3\") is to ask me to disable AP mode.",
+      "parentUuid": "2bb959dc_aab67cee",
+      "revId": "48e6ae3ac70cf6fc5b6ae2f623d1d9cf70fc89d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

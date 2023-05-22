@@ -105,6 +105,24 @@
       "parentUuid": "439d20ee_814edd9b",
       "revId": "7f5a49aaa7ca77a81c61f9dd8bcaa8cd848b1df4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9b0d0b_74efffa9",
+        "filename": "kernel/kexec_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-05-22T18:46:52Z",
+      "side": 1,
+      "message": "I will add it to my upstream backlog (in my notes) and follow-up on it soon, I do have some more high priority upstream work ahead of this that I have fallen behind, so bear with me. But yes, I can look into this again at some point in the near future.",
+      "parentUuid": "7d13cf66_e1d3d0d6",
+      "revId": "7f5a49aaa7ca77a81c61f9dd8bcaa8cd848b1df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

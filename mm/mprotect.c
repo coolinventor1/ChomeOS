@@ -703,7 +703,7 @@ SYSCALL_DEFINE2(pkey_alloc, unsigned long, flags, unsigned long, init_val)
 
 	ret = arch_set_user_pkey_access(current, pkey, init_val);
 	if (ret) {
-		mm_pkey_free(current->mm, pkey);
+		mm_pkey_free(current->mm, pkey, ON_BEHALF_OF_KERNEL);
 		goto out;
 	}
 	ret = pkey;
@@ -717,7 +717,7 @@ SYSCALL_DEFINE1(pkey_free, int, pkey)
 	int ret;
 
 	mmap_write_lock(current->mm);
-	ret = mm_pkey_free(current->mm, pkey);
+	ret = mm_pkey_free(current->mm, pkey, ON_BEHALF_OF_USERSPACE);
 	mmap_write_unlock(current->mm);
 
 	/*

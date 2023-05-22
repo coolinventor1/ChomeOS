@@ -107,7 +107,7 @@ static inline int mm_pkey_alloc(struct mm_struct *mm, unsigned long flags)
 	return ret;
 }
 
-static inline int mm_pkey_free(struct mm_struct *mm, int pkey)
+static inline int mm_pkey_free(struct mm_struct *mm, int pkey, enum caller_origin called)
 {
 	if (!mmu_has_feature(MMU_FTR_PKEY))
 		return -1;

@@ -136,10 +136,17 @@ static inline int mm_pkey_alloc(struct mm_struct *mm, unsigned long flags)
 }
 
 static inline
-int mm_pkey_free(struct mm_struct *mm, int pkey)
+int mm_pkey_free(struct mm_struct *mm, int pkey, enum caller_origin called)
 {
 	if (!mm_pkey_is_allocated(mm, pkey))
 		return -EINVAL;
+
+	/*
+	 * When called by syscall from userspace, check if the calling
+	 * thread has the PKEY permission to modify the memory mapping.
+	 */
+	if (called == ON_BEHALF_OF_USERSPACE && !__pkru_allows_write(read_pkru(), pkey))
+		return -EACCES;
 
 	mm_clear_pkey_enforce_api(mm, pkey);
 	mm_set_pkey_free(mm, pkey);

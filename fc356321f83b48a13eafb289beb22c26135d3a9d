@@ -52,6 +52,24 @@
       "parentUuid": "b880b696_608dda3c",
       "revId": "fc356321f83b48a13eafb289beb22c26135d3a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ab3be6_5dfd5284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547312
+      },
+      "writtenOn": "2023-05-22T01:15:22Z",
+      "side": 1,
+      "message": "We can not drop it until the latest IOMMU upstream patches(v11) is synced to CROS 6.1 kernel TOT. Now the latest IOMMU patches is:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4548749\nbut has not already be included by CROS kernel 6.1 TOT.\nWe need ask jason-ch for help including the latest IOMMU patches.",
+      "parentUuid": "b423b0ef_5764c791",
+      "revId": "fc356321f83b48a13eafb289beb22c26135d3a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

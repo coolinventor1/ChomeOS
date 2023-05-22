@@ -1,16 +1,17 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
-#ifndef APU_IPI_H
-#define APU_IPI_H
+#ifndef MTK_APU_IPI_H
+#define MTK_APU_IPI_H
 
 #include <linux/rpmsg/mtk_rpmsg.h>
 
 #define APU_FW_VER_LEN	       (250)
 #define APU_SHARE_BUFFER_SIZE  (256)
-#define APU_SHARE_BUF_SIZE (round_up(sizeof(struct mtk_share_obj)*2, PAGE_SIZE))
+#define APU_SHARE_BUF_SIZE \
+	(round_up(sizeof(struct mtk_share_obj) * 2, PAGE_SIZE))
 
 struct mtk_apu;
 
@@ -46,7 +47,7 @@ struct apu_run {
 };
 
 struct apu_ipi_desc {
-	struct mutex lock;
+	struct mutex lock; /* lock when accessing apu_ipi_desc members */
 	ipi_handler_t handler;
 	void *priv;
 
@@ -58,15 +59,13 @@ struct apu_ipi_desc {
 };
 
 struct mtk_share_obj {
-	//u32 id;
-	//u32 len;
 	u8 share_buf[APU_SHARE_BUFFER_SIZE];
 };
 
 void apu_ipi_remove(struct mtk_apu *apu);
 int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu);
 int apu_ipi_register(struct mtk_apu *apu, u32 id, ipi_handler_t handler,
-					void *priv);
+		     void *priv);
 void apu_ipi_unregister(struct mtk_apu *apu, u32 id);
 int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 		 u32 wait_ms);
@@ -75,6 +74,10 @@ void apu_ipi_unlock(struct mtk_apu *apu);
 int apu_ipi_affin_enable(void);
 int apu_ipi_affin_disable(void);
 
-#endif /* APU_IPI_H */
+void apu_mdw_register_ipi_affin_en_disable_v2(int (*)(void),
+					      int (*)(void));
+void apu_mdw_register_ipi_affin_en_disable_v3(int (*)(void),
+					      int (*)(void));
 
+#endif /* MTK_APU_IPI_H */
 

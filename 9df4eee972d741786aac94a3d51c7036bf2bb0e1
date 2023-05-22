@@ -46,6 +46,30 @@
       },
       "revId": "9df4eee972d741786aac94a3d51c7036bf2bb0e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5965501e_be99f9be",
+        "filename": "kernel/sysctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-05-22T18:27:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c421c02b_da010486",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "9df4eee972d741786aac94a3d51c7036bf2bb0e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

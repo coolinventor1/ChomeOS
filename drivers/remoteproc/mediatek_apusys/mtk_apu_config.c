@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/of_device.h>
@@ -12,9 +12,10 @@
 #include <linux/sched/clock.h>
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
+
+#define MBOX_HOST_CONFIG_ADDR (0x48)
 
 void apu_config_user_ptr_init(const struct mtk_apu *apu)
 {
@@ -53,15 +54,15 @@ int apu_config_setup(struct mtk_apu *apu)
 	int ret;
 
 	apu->conf_buf = dma_alloc_coherent(apu->dev, CONFIG_SIZE,
-					&apu->conf_da, GFP_KERNEL);
+					   &apu->conf_da, GFP_KERNEL);
 
-	if (apu->conf_buf == NULL || apu->conf_da == 0) {
+	if (!apu->conf_buf || apu->conf_da == 0) {
 		dev_info(dev, "%s: dma_alloc_coherent fail\n", __func__);
 		return -ENOMEM;
 	}
 
 	dev_info(dev, "%s: apu->conf_buf = 0x%llx, apu->conf_da = 0x%llx\n",
-		__func__, (uint64_t) apu->conf_buf, (uint64_t) apu->conf_da);
+		 __func__, (uint64_t)apu->conf_buf, (uint64_t)apu->conf_da);
 
 	memset(apu->conf_buf, 0, CONFIG_SIZE);
 
@@ -69,8 +70,7 @@ int apu_config_setup(struct mtk_apu *apu)
 
 	spin_lock_irqsave(&apu->reg_lock, flags);
 	/* Set config addr in mbox */
-	iowrite32((u32)apu->conf_da,
-		apu->apu_mbox + MBOX_HOST_CONFIG_ADDR);
+	iowrite32((u32)apu->conf_da, apu->apu_mbox + MBOX_HOST_CONFIG_ADDR);
 	spin_unlock_irqrestore(&apu->reg_lock, flags);
 
 	apu->conf_buf->time_offset = sched_clock();
@@ -97,6 +97,5 @@ void apu_config_remove(struct mtk_apu *apu)
 {
 	apu_ipi_config_remove(apu);
 
-	dma_free_coherent(apu->dev, CONFIG_SIZE,
-		apu->conf_buf, apu->conf_da);
+	dma_free_coherent(apu->dev, CONFIG_SIZE, apu->conf_buf, apu->conf_da);
 }

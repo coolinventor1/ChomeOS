@@ -21,7 +21,6 @@ apusys-objs				+= mediatek_apusys/mtk_apu_deepidle.o
 apusys-objs				+= mediatek_apusys/mtk_apu_excep.o
 apusys-objs				+= mediatek_apusys/mtk_apu_ipi.o
 apusys-objs				+= mediatek_apusys/mtk_apu_mem.o
-apusys-objs				+= mediatek_apusys/mtk_apu_procfs.o
 apusys-objs				+= mediatek_apusys/mtk_apu_rproc.o
 apusys-objs				+= mediatek_apusys/mtk_apu_loadimage.o
 apusys-objs				+= mediatek_apusys/mtk_apu_timesync.o

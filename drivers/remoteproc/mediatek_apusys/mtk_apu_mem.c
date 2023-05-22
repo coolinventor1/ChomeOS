@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
 #include <linux/of_device.h>
@@ -20,7 +20,9 @@ int apu_mem_init(struct mtk_apu *apu)
 	if ((apu->platdata->flags & F_BYPASS_IOMMU) == 0) {
 		ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34));
 		if (ret) {
-			dev_info(dev, "%s: dma_set_mask_and_coherent fail(%d)\n", __func__, ret);
+			dev_info(dev,
+				 "%s: dma_set_mask_and_coherent fail(%d)\n",
+				 __func__, ret);
 			return -ENOMEM;
 		}
 	}

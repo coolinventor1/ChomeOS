@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f206de9c_729a8238",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2023-05-22T17:21:55Z",
+      "side": 1,
+      "message": "I think we need a CHROMIUM tag here.",
+      "revId": "7f5a49aaa7ca77a81c61f9dd8bcaa8cd848b1df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6808e85_ad7cbfcf",
+        "filename": "kernel/kexec_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2023-05-22T17:21:55Z",
+      "side": 1,
+      "message": "This works well in my testing, but Joel said he was also exploring another way to do this, IIRC.\n\nI\u0027m also fine with landing this and then reverting \u0026 landing the new solution when that becomes available.",
+      "revId": "7f5a49aaa7ca77a81c61f9dd8bcaa8cd848b1df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

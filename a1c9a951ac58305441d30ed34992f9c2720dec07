@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a4412ff_b7276aab",
+        "filename": "sound/soc/mediatek/common/mtk-dsp-sof-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1531622
+      },
+      "writtenOn": "2023-05-22T07:27:23Z",
+      "side": 1,
+      "message": "combine to single line",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 33
+      },
+      "revId": "a1c9a951ac58305441d30ed34992f9c2720dec07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3920fdfd_cbec9b43",
+        "filename": "sound/soc/mediatek/common/mtk-dsp-sof-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1531622
+      },
+      "writtenOn": "2023-05-22T07:27:23Z",
+      "side": 1,
+      "message": "Is it possible to combine into single line?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 32
+      },
+      "revId": "a1c9a951ac58305441d30ed34992f9c2720dec07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f01542d_af7aca78",
+        "filename": "sound/soc/mediatek/common/mtk-dsp-sof-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1531622
+      },
+      "writtenOn": "2023-05-22T07:27:23Z",
+      "side": 1,
+      "message": "2. overwrite",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 5
+      },
+      "revId": "a1c9a951ac58305441d30ed34992f9c2720dec07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ecefd28_12e66fbb",
+        "filename": "sound/soc/mediatek/common/mtk-dsp-sof-common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1531622
+      },
+      "writtenOn": "2023-05-22T07:27:23Z",
+      "side": 1,
+      "message": "3. add",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 6
+      },
+      "revId": "a1c9a951ac58305441d30ed34992f9c2720dec07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -342,6 +342,42 @@ void test_pkey_alloc(bool enforce)
 	}
 }
 
+
+// pkey_free with flags.
+void test_pkey_free(bool enforce)
+{
+	int ret, pkey;
+
+	LOG_TEST_ENTER(enforce);
+
+	ret = sys_pkey_alloc(0, 0);
+	assert(ret > 0);
+	ret = sys_pkey_free(ret);
+	assert(ret == 0);
+
+	if (enforce) {
+		pkey = sys_pkey_alloc(PKEY_ENFORCE_API, 0);
+		assert(pkey > 0);
+
+		// disable write access.
+		pkey_write_deny(pkey);
+
+		ret = sys_pkey_free(pkey);
+		assert(ret < 0);
+
+		// disable access.
+		pkey_access_deny(pkey);
+		ret = sys_pkey_free(pkey);
+		assert(ret < 0);
+
+		// enable write access
+		pkey_access_allow(pkey);
+		pkey_write_allow(pkey);
+		ret = sys_pkey_free(pkey);
+		assert(ret == 0);
+	}
+}
+
 // mmap one address.
 // assign pkey on the address.
 // mprotect is denied when no-writeable PKRU in enforce mode.
@@ -1299,6 +1335,7 @@ void test_enforce_api(void)
 		bool enforce = (i == 1);
 
 		test_pkey_alloc(enforce);
+		test_pkey_free(enforce);
 
 		test_mprotect_single_address(enforce);
 		test_mprotect_two_address_merge(enforce);

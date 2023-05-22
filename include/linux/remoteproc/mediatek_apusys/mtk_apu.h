@@ -9,7 +9,6 @@
 #include <linux/spinlock.h>
 #include <linux/mailbox_client.h>
 
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 
@@ -217,14 +216,5 @@ extern int power_set_chip_info(struct mtk_apu *apu);
 extern int apu_get_power_dev(struct mtk_apu *apu);
 extern int apu_deepidle_init(struct mtk_apu *apu);
 extern void apu_deepidle_exit(struct mtk_apu *apu);
-
-#define apu_info_ratelimited(dev, fmt, ...)  \
-{                                                \
-	static DEFINE_RATELIMIT_STATE(_rs,           \
-				      HZ * 5,                    \
-				      50);                       \
-	if (g_apu_log && __ratelimit(&_rs))                       \
-		dev_info(dev, fmt, ##__VA_ARGS__);       \
-}
 
 #endif /* APU_H */

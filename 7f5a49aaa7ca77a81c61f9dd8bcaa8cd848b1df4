@@ -69,6 +69,24 @@
       "parentUuid": "25c554a5_88019acd",
       "revId": "7f5a49aaa7ca77a81c61f9dd8bcaa8cd848b1df4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439d20ee_814edd9b",
+        "filename": "kernel/kexec_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2023-05-22T18:30:45Z",
+      "side": 1,
+      "message": "I agree that our use case is only around kexec_crash.  \n\nBut, is it true that this only occurs in testing?  I hit it any time I try to kexec-reboot?  We may not care strongly about this use case, but I\u0027m guessing someone does?",
+      "parentUuid": "426a5ce2_9eaf2ddb",
+      "revId": "7f5a49aaa7ca77a81c61f9dd8bcaa8cd848b1df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

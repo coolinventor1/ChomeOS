@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac62a9f_acd4d2d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-05-22T18:37:27Z",
+      "side": 1,
+      "message": "I just copied the whole folder, removed the non unsed configurations and then run splitconfig.\n\nWe have to run splitconfig or the tooling will hate us very much.\n\n\nHopefully base will be pretty much the output of make tinyconfig + u-root configuration, and chromeos-intel-pineview.flavour.config  the minimal config to use the serial port and the hard drive (for my path, in your path you dont even care about the hard drive)",
+      "parentUuid": "487ffb64_ef4f90ef",
+      "revId": "84e11082ca7d1447fa006e25f383373ccdfe9fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c0ee87ac_6de3ca2b",

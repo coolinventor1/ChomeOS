@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2020 MediaTek Inc.
+ * Copyright (c) 2023 MediaTek Inc.
  */
 
-#ifndef APU_CONFIG_H
-#define APU_CONFIG_H
+#ifndef MTK_APU_CONFIG_H
+#define MTK_APU_CONFIG_H
 
 struct mtk_apu;
 
@@ -14,58 +14,58 @@ struct apu_ipi_config {
 } __packed;
 
 struct vpu_init_info {
-	uint32_t vpu_num;
-	uint32_t cfg_addr;
-	uint32_t cfg_size;
-	uint32_t algo_info_ptr[3 * 2];
-	uint32_t rst_vec[3];
-	uint32_t dmem_addr[3];
-	uint32_t imem_addr[3];
-	uint32_t iram_addr[3];
-	uint32_t cmd_addr[3];
-	uint32_t log_addr[3];
-	uint32_t log_size[3];
+	u32 vpu_num;
+	u32 cfg_addr;
+	u32 cfg_size;
+	u32 algo_info_ptr[3 * 2];
+	u32 rst_vec[3];
+	u32 dmem_addr[3];
+	u32 imem_addr[3];
+	u32 iram_addr[3];
+	u32 cmd_addr[3];
+	u32 log_addr[3];
+	u32 log_size[3];
 } __packed;
 
 struct apusys_chip_data {
-	uint32_t s_code;
-	uint32_t b_code;
-	uint32_t r_code;
-	uint32_t a_code;
+	u32 s_code;
+	u32 b_code;
+	u32 r_code;
+	u32 a_code;
 } __packed;
 
 struct logger_init_info {
-	uint32_t iova;
-	uint32_t iova_h;
-	uint32_t aov_iova;
-	uint32_t aov_iova_h;
-	uint32_t aov_buf_sz;
+	u32 iova;
+	u32 iova_h;
+	u32 aov_iova;
+	u32 aov_iova_h;
+	u32 aov_buf_sz;
 } __packed;
 
 struct reviser_init_info {
-	uint32_t boundary;
-	uint64_t dram[32];
+	u32 boundary;
+	u64 dram[32];
 } __packed;
 
 struct mvpu_preempt_data {
-	uint32_t itcm_buffer_core_0[5];
-	uint32_t l1_buffer_core_0[5];
-	uint32_t itcm_buffer_core_1[5];
-	uint32_t l1_buffer_core_1[5];
+	u32 itcm_buffer_core_0[5];
+	u32 l1_buffer_core_0[5];
+	u32 itcm_buffer_core_1[5];
+	u32 l1_buffer_core_1[5];
 } __packed;
 
 enum user_config {
-	eAPU_IPI_CONFIG = 0x0,
-	eVPU_INIT_INFO,
-	eAPUSYS_CHIP_DATA,
-	eLOGGER_INIT_INFO,
-	eREVISER_INIT_INFO,
-	eMVPU_PREEMPT_DATA,
-	eUSER_CONFIG_MAX
+	e_APU_IPI_CONFIG = 0x0,
+	e_VPU_INIT_INFO,
+	e_APUSYS_CHIP_DATA,
+	e_LOGGER_INIT_INFO,
+	e_REVISER_INIT_INFO,
+	e_MVPU_PREEMPT_DATA,
+	e_USER_CONFIG_MAX
 };
 
 struct config_v1_entry_table {
-	u32 user_entry[eUSER_CONFIG_MAX];
+	u32 user_entry[e_USER_CONFIG_MAX];
 } __packed;
 
 struct config_v1 {
@@ -101,14 +101,14 @@ void apu_ipi_config_remove(struct mtk_apu *apu);
 int apu_ipi_config_init(struct mtk_apu *apu);
 
 static inline void *get_apu_config_user_ptr(struct config_v1 *conf,
-	enum user_config user_id)
+					    enum user_config user_id)
 {
 	struct config_v1_entry_table *entry_tbl;
 
 	if (!conf)
 		return NULL;
 
-	if (user_id >= eUSER_CONFIG_MAX)
+	if (user_id >= e_USER_CONFIG_MAX)
 		return NULL;
 
 	entry_tbl = (struct config_v1_entry_table *)
@@ -116,4 +116,4 @@ static inline void *get_apu_config_user_ptr(struct config_v1 *conf,
 
 	return (void *)conf + entry_tbl->user_entry[user_id];
 }
-#endif /* APU_CONFIG_H */
+#endif /* MTK_APU_CONFIG_H */

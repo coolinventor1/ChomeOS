@@ -70,6 +70,24 @@
       "parentUuid": "b423b0ef_5764c791",
       "revId": "fc356321f83b48a13eafb289beb22c26135d3a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5663a66f_bbeb23e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-22T06:36:54Z",
+      "side": 1,
+      "message": "Ah interesting...\n\nLast week I tried to pick up the UPSTREAM IOMMU patches but ended up seeing issue as mentioned in b/236339614#comment19, which is due to `b2a6876d215b iommu/mediatek: Get regionid from larb/port id`, but looks like you don\u0027t have such problem in your IOMMU ToT.\n\nJust out of my curiosity, do you know which patch fixed the issue?\n\nI\u0027ll update the issue and ask Jason to pick up the series (he\u0027s OOO this week)",
+      "parentUuid": "f9ab3be6_5dfd5284",
+      "revId": "fc356321f83b48a13eafb289beb22c26135d3a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

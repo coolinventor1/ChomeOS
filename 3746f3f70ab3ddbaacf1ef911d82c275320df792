@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e22041_0142eb32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2023-05-22T14:59:39Z",
+      "side": 1,
+      "message": "Cherry pick as requested in\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4549708/comments/4429933a_82c29935",
+      "revId": "3746f3f70ab3ddbaacf1ef911d82c275320df792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

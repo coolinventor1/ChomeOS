@@ -15,8 +15,6 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/rpmsg/mtk_rpmsg.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
 /* cmd */

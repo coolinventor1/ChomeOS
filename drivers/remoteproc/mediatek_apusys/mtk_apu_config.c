@@ -12,9 +12,10 @@
 #include <linux/sched/clock.h>
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
+
+#define MBOX_HOST_CONFIG_ADDR (0x48)
 
 void apu_config_user_ptr_init(const struct mtk_apu *apu)
 {

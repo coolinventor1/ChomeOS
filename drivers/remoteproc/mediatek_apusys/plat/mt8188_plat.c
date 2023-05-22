@@ -16,8 +16,6 @@
 #include <linux/soc/mediatek/mtk_apu_secure.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
-#include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 
 /* for IPI IRQ affinity tuning*/
 static struct cpumask perf_cpus, normal_cpus;

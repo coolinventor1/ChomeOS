@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "487ffb64_ef4f90ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2023-05-22T18:33:46Z",
+      "side": 1,
+      "message": "I\u0027m a little confused about this - I expected the three files you pulled over into the new kdump directory to be the same as the same files in the chromeos config directory, but they aren\u0027t?\n\nAre we still planning on using splitconfig utils to dedup and minimize configs inside of the kdump config directories?",
+      "revId": "84e11082ca7d1447fa006e25f383373ccdfe9fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ee87ac_6de3ca2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2023-05-22T18:33:46Z",
+      "side": 1,
+      "message": "I\u0027m a little confused about this -",
+      "revId": "84e11082ca7d1447fa006e25f383373ccdfe9fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

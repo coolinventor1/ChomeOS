@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e87192_0a6c3b90",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-05-22T02:58:19Z",
+      "side": 1,
+      "message": "This seems to be moved to drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h by \"9a4a094866d16 UPSTREAM: drm/amdgpu: move missed gfxoff entry into amdgpu_gfx header\" which is consistent with upstream.",
+      "revId": "bef3b255180c89a604882562692eff5817e9bd58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -51,6 +51,24 @@
       "parentUuid": "b6808e85_ad7cbfcf",
       "revId": "7f5a49aaa7ca77a81c61f9dd8bcaa8cd848b1df4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "426a5ce2_9eaf2ddb",
+        "filename": "kernel/kexec_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1286,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-05-22T18:20:28Z",
+      "side": 1,
+      "message": "I guess from now on we will be moving from kexec-reboot to kexec_crash. So I think we can skip this patch. Is that correct?",
+      "parentUuid": "25c554a5_88019acd",
+      "revId": "7f5a49aaa7ca77a81c61f9dd8bcaa8cd848b1df4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

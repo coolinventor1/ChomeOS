@@ -306,7 +306,7 @@ int apu_hw_logger_config_init(struct mtk_apu *apu)
 		return 0;
 
 	st_logger_init_info = (struct logger_init_info *)
-		get_apu_config_user_ptr(apu->conf_buf, eLOGGER_INIT_INFO);
+		get_apu_config_user_ptr(apu->conf_buf, e_LOGGER_INIT_INFO);
 
 	spin_lock_irqsave(&hw_logger_spinlock, flags);
 	g_log.w_ptr = 0;

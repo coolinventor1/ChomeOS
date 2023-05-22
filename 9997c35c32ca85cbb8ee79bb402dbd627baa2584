@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "217aa396_9f92b0b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-05-22T19:34:55Z",
+      "side": 1,
+      "message": "Please replace with the commit message in the above CL",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "9997c35c32ca85cbb8ee79bb402dbd627baa2584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f9029ef1_d4d464d3",
@@ -32,6 +55,24 @@
       "side": 1,
       "message": "I don\u0027t have access to this log file.\nActually, i don\u0027t think we this patch should be merged unless we would like to enable keylocker by default",
       "parentUuid": "f9029ef1_d4d464d3",
+      "revId": "9997c35c32ca85cbb8ee79bb402dbd627baa2584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6251542_0093a8c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-05-22T19:34:55Z",
+      "side": 1,
+      "message": "Here\u0027s the error:\n\n```\nINFO - Generating splitconfigs\nERROR - checkconfig failed for config chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config\nERROR - Consider running `./chromeos/scripts/kernelconfig olddefconfig` to normalize.\n\nNOTE: chromeos/config changes should always be in a CL by themselves and never\nsquashed into the same patch as code changes. If code and config changes need\nto land together, consider using Cq-Depend to make a circular dependency.\n*** a/chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config\n--- b/chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config\n***************\n*** 183,189 ****\n  CONFIG_WILCO_EC_TELEMETRY\u003dm\n  CONFIG_WWAN\u003dy\n  CONFIG_X86_INTEL_LPSS\u003dy\n- CONFIG_X86_KEYLOCKER\u003dy\n  # CONFIG_X86_MCE_AMD is not set\n  CONFIG_X86_PKG_TEMP_THERMAL\u003dy\n  CONFIG_X86_X2APIC\u003dy\n--- 183,188 ----\n```\n\nI\u0027m assuming that since CONFIG_CRYPTO_AES_KL\u003dy already enables keylocker, the addition of CONFIG_X86_KEYLOCKER is redundant. So, please run ./chromeos/scripts/kernelconfig olddefconfig to normalize the config and reupload this patch.\n\nre: your question, we enable keylocker (the CPU feature) and aeskl (the cipher) by default but whether it is used for storage encryption is controlled by cryptohome. So, we do need to merge this CL.",
+      "parentUuid": "b2d2e8a4_2c125149",
       "revId": "9997c35c32ca85cbb8ee79bb402dbd627baa2584",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

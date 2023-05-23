@@ -2441,7 +2441,7 @@ static int cam_ife_csid_poll_stop_status(
 		rc = readl_poll_timeout(soc_info->reg_map[0].mem_base +
 			csid_status_addr, val, (val & 0x1) == 0x1,
 			CAM_IFE_CSID_TIMEOUT_SLEEP_US,
-			CAM_IFE_CSID_TIMEOUT_ALL_US);
+			CAM_IFE_CSID_TIMEOUT_ALL_US * 20);
 		if (rc < 0) {
 			CAM_ERR(CAM_ISP, "CSID:%d res:%d halt failed rc %d",
 				csid_hw->hw_intf->hw_idx, res_id, rc);

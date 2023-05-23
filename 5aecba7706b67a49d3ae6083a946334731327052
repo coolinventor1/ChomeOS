@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2288c100_b67f0585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 77
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-23T10:30:23Z",
+      "side": 1,
+      "message": "Updated CL:4483915 to use level-trigger interrupt for touchpad.",
+      "revId": "5aecba7706b67a49d3ae6083a946334731327052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134ae626_116d8dc1",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-x86_64-reven.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-05-23T12:05:07Z",
+      "side": 0,
+      "message": "same comment as with 5.15: We should not disable those for Reven.",
+      "revId": "275b48b9ffaa7908e75b266e87dbd0c98f785d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

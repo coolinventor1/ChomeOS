@@ -50,6 +50,23 @@
       "message": "Ok to move forward to merge to tot based on test results in b/185554507#comment28",
       "revId": "ef1be34f6b931ef55edb9c07f602eaab0545f2f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cf8e784_dac8a71e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2023-05-23T21:31:07Z",
+      "side": 1,
+      "message": "do we need to dust this one back off? If I\u0027m reading things correctly, 5.4 kernel is missing these patches but we shipped with them... and then it looks like we lost them afterward. I\u0027m not sure I trust the change to xhci_hub_control since it is not contained to AMD. \n\nDo we need an upstream fix for this too?",
+      "revId": "ef1be34f6b931ef55edb9c07f602eaab0545f2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

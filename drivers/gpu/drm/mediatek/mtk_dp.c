@@ -51,6 +51,8 @@
 #define MTK_DP_VERSION 0x11
 #define MTK_DP_SDP_AUI 0x4
 
+#undef CONFIG_PM_SLEEP // shawn: debug
+
 enum {
 	MTK_DP_CAL_GLB_BIAS_TRIM = 0,
 	MTK_DP_CAL_CLKTX_IMPSE,
@@ -2643,9 +2645,9 @@ static int mtk_dp_resume(struct device *dev)
 
 	return 0;
 }
-#endif
 
 static SIMPLE_DEV_PM_OPS(mtk_dp_pm_ops, mtk_dp_suspend, mtk_dp_resume);
+#endif
 
 static const struct mtk_dp_data mt8188_dp_data = {
 	.bridge_type = DRM_MODE_CONNECTOR_DisplayPort,
@@ -2697,7 +2699,9 @@ static struct platform_driver mtk_dp_driver = {
 	.driver = {
 		.name = "mediatek-drm-dp",
 		.of_match_table = mtk_dp_of_match,
+#ifdef CONFIG_PM_SLEEP
 		.pm = &mtk_dp_pm_ops,
+#endif
 	},
 };
 

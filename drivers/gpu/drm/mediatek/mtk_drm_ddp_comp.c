@@ -526,7 +526,11 @@ static int mtk_drm_find_comp_in_ddp_conn_path(struct device *dev,
 	for (i = 0U; i < routes_num; i++)
 		if (mtk_drm_find_comp_in_ddp(dev, routes[i].route_ddp,
 					     routes[i].route_len, ddp_comp))
+#ifdef SHAWN_SUB_AS_MAIN
+			return BIT(0);
+#else
 			return BIT(routes[i].crtc_id);
+#endif
 
 	DRM_INFO("Failed to find comp in ddp connector table\n");
 
@@ -559,7 +563,11 @@ unsigned int mtk_drm_find_possible_crtc_by_comp(struct drm_device *drm,
 		ret = BIT(0);
 	else if (mtk_drm_find_comp_in_ddp(dev, private->data->ext_path,
 					  private->data->ext_len, private->ddp_comp))
+#ifdef SHAWN_SUB_AS_MAIN
+		ret = BIT(0);
+#else
 		ret = BIT(1);
+#endif
 	else if (mtk_drm_find_comp_in_ddp(dev, private->data->third_path,
 					  private->data->third_len, private->ddp_comp))
 		ret = BIT(2);

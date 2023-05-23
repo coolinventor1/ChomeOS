@@ -6,6 +6,9 @@
 #ifndef MTK_DRM_CRTC_H
 #define MTK_DRM_CRTC_H
 
+#define SHAWN_SUB_AS_MAIN
+//#define SHAWN_VDO0_ONLY
+
 #include <drm/drm_crtc.h>
 #include "mtk_drm_drv.h"
 #include "mtk_drm_ddp_comp.h"

@@ -43,6 +43,7 @@ ap_ts_pen_1v8: &i2c4 {
 
 		vcc33-supply = <&pp3300_ts>;
 
+		panel = <&panel>;
 		reset-gpios = <&tlmm 8 GPIO_ACTIVE_LOW>;
 	};
 };

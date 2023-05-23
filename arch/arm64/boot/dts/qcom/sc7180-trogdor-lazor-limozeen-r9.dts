@@ -31,6 +31,7 @@
 
 		vcc33-supply = <&pp3300_ts>;
 
+		panel = <&panel>;
 		reset-gpios = <&tlmm 8 GPIO_ACTIVE_LOW>;
 	};
 };

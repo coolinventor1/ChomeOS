@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8d3f73_8b202b64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2023-05-23T02:14:51Z",
+      "side": 1,
+      "message": "Currently I do not have permission to update gerrit.\nI will update it after I got permission.",
+      "parentUuid": "0b0f6ad9_e2d32ac0",
+      "revId": "48e6ae3ac70cf6fc5b6ae2f623d1d9cf70fc89d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "680aab9a_0a1922cf",

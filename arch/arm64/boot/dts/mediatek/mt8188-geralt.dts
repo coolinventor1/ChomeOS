@@ -193,7 +193,9 @@
 &disp_dsi0 {
 	#address-cells = <1>;
 	#size-cells = <0>;
-	status = "okay";
+
+	// remove this for sub as main workaround
+	//status = "okay";
 
 	panel1@0 {
 		compatible = "boe,tv110c9m-ll3";

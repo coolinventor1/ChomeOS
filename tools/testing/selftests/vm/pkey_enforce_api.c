@@ -318,6 +318,45 @@ void clean_two_address_with_pkey(int size, int pkey, void *ptr, void *ptr2)
 	assert(ret == 0);
 }
 
+void test_pkey_read_disable(bool enforce)
+{
+	int ret, pkey, fd;
+	void *ptr;
+	int size = PAGE_SIZE;
+
+	LOG_TEST_ENTER(enforce);
+
+	pkey = pkey_alloc_with_check(enforce);
+
+	ptr = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+	assert(ptr != (void *)-1);
+
+	// assign pkey to the memory.
+	ret = sys_mprotect_pkey((void *)ptr, size, PROT_READ | PROT_WRITE, pkey);
+	assert(!ret);
+
+	fd = open("/proc/self/status", O_RDONLY);
+	printf("fd:%d\n", fd);
+	assert(fd > 0);
+
+	pkey_access_deny(pkey);
+	pkey_write_deny(pkey);
+
+	ret = read(fd, ptr, 1);
+	printf("read ret:%d\n", ret);
+	assert(ret < 0);
+
+	pkey_access_allow(pkey);
+	pkey_write_allow(pkey);
+
+	ret = read(fd, ptr, 1);
+	printf("read ret:%d\n", ret);
+	assert(ret > 0);
+
+	ret = sys_pkey_free(pkey);
+	assert(ret == 0);
+}
+
 // pkey_alloc with flags.
 void test_pkey_alloc(bool enforce)
 {
@@ -1333,6 +1372,8 @@ void test_enforce_api(void)
 {
 	for (int i = 0; i < 2; i++) {
 		bool enforce = (i == 1);
+
+		test_pkey_read_disable(enforce);
 
 		test_pkey_alloc(enforce);
 		test_pkey_free(enforce);

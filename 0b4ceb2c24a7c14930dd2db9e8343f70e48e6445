@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7759145_b30cc13d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-05-23T06:24:52Z",
+      "side": 1,
+      "message": "This is a same fix which is pointed by shraash@ on v5.10.",
+      "revId": "0b4ceb2c24a7c14930dd2db9e8343f70e48e6445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

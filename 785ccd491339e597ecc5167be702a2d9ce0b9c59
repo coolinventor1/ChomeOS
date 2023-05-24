@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32e4458_a2ad226b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-24T07:14:14Z",
+      "side": 1,
+      "message": "These functions are not used anywhere yet. commit 883631771038d1b upstream (drm/i915/mtl: Add HDCP GSC interface) marks these functions static and add usage of them. I am not sure whether this commit will be back-ported. So just marking them static to silence the warnings.",
+      "revId": "785ccd491339e597ecc5167be702a2d9ce0b9c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

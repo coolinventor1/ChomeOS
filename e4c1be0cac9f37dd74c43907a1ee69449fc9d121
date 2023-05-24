@@ -16,6 +16,41 @@
       "message": "Grant, we might land this on m115 first. WDYT?",
       "revId": "e4c1be0cac9f37dd74c43907a1ee69449fc9d121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368c42f0_e89f98e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-24T21:03:17Z",
+      "side": 1,
+      "message": "Sure. Approving.\n\nI don\u0027t know who aleksandr.loktionov@intel.com is, but it would have been a lot cleaner if he had added his \"S-off-by\" line to his response on netdev mailing list. Anyway... we can move on this now.",
+      "parentUuid": "dd507da3_bd69e97c",
+      "revId": "e4c1be0cac9f37dd74c43907a1ee69449fc9d121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7468907c_44da3531",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-24T21:03:17Z",
+      "side": 1,
+      "message": "Intel reviewed and approved upstream.",
+      "revId": "e4c1be0cac9f37dd74c43907a1ee69449fc9d121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -489,6 +489,7 @@ static int ieee80211_add_key(struct wiphy *wiphy, struct net_device *dev,
 	if (sta)
 		sta->cipher_scheme = cs;
 
+	printk("%s caller %pS cpu: %d", __func__, __builtin_return_address(0), smp_processor_id());
 	err = ieee80211_key_link(key, sdata, sta);
 
  out_unlock:

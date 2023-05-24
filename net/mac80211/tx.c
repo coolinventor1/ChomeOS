@@ -592,6 +592,7 @@ ieee80211_tx_h_select_key(struct ieee80211_tx_data *tx)
 
 	if (unlikely(info->flags & IEEE80211_TX_INTFL_DONT_ENCRYPT)) {
 		tx->key = NULL;
+		printk("%s %d", __func__, __LINE__);
 		return TX_CONTINUE;
 	}
 
@@ -651,14 +652,17 @@ ieee80211_tx_h_select_key(struct ieee80211_tx_data *tx)
 		}
 
 		if (unlikely(tx->key && tx->key->flags & KEY_FLAG_TAINTED &&
-			     !ieee80211_is_deauth(hdr->frame_control)))
+			     !ieee80211_is_deauth(hdr->frame_control))) {
+			printk("%s %d", __func__, __LINE__);
 			return TX_DROP;
+		}
 
 		if (!skip_hw && tx->key &&
 		    tx->key->flags & KEY_FLAG_UPLOADED_TO_HARDWARE)
 			info->control.hw_key = &tx->key->conf;
 	} else if (ieee80211_is_data_present(hdr->frame_control) && tx->sta &&
 		   test_sta_flag(tx->sta, WLAN_STA_USES_ENCRYPTION)) {
+		printk("%s %d", __func__, __LINE__);
 		return TX_DROP;
 	}
 
@@ -1615,6 +1619,7 @@ static bool ieee80211_queue_skb(struct ieee80211_local *local,
 
 	ieee80211_txq_enqueue(local, txqi, skb);
 
+	printk("%s caller %pS cpu: %d", __func__, __builtin_return_address(0), smp_processor_id());
 	schedule_and_wake_txq(local, txqi);
 
 	return true;
@@ -1931,6 +1936,7 @@ static bool ieee80211_tx(struct ieee80211_sub_if_data *sdata,
 	if (invoke_tx_handlers_early(&tx))
 		return true;
 
+	printk("%s caller %pS cpu: %d", __func__, __builtin_return_address(0), smp_processor_id());
 	if (ieee80211_queue_skb(local, sdata, tx.sta, tx.skb))
 		return true;
 
@@ -2029,6 +2035,7 @@ void ieee80211_xmit(struct ieee80211_sub_if_data *sdata,
 	}
 
 	ieee80211_set_qos_hdr(sdata, skb);
+	printk("%s caller %pS cpu: %d", __func__, __builtin_return_address(0), smp_processor_id());
 	ieee80211_tx(sdata, sta, skb, false, txdata_flags);
 }
 
@@ -3632,6 +3639,9 @@ begin:
 	tx.skb = skb;
 	tx.sdata = vif_to_sdata(info->control.vif);
 
+	if (skb->data[32] == 0x88 && skb->data[33] == 0x8e)
+		printk("tx EAPOL in %s replay counter %d cpu: %d", __func__, skb->data[50], smp_processor_id());
+
 	if (txq->sta) {
 		tx.sta = container_of(txq->sta, struct sta_info, sta);
 		/*
@@ -3649,6 +3659,7 @@ begin:
 						hdr->addr2)))) {
 			I802_DEBUG_INC(local->tx_handlers_drop_unauth_port);
 			ieee80211_free_txskb(&local->hw, skb);
+			printk("ieee80211_free_txskb in %d", __LINE__);
 			goto begin;
 		}
 	}
@@ -3660,6 +3671,7 @@ begin:
 	r = ieee80211_tx_h_select_key(&tx);
 	if (r != TX_CONTINUE) {
 		ieee80211_free_txskb(&local->hw, skb);
+		printk("ieee80211_free_txskb in %d", __LINE__);
 		goto begin;
 	}
 
@@ -3699,6 +3711,7 @@ begin:
 	    !ieee80211_hw_check(&local->hw, TX_FRAG_LIST)) {
 		if (skb_linearize(skb)) {
 			ieee80211_free_txskb(&local->hw, skb);
+			printk("ieee80211_free_txskb in %d", __LINE__);
 			goto begin;
 		}
 	}
@@ -3716,6 +3729,7 @@ begin:
 				vif->hw_queue[skb_get_queue_mapping(skb)];
 		} else if (ieee80211_hw_check(&local->hw, QUEUE_CONTROL)) {
 			ieee80211_free_txskb(&local->hw, skb);
+			printk("ieee80211_free_txskb in %d", __LINE__);
 			goto begin;
 		} else {
 			vif = NULL;
@@ -4025,6 +4039,7 @@ void __ieee80211_subif_start_xmit(struct sk_buff *skb,
 
 		ieee80211_tx_stats(dev, skb->len);
 
+		printk("%s caller %pS cpu: %d", __func__, __builtin_return_address(0), smp_processor_id());
 		ieee80211_xmit(sdata, sta, skb, 0);
 	}
 	goto out;
@@ -5416,6 +5431,7 @@ start_xmit:
 	/* mutex lock is only needed for incrementing the cookie counter */
 	mutex_lock(&local->mtx);
 
+	printk("%s caller %pS cpu: %d", __func__, __builtin_return_address(0), smp_processor_id());
 	local_bh_disable();
 	__ieee80211_subif_start_xmit(skb, skb->dev, flags, ctrl_flags);
 	local_bh_enable();

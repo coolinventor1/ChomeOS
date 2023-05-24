@@ -325,6 +325,8 @@ static void ieee80211_pairwise_rekey(struct ieee80211_key *old,
 			return;
 
 		/* Stop Tx till we are on the new key */
+		printk("%s caller %pS cpu: %d old->flags |= KEY_FLAG_TAINTED",
+			__func__, __builtin_return_address(0), smp_processor_id());
 		old->flags |= KEY_FLAG_TAINTED;
 		ieee80211_clear_fast_xmit(sta);
 		if (ieee80211_hw_check(&local->hw, AMPDU_AGGREGATION)) {
@@ -422,6 +424,7 @@ static int ieee80211_key_replace(struct ieee80211_sub_if_data *sdata,
 		/* Unicast rekey needs special handling. With Extended Key ID
 		 * old is still NULL for the first rekey.
 		 */
+		printk("%s caller %pS cpu: %d", __func__, __builtin_return_address(0), smp_processor_id());
 		ieee80211_pairwise_rekey(old, new);
 	}
 
@@ -824,6 +827,7 @@ int ieee80211_key_link(struct ieee80211_key *key,
 
 	increment_tailroom_need_count(sdata);
 
+	printk("%s caller %pS cpu: %d", __func__, __builtin_return_address(0), smp_processor_id());
 	ret = ieee80211_key_replace(sdata, sta, pairwise, old_key, key);
 
 	if (!ret) {

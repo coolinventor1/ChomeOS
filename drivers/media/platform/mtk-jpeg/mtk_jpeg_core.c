@@ -1035,12 +1035,14 @@ retry_select:
 		goto enc_end;
 	}
 
-	ret = clk_prepare_enable(comp_jpeg[hw_id]->venc_clk.clks->clk);
-	if (ret) {
-		dev_err(jpeg->dev, "%s : %d, jpegenc clk_prepare_enable fail\n",
-			__func__, __LINE__);
-		goto enc_end;
-	}
+	/*
+	 *ret = clk_prepare_enable(comp_jpeg[hw_id]->venc_clk.clks->clk);
+	 *if (ret) {
+	 *        dev_err(jpeg->dev, "%s : %d, jpegenc clk_prepare_enable fail\n",
+	 *                __func__, __LINE__);
+	 *        goto enc_end;
+	 *}
+	 */
 
 	v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
 	v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
@@ -1244,12 +1246,14 @@ retry_select:
 		goto dec_end;
 	}
 
-	ret = clk_prepare_enable(comp_jpeg[hw_id]->jdec_clk.clks->clk);
-	if (ret) {
-		dev_err(jpeg->dev, "%s : %d, jpegdec clk_prepare_enable fail\n",
-			__func__, __LINE__);
-		goto clk_end;
-	}
+	/*
+	 *ret = clk_prepare_enable(comp_jpeg[hw_id]->jdec_clk.clks->clk);
+	 *if (ret) {
+	 *        dev_err(jpeg->dev, "%s : %d, jpegdec clk_prepare_enable fail\n",
+	 *                __func__, __LINE__);
+	 *        goto clk_end;
+	 *}
+	 */
 
 	v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
 	v4l2_m2m_dst_buf_remove(ctx->fh.m2m_ctx);
@@ -1281,7 +1285,9 @@ retry_select:
 	return;
 
 setdst_end:
-	clk_disable_unprepare(comp_jpeg[hw_id]->jdec_clk.clks->clk);
+	/*
+	 *clk_disable_unprepare(comp_jpeg[hw_id]->jdec_clk.clks->clk);
+	 */
 clk_end:
 	pm_runtime_put(comp_jpeg[hw_id]->dev);
 dec_end:
@@ -1418,16 +1424,48 @@ static void mtk_jpeg_clk_on(struct mtk_jpeg_dev *jpeg)
 {
 	int ret;
 
-	ret = clk_bulk_prepare_enable(jpeg->variant->num_clks,
-				      jpeg->variant->clks);
-	if (ret)
-		dev_err(jpeg->dev, "Failed to open jpeg clk: %d\n", ret);
+	if (!jpeg->variant->multi_core) {
+		ret = clk_bulk_prepare_enable(jpeg->variant->num_clks,
+				jpeg->variant->clks);
+		if (ret)
+			dev_err(jpeg->dev, "Failed to open jpeg clk: %d\n", ret);
+	} else {
+		if (jpeg->enc_hw_dev) {
+			ret = clk_bulk_prepare_enable(jpeg->enc_hw_dev->venc_clk.clk_num,
+					jpeg->enc_hw_dev->venc_clk.clks);
+			if (ret)
+				dev_err(jpeg->dev, "Failed to open multi_jpegenc clk: %d\n", ret);
+		} else {
+			if (jpeg->dec_hw_dev) {
+				ret = clk_bulk_prepare_enable(jpeg->enc_hw_dev->jdec_clk.clk_num,
+						jpeg->dec_hw_dev->jdec_clk.clks);
+				if (ret)
+					dev_err(jpeg->dev, "Failed to open multi_jpegdec clk: %d\n", ret);
+			} else {
+					dev_err(jpeg->dev, "Failed to enable multi_jpeg clk: %d\n", ret);
+			}
+		}
+	}
 }
 
 static void mtk_jpeg_clk_off(struct mtk_jpeg_dev *jpeg)
 {
-	clk_bulk_disable_unprepare(jpeg->variant->num_clks,
-				   jpeg->variant->clks);
+	if (!jpeg->variant->multi_core) {
+		clk_bulk_disable_unprepare(jpeg->variant->num_clks,
+				jpeg->variant->clks);
+	} else {
+		if (jpeg->enc_hw_dev) {
+			clk_bulk_disable_unprepare(jpeg->enc_hw_dev->venc_clk.clk_num,
+					jpeg->enc_hw_dev->venc_clk.clks);
+		} else {
+			if (jpeg->dec_hw_dev) {
+				clk_bulk_disable_unprepare(jpeg->dec_hw_dev->jdec_clk.clk_num,
+						jpeg->enc_hw_dev->jdec_clk.clks);
+			} else {
+				dev_err(jpeg->dev, "Failed to disable multi_jpeg clk: %d\n", ret);
+			}
+		}
+	}
 }
 
 static irqreturn_t mtk_jpeg_enc_done(struct mtk_jpeg_dev *jpeg)

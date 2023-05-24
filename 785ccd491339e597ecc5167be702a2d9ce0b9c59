@@ -16,6 +16,24 @@
       "message": "These functions are not used anywhere yet. commit 883631771038d1b upstream (drm/i915/mtl: Add HDCP GSC interface) marks these functions static and add usage of them. I am not sure whether this commit will be back-ported. So just marking them static to silence the warnings.",
       "revId": "785ccd491339e597ecc5167be702a2d9ce0b9c59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f734cc94_f41c9122",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-05-24T11:25:51Z",
+      "side": 1,
+      "message": "That won\u0027t help: If the functions are not called, we\u0027ll get a warning that they are unused. I\u0027d suggest to apply commit 883631771038d1b instead. Add ddavenport@ and marcheu@ as reviewers.",
+      "parentUuid": "b32e4458_a2ad226b",
+      "revId": "785ccd491339e597ecc5167be702a2d9ce0b9c59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

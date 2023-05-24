@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32389c6_6f4b4e53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-05-24T21:52:57Z",
+      "side": 1,
+      "message": "Just pick commit 39a10b6ac5d1 (\"Documentation/gpu: Fix section in the wrong scope\") to avoid this.",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "1baed67576e70b2669b441b999e361f964a67020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25690499_159c7629",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-05-24T21:52:57Z",
+      "side": 1,
+      "message": "Could just pick commit 4230cea89caf (\"drm: Track clients by tgid and not tid\") to avoid. Given how many forklifts we do, that seems better to avoid having to hit/resolve the merge conflict again.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "1baed67576e70b2669b441b999e361f964a67020",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

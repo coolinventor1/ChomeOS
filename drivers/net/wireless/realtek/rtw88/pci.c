@@ -875,7 +875,7 @@ static int rtw_pci_tx_write_data(struct rtw_dev *rtwdev,
 	if (ieee80211_is_nullfunc(hdr->frame_control))
 		printk("tx nullfunc");
 	if (skb->data[88] == 0x88 && skb->data[89] == 0x8e)
-		printk("tx EAPOL replay counter: %d", skb->data[106]);
+		printk("tx EAPOL replay counter: %d cpu: %d", skb->data[106], smp_processor_id());
 
 	dma = pci_map_single(rtwpci->pdev, skb->data, skb->len,
 			     PCI_DMA_TODEVICE);

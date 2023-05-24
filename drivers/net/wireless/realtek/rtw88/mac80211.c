@@ -37,12 +37,16 @@ static void rtw_ops_wake_tx_queue(struct ieee80211_hw *hw,
 	if (!test_bit(RTW_FLAG_RUNNING, rtwdev->flags))
 		return;
 
+	printk("%s cpu: %d", __func__, smp_processor_id());
 	spin_lock_bh(&rtwdev->txq_lock);
 	if (list_empty(&rtwtxq->list))
 		list_add_tail(&rtwtxq->list, &rtwdev->txqs);
 	spin_unlock_bh(&rtwdev->txq_lock);
 
-	queue_work(rtwdev->tx_wq, &rtwdev->tx_work);
+	if (txq->ac == IEEE80211_AC_VO)
+		tasklet_schedule(&rtwdev->tx_tasklet);
+	else
+		queue_work(rtwdev->tx_wq, &rtwdev->tx_work);
 }
 
 static int rtw_ops_start(struct ieee80211_hw *hw)

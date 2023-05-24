@@ -1949,6 +1949,7 @@ struct rtw_dev {
 	/* used to protect txqs list */
 	spinlock_t txq_lock;
 	struct list_head txqs;
+	struct tasklet_struct tx_tasklet;
 	struct workqueue_struct *tx_wq;
 	struct work_struct tx_work;
 	struct work_struct ba_work;

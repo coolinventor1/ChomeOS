@@ -635,6 +635,30 @@ static void rtw_txq_push(struct rtw_dev *rtwdev,
 	rcu_read_unlock();
 }
 
+void rtw_tx_tasklet(struct tasklet_struct *t)
+{
+	struct rtw_dev *rtwdev = from_tasklet(rtwdev, t, tx_tasklet);
+	struct rtw_txq *rtwtxq, *tmp;
+
+	spin_lock_bh(&rtwdev->txq_lock);
+
+	list_for_each_entry_safe(rtwtxq, tmp, &rtwdev->txqs, list) {
+		struct ieee80211_txq *txq = rtwtxq_to_txq(rtwtxq);
+		unsigned long frame_cnt;
+		unsigned long byte_cnt;
+
+		ieee80211_txq_get_depth(txq, &frame_cnt, &byte_cnt);
+		printk("%s frame_cnt %d cpu: %d", __func__, frame_cnt, smp_processor_id());
+		rtw_txq_push(rtwdev, rtwtxq, frame_cnt);
+
+		list_del_init(&rtwtxq->list);
+	}
+
+	rtw_hci_tx_kick_off(rtwdev);
+
+	spin_unlock_bh(&rtwdev->txq_lock);
+}
+
 void rtw_tx_work(struct work_struct *w)
 {
 	struct rtw_dev *rtwdev = container_of(w, struct rtw_dev, tx_work);
@@ -648,6 +672,7 @@ void rtw_tx_work(struct work_struct *w)
 		unsigned long byte_cnt;
 
 		ieee80211_txq_get_depth(txq, &frame_cnt, &byte_cnt);
+		printk("%s frame_cnt %d cpu: %d", __func__, frame_cnt, smp_processor_id());
 		rtw_txq_push(rtwdev, rtwtxq, frame_cnt);
 
 		list_del_init(&rtwtxq->list);

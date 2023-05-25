@@ -3396,7 +3396,7 @@ void mtk_cam_meta1_done_work(struct work_struct *work)
 		return;
 	}
 
-	memcpy(vaddr, s_data->working_buf->meta_buffer.va,
+	memcpy(s_data->working_buf->meta_buffer.va, vaddr,
 		s_data->working_buf->meta_buffer.size);
 
 	/* Update the timestamp for the buffer*/

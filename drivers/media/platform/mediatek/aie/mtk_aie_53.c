@@ -373,28 +373,26 @@ static void mtk_aie_hw_job_finish(struct mtk_aie_dev *fd,
 
 static int mtk_aie_hw_connect(struct mtk_aie_dev *fd)
 {
-	fd->fd_stream_count++;
-	if (fd->fd_stream_count == 1) {
-		if (mtk_aie_hw_enable(fd))
-			return -EINVAL;
+	pm_runtime_get_noresume(fd->dev);
+
+	if (mtk_aie_hw_enable(fd)) {
+		return -EINVAL;
+	}
 #ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
 		mtk_aie_mmdvfs_set(fd, 1, 0);
 		mtk_aie_mmqos_set(fd, 1);
 #endif
-	}
 	return 0;
 }
 
 static void mtk_aie_hw_disconnect(struct mtk_aie_dev *fd)
 {
-	fd->fd_stream_count--;
-	if (fd->fd_stream_count == 0) {
+	pm_runtime_put_noidle(fd->dev);
 #ifdef CONFIG_INTERCONNECT_MTK_EXTENSION
 		mtk_aie_mmqos_set(fd, 0);
 		mtk_aie_mmdvfs_set(fd, 0, 0);
 #endif
-		aie_uninit(fd);
-	}
+	aie_uninit(fd);
 }
 
 static int mtk_aie_hw_job_exec(struct mtk_aie_dev *fd,
@@ -690,16 +688,14 @@ static void mtk_aie_fill_pixfmt_mp(struct v4l2_pix_format_mplane *dfmt,
 			dfmt->height * dfmt->plane_fmt[0].bytesperline;
 		if (sfmt->pixelformat == V4L2_PIX_FMT_NV12M)
 			dfmt->plane_fmt[1].sizeimage =
-				dfmt->height * dfmt->plane_fmt[1].bytesperline /
-				2;
+				dfmt->height * dfmt->plane_fmt[1].bytesperline / 2;
 		else
-                	dfmt->plane_fmt[1].sizeimage =
+			dfmt->plane_fmt[1].sizeimage =
 				dfmt->height * dfmt->plane_fmt[1].bytesperline;
 	} else {
 		if (sfmt->pixelformat == V4L2_PIX_FMT_NV12)
 			dfmt->plane_fmt[0].sizeimage =
-				dfmt->height * dfmt->plane_fmt[0].bytesperline *
-				3 / 2;
+				dfmt->height * dfmt->plane_fmt[0].bytesperline * 3 / 2;
 		else
 			dfmt->plane_fmt[0].sizeimage =
 				dfmt->height * dfmt->plane_fmt[0].bytesperline;
@@ -854,14 +850,14 @@ static int mtk_aie_queue_init(void *priv, struct vb2_queue *src_vq,
 }
 
 static const struct v4l2_ctrl_config mtk_aie_init_cfg = {
-	.id = V4L2_CID_MTK_AIE_INIT,
-	.name = "FD detection init",
-	.type = V4L2_CTRL_TYPE_U32,
-	.min = 0,
-	.max = 0xffffffff,
-	.step = 1,
-	.def = 0,
-	.dims = {sizeof(struct user_init) / 4},
+		.id = V4L2_CID_MTK_AIE_INIT,
+		.name = "FD detection init",
+		.type = V4L2_CTRL_TYPE_U32,
+		.min = 0,
+		.max = 0xffffffff,
+		.step = 1,
+		.def = 0,
+		.dims = { sizeof(struct user_init)/4 }, // u32
 };
 
 static const struct v4l2_ctrl_config mtk_aie_param_cfg = {
@@ -872,13 +868,13 @@ static const struct v4l2_ctrl_config mtk_aie_param_cfg = {
 	.max = 0xffffffff,
 	.step = 1,
 	.def = 0,
-	.dims = {sizeof(struct user_param) / 4},
+	.dims = { sizeof(struct user_param)/4 }, // u32
 };
 
 static const struct v4l2_ctrl_config mtk_aie_fd_ver_cfg = {
 	.id = V4L2_CID_MTK_AIE_FD_VER,
 	.name = "FD detection fd ver",
-	.type = V4L2_CTRL_TYPE_INTEGER64,
+	.type = V4L2_CTRL_TYPE_U32,
 	.min = 0,
 	.max = 0xffffffff,
 	.step = 1,
@@ -889,7 +885,7 @@ static const struct v4l2_ctrl_config mtk_aie_fd_ver_cfg = {
 static const struct v4l2_ctrl_config mtk_aie_attr_ver_cfg = {
 	.id = V4L2_CID_MTK_AIE_ATTR_VER,
 	.name = "FD detection attr ver",
-	.type = V4L2_CTRL_TYPE_INTEGER64,
+	.type = V4L2_CTRL_TYPE_U32,
 	.min = 0,
 	.max = 0xffffffff,
 	.step = 1,
@@ -906,7 +902,7 @@ static int mtk_aie_ctrls_setup(struct mtk_aie_ctx *ctx)
 		return hdl->error;
 
 	v4l2_ctrl_new_custom(hdl, &mtk_aie_init_cfg, ctx);
- 	if (hdl->error) {
+ 	if ( hdl->error) {
  		v4l2_ctrl_handler_free(hdl);
  		dev_info(ctx->dev, "Failed to register controls:%s", mtk_aie_init_cfg.name);
  		return hdl->error;
@@ -920,14 +916,14 @@ static int mtk_aie_ctrls_setup(struct mtk_aie_ctx *ctx)
 	}
 
 	v4l2_ctrl_new_custom(hdl, &mtk_aie_fd_ver_cfg, ctx);
- 	if (hdl->error) {
+ 	if ( hdl->error) {
  		v4l2_ctrl_handler_free(hdl);
  		dev_info(ctx->dev, "Failed to register controls:%s", mtk_aie_fd_ver_cfg.name);
  		return hdl->error;
 	}
 
 	v4l2_ctrl_new_custom(hdl, &mtk_aie_attr_ver_cfg, ctx);
- 	if (hdl->error) {
+ 	if ( hdl->error) {
  		v4l2_ctrl_handler_free(hdl);
  		dev_info(ctx->dev, "Failed to register controls:%s", mtk_aie_attr_ver_cfg.name);
  		return hdl->error;
@@ -964,7 +960,7 @@ static int mtk_vfd_open(struct file *filp)
 	struct mtk_aie_ctx *ctx = NULL;
 	int ret = -EINVAL;
 
-	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
+	ctx = kzalloc(sizeof(struct mtk_aie_ctx), GFP_KERNEL);
 	if (!ctx)
 		return -ENOMEM;
 
@@ -1006,7 +1002,6 @@ static int mtk_vfd_release(struct file *filp)
 		container_of(filp->private_data, struct mtk_aie_ctx, fh);
 
 	v4l2_m2m_ctx_release(ctx->fh.m2m_ctx);
-
 	v4l2_ctrl_handler_free(&ctx->hdl);
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
@@ -1120,7 +1115,7 @@ static const struct media_device_ops fd_m2m_media_ops = {
 
 static int mtk_aie_video_device_register(struct mtk_aie_dev *fd)
 {
-	struct video_device *vfd = &(fd->vfd);
+	struct video_device *vfd = &fd->vfd;
 	struct v4l2_m2m_dev *m2m_dev = fd->m2m_dev;
 	struct device *dev = fd->dev;
 	int ret = -EINVAL;
@@ -1365,7 +1360,6 @@ static ssize_t aie_dbg_dump_read(struct file *file, char __user *buf,
 			 fd->dma_para->fd_out_hw_va[i][3]);
 		}
 
-
         ret =  simple_read_from_buffer(buf, len, ppos,
                                        fd->trace_info.dump_buffer,
                                        n);
@@ -1382,12 +1376,10 @@ static ssize_t aie_dbg_result_read(struct file *file, char __user *buf,
                               size_t len, loff_t *ppos)
 {
         struct mtk_aie_dev *fd = file->private_data;
-		struct aie_static_info *pstv;
 
 		int ret = 0;
 		int n = 0;
 		int j=0,k=0;
-		pstv = &fd->st_info;
         for(j=0;j<MAX_FACE_NUM;j++){
         	for(k=0;k<RLT_NUM;k++){
 			n += scnprintf(fd->trace_info.result_buffer + n,
@@ -1430,11 +1422,9 @@ static int mtk_aie_probe(struct platform_device *pdev)
 	int irq = -1;
 	int ret = -EINVAL;
 
-	fd = devm_kzalloc(&pdev->dev, sizeof(*fd), GFP_KERNEL);
+	fd = devm_kzalloc(&pdev->dev, sizeof(struct mtk_aie_dev), GFP_KERNEL);
 	if (!fd)
 		return -ENOMEM;
-
-	fd->aie_cfg = NULL;
 
 	fd->variant = mtk_aie_get_drv_data(dev);
 
@@ -1632,13 +1622,9 @@ static int mtk_aie_runtime_suspend(struct device *dev)
 {
 	struct mtk_aie_dev *fd = dev_get_drvdata(dev);
 
-	dev_dbg(dev, "%s: runtime suspend aie job start)\n", __func__);
-
 	clk_bulk_disable_unprepare(fd->aie_clk.clk_num, fd->aie_clk.clks);
 
 	disable_irq(fd->irq);
-
-	dev_dbg(dev, "%s: runtime suspend aie job end)\n", __func__);
 
 	return 0;
 }
@@ -1648,7 +1634,6 @@ static int mtk_aie_runtime_resume(struct device *dev)
 	struct mtk_aie_dev *fd = dev_get_drvdata(dev);
 	int ret = -EINVAL;
 
-	dev_dbg(dev, "%s: runtime resume aie job start)\n", __func__);
 
 	enable_irq(fd->irq);
 
@@ -1657,15 +1642,14 @@ static int mtk_aie_runtime_resume(struct device *dev)
 		dev_info(dev,"failed to enable clock:%d\n", ret);
     	return ret;
 	}
-	dev_dbg(dev, "%s: runtime resume aie job end)\n", __func__);
 
 	return 0;
 }
 
 static const struct dev_pm_ops mtk_aie_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(mtk_aie_suspend, mtk_aie_resume)
-		SET_RUNTIME_PM_OPS(mtk_aie_runtime_suspend,
-				   mtk_aie_runtime_resume, NULL)};
+	SET_RUNTIME_PM_OPS(mtk_aie_runtime_suspend, mtk_aie_runtime_resume, NULL)
+};
 
 static struct mtk_aie_variant aie_30_drvdata = {
 	.hw_version	= 30,
@@ -1687,11 +1671,13 @@ static const struct of_device_id mtk_aie_of_ids[] = {
 	{
 		.compatible = "mediatek,aie-hw3.0",
 		.data = &aie_30_drvdata,
-	}, {
+	}, 
+	{
 		.compatible = "mediatek,aie-hw3.1",
 		.data = &aie_31_drvdata,
 	},
-	{} };
+	{ /* end of list */ },
+};
 MODULE_DEVICE_TABLE(of, mtk_aie_of_ids);
 
 static void *mtk_aie_get_drv_data(struct device *dev)

@@ -6,9 +6,9 @@
  *
  */
 
-#include "mtk_aie.h"
 #include <linux/delay.h>
 #include <linux/firmware.h>
+#include "mtk_aie.h"
 
 static const unsigned int fd_wdma_en[fd_loop_num][output_WDMA_WRA_num] = {
 	{1, 0, 0, 0}, {1, 0, 1, 0}, {1, 0, 1, 0}, {1, 0, 0, 0}, {1, 1, 1, 1},
@@ -390,7 +390,8 @@ static void aie_init_table(struct mtk_aie_dev *fd, u16 pym_width,
 	pstv->info_element[pym0_start_loop].img_height = pym_height;
 
 	for (i = 0; i < fd_loop_num; i++) {
-		if (i != pym2_start_loop && i != pym1_start_loop &&
+		if (i != pym2_start_loop &&
+		    i != pym1_start_loop &&
 		    i != pym0_start_loop) {
 			if (fd_out_stride2_in[i] == 1) {
 				pstv->info_element[i].img_width =
@@ -452,7 +453,8 @@ static void aie_init_table(struct mtk_aie_dev *fd, u16 pym_width,
 			pstv->info_element[i].out_ysize_plus_1_stride2 = pstv->info_element[i].out_height;
 
 		if (fd_wdma_en[i][0]) {
-			if (i == rpn2_loop_num || i == rpn1_loop_num ||
+			if (i == rpn2_loop_num ||
+			    i == rpn1_loop_num ||
 			    i == rpn0_loop_num) {
 				pstv->info_element[i].fd_wdma_size[0] = result_size;
 			} else {
@@ -783,8 +785,10 @@ static void aie_alloc_normal(struct mtk_aie_dev *fd, int start, int end)
 	struct aie_static_info *pstv = NULL;
 
 	pstv = &fd->st_info;
-	if (start <= 0 || end <= start)
+	if (start <= 0 || end <= start) {
+		dev_info(fd->dev, "%s: start = %d, end = %d\n", __func__, start, end);
 		return;
+	}
 
 	pi = start - 1;
 	pj = 0;
@@ -1032,8 +1036,9 @@ static void aie_arrange_fddma_buf(struct mtk_aie_dev *fd)
 	/* 0~86 */
 	fd->dma_para->fd_out_hw_va[0][0] = fd->fd_dma_hw.va;
 	for (i = 1; i < fd_loop_num; i++) {
-		if (i == rpn2_loop_num || i == rpn1_loop_num ||
-		    i == rpn0_loop_num)
+		if (i == rpn2_loop_num ||
+			i == rpn1_loop_num ||
+			i == rpn0_loop_num)
 			continue;
 		for (j = 0; j < 4; j++) {
 			if (fd_wdma_en[i][j]) {
@@ -1611,7 +1616,6 @@ static void aie_reset_output_buf(struct mtk_aie_dev *fd,
 {
 	if (aie_cfg->sel_mode == 0) {
 		memset(fd->rs_output_hw.va, 0, fd->rs_output_hw.size);
-
 		memset(fd->dma_para->fd_out_hw_va[rpn0_loop_num][0], 0,
 		       result_size);
 		memset(fd->dma_para->fd_out_hw_va[rpn1_loop_num][0], 0,
@@ -1666,7 +1670,7 @@ static int aie_update_cfg(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 		fd->base_para->img_width = aie_cfg->src_img_width;
 		fd->base_para->img_height = aie_cfg->src_img_height;
 		fd->base_para->src_img_fmt = aie_cfg->src_img_fmt;
-		fd->base_para->rotate_degree = aie_cfg->input_rotate_degree;
+		fd->base_para->rotate_degree = aie_cfg->rotate_degree;
 	} else if (aie_cfg->sel_mode == 1) {
 		fd->attr_para->sel_mode[fd->attr_para->w_idx] =
 			aie_cfg->sel_mode;
@@ -1683,7 +1687,7 @@ static int aie_update_cfg(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 		fd->attr_para->src_img_fmt[fd->attr_para->w_idx] =
 			aie_cfg->src_img_fmt;
 		fd->attr_para->rotate_degree[fd->attr_para->w_idx] =
-			aie_cfg->input_rotate_degree;
+			aie_cfg->rotate_degree;
 	}
 
 	return 0;
@@ -1858,15 +1862,13 @@ static int aie_config_y2r(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg,
 		yuv2rgb_cfg[Y2R_RA0_RA1_EN] =
 			(yuv2rgb_cfg[Y2R_RA0_RA1_EN] & 0xFFFFFFEE) | 0x1;
 		if (aie_cfg->en_roi) {
-			yuv2rgb_cfg[Y2R_IN_X_Y_SIZE0] = aie_combine_u16(
-				2 * (aie_cfg->src_roi.x2 - aie_cfg->src_roi.x1 +
-				     1) -
-					1,
+			yuv2rgb_cfg[Y2R_IN_X_Y_SIZE0] =
+				aie_combine_u16(
+				2 * (aie_cfg->src_roi.x2 - aie_cfg->src_roi.x1 + 1) - 1,
 				aie_cfg->src_roi.y2 - aie_cfg->src_roi.y1);
-			yuv2rgb_cfg[Y2R_IN_X_Y_SIZE1] = aie_combine_u16(
-				2 * (aie_cfg->src_roi.x2 - aie_cfg->src_roi.x1 +
-				     1) -
-					1,
+			yuv2rgb_cfg[Y2R_IN_X_Y_SIZE1] =
+				aie_combine_u16(
+				2 * (aie_cfg->src_roi.x2 - aie_cfg->src_roi.x1 + 1) - 1,
 				aie_cfg->src_roi.y2 - aie_cfg->src_roi.y1);
 		} else {
 			yuv2rgb_cfg[Y2R_IN_X_Y_SIZE0] = aie_combine_u16(
@@ -2144,7 +2146,7 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 		fd_cur_cfg = (u32 *)fd_cfg + fd->variant->fd_cfg_size * i;
 		fd_cur_cfg[FD_INPUT_ROTATE] =
 			(fd_cur_cfg[FD_INPUT_ROTATE] & 0xFFFF0FFF) |
-			((aie_cfg->input_rotate_degree << 12) & 0x3000);
+			((aie_cfg->rotate_degree << 12) & 0x3000);
 
 		if (i == 0)
 			input_height = pyramid2_out_h;
@@ -2158,30 +2160,28 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 			else
 				input_height = (out_height + 1) / 2;
 		}
-		if (i == rpn0_loop_num)
-			fd->pose_height = input_height;
 
 		if (fd_maxpool[i] == 1 && fd_stride[i] == 1)
 			out_height =
 				DIV_ROUND_UP(input_height, 2 * fd_maxpool[i]);
 		else
-			out_height = DIV_ROUND_UP(
-				input_height, fd_stride[i] + 2 * fd_maxpool[i]);
+			out_height = 
+				DIV_ROUND_UP(input_height, fd_stride[i] + 2 * fd_maxpool[i]);
 
-		if (i == rpn0_loop_num || i == rpn1_loop_num ||
-		    i == rpn2_loop_num) {
+		if (i == rpn0_loop_num ||
+			i == rpn1_loop_num ||
+			i == rpn2_loop_num) {
 			conv_width = fd->base_para->img_width;
 			conv_height = fd->base_para->img_height;
 			fd_xsize[0] =
-				pstv->info_element[i].img_width * 2 * 16 * anchor_en_num[i] -
-				1;
+				pstv->info_element[i].img_width * 2 * 16 * anchor_en_num[i] - 1;
 			fd_xsize[1] = fd_xsize[2] = fd_xsize[3] =
-				pstv->info_element[i].img_width * 2 * 32 * anchor_en_num[i]  -
-				1;
+				pstv->info_element[i].img_width * 2 * 32 * anchor_en_num[i] - 1;
 		} else {
 			conv_width =
 				DIV_ROUND_UP(pstv->info_element[i].img_width, fd_stride[i]);
-			conv_height = DIV_ROUND_UP(input_height, fd_stride[i]);
+			conv_height = 
+				DIV_ROUND_UP(input_height, fd_stride[i]);
 
 			fd_xsize[0] = fd_xsize[1] = fd_xsize[2] = fd_xsize[3] =
 				pstv->info_element[i].input_xsize_plus_1 - 1;
@@ -2201,14 +2201,10 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 		if (fd_rdma_en[i][0][0] != -1) {
 			for (j = 0; j < 4; j++) {
 				fd_cur_cfg[FD_IN_X_Y_SIZE0 + 2 * j] =
-					aie_combine_u16(fd_xsize[j],
-							input_height - 1);
-
+					aie_combine_u16(fd_xsize[j], input_height - 1);
 				fd_cur_cfg[FD_IN_STRIDE0_BUS_SIZE0 + 2 * j] =
 					aie_combine_stride(
-						fd_cur_cfg
-							[FD_IN_STRIDE0_BUS_SIZE0 +
-							 2 * j],
+				fd_cur_cfg[FD_IN_STRIDE0_BUS_SIZE0 + 2 * j],
 						fd_xsize[j] + 1);
 			}
 		}
@@ -2227,8 +2223,7 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 					out_ysize_plus_1);
 				fd_cur_set[FD_OUT_STRIDE0_BUS_SIZE0] =
 					aie_combine_stride(
-						fd_cur_set
-							[FD_OUT_STRIDE0_BUS_SIZE0],
+						fd_cur_set[FD_OUT_STRIDE0_BUS_SIZE0],
 						pstv->info_element[i].out_stride);
 			} else if (out_stride_size[i][j] == 2) {
 				fd_cur_set[FD_OUT_X_Y_SIZE0] = aie_combine_u16(
@@ -2236,13 +2231,13 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 					out_ysize_plus_1_stride2);
 				fd_cur_set[FD_OUT_STRIDE0_BUS_SIZE0] =
 					aie_combine_stride(
-						fd_cur_set
-							[FD_OUT_STRIDE0_BUS_SIZE0],
+						fd_cur_set[FD_OUT_STRIDE0_BUS_SIZE0],
 						pstv->info_element[i].out_stride_stride2);
 			}
 		}
 
-		if (i == rpn0_loop_num || i == rpn1_loop_num ||
+		if (i == rpn0_loop_num || 
+			i == rpn1_loop_num ||
 		    i == rpn2_loop_num) {
 			fd_cur_cfg[FD_RPN_SET] =
 				aie_combine_u16(fd_cur_cfg[FD_RPN_SET],
@@ -2253,10 +2248,7 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 			fd_cur_cfg[FD_IMAGE_COORD] =
 				(fd_cur_cfg[FD_IMAGE_COORD] & 0xF) |
 				(((src_crop_w * 100 /
-				   (int)fd->base_para->pyramid_width * 512 /
-				   100)
-				  << 4) &
-				 0x7FFF0);
+					(int)fd->base_para->pyramid_width * 512 / 100) << 4) & 0x7FFF0);
 			fd_cur_cfg[FD_IMAGE_COORD_XY_OFST] = 0;
 			if (aie_cfg->en_roi) {
 				fd_cur_cfg[FD_IMAGE_COORD_XY_OFST] =
@@ -2267,10 +2259,7 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 			fd_cur_cfg[FD_IMAGE_COORD] =
 				(fd_cur_cfg[FD_IMAGE_COORD] & 0xF) |
 				(((src_crop_w * 100 /
-				   (int)fd->base_para->pyramid_width * 2 * 512 /
-				   100)
-				  << 4) &
-				 0x7FFF0);
+					(int)fd->base_para->pyramid_width * 2 * 512 / 100) << 4) & 0x7FFF0);
 			fd_cur_cfg[FD_IMAGE_COORD_XY_OFST] = 0;
 			if (aie_cfg->en_roi) {
 				fd_cur_cfg[FD_IMAGE_COORD_XY_OFST] =
@@ -2281,10 +2270,7 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 			fd_cur_cfg[FD_IMAGE_COORD] =
 				(fd_cur_cfg[FD_IMAGE_COORD] & 0xF) |
 				(((src_crop_w * 100 /
-				   (int)fd->base_para->pyramid_width * 4 * 512 /
-				   100)
-				  << 4) &
-				 0x7FFF0);
+					(int)fd->base_para->pyramid_width * 4 * 512 / 100) << 4) & 0x7FFF0);
 			fd_cur_cfg[FD_IMAGE_COORD_XY_OFST] = 0;
 			if (aie_cfg->en_roi) {
 				fd_cur_cfg[FD_IMAGE_COORD_XY_OFST] =
@@ -2320,10 +2306,8 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 				if (fd_rdma_en[i][j][0] != -1) {
 					uloop = fd_rdma_en[i][j][0];
 					uch = fd_rdma_en[i][j][1];
-					fd_cur_cfg[FD_IN_0 + j] = (u32)(
-						fd->dma_para
-							->fd_out_hw_pa[uloop]
-								      [uch]);
+					fd_cur_cfg[FD_IN_0 + j] =
+						(u32)(fd->dma_para->fd_out_hw_pa[uloop][uch]);
 				}
 			}
 		}
@@ -2381,7 +2365,7 @@ static int aie_config_attr_network(struct mtk_aie_dev *fd,
 		fd_cur_cfg = (u32 *)fd_cfg + fd->variant->fd_cfg_size * i;
 		fd_cur_cfg[FD_INPUT_ROTATE] =
 			(fd_cur_cfg[FD_INPUT_ROTATE] & 0xFFFF0FFF) |
-			((aie_cfg->input_rotate_degree << 12) & 0x3000);
+			((aie_cfg->rotate_degree << 12) & 0x3000);
 		if (i == 0)
 			fd_input_ht = pyramid0_out_h;
 		else {
@@ -2390,10 +2374,10 @@ static int aie_config_attr_network(struct mtk_aie_dev *fd,
 			else if (attr_out_stride2_as_in[i] == 1)
 				fd_input_ht = (fd_output_ht + 1) / 2;
 		}
-		fd_output_ht = DIV_ROUND_UP(fd_input_ht,
-					    attr_fd_stride[i] +
-						    2 * attr_fd_maxpool[i]);
-		fd_conv_ht = DIV_ROUND_UP(fd_input_ht, attr_fd_stride[i]);
+		fd_output_ht = 
+			DIV_ROUND_UP(fd_input_ht, attr_fd_stride[i] + 2 * attr_fd_maxpool[i]);
+		fd_conv_ht = 
+			DIV_ROUND_UP(fd_input_ht, attr_fd_stride[i]);
 
 		fd_cur_cfg[FD_CONV_IMG_W_H] =
 			(fd_cur_cfg[FD_CONV_IMG_W_H] & 0xFFFF0000) |
@@ -2451,10 +2435,8 @@ static int aie_config_attr_network(struct mtk_aie_dev *fd,
 				if (attr_rdma_en[i][j][0] != -1) {
 					uloop = attr_rdma_en[i][j][0];
 					uch = attr_rdma_en[i][j][1];
-					fd_cur_cfg[FD_IN_0 + j] = (u32)(
-						fd->dma_para
-							->attr_out_hw_pa[uloop]
-									[uch]);
+					fd_cur_cfg[FD_IN_0 + j] =
+						(u32)(fd->dma_para->attr_out_hw_pa[uloop][uch]);
 				}
 			}
 		}
@@ -2464,25 +2446,20 @@ static int aie_config_attr_network(struct mtk_aie_dev *fd,
 			if (attr_wdma_en[i][j]) {
 				uidx = fd->attr_para->w_idx;
 				if (i == age_out_rgs && j == 0)
-					fd_cur_cfg[FD_OUT_0 + j] = (u32)(
-						fd->dma_para
-							->age_out_hw_pa[uidx]);
+					fd_cur_cfg[FD_OUT_0 + j] =
+						(u32)(fd->dma_para->age_out_hw_pa[uidx]);
 				else if (i == gender_out_rgs && j == 0)
-					fd_cur_cfg[FD_OUT_0 + j] = (u32)(
-						fd->dma_para->gender_out_hw_pa
-							[uidx]);
+					fd_cur_cfg[FD_OUT_0 + j] =
+						(u32)(fd->dma_para->gender_out_hw_pa[uidx]);
 				else if (i == indian_out_rgs && j == 0)
-					fd_cur_cfg[FD_OUT_0 + j] = (u32)(
-						fd->dma_para->isIndian_out_hw_pa
-							[uidx]);
+					fd_cur_cfg[FD_OUT_0 + j] =
+						(u32)(fd->dma_para->isIndian_out_hw_pa[uidx]);
 				else if (i == race_out_rgs && j == 0)
-					fd_cur_cfg[FD_OUT_0 + j] = (u32)(
-						fd->dma_para
-							->race_out_hw_pa[uidx]);
+					fd_cur_cfg[FD_OUT_0 + j] =
+						(u32)(fd->dma_para->race_out_hw_pa[uidx]);
 				else
-					fd_cur_cfg[FD_OUT_0 + j] = (u32)(
-						fd->dma_para
-							->attr_out_hw_pa[i][j]);
+					fd_cur_cfg[FD_OUT_0 + j] =
+						(u32)(fd->dma_para->attr_out_hw_pa[i][j]);
 			}
 		}
 
@@ -2552,7 +2529,6 @@ int aie_init(struct mtk_aie_dev *fd, struct user_init *user_init)
 	if (fd->attr_para == NULL)
 		goto kmalloc_fail;
 
-
 	fd->dma_para = kmalloc(sizeof(struct aie_fd_dma_para), GFP_KERNEL);
 	if (fd->dma_para == NULL)
 		goto kmalloc_fail;
@@ -2569,7 +2545,7 @@ int aie_init(struct mtk_aie_dev *fd, struct user_init *user_init)
 	fd->base_para->max_pyramid_width =  user_init->pyramid_width;
 	fd->base_para->max_pyramid_height = user_init->pyramid_height;
 
-	memset(&fd->st_info, 0, sizeof(fd->st_info));
+	memset(&fd->st_info, 0, sizeof(struct aie_static_info));
 	aie_init_table(fd, fd->base_para->max_pyramid_width,
 		       fd->base_para->max_pyramid_height);
 	aie_get_data_size(fd, user_init->max_img_width,
@@ -2674,7 +2650,7 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 		}
 	}
 
-	memset(&fd->reg_cfg, 0, sizeof(fd->reg_cfg));
+	memset(&fd->reg_cfg, 0, sizeof(struct aie_reg_cfg));
 
 	if (aie_cfg->pyramid_base_width == 0) {
 		fd->base_para->pyramid_width =
@@ -2744,11 +2720,9 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 
 	} else if (aie_cfg->sel_mode == 1) { /* ATTRMODE */
 		fd->reg_cfg.yuv2rgb_adr =
-			(u32)fd->base_para
-				->attr_yuv2rgb_cfg_pa[fd->attr_para->w_idx];
+			(u32)fd->base_para->attr_yuv2rgb_cfg_pa[fd->attr_para->w_idx];
 		fd->reg_cfg.fd_adr =
-			(u32)fd->base_para
-				->attr_fd_cfg_pa[fd->attr_para->w_idx];
+			(u32)fd->base_para->attr_fd_cfg_pa[fd->attr_para->w_idx];
 	} else {
 		dev_info(fd->dev, "AIE error, Mode: %d", aie_cfg->sel_mode);
 		return -EINVAL;
@@ -3113,7 +3087,7 @@ void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	unsigned short x0 = 0,x1 = 0,y0 = 0,y1 = 0;
 
 	aie_cfg->sel_mode = fd->base_para->sel_mode;
-	aie_cfg->input_rotate_degree = fd->base_para->rotate_degree;
+	aie_cfg->rotate_degree = fd->base_para->rotate_degree;
 	aie_cfg->src_img_addr = fd->base_para->src_img_addr;
 	aie_cfg->src_img_addr_uv = fd->base_para->src_img_addr_uv;
 	aie_cfg->src_img_width = fd->base_para->img_width;
@@ -3142,8 +3116,8 @@ void aie_get_fd_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 			y0 = aie_get_hi16(*(pto12 + 0));
 			x1 = aie_get_lo16(*(pto12 + 1));
 			y1 = aie_get_hi16(*(pto12 + 1));
-			if(x1 == 0 || y1 == 0 ) {
-				dev_dbg(fd->dev,"HW face i=%d j=%d M:%d %d %d %d\n",i,j,x0,x1,y0,y1);
+			if(x1 == 0 || y1 == 0) {
+				dev_info(fd->dev,"HW face i=%d j=%d M:%d %d %d %d\n",i,j,x0,x1,y0,y1);
 			}
 		}
 	}
@@ -3170,7 +3144,7 @@ void aie_get_attr_result(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	u32 *attr_age_result = NULL, *attr_isIndian_result = NULL;
 
 	aie_cfg->sel_mode = fd->attr_para->sel_mode[fd->attr_para->r_idx];
-	aie_cfg->input_rotate_degree =
+	aie_cfg->rotate_degree =
 		fd->attr_para->rotate_degree[fd->attr_para->r_idx];
 	aie_cfg->src_img_addr =
 		fd->attr_para->src_img_addr[fd->attr_para->r_idx];

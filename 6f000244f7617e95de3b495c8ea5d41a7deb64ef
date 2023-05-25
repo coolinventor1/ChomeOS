@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beab7914_79c81a80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-05-25T15:36:24Z",
+      "side": 1,
+      "message": "I\u0027d personally rather pick commit 7eabaa892d9c (\"drm/gem: Add evict() callback to drm_gem_object_funcs\") before this one to avoid the context conflict. That patch shouldn\u0027t hurt and seems like it has a reasonable chance of needing to get picked for some future backport anyway.",
+      "revId": "6f000244f7617e95de3b495c8ea5d41a7deb64ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

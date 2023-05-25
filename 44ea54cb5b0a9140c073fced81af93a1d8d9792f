@@ -16,6 +16,161 @@
       "message": "Hi pmalani, please help to review, thanks!",
       "revId": "44ea54cb5b0a9140c073fced81af93a1d8d9792f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5daf25c9_f9d31602",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-05-25T19:48:36Z",
+      "side": 1,
+      "message": "Thanks for uploading this. It is a great start, but I think a few things need altering.",
+      "revId": "44ea54cb5b0a9140c073fced81af93a1d8d9792f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd72abb6_daa7b97d",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-05-25T19:48:36Z",
+      "side": 1,
+      "message": "Can this be used to update any retimer other than anx? If not, then I would suggest naming it \"cros-ec-anx-update\", since it\u0027s really just an update driver",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "44ea54cb5b0a9140c073fced81af93a1d8d9792f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a984da7b_530621d2",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-05-25T19:48:36Z",
+      "side": 1,
+      "message": "We can\u0027t allow userspace to send raw i2c via EC.\n\nThis driver should be reworked,such that only the payload is send through, and then the driver itself creates and sends the EC command for the tunneled i2c.",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 1
+      },
+      "revId": "44ea54cb5b0a9140c073fced81af93a1d8d9792f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8db309a4_aec4d533",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-05-25T19:48:36Z",
+      "side": 1,
+      "message": "nit: Found",
+      "range": {
+        "startLine": 176,
+        "startChar": 15,
+        "endLine": 176,
+        "endChar": 23
+      },
+      "revId": "44ea54cb5b0a9140c073fced81af93a1d8d9792f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f870eb_9692cecf",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-05-25T19:48:36Z",
+      "side": 1,
+      "message": "Do you really need the name?",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "44ea54cb5b0a9140c073fced81af93a1d8d9792f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc8eb72d_956c2d9d",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-05-25T19:48:36Z",
+      "side": 1,
+      "message": "Can we make this an ACPI device?",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 0
+      },
+      "revId": "44ea54cb5b0a9140c073fced81af93a1d8d9792f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4552b57a_c3490902",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-05-25T19:48:36Z",
+      "side": 1,
+      "message": "Please describe these fields via comments.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "44ea54cb5b0a9140c073fced81af93a1d8d9792f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

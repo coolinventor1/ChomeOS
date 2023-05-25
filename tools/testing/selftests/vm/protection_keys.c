@@ -1106,7 +1106,7 @@ void test_kernel_write_of_access_disabled_region(int *ptr, u16 pkey)
 		 "having kernel read() to buffer\n", pkey);
 	pkey_access_deny(pkey);
 	ret = read(test_fd, ptr, 1);
-	dprintf1("read ret: %d\n", ret);
+	printf("read ret: %d (should be less than 0\n", ret);
 	pkey_assert(ret);
 }
 void test_kernel_write_of_write_disabled_region(int *ptr, u16 pkey)
@@ -1116,7 +1116,7 @@ void test_kernel_write_of_write_disabled_region(int *ptr, u16 pkey)
 
 	pkey_write_deny(pkey);
 	ret = read(test_fd, ptr, 100);
-	dprintf1("read ret: %d\n", ret);
+	printf("read ret: %d (should be less than 0\n", ret);
 	if (ret < 0 && (DEBUG_LEVEL > 0))
 		perror("verbose read result (OK for this to be bad)");
 	pkey_assert(ret);

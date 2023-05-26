@@ -89,6 +89,10 @@ void lruvec_init(struct lruvec *lruvec)
 	 */
 	list_del(&lruvec->lists[LRU_UNEVICTABLE]);
 
+#ifdef CONFIG_WSS
+	wss_init(&lruvec->__wss);
+#endif
+
 	lru_gen_init_lruvec(lruvec);
 }
 

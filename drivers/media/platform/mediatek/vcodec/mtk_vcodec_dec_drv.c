@@ -149,7 +149,7 @@ static int fops_vcodec_open(struct file *file)
 	if (!ctx)
 		return -ENOMEM;
 
-	ctx->is_svp_mode = true;
+	ctx->is_svp_mode = false;
 
 	mutex_lock(&dev->dev_mutex);
 	ctx->id = dev->id_counter++;
@@ -226,8 +226,8 @@ static int fops_vcodec_open(struct file *file)
 	list_add(&ctx->list, &dev->ctx_list);
 
 	mutex_unlock(&dev->dev_mutex);
-	mtk_v4l2_debug(0, "%s decoder [%d]", dev_name(&dev->plat_dev->dev),
-			ctx->id);
+	mtk_v4l2_err("%s decoder [%d] is_svp_mode:%d", dev_name(&dev->plat_dev->dev),
+			ctx->id, ctx->is_svp_mode);
 	return ret;
 
 	/* Deinit when failure occurred */

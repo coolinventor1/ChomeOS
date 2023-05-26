@@ -27,6 +27,7 @@
 int i915_gem_gtt_prepare_pages(struct drm_i915_gem_object *obj,
 			       struct sg_table *pages)
 {
+	int shrink_attempts = 0;
 	do {
 		if (dma_map_sg_attrs(obj->base.dev->dev,
 				     pages->sgl, pages->nents,
@@ -35,7 +36,10 @@ int i915_gem_gtt_prepare_pages(struct drm_i915_gem_object *obj,
 				     DMA_ATTR_NO_KERNEL_MAPPING |
 				     DMA_ATTR_NO_WARN))
 			return 0;
-
+		++ shrink_attempts;
+		dev_warn(to_i915(obj->base.dev)->drm.dev,
+			"i915_gem_gtt_prepare_pages shrinking try #%d\n", shrink_attempts);
+		
 		/*
 		 * If the DMA remap fails, one cause can be that we have
 		 * too many objects pinned in a small remapping table,
@@ -48,6 +52,10 @@ int i915_gem_gtt_prepare_pages(struct drm_i915_gem_object *obj,
 				 obj->base.size >> PAGE_SHIFT, NULL,
 				 I915_SHRINK_BOUND |
 				 I915_SHRINK_UNBOUND));
+
+	dev_warn(to_i915(obj->base.dev)->drm.dev,
+		"i915_gem_gtt_prepare_pages tried %d times to shrink, but remap still failed\n",
+		shrink_attempts);
 
 	return -ENOSPC;
 }

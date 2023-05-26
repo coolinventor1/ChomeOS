@@ -99,6 +99,10 @@ rebuild_st:
 				goto err_sg;
 			}
 
+			dev_warn(i915->drm.dev,
+					"shmem_read_mapping_page_gfp failed for page %lu/%lu, trying shrinking\n",
+					i+1, page_count);
+
 			i915_gem_shrink(NULL, i915, 2 * page_count, NULL, *s++);
 
 			/*
@@ -165,6 +169,9 @@ rebuild_st:
 		 * for PAGE_SIZE chunks instead may be helpful.
 		 */
 		if (max_segment > PAGE_SIZE) {
+			dev_warn(i915->drm.dev,
+					"DMA remapping whole chunk (%lu pages) failed, trying one by one\n",
+					page_count);
 			for_each_sgt_page(page, sgt_iter, st)
 				put_page(page);
 			sg_free_table(st);

@@ -1198,6 +1198,13 @@ config LRU_GEN_STATS
 	  This option has a per-memcg and per-node memory overhead.
 # }
 
+config WSS
+	bool "Working set reporting"
+	depends on LRU_GEN
+	help
+	  This option enables working set reporting, separate backends
+	  WIP. Currently only supports MGLRU.
+
 config LOW_MEM_NOTIFY
 	bool "Create device that lets processes detect low-memory conditions"
 	default n

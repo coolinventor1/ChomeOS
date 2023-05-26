@@ -4202,7 +4202,6 @@ static void isp_tx_frame_worker(struct work_struct *work)
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_device *cam;
 	struct mtk_cam_working_buf_entry *buf_entry;
-	struct mtkcam_ipi_meta_output *meta_1_out;
 	struct mtk_cam_buffer *meta1_buf;
 	struct mtk_cam_resource *res_user;
 	struct mtk_cam_req_raw_pipe_data *s_raw_pipe_data;
@@ -4283,20 +4282,7 @@ static void isp_tx_frame_worker(struct work_struct *work)
 
 	/* Prepare MTKCAM_IPI_RAW_META_STATS_1 params */
 	meta1_buf = mtk_cam_s_data_get_vbuf(req_stream_data, MTK_RAW_META_OUT_1);
-	if (req_stream_data->flags & MTK_CAM_REQ_S_DATA_FLAG_META1_INDEPENDENT &&
-	    meta1_buf) {
-		/* replace the video buffer with ccd buffer*/
-		frame_param = &req_stream_data->frame_params;
-		meta_1_out =
-			&frame_param->meta_outputs[MTK_RAW_META_OUT_1 - MTK_RAW_META_OUT_BEGIN];
-		meta_1_out->buf.fd = buf_entry->meta_buffer.fd;
-		meta_1_out->buf.size = buf_entry->meta_buffer.size;
-		meta_1_out->buf.iova = buf_entry->meta_buffer.iova;
-		meta_1_out->uid.id = MTKCAM_IPI_RAW_META_STATS_1;
-		mtk_cam_set_meta_stats_info(MTKCAM_IPI_RAW_META_STATS_1,
-					    buf_entry->meta_buffer.va,
-					    NULL);
-	}
+
 	/* Prepare rp message */
 	frame_info->cur_msgbuf_offset =
 		buf_entry->msg_buffer.va -

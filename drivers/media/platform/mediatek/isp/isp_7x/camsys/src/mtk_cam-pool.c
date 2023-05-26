@@ -121,33 +121,6 @@ int mtk_cam_working_buf_pool_init(struct mtk_cam_ctx *ctx, struct device *dev)
 		buf->msg_buffer.size = msg_buf_size;
 		buf->s_data = NULL;
 
-		/* meta buffer */
-		buf->meta_buffer.size =
-			mtk_cam_get_meta_size(MTKCAM_IPI_RAW_META_STATS_1);
-		ptr = dma_alloc_coherent(cam->smem_dev, buf->meta_buffer.size,
-					 &addr, GFP_KERNEL);
-		if (!ptr)
-			return -ENOMEM;
-		buf->meta_buffer.scp_addr = addr;
-		buf->meta_buffer.va = ptr;
-		addr = dma_map_resource(dev, addr, buf->meta_buffer.size,
-					DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
-		if (dma_mapping_error(dev, addr)) {
-			dev_err(dev, "failed to map scp iova\n");
-			ret = -ENOMEM;
-			dma_free_coherent(cam->smem_dev, buf->meta_buffer.size,
-					  buf->meta_buffer.va,
-					  buf->meta_buffer.scp_addr);
-			buf->meta_buffer.scp_addr = 0;
-			goto fail_free_mem;
-		}
-		buf->meta_buffer.iova = addr;
-
-		dev_dbg(dev,
-			"%s:meta_buf[%d]:va(%pK),iova(%llx),scp_addr(%llx),size(%d)\n",
-			__func__, i, buf->meta_buffer.va, buf->meta_buffer.iova,
-			buf->meta_buffer.scp_addr, buf->meta_buffer.size);
-
 		list_add_tail(&buf->list_entry, &ctx->buf_pool.cam_freelist.list);
 		ctx->buf_pool.cam_freelist.cnt++;
 	}

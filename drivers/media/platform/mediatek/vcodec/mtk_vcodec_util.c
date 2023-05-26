@@ -139,17 +139,17 @@ int mtk_vcodec_mem_alloc(struct mtk_vcodec_ctx *data,
 	struct mtk_vcodec_ctx *ctx = (struct mtk_vcodec_ctx *)data;
 	int ret;
 
-	if (!ctx->is_svp_mode)
+	if (ctx->is_svp_mode)
 		ret = mtk_vcodec_mem_alloc_sec(ctx, mem);
 	else
 		ret = mtk_vcodec_mem_alloc_nor(ctx, mem);
 	if (ret)
 		return ret;
 
-	mtk_v4l2_err("[%d]  - va      = %p", ctx->id, mem->va);
-	mtk_v4l2_err("[%d]  - dma     = 0x%lx", ctx->id,
+	mtk_v4l2_debug(3, "[%d]  - va      = %p", ctx->id, mem->va);
+	mtk_v4l2_debug(3, "[%d]  - dma     = 0x%lx", ctx->id,
 		       (unsigned long)mem->dma_addr);
-	mtk_v4l2_err("[%d]    size = 0x%lx", ctx->id, mem->size);
+	mtk_v4l2_debug(3, "[%d]    size = 0x%lx", ctx->id, mem->size);
 
 	return 0;
 }
@@ -167,12 +167,12 @@ void mtk_vcodec_mem_free(struct mtk_vcodec_ctx *data,
 		return;
 	}
 
-	mtk_v4l2_err("[%d]  - va      = %p", ctx->id, mem->va);
-	mtk_v4l2_err("[%d]  - dma     = 0x%lx", ctx->id,
+	mtk_v4l2_debug(3, "[%d]  - va      = %p", ctx->id, mem->va);
+	mtk_v4l2_debug(3, "[%d]  - dma     = 0x%lx", ctx->id,
 		       (unsigned long)mem->dma_addr);
-	mtk_v4l2_err("[%d]    size = 0x%lx", ctx->id, mem->size);
+	mtk_v4l2_debug(3, "[%d]    size = 0x%lx", ctx->id, mem->size);
 
-	if (!ctx->is_svp_mode)
+	if (ctx->is_svp_mode)
 		mtk_vcodec_mem_free_sec(mem);
 	else
 		mtk_vcodec_mem_free_nor(ctx, mem);

@@ -1404,12 +1404,24 @@ void test_enforce_api(void)
 	test_exit_munmap_disable_all();
 }
 
+int cpu_supports_cet_shadow_stack() {
+    uint32_t eax = 0, ebx = 0, ecx = 0, edx = 0;
+    __cpuid_count(7, 0, eax, ebx, ecx, edx);
+    return (ecx & (1 << 7)) != 0;
+}
+
+int cpu_supports_cet_ibt() {
+    uint32_t eax = 0, ebx = 0, ecx = 0, edx = 0;
+    __cpuid_count(7, 0, eax, ebx, ecx, edx);
+    return (edx & (1 << 20)) != 0;
+}
+
 int main(void)
 {
 	int pkeys_supported = is_pkeys_supported();
 
 	printf("pid: %d\n", getpid());
-	printf("has pkeys: %d\n", pkeys_supported);
+	printf("PKU:%d, cet_shadow:%d, cet:%d\n", pkeys_supported, cpu_supports_cet_shadow_stack(), cpu_supports_cet_ibt());
 	if (!pkeys_supported) {
 		printf("PKEY not supported, skip the test.\n");
 		exit(0);

@@ -1,3 +1,4 @@
 # SPDX-License-Identifier: GPL-2.0-only
 
 obj-y	+= ivpu/
+obj-y	+= mtk-apu/

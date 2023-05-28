@@ -856,6 +856,13 @@ long drm_ioctl(struct file *filp,
 		out_size = 0;
 	ksize = max(max(in_size, out_size), drv_size);
 
+if (strncmp(dev_name(dev->dev), "soc:apusys@19001000", strlen("soc:apusys@19001000")) == 0) {
+	pr_info("[Eric][%s][%d] ioctl->cmd = 0x%x\n", __func__, __LINE__, ioctl->cmd);
+	pr_info("[Eric][%s][%d] cmd = 0x%x\n", __func__, __LINE__, cmd);
+	pr_info("[Eric][%s][%d] drv_size = %u, out_size = %u, in_size = %u, ksize = %u\n", __func__, __LINE__,
+		drv_size, out_size, in_size, ksize);
+}
+
 	DRM_DEBUG("comm=\"%s\" pid=%d, dev=0x%lx, auth=%d, %s\n",
 		  current->comm, task_pid_nr(current),
 		  (long)old_encode_dev(file_priv->minor->kdev->devt),

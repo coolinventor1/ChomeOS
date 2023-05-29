@@ -2556,6 +2556,7 @@
 			apu_mdw {
 				compatible = "mediatek,apu-mdw-rpmsg";
 				mediatek,rpmsg-name = "apu-mdw-rpmsg";
+				iommus = <&iommu_apu0 M4U_PORT_L0_APU_CODE>;
 			};
 
 			apu_reviser {

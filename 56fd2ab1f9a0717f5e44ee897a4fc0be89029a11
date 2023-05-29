@@ -16,6 +16,24 @@
       "message": "CQ+2 after release TPM approved?",
       "revId": "56fd2ab1f9a0717f5e44ee897a4fc0be89029a11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "880774d0_a896049b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-05-29T04:47:11Z",
+      "side": 1,
+      "message": "Ah, I totally forgot about the approvals... Thanks for the reminding!",
+      "parentUuid": "7564a60b_0b5dbba0",
+      "revId": "56fd2ab1f9a0717f5e44ee897a4fc0be89029a11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1243,10 +1243,12 @@ static bool validate_xsaves_xrstors(u64 mask)
 void xsaves(struct xregs_state *xstate, u64 mask)
 {
 	int err;
+	bool debug = (current->thread.debug != 0);
 
 	if (!validate_xsaves_xrstors(mask))
 		return;
 
+	if (debug) printk(KERN_DEBUG "XSAVE buf:%px pkru=%x pid=%d", xstate, read_pkru(), task_pid_nr(current));	
 	XSTATE_OP(XSAVES, xstate, (u32)mask, (u32)(mask >> 32), err);
 	WARN_ON_ONCE(err);
 }
@@ -1268,10 +1270,12 @@ void xsaves(struct xregs_state *xstate, u64 mask)
 void xrstors(struct xregs_state *xstate, u64 mask)
 {
 	int err;
+	bool debug = (current->thread.debug != 0);
 
 	if (!validate_xsaves_xrstors(mask))
 		return;
 
+	if (debug) printk(KERN_DEBUG "XRST buf:%px pkru=%x pid=%d", xstate, read_pkru(), task_pid_nr(current));	
 	XSTATE_OP(XRSTORS, xstate, (u32)mask, (u32)(mask >> 32), err);
 	WARN_ON_ONCE(err);
 }

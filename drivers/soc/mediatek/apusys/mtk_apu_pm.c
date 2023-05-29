@@ -112,12 +112,14 @@ out:
 static void mtk_apu_update_temperature_work(struct work_struct *work)
 {
 	struct apusys *apusys = container_of(work, struct apusys, thermal_work);
+
 	apu_temperature_remote_sync(apusys);
 }
 
 static void mtk_apu_thermal_timer_func(struct timer_list *t)
 {
 	struct apusys *apusys = container_of(t, struct apusys, thermal_timer);
+
 	schedule_work(&apusys->thermal_work);
 	mod_timer(t, jiffies + msecs_to_jiffies(TEMP_UPDATE_TIME));
 }
@@ -202,7 +204,7 @@ err_regulator:
 		tmp = regulator_disable(apusys->vsram_supply);
 		if (tmp)
 			dev_err(apusys->dev, "disable vsram_supply fail: %d\n",
-			tmp);
+				tmp);
 	}
 
 	return ret;
@@ -217,7 +219,6 @@ static int mtk_apu_top_power_off(struct generic_pm_domain *genpd)
 
 	if (MTK_APU_PD_CAPS(pd, MTK_APU_PD_THERMAL_TIMER)) {
 		del_timer_sync(&apusys->thermal_timer);
-	}
 
 	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL,
 		      MTK_APUSYS_KERNEL_OP_APUSYS_PWR_TOP_OFF,
@@ -314,7 +315,7 @@ static void apu_remove_one_domain(struct mtk_apu_domain *pd)
 	int ret;
 
 	/*
-	 * We're in the error cleanup already, so we only complain,
+	 * We're already in the error cleanup, so we only complain,
 	 * but won't emit another error on top of the original one.
 	 */
 	ret = pm_genpd_remove(&pd->genpd);
@@ -382,8 +383,8 @@ static int mtk_apu_pm_probe(struct platform_device *pdev)
 	}
 
 	/* apusys mbox */
-	apusys->mbox = syscon_regmap_lookup_by_phandle_optional(
-						np, "mediatek,apu-mbox");
+	apusys->mbox = syscon_regmap_lookup_by_phandle_optional(np,
+								"mediatek,apu-mbox");
 	if (IS_ERR(apusys->mbox))
 		dev_dbg(dev, "No optional phandle mediatek apu-mbox\n");
 

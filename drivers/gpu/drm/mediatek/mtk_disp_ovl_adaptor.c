@@ -141,11 +141,17 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 	unsigned int l_w = 0;
 	unsigned int r_w = 0;
 
-	dev_dbg(dev, "%s+ idx:%d, enable:%d, fmt:0x%x\n", __func__, idx,
-		pending->enable, pending->format);
-	dev_dbg(dev, "addr 0x%pad, fb w:%d, {%d,%d,%d,%d}\n",
-		&pending->addr, (pending->pitch / fmt_info->cpp[0]),
-		pending->x, pending->y, pending->width, pending->height);
+	static union format {
+		unsigned int raw;
+		char str[5];
+	} format;
+
+	format.raw = pending->format;
+
+	dev_dbg(dev, "L%d: %d: 0x%pad: %ux%u(%u,%u)%s pitch=%u\n",
+		idx, pending->enable, &pending->addr,
+		pending->width, pending->height, pending->x, pending->y,
+		format.str, pending->pitch);
 
 	ethdr = ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0];
 	merge = ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_MERGE0 + idx];

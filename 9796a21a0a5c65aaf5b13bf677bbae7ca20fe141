@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86988e86_be6b334c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-05-29T07:21:32Z",
+      "side": 1,
+      "message": "Hi Prashant Malani, add ACPI feature, but I\u0027m not sure the code is OK or not. The following is ACPI sample (device name is \"GOOG0015\"):\n\nDevice (ANXRETIMER)\n{\n\tName (_ADR, 1)\n\tName (_HID, \"GOOG0015\")\n\tName (_CID, \"GOOG0015\")\n\t\t\n\tName (_DSD, Package ()\n\t{\n\t\tToUUID(\"daffd814-6eba-4d8c-8a91-bc9bbf4aa301\"),\n\t\tPackage (0x02)\n\t\t{\n\t\t\tPackage (0x03)\n\t\t\t{\n\t\t\t\tPackage (0x02) { \"port-number\", 1 },\n\t\t\t\tPackage (0x02) { \"retimer-names\", \"anx7415\" },\n\t\t\t\tPackage (0x02) { \"retimer-slave-addr\", 0x40 },\n\t\t\t}\n\t\t\tPackage (0x03)\n\t\t\t{\n\t\t\t\tPackage (0x02) { \"port-number\", 0 },\n\t\t\t\tPackage (0x02) { \"retimer-names\", \"anx7415\" },\n\t\t\t\tPackage (0x02) { \"retimer-slave-addr\", 0x40 },\n\t\t\t}\n\t\t}\n\t})\n}\n\n\ndts sample as:\n\ncros_ec_retimer {\n\tusb_retimer_c0: connector@0 {\n\t\tcompatible \u003d \"google,cros-ec-retimer\";\n\t\treg \u003d \u003c0x0\u003e;\n\t\tretimer-names \u003d \"anx7415\";\n\t\tretimer-slave-addr \u003d \u003c0x40\u003e;\n\t};\n\t\n\tusb_retimer_c1: connector@1 {\n\t\tcompatible \u003d \"google,cros-ec-retimer\";\n\t\treg \u003d \u003c0x1\u003e;\n\t\tretimer-names \u003d \"anx7415\";\n\t\tretimer-slave-addr \u003d \u003c0x40\u003e;\n\t};\n};",
+      "revId": "9796a21a0a5c65aaf5b13bf677bbae7ca20fe141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

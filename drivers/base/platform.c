@@ -85,6 +85,7 @@ EXPORT_SYMBOL_GPL(platform_get_resource);
  *				    device
  *
  * @pdev: platform device to use both for memory resource lookup as well as
+<<<<<<< HEAD   (9ac7f4 FROMLIST: media: mtk-vpu: Ensure alignment of 8 for DTCM buf)
  *        resource management
  * @index: resource index
  */
@@ -99,6 +100,20 @@ void __iomem *devm_platform_ioremap_resource(struct platform_device *pdev,
 }
 EXPORT_SYMBOL_GPL(devm_platform_ioremap_resource);
 #endif /* CONFIG_HAS_IOMEM */
+=======
+ *        resource managemend
+ * @index: resource index
+ */
+void __iomem *devm_platform_ioremap_resource(struct platform_device *pdev,
+					     unsigned int index)
+{
+	struct resource *res;
+
+	res = platform_get_resource(pdev, IORESOURCE_MEM, index);
+	return devm_ioremap_resource(&pdev->dev, res);
+}
+EXPORT_SYMBOL_GPL(devm_platform_ioremap_resource);
+>>>>>>> BRANCH (ca80c4 Linux 4.19.284-rc1)
 
 /**
  * platform_get_irq - get an IRQ for a device

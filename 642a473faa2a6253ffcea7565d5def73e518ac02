@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613e41f7_b0fe8a2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2023-05-30T04:41:10Z",
+      "side": 1,
+      "message": "Is this a temporary/WIP patch?",
+      "revId": "642a473faa2a6253ffcea7565d5def73e518ac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

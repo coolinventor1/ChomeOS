@@ -18,6 +18,7 @@
 #include "mcu.h"
 
 #define to_rssi(field, rxv)		((FIELD_GET(field, rxv) - 220) / 2)
+<<<<<<< HEAD   (9f47b0 CHROMIUM: config: Disable CONFIG_HP_WMI for all platforms ex)
 
 static const struct mt7615_dfs_radar_spec etsi_radar_specs = {
 	.pulse_th = { 40, -10, -80, 800, 3360, 128, 5200 },
@@ -83,6 +84,8 @@ mt7615_mac_get_cipher(int cipher)
 		return MT_CIPHER_NONE;
 	}
 }
+=======
+>>>>>>> BRANCH (51d0ac Linux 5.4.244)
 
 static struct mt76_wcid *mt7615_rx_get_wcid(struct mt7615_dev *dev,
 					    u8 idx, bool unicast)

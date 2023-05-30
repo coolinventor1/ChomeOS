@@ -84,7 +84,11 @@ int detect_extended_topology_early(struct cpuinfo_x86 *c)
 	 * initial apic id, which also represents 32-bit extended x2apic id.
 	 */
 	c->initial_apicid = edx;
+<<<<<<< HEAD   (42fffc BACKPORT: drivers: Restore alignment and newline in Makefile)
 	smp_num_siblings = LEVEL_MAX_SIBLINGS(eax);
+=======
+	smp_num_siblings = max_t(int, smp_num_siblings, LEVEL_MAX_SIBLINGS(ebx));
+>>>>>>> BRANCH (8482df Linux 6.1.31-rc1)
 #endif
 	return 0;
 }
@@ -114,7 +118,12 @@ int detect_extended_topology(struct cpuinfo_x86 *c)
 	 */
 	cpuid_count(leaf, SMT_LEVEL, &eax, &ebx, &ecx, &edx);
 	c->initial_apicid = edx;
+<<<<<<< HEAD   (42fffc BACKPORT: drivers: Restore alignment and newline in Makefile)
 	core_level_siblings = smp_num_siblings = LEVEL_MAX_SIBLINGS(eax);
+=======
+	core_level_siblings = LEVEL_MAX_SIBLINGS(ebx);
+	smp_num_siblings = max_t(int, smp_num_siblings, LEVEL_MAX_SIBLINGS(ebx));
+>>>>>>> BRANCH (8482df Linux 6.1.31-rc1)
 	core_plus_mask_width = ht_mask_width = BITS_SHIFT_NEXT_LEVEL(eax);
 	die_level_siblings = LEVEL_MAX_SIBLINGS(eax);
 	pkg_mask_width = die_plus_mask_width = BITS_SHIFT_NEXT_LEVEL(eax);

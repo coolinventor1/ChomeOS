@@ -419,6 +419,8 @@ int tpm_pm_suspend(struct device *dev)
 	if (!rc)
 		chip->is_suspended = true;
 suspended:
+	chip->flags |= TPM_CHIP_FLAG_SUSPENDED;
+
 	if (rc)
 		dev_err(dev, "Ignoring error %d while suspending\n", rc);
 	return 0;
@@ -436,7 +438,18 @@ int tpm_pm_resume(struct device *dev)
 	if (chip == NULL)
 		return -ENODEV;
 
+<<<<<<< HEAD   (42fffc BACKPORT: drivers: Restore alignment and newline in Makefile)
 	chip->is_suspended = false;
+=======
+	chip->flags &= ~TPM_CHIP_FLAG_SUSPENDED;
+
+	/*
+	 * Guarantee that SUSPENDED is written last, so that hwrng does not
+	 * activate before the chip has been fully resumed.
+	 */
+	wmb();
+
+>>>>>>> BRANCH (8482df Linux 6.1.31-rc1)
 	return 0;
 }
 EXPORT_SYMBOL_GPL(tpm_pm_resume);

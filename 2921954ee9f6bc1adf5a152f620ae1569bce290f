@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56ab4eec_bf75f49a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 80
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-05-30T05:18:45Z",
+      "side": 1,
+      "message": "Add CL:4574065 to remove unused pins.\nAdd CL:4517040 to add per frame lp mode.",
+      "revId": "2921954ee9f6bc1adf5a152f620ae1569bce290f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a47f3f84_a56d3a0d",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-05-30T15:33:51Z",
+      "side": 1,
+      "message": "Actually the new patch essentially serves the same or a similar purpose, making the is_suspended flag redundant. We should clean this up after the merge. I\u0027ll file a bug.",
+      "revId": "e21e6029614e8e415ff1fc632a2997fad882b150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

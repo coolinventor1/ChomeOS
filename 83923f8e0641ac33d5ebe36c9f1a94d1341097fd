@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "214c3e6d_d2661a14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-05-30T18:21:22Z",
+      "side": 1,
+      "message": "Are the test results stored anywhere, or is this still in flight?\n\nPS not sure if this will help with test verification, but we currently have 3 boot perf measurements in-flight with the ODM for Gladios, Anahera and Taeko, which all use the device in question. b/278750293 b/232195938 b/280809848",
+      "revId": "83923f8e0641ac33d5ebe36c9f1a94d1341097fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b569dad_81dcf9e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-05-30T18:21:22Z",
+      "side": 1,
+      "message": "Line 27 says \"Run PLT\" (power_LoadTest) but this is a different test?",
+      "revId": "83923f8e0641ac33d5ebe36c9f1a94d1341097fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

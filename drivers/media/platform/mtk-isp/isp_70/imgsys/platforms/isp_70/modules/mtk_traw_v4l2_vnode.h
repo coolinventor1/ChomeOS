@@ -307,6 +307,13 @@ static const struct mtk_imgsys_dev_format traw_imgi_fmts[] = {
 		.num_planes	= 2,
 		.num_cplanes = 1,
 	},
+	{
+		.format	= V4L2_PIX_FMT_GREY,
+		.depth		= { 8 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.num_cplanes = 1,
+	},
 	{	// Must have for SMVR/Multis-cale for every video_device nodes
 		.format = V4L2_META_FMT_MTISP_DESC,
 		.num_planes = 1,
@@ -332,7 +339,14 @@ static const struct mtk_imgsys_dev_format traw_imgi_fmts[] = {
 		.num_planes = 1,
 		.buffer_size = sizeof(struct header_desc_norm),
 	},
-
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.num_planes = 2,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_12P,
+		.num_planes = 1,
+	},
 };
 
 static const struct mtk_imgsys_dev_format traw_metai_fmts[] = {
@@ -394,6 +408,21 @@ static const struct mtk_imgsys_dev_format traw_yuvo_fmts[] = {
 		.num_planes = 1,
 		.num_cplanes = 2,
 		.pass_1_align = 4,
+	},
+	{
+		.format	= V4L2_PIX_FMT_GREY,
+		.depth		= { 8 },
+		.row_depth	= { 8 },
+		.num_planes	= 1,
+		.num_cplanes = 1,
+	},
+	{
+		.format = V4L2_PIX_FMT_YUV_2P012P,
+		.num_planes = 2,
+	},
+	{
+		.format = V4L2_PIX_FMT_MTISP_NV12_12P,
+		.num_planes = 1,
 	},
 	{	// Must have for SMVR/Multis-cale for every video_device nodes
 		.format = V4L2_META_FMT_MTISP_DESC,
@@ -481,6 +510,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Imgi image source",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_METAI_OUT,
@@ -499,6 +529,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "METAI image source",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_PDC_OUT,
@@ -517,6 +548,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "PDC image source",
+		.supports_ctrls = true,
 	},
 	/* Output Video Node */
 	{
@@ -536,6 +568,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "YUVO output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TYUV2O_CAPTURE,
@@ -554,6 +587,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "YUV2O output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TYUV3O_CAPTURE,
@@ -572,6 +606,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "YUV3O output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TYUV4O_CAPTURE,
@@ -590,6 +625,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "YUV4O output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TYUV5O_CAPTURE,
@@ -608,6 +644,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "YUV5O output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_FEO_CAPTURE,
@@ -626,6 +663,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "FEO output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_TIMGO_CAPTURE,
@@ -644,6 +682,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "TIMGO output",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_IMGSTATO_CAPTURE,
@@ -662,6 +701,7 @@ static const struct mtk_imgsys_video_device_desc traw_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "IMGSTATO output",
+		.supports_ctrls = true,
 	},
 };
 

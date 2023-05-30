@@ -36,11 +36,11 @@
 #define MTK_IMGSYS_PIPE_ID_TOTAL_NUM			1
 
 #define MTK_DIP_OUTPUT_MIN_WIDTH		2U
-#define MTK_DIP_OUTPUT_MIN_HEIGHT		2U
+#define MTK_DIP_OUTPUT_MIN_HEIGHT		1U
 #define MTK_DIP_OUTPUT_MAX_WIDTH		5376U
 #define MTK_DIP_OUTPUT_MAX_HEIGHT		4032U
 #define MTK_DIP_CAPTURE_MIN_WIDTH		2U
-#define MTK_DIP_CAPTURE_MIN_HEIGHT		2U
+#define MTK_DIP_CAPTURE_MIN_HEIGHT		1U
 #define MTK_DIP_CAPTURE_MAX_WIDTH		5376U
 #define MTK_DIP_CAPTURE_MAX_HEIGHT		4032U
 
@@ -127,6 +127,7 @@ struct mtk_imgsys_dev_buffer {
 	__u32 rotation;
 	__u32 hflip;
 	__u32 vflip;
+	__u32 resize_ratio;
 	__u32 dataofst;
 	struct list_head list;
 
@@ -184,6 +185,9 @@ struct mtk_imgsys_video_device {
 	struct v4l2_rect crop;
 	struct v4l2_rect compose;
 	int rotation;
+	bool vflip;
+	bool hflip;
+	int resize_ratio;
 	/* protect the in-device buffer list */
 	spinlock_t buf_list_lock;
 };
@@ -664,6 +668,8 @@ void mtk_imgsys_put_dma_buf(struct dma_buf *dma_buf,
 				struct sg_table *sgt);
 void mtk_imgsys_mod_get(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_mod_put(struct mtk_imgsys_dev *imgsys_dev);
+
+void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf);
 
 /***************************************************************************/
 void flush_fd_kva_list(struct mtk_imgsys_dev *imgsys_dev);

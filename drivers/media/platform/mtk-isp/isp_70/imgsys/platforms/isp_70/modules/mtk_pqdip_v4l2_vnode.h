@@ -146,7 +146,7 @@ static const struct mtk_imgsys_dev_format pqdip_wroto_fmts[] = {
 		.format = V4L2_PIX_FMT_NV12,
 		.depth = { 12 },
 		.row_depth = { 8 },
-		.num_planes = 1,
+		.num_planes = 2,
 		.num_cplanes = 2,
 		.pass_1_align = 4,
 	},
@@ -231,6 +231,7 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Imgi image source",
+		.supports_ctrls = true,
 	},
 	/* Output Video Node */
 	{
@@ -250,6 +251,7 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Output quality enhanced image",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_WROT_B_CAPTURE,
@@ -268,6 +270,7 @@ static const struct mtk_imgsys_video_device_desc pqdip_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "Output quality enhanced image",
+		.supports_ctrls = true,
 	},
 };
 

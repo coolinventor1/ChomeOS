@@ -119,6 +119,14 @@ static int mtk_imgsys_video_device_s_ctrl(struct v4l2_ctrl *ctrl);
 static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 				  struct v4l2_buffer *buf);
 
+
+static int mtk_imgsys_g_selection(struct file *file, void *priv,
+				  struct v4l2_selection *s);
+
+
+static int mtk_imgsys_s_selection(struct file *file, void *priv,
+				  struct v4l2_selection *s);
+
 #ifdef BATCH_MODE_V3
 long mtk_imgsys_vidioc_default(struct file *file, void *fh,
 			bool valid_prio, unsigned int cmd, void *arg);
@@ -263,6 +271,9 @@ static const struct v4l2_ioctl_ops mtk_imgsys_v4l2_video_cap_ioctl_ops = {
 	.vidioc_g_fmt_vid_cap_mplane = mtk_imgsys_videoc_g_fmt,
 	.vidioc_s_fmt_vid_cap_mplane = mtk_imgsys_videoc_s_fmt,
 	.vidioc_try_fmt_vid_cap_mplane = mtk_imgsys_videoc_try_fmt,
+
+	.vidioc_g_selection = mtk_imgsys_g_selection,
+	.vidioc_s_selection = mtk_imgsys_s_selection,
 
 	.vidioc_reqbufs = vb2_ioctl_reqbufs,
 	.vidioc_create_bufs = vb2_ioctl_create_bufs,

@@ -370,6 +370,11 @@ static int mtk_imgsys_vb2_video_buf_prepare(struct vb2_buffer *vb)
 			return -EINVAL;
 		}
 	}
+	dev_info(dev,
+		"%s:%s:%s: bytesused(%d) must be %d\n",
+		__func__, pipe->desc->name, node->desc->name,
+		vb->planes[0].bytesused,
+		fmt->fmt.meta.buffersize);
 
 	return 0;
 }
@@ -498,16 +503,6 @@ static void mtk_imgsys_vb2_buf_queue(struct vb2_buffer *vb)
 	int buf_count;
 
 	dev_buf->dev_fmt = node->dev_q.dev_fmt;
-	//support std mode dynamic change buf info & fmt
-	//get default node info to devbuf for desc mode(+)
-	if (is_desc_fmt(dev_buf->dev_fmt)) {
-		dev_buf->fmt = node->vdev_fmt;
-		dev_buf->dma_port = node->desc->dma_port;
-		dev_buf->rotation = node->rotation;
-		dev_buf->crop.c = node->crop;
-		dev_buf->compose = node->compose;
-	}
-	//get qbuf dynamic info to devbuf for desc mode(-)
 #ifdef BUF_QUEUE_LOG
 	dev_dbg(pipe->imgsys_dev->dev,
 			"[%s] portid(%d), rotat(%d), hflip(%d), vflip(%d)\n",
@@ -567,11 +562,11 @@ static int mtk_imgsys_vb2_meta_queue_setup(struct vb2_queue *vq,
 	}
 
 	/* vq->dma_attrs |= DMA_ATTR_NON_CONSISTENT; */
-		size = fmt->fmt.meta.buffersize;
-		*num_buffers = clamp_val(*num_buffers, 1, VB2_MAX_FRAME);
-		sizes[0] = size;
+	size = fmt->fmt.meta.buffersize;
+	*num_buffers = clamp_val(*num_buffers, 1, VB2_MAX_FRAME);
+	sizes[0] = size;
 
-	dev_dbg(pipe->imgsys_dev->dev,
+	dev_info(pipe->imgsys_dev->dev,
 		"%s:%s:%s: n_p(%d), n_b(%d), s[%d](%u)\n",
 		__func__, pipe->desc->name, node->desc->name,
 		*num_planes, *num_buffers, 0, sizes[0]);
@@ -587,23 +582,11 @@ static int mtk_imgsys_vb2_video_queue_setup(struct vb2_queue *vq,
 	struct mtk_imgsys_pipe *pipe = vb2_get_drv_priv(vq);
 	struct mtk_imgsys_video_device *node = mtk_imgsys_vbq_to_node(vq);
 	const struct v4l2_format *fmt = &node->vdev_fmt;
-	unsigned int size;
 	int i;
 
-	if (!*num_planes) {
-		*num_planes = 1;
-		sizes[0] = fmt->fmt.pix_mp.plane_fmt[0].sizeimage;
-	}
+	*num_planes = fmt->fmt.pix_mp.num_planes;
 
 	for (i = 0; i < *num_planes; i++) {
-		if (sizes[i] < fmt->fmt.pix_mp.plane_fmt[i].sizeimage) {
-			size = fmt->fmt.pix_mp.plane_fmt[i].sizeimage;
-			dev_dbg(pipe->imgsys_dev->dev,
-				"%s:%s:%s: invalid buf: %u < %u\n",
-				__func__, pipe->desc->name,
-				node->desc->name, sizes[0], size);
-				return -EINVAL;
-		}
 		sizes[i] = fmt->fmt.pix_mp.plane_fmt[i].sizeimage;
 		*num_buffers = clamp_val(*num_buffers, 1,
 					 VB2_MAX_FRAME);
@@ -659,7 +642,7 @@ static int mtk_imgsys_vb2_start_streaming(struct vb2_queue *vq,
 	}
 
 	pipe->nodes_streaming++;
-	if (pipe->nodes_streaming == pipe->nodes_enabled) {
+	if (pipe->nodes_streaming == 5) {
 		/* Start streaming of the whole pipeline */
 		ret = v4l2_subdev_call(&pipe->subdev, video, s_stream, 1);
 		if (ret < 0) {
@@ -801,14 +784,11 @@ static int mtk_imgsys_videoc_s_fmt(struct file *file, void *fh,
 	struct mtk_imgsys_pipe *pipe = video_drvdata(file);
 	const struct mtk_imgsys_dev_format *dev_fmt;
 
-	if (pipe->streaming || vb2_is_busy(&node->dev_q.vbq))
-		return -EBUSY;
-
 	dev_fmt = mtk_imgsys_pipe_find_fmt(pipe, node,
 					f->fmt.pix_mp.pixelformat);
 	if (!dev_fmt) {
 		dev_fmt = &node->desc->fmts[node->desc->default_fmt_idx];
-		dev_dbg(pipe->imgsys_dev->dev,
+		dev_info(pipe->imgsys_dev->dev,
 			"%s:%s:%s: dev_fmt(%d) not found, use default(%d)\n",
 			__func__, pipe->desc->name, node->desc->name,
 			f->fmt.pix_mp.pixelformat, dev_fmt->format);
@@ -821,10 +801,14 @@ static int mtk_imgsys_videoc_s_fmt(struct file *file, void *fh,
 
 	node->dev_q.dev_fmt = dev_fmt;
 	node->vdev_fmt = *f;
+	dev_dbg(pipe->imgsys_dev->dev,
+		"%s:%s:%s: pix_mp %d dev_fmt->format %d num_planes %d\n",
+		__func__, pipe->desc->name, node->desc->name,
+		f->fmt.pix_mp.pixelformat, dev_fmt->format, node->vdev_fmt.fmt.pix_mp.num_planes);
 	node->crop.left = 0; /* reset crop setting of nodes */
 	node->crop.top = 0;
-	node->crop.width = f->fmt.pix_mp.width;
-	node->crop.height = f->fmt.pix_mp.height;
+	node->crop.width = 0;
+	node->crop.height = 0;
 	node->compose.left = 0;
 	node->compose.top = 0;
 	node->compose.width = f->fmt.pix_mp.width;
@@ -883,13 +867,13 @@ static int mtk_imgsys_meta_enum_format(struct file *file, void *fh,
 {
 	struct mtk_imgsys_video_device *node = mtk_imgsys_file_to_node(file);
 
-	if (f->index > 0)
+	if (f->index >= node->desc->num_fmts)
 		return -EINVAL;
 
 	strscpy(f->description, node->desc->description,
 		sizeof(f->description));
 
-	f->pixelformat = node->vdev_fmt.fmt.meta.dataformat;
+	f->pixelformat = node->desc->fmts[f->index].format;
 	f->flags = 0;
 
 	return 0;
@@ -917,14 +901,14 @@ static int mtk_imgsys_videoc_s_meta_fmt(struct file *file, void *fh,
 	dev_fmt = mtk_imgsys_pipe_find_fmt(pipe, node,
 						f->fmt.meta.dataformat);
 
-		if (!dev_fmt) {
-			dev_fmt =
-				&node->desc->fmts[node->desc->default_fmt_idx];
-			dev_info(pipe->imgsys_dev->dev,
-				"%s:%s:%s: dev_fmt(%d) not found, use default(%d)\n",
-				__func__, pipe->desc->name, node->desc->name,
-				f->fmt.meta.dataformat, dev_fmt->format);
-		}
+	if (!dev_fmt) {
+		dev_fmt =
+			&node->desc->fmts[node->desc->default_fmt_idx];
+		dev_info(pipe->imgsys_dev->dev,
+			"%s:%s:%s: dev_fmt(%d) not found, use default(%d)\n",
+			__func__, pipe->desc->name, node->desc->name,
+			f->fmt.meta.dataformat, dev_fmt->format);
+	}
 
 	memset(&node->vdev_fmt, 0, sizeof(node->vdev_fmt));
 
@@ -939,6 +923,7 @@ static int mtk_imgsys_videoc_s_meta_fmt(struct file *file, void *fh,
 		f->fmt.meta.buffersize =
 			MTK_DIP_DEV_META_BUF_DEFAULT_SIZE;
 	} else {
+		dev_dbg(pipe->imgsys_dev->dev, "%s: meta buf size(%u)\n", node->desc->name, dev_fmt->buffer_size);
 		f->fmt.meta.buffersize = dev_fmt->buffer_size;
 	}
 
@@ -955,13 +940,24 @@ static int mtk_imgsys_video_device_s_ctrl(struct v4l2_ctrl *ctrl)
 		container_of(ctrl->handler,
 			     struct mtk_imgsys_video_device, ctrl_handler);
 
-	if (ctrl->id != V4L2_CID_ROTATE) {
+	switch (ctrl->id) {
+	case V4L2_CID_ROTATE:
+		node->rotation = ctrl->val;
+		break;
+	case V4L2_CID_VFLIP:
+		node->vflip = ctrl->val;
+		break;
+	case V4L2_CID_HFLIP:
+		node->hflip = ctrl->val;
+		break;
+	case V4L2_CID_MTK_RESIZE_RATIO:
+		node->resize_ratio = ctrl->val;
+		break;
+	default:
 		pr_debug("[%s] doesn't support ctrl(%d)\n",
 			 node->desc->name, ctrl->id);
 		return -EINVAL;
 	}
-
-	node->rotation = ctrl->val;
 
 	return 0;
 }
@@ -974,15 +970,9 @@ static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 	struct vb2_buffer *vb = node->dev_q.vbq.bufs[buf->index];
 	struct mtk_imgsys_dev_buffer *dev_buf =
 					mtk_imgsys_vb2_buf_to_dev_buf(vb);
-	struct buf_info dyn_buf_info;
-	int ret = 0, i = 0;
-	unsigned long user_ptr = 0;
+	int ret = 0, i = 0, plane;
 	struct mtk_imgsys_request *imgsys_req;
 	struct media_request *req;
-#ifndef USE_V4L2_FMT
-	struct v4l2_plane_pix_format *vfmt;
-	struct plane_pix_format *bfmt;
-#endif
 	if (!dev_buf) {
 		dev_dbg(pipe->imgsys_dev->dev, "[%s] NULL dev_buf obtained with idx %d\n", __func__,
 											buf->index);
@@ -995,77 +985,24 @@ static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 	imgsys_req->tstate.time_qbuf = ktime_get_boottime_ns()/1000;
 	media_request_put(req);
 	if (!is_desc_fmt(node->dev_q.dev_fmt)) {
-		user_ptr =
-			(((unsigned long)(buf->m.planes[0].reserved[0]) << 32) |
-			((unsigned long)buf->m.planes[0].reserved[1]));
+		dev_buf->fmt = node->vdev_fmt;
+		dev_buf->crop.c = node->crop;
+		dev_buf->hflip = node->hflip;
+		dev_buf->vflip = node->vflip;
+		dev_buf->resize_ratio = node->resize_ratio;
+		dev_buf->dma_port = node->desc->dma_port;
 
-		if (user_ptr) {
-			ret = copy_from_user(&dyn_buf_info,
-						   (void *)(size_t)user_ptr,
-						   sizeof(struct buf_info));
-			if (ret != 0) {
-				dev_dbg(pipe->imgsys_dev->dev,
-					"[%s]%s:%s:copy_from_user fail !!!\n",
-					__func__,
-					pipe->desc->name, node->desc->name);
-				return -EINVAL;
-			}
-#ifdef USE_V4L2_FMT
-			dev_buf->fmt.fmt.pix_mp = dyn_buf_info.fmt.fmt.pix_mp;
-#else
-			dev_buf->fmt.fmt.pix_mp.width =
-					dyn_buf_info.fmt.fmt.pix_mp.width;
-			dev_buf->fmt.fmt.pix_mp.height =
-					dyn_buf_info.fmt.fmt.pix_mp.height;
-			dev_buf->fmt.fmt.pix_mp.pixelformat =
-					dyn_buf_info.fmt.fmt.pix_mp.pixelformat;
-			for (i = 0; i < IMGBUF_MAX_PLANES; i++) {
-				vfmt = &dev_buf->fmt.fmt.pix_mp.plane_fmt[i];
-				bfmt =
-				&dyn_buf_info.fmt.fmt.pix_mp.plane_fmt[i];
-				vfmt->sizeimage = bfmt->sizeimage;
-				vfmt->bytesperline = bfmt->sizeimage;
-			}
-#endif
-			dev_buf->crop = dyn_buf_info.crop;
-			/* dev_buf->compose = dyn_buf_info.compose; */
-			dev_buf->rotation = dyn_buf_info.rotation;
-			dev_buf->hflip = dyn_buf_info.hflip;
-			dev_buf->vflip = dyn_buf_info.vflip;
-
-			dev_dbg(pipe->imgsys_dev->dev,
-					"[%s] portid(%d), rotat(%d), hflip(%d), vflip(%d)\n",
-					__func__,
-					dev_buf->dma_port,
-					dev_buf->rotation,
-					dev_buf->hflip,
-					dev_buf->vflip);
-
-			for (i = 0;
-				i < dev_buf->fmt.fmt.pix_mp.num_planes; i++) {
-				dev_dbg(pipe->imgsys_dev->dev,
-					"[%s] width(%d), width(%d), sizeimage(%d), bytesperline(%d)\n",
-					__func__,
-					dev_buf->fmt.fmt.pix_mp.width,
-					dev_buf->fmt.fmt.pix_mp.width,
-			dev_buf->fmt.fmt.pix_mp.plane_fmt[i].sizeimage,
-			dev_buf->fmt.fmt.pix_mp.plane_fmt[i].bytesperline);
-			}
-		} else {
-			dev_dbg(pipe->imgsys_dev->dev,
-				"[%s]%s: stdmode videonode(%s) qbuf bufinfo(reserved) is null!\n",
-				__func__, pipe->desc->name, node->desc->name);
-			/*
-			 * update fiexd pipeline node info for update devbuf
-			 * lately
-			 */
-			{
-				dev_buf->fmt = node->vdev_fmt;
-				dev_buf->dma_port = node->desc->dma_port;
-				dev_buf->rotation = node->rotation;
-				dev_buf->crop.c = node->crop;
-				dev_buf->compose = node->compose;
-			}
+		// let's hack vb2 buffer for now
+		dev_info(pipe->imgsys_dev->dev,
+				"[%s] %s, old num_planes %d , new num_planes %d\n",
+				__func__,
+				node->desc->name,
+				vb->num_planes,
+				max_t(unsigned int, 1, dev_buf->fmt.fmt.pix_mp.num_planes));
+		vb->num_planes = max_t(unsigned int, 1, dev_buf->fmt.fmt.pix_mp.num_planes);
+		for (plane = 0; plane < dev_buf->fmt.fmt.pix_mp.num_planes; ++plane) {
+			vb->planes[plane].length = dev_buf->fmt.fmt.pix_mp.plane_fmt[plane].sizeimage;
+			vb->planes[plane].min_length = dev_buf->fmt.fmt.pix_mp.plane_fmt[plane].sizeimage;
 		}
 	} else {
 		dev_dbg(pipe->imgsys_dev->dev,
@@ -1075,22 +1012,74 @@ static int mtk_imgsys_vidioc_qbuf(struct file *file, void *priv,
 			node->desc->name,
 			node->dev_q.dev_fmt->format);
 	}
-	if ((node->desc->id == MTK_IMGSYS_VIDEO_NODE_ID_CTRLMETA_OUT) ||
-		(node->desc->id == MTK_IMGSYS_VIDEO_NODE_ID_TUNING_OUT)) {
-		dev_buf->dataofst = buf->reserved2;
-	} else {
-		dev_buf->dataofst = buf->m.planes[0].reserved[2];
-	}
+	// if ((node->desc->id == MTK_IMGSYS_VIDEO_NODE_ID_CTRLMETA_OUT) ||
+	// 	(node->desc->id == MTK_IMGSYS_VIDEO_NODE_ID_TUNING_OUT)) {
+	// 	dev_buf->dataofst = buf->reserved2;
+	// } else {
+	// 	dev_buf->dataofst = buf->m.planes[0].reserved[2];
+	// }
 
 	ret =  vb2_ioctl_qbuf(file, priv, buf);
 	if (ret != 0) {
-		pr_info("[%s] %s:%s: vb2_ioctl_qbuf fail\n",
+		pr_info("[%s] %s:%s: vb2_ioctl_qbuf fail %d\n",
 			__func__,
-			pipe->desc->name, node->desc->name);
+			pipe->desc->name, node->desc->name, ret);
+		return -EINVAL;
+	}
+	dev_info(pipe->imgsys_dev->dev,
+			"[%s] %s, portid(%d), rotat(%d), hflip(%d), vflip(%d), resize_ratio(%d) num_planes(%d)\n",
+			__func__,
+			node->desc->name,
+			dev_buf->dma_port,
+			dev_buf->rotation,
+			dev_buf->hflip,
+			dev_buf->vflip,
+			dev_buf->resize_ratio,
+			dev_buf->fmt.fmt.pix_mp.num_planes);
+
+	for (i = 0; i < dev_buf->fmt.fmt.pix_mp.num_planes; i++) {
+		dev_info(pipe->imgsys_dev->dev,
+			"[%s] width(%d), height(%d), sizeimage(%d), bytesperline(%d), length(%d), min_length(%d), fd(%d), offset(%d, %d)\n",
+			__func__,
+			dev_buf->fmt.fmt.pix_mp.width,
+			dev_buf->fmt.fmt.pix_mp.height,
+			dev_buf->fmt.fmt.pix_mp.plane_fmt[i].sizeimage,
+			dev_buf->fmt.fmt.pix_mp.plane_fmt[i].bytesperline,
+			vb->planes[i].length,
+			vb->planes[i].min_length,
+			buf->m.planes[i].m.fd,
+			vb->planes[i].data_offset,
+			buf->m.planes[i].data_offset);
+	}
+	return ret;
+}
+
+static int mtk_imgsys_g_selection(struct file *file, void *priv,
+				  struct v4l2_selection *s)
+{
+	struct mtk_imgsys_video_device *node = mtk_imgsys_file_to_node(file);
+
+	if (!node || s->target != V4L2_SEL_TGT_CROP) {
 		return -EINVAL;
 	}
 
-	return ret;
+	s->r = node->crop;
+
+	return 0;
+}
+
+static int mtk_imgsys_s_selection(struct file *file, void *priv,
+				  struct v4l2_selection *s)
+{
+	struct mtk_imgsys_video_device *node = mtk_imgsys_file_to_node(file);
+
+	if (!node || s->target != V4L2_SEL_TGT_CROP) {
+		return -EINVAL;
+	}
+
+	node->crop = s->r;
+
+	return 0;
 }
 
 static bool get_user_by_file(struct file *filp, struct mtk_imgsys_user **user)
@@ -2287,6 +2276,16 @@ err_mutex_destroy:
 	return ret;
 }
 
+static const struct v4l2_ctrl_config cfg_mtk_resize_ratio = {
+	.ops = &mtk_imgsys_video_device_ctrl_ops,
+	.id = V4L2_CID_MTK_RESIZE_RATIO,
+	.name = "mtk resize ratio",
+	.type = V4L2_CTRL_TYPE_INTEGER,
+	.max = 3,
+	.min = 0,
+	.step = 1,
+};
+
 static int mtk_imgsys_pipe_v4l2_ctrl_init(struct mtk_imgsys_pipe *imgsys_pipe)
 {
 	int i, ret;
@@ -2297,10 +2296,18 @@ static int mtk_imgsys_pipe_v4l2_ctrl_init(struct mtk_imgsys_pipe *imgsys_pipe)
 		if (!ctrl_node->desc->supports_ctrls)
 			continue;
 
-		v4l2_ctrl_handler_init(&ctrl_node->ctrl_handler, 1);
+		v4l2_ctrl_handler_init(&ctrl_node->ctrl_handler, 4);
 		v4l2_ctrl_new_std(&ctrl_node->ctrl_handler,
 			&mtk_imgsys_video_device_ctrl_ops, V4L2_CID_ROTATE,
 				  0, 270, 90, 0);
+		v4l2_ctrl_new_std(&ctrl_node->ctrl_handler,
+			&mtk_imgsys_video_device_ctrl_ops, V4L2_CID_VFLIP,
+				  0, 1, 1, 0);
+		v4l2_ctrl_new_std(&ctrl_node->ctrl_handler,
+			&mtk_imgsys_video_device_ctrl_ops, V4L2_CID_HFLIP,
+				  0, 1, 1, 0);
+		v4l2_ctrl_new_custom(&ctrl_node->ctrl_handler,
+			&cfg_mtk_resize_ratio, NULL);
 		ret = ctrl_node->ctrl_handler.error;
 		if (ret) {
 			dev_info(imgsys_pipe->imgsys_dev->dev,

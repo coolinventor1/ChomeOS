@@ -46,6 +46,22 @@ static const struct mtk_imgsys_dev_format in_fmts[] = {
 		.num_planes = 1,
 		.buffer_size = sizeof(struct header_desc_norm),
 	},
+	{
+		.format	= V4L2_PIX_FMT_MTISP_Y32,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_MTISP_Y16,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_MTISP_Y8,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_GREY,
+		.num_planes	= 1,
+	},
 };
 
 static const struct mtk_imgsys_dev_format out_fmts[] = {
@@ -64,7 +80,44 @@ static const struct mtk_imgsys_dev_format out_fmts[] = {
 		.num_planes = 1,
 		.buffer_size = sizeof(struct header_desc_norm),
 	},
+	{
+		.format	= V4L2_PIX_FMT_MTISP_Y32,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_MTISP_Y16,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_MTISP_Y8,
+		.num_planes	= 1,
+	},
+	{
+		.format	= V4L2_PIX_FMT_GREY,
+		.num_planes	= 1,
+	},
+};
 
+static const struct mtk_imgsys_dev_format mewmap_fmts[] = {
+	{
+		.format = V4L2_META_FMT_MTISP_DESC,
+		.num_planes = 1,
+#if defaultdesc
+		.depth = { 8 },
+		.row_depth = { 8 },
+		.num_cplanes = 1,
+#endif
+		.buffer_size = sizeof(struct header_desc),
+	},
+	{
+		.format = V4L2_META_FMT_MTISP_DESC_NORM,
+		.num_planes = 1,
+		.buffer_size = sizeof(struct header_desc_norm),
+	},
+	{
+		.format		= V4L2_PIX_FMT_WARP2P,
+		.num_planes	= 2,
+	},
 };
 
 static const struct v4l2_frmsizeenum in_frmsizeenum = {
@@ -105,6 +158,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME Input",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEL0IMG1_OUT,
@@ -123,6 +177,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME Input",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEL1IMG0_OUT,
@@ -141,6 +196,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME L1 Input ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEL1IMG1_OUT,
@@ -159,6 +215,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME L1 Input ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEIMGSTATS_OUT,
@@ -177,6 +234,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME IMGSTATS Input ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEL0RMV_OUT,
@@ -195,6 +253,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME L0RMV Input ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEL1RMV_OUT,
@@ -213,6 +272,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME L1RMV Input ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEL0FMB_OUT,
@@ -231,6 +291,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME L0FMB Input ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEL1FMB_OUT,
@@ -249,6 +310,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME L1FMB Input ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEMIL_OUT,
@@ -267,6 +329,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_out_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME MIL Input ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEMMGMIL_CAPTURE,
@@ -285,6 +348,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME MMGMIL Output ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEL0WMV_CAPTURE,
@@ -303,6 +367,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME L0WMV Output ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEL1WMV_CAPTURE,
@@ -321,6 +386,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME L1WMV Output ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MECONF_CAPTURE,
@@ -339,6 +405,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME CONF Output ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEWMAP_CAPTURE,
@@ -347,8 +414,8 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
 		.smem_alloc = 0,
 		.flags = MEDIA_LNK_FL_DYNAMIC,
-		.fmts = out_fmts,
-		.num_fmts = ARRAY_SIZE(out_fmts),
+		.fmts = mewmap_fmts,
+		.num_fmts = ARRAY_SIZE(mewmap_fmts),
 		.default_fmt_idx = 0,
 		.default_width = MTK_DIP_OUTPUT_MAX_WIDTH,
 		.default_height = MTK_DIP_OUTPUT_MAX_HEIGHT,
@@ -357,6 +424,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME WMAP Output ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEFMV_CAPTURE,
@@ -375,6 +443,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME OTHERS Output ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEFST_CAPTURE,
@@ -393,6 +462,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME FST Output ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MELMI_CAPTURE,
@@ -411,6 +481,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME LMI Output ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEL0WFMB_CAPTURE,
@@ -429,6 +500,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME L0FMB Output ",
+		.supports_ctrls = true,
 	},
 	{
 		.id = MTK_IMGSYS_VIDEO_NODE_ID_MEL1WFMB_CAPTURE,
@@ -447,6 +519,7 @@ static const struct mtk_imgsys_video_device_desc me_setting[] = {
 		.ops = &mtk_imgsys_v4l2_video_cap_ioctl_ops,
 		.vb2_ops = &mtk_imgsys_vb2_video_ops,
 		.description = "ME L1FMB Output ",
+		.supports_ctrls = true,
 	},
 };
 

@@ -328,67 +328,67 @@ done:
 		__func__, pipe->desc->name, req_id, vbf_state);
 }
 
-static u32 dip_pass1_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,
-				    const struct mtk_imgsys_dev_format *fmt,
-				    unsigned int plane)
-{
-	unsigned int width = ALIGN(mfmt->width, 4);
-	unsigned int pixel_bits = fmt->row_depth[0];
-	unsigned int bpl, ppl;
+// static u32 dip_pass1_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,
+// 				    const struct mtk_imgsys_dev_format *fmt,
+// 				    unsigned int plane)
+// {
+// 	unsigned int width = ALIGN(mfmt->width, 4);
+// 	unsigned int pixel_bits = fmt->row_depth[0];
+// 	unsigned int bpl, ppl;
 
-	ppl = DIV_ROUND_UP(width * fmt->depth[0], fmt->row_depth[0]);
-	bpl = DIV_ROUND_UP(ppl * pixel_bits, 8);
+// 	ppl = DIV_ROUND_UP(width * fmt->depth[0], fmt->row_depth[0]);
+// 	bpl = DIV_ROUND_UP(ppl * pixel_bits, 8);
 
-	return ALIGN(bpl, fmt->pass_1_align);
-}
+// 	return ALIGN(bpl, fmt->pass_1_align);
+// }
 
-/* Stride that is accepted by MDP HW */
-static u32 dip_mdp_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,
-				  const struct mtk_imgsys_dev_format *fmt,
-				  unsigned int plane)
-#ifdef MDP_COLOR
-{
-	enum mdp_color c = fmt->mdp_color;
-	u32 bytesperline = (mfmt->width * fmt->row_depth[plane]) / 8;
-	u32 stride = (bytesperline * DIP_MCOLOR_BITS_PER_PIXEL(c))
-		/ fmt->row_depth[0];
+// /* Stride that is accepted by MDP HW */
+// static u32 dip_mdp_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,
+// 				  const struct mtk_imgsys_dev_format *fmt,
+// 				  unsigned int plane)
+// #ifdef MDP_COLOR
+// {
+// 	enum mdp_color c = fmt->mdp_color;
+// 	u32 bytesperline = (mfmt->width * fmt->row_depth[plane]) / 8;
+// 	u32 stride = (bytesperline * DIP_MCOLOR_BITS_PER_PIXEL(c))
+// 		/ fmt->row_depth[0];
 
-	if (plane == 0)
-		return stride;
+// 	if (plane == 0)
+// 		return stride;
 
-	if (plane < DIP_MCOLOR_GET_PLANE_COUNT(c)) {
-		if (DIP_MCOLOR_IS_BLOCK_MODE(c))
-			stride = stride / 2;
-		return stride;
-	}
+// 	if (plane < DIP_MCOLOR_GET_PLANE_COUNT(c)) {
+// 		if (DIP_MCOLOR_IS_BLOCK_MODE(c))
+// 			stride = stride / 2;
+// 		return stride;
+// 	}
 
-	return 0;
-}
-#else
-{
-	return 0;
-}
-#endif
+// 	return 0;
+// }
+// #else
+// {
+// 	return 0;
+// }
+// #endif
 
-static int mtk_imgsys_pipe_get_stride(struct mtk_imgsys_pipe *pipe,
-				   struct v4l2_pix_format_mplane *mfmt,
-				   const struct mtk_imgsys_dev_format *dfmt,
-				   int plane, char *buf_name)
-{
-	int bpl;
+// static int mtk_imgsys_pipe_get_stride(struct mtk_imgsys_pipe *pipe,
+// 				   struct v4l2_pix_format_mplane *mfmt,
+// 				   const struct mtk_imgsys_dev_format *dfmt,
+// 				   int plane, char *buf_name)
+// {
+// 	int bpl;
 
-	if (dfmt->pass_1_align)
-		bpl = dip_pass1_fmt_get_stride(mfmt, dfmt, plane);
-	else
-		bpl = dip_mdp_fmt_get_stride(mfmt, dfmt, plane);
+// 	if (dfmt->pass_1_align)
+// 		bpl = dip_pass1_fmt_get_stride(mfmt, dfmt, plane);
+// 	else
+// 		bpl = dip_mdp_fmt_get_stride(mfmt, dfmt, plane);
 
-	dev_dbg(pipe->imgsys_dev->dev,
-		"%s:%s:%s: plane(%d), pixelformat(%x) width(%d), stride(%d)",
-		__func__, pipe->desc->name, buf_name, plane, mfmt->pixelformat,
-		mfmt->width, bpl);
+// 	dev_dbg(pipe->imgsys_dev->dev,
+// 		"%s:%s:%s: plane(%d), pixelformat(%x) width(%d), stride(%d)",
+// 		__func__, pipe->desc->name, buf_name, plane, mfmt->pixelformat,
+// 		mfmt->width, bpl);
 
-	return bpl;
-}
+// 	return bpl;
+// }
 
 void mtk_imgsys_pipe_try_fmt(struct mtk_imgsys_pipe *pipe,
 			  struct mtk_imgsys_video_device *node,
@@ -426,26 +426,27 @@ void mtk_imgsys_pipe_try_fmt(struct mtk_imgsys_pipe *pipe,
 	fmt->fmt.pix_mp.field = V4L2_FIELD_NONE;
 
 	for (i = 0; i < fmt->fmt.pix_mp.num_planes; ++i) {
-		unsigned int stride;
-		unsigned int sizeimage;
+		// unsigned int stride;
+		// unsigned int sizeimage;
 
-		if (is_desc_fmt(dfmt)) {
+		if (dfmt->buffer_size) {
 			fmt->fmt.pix_mp.plane_fmt[i].sizeimage =
 							dfmt->buffer_size;
 		} else {
-			stride = mtk_imgsys_pipe_get_stride(pipe,
-							&fmt->fmt.pix_mp, dfmt,
-							i, node->desc->name);
-			if (dfmt->pass_1_align)
-				sizeimage = stride * fmt->fmt.pix_mp.height;
-			else
-				sizeimage = DIV_ROUND_UP(stride *
-							 fmt->fmt.pix_mp.height
-							 * dfmt->depth[i],
-							 dfmt->row_depth[i]);
+			// stride = mtk_imgsys_pipe_get_stride(pipe,
+			// 				&fmt->fmt.pix_mp, dfmt,
+			// 				i, node->desc->name);
+			// if (dfmt->pass_1_align)
+			// 	sizeimage = stride * fmt->fmt.pix_mp.height;
+			// else
+			// 	sizeimage = DIV_ROUND_UP(stride *
+			// 				 fmt->fmt.pix_mp.height
+			// 				 * dfmt->depth[i],
+			// 				 dfmt->row_depth[i]);
 
-			fmt->fmt.pix_mp.plane_fmt[i].sizeimage = sizeimage;
-			fmt->fmt.pix_mp.plane_fmt[i].bytesperline = stride;
+			fmt->fmt.pix_mp.plane_fmt[i].sizeimage = ufmt->fmt.pix_mp.plane_fmt[i].sizeimage;
+			fmt->fmt.pix_mp.plane_fmt[i].bytesperline = ufmt->fmt.pix_mp.plane_fmt[i].bytesperline;
+			printk("mtk_imgsys_pipe_try_fmt %d", fmt->fmt.pix_mp.plane_fmt[i].sizeimage);
 		}
 	}
 
@@ -513,40 +514,42 @@ mtk_imgsys_pipe_find_fmt(struct mtk_imgsys_pipe *pipe,
 
 bool is_desc_mode(struct mtk_imgsys_request *req)
 {
-	return (req->buf_map[MTK_IMGSYS_VIDEO_NODE_CTRLMETA_OUT]->dev_fmt->format
-		== V4L2_META_FMT_MTISP_DESC) ? 1 : 0;
+	return false;
+	// return (req->buf_map[MTK_IMGSYS_VIDEO_NODE_CTRLMETA_OUT]->dev_fmt->format
+	// 	== V4L2_META_FMT_MTISP_DESC) ? 1 : 0;
 }
 
 int is_singledev_mode(struct mtk_imgsys_request *req)
 {
-	int ret = 0;
+	// int ret = 0;
 
-	if (req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_OUT])
-		ret = MTK_IMGSYS_VIDEO_NODE_SIGDEV_OUT;
-	else if (req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT])
-		ret = MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT;
+	// if (req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_OUT])
+	// 	ret = MTK_IMGSYS_VIDEO_NODE_SIGDEV_OUT;
+	// else if (req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT])
+	// 	ret = MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT;
 
-	return ret;
+	// return ret;
+	return MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT;
 }
 
 bool is_desc_fmt(const struct mtk_imgsys_dev_format *dev_fmt)
 {
+	return false;
+	// bool std_fmt;
 
-	bool std_fmt;
+	// switch (dev_fmt->format) {
+	// case V4L2_META_FMT_MTISP_DESC:
+	// case V4L2_META_FMT_MTISP_SD:
+	// case V4L2_META_FMT_MTISP_DESC_NORM:
+	// case V4L2_META_FMT_MTISP_SDNORM:
+	// 	std_fmt = false;
+	// 	break;
+	// default:
+	// 	std_fmt = true;
+	// 	break;
+	// }
 
-	switch (dev_fmt->format) {
-	case V4L2_META_FMT_MTISP_DESC:
-	case V4L2_META_FMT_MTISP_SD:
-	case V4L2_META_FMT_MTISP_DESC_NORM:
-	case V4L2_META_FMT_MTISP_SDNORM:
-		std_fmt = false;
-		break;
-	default:
-		std_fmt = true;
-		break;
-	}
-
-	return !std_fmt;
+	// return !std_fmt;
 }
 static u64 mtk_imgsys_get_iova(struct dma_buf *dma_buf, s32 ionFd,
 				struct mtk_imgsys_dev *imgsys_dev,
@@ -801,6 +804,7 @@ static void mtk_imgsys_kva_cache(struct mtk_imgsys_dev_buffer *dev_buf)
 		buf_va_info = vlist_node_of(ptr, struct buf_va_info_t);
 		if (buf_va_info->buf_fd == dev_buf->vbb.vb2_buf.planes[0].m.fd) {
 			find = true;
+			dev_buf->dma_buf_putkva = buf_va_info->dma_buf_putkva;
 			break;
 		}
 	}
@@ -1389,7 +1393,7 @@ void mtk_imgsys_std_ipi_params_config(struct mtk_imgsys_request *req)
 {
 	struct mtk_imgsys_pipe *pipe = req->imgsys_pipe;
 	struct device *dev = pipe->imgsys_dev->dev;
-	struct img_ipi_frameparam *dip_param = req->working_buf->frameparam.vaddr;
+	struct img_ipi_frameparam *dip_param;
 	struct mtk_imgsys_dev_buffer *buf_dma;
 	struct mtk_imgsys_dev_buffer *buf_tuning;
 	struct mtk_imgsys_dev_buffer *buf_ctrlmeta;
@@ -1398,7 +1402,7 @@ void mtk_imgsys_std_ipi_params_config(struct mtk_imgsys_request *req)
 	dev_dbg(dev, "%s:%s: pipe-job id(%d)\n", __func__,
 		pipe->desc->name, req->id);
 
-	memset(dip_param, 0, sizeof(*dip_param));
+	dip_param = req->working_buf->frameparam.vaddr;
 
 	/* Tuning buffer */
 	buf_tuning =
@@ -1566,8 +1570,8 @@ void mtk_imgsys_singledevice_ipi_params_config(struct mtk_imgsys_request *req)
 	dev_dbg(dev, "%s:%s: pipe-job id(%d)\n", __func__,
 		pipe->desc->name, req->id);
 
-	i = is_singledev_mode(req);
-	buf_in = req->buf_map[i];
+	// i = is_singledev_mode(req);
+	buf_in = req->buf_map[MTK_IMGSYS_VIDEO_NODE_SIGDEV_NORM_OUT];
 	if (!buf_in)
 		return;
 
@@ -1660,7 +1664,7 @@ void mtk_imgsys_pipe_try_enqueue(struct mtk_imgsys_pipe *pipe)
 	spin_unlock_irqrestore(&pipe->running_job_lock, flag);
 
 	mtk_imgsys_hw_enqueue(pipe->imgsys_dev, req);
-	dev_dbg(pipe->imgsys_dev->dev,
+	dev_info(pipe->imgsys_dev->dev,
 		"%s:%s: pending jobs(%d), running jobs(%d)\n",
 		__func__, pipe->desc->name, pipe->num_pending_jobs,
 		pipe->num_jobs);

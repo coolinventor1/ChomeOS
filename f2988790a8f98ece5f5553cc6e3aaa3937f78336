@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67e5978_7e20cc91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 83
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-05-30T10:55:14Z",
+      "side": 1,
+      "message": "Add CL:4515852 for keyboard function key mappings",
+      "revId": "f2988790a8f98ece5f5553cc6e3aaa3937f78336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

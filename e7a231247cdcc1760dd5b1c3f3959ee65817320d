@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a078b177_d05efaae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-05-30T08:56:02Z",
+      "side": 1,
+      "message": "This does not build:\n\n```\n/mnt/host/source/src/third_party/kernel/v5.10/drivers/media/platform/mediatek/vcodec/vdec/vdec_av1_req_lat_if.c:2075:34: error: no member named \u0027msg_queue_core_ctx\u0027 in \u0027struct mtk_vcodec_dev\u0027\n                vdec_msg_queue_qbuf(\u0026ctx-\u003edev-\u003emsg_queue_core_ctx, lat_buf);\n                                     ~~~~~~~~  ^\n/mnt/host/source/src/third_party/kernel/v5.10/drivers/media/platform/mediatek/vcodec/vdec/vdec_av1_req_lat_if.c:2114:34: error: no member named \u0027msg_queue_core_ctx\u0027 in \u0027struct mtk_vcodec_dev\u0027\n                vdec_msg_queue_qbuf(\u0026ctx-\u003edev-\u003emsg_queue_core_ctx, lat_buf);\n                                     ~~~~~~~~  ^\n2 errors generated.\nmake[5]: *** [/mnt/host/source/src/third_party/kernel/v5.10/scripts/Makefile.build:286: drivers/media/platform/mediatek/vcodec/vdec/vdec_av1_req_lat_if.o] Error 1\n```",
+      "revId": "e7a231247cdcc1760dd5b1c3f3959ee65817320d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -71,12 +71,16 @@ static const struct mtk_imgsys_dev_format fw_param_fmts[] = {
 #else
 	{
 		.format = V4L2_META_FMT_MTISP_PARAMS,
-		.buffer_size = DIP_TUNING_SZ,
+		.buffer_size = 21248,
 	},
-	{
-		.format = V4L2_META_FMT_MTISP_PARAMS,
-		.buffer_size = sizeof(struct dip_param),
-	},
+	// {
+	// 	.format = V4L2_META_FMT_MTISP_PARAMS,
+	// 	.buffer_size = DIP_TUNING_SZ,
+	// },
+	// {
+	// 	.format = V4L2_META_FMT_MTISP_PARAMS,
+	// 	.buffer_size = sizeof(struct dip_param),
+	// },
 #endif
 	{	// Must have for SMVR/Multis-cale for every video_device nodes
 		.format = V4L2_META_FMT_MTISP_DESC,

@@ -38,7 +38,7 @@ module_param(debug, int, 0644);
 
 #define dprintk(q, level, fmt, arg...)					      \
 	do {								      \
-		if (debug >= level)					      \
+		if (true)					      \
 			pr_info("vb2-v4l2: [%p] %s: " fmt,		      \
 				(q)->name, __func__, ## arg);		      \
 	} while (0)
@@ -114,8 +114,9 @@ static int __verify_length(struct vb2_buffer *vb, const struct v4l2_buffer *b)
 				return -EINVAL;
 
 			if (b->m.planes[plane].data_offset > 0 &&
-			    b->m.planes[plane].data_offset >= bytesused)
-				return -EINVAL;
+			    b->m.planes[plane].data_offset >= bytesused) {
+				// return -EINVAL;
+			}
 		}
 	} else {
 		length = (b->memory == VB2_MEMORY_USERPTR)

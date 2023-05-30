@@ -1388,8 +1388,8 @@ struct v4l2_selection {
 	__u32			type;
 	__u32			target;
 	__u32                   flags;
-	__s32                   request_fd;
 	struct v4l2_rect        r;
+	__s32                   request_fd;
 	__u32                   reserved[8];
 };
 

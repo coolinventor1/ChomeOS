@@ -85,7 +85,11 @@ EXPORT_SYMBOL_GPL(platform_get_resource);
  *				    device
  *
  * @pdev: platform device to use both for memory resource lookup as well as
+<<<<<<< HEAD   (9ac7f4 FROMLIST: media: mtk-vpu: Ensure alignment of 8 for DTCM buf)
  *        resource management
+=======
+ *        resource managemend
+>>>>>>> BRANCH (a8b7a3 Linux 4.19.284)
  * @index: resource index
  */
 #ifdef CONFIG_HAS_IOMEM

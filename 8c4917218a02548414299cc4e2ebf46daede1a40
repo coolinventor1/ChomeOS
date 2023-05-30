@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b98b9231_3c4a4f3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2023-05-30T19:16:15Z",
+      "side": 1,
+      "message": "Hi Raul,\nThe commit ID is correct as mentioned here - https://chromium.googlesource.com/chromiumos/third_party/kernel/+/b9767222716ef49615cc6ce1c011043c558dea94. Reverting the same applies on Chrome kernel v6.1 tree properly.\nHowever, it seems brought to Chrome tree as part of drm-forklift-6_2-v2 in crrev.com/c/4348006 and thus individual commit shows abandoned.",
+      "parentUuid": "3dda83f6_b6ea117b",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "8c4917218a02548414299cc4e2ebf46daede1a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "21de6c69_170a08e9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

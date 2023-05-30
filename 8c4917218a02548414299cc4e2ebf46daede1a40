@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dda83f6_b6ea117b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-30T14:19:48Z",
+      "side": 1,
+      "message": "This commit shows as abandoned. Can you link the correct CL?",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "8c4917218a02548414299cc4e2ebf46daede1a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "21de6c69_170a08e9",

@@ -16,6 +16,23 @@
       "message": "For \"f9d5bb73c260f drm/msm/dpu: Remove unused INTF0 interrupt mask from SM6115/QCM2290\", see b/284787569.",
       "revId": "662478a7d9efc244ced5e6fea70e664f154f7034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ed9948_d9223a37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-05-30T03:17:25Z",
+      "side": 1,
+      "message": "There are some more dependents which is a bit complicated for picking 38164e990a42c drm/msm/dpu: correct sm6115 scaler.\n\nWe stopped here until ChromeOS really uses them.",
+      "revId": "662478a7d9efc244ced5e6fea70e664f154f7034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

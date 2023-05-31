@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb8a7b0_bdff688d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-05-31T10:32:49Z",
+      "side": 1,
+      "message": "Conflicts:\narch/x86/include/asm/intel-family.h\nResolution:\nThe incoming patch [1a98b6e028eed x86/mm: Avoid incomplete Global INVLPG flushes] conflicts with [454df8ad7f2fd UPSTREAM: x86/cpu: Add CPU model numbers for Meteor Lake], they are unrelated, keep using cros version.  \n\narch/x86/kernel/cpu/topology.c\nThe incoming patch [c09a7b6190f5a x86/topology: Fix erroneous smp_num_siblings on Intel Hybrid platforms] has the same fix as [29fbb777cf320 FROMLIST: x86/topology: Fix max_siblings calculation].\nResolution: revert 29fbb777cf320 and apply the incoming patch c09a7b6190f5a.",
+      "revId": "f18f4b7836f6de738543a5e17039fd2ec2d69a55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

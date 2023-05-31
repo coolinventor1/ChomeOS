@@ -750,6 +750,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "417dd598_2ef72f6f",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-31T01:59:15Z",
+      "side": 1,
+      "message": "not support",
+      "parentUuid": "c9a1f269_71368f67",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a2c87a2_8cf5991d",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
         "patchSetId": 43
@@ -896,6 +914,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f8298e1_f561a8db",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-31T01:59:15Z",
+      "side": 1,
+      "message": "Done on branch: chromeos-6.1",
+      "parentUuid": "a0a79f6a_a42e665b",
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76d862be_8751ba41",
         "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
         "patchSetId": 43
@@ -924,6 +960,30 @@
       "writtenOn": "2022-05-10T15:33:31Z",
       "side": 1,
       "message": "Isnt this already checked during set_fmt?",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 3
+      },
+      "revId": "1fe2d8233288f59363f3cb93aba1f01094775539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3222382c_d568e6e9",
+        "filename": "drivers/media/platform/mtk-aie/mtk_aie_53.c",
+        "patchSetId": 43
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1573622
+      },
+      "writtenOn": "2023-05-31T01:59:15Z",
+      "side": 1,
+      "message": "not necessary",
+      "parentUuid": "73522eea_12b31c8e",
       "range": {
         "startLine": 407,
         "startChar": 0,

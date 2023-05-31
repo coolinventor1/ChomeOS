@@ -7,6 +7,7 @@
  * Copyright © 2021-2022 Microsoft Corporation
  */
 
+#include <limits.h>
 #include <linux/atomic.h>
 #include <linux/bitops.h>
 #include <linux/bits.h>
@@ -29,7 +30,11 @@
 #include <linux/wait_bit.h>
 #include <linux/workqueue.h>
 #include <uapi/linux/landlock.h>
+#include <linux/module.h>
+#include <linux/sched/mm.h>
+#include <linux/security.h>
 
+#include "audit_util.h"
 #include "common.h"
 #include "cred.h"
 #include "fs.h"
@@ -1162,11 +1167,72 @@ static inline access_mask_t get_file_access(const struct file *const file)
 	return access;
 }
 
+
+
+char *printable_x_cmdline(struct task_struct *task)
+{
+	char *buffer = NULL, *sanitized;
+	int res;
+	unsigned int len;
+	struct mm_struct *mm;
+
+	mm = get_task_mm(task);
+	if (!mm)
+		goto out;
+
+	if (!mm->arg_end)
+		goto out_mm;
+
+	buffer = kmalloc(PAGE_SIZE, GFP_KERNEL);
+	if (!buffer)
+		goto out_mm;
+
+	len = mm->arg_end - mm->arg_start;
+
+	if (len > PAGE_SIZE)
+		len = PAGE_SIZE;
+
+	res = access_process_vm(task, mm->arg_start, buffer, len, 0);
+
+	/* Make sure the buffer is always NULL-terminated. */
+	buffer[PAGE_SIZE-1] = 0;
+
+	/* Make sure result is printable. */
+	sanitized = printable_x(buffer, res);
+	kfree(buffer);
+	buffer = sanitized;
+
+out_mm:
+	mmput(mm);
+out:
+	return buffer;
+}
+
+static void audit_hook(struct file *const file)
+{
+	char *pathname = NULL;
+	char *p = NULL;
+	char *cmd = printable_x_cmdline(current);
+	/* We will allow 11 spaces for ' (deleted)' to be appended */
+	pathname = kmalloc(PATH_MAX+11,GFP_KERNEL);
+	p = d_path( &file->f_path, pathname, PATH_MAX+11);
+	// if (IS_ERR(p)) { /* Should never happen since we send PATH_MAX */
+	// 	/* FIXME: can we save some information here? */
+	printk("Denied file access based on Landlock policy: %s. Process: %s.\n", p, cmd);
+}
+
+
 static int hook_file_open(struct file *const file)
 {
 	const struct landlock_ruleset *const dom =
 		landlock_get_current_domain();
+	int ret;
 
+	// // /* We will allow 11 spaces for ' (deleted)' to be appended */
+	// pathname = kmalloc(PATH_MAX+11,GFP_KERNEL);
+	// p = d_path( &file->f_path, pathname, PATH_MAX+11);
+	// // if (IS_ERR(p)) { /* Should never happen since we send PATH_MAX */
+	// // 	/* FIXME: can we save some information here? */
 	if (!dom)
 		return 0;
 	/*
@@ -1174,7 +1240,13 @@ static int hook_file_open(struct file *const file)
 	 * return 0.  This case will be handled with a future Landlock
 	 * evolution.
 	 */
-	return check_access_path(dom, &file->f_path, get_file_access(file));
+	ret = check_access_path(dom, &file->f_path, get_file_access(file));
+	if (ret) {
+		audit_hook(file);
+	}
+	
+	
+	return ret;
 }
 
 static struct security_hook_list landlock_hooks[] __lsm_ro_after_init = {

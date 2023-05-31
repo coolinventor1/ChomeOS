@@ -155,3 +155,4 @@ out_mm:
 out:
 	return buffer;
 }
+EXPORT_SYMBOL(printable_cmdline);

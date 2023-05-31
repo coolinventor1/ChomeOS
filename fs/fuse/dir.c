@@ -110,6 +110,16 @@ void fuse_change_entry_timeout(struct dentry *entry, struct fuse_entry_out *o)
 		time_to_jiffies(o->entry_valid, o->entry_valid_nsec));
 }
 
+static void fuse_set_negative_cache_timeout(struct dentry *entry)
+{
+	/* TODO(keiichiw): How to deterimine the timeout? */
+	u64 negative_cache_timeout_sec = 5;
+	u64 negative_cache_timeout_nsec = 0;
+
+	fuse_dentry_settime(entry,
+		time_to_jiffies(negative_cache_timeout_sec, negative_cache_timeout_nsec));
+}
+
 static u64 attr_timeout(struct fuse_attr_out *o)
 {
 	return time_to_jiffies(o->attr_valid, o->attr_valid_nsec);
@@ -549,7 +559,7 @@ static struct dentry *fuse_lookup(struct inode *dir, struct dentry *entry,
 	if (outarg_valid)
 		fuse_change_entry_timeout(entry, &outarg);
 	else
-		fuse_invalidate_entry_cache(entry);
+		fuse_set_negative_cache_timeout(entry);
 
 	if (inode)
 		fuse_advise_use_readdirplus(dir);

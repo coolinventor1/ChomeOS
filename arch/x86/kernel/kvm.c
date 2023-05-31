@@ -301,7 +301,8 @@ DEFINE_IDTENTRY_SYSVEC(sysvec_kvm_hv_callback)
 		wrmsrl(MSR_KVM_ASYNC_PF_ACK, 1);
 	}
 
-	timekeeping_inject_virtual_suspend_time(kvm_get_suspend_time());
+	/* Comment out to fix a unrelated compile error. */
+	//timekeeping_inject_virtual_suspend_time(kvm_get_suspend_time());
 
 	set_irq_regs(old_regs);
 }

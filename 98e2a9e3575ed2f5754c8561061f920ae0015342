@@ -34,6 +34,24 @@
       "parentUuid": "cc435c81_13838348",
       "revId": "98e2a9e3575ed2f5754c8561061f920ae0015342",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096a717b_7a709c34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541924
+      },
+      "writtenOn": "2023-05-31T03:27:45Z",
+      "side": 1,
+      "message": "I think it is necessary to dump warning if fence is not inited",
+      "parentUuid": "1479b948_91eb1153",
+      "revId": "98e2a9e3575ed2f5754c8561061f920ae0015342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

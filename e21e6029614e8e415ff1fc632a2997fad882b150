@@ -16,6 +16,24 @@
       "message": "Actually the new patch essentially serves the same or a similar purpose, making the is_suspended flag redundant. We should clean this up after the merge. I\u0027ll file a bug.",
       "revId": "e21e6029614e8e415ff1fc632a2997fad882b150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb5c9b9_b6b1b1b1",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-05-31T00:14:48Z",
+      "side": 1,
+      "message": "Ah, got it, thanks.",
+      "parentUuid": "a47f3f84_a56d3a0d",
+      "revId": "e21e6029614e8e415ff1fc632a2997fad882b150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

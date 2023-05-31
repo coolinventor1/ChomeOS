@@ -81,6 +81,8 @@ stack_t altstack;
 #define PKEY_BITS_PER_PKEY	2
 #define PKEY_MASK	(PKEY_DISABLE_ACCESS | PKEY_DISABLE_WRITE)
 
+sigjmp_buf buf;
+
 static inline u32 pkey_bit_position(int pkey)
 {
 	return pkey * PKEY_BITS_PER_PKEY;
@@ -304,6 +306,18 @@ void setup_single_fixed_address_with_pkey(int size, int *pkeyOut,
 	*ptrOut = ptr;
 }
 
+void inner2()
+{
+	printf("inner 2 enter\n");
+	siglongjmp(buf,1);
+	printf("inner 2 exit\n");
+}
+
+void signal_handler_usr2(int signum, siginfo_t *info, void *context)
+{
+	inner2(signum, info, context);
+}
+
 // use altstack + mmap
 void setup_sigusr1_2()
 {
@@ -339,19 +353,77 @@ void setup_sigusr1_2()
 	pkey_write_deny(g_pkey);
 }
 
+// use altstack + mmap
+void setup_sigusr2()
+{
+	void * ptr;
+	int pkey;
+
+	// create 1 first
+	pkey = sys_pkey_alloc(0, 0);
+	assert(pkey > 0);
+
+	setup_single_fixed_address_with_pkey(sigaltstack_size, &g_pkey, &ptr);
+	pkey_access_allow(g_pkey);
+	pkey_write_allow(g_pkey);
+
+	altstack.ss_sp = ptr; 
+	assert(altstack.ss_sp != 0);
+	altstack.ss_flags = 0;
+	altstack.ss_size = sigaltstack_size;
+
+	int ret = sigaltstack(&altstack, NULL);
+	assert(ret == 0);
+
+	/*sigset_t - signals to block while in the handler */
+	/* get the old signal mask. */
+	struct sigaction sa;
+	memset(&sa, 0, sizeof(sa));
+	sa.sa_sigaction = signal_handler_usr2;
+	sa.sa_flags = SA_ONSTACK | SA_SIGINFO;
+	sigemptyset(&sa.sa_mask);
+	ret = sigaction(SIGUSR2, &sa, NULL);
+	assert(ret == 0);
+
+	pkey_write_deny(g_pkey);
+}
+
+
 void test_signal_usr1()
 {
-	setup_sigusr1_2();
 	printf("PKRU(before):%x, pid:%d\n", __read_pkey_reg(), getpid());
-	printf("raise SIGUSR1=%d, PKRU:%x\n", SIGUSR1, __read_pkey_reg());
+	setup_sigusr1_2();
 	int ret = raise(SIGUSR1);
 	assert(ret == 0);
-	sleep(1);
+	sleep(5);
+	printf("PKRU(after):%x, pid:%d\n", __read_pkey_reg(), getpid());
+	sys_pkey_free(g_pkey);
+	munmap(addr1, sigaltstack_size); 
+}
+
+void test_signal_usr2()
+{
+	printf("PKRU(before):%x, pid:%d\n", __read_pkey_reg(), getpid());
+	setup_sigusr2();
+	if (!sigsetjmp(buf,1)) {
+		printf("sigsetjmp\n");
+
+		printf("raising SIGUSR2\n");
+		int ret = raise(SIGUSR2);
+		assert(ret == 0);
+	} else {
+		printf("jmp from handler\n");
+		sleep(5);
+	}
+	printf("PKRU(after):%x, pid:%d\n", __read_pkey_reg(), getpid());
+	sleep(5);
 }
 
 int main(void)
 {
-	test_signal_usr1();
-	printf("PKRU(after):%x\n", __read_pkey_reg());
+	//test_signal_usr1();
+	//printf("PKRU(after)test_signal_usr1:%x\n", __read_pkey_reg());
+	test_signal_usr2();
+	printf("PKRU(after) test_signal_usr2:%x\n", __read_pkey_reg());
 	return 0;
 }

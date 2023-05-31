@@ -201,17 +201,33 @@ int get_pkru_from_sigframe(const void __user *buf, uint32_t * pkru_value)
 static inline int copy_fpregs_to_sigframe(struct xregs_state __user *buf)
 {
 	int err;
-	int pkru = read_pkru();
+	//int pkru = read_pkru();
 	bool debug = (current->thread.debug != 0);
+	//int * ptr = 0x5010000 - 0x40;
 
-	if (debug) printk(KERN_DEBUG "xsave_to_user_sigframe buf=%px, pkru=%x pid=%d", buf, pkru, read_pkru(), task_pid_nr(current));	
+	if (debug) printk(KERN_DEBUG "copy_fpregs_to_sigframe buf=%px, pkru=%x pid=%d", buf, read_pkru(), task_pid_nr(current));	
 	if (use_xsave()) {
+		/*
 		//TODO: check pkru has write permission to the protected stack
-		if (pkru != 0) {
-			if (debug) printk(KERN_DEBUG "xsave_to_user_sigframe force pkru=%x => 0xCCCC0000 pid=%d", pkru, task_pid_nr(current));	
-			write_pkru(0xCCCC0000);
+		if (debug) {
+			if (pkru != 0xCCCC0000) {
+				printk(KERN_DEBUG "force pkru=%x => 0xCCCC0000 buf=%px pid=%d", pkru, buf, task_pid_nr(current));	
+				write_pkru(0xCCCC0000);
+			}
 		}
+		*/
 		err = xsave_to_user_sigframe(buf);
+		/*
+		if (debug) {
+			int val;
+			int err;
+			err = __copy_from_user(&val, ptr, sizeof(val));
+			printk(KERN_DEBUG "xsave_to_user_sigframe saved ptru=%x at ptr=%px err=%d, pid=%d", val, ptr, err, task_pid_nr(current));	
+			err = copy_to_user(ptr, &pkru, sizeof(pkru));
+			printk(KERN_DEBUG "xsave_to_user_sigframe revert to %x, err=%d, pid=%d",  pkru, err, task_pid_nr(current));	
+		}
+		*/
+
 		/*
 		if (get_pkru_from_sigframe(buf, &pkru) == 0) {
 			printk_ratelimited(KERN_DEBUG "pkru=%x saved in sigframe  pid=%d", pkru, task_pid_nr(current));	
@@ -260,6 +276,8 @@ int copy_fpstate_to_sigframe(void __user *buf, void __user *buf_fx, int size)
 	int ia32_fxstate = (buf != buf_fx);
 	int ret;
 	bool debug = (current->thread.debug != 0);
+
+	if (debug) printk(KERN_DEBUG "copy_fpstate_to_sigframe buf=%px buf_fx=%px, size=%d, pkru=%x pid=%d", buf, buf_fx, size, read_pkru(), task_pid_nr(current));	
 
 	ia32_fxstate &= (IS_ENABLED(CONFIG_X86_32) ||
 			 IS_ENABLED(CONFIG_IA32_EMULATION));

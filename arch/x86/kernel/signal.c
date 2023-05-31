@@ -246,6 +246,7 @@ get_sigframe(struct k_sigaction *ka, struct pt_regs *regs, size_t frame_size,
 	unsigned long buf_fx = 0;
 	int ret;
 	bool debug = (current->thread.debug != 0);
+	//int pkru = read_pkru();
 
 	if (debug) printk(KERN_DEBUG "get_sigframe pid=%d", task_pid_nr(current));	
 
@@ -297,12 +298,35 @@ get_sigframe(struct k_sigaction *ka, struct pt_regs *regs, size_t frame_size,
 	}
 
 	if (debug) printk(KERN_DEBUG "get_sigframe *fpstate=%px buf=%px pid=%d", *fpstate, buf_fx, task_pid_nr(current));	
+	/*
+	//force pkru
+	if (debug) {
+		if (pkru != 0xCCCC0000) {
+			printk(KERN_DEBUG "force pkru=%x => 0xCCCC0000 buf=%px pid=%d", pkru, buf_fx, task_pid_nr(current));	
+			write_pkru(0xCCCC0000);
+		}
+	}
+	*/
+
 	/* save i387 and extended state */
 	ret = copy_fpstate_to_sigframe(*fpstate, (void __user *)buf_fx, math_size);
 	if (ret < 0) {
 		if (debug) printk(KERN_DEBUG "copy_fpstate_to_sigframe failed=%d pid=%d", ret, task_pid_nr(current));	
 		return (void __user *)-1L;
 	}
+	/*
+	if (debug) {
+		int val;
+		int err;
+		int * ptr = 0x5010000 - 0x40;
+		err = copy_from_user(&val, ptr, sizeof(val));
+		printk(KERN_DEBUG "xsave_to_user_sigframe saved ptru=%x at ptr=%px err=%d, pid=%d", val, ptr, err, task_pid_nr(current));	
+		err = copy_to_user(ptr, &pkru, sizeof(pkru));
+		printk(KERN_DEBUG "xsave_to_user_sigframe revert to %x, err=%d, pid=%d",  pkru, err, task_pid_nr(current));	
+		write_pkru(pkru);
+	}
+	*/
+
 
 	if (debug) printk(KERN_DEBUG "get_sigframe return OK pkru=%x pid=%d", read_pkru(), task_pid_nr(current));	
 	return (void __user *)sp;
@@ -403,8 +427,9 @@ static int __setup_rt_frame(int sig, struct ksignal *ksig,
 	void __user *fp = NULL;
 	int pkru;
 	bool debug = (current->thread.debug != 0);
+	if (debug) printk(KERN_DEBUG "_setup_rt_frame  1 pkru=%x pid=%d", read_pkru(), task_pid_nr(current));	
 
-	if (debug) printk(KERN_DEBUG "a_setup_rt_frame pkru=%x pid=%d", get_pkru(), task_pid_nr(current));	
+	pkru = read_pkru();
 
 	frame = get_sigframe(&ksig->ka, regs, sizeof(*frame), &fp);
 	if (debug) printk(KERN_DEBUG "a_setup_rt_frame get_sigframe return frame=%px, pkru=%x pid=%d", frame, read_pkru(), task_pid_nr(current));	
@@ -497,16 +522,39 @@ static int __setup_rt_frame(int sig, struct ksignal *ksig,
 	struct rt_sigframe __user *frame;
 	void __user *fp = NULL;
 	unsigned long uc_flags;
+	int pkru = read_pkru();
+	bool debug = (current->thread.debug != 0);
+	if (debug) printk(KERN_DEBUG "__setup_rt_frame 2 pkru=%x pid=%d", read_pkru(), task_pid_nr(current));	
 
 	/* x86-64 should always use SA_RESTORER. */
 	if (!(ksig->ka.sa.sa_flags & SA_RESTORER))
 		return -EFAULT;
 
+	//force pkru
+	if (debug) {
+		if (pkru != 0xCCCC0000) {
+			printk(KERN_DEBUG "force pkru=%x => 0xCCCC0000 pid=%d", pkru,  task_pid_nr(current));	
+			write_pkru(0xCCCC0000);
+		}
+	}
+
 	frame = get_sigframe(&ksig->ka, regs, sizeof(struct rt_sigframe), &fp);
 	uc_flags = frame_uc_flags(regs);
 
+	if (debug) {
+		int val;
+		int err;
+		int * ptr = 0x5010000 - 0x40;
+		err = copy_from_user(&val, ptr, sizeof(val));
+		printk(KERN_DEBUG "sigframe have saved ptru=%x at ptr=%px err=%d, pid=%d", val, ptr, err, task_pid_nr(current));	
+		err = copy_to_user(ptr, &pkru, sizeof(pkru));
+		printk(KERN_DEBUG "overwrite sigframe ptru to %x, err=%d, pid=%d",  pkru, err, task_pid_nr(current));	
+	}
+
 	if (!user_access_begin(frame, sizeof(*frame)))
 		return -EFAULT;
+
+	if (debug) printk(KERN_DEBUG "__setup_rt_frame 3 pkru=%x pid=%d", read_pkru(), task_pid_nr(current));	
 
 	/* Create the ucontext.  */
 	unsafe_put_user(uc_flags, &frame->uc.uc_flags, Efault);
@@ -520,11 +568,13 @@ static int __setup_rt_frame(int sig, struct ksignal *ksig,
 	unsafe_put_sigmask(set, frame, Efault);
 	user_access_end();
 
+	if (debug) printk(KERN_DEBUG "__setup_rt_frame 4 pkru=%x pid=%d", read_pkru(), task_pid_nr(current));	
 	if (ksig->ka.sa.sa_flags & SA_SIGINFO) {
 		if (copy_siginfo_to_user(&frame->info, &ksig->info))
 			return -EFAULT;
 	}
 
+	if (debug) printk(KERN_DEBUG "__setup_rt_frame 5 pkru=%x pid=%d", read_pkru(), task_pid_nr(current));	
 	/* Set up registers for signal handler */
 	regs->di = sig;
 	/* In case the signal handler was declared without prototypes */
@@ -560,10 +610,20 @@ static int __setup_rt_frame(int sig, struct ksignal *ksig,
 	if (unlikely(regs->ss != __USER_DS))
 		force_valid_ss(regs);
 
+	if (debug) {
+		printk(KERN_DEBUG "revert thread ptru to %x, pid=%d",  pkru, task_pid_nr(current));	
+		write_pkru(pkru);
+	}
+
+	if (debug) printk(KERN_DEBUG "__setup_rt_frame 6 pkru=%x pid=%d", read_pkru(), task_pid_nr(current));	
 	return 0;
 
 Efault:
 	user_access_end();
+	if (debug) {
+		printk(KERN_DEBUG "revert thread ptru to %x, pid=%d",  pkru, task_pid_nr(current));	
+		write_pkru(pkru);
+	}
 	return -EFAULT;
 }
 #endif /* CONFIG_X86_32 */
@@ -683,7 +743,7 @@ SYSCALL_DEFINE0(sigreturn)
 
 	set_current_blocked(&set);
 
-	if (debug) printk(KERN_DEBUG "sigreturn 1 nested level =%d, pkru=%x pid=%d", current->thread.pkur_signal, read_pkru(), task_pid_nr(current));	
+	if (debug) printk(KERN_DEBUG "sigreturn 1 nested level =%d, pkru=%x pid=%d", current->thread.pkru_signal, read_pkru(), task_pid_nr(current));	
 
 	/*
 	 * x86_32 has no uc_flags bits relevant to restore_sigcontext.
@@ -695,11 +755,13 @@ SYSCALL_DEFINE0(sigreturn)
 	if (debug) printk(KERN_DEBUG "sigreturn 2 pkru=%x pid=%d", read_pkru(), task_pid_nr(current));	
 	//TODO:  do we need to handle both sigreturn and rt_sigreturn ?
 	if (current->thread.level_signal == 1) {
-		if (debug) printk(KERN_DEBUG "restore pkru=%x from task pid=%d", current->thread.pkru_signal, task_pid_nr(current));	
+		//write_pkru(current->thread.pkru_signal);
+		//if (debug) printk(KERN_DEBUG "restore pkru=%x from task pid=%d", current->thread.pkru_signal, task_pid_nr(current));	
+		if (debug) printk(KERN_DEBUG "sigreturn:do not restore pkru=%x from task pid=%d", current->thread.pkru_signal, task_pid_nr(current));	
 	}
 	if (current->thread.level_signal > 0) {
 		current->thread.level_signal--;
-		if (debug) printk(KERN_DEBUG "decrease nested level %d PKRU=%x pid=%d", current->thread.level_signal, read_pkru(), task_pid_nr(current));	
+		if (debug) printk(KERN_DEBUG "sigreturn:decrease nested level %d PKRU=%x pid=%d", current->thread.level_signal, read_pkru(), task_pid_nr(current));	
 	}
 	if (debug) printk(KERN_DEBUG "sigreturn 3 pkru=%x pid=%d", read_pkru(), task_pid_nr(current));	
 
@@ -748,8 +810,9 @@ SYSCALL_DEFINE0(rt_sigreturn)
 	//can thread/process still continue ?
 	//TODO: this need to be at x86 specific code path
 	if (current->thread.level_signal == 1) {
-		if (debug) printk(KERN_DEBUG "restore pkru=%x from task pid=%d", current->thread.pkru_signal, task_pid_nr(current));	
-		write_pkru(current->thread.pkru_signal);
+		//if (debug) printk(KERN_DEBUG "restore pkru=%x from task pid=%d", current->thread.pkru_signal, task_pid_nr(current));	
+		//write_pkru(current->thread.pkru_signal);
+		if (debug) printk(KERN_DEBUG "don't restore pkru=%x from task pid=%d", current->thread.pkru_signal, task_pid_nr(current));	
 	}
 	if (current->thread.level_signal > 0) {
 		current->thread.level_signal--;
@@ -843,7 +906,9 @@ setup_rt_frame(struct ksignal *ksig, struct pt_regs *regs)
 	sigset_t *set = sigmask_to_save();
 	compat_sigset_t *cset = (compat_sigset_t *) set;
 	int ret;
+	bool debug = (current->thread.debug != 0);
 
+	if (debug) printk(KERN_DEBUG "setup_rt_frame 1 PKUR=%x pid=%d", read_pkru(), task_pid_nr(current));	
 
 	/* Perform fixup for the pre-signal frame. */
 	rseq_signal_deliver(ksig, regs);
@@ -917,8 +982,9 @@ static void handle_signal(struct ksignal *ksig, struct pt_regs *regs)
 	if (stepping)
 		user_disable_single_step(current);
 
+	if (debug) printk(KERN_DEBUG "setup_rt_frame enter PKUR=%x pid=%d", read_pkru(), task_pid_nr(current));	
 	failed = (setup_rt_frame(ksig, regs) < 0);
-	if (debug) printk(KERN_DEBUG "setup_rt_frame failed=%d PKUR=%x pid=%d", failed, read_pkru(), task_pid_nr(current));	
+	if (debug) printk(KERN_DEBUG "setup_rt_frame return failed=%d PKUR=%x pid=%d", failed, read_pkru(), task_pid_nr(current));	
 	if (!failed) {
 
 		/*
@@ -1023,6 +1089,7 @@ COMPAT_SYSCALL_DEFINE0(x32_rt_sigreturn)
 	sigset_t set;
 	unsigned long uc_flags;
 	bool debug = (current->thread.debug != 0);
+	int pkru = read_pkru();
 
 	frame = (struct rt_sigframe_x32 __user *)(regs->sp - 8);
 

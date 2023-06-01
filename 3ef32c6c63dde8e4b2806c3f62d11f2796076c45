@@ -56,6 +56,23 @@
       "message": "+yich, fyi, wdyt for Flex?",
       "revId": "3ef32c6c63dde8e4b2806c3f62d11f2796076c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e173fb_00a8c9a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2023-06-01T00:54:10Z",
+      "side": 1,
+      "message": "actually, I\u0027d propose leaving this, so that max_xfer_size can be set by cr50_spi, but remove specifying max_xfer_size from tpm_tis_spi (the previous CL in this chain).",
+      "revId": "3ef32c6c63dde8e4b2806c3f62d11f2796076c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

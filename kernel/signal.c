@@ -45,6 +45,7 @@
 #include <linux/posix-timers.h>
 #include <linux/cgroup.h>
 #include <linux/audit.h>
+#include <linux/pkeys.h>
 
 #define CREATE_TRACE_POINTS
 #include <trace/events/signal.h>
@@ -4212,6 +4213,18 @@ do_sigaltstack (const stack_t *ss, stack_t *oss, unsigned long sp,
 		} else {
 			if (unlikely(ss_size < min_ss_size))
 				return -ENOMEM;
+		}
+
+		if (ss_sp && ss_size) {
+			int pkey;
+			pkey = arch_check_pkey_sigaltstack(current->mm,
+					(unsigned long) ss_sp,
+					(unsigned long) ss_sp + ss_size);
+			if (pkey < 0)
+				return -EINVAL;
+
+			if (pkey > 0)
+				t->sas_ss_pkey = pkey;
 		}
 
 		t->sas_ss_sp = (unsigned long) ss_sp;

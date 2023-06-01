@@ -65,6 +65,17 @@ extern int __arch_set_user_pkey_access(struct task_struct *tsk, int pkey,
 		mm_pkey_enforce_api_map(mm) &= ~(1U << pkey);                  \
 	}
 
+#define mm_pkey_sigaltstack_map(mm) (mm->context.pkey_sigaltstack_map)
+#define mm_set_pkey_sigaltstack(mm, pkey)                                      \
+	{                                                                      \
+		mm_pkey_sigaltstack_map(mm) |= (1U << pkey);                   \
+	}
+
+#define mm_clear_pkey_sigaltstack(mm, pkey)                                    \
+	{                                                                      \
+		mm_pkey_sigaltstack_map(mm) &= ~(1U << pkey);                  \
+	}
+
 static inline
 bool mm_pkey_is_allocated(struct mm_struct *mm, int pkey)
 {
@@ -104,6 +115,21 @@ static inline bool mm_pkey_enforce_api(struct mm_struct *mm, int pkey)
 }
 
 /*
+ * Return true if the pkey has SIGALTSTACK flag during allocation.
+ */
+static inline bool mm_pkey_sigaltstack(struct mm_struct *mm, int pkey)
+{
+	/*
+	 * Only pkey created by user space has the flag.
+	 * execute_only_pkey check is in mm_pkey_is_allocated().
+	 */
+	if (pkey != ARCH_DEFAULT_PKEY && mm_pkey_is_allocated(mm, pkey))
+		return mm_pkey_sigaltstack_map(mm) & (1U << pkey);
+
+	return false;
+}
+
+/*
  * Returns a positive, 4-bit key on success, or -1 on failure.
  */
 static inline int mm_pkey_alloc(struct mm_struct *mm, unsigned long flags)
@@ -132,6 +158,9 @@ static inline int mm_pkey_alloc(struct mm_struct *mm, unsigned long flags)
 	if (flags & PKEY_ENFORCE_API)
 		mm_set_pkey_enforce_api(mm, ret);
 
+	if (flags & PKEY_SIGALTSTACK)
+		mm_set_pkey_sigaltstack(mm, ret);
+
 	return ret;
 }
 
@@ -149,6 +178,7 @@ int mm_pkey_free(struct mm_struct *mm, int pkey, enum caller_origin called)
 		return -EACCES;
 
 	mm_clear_pkey_enforce_api(mm, pkey);
+	mm_clear_pkey_sigaltstack(mm, pkey);
 	mm_set_pkey_free(mm, pkey);
 
 	return 0;
@@ -169,7 +199,7 @@ static inline int vma_pkey(struct vm_area_struct *vma)
 
 static inline bool arch_check_pkey_alloc_flags(unsigned long flags)
 {
-	unsigned long valid_flags = PKEY_ENFORCE_API;
+	unsigned long valid_flags = PKEY_ENFORCE_API | PKEY_SIGALTSTACK;
 
 	if (flags & ~valid_flags)
 		return false;
@@ -224,6 +254,54 @@ static inline int arch_check_pkey_enforce_api(struct mm_struct *mm,
 	}
 
 	return 0;
+}
+
+static inline int __arch_check_pkey_sigaltstack(struct vm_area_struct *vma)
+{
+	int pkey = vma_pkey(vma);
+
+	if (mm_pkey_sigaltstack(vma->vm_mm, pkey)) {
+		return pkey;
+	}
+
+	return 0;
+}
+
+/*
+ * arch_update_pkey_sigaltstack
+ */
+static inline int arch_check_pkey_sigaltstack(struct mm_struct *mm,
+					      unsigned long start,
+					      unsigned long end)
+{
+	struct vm_area_struct *vma;
+	int pkey;
+	int res = -EINVAL;
+
+	if (!arch_pkeys_enabled())
+		return 0;
+
+	while (true) {
+		vma = find_vma_intersection(mm, start, end);
+		if (!vma)
+			break;
+
+		pkey = __arch_check_pkey_sigaltstack(vma);
+		if (res == -EINVAL)
+			res = pkey;
+		else if (res != pkey)
+			/*
+			* must have the same PKEY
+			*/
+			return -EINVAL;
+
+		if (vma->vm_end >= end)
+			break;
+
+		start = vma->vm_end;
+	}
+
+	return res;
 }
 
 #endif /*_ASM_X86_PKEYS_H */

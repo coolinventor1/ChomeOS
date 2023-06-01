@@ -1099,6 +1099,7 @@ struct task_struct {
 	unsigned long			sas_ss_sp;
 	size_t				sas_ss_size;
 	unsigned int			sas_ss_flags;
+	unsigned int			sas_ss_pkey;
 
 	struct callback_head		*task_works;
 

@@ -62,6 +62,14 @@ static inline int arch_check_pkey_enforce_api(struct mm_struct *mm,
 	return 0;
 }
 
+static inline int arch_check_pkey_sigaltstack(struct mm_struct *mm,
+					      unsigned long start,
+					      unsigned long end)
+{
+	// 0 by default.
+	return 0;
+}
+
 #endif /* ! CONFIG_ARCH_HAS_PKEYS */
 
 #endif /* _LINUX_PKEYS_H */

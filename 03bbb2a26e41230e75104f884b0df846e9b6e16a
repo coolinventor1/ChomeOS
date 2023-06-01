@@ -46,6 +46,30 @@
       },
       "revId": "03bbb2a26e41230e75104f884b0df846e9b6e16a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ea5685_e4ade4e6",
+        "filename": "drivers/gpu/drm/i915/display/intel_tc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-06-01T23:00:13Z",
+      "side": 1,
+      "message": "Thanks, Gil. Yes, including it in the change that uses the function is a good way to resolve this.",
+      "parentUuid": "ff0263e6_516175bc",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "03bbb2a26e41230e75104f884b0df846e9b6e16a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

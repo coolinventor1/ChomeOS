@@ -568,7 +568,12 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	}
 
 	rval = ipu_buttress_authenticate(isp);
-	if (rval) {
+	if (rval == -EAGAIN) {
+		ipu_buttress_reset_authentication(isp);
+		rval = -EPROBE_DEFER;
+		dev_warn(&isp->pdev->dev, "Defer probe to retry FW auth\n");
+		goto out_ipu_bus_del_devices;
+	} else if (rval) {
 		dev_err(&isp->pdev->dev, "FW authentication failed(%d)\n",
 			rval);
 		goto out_ipu_bus_del_devices;

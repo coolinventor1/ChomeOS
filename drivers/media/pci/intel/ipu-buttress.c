@@ -854,6 +854,7 @@ auth:
 	if (rval) {
 		dev_err(&isp->pdev->dev, "Expect magic number timeout 0x%x\n",
 			data);
+		rval = -EAGAIN;
 		goto iunit_power_off;
 	}
 

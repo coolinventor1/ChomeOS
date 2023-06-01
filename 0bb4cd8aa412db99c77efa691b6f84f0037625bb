@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c1f190_110727f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2023-06-01T01:00:45Z",
+      "side": 1,
+      "message": "not sure it is fixed by tpm_del_char_device fix.\nwhat if tpm_class_shutdown happens after tpm_del_char_device? tpm_del_char_device sets chip-\u003eops to NULL and we get this problem here still. \nthe original issue was null pointer dereference here, not in tpm_del_char_device, which means shytdown was called after tpm_del_char_device iiuc. see b/160345234",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "0bb4cd8aa412db99c77efa691b6f84f0037625bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

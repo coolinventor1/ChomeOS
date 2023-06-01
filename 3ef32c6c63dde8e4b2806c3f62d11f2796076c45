@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe4ae5a_10e74c43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2023-06-01T00:52:10Z",
+      "side": 1,
+      "message": "that is a different thing though: upstream implemented a loop in case burstcnt correctly indicates that there are more than 64 bytes available. our GSC actually never makes more than 64 bytes available at a time.\n\nthis CL was a protection from bus issues which resulted in random values here. we actually don\u0027t want a loop that attempts to read a lot of bytes out of the FIFO in this case.\n\nsee the original CL (https://crrev.com/c/362177). we may consider running w/o this patch, a lot of changes were made since 2016, so it\u0027s possible we never can end up in the situation when we read e.g. FF...FF from STS. but we did have this problem at the time the patch landed, and there was no change that fixed specifically it. so, for GSC specifically checking that there\u0027s no more than 64 bytes makes sense.\n\non the other hand, supporting non-GSC TPMs requires that we drop this limitation (since they may indicate \u003e64 here), so let\u0027s try and see if we get any issues.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "3ef32c6c63dde8e4b2806c3f62d11f2796076c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d4c6b165_b852dc82",
@@ -14,6 +37,23 @@
       "writtenOn": "2023-05-31T17:12:32Z",
       "side": 1,
       "message": "Re Seanbot: Labeling reverts of non-upstream patches as CR-1 because they don\u0027t have a reference to the non-existing upstream revert is not very valuable.",
+      "revId": "3ef32c6c63dde8e4b2806c3f62d11f2796076c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ac43f0_e22e1d20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2023-06-01T00:52:10Z",
+      "side": 1,
+      "message": "+yich, fyi, wdyt for Flex?",
       "revId": "3ef32c6c63dde8e4b2806c3f62d11f2796076c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1046,10 +1046,13 @@ static void gfx_v9_0_check_if_need_gfxoff(struct amdgpu_device *adev)
 		     !adev->gfx.rlc.is_rlc_v2_1)) /* without rlc save restore ucodes */
 			adev->pm.pp_feature &= ~PP_GFXOFF_MASK;
 
-		if (adev->pm.pp_feature & PP_GFXOFF_MASK)
+		if (adev->pm.pp_feature & PP_GFXOFF_MASK) {
 			adev->pg_flags |= AMD_PG_SUPPORT_GFX_PG |
-				AMD_PG_SUPPORT_CP |
-				AMD_PG_SUPPORT_RLC_SMU_HS;
+				AMD_PG_SUPPORT_CP;
+
+			if (adev->pdev->device != 0x15d8)
+				adev->pg_flags |= AMD_PG_SUPPORT_RLC_SMU_HS;
+		}
 		break;
 	case CHIP_RENOIR:
 		if (adev->pm.pp_feature & PP_GFXOFF_MASK)

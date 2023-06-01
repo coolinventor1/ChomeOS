@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "512b0fc5_193cad65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2023-06-01T21:50:21Z",
+      "side": 1,
+      "message": "One of the patch revisions from upstream mentions the WA in the commit message as a different number as per one of the review comments: WA_14017248603: adlp\n\nAre we purposely just using the rev1 of the original patch? The code functionality looks good, I was wondering if we need to update the commit message and WA number to update the latest rev.\n\nManasi",
+      "revId": "1361b314a4f85c7fc12022f2edda3868fcff6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

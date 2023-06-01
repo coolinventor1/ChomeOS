@@ -52,6 +52,24 @@
       "parentUuid": "c16f25bd_3af42f05",
       "revId": "11cf0bcdc830647d83b32d8a35d4246d5504a8a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99bcae09_268830d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-06-01T20:25:49Z",
+      "side": 1,
+      "message": "It would be nice to check with Kees as well, i.e. what to expect when kCFI detects a violation, and get ourselves ready to dealing with such cases - monitoring/ telemetry, etc.",
+      "parentUuid": "6f81dbd3_b8ceae62",
+      "revId": "11cf0bcdc830647d83b32d8a35d4246d5504a8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

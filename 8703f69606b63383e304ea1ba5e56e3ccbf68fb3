@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c5f064_988f7d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2023-06-01T15:47:37Z",
+      "side": 1,
+      "message": "+Tomasz as Sergey\u0027s OOO.",
+      "revId": "8703f69606b63383e304ea1ba5e56e3ccbf68fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

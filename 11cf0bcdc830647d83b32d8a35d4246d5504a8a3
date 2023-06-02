@@ -106,6 +106,24 @@
       "parentUuid": "955a3962_e3fb5659",
       "revId": "11cf0bcdc830647d83b32d8a35d4246d5504a8a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1853c91a_c206e083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-02T15:45:13Z",
+      "side": 1,
+      "message": "- Are we planning for any devices 6.1 and later to have 16 MB kernel partitions?\nYes, this will happen as part of uprevs\n- If so, do we have a good way of selectively enabling it?\nYes, with portage use flags",
+      "parentUuid": "6ee9945e_d8211f79",
+      "revId": "11cf0bcdc830647d83b32d8a35d4246d5504a8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

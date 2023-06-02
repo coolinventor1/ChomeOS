@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c26aba_7defd02c",
+        "filename": "Documentation/devicetree/bindings/input/elan,ekth6915.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-02T15:00:06Z",
+      "side": 1,
+      "message": "these shouldn\u0027t be changed.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "18b907b6b68cdf5f827aaec290069e0e37f2e887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

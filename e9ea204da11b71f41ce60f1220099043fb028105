@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f976206_d1c7450b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 86
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-06-02T06:07:55Z",
+      "side": 1,
+      "message": "CHROMIUM: arm64: dts: mt8188: Remove the unnecessary dma-ranges\nCHROMIUM: arm64: dts: mt8188: Add dma-ranges for the parent \"soc\" node\nCHROMIUM: arm64: dts: mt8186: Remove the unnecessary dma-ranges\nFROMLIST: MAINTAINERS: iommu/mediatek: Update the header file name\nFROMLIST: iommu/mediatek: mt8188: Add iova_region_larb_msk\nFROMLIST: iommu/mediatek: Add MT8188 IOMMU Support\nFROMLIST: iommu/mediatek: Add enable IOMMU SMC command for INFRA masters\nFROMLIST: iommu/mediatek: Adjust mtk_iommu_config flow\nFROMLIST: iommu/mediatek: Fix two IOMMU share pagetable issue\nFROMLIST: dt-bindings: mediatek: mt8188: Add binding for MM \u0026 INFRA IOMMU\nUPSTREAM: arm64: dts: mt8186: Add dma-ranges for the parent \"soc\" node\nUPSTREAM: arm64: dts: mt8195: Add dma-ranges for the parent \"soc\" node\nUPSTREAM: media: mediatek: vcodec: Remove the setting for dma_mask\nUPSTREAM: iommu/mediatek: Set dma_mask for the master devices\nUPSTREAM: iommu/mediatek: Add a gap for the iova regions\nUPSTREAM: iommu/mediatek: mt8186: Add iova_region_larb_msk\nUPSTREAM: iommu/mediatek: mt8195: Add iova_region_larb_msk\nUPSTREAM: iommu/mediatek: mt8192: Add iova_region_larb_msk\nUPSTREAM: iommu/mediatek: Get regionid from larb/port id\nUPSTREAM: iommu/mediatek: Improve comment for the current region/bank\nUPSTREAM: dt-bindings: media: mediatek,jpeg: Remove dma-ranges property\nUPSTREAM: dt-bindings: media: mediatek,vcodec: Remove dma-ranges property\nRevert \"FROMLIST: dt-bindings: mediatek: mt8188: Add binding for MM \u0026 INFRA IOMMU\"\nRevert \"FROMLIST: iommu/mediatek: Adjust mtk_iommu_config flow\"\nRevert \"FROMLIST: iommu/mediatek: Add enable IOMMU SMC command for INFRA master\"\nRevert \"FROMLIST: iommu/mediatek: Add MT8188 IOMMU Support\"\nRevert \"FIXUP: iommu/mediatek: set dma_mask for PGTABLE_PA35_EN\"",
+      "revId": "e9ea204da11b71f41ce60f1220099043fb028105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

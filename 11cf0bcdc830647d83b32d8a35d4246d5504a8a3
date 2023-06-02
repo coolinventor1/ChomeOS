@@ -124,6 +124,24 @@
       "parentUuid": "6ee9945e_d8211f79",
       "revId": "11cf0bcdc830647d83b32d8a35d4246d5504a8a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7689c473_1d2bd1f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2023-06-02T15:47:41Z",
+      "side": 1,
+      "message": "Thanks. It would be great to enable it across the board but if we cannot, enabling it where we can makes sense IMO.",
+      "parentUuid": "1853c91a_c206e083",
+      "revId": "11cf0bcdc830647d83b32d8a35d4246d5504a8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

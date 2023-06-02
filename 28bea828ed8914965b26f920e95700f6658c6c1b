@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1368dcf0_e6a20d50",
+        "filename": "Documentation/devicetree/bindings/input/elan,ekth6915.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-06-02T13:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74749ee7_74e63574",
+      "range": {
+        "startLine": 43,
+        "startChar": 23,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "28bea828ed8914965b26f920e95700f6658c6c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bde8de06_d4b81327",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-02T12:07:22Z",
       "side": 1,
       "message": "since the requirement of the 2 compatible are different. Please use if/then. For example:\n```\nif:\n  properties:\n    compatible:\n      contains:\n        const: google,cros-ec-keyb\nthen:\n  $ref: \"/schemas/input/matrix-keymap.yaml#\"\n  required:\n    - keypad,num-rows\n    - keypad,num-columns\n    - linux,keymap\n```",
+      "revId": "28bea828ed8914965b26f920e95700f6658c6c1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05536fe2_f874a030",
+        "filename": "Documentation/devicetree/bindings/input/elan,ekth6915.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-06-02T13:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde8de06_d4b81327",
       "revId": "28bea828ed8914965b26f920e95700f6658c6c1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

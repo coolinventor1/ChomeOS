@@ -70,6 +70,24 @@
       "parentUuid": "6f81dbd3_b8ceae62",
       "revId": "11cf0bcdc830647d83b32d8a35d4246d5504a8a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955a3962_e3fb5659",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-02T00:15:02Z",
+      "side": 1,
+      "message": "According to available documentation, performance impact seems to be in the range of 1%. I am much more concerned about image size. From https://clang.llvm.org/docs/ControlFlowIntegrity.html: \"Note that this scheme has not yet been optimized for binary size; an increase of up to 15% has been observed for Chromium\". If the same is true for the kernel, we would run out of partition space on systems where the kernel partition size is limited to 16 MB.",
+      "parentUuid": "99bcae09_268830d3",
+      "revId": "11cf0bcdc830647d83b32d8a35d4246d5504a8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

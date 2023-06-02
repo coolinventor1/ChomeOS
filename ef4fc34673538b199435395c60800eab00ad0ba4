@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c7423c_55f497ad",
+        "filename": "Documentation/devicetree/bindings/input/elan,ekth6915.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-02T12:07:22Z",
+      "side": 1,
+      "message": "If the compatible in dts is like `compatible \u003d \"ilitek,ili9882t\";`, then you should use:\n\ncompatible:\n    oneOf:\n      - enum:\n          - elan,ekth6915\n          - ilitek,ili9882t\n          \nIf the compatible in dts is like `compatible \u003d \"ilitek,ili9882t\", \"elan,ekth6915\";` then current is correct.",
+      "revId": "ef4fc34673538b199435395c60800eab00ad0ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -15,11 +15,14 @@ description:
 
 properties:
   compatible:
-    items:
-      - const: elan,ekth6915
+    enum:
+      - elan,ekth6915
+      - ilitek,ili9882t
 
   reg:
-    const: 0x10
+    enum:
+      - 0x10
+      - 0x41
 
   interrupts:
     maxItems: 1
@@ -40,6 +43,20 @@ required:
   - reg
   - interrupts
   - vcc33-supply
+
+allOf:
+  - if:
+      properties:
+        compatible:
+          contains:
+            const: ilitek,ili9882t
+    then:
+      properties:
+        reg:
+          enum:
+            - 0x41
+        required:
+          - vccio-supply
 
 additionalProperties: false
 

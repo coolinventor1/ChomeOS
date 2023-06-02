@@ -3649,6 +3649,11 @@ struct iwl_trans *iwl_trans_pcie_alloc(struct pci_dev *pdev,
 	if (!cfg_trans->gen2)
 		ops = &trans_ops_pcie;
 
+	/* reassign our BAR 0 due to possible runtime PM races */
+	ret = pci_assign_resource(pdev, 0);
+	if (ret)
+		return ERR_PTR(ret);
+
 	ret = pcim_enable_device(pdev);
 	if (ret)
 		return ERR_PTR(ret);

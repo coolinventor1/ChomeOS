@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8943ca5_67d2dd51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-06-02T08:37:48Z",
+      "side": 1,
+      "message": "Hi Prashant Malani, the patchset 3 will create a device node for each retimer device.",
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 //
 // Authors: David Yang <yangxiaohua@everest-semi.com>
 //
-
+#define DEBUG
 #include <linux/clk.h>
 #include <linux/i2c.h>
 #include <linux/interrupt.h>
@@ -16,6 +16,7 @@
 #include <sound/soc.h>
 #include <sound/soc-dapm.h>
 #include <sound/tlv.h>
+#include <linux/delay.h>
 #include "es8326.h"
 
 struct es8326_priv {
@@ -27,6 +28,7 @@ struct es8326_priv {
 	struct delayed_work button_press_work;
 	struct snd_soc_jack *jack;
 	int irq;
+	int hp;
 	/* The lock protects the situation that an irq is generated
 	 * while enabling or disabling or during an irq.
 	 */
@@ -38,7 +40,73 @@ struct es8326_priv {
 	u8 interrupt_clk;
 	bool jd_inverted;
 	unsigned int sysclk;
+
+	int hp_detect_gpio;
+	int calidone;
+	int play_record_active;
+
+	int es8326_ver;
 };
+
+static int es8326_dacstream_event(struct snd_soc_dapm_widget *w,
+		  struct snd_kcontrol *kcontrol, int event)
+{
+	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
+	struct es8326_priv *es8326 = snd_soc_component_get_drvdata(component);
+	unsigned int regv = 0;
+	printk("enter into %s,\n", __func__);
+	regv = snd_soc_component_read(component, ES8326_HP_CAL);
+	switch (event) {
+	case SND_SOC_DAPM_PRE_PMU:
+		printk("enter into %s, ---> SND_SOC_DAPM_PRE_PMU\n", __func__);
+		break;
+	case SND_SOC_DAPM_POST_PMU:
+		printk("enter into %s, ---> SND_SOC_DAPM_POST_PMU\n", __func__);
+		regmap_write(es8326->regmap, ES8326_HP_DRIVER, 0xA0);
+		regmap_write(es8326->regmap, ES8326_DAC2HPMIX, 0xaa);
+		regmap_write(es8326->regmap, ES8326_ANA_PDN, 0x00);
+		regmap_write(es8326->regmap, ES8326_ANA_LP, 0xf0);
+		regmap_write(es8326->regmap, ES8326_ANA_LP, 0xe8);
+		break;
+	case SND_SOC_DAPM_PRE_PMD:
+		printk("enter into %s, ---> SND_SOC_DAPM_PRE_PMD\n", __func__);
+		regmap_write(es8326->regmap, ES8326_HP_CAL, 0x00);
+		regmap_write(es8326->regmap, ES8326_HP_DRIVER, 0x81);
+		break;
+	}
+
+	return 0;
+}
+
+static int headphone_enable_event(struct snd_soc_dapm_widget *w,
+				    struct snd_kcontrol *kcontrol, int event)
+{
+	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
+	struct es8326_priv *es8326 = snd_soc_component_get_drvdata(component);
+	unsigned int regv = 0;
+
+	regv = snd_soc_component_read(component, ES8326_HP_CAL);
+	printk("enter into %s, regv = %2x\n", __func__, regv);
+	switch (event) {
+	case SND_SOC_DAPM_PRE_PMU:
+		printk("enter into es8326_headphone ---> SND_SOC_DAPM_PRE_PMU\n");
+
+		break;
+	case SND_SOC_DAPM_POST_PMU:
+		printk("enter into es8326_headphone ---> SND_SOC_DAPM_POST_PMU\n");
+		regmap_write(es8326->regmap, ES8326_RESET, 0x80);
+		break;
+	case SND_SOC_DAPM_PRE_PMD:
+		printk("enter into es8326_headphone ---> SND_SOC_DAPM_PRE_PMD\n");
+		regmap_write(es8326->regmap, ES8326_HP_CAL, 0x00);
+		break;
+	default:
+		dev_dbg(component->dev,
+			"Unhandled dapm widget event %d from %s\n",
+			event, w->name);
+	}
+	return 0;
+}
 
 static const SNDRV_CTL_TLVD_DECLARE_DB_SCALE(dac_vol_tlv, -9550, 50, 0);
 static const SNDRV_CTL_TLVD_DECLARE_DB_SCALE(adc_vol_tlv, -9550, 50, 0);
@@ -110,7 +178,9 @@ static const struct snd_soc_dapm_widget es8326_dapm_widgets[] = {
 
 	/* Digital Interface */
 	SND_SOC_DAPM_AIF_OUT("I2S OUT", "I2S1 Capture", 0, SND_SOC_NOPM, 0, 0),
-	SND_SOC_DAPM_AIF_IN("I2S IN", "I2S1 Playback", 0, SND_SOC_NOPM, 0, 0),
+	SND_SOC_DAPM_AIF_IN_E("I2S IN", "I2S1 Playback", 0, SND_SOC_NOPM, 0, 0,
+			es8326_dacstream_event, SND_SOC_DAPM_PRE_PMU |
+			SND_SOC_DAPM_PRE_PMD | SND_SOC_DAPM_POST_PMU),
 
 	/* ADC Digital Mute */
 	SND_SOC_DAPM_PGA("ADC L1", ES8326_ADC_MUTE, 0, 1, NULL, 0),
@@ -121,11 +191,6 @@ static const struct snd_soc_dapm_widget es8326_dapm_widgets[] = {
 	/* Analog Power Supply*/
 	SND_SOC_DAPM_DAC("Right DAC", NULL, ES8326_ANA_PDN, 0, 1),
 	SND_SOC_DAPM_DAC("Left DAC", NULL, ES8326_ANA_PDN, 1, 1),
-	SND_SOC_DAPM_SUPPLY("Analog Power", ES8326_ANA_PDN, 7, 1, NULL, 0),
-	SND_SOC_DAPM_SUPPLY("IBias Power", ES8326_ANA_PDN, 6, 1, NULL, 0),
-	SND_SOC_DAPM_SUPPLY("ADC Vref", ES8326_ANA_PDN, 5, 1, NULL, 0),
-	SND_SOC_DAPM_SUPPLY("DAC Vref", ES8326_ANA_PDN, 4, 1, NULL, 0),
-	SND_SOC_DAPM_SUPPLY("Vref Power", ES8326_ANA_PDN, 3, 1, NULL, 0),
 	SND_SOC_DAPM_SUPPLY("MICBIAS1", ES8326_ANA_MICBIAS, 2, 0, NULL, 0),
 	SND_SOC_DAPM_SUPPLY("MICBIAS2", ES8326_ANA_MICBIAS, 3, 0, NULL, 0),
 
@@ -133,20 +198,14 @@ static const struct snd_soc_dapm_widget es8326_dapm_widgets[] = {
 	SND_SOC_DAPM_PGA("RHPMIX", ES8326_DAC2HPMIX, 3, 0, NULL, 0),
 
 	/* Headphone Charge Pump and Output */
-	SND_SOC_DAPM_SUPPLY("HPOR Cal", ES8326_HP_CAL, 7, 1, NULL, 0),
-	SND_SOC_DAPM_SUPPLY("HPOL Cal", ES8326_HP_CAL, 3, 1, NULL, 0),
-	SND_SOC_DAPM_SUPPLY("Headphone Charge Pump", ES8326_HP_DRIVER,
-			    3, 1, NULL, 0),
-	SND_SOC_DAPM_SUPPLY("Headphone Driver Bias", ES8326_HP_DRIVER,
-			    2, 1, NULL, 0),
-	SND_SOC_DAPM_SUPPLY("Headphone LDO", ES8326_HP_DRIVER,
-			    1, 1, NULL, 0),
-	SND_SOC_DAPM_SUPPLY("Headphone Reference", ES8326_HP_DRIVER,
-			    0, 1, NULL, 0),
-	SND_SOC_DAPM_REG(snd_soc_dapm_supply, "HPOR Supply", ES8326_HP_CAL,
-			 ES8326_HPOR_SHIFT, 7, 7, 0),
-	SND_SOC_DAPM_REG(snd_soc_dapm_supply, "HPOL Supply", ES8326_HP_CAL,
-			 0, 7, 7, 0),
+	SND_SOC_DAPM_OUT_DRV_E("HPOR Enable", ES8326_HP_CAL, 6, 0, NULL, 0,
+			headphone_enable_event,
+			SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU |
+			SND_SOC_DAPM_PRE_PMD),
+	SND_SOC_DAPM_OUT_DRV_E("HPOL Enable", ES8326_HP_CAL, 2, 0, NULL, 0,
+			headphone_enable_event,
+			SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU |
+			SND_SOC_DAPM_PRE_PMD),
 
 	SND_SOC_DAPM_OUTPUT("HPOL"),
 	SND_SOC_DAPM_OUTPUT("HPOR"),
@@ -166,40 +225,19 @@ static const struct snd_soc_dapm_route es8326_dapm_routes[] = {
 	{"I2S OUT", NULL, "ADC L"},
 	{"I2S OUT", NULL, "ADC R"},
 
-	{"I2S OUT", NULL, "Analog Power"},
-	{"I2S OUT", NULL, "ADC Vref"},
-	{"I2S OUT", NULL, "Vref Power"},
-	{"I2S OUT", NULL, "IBias Power"},
-	{"I2S IN", NULL, "Analog Power"},
-	{"I2S IN", NULL, "DAC Vref"},
-	{"I2S IN", NULL, "Vref Power"},
-	{"I2S IN", NULL, "IBias Power"},
-
 	{"Right DAC", NULL, "I2S IN"},
 	{"Left DAC", NULL, "I2S IN"},
-
 	{"LHPMIX", NULL, "Left DAC"},
 	{"RHPMIX", NULL, "Right DAC"},
+	{"HPOL Enable", NULL, "LHPMIX"},
+	{"HPOR Enable", NULL, "RHPMIX"},
 
-	{"HPOR", NULL, "HPOR Cal"},
-	{"HPOL", NULL, "HPOL Cal"},
-	{"HPOR", NULL, "HPOR Supply"},
-	{"HPOL", NULL, "HPOL Supply"},
-	{"HPOL", NULL, "Headphone Charge Pump"},
-	{"HPOR", NULL, "Headphone Charge Pump"},
-	{"HPOL", NULL, "Headphone Driver Bias"},
-	{"HPOR", NULL, "Headphone Driver Bias"},
-	{"HPOL", NULL, "Headphone LDO"},
-	{"HPOR", NULL, "Headphone LDO"},
-	{"HPOL", NULL, "Headphone Reference"},
-	{"HPOR", NULL, "Headphone Reference"},
-
-	{"HPOL", NULL, "LHPMIX"},
-	{"HPOR", NULL, "RHPMIX"},
+	{"HPOL", NULL, "HPOL Enable"},
+	{"HPOR", NULL, "HPOR Enable"},
 };
 
 static const struct regmap_range es8326_volatile_ranges[] = {
-	regmap_reg_range(ES8326_HP_DETECT, ES8326_HP_DETECT),
+	regmap_reg_range(ES8326_CTIA_OMTP_STA, ES8326_CSM_MUTE_STA),
 };
 
 static const struct regmap_access_table es8326_volatile_table = {
@@ -263,11 +301,12 @@ static const struct _coeff_div coeff_div[] = {
 	{192, 16000, 3072000, 0x20, 0x02, 0x05, 0x75, 0x0A, 0x1B, 0x1F, 0x3F},
 	{200, 48000, 9600000, 0x04, 0x04, 0x0F, 0x2D, 0x0A, 0x0A, 0x1F, 0x1F},
 	{250, 48000, 12000000, 0x04, 0x04, 0x0F, 0x2D, 0x0A, 0x0A, 0x27, 0x27},
-	{256, 8000, 2048000, 0x60, 0x00, 0x11, 0x35, 0x0A, 0x1B, 0x1F, 0x7F},
-	{256, 16000, 4096000, 0x20, 0x00, 0x01, 0x35, 0x0A, 0x1B, 0x1F, 0x3F},
 
-	{256, 44100, 11289600, 0x00, 0x00, 0x10, 0x2D, 0x0A, 0x0A, 0x1F, 0x1F},
-	{256, 48000, 12288000, 0x00, 0x00, 0x30, 0x2D, 0x0A, 0x0A, 0x1F, 0x1F},
+	{256, 8000, 2048000, 0x01, 0x00, 0x30, 0x2D, 0x26, 0x26, 0x1F, 0x1F},
+	{256, 16000, 4096000, 0x01, 0x00, 0x30, 0x2D, 0x26, 0x26, 0x1F, 0x1F},
+
+	{256, 44100, 11289600, 0x01, 0x00, 0x30, 0x2D, 0x26, 0x26, 0x1F, 0x1F},
+	{256, 48000, 12288000, 0x01, 0x00, 0x30, 0x2D, 0x26, 0x26, 0x1F, 0x1F},
 	{288, 8000, 2304000, 0x20, 0x00, 0x01, 0x35, 0x0A, 0x1B, 0x23, 0x47},
 	{384, 8000, 3072000, 0x60, 0x02, 0x05, 0x75, 0x0A, 0x1B, 0x1F, 0x7F},
 	{384, 16000, 6144000, 0x20, 0x02, 0x03, 0x35, 0x0A, 0x1B, 0x1F, 0x3F},
@@ -328,7 +367,7 @@ static int es8326_set_dai_fmt(struct snd_soc_dai *codec_dai, unsigned int fmt)
 	switch (fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) {
 	case SND_SOC_DAIFMT_CBC_CFP:
 		snd_soc_component_update_bits(component, ES8326_RESET,
-					      ES8326_MASTER_MODE_EN, ES8326_MASTER_MODE_EN);
+				ES8326_MASTER_MODE_EN, ES8326_MASTER_MODE_EN);
 		break;
 	case SND_SOC_DAIFMT_CBC_CFC:
 		break;
@@ -370,6 +409,7 @@ static int es8326_pcm_hw_params(struct snd_pcm_substream *substream,
 	u8 srate = 0;
 	int coeff;
 
+	regmap_write(es8326->regmap, ES8326_RESET, 0x17);
 	coeff = get_coeff(es8326->sysclk, params_rate(params));
 	/* bit size */
 	switch (params_format(params)) {
@@ -419,18 +459,62 @@ static int es8326_pcm_hw_params(struct snd_pcm_substream *substream,
 	return 0;
 }
 
-static int es8326_set_bias_level(struct snd_soc_component *codec,
+static int es8326_stream_prepare(struct snd_pcm_substream *substream,
+				   struct snd_soc_dai *dai)
+{
+	struct snd_soc_component *component = dai->component;
+	struct es8326_priv *es8326 = snd_soc_component_get_drvdata(component);
+	unsigned int regv = 0;
+
+	printk("Enter into %s\n", __func__);
+	es8326->play_record_active = 1;
+	if(es8326->calidone == 0) {
+		printk("%s, startup headphone calibrate\n", __func__);
+		es8326->calidone = 1;
+		regmap_write(es8326->regmap, ES8326_VMIDLOW, 0x23);
+		regv = snd_soc_component_read(component, ES8326_HP_CAL);
+		regv |= 0x88;
+		regmap_write(es8326->regmap, ES8326_HP_CAL, regv);
+		regmap_write(es8326->regmap, ES8326_RESET, 0x80);
+		msleep(100);
+	}
+
+	return 0;
+}
+
+static void es8326_stream_shutdown(struct snd_pcm_substream *substream,
+				   struct snd_soc_dai *dai)
+{
+	struct snd_soc_component *component = dai->component;
+	struct es8326_priv *es8326 = snd_soc_component_get_drvdata(component);
+
+	printk("Enter into %s\n", __func__);
+	if(substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
+	{
+		printk("Enter into %s----->SNDRV_PCM_STREAM_PLAYBACK\n", __func__);
+		regmap_write(es8326->regmap, ES8326_HP_CAL, 0x00);
+	}
+
+}
+
+static int es8326_set_bias_level(struct snd_soc_component *component,
 				 enum snd_soc_bias_level level)
 {
-	struct es8326_priv *es8326 = snd_soc_component_get_drvdata(codec);
+	struct es8326_priv *es8326 = snd_soc_component_get_drvdata(component);
 	int ret;
 
+	printk("Enter into %s, level = %d\n", __func__, level);
 	switch (level) {
 	case SND_SOC_BIAS_ON:
+		if(es8326->play_record_active == 0) return 0;
+
 		ret = clk_prepare_enable(es8326->mclk);
 		if (ret)
 			return ret;
-		regmap_write(es8326->regmap, ES8326_RESET, ES8326_PWRUP_SEQ_EN);
+		msleep(10);
+		regmap_write(es8326->regmap, ES8326_RESET, 0x90);
+		snd_soc_component_update_bits(component, ES8326_DAC_DSM,
+				0x01, 0x00);
 		regmap_write(es8326->regmap, ES8326_INTOUT_IO, 0x45);
 		regmap_write(es8326->regmap, ES8326_SDINOUT1_IO,
 			    (ES8326_IO_DMIC_CLK << ES8326_SDINOUT1_SHIFT));
@@ -438,24 +522,33 @@ static int es8326_set_bias_level(struct snd_soc_component *codec,
 		regmap_write(es8326->regmap, ES8326_CLK_RESAMPLE, 0x05);
 		regmap_write(es8326->regmap, ES8326_VMIDSEL, 0x02);
 		regmap_write(es8326->regmap, ES8326_PGA_PDN, 0x40);
-		regmap_write(es8326->regmap, ES8326_DAC2HPMIX, 0xAA);
+		regmap_write(es8326->regmap, ES8326_ANA_PDN, 0x00);
 		regmap_write(es8326->regmap, ES8326_RESET, ES8326_CSM_ON);
+		msleep(10);
+		regmap_write(es8326->regmap, ES8326_HP_CAL, 0x55);
 		break;
 	case SND_SOC_BIAS_PREPARE:
+		snd_soc_component_update_bits(component, ES8326_CLK_CTL,
+				0x20, 0x20);
 		break;
 	case SND_SOC_BIAS_STANDBY:
+		snd_soc_component_update_bits(component,  ES8326_CLK_CTL, 0x20, 0x00);
+		clk_disable_unprepare(es8326->mclk);
 		break;
 	case SND_SOC_BIAS_OFF:
-		clk_disable_unprepare(es8326->mclk);
 		regmap_write(es8326->regmap, ES8326_DAC2HPMIX, 0x11);
 		regmap_write(es8326->regmap, ES8326_RESET, ES8326_CSM_OFF);
-		regmap_write(es8326->regmap, ES8326_PGA_PDN, 0xF8);
+		regmap_write(es8326->regmap, ES8326_PGA_PDN, 0xf8);
+		regmap_write(es8326->regmap, ES8326_ANA_PDN, 0xfb);
 		regmap_write(es8326->regmap, ES8326_VMIDSEL, 0x00);
-		regmap_write(es8326->regmap, ES8326_INT_SOURCE, 0x08);
+		regmap_write(es8326->regmap, ES8326_HP_DRIVER, 0x8f);
+		regmap_write(es8326->regmap, ES8326_INT_SOURCE, 0x0c);
 		regmap_write(es8326->regmap, ES8326_SDINOUT1_IO, ES8326_IO_INPUT);
 		regmap_write(es8326->regmap, ES8326_SDINOUT23_IO, ES8326_IO_INPUT);
 		regmap_write(es8326->regmap, ES8326_RESET,
 			     ES8326_CODEC_RESET | ES8326_PWRUP_SEQ_EN);
+		snd_soc_component_update_bits(component,  ES8326_CLK_CTL, 0x20, 0x00);
+		clk_disable_unprepare(es8326->mclk);
 		break;
 	}
 
@@ -466,13 +559,15 @@ static int es8326_set_bias_level(struct snd_soc_component *codec,
 	SNDRV_PCM_FMTBIT_S24_LE)
 
 static const struct snd_soc_dai_ops es8326_ops = {
+	.prepare = es8326_stream_prepare,
+	.shutdown = es8326_stream_shutdown,
 	.hw_params = es8326_pcm_hw_params,
 	.set_fmt = es8326_set_dai_fmt,
 	.set_sysclk = es8326_set_dai_sysclk,
 };
 
 static struct snd_soc_dai_driver es8326_dai = {
-	.name = "ES8326 HiFi",
+	.name = "es8326-hifi",
 	.playback = {
 		.stream_name = "Playback",
 		.channels_min = 1,
@@ -528,26 +623,34 @@ static void es8326_jack_button_handler(struct work_struct *work)
 	static int button_to_report, press_count;
 	static int prev_button, cur_button;
 
+	printk("Enter into %s\n", __func__);
 	if (!(es8326->jack->status & SND_JACK_HEADSET)) /* Jack unplugged */
 		return;
 
 	mutex_lock(&es8326->lock);
 	iface = snd_soc_component_read(comp, ES8326_HP_DETECT);
+	printk("%s, hp_status= %2x\n", __func__, iface);
 	switch (iface) {
 	case 0x93:
 		/* pause button detected */
+		printk("%s, pause button!\n", __func__);
 		cur_button = SND_JACK_BTN_0;
 		break;
 	case 0x6f:
+	case 0x4b:
 		/* button volume up */
-		cur_button = SND_JACK_BTN_1;
+		printk("%s, vol+ button!\n", __func__);
+		cur_button = SND_JACK_BTN_2;
 		break;
 	case 0x27:
 		/* button volume down */
-		cur_button = SND_JACK_BTN_2;
+		printk("%s, vol- button!\n", __func__);
+		cur_button = SND_JACK_BTN_3;
 		break;
 	case 0x1e:
+	case 0xe2:
 		/* button released or not pressed */
+		printk("%s, button release!\n", __func__);
 		cur_button = 0;
 		break;
 	default:
@@ -556,31 +659,34 @@ static void es8326_jack_button_handler(struct work_struct *work)
 
 	if ((prev_button == cur_button) && (cur_button != 0)) {
 		press_count++;
-		if (press_count > 10) {
+		if (press_count > 3) {
 			/* report a press every 500ms */
+			printk("%s, report button press event!\n", __func__);
 			snd_soc_jack_report(es8326->jack, cur_button,
-					SND_JACK_BTN_0 | SND_JACK_BTN_1 | SND_JACK_BTN_2);
+					SND_JACK_BTN_0 | SND_JACK_BTN_1 | SND_JACK_BTN_2 | SND_JACK_BTN_3);
 			press_count = 0;
 		}
 		button_to_report = cur_button;
 		queue_delayed_work(system_wq, &es8326->button_press_work,
-				   msecs_to_jiffies(50));
+				   msecs_to_jiffies(30));
 	} else if (prev_button != cur_button) {
 		/* mismatch, detect again */
 		prev_button = cur_button;
 		queue_delayed_work(system_wq, &es8326->button_press_work,
-				   msecs_to_jiffies(50));
+				   msecs_to_jiffies(30));
 	} else {
 		/* released or no pressed */
 		if (button_to_report != 0) {
+			printk("%s, report button release event!\n", __func__);
 			snd_soc_jack_report(es8326->jack, button_to_report,
-				    SND_JACK_BTN_0 | SND_JACK_BTN_1 | SND_JACK_BTN_2);
+				    SND_JACK_BTN_0 | SND_JACK_BTN_1 | SND_JACK_BTN_2 | SND_JACK_BTN_3);
 			snd_soc_jack_report(es8326->jack, 0,
-				    SND_JACK_BTN_0 | SND_JACK_BTN_1 | SND_JACK_BTN_2);
+				    SND_JACK_BTN_0 | SND_JACK_BTN_1 | SND_JACK_BTN_2 | SND_JACK_BTN_3);
 			button_to_report = 0;
 		}
 	}
 	mutex_unlock(&es8326->lock);
+	printk("Exit %s\n", __func__);
 }
 
 static void es8326_jack_detect_handler(struct work_struct *work)
@@ -591,34 +697,58 @@ static void es8326_jack_detect_handler(struct work_struct *work)
 	unsigned int iface;
 
 	mutex_lock(&es8326->lock);
+	printk("Enter into %s, es8326->hp =%d\n", __func__, es8326->hp);
+
 	iface = snd_soc_component_read(comp, ES8326_HP_DETECT);
-	dev_dbg(comp->dev, "gpio flag %#04x", iface);
+	printk("gpio flag 0x%04x\n", iface);
 	if ((iface & ES8326_HPINSERT_FLAG) == 0) {
 		/* Jack unplugged or spurious IRQ */
 		dev_dbg(comp->dev, "No headset detected");
 		if (es8326->jack->status & SND_JACK_HEADPHONE) {
 			snd_soc_jack_report(es8326->jack, 0, SND_JACK_HEADSET);
-			snd_soc_component_write(comp, ES8326_ADC1_SRC, es8326->mic2_src);
+			snd_soc_component_write(comp, ES8326_ADC_SCALE, 0x22);
+			snd_soc_component_write(comp, ES8326_SDINOUT23_IO, 0x00);
+			snd_soc_component_write(comp, ES8326_ADC1_SRC, 0x44);
+			snd_soc_component_write(comp, ES8326_ADC2_SRC, 0x66);
 			es8326_disable_micbias(comp);
+			snd_soc_component_update_bits(comp, ES8326_HP_DET, 0x01, 0x01);
+			es8326->hp =0;
 		}
 	} else if ((iface & ES8326_HPINSERT_FLAG) == ES8326_HPINSERT_FLAG) {
 		if (es8326->jack->status & SND_JACK_HEADSET) {
 			/* detect button */
+			printk("%s,button pressed\n", __func__);
 			queue_delayed_work(system_wq, &es8326->button_press_work, 10);
 		} else {
-			if ((iface & ES8326_HPBUTTON_FLAG) == 0x00) {
-				dev_dbg(comp->dev, "Headset detected");
-				snd_soc_jack_report(es8326->jack,
-						    SND_JACK_HEADSET, SND_JACK_HEADSET);
-				snd_soc_component_write(comp,
-							ES8326_ADC1_SRC, es8326->mic1_src);
+			if(es8326->hp == 0) {
+				printk("%s,First insert, start OMTP/CTIA type check\n", __func__ );
+				snd_soc_component_update_bits(comp, ES8326_HP_DET, 0x01, 0x01);
+				msleep(10);
+				snd_soc_component_update_bits(comp, ES8326_HP_DET, 0x01, 0x00);
+				queue_delayed_work(system_wq, &es8326->jack_detect_work,
+						msecs_to_jiffies(100));
 			} else {
-				dev_dbg(comp->dev, "Headphone detected");
-				snd_soc_jack_report(es8326->jack,
-						    SND_JACK_HEADPHONE, SND_JACK_HEADSET);
+				if ((iface & ES8326_HPBUTTON_FLAG) == 0x01) {
+                                       	printk("%s,Headphone detected\n", __func__ );
+					snd_soc_jack_report(es8326->jack,
+							SND_JACK_HEADPHONE, SND_JACK_HEADSET);
+				} else {
+					printk("%s,Headset detected\n", __func__ );
+					snd_soc_jack_report(es8326->jack,
+							SND_JACK_HEADSET, SND_JACK_HEADSET);
+					snd_soc_component_write(comp, ES8326_ADC_SCALE, 0x22);
+					snd_soc_component_update_bits(comp, ES8326_PGA_PDN, 0x08, 0x08);
+					snd_soc_component_update_bits(comp, ES8326_PGAGAIN, 0x80, 0x80);
+					snd_soc_component_write(comp, ES8326_ADC1_SRC, 0x00);
+					snd_soc_component_write(comp, ES8326_ADC2_SRC, 0x00);
+					msleep(10);
+					snd_soc_component_update_bits(comp, ES8326_PGA_PDN, 0x08, 0x00);
+				}
 			}
+			es8326->hp = 1;
 		}
 	}
+	printk("Exit %s\n", __func__);
 	mutex_unlock(&es8326->lock);
 }
 
@@ -637,7 +767,7 @@ static irqreturn_t es8326_irq(int irq, void *dev_id)
 				   msecs_to_jiffies(10));
 	else
 		queue_delayed_work(system_wq, &es8326->jack_detect_work,
-				   msecs_to_jiffies(300));
+				   msecs_to_jiffies(600));
 
 out:
 	return IRQ_HANDLED;
@@ -651,37 +781,86 @@ static int es8326_resume(struct snd_soc_component *component)
 	regcache_cache_only(es8326->regmap, false);
 	regcache_sync(es8326->regmap);
 
+	regmap_read(es8326->regmap, ES8326_CHIP_VERSION, &reg);
+	es8326->es8326_ver = reg;
+	printk("%s, version = %d\n", __func__, es8326->es8326_ver);
+
+	regmap_write(es8326->regmap, ES8326_RESET, 0x17);
 	regmap_write(es8326->regmap, ES8326_CLK_CTL, ES8326_CLK_ON);
+	regmap_write(es8326->regmap, ES8326_PULLUP_CTL, 0x00);
 	/* Two channel ADC */
-	regmap_write(es8326->regmap, ES8326_PULLUP_CTL, 0x02);
 	regmap_write(es8326->regmap, ES8326_CLK_INV, 0x00);
-	regmap_write(es8326->regmap, ES8326_CLK_DIV_CPC, 0x1F);
-	regmap_write(es8326->regmap, ES8326_CLK_VMIDS1, 0xC8);
-	regmap_write(es8326->regmap, ES8326_CLK_VMIDS2, 0x88);
-	regmap_write(es8326->regmap, ES8326_CLK_CAL_TIME, 0x20);
+	regmap_write(es8326->regmap, ES8326_CLK_RESAMPLE, 0x05);
+	regmap_write(es8326->regmap, ES8326_CLK_DIV1, 0x01);
+	regmap_write(es8326->regmap, ES8326_CLK_DIV2, 0x00);
+	regmap_write(es8326->regmap, ES8326_CLK_DLL, 0x30);
+	regmap_write(es8326->regmap, ES8326_CLK_MUX, 0x2D);
+	regmap_write(es8326->regmap, ES8326_CLK_ADC_SEL, 0x26);
+	regmap_write(es8326->regmap, ES8326_CLK_DAC_SEL, 0x26);
+	regmap_write(es8326->regmap, ES8326_CLK_ADC_OSR, 0x1F);
+	regmap_write(es8326->regmap, ES8326_CLK_DAC_OSR, 0x1F);
+	regmap_write(es8326->regmap, ES8326_CLK_DIV_CPC, 0x04);
+	regmap_write(es8326->regmap, ES8326_CLK_INV, 0x00);
+	regmap_write(es8326->regmap, ES8326_CLK_DIV_CPC, 0x84);
+	regmap_write(es8326->regmap, ES8326_CLK_VMIDS1, 0xC4);
+	regmap_write(es8326->regmap, ES8326_CLK_VMIDS2, 0x81);
+	regmap_write(es8326->regmap, ES8326_CLK_CAL_TIME, 0x04);
+	regmap_write(es8326->regmap, ES8326_VMIDSEL, 0x02);
+	regmap_write(es8326->regmap, ES8326_ANA_LP, 0xf0);
+	regmap_write(es8326->regmap, ES8326_ANA_MICBIAS, 0x63);
 	regmap_write(es8326->regmap, ES8326_SYS_BIAS, 0x08);
+	regmap_write(es8326->regmap, ES8326_PGAGAIN, 0x10);
+	regmap_write(es8326->regmap, ES8326_ANA_VSEL, 0x7F);
+	regmap_write(es8326->regmap, ES8326_VMIDLOW, 0x23);
+	regmap_write(es8326->regmap, ES8326_HP_DRIVER, 0xA1);
 	regmap_write(es8326->regmap, ES8326_DAC2HPMIX, 0x22);
-	regmap_write(es8326->regmap, ES8326_ADC1_SRC, es8326->mic1_src);
-	regmap_write(es8326->regmap, ES8326_ADC2_SRC, es8326->mic2_src);
+	regmap_write(es8326->regmap, ES8326_HP_DRIVER_REF, 0x83);
+	regmap_write(es8326->regmap, ES8326_ADC_SCALE, 0x00);
+	regmap_write(es8326->regmap, ES8326_ADC1_SRC, 0x44);
+        regmap_write(es8326->regmap, ES8326_ADC2_SRC, 0x66);
+
+	regmap_write(es8326->regmap, ES8326_ADC1_VOL, 0xBF);
+	regmap_write(es8326->regmap, ES8326_ADC2_SRC, 0x66);
+	regmap_write(es8326->regmap, ES8326_ADC_RAMPRATE, 0x00);
+	regmap_write(es8326->regmap, ES8326_HP_OFFSET_CAL, 0x00);
+	regmap_write(es8326->regmap, ES8326_DAC_DSM, 0x08);
+	regmap_write(es8326->regmap, ES8326_DAC_RAMPRATE, 0x20);
+	regmap_write(es8326->regmap, ES8326_DAC_VPPSCALE, 0x15);
+	regmap_write(es8326->regmap, ES8326_DAC_VOL, 0xBF);
+
 	regmap_write(es8326->regmap, ES8326_HPJACK_TIMER, 0x88);
 	regmap_write(es8326->regmap, ES8326_HP_DET,
-		     ES8326_HP_DET_SRC_PIN9 | es8326->jack_pol);
-	regmap_write(es8326->regmap, ES8326_INT_SOURCE, es8326->interrupt_src);
-	regmap_write(es8326->regmap, ES8326_INTOUT_IO, es8326->interrupt_clk);
+			0x81 | ES8326_HP_DET_SRC_PIN9);
+	regmap_write(es8326->regmap, ES8326_INT_SOURCE, 0x0c);
+	regmap_write(es8326->regmap, ES8326_INTOUT_IO,
+			es8326->interrupt_clk);
+	regmap_write(es8326->regmap, ES8326_SDINOUT1_IO, 0x90);
+	regmap_write(es8326->regmap, ES8326_SDINOUT23_IO, 0x00);
 	regmap_write(es8326->regmap, ES8326_RESET, ES8326_CSM_ON);
+
 	snd_soc_component_update_bits(component, ES8326_PGAGAIN,
-				      ES8326_MIC_SEL_MASK, ES8326_MIC1_SEL);
+			ES8326_MIC_SEL_MASK, ES8326_MIC1_SEL);
+	msleep(15);
+	regmap_write(es8326->regmap, ES8326_DAC2HPMIX, 0xAA);
+	regmap_write(es8326->regmap, ES8326_HP_CAL, 0x00);
+	msleep(50);
+	regmap_write(es8326->regmap, ES8326_ANA_MICBIAS, 0xEC);
+	regmap_write(es8326->regmap, ES8326_HPJACK_TIMER, 0xF8);
+	regmap_write(es8326->regmap, ES8326_HP_VOL, 0x00);
+	regmap_write(es8326->regmap, ES8326_HP_DRIVER_REF, 0xb7);
+	regmap_write(es8326->regmap, ES8326_HP_MISC, 0x3c);
+	regmap_write(es8326->regmap, ES8326_HP_DET,
+			0x80 | ES8326_HP_DET_SRC_PIN9);
 
-	regmap_read(es8326->regmap, ES8326_CHIP_VERSION, &reg);
-	if ((reg & ES8326_VERSION_B) == 1) {
-		regmap_write(es8326->regmap, ES8326_ANA_MICBIAS, 0xDD);
-		regmap_write(es8326->regmap, ES8326_ANA_VSEL, 0x7F);
-		regmap_write(es8326->regmap, ES8326_VMIDLOW, 0x0F);
-		/* enable button detect */
-		regmap_write(es8326->regmap, ES8326_HP_DRIVER, 0xA0);
-	}
-
-	es8326_irq(es8326->irq, es8326);
+	msleep(150);
+	regmap_write(es8326->regmap, ES8326_HP_CAL, 0x55);
+	msleep(150);
+	regmap_write(es8326->regmap, ES8326_ANA_MICBIAS, 0x4f);
+	regmap_write(es8326->regmap, ES8326_HP_CAL, 0x00);
+	regmap_write(es8326->regmap, ES8326_ANA_PDN, 0x3b);
+	regmap_write(es8326->regmap, ES8326_HP_DET, 0x91);
+	regmap_write(es8326->regmap, ES8326_HP_DET, 0x90);
+	//es8326_irq(es8326->irq, es8326);
 	return 0;
 }
 
@@ -704,9 +883,12 @@ static int es8326_probe(struct snd_soc_component *component)
 	struct es8326_priv *es8326 = snd_soc_component_get_drvdata(component);
 	int ret;
 
+	printk("Enter into %s\n", __func__);
 	es8326->component = component;
 	es8326->jd_inverted = device_property_read_bool(component->dev,
 							"everest,jack-detect-inverted");
+	es8326->calidone = 0;
+	es8326->play_record_active = 0;
 
 	ret = device_property_read_u8(component->dev, "everest,mic1-src", &es8326->mic1_src);
 	if (ret != 0) {
@@ -729,22 +911,21 @@ static int es8326_probe(struct snd_soc_component *component)
 	}
 	dev_dbg(component->dev, "jack-pol %x", es8326->jack_pol);
 
-	ret = device_property_read_u8(component->dev, "everest,interrupt-src",
-				      &es8326->interrupt_src);
+	ret = device_property_read_u8(component->dev, "everest,interrupt-src", &es8326->interrupt_src);
 	if (ret != 0) {
 		dev_dbg(component->dev, "interrupt-src return %d", ret);
 		es8326->interrupt_src = ES8326_HP_DET_SRC_PIN9;
 	}
 	dev_dbg(component->dev, "interrupt-src %x", es8326->interrupt_src);
 
-	ret = device_property_read_u8(component->dev, "everest,interrupt-clk",
-				      &es8326->interrupt_clk);
+	ret = device_property_read_u8(component->dev, "everest,interrupt-clk", &es8326->interrupt_clk);
 	if (ret != 0) {
 		dev_dbg(component->dev, "interrupt-clk return %d", ret);
 		es8326->interrupt_clk = 0x45;
 	}
 	dev_dbg(component->dev, "interrupt-clk %x", es8326->interrupt_clk);
 
+	printk("Enter into %s_1\n", __func__);
 	es8326_resume(component);
 	return 0;
 }
@@ -757,7 +938,7 @@ static void es8326_enable_jack_detect(struct snd_soc_component *component,
 	mutex_lock(&es8326->lock);
 	if (es8326->jd_inverted)
 		snd_soc_component_update_bits(component, ES8326_HP_DET,
-					      ES8326_HP_DET_JACK_POL, ~es8326->jack_pol);
+				ES8326_HP_DET_JACK_POL, ~es8326->jack_pol);
 	es8326->jack = jack;
 
 	mutex_unlock(&es8326->lock);

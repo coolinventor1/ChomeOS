@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d98e989_61289b25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-02T12:19:34Z",
+      "side": 1,
+      "message": "Doug\u0027s series[1] allows panels and touchscreens to power on/off together, so we can add the 65 ms delay in i2c_hid_core_suspend before panel_unprepare.",
+      "range": {
+        "startLine": 11,
+        "startChar": 47,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "ff492decafa093bad6fc89b8b30f104c9fde8214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3953083d_db0eb1f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-02T12:19:34Z",
+      "side": 1,
+      "message": "The datasheet specifies there should be 60ms between touch SDA sleep and panel RESX.",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "ff492decafa093bad6fc89b8b30f104c9fde8214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5831778c_19efd9bc",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-elan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-02T12:19:34Z",
+      "side": 1,
+      "message": "I think these delay can be renamed to post_gpio_reset_on{off}_delay_ms, since one is used in powerup and one is used in powerdown.",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 42
+      },
+      "revId": "ff492decafa093bad6fc89b8b30f104c9fde8214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

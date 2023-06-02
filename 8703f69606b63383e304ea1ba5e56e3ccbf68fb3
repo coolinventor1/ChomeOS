@@ -16,6 +16,23 @@
       "message": "+Tomasz as Sergey\u0027s OOO.",
       "revId": "8703f69606b63383e304ea1ba5e56e3ccbf68fb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afc6a1a_cec5aedb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1562383
+      },
+      "writtenOn": "2023-06-02T03:20:49Z",
+      "side": 1,
+      "message": "hi Tomasz and Sergey\nplease help to check CLs",
+      "revId": "8703f69606b63383e304ea1ba5e56e3ccbf68fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

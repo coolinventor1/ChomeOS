@@ -88,6 +88,24 @@
       "parentUuid": "99bcae09_268830d3",
       "revId": "11cf0bcdc830647d83b32d8a35d4246d5504a8a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee9945e_d8211f79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2023-06-02T12:30:59Z",
+      "side": 1,
+      "message": "That is a good point, but I don\u0027t think we have plans to backport this (unless we support LTO for the kernel at some point). Are we planning for any devices 6.1 and later to have 16 MB kernel partitions? If so, do we have a good way of selectively enabling it?",
+      "parentUuid": "955a3962_e3fb5659",
+      "revId": "11cf0bcdc830647d83b32d8a35d4246d5504a8a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

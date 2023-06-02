@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e504d0_0f2ac4e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1303279
+      },
+      "writtenOn": "2023-06-02T22:53:26Z",
+      "side": 1,
+      "message": "A cherry pick of the Fixes: patches:\n\n!! b1e9c223736b1 spi: mediatek: Enable irq before the spi registration\n!! b24cded8c065d spi: mediatek: Enable irq before the spi registration\n\nis the next patch in this series, so I think we end up in the right place.",
+      "revId": "bc3adf55ac41b44766eaee97337d3f879c710700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

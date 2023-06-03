@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3edc231a_3fce7950",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2023-06-03T03:04:04Z",
+      "side": 1,
+      "message": "I search for the `Log Message` that matches `Bad burstcnt read`.\nAnd that report is using 5.10.",
+      "parentUuid": "d619b58f_4d6ca6dd",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "3ef32c6c63dde8e4b2806c3f62d11f2796076c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d4c6b165_b852dc82",

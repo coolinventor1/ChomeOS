@@ -6,6 +6,7 @@
 // Copyright(c) 2022 Intel Corporation. All rights reserved.
 //
 //
+#define DEBUG
 #include <linux/bitfield.h>
 #include <uapi/sound/sof/tokens.h>
 #include <sound/pcm_params.h>
@@ -1336,6 +1337,9 @@ static int snd_sof_get_nhlt_endpoint_data(struct snd_sof_dev *sdev, struct snd_s
 	/* config length should be in dwords */
 	*len = cfg->size >> 2;
 	*dst = (u32 *)cfg->caps;
+
+	print_hex_dump_debug("NHLT blob: ", DUMP_PREFIX_OFFSET, 16, 4, cfg->caps,
+			     cfg->size, false);
 
 	return 0;
 }
@@ -2768,6 +2772,7 @@ static int sof_ipc4_parse_manifest(struct snd_soc_component *scomp, int index,
 			/* no NHLT in BIOS, so use the one from topology manifest */
 			if (ipc4_data->nhlt)
 				break;
+			dev_warn(scomp->dev, "NHLT in topology found\n");
 			ipc4_data->nhlt = devm_kmemdup(sdev->dev, manifest_tlv->data,
 						       le32_to_cpu(manifest_tlv->size), GFP_KERNEL);
 			if (!ipc4_data->nhlt)

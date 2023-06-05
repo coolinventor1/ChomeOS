@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3dab52_8dd21ca1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2023-06-05T19:15:11Z",
+      "side": 1,
+      "message": "\u003e This patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK\u003db:XXXX referencing it and add cros-kernel-upstream-debt-review@google.com as reviewer. A member of the review committee will review the CL. Thank you.\n\nPlease do this.",
+      "parentUuid": "557282ee_9db9d665",
+      "revId": "c51c11c6400811ab02ff612730e08c6ac182dbc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b768aec5_f919d7bc",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2023-06-05T19:15:11Z",
+      "side": 1,
+      "message": "nit: Rename to suspended",
+      "revId": "c51c11c6400811ab02ff612730e08c6ac182dbc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3095a33c_91690823",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3818,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2023-06-05T19:15:11Z",
+      "side": 1,
+      "message": "This only works with btusb. You need to update `struct hci_dev` to provide a function to do `pm_wakeup` and then implement it for btusb.\n\nUnfortunately, upstream decided to name a function `wakeup` (https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/upstream/include/net/bluetooth/hci_core.h;l\u003d672) which would be perfect for this (it should really be called `should_wakeup`). I would add a new function at the end like `do_wakeup` which calls the right interface in btusb.",
+      "revId": "c51c11c6400811ab02ff612730e08c6ac182dbc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47fad3a_3914236a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-05T22:52:29Z",
+      "side": 1,
+      "message": "Duplicate of crrev/c/4571302 which must first be verified before it can be merged. This CL potentially regresses power consumption on Taeko, Anahera, Chronicler and Lillipup devices.",
+      "revId": "b8c75026f8547fc58008408cda9a464361ef8c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

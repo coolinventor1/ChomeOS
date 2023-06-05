@@ -103,7 +103,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam0>;
 
-		dovdd-supply = <&mt6359_vrf18_ldo_reg>;
+		/*dovdd-supply = <&mt6359_vrf18_ldo_reg>;*/
 		avdd-supply = <&mt6359_vfe28_ldo_reg>;
 
         lens-focus = <&camera_main_af>;

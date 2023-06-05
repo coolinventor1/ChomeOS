@@ -5045,6 +5045,8 @@ static int __maybe_unused hi1339_power_on(struct device *dev)
 	struct hi1339 *hi1339 = to_hi1339(sd);
 	int ret;
 
+	dev_info(dev, "--- %s +", __func__);
+
 	gpiod_set_value_cansleep(hi1339->enable_gpio, 0);
 	usleep_range(2000, 3000);
 
@@ -5066,6 +5068,8 @@ static int __maybe_unused hi1339_power_on(struct device *dev)
 	gpiod_set_value_cansleep(hi1339->enable_gpio, 1);
 	usleep_range(12000, 15000);
 
+	dev_info(dev, "--- %s -", __func__);
+
 	return 0;
 }
 
@@ -5075,12 +5079,16 @@ static int __maybe_unused hi1339_power_off(struct device *dev)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct hi1339 *hi1339 = to_hi1339(sd);
 
+	dev_info(dev, "--- %s +", __func__);
+
 	gpiod_set_value_cansleep(hi1339->enable_gpio, 0);
 
 	clk_disable_unprepare(hi1339->xclk);
 
 	regulator_bulk_disable(HI1339_NUM_SUPPLIES, hi1339->supplies);
 	usleep_range(10, 20);
+
+	dev_info(dev, "--- %s -", __func__);
 
 	return 0;
 }
@@ -5208,7 +5216,7 @@ static int hi1339_set_format(struct v4l2_subdev *sd,
 
 	mutex_lock(&hi1339->mutex);
 
-	dev_info(dev, "---- %s, format(W x H:%d x %d)  +",
+	dev_dbg(dev, "---- %s, format(W x H:%d x %d)  +",
 	         __func__, format->format.width, format->format.height);
 
 	__crop = __hi1339_get_pad_crop(hi1339, sd_state, format->pad,
@@ -5219,7 +5227,7 @@ static int hi1339_set_format(struct v4l2_subdev *sd,
 	                              format->format.width,
 	                              format->format.height);
 
-	dev_info(dev, "----nearest mode(W x H:%d x %d)",
+	dev_dbg(dev, "----nearest mode(W x H:%d x %d)",
 	         mode->width, mode->height);
 
 	__crop->width = mode->width;

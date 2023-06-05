@@ -1509,7 +1509,7 @@ static int gc08a3_set_format(struct v4l2_subdev *sd,
 
 	mutex_lock(&gc08a3->mutex);
 
-	dev_info(dev, "---- %s, format(W x H:%d x %d)  +",
+	dev_dbg(dev, "---- %s, format(W x H:%d x %d)  +",
 	         __func__, format->format.width, format->format.height);
 
 	__crop = __gc08a3_get_pad_crop(gc08a3, sd_state, format->pad,
@@ -1520,7 +1520,7 @@ static int gc08a3_set_format(struct v4l2_subdev *sd,
 	                              format->format.width,
 	                              format->format.height);
 
-	dev_info(dev, "----nearest mode(W x H:%d x %d)",
+	dev_dbg(dev, "----nearest mode(W x H:%d x %d)",
 	         mode->width, mode->height);
 
 	__crop->width = mode->width;

@@ -329,7 +329,7 @@ static int gt9768_init(struct gt9768 *gt9768)
 	return 0;
 }
 
-static int gt9768_release(struct gt9768 *gt9768)
+static int __maybe_unused gt9768_release(struct gt9768 *gt9768)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&gt9768->sd);
 	int ret, val;
@@ -345,18 +345,6 @@ static int gt9768_release(struct gt9768 *gt9768)
 			     gt9768->move_delay_us + 1000);
 	}
 
-	ret = i2c_smbus_write_byte_data(client,
-                    gt9768->chip->regs[GT_RING_PD_CONTROL_REG],
-					GT9768_PD_MODE_EN);
-	if (ret < 0)
-		return ret;
-
-	/*
-	 * DW9769 requires waiting delay time of t_OPR
-	 * after PD reset takes place.
-	 */
-	usleep_range(GT9768_T_OPR_US, GT9768_T_OPR_US + 100);
-
 	return 0;
 }
 
@@ -365,9 +353,13 @@ static int gt9768_runtime_suspend(struct device *dev)
 	struct v4l2_subdev *sd = dev_get_drvdata(dev);
 	struct gt9768 *gt9768 = sd_to_gt9768(sd);
 
+	dev_info(dev, "--- %s +", __func__);
+
 	gt9768_release(gt9768);
 	regulator_bulk_disable(ARRAY_SIZE(gt9768_supply_names),
 			       gt9768->supplies);
+
+	dev_info(dev, "--- %s -", __func__);
 
 	return 0;
 }
@@ -377,6 +369,8 @@ static int gt9768_runtime_resume(struct device *dev)
 	struct v4l2_subdev *sd = dev_get_drvdata(dev);
 	struct gt9768 *gt9768 = sd_to_gt9768(sd);
 	int ret;
+
+	dev_info(dev, "--- %s +", __func__);
 
 	ret = regulator_bulk_enable(ARRAY_SIZE(gt9768_supply_names),
 				    gt9768->supplies);
@@ -394,6 +388,8 @@ static int gt9768_runtime_resume(struct device *dev)
 	ret = gt9768_init(gt9768);
 	if (ret < 0)
 		goto disable_regulator;
+
+	dev_info(dev, "--- %s -", __func__);
 
 	return 0;
 

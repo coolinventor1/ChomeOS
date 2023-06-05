@@ -34,6 +34,24 @@
       "parentUuid": "f5c1d454_38e3e594",
       "revId": "304059963a3b377fd30890740da8691dc0184ba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "745cf704_f97c6244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-06-05T13:04:35Z",
+      "side": 1,
+      "message": "At this point it\u0027s already in Linus\u0027s tree, so you could just update it to `UPSTREAM:`",
+      "parentUuid": "639222bd_44c8812c",
+      "revId": "304059963a3b377fd30890740da8691dc0184ba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

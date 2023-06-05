@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "237a297d_f9ea6aa1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-06-05T23:47:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b3dab52_8dd21ca1",
+      "revId": "c51c11c6400811ab02ff612730e08c6ac182dbc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b768aec5_f919d7bc",
@@ -36,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "611d1d3e_102918e1",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-06-05T23:47:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b768aec5_f919d7bc",
+      "revId": "c51c11c6400811ab02ff612730e08c6ac182dbc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3095a33c_91690823",
@@ -49,6 +85,24 @@
       "writtenOn": "2023-06-05T19:15:11Z",
       "side": 1,
       "message": "This only works with btusb. You need to update `struct hci_dev` to provide a function to do `pm_wakeup` and then implement it for btusb.\n\nUnfortunately, upstream decided to name a function `wakeup` (https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/upstream/include/net/bluetooth/hci_core.h;l\u003d672) which would be perfect for this (it should really be called `should_wakeup`). I would add a new function at the end like `do_wakeup` which calls the right interface in btusb.",
+      "revId": "c51c11c6400811ab02ff612730e08c6ac182dbc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a60e66_f6b0a78f",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3818,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-06-05T23:47:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3095a33c_91690823",
       "revId": "c51c11c6400811ab02ff612730e08c6ac182dbc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

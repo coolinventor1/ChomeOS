@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efdc89be_cd8aca33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-06-05T02:56:12Z",
+      "side": 1,
+      "message": "This CL is not a change of EROFS code but needed to backport EROFS patches.",
+      "revId": "7d80d37c9c984c592db6ec1e9f02a3fde907f3b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

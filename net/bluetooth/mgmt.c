@@ -5160,6 +5160,7 @@ static int set_device_flags(struct sock *sk, struct hci_dev *hdev, void *data,
 						le_addr_type(cp->addr.type));
 		if (params) {
 			WRITE_ONCE(params->flags, current_flags);
+			params->flags = current_flags;
 			status = MGMT_STATUS_SUCCESS;
 
 			/* Update passive scan if HCI_CONN_FLAG_DEVICE_PRIVACY

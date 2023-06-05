@@ -88,6 +88,24 @@
       "parentUuid": "f9ab3be6_5dfd5284",
       "revId": "fc356321f83b48a13eafb289beb22c26135d3a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8579dab0_ff88588c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-05T11:33:02Z",
+      "side": 1,
+      "message": "A note that https://crrev.com/c/4548740 will be merged soon (including https://crrev.com/c/4548737). After that I assume we can drop this.",
+      "parentUuid": "5663a66f_bbeb23e2",
+      "revId": "fc356321f83b48a13eafb289beb22c26135d3a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

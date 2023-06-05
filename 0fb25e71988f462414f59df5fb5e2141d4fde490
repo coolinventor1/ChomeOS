@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef2a2d0_4bce4d0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 87
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-06-05T07:14:50Z",
+      "side": 1,
+      "message": "Add mtk-socinfo, CL:4584503, CL:4587582.",
+      "revId": "0fb25e71988f462414f59df5fb5e2141d4fde490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

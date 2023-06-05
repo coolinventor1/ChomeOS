@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87553bf4_d346461b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2023-06-05T10:05:14Z",
+      "side": 1,
+      "message": "Sergey, here is a series of IPU6 driver change for fixing some bug or  update.  Could you help review?",
+      "revId": "c8d1d01dff5443bd3ead6aaa2db88d0cd952867a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

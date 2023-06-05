@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20904a4_256093ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310243
+      },
+      "writtenOn": "2023-06-05T17:58:40Z",
+      "side": 1,
+      "message": "Kernel changes should be made in the upstream kernel. Can Micron propose this change there?",
+      "revId": "b80a6649e91b400f22eb30ff930a90a58153de64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

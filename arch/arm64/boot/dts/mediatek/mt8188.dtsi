@@ -1922,6 +1922,14 @@
 				reg = <0x581 0x1>;
 				bits = <0 3>;
 			};
+
+			socinfo_data1: socinfo_data1 {
+				reg = <0x7a0 0x4>;
+			};
+
+			socinfo_data2: socinfo_data2 {
+				reg = <0x7e0 0x4>;
+			};
 		};
 
 		gpu: mali@13000000 {
@@ -3014,5 +3022,11 @@
 			compatible = "mediatek,clk-bring-up";
 			clocks = <&infracfg_ao CLK_INFRA_AO_UART0>;
 		};
+	};
+
+	mtk-socinfo {
+		compatible = "mediatek,socinfo";
+		nvmem-cells = <&socinfo_data1 &socinfo_data2>;
+		nvmem-cell-names = "socinfo-data1", "socinfo-data2";
 	};
 };

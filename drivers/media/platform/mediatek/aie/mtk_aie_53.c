@@ -547,37 +547,37 @@ static void aie_dumpinfo(struct mtk_aie_dev *fd)
 	u32 *cfg_value = NULL;
 
 	for (i = 0 ; i < 0x13C; i = i + 4)
-		dev_info(fd->dev, "Reg: %x, %x", i, readl(fd->fd_base + i));
+		dev_dbg(fd->dev, "Reg: %x, %x", i, readl(fd->fd_base + i));
 
 	for (i = 0x200 ; i < 0x3F8; i = i + 4)
-		dev_info(fd->dev, "Dma Reg: %x, %x", i, readl(fd->fd_base + i));
+		dev_dbg(fd->dev, "Dma Reg: %x, %x", i, readl(fd->fd_base + i));
 
 	if (fd->aie_cfg->sel_mode == 0) {
 		cfg_value = (u32 *)fd->base_para->fd_yuv2rgb_cfg_va;
 		for (i = 0; i < fd->fd_yuv2rgb_cfg_size / 4; i++)
-			dev_info(fd->dev, "YUV config: %x, %x", i,
+			dev_dbg(fd->dev, "YUV config: %x, %x", i,
 				 cfg_value[i]);
 
 		cfg_value = (u32 *)fd->base_para->fd_rs_cfg_va;
 		for (i = 0; i < fd->fd_rs_cfg_size / 4; i++)
-			dev_info(fd->dev, "RS config: %x, %x", i,
+			dev_dbg(fd->dev, "RS config: %x, %x", i,
 				 cfg_value[i]);
 
 		cfg_value = (u32 *)fd->base_para->fd_fd_cfg_va;
 		for (i = 0; i < fd->fd_fd_cfg_size / 4; i++)
-			dev_info(fd->dev, "FD config: %x, %x", i,
+			dev_dbg(fd->dev, "FD config: %x, %x", i,
 				 cfg_value[i]);
 	}
 
 	if (fd->aie_cfg->sel_mode == 1) {
 		cfg_value = (u32 *)fd->base_para->attr_yuv2rgb_cfg_va;
 		for (i = 0; i < fd->attr_yuv2rgb_cfg_size / 4; i++)
-			dev_info(fd->dev, "YUV config: %x, %x", i,
+			dev_dbg(fd->dev, "YUV config: %x, %x", i,
 				 cfg_value[i]);
 
 		cfg_value = (u32 *)fd->base_para->attr_fd_cfg_va;
 		for (i = 0; i < fd->attr_fd_cfg_size / 4; i++)
-			dev_info(fd->dev, "FD config: %x, %x", i,
+			dev_dbg(fd->dev, "FD config: %x, %x", i,
 				 cfg_value[i]);
 	}
 }

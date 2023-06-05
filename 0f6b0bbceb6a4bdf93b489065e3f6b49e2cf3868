@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68c0878_3ffcde54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-05T06:10:59Z",
+      "side": 1,
+      "message": "As Seanbot pointed out, the commit message needs to be rephrased.\n\n```\n# Original commit message...\n(cherry picked from commit ...)\n\nBUG\u003d...\nTEST\u003d...\n\nChange-Id: Iac1cc6ccee420cdda90805b8da9ec90e5849d2a0\nSigned-off-by: Chengci Xu \u003cchengci.xu@mediatek.corp-partner.google.com\u003e\nSigned-off-by: jason-ch chen \u003cjason-ch.chen@mediatek.corp-partner.google.com\u003e\n\n```\n\nCheck out https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#picking-patches-from-mailing-lists-upstream for backporting patches with `fromupstream.py`, which generates the info for you automatically:\n\n```\n~/chromiumos/src/platform/dev/contrib/fromupstream.py -b \"\u003cBUG_ID\u003e\" -t \"\u003cTEST\u003e\" linux://e494245c756e\n```",
+      "revId": "0f6b0bbceb6a4bdf93b489065e3f6b49e2cf3868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

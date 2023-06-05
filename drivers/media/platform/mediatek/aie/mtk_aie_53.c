@@ -849,7 +849,8 @@ static int mtk_aie_queue_init(void *priv, struct vb2_queue *src_vq,
 	return vb2_queue_init(dst_vq);
 }
 
-static const struct v4l2_ctrl_config mtk_aie_init_cfg = {
+static struct v4l2_ctrl_config mtk_aie_controls[] = {
+	{
 		.id = V4L2_CID_MTK_AIE_INIT,
 		.name = "FD detection init",
 		.type = V4L2_CTRL_TYPE_U32,
@@ -857,76 +858,57 @@ static const struct v4l2_ctrl_config mtk_aie_init_cfg = {
 		.max = 0xffffffff,
 		.step = 1,
 		.def = 0,
-		.dims = { sizeof(struct user_init)/4 }, // u32
-};
-
-static const struct v4l2_ctrl_config mtk_aie_param_cfg = {
-	.id = V4L2_CID_MTK_AIE_PARAM,
-	.name = "FD detection param",
-	.type = V4L2_CTRL_TYPE_U32,
-	.min = 0,
-	.max = 0xffffffff,
-	.step = 1,
-	.def = 0,
-	.dims = { sizeof(struct user_param)/4 }, // u32
-};
-
-static const struct v4l2_ctrl_config mtk_aie_fd_ver_cfg = {
-	.id = V4L2_CID_MTK_AIE_FD_VER,
-	.name = "FD detection fd ver",
-	.type = V4L2_CTRL_TYPE_U32,
-	.min = 0,
-	.max = 0xffffffff,
-	.step = 1,
-	.def = FD_VERSION,
-	.dims = {1},
-};
-
-static const struct v4l2_ctrl_config mtk_aie_attr_ver_cfg = {
-	.id = V4L2_CID_MTK_AIE_ATTR_VER,
-	.name = "FD detection attr ver",
-	.type = V4L2_CTRL_TYPE_U32,
-	.min = 0,
-	.max = 0xffffffff,
-	.step = 1,
-	.def = ATTR_VERSION,
-	.dims = {1},
+		.dims = {sizeof(struct user_init) / 4},
+	},
+	{
+		.id = V4L2_CID_MTK_AIE_PARAM,
+		.name = "FD detection param",
+		.type = V4L2_CTRL_TYPE_U32,
+		.min = 0,
+		.max = 0xffffffff,
+		.step = 1,
+		.def = 0,
+		.dims = {sizeof(struct user_param) / 4},
+	},
+	{
+		.id = V4L2_CID_MTK_AIE_FD_VER,
+		.name = "FD detection fd ver",
+		.type = V4L2_CTRL_TYPE_U32,
+		.min = 0,
+		.max = 0xffffffff,
+		.step = 1,
+		.def = FD_VERSION,
+		.dims = {1},
+	},
+	{
+		.id = V4L2_CID_MTK_AIE_ATTR_VER,
+		.name = "FD detection attr ver",
+		.type = V4L2_CTRL_TYPE_U32,
+		.min = 0,
+		.max = 0xffffffff,
+		.step = 1,
+		.def = ATTR_VERSION,
+		.dims = {1},
+	},
 };
 
 static int mtk_aie_ctrls_setup(struct mtk_aie_ctx *ctx)
 {
 	struct v4l2_ctrl_handler *hdl = &ctx->hdl;
+	int i;
 
 	v4l2_ctrl_handler_init(hdl, V4L2_CID_MTK_AIE_MAX);
 	if (hdl->error)
 		return hdl->error;
 
-	v4l2_ctrl_new_custom(hdl, &mtk_aie_init_cfg, ctx);
- 	if ( hdl->error) {
- 		v4l2_ctrl_handler_free(hdl);
- 		dev_info(ctx->dev, "Failed to register controls:%s", mtk_aie_init_cfg.name);
- 		return hdl->error;
-	}
-
-	v4l2_ctrl_new_custom(hdl, &mtk_aie_param_cfg, ctx);
- 	if (hdl->error) {
- 		v4l2_ctrl_handler_free(hdl);
- 		dev_info(ctx->dev, "Failed to register controls:%s", mtk_aie_param_cfg.name);
- 		return hdl->error;
-	}
-
-	v4l2_ctrl_new_custom(hdl, &mtk_aie_fd_ver_cfg, ctx);
- 	if ( hdl->error) {
- 		v4l2_ctrl_handler_free(hdl);
- 		dev_info(ctx->dev, "Failed to register controls:%s", mtk_aie_fd_ver_cfg.name);
- 		return hdl->error;
-	}
-
-	v4l2_ctrl_new_custom(hdl, &mtk_aie_attr_ver_cfg, ctx);
- 	if ( hdl->error) {
- 		v4l2_ctrl_handler_free(hdl);
- 		dev_info(ctx->dev, "Failed to register controls:%s", mtk_aie_attr_ver_cfg.name);
- 		return hdl->error;
+	mutex_init(&ctx->fd_dev->u_lock);
+	for (i = 0; i < ARRAY_SIZE(mtk_aie_controls); i++) {
+		v4l2_ctrl_new_custom(hdl, &mtk_aie_controls[i], ctx);
+		if (hdl->error) {
+			v4l2_ctrl_handler_free(hdl);
+			dev_info(ctx->dev, "Failed to register controls:%d", i);
+			return hdl->error;
+		}
 	}
 
 	ctx->fh.ctrl_handler = &ctx->hdl;
@@ -1003,6 +985,7 @@ static int mtk_vfd_release(struct file *filp)
 
 	v4l2_m2m_ctx_release(ctx->fh.m2m_ctx);
 	v4l2_ctrl_handler_free(&ctx->hdl);
+	mutex_destroy(&ctx->fd_dev->u_lock);
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
 
@@ -1048,7 +1031,6 @@ static void mtk_aie_device_run(void *priv)
 		dev_info(fd->dev, "NOMEM to allocate fd_param\n");
 		return;
 	}
-
 
 	fd_param->src_img[0].dma_addr =
 		vb2_dma_contig_plane_dma_addr(&src_buf->vb2_buf, 0);
@@ -1289,7 +1271,7 @@ static ssize_t aie_dbg_dump_read(struct file *file, char __user *buf,
         struct mtk_aie_dev *fd = file->private_data;
 		struct aie_static_info *pstv;
 
-		int ret = 0;
+		ssize_t ret_size = 0;
 		int n = 0;
 		int i = 0;
 		pstv = &fd->st_info;
@@ -1360,10 +1342,10 @@ static ssize_t aie_dbg_dump_read(struct file *file, char __user *buf,
 			 fd->dma_para->fd_out_hw_va[i][3]);
 		}
 
-        ret =  simple_read_from_buffer(buf, len, ppos,
+        ret_size =  simple_read_from_buffer(buf, len, ppos,
                                        fd->trace_info.dump_buffer,
                                        n);
-		return ret;
+		return ret_size;
 }
 
 static int aie_dbg_result_open(struct inode *inode, struct file *file)
@@ -1377,7 +1359,7 @@ static ssize_t aie_dbg_result_read(struct file *file, char __user *buf,
 {
         struct mtk_aie_dev *fd = file->private_data;
 
-		int ret = 0;
+		ssize_t ret_size = 0;
 		int n = 0;
 		int j=0,k=0;
         for(j=0;j<MAX_FACE_NUM;j++){
@@ -1393,10 +1375,10 @@ static ssize_t aie_dbg_result_read(struct file *file, char __user *buf,
 							fd->aie_cfg->fd_out.rpn95_rlt[j][k]);
         	}
         }
-        ret =  simple_read_from_buffer(buf, len, ppos,
+        ret_size =  simple_read_from_buffer(buf, len, ppos,
                                        fd->trace_info.result_buffer,
                                        n);
-		return ret;
+		return ret_size;
 }
 
 static const struct file_operations aie_debug_dump_fops = {

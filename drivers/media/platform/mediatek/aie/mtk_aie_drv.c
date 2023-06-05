@@ -346,6 +346,11 @@ static int aie_imem_alloc(struct mtk_aie_dev *fd, u32 size,
 	void *va = NULL;
 	dma_addr_t dma_handle = 0;
 
+	if (size == 0) {
+		dev_info(fd->dev, "%s: size(%d)\n", __func__, size);
+		return -EINVAL;
+	}
+
 	fd->fd_mem_size += size;
 
 	va = dma_alloc_coherent(dev, size, &dma_handle, GFP_KERNEL);
@@ -355,6 +360,8 @@ static int aie_imem_alloc(struct mtk_aie_dev *fd, u32 size,
 	bufinfo->va = va;
 	bufinfo->pa = dma_handle;
 	bufinfo->size = size;
+
+	fd->fd_mem_size += size;
 
 	dev_dbg(fd->dev, "%s: vAddr(0x%p), pAddr(0x%pad), size(%d)\n",
 		 __func__, va, &dma_handle, size);
@@ -1549,8 +1556,11 @@ static int aie_load_fw(struct mtk_aie_dev *fd)
 	}
 
 	if (fd->variant->fld_enable) {
-		sprintf(name, "%s/config/aie_fld_blink_weight_forest14.bin",
+		ret = sprintf(name, "%s/config/aie_fld_blink_weight_forest14.bin",
 			sel_folder);
+		if (ret < 0)
+			return ret;
+
 		ret = aie_copy_fw(fd, name,
 				  fd->fld_para->fld_step_va[fld_step_blink][14],
 				  fld_step_align_size[fld_step_blink][14]);
@@ -1558,8 +1568,11 @@ static int aie_load_fw(struct mtk_aie_dev *fd)
 			return ret;
 
 		for (j = 0; j < fld_max_frame; j++) {
-			sprintf(name, "%s/config/aie_fld_cv_forest%02d_iom3.bin",
+			ret = sprintf(name, "%s/config/aie_fld_cv_forest%02d_iom3.bin",
 				sel_folder, j);
+			if (ret < 0)
+				return ret;
+
 			ret = aie_copy_fw(fd, name,
 					  fd->fld_para->fld_step_va[fld_step_cv][j],
 					  fld_step_align_size[fld_step_cv][j]);
@@ -1568,8 +1581,11 @@ static int aie_load_fw(struct mtk_aie_dev *fd)
 		}
 
 		for (j = 0; j < fld_max_frame; j++) {
-			sprintf(name, "%s/config/aie_fld_fp_forest%02d_om45.bin",
+			ret = sprintf(name, "%s/config/aie_fld_fp_forest%02d_om45.bin",
 				sel_folder, j);
+			if (ret < 0)
+				return ret;
+
 			ret = aie_copy_fw(fd, name,
 					  fd->fld_para->fld_step_va[fld_step_fp][j],
 					  fld_step_align_size[fld_step_fp][j]);
@@ -1578,8 +1594,11 @@ static int aie_load_fw(struct mtk_aie_dev *fd)
 		}
 
 		for (j = 0; j < fld_max_frame; j++) {
-			sprintf(name, "%s/config/aie_fld_leafnode_forest%02d.bin",
+			ret = sprintf(name, "%s/config/aie_fld_leafnode_forest%02d.bin",
 				sel_folder, j);
+			if (ret < 0)
+				return ret;
+
 			ret = aie_copy_fw(fd, name,
 					  fd->fld_para->fld_step_va[fld_step_leaf][j],
 					  fld_step_align_size[fld_step_leaf][j]);
@@ -1588,8 +1607,10 @@ static int aie_load_fw(struct mtk_aie_dev *fd)
 		}
 
 		for (j = 0; j < fld_max_frame; j++) {
-			sprintf(name, "%s/config/aie_fld_tree_forest%02d_km02.bin",
+			ret = sprintf(name, "%s/config/aie_fld_tree_forest%02d_km02.bin",
 				sel_folder, j);
+			if (ret < 0)
+				return ret;
 			ret = aie_copy_fw(fd, name,
 					  fd->fld_para->fld_step_va[fld_step_km02][j],
 					  fld_step_align_size[fld_step_km02][j]);
@@ -1598,8 +1619,10 @@ static int aie_load_fw(struct mtk_aie_dev *fd)
 		}
 
 		for (j = 0; j < fld_max_frame; j++) {
-			sprintf(name, "%s/config/aie_fld_tree_forest%02d_km13.bin",
+			ret = sprintf(name, "%s/config/aie_fld_tree_forest%02d_km13.bin",
 				sel_folder, j);
+			if (ret < 0)
+				return ret;
 			ret = aie_copy_fw(fd, name,
 					  fd->fld_para->fld_step_va[fld_step_km13][j],
 					  fld_step_align_size[fld_step_km13][j]);
@@ -2123,6 +2146,8 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 	u32 src_crop_w = 0;
 	u32 src_crop_h = 0;
 	struct aie_static_info *pstv  = NULL;
+	u32 cal_x = 0;
+	u32 cal_y = 0;
 
 	pstv = &fd->st_info;
 
@@ -2245,10 +2270,12 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 		}
 
 		if (i == rpn0_loop_num) {
+			cal_x = ((src_crop_w << 10) * 100 /
+				(int)fd->base_para->pyramid_width) >> 10;
+			cal_y = cal_x * 512 / 100;
 			fd_cur_cfg[FD_IMAGE_COORD] =
 				(fd_cur_cfg[FD_IMAGE_COORD] & 0xF) |
-				(((src_crop_w * 100 /
-					(int)fd->base_para->pyramid_width * 512 / 100) << 4) & 0x7FFF0);
+				((cal_y << 4) & 0x7FFF0);
 			fd_cur_cfg[FD_IMAGE_COORD_XY_OFST] = 0;
 			if (aie_cfg->en_roi) {
 				fd_cur_cfg[FD_IMAGE_COORD_XY_OFST] =
@@ -2256,10 +2283,12 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 				(aie_cfg->src_roi.y1 - aie_cfg->src_padding.up) << 16;
 			}
 		} else if (i == rpn1_loop_num) {
+			cal_x = ((src_crop_w << 10) * 100 /
+				(int)fd->base_para->pyramid_width) >> 10;
+			cal_y = cal_x * 2 * 512 / 100;
 			fd_cur_cfg[FD_IMAGE_COORD] =
 				(fd_cur_cfg[FD_IMAGE_COORD] & 0xF) |
-				(((src_crop_w * 100 /
-					(int)fd->base_para->pyramid_width * 2 * 512 / 100) << 4) & 0x7FFF0);
+				((cal_y << 4) & 0x7FFF0);
 			fd_cur_cfg[FD_IMAGE_COORD_XY_OFST] = 0;
 			if (aie_cfg->en_roi) {
 				fd_cur_cfg[FD_IMAGE_COORD_XY_OFST] =
@@ -2267,10 +2296,12 @@ static int aie_config_network(struct mtk_aie_dev *fd,
 				(aie_cfg->src_roi.y1 - aie_cfg->src_padding.up) << 16;
 			}
 		} else if (i == rpn2_loop_num) {
+			cal_x = ((src_crop_w << 10) * 100 /
+				(int)fd->base_para->pyramid_width) >> 10;
+			cal_y = cal_x * 4 * 512 / 100;
 			fd_cur_cfg[FD_IMAGE_COORD] =
 				(fd_cur_cfg[FD_IMAGE_COORD] & 0xF) |
-				(((src_crop_w * 100 /
-					(int)fd->base_para->pyramid_width * 4 * 512 / 100) << 4) & 0x7FFF0);
+				((cal_y << 4) & 0x7FFF0);
 			fd_cur_cfg[FD_IMAGE_COORD_XY_OFST] = 0;
 			if (aie_cfg->en_roi) {
 				fd_cur_cfg[FD_IMAGE_COORD_XY_OFST] =
@@ -2640,13 +2671,13 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 	if (fd->fd_state != STATE_INIT) {
 		dev_info(fd->dev, "%s fd state fail: %d\n",
 			 __func__, fd->fd_state);
-		return -EINVAL;
+		return ret;
 	}
 
 	if (fd->variant->fld_enable) {
 		if (aie_cfg->sel_mode == 2) { /* FLD don't need to prepare buf */
 			dev_info(fd->dev, "FLD, Mode: %d", aie_cfg->sel_mode);
-			return ret;
+			return 0;
 		}
 	}
 
@@ -2673,7 +2704,7 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 			    fd->base_para->max_pyramid_width,
 			    fd->base_para->max_pyramid_height);
 
-			return -EINVAL;
+			return ret;
 		}
 
 		fd->base_para->pyramid_height =
@@ -2705,7 +2736,7 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 		dev_info(fd->dev, "AIE error: MAX_Src_WD: %d, MAX_Src_HT: %d\n",
 			 fd->base_para->max_img_width,
 			 fd->base_para->max_img_height);
-		return -EINVAL;
+		return ret;
 	}
 
 	aie_reset_output_buf(fd, aie_cfg);
@@ -2725,7 +2756,7 @@ int aie_prepare(struct mtk_aie_dev *fd, struct aie_enq_info *aie_cfg)
 			(u32)fd->base_para->attr_fd_cfg_pa[fd->attr_para->w_idx];
 	} else {
 		dev_info(fd->dev, "AIE error, Mode: %d", aie_cfg->sel_mode);
-		return -EINVAL;
+		return ret;
 	}
 
 	ret = aie_update_cfg(fd, aie_cfg);

@@ -915,6 +915,7 @@ struct mtk_aie_dev {
 
 	/* Lock for V4L2 operations */
 	struct mutex vfd_lock;
+	struct mutex u_lock;
 	struct imem_buf_info fd_fld_step_data;
 	struct imem_buf_info fd_fld_out_hw;
 

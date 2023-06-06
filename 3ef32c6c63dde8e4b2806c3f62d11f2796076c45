@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a7e2085_9d1d6738",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-06T15:50:29Z",
+      "side": 1,
+      "message": "I have no idea. All I can say is that the actual dmesg in that report is from a 4.19 kernel (which, fwiw, was built in 2019 - it is 4.19.78 and we are currently at 4.19.284).\n\nFor completeness, so far (after analyzing about half of the crash reports since R100), I found a total of 13 crash reports with the \"Bad burstcnt read\" message, on the following distinct kernels.\n\n4.14.275-19064-g577a877aa35d\n4.14.295-19576-gcc978b21fbbb\n4.14.295-19581-gc229e6d0ec71\n4.14.298-19583-g6c5eb0abb85d\n4.19.234-12910-g254ead18a8fe\n4.19.255-13653-ga5ef616743fe\n4.19.257-13884-g1b63b561aff7\n4.19.261-13932-g2e3f6d2d3a4d\n4.19.264-13956-g568ef7156eb8\n4.4.302-21729-g34b1226044a7",
+      "parentUuid": "141491b6_4f006ad0",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "3ef32c6c63dde8e4b2806c3f62d11f2796076c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d4c6b165_b852dc82",

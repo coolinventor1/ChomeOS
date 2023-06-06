@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8515e1d_1b8d7560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-06-06T11:13:12Z",
+      "side": 1,
+      "message": "Sorry, I added reviewers by mistake.",
+      "revId": "0775b8733c3f219ab16b50db162c81bd69bcb85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

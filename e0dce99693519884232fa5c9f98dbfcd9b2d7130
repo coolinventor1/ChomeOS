@@ -16,6 +16,24 @@
       "message": "You can just use `\u0026data-\u003eudev-\u003edev` instead since that\u0027s what we\u0027re actually looking at for `device_may_wakeup` above.",
       "revId": "e0dce99693519884232fa5c9f98dbfcd9b2d7130",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "616f1555_97964f44",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3542,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-06-06T20:40:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4dfee367_b2d1d1be",
+      "revId": "e0dce99693519884232fa5c9f98dbfcd9b2d7130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

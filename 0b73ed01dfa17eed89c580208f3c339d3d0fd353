@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "676b62e5_635a7761",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-06-06T22:00:31Z",
+      "side": 1,
+      "message": "It is not about conflict per-se - the patch applies cleanly, but some structures changed and it wouldn\u0027t compile anymore without few changes.",
+      "parentUuid": "2d5057cc_80e72237",
+      "revId": "0b73ed01dfa17eed89c580208f3c339d3d0fd353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e9b100c_e5385e62",

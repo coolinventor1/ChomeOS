@@ -16,6 +16,23 @@
       "message": "I\u0027ve created crrev.com/c/4592709 to verify if \"09411f1b86727 bluetooth: Add cmd validity checks at the start of hci_sock_ioctl()\" is the cause of the BT failures.",
       "revId": "0005bb831a1cef6ef33563af1605c64203bab47f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "606b50bb_442bef3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-06-06T14:38:56Z",
+      "side": 1,
+      "message": "retry, double check",
+      "revId": "0005bb831a1cef6ef33563af1605c64203bab47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

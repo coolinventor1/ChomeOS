@@ -16,6 +16,24 @@
       "message": "Kernel changes should be made in the upstream kernel. Can Micron propose this change there?",
       "revId": "b80a6649e91b400f22eb30ff930a90a58153de64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9510a90e_c7ff3183",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523417
+      },
+      "writtenOn": "2023-06-06T05:34:04Z",
+      "side": 1,
+      "message": "Sure, it is.\nWe\u0027ll talk to them about the submit. They would like to know if this change could fix the issue.\nLet us verify if disable \"write zero\" could fix it or not locally first.",
+      "parentUuid": "c20904a4_256093ec",
+      "revId": "b80a6649e91b400f22eb30ff930a90a58153de64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

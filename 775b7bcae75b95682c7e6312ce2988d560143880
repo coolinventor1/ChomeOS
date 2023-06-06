@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10a832dd_f1ae94cf",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-06-06T08:09:00Z",
+      "side": 1,
+      "message": "/* */",
+      "revId": "775b7bcae75b95682c7e6312ce2988d560143880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

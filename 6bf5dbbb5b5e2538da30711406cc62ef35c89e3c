@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec15b52a_ab602b6f",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1254799
+      },
+      "writtenOn": "2023-06-06T18:41:21Z",
+      "side": 1,
+      "message": "What is this for? This seems like it might be a big change.",
+      "range": {
+        "startLine": 565,
+        "startChar": 1,
+        "endLine": 565,
+        "endChar": 37
+      },
+      "revId": "6bf5dbbb5b5e2538da30711406cc62ef35c89e3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

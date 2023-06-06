@@ -488,10 +488,23 @@ static void intel_crtc_vblank_evade_scanlines(struct intel_atomic_state *state,
 	*max = *vblank_start - 1;
 
 	/*
+<<<<<<< HEAD   (e00ade UPSTREAM: perf: Fix perf_event_validate_size() lockdep splat)
 	 * M/N is double buffered on the transcoder's undelayed vblank,
 	 * so with seamless M/N we must evade both vblanks.
+=======
+	 * M/N and TRANS_VTOTAL are double buffered on the transcoder's
+	 * undelayed vblank, so with seamless M/N and LRR we must evade
+	 * both vblanks.
+	 *
+	 * DSB execution waits for the transcoder's undelayed vblank,
+	 * hence we must kick off the commit before that.
+>>>>>>> CHANGE (bf6b3c UPSTREAM: drm/i915/dsb: Evade transcoder undelayed vblank wh)
 	 */
+<<<<<<< HEAD   (e00ade UPSTREAM: perf: Fix perf_event_validate_size() lockdep splat)
 	if (new_crtc_state->seamless_m_n && intel_crtc_needs_fastset(new_crtc_state))
+=======
+	if (new_crtc_state->dsb || new_crtc_state->update_m_n || new_crtc_state->update_lrr)
+>>>>>>> CHANGE (bf6b3c UPSTREAM: drm/i915/dsb: Evade transcoder undelayed vblank wh)
 		*min -= adjusted_mode->crtc_vblank_start - adjusted_mode->crtc_vdisplay;
 }
 

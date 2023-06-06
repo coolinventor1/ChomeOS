@@ -616,7 +616,7 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 			     DPINTF_INPUT_2P_EN);
 	}
 	mtk_dpi_sw_reset(dpi, false);
-
+	writel(0x41, dpi->regs + 0xf00);
 	return 0;
 }
 

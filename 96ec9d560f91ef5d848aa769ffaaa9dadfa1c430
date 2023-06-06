@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7659a6dc_bbb4d47c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-06-06T02:44:59Z",
+      "side": 1,
+      "message": "bt testing for v5.15.115 stable release merge",
+      "revId": "96ec9d560f91ef5d848aa769ffaaa9dadfa1c430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

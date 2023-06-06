@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "141491b6_4f006ad0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2023-06-06T02:27:51Z",
+      "side": 1,
+      "message": "hmmm, I\u0027m seeing the same report\n\nBut I\u0027m not sure why I saw this in the report...\n```\nuname\u003dLinux localhost 5.10.153-20434-g98da1eb2cf9d #1 SMP PREEMPT Tue Jan 24 19:12:31 PST 2023 aarch64 GNU/Linux\n```",
+      "parentUuid": "a8e8af67_ac2e112b",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "3ef32c6c63dde8e4b2806c3f62d11f2796076c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d4c6b165_b852dc82",

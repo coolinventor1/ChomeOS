@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b706e664_e4c15ef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-06-06T15:52:07Z",
+      "side": 1,
+      "message": "Is this still active? Can you make the seanbot happy?\n\nYOu can use the fromupstream script for format the patch: https://chromium.googlesource.com/chromiumos/docs/+/main/kernel_development.md#fromlist",
+      "revId": "b57596acefb1a47bf7acf13dbe4e7179768044b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

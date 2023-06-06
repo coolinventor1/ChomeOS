@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b2b9f2_ebfb9c82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-06T05:03:45Z",
+      "side": 1,
+      "message": "Chengci: the patches need to be set to active before we can merge them, and I think only owner (and maybe also uploader?) can do that.\n\nYou can achieve that by clicking `MARK AS ACTIVE` in the title bar in Gerrit UI.",
+      "revId": "4c6bf51e4d851647700afa3959ec47627e8672b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

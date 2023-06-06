@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d9daa5_d3704653",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-06T11:58:27Z",
+      "side": 1,
+      "message": "please fix the indent.",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 6
+      },
+      "revId": "3fa8c036fdee7445c54eaf251b3130a369631707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96dc01fe_edbf2bc7",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-06T11:58:27Z",
+      "side": 1,
+      "message": "please build a table for these data.",
+      "revId": "3fa8c036fdee7445c54eaf251b3130a369631707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ae378f_9b161631",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-06T11:58:27Z",
+      "side": 1,
+      "message": "why not store to mtk_socinfop-\u003eefuse_data?",
+      "range": {
+        "startLine": 162,
+        "startChar": 56,
+        "endLine": 162,
+        "endChar": 76
+      },
+      "revId": "3fa8c036fdee7445c54eaf251b3130a369631707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c17634_e66def88",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-06T11:58:27Z",
+      "side": 1,
+      "message": "please use another table to store mtk_mtXXXX_efuse_data_info. Similar for mtk_mtXXXX_name_data_info. Then use soc_data to get the table index and return the content. So when a new soc is added, you don\u0027t need to modify get_soc_data().",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 59,
+        "endChar": 51
+      },
+      "revId": "3fa8c036fdee7445c54eaf251b3130a369631707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

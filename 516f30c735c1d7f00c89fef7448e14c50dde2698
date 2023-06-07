@@ -16,6 +16,24 @@
       "message": "FWIW, this patch is not upstream, and it is not in later ChromeOS branches either. This means an uprev of affected devices will cause the problem to reappear. This is a prime example of how we are shooting ourselves into the foot.",
       "revId": "516f30c735c1d7f00c89fef7448e14c50dde2698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c1b4b8_244ac267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550677
+      },
+      "writtenOn": "2023-06-07T17:16:37Z",
+      "side": 1,
+      "message": "There was an attempt to submit it upstream: https://patchwork.freedesktop.org/patch/503153/ with the request being ignored. We may need to put forward the patch again",
+      "parentUuid": "f064ef0b_c9830499",
+      "revId": "516f30c735c1d7f00c89fef7448e14c50dde2698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

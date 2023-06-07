@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b17f825_d344f724",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_merge.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-07T01:36:47Z",
+      "side": 1,
+      "message": "Yes, this will affect 8195. Has revert this change to align 8195 and ask DP owner to change there input settings instead. Will modify this in the new formal commit.",
+      "parentUuid": "43fe9be3_65f61af6",
+      "revId": "20bab4082aa74ca4f10aa59f81b2fa191dcc4a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7b2e08d_4f7c2caa",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-16T04:22:40Z",
       "side": 1,
       "message": "A nit while you\u0027re at it, which is just a soft suggestion and optional:\n\nMaybe consider sending a follow-up series to refactor and align the style of all MTK DRM compatible tables, because from this patch I can already see a few variants:\n```\n{\n  .compatible \u003d \"...\",\n  .data \u003d ...,\n},\n```\n\n```\n{ .compatible \u003d \"...\",\n  .data \u003d ..., },\n```\n\n```\n{ .compatible \u003d \"...\",\n  .data \u003d ...},   // No comma or space before the ending brace\n```\n\n\n```\n{ .compatible \u003d \"...\",\n  .data \u003d ... },   // No comma before the ending brace\n```\n\nHowever that\u0027s all about visual consistency and it\u0027s totally up to you to fix them or not.",
+      "revId": "20bab4082aa74ca4f10aa59f81b2fa191dcc4a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67dcd7ff_477a379e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-07T01:36:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7b2e08d_4f7c2caa",
       "revId": "20bab4082aa74ca4f10aa59f81b2fa191dcc4a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,24 @@
       "message": "I know fromupstream.py tags those FROMLIST: if they are picked from a non-upstream branch, but it should really be BACKPORT: to avoid confusion.",
       "revId": "cc28f37f1bf394705490f3b2ea10b9a2aef9491e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d078e7ff_60010743",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-06-07T14:37:40Z",
+      "side": 1,
+      "message": "Was this comment more of a FYI?  wondering if it is worth modifying this CL?  because it\u0027s just a cherry-pick that\u0027s already been made to other release branches.",
+      "parentUuid": "0a9a5f88_2db4af7e",
+      "revId": "cc28f37f1bf394705490f3b2ea10b9a2aef9491e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

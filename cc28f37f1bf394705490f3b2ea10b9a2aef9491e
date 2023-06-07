@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9a5f88_2db4af7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-07T13:56:53Z",
+      "side": 1,
+      "message": "I know fromupstream.py tags those FROMLIST: if they are picked from a non-upstream branch, but it should really be BACKPORT: to avoid confusion.",
+      "revId": "cc28f37f1bf394705490f3b2ea10b9a2aef9491e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

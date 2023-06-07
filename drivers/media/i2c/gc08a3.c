@@ -29,6 +29,11 @@
 #define GC08A3_REG_CHIP_ID			0x03f0
 #define GC08A3_CHIP_ID				0x08a3
 
+#define GC08A3_REG_TEST_PATTERN_EN	0x008c
+#define GC08A3_REG_TEST_PATTERN_IDX	0x008d
+#define GC08A3_TEST_PATTERN_EN	    0x01
+
+
 #define GC08A3_STRAEMING_REG		0x0100
 
 #define GC08A3_SCLK					280000000LL
@@ -1655,6 +1660,21 @@ static int gc08a3_set_ctrl_vflip(struct gc08a3 *gc08a3, u32 ctrl_val)
 	return ret;
 }
 
+static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern)
+{
+	int ret = 0;
+	if (pattern) {
+		// write bit16:0x0110
+		ret = gc08a3_write_reg(gc08a3, GC08A3_REG_TEST_PATTERN_EN,
+							GC08A3_REG_VALUE_08BIT, GC08A3_TEST_PATTERN_EN);
+	} else {
+		ret = gc08a3_write_reg(gc08a3, GC08A3_REG_TEST_PATTERN_EN,
+							GC08A3_REG_VALUE_08BIT, 0x00);
+	}
+
+	return ret;
+}
+
 static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct gc08a3 *gc08a3 = container_of(ctrl->handler,
@@ -1753,7 +1773,7 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_TEST_PATTERN:
-		ret = 0;
+		ret = gc08a3_test_pattern(gc08a3, ctrl->val);
 		break;
 
 	default:

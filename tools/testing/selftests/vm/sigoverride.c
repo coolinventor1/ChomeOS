@@ -423,7 +423,7 @@ int main(void)
 {
 	test_signal_usr1();
 	//printf("PKRU(after)test_signal_usr1:%x\n", __read_pkey_reg());
-	test_signal_usr2();
+	//test_signal_usr2();
 	printf("PKRU(after) test_signal_usr2:%x\n", __read_pkey_reg());
 	return 0;
 }

@@ -847,7 +847,7 @@ void fpu__resume_cpu(void)
  * buffer the state is.  Callers should ensure that the buffer
  * is valid.
  */
-static void *__raw_xsave_addr(struct xregs_state *xsave, int xfeature_nr)
+void *__raw_xsave_addr(struct xregs_state *xsave, int xfeature_nr)
 {
 	if (!xfeature_enabled(xfeature_nr)) {
 		WARN_ON_FPU(1);
@@ -1121,6 +1121,10 @@ static int copy_uabi_to_xstate(struct xregs_state *xsave, const void *kbuf,
 	struct xstate_header hdr;
 	u64 mask;
 	int i;
+	bool debug = (current->thread.debug != 0);
+	if (debug) {
+		printk(KERN_DEBUG "copy_uabi_to_xstate xsave=%px kbuf=%px ubuf=%px pid=%d", xsave,kbuf, ubuf, task_pid_nr(current));
+	}
 
 	offset = offsetof(struct xregs_state, header);
 	if (copy_from_buffer(&hdr, offset, sizeof(hdr), kbuf, ubuf))
@@ -1157,6 +1161,10 @@ static int copy_uabi_to_xstate(struct xregs_state *xsave, const void *kbuf,
 
 			offset = xstate_offsets[i];
 			size = xstate_sizes[i];
+
+			if (debug && !kbuf) {
+				printk(KERN_DEBUG "copy_uabi_to_xstate dst=%px src=%px, size=%ld, offset=%lx, pid=%d", dst, ubuf + offset, size, offset, task_pid_nr(current));
+			}
 
 			if (copy_from_buffer(dst, offset, size, kbuf, ubuf))
 				return -EFAULT;

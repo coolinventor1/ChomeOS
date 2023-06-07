@@ -338,6 +338,7 @@ static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
 	u32 lmask = mask;
 	u32 hmask = mask >> 32;
 	int err;
+	bool debug = (current->thread.debug != 0);
 
 	/*
 	 * Clear the xsave header first, so that reserved fields are
@@ -347,9 +348,24 @@ static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
 	if (unlikely(err))
 		return -EFAULT;
 
+	if (debug) {
+		int val;
+		int err;
+		int * ptr = 0x5010000 - 0x40;
+		err = copy_from_user(&val, ptr, sizeof(val));
+		printk(KERN_DEBUG "before XSTATE_OP(XSAVE) val=%x at ptr=%px err=%d, pid=%d", val, ptr, err, task_pid_nr(current));
+	}
 	stac();
 	XSTATE_OP(XSAVE, buf, lmask, hmask, err);
 	clac();
+	if (debug) {
+		int val;
+		int err;
+		int * ptr = 0x5010000 - 0x40;
+		err = copy_from_user(&val, ptr, sizeof(val));
+		printk(KERN_DEBUG "XSTATE_OP(XSAVE) saved ptru=%x at ptr=%px err=%d, pid=%d", val, ptr, err, task_pid_nr(current));
+		printk(KERN_DEBUG "xsave_to_user_sigframe done buf:%px size:%ld header:%px extended_state_area=%px pkru=%x pid=%d", buf, sizeof(struct xregs_state), &buf->header, &buf->extended_state_area, read_pkru(), task_pid_nr(current));
+	}
 
 	return err;
 }

@@ -227,6 +227,9 @@ int mtk_ovl_adaptor_clk_enable(struct device *dev)
 		case OVL_ADAPTOR_TYPE_RDMA:
 			ret = mtk_mdp_rdma_clk_enable(comp);
 			break;
+		case OVL_ADAPTOR_TYPE_PADDING:
+			ret = mtk_disp_padding_clk_enable(comp);
+			break;
 		case OVL_ADAPTOR_TYPE_MERGE:
 			ret = mtk_merge_clk_enable(comp);
 			break;
@@ -253,6 +256,9 @@ clk_err:
 		switch (comp_matches[i].type) {
 		case OVL_ADAPTOR_TYPE_RDMA:
 			mtk_mdp_rdma_clk_disable(comp);
+			break;
+		case OVL_ADAPTOR_TYPE_PADDING:
+			mtk_disp_padding_clk_disable(comp);
 			break;
 		case OVL_ADAPTOR_TYPE_MERGE:
 			mtk_merge_clk_disable(comp);
@@ -290,6 +296,10 @@ void mtk_ovl_adaptor_clk_disable(struct device *dev)
 		switch (comp_matches[i].type) {
 		case OVL_ADAPTOR_TYPE_RDMA:
 			mtk_mdp_rdma_clk_disable(comp);
+			pm_runtime_put(comp);
+			break;
+		case OVL_ADAPTOR_TYPE_PADDING:
+			mtk_disp_padding_clk_disable(comp);
 			pm_runtime_put(comp);
 			break;
 		case OVL_ADAPTOR_TYPE_MERGE:

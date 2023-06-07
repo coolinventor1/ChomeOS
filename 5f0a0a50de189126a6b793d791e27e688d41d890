@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a333ae5_a263da57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 93
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-06-07T02:16:48Z",
+      "side": 1,
+      "message": "rebase ToT onto c4e849d3bb52 UPSTREAM BACKPORT: wifi: mt76: do not run mt76_unregister_device() on unregistered hw",
+      "revId": "5f0a0a50de189126a6b793d791e27e688d41d890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

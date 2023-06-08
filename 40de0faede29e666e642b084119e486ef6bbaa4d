@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67001dd4_7af7e088",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-08T15:53:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b78451_6dfcfa1d",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c401e859_1766cb28",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2289ee9e_0e16573b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-08T15:53:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c401e859_1766cb28",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cd40e73_194f4610",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-06-08T10:32:12Z",
       "side": 1,
       "message": "Maybe a more descriptive message - why you need this (because you want to translate the reset ID to reset control offset in the driver instead of hard-coding in dt-binding), the logic (when a reset table is provided, driver does A, otherwise B)",
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b355dd_00587e23",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-08T15:53:35Z",
+      "side": 1,
+      "message": "Done. Good point. Added more details to the commit message. Since the mapping logic here is pretty simple, hopefully the code could speak for itself?",
+      "parentUuid": "1cd40e73_194f4610",
       "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +176,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e444136_3202c972",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-08T15:53:35Z",
+      "side": 1,
+      "message": "Done. Change \".resets\" to \".rst_tb\".",
+      "parentUuid": "95667c5e_70a6362e",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a28dab_952a9dc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-08T15:53:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aab3893d_7728a87b",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64a28f10_ff0188e6",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd871b21_3ee608a6",
+        "filename": "drivers/soc/mediatek/mt8188-mmsys.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-08T15:53:35Z",
+      "side": 1,
+      "message": "Done. Define \"BANK1\" as 32 and \"BANK2\" as 64.",
+      "parentUuid": "64a28f10_ff0188e6",
+      "range": {
+        "startLine": 160,
+        "startChar": 34,
+        "endLine": 160,
+        "endChar": 36
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3de27b4e_0ad89367",
@@ -146,6 +284,30 @@
       "writtenOn": "2023-06-08T10:32:12Z",
       "side": 1,
       "message": "-1 looks wrong... -EINVAL? and maybe also a dev_err() to describe the failure.",
+      "range": {
+        "startLine": 269,
+        "startChar": 10,
+        "endLine": 269,
+        "endChar": 12
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f68e6963_feca1278",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-08T15:53:35Z",
+      "side": 1,
+      "message": "Done. Return -EINVAL and print error log with dev_err().",
+      "parentUuid": "3de27b4e_0ad89367",
       "range": {
         "startLine": 269,
         "startChar": 10,
@@ -192,6 +354,48 @@
         "endLine": 94,
         "endChar": 10
       },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6084bb77_e1793123",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-08T15:53:35Z",
+      "side": 1,
+      "message": "Done. Change from u32 to u8.",
+      "parentUuid": "d6319ea9_63624955",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 10
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5613630_7141c413",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-08T15:53:35Z",
+      "side": 1,
+      "message": "Done. Change variable name \"resets\" to \"rst_tb\".",
+      "parentUuid": "cf4736ce_216ee17a",
       "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

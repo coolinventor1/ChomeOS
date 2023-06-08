@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c021bc0_fc79cfc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-06-08T21:46:34Z",
+      "side": 1,
+      "message": "Note any complaints the bot has are not fixable since the tags are broken upstream",
+      "revId": "cbb33bcedc089a50c17c2d53456f9ef4bbc0e8c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f83b8fa_5eaf56fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1529065
+      },
+      "writtenOn": "2023-06-08T05:48:41Z",
+      "side": 1,
+      "message": "Drive-by comment: Did you mean \"Drop CONFIG_BOOTPARAM_HUNG_TASK_PANIC\u003dy\"?",
+      "revId": "8d8e8d7ca502c8a089d674ab86a58083d4d83c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e81ebce0_4bf2c8cb",
@@ -14,6 +31,23 @@
       "writtenOn": "2023-06-07T15:10:40Z",
       "side": 1,
       "message": "Executed workflow described here:\n\nhttps://docs.google.com/document/d/1hyLnU79iGqWC7JzOcohwP-Zj6IFl9NIQxe-0OVtsn_c/edit#bookmark\u003did.wy75ujt87t4c\n\nIn menuconfig, I unselected \"Panic (Reboot) On Hung Tasks\", then saved the config and executed steps above.",
+      "revId": "8d8e8d7ca502c8a089d674ab86a58083d4d83c24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "193d935e_568440ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529065
+      },
+      "writtenOn": "2023-06-08T05:48:41Z",
+      "side": 1,
+      "message": "Drive-by commme",
       "revId": "8d8e8d7ca502c8a089d674ab86a58083d4d83c24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

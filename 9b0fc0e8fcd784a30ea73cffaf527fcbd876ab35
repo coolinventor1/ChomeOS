@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32de200d_d95b6e43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2023-06-08T19:14:04Z",
+      "side": 1,
+      "message": "Any reason this is CHROMIUM and not UPSTREAM?\n\nIf this is optional, it should probably be set in the Chrome OS splitconfig rather than making changes directly to these files, right?",
+      "revId": "9b0fc0e8fcd784a30ea73cffaf527fcbd876ab35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

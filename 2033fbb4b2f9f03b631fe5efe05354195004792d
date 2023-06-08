@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c9ee74_c43cd3aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-08T09:07:29Z",
+      "side": 1,
+      "message": "Hi Shuijing, this is for your reference. Please don\u0027t forget to submit this patch to upstream kernel or VDOSYS1 will fail. Thanks.",
+      "revId": "2033fbb4b2f9f03b631fe5efe05354195004792d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

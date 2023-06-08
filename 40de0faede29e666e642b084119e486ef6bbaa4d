@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b78451_6dfcfa1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T10:32:12Z",
+      "side": 1,
+      "message": "I\u0027d probably say `Support reset control mappings in mmsys driver`",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c401e859_1766cb28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T10:32:12Z",
+      "side": 1,
+      "message": "continuous",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd40e73_194f4610",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T10:32:12Z",
+      "side": 1,
+      "message": "Maybe a more descriptive message - why you need this (because you want to translate the reset ID to reset control offset in the driver instead of hard-coding in dt-binding), the logic (when a reset table is provided, driver does A, otherwise B)",
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95667c5e_70a6362e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T10:32:12Z",
+      "side": 1,
+      "message": "`.resets`, or `.reset_table` if you follow the comment below.",
+      "range": {
+        "startLine": 11,
+        "startChar": 35,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab3893d_7728a87b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T10:32:12Z",
+      "side": 1,
+      "message": "style",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a28f10_ff0188e6",
+        "filename": "drivers/soc/mediatek/mt8188-mmsys.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T10:32:12Z",
+      "side": 1,
+      "message": "It would be nicer if you can come up with names for the base offset 32 and 64, if possible",
+      "range": {
+        "startLine": 160,
+        "startChar": 34,
+        "endLine": 160,
+        "endChar": 36
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de27b4e_0ad89367",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T10:32:12Z",
+      "side": 1,
+      "message": "-1 looks wrong... -EINVAL? and maybe also a dev_err() to describe the failure.",
+      "range": {
+        "startLine": 269,
+        "startChar": 10,
+        "endLine": 269,
+        "endChar": 12
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4736ce_216ee17a",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T10:32:12Z",
+      "side": 1,
+      "message": "I might say `reset_table`.\n\nAlso, you need documentation for this field.",
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6319ea9_63624955",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T10:32:12Z",
+      "side": 1,
+      "message": "Do you really need u32 for the reset controls? The offset looks small.",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 10
+      },
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

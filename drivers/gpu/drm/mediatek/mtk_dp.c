@@ -582,6 +582,8 @@ static void mtk_dp_audio_setup_channels(struct mtk_dp *mtk_dp,
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC1_P0_33F4,
 			   DP_ENC_DUMMY_RW_1_AUDIO_RST_EN,
 			   DP_ENC_DUMMY_RW_1_AUDIO_RST_EN);
+	
+	pr_notice("[shuijing111] MTK_DP_ENC0_P0_3088=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_3088), __func__);
 }
 
 static void mtk_dp_audio_channel_status_set(struct mtk_dp *mtk_dp,
@@ -636,6 +638,9 @@ static void mtk_dp_audio_channel_status_set(struct mtk_dp *mtk_dp,
 			   iec.status[3] << 8, CH_STATUS_1_DP_ENC0_P0_MASK);
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_3094,
 			   iec.status[4], CH_STATUS_2_DP_ENC0_P0_MASK);
+	pr_notice("[shuijing111] MTK_DP_ENC0_P0_3090=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_3090), __func__);
+	pr_notice("[shuijing111] MTK_DP_ENC0_P0_308C=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_308C), __func__);
+	pr_notice("[shuijing111] MTK_DP_ENC0_P0_3094=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_3094), __func__);
 }
 
 static void mtk_dp_audio_sdp_asp_set_channels(struct mtk_dp *mtk_dp,
@@ -644,6 +649,8 @@ static void mtk_dp_audio_sdp_asp_set_channels(struct mtk_dp *mtk_dp,
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_312C,
 			   (min(8, channels) - 1) << 8,
 			   ASP_HB2_DP_ENC0_P0_MASK | ASP_HB3_DP_ENC0_P0_MASK);
+	
+	pr_notice("[shuijing111] MTK_DP_ENC0_P0_312C=0x%x channels =%d %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_312C), channels, __func__);
 }
 
 static void mtk_dp_audio_set_divider(struct mtk_dp *mtk_dp)
@@ -653,6 +660,7 @@ static void mtk_dp_audio_set_divider(struct mtk_dp *mtk_dp)
 	mtk_dp_update_bits(mtk_dp, MTK_DP_ENC0_P0_30BC,
 			   div2_id << AUDIO_M_CODE_MULT_DIV_SEL_DP_ENC0_P0_SHIFT,
 			   AUDIO_M_CODE_MULT_DIV_SEL_DP_ENC0_P0_MASK);
+	pr_notice("[shuijing]4 MTK_DP_ENC0_P0_30BC=0x%x div2_id =%d %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_30BC), div2_id, __func__);
 }
 
 static void mtk_dp_sdp_trigger_aui(struct mtk_dp *mtk_dp)
@@ -1368,10 +1376,14 @@ static void mtk_dp_sdp_set_down_cnt_init_in_hblank(struct mtk_dp *mtk_dp)
 
 static void mtk_dp_audio_sample_arrange(struct mtk_dp *mtk_dp)
 {
+
 	if (mtk_dp->data->arrange) {
+		pr_notice("[shuijing]1 %s \n", __func__);
 		mtk_dp_update_bits(mtk_dp, MTK_DP_ENC1_P0_3374, 0, BIT(12));
 		mtk_dp_update_bits(mtk_dp, MTK_DP_ENC1_P0_3374, 0, 0xFFF);
 	}
+
+	pr_notice("[shuijing]4 MTK_DP_ENC1_P0_3374=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC1_P0_3374), __func__);
 }
 
 static void mtk_dp_setup_tu(struct mtk_dp *mtk_dp)
@@ -1783,11 +1795,18 @@ static void mtk_dp_audio_sdp_setup(struct mtk_dp *mtk_dp,
 
 	mtk_dp_audio_sdp_asp_set_channels(mtk_dp, cfg->channels);
 	mtk_dp_setup_sdp_aui(mtk_dp, &sdp);
+	pr_notice("[shuijing]type=0x%x version=%d length=%d %s \n", frame.type, frame.version, frame.length, __func__);
+	pr_notice("[shuijing]coding_type=%d channels=%d channel_allocation=%d %s \n", frame.coding_type, frame.channels, frame.channel_allocation, __func__);
+	pr_notice("[shuijing]sample_size=%d level_shift_value=%d downmix_inhibit=%d %s \n", frame.sample_size, frame.level_shift_value, frame.downmix_inhibit, __func__);
+	pr_notice("[shuijing]sample_frequency=%d coding_type_ext=%d  %s \n", frame.sample_frequency, frame.coding_type_ext, __func__);
 }
 
 static void mtk_dp_audio_setup(struct mtk_dp *mtk_dp,
 			       struct mtk_dp_audio_cfg *cfg)
 {
+	pr_notice("[shuijing]detect_monitor=%d sad_count=%d sample_rate=%d %s \n", cfg->detect_monitor, cfg->sad_count, cfg->sample_rate, __func__);
+	pr_notice("[shuijing]word_length_bits=%d channels=%d %s \n", cfg->word_length_bits, cfg->channels, __func__);
+
 	mtk_dp_audio_sdp_setup(mtk_dp, cfg);
 	mtk_dp_audio_channel_status_set(mtk_dp, cfg);
 
@@ -2409,6 +2428,8 @@ static int mtk_dp_audio_hw_params(struct device *dev, void *data,
 {
 	struct mtk_dp *mtk_dp = dev_get_drvdata(dev);
 
+	pr_notice("[shuijing] %s \n", __func__);
+
 	if (!mtk_dp->enabled) {
 		dev_err(mtk_dp->dev, "%s, DP is not ready!\n", __func__);
 		return -ENODEV;
@@ -2418,6 +2439,21 @@ static int mtk_dp_audio_hw_params(struct device *dev, void *data,
 	mtk_dp->info.audio_cur_cfg.sample_rate = params->sample_rate;
 
 	mtk_dp_audio_setup(mtk_dp, &mtk_dp->info.audio_cur_cfg);
+	
+	pr_notice("[shuijingreg] MTK_DP_ENC1_P0_33D0=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC1_P0_33D0), __func__);
+	pr_notice("[shuijingreg] MTK_DP_ENC1_P0_3324=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC1_P0_3324), __func__);
+	pr_notice("[shuijingreg] MTK_DP_ENC0_P0_30BC=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_30BC), __func__);
+	pr_notice("[shuijingreg] MTK_DP_ENC0_P0_3030=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_3030), __func__);
+	pr_notice("[shuijingreg] MTK_DP_ENC0_P0_3088=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_3088), __func__);
+	pr_notice("[shuijingreg] MTK_DP_ENC0_P0_30EC=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_30EC), __func__);
+	pr_notice("[shuijingreg] MTK_DP_ENC1_P0_3374=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC1_P0_3374), __func__);
+	pr_notice("[shuijingreg] MTK_DP_ENC0_P0_30EC=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_30EC), __func__);
+	pr_notice("[shuijingreg] MTK_DP_ENC0_P0_30EC=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_30EC), __func__);
+	pr_notice("[shuijingreg] MTK_DP_ENC0_P0_30EC=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_30EC), __func__);
+	pr_notice("[shuijingreg] MTK_DP_ENC0_P0_30EC=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_30EC), __func__);
+	pr_notice("[shuijingreg] MTK_DP_ENC0_P0_30EC=0x%x %s \n", mtk_dp_read(mtk_dp, MTK_DP_ENC0_P0_30EC), __func__);
+	
+	
 
 	return 0;
 }

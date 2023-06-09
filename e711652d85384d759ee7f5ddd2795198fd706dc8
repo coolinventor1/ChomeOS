@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "363bc333_76530cb8",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-09T08:31:10Z",
+      "side": 1,
+      "message": "It is not known in mtk_socinfop with the current design. \n\nHowever, with the suggestions you provided in the following comments, we can include the information in mtk_socinfop (although it contradicts the original design where mtk_socinfop get to hold actual data related to the chip instead of all possible combinations.)",
+      "parentUuid": "09c4e382_2b542fdf",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bc20a76_26bb6dd0",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 20
@@ -95,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0748eb50_bacfa82d",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-09T08:31:10Z",
+      "side": 1,
+      "message": "ok, this will be added in the next patchset",
+      "parentUuid": "35a8a723_f6f41ba2",
+      "range": {
+        "startLine": 216,
+        "startChar": 1,
+        "endLine": 216,
+        "endChar": 15
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b313ed59_8dd9a2dd",
         "filename": "drivers/soc/mediatek/mtk-socinfo.h",
         "patchSetId": 20
@@ -106,6 +154,30 @@
       "writtenOn": "2023-06-09T07:41:41Z",
       "side": 1,
       "message": "what\u0027s the difference of this and the 2 field in socinfo_data?\n\nI think it\u0027s better to use:\n\nstruct socinfo_data *socinfo_data;",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3fcf71_c6721581",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-09T08:31:10Z",
+      "side": 1,
+      "message": "mtk_socinfo is used to hold the data that actually corresponds to the chip.\ne.g. the actual name_data refers to only INDEX_MT8186_1 of mtk_mt8186_name_data_info, not all the possible combinations\n\nmtk_socinfo-\u003eefuse_data was designed to hold actual data in the chip, not all the possible data combinations. This information is not used later on, thus can be removed in later patchsets.",
+      "parentUuid": "b313ed59_8dd9a2dd",
       "range": {
         "startLine": 35,
         "startChar": 1,

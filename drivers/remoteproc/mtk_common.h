@@ -78,7 +78,7 @@
 #define MT8195_L2TCM_OFFSET			0x850d0
 
 #define SCP_FW_VER_LEN			32
-#define SCP_SHARE_BUFFER_SIZE		288
+#define SCP_SHARE_BUFFER_SIZE		600 /*288*/
 
 struct scp_run {
 	u32 signaled;

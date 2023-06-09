@@ -22,6 +22,30 @@
       },
       "revId": "cbbe1221358b60fc5057a7faf12a3b26ff9af887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17beb470_378b3890",
+        "filename": "drivers/soc/mediatek/mt8188-mmsys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-09T08:28:22Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "642771a6_ff8ca65f",
+      "range": {
+        "startLine": 91,
+        "startChar": 41,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "cbbe1221358b60fc5057a7faf12a3b26ff9af887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

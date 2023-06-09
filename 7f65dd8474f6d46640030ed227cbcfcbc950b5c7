@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba6c0fb7_e787cafd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-06-09T07:54:39Z",
+      "side": 1,
+      "message": "can you add the missing file?\n\ndrivers/cam/.kunitconfig\n\nthansk!",
+      "revId": "7f65dd8474f6d46640030ed227cbcfcbc950b5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

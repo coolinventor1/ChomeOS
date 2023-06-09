@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1d4dbda_119be964",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-09T12:09:23Z",
+      "side": 1,
+      "message": "Right. That\u0027s my understanding on reading the current code. Since get_soc_data() doesn\u0027t seem to do other processing just assigning the data.",
+      "parentUuid": "3d80e30c_0b33f276",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bc20a76_26bb6dd0",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 20

@@ -7,3 +7,8 @@ source "drivers/media/platform/mediatek/mdp/Kconfig"
 source "drivers/media/platform/mediatek/vcodec/Kconfig"
 source "drivers/media/platform/mediatek/vpu/Kconfig"
 source "drivers/media/platform/mediatek/mdp3/Kconfig"
+<<<<<<< PATCH SET (7d3fb4 WIP: media: platform: mediatek: aie driver migration)
+source "drivers/media/platform/mediatek/isp/Kconfig"
+source "drivers/media/platform/mediatek/aie/Kconfig"
+=======
+>>>>>>> BASE      (34418f WIP: media: platform: mediatek: aie: Porting Kernel 6.1)

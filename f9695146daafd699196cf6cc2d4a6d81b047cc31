@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8c311a_1c35a4ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-09T15:35:11Z",
+      "side": 1,
+      "message": "documentation patch. Neither hurts nor really helps. Applying for cleanness.",
+      "revId": "f9695146daafd699196cf6cc2d4a6d81b047cc31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

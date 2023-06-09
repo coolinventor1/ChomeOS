@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bccd18cd_abefcfb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 97
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-09T10:06:25Z",
+      "side": 1,
+      "message": "Update CL:4587582 to further disable executable flag on more files.",
+      "revId": "9ea9d647e4f2f482ed4be4e6a458e7a457989ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

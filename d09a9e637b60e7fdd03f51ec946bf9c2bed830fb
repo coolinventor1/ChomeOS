@@ -34,6 +34,24 @@
       "parentUuid": "674e6ee6_f99ce777",
       "revId": "d09a9e637b60e7fdd03f51ec946bf9c2bed830fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f0462b_b900e1e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-09T08:30:48Z",
+      "side": 1,
+      "message": "I think this is false positive: `Step #8 - \"checkpatch\": #24: FILE: .cop/build.yaml:1`",
+      "parentUuid": "57868a68_d64e923e",
+      "revId": "d09a9e637b60e7fdd03f51ec946bf9c2bed830fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

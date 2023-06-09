@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6522aa_e394ccb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565547
+      },
+      "writtenOn": "2023-06-09T03:34:57Z",
+      "side": 1,
+      "message": "Fixes patches mentioned in the comments are existing in the current patch list\nRefer- https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4601581/2",
+      "revId": "ca593378c0de19eeb978142293de50fa46f57080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

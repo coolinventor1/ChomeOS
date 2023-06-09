@@ -16,6 +16,24 @@
       "message": "I don\u0027t have access to CoP logs\n\n```\nYou need additional access\nYou need additional access to the project\n```\n\nWhat is the problem now?",
       "revId": "d09a9e637b60e7fdd03f51ec946bf9c2bed830fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57868a68_d64e923e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-09T08:29:39Z",
+      "side": 1,
+      "message": "Is CoP unhappy because of this?\n\n`Step #8 - \"checkpatch\": WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag`",
+      "parentUuid": "674e6ee6_f99ce777",
+      "revId": "d09a9e637b60e7fdd03f51ec946bf9c2bed830fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

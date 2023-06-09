@@ -16,6 +16,24 @@
       "message": "We\u0027re going to need a whole lot more to run chameleon v3 (ex: btrfs, systemd, etc) than the bare minimum configs.",
       "revId": "f6fb861781461a6fff803a8670b9d241d235e2ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c38c34_cf6c7a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-06-09T23:00:07Z",
+      "side": 1,
+      "message": "This needs to be done in https://chromium-review.googlesource.com/c/chromiumos/platform/chameleon/+/4605204/1/v3/alarm/linux-enclustra/config instead, unless upstream insist on having this.",
+      "parentUuid": "85fa1fe1_0a3369b7",
+      "revId": "f6fb861781461a6fff803a8670b9d241d235e2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9781c2cc_5dc8116a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-06-09T23:00:07Z",
+      "side": 1,
+      "message": "Looks like you\u0027re also missing our sound/alsa drivers:\n```\ncros@chameleon:~$ aplay -l\naplay: device_list:277: no soundcards found...\n```",
+      "revId": "1ebdb067ff9a6efb53a197e914c7b3c0fb31f308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

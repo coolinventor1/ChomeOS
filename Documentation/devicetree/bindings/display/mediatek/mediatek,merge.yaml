@@ -22,9 +22,10 @@ properties:
   compatible:
     oneOf:
       - items:
-          - const: mediatek,mt8173-disp-merge
-      - items:
-          - const: mediatek,mt8195-disp-merge
+          - enum:
+              - mediatek,mt8173-disp-merge
+              - mediatek,mt8188-disp-merge
+              - mediatek,mt8195-disp-merge
 
   reg:
     maxItems: 1

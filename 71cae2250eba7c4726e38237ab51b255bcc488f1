@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef16f53_bbf0aa8c",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-elan.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-06-09T06:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0601a048_ed294111",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "71cae2250eba7c4726e38237ab51b255bcc488f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35e41676_3d6f92af",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-09T04:37:42Z",
       "side": 1,
       "message": "not necessary, but it makes more sense to move this check into the previous if",
+      "revId": "71cae2250eba7c4726e38237ab51b255bcc488f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c72f7f3_6e85cd8a",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-of-elan.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-06-09T06:06:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35e41676_3d6f92af",
       "revId": "71cae2250eba7c4726e38237ab51b255bcc488f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

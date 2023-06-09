@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0e43aa_bd6efda2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 98
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-09T11:41:35Z",
+      "side": 1,
+      "message": "Add CL:4584395 and CL:4603572 for DP and eDP efuse config (for calibration data)",
+      "revId": "7a9b6168d8d19955db808d5001951ca5b17235d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

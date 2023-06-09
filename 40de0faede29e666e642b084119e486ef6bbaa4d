@@ -130,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e33c6a9_5d85d490",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-09T06:24:19Z",
+      "side": 1,
+      "message": "That\u0027s also fine. It\u0027s my preference to give reviewers more context or rationale before showing the code and that\u0027s just my 2 cents.\nJust like you said it\u0027s simple so a oneliner also LGTM.",
+      "parentUuid": "b1b355dd_00587e23",
+      "revId": "40de0faede29e666e642b084119e486ef6bbaa4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95667c5e_70a6362e",

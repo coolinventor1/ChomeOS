@@ -16,6 +16,24 @@
       "message": "The commit message here still needs to be updated.",
       "revId": "2602f0e6d2815bd72cbd2cab1651cfefa7ebd4b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b56c27_02a33212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-06-09T17:58:16Z",
+      "side": 1,
+      "message": "Hi Jorge, We have been working on this doc regarding this feature,\n\nhttps://docs.google.com/document/d/1qWN3ai14azezwmXwexyiqYkbEy1Uv1mxBIQLvfkOStk/edit?resourcekey\u003d0-dn18KNmx4sICQVOkBw83Mg#heading\u003dh.17wg41voij6q\n\ncan you give it a look before we enable kexec_file?\n\nThanks",
+      "parentUuid": "fa3876e2_982d477c",
+      "revId": "2602f0e6d2815bd72cbd2cab1651cfefa7ebd4b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

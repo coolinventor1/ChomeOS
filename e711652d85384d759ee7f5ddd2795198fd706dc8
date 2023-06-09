@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f47688ce_2f6ec7ee",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-09T09:00:00Z",
+      "side": 1,
+      "message": "*efuse_data_infop \u003d (socinfo_data_table + socdata_index)-\u003eefuse_data;\n\t\t*name_data_infop \u003d (socinfo_data_table + socdata_index)-\u003ename_data;\n\t\t*efuse_segment_countp \u003d (socinfo_data_table + socdata_index)-\u003eefuse_segment_count;\n\t\t*efuse_data_countp \u003d (socinfo_data_table + socdata_index)-\u003eefuse_data_count;\n\t\t\n\t\t\nall of them can be obtained from the table and index, and index is specified from platform data.\nCan you elaborate which part is unknown?",
+      "parentUuid": "363bc333_76530cb8",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bc20a76_26bb6dd0",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 20

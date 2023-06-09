@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d80e30c_0b33f276",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-09T09:15:27Z",
+      "side": 1,
+      "message": "I misunderstood what you meant by directly access mtk_socinfop, but I see it now. get_soc_data() is not necessary.\n\nCorrect me if I\u0027m wrong. \nIf we proceed with .data \u003d socinfo_data_table[INDEX_MT8186], then socdata_index would not be needed as well. We can then directly access the information from mtk_socinfop.",
+      "parentUuid": "f47688ce_2f6ec7ee",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bc20a76_26bb6dd0",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 20

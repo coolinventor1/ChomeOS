@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61beff52_44fe6ac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 96
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-09T10:03:45Z",
+      "side": 1,
+      "message": "Update CL:4584503 and CL:4587582 to disable file execution mode.",
+      "revId": "9575de54363e0596d0bbd2e8c9045f1ff11c8bf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

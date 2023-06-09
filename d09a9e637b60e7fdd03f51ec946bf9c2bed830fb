@@ -52,6 +52,24 @@
       "parentUuid": "57868a68_d64e923e",
       "revId": "d09a9e637b60e7fdd03f51ec946bf9c2bed830fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e06938_2fa70585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-06-09T08:39:18Z",
+      "side": 1,
+      "message": "Can you try this ?\n\ndiff --git a/.cop/build.yaml b/.cop/build.yaml\nindex 257b3536e5b3f..4c6174f30bc1f 100644\n--- a/.cop/build.yaml\n+++ b/.cop/build.yaml\n@@ -1,3 +1,4 @@\n+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)\n steps:\n - name: \u0027gcr.io/${PROJECT_ID}/kcam\u0027\n   entrypoint: \u0027bash\u0027",
+      "parentUuid": "d7f0462b_b900e1e0",
+      "revId": "d09a9e637b60e7fdd03f51ec946bf9c2bed830fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

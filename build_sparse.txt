@@ -1,0 +1,247 @@
+  CALL    scripts/checksyscalls.sh
+  CC      drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.o
+  CHECK   drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:101:55: warning: Using plain integer as NULL pointer
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:132:40: warning: Using plain integer as NULL pointer
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:339:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:339:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:339:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:339:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:344:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:344:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:344:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:344:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:347:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:347:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:347:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:347:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:350:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:350:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:350:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:350:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:353:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:353:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:353:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:353:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:356:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:356:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:356:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:356:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:359:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:359:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:359:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:359:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:362:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:362:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:362:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:362:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:365:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:365:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:365:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:365:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:368:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:368:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:368:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:368:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:371:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:371:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:371:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:371:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:374:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:374:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:374:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:374:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:377:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:377:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:377:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:377:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:380:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:380:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:380:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:380:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:383:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:383:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:383:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:383:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:386:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:386:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:386:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:386:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:389:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:389:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:389:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:389:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:392:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:392:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:392:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:392:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:395:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:395:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:395:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:395:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:398:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:398:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:398:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:398:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:401:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:401:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:401:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:401:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:404:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:404:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:404:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:404:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:407:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:407:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:407:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:407:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:410:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:410:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:410:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:410:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:413:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:413:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:413:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:413:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:416:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:416:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:416:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:416:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:419:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:419:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:419:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:419:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:422:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:422:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:422:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:422:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:425:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:425:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:425:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:425:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:428:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:428:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:428:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:428:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:431:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:431:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:431:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:431:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:434:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:434:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:434:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:434:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:437:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:437:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:437:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:437:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:440:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:440:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:440:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:440:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:443:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:443:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:443:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:443:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:446:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:446:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:446:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:446:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:449:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:449:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:449:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:449:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:452:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:452:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:452:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:452:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:455:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:455:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:455:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:455:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:458:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:458:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:458:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:458:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:461:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:461:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:461:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:461:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:464:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:464:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:464:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:464:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:467:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:467:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:467:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:467:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:470:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:470:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:470:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:470:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:473:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:473:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:473:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:473:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:476:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:476:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:476:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:476:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:479:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:479:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:479:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:479:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:482:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:482:37: warning: incorrect type in argument 2 (different address spaces)
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:482:37:    expected void volatile [noderef] __iomem *addr
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:482:37:    got void *
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:485:37: warning: cast removes address space '__iomem' of expression
+drivers/media/platform/mediatek/isp/isp_7x/imgsys/modules/mtk_imgsys-pqdip.c:485:37: warning: too many warnings
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LC_COLLATE = "C",
+	LC_NUMERIC = "C",
+	LANG = "en_US.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("en_US.UTF-8").
+  AR      drivers/media/platform/mediatek/isp/isp_7x/imgsys/built-in.a
+  AR      drivers/media/platform/mediatek/isp/isp_7x/built-in.a
+  AR      drivers/media/platform/mediatek/built-in.a
+  AR      drivers/media/platform/built-in.a
+  AR      drivers/media/built-in.a
+  AR      drivers/built-in.a
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+  OBJCOPY modules.builtin.modinfo
+  GEN     modules.builtin
+  MODPOST Module.symvers
+  UPD     include/generated/utsversion.h
+  CC      init/version-timestamp.o
+  CHECK   init/version-timestamp.c
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LANGUAGE = (unset),
+	LC_ALL = (unset),
+	LC_CTYPE = "UTF-8",
+	LC_COLLATE = "C",
+	LC_NUMERIC = "C",
+	LANG = "en_US.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to a fallback locale ("en_US.UTF-8").
+  LD      .tmp_vmlinux.kallsyms1
+  NM      .tmp_vmlinux.kallsyms1.syms
+  KSYMS   .tmp_vmlinux.kallsyms1.S
+  AS      .tmp_vmlinux.kallsyms1.S
+  LD      .tmp_vmlinux.kallsyms2
+  NM      .tmp_vmlinux.kallsyms2.syms
+  KSYMS   .tmp_vmlinux.kallsyms2.S
+  AS      .tmp_vmlinux.kallsyms2.S
+  LD      vmlinux
+  NM      System.map
+  SORTTAB vmlinux
+  OBJCOPY arch/arm64/boot/Image
+  GZIP    arch/arm64/boot/Image.gz

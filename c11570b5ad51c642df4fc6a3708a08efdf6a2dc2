@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c011ecd8_2dea06c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-09T04:30:47Z",
+      "side": 1,
+      "message": "It should be obvious that removal of code which is not upstream is not upstreamable.",
+      "revId": "c11570b5ad51c642df4fc6a3708a08efdf6a2dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

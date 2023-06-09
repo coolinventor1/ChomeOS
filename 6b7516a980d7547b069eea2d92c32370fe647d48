@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fda1189_4754fd3d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_padding.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-09T08:10:27Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 3,
+        "startChar": 17,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "6b7516a980d7547b069eea2d92c32370fe647d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b709187f_bd3774c5",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_padding.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-09T08:10:27Z",
+      "side": 1,
+      "message": "GENMASK?",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "6b7516a980d7547b069eea2d92c32370fe647d48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

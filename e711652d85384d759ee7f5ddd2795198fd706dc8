@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c4e382_2b542fdf",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-09T07:41:41Z",
+      "side": 1,
+      "message": "this function just return what is already known in mtk_socinfop. You can just directly access mtk_socinfop.",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc20a76_26bb6dd0",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-09T07:41:41Z",
+      "side": 1,
+      "message": "socinfo_data_table[INDEX_MT8186]. Then you don\u0027t need mtk_mt8186_socinfo_index",
+      "range": {
+        "startLine": 159,
+        "startChar": 53,
+        "endLine": 159,
+        "endChar": 77
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6076ccb_03581cb2",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-09T07:41:41Z",
+      "side": 1,
+      "message": "-\u003esocinfo_data \u003d (struct socinfo_data*)of_device_get_match_data(mtk_socinfop-\u003edev);",
+      "range": {
+        "startLine": 182,
+        "startChar": 15,
+        "endLine": 182,
+        "endChar": 29
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a8a723_f6f41ba2",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-09T07:41:41Z",
+      "side": 1,
+      "message": "debugfs is only created when #if IS_ENABLED(MTK_SOCINFO_DEBUG), so you should only remove when the config is set.",
+      "range": {
+        "startLine": 216,
+        "startChar": 1,
+        "endLine": 216,
+        "endChar": 15
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b313ed59_8dd9a2dd",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-09T07:41:41Z",
+      "side": 1,
+      "message": "what\u0027s the difference of this and the 2 field in socinfo_data?\n\nI think it\u0027s better to use:\n\nstruct socinfo_data *socinfo_data;",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

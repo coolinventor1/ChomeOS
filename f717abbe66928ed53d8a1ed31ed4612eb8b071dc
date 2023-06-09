@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70db253f_83b93c48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2023-06-09T18:10:59Z",
+      "side": 1,
+      "message": "The conflicting commit should be trivial to resolve, I\u0027d rather make that a BACKPORT then this revert/re-apply",
+      "revId": "f717abbe66928ed53d8a1ed31ed4612eb8b071dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71ee29ff_41c96af1",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-12T09:15:44Z",
+      "side": 1,
+      "message": "\u003e I thought it has better readability and to not get the indices of different SoCs all mixed up.\n\nThese ids are never used in the driver code. If there are more SoCs being added in the future, I think it will make the code more complicated which is not good for readability.",
+      "parentUuid": "67e7a300_2272f166",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "2ce256459a39078df60cc180323f60f0082a734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "995445bf_5d0b83eb",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 24

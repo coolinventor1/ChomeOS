@@ -110,6 +110,15 @@ void fuse_change_entry_timeout(struct dentry *entry, struct fuse_entry_out *o)
 		time_to_jiffies(o->entry_valid, o->entry_valid_nsec));
 }
 
+/*
+ * Set negative dentry cache timeout to the value given as a FUSE parameter.
+ */
+static void fuse_set_negative_cache_timeout(struct dentry *entry, u32 timeout)
+{
+	fuse_dentry_settime(entry,
+		time_to_jiffies(timeout, 0));
+}
+
 static u64 attr_timeout(struct fuse_attr_out *o)
 {
 	return time_to_jiffies(o->attr_valid, o->attr_valid_nsec);
@@ -319,6 +328,7 @@ static struct vfsmount *fuse_dentry_automount(struct path *path)
 	struct vfsmount *mnt;
 	struct fuse_inode *mp_fi = get_fuse_inode(d_inode(path->dentry));
 	struct super_block *sb;
+	struct fuse_fs_context *ctx;
 	int err;
 
 	fsc = fs_context_for_submount(path->mnt->mnt_sb->s_type, path->dentry);
@@ -326,6 +336,7 @@ static struct vfsmount *fuse_dentry_automount(struct path *path)
 		err = PTR_ERR(fsc);
 		goto out;
 	}
+	ctx = fsc->fs_private;
 
 	err = -ENOMEM;
 	fm = kzalloc(sizeof(struct fuse_mount), GFP_KERNEL);
@@ -341,6 +352,7 @@ static struct vfsmount *fuse_dentry_automount(struct path *path)
 		goto out_put_fsc;
 	}
 	fm->fc = fuse_conn_get(fc);
+	fm->negative_dentry_timeout = ctx->negative_dentry_timeout;
 
 	/* Initialize superblock, making @mp_fi its root */
 	err = fuse_fill_super_submount(sb, mp_fi);
@@ -519,6 +531,7 @@ static struct dentry *fuse_lookup(struct inode *dir, struct dentry *entry,
 	struct fuse_entry_out outarg;
 	struct inode *inode;
 	struct dentry *newent;
+	struct fuse_mount *mnt;
 	bool outarg_valid = true;
 	bool locked;
 
@@ -548,8 +561,11 @@ static struct dentry *fuse_lookup(struct inode *dir, struct dentry *entry,
 	entry = newent ? newent : entry;
 	if (outarg_valid)
 		fuse_change_entry_timeout(entry, &outarg);
-	else
-		fuse_invalidate_entry_cache(entry);
+	else {
+		mnt = get_fuse_mount(dir);
+		fuse_set_negative_cache_timeout(entry, mnt->negative_dentry_timeout);
+	}
+
 
 	if (inode)
 		fuse_advise_use_readdirplus(dir);

@@ -524,6 +524,7 @@ struct fuse_fs_context {
 	unsigned int max_read;
 	unsigned int blksize;
 	const char *subtype;
+	unsigned int negative_dentry_timeout;
 
 	/* DAX device, may be NULL */
 	struct dax_device *dax_dev;
@@ -840,6 +841,8 @@ struct fuse_mount {
 	 * accessing this).
 	 */
 	struct super_block *sb;
+
+	u32 negative_dentry_timeout;
 
 	/* Entry on fc->mounts */
 	struct list_head fc_entry;

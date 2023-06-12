@@ -48,6 +48,10 @@ ro, rw, context, etc. Also, virtiofs has its own options.
 dax
   Enable direct access for files.
 
+negative_dentry_timeout=N
+  Set the number of seconds that each negative dentry is stored. Same as
+  the FUSE's mount option.
+
 atime behavior
 ^^^^^^^^^^^^^^
 

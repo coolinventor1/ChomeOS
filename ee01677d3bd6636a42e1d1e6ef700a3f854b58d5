@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b31a483_ba61ef95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-06-12T21:00:38Z",
+      "side": 1,
+      "message": "+1 for the upstream-task requiremenets.",
+      "revId": "ee01677d3bd6636a42e1d1e6ef700a3f854b58d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

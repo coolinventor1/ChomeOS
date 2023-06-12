@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730133c9_867e92b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-06-12T06:27:21Z",
+      "side": 1,
+      "message": "Verified for all the previous CLs was dropped during the re-upload. Please mark them again.",
+      "revId": "4c1c66fe57c92029a0734332abffbedd51d7d421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

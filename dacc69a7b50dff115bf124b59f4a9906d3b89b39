@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd829143_2db18858",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2023-06-12T09:31:29Z",
+      "side": 1,
+      "message": "drm/mediatek: Set DPI input to 1T2P mode for mt8188",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "dacc69a7b50dff115bf124b59f4a9906d3b89b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fc94ca_4d7c9ed0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2023-06-12T09:31:29Z",
+      "side": 1,
+      "message": "Enable 1T2P mode setting to avoid screen glitch.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "dacc69a7b50dff115bf124b59f4a9906d3b89b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

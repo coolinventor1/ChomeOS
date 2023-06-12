@@ -111,6 +111,30 @@
       },
       "revId": "5cb445334b90e4ce17a4e85d1f12af4f7c220d5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417bfd9f_b66f3418",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-12T09:32:48Z",
+      "side": 1,
+      "message": "MT8173 (MT8173) for the machine node. Seems a bit redundant though.",
+      "parentUuid": "eeb7fb34_b0812a73",
+      "range": {
+        "startLine": 208,
+        "startChar": 21,
+        "endLine": 208,
+        "endChar": 23
+      },
+      "revId": "5cb445334b90e4ce17a4e85d1f12af4f7c220d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

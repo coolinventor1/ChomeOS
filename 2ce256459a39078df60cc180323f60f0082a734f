@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67e7a300_2272f166",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-06-12T09:06:37Z",
+      "side": 1,
+      "message": "Consider to use an array to list out all the combinations. This can get rid of the need of index like `INDEX_MT8186_1`.\n\nIn addition, if `socinfo-data1` and `socinfo-data2` stays the same for all the platforms, you can use create a function to read the values from nvmem and compare values to match_ids.\n\nSo, this function can return the `name_data` directly over the function paramters, rather than a index.\n\n```\n[INDEX_MT8186] \u003d {.soc_name \u003d \"mt8186\",\n{\n {\n    .name_data \u003d {\"MT8186\", \"MT8186GV/AZA\", \"Kompanio 520\"},\n    .match_ids \u003d {1, 0x81861001, 0}\n },\n {\n    .name_data \u003d {\"MT8186T\", \"MT8186GV/AZA\", \"Kompanio 528\"},\n    .match_ids \u003d {1, 0x81862001, 0}\n },\n}\n[INDEX_MT8188] \u003d {.soc_name \u003d \"mt8188\",\n{\n {\n    .name_data \u003d {\"MT8188\", \"MT8188GV/AZA\", \"Kompanio 830\"},\n    .match_ids \u003d {2, 0x81880000, 0x00000010}\n },\n {\n    .name_data \u003d {\"MT8188\", \"MT8188GV/AZA\", \"Kompanio 830\"},\n    .match_ids \u003d {2, 0x81880000, 0x00000011}\n },\n}\n...\n```",
+      "parentUuid": "46cebd20_64da7d4e",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "2ce256459a39078df60cc180323f60f0082a734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "995445bf_5d0b83eb",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 24

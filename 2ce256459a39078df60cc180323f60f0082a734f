@@ -55,6 +55,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ed6b987_6b6c605f",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-12T08:37:34Z",
+      "side": 1,
+      "message": "this can be replaced by sizeof(mtk_socinfop-\u003esoc_data-\u003ename_data)/sizeof(struct name_data). so you won\u0027t need `efuse_segment_count` this field in the structure.\n\nas a result, you won\u0027t even need these enums:\n```\nenum mt8183_mtk_socinfo_index {\n\tINDEX_MT8183_1 \u003d 0,\n\tMT8183_LAST_INDEX\n};\n```\n\nyou will need this if you have #ifdef in the struct. The index can just be coded with [0] \u003d ... [1] \u003d ...\n\nwdyt?",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "2ce256459a39078df60cc180323f60f0082a734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "995445bf_5d0b83eb",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 24

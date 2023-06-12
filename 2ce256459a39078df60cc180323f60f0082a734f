@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46cebd20_64da7d4e",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-12T08:55:52Z",
+      "side": 1,
+      "message": "I agree that segment_count info can be obtained by the suggested method and it doesn\u0027t serve any practical purposes. The enum is only there because I thought it has better readability and to not get the indices of different SoCs all mixed up.\n\nBut if it is considered a better practice to remove the enum and directly access segment_count through size division ( [0] \u003d ... [1] \u003d ... might not be needed as well), then I\u0027ll apply the the suggested implementation.",
+      "parentUuid": "0ed6b987_6b6c605f",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "2ce256459a39078df60cc180323f60f0082a734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "995445bf_5d0b83eb",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 24

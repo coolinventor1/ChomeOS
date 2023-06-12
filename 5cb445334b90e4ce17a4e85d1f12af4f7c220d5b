@@ -39,6 +39,30 @@
       },
       "revId": "5cb445334b90e4ce17a4e85d1f12af4f7c220d5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbda9025_7d226852",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-12T08:55:52Z",
+      "side": 1,
+      "message": "I\u0027ve checked with our PM. There was no marketing name for 8173.",
+      "parentUuid": "59c2b7ad_f702fde7",
+      "range": {
+        "startLine": 208,
+        "startChar": 21,
+        "endLine": 208,
+        "endChar": 23
+      },
+      "revId": "5cb445334b90e4ce17a4e85d1f12af4f7c220d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

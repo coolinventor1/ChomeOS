@@ -21,9 +21,11 @@ description: |
 properties:
   compatible:
     oneOf:
-      - enum:
-          - mediatek,mt8173-disp-aal
-          - mediatek,mt8183-disp-aal
+      - items:
+          - enum:
+              - mediatek,mt8167-disp-aal
+              - mediatek,mt8173-disp-aal
+              - mediatek,mt8183-disp-aal
       - items:
           - enum:
               - mediatek,mt2712-disp-aal

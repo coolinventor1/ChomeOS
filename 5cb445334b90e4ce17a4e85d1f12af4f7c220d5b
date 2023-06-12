@@ -16,6 +16,29 @@
       "message": "please also mark the comments as done if you already addressed them, thanks.",
       "revId": "5cb445334b90e4ce17a4e85d1f12af4f7c220d5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c2b7ad_f702fde7",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-12T08:44:44Z",
+      "side": 1,
+      "message": "is there any marketing name for mt8173?",
+      "range": {
+        "startLine": 208,
+        "startChar": 21,
+        "endLine": 208,
+        "endChar": 23
+      },
+      "revId": "5cb445334b90e4ce17a4e85d1f12af4f7c220d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

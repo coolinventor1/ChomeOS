@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32520b1_8d5ccc99",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-12T08:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1d4dbda_119be964",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bc20a76_26bb6dd0",
@@ -143,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacbe982_c273c298",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-12T08:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc20a76_26bb6dd0",
+      "range": {
+        "startLine": 159,
+        "startChar": 53,
+        "endLine": 159,
+        "endChar": 77
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6076ccb_03581cb2",
@@ -156,6 +204,30 @@
       "writtenOn": "2023-06-09T07:41:41Z",
       "side": 1,
       "message": "-\u003esocinfo_data \u003d (struct socinfo_data*)of_device_get_match_data(mtk_socinfop-\u003edev);",
+      "range": {
+        "startLine": 182,
+        "startChar": 15,
+        "endLine": 182,
+        "endChar": 29
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289bc7fa_1ad78f9b",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-12T08:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6076ccb_03581cb2",
       "range": {
         "startLine": 182,
         "startChar": 15,
@@ -213,6 +285,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93624d43_22b9235d",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-12T08:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0748eb50_bacfa82d",
+      "range": {
+        "startLine": 216,
+        "startChar": 1,
+        "endLine": 216,
+        "endChar": 15
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b313ed59_8dd9a2dd",
@@ -250,6 +346,30 @@
       "side": 1,
       "message": "mtk_socinfo is used to hold the data that actually corresponds to the chip.\ne.g. the actual name_data refers to only INDEX_MT8186_1 of mtk_mt8186_name_data_info, not all the possible combinations\n\nmtk_socinfo-\u003eefuse_data was designed to hold actual data in the chip, not all the possible data combinations. This information is not used later on, thus can be removed in later patchsets.",
       "parentUuid": "b313ed59_8dd9a2dd",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "e711652d85384d759ee7f5ddd2795198fd706dc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29110189_f81fcdfc",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-12T08:36:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e3fcf71_c6721581",
       "range": {
         "startLine": 35,
         "startChar": 1,

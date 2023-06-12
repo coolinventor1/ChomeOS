@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cd7bcf_1792f763",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353177
+      },
+      "writtenOn": "2023-06-12T04:59:20Z",
+      "side": 1,
+      "message": "Same changes are populated to other Kernel CLs also.",
+      "revId": "88d87c37f4899dd103444c1229e503849b4ed494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

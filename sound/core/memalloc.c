@@ -466,7 +466,10 @@ static const struct snd_malloc_ops snd_dma_iram_ops = {
  */
 static void *snd_dma_dev_alloc(struct snd_dma_buffer *dmab, size_t size)
 {
-	return dma_alloc_coherent(dmab->dev.dev, size, &dmab->addr, DEFAULT_GFP);
+	gfp_t gfp_flags = DEFAULT_GFP;
+	if ((size >> PAGE_SHIFT) > 1)
+		gfp_flags = (gfp_flags & ~__GFP_RETRY_MAYFAIL) | __GFP_NORETRY;
+	return dma_alloc_coherent(dmab->dev.dev, size, &dmab->addr, gfp_flags);
 }
 
 static void snd_dma_dev_free(struct snd_dma_buffer *dmab)
@@ -759,6 +762,7 @@ static void *snd_dma_sg_fallback_alloc(struct snd_dma_buffer *dmab, size_t size)
 	dma_addr_t *addrp;
 	dma_addr_t addr;
 	void *p;
+	gfp_t gfp_flags = DEFAULT_GFP;
 
 	/* correct the type */
 	if (dmab->dev.type == SNDRV_DMA_TYPE_DEV_SG)
@@ -782,10 +786,13 @@ static void *snd_dma_sg_fallback_alloc(struct snd_dma_buffer *dmab, size_t size)
 	chunk = (PAGE_SIZE - 1) << PAGE_SHIFT; /* to fit in low bits in addrs */
 	while (size > 0) {
 		chunk = min(size, chunk);
-		if (sgbuf->use_dma_alloc_coherent)
-			p = dma_alloc_coherent(dmab->dev.dev, chunk, &addr, DEFAULT_GFP);
-		else
+		if (sgbuf->use_dma_alloc_coherent) {
+			if ((size >> PAGE_SHIFT) > 1)
+				gfp_flags = (gfp_flags & ~__GFP_RETRY_MAYFAIL) | __GFP_NORETRY;
+			p = dma_alloc_coherent(dmab->dev.dev, chunk, &addr, gfp_flags);
+		} else {
 			p = do_alloc_pages(dmab->dev.dev, chunk, &addr, false);
+		}
 		if (!p) {
 			if (chunk <= PAGE_SIZE)
 				goto error;

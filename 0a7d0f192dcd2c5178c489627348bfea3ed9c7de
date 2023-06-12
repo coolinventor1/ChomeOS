@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6477401_c66e4305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-12T07:16:05Z",
+      "side": 1,
+      "message": "please give correct debug patch format.\nCHROMIUM\nTEST\u003d\nBUG\u003d",
+      "revId": "0a7d0f192dcd2c5178c489627348bfea3ed9c7de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

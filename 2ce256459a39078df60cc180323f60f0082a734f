@@ -174,6 +174,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d59d5e6_1cd3fa58",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-13T03:44:55Z",
+      "side": 1,
+      "message": "@hsinyi@chromium.org\nI don\u0027t think it\u0027s possible to obtain the size of the array with sizeof(mtk_socinfop-\u003esoc_data-\u003ename_data)? This returns the size of the pointer instead of the size of array.",
+      "parentUuid": "77956e5a_00530497",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "2ce256459a39078df60cc180323f60f0082a734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "995445bf_5d0b83eb",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 24

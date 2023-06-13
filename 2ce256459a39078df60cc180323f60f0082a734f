@@ -318,6 +318,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb770a61_635a7e25",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-06-13T10:03:42Z",
+      "side": 1,
+      "message": "I think you can handle the different nvmem names in the fucntion based on the soc, or you can even have a callback in the array as a hook to deal with the platform differences. But, the better way is to keep the nvmem names the same in the future platforms.",
+      "parentUuid": "d3b250cc_750d743b",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "2ce256459a39078df60cc180323f60f0082a734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "995445bf_5d0b83eb",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 24

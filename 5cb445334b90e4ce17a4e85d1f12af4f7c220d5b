@@ -159,6 +159,30 @@
       },
       "revId": "5cb445334b90e4ce17a4e85d1f12af4f7c220d5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a08114_5ee6d903",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-13T02:23:05Z",
+      "side": 1,
+      "message": "I consulted our PM, and he said MT8173 (MT8173) is fine.",
+      "parentUuid": "f5269e9e_0a5d0ec6",
+      "range": {
+        "startLine": 208,
+        "startChar": 21,
+        "endLine": 208,
+        "endChar": 23
+      },
+      "revId": "5cb445334b90e4ce17a4e85d1f12af4f7c220d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

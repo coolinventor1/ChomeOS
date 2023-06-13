@@ -16,6 +16,24 @@
       "message": "Should we land this?",
       "revId": "61ec2d6e4ab9b697515f2e9053b399590a5c1c6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2889d51f_4eecd193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-06-13T19:26:44Z",
+      "side": 1,
+      "message": "Sure!",
+      "parentUuid": "cb9307ae_59f0855c",
+      "revId": "61ec2d6e4ab9b697515f2e9053b399590a5c1c6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "121f28fb_1e7bdd35",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2023-06-13T02:42:20Z",
+      "side": 1,
+      "message": "Maybe we can send this patch after mt8188 series because it is no related to mt8188 vdosys1.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "c6f344e5dbadfdd569db6e11fcfa95ab390c9783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

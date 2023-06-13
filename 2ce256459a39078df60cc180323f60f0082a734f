@@ -246,6 +246,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7dcd0e3c_b23328bb",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-13T04:29:32Z",
+      "side": 1,
+      "message": "efuse_segment_count is only used in this function for iteration. you can use a macro to get sizeof(mtk_mt8183_name_data_info)/ sizeof(name_data). Is there other places that need this information?",
+      "parentUuid": "35a52ad2_58ce5733",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "2ce256459a39078df60cc180323f60f0082a734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "995445bf_5d0b83eb",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 24

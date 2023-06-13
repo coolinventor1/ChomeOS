@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be17649a_209bcba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 100
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-13T10:04:17Z",
+      "side": 1,
+      "message": "Add CL:4607686 to disable external DP HBR3 support",
+      "revId": "abd1cfa1a838615f2360bc77ef6f7ae740099763",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

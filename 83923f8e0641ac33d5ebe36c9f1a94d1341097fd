@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dfcefa4_cae360bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-13T14:10:50Z",
+      "side": 1,
+      "message": "Can you add b:286081332 to the `BUG\u003d` list? The PnP verification for this CL is described there.",
+      "parentUuid": "576ea4f1_69d9659c",
+      "revId": "83923f8e0641ac33d5ebe36c9f1a94d1341097fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b569dad_81dcf9e4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -49,6 +67,41 @@
       "writtenOn": "2023-05-30T18:21:22Z",
       "side": 1,
       "message": "Line 27 says \"Run PLT\" (power_LoadTest) but this is a different test?",
+      "revId": "83923f8e0641ac33d5ebe36c9f1a94d1341097fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa511a1_286adf4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-13T14:10:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b569dad_81dcf9e4",
+      "revId": "83923f8e0641ac33d5ebe36c9f1a94d1341097fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5685d859_33c68a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-13T14:10:50Z",
+      "side": 1,
+      "message": "Meets PnP verification in b:286081332",
       "revId": "83923f8e0641ac33d5ebe36c9f1a94d1341097fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

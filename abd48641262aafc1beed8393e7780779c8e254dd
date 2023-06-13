@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdbc2f4a_087ce3ee",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2023-06-13T02:36:47Z",
+      "side": 1,
+      "message": "All the modifications in this file should be in alphabetical order.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 25
+      },
+      "revId": "abd48641262aafc1beed8393e7780779c8e254dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba11745_cf360d9c",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2023-06-13T02:36:47Z",
+      "side": 1,
+      "message": "If there is one compatible in mtk_disp_padding.c,\nmaybe we don\u0027t need to create a mtk_disp_padding_driver.\n\nJust add padding comp in mtk_drm_ddp_comp.c.",
+      "range": {
+        "startLine": 1037,
+        "startChar": 2,
+        "endLine": 1037,
+        "endChar": 25
+      },
+      "revId": "abd48641262aafc1beed8393e7780779c8e254dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

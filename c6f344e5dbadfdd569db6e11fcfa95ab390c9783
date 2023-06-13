@@ -22,6 +22,30 @@
       },
       "revId": "c6f344e5dbadfdd569db6e11fcfa95ab390c9783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c5ded8_0c4d270d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-13T05:16:28Z",
+      "side": 1,
+      "message": "Got it. Will send this patch and 4607165 in the next series.",
+      "parentUuid": "121f28fb_1e7bdd35",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "c6f344e5dbadfdd569db6e11fcfa95ab390c9783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "70db253f_83b93c48",
       "revId": "f717abbe66928ed53d8a1ed31ed4612eb8b071dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d38477_9569c391",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-06-14T00:05:44Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly either way about reverting/reapplying vs backporting the FROMGIT commit, so I\u0027ll defer to Juston.\n\nThat said, this CHROMIUM patch should not be used as the source to cherry-pick to newer kernels. When a newer kernel becomes available, any downstream pxp patches which Intel is maintaining should be rebased and updated in Intel\u0027s internal tree, and cherry-picked from there.",
+      "parentUuid": "89dae94d_6ddc7453",
+      "revId": "f717abbe66928ed53d8a1ed31ed4612eb8b071dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

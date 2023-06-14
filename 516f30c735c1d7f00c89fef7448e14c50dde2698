@@ -52,6 +52,24 @@
       "parentUuid": "f064ef0b_c9830499",
       "revId": "516f30c735c1d7f00c89fef7448e14c50dde2698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17240ba8_395dd436",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310243
+      },
+      "writtenOn": "2023-06-14T23:58:39Z",
+      "side": 1,
+      "message": "I\u0027ve sent the patch upstream again: https://patchwork.freedesktop.org/patch/542564/?series\u003d108584\u0026rev\u003d2\n\nIn the meantime, we really need this in the CfM M108 branch ASAP. It\u0027s already missing in the build we started rolling out to beta today.\n\nGuenter, can you approve this?",
+      "parentUuid": "a279e5a4_607c40f0",
+      "revId": "516f30c735c1d7f00c89fef7448e14c50dde2698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

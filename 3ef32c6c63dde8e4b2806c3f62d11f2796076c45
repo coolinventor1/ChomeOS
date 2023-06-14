@@ -258,6 +258,23 @@
       "message": "I found a total of 30 crash reports since R100 with \"Bad burstcnt read\" log message. The reports are from the following unique kernel versions.\n\n4.4.302\n4.14.265\n4.14.275\n4.14.288\n4.14.295\n4.14.298\n4.14.302\n4.19.234\n4.19.252\n4.19.253\n4.19.255\n4.19.257\n4.19.261\n4.19.264\n\nMy conclusion is that the problem is not seen with the upstream cr50 spi driver, only with the non-upstream version in chromeos-4.19 and older. We have no case to make upstream to include this patch, and I see no value to carry it along.",
       "revId": "3ef32c6c63dde8e4b2806c3f62d11f2796076c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d7bf17_5aced184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2023-06-14T00:54:24Z",
+      "side": 1,
+      "message": "Let\u0027s go ahead with this and see. The metrics data does seem to indicate we don\u0027t have this issue anymore.",
+      "revId": "3ef32c6c63dde8e4b2806c3f62d11f2796076c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "addbd723_300bee79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-06-14T15:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd482001_2a2699c7",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "3f17121754da9449abd194a0694ded4b082ba1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c630644d_b2cb1237",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-14T15:37:02Z",
       "side": 1,
       "message": "Should we also pick\n\n2aa2a5ead0ee ASoC: SOF: Intel: pci-tgl: unblock S5 entry if DMA stop has failed\"\n\nwhich is part of the same series?",
+      "revId": "3f17121754da9449abd194a0694ded4b082ba1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb36c8d2_285451a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-06-14T15:41:26Z",
+      "side": 1,
+      "message": "I\u0027m fine to pick that too.",
+      "parentUuid": "c630644d_b2cb1237",
       "revId": "3f17121754da9449abd194a0694ded4b082ba1c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

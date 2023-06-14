@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd482001_2a2699c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-06-14T15:37:02Z",
+      "side": 1,
+      "message": "nit: be a bit more explicit? e.g. \"brya doesn\u0027t hang when hibernating\"",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "3f17121754da9449abd194a0694ded4b082ba1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c630644d_b2cb1237",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-06-14T15:37:02Z",
+      "side": 1,
+      "message": "Should we also pick\n\n2aa2a5ead0ee ASoC: SOF: Intel: pci-tgl: unblock S5 entry if DMA stop has failed\"\n\nwhich is part of the same series?",
+      "revId": "3f17121754da9449abd194a0694ded4b082ba1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

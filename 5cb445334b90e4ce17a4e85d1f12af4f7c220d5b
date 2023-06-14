@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "790092e1_2645eb84",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-14T13:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b8f4e7_48e8c5c2",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "5cb445334b90e4ce17a4e85d1f12af4f7c220d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1394ae8_d5e71a7e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-14T11:12:36Z",
       "side": 1,
       "message": "https://elixir.bootlin.com/linux/latest/source/drivers/nvmem/core.c#L1453\n\nYou need to `kfree()` the buffer returned by `nvmem_cell_read()` after used.",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 23
+      },
+      "revId": "5cb445334b90e4ce17a4e85d1f12af4f7c220d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66f3d276_9fd9d4d1",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-14T13:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1394ae8_d5e71a7e",
       "range": {
         "startLine": 120,
         "startChar": 8,

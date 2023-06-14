@@ -340,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2352b77c_45fab275",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-14T13:14:22Z",
+      "side": 1,
+      "message": "nvmem names have been taken care of in .nvmem_cell_name of efuse_data. The alignment of nvmem names should be the general direction in the future.",
+      "parentUuid": "bb770a61_635a7e25",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "2ce256459a39078df60cc180323f60f0082a734f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "995445bf_5d0b83eb",

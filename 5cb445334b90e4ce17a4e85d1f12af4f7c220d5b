@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9b8f4e7_48e8c5c2",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-14T11:12:36Z",
+      "side": 1,
+      "message": "https://elixir.bootlin.com/linux/latest/source/drivers/nvmem/core.c#L1453\n\n`nvmem_cell_read()` returns a pointer of `u8` buffer.",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "5cb445334b90e4ce17a4e85d1f12af4f7c220d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1394ae8_d5e71a7e",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-14T11:12:36Z",
+      "side": 1,
+      "message": "https://elixir.bootlin.com/linux/latest/source/drivers/nvmem/core.c#L1453\n\nYou need to `kfree()` the buffer returned by `nvmem_cell_read()` after used.",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 23
+      },
+      "revId": "5cb445334b90e4ce17a4e85d1f12af4f7c220d5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59c2b7ad_f702fde7",
         "filename": "drivers/soc/mediatek/mtk-socinfo.h",
         "patchSetId": 25

@@ -70,6 +70,24 @@
       "parentUuid": "71d38477_9569c391",
       "revId": "f717abbe66928ed53d8a1ed31ed4612eb8b071dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3a9f32_d18bb0d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2023-06-14T15:54:45Z",
+      "side": 1,
+      "message": "I\u0027d still rather get rid of the revert and do a backport since the patch in question just has a trivial spatial conflict and it\u0027s not related to PXP. Thanks",
+      "parentUuid": "c8701631_45432730",
+      "revId": "f717abbe66928ed53d8a1ed31ed4612eb8b071dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

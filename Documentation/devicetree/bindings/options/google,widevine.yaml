@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/options/google,widevine.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Google Widevine initialize parameters.
+
+maintainers:
+  - Jeffrey Kardatzke <jkardatzke@chromium.org>
+  - Yi Chou <yich@chromium.org>
+
+description:
+  The necessary fields to initialize the widevine related functions in
+  OP-TEE. This node does not represent a real device, but serves as a
+  place for passing data between firmware and OP-TEE.
+
+properties:
+  compatible:
+    const: google,widevine
+
+  huk:
+    $ref: /schemas/types.yaml#/definitions/string
+    description:
+      The encryption key of the Widevine OP-TEE storage.
+
+  tpm-auth-pk:
+    $ref: /schemas/types.yaml#/definitions/string
+    description:
+      The TPM auth public key. Used to communicate the TPM from OP-TEE.
+
+  widevine-dice:
+    $ref: /schemas/types.yaml#/definitions/string
+    description:
+      The Widevine boot certificate chain(Device Identifier Composition
+      Engine) of this device. Used to provision the device status with
+      the Widevine server in OP-TEE.
+
+  widevine-ta-key:
+    $ref: /schemas/types.yaml#/definitions/string
+    description:
+      The Widevine private key corresponding to the widevine-dice.
+      Used to signing the widevine request in OP-TEE.
+
+required:
+  - compatible
+
+additionalProperties: false
+
+examples:
+  - |+
+    options {
+      widevine: {
+        compatible = "google,widevine";
+
+        huk = [00 de ad be af aa bb cc],
+        tpm-auth-pk = [00 de ad be af aa bb cc],
+        widevine-dice = [00 de ad be af aa bb cc],
+        widevine-ta-key = [00 de ad be af aa bb cc],
+      };
+    };

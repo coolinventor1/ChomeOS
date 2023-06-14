@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf108e2_45d11fb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-06-14T08:27:20Z",
+      "side": 1,
+      "message": "p9-\u003ep10:\n1.pull fromlist ili9882t timing patches.\n2.rebase to Tot\n3.squash dts\n4.squash 4612890",
+      "revId": "c333c154e97a40da02a891c67226745b87f2e1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

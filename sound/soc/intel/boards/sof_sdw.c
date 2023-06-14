@@ -1739,8 +1739,8 @@ static int sof_card_dai_links_create(struct snd_soc_card *card)
 				if ((SDW_PART_ID(adr_link->adr_d[i].adr) !=
 				    SDW_PART_ID(adr_link->adr_d[j].adr)) ||
 				    (SDW_MFG_ID(adr_link->adr_d[i].adr) !=
-				    SDW_MFG_ID(adr_link->adr_d[i].adr))) {
-					append_dai_type = true;
+				    SDW_MFG_ID(adr_link->adr_d[j].adr))) {
+					append_codec_type = true;
 					goto out;
 				}
 			}

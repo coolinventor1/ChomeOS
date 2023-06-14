@@ -46,6 +46,30 @@
       },
       "revId": "0bb4cd8aa412db99c77efa691b6f84f0037625bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea60e26_5935ac72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-14T17:51:49Z",
+      "side": 1,
+      "message": "Initial test result on Octopus (Phaser) is that tpm_chip_unregister() and thus tpm_del_char_device() isn\u0027t called at all in chromeos-6.1 when shutting down. That is kind of surprising. I\u0027ll need to figure out why that is the case and/or how to trigger that call.",
+      "parentUuid": "7de0d532_9b51fbe9",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "0bb4cd8aa412db99c77efa691b6f84f0037625bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

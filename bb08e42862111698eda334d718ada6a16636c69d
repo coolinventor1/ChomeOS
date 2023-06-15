@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6a51ed_9bd326c7",
+        "filename": "drivers/media/pci/intel/ipu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-15T10:41:09Z",
+      "side": 1,
+      "message": "PTR_ERR(isys-\u003emmu)?",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 42
+      },
+      "revId": "bb08e42862111698eda334d718ada6a16636c69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7ef219_9864e89e",
+        "filename": "drivers/media/pci/intel/ipu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-15T10:41:09Z",
+      "side": 1,
+      "message": "PTR_ERR(psys-\u003emmu)?",
+      "range": {
+        "startLine": 109,
+        "startChar": 28,
+        "endLine": 109,
+        "endChar": 41
+      },
+      "revId": "bb08e42862111698eda334d718ada6a16636c69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

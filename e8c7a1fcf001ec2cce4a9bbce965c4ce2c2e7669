@@ -16,6 +16,166 @@
       "message": "Hi Prashant Malani, the patchset 3 will create a device node for each retimer device.",
       "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec0128b_135852e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-06-15T17:49:40Z",
+      "side": 1,
+      "message": "I started reviewing this, but midway through I see that you\u0027ve not changed the interface like I\u0027d suggested.\n\nWe cannot expose any interface that allows arbitrary I2c writes. This interface needs to be updated to only allow the firmware binary blob to be sent to the kernel driver (the kernel driver can execute the i2c write internally).\n\nPlease update the interface to do so.\n\nAlso, please mark comments as resolved once you address them.",
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de869ed_46af751e",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-06-15T17:49:40Z",
+      "side": 1,
+      "message": "Since there is only 1 retimer which is being used here, please don\u0027t make it a generic \"retimer\" interface. Please rename the files and functions to reflect that this is for *only* the anx retimer part.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f83bbc3_00b833c7",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-06-15T17:49:40Z",
+      "side": 1,
+      "message": "not: no new line needed here",
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac1ff8e5_63c47a41",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-06-15T17:49:40Z",
+      "side": 1,
+      "message": "pleawse add a newline.",
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e70d293_4bf79c82",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-06-15T17:49:40Z",
+      "side": 1,
+      "message": "Is this necessary? It\u0027s a kernel only private data structure, so I don\u0027t think packing is necessary.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0fee6a_292502ef",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-06-15T17:49:40Z",
+      "side": 1,
+      "message": "nit: new line please",
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607285a6_217038ce",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-06-15T17:49:40Z",
+      "side": 1,
+      "message": "Just `retimer_count` is fine. It is clear we are talking about retimers connected to the EC.",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29772273_0f3ff92f",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-06-15T17:49:40Z",
+      "side": 1,
+      "message": "Why does this need to be in the header?\n\nIn fact, do we even need a header here? IOCTL related definitions should be in the kernel header location, not in the driver directory.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

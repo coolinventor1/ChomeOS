@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07287834_c9cec915",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 102
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-06-15T06:23:36Z",
+      "side": 1,
+      "message": "backport\n\nUPSTREAM: drm/mediatek: Add mediatek-drm of vdosys0 support for mt8188\nUPSTREAM: drm/mediatek: Add mediatek-drm of vdosys1 support for MT8195\nUPSTREAM: drm/mediatek: Add drm ovl_adaptor sub driver for MT8195\nUPSTREAM: drm/mediatek: Modify mediatek-drm for mt8195 multi mmsys support\nUPSTREAM: drm/mediatek: Add dma dev get function\nUPSTREAM: drm/mediatek: Add ovl_adaptor support for MT8195\nUPSTREAM: drm/mediatek: Add ETHDR support for MT8195\nUPSTREAM: dt-bindings: mediatek: add ethdr definition for mt8195\nUPSTREAM: drm/mediatek: Enable AR30 and BA30 overlays on MT8195\nUPSTREAM: drm/mediatek: Add support for AR30 and BA30 overlays\nUPSTREAM: drm/mediatek: Refactor pixel format logic\nUPSTREAM: drm/mediatek: Change mmsys compatible for mt8195 mediatek-drm",
+      "revId": "cdf706282867a12a26b983394daaa0432a6db539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

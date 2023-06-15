@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b899e2_20ddf329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-15T10:12:40Z",
+      "side": 1,
+      "message": "Is crrev/c/4588000 part of this series?",
+      "revId": "76f05b37713e12bc7d3ed91845cdb67fe790385b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

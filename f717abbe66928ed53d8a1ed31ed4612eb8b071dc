@@ -123,6 +123,24 @@
       "message": "added new series https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4551395/5  . This can be abandoned",
       "revId": "f717abbe66928ed53d8a1ed31ed4612eb8b071dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc5b526_81fbd796",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2023-06-15T22:54:37Z",
+      "side": 1,
+      "message": "Appreciate it Kamal!",
+      "parentUuid": "3d49fb02_65a69aa6",
+      "revId": "f717abbe66928ed53d8a1ed31ed4612eb8b071dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e78e93_b8ce83a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 104
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-06-15T07:15:59Z",
+      "side": 1,
+      "message": "Update\"\nWIP: display: mediatek: dsi: Change clk trail to fix CTS test\nWIP: display: mediatek: dsi: Add per frame lp mode\nWIP: drm/dsi: Add the flag bit of dsi per frame lp in mipi_dsi_device\nWIP: drm/panel: Add per frame LP flag for Boe-tv110c9m\n\nAdd\"\nWIP: display: mediatek: dsi: Add the function of dsi returning to LP state per frame",
+      "revId": "629ea61ec8e9ad533b81286955f76c9cfb0056e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

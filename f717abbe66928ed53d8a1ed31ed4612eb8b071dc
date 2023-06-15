@@ -106,6 +106,23 @@
       "parentUuid": "3c3a9f32_d18bb0d7",
       "revId": "f717abbe66928ed53d8a1ed31ed4612eb8b071dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d49fb02_65a69aa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-06-15T08:31:16Z",
+      "side": 1,
+      "message": "added new series https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4551395/5  . This can be abandoned",
+      "revId": "f717abbe66928ed53d8a1ed31ed4612eb8b071dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "347a8826_721585c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000985
+      },
+      "writtenOn": "2023-06-15T23:53:13Z",
+      "side": 1,
+      "message": "The assumption here is that the kernel file is always covered by loadpin, as described in the commit message.",
+      "revId": "6e02edd5234506fbc0745aafdc064a153a1caf40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

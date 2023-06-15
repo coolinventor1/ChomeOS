@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de48344_705f0bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-15T03:28:49Z",
+      "side": 1,
+      "message": "I posted some comments. We also will need `Verified +1` from Intel on the next upload.",
+      "parentUuid": "032fc040_4e1945d4",
+      "revId": "c8d1d01dff5443bd3ead6aaa2db88d0cd952867a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8118e673_6f6bf281",

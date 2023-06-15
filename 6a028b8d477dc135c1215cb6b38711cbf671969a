@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f565176d_941ef488",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-06-15T10:44:34Z",
+      "side": 1,
+      "message": "If we want to land this patch (it\u0027s marked \"Work in Progress\") then can we please have more explanation? What is a snoop bit, why is it needed and what kind of implications this have?",
+      "revId": "6a028b8d477dc135c1215cb6b38711cbf671969a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

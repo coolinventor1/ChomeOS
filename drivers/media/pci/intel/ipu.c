@@ -58,7 +58,7 @@ static struct ipu_bus_device *ipu_isys_init(struct pci_dev *pdev,
 	if (IS_ERR(isys)) {
 		dev_err_probe(&pdev->dev, PTR_ERR(isys),
 			      "ipu_bus_add_device(isys) failed\n");
-		return ERR_CAST(isys);
+		return isys;
 	}
 	isys->mmu = ipu_mmu_init(&pdev->dev, base, ISYS_MMID,
 				 &ipdata->hw_variant);
@@ -100,7 +100,7 @@ static struct ipu_bus_device *ipu_psys_init(struct pci_dev *pdev,
 	if (IS_ERR(psys)) {
 		dev_err_probe(&pdev->dev, PTR_ERR(psys),
 			      "ipu_bus_add_device(psys) failed\n");
-		return ERR_CAST(psys);
+		return psys;
 	}
 
 	psys->mmu = ipu_mmu_init(&pdev->dev, base, PSYS_MMID,

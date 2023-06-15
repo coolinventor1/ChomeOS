@@ -34,6 +34,24 @@
       "parentUuid": "5da6bb57_fedc6b2a",
       "revId": "81702223137a524ba5157e1e55f2f8d497837965",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "505984ae_21347d07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2023-06-15T17:45:16Z",
+      "side": 1,
+      "message": "I think you want something like https://crrev.com/c/4615489 where you can enable/disable it based on USE flags.",
+      "parentUuid": "a3dbbf54_71a6471a",
+      "revId": "81702223137a524ba5157e1e55f2f8d497837965",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

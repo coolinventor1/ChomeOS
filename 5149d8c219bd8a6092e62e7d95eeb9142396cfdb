@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59570b83_178ba282",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1546142
+      },
+      "writtenOn": "2023-06-15T05:19:20Z",
+      "side": 1,
+      "message": "Is there a way to put this struct definition so that the userspace codes don\u0027t have to copy paste everything from this file manually?",
+      "revId": "5149d8c219bd8a6092e62e7d95eeb9142396cfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88da745a_b14a0fba",
+        "filename": "drivers/media/platform/mediatek/aie/mtk_aie.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1546142
+      },
+      "writtenOn": "2023-06-15T05:19:20Z",
+      "side": 1,
+      "message": "Is there a reason why the driver don\u0027t just output the face rectangle / landmark coordinates and the statistics?\n\nI understand that you have proprietary codes to filter out the correct faces and landmarks, but correct me if I\u0027m wrong, even that library accepts ROI/rectangles + statistics not a raw array like this.",
+      "revId": "5149d8c219bd8a6092e62e7d95eeb9142396cfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

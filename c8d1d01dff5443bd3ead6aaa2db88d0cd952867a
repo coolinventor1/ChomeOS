@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c438854_5d6e691f",
+        "filename": "drivers/media/pci/intel/ipu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2023-06-15T07:59:06Z",
+      "side": 1,
+      "message": "Ack, I see, there is no pointer type cast here.\nDo you prefer fixing in another patch or updating in this CL? As this change is from Hans de Goede.",
+      "parentUuid": "9b6c3199_e83c4b4a",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "c8d1d01dff5443bd3ead6aaa2db88d0cd952867a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "537cc8ba_dbca9762",

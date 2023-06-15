@@ -16,6 +16,24 @@
       "message": "Sean Bot is saying:\n\n```\n!! NOTE: This patch has been referenced in the Fixes: tag of another commit. As\n!! such, manual review of this patch is required. If you haven\u0027t already,\n!! consider backporting the following patch[es]:\n!! a942da24abc58 fs: erofs: add sanity check for kobject in erofs_unregister_sysfs\n```\n\n\"Fixes:\" tag is for referencing commits being fixed by a commit, and which means that there is a fix for this commit ( \u003d a942da24abc58 ). Could you check the patch mentioned and consider backporting it as well? Thank you!",
       "revId": "384347e981d679a255c9f5eddbdd6922d0c460e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe1d198_87684dcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-06-15T07:54:49Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. I have uploaded the fix as https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4617661/1. Please take a look at them.",
+      "parentUuid": "2699792e_bc7c1499",
+      "revId": "384347e981d679a255c9f5eddbdd6922d0c460e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

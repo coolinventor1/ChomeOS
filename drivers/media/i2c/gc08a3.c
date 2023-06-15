@@ -298,6 +298,17 @@ struct mtk_test_pattern_data {
 };
 //============================================================
 //============================================================
+static const char *const gc08a3_test_pattern_menu[] = {
+	"No Pattern",
+	"Solid Black",
+	"Solid White",
+	"Solid Red",
+	"Solid Green",
+	"Solid Blue",
+	"Solid Yellow",
+	"Colour Bar",
+};
+
 enum {
 	GC08A3_LINK_FREQ_336MHZ_CFG,
 	GC08A3_LINK_FREQ_207MHZ_CFG,
@@ -1426,7 +1437,7 @@ static int gc08a3_g_register(struct v4l2_subdev *subdev,
                              struct v4l2_dbg_register *reg)
 {
 	int ret;
-	u8 val;
+	u32 val;
 	struct gc08a3 *gc08a3 = container_of(subdev, struct gc08a3, sd);
 
 	ret = gc08a3_read_reg(gc08a3, reg->reg & 0xff,
@@ -1663,13 +1674,37 @@ static int gc08a3_set_ctrl_vflip(struct gc08a3 *gc08a3, u32 ctrl_val)
 	return ret;
 }
 
-static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern)
+static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern_menu)
 {
 	int ret = 0;
-	if (pattern) {
-		// write bit16:0x0110
+	u32 pattern = 0;
+	if (pattern_menu) {
+		// write bit16:0x0110 -> color bar
+		switch (pattern_menu) {
+		case 1:
+			pattern = 0x00;
+			break;
+		case 2:
+		case 3:
+		case 4:
+		case 5:
+		case 6:
+			pattern = pattern_menu + 2;
+			break;
+		case 7:
+			pattern = 0x10;
+			break;
+
+		default:
+			dev_dbg(gc08a3->dev, "invalid pattern menu!\n");
+			break;
+		}
+
 		ret = gc08a3_write_reg(gc08a3, GC08A3_REG_TEST_PATTERN_EN,
 							GC08A3_REG_VALUE_08BIT, GC08A3_TEST_PATTERN_EN);
+		ret = gc08a3_write_reg(gc08a3, GC08A3_REG_TEST_PATTERN_IDX,
+							GC08A3_REG_VALUE_08BIT, pattern);
+
 	} else {
 		ret = gc08a3_write_reg(gc08a3, GC08A3_REG_TEST_PATTERN_EN,
 							GC08A3_REG_VALUE_08BIT, 0x00);
@@ -2453,9 +2488,6 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 	if (gc08a3->hblank)
 		gc08a3->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
-
-
-
 	v4l2_ctrl_new_std(&gc08a3->ctrls, &gc08a3_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
 	                  GC08A3_AGAIN_MIN, GC08A3_AGAIN_MAX,
 	                  GC08A3_AGAIN_STEP, GC08A3_AGAIN_MIN);
@@ -2464,7 +2496,6 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 	                  GC08A3_DGAIN_MIN, GC08A3_DGAIN_MAX,
 	                  GC08A3_DGAIN_STEP, GC08A3_DGAIN_MIN);
 
-
 	exposure_max = gc08a3->cur_mode->vts_def - GC08A3_EXP_MARGIN;
 	gc08a3->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &gc08a3_ctrl_ops,
 	                                     V4L2_CID_EXPOSURE,
@@ -2472,6 +2503,10 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 	                                     GC08A3_EXP_STEP,
 	                                     exposure_max);
 
+	v4l2_ctrl_new_std_menu_items(ctrl_hdlr, &gc08a3_ctrl_ops,
+	                             V4L2_CID_TEST_PATTERN,
+	                             ARRAY_SIZE(gc08a3_test_pattern_menu) - 1,
+	                             0, 0, gc08a3_test_pattern_menu);
 
 	v4l2_ctrl_new_std(&gc08a3->ctrls, &gc08a3_ctrl_ops,
 	                  V4L2_CID_HFLIP, 0, 1, 1, 0);

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb00e4e5_67f2348e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-06-15T03:17:47Z",
+      "side": 1,
+      "message": "Please run `./scripts/checkpatch.pl  -g \u003ccommit id\u003e` and fix the errors before submit.",
+      "revId": "f209c68459c8d1e867e2301118552af761e89786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8438b4b9_12e88f6f",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-06-15T03:17:47Z",
+      "side": 1,
+      "message": "Use ARRAY_SIZE() macro",
+      "range": {
+        "startLine": 182,
+        "startChar": 26,
+        "endLine": 182,
+        "endChar": 84
+      },
+      "revId": "f209c68459c8d1e867e2301118552af761e89786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

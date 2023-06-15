@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b368ab6_1869e472",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-15T03:19:38Z",
+      "side": 1,
+      "message": "Similar to CL:4520792 - file mode should be non-executable",
+      "revId": "f209c68459c8d1e867e2301118552af761e89786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8438b4b9_12e88f6f",
         "filename": "drivers/soc/mediatek/mtk-socinfo.h",
         "patchSetId": 26

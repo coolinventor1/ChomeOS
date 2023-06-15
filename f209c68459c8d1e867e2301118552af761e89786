@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27ff88d8_32ea9a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-15T10:40:47Z",
+      "side": 1,
+      "message": "this warning can be ignored. But for other style changes, please follow the instruction.",
+      "parentUuid": "257dfa86_956f3eeb",
+      "revId": "f209c68459c8d1e867e2301118552af761e89786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b368ab6_1869e472",
         "filename": "drivers/soc/mediatek/mtk-socinfo.h",
         "patchSetId": 26

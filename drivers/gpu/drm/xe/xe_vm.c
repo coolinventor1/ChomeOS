@@ -3202,7 +3202,7 @@ int xe_vm_bind_ioctl(struct drm_device *dev, void *data, struct drm_file *file)
 destroy_vmas:
 	for (i = j; err && i < args->num_binds; ++i) {
 		u32 op = bind_ops[i].op;
-		struct xe_vma *vma, *next;
+		struct xe_vma *vma = NULL, *next = NULL;
 
 		if (!vmas[i])
 			break;

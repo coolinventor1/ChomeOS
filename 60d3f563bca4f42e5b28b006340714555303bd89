@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c921a5e8_35138a72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-06-16T06:00:20Z",
+      "side": 1,
+      "message": "p10-\u003ep11:add sk3 for rev1,CL:4616306",
+      "revId": "60d3f563bca4f42e5b28b006340714555303bd89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

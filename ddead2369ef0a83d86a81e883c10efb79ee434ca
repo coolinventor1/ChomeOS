@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99cb20c_e1b8963c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-06-16T06:34:45Z",
+      "side": 1,
+      "message": "p11-\u003ep12:squash add sku3 squash to CL:4374679",
+      "revId": "ddead2369ef0a83d86a81e883c10efb79ee434ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

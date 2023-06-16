@@ -16,6 +16,24 @@
       "message": "Looks like you\u0027re also missing our sound/alsa drivers:\n```\ncros@chameleon:~$ aplay -l\naplay: device_list:277: no soundcards found...\n```",
       "revId": "1ebdb067ff9a6efb53a197e914c7b3c0fb31f308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a898ea5_60694c5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-06-16T02:35:49Z",
+      "side": 1,
+      "message": "Still nothing for sound:\n```\ncros@chameleon:~$ zcat /proc/config.gz |grep -E \"SOUND|SND(_SOC|_SIMPLE|\u003d)\"|grep \u003dy\nCONFIG_SOUND\u003dy\nCONFIG_SND\u003dy\nCONFIG_SND_SOC\u003dy\nCONFIG_SND_SOC_CHV3_I2S\u003dy\nCONFIG_SND_SOC_I2C_AND_SPI\u003dy\nCONFIG_SND_SOC_CHV3_CODEC\u003dy\nCONFIG_SND_SOC_SSM2602\u003dy\nCONFIG_SND_SOC_SSM2602_I2C\u003dy\nCONFIG_SND_SIMPLE_CARD_UTILS\u003dy\nCONFIG_SND_SIMPLE_CARD\u003dy\n\ncros@chameleon:~$ aplay -l\naplay: device_list:277: no soundcards found...\ncros@chameleon:~$ arecord -l\narecord: device_list:277: no soundcards found...\n\ncros@chameleon:~$ ls /sys/bus/platform/drivers/chv3-i2s\nbind  c0060300.i2s  c0060400.i2s  c0061100.i2s  c0061200.i2s  c0061300.i2s  c0061400.i2s  c0061500.i2s  uevent  unbind\n```",
+      "parentUuid": "9781c2cc_5dc8116a",
+      "revId": "1ebdb067ff9a6efb53a197e914c7b3c0fb31f308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

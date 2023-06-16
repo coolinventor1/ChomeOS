@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "803cd8ad_dad43f1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-06-16T02:56:45Z",
+      "side": 1,
+      "message": "Only the notify control helper related changes here, should be fine.",
+      "revId": "18c2a7c9b9113099456da6db491f501fc3456716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

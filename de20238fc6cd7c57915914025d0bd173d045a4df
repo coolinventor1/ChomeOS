@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9391dd9_ba43b73d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-06-16T17:22:09Z",
+      "side": 1,
+      "message": "You\u0027re right, permissions was it.\n\n```\ncros@chameleon:~$ sudo arecord -l\n**** List of CAPTURE Hardware Devices ****\ncard 0: chv3audio [chv3-audio], device 0: chv3-i2s-chv3-codec-hifi audio-codec-0 []\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncard 0: chv3audio [chv3-audio], device 1: chv3-i2s-ssm2602-hifi ssm2602-hifi-1 []\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\ncros@chameleon:~$ sudo aplay -l  \n**** List of PLAYBACK Hardware Devices ****\ncard 0: chv3audio [chv3-audio], device 1: chv3-i2s-ssm2602-hifi ssm2602-hifi-1 []\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\n```",
+      "revId": "de20238fc6cd7c57915914025d0bd173d045a4df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

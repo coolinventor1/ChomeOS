@@ -61,6 +61,7 @@ static bool pcode_mailbox_done(struct xe_gt *gt)
 static int pcode_mailbox_rw(struct xe_gt *gt, u32 mbox, u32 *data0, u32 *data1,
 			    unsigned int timeout, bool return_data, bool atomic)
 {
+	unsigned int temp_timeout = timeout;
 	lockdep_assert_held(&gt->pcode.lock);
 
 	if (!pcode_mailbox_done(gt))
@@ -71,9 +72,9 @@ static int pcode_mailbox_rw(struct xe_gt *gt, u32 mbox, u32 *data0, u32 *data1,
 	xe_mmio_write32(gt, PCODE_MAILBOX.reg, PCODE_READY | mbox);
 
 	if (atomic)
-		_wait_for_atomic(pcode_mailbox_done(gt), timeout * 1000, 1);
+		_wait_for_atomic(pcode_mailbox_done(gt), temp_timeout * 1000, 1);
 	else
-		wait_for(pcode_mailbox_done(gt), timeout);
+		wait_for(pcode_mailbox_done(gt), temp_timeout);
 
 	if (return_data) {
 		*data0 = xe_mmio_read32(gt, PCODE_DATA0.reg);

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229e2cf6_89d7c161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1271411
+      },
+      "writtenOn": "2023-06-16T13:41:06Z",
+      "side": 1,
+      "message": "Verify +1 from validation side on MTL",
+      "revId": "3772ce34b117c0da7b5d1f6cd554c6ed79818941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

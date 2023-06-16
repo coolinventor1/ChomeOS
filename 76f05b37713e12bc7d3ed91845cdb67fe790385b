@@ -16,6 +16,24 @@
       "message": "Is crrev/c/4588000 part of this series?",
       "revId": "76f05b37713e12bc7d3ed91845cdb67fe790385b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f39d5e2_16d95299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2023-06-16T02:22:57Z",
+      "side": 1,
+      "message": "It needs some more time to be ready for review, thanks!",
+      "parentUuid": "e4b899e2_20ddf329",
+      "revId": "76f05b37713e12bc7d3ed91845cdb67fe790385b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

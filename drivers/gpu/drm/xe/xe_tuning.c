@@ -24,7 +24,6 @@ static const struct xe_rtp_entry gt_tunings[] = {
 	{}
 };
 
-#if 0
 static const struct xe_rtp_entry context_tunings[] = {
 	{ XE_RTP_NAME("1604555607"),
 	  XE_RTP_RULES(GRAPHICS_VERSION(1200)),
@@ -34,7 +33,6 @@ static const struct xe_rtp_entry context_tunings[] = {
 	},
 	{}
 };
-#endif
 
 void xe_tuning_process_gt(struct xe_gt *gt)
 {

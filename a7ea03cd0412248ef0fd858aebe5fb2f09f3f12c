@@ -16,6 +16,24 @@
       "message": "LGTM, just to double check, are we also seeing a fixed noise reporting in net.log?",
       "revId": "a7ea03cd0412248ef0fd858aebe5fb2f09f3f12c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4282ec4_88ce76be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373754
+      },
+      "writtenOn": "2023-06-17T00:38:09Z",
+      "side": 1,
+      "message": "Yes I see the default values:\nb/284360682#comment49",
+      "parentUuid": "7e2393b4_5b89181a",
+      "revId": "a7ea03cd0412248ef0fd858aebe5fb2f09f3f12c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

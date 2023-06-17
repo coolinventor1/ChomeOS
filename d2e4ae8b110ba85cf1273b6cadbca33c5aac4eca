@@ -16,6 +16,24 @@
       "message": "This CL chain brings the 6.1 venus directory up to date with Linux 6.4. It reverts two downstream patches, which changed upstream and re-lands missing commits in order of upstream.\n\nThere were two judgement calls that I made, that I\u0027d like to bring reviewer attention to:\n\nOne upstream commit [venus: firmware: Correct non-pix start and end addresses](https://source.chromium.org/chromiumos/_/chromium/chromiumos/third_party/kernel/+/a837e5161cfffbb3242cc0eb574f8bf65fd32640) was reverted upstream since it broke all decoding and some power management stuff on Trogdor devices, so I skipped it.\n\nI skipped another change, [firmware: qcom_scm: Move qcom_scm.h to include/linux/firmware/qcom/](https://source.chromium.org/chromiumos/_/chromium/chromiumos/third_party/kernel/+/3bf90eca76c98c55c975fa817799789b9176f9f3), which moved Qualcomm firmware code\u0027s location in the tree. It was not venus driver related and I don\u0027t think doing so will cause backport issues in the future, since it only changed one include path in the venus directory.\n\nThanks for taking a look.",
       "revId": "d2e4ae8b110ba85cf1273b6cadbca33c5aac4eca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44850b48_0565f4b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2023-06-17T00:44:26Z",
+      "side": 1,
+      "message": "* It reverts one downstream patch",
+      "parentUuid": "bc50dd45_2da6d956",
+      "revId": "d2e4ae8b110ba85cf1273b6cadbca33c5aac4eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

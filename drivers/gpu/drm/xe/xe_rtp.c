@@ -108,7 +108,7 @@ static void rtp_process_one(const struct xe_rtp_entry *entry, struct xe_gt *gt,
 {
 	const struct xe_rtp_action *action;
 	u32 mmio_base;
-	unsigned int i;
+	unsigned int i = 0;
 
 	if (!rule_matches(gt, hwe, entry))
 		return;

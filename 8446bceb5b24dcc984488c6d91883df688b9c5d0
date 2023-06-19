@@ -22,6 +22,30 @@
       },
       "revId": "8446bceb5b24dcc984488c6d91883df688b9c5d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe9636d7_788a737b",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-19T15:00:02Z",
+      "side": 1,
+      "message": "Yes, it already is in alphabetical order while \"mt8188\" is before \"mt8195\", it\u0027s easy to get confused by the word \"padding\".",
+      "parentUuid": "267d8980_ace40a6d",
+      "range": {
+        "startLine": 451,
+        "startChar": 60,
+        "endLine": 451,
+        "endChar": 85
+      },
+      "revId": "8446bceb5b24dcc984488c6d91883df688b9c5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (9f6093 UPSTREAM: Bluetooth: hci_uart: fix GPF in h5_recv)
 // SPDX-License-Identifier: GPL-2.0
 /*
  * DECnet       An implementation of the DECnet protocol suite for the LINUX
@@ -1436,3 +1437,5 @@ void __exit dn_dev_cleanup(void)
 
 	dn_dev_devices_off();
 }
+=======
+>>>>>>> BRANCH (d4a1c8 Linux 5.4.248-rc1)

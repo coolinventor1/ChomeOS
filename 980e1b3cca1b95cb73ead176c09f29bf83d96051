@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c546adbf_95c8cf93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-06-19T07:02:49Z",
+      "side": 1,
+      "message": "Although chronicler works fine, lillipup fails to boot.",
+      "revId": "980e1b3cca1b95cb73ead176c09f29bf83d96051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

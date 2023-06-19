@@ -16,6 +16,23 @@
       "message": "Kindly help me with +2. Thank you.",
       "revId": "261d4817ee446c1de6afc5a2f66ba59981287c9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19418368_235e6098",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1301988
+      },
+      "writtenOn": "2023-06-19T05:07:42Z",
+      "side": 1,
+      "message": "We need this patch for Hades 165 Hz flicker issue. Can you please help merge this, it is an upstream patch but not going through CI.",
+      "revId": "261d4817ee446c1de6afc5a2f66ba59981287c9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

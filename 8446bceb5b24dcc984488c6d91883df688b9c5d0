@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267d8980_ace40a6d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_disp_ovl_adaptor.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2023-06-19T13:52:26Z",
+      "side": 1,
+      "message": "need alphabet order?",
+      "range": {
+        "startLine": 451,
+        "startChar": 60,
+        "endLine": 451,
+        "endChar": 85
+      },
+      "revId": "8446bceb5b24dcc984488c6d91883df688b9c5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

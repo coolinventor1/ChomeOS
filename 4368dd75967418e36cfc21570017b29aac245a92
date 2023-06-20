@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "355f42ad_ccaddb24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-06-20T06:57:20Z",
+      "side": 1,
+      "message": "It seems it\u0027s not easy to backport 8873710660390 PM: runtime: Fix supplier device management during consumer probe.  Haven\u0027t pick it.",
+      "revId": "4368dd75967418e36cfc21570017b29aac245a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

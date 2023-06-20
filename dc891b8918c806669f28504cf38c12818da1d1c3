@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ae8090_9063ee7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-06-20T14:20:31Z",
+      "side": 1,
+      "message": "Sure, why not? Notes:\n* We don\u0027t have the yaml bindings in our tree, so patch #1 didn\u0027t get picked. I guess that\u0027s fine.\n* The patch Sean-bot points out should also be taken, but we can wait for the patches robot to get it since nobody is running sc8280xp in this tree.",
+      "revId": "dc891b8918c806669f28504cf38c12818da1d1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

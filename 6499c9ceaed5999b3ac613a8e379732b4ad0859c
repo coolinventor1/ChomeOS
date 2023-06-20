@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "966c2e1a_615bb7de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 108
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-06-20T02:58:57Z",
+      "side": 1,
+      "message": "rebase ToT onto 6ccbb203da UPSTREAM: regmap: regcache: Don\u0027t sync read-only registers",
+      "revId": "6499c9ceaed5999b3ac613a8e379732b4ad0859c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

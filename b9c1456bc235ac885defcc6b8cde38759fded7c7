@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b9fb60_76282500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-06-20T16:52:51Z",
+      "side": 1,
+      "message": "We don\u0027t really need this in 5.4, but it\u0027s already passed the CQ so sure.",
+      "revId": "b9c1456bc235ac885defcc6b8cde38759fded7c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

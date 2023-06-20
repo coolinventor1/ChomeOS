@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a8b824_600fcb32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2023-06-20T16:15:12Z",
+      "side": 1,
+      "message": "Could you please add b:287203832 to all these CLs? Thanks!",
+      "revId": "b72f714a4bc0c114ccafc12b6d2a4bbf2a8dacc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

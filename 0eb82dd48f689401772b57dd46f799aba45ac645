@@ -52,6 +52,184 @@
       "parentUuid": "cc5f107b_4f2b9d35",
       "revId": "0eb82dd48f689401772b57dd46f799aba45ac645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5292d2b_73afd75a",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-20T06:25:07Z",
+      "side": 1,
+      "message": "`d`?",
+      "range": {
+        "startLine": 47,
+        "startChar": 38,
+        "endLine": 47,
+        "endChar": 51
+      },
+      "revId": "0eb82dd48f689401772b57dd46f799aba45ac645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45d2c02_6d2a708e",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-20T06:25:07Z",
+      "side": 1,
+      "message": "ENOMEM",
+      "range": {
+        "startLine": 72,
+        "startChar": 10,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "0eb82dd48f689401772b57dd46f799aba45ac645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4adb872a_dc2b71ef",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-20T06:25:07Z",
+      "side": 1,
+      "message": "`sprintf` may write data outside of the buffer and cause concerns. Use `snprintf` or `scnprintf`.",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 8
+      },
+      "revId": "0eb82dd48f689401772b57dd46f799aba45ac645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08994669_6f9fa12c",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-20T06:25:07Z",
+      "side": 1,
+      "message": "Maybe dev_info?",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 8
+      },
+      "revId": "0eb82dd48f689401772b57dd46f799aba45ac645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54aaf891_1978a7fe",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-20T06:25:07Z",
+      "side": 1,
+      "message": "nit: I\u0027d probably just give this -EINVAL and `return ret;` in `mtk_socinfo_probe`. But this is totally optional.",
+      "range": {
+        "startLine": 102,
+        "startChar": 27,
+        "endLine": 102,
+        "endChar": 29
+      },
+      "revId": "0eb82dd48f689401772b57dd46f799aba45ac645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eaaf34f_7f591c0f",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-20T06:25:07Z",
+      "side": 1,
+      "message": "Just assign them in the declaration lines if you\u0027re not checking whether `mtk_socinfop-\u003esoc_data` is NULL.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "0eb82dd48f689401772b57dd46f799aba45ac645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aead864_f8858f23",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-20T06:25:07Z",
+      "side": 1,
+      "message": "Better to check whether `soc_dev` is NULL before calling unregister.",
+      "revId": "0eb82dd48f689401772b57dd46f799aba45ac645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbd3e21_c92dac2f",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-20T06:25:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this can be done more elegantly... let\u0027s see if maintainer would say anything.",
+      "range": {
+        "startLine": 180,
+        "startChar": 19,
+        "endLine": 180,
+        "endChar": 54
+      },
+      "revId": "0eb82dd48f689401772b57dd46f799aba45ac645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

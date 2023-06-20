@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c463ec66_7dff8ff9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-20T20:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dfcefa4_cae360bb",
+      "revId": "83923f8e0641ac33d5ebe36c9f1a94d1341097fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b569dad_81dcf9e4",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "gwendal@ gentle ping - what is blocking this patch series from being merged? The PnP is verified.",
       "parentUuid": "5685d859_33c68a96",
+      "revId": "83923f8e0641ac33d5ebe36c9f1a94d1341097fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca48a41_6e565067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-20T20:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73b738cd_61b920e5",
       "revId": "83923f8e0641ac33d5ebe36c9f1a94d1341097fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

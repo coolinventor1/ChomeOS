@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0b6bc5_7994b0cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-20T18:45:38Z",
+      "side": 1,
+      "message": "Need to determine if the contexct patches are indeed available in the target branch.",
+      "revId": "1b604def6bfa66e57572cb62ed9363d75b89598c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

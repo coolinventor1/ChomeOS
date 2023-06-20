@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5aae329f_0c30c941",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2023-06-20T22:56:32Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll remember that for future reverts.",
+      "parentUuid": "1d6420cb_c776e2dc",
+      "revId": "d2e4ae8b110ba85cf1273b6cadbca33c5aac4eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bc50dd45_2da6d956",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

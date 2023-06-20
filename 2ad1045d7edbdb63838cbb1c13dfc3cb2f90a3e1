@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c147d044_f9c59faa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-20T15:00:16Z",
+      "side": 1,
+      "message": "No idea what actually failed in CQ, but it wasn\u0027t caused by this patch.",
+      "revId": "2ad1045d7edbdb63838cbb1c13dfc3cb2f90a3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

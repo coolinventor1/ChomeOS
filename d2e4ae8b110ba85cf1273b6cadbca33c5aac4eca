@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1d6420cb_c776e2dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-06-20T21:26:14Z",
+      "side": 1,
+      "message": "For reverts, usually you want a circular dependency on re-adding, like:\n\n```\nCq-Depend: chromium:4622999\n```\n\nIn this case it\u0027s probably not a huge deal, though, since nobody is actively building on chromeos-6.1.",
+      "revId": "d2e4ae8b110ba85cf1273b6cadbca33c5aac4eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bc50dd45_2da6d956",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "* It reverts one downstream patch",
       "parentUuid": "bc50dd45_2da6d956",
+      "revId": "d2e4ae8b110ba85cf1273b6cadbca33c5aac4eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "138df971_8468a8a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-06-20T21:26:14Z",
+      "side": 1,
+      "message": "\u003e One upstream commit venus: firmware: Correct non-pix start and end addresses was reverted upstream since it broke all decoding and some power management stuff on Trogdor devices, so I skipped it.\n\nYeah, I noticed. No problem.\n\n\n\u003e I skipped another change, firmware: qcom_scm: Move qcom_scm.h to include/linux/firmware/qcom/, which moved Qualcomm firmware code\u0027s location in the tree. It was not venus driver related and I don\u0027t think doing so will cause backport issues in the future, since it only changed one include path in the venus directory.\n\nYeah, no problem. We can always pick it later if needed.",
+      "parentUuid": "44850b48_0565f4b5",
       "revId": "d2e4ae8b110ba85cf1273b6cadbca33c5aac4eca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

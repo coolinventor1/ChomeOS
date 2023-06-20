@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a02d88_00c9f926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-06-20T20:19:14Z",
+      "side": 1,
+      "message": "We don\u0027t really care about Qualcomm on 5.10, but this already passed the dry run, so land.",
+      "revId": "3bd511cb8414d3c01075d794e5e0d5a87dae513b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -443,6 +443,7 @@ static int ufs_intel_mtl_init(struct ufs_hba *hba)
 {
 	hba->quirks |= UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8;
 	hba->caps |= UFSHCD_CAP_CRYPTO | UFSHCD_CAP_WB_EN;
+	hba->dev_ref_clk_freq = REF_CLK_FREQ_38_4_MHZ;
 	return ufs_intel_common_init(hba);
 }
 

@@ -16,6 +16,23 @@
       "message": "Hi Benson and Prashant,\ncan you take a look at this update? It adds the Chromium kernel changes for error reporting in 5.10 to 5.15 in order to keep up with the recent Brya kernel uprev. Let me know if you have any questions/concerns.",
       "revId": "6d5ed7551d2fc140b18657347744f4f465265d19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a7f583_b5a999bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-06-20T22:24:22Z",
+      "side": 1,
+      "message": "These are identical to the 5.10 patches, right?\n\nIf so, can you : \n- cherry-pick these from the 5.10 variants (if you can use the Web UI to do so, that\u0027s even better)\n- preserve the Change-Id from the 5.10 variants.\n\nThis helps establish an audit trail, verifying that:\n- you\u0027ve picked the patches from 5.10\n- there are no conflicts/changes, and if there are, it would help document them.",
+      "revId": "6d5ed7551d2fc140b18657347744f4f465265d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b67a9d_ab7f2b14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-06-21T17:12:41Z",
+      "side": 1,
+      "message": "This patch is part of a series:\n\nhttps://lore.kernel.org/platform-driver-x86/20230409185348.556161-1-Shyam-sundar.S-k@amd.com/\n\nThis is likely failing to compile (or pass SeanBot), since we need the whole series.\n\nIs this a bug with the linux-patches-robot?\n\nMost of the series was CP\u0027ed into v6.1:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4512875\n\nThat is missing patches 7 and 8 though.",
+      "revId": "ef47aa52b7d0bdb0fe755514859366cfa441ad57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

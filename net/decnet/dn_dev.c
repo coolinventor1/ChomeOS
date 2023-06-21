@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (433d05 UPSTREAM: iommu: spapr_tce: Disable compile testing to fix b)
 // SPDX-License-Identifier: GPL-2.0
 /*
  * DECnet       An implementation of the DECnet protocol suite for the LINUX
@@ -1436,3 +1437,5 @@ void __exit dn_dev_cleanup(void)
 
 	dn_dev_devices_off();
 }
+=======
+>>>>>>> BRANCH (f2b499 Linux 5.4.248)

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5869d13f_2a9d8dbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-06-21T10:29:49Z",
+      "side": 1,
+      "message": "Please run `./scripts/checkpatch.pl -g \u003cID\u003e` and fix warnings. You can skip the `Change-Id` one.",
+      "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

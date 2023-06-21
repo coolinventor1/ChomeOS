@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bd51bd5_74805b05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-06-21T17:13:15Z",
+      "side": 1,
+      "message": "This is failing for the same reason as the 5.10 patch:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4623460/comments/90b67a9d_ab7f2b14",
+      "revId": "c857b1004882f623f95f9bcb5e3a76be6cb95aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

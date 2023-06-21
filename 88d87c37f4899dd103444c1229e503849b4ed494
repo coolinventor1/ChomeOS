@@ -16,6 +16,23 @@
       "message": "Same changes are populated to other Kernel CLs also.",
       "revId": "88d87c37f4899dd103444c1229e503849b4ed494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de13dd3b_36c89558",
+        "filename": "include/uapi/drm/i915_drm_downstream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1550788
+      },
+      "writtenOn": "2023-06-21T23:31:47Z",
+      "side": 1,
+      "message": "Comment should stay as 0x5f",
+      "revId": "88d87c37f4899dd103444c1229e503849b4ed494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

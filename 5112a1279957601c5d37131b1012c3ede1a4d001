@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627da790_7a4e7f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-06-21T00:57:37Z",
+      "side": 1,
+      "message": "Hey Benson and Prashant, can you take a look at this update. It cherry picks the error reporting updates from the 5.10 kernel to the 5.15 kernel to match brya\u0027s recent kernel uprev. Let me know if you have any questions.",
+      "revId": "5112a1279957601c5d37131b1012c3ede1a4d001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

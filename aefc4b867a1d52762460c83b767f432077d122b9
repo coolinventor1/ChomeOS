@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c375626c_5a24aa46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-06-21T00:44:14Z",
+      "side": 1,
+      "message": "FYI: trying to apply that patch in borealis doesn\u0027t work because drivers/platform/chrome/ isn\u0027t being compiled",
+      "revId": "aefc4b867a1d52762460c83b767f432077d122b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

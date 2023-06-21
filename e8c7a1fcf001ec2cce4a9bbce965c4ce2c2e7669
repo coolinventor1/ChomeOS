@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2f237d_edf45a15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-06-21T08:44:31Z",
+      "side": 1,
+      "message": "Hi Prashant Malani, I\u0027m little confused. Do you mean implement all firmware update process (all I2C operation) in this driver, and user space tool fwupd only send firmware data to kernel through \"/dev/xxx\"? I thinks it is not flexible if move all I2C operation into kernel.",
+      "parentUuid": "0ec0128b_135852e4",
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8de869ed_46af751e",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-06-15T17:49:40Z",
       "side": 1,
       "message": "Since there is only 1 retimer which is being used here, please don\u0027t make it a generic \"retimer\" interface. Please rename the files and functions to reflect that this is for *only* the anx retimer part.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 16
+      },
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc1c078_1ab98877",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-06-21T08:44:31Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "8de869ed_46af751e",
       "range": {
         "startLine": 5,
         "startChar": 0,
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "638779f8_323ca0f7",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-06-21T08:44:31Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "3f83bbc3_00b833c7",
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac1ff8e5_63c47a41",
         "filename": "drivers/platform/chrome/cros_ec_retimer.h",
         "patchSetId": 3
@@ -88,6 +148,24 @@
       "writtenOn": "2023-06-15T17:49:40Z",
       "side": 1,
       "message": "pleawse add a newline.",
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0ecca1_70f50ba2",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-06-21T08:44:31Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "ac1ff8e5_63c47a41",
       "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +195,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6271163_275b829d",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-06-21T08:44:31Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "7e70d293_4bf79c82",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c0fee6a_292502ef",
         "filename": "drivers/platform/chrome/cros_ec_retimer.h",
         "patchSetId": 3
@@ -128,6 +230,24 @@
       "writtenOn": "2023-06-15T17:49:40Z",
       "side": 1,
       "message": "nit: new line please",
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdf08926_262c1f5d",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-06-21T08:44:31Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "7c0fee6a_292502ef",
       "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +277,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6048aa23_1ae26317",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-06-21T08:44:31Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "607285a6_217038ce",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 19
+      },
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29772273_0f3ff92f",
         "filename": "drivers/platform/chrome/cros_ec_retimer.h",
         "patchSetId": 3
@@ -168,6 +312,30 @@
       "writtenOn": "2023-06-15T17:49:40Z",
       "side": 1,
       "message": "Why does this need to be in the header?\n\nIn fact, do we even need a header here? IOCTL related definitions should be in the kernel header location, not in the driver directory.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da014202_5de07a97",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-06-21T08:44:31Z",
+      "side": 1,
+      "message": "I\u0027ll delete header file, and move all macro define and data structure to source file.",
+      "parentUuid": "29772273_0f3ff92f",
       "range": {
         "startLine": 62,
         "startChar": 0,

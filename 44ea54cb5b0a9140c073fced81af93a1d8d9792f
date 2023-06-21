@@ -266,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de3b5d27_25610a80",
+        "filename": "drivers/platform/chrome/cros_ec_retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-06-21T08:44:31Z",
+      "side": 1,
+      "message": "OK, I\u0027ll remove this property",
+      "parentUuid": "f46ecb86_aa313e20",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "44ea54cb5b0a9140c073fced81af93a1d8d9792f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc8eb72d_956c2d9d",
         "filename": "drivers/platform/chrome/cros_ec_retimer.c",
         "patchSetId": 1

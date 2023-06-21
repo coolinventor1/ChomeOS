@@ -33,6 +33,24 @@
       "message": "Let\u0027s maintain the commit ancestry for these patches (I think you can do so by providing the parent commit while cherry-picking).\n\nThis way, it\u0027s less likely that only some of the patches make it through CQ.",
       "revId": "07d3811880522ac7c46be98d1d7405cb614c439b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc1a904_1a2b84f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-06-21T17:51:53Z",
+      "side": 1,
+      "message": "Done, added parent commits for this CL and https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4630240",
+      "parentUuid": "3a5541b0_2699d663",
+      "revId": "07d3811880522ac7c46be98d1d7405cb614c439b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

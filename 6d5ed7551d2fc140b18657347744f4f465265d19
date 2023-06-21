@@ -33,6 +33,24 @@
       "message": "These are identical to the 5.10 patches, right?\n\nIf so, can you : \n- cherry-pick these from the 5.10 variants (if you can use the Web UI to do so, that\u0027s even better)\n- preserve the Change-Id from the 5.10 variants.\n\nThis helps establish an audit trail, verifying that:\n- you\u0027ve picked the patches from 5.10\n- there are no conflicts/changes, and if there are, it would help document them.",
       "revId": "6d5ed7551d2fc140b18657347744f4f465265d19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ccb32f_87c4d71a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2023-06-21T00:42:12Z",
+      "side": 1,
+      "message": "\u003e These are identical to the 5.10 patches, right?\n\nA couple minor differences.\n\n(1) The hub_report_error function on L156 includes the curly brace on the same line as the function declaration in the 5.10 change. I don\u0027t think I was getting a presubmit issue with this before, but the 5.15 presubmit checks threw an error for this. So, this CL put the curly brace on the next line.\n\n(2) This CL also includes https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4622987. But, that could also be cherry picked if it lands in 5.10.\n\nPoint taken about preserving some type of traceable link between the 5.10 and 5.15 changes. I\u0027ll abandon these changes and cherry pick from the 5.10 updates.",
+      "parentUuid": "e6a7f583_b5a999bf",
+      "revId": "6d5ed7551d2fc140b18657347744f4f465265d19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

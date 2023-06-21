@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (b37fef UPSTREAM: ALSA: hda: Fix codec device field initializan)
 // SPDX-License-Identifier: GPL-2.0
 /*
  * DECnet       An implementation of the DECnet protocol suite for the LINUX
@@ -1431,3 +1432,5 @@ void __exit dn_dev_cleanup(void)
 
 	dn_dev_devices_off();
 }
+=======
+>>>>>>> BRANCH (f67653 Linux 5.15.118)

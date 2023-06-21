@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (53aa6f UPSTREAM: i2c: mediatek: Fix send master code at more than 1)
 // SPDX-License-Identifier: GPL-2.0
 /*
  * DECnet       An implementation of the DECnet protocol suite for the LINUX
@@ -1436,3 +1437,5 @@ void __exit dn_dev_cleanup(void)
 
 	dn_dev_devices_off();
 }
+=======
+>>>>>>> BRANCH (10c994 Linux 4.19.287)

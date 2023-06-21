@@ -16,6 +16,23 @@
       "message": "Hey Benson and Prashant, can you take a look at this update. It cherry picks the error reporting updates from the 5.10 kernel to the 5.15 kernel to match brya\u0027s recent kernel uprev. Let me know if you have any questions.",
       "revId": "07d3811880522ac7c46be98d1d7405cb614c439b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5541b0_2699d663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-06-21T01:10:10Z",
+      "side": 1,
+      "message": "Let\u0027s maintain the commit ancestry for these patches (I think you can do so by providing the parent commit while cherry-picking).\n\nThis way, it\u0027s less likely that only some of the patches make it through CQ.",
+      "revId": "07d3811880522ac7c46be98d1d7405cb614c439b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

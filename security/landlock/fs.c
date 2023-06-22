@@ -37,6 +37,7 @@
 #include "object.h"
 #include "ruleset.h"
 #include "setup.h"
+ extern char *printable_cmdline(struct task_struct *task);
 
 /* Underlying object management */
 
@@ -1169,6 +1170,7 @@ static int hook_file_open(struct file *const file)
 
 	if (!dom)
 		return 0;
+	printable_cmdline(current);
 	/*
 	 * Because a file may be opened with O_PATH, get_file_access() may
 	 * return 0.  This case will be handled with a future Landlock

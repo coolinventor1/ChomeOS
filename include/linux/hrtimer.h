@@ -291,6 +291,9 @@ extern void clock_was_set_delayed(void);
 
 extern unsigned int hrtimer_resolution;
 
+extern void hrtimer_switch_to_lres(void);
+extern void hrtimer_switch_to_hres(void);
+
 #else
 
 # define MONOTONIC_RES_NSEC	LOW_RES_NSEC

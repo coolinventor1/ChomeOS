@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c15cacb_cdfcf3dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108196
+      },
+      "writtenOn": "2023-06-22T00:59:00Z",
+      "side": 1,
+      "message": "minor editing nitpick: Indent for action on the if statement should match style in the rest of the file",
+      "revId": "27d8dd7b3b953bf839000072df2668aa02ed2896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

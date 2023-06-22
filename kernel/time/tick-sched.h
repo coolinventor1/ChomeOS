@@ -42,17 +42,23 @@ enum tick_nohz_mode {
  * @timer_expires_base:	Base time clock monotonic for @timer_expires
  * @do_timer_lst:	CPU was the last one doing do_timer before going idle
  * @got_idle_tick:	Tick timer function has run with @inidle set
+ * @idle_hres_switch:	Received a request to switch to hires when @inidle set
+ * @idle_lres_switch:	Received a request to switch to lowres when @inidle set
  */
 struct tick_sched {
 	struct hrtimer			sched_timer;
 	unsigned long			check_clocks;
 	enum tick_nohz_mode		nohz_mode;
 
-	unsigned int			inidle		: 1;
-	unsigned int			tick_stopped	: 1;
-	unsigned int			idle_active	: 1;
-	unsigned int			do_timer_last	: 1;
-	unsigned int			got_idle_tick	: 1;
+	unsigned int			inidle			: 1;
+	unsigned int			tick_stopped		: 1;
+	unsigned int			idle_active		: 1;
+	unsigned int			do_timer_last		: 1;
+	unsigned int			got_idle_tick		: 1;
+#ifdef CONFIG_HIGH_RES_TIMERS
+	unsigned int			idle_hres_switch	: 1;
+	unsigned int			idle_lres_switch	: 1;
+#endif
 
 	ktime_t				last_tick;
 	ktime_t				next_tick;
@@ -84,6 +90,19 @@ extern void tick_setup_sched_timer(void);
 extern void tick_cancel_sched_timer(int cpu);
 #else
 static inline void tick_cancel_sched_timer(int cpu) { }
+#endif
+#ifdef CONFIG_HIGH_RES_TIMERS
+static inline bool tick_nohz_switch_inidle(int cpu, bool hres)
+{
+	struct tick_sched *ts = tick_get_tick_sched(cpu);
+
+	if (hres)
+		ts->idle_hres_switch = ts->inidle;
+	else
+		ts->idle_lres_switch = ts->inidle;
+
+	return ts->inidle;
+}
 #endif
 
 #ifdef CONFIG_GENERIC_CLOCKEVENTS_BROADCAST

@@ -16,6 +16,24 @@
       "message": "I can +2 if you restore 😊",
       "revId": "2c81333bba33d23356a2ccadcc9e40ddd6e75b98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a82d66_06f04ca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-22T17:51:08Z",
+      "side": 1,
+      "message": "Don\u0027t bother. This (presumably) only affects big endian systems, so it should not affect us.",
+      "parentUuid": "d8b7d5c1_9276908b",
+      "revId": "2c81333bba33d23356a2ccadcc9e40ddd6e75b98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

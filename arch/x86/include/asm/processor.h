@@ -530,6 +530,8 @@ struct thread_struct {
 	 */
 	u32			pkru;
 
+	u32			debug;
+
 	/* Floating point and extended processor state */
 	struct fpu		fpu;
 	/*

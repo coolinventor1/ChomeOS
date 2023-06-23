@@ -45,5 +45,6 @@
  * Flags for pkey_alloc
  */
 #define PKEY_ENFORCE_API (1 << 0)
+#define PKEY_SIGALTSTACK (1 << 1)
 
 #endif /* _UAPI_LINUX_MMAN_H */

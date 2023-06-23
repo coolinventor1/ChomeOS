@@ -22,6 +22,7 @@
 #include <asm/fpu/xcr.h>
 #include <asm/cpufeature.h>
 #include <asm/trace/fpu.h>
+#include <asm/tlbflush.h>
 
 /*
  * High level FPU state handling functions:
@@ -338,6 +339,7 @@ static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
 	u32 lmask = mask;
 	u32 hmask = mask >> 32;
 	int err;
+	bool debug = (current->thread.debug != 0);
 
 	/*
 	 * Clear the xsave header first, so that reserved fields are
@@ -347,9 +349,31 @@ static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
 	if (unlikely(err))
 		return -EFAULT;
 
+	if (debug) {
+		printk(KERN_DEBUG "force PKRU to 0x55555560 pid=%d", task_pid_nr(current));
+                write_pkru(0x55555560);
+		printk(KERN_DEBUG "disable CR4.PKE pid=%d", task_pid_nr(current));
+		cr4_clear_bits(X86_CR4_PKE);
+	}
+
 	stac();
 	XSTATE_OP(XSAVE, buf, lmask, hmask, err);
 	clac();
+	if (debug) {
+		cr4_set_bits(X86_CR4_PKE);
+		printk(KERN_DEBUG "enable CR4.PKE pid=%d", task_pid_nr(current));
+                write_pkru(0xCCCC0000);
+		printk(KERN_DEBUG "force PKRU to 0xCCCC0000 pid=%d", task_pid_nr(current));
+	}
+
+	if (debug) {
+		int val;
+		int err2;
+		int * ptr = 0x5010000 - 0x40;
+		err2 = copy_from_user(&val, ptr, sizeof(val));
+		printk(KERN_DEBUG "XSTATE_OP(XSAVE) saved ptru=%x at ptr=%px offset 0x40 err=%d, pid=%d", val, ptr, err2, task_pid_nr(current));
+		printk(KERN_DEBUG "xsave_to_user_sigframe done buf:%px size:%ld header:%px extended_state_area=%px pkru=%x pid=%d", buf, sizeof(struct xregs_state), &buf->header, &buf->extended_state_area, read_pkru(), task_pid_nr(current));
+	}
 
 	return err;
 }

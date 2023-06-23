@@ -61,6 +61,11 @@ typedef struct {
 	 * munmap, etc.
 	 */
 	u16 pkey_enforce_api_map;
+	/*
+	 * One bit per protection key.
+	 * When set, the pkey can be used to protect sigaltstack
+	 */
+	u16 pkey_sigaltstack_map;
 #endif
 } mm_context_t;
 

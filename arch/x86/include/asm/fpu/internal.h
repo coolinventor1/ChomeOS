@@ -22,6 +22,7 @@
 #include <asm/fpu/xcr.h>
 #include <asm/cpufeature.h>
 #include <asm/trace/fpu.h>
+#include <asm/tlbflush.h>
 
 /*
  * High level FPU state handling functions:
@@ -339,6 +340,7 @@ static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
 	u32 hmask = mask >> 32;
 	int err;
 	bool debug = (current->thread.debug != 0);
+	unsigned long flags;
 
 	/*
 	 * Clear the xsave header first, so that reserved fields are
@@ -348,6 +350,7 @@ static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
 	if (unlikely(err))
 		return -EFAULT;
 
+#if 0
 	if (debug) {
 		int val;
 		int err;
@@ -355,15 +358,35 @@ static inline int xsave_to_user_sigframe(struct xregs_state __user *buf)
 		err = copy_from_user(&val, ptr, sizeof(val));
 		printk(KERN_DEBUG "before XSTATE_OP(XSAVE) val=%x at ptr=%px err=%d, pid=%d", val, ptr, err, task_pid_nr(current));
 	}
+#endif
+
+	if (debug) {
+		printk(KERN_DEBUG "force PKRU to 0x55555560 pid=%d", task_pid_nr(current));
+                write_pkru(0x55555560);
+		printk(KERN_DEBUG "disable CR4.PKE pid=%d", task_pid_nr(current));
+		local_irq_save(flags);
+		cr4_clear_bits_irqsoff(X86_CR4_PKE);
+		//cr4_clear_bits(X86_CR4_PKE);
+	}
+
 	stac();
 	XSTATE_OP(XSAVE, buf, lmask, hmask, err);
 	clac();
 	if (debug) {
+		//cr4_set_bits(X86_CR4_PKE);
+		cr4_set_bits_irqsoff(X86_CR4_PKE);
+		local_irq_restore(flags);
+		printk(KERN_DEBUG "enable CR4.PKE pid=%d", task_pid_nr(current));
+                write_pkru(0xCCCC0000);
+		printk(KERN_DEBUG "force PKRU to 0xCCCC0000 pid=%d", task_pid_nr(current));
+	}
+
+	if (debug) {
 		int val;
-		int err;
+		int err2;
 		int * ptr = 0x5010000 - 0x40;
-		err = copy_from_user(&val, ptr, sizeof(val));
-		printk(KERN_DEBUG "XSTATE_OP(XSAVE) saved ptru=%x at ptr=%px err=%d, pid=%d", val, ptr, err, task_pid_nr(current));
+		err2 = copy_from_user(&val, ptr, sizeof(val));
+		printk(KERN_DEBUG "XSTATE_OP(XSAVE) saved ptru=%x at ptr=%px err=%d, pid=%d", val, ptr, err2, task_pid_nr(current));
 		printk(KERN_DEBUG "xsave_to_user_sigframe done buf:%px size:%ld header:%px extended_state_area=%px pkru=%x pid=%d", buf, sizeof(struct xregs_state), &buf->header, &buf->extended_state_area, read_pkru(), task_pid_nr(current));
 	}
 

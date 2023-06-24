@@ -72,7 +72,12 @@ struct tick_sched {
 	atomic_t			tick_dep_mask;
 };
 
-extern struct tick_sched *tick_get_tick_sched(int cpu);
+DECLARE_PER_CPU(struct tick_sched, tick_cpu_sched);
+
+static inline struct tick_sched *tick_get_tick_sched(int cpu)
+{
+	return &per_cpu(tick_cpu_sched, cpu);
+}
 
 extern void tick_setup_sched_timer(void);
 #if defined CONFIG_NO_HZ_COMMON || defined CONFIG_HIGH_RES_TIMERS

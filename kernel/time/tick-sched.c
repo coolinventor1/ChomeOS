@@ -37,12 +37,7 @@
 /*
  * Per-CPU nohz control structure
  */
-static DEFINE_PER_CPU(struct tick_sched, tick_cpu_sched);
-
-struct tick_sched *tick_get_tick_sched(int cpu)
-{
-	return &per_cpu(tick_cpu_sched, cpu);
-}
+DEFINE_PER_CPU(struct tick_sched, tick_cpu_sched);
 
 #if defined(CONFIG_NO_HZ_COMMON) || defined(CONFIG_HIGH_RES_TIMERS)
 /*

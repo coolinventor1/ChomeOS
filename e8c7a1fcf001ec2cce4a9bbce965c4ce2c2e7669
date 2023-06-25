@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25358eb_a68e9d41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-06-25T02:10:04Z",
+      "side": 1,
+      "message": "OK, got it, I\u0027ll update new driver later.",
+      "parentUuid": "752761cd_ae96d44f",
+      "revId": "e8c7a1fcf001ec2cce4a9bbce965c4ce2c2e7669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8de869ed_46af751e",

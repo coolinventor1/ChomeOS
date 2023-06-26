@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeaae443_1be98f5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2023-06-26T08:00:55Z",
+      "side": 1,
+      "message": "Hi Nitin, could you please add b:285277485 into this CL? This CL can fix HDMI signal level problem on customer board. Thanks!",
+      "revId": "3909ceb928d96e2a90e568eab3bd9b2a5d72c18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

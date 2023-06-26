@@ -1949,7 +1949,7 @@
 			nvmem-cell-names = "socinfo-data1", "socinfo-data2";
 		};
 
-		gpu: mali@13000000 {
+		gpu: gpu@13000000 {
 			compatible = "mediatek,mt8188-mali", "arm,mali-valhall";
 			reg = <0 0x13000000 0 0x4000>;
 			interrupts = <GIC_SPI 383 IRQ_TYPE_LEVEL_HIGH 0>,

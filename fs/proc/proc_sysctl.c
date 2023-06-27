@@ -26,7 +26,11 @@ static const struct file_operations proc_sys_dir_file_operations;
 static const struct inode_operations proc_sys_dir_operations;
 
 /* shared constants to be used in various sysctls */
+<<<<<<< HEAD   (fcdb00 FROMGIT: drm/i915/hdcp: Fill hdcp2_streamid_type and k in ap)
 const int sysctl_vals[] = { 0, 1, 2, INT_MAX };
+=======
+const int sysctl_vals[] = { -1, 0, 1, 2, 4, 100, 200, 1000, 3000, INT_MAX };
+>>>>>>> BRANCH (f7aacf Linux 5.10.186-rc1)
 EXPORT_SYMBOL(sysctl_vals);
 
 /* Support for permanently empty directories */

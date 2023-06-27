@@ -870,8 +870,16 @@ static void mtk_jpeg_dec_stop_streaming(struct vb2_queue *q)
 		struct mtk_jpeg_src_buf *src_buf;
 
 		vb = v4l2_m2m_next_src_buf(ctx->fh.m2m_ctx);
-		src_buf = mtk_jpeg_vb2_to_srcbuf(&vb->vb2_buf);
-		mtk_jpeg_set_queue_data(ctx, &src_buf->dec_param);
+		if (vb) {
+			src_buf = mtk_jpeg_vb2_to_srcbuf(&vb->vb2_buf);
+			if (src_buf)
+				mtk_jpeg_set_queue_data(ctx, &src_buf->dec_param);
+			else
+				dev_err(ctx->jpeg->dev, "mtk_jpeg_vb2_to_srcbuf fail.\n");
+		} else {
+			dev_err(ctx->jpeg->dev, "out_q_ctx is empty.\n");
+		}
+
 		ctx->state = MTK_JPEG_RUNNING;
 	} else if (V4L2_TYPE_IS_OUTPUT(q->type)) {
 		ctx->state = MTK_JPEG_INIT;

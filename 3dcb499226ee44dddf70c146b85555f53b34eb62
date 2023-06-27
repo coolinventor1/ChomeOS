@@ -16,6 +16,23 @@
       "message": "I believe the link error comes, when CONFIG_NO_HZ_COMMON is unset.",
       "revId": "3dcb499226ee44dddf70c146b85555f53b34eb62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a61e15_b366f694",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-06-27T12:10:02Z",
+      "side": 1,
+      "message": "Thank you! Just a note, considering all these changes, I am thinking of redoing the CL with a single patch. That will keep it sync\u0027ed and clean with the other kernels. I fixed this already for 4.14 for instance.",
+      "revId": "3dcb499226ee44dddf70c146b85555f53b34eb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

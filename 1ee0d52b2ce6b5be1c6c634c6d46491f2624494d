@@ -34,6 +34,24 @@
       "parentUuid": "5869d13f_2a9d8dbf",
       "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0eecde1_82433bb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-06-27T06:29:39Z",
+      "side": 1,
+      "message": "I\u0027ve run the script before uploading the latest patchset.\nAnd yes, the plan is to upstream the driver.",
+      "parentUuid": "a2eb363f_5d3b5f96",
+      "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -52,6 +52,24 @@
       "parentUuid": "a2eb363f_5d3b5f96",
       "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1ead9a_8de989e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-27T06:35:08Z",
+      "side": 1,
+      "message": "hmm, there are many warnings when I run it with your patch\n```\nWARNING: please write a paragraph that describes the config symbol fully\n#34: FILE: drivers/soc/mediatek/Kconfig:86:\n+config MTK_SOCINFO\n\nWARNING: please write a paragraph that describes the config symbol fully\n#41: FILE: drivers/soc/mediatek/Kconfig:93:\n+config MTK_SOCINFO_DEBUG\n\nWARNING: added, moved or deleted file(s), does MAINTAINERS need updating?\n#58: \nnew file mode 100644\n\nWARNING: IS_ENABLED(MTK_SOCINFO_DEBUG) is normally used as IS_ENABLED(CONFIG_MTK_SOCINFO_DEBUG)\n#82: FILE: drivers/soc/mediatek/mtk-socinfo.c:20:\n+#if IS_ENABLED(MTK_SOCINFO_DEBUG)\n\nWARNING: Possible unnecessary \u0027out of memory\u0027 message\n#133: FILE: drivers/soc/mediatek/mtk-socinfo.c:71:\n+\tif (!attrs) {\n+\t\tdev_err(mtk_socinfop-\u003edev, \"Cannot create soc node, soc_device_attribute failed\\n\");\n\nWARNING: Avoid unnecessary line continuations\n#137: FILE: drivers/soc/mediatek/mtk-socinfo.c:75:\n+\tsnprintf(machine, 30, \"%s (%s)\", mtk_socinfop-\u003ename_data-\u003emarketing_name,\t\\\n\nWARNING: Missing a blank line after declarations\n#168: FILE: drivers/soc/mediatek/mtk-socinfo.c:106:\n+\t\tbool match_segment \u003d true;\n+\t\tfor (j \u003d 0; j \u003c soc_efuse_data_count; j++) {\n\nWARNING: line length of 101 exceeds 100 columns\n#169: FILE: drivers/soc/mediatek/mtk-socinfo.c:107:\n+\t\t\tsoc_temp_efuse_datap \u003d soc_efuse_data_infop + (i * soc_efuse_data_count + j);\n\nWARNING: DT compatible string \"mediatek,mt8186-socinfo\" appears un-documented -- check ./Documentation/devicetree/bindings/\n#195: FILE: drivers/soc/mediatek/mtk-socinfo.c:133:\n+\t{ .compatible \u003d \"mediatek,mt8186-socinfo\", .data \u003d \u0026socinfo_data_table[INDEX_MT8186]},\n\nWARNING: DT compatible string \"mediatek,mt8188-socinfo\" appears un-documented -- check ./Documentation/devicetree/bindings/\n#196: FILE: drivers/soc/mediatek/mtk-socinfo.c:134:\n+\t{ .compatible \u003d \"mediatek,mt8188-socinfo\", .data \u003d \u0026socinfo_data_table[INDEX_MT8188]},\n\nWARNING: DT compatible string \"mediatek,mt8195-socinfo\" appears un-documented -- check ./Documentation/devicetree/bindings/\n#197: FILE: drivers/soc/mediatek/mtk-socinfo.c:135:\n+\t{ .compatible \u003d \"mediatek,mt8195-socinfo\", .data \u003d \u0026socinfo_data_table[INDEX_MT8195]},\n\nWARNING: DT compatible string \"mediatek,mt8192-socinfo\" appears un-documented -- check ./Documentation/devicetree/bindings/\n#198: FILE: drivers/soc/mediatek/mtk-socinfo.c:136:\n+\t{ .compatible \u003d \"mediatek,mt8192-socinfo\", .data \u003d \u0026socinfo_data_table[INDEX_MT8192]},\n\nWARNING: DT compatible string \"mediatek,mt8183-socinfo\" appears un-documented -- check ./Documentation/devicetree/bindings/\n#199: FILE: drivers/soc/mediatek/mtk-socinfo.c:137:\n+\t{ .compatible \u003d \"mediatek,mt8183-socinfo\", .data \u003d \u0026socinfo_data_table[INDEX_MT8183]},\n\nWARNING: DT compatible string \"mediatek,mt8173-socinfo\" appears un-documented -- check ./Documentation/devicetree/bindings/\n#200: FILE: drivers/soc/mediatek/mtk-socinfo.c:138:\n+\t{ .compatible \u003d \"mediatek,mt8173-socinfo\", .data \u003d \u0026socinfo_data_table[INDEX_MT8173]},\n\nWARNING: IS_ENABLED(MTK_SOCINFO_DEBUG) is normally used as IS_ENABLED(CONFIG_MTK_SOCINFO_DEBUG)\n#233: FILE: drivers/soc/mediatek/mtk-socinfo.c:171:\n+#if IS_ENABLED(MTK_SOCINFO_DEBUG)\n\nWARNING: IS_ENABLED(MTK_SOCINFO_DEBUG) is normally used as IS_ENABLED(CONFIG_MTK_SOCINFO_DEBUG)\n#247: FILE: drivers/soc/mediatek/mtk-socinfo.c:185:\n+#if IS_ENABLED(MTK_SOCINFO_DEBUG)\n\ntotal: 1 errors, 16 warnings, 437 lines checked\n\n```",
+      "parentUuid": "a0eecde1_82433bb7",
+      "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

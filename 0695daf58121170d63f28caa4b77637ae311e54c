@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8dea79_33db455a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 112
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-06-27T02:18:48Z",
+      "side": 1,
+      "message": "rebase ToT onto d0cdd8a38e Revert \"CHROMIUM: HACK: arm64: dts: qcom: sc7180-trogdor: Enable overlays for the rest of the strongbads\"",
+      "revId": "0695daf58121170d63f28caa4b77637ae311e54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

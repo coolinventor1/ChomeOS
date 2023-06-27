@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (d0cdd8 Revert "CHROMIUM: HACK: arm64: dts: qcom: sc7180-trogdor: En)
 // SPDX-License-Identifier: LGPL-2.1
 /*
  *
@@ -553,3 +554,5 @@ const struct xattr_handler *cifs_xattr_handlers[] = {
 	&cifs_posix_acl_default_xattr_handler,
 	NULL
 };
+=======
+>>>>>>> BRANCH (8c805f Linux 6.1.36-rc1)

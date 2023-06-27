@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3372a73_754937ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1556172
+      },
+      "writtenOn": "2023-06-27T06:02:01Z",
+      "side": 1,
+      "message": "@suleiman@chromium.org, @hikalium@chromium.org\nHi, this is a friendly reminder. Please let me know if you have any comments. Thanks!",
+      "revId": "8794b7e6c634e2742343162412e58433eee09ce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

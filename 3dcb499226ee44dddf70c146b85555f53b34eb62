@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420f06bf_c895b7e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-06-27T05:43:44Z",
+      "side": 1,
+      "message": "I believe the link error comes, when CONFIG_NO_HZ_COMMON is unset.",
+      "revId": "3dcb499226ee44dddf70c146b85555f53b34eb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

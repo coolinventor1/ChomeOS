@@ -290,7 +290,11 @@ static inline int list_empty(const struct list_head *head)
 static inline void list_del_init_careful(struct list_head *entry)
 {
 	__list_del_entry(entry);
+<<<<<<< HEAD   (7dbd1b UPSTREAM: drm/msm/a6xx: Fix kvzalloc vs state_kcalloc usage)
 	WRITE_ONCE(entry->prev, entry);
+=======
+	entry->prev = entry;
+>>>>>>> BRANCH (824b02 Linux 5.4.249-rc1)
 	smp_store_release(&entry->next, entry);
 }
 
@@ -310,7 +314,11 @@ static inline void list_del_init_careful(struct list_head *entry)
 static inline int list_empty_careful(const struct list_head *head)
 {
 	struct list_head *next = smp_load_acquire(&head->next);
+<<<<<<< HEAD   (7dbd1b UPSTREAM: drm/msm/a6xx: Fix kvzalloc vs state_kcalloc usage)
 	return list_is_head(next, head) && (next == READ_ONCE(head->prev));
+=======
+	return (next == head) && (next == head->prev);
+>>>>>>> BRANCH (824b02 Linux 5.4.249-rc1)
 }
 
 /**

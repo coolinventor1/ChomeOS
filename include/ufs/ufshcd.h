@@ -1034,6 +1034,12 @@ static inline bool ufshcd_enable_wb_if_scaling_up(struct ufs_hba *hba)
 	return hba->caps & UFSHCD_CAP_WB_WITH_CLK_SCALING;
 }
 
+static inline bool ufshcd_is_inline_encryption_supported(struct ufs_hba *hba)
+{
+	return (hba->caps & UFSHCD_CAP_CRYPTO) &&
+		(hba->capabilities & MASK_CRYPTO_SUPPORT);
+}
+
 #define ufshcd_writel(hba, val, reg)	\
 	writel((val), (hba)->mmio_base + (reg))
 #define ufshcd_readl(hba, reg)	\

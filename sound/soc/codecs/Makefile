@@ -46,6 +46,8 @@ snd-soc-ak5386-objs := ak5386.o
 snd-soc-ak5558-objs := ak5558.o
 snd-soc-arizona-objs := arizona.o arizona-jack.o
 snd-soc-aw8738-objs := aw8738.o
+#for AWINIC AW882XX Smart PA
+obj-$(CONFIG_SND_SMARTPA_AW882XX) += aw882xx/aw882xx.o aw882xx/aw882xx_monitor.o aw882xx/aw882xx_init.o aw882xx/aw882xx_dsp.o aw882xx/aw882xx_device.o aw882xx/aw882xx_calib.o aw882xx/aw882xx_bin_parse.o aw882xx/aw882xx_spin.o
 snd-soc-bd28623-objs := bd28623.o
 snd-soc-bt-sco-objs := bt-sco.o
 snd-soc-cpcap-objs := cpcap.o

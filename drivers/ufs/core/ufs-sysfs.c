@@ -341,8 +341,26 @@ static ssize_t write_booster_show(struct device *dev, struct device_attribute *a
 	return sysfs_emit(buf, "%d\n", ufshcd_is_wb_allowed(hba));
 }
 
+static ssize_t auto_hibernation_show(struct device *dev, struct device_attribute *attr,
+				  char *buf)
+{
+	struct ufs_hba *hba = dev_get_drvdata(dev);
+
+	return sysfs_emit(buf, "%d\n", ufshcd_is_auto_hibern8_supported(hba));
+}
+
+static ssize_t crypto_show(struct device *dev, struct device_attribute *attr,
+				  char *buf)
+{
+	struct ufs_hba *hba = dev_get_drvdata(dev);
+
+	return sysfs_emit(buf, "%d\n", ufshcd_is_crypto_supported(hba));
+}
+
 static DEVICE_ATTR_RO(clock_scaling);
 static DEVICE_ATTR_RO(write_booster);
+static DEVICE_ATTR_RO(auto_hibernation);
+static DEVICE_ATTR_RO(crypto);
 
 /*
  * See Documentation/ABI/testing/sysfs-driver-ufs for the semantics of this
@@ -351,6 +369,8 @@ static DEVICE_ATTR_RO(write_booster);
 static struct attribute *ufs_sysfs_capabilities_attrs[] = {
 	&dev_attr_clock_scaling.attr,
 	&dev_attr_write_booster.attr,
+	&dev_attr_auto_hibernation.attr,
+	&dev_attr_crypto.attr,
 	NULL
 };
 

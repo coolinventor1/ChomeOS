@@ -1,7 +1,7 @@
 #ifndef __AW882XX_DSP_H__
 #define __AW882XX_DSP_H__
 
-#define AW_MTK_PLATFORM_WITH_DSP
+//#define AW_MTK_PLATFORM_WITH_DSP
 
 /*factor form 12bit(4096) to 1000*/
 #define AW_DSP_RE_TO_SHOW_RE(re)	(((re) * (1000)) >> (12))

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7514f756_69cfceab",
+        "filename": "drivers/cpufreq/amd-pstate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-06-28T15:32:49Z",
+      "side": 1,
+      "message": "Deepak/Harsh,\n\nI\u0027m not sure how these `.rst` files work, but can you pass along that `src/third_party/kernel/v6.1/Documentation/admin-guide/pm/amd-pstate.rst` should be updated as well?\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.1/Documentation/admin-guide/pm/amd-pstate.rst;drc\u003d0fed7210f770946930efe752c7bca4f69cf6c5a7;l\u003d319\n\n```\nActive Mode\n------------\n\n``amd_pstate\u003dactive``\n\nThis is the low-level firmware control mode which is implemented by ``amd_pstate_epp``\ndriver with ``amd_pstate\u003dactive`` passed to the kernel in the command line.\nIn this mode, ``amd_pstate_epp`` driver provides a hint to the hardware if software\nwants to bias toward performance (0x0) or energy efficiency (0xff) to the CPPC firmware.\nthen CPPC power algorithm will calculate the runtime workload and adjust the realtime\ncores frequency according to the power supply and thermal, core voltage and some other\nhardware conditions.\n```",
+      "revId": "89885395c7bf28369241c6402285c3d5b1672887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

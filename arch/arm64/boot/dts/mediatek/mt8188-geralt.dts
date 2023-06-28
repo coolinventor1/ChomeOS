@@ -165,6 +165,12 @@
 			reg = <0 0x50000000 0 0x2900000>;
 			no-map;
 		};
+
+		afe_dma_mem_reserved: snd_dma_mem_region {
+			compatible = "shared-dma-pool";
+			no-map;
+			reg = <0 0x60000000 0 0x1000000>;
+		};
 	};
 
 	usb_p1_vbus: regulator-usb-p1-vbus {
@@ -178,6 +184,7 @@
 };
 
 &afe {
+	memory-region = <&afe_dma_mem_reserved>;
 	mediatek,etdm-out1-cowork-source = <0>; /* in1 */
 	mediatek,etdm-in2-cowork-source = <3>; /* out2 */
 	status = "okay";
@@ -357,7 +364,6 @@
 		nuvoton,short-key-debounce = <2>;
 		nuvoton,jack-insert-debounce = <7>;
 		nuvoton,jack-eject-debounce = <7>;
-		nuvoton,adc-delay-ms = <300>;
 		status = "okay";
 	};
 

@@ -4499,6 +4499,16 @@ struct ec_response_i2c_passthru_protect {
 #define MAX_CEC_MSG_LEN 16
 
 /*
+ * Helper macros for packing/unpacking cec_events.
+ * bits[27:0] : bitmask of events from enum mkbp_cec_event
+ * bits[31:28]: port number
+ */
+#define EC_MKBP_EVENT_CEC_PACK(events, port) \
+		(((events) & GENMASK(27, 0)) | (((port) & 0xf) << 28))
+#define EC_MKBP_EVENT_CEC_GET_EVENTS(event) ((event) & GENMASK(27, 0))
+#define EC_MKBP_EVENT_CEC_GET_PORT(event) (((event) >> 28) & 0xf)
+
+/*
  * Helper macros for packing/unpacking the cmd_port field of
  * ec_params_cec_set/get.
  */

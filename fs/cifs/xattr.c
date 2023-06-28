@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (2aab49 UPSTREAM: PCI: Fix up L1SS capability for Intel Apollo Lake )
 // SPDX-License-Identifier: LGPL-2.1
 /*
  *
@@ -553,3 +554,5 @@ const struct xattr_handler *cifs_xattr_handlers[] = {
 	&cifs_posix_acl_default_xattr_handler,
 	NULL
 };
+=======
+>>>>>>> BRANCH (a1c449 Linux 6.1.36)

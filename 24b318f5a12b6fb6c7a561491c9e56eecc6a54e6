@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0fd8de_4dfc5f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-06-29T20:51:30Z",
+      "side": 1,
+      "message": "Why are there non-driver/net/wireless/iwl7000 changes in patchset 3?",
+      "revId": "24b318f5a12b6fb6c7a561491c9e56eecc6a54e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

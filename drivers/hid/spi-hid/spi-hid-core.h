@@ -54,6 +54,8 @@
 #define SPI_HID_POWER_MODE_OFF			0x03
 #define SPI_HID_POWER_MODE_WAKING_SLEEP		0x04
 
+#define ELAN_DISABLE_RAW_DATA
+
 /* Raw input buffer with data from the bus */
 struct spi_hid_input_buf {
 	u8 header[SPI_HID_INPUT_HEADER_LEN];
@@ -186,6 +188,9 @@ struct spi_hid {
 
 	bool irq_enabled;
 
+#ifdef ELAN_DISABLE_RAW_DATA
+	struct work_struct elan_disable_rawdata_response_work;
+#endif // ELAN_DISABLE_RAW_DATA
 	struct work_struct reset_response_work;
 	struct work_struct create_device_work;
 	struct work_struct refresh_device_work;

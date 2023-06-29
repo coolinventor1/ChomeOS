@@ -47,6 +47,7 @@
 
 #define SPI_HID_MAX_RESET_ATTEMPTS 3
 
+
 static struct hid_ll_driver spi_hid_ll_driver;
 
 static void spi_hid_populate_read_approvals(const struct spihid_conf *conf,
@@ -394,6 +395,70 @@ static int spi_hid_sync_request(struct spi_hid *shid,
 	return 0;
 }
 
+static int spi_hid_request_device_descriptor(struct spi_hid *shid)
+{
+	struct spi_hid_output_report report = {
+		.report_type = SPI_HID_OUTPUT_REPORT_TYPE_DEVICE_DESC_REQUEST,
+		.content_length = 0x0,
+		.content_id = SPI_HID_OUTPUT_REPORT_CONTENT_ID_DESC_REQUEST,
+		.content = NULL,
+	};
+	int ret;
+	mutex_lock(&shid->output_lock);
+	ret = spi_hid_sync_request(shid, &report);
+	mutex_unlock(&shid->output_lock);
+	return ret;
+}
+
+#ifdef ELAN_DISABLE_RAW_DATA
+#define ELAN_SPI_HID_OUTPUT_REPORT_CONTENT_LENGTH_DISABLE_REPORT 32
+#define ELAN_DISABLE_RAW_DATA_CONTENT_ID 0x03
+static int elan_spi_hid_request_disable_raw_data(struct spi_hid *shid)
+{
+	static u8 disable_report_buf[ELAN_SPI_HID_OUTPUT_REPORT_CONTENT_LENGTH_DISABLE_REPORT] = {
+		0x00, 0x04, 0x54, 0xCF, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+	};
+	struct spi_hid_output_report disable_report = {
+		.report_type = SPI_HID_OUTPUT_REPORT_TYPE_HID_OUTPUT_REPORT,
+		.content_length = ELAN_SPI_HID_OUTPUT_REPORT_CONTENT_LENGTH_DISABLE_REPORT,
+		.content_id = ELAN_DISABLE_RAW_DATA_CONTENT_ID,
+		.content = disable_report_buf,
+	};
+	int ret;
+	mutex_lock(&shid->output_lock);
+	ret = spi_hid_sync_request(shid, &disable_report);
+	mutex_unlock(&shid->output_lock);
+	return ret;
+}
+
+static void elan_spi_hid_disable_rawdata_response_work(struct work_struct *work)
+{
+	struct spi_hid *shid =
+		container_of(work, struct spi_hid, reset_response_work);
+	struct device *dev = &shid->spi->dev;
+	int ret;
+
+	mutex_lock(&shid->hid_lock);
+	if (shid->ready) {
+		dev_err(dev, "Spontaneous disable rawdata response!");
+		shid->ready = false;
+	}
+	mutex_unlock(&shid->hid_lock);
+	ret = spi_hid_request_device_descriptor(shid);
+
+	if (ret) {
+		dev_WARN_ONCE(dev, true,
+			"Failed to send device descriptor request.");
+		schedule_work(&shid->error_work);
+	}
+
+}
+
+#endif // ELAN_DISABLE_RAW_DATA
+
 /**
  * Handle the reset response from the FW by sending a request for the device
  * descriptor.
@@ -403,12 +468,6 @@ static void spi_hid_reset_response_work(struct work_struct *work)
 	struct spi_hid *shid =
 		container_of(work, struct spi_hid, reset_response_work);
 	struct device *dev = &shid->spi->dev;
-	struct spi_hid_output_report report = {
-		.report_type = SPI_HID_OUTPUT_REPORT_TYPE_DEVICE_DESC_REQUEST,
-		.content_length = 0x0,
-		.content_id = SPI_HID_OUTPUT_REPORT_CONTENT_ID_DESC_REQUEST,
-		.content = NULL,
-	};
 	int ret;
 
 	trace_spi_hid_reset_response_work(shid);
@@ -430,9 +489,12 @@ static void spi_hid_reset_response_work(struct work_struct *work)
 	if (flush_work(&shid->refresh_device_work))
 		dev_err(dev, "Reset handler waited for refresh_device_work");
 
-	mutex_lock(&shid->output_lock);
-	ret = spi_hid_sync_request(shid, &report);
-	mutex_unlock(&shid->output_lock);
+#ifdef ELAN_DISABLE_RAW_DATA
+	ret = elan_spi_hid_request_disable_raw_data(shid);
+#else
+	ret = spi_hid_request_device_descriptor(shid);
+#endif // ELAN_DISABLE_RAW_DATA
+
 	if (ret) {
 		dev_WARN_ONCE(dev, true,
 			      "Failed to send device descriptor request.");
@@ -609,6 +671,13 @@ static void spi_hid_process_input_report(struct spi_hid *shid,
 
 		break;
 	case SPI_HID_INPUT_REPORT_TYPE_SET_OUTPUT_REPORT_RESP:
+#ifdef ELAN_DISABLE_RAW_DATA
+		if (body.content_id == ELAN_DISABLE_RAW_DATA_CONTENT_ID) {
+			spi_hid_response_handler(shid, &body);
+			schedule_work(&shid->elan_disable_rawdata_response_work);
+			break;
+		}
+#endif // ELAN_DISABLE_RAW_DATA
 		if (shid->desc.no_output_report_ack) {
 			dev_err(dev, "Unexpected output report response.");
 			break;
@@ -1296,6 +1365,9 @@ int spi_hid_core_probe(struct spi_device *spi, struct spihid_ops *ops,
 	INIT_WORK(&shid->create_device_work, spi_hid_create_device_work);
 	INIT_WORK(&shid->refresh_device_work, spi_hid_refresh_device_work);
 	INIT_WORK(&shid->error_work, spi_hid_error_work);
+#ifdef ELAN_DISABLE_RAW_DATA
+	INIT_WORK(&shid->elan_disable_rawdata_response_work, elan_spi_hid_disable_rawdata_response_work);
+#endif // ELAN_DISABLE_RAW_DATA
 
 	/*
 	 * At the end of probe we initialize the device:

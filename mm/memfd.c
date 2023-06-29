@@ -274,15 +274,17 @@ long memfd_fcntl(struct file *file, unsigned int cmd, unsigned long arg)
 
 static int sysctl_memfd_noexec(void)
 {
-	int sysctl = MEMFD_NOEXEC_SCOPE_EXEC;
 #ifdef CONFIG_SYSCTL
+	int sysctl = MEMFD_NOEXEC_SCOPE_EXEC;
 	struct pid_namespace *ns;
 
 	ns = task_active_pid_ns(current);
 	if (ns)
 		sysctl = ns->memfd_noexec_scope;
-#endif
 	return sysctl;
+#else
+	return 0;
+#endif
 }
 
 SYSCALL_DEFINE2(memfd_create,
@@ -312,22 +314,25 @@ SYSCALL_DEFINE2(memfd_create,
 		return -EINVAL;
 
 	if (!(flags & (MFD_EXEC | MFD_NOEXEC_SEAL))) {
+#ifdef CONFIG_SYSCTL
 		if (sysctl == MEMFD_NOEXEC_SCOPE_NOEXEC_SEAL)
 			flags |= MFD_NOEXEC_SEAL;
 		else
 			flags |= MFD_EXEC;
-
+#endif
 		pr_warn_once(
 			"memfd_create() without MFD_EXEC nor MFD_NOEXEC_SEAL, pid=%d '%s'\n",
 			task_pid_nr(current), get_task_comm(comm, current));
 	}
 
+#ifdef CONFIG_SYSCTL
 	if (flags & MFD_EXEC && sysctl >= MEMFD_NOEXEC_SCOPE_NOEXEC_ENFORCED) {
 		pr_warn_once(
 			"memfd_create(): MFD_NOEXEC_SEAL is enforced, pid=%d '%s'\n",
 			task_pid_nr(current), get_task_comm(comm, current));
 		return -EACCES;
 	}
+#endif
 
 	/* length includes terminating zero */
 	len = strnlen_user(uname, MFD_NAME_MAX_LEN + 1);

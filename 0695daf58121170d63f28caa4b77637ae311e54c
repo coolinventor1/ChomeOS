@@ -16,6 +16,23 @@
       "message": "rebase ToT onto d0cdd8a38e Revert \"CHROMIUM: HACK: arm64: dts: qcom: sc7180-trogdor: Enable overlays for the rest of the strongbads\"",
       "revId": "0695daf58121170d63f28caa4b77637ae311e54c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b904dd5d_8276b3b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 112
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-29T03:23:45Z",
+      "side": 1,
+      "message": "Add CL:4625829 for 4K DP issue",
+      "revId": "0695daf58121170d63f28caa4b77637ae311e54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

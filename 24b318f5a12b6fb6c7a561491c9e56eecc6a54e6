@@ -16,6 +16,24 @@
       "message": "Why are there non-driver/net/wireless/iwl7000 changes in patchset 3?",
       "revId": "24b318f5a12b6fb6c7a561491c9e56eecc6a54e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3833932b_2d86ac35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-06-29T21:44:32Z",
+      "side": 1,
+      "message": "Did you repo sync and then pulled again ... if did not do a repo sync then this can cause to pull lots of unwanted changes.",
+      "parentUuid": "2b0fd8de_4dfc5f4c",
+      "revId": "24b318f5a12b6fb6c7a561491c9e56eecc6a54e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3911c4_4b7c4ae9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-06-30T08:35:14Z",
+      "side": 1,
+      "message": "OK. Rebase this change on the top of c/4217951.",
+      "parentUuid": "0705a2bf_7dbe5611",
+      "revId": "1d0b2ade9dc9c739c972963f93879794e537c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "413cf6ab_b7da45d4",
@@ -66,6 +84,30 @@
       "writtenOn": "2023-06-30T06:36:17Z",
       "side": 1,
       "message": "Please set this to true only after `HCI_QUIRK_USE_MSFT_EXT_ADDRESS_FILTER` is set for 8822C. Likewise for the 8822C entry below.",
+      "range": {
+        "startLine": 180,
+        "startChar": 3,
+        "endLine": 180,
+        "endChar": 23
+      },
+      "revId": "1d0b2ade9dc9c739c972963f93879794e537c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5030ba77_61a63826",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-06-30T08:35:14Z",
+      "side": 1,
+      "message": "Thanks Archie for the reminder.",
+      "parentUuid": "413cf6ab_b7da45d4",
       "range": {
         "startLine": 180,
         "startChar": 3,

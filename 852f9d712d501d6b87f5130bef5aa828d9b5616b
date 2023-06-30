@@ -16,6 +16,24 @@
       "message": "Hi @timvp@google.com, which branches need this? Only v6.1?",
       "revId": "852f9d712d501d6b87f5130bef5aa828d9b5616b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f71cef4_828bc00b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-06-30T15:14:21Z",
+      "side": 1,
+      "message": "\u003e which branches need this? Only v6.1?\n\nYes, only v6.1.\n\nWe don\u0027t need this in v5.15 (this CL).",
+      "parentUuid": "7f2a22e3_987e18a4",
+      "revId": "852f9d712d501d6b87f5130bef5aa828d9b5616b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

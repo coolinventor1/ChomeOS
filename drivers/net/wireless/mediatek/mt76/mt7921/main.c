@@ -1453,13 +1453,19 @@ static int mt7921_set_sar_specs(struct ieee80211_hw *hw,
 				const struct cfg80211_sar_specs *sar)
 {
 	struct mt7921_dev *dev = mt7921_hw_dev(hw);
-	int err;
+	int err, i;
 
 	mt7921_mutex_acquire(dev);
 	err = mt7921_mcu_set_clc(dev, dev->mt76.alpha2,
 				 dev->country_ie_env);
 	if (err < 0)
 		goto out;
+
+	for (i = 0; i < sar->num_sub_specs; i++) {
+		s32 power = sar->sub_specs[i].power;
+		u32 freq = sar->sub_specs[i].freq_range_index;
+		pr_info("%s: freq %d sar power: %d\n", __func__, freq, power);
+	}
 
 	err = mt7921_set_tx_sar_pwr(hw, sar);
 out:

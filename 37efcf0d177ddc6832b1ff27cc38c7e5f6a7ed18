@@ -16,6 +16,46 @@
       "message": "Do we need to cherry-pick this to other kernels, possibly 4.19 and above?",
       "revId": "37efcf0d177ddc6832b1ff27cc38c7e5f6a7ed18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb3fb36_7a0bf4fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-06-30T06:41:35Z",
+      "side": 1,
+      "message": "Backport LGTM",
+      "revId": "37efcf0d177ddc6832b1ff27cc38c7e5f6a7ed18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85f1d9b1_83d8d16b",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-06-30T06:41:35Z",
+      "side": 1,
+      "message": "Could you use IS_ERR_OR_NULL to match upstream version?",
+      "range": {
+        "startLine": 573,
+        "startChar": 5,
+        "endLine": 573,
+        "endChar": 11
+      },
+      "revId": "37efcf0d177ddc6832b1ff27cc38c7e5f6a7ed18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

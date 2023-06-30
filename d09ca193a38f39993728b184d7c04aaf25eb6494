@@ -16,6 +16,23 @@
       "message": "Verify +1 from validation side on MTL",
       "revId": "d09ca193a38f39993728b184d7c04aaf25eb6494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbffbb3b_d464a05a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516448
+      },
+      "writtenOn": "2023-06-30T21:51:41Z",
+      "side": 1,
+      "message": "verified that this patch-set is resolving the issue specified in b:287305592",
+      "revId": "d09ca193a38f39993728b184d7c04aaf25eb6494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

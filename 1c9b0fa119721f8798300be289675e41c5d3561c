@@ -16,6 +16,24 @@
       "message": "Will this be cherry-picked to other kernels as well? I see that this is for 5.4 only.",
       "revId": "1c9b0fa119721f8798300be289675e41c5d3561c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "039ed689_7df78128",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533808
+      },
+      "writtenOn": "2023-06-30T17:09:19Z",
+      "side": 1,
+      "message": "Yes. I tested this only in 5.4 for now. Will test in others and will send the CLs",
+      "parentUuid": "fe3dc4a8_fa87543a",
+      "revId": "1c9b0fa119721f8798300be289675e41c5d3561c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

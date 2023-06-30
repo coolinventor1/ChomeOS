@@ -16,6 +16,47 @@
       "message": "Do we need to cherry-pick this to other kernels, possibly 4.19 and above?",
       "revId": "1d0b2ade9dc9c739c972963f93879794e537c691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0705a2bf_7dbe5611",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-06-30T06:36:17Z",
+      "side": 1,
+      "message": "Maybe above v5.10 (i.e. v5.15 and v6.1) because the older kernels doesn\u0027t run RTL8852. Probably this is not something we want to have on RTL8822 because the FW doesnt support it yet?\n\nHi Hilda, could you rebase this change on top of the change in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4217951? \nThat way they are submitted together by the system.",
+      "parentUuid": "10e1734c_6994385d",
+      "revId": "1d0b2ade9dc9c739c972963f93879794e537c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413cf6ab_b7da45d4",
+        "filename": "drivers/bluetooth/btrtl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-06-30T06:36:17Z",
+      "side": 1,
+      "message": "Please set this to true only after `HCI_QUIRK_USE_MSFT_EXT_ADDRESS_FILTER` is set for 8822C. Likewise for the 8822C entry below.",
+      "range": {
+        "startLine": 180,
+        "startChar": 3,
+        "endLine": 180,
+        "endChar": 23
+      },
+      "revId": "1d0b2ade9dc9c739c972963f93879794e537c691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -145,6 +145,12 @@ struct mtk_format_info {
 	u8 bit_r_den;
 };
 
+int mtk_cam_fmt_get_raw_feature(struct v4l2_pix_format_mplane *fmt_mp);
+void mtk_cam_fmt_set_raw_feature(struct v4l2_pix_format_mplane *fmt_mp, int raw_feature);
+int mtk_cam_fmt_get_request(struct v4l2_pix_format_mplane *fmt_mp);
+void mtk_cam_fmt_set_request(struct v4l2_pix_format_mplane *fmt_mp, int request_fd);
+int mtk_cam_selection_get_request(struct v4l2_selection *crop);
+void mtk_cam_selection_set_request(struct v4l2_selection *crop, s32 request_fd);
 int mtk_cam_video_register(struct mtk_cam_video_device *video,
 			   struct v4l2_device *v4l2_dev);
 void mtk_cam_video_unregister(struct mtk_cam_video_device *video);
@@ -202,6 +208,8 @@ int mtk_cam_vidioc_g_meta_fmt(struct file *file, void *fh,
 unsigned int mtk_cam_get_sensor_pixel_id(unsigned int fmt);
 
 unsigned int mtk_cam_get_sensor_fmt(unsigned int fmt);
+
+int mtk_cam_get_fmt_size_factor(unsigned int ipi_fmt);
 
 unsigned int mtk_cam_get_pixel_bits(unsigned int pix_fmt);
 

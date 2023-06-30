@@ -576,12 +576,20 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	struct mtkcam_ipi_meta_input *meta_in;
 	struct mtkcam_ipi_meta_output *meta_out;
 	struct mtk_camsv_frame_params *sv_frame_params;
+	struct mtk_raw_pipeline *raw_pipline;
 
 	dma_port = node->desc.dma_port;
 	pipe_id = node->uid.pipe_id;
 	req_stream_data = mtk_cam_req_get_s_data(req, pipe_id, 0);
 	frame_param = &req_stream_data->frame_params;
 	sv_frame_params = &req_stream_data->sv_frame_params;
+	raw_pipline = mtk_cam_dev_get_raw_pipeline(cam, pipe_id);
+	if (raw_pipline) {
+		mtk_cam_req_save_link_change(raw_pipline, req,
+					     req_stream_data);
+		mtk_cam_req_save_raw_vfmts(raw_pipline, req,
+					   req_stream_data);
+	}
 	mtk_cam_s_data_set_vbuf(req_stream_data, buf, node->desc.id);
 
 	/* update buffer internal address */
@@ -1006,7 +1014,7 @@ unsigned int mtk_cam_get_img_fmt(unsigned int fourcc)
 	}
 }
 
-static int mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
+int mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 			u32 pixelformat, u32 width, u32 height)
 {
 	struct v4l2_plane_pix_format *plane;
@@ -1330,7 +1338,7 @@ int mtk_cam_video_register(struct mtk_cam_video_device *video,
 	q->supports_requests = true;
 	q->lock = &video->q_lock;
 	q->ops = &mtk_cam_vb2_ops;
-	q->mem_ops = &vb2_dma_contig_memops;
+	q->mem_ops = &mtk_cam_dma_contig_memops;
 	q->drv_priv = cam;
 	q->buf_struct_size = sizeof(struct mtk_cam_buffer);
 
@@ -1451,6 +1459,243 @@ int mtk_cam_vidioc_enum_framesizes(struct file *filp, void *priv,
 	return 0;
 }
 
+static void fill_ext_fmtdesc(struct v4l2_fmtdesc *fmt)
+{
+	const char *descr = NULL;
+	const unsigned int sz = sizeof(fmt->description);
+
+	switch (fmt->pixelformat) {
+	case V4L2_PIX_FMT_YUYV10:
+		descr = "YUYV 4:2:2 10 bits";
+		break;
+	case V4L2_PIX_FMT_YVYU10:
+		descr = "YVYU 4:2:2 10 bits";
+		break;
+	case V4L2_PIX_FMT_UYVY10:
+		descr = "UYVY 4:2:2 10 bits";
+		break;
+	case V4L2_PIX_FMT_VYUY10:
+		descr = "VYUY 4:2:2 10 bits";
+		break;
+	case V4L2_PIX_FMT_NV12_10:
+		descr = "Y/CbCr 4:2:0 10 bits";
+		break;
+	case V4L2_PIX_FMT_NV21_10:
+		descr = "Y/CrCb 4:2:0 10 bits";
+		break;
+	case V4L2_PIX_FMT_NV16_10:
+		descr = "Y/CbCr 4:2:2 10 bits";
+		break;
+	case V4L2_PIX_FMT_NV61_10:
+		descr = "Y/CrCb 4:2:2 10 bits";
+		break;
+	case V4L2_PIX_FMT_NV12_12:
+		descr = "Y/CbCr 4:2:0 12 bits";
+		break;
+	case V4L2_PIX_FMT_NV21_12:
+		descr = "Y/CrCb 4:2:0 12 bits";
+		break;
+	case V4L2_PIX_FMT_NV16_12:
+		descr = "Y/CbCr 4:2:2 12 bits";
+		break;
+	case V4L2_PIX_FMT_NV61_12:
+		descr = "Y/CrCb 4:2:2 12 bits";
+		break;
+	case V4L2_PIX_FMT_MTISP_SBGGR10:
+		descr = "10-bit Bayer BGGR MTISP Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGBRG10:
+		descr = "10-bit Bayer GBRG MTISP Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGRBG10:
+		descr = "10-bit Bayer GRBG MTISP Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SRGGB10:
+		descr = "10-bit Bayer RGGB MTISP Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SBGGR12:
+		descr = "12-bit Bayer BGGR MTISP Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGBRG12:
+		descr = "12-bit Bayer GBRG MTISP Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGRBG12:
+		descr = "12-bit Bayer GRBG MTISP Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SRGGB12:
+		descr = "12-bit Bayer RGGB MTISP Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SBGGR14:
+		descr = "14-bit Bayer BGGR MTISP Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGBRG14:
+		descr = "14-bit Bayer GBRG MTISP Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGRBG14:
+		descr = "14-bit Bayer GRBG MTISP Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SRGGB14:
+		descr = "14-bit Bayer RGGB MTISP Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SBGGR8F:
+		descr = "8-bit Enhanced BGGR Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGBRG8F:
+		descr = "8-bit Enhanced GBRG Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGRBG8F:
+		descr = "8-bit Enhanced GRBG Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SRGGB8F:
+		descr = "8-bit Enhanced RGGB Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SBGGR10F:
+		descr = "10-bit Enhanced BGGR Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGBRG10F:
+		descr = "10-bit Enhanced GBRG Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGRBG10F:
+		descr = "10-bit Enhanced GRBG Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SRGGB10F:
+		descr = "10-bit Enhanced RGGB Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SBGGR12F:
+		descr = "12-bit Enhanced BGGR Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGBRG12F:
+		descr = "12-bit Enhanced GBRG Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGRBG12F:
+		descr = "12-bit Enhanced GRBG Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SRGGB12F:
+		descr = "12-bit Enhanced RGGB Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SBGGR14F:
+		descr = "14-bit Enhanced BGGR Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGBRG14F:
+		descr = "14-bit Enhanced GBRG Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGRBG14F:
+		descr = "14-bit Enhanced GRBG Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SRGGB14F:
+		descr = "14-bit Enhanced RGGB Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV12_10P:
+		descr = "Y/CbCr 4:2:0 10 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV21_10P:
+		descr = "Y/CrCb 4:2:0 10 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV16_10P:
+		descr = "Y/CbCr 4:2:2 10 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV61_10P:
+		descr = "Y/CrCb 4:2:2 10 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_YUYV10P:
+		descr = "YUYV 4:2:2 10 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_YVYU10P:
+		descr = "YVYU 4:2:2 10 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_UYVY10P:
+		descr = "UYVY 4:2:2 10 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_VYUY10P:
+		descr = "VYUY 4:2:2 10 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV12_12P:
+		descr = "Y/CbCr 4:2:0 12 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV21_12P:
+		descr = "Y/CrCb 4:2:0 12 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV16_12P:
+		descr = "Y/CbCr 4:2:2 12 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV61_12P:
+		descr = "Y/CrCb 4:2:2 12 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_YUYV12P:
+		descr = "YUYV 4:2:2 12 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_YVYU12P:
+		descr = "YVYU 4:2:2 12 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_UYVY12P:
+		descr = "UYVY 4:2:2 12 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_VYUY12P:
+		descr = "VYUY 4:2:2 12 bits packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV12_UFBC:
+		descr = "YCbCr 420 8 bits compress";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV21_UFBC:
+		descr = "YCrCb 420 8 bits compress";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV12_10_UFBC:
+		descr = "YCbCr 420 10 bits compress";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV21_10_UFBC:
+		descr = "YCrCb 420 10 bits compress";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV12_12_UFBC:
+		descr = "YCbCr 420 12 bits compress";
+		break;
+	case V4L2_PIX_FMT_MTISP_NV21_12_UFBC:
+		descr = "YCrCb 420 12 bits compress";
+		break;
+	case V4L2_PIX_FMT_MTISP_BAYER8_UFBC:
+		descr = "RAW 8 bits compress";
+		break;
+	case V4L2_PIX_FMT_MTISP_BAYER10_UFBC:
+		descr = "RAW 10 bits compress";
+		break;
+	case V4L2_PIX_FMT_MTISP_BAYER12_UFBC:
+		descr = "RAW 12 bits compress";
+		break;
+	case V4L2_PIX_FMT_MTISP_BAYER14_UFBC:
+		descr = "RAW 14 bits compress";
+		break;
+	case V4L2_META_FMT_MTISP_3A:
+		descr = "AE/AWB Histogram";
+		break;
+	case V4L2_META_FMT_MTISP_AF:
+		descr = "AF Histogram";
+		break;
+	case V4L2_META_FMT_MTISP_LCS:
+		descr = "Local Contrast Enhancement Stat";
+		break;
+	case V4L2_META_FMT_MTISP_LMV:
+		descr = "Local Motion Vector Histogram";
+		break;
+	case V4L2_META_FMT_MTISP_PARAMS:
+		descr = "MTK ISP Tuning Metadata";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGRB8F:
+		descr = "8-bit 3 plane GRB Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGRB10F:
+		descr = "10-bit 3 plane GRB Packed";
+		break;
+	case V4L2_PIX_FMT_MTISP_SGRB12F:
+		descr = "12-bit 3 plane GRB Packed";
+		break;
+	default:
+		descr = "unknown mtk ext fmt";
+		break;
+	}
+
+	if (descr)
+		WARN_ON(strscpy(fmt->description, descr, sz) < 0);
+}
+
 int mtk_cam_vidioc_enum_fmt(struct file *file, void *fh,
 			    struct v4l2_fmtdesc *f)
 {
@@ -1462,6 +1707,8 @@ int mtk_cam_vidioc_enum_fmt(struct file *file, void *fh,
 	/* f->description is filled in v4l_fill_fmtdesc function */
 	f->pixelformat = node->desc.fmts[f->index].vfmt.fmt.pix_mp.pixelformat;
 	f->flags = 0;
+	fill_ext_fmtdesc(f);
+
 	return 0;
 }
 
@@ -1475,22 +1722,27 @@ int mtk_cam_vidioc_g_fmt(struct file *file, void *fh,
 	return 0;
 }
 
+int mtk_cam_collect_vfmt(struct mtk_raw_pipeline *pipe,
+			 struct mtk_cam_video_device *node,
+			 struct v4l2_format *f)
+{
+	pipe->req_vfmt_update |= (1 << node->desc.id);
+	node->pending_fmt = *f;
+
+	return 0;
+}
+
 int mtk_cam_vidioc_s_fmt(struct file *file, void *fh,
 			 struct v4l2_format *f)
 {
 	struct mtk_cam_device *cam = video_drvdata(file);
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
-	struct mtk_cam_request *cam_req;
-	struct media_request *req;
-	struct v4l2_format *vfmt;
-	struct mtk_cam_request_stream_data *stream_data;
-	s32 fd;
-	struct mtk_raw_pipeline *raw_pipeline;
+	struct mtk_raw_pipeline *raw_pipeline = NULL;
 	int raw_feature = 0;
+	raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
 
 	if (!vb2_is_busy(node->vdev.queue)) {
 		/* Get the valid format */
-		raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
 		if (raw_pipeline)
 			raw_feature = raw_pipeline->user_res.raw_res.feature;
 
@@ -1501,30 +1753,14 @@ int mtk_cam_vidioc_s_fmt(struct file *file, void *fh,
 		return 0;
 	}
 
-	fd = f->fmt.pix_mp.request_fd;
-	if (fd < 0)
-		return -EINVAL;
+	if (raw_pipeline)
+		mtk_cam_collect_vfmt(raw_pipeline, node, f);
+		/* TODO: collect mraw and camsv's request-based s_fzmt */
 
-	req = media_request_get_by_fd(&cam->media_dev, fd);
-	if (IS_ERR(req)) {
-		dev_info(cam->dev,
-			"%s:pipe(%d):%s:invalid request_fd:%d\n",
-			__func__, node->uid.pipe_id, node->desc.name, fd);
-
-		return -EINVAL;
-	}
-
-	cam_req = to_mtk_cam_req(req);
 	dev_dbg(cam->dev,
-		"%s:%s:pipe(%d):%s:pending s_fmt: pixelfmt(0x%x), w(%d), h(%d)\n",
-		__func__, cam_req->req.debug_str, node->uid.pipe_id, node->desc.name,
+		"%s:pipe(%d):%s:pending s_fmt: pixelfmt(0x%x), w(%d), h(%d)\n",
+		__func__, node->uid.pipe_id, node->desc.name,
 		f->fmt.pix_mp.pixelformat,  f->fmt.pix_mp.width, f->fmt.pix_mp.height);
-
-	stream_data = mtk_cam_req_get_s_data_no_chk(cam_req, node->uid.pipe_id, 0);
-	stream_data->vdev_fmt_update |= (1 << node->desc.id);
-	vfmt = mtk_cam_s_data_get_vfmt(stream_data, node->desc.id);
-	*vfmt = *f;
-	media_request_put(req);
 
 	return 0;
 }
@@ -1534,7 +1770,7 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	struct mtk_cam_device *cam = video_get_drvdata(&node->vdev);
 	const struct v4l2_format *dev_fmt;
 	struct v4l2_format try_fmt;
-	s32 request_fd, i;
+	s32 i;
 	u32 bytesperline, sizeimage;
 	u32 is_hdr = 0, is_hdr_m2m = 0;
 
@@ -1542,7 +1778,6 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 			"%s:pipe(%d):%s:feature(0x%x)\n",
 			__func__, node->uid.pipe_id, node->desc.name, raw_feature);
 
-	request_fd = f->fmt.pix_mp.request_fd;
 	memset(&try_fmt, 0, sizeof(try_fmt));
 	try_fmt.type = f->type;
 
@@ -1565,8 +1800,8 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	try_fmt.fmt.pix_mp.width = ALIGN(try_fmt.fmt.pix_mp.width, IMG_PIX_ALIGN);
 	try_fmt.fmt.pix_mp.num_planes = 1;
 
-	if (mtk_cam_feature_is_stagger(raw_feature)) {
-		if (mtk_cam_feature_is_stagger_m2m(raw_feature))
+	if (raw_feature & MTK_CAM_FEATURE_HDR_MASK) {
+		if (raw_feature & MTK_CAM_FEATURE_OFFLINE_M2M_MASK)
 			is_hdr_m2m = 1;
 		else
 			is_hdr = 1;
@@ -1607,7 +1842,7 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	/* subsample */
 	if (node->desc.id >= MTK_RAW_MAIN_STREAM_OUT &&
 		node->desc.id < MTK_RAW_RZH1N2TO_1_OUT &&
-		(mtk_cam_feature_is_subsample(raw_feature))) {
+		(raw_feature & MTK_CAM_FEATURE_SUBSAMPLE_MASK)) {
 		switch (raw_feature) {
 		case HIGHFPS_2_SUBSAMPLE:
 			try_fmt.fmt.pix_mp.num_planes = 2;
@@ -1650,7 +1885,6 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	try_fmt.fmt.pix_mp.xfer_func = V4L2_XFER_FUNC_SRGB;
 
 	*f = try_fmt;
-	f->fmt.pix_mp.request_fd = request_fd;
 
 	return 0;
 }
@@ -1658,15 +1892,11 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 int mtk_cam_vidioc_try_fmt(struct file *file, void *fh,
 			   struct v4l2_format *f)
 {
-	struct mtk_cam_device *cam = video_drvdata(file);
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
-	struct mtk_raw_pipeline *raw_pipeline;
 	int raw_feature = 0;
 
-	raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
-
-	if (is_raw_subdev(node->uid.pipe_id) && raw_pipeline)
-		raw_feature = raw_pipeline->user_res.raw_res.feature;
+	if (is_raw_subdev(node->uid.pipe_id))
+		raw_feature = mtk_cam_fmt_get_raw_feature(&f->fmt.pix_mp);
 
 	mtk_cam_video_set_fmt(node, f, raw_feature);
 
@@ -1756,4 +1986,54 @@ int mtk_cam_vidioc_s_selection(struct file *file, void *fh,
 		mtk_cam_collect_vsel(raw_pipeline, node, s);
 
 	return 0;
+}
+
+void mtk_cam_fmt_set_raw_feature(struct v4l2_pix_format_mplane *fmt_mp, int raw_feature)
+{
+	u8 *reserved = fmt_mp->reserved;
+
+	fmt_mp->flags = raw_feature & 0x000000FF;
+	reserved[4] = (raw_feature & 0x0000FF00) >> 8;
+	reserved[5] = (raw_feature & 0x00FF0000) >> 16;
+	reserved[6] = (raw_feature & 0xFF000000) >> 24;
+}
+
+int mtk_cam_fmt_get_raw_feature(struct v4l2_pix_format_mplane *fmt_mp)
+{
+	int raw_feature = fmt_mp->flags;
+
+	/**
+	 * Current 8 bits flag is not enough so we also use the reserved[4-6] to
+	 * save the feature flags.
+	 */
+	raw_feature |= ((unsigned int)fmt_mp->reserved[4]) << 8 & 0x0000FF00;
+	raw_feature |= ((unsigned int)fmt_mp->reserved[5]) << 16 & 0x00FF0000;
+	raw_feature |= ((unsigned int)fmt_mp->reserved[6]) << 24 & 0xFF000000;
+
+	return raw_feature;
+}
+
+int mtk_cam_fmt_get_request(struct v4l2_pix_format_mplane *fmt_mp)
+{
+	int field;
+	int reserved_fields = 4;
+	s32 request_fd = 0;
+
+	for (field = 0; field < reserved_fields; field++) {
+		request_fd +=
+			fmt_mp->reserved[field] << BITS_PER_BYTE * field;
+		fmt_mp->reserved[field] = 0;
+	}
+
+	return request_fd;
+}
+
+void mtk_cam_fmt_set_request(struct v4l2_pix_format_mplane *fmt_mp, int request_fd)
+{
+	u8 *reserved = fmt_mp->reserved;
+
+	reserved[0] = request_fd & 0x000000FF;
+	reserved[1] = (request_fd & 0x0000FF00) >> 8;
+	reserved[2] = (request_fd & 0x00FF0000) >> 16;
+	reserved[3] = (request_fd & 0xFF000000) >> 24;
 }

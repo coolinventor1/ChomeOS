@@ -658,6 +658,8 @@ static int mtk_raw_set_res_ctrl(struct device *dev, struct v4l2_ctrl *ctrl,
 		res_cfg->hblank = ctrl->val;
 		break;
 	case V4L2_CID_VBLANK:
+		dev_err(dev, "%s:pipe(%d):(name:%s, val:%d) ++++++++++++++++++++++\n", __func__,
+			pipe_id, ctrl->name, ctrl->val);
 		res_cfg->vblank = ctrl->val;
 		break;
 	case V4L2_CID_MTK_CAM_PIXEL_RATE:
@@ -1643,15 +1645,14 @@ int mtk_cam_get_subsample_ratio(int raw_feature)
 
 void stagger_enable(struct mtk_raw_device *dev)
 {
-	u32 val;
+	u32 val	= readl_relaxed(dev->base + REG_CQ_EN);
 
-	val = readl_relaxed(dev->base + REG_CQ_EN);
 	writel_relaxed(val | SCQ_STAGGER_MODE, dev->base + REG_CQ_EN);
 	wmb(); /* TBC */
 	dev->stagger_en = 1;
-	dev_dbg(dev->dev, "%s - CQ_EN:0x%x->0x%x, TG_PATH_CFG:0x%x, TG_DCIF:0x%x, TG_SEN:0x%x\n",
-		__func__, val,
-		readl_relaxed(dev->base + REG_CQ_EN),
+	dev_dbg(dev->dev,
+		"%s - CQ_EN:0x%x->0x%x, TG_PATH_CFG:0x%x, TG_DCIF:0x%x, TG_SEN:0x%x\n",
+		__func__, val, readl_relaxed(dev->base + REG_CQ_EN),
 		readl_relaxed(dev->base + REG_TG_PATH_CFG),
 		readl_relaxed(dev->base + REG_TG_DCIF_CTL),
 		readl_relaxed(dev->base + REG_TG_SEN_MODE));
@@ -1664,10 +1665,9 @@ void stagger_disable(struct mtk_raw_device *dev)
 	writel_relaxed(val & (~SCQ_STAGGER_MODE), dev->base + REG_CQ_EN);
 	wmb(); /* TBC */
 	dev->stagger_en = 0;
-	dev_dbg(dev->dev, "%s - CQ_EN:0x%x->0x%x, TG_PATH_CFG:0x%x, TG_DCIF:0x%x, TG_SEN:0x%x\n",
-		__func__,
-			val,
-		readl_relaxed(dev->base + REG_CQ_EN),
+	dev_dbg(dev->dev,
+		"%s - CQ_EN:0x%x->0x%x, TG_PATH_CFG:0x%x, TG_DCIF:0x%x, TG_SEN:0x%x\n",
+		__func__, val, readl_relaxed(dev->base + REG_CQ_EN),
 		readl_relaxed(dev->base + REG_TG_PATH_CFG),
 		readl_relaxed(dev->base + REG_TG_DCIF_CTL),
 		readl_relaxed(dev->base + REG_TG_SEN_MODE));
@@ -1697,9 +1697,8 @@ void subsample_enable(struct mtk_raw_device *dev)
 		dev->base_inner + REG_CTL_SW_PASS1_DONE);
 	wmb(); /* TBC */
 	dev_dbg(dev->dev, "%s - REG_CQ_EN:0x%x ,REG_CTL_SW_PASS1_DONE:0x%8x\n",
-			__func__,
-			readl_relaxed(dev->base + REG_CQ_EN),
-			readl_relaxed(dev->base + REG_CTL_SW_PASS1_DONE));
+		__func__, readl_relaxed(dev->base + REG_CQ_EN),
+		readl_relaxed(dev->base + REG_CTL_SW_PASS1_DONE));
 }
 
 void initialize(struct mtk_raw_device *dev, int is_sub)
@@ -1743,9 +1742,8 @@ void initialize(struct mtk_raw_device *dev, int is_sub)
 		       dev->base + REG_FLKO_R1_BASE + DMA_OFFSET_ERR_STAT);
 
 	dev_dbg(dev->dev, "%s - REG_CQ_EN:0x%x ,REG_CQ_THR0_CTL:0x%8x\n",
-		__func__,
-			readl_relaxed(dev->base + REG_CQ_EN),
-			readl_relaxed(dev->base + REG_CQ_THR0_CTL));
+		__func__, readl_relaxed(dev->base + REG_CQ_EN),
+		readl_relaxed(dev->base + REG_CQ_THR0_CTL));
 
 }
 
@@ -1760,8 +1758,7 @@ static void immediate_stream_off_log(struct mtk_raw_device *dev, char *reg_name,
 	read_val_2 = readl_relaxed(base + offset);
 	dev_dbg(dev->dev,
 		"%s:%s: before: r(0x%x), w(0x%x), after:inner(0x%x),outer(0x%x)\n",
-		__func__, reg_name, cur_val, cfg_val,
-		read_val, read_val_2);
+		__func__, reg_name, cur_val, cfg_val, read_val, read_val_2);
 }
 
 void immediate_stream_off(struct mtk_raw_device *dev)
@@ -3214,7 +3211,7 @@ bool mtk_raw_fmt_get_res(struct v4l2_subdev *sd,
 	void *user_ptr;
 	u64 addr;
 
-	addr = ((u64)fmt->reserved[0] << 32) | fmt->reserved[1];
+	addr = ((u64)fmt->reserved[1] << 32) | fmt->reserved[2];
 	user_ptr = (void *)addr;
 	if (!user_ptr) {
 		dev_info(sd->v4l2_dev->dev, "%s: mtk_cam_resource is null\n",
@@ -3327,6 +3324,21 @@ mtk_raw_get_sink_pad_framefmt(struct v4l2_subdev *sd,
 	return sink_fmt;
 }
 
+int mtk_cam_collect_psel(struct mtk_raw_pipeline *pipe,
+			 struct v4l2_subdev_selection *sel)
+{
+	pipe->req_psel_update |= 1 << sel->pad;
+	pipe->req_psel[sel->pad] = *sel;
+
+	dev_info(pipe->subdev.v4l2_dev->dev,
+		 "%s:%s:pad(%d), pending s_selection, l/t/w/h=(%d,%d,%d,%d)\n",
+		 __func__, pipe->subdev.name, sel->pad,
+		 sel->r.left, sel->r.top,
+		 sel->r.width, sel->r.height);
+
+	return 0;
+}
+
 static int mtk_raw_set_pad_selection(struct v4l2_subdev *sd,
 				struct v4l2_subdev_state *sd_state,
 				struct v4l2_subdev_selection *sel)
@@ -3343,6 +3355,12 @@ static int mtk_raw_set_pad_selection(struct v4l2_subdev *sd,
 
 	pipe = container_of(sd, struct mtk_raw_pipeline, subdev);
 
+	/* if the pipeline is streaming, pending the change */
+	if (sel->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
+	    !media_entity_is_streaming(&sd->entity)) {
+		mtk_cam_collect_psel(pipe, sel);
+		return 0;
+	}
 	/*
 	 * Find the sink pad fmt, there must be one eanbled sink pad at least
 	 */
@@ -3710,16 +3728,35 @@ int mtk_raw_call_pending_set_fmt(struct v4l2_subdev *sd,
 	return mtk_raw_call_set_fmt(sd, NULL, fmt, true);
 }
 
+static int mtk_cam_collect_pfmt(struct mtk_raw_pipeline *pipe,
+				struct v4l2_subdev_format *fmt)
+{
+	int pad = fmt->pad;
+
+	if (pad < 0) {
+		dev_dbg(pipe->subdev.v4l2_dev->dev,
+			"error: %s: invalid parameter(pad)\n",
+			__func__);
+		return -EINVAL;
+	}
+	pipe->req_pfmt_update |= 1 << pad;
+	pipe->req_pad_fmt[pad] = *fmt;
+
+	dev_dbg(pipe->subdev.v4l2_dev->dev,
+		"%s:%s:pad(%d), pending s_fmt, w/h/code=%d/%d/0x%x\n",
+		__func__, pipe->subdev.name,
+		pad, fmt->format.width, fmt->format.height,
+		fmt->format.code);
+
+	return 0;
+}
+
 static int mtk_raw_set_fmt(struct v4l2_subdev *sd,
 				struct v4l2_subdev_state *sd_state,
 				struct v4l2_subdev_format *fmt)
 {
-	struct media_request *req;
-	struct mtk_cam_request *cam_req;
-	struct mtk_cam_request_stream_data *stream_data;
 	struct mtk_raw_pipeline *pipe =
 		container_of(sd, struct mtk_raw_pipeline, subdev);
-	struct mtk_cam_device *cam = dev_get_drvdata(pipe->raw->cam_dev);
 
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
 		return mtk_raw_try_pad_fmt(sd, sd_state, fmt);
@@ -3728,25 +3765,7 @@ static int mtk_raw_set_fmt(struct v4l2_subdev *sd,
 	if (!media_entity_is_streaming(&sd->entity))
 		return mtk_raw_call_set_fmt(sd, sd_state, fmt, false);
 
-	if (fmt->request_fd <= 0)
-		return -EINVAL;
-
-	req = media_request_get_by_fd(&cam->media_dev, fmt->request_fd);
-	if (req) {
-		cam_req = to_mtk_cam_req(req);
-		dev_info(cam->dev, "sd:%s pad:%d pending success, req fd(%d)\n",
-			sd->name, fmt->pad, fmt->request_fd);
-	} else {
-		dev_info(cam->dev, "sd:%s pad:%d pending failed, req fd(%d) invalid\n",
-			sd->name, fmt->pad, fmt->request_fd);
-		return -EINVAL;
-	}
-
-	stream_data = mtk_cam_req_get_s_data_no_chk(cam_req, pipe->id, 0);
-	stream_data->pad_fmt_update |= (1 << fmt->pad);
-	stream_data->pad_fmt[fmt->pad] = *fmt;
-
-	media_request_put(req);
+	mtk_cam_collect_pfmt(pipe, fmt);
 
 	return 0;
 }
@@ -5532,6 +5551,7 @@ static void mtk_raw_pipeline_ctrl_setup(struct mtk_raw_pipeline *pipe)
 
 	v4l2_ctrl_new_std(ctrl_hdlr, &cam_ctrl_ops,
 				    V4L2_CID_HBLANK, 0, 65535, 1, 0);
+	dev_info(dev, "v4l2_ctrl_new_std(V4L2_CID_VBLANK) +++++\n");
 	v4l2_ctrl_new_std(ctrl_hdlr, &cam_ctrl_ops,
 				    V4L2_CID_VBLANK, 0, 65535, 1, 0);
 

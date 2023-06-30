@@ -14,11 +14,11 @@
 #include <media/v4l2-async.h>
 #include <media/v4l2-device.h>
 
+#include "imgsensor-user.h"
 #include "mtk_cam-raw.h"
 #include "mtk_cam-sv.h"
 #include "mtk_cam_pm.h"
 #include "mtk_cam-ipi.h"
-#include "imgsensor-user.h"
 #include "mtk_cam-seninf-def.h"
 #include "mtk_cam-seninf-drv.h"
 #include "mtk_cam-seninf-if.h"
@@ -26,25 +26,29 @@
 #include "mtk_cam-debug.h"
 #include "mtk_cam-plat-util.h"
 
-#define MTK_CAM_REQ_MAX_S_DATA	2
 /* for SCP internal working buffers, need to align it with SCP */
 #define SIZE_OF_RAW_PRIV		20788
 #define SIZE_OF_RAW_WORKBUF		18600
 #define SIZE_OF_SESSION			22596
+
 /* for cq working buffers */
 #ifdef ISP7_1
 #define CQ_BUF_SIZE	0x8000
 #else
 #define CQ_BUF_SIZE	0x10000
 #endif
-#define CAM_CQ_BUF_NUM 16
-#define CAMSV_WORKING_BUF_NUM 64
+
 #define IPI_FRAME_BUF_SIZE ALIGN(sizeof(struct mtkcam_ipi_frame_param), SZ_1K)
+#define CAM_REQ_MAX_S_DATA 2
+#define CAM_CQ_BUF_NUM 16
+#define CAM_SV_WORKING_BUF_NUM 64
+
 /* for time-sharing camsv working buffer, (1inner+2backendprogramming+3backup)*/
-#define CAM_IMG_BUF_NUM (6)
+#define CAM_IMG_BUF_NUM 6
+
 #define MAX_STAGGER_EXP_AMOUNT 3
 #define MAX_PIPES_PER_STREAM 5
-#define MAX_SV_PIPES_PER_STREAM (MAX_PIPES_PER_STREAM-1)
+#define MAX_SV_PIPES_PER_STREAM (MAX_PIPES_PER_STREAM - 1)
 #define MTK_CAM_CTX_WATCHDOG_INTERVAL	100
 
 struct platform_device;
@@ -54,32 +58,23 @@ struct mtk_cam_request;
 struct mtk_raw_pipeline;
 
 #define SENSOR_FMT_MASK			0xFFFF
-/* flags of mtk_cam_request_stream_data */
+
 /* flags of mtk_cam_request */
 #define MTK_CAM_REQ_FLAG_SENINF_CHANGED			BIT(0)
-
 #define MTK_CAM_REQ_FLAG_SENINF_IMMEDIATE_UPDATE	BIT(1)
-
 /* flags of mtk_cam_request_stream_data */
 #define MTK_CAM_REQ_S_DATA_FLAG_TG_FLASH		BIT(0)
-
 #define MTK_CAM_REQ_S_DATA_FLAG_META1_INDEPENDENT	BIT(1)
-
 #define MTK_CAM_REQ_S_DATA_FLAG_SINK_FMT_UPDATE		BIT(2)
-
 /* Apply sensor mode and the timing is 1 vsync before */
 #define MTK_CAM_REQ_S_DATA_FLAG_SENSOR_MODE_UPDATE_T1	BIT(3)
-
 #define MTK_CAM_REQ_S_DATA_FLAG_SENSOR_HDL_EN		BIT(4)
-
 #define MTK_CAM_REQ_S_DATA_FLAG_RAW_HDL_EN		BIT(5)
-
 #define MTK_CAM_REQ_S_DATA_FLAG_SENSOR_HDL_COMPLETE	BIT(6)
-
 #define MTK_CAM_REQ_S_DATA_FLAG_RAW_HDL_COMPLETE	BIT(7)
-
 #define MTK_CAM_REQ_S_DATA_FLAG_SENSOR_HDL_DELAYED	BIT(8)
 
+#define v4l2_subdev_format_request_fd(x) x->reserved[0]
 struct mtk_cam_working_buf {
 	void *va;
 	dma_addr_t iova;
@@ -101,7 +96,6 @@ struct mtk_cam_dmao_buf {
 	int fd;
 };
 
-/* TODO: remove this entry wrapper */
 struct mtk_cam_working_buf_entry {
 	struct mtk_cam_ctx *ctx;
 	struct mtk_cam_request_stream_data *s_data;
@@ -201,8 +195,10 @@ struct mtk_cam_request_stream_data {
 	u32 pad_fmt_update;
 	u32 vdev_fmt_update;
 	u32 vdev_selection_update;
+	u32 pad_selection_update;
 	struct v4l2_subdev_format seninf_fmt;
 	struct v4l2_subdev_format pad_fmt[MTK_RAW_PIPELINE_PADS_NUM];
+	struct v4l2_rect pad_selection[MTK_RAW_PIPELINE_PADS_NUM];
 	struct v4l2_format vdev_fmt[MTK_RAW_TOTAL_NODES];
 	struct v4l2_selection vdev_selection[MTK_RAW_TOTAL_NODES];
 	struct mtkcam_ipi_frame_param frame_params;
@@ -229,7 +225,7 @@ struct mtk_cam_request_stream_data {
 struct mtk_cam_req_pipe {
 	int s_data_num;
 	int req_seq;
-	struct mtk_cam_request_stream_data s_data[MTK_CAM_REQ_MAX_S_DATA];
+	struct mtk_cam_request_stream_data s_data[CAM_REQ_MAX_S_DATA];
 };
 
 enum mtk_cam_request_state {
@@ -331,7 +327,7 @@ struct mtk_cam_working_buf_pool {
 	struct mtk_cam_working_buf_entry working_buf[CAM_CQ_BUF_NUM];
 	struct mtk_cam_working_buf_list cam_freelist;
 
-	struct mtk_camsv_working_buf_entry sv_working_buf[CAMSV_WORKING_BUF_NUM];
+	struct mtk_camsv_working_buf_entry sv_working_buf[CAM_SV_WORKING_BUF_NUM];
 	struct mtk_camsv_working_buf_list sv_freelist;
 };
 
@@ -387,7 +383,6 @@ struct mtk_cam_ctx {
 	struct rpmsg_channel_info rpmsg_channel;
 	struct mtk_rpmsg_device *rpmsg_dev;
 
-	//  TODO: how to support multi-stream with frame-sync?
 	struct mtk_cam_working_buf_pool buf_pool;
 	struct mtk_cam_working_buf_list using_buffer_list;
 	struct mtk_cam_working_buf_list composed_buffer_list;
@@ -422,7 +417,6 @@ struct mtk_cam_ctx {
 
 	/* To support debug dump */
 	struct mtkcam_ipi_config_param config_params;
-
 };
 
 struct mtk_cam_device {
@@ -486,7 +480,8 @@ mtk_cam_ctrl_state_get_req(struct mtk_camsys_ctrl_state *state)
 }
 
 static inline int
-mtk_cam_req_get_num_s_data(struct mtk_cam_request *req, int pipe_id)
+mtk_cam_req_get_num_s_data(struct mtk_cam_request *req,
+			   int pipe_id)
 {
 	if (pipe_id < 0 || pipe_id > MTKCAM_SUBDEV_MAX)
 		return 0;
@@ -499,13 +494,15 @@ mtk_cam_req_get_num_s_data(struct mtk_cam_request *req, int pipe_id)
  * For example, request-based set fmt and selection.
  */
 static inline struct mtk_cam_request_stream_data*
-mtk_cam_req_get_s_data_no_chk(struct mtk_cam_request *req, int pipe_id, int idx)
+mtk_cam_req_get_s_data_no_chk(struct mtk_cam_request *req,
+			      int pipe_id, int idx)
 {
 	return &req->p_data[pipe_id].s_data[idx];
 }
 
 static inline struct mtk_cam_request_stream_data*
-mtk_cam_req_get_s_data(struct mtk_cam_request *req, int pipe_id, int idx)
+mtk_cam_req_get_s_data(struct mtk_cam_request *req,
+		       int pipe_id, int idx)
 {
 	if (!req || pipe_id < 0 || pipe_id > MTKCAM_SUBDEV_MAX)
 		return NULL;
@@ -524,25 +521,22 @@ mtk_cam_wbuf_get_s_data(struct mtk_cam_working_buf_entry *buf_entry)
 
 static inline void
 mtk_cam_img_wbuf_set_s_data(struct mtk_cam_img_working_buf_entry *buf_entry,
-	struct mtk_cam_request_stream_data *s_data)
+			    struct mtk_cam_request_stream_data *s_data)
 {
 	buf_entry->s_data = s_data;
 }
 
 static inline void
 mtk_cam_sv_wbuf_set_s_data(struct mtk_camsv_working_buf_entry *buf_entry,
-	struct mtk_cam_request_stream_data *s_data)
+			   struct mtk_cam_request_stream_data *s_data)
 {
 	buf_entry->s_data = s_data;
 }
 
-	static inline struct mtk_cam_ctx*
+static inline struct mtk_cam_ctx*
 mtk_cam_s_data_get_ctx(struct mtk_cam_request_stream_data *s_data)
 {
-	if (s_data == NULL)
-		return NULL;
-
-	return s_data->ctx;
+	return s_data == NULL ? NULL : s_data->ctx;
 }
 
 static inline char*
@@ -554,45 +548,33 @@ mtk_cam_s_data_get_dbg_str(struct mtk_cam_request_stream_data *s_data)
 static inline struct mtk_cam_request*
 mtk_cam_s_data_get_req(struct mtk_cam_request_stream_data *s_data)
 {
-	if (s_data == NULL)
-		return NULL;
-
-	return s_data->req;
+	return s_data == NULL ? NULL : s_data->req;
 }
 
 static inline struct mtk_cam_req_raw_pipe_data*
 mtk_cam_s_data_get_raw_pipe_data(struct mtk_cam_request_stream_data *s_data)
 {
-	if (!is_raw_subdev(s_data->pipe_id))
-		return NULL;
-
-	return &s_data->req->raw_pipe_data[s_data->pipe_id];
+	return !is_raw_subdev(s_data->pipe_id) ?
+		NULL : &s_data->req->raw_pipe_data[s_data->pipe_id];
 }
 
 static inline struct mtk_cam_resource*
 mtk_cam_s_data_get_res(struct mtk_cam_request_stream_data *s_data)
 {
-	if (s_data == NULL)
-		return NULL;
-
-	if (!is_raw_subdev(s_data->pipe_id))
-		return NULL;
-
-	return &s_data->req->raw_pipe_data[s_data->pipe_id].res;
+	return (s_data == NULL || !is_raw_subdev(s_data->pipe_id)) ?
+		NULL : &s_data->req->raw_pipe_data[s_data->pipe_id].res;
 }
 
 static inline int
 mtk_cam_s_data_get_res_feature(struct mtk_cam_request_stream_data *s_data)
 {
-	if (s_data == NULL)
-		return 0;
-	if (!is_raw_subdev(s_data->pipe_id))
-		return 0;
-	return s_data->req->raw_pipe_data[s_data->pipe_id].res.raw_res.feature;
+	return (s_data == NULL || !is_raw_subdev(s_data->pipe_id)) ?
+		0 : s_data->req->raw_pipe_data[s_data->pipe_id].res.raw_res.feature;
 }
 
 static inline int
-mtk_cam_s_data_get_vbuf_idx(struct mtk_cam_request_stream_data *s_data, int node_id)
+mtk_cam_s_data_get_vbuf_idx(struct mtk_cam_request_stream_data *s_data,
+			    int node_id)
 {
 	if (s_data->pipe_id >= MTKCAM_SUBDEV_RAW_START &&
 		s_data->pipe_id < MTKCAM_SUBDEV_RAW_END)
@@ -606,8 +588,7 @@ mtk_cam_s_data_get_vbuf_idx(struct mtk_cam_request_stream_data *s_data, int node
 
 static inline void
 mtk_cam_s_data_set_vbuf(struct mtk_cam_request_stream_data *s_data,
-						struct mtk_cam_buffer *buf,
-						int node_id)
+			struct mtk_cam_buffer *buf, int node_id)
 {
 	int idx = mtk_cam_s_data_get_vbuf_idx(s_data, node_id);
 
@@ -616,17 +597,20 @@ mtk_cam_s_data_set_vbuf(struct mtk_cam_request_stream_data *s_data,
 }
 
 static inline struct mtk_cam_buffer*
-mtk_cam_s_data_get_vbuf(struct mtk_cam_request_stream_data *s_data, int node_id)
+mtk_cam_s_data_get_vbuf(struct mtk_cam_request_stream_data *s_data,
+			int node_id)
 {
 	int idx = mtk_cam_s_data_get_vbuf_idx(s_data, node_id);
 
 	if (idx >= 0)
 		return s_data->bufs[idx];
+
 	return NULL;
 }
 
 static inline struct v4l2_format*
-mtk_cam_s_data_get_vfmt(struct mtk_cam_request_stream_data *s_data, int node_id)
+mtk_cam_s_data_get_vfmt(struct mtk_cam_request_stream_data *s_data,
+			int node_id)
 {
 	int idx = mtk_cam_s_data_get_vbuf_idx(s_data, node_id);
 
@@ -637,7 +621,8 @@ mtk_cam_s_data_get_vfmt(struct mtk_cam_request_stream_data *s_data, int node_id)
 }
 
 static inline struct v4l2_mbus_framefmt*
-mtk_cam_s_data_get_pfmt(struct mtk_cam_request_stream_data *s_data, int pad)
+mtk_cam_s_data_get_pfmt(struct mtk_cam_request_stream_data *s_data,
+			int pad)
 {
 	if (pad >= 0)
 		return &s_data->pad_fmt[pad].format;
@@ -645,9 +630,9 @@ mtk_cam_s_data_get_pfmt(struct mtk_cam_request_stream_data *s_data, int pad)
 	return NULL;
 }
 
-
 static inline struct v4l2_selection*
-mtk_cam_s_data_get_vsel(struct mtk_cam_request_stream_data *s_data, int node_id)
+mtk_cam_s_data_get_vsel(struct mtk_cam_request_stream_data *s_data,
+			int node_id)
 {
 	int idx = mtk_cam_s_data_get_vbuf_idx(s_data, node_id);
 
@@ -658,7 +643,8 @@ mtk_cam_s_data_get_vsel(struct mtk_cam_request_stream_data *s_data, int node_id)
 }
 
 static inline void
-mtk_cam_s_data_reset_vbuf(struct mtk_cam_request_stream_data *s_data, int node_id)
+mtk_cam_s_data_reset_vbuf(struct mtk_cam_request_stream_data *s_data,
+			  int node_id)
 {
 	int idx = mtk_cam_s_data_get_vbuf_idx(s_data, node_id);
 
@@ -668,7 +654,7 @@ mtk_cam_s_data_reset_vbuf(struct mtk_cam_request_stream_data *s_data, int node_i
 
 static inline void
 mtk_cam_s_data_set_wbuf(struct mtk_cam_request_stream_data *s_data,
-	struct mtk_cam_working_buf_entry *buf_entry)
+			struct mtk_cam_working_buf_entry *buf_entry)
 {
 	buf_entry->s_data = s_data;
 	s_data->working_buf = buf_entry;
@@ -697,9 +683,6 @@ mtk_cam_s_data_set_buf_state(struct mtk_cam_request_stream_data *s_data,
 	return false;
 }
 
-int mtk_cam_s_data_raw_select(struct mtk_cam_request_stream_data *s_data,
-			      struct mtkcam_ipi_input_param *cfg_in_param);
-
 static inline struct mtk_cam_request_stream_data*
 mtk_cam_sensor_work_to_s_data(struct kthread_work *work)
 {
@@ -721,7 +704,7 @@ to_mtk_cam_req(struct media_request *__req)
 
 static inline void
 mtk_cam_pad_fmt_enable(struct v4l2_mbus_framefmt *framefmt,
-					bool enable)
+		       bool enable)
 {
 	if (enable)
 		framefmt->flags |= V4L2_MBUS_FRAMEFMT_PAD_ENABLE;
@@ -758,79 +741,88 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 				      struct mtk_cam_video_device *node);
 struct mtk_cam_ctx *mtk_cam_find_ctx(struct mtk_cam_device *cam,
 				     struct media_entity *entity);
-void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node);
+void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx,
+		      struct mtk_cam_video_device *node);
 void mtk_cam_complete_raw_hdl(struct mtk_cam_request_stream_data *s_data);
 void mtk_cam_complete_sensor_hdl(struct mtk_cam_request_stream_data *s_data);
-int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node);
-int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node);
+int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx,
+			  struct mtk_cam_video_device *node);
+int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx,
+			   struct mtk_cam_video_device *node);
 bool watchdog_scenario(struct mtk_cam_ctx *ctx);
 void mtk_ctx_watchdog_kick(struct mtk_cam_ctx *ctx);
-void mtk_ctx_watchdog_start(struct mtk_cam_ctx *ctx, int timeout_cnt);
+void mtk_ctx_watchdog_start(struct mtk_cam_ctx *ctx,
+			    int timeout_cnt);
 void mtk_ctx_watchdog_stop(struct mtk_cam_ctx *ctx);
-
 int mtk_cam_call_seninf_set_pixelmode(struct mtk_cam_ctx *ctx,
 				      struct v4l2_subdev *sd,
 				      int pad_id, int pixel_mode);
 void mtk_cam_dev_req_enqueue(struct mtk_cam_device *cam,
 			     struct mtk_cam_request *req);
-void mtk_cam_dev_req_cleanup(struct mtk_cam_ctx *ctx, int pipe_id, int buf_state);
+void mtk_cam_dev_req_cleanup(struct mtk_cam_ctx *ctx,
+			     int pipe_id, int buf_state);
 void mtk_cam_dev_req_clean_pending(struct mtk_cam_device *cam, int pipe_id,
 				   int buf_state);
-
 void mtk_cam_req_get(struct mtk_cam_request *req, int pipe_id);
 bool mtk_cam_req_put(struct mtk_cam_request *req, int pipe_id);
-
 void mtk_cam_dev_req_try_queue(struct mtk_cam_device *cam);
-
+int mtk_cam_s_data_raw_select(struct mtk_cam_request_stream_data *s_data,
+			      struct mtkcam_ipi_input_param *cfg_in_param);
 void mtk_cam_s_data_update_timestamp(struct mtk_cam_buffer *buf,
 				     struct mtk_cam_request_stream_data *s_data);
-
 int mtk_cam_dequeue_req_frame(struct mtk_cam_ctx *ctx,
 			       unsigned int dequeued_frame_seq_no,
 			       int pipe_id);
-
 void mtk_cam_dev_job_done(struct mtk_cam_ctx *ctx,
 			  struct mtk_cam_request *req,
 			  int pipe_id,
 			  enum vb2_buffer_state state);
 
-int mtk_cam_dev_config(struct mtk_cam_ctx *ctx, bool streaming, bool config_pipe);
+int mtk_cam_dev_config(struct mtk_cam_ctx *ctx,
+		       bool streaming, bool config_pipe);
 void mtk_cam_apply_pending_dev_config(struct mtk_cam_request_stream_data *s_data);
 int mtk_cam_s_data_dev_config(struct mtk_cam_request_stream_data *s_data,
-	bool streaming, bool config_pipe);
+			      bool streaming, bool config_pipe);
 int mtk_cam_s_data_sv_dev_config(struct mtk_cam_request_stream_data *s_data);
-
 int mtk_cam_link_validate(struct v4l2_subdev *sd,
 			  struct media_link *link,
 			  struct v4l2_subdev_format *source_fmt,
 			  struct v4l2_subdev_format *sink_fmt);
-
+int mtk_cam_req_save_link_change(struct mtk_raw_pipeline *pipe,
+				 struct mtk_cam_request *cam_req,
+				 struct mtk_cam_request_stream_data *s_data);
+int mtk_cam_req_save_raw_vfmts(struct mtk_raw_pipeline *pipe,
+			       struct mtk_cam_request *cam_req,
+			       struct mtk_cam_request_stream_data *s_data);
+int mtk_cam_req_save_raw_vsels(struct mtk_raw_pipeline *pipe,
+			       struct mtk_cam_request *cam_req,
+			       struct mtk_cam_request_stream_data *s_data);
 struct mtk_cam_request *mtk_cam_get_req(struct mtk_cam_ctx *ctx,
 					unsigned int frame_seq_no);
-void mtk_cam_req_update_seq(struct mtk_cam_ctx *ctx, struct mtk_cam_request *req,
-					int seq);
+void mtk_cam_req_update_seq(struct mtk_cam_ctx *ctx,
+			    struct mtk_cam_request *req,
+			    int seq);
 struct mtk_cam_request_stream_data*
 mtk_cam_get_req_s_data(struct mtk_cam_ctx *ctx,
-		       unsigned int pipe_id, unsigned int frame_seq_no);
+		       unsigned int pipe_id,
+		       unsigned int frame_seq_no);
 struct mtk_raw_pipeline *mtk_cam_dev_get_raw_pipeline(struct mtk_cam_device *cam,
 						      unsigned int id);
 int get_main_sv_pipe_id(struct mtk_cam_device *cam, int used_dev_mask);
 int get_sub_sv_pipe_id(struct mtk_cam_device *cam, int used_dev_mask);
 int get_last_sv_pipe_id(struct mtk_cam_device *cam, int used_dev_mask);
-
 struct mtk_raw_device *get_main_raw_dev(struct mtk_cam_device *cam,
-					  struct mtk_raw_pipeline *pipe);
+					struct mtk_raw_pipeline *pipe);
 struct mtk_raw_device *get_sub_raw_dev(struct mtk_cam_device *cam,
-					 struct mtk_raw_pipeline *pipe);
+				       struct mtk_raw_pipeline *pipe);
 struct mtk_raw_device *get_sub2_raw_dev(struct mtk_cam_device *cam,
-					  struct mtk_raw_pipeline *pipe);
+					struct mtk_raw_pipeline *pipe);
 struct mtk_camsv_device *get_camsv_dev(struct mtk_cam_device *cam,
-					struct mtk_camsv_pipeline *pipe);
+				       struct mtk_camsv_pipeline *pipe);
 int isp_composer_create_session(struct mtk_cam_ctx *ctx);
 void isp_composer_destroy_session(struct mtk_cam_ctx *ctx);
-int PipeIDtoTGIDX(int pipe_id);
 void mstream_seamless_buf_update(struct mtk_cam_ctx *ctx,
-				struct mtk_cam_request *req, int pipe_id,
-				int previous_feature);
-
+				 struct mtk_cam_request *req, int pipe_id,
+				 int previous_feature);
+int PipeIDtoTGIDX(int pipe_id);
 #endif /*__MTK_CAM_H*/

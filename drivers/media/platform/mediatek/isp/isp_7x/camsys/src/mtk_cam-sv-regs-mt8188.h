@@ -185,6 +185,8 @@ union CAMSV_CLK_EN {
 	unsigned int Raw;
 };
 
+#define REG_CAMSV_DCM_DIS						0x006C
+
 /* DCIF Set */
 #define REG_CAMSV_DCIF_SET						0x0074
 union CAMSV_DCIF_SET {

@@ -1030,6 +1030,7 @@ static int get_buffered_pixel_rate(struct seninf_ctx *ctx,
 
 	hblank = v4l2_ctrl_g_ctrl(ctrl);
 
+	dev_info(ctx->dev, "v4l2_ctrl_find(V4L2_CID_VBLANK) +++++\n");
 	ctrl = v4l2_ctrl_find(sd->ctrl_handler, V4L2_CID_VBLANK);
 	if (!ctrl) {
 		dev_info(ctx->dev, "no vblank in %s\n", sd->name);

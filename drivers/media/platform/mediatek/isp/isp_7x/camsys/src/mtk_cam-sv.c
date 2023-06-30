@@ -378,17 +378,18 @@ static int mtk_camsv_set_fmt(struct v4l2_subdev *sd,
 	if (!media_entity_is_streaming(&sd->entity))
 		return mtk_camsv_call_set_fmt(sd, sd_state, fmt);
 
-	if (fmt->request_fd <= 0)
+	if (v4l2_subdev_format_request_fd(fmt) <= 0)
 		return -EINVAL;
 
-	req = media_request_get_by_fd(&cam->media_dev, fmt->request_fd);
+	req = media_request_get_by_fd(&cam->media_dev, 
+				v4l2_subdev_format_request_fd(fmt));
 	if (req) {
 		cam_req = to_mtk_cam_req(req);
 		dev_info(cam->dev, "sd:%s pad:%d pending success, req fd(%d)\n",
-			sd->name, fmt->pad, fmt->request_fd);
+			sd->name, fmt->pad, v4l2_subdev_format_request_fd(fmt));
 	} else {
 		dev_info(cam->dev, "sd:%s pad:%d pending failed, req fd(%d) invalid\n",
-			sd->name, fmt->pad, fmt->request_fd);
+			sd->name, fmt->pad, v4l2_subdev_format_request_fd(fmt));
 		return -EINVAL;
 	}
 
@@ -616,6 +617,34 @@ static const struct mtk_cam_format_desc sv_stream_out_fmts[] = {
 			.pixelformat = V4L2_PIX_FMT_MTISP_SRGGB14,
 		},
 	},
+	{
+		.vfmt.fmt.pix_mp = {
+			.width = IMG_MAX_WIDTH,
+			.height = IMG_MAX_HEIGHT,
+			.pixelformat = V4L2_PIX_FMT_YUYV,
+		},
+	},
+	{
+		.vfmt.fmt.pix_mp = {
+			.width = IMG_MAX_WIDTH,
+			.height = IMG_MAX_HEIGHT,
+			.pixelformat = V4L2_PIX_FMT_YVYU,
+		},
+	},
+	{
+		.vfmt.fmt.pix_mp = {
+			.width = IMG_MAX_WIDTH,
+			.height = IMG_MAX_HEIGHT,
+			.pixelformat = V4L2_PIX_FMT_UYVY,
+		},
+	},
+	{
+		.vfmt.fmt.pix_mp = {
+			.width = IMG_MAX_WIDTH,
+			.height = IMG_MAX_HEIGHT,
+			.pixelformat = V4L2_PIX_FMT_VYUY,
+		},
+	},
 };
 
 #define MTK_CAMSV_TOTAL_CAPTURE_QUEUES 1
@@ -687,11 +716,13 @@ static int push_msgfifo(struct mtk_camsv_device *dev,
 
 void sv_reset(struct mtk_camsv_device *dev)
 {
-#ifdef ISP7_1
-	int sw_ctl;
+	int sw_ctl, smi_dbg_data;
 	int ret;
 
 	dev_dbg(dev->dev, "%s camsv_id:%d\n", __func__, dev->id);
+
+	/* Disable all DMA DCM before reset */
+	writel(0x7, dev->base + REG_CAMSV_DCM_DIS);
 
 	writel(0, dev->base + REG_CAMSV_SW_CTL);
 	writel(1, dev->base + REG_CAMSV_SW_CTL);
@@ -717,6 +748,54 @@ void sv_reset(struct mtk_camsv_device *dev)
 		goto RESET_FAILURE;
 	}
 
+	/* wait for fifo to be empty before adjust max burst length */
+	writel(0x00000800, dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_SEL);
+	wmb(); /* make sure committed */
+	ret = readx_poll_timeout(readl, dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT, smi_dbg_data,
+				 smi_dbg_data & 0x2000,
+				 1 /* delay, us */,
+				 1000 /* timeout, us */);
+	if (ret < 0)
+		dev_info(dev->dev, "%s: wait for fifo to be empty timeout(smi debug data:0x%x)\n",
+			__func__, readl(dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT));
+	else {
+		dev_info(dev->dev, "%s: set max burst length to 1\n", __func__);
+		if (dev->id < CAMSV_4)
+			writel(0x80000300, dev->base_inner + REG_CAMSV_IMGO_CON0);
+		else
+			writel(0x80000100, dev->base_inner + REG_CAMSV_IMGO_CON0);
+	}
+	/* wait for fifo to be empty after adjust max burst length */
+	writel(0x00000800, dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_SEL);
+	wmb(); /* make sure committed */
+	ret = readx_poll_timeout(readl, dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT, smi_dbg_data,
+				 smi_dbg_data & 0x2000,
+				 1 /* delay, us */,
+				 1000 /* timeout, us */);
+	if (ret < 0)
+		dev_info(dev->dev, "%s: wait for fifo to be empty timeout(smi debug data:0x%x)\n",
+			__func__, readl(dev->base + REG_CAMSV_DMATOP_DMA_DEBUG_PORT));
+	/* reset dma again */
+	writel(0, dev->base + REG_CAMSV_SW_CTL);
+	writel(1, dev->base + REG_CAMSV_SW_CTL);
+	wmb(); /* make sure committed */
+	ret = readx_poll_timeout(readl, dev->base + REG_CAMSV_SW_CTL, sw_ctl,
+				 sw_ctl & 0x2,
+				 1 /* delay, us */,
+				 100000 /* timeout, us */);
+	if (ret < 0) {
+		dev_info(dev->dev, "%s: timeout\n", __func__);
+		dev_info(dev->dev,
+			 "tg_sen_mode: 0x%x, ctl_en: 0x%x, ctl_sw_ctl:0x%x, frame_no:0x%x\n",
+			 readl(dev->base + REG_CAMSV_TG_SEN_MODE),
+			 readl(dev->base + REG_CAMSV_MODULE_EN),
+			 readl(dev->base + REG_CAMSV_SW_CTL),
+			 readl(dev->base + REG_CAMSV_FRAME_SEQ_NO)
+			);
+
+		goto RESET_FAILURE;
+	}
+
 	/* hw issue: second channel dma's ck/rst not refer to its own status */
 	/* for above reason, merely do fbc reset rather than do hw reset */
 	/* writel(4, dev->base + REG_CAMSV_SW_CTL); */
@@ -727,37 +806,6 @@ void sv_reset(struct mtk_camsv_device *dev)
 
 RESET_FAILURE:
 	return;
-#else //mt8195
-	unsigned long end = jiffies + msecs_to_jiffies(100);
-
-	dev_dbg(dev->dev, "%s\n", __func__);
-
-	writel_relaxed(0, dev->base + REG_CAMSV_SW_CTL);
-	writel_relaxed(1, dev->base + REG_CAMSV_SW_CTL);
-	wmb(); /* TBC */
-
-
-	while (time_before(jiffies, end)) {
-		if (readl(dev->base + REG_CAMSV_SW_CTL) & 0x2) {
-			// do hw rst
-			writel_relaxed(4, dev->base + REG_CAMSV_SW_CTL);
-			writel_relaxed(0, dev->base + REG_CAMSV_SW_CTL);
-			wmb(); /* TBC */
-			return;
-		}
-
-		dev_info(dev->dev,
-			"tg_sen_mode: 0x%x, ctl_en: 0x%x, ctl_sw_ctl:0x%x, frame_no:0x%x\n",
-			readl(dev->base + REG_CAMSV_TG_SEN_MODE),
-			readl(dev->base + REG_CAMSV_MODULE_EN),
-			readl(dev->base + REG_CAMSV_SW_CTL),
-			readl(dev->base + REG_CAMSV_FRAME_SEQ_NO)
-			);
-		usleep_range(10, 20);
-	}
-
-	dev_dbg(dev->dev, "reset hw timeout\n");
-#endif //#ifdef ISP7_1
 }
 
 int mtk_cam_sv_pipeline_config(
@@ -848,6 +896,22 @@ unsigned int mtk_cam_sv_format_sel(unsigned int pixel_fmt)
 	case V4L2_PIX_FMT_MTISP_SRGGB14:
 		fmt.Bits.TG1_FMT = SV_TG_FMT_RAW14;
 		break;
+	case V4L2_PIX_FMT_YUYV:
+		fmt.Bits.TG1_SW = TG_SW_UYVY;
+		fmt.Bits.TG1_FMT = SV_TG_FMT_YUV422;
+		break;
+	case V4L2_PIX_FMT_YVYU:
+		fmt.Bits.TG1_SW = TG_SW_UYVY;
+		fmt.Bits.TG1_FMT = SV_TG_FMT_YUV422;
+		break;
+	case V4L2_PIX_FMT_UYVY:
+		fmt.Bits.TG1_SW = TG_SW_UYVY;
+		fmt.Bits.TG1_FMT = SV_TG_FMT_YUV422;
+		break;
+	case V4L2_PIX_FMT_VYUY:
+		fmt.Bits.TG1_SW = TG_SW_UYVY;
+		fmt.Bits.TG1_FMT = SV_TG_FMT_YUV422;
+		break;
 	default:
 		break;
 	}
@@ -903,6 +967,9 @@ unsigned int mtk_cam_sv_xsize_cal(struct mtkcam_ipi_input_param *cfg_in_param)
 	case SV_TG_FMT_RAW14:
 		size = (cfg_in_param->in_crop.s.w * 14) / 8;
 		break;
+	case SV_TG_FMT_YUV422:
+		size = cfg_in_param->in_crop.s.w;
+		break;
 	default:
 		return 0;
 	}
@@ -957,20 +1024,12 @@ int mtk_cam_sv_tg_config(struct mtk_camsv_device *dev, struct mtkcam_ipi_input_p
 
 	if (dev->pipeline->hw_scen &
 		MTK_CAMSV_SUPPORTED_STAGGER_SCENARIO) {
-	#ifdef ISP7_1
 		if (dev->pipeline->exp_order == 0) {
-	#else //MT8195
-		if (dev->id == 0) {
-	#endif
 			CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_SEN_MODE,
 				CAMSV_TG_SEN_MODE, STAGGER_EN, 0);
 			CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_PATH_CFG,
 				CAMSV_TG_PATH_CFG, SUB_SOF_SRC_SEL, 0);
-	#ifdef ISP7_1
 		} else {
-	#else //MT8195
-		} else if (dev->id == 1) {
-	#endif
 			CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_SEN_MODE,
 				CAMSV_TG_SEN_MODE, STAGGER_EN, 1);
 			CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_PATH_CFG,
@@ -1174,6 +1233,14 @@ int mtk_cam_sv_top_config(
 			CAMSV_PAK, PAK_MODE, 130);
 		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_PAK_CON,
 			CAMSV_PAK_CON, PAK_IN_BIT, 14);
+		break;
+	case SV_TG_FMT_YUV422:
+		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
+			CAMSV_MODULE_EN, PAK_EN, 0);
+		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
+			CAMSV_MODULE_EN, PAK_SEL, 1);
+		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_PAK,
+			CAMSV_PAK, PAK_MODE, 0);
 		break;
 	default:
 		dev_dbg(dev->dev, "unknown tg format(%d)", fmt.Bits.TG1_FMT);
@@ -1526,9 +1593,9 @@ int mtk_cam_sv_top_disable(struct mtk_camsv_device *dev)
 			CAMSV_TG_VF_CON, VFDATA_EN)) {
 		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_TG_VF_CON,
 			CAMSV_TG_VF_CON, VFDATA_EN, 0);
-#ifdef ISP7_1
+
 		mtk_cam_sv_toggle_tg_db(dev);
-#endif
+
 		sv_reset(dev);
 	}
 	CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MODULE_EN,
@@ -1883,6 +1950,16 @@ int mtk_cam_sv_apply_next_buffer(struct mtk_cam_ctx *ctx,
 	return 1;
 }
 
+int mtk_cam_get_sv_pixel_mode(struct mtk_cam_ctx *ctx, unsigned int idx)
+{
+	struct v4l2_format *img_fmt;
+
+	img_fmt = &ctx->sv_pipe[idx]
+		->vdev_nodes[MTK_CAMSV_MAIN_STREAM_OUT-MTK_CAMSV_SINK_NUM].active_fmt;
+
+	return (mtk_camsv_is_yuv_format(img_fmt->fmt.pix_mp.pixelformat)) ? 0 : 3;
+}
+
 int mtk_cam_sv_rgbw_apply_next_buffer(
 	struct mtk_cam_request_stream_data *s_data)
 {
@@ -1987,17 +2064,14 @@ int mtk_cam_sv_dev_config(
 	cfg_in_param.data_pattern = 0x0;
 	cfg_in_param.in_crop.p.x = 0;
 	cfg_in_param.in_crop.p.y = 0;
-#ifdef ISP7_1 //TODO: why?
 	cfg_in_param.in_crop.s.w =
 		(mtk_camsv_is_yuv_format(img_fmt->fmt.pix_mp.pixelformat)) ?
 		ALIGN(img_fmt->fmt.pix_mp.width, 4) * 2 :
 		ALIGN(img_fmt->fmt.pix_mp.width, 4);
 	cfg_in_param.in_crop.s.h = img_fmt->fmt.pix_mp.height;
-#else
-	cfg_in_param.in_crop.s.w = ALIGN(img_fmt->fmt.pix_mp.width, 4);
-	cfg_in_param.in_crop.s.h = ALIGN(img_fmt->fmt.pix_mp.height, 4);
-#endif //#ifdef ISP7_1
-	dev_info(dev, "sink pad code:0x%x raw's imgo stride:%d\n", mf->code,
+
+	dev_info(dev, "sink pad code:0x%x camsv's imgo w/h/stride:%d/%d/%d\n", mf->code,
+		cfg_in_param.in_crop.s.w, cfg_in_param.in_crop.s.h,
 		img_fmt->fmt.pix_mp.plane_fmt[0].bytesperline);
 	cfg_in_param.raw_pixel_id = mtk_cam_get_sensor_pixel_id(mf->code);
 	cfg_in_param.subsample = 0;
@@ -2307,6 +2381,8 @@ int mtk_camsv_register_entities(
 
 	for (i = 0; i < CAMSV_PIPELINE_NUM; i++) {
 		struct mtk_camsv_pipeline *pipe = sv->pipelines + i;
+		if (sv->devs[i] == NULL)
+			continue;
 
 		pipe->sv = sv;
 		memset(pipe->cfg, 0, sizeof(*pipe->cfg));
@@ -2360,6 +2436,36 @@ static void camsv_dump_dma_debug_data(struct mtk_camsv_device *camsv_dev)
 		checksum, line_pix_cnt, line_pix_cnt_temp, smi_debug_data,
 		fifo_debug_data_1, fifo_debug_data_3, smi_crc, smi_latency,
 		smi_len_dle_cnt, smi_com_bvalid_cnt);
+}
+
+void camsv_irq_handle_tg_grab_err(
+	struct mtk_camsv_device *camsv_dev)
+{
+	int val, val2;
+
+	val = readl_relaxed(camsv_dev->base + REG_CAMSV_TG_PATH_CFG);
+	val = val|CAMSV_TG_PATH_TG_FULL_SEL;
+	writel_relaxed(val, camsv_dev->base + REG_CAMSV_TG_PATH_CFG);
+	wmb(); /* TBC */
+	val2 = readl_relaxed(camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
+	val2 = val2|CAMSV_TG_SEN_MODE_CMOS_RDY_SEL;
+	writel_relaxed(val2, camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
+	wmb(); /* TBC */
+	dev_dbg_ratelimited(camsv_dev->dev,
+		"TG PATHCFG/SENMODE/FRMSIZE/RGRABPXL/LIN:%x/%x/%x/%x/%x/%x\n",
+		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_PATH_CFG),
+		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_SEN_MODE),
+		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_FRMSIZE_ST),
+		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_FRMSIZE_ST_R),
+		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_SEN_GRAB_PXL),
+		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_SEN_GRAB_LIN));
+}
+
+void camsv_irq_handle_dma_err(struct mtk_camsv_device *camsv_dev)
+{
+	dev_dbg_ratelimited(camsv_dev->dev,
+		"IMGO:0x%x\n",
+		readl_relaxed(camsv_dev->base + REG_CAMSV_IMGO_ERR_STAT));
 }
 
 static void camsv_irq_handle_err(

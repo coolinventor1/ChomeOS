@@ -6,7 +6,8 @@ ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x \
 	     -I$(srctree)/drivers/misc/mediatek/imgsensor/inc/
 
 mtk-cam-isp-objs := mtk_cam.o mtk_cam-raw.o mtk_cam-pool.o mtk_cam_pm.o \
-		    mtk_cam-video.o mtk_cam-ctrl.o \
+		    mtk_cam-video.o mtk_cam_vb2-dma-contig.o \
+		    mtk_cam-ctrl.o \
 		    mtk_cam-seninf-route.o mtk_cam-seninf-drv.o \
 		    mtk_cam-debug.o \
 		    mtk_cam-sv.o \

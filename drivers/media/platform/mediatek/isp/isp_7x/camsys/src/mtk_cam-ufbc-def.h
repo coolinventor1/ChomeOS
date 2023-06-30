@@ -4,8 +4,8 @@
  * Author: Hung-Wen Hsieh <hung-wen.hsieh@mediatek.com>
  */
 
-#ifndef __UFBC_DEF_H__
-#define __UFBC_DEF_H__
+#ifndef __MTK_CAM__UFBC_DEF_H__
+#define __MTK_CAM__UFBC_DEF_H__
 
 
 /**
@@ -66,41 +66,31 @@
 struct UfbcBufHeader {
 	/** Describe image resolution, unit in pixel. */
 	uint32_t width;
-
 	/** Describe image resolution, unit in pixel. */
 	uint32_t height;
-
 	/** Describe UFBC data plane count, UFBC supports maximum 2 planes. */
 	uint32_t planeCount;
-
 	/** Describe the original image data bits per pixel of the given plane. */
 	uint32_t bitsPerPixel[3];
-
 	/**
 	 * Describe the offset of the given plane bit stream data in bytes,
 	 * including header size.
 	 */
 	uint32_t bitStreamOffset[3];
-
 	/** Describe the bit stream data size in bytes of the given plane. */
 	uint32_t bitStreamSize[3];
-
 	/** Describe the encoded data size in bytes of the given plane. */
 	uint32_t bitStreamDataSize[3];
-
 	/**
 	 * Describe the offset of length table of the given plane, including
 	 * header size.
 	 */
 	uint32_t tableOffset[3];
-
 	/** Describe the length table size of the given plane */
 	uint32_t tableSize[3];
-
 	/** Describe the total buffer size, including buffer header. */
 	uint32_t bufferSize;
 };
-
 
 struct UfbcBufferHeader {
 	union {
@@ -143,7 +133,6 @@ struct UFO_META_INFO {
 	union UFDStruct UFD;
 };
 
-
 struct YUFD_META_INFO {
 	unsigned int bYUF;
 	unsigned int YUFD_BITSTREAM_OFST_ADDR[4];
@@ -167,4 +156,4 @@ struct YUFO_META_INFO {
 	union YUFDStruct YUFD;
 };
 
-#endif // __UFBC_DEF_H__
+#endif // __MTK_CAM__UFBC_DEF_H__

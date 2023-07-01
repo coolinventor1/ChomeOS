@@ -535,7 +535,7 @@ static const struct reg_8 mode_3264x2448[] = {
 
 	/*MIPI*/
 	{0x0114, 0x03}, //0:1lane 1:2lane 3:4lane
-	{0x0180, 0x67}, //[3:0]dphy_mipi_diff
+	{0x0180, 0x65}, //[3:0]dphy_mipi_diff
 	{0x0181, 0xf0},
 	{0x0185, 0x01},
 	{0x0115, 0x30},
@@ -725,7 +725,7 @@ static const struct reg_8 mode_1920x1080[] = {
 
 	/*MIPI*/
 	{0x0114, 0x03}, //0:1lane 1:2lane 3:4lane
-	{0x0180, 0x67}, //[3:0]dphy_mipi_diff
+	{0x0180, 0x65}, //[3:0]dphy_mipi_diff
 	{0x0181, 0xf0},
 	{0x0185, 0x01},
 	{0x0115, 0x30},

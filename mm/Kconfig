@@ -1197,6 +1197,7 @@ config LRU_GEN_STATS
 	  This option has a per-memcg and per-node memory overhead.
 # }
 
+<<<<<<< HEAD   (9f3a3c UPSTREAM: scripts/gdb: fix SB_* constants parsing)
 config LOW_MEM_NOTIFY
 	bool "Create device that lets processes detect low-memory conditions"
 	default n
@@ -1207,6 +1208,11 @@ config LOW_MEM_NOTIFY
 	  is meant to be used in systems with no or very little swap space.  In
 	  the presence of large swap space, the system is likely to become
 	  unusable before the OOM killer is triggered.
+=======
+config LOCK_MM_AND_FIND_VMA
+	bool
+	depends on !STACK_GROWSUP
+>>>>>>> BRANCH (bb9014 Linux 6.1.37-rc3)
 
 source "mm/damon/Kconfig"
 

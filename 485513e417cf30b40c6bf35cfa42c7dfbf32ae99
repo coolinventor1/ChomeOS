@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d77873cc_50779e59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-07-01T00:41:18Z",
+      "side": 1,
+      "message": "Abandoned crrev/c/4600518 because that causes build failures and also upstream had some concerns with the approach of the other CL.\nPulling reviewers from crrev/c/4600518",
+      "revId": "485513e417cf30b40c6bf35cfa42c7dfbf32ae99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

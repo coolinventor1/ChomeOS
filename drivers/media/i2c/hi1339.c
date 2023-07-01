@@ -5056,7 +5056,7 @@ static int __maybe_unused hi1339_power_on(struct device *dev)
 		return ret;
 	}
 
-	//	usleep_range(2000, 3000);
+	usleep_range(2000, 3000);
 
 	ret = clk_prepare_enable(hi1339->xclk);
 	if (ret < 0) {

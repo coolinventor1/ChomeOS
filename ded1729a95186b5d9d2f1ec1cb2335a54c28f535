@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9219cf4_e053d84c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-07-03T06:48:55Z",
+      "side": 1,
+      "message": "This is only true for devices that use self-managed regulatory. Is there a particular board this is breaking?",
+      "revId": "ded1729a95186b5d9d2f1ec1cb2335a54c28f535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e490e102_a9bec007",

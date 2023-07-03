@@ -123,6 +123,24 @@
       "parentUuid": "dff338c4_7c4d3f24",
       "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d003725d_0af80551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2023-07-03T07:18:32Z",
+      "side": 1,
+      "message": "1. You can ignore this. Refer to https://www.cnblogs.com/gmpy/p/12200609.html\n2. You need to check the failure, but it\u0027s unnecessary to print the error message. Refer to https://lists.kernelnewbies.org/pipermail/kernelnewbies/2015-January/013144.html\n3. You don\u0027t need line breaker among arguments\n4. You can drop the `soc_` prefix of the temp pointer",
+      "parentUuid": "91d08313_78ebd421",
+      "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8c12db_bca4544d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548815
+      },
+      "writtenOn": "2023-07-03T06:37:02Z",
+      "side": 1,
+      "message": "Hi Yunke, could you please review this CL for M116 branch since Ricardo is OOO?",
+      "revId": "8c5d53832f5895251bbae22fdb88ea399ecfd152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

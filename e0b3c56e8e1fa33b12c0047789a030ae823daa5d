@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c405a2_ce2c029e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-03T07:11:16Z",
+      "side": 1,
+      "message": "dt-bindings: soc: mediatek: Add mtk-socinfo driver.",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd1954fe_91d6e2e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-03T07:11:16Z",
+      "side": 1,
+      "message": "briefly(1~2 sentence) to describe this driver.",
+      "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d647e88e_92e52d34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-03T07:11:16Z",
+      "side": 1,
+      "message": "please run the check with  make dt_binding_check DT_SCHEMA_FILES\u003d\u003cthis file\u003e",
+      "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8584c20c_8292a0c8",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-03T07:11:16Z",
+      "side": 1,
+      "message": "remove this.",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

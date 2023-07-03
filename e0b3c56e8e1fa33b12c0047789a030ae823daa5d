@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "006768fc_1b2b0eef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-07-03T11:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c405a2_ce2c029e",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd1954fe_91d6e2e8",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-07-03T07:11:16Z",
       "side": 1,
       "message": "briefly(1~2 sentence) to describe this driver.",
+      "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf283c00_24c8c824",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-07-03T11:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd1954fe_91d6e2e8",
       "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5714c1e_ebbfb0f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-07-03T11:01:22Z",
+      "side": 1,
+      "message": "Having problem with this one\n/kernel/v5.15/Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml: title: \u0027MediaTek SOC info Device Tree Bindings\u0027 should not be valid under {\u0027pattern\u0027: \u0027([Bb]inding| [Ss]chema)\u0027}\n        hint: Everything is a binding/schema, no need to say it. Describe what hardware the binding is for.\n        from schema $id: http://devicetree.org/meta-schemas/core.yaml#\n\nSeems to be a common problem among all a lot of the binding documents.",
+      "parentUuid": "d647e88e_92e52d34",
+      "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8584c20c_8292a0c8",
         "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
         "patchSetId": 1
@@ -71,6 +131,30 @@
       "writtenOn": "2023-07-03T07:11:16Z",
       "side": 1,
       "message": "remove this.",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4108da80_8bfc10ce",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-07-03T11:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8584c20c_8292a0c8",
       "range": {
         "startLine": 14,
         "startChar": 14,

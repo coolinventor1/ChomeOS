@@ -177,6 +177,24 @@
       "parentUuid": "e602dd42_040489bb",
       "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "502fed88_5005709f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-03T09:49:58Z",
+      "side": 1,
+      "message": "That\u0027s the plan. They\u0027ll upstream it after we provided some reviews here first, so the patch quality would be better.",
+      "parentUuid": "43560267_260900b1",
+      "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

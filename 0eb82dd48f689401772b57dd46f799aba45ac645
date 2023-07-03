@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9043ab4_1fee5816",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-07-03T05:51:09Z",
+      "side": 1,
+      "message": "dt-binding patch:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4659209",
+      "parentUuid": "8fbaf79e_1dc842b1",
+      "revId": "0eb82dd48f689401772b57dd46f799aba45ac645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5292d2b_73afd75a",
         "filename": "drivers/soc/mediatek/mtk-socinfo.c",
         "patchSetId": 28

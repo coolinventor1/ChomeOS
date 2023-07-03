@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f5a35b_8282d088",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 30
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-03T07:22:36Z",
+      "side": 1,
+      "message": "please let this align to the \"machine\" in the previous line.",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "6918718057fe6e39d479b235a8a7504845fa7ab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -159,6 +159,24 @@
       "parentUuid": "d003725d_0af80551",
       "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43560267_260900b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-07-03T09:46:11Z",
+      "side": 1,
+      "message": "Thanks for that!\n\nI would be glad if MediaTek also consider sending those kind of \"WIP\" patches as [RFC] on the mailing lists, as it is essential to get more community involvement and to finally reach a better code quality.",
+      "parentUuid": "e602dd42_040489bb",
+      "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

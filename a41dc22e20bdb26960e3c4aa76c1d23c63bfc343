@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcad1ce1_40ed69db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-07-03T09:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69f297b8_debdee6d",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 47
+      },
+      "revId": "a41dc22e20bdb26960e3c4aa76c1d23c63bfc343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53502f34_7f303def",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5416fb_add66e16",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-07-03T09:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53502f34_7f303def",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "a41dc22e20bdb26960e3c4aa76c1d23c63bfc343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3a5a842_61cd36cd",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-03T09:01:18Z",
       "side": 1,
       "message": "other panel may have other delay requirement, so make this a int not a bool. and delay based on how this number is set.",
+      "range": {
+        "startLine": 2173,
+        "startChar": 30,
+        "endLine": 2173,
+        "endChar": 34
+      },
+      "revId": "a41dc22e20bdb26960e3c4aa76c1d23c63bfc343",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c51321b_7f3be0ca",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2173,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-07-03T09:43:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3a5a842_61cd36cd",
       "range": {
         "startLine": 2173,
         "startChar": 30,

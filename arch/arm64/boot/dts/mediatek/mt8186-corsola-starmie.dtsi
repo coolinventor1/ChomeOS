@@ -10,6 +10,16 @@
 /delete-node/ &dsi_out;
 
 / {
+	en_pp6000_mipi_disp: en-pp6000-mipi-disp {
+		compatible = "regulator-fixed";
+		regulator-name = "en_pp6000_mipi_disp";
+		pinctrl-names = "default";
+		pinctrl-0 = <&edp_panel_fixed_pins>;
+		enable-active-high;
+		gpio = <&pio 153 GPIO_ACTIVE_HIGH>;
+		vin-supply = <&pp3300_z2>;
+	};
+
 	en_pp6000_mipi_disp_150ma: en-pp6000-mipi-disp-150ma {
 		compatible = "regulator-fixed";
 		regulator-name = "en_pp6000_mipi_disp_150ma";
@@ -490,8 +500,4 @@
 
 &wifi_pwrseq {
 	reset-gpios = <&pio 51 1>;
-};
-
-en_pp6000_mipi_disp: &pp3300_disp_x {
-	gpio = <&pio 153 GPIO_ACTIVE_HIGH>;
 };

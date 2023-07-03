@@ -16,6 +16,24 @@
       "message": "Please reorder by compatible name: 8173 first, 8195 last.\n\nBut then, I\u0027m wondering if we could make this dynamic, meaning, I wonder if it would be possible to dynamically recognize the chip, based on the data that we read from eFuse: after all, you\u0027ve added the data that we expect for each chip and chip revision in the `.efuse_data` field.\n\nIf we could get that dynamicity, it would technically be possible to eventually have a `\"mediatek,socinfo\"` compatible as the only one in this of_device_id, where the soc-specific compatible would eventually only be declared in the bindings.\nThat would also allow you to declare the SoC data in socinfo_data_table without index assignment, so that\u0027d result in something like\n\nstatic struct socinfo_data socinfo_data_table[] \u003d {\n  { MTK_SOCINFO(\"MT8195\", \"GV/EHZA\", \"Kompanio 1200\", other_data_here... ) },\n  { MTK_SOCINFO(.......) },\n }",
       "revId": "edef809ab890aac923129009af7b262ba44b8bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704da708_46668e94",
+        "filename": "drivers/soc/mediatek/mtk-socinfo.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-07-03T10:59:07Z",
+      "side": 1,
+      "message": "These efuse data are not guarenteed to be strictly unique for each SoC, which is why different compatibles are used for different SoCs.",
+      "parentUuid": "21a2b067_884313af",
+      "revId": "edef809ab890aac923129009af7b262ba44b8bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

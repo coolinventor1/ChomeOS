@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6e22abb_35305d2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-03T11:06:32Z",
+      "side": 1,
+      "message": "remove Device Tree Bindings in title.",
+      "parentUuid": "f5714c1e_ebbfb0f9",
+      "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8584c20c_8292a0c8",
         "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
         "patchSetId": 1
@@ -160,6 +178,52 @@
         "startChar": 14,
         "endLine": 14,
         "endChar": 15
+      },
+      "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b477ffe_5a8d392e",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-03T11:06:32Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 15,
+        "startChar": 25,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de289d5d_82536981",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-03T11:06:32Z",
+      "side": 1,
+      "message": "SoC related",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 6
       },
       "revId": "e0b3c56e8e1fa33b12c0047789a030ae823daa5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

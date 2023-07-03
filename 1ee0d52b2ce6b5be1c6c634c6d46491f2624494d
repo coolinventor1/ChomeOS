@@ -105,6 +105,24 @@
       "message": "+Angelo.\n\nhi Angelo, this is a new driver that mediatek will upstream. \n\nAs promised in the meeting earlier, we can try if reviewing on gerrit first would help upstreaming better.",
       "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d08313_78ebd421",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-07-03T05:38:24Z",
+      "side": 1,
+      "message": "There are 4 warnings that I have problem fixing, would like to know if I should just ignore them or if there are suggestions for those warnings.\n\n\nWARNING: added, moved or deleted file(s), does MAINTAINERS need updating?\n#63:\nnew file mode 100644\n\nWARNING: Possible unnecessary \u0027out of memory\u0027 message\n#138: FILE: drivers/soc/mediatek/mtk-socinfo.c:71:\n+       if (!attrs) {\n+               dev_err(mtk_socinfop-\u003edev, \"Cannot create soc node, soc_device_attribute failed\\n\");\n\nWARNING: Avoid unnecessary line continuations\n#142: FILE: drivers/soc/mediatek/mtk-socinfo.c:75:\n+       snprintf(machine, 30, \"%s (%s)\", mtk_socinfop-\u003ename_data-\u003emarketing_name,       \\\n\nWARNING: line length of 101 exceeds 100 columns\n#175: FILE: drivers/soc/mediatek/mtk-socinfo.c:108:\n+                       soc_temp_efuse_datap \u003d soc_efuse_data_infop + (i * soc_efuse_data_count + j);",
+      "parentUuid": "dff338c4_7c4d3f24",
+      "revId": "1ee0d52b2ce6b5be1c6c634c6d46491f2624494d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

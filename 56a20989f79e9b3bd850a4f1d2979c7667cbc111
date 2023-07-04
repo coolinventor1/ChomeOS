@@ -39,6 +39,30 @@
       },
       "revId": "56a20989f79e9b3bd850a4f1d2979c7667cbc111",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ca5c60_eb1cf6fe",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-07-04T05:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4bfe140_78886751",
+      "range": {
+        "startLine": 1813,
+        "startChar": 69,
+        "endLine": 1813,
+        "endChar": 71
+      },
+      "revId": "56a20989f79e9b3bd850a4f1d2979c7667cbc111",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

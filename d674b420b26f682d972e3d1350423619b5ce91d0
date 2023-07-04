@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "940f4699_04016300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-07-04T05:38:06Z",
+      "side": 1,
+      "message": "p13-\u003ep14:squash CL:4663743,4659473 and rebase to tot",
+      "revId": "d674b420b26f682d972e3d1350423619b5ce91d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

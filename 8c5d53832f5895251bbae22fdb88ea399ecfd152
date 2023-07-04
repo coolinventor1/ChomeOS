@@ -16,6 +16,23 @@
       "message": "Hi Yunke, could you please review this CL for M116 branch since Ricardo is OOO?",
       "revId": "8c5d53832f5895251bbae22fdb88ea399ecfd152",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda3fb58_8983a9f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1548815
+      },
+      "writtenOn": "2023-07-04T06:30:59Z",
+      "side": 1,
+      "message": "Hi Judy, could you please review this cherry-pick as you are one of the owners of this file? Thanks.",
+      "revId": "8c5d53832f5895251bbae22fdb88ea399ecfd152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

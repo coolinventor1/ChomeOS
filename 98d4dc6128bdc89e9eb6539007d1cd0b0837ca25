@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "211dd7c8_735861e8",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-07-04T01:52:07Z",
+      "side": 1,
+      "message": "Okay,thanks.",
+      "parentUuid": "77e38db2_2a53efed",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "98d4dc6128bdc89e9eb6539007d1cd0b0837ca25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6500d06_947fcdae",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7ba2d2_f7bcd2cb",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-07-04T01:52:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6500d06_947fcdae",
+      "revId": "98d4dc6128bdc89e9eb6539007d1cd0b0837ca25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0581218b_91a816a2",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-07-03T16:16:17Z",
       "side": 1,
       "message": "1ms should use usleep_range. \u003e\u003d10ms use msleep.\n\nhttps://www.kernel.org/doc/Documentation/timers/timers-howto.txt\n\nyou can use usleep_range(delay, delay + DIV_ROUND_UP(delay, 10));\n\nor usleep_range(delay, delay * 2);",
+      "range": {
+        "startLine": 1812,
+        "startChar": 2,
+        "endLine": 1812,
+        "endChar": 8
+      },
+      "revId": "98d4dc6128bdc89e9eb6539007d1cd0b0837ca25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d86b32_73e8d3ec",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1812,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-07-04T01:52:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0581218b_91a816a2",
       "range": {
         "startLine": 1812,
         "startChar": 2,

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42f9be0_ebbdc189",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-05T05:04:24Z",
+      "side": 1,
+      "message": "a kernel title should contain component: (sub component): title.\n\nSo this should be drm/mediatek: add debug log...",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "4c4e092f6b77828a1869eaa339f99599ba04bd25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

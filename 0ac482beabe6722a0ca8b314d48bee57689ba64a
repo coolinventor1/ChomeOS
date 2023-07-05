@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfd79ee_f757728d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-05T13:47:47Z",
+      "side": 1,
+      "message": "We don\u0027t really care about ipq6018, but picking this doesn\u0027t hurt.",
+      "revId": "0ac482beabe6722a0ca8b314d48bee57689ba64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

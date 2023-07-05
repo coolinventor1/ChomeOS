@@ -16,6 +16,24 @@
       "message": "Hi Hilda, could you also merge these 3 CLs into kernel v5.15 and v6.1? Thanks!",
       "revId": "067bd54f65904f19bb8796da47e538350d54e69e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b60796_1bde298f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1397134
+      },
+      "writtenOn": "2023-07-05T10:56:59Z",
+      "side": 1,
+      "message": "Ok, related CLs have been uploaded kernel v5.15 and v6.1. Thank you.",
+      "parentUuid": "fce1ec80_d07207e7",
+      "revId": "067bd54f65904f19bb8796da47e538350d54e69e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

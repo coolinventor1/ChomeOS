@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67eb4072_e36f876f",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-05T15:01:18Z",
+      "side": 1,
+      "message": "Use ERR_CAST() whch does the same but is the \"official\" function to use.",
+      "revId": "064522456dd76f40c511b0817bc56d422170c173",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

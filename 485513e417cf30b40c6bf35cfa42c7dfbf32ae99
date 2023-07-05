@@ -16,6 +16,23 @@
       "message": "Abandoned crrev/c/4600518 because that causes build failures and also upstream had some concerns with the approach of the other CL.\nPulling reviewers from crrev/c/4600518",
       "revId": "485513e417cf30b40c6bf35cfa42c7dfbf32ae99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fab3619_c4b34404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2023-07-05T17:59:04Z",
+      "side": 1,
+      "message": "Review blocked on \"upstream concerns\" mentioned in parent CL",
+      "revId": "485513e417cf30b40c6bf35cfa42c7dfbf32ae99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "23bf8456_3ebbf9d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-07-05T22:23:42Z",
+      "side": 1,
+      "message": "Trogdor is not self managed, and by enabling these configs, the regulatories will be forced to what is set in VPD and we will expose the same problem as what we had on nipperkin b/261373136. to fix this, we should revert these config and let the driver decide local regulatory based on beacon hints ... my other CLs should fix crrev/c/4662310",
+      "parentUuid": "d9219cf4_e053d84c",
+      "revId": "ded1729a95186b5d9d2f1ec1cb2335a54c28f535",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e490e102_a9bec007",

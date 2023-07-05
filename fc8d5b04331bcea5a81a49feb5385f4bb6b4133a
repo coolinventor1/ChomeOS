@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1da9b04_62852570",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2743,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-05T17:01:56Z",
+      "side": 1,
+      "message": "Unnecessary change",
+      "revId": "fc8d5b04331bcea5a81a49feb5385f4bb6b4133a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

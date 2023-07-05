@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae85f74_e2bdd1c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-05T11:53:57Z",
+      "side": 1,
+      "message": "[1m/build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.119-r2072/work/chromeos-kernel-5_15-5.15.119/drivers/gpu/drm/mediatek/mtk_disp_ovl.c:111:2: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mcall to undeclared function \u0027DRM_INFO\u0027; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\u001b[0m\n        DRM_INFO(\"%s %d 0x%px\\n\", __func__, __LINE__, vblank_cb_data);\n\u001b[0;1;32m        ^\n\u001b[0m\u001b[1m/build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_15-5.15.119-r2072/work/chromeos-kernel-5_15-5.15.119/drivers/gpu/drm/mediatek/mtk_disp_ovl.c:118:2: \u001b[0m\u001b[0;1;31merror: \u001b[0m\u001b[1mcall to undeclared function \u0027DRM_INFO\u0027; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\u001b[0m\n        DRM_INFO(\"%s %d\\n\", __func__, __LINE__);\n\u001b[0;1;32m        ^\n\u001b[0m2 errors generated.\n\nplease make sure the CL can compile...",
+      "revId": "71e21c37bfd8291af6f84227dbfb3eb14b8f8715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

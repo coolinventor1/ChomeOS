@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec69390_dae3f184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-07-05T12:15:10Z",
+      "side": 1,
+      "message": "The location of the file is also wrong; this should go to bindings/hwinfo/",
+      "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacc228d_ba4945d1",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-07-05T12:15:10Z",
+      "side": 1,
+      "message": "MediaTek SoC Information ?",
+      "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731856d3_d9455305",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-07-05T12:15:10Z",
+      "side": 1,
+      "message": "You don\u0027t need `|`: please drop it.",
+      "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d657faaf_45f40966",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-07-05T12:15:10Z",
+      "side": 1,
+      "message": "order by name please.",
+      "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529fbef9_e807b3e6",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-07-05T12:15:10Z",
+      "side": 1,
+      "message": "maxItems is missing; socinfo-data2 is missing.",
+      "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8457b1_ba7b45a0",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1528004
+      },
+      "writtenOn": "2023-07-05T12:15:10Z",
+      "side": 1,
+      "message": "socinfo doesn\u0027t belong to the soc bus. There\u0027s no MMIO.",
+      "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

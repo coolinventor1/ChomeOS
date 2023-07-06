@@ -16,6 +16,23 @@
       "message": "reverts previous patch ???",
       "revId": "0ef5b8a751518cd1def1f1f97e28ecab5d902d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa10d27_b4f329eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-06T14:29:55Z",
+      "side": 1,
+      "message": "If this is on purpose, please explain in the commit message.",
+      "revId": "0ef5b8a751518cd1def1f1f97e28ecab5d902d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

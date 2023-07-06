@@ -16,6 +16,24 @@
       "message": "I m not sure about this, why do we need to remove this in order for CQ to pass ?",
       "revId": "7b5af14bcf6f854a019283610f3cef1326fa045b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f295c637_758e2ff0",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-07-06T04:01:37Z",
+      "side": 0,
+      "message": "When I put the original change through CQ without updating the .config, kernel_checkconfig-v5_15-cq failed.\n\nFor example, see: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4642629?checksPatchset\u003d10\u0026attempt\u003d1\u0026tab\u003dchecks\n\nThe logs included the following suggestion:\n\n```\nERROR - Consider running `./chromeos/scripts/kernelconfig olddefconfig` to normalize.\n\nNOTE: chromeos/config changes should always be in a CL by themselves and never\nsquashed into the same patch as code changes. If code and config changes need\nto land together, consider using Cq-Depend to make a circular dependency.\n```\n\n(From https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8776382808548748337/+/u/kernelconfig_checkconfig/stdout).\n\nThe normalization script moved `CONFIG_SECURITY_LANDLOCK\u003dy` to the more-specific configs.",
+      "parentUuid": "f078ceb3_34851632",
+      "revId": "7b5af14bcf6f854a019283610f3cef1326fa045b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

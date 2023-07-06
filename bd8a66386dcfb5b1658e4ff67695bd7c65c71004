@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49bf449_c2c8e915",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-07-06T02:55:37Z",
+      "side": 1,
+      "message": "The *generic-kernel-v5_15-buildtest-cq tests are fixed at https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4642629",
+      "revId": "bd8a66386dcfb5b1658e4ff67695bd7c65c71004",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

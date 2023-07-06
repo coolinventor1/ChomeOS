@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9daba90a_af611f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-07-06T02:30:35Z",
+      "side": 1,
+      "message": "The failing CQ results are not 5.15 specific and are unlikely to be related to this change.",
+      "revId": "1ccad603e985b7417c4dc8beec723dde334417da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

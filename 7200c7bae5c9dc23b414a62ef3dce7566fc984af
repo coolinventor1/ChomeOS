@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8113263_0e1eac03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-06T14:29:33Z",
+      "side": 1,
+      "message": "Ok, I am missing something. Is there a logic behind those ? If so, it should really be explained in the commit message.",
+      "revId": "7200c7bae5c9dc23b414a62ef3dce7566fc984af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

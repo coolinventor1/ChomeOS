@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6a4b7b_13ba78e9",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-07-06T07:49:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aacc228d_ba4945d1",
+      "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "731856d3_d9455305",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-07-05T12:15:10Z",
       "side": 1,
       "message": "You don\u0027t need `|`: please drop it.",
+      "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "944fefa8_293e65ff",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-07-06T07:49:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "731856d3_d9455305",
       "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96c91c36_6e54a35d",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-07-06T07:49:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d657faaf_45f40966",
+      "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "529fbef9_e807b3e6",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bcd1c3c_827ff710",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-07-06T07:49:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "529fbef9_e807b3e6",
+      "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e8457b1_ba7b45a0",
@@ -99,6 +171,24 @@
       "writtenOn": "2023-07-05T12:15:10Z",
       "side": 1,
       "message": "socinfo doesn\u0027t belong to the soc bus. There\u0027s no MMIO.",
+      "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f7b915_571308af",
+        "filename": "Documentation/devicetree/bindings/soc/mediatek/mtk-socinfo.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1545708
+      },
+      "writtenOn": "2023-07-06T07:49:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e8457b1_ba7b45a0",
       "revId": "47d51d5cc8313ad514271cd63d930a1debc4eec8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

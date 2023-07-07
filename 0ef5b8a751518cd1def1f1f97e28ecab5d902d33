@@ -33,6 +33,24 @@
       "message": "If this is on purpose, please explain in the commit message.",
       "revId": "0ef5b8a751518cd1def1f1f97e28ecab5d902d33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "482c6515_bc3fa6a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-07-07T01:54:17Z",
+      "side": 1,
+      "message": "Updated the commit message.\n\nThe purpose is exchanging code between commits.\n\n\nNot sure if it worths the effort; otherwise, we can always do it during kernel rebase.",
+      "parentUuid": "3aa10d27_b4f329eb",
+      "revId": "0ef5b8a751518cd1def1f1f97e28ecab5d902d33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

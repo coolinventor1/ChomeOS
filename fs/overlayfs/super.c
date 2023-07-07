@@ -15,6 +15,7 @@
 #include <linux/seq_file.h>
 #include <linux/posix_acl_xattr.h>
 #include <linux/exportfs.h>
+#include <linux/sysfs.h>
 #include "overlayfs.h"
 
 MODULE_AUTHOR("Miklos Szeredi <miklos@szeredi.hu>");
@@ -2075,9 +2076,15 @@ out:
 	return err;
 }
 
+static int disable_overlayfs;
+
 static struct dentry *ovl_mount(struct file_system_type *fs_type, int flags,
 				const char *dev_name, void *raw_data)
 {
+	if (disable_overlayfs) {
+		pr_err("mount: overlayfs has been disabled\n");
+		return -EINVAL;
+	}
 	return mount_nodev(fs_type, flags, raw_data, ovl_fill_super);
 }
 
@@ -2096,6 +2103,31 @@ static void ovl_inode_init_once(void *foo)
 	inode_init_once(&oi->vfs_inode);
 }
 
+static ssize_t disable_overlayfs_show(struct kobject *kobj,
+				      struct kobj_attribute *attr, char *buf)
+{
+  return sprintf(buf, "%d\n", disable_overlayfs);
+}
+
+static ssize_t disable_overlayfs_store(struct kobject *kobj,
+				       struct kobj_attribute *attr,
+				       const char *buf, size_t count)
+{
+	/* Permanently disable overlayfs (until next boot) */
+	if (disable_overlayfs)
+		pr_warn("overlayfs is already disabled");
+	else
+		pr_info("disabling overlayfs");
+	disable_overlayfs = 1;
+	return count;
+}
+
+static struct kobj_attribute disable_overlayfs_attribute =
+	__ATTR(disable_overlayfs,
+	       0644,
+	       disable_overlayfs_show,
+	       disable_overlayfs_store);
+
 static int __init ovl_init(void)
 {
 	int err;
@@ -2111,9 +2143,14 @@ static int __init ovl_init(void)
 	err = ovl_aio_request_cache_init();
 	if (!err) {
 		err = register_filesystem(&ovl_fs_type);
-		if (!err)
-			return 0;
-
+		if (!err) {
+			/* Create a sysfs to disable this in release images. */
+			err = sysfs_create_file(
+				fs_kobj, &disable_overlayfs_attribute.attr);
+			if (!err)
+				return 0;
+			unregister_filesystem(&ovl_fs_type);
+		}
 		ovl_aio_request_cache_destroy();
 	}
 	kmem_cache_destroy(ovl_inode_cachep);

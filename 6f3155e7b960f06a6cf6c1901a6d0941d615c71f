@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c652c761_22e1d1b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-07T14:07:37Z",
+      "side": 1,
+      "message": "+weishun\n\nhi Justin and Yongqiang, this patch has already put off for almost a month. Please help make sure if the DRM_INFO log will be in dmesg in `default log level`, as this crash can\u0027t easily repro but observed a lot on crash/\n\nI\u0027ll be OOO on 7/10 ~ 7/17, please make sure the patch can collect sufficient info as much as possible.",
+      "revId": "6f3155e7b960f06a6cf6c1901a6d0941d615c71f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "411dcff5_97609fd8",

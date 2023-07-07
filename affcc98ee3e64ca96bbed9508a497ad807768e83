@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eacdd77c_c1f12be3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-07-07T00:49:58Z",
+      "side": 1,
+      "message": "I recall a previous discussion that suspend/resume will not cause hci_dev unregister. So I am not sure this test is valid? Can you reproduce the crash without this CL?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 60
+      },
+      "revId": "affcc98ee3e64ca96bbed9508a497ad807768e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

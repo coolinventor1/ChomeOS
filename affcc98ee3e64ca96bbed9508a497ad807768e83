@@ -22,6 +22,30 @@
       },
       "revId": "affcc98ee3e64ca96bbed9508a497ad807768e83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee181e9e_01f085fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-07T01:43:56Z",
+      "side": 1,
+      "message": "suspend/resume may not _cause_ unregistration, but the remote device may disappear while the system is suspended. This in turn could possibly cause unregistration when the system resumes. This is a widespread problem with other device types such as usb. I don\u0027t know how BT handles that situation, but I would not at all be surprised if it is problematic for BT as well. If there is a disagreement if this can be seen or not, I would suggest to handle the situation and add a warning backtrace if it is observed.\nNote that I am not sure if the patch is sufficient: What happens if the device was removed before the call to hci_dev_hold() ?",
+      "parentUuid": "eacdd77c_c1f12be3",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 60
+      },
+      "revId": "affcc98ee3e64ca96bbed9508a497ad807768e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

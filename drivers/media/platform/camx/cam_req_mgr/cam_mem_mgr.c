@@ -234,6 +234,9 @@ end:
 				buf_handle, rc);
 			rc = -ENOMEM;
 		}
+
+		/* @FIXME */
+		WARN_ON(kref_read(&tbl->bufq[idx].krefcount) > 99);
 	}
 
 	mutex_unlock(&tbl->m_lock);

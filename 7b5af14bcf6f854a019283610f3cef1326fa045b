@@ -88,6 +88,24 @@
       "parentUuid": "8cde1d16_b1105428",
       "revId": "7b5af14bcf6f854a019283610f3cef1326fa045b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e60f1de_a5f74df3",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1544637
+      },
+      "writtenOn": "2023-07-07T20:43:49Z",
+      "side": 0,
+      "message": "The Kconfig change is no longer needed in the other CL, so this CL no longer needs to be part of a CQ-Depend relation.",
+      "parentUuid": "bd06bb18_14f62ce8",
+      "revId": "7b5af14bcf6f854a019283610f3cef1326fa045b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

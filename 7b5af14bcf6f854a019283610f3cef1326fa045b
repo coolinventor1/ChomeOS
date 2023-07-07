@@ -52,6 +52,24 @@
       "parentUuid": "f295c637_758e2ff0",
       "revId": "7b5af14bcf6f854a019283610f3cef1326fa045b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cde1d16_b1105428",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-07-07T17:28:45Z",
+      "side": 0,
+      "message": "I guess I might know why the AMD generic build is failing due to not including the chromeOS LSM.\n\nhttps://buganizer.corp.google.com/issues/290348699\n\naddExtraCheckForChromeOSKernelCI doesn\u0027t have ChromeOS LSM, and the failed build might be to that.",
+      "parentUuid": "fd4e651a_785f8062",
+      "revId": "7b5af14bcf6f854a019283610f3cef1326fa045b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -70,6 +70,24 @@
       "parentUuid": "fd4e651a_785f8062",
       "revId": "7b5af14bcf6f854a019283610f3cef1326fa045b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd06bb18_14f62ce8",
+        "filename": "chromeos/config/chromeos/base.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-07-07T17:31:16Z",
+      "side": 0,
+      "message": "but need to double check and confirm.",
+      "parentUuid": "8cde1d16_b1105428",
+      "revId": "7b5af14bcf6f854a019283610f3cef1326fa045b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

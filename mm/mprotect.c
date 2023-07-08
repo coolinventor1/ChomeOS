@@ -581,6 +581,15 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 				goto out;
 		}
 	}
+
+	if (!can_modify_mm(current->mm, start, end, MM_PROTECT,
+			   ON_BEHALF_OF_USERSPACE)) {
+		printk(KERN_DEBUG "can_modify_mm reject pid=%d",
+		       task_pid_nr(current));
+		error = -EACCES;
+		goto out;
+	}
+
 	if (start > vma->vm_start)
 		prev = vma;
 

@@ -265,6 +265,16 @@ extern unsigned int kobjsize(const void *objp);
 #endif
 
 /*
+ * vm_seals in vm_area_struct, see mm_types.h.
+ * When changing, update also include/trace/events/mmflags.h
+ */
+/* TODO: update include/trace/events/mmflags */
+#define VM_SEAL_NONE 0x00000000
+#define VM_SEAL_PROT 0x00000001
+#define VM_SEAL_ADVISE 0x00000002
+#define VM_SEAL_LOCK 0x00000004
+
+/*
  * vm_flags in vm_area_struct, see mm_types.h.
  * When changing, update also include/trace/events/mmflags.h
  */
@@ -2627,6 +2637,25 @@ extern int __do_munmap(struct mm_struct *, unsigned long, size_t,
 extern int do_munmap(struct mm_struct *, unsigned long, size_t,
 		     struct list_head *uf);
 extern int do_madvise(struct mm_struct *mm, unsigned long start, size_t len_in, int behavior);
+
+enum caller_origin {
+	ON_BEHALF_OF_KERNEL = 0,
+	ON_BEHALF_OF_USERSPACE,
+};
+
+enum mm_action {
+	MM_SEAL,
+	MM_PROTECT,
+	MM_UNMAP,
+	MM_REMAP,
+	MM_MAP,
+	MM_ADVISE,
+	MM_LOCK,
+};
+
+extern bool can_modify_mm(struct mm_struct *mm, unsigned long start,
+			  unsigned long end, enum mm_action action,
+			  enum caller_origin called);
 
 #ifdef CONFIG_MMU
 extern int __mm_populate(unsigned long addr, unsigned long len,

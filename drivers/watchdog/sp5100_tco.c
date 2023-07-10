@@ -55,6 +55,7 @@ struct sp5100_tco {
 	struct watchdog_device wdd;
 	void __iomem *tcobase;
 	enum tco_reg_layout tco_reg_layout;
+	bool action_en;
 };
 
 /* the watchdog platform device */
@@ -104,8 +105,21 @@ static int tco_timer_start(struct watchdog_device *wdd)
 	struct sp5100_tco *tco = watchdog_get_drvdata(wdd);
 	u32 val;
 
+	/*
+	 * Set the start/stop flag and the action enabled flag. The action
+	 * enabled flag is only necessary here in the following scenario:
+	 *
+	 * 1. Boot the system.
+	 * 2. Never start the watchdog.
+	 * 3. Enter/exit suspend.
+	 * 4. Start the watchdog.
+	 *
+	 * Under those circumstances, the action enabled flag is left disabled.
+	 * The watchdog will continue to decrement, but the actual reset action
+	 * will never occur.
+	 */
 	val = readl(SP5100_WDT_CONTROL(tco->tcobase));
-	val |= SP5100_WDT_START_STOP_BIT;
+	val |= SP5100_WDT_START_STOP_BIT | SP5100_WDT_ACTION_ENABLED;
 	writel(val, SP5100_WDT_CONTROL(tco->tcobase));
 
 	/* This must be a distinct write. */
@@ -508,6 +522,8 @@ static int sp5100_tco_probe(struct platform_device *pdev)
 	if (!tco)
 		return -ENOMEM;
 
+	platform_set_drvdata(pdev, tco);
+
 	tco->tco_reg_layout = tco_reg_layout(sp5100_tco_pci);
 
 	wdd = &tco->wdd;
@@ -535,14 +551,50 @@ static int sp5100_tco_probe(struct platform_device *pdev)
 	/* Show module parameters */
 	dev_info(dev, "initialized. heartbeat=%d sec (nowayout=%d)\n",
 		 wdd->timeout, nowayout);
-
 	return 0;
 }
+
+static int sp5100_tco_suspend(struct device *dev)
+{
+	struct platform_device *pdev;
+	struct sp5100_tco *tco;
+	u32 val;
+
+	pdev = container_of(dev, struct platform_device, dev);
+	tco = platform_get_drvdata(pdev);
+	val = readl(SP5100_WDT_CONTROL(tco->tcobase));
+	tco->action_en = !!(val & SP5100_WDT_ACTION_ENABLED);
+	if (tco->action_en)
+		dev_dbg(dev, "Action enabled upon suspend\n");
+	return 0;
+}
+
+static int sp5100_tco_resume(struct device *dev)
+{
+	struct platform_device *pdev;
+	struct sp5100_tco *tco;
+
+	pdev = container_of(dev, struct platform_device, dev);
+
+	tco = platform_get_drvdata(pdev);
+	if (tco->action_en) {
+		u32 val;
+
+		dev_dbg(dev, "Restoring action enabled flag\n");
+		val = readl(SP5100_WDT_CONTROL(tco->tcobase));
+		val |= SP5100_WDT_ACTION_ENABLED;
+		writel(val, SP5100_WDT_CONTROL(tco->tcobase));
+	}
+	return 0;
+}
+
+DEFINE_SIMPLE_DEV_PM_OPS(sp5100_tco_pm, sp5100_tco_suspend, sp5100_tco_resume);
 
 static struct platform_driver sp5100_tco_driver = {
 	.probe		= sp5100_tco_probe,
 	.driver		= {
 		.name	= TCO_DRIVER_NAME,
+		.pm	= pm_sleep_ptr(&sp5100_tco_pm),
 	},
 };
 

@@ -2965,7 +2965,7 @@ static int __maybe_unused ov08x40_suspend(struct device *dev)
 
 	if (ov08x->streaming)
 		ov08x40_stop_streaming(ov08x);
-
+	dev_dbg("debug-zhk : suspend succful\n");
 	return 0;
 }
 

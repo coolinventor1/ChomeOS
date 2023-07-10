@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b06ee5f_515cce5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-07-10T21:08:49Z",
+      "side": 1,
+      "message": "I would like to cherry-pick this also to kernel 6.1 (currently it\u0027s part of 5.10 and 5.15). Any objections? 😊",
+      "revId": "c2432eeaaa47d010a006ad4ac95dfefe596b17f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

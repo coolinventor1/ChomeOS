@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52398f15_b2b7111c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-07-10T21:51:41Z",
+      "side": 1,
+      "message": "Patch works for me!\n\nCharishma FYI, this should be a part of the upstream series.",
+      "revId": "f5c71f08fb3b5b1d02d8fba7650276a8df893536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

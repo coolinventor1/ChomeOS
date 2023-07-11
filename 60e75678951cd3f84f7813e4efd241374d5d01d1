@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba10affb_6d7db3d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525737
+      },
+      "writtenOn": "2023-07-11T09:17:36Z",
+      "side": 1,
+      "message": "change found by bot is already backported 4677433: UPSTREAM: platform/x86/amd: pmc: remove CONFIG_SUSPEND checks | https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4677433\n\nDont know how to make bot happy here",
+      "revId": "60e75678951cd3f84f7813e4efd241374d5d01d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

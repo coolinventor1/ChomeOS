@@ -4,7 +4,7 @@
  *
  *  Copyright (C) 1991, 1992, 1993, 1994  Linus Torvalds
  *
- *  Swap reorganised 29.12.95, 
+ *  Swap reorganised 29.12.95,
  *  Asynchronous swapping added 30.12.95. Stephen Tweedie
  *  Removed race in async swapping. 14.4.1996. Bruno Haible
  *  Add swap of shared pages through the page cache. 20.2.1998. Stephen Tweedie
@@ -32,19 +32,21 @@ static void __end_swap_bio_write(struct bio *bio)
 	struct page *page = bio_first_page_all(bio);
 
 	if (bio->bi_status) {
-		SetPageError(page);
-		/*
-		 * We failed to write the page out to swap-space.
-		 * Re-dirty the page in order to avoid it being reclaimed.
-		 * Also print a dire warning that things will go BAD (tm)
-		 * very quickly.
-		 *
-		 * Also clear PG_reclaim to avoid folio_rotate_reclaimable()
-		 */
 		set_page_dirty(page);
-		pr_alert_ratelimited("Write-error on swap-device (%u:%u:%llu)\n",
-				     MAJOR(bio_dev(bio)), MINOR(bio_dev(bio)),
-				     (unsigned long long)bio->bi_iter.bi_sector);
+		// if (bio->bi_status != BLK_STS_TOO_BIG) {
+			SetPageError(page);
+			/*
+			 * We failed to write the page out to swap-space.
+			 * Re-dirty the page in order to avoid it being reclaimed.
+			 * Also print a dire warning that things will go BAD (tm)
+			 * very quickly.
+			 *
+			 * Also clear PG_reclaim to avoid folio_rotate_reclaimable()
+			 */
+			pr_alert_ratelimited("Write-error on swap-device (%u:%u:%llu)\n",
+							 MAJOR(bio_dev(bio)), MINOR(bio_dev(bio)),
+							 (unsigned long long)bio->bi_iter.bi_sector);
+		// }
 		ClearPageReclaim(page);
 	}
 	end_page_writeback(page);
@@ -204,7 +206,9 @@ int swap_writepage(struct page *page, struct writeback_control *wbc)
 		folio_end_writeback(folio);
 		return 0;
 	}
+	// return __swap_writepage(&folio->page, wbc);
 	__swap_writepage(&folio->page, wbc);
+
 	return 0;
 }
 
@@ -348,6 +352,14 @@ static void swap_writepage_bdev_sync(struct page *page,
 
 	submit_bio_wait(&bio);
 	__end_swap_bio_write(&bio);
+
+	// if (bio.bi_status == BLK_STS_TOO_BIG) {
+	// 	set_page_dirty(page);
+	// 	ClearPageReclaim(page);
+	// 	return AOP_WRITEPAGE_ACTIVATE;
+	// }
+
+	// return 0;
 }
 
 static void swap_writepage_bdev_async(struct page *page,
@@ -369,6 +381,7 @@ static void swap_writepage_bdev_async(struct page *page,
 	submit_bio(bio);
 }
 
+// int __swap_writepage(struct page *page, struct writeback_control *wbc)
 void __swap_writepage(struct page *page, struct writeback_control *wbc)
 {
 	struct swap_info_struct *sis = page_swap_info(page);
@@ -382,9 +395,12 @@ void __swap_writepage(struct page *page, struct writeback_control *wbc)
 	if (data_race(sis->flags & SWP_FS_OPS))
 		swap_writepage_fs(page, wbc);
 	else if (sis->flags & SWP_SYNCHRONOUS_IO)
+		// return swap_writepage_bdev_sync(page, wbc, sis);
 		swap_writepage_bdev_sync(page, wbc, sis);
 	else
 		swap_writepage_bdev_async(page, wbc, sis);
+
+	// return 0;
 }
 
 void swap_write_unplug(struct swap_iocb *sio)

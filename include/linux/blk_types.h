@@ -164,6 +164,13 @@ typedef u16 blk_short_t;
  */
 #define BLK_STS_ZONE_ACTIVE_RESOURCE	((__force blk_status_t)16)
 
+
+/*
+ * BLK_STS_TOO_BIG will be returned when driver decides that the
+ * write was too large, it should not be retried with the same contents.
+ */
+#define BLK_STS_TOO_BIG ((__force blk_status_t)17)
+
 /*
  * BLK_STS_OFFLINE is returned from the driver when the target device is offline
  * or is being taken offline. This could help differentiate the case where a

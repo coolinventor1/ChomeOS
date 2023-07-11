@@ -121,6 +121,8 @@ struct zram {
 	 * we can store in a disk.
 	 */
 	u64 disksize;	/* bytes */
+	/* this flag will cause zram stores of huge pages to return an error */
+	atomic_t fail_hugepage_writes;
 	const char *comp_algs[ZRAM_MAX_COMPS];
 	s8 num_active_comps;
 	/*

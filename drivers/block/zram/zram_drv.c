@@ -962,6 +962,30 @@ static ssize_t max_comp_streams_store(struct device *dev,
 	return len;
 }
 
+static ssize_t fail_hugepage_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct zram *zram = dev_to_zram(dev);
+	return scnprintf(buf, PAGE_SIZE, "%d\n", atomic_read(&zram->fail_hugepage_writes));
+}
+
+static ssize_t fail_hugepage_store(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t len)
+{
+	struct zram *zram = dev_to_zram(dev);
+	int ret;
+	int v;
+	ret = kstrtoint(buf, 10, &v);
+	if (ret)
+		return ret;
+	if (v < 0 || v > 1)
+		return -EINVAL;
+
+	atomic_set(&zram->fail_hugepage_writes, v);
+
+	return len;
+}
+
 static void comp_algorithm_set(struct zram *zram, u32 prio, const char *alg)
 {
 	/* Do not free statically defined compression algorithms */
@@ -1443,8 +1467,16 @@ compress_again:
 		return ret;
 	}
 
-	if (comp_len >= huge_class_size)
+	if (comp_len >= huge_class_size) {
+		if (atomic_read(&zram->fail_hugepage_writes)) {
+			zcomp_stream_put(zram->comps[ZRAM_PRIMARY_COMP]);
+			zs_free(zram->mem_pool, handle);
+			return -E2BIG;
+		}
+
 		comp_len = PAGE_SIZE;
+	}
+
 	/*
 	 * handle allocation has 2 paths:
 	 * a) fast path is executed with preemption disabled (for
@@ -1900,6 +1932,7 @@ static void zram_bio_write(struct zram *zram, struct bio *bio)
 	struct bvec_iter iter;
 	struct bio_vec bv;
 	unsigned long start_time;
+	int ret;
 
 	start_time = bio_start_io_acct(bio);
 	bio_for_each_segment(bv, bio, iter) {
@@ -1907,7 +1940,12 @@ static void zram_bio_write(struct zram *zram, struct bio *bio)
 		u32 offset = (iter.bi_sector & (SECTORS_PER_PAGE - 1)) <<
 				SECTOR_SHIFT;
 
-		if (zram_bvec_write(zram, &bv, index, offset, bio) < 0) {
+		ret = zram_bvec_write(zram, &bv, index, offset, bio);
+		if (ret == -E2BIG) {
+			bio->bi_status = BLK_STS_TOO_BIG;
+			break;
+		}
+		else if (ret < 0) {
 			atomic64_inc(&zram->stats.failed_writes);
 			bio->bi_status = BLK_STS_IOERR;
 			break;
@@ -2131,6 +2169,7 @@ static const struct block_device_operations zram_devops = {
 
 static DEVICE_ATTR_WO(compact);
 static DEVICE_ATTR_RW(disksize);
+static DEVICE_ATTR_RW(fail_hugepage);
 static DEVICE_ATTR_RO(initstate);
 static DEVICE_ATTR_WO(reset);
 static DEVICE_ATTR_WO(mem_limit);
@@ -2151,6 +2190,7 @@ static DEVICE_ATTR_WO(recompress);
 
 static struct attribute *zram_disk_attrs[] = {
 	&dev_attr_disksize.attr,
+	&dev_attr_fail_hugepage.attr,
 	&dev_attr_initstate.attr,
 	&dev_attr_reset.attr,
 	&dev_attr_compact.attr,

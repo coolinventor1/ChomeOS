@@ -1444,6 +1444,7 @@ static int shmem_writepage(struct page *page, struct writeback_control *wbc)
 	if (add_to_swap_cache(folio, swap,
 			__GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN,
 			NULL) == 0) {
+		// int ret;
 		spin_lock_irq(&info->lock);
 		shmem_recalc_inode(inode);
 		info->swapped++;
@@ -1454,8 +1455,27 @@ static int shmem_writepage(struct page *page, struct writeback_control *wbc)
 
 		mutex_unlock(&shmem_swaplist_mutex);
 		BUG_ON(folio_mapped(folio));
+
 		swap_writepage(&folio->page, wbc);
 		return 0;
+		// ret = swap_writepage(&folio->page, wbc);
+
+		// if (ret != AOP_WRITEPAGE_ACTIVATE)
+		// 	return 0;
+
+		// ret = shmem_add_to_page_cache(folio, mapping, index,
+		// 		swp_to_radix_entry(swap),
+		// 		__GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN,
+		// 		NULL);
+		// if (!ret) {
+		// 	spin_lock_irq(&info->lock);
+		// 	info->swapped--;
+		// 	spin_unlock_irq(&info->lock);
+		// 	swap_free(swap);
+		// }
+
+		// delete_from_swap_cache(folio);
+		// goto redirty;
 	}
 
 	mutex_unlock(&shmem_swaplist_mutex);

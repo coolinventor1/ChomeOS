@@ -16,6 +16,24 @@
       "message": "I generally do not like reverting patches that are coming from upstream. It looks like you have found an issue with missing call to disable the queue on suspend which will make the transport work. Can you send it upstream?\n\nAnother issue I believe is vsh. Can we simply terminate it and reconnect after resume? This is typical for network-like connections.",
       "revId": "a884eb284675325b6482b81d4a621e57e045a662",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a87993a_23870606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528042
+      },
+      "writtenOn": "2023-07-11T22:46:28Z",
+      "side": 1,
+      "message": "I really didn\u0027t want to revert upstream patch either but it seems like a compromised, temporary solution.\n\nMentioned kernel snippet which I initially prepared, which de-activates the vsock virtqueue is not enough (and actually not needed, see below) and with it vsh doesn\u0027t work even after terminating and reconnecting again.\n\nI\u0027ve actually get further with debugging before reverting this patch and ended up with no extra kernel patch but with implementing the reset hook for vsock device in crosvm (the guest kernel during virtio/vsock suspend traps to crosvm and invokes reset hook for vhost/vsock device). My WIP crosvm implementation actually stops the vhost/vsock worker and stops vhost driver which is then re-initialized during resume (it actually also resets the virtqueue making them de-activated so no extra kernel patch is needed). With it the vsh works after S/R cycles (in contrast to initial kernel temporary W/A that you mention) and in general consecutive S/R cycles works fine as well but there are still 2 issues:\n\n1) After 2 or more S/R cycle if we wait for some time (minute or two) vsh connection and any other vsock based communication stops working till next suspend/resume cycle which triggers the vsock reset and it is because vsock virtqueues fill up and there is some issue with freeing - this needs extra debugging and can be solved for sure but is also not the worst issue here:\n\n2) Despite that vsh (host) is able to communicate with vshd (guest) there will be still issues with other vsock based communication which will not be easy to fix: one of it is maitred which is the init process for the guest and can\u0027t be terminated and reconnected after resume. Maitred uses vsock to communicate with concierge. There are also other processes which rely on vsock.\n\nAfter all above I came to the conclusion that for non VM migration case we really do not need to perform any extra steps for vsock suspend/resume and ended up with this revert as a temporary solution. I think that long term fix will be to separate the virtio suspend and freeze dev_pm_ops so we actually trigger virtio_vsock_freeze only during freeze (hibernate) and do nothing during suspend. This will be a bit more time consuming since will have to go through upstream process therefore as a compromised solution I started considering this revert as a temporary solution which can be reverted when mentioned long-term solution will land in upstream kernel.\n\nPlease let me know what you think.",
+      "parentUuid": "309dbe05_33992040",
+      "revId": "a884eb284675325b6482b81d4a621e57e045a662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

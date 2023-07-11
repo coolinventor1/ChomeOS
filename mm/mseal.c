@@ -45,6 +45,9 @@ static bool arch_can_do_mseal(unsigned long flags)
 	return true;
 }
 
+/*
+ * Check if the vma is allowed to be modified.
+ */
 bool can_modify_vma(struct vm_area_struct *vma, enum mm_action action,
 		    enum caller_origin called)
 {
@@ -81,6 +84,48 @@ bool can_modify_vma(struct vm_area_struct *vma, enum mm_action action,
 		break;
 	}
 
+	return true;
+}
+
+/*
+ * Check if the vmas of memory range are allowed to be modified.
+ */
+bool can_modify_mm(struct mm_struct *mm, unsigned long start, unsigned long end,
+		   enum mm_action action, enum caller_origin called)
+
+{
+	struct vm_area_struct *vma;
+
+	if (start >> 16 == 0x5000) {
+		printk(KERN_DEBUG "can_modify_mm start=%x, end=%x, pid=%d",
+		       start, end, task_pid_nr(current));
+	}
+
+	while (true) {
+		vma = find_vma_intersection(mm, start, end);
+		if (!vma)
+			break;
+
+		if (!can_modify_vma(vma, action, called)) {
+			printk(KERN_DEBUG
+			       "can_modify_mm return rejected start=%x, end=%x, pid=%d",
+			       start, end, task_pid_nr(current));
+			return false;
+		}
+
+		if (end < vma->vm_end)
+			break;
+
+		start = vma->vm_end;
+	}
+
+	if (start >> 16 == 0x5000) {
+		printk(KERN_DEBUG
+		       "can_modify_mm return allowed start=%x, end=%x, pid=%d",
+		       start, end, task_pid_nr(current));
+	}
+
+	// Allow by default.
 	return true;
 }
 
@@ -223,64 +268,12 @@ static int do_mseal(unsigned long start, size_t len, unsigned long flags)
 	if (mmap_write_lock_killable(mm))
 		return -EINTR;
 
-	if (!can_modify_mm(current->mm, start, end, MM_SEAL,
-			   ON_BEHALF_OF_USERSPACE)) {
-		printk(KERN_DEBUG "do_mseal:can_modify_mm reject pid=%d",
-		       task_pid_nr(current));
-		ret = -EACCES;
-		goto out;
-	}
-
 	ret = apply_mm_seal(start, end, flags);
 	printk(KERN_DEBUG "do_mseal apply_mm_seal ret=%d, flags pid=%d", ret,
 	       task_pid_nr(current));
 
-out:
 	mmap_write_unlock(current->mm);
 	return ret;
-}
-
-/*
- * Check if the vmas of memory range are allowed to be modified,
- * such as mseal()
- */
-bool can_modify_mm(struct mm_struct *mm, unsigned long start, unsigned long end,
-		   enum mm_action action, enum caller_origin called)
-
-{
-	struct vm_area_struct *vma;
-
-	if (start >> 16 == 0x5000) {
-		printk(KERN_DEBUG "can_modify_mm start=%x, end=%x, pid=%d",
-		       start, end, task_pid_nr(current));
-	}
-
-	while (true) {
-		vma = find_vma_intersection(mm, start, end);
-		if (!vma)
-			break;
-
-		if (!can_modify_vma(vma, action, called)) {
-			printk(KERN_DEBUG
-			       "can_modify_mm return rejected start=%x, end=%x, pid=%d",
-			       start, end, task_pid_nr(current));
-			return false;
-		}
-
-		if (end < vma->vm_end)
-			break;
-
-		start = vma->vm_end;
-	}
-
-	if (start >> 16 == 0x5000) {
-		printk(KERN_DEBUG
-		       "can_modify_mm return allowed start=%x, end=%x, pid=%d",
-		       start, end, task_pid_nr(current));
-	}
-
-	// Allow by default.
-	return true;
 }
 
 SYSCALL_DEFINE3(mseal, unsigned long, start, size_t, len, int, flags)

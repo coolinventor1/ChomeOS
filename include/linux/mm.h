@@ -2657,6 +2657,9 @@ extern bool can_modify_mm(struct mm_struct *mm, unsigned long start,
 			  unsigned long end, enum mm_action action,
 			  enum caller_origin called);
 
+bool can_modify_vma(struct vm_area_struct *vma, enum mm_action action,
+		    enum caller_origin called);
+
 #ifdef CONFIG_MMU
 extern int __mm_populate(unsigned long addr, unsigned long len,
 			 int ignore_errors);

@@ -582,14 +582,6 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 		}
 	}
 
-	if (!can_modify_mm(current->mm, start, end, MM_PROTECT,
-			   ON_BEHALF_OF_USERSPACE)) {
-		printk(KERN_DEBUG "can_modify_mm reject pid=%d",
-		       task_pid_nr(current));
-		error = -EACCES;
-		goto out;
-	}
-
 	if (start > vma->vm_start)
 		prev = vma;
 
@@ -640,6 +632,13 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 			error = vma->vm_ops->mprotect(vma, nstart, tmp, newflags);
 			if (error)
 				goto out;
+		}
+
+		if (!can_modify_vma(vma, MM_PROTECT, ON_BEHALF_OF_USERSPACE)) {
+			printk(KERN_DEBUG "can_modify_vma reject pid=%d",
+			       task_pid_nr(current));
+			error = -EACCES;
+			goto out;
 		}
 
 		error = mprotect_fixup(vma, &prev, nstart, tmp, newflags);

@@ -141,6 +141,24 @@
       "message": "Wouldn\u0027t this function be effectively a no-op on ARCH_X86, because PCI devices are expected to be coherent by default?\n\nIs IPU6 always non-coherent or the coherency depends on the DMA port and/or internal configuration inside the IPU?",
       "revId": "89a32fbea0007f9c0fce7fefb70926a3577c0413",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d7e1c1d_7813c2e9",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2023-07-11T08:34:20Z",
+      "side": 1,
+      "message": "Yes, dma_sync_sg_for_cpu() actually do nothing on ARCH_X86.\n\nIPU6 coherency depends on the internal hardware configuration.  I made some experimental tests, but have not finished.",
+      "parentUuid": "8c6bffc0_4e7ca697",
+      "revId": "89a32fbea0007f9c0fce7fefb70926a3577c0413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

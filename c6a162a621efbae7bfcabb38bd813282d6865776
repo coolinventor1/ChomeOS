@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf699a8_54a5e825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568967
+      },
+      "writtenOn": "2023-07-11T18:35:46Z",
+      "side": 1,
+      "message": "Looks good - as a side note, this patch is from ADL days. Be aware that all patches were ordered as \"old ADL series first + new drm/i915/pxp/mtl new patches thereafter for MTL\".",
+      "revId": "c6a162a621efbae7bfcabb38bd813282d6865776",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

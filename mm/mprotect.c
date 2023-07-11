@@ -633,6 +633,11 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 				goto out;
 		}
 
+		if (!can_modify_vma(vma, MM_PROTECT, ON_BEHALF_OF_USERSPACE)) {
+			error = -EACCES;
+			goto out;
+		}
+
 		error = mprotect_fixup(vma, &prev, nstart, tmp, newflags);
 		if (error)
 			goto out;

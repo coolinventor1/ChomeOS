@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "309dbe05_33992040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-07-11T17:32:25Z",
+      "side": 1,
+      "message": "I generally do not like reverting patches that are coming from upstream. It looks like you have found an issue with missing call to disable the queue on suspend which will make the transport work. Can you send it upstream?\n\nAnother issue I believe is vsh. Can we simply terminate it and reconnect after resume? This is typical for network-like connections.",
+      "revId": "a884eb284675325b6482b81d4a621e57e045a662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

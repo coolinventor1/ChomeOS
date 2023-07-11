@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98d8e590_11fa0101",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-11T13:40:47Z",
+      "side": 1,
+      "message": "First, this should be two patches: One fixing the problem and the second to revert the revert. Second, the problem exists in the upstream kernel, and the patch should really be sent upstream.",
+      "revId": "6fd9fbc4e5d6a0b08a19163c1cc37c50450f7725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "Verified on my Rex (kernel 6.1)",
       "revId": "1ff1ef8100f15b5c801657f04669076704dfda1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d730e565_bd53fd52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-07-11T14:19:55Z",
+      "side": 1,
+      "message": "Reminder that I need to take another look at upstreaming this",
+      "revId": "1ff1ef8100f15b5c801657f04669076704dfda1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

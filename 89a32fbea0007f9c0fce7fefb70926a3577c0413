@@ -124,6 +124,23 @@
       "parentUuid": "f794aad0_b0a2311e",
       "revId": "89a32fbea0007f9c0fce7fefb70926a3577c0413",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6bffc0_4e7ca697",
+        "filename": "drivers/media/pci/intel/ipu-dma.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2023-07-11T08:21:50Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this function be effectively a no-op on ARCH_X86, because PCI devices are expected to be coherent by default?\n\nIs IPU6 always non-coherent or the coherency depends on the DMA port and/or internal configuration inside the IPU?",
+      "revId": "89a32fbea0007f9c0fce7fefb70926a3577c0413",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

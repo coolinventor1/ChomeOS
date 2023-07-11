@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "394a0116_82a6ecdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-07-11T17:35:34Z",
+      "side": 1,
+      "message": "Please mark this as HACK since we are not planning on upstreaming it and if we ever support long-term snapshots (viable across reboots) we will have to revert this.",
+      "revId": "58cb69f661a2b5291a453c342744a4383dd8d007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

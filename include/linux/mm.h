@@ -274,6 +274,22 @@ extern unsigned int kobjsize(const void *objp);
 #define VM_SEAL_ADVISE 0x00000002
 #define VM_SEAL_LOCK 0x00000004
 
+
+enum caller_origin {
+	ON_BEHALF_OF_KERNEL = 0,
+	ON_BEHALF_OF_USERSPACE,
+};
+
+enum mm_action {
+	MM_SEAL,
+	MM_PROTECT,
+	MM_UNMAP,
+	MM_REMAP,
+	MM_MAP,
+	MM_ADVISE,
+	MM_LOCK,
+};
+
 /*
  * vm_flags in vm_area_struct, see mm_types.h.
  * When changing, update also include/trace/events/mmflags.h
@@ -2633,25 +2649,10 @@ extern unsigned long do_mmap(struct file *file, unsigned long addr,
 	unsigned long len, unsigned long prot, unsigned long flags,
 	unsigned long pgoff, unsigned long *populate, struct list_head *uf);
 extern int __do_munmap(struct mm_struct *, unsigned long, size_t,
-		       struct list_head *uf, bool downgrade);
+		       struct list_head *uf, bool downgrade, enum caller_origin called);
 extern int do_munmap(struct mm_struct *, unsigned long, size_t,
 		     struct list_head *uf);
 extern int do_madvise(struct mm_struct *mm, unsigned long start, size_t len_in, int behavior);
-
-enum caller_origin {
-	ON_BEHALF_OF_KERNEL = 0,
-	ON_BEHALF_OF_USERSPACE,
-};
-
-enum mm_action {
-	MM_SEAL,
-	MM_PROTECT,
-	MM_UNMAP,
-	MM_REMAP,
-	MM_MAP,
-	MM_ADVISE,
-	MM_LOCK,
-};
 
 extern bool can_modify_mm(struct mm_struct *mm, unsigned long start,
 			  unsigned long end, enum mm_action action,

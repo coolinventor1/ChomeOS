@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e4a6d6_900f4818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568967
+      },
+      "writtenOn": "2023-07-12T15:35:45Z",
+      "side": 1,
+      "message": "This patch on it\u0027s own looks good. However, on the redrix platform (ADL and other Gen12 variants) we had an issue with handling kcr-driven license expiry where GuC fw and GSC firmware got out of sync. The internal teams are still debugging this for a proper fix (albeit slightly lower priority) but we have a workaround in the form of the following patch that is part of the 5.15 chrome-os repo:\n\na3a6c30172a2 2023-04-05 | CHROMIUM: drm/i915/pxp: Teardown with fw first, then with GT after.  [Alan Previn]\n\nThat patch involved moving the kmd-\u003efw-termination to before the kmd-\u003egt-termination for the \"tee\" backend (i.e. function intel_pxp_tee_end_all_fw_sessions). But that move is not required for MTL because that issue (out of sync-ness) won\u0027t happen on MTL (based on the current internal designs).\n\nI am still holding off giving a +1 for now because we might wanna add that patch in here. In intels internal multi-session repo, the workaround patch above \"Teardown with fw first, then with GT after.\" was not accepted to be merged until the debug is complete so that\u0027s why the workaround isnt part of the official internal multi-session patches. However, Intel CCG E2E team has confirmed that the workaround does work reliably with all the conformance testing.",
+      "revId": "2290b8380cece3a4395e5fb1842c8b44efacfab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# ChromeOS embedded bootconfig
+kernel {
+ # Add kernel command line items here
+ # See https://docs.kernel.org/admin-guide/bootconfig.html
+ # and https://docs.kernel.org/admin-guide/kernel-parameters.html
+}
+ftrace {
+ # Add boot time tracing here
+ # See https://docs.kernel.org/trace/boottime-trace.html
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e243b4a_d124b655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568967
+      },
+      "writtenOn": "2023-07-12T15:47:39Z",
+      "side": 1,
+      "message": "looks good. Take note that internally there have been discussions on whether this along with the last 2 patches (mtl-Add client resource.. + mtl-hook up client send message...) should all be squashed together since MTL-GSCCS backend for multisession gets enabled only after all 3. But i prefered to keep it separate to easily bisect any issues on pre-MTL (but we verified internally no such issues seen).",
+      "revId": "d6820dce35b26ab01e9c694a86ceb376fa5a7d41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

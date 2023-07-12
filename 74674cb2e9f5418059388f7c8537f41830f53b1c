@@ -22,6 +22,30 @@
       },
       "revId": "74674cb2e9f5418059388f7c8537f41830f53b1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e6a940_6384ce63",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2023-07-12T09:59:21Z",
+      "side": 0,
+      "message": "why to compile unnecessary files and keep .ko on the device",
+      "parentUuid": "ac28a7f2_270a1c84",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 34
+      },
+      "revId": "74674cb2e9f5418059388f7c8537f41830f53b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

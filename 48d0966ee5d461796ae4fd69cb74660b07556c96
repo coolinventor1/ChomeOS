@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f2eee7_c4dc6ff7",
+        "filename": "drivers/net/wireless/realtek/rtw88/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2023-07-13T06:17:55Z",
+      "side": 1,
+      "message": "#822-823 are accidentally removed.",
+      "range": {
+        "startLine": 842,
+        "startChar": 1,
+        "endLine": 844,
+        "endChar": 55
+      },
+      "revId": "48d0966ee5d461796ae4fd69cb74660b07556c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

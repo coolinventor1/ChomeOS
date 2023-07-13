@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4982ad67_3fa44839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-13T21:42:54Z",
+      "side": 1,
+      "message": "BT test failing after a drm/i915 change is almost hilarious",
+      "revId": "b00452f3a30359d1a3ce3e555da30aeb81b383d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -366,6 +366,7 @@ static int mtk_camsv_set_fmt(struct v4l2_subdev *sd,
 	struct media_request *req;
 	struct mtk_cam_request *cam_req;
 	struct mtk_cam_request_stream_data *stream_data;
+	int request_fd;
 
 	struct mtk_camsv_pipeline *pipe =
 		container_of(sd, struct mtk_camsv_pipeline, subdev);
@@ -378,17 +379,18 @@ static int mtk_camsv_set_fmt(struct v4l2_subdev *sd,
 	if (!media_entity_is_streaming(&sd->entity))
 		return mtk_camsv_call_set_fmt(sd, sd_state, fmt);
 
-	if (fmt->request_fd <= 0)
+	request_fd = v4l2_subdev_format_request_fd(fmt);
+	if (request_fd <= 0)
 		return -EINVAL;
 
-	req = media_request_get_by_fd(&cam->media_dev, fmt->request_fd);
+	req = media_request_get_by_fd(&cam->media_dev, request_fd);
 	if (req) {
 		cam_req = to_mtk_cam_req(req);
 		dev_info(cam->dev, "sd:%s pad:%d pending success, req fd(%d)\n",
-			sd->name, fmt->pad, fmt->request_fd);
+			sd->name, fmt->pad, request_fd);
 	} else {
 		dev_info(cam->dev, "sd:%s pad:%d pending failed, req fd(%d) invalid\n",
-			sd->name, fmt->pad, fmt->request_fd);
+			sd->name, fmt->pad, request_fd);
 		return -EINVAL;
 	}
 

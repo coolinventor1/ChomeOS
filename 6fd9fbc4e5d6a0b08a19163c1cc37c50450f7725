@@ -34,6 +34,24 @@
       "parentUuid": "98d8e590_11fa0101",
       "revId": "6fd9fbc4e5d6a0b08a19163c1cc37c50450f7725",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a553fd8d_aaef33a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-13T16:37:27Z",
+      "side": 1,
+      "message": "Was the patch sent upstream ? If so, this CL should be replaced with a FROMLIST: patch.",
+      "parentUuid": "801afbe9_18a56a1f",
+      "revId": "6fd9fbc4e5d6a0b08a19163c1cc37c50450f7725",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

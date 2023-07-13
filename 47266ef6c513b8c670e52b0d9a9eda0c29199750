@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "febfa4f3_bf71623c",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 5448,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-07-13T17:46:13Z",
+      "side": 1,
+      "message": "i is overwritten in line 5420.",
+      "revId": "47266ef6c513b8c670e52b0d9a9eda0c29199750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

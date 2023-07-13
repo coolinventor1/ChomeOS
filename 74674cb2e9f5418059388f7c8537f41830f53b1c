@@ -46,6 +46,30 @@
       },
       "revId": "74674cb2e9f5418059388f7c8537f41830f53b1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6887da8f_fbb12754",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2023-07-13T11:25:35Z",
+      "side": 0,
+      "message": "This same config will be used for the previous platform once uprevved. I don\u0027t believe it\u0027s necessary to remove them, as for example, v5.15\u0027s config still has the ones for Renoir/guybrush.",
+      "parentUuid": "c3e6a940_6384ce63",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 34
+      },
+      "revId": "74674cb2e9f5418059388f7c8537f41830f53b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

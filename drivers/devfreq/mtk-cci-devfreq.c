@@ -226,17 +226,17 @@ static int mtk_ccifreq_opp_notifier(struct notifier_block *nb,
 
 	drv = container_of(nb, struct mtk_ccifreq_drv, opp_nb);
 
+	mutex_lock(&drv->reg_lock);
 	if (event == OPP_EVENT_ADJUST_VOLTAGE) {
 		freq = dev_pm_opp_get_freq(opp);
 
-		mutex_lock(&drv->reg_lock);
 		/* current opp item is changed */
 		if (freq == drv->pre_freq) {
 			volt = dev_pm_opp_get_voltage(opp);
 			mtk_ccifreq_set_voltage(drv, volt);
 		}
-		mutex_unlock(&drv->reg_lock);
 	}
+	mutex_unlock(&drv->reg_lock);
 
 	return 0;
 }

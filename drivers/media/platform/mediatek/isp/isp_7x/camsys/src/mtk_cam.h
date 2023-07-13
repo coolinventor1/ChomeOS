@@ -80,6 +80,7 @@ struct mtk_raw_pipeline;
 
 #define MTK_CAM_REQ_S_DATA_FLAG_SENSOR_HDL_DELAYED	BIT(8)
 
+#define v4l2_subdev_format_request_fd(x) x->reserved[0]
 struct mtk_cam_working_buf {
 	void *va;
 	dma_addr_t iova;
@@ -201,8 +202,10 @@ struct mtk_cam_request_stream_data {
 	u32 pad_fmt_update;
 	u32 vdev_fmt_update;
 	u32 vdev_selection_update;
+	u32 pad_selection_update;
 	struct v4l2_subdev_format seninf_fmt;
 	struct v4l2_subdev_format pad_fmt[MTK_RAW_PIPELINE_PADS_NUM];
+	struct v4l2_rect pad_selection[MTK_RAW_PIPELINE_PADS_NUM];
 	struct v4l2_format vdev_fmt[MTK_RAW_TOTAL_NODES];
 	struct v4l2_selection vdev_selection[MTK_RAW_TOTAL_NODES];
 	struct mtkcam_ipi_frame_param frame_params;
@@ -584,11 +587,8 @@ mtk_cam_s_data_get_res(struct mtk_cam_request_stream_data *s_data)
 static inline int
 mtk_cam_s_data_get_res_feature(struct mtk_cam_request_stream_data *s_data)
 {
-	if (s_data == NULL)
-		return 0;
-	if (!is_raw_subdev(s_data->pipe_id))
-		return 0;
-	return s_data->req->raw_pipe_data[s_data->pipe_id].res.raw_res.feature;
+	return (s_data == NULL || !is_raw_subdev(s_data->pipe_id)) ?
+		0 : s_data->req->raw_pipe_data[s_data->pipe_id].res.raw_res.feature;
 }
 
 static inline int
@@ -804,6 +804,15 @@ int mtk_cam_link_validate(struct v4l2_subdev *sd,
 			  struct media_link *link,
 			  struct v4l2_subdev_format *source_fmt,
 			  struct v4l2_subdev_format *sink_fmt);
+int mtk_cam_req_save_link_change(struct mtk_raw_pipeline *pipe,
+				 struct mtk_cam_request *cam_req,
+				 struct mtk_cam_request_stream_data *s_data);
+int mtk_cam_req_save_raw_vfmts(struct mtk_raw_pipeline *pipe,
+			       struct mtk_cam_request *cam_req,
+			       struct mtk_cam_request_stream_data *s_data);
+int mtk_cam_req_save_raw_vsels(struct mtk_raw_pipeline *pipe,
+			       struct mtk_cam_request *cam_req,
+			       struct mtk_cam_request_stream_data *s_data);
 
 struct mtk_cam_request *mtk_cam_get_req(struct mtk_cam_ctx *ctx,
 					unsigned int frame_seq_no);

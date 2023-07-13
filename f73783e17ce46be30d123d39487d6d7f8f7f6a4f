@@ -16,6 +16,24 @@
       "message": "hmm, it looks like you\u0027re still getting some merge conflicts.",
       "revId": "f73783e17ce46be30d123d39487d6d7f8f7f6a4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b702ab_0ac720b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-07-13T09:01:42Z",
+      "side": 1,
+      "message": "I haven\u0027t updated this series yet. I ran the tryjob for both v5.4 and v5.10 at the same time.",
+      "parentUuid": "eda85be2_8121c6c9",
+      "revId": "f73783e17ce46be30d123d39487d6d7f8f7f6a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

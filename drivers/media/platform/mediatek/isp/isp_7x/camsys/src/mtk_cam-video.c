@@ -1475,22 +1475,28 @@ int mtk_cam_vidioc_g_fmt(struct file *file, void *fh,
 	return 0;
 }
 
+int mtk_cam_collect_vfmt(struct mtk_raw_pipeline *pipe,
+	struct mtk_cam_video_device *node,
+	struct v4l2_format *f)
+{
+	pipe->req_vfmt_update |= (1 << node->desc.id);
+	node->pending_fmt = *f;
+
+	return 0;
+}
+
 int mtk_cam_vidioc_s_fmt(struct file *file, void *fh,
 			 struct v4l2_format *f)
 {
 	struct mtk_cam_device *cam = video_drvdata(file);
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
-	struct mtk_cam_request *cam_req;
-	struct media_request *req;
-	struct v4l2_format *vfmt;
-	struct mtk_cam_request_stream_data *stream_data;
-	s32 fd;
 	struct mtk_raw_pipeline *raw_pipeline;
 	int raw_feature = 0;
 
+	raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
+
 	if (!vb2_is_busy(node->vdev.queue)) {
 		/* Get the valid format */
-		raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
 		if (raw_pipeline)
 			raw_feature = raw_pipeline->user_res.raw_res.feature;
 
@@ -1501,30 +1507,12 @@ int mtk_cam_vidioc_s_fmt(struct file *file, void *fh,
 		return 0;
 	}
 
-	fd = f->fmt.pix_mp.request_fd;
-	if (fd < 0)
-		return -EINVAL;
-
-	req = media_request_get_by_fd(&cam->media_dev, fd);
-	if (IS_ERR(req)) {
-		dev_info(cam->dev,
-			"%s:pipe(%d):%s:invalid request_fd:%d\n",
-			__func__, node->uid.pipe_id, node->desc.name, fd);
-
-		return -EINVAL;
-	}
-
-	cam_req = to_mtk_cam_req(req);
+	if (raw_pipeline)
+		mtk_cam_collect_vfmt(raw_pipeline, node, f);
 	dev_dbg(cam->dev,
-		"%s:%s:pipe(%d):%s:pending s_fmt: pixelfmt(0x%x), w(%d), h(%d)\n",
-		__func__, cam_req->req.debug_str, node->uid.pipe_id, node->desc.name,
+		"%s:pipe(%d):%s:pending s_fmt: pixelfmt(0x%x), w(%d), h(%d)\n",
+		__func__, node->uid.pipe_id, node->desc.name,
 		f->fmt.pix_mp.pixelformat,  f->fmt.pix_mp.width, f->fmt.pix_mp.height);
-
-	stream_data = mtk_cam_req_get_s_data_no_chk(cam_req, node->uid.pipe_id, 0);
-	stream_data->vdev_fmt_update |= (1 << node->desc.id);
-	vfmt = mtk_cam_s_data_get_vfmt(stream_data, node->desc.id);
-	*vfmt = *f;
-	media_request_put(req);
 
 	return 0;
 }
@@ -1534,7 +1522,7 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	struct mtk_cam_device *cam = video_get_drvdata(&node->vdev);
 	const struct v4l2_format *dev_fmt;
 	struct v4l2_format try_fmt;
-	s32 request_fd, i;
+	s32 i;
 	u32 bytesperline, sizeimage;
 	u32 is_hdr = 0, is_hdr_m2m = 0;
 
@@ -1542,7 +1530,6 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 			"%s:pipe(%d):%s:feature(0x%x)\n",
 			__func__, node->uid.pipe_id, node->desc.name, raw_feature);
 
-	request_fd = f->fmt.pix_mp.request_fd;
 	memset(&try_fmt, 0, sizeof(try_fmt));
 	try_fmt.type = f->type;
 
@@ -1650,7 +1637,6 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	try_fmt.fmt.pix_mp.xfer_func = V4L2_XFER_FUNC_SRGB;
 
 	*f = try_fmt;
-	f->fmt.pix_mp.request_fd = request_fd;
 
 	return 0;
 }

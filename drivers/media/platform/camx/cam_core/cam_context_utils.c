@@ -480,6 +480,9 @@ int32_t cam_context_prepare_dev_to_hw(struct cam_context *ctx,
 	req->status = 1;
 	req->req_priv = cfg.priv;
 
+	cam_common_mem_free(packet_local);
+	packet_local = NULL;
+
 	for (i = 0; i < req->num_out_map_entries; i++) {
 		rc = cam_sync_get_obj_ref(req->out_map_entries[i].sync_id);
 		if (rc) {

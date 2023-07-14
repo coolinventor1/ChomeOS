@@ -52,6 +52,24 @@
       "parentUuid": "0b316669_3c0391ff",
       "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49c6093_93c9c0ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-07-14T03:49:02Z",
+      "side": 1,
+      "message": "That\u0027s right. If you check the commit message for the backported patch, you\u0027ll see that it says \"Because rtw_sar_band isn\u0027t introduced, the logics related to it are dropped from this patch.\"\n\nI expanded the commit message to highlight this.",
+      "parentUuid": "a1290601_0a131df4",
+      "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

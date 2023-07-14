@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edea023a_0b75397b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2023-07-14T05:37:09Z",
+      "side": 1,
+      "message": "How do you figure this, any log or call trace can point it out?",
+      "revId": "2248a107263034210b5e92e243dc49f290fe4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21eb3de_d9b89dee",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1531732
+      },
+      "writtenOn": "2023-07-14T05:37:09Z",
+      "side": 1,
+      "message": "Is it necessary to put mutex_lock outside the if statement?\ni.e. where\u0027s the exact region of critical section that required to be protected.",
+      "revId": "2248a107263034210b5e92e243dc49f290fe4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

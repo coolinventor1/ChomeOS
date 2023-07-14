@@ -10,12 +10,17 @@
 #include <linux/clk.h>
 #include <linux/delay.h>
 #include <linux/component.h>
+<<<<<<< HEAD
 #include <linux/gpio/consumer.h>
 #include <linux/irq.h>
 #include <linux/of_device.h>
 #include <linux/of_graph.h>
 #include <linux/phy/phy.h>
 #include <linux/regulator/consumer.h>
+=======
+#include <linux/of.h>
+#include <linux/platform_device.h>
+>>>>>>> 722d4f06e560a... drm: Explicitly include correct DT includes
 
 #include <asm/unaligned.h>
 

@@ -9,7 +9,12 @@
 #include <linux/dma-mapping.h>
 #include <linux/io.h>
 #include <linux/module.h>
+<<<<<<< HEAD
 #include <linux/of_device.h>
+=======
+#include <linux/of.h>
+#include <linux/of_graph.h>
+>>>>>>> 722d4f06e560a... drm: Explicitly include correct DT includes
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
 

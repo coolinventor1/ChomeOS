@@ -16,6 +16,24 @@
       "message": "we should break if function returns error.",
       "revId": "8c0d25b7ffcf00d704ba920d05fcd9968d121979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b35831_c1fab08a",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_virtual_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-07-14T01:18:45Z",
+      "side": 1,
+      "message": "Yeah, ok. I wasn\u0027t sure if we need to break there. The old code would break only if node allocation fails, but payload allocation failure would be ignored.",
+      "parentUuid": "eb01615e_0325c2c8",
+      "revId": "8c0d25b7ffcf00d704ba920d05fcd9968d121979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

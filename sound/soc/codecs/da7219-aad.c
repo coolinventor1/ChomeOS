@@ -35,6 +35,9 @@ void da7219_aad_jack_det(struct snd_soc_component *component, struct snd_soc_jac
 	da7219->aad->jack = jack;
 	da7219->aad->jack_inserted = false;
 
+	dev_info(component->dev, "da7219_aad_jack_det: jack=%px jack_inserted=%d\n",
+		 da7219->aad->jack, da7219->aad->jack_inserted);
+
 	/* Send an initial empty report */
 	snd_soc_jack_report(jack, 0, DA7219_AAD_REPORT_ALL_MASK);
 
@@ -891,6 +894,7 @@ void da7219_aad_suspend(struct snd_soc_component *component)
 	struct snd_soc_dapm_context *dapm = snd_soc_component_get_dapm(component);
 	u8 micbias_ctrl;
 
+	dev_info(component->dev, "da7219_aad_suspend: jack=%px\n", da7219_aad->jack);
 	if (da7219_aad->jack) {
 		/* Disable jack detection during suspend */
 		snd_soc_component_update_bits(component, DA7219_ACCDET_CONFIG_1,
@@ -902,8 +906,12 @@ void da7219_aad_suspend(struct snd_soc_component *component)
 		 * re-enable it on resume. If jack removal occurred during
 		 * suspend then this will be dealt with through the IRQ handler.
 		 */
+		dev_info(component->dev, "da7219_aad_suspend: jack_inserted=%d\n",
+			 da7219_aad->jack_inserted);
 		if (da7219_aad->jack_inserted) {
 			micbias_ctrl = snd_soc_component_read(component, DA7219_MICBIAS_CTRL);
+			dev_info(component->dev, "da7219_aad_suspend: micbias_ctrl=%02u\n",
+				 micbias_ctrl);
 			if (micbias_ctrl & DA7219_MICBIAS1_EN_MASK) {
 				snd_soc_dapm_disable_pin(dapm, "Mic Bias");
 				snd_soc_dapm_sync(dapm);

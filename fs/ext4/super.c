@@ -5016,6 +5016,10 @@ no_journal:
 	atomic_set(&sbi->s_msg_count, 0);
 
 	kfree(orig_data);
+
+	if (test_opt(sb, DISCARD))
+		queue_work(system_unbound_wq, &sbi->s_discard_on_mount_work);
+
 	return 0;
 
 cantfind_ext4:

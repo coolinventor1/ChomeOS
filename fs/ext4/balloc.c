@@ -874,6 +874,34 @@ static unsigned long ext4_bg_num_gdb_meta(struct super_block *sb,
 	return 0;
 }
 
+void ext4_bg_mark_for_trim(struct super_block *sb, ext4_group_t group)
+{
+	struct ext4_group_desc	*gdp;
+
+	gdp = ext4_get_group_desc(sb, group, NULL);
+	if (!gdp)
+		return;
+
+	ext4_lock_group(sb, group);
+	gdp->bg_flags |= cpu_to_le16(EXT4_BG_TRIM_ON_MOUNT);
+	ext4_group_desc_csum_set(sb, group, gdp);
+	ext4_unlock_group(sb, group);
+}
+
+void ext4_bg_clear_trim(struct super_block *sb, ext4_group_t group)
+{
+	struct ext4_group_desc	*gdp;
+
+	gdp = ext4_get_group_desc(sb, group, NULL);
+	if (!gdp)
+		return;
+
+	ext4_lock_group(sb, group);
+	gdp->bg_flags = gdp->bg_flags & ~cpu_to_le16(EXT4_BG_TRIM_ON_MOUNT);
+	ext4_group_desc_csum_set(sb, group, gdp);
+	ext4_unlock_group(sb, group);
+}
+
 static unsigned long ext4_bg_num_gdb_nometa(struct super_block *sb,
 					ext4_group_t group)
 {

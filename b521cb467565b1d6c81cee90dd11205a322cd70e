@@ -34,6 +34,24 @@
       "parentUuid": "4efda490_9352af18",
       "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1290601_0a131df4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2023-07-14T03:11:50Z",
+      "side": 1,
+      "message": "It\u0027s because the commit order is different from upstream.\nUpstream merged `support SAR via kernel common API` before `add the update channel flow to support setting by parameters`.\n\n\nBut, chromium backported `add the update channel flow to support setting by parameters` ahead for some bugs.",
+      "parentUuid": "0b316669_3c0391ff",
+      "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

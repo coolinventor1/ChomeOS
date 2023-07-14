@@ -3730,6 +3730,7 @@ void ext4_process_freed_data(struct super_block *sb, tid_t commit_tid)
 		if (entry->efd_tid != commit_tid)
 			break;
 		cut_pos = &entry->efd_list;
+		ext4_bg_mark_for_trim(sb, entry->efd_group);
 	}
 	if (cut_pos)
 		list_cut_position(&freed_data_list, &sbi->s_freed_data_list,
@@ -6622,6 +6623,8 @@ int ext4_trim_fs(struct super_block *sb, struct fstrim_range *range)
 			}
 			trimmed += cnt;
 		}
+		if (whole_group)
+			ext4_bg_clear_trim(sb, group);
 
 		/*
 		 * For every group except the first one, we are sure
@@ -6636,6 +6639,28 @@ int ext4_trim_fs(struct super_block *sb, struct fstrim_range *range)
 out:
 	range->len = EXT4_C2B(EXT4_SB(sb), trimmed) << sb->s_blocksize_bits;
 	return ret;
+}
+
+void ext4_trim_used_block_groups(struct super_block *sb) {
+	ext4_group_t group, ngroups = EXT4_SB(sb)->s_groups_count;
+	struct ext4_group_desc *gdp = NULL;
+	ext4_grpblk_t cnt = 0;
+
+	for (group = 0; group < ngroups; group++) {
+		gdp = ext4_get_group_desc(sb, group, NULL);
+		if (!gdp)
+			continue;
+
+		if (!(gdp->bg_flags & cpu_to_le16(EXT4_BG_TRIM_ON_MOUNT)))
+			continue;
+
+		cnt += ext4_trim_all_free(sb, group, 0, EXT4_CLUSTERS_PER_GROUP(sb) - 1,
+						 0, true);
+		if (cnt < 0) {
+			break;
+		}
+		ext4_bg_clear_trim(sb, group);
+    }
 }
 
 /* Iterate all the free extents in the group. */

@@ -5015,6 +5015,8 @@ no_journal:
 	atomic_set(&sbi->s_warning_count, 0);
 	atomic_set(&sbi->s_msg_count, 0);
 
+	ext4_trim_used_block_groups(sb);
+
 	kfree(orig_data);
 	return 0;
 

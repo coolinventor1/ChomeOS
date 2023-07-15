@@ -21,6 +21,8 @@
 #include <media/v4l2-fwnode.h>
 #include <media/v4l2-subdev.h>
 
+
+
 //=========================================
 #define HI1339_REG_VALUE_08BIT		1
 #define HI1339_REG_VALUE_16BIT		2
@@ -4792,6 +4794,16 @@ static int g_stagger_info(int scenario, struct mtk_stagger_info *info)
 	return ret;
 }
 
+
+static void __maybe_unused hi1339_show_stack(struct v4l2_ctrl *ctrl)
+{
+	struct hi1339 *hi1339 = container_of(ctrl->handler,
+										 struct hi1339, ctrl_handler);
+
+	dev_info(hi1339->dev, "----stack trace...\n");
+	dump_stack();
+}
+
 static int hi1339_read_reg(struct hi1339 *hi1339, u16 reg, u16 len, u32 *val)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&hi1339->sd);
@@ -5038,7 +5050,7 @@ static inline struct hi1339 *to_hi1339(struct v4l2_subdev *sd)
 	return container_of(sd, struct hi1339, sd);
 }
 
-static int __maybe_unused hi1339_power_on(struct device *dev)
+static int hi1339_power_on(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
@@ -5073,7 +5085,7 @@ static int __maybe_unused hi1339_power_on(struct device *dev)
 	return 0;
 }
 
-static int __maybe_unused hi1339_power_off(struct device *dev)
+static int hi1339_power_off(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
@@ -5203,6 +5215,39 @@ __hi1339_get_pad_crop(struct hi1339 *hi1339,
 	}
 }
 
+static int hi1339_update_cur_mode_controls(struct hi1339 *hi1339)
+{
+	s64 exposure_max, h_blank;
+	int ret = 0;
+
+	ret = __v4l2_ctrl_modify_range(hi1339->vblank,
+						   hi1339->cur_mode->vts_min - hi1339->cur_mode->height,
+						   HI1339_FLL_MAX - hi1339->cur_mode->height,
+						   1,
+						   hi1339->cur_mode->vts_def - hi1339->cur_mode->height);
+	if (ret) {
+		dev_err(hi1339->dev, "VB ctrl range update failed\n");
+	}
+
+	h_blank = hi1339->cur_mode->hts - hi1339->cur_mode->width;
+	ret = __v4l2_ctrl_modify_range(hi1339->hblank,
+						   h_blank, h_blank, 1, h_blank);
+	if (ret) {
+		dev_err(hi1339->dev, "HB ctrl range update failed\n");
+	}
+
+	exposure_max = hi1339->cur_mode->vts_def - HI1339_EXPOSURE_MAX_MARGIN;
+	ret = __v4l2_ctrl_modify_range(hi1339->exposure,
+						 HI1339_EXPOSURE_MIN,
+						 exposure_max,
+						 HI1339_EXPOSURE_STEP,
+						 exposure_max);
+	if (ret) {
+		dev_err(hi1339->dev, "exposure ctrl range update failed\n");
+	}
+	return ret;
+}
+
 static int hi1339_set_format(struct v4l2_subdev *sd,
                              struct v4l2_subdev_state *sd_state,
                              struct v4l2_subdev_format *format)
@@ -5226,9 +5271,10 @@ static int hi1339_set_format(struct v4l2_subdev *sd,
 	                              ARRAY_SIZE(hi1339_modes), width, height,
 	                              format->format.width,
 	                              format->format.height);
-
-	dev_dbg(dev, "----nearest mode(W x H:%d x %d)",
-	         mode->width, mode->height);
+	dev_dbg(dev, "----func:%s, nearest mode(id:%d, WxH:%dx%d)",
+        __func__,
+        mode->mode_id,
+        mode->width, mode->height);
 
 	__crop->width = mode->width;
 	__crop->height = mode->height;
@@ -5248,6 +5294,12 @@ static int hi1339_set_format(struct v4l2_subdev *sd,
 	format->format = *__format;
 
 	hi1339->cur_mode = mode;
+	dev_dbg(dev, "----func:%s, cur mode(id:%d, WxH:%dx%d)",
+        __func__,
+        hi1339->cur_mode->mode_id,
+        hi1339->cur_mode->width, hi1339->cur_mode->height);
+
+    hi1339_update_cur_mode_controls(hi1339);
 
 	mutex_unlock(&hi1339->mutex);
 
@@ -5360,8 +5412,8 @@ static int hi1339_set_ctrl(struct v4l2_ctrl *ctrl)
 
 	case V4L2_CID_VBLANK:
 		/* Update FLL that meets expected vertical blanking */
-		dev_info(hi1339->dev, "V4L2_CID_VBLANK:height:0x%x, V_BLNK:0x%x\n",
-		hi1339->cur_mode->height, ctrl->val);
+		dev_info(hi1339->dev, "V4L2_CID_VBLANK:height:%d, V_BLNK:%d\n",
+        		hi1339->cur_mode->height, ctrl->val);
 		ret = hi1339_write_reg(hi1339, HI1339_REG_FLL,
 		                       HI1339_REG_VALUE_16BIT,
 		                       hi1339->cur_mode->height + ctrl->val);
@@ -5400,8 +5452,9 @@ static int get_ext_ctrl(struct v4l2_ctrl *ctrl)
 	switch (ctrl->id) {
 
 	case V4L2_CID_VBLANK:
-		dev_dbg(&client->dev, "---- V4L2_CID_VBLANK:0x%x\n", V4L2_CID_VBLANK);
 		ctrl->val = hi1339->cur_mode->vts_def - hi1339->cur_mode->height;
+		dev_info(&client->dev, "-- V4L2_CID_VBLANK:VB %d(VTS:%d, H:%d)\n",
+            ctrl->val, hi1339->cur_mode->vts_def, hi1339->cur_mode->height);
 		break;
 
 	case V4L2_CID_HBLANK:
@@ -5728,6 +5781,8 @@ static int hi1339_init_ext_controls(struct v4l2_ctrl_handler *ctrl_hdlr)
 	return 0;
 }
 
+
+
 static int hi1339_start_streaming(struct hi1339 *hi1339)
 {
 	const struct hi1339_mode *mode;
@@ -5754,9 +5809,9 @@ static int hi1339_start_streaming(struct hi1339 *hi1339)
 	}
 
 	mode = hi1339->cur_mode;
-
-	dev_info(hi1339->dev, "----write regtbl: mode(W x H:%d x %d)",
-	         mode->width, mode->height);
+	dev_info(hi1339->dev, "----write regtbl: mode(id:%d, WxH:%dx%d)",
+            mode->mode_id,
+            mode->width, mode->height);
 
 	reg_list = &mode->reg_list;
 	ret = hi1339_write_reg_list(hi1339, reg_list);
@@ -5764,7 +5819,9 @@ static int hi1339_start_streaming(struct hi1339 *hi1339)
 		dev_err(hi1339->dev, "could not sent mode table %d\n", ret);
 		goto error;
 	}
-	ret = __v4l2_ctrl_handler_setup(&hi1339->ctrl_handler);
+
+
+	ret = __v4l2_ctrl_handler_setup(hi1339->sd.ctrl_handler);
 	if (ret < 0) {
 		dev_err(hi1339->dev, "could not sync v4l2 controls\n");
 		goto error;
@@ -6015,14 +6072,15 @@ error:
 	return ret;
 }
 
+
 static int hi1339_init_controls(struct hi1339 *hi1339)
 {
 	struct v4l2_ctrl_handler *ctrl_hdlr;
-	s64 exposure_max, h_blank;
 	int ret;
+	s64 exposure_max, h_blank;
 
 	ctrl_hdlr = &hi1339->ctrl_handler;
-	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 8);
+	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 10);
 	if (ret)
 		return ret;
 
@@ -6034,12 +6092,12 @@ static int hi1339_init_controls(struct hi1339 *hi1339)
 	if (hi1339->link_freq)
 		hi1339->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
-	hi1339->pixel_rate = v4l2_ctrl_new_std
-	                     (ctrl_hdlr, &hi1339_ctrl_ops,
+	hi1339->pixel_rate = v4l2_ctrl_new_std(ctrl_hdlr, &hi1339_ctrl_ops,
 	                      V4L2_CID_PIXEL_RATE, 0,
 	                      to_pixel_rate(HI1339_LINK_FREQ_1440MBPS),
 	                      1,
 	                      to_pixel_rate(HI1339_LINK_FREQ_1440MBPS));
+
 	hi1339->vblank = v4l2_ctrl_new_std(ctrl_hdlr, &hi1339_ctrl_ops,
 	                                   V4L2_CID_VBLANK,
 	                                   hi1339->cur_mode->vts_min -
@@ -6050,7 +6108,6 @@ static int hi1339_init_controls(struct hi1339 *hi1339)
 	                                   hi1339->cur_mode->height);
 
 	h_blank = hi1339->cur_mode->hts - hi1339->cur_mode->width;
-
 	hi1339->hblank = v4l2_ctrl_new_std(ctrl_hdlr, &hi1339_ctrl_ops,
 	                                   V4L2_CID_HBLANK, h_blank, h_blank, 1,
 	                                   h_blank);
@@ -6063,12 +6120,14 @@ static int hi1339_init_controls(struct hi1339 *hi1339)
 	v4l2_ctrl_new_std(ctrl_hdlr, &hi1339_ctrl_ops, V4L2_CID_DIGITAL_GAIN,
 	                  HI1339_DGAIN_MIN, HI1339_DGAIN_MAX,
 	                  HI1339_DGAIN_STEP, HI1339_DGAIN_DEFAULT);
+
 	exposure_max = hi1339->cur_mode->vts_def - HI1339_EXPOSURE_MAX_MARGIN;
 	hi1339->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &hi1339_ctrl_ops,
 	                                     V4L2_CID_EXPOSURE,
 	                                     HI1339_EXPOSURE_MIN, exposure_max,
 	                                     HI1339_EXPOSURE_STEP,
 	                                     exposure_max);
+
 	v4l2_ctrl_new_std_menu_items(ctrl_hdlr, &hi1339_ctrl_ops,
 	                             V4L2_CID_TEST_PATTERN,
 	                             ARRAY_SIZE(hi1339_test_pattern_menu) - 1,
@@ -6077,6 +6136,7 @@ static int hi1339_init_controls(struct hi1339 *hi1339)
 	                                  V4L2_CID_HFLIP, 0, 1, 1, 0);
 	hi1339->vflip = v4l2_ctrl_new_std(ctrl_hdlr, &hi1339_ctrl_ops,
 	                                  V4L2_CID_VFLIP, 0, 1, 1, 0);
+
 
 	if (ctrl_hdlr->error)
 		return ctrl_hdlr->error;
@@ -6166,7 +6226,7 @@ static int hi1339_probe(struct i2c_client *client)
 	hi1339->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
 
 	// Init ExtCMD
-	ret = hi1339_init_ext_controls(&hi1339->ctrl_handler);
+	ret = hi1339_init_ext_controls(hi1339->sd.ctrl_handler);
 	if (ret) {
 		dev_err(&client->dev, "failed to init controls: %d", ret);
 		goto free_ctrl;
@@ -6192,8 +6252,6 @@ static int hi1339_probe(struct i2c_client *client)
 		goto free_ctrl;
 	}
 
-	hi1339_entity_init_cfg(&hi1339->sd, NULL);
-
 	ret = v4l2_async_register_subdev_sensor(&hi1339->sd);
 	if (ret < 0) {
 		dev_err(dev, "could not register v4l2 device\n");
@@ -6213,7 +6271,7 @@ free_entity:
 	media_entity_cleanup(&hi1339->sd.entity);
 free_ctrl:
 	mutex_destroy(&hi1339->mutex);
-	v4l2_ctrl_handler_free(&hi1339->ctrl_handler);
+	v4l2_ctrl_handler_free(hi1339->sd.ctrl_handler);
 	pm_runtime_disable(hi1339->dev);
 
 	return ret;
@@ -6224,9 +6282,9 @@ static void hi1339_remove(struct i2c_client *client)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct hi1339 *hi1339 = to_hi1339(sd);
 
-	v4l2_async_unregister_subdev(&hi1339->sd);
-	media_entity_cleanup(&hi1339->sd.entity);
-	v4l2_ctrl_handler_free(&hi1339->ctrl_handler);
+	v4l2_async_unregister_subdev(sd);
+	media_entity_cleanup(&sd->entity);
+	v4l2_ctrl_handler_free(sd->ctrl_handler);
 
 	pm_runtime_disable(&client->dev);
 	pm_runtime_set_suspended(&client->dev);

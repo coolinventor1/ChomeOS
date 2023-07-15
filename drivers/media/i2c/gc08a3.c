@@ -1515,6 +1515,40 @@ __gc08a3_get_pad_crop(struct gc08a3 *gc08a3,
 	}
 }
 
+static int gc08a3_update_cur_mode_controls(struct gc08a3 *gc08a3)
+{
+	s64 exposure_max, h_blank;
+	int ret = 0;
+
+	ret = __v4l2_ctrl_modify_range(gc08a3->vblank,
+						   gc08a3->cur_mode->vts_min - gc08a3->cur_mode->height,
+						   GC08A3_VTS_MAX - gc08a3->cur_mode->height,
+						   1,
+						   gc08a3->cur_mode->vts_def - gc08a3->cur_mode->height);
+	if (ret) {
+		dev_err(gc08a3->dev, "VB ctrl range update failed\n");
+	}
+
+	h_blank = gc08a3->cur_mode->hts - gc08a3->cur_mode->width;
+	ret = __v4l2_ctrl_modify_range(gc08a3->hblank,
+						   h_blank, h_blank, 1, h_blank);
+	if (ret) {
+		dev_err(gc08a3->dev, "HB ctrl range update failed\n");
+	}
+
+	exposure_max = gc08a3->cur_mode->vts_def - GC08A3_EXP_MARGIN;
+	ret = __v4l2_ctrl_modify_range(gc08a3->exposure,
+						 GC08A3_EXP_MIN,
+						 exposure_max,
+						 GC08A3_EXP_STEP,
+						 exposure_max);
+	if (ret) {
+		dev_err(gc08a3->dev, "exposure ctrl range update failed\n");
+	}
+	return ret;
+}
+
+
 static int gc08a3_set_format(struct v4l2_subdev *sd,
                              struct v4l2_subdev_state *sd_state,
                              struct v4l2_subdev_format *format)
@@ -1560,6 +1594,7 @@ static int gc08a3_set_format(struct v4l2_subdev *sd,
 	format->format = *__format;
 
 	gc08a3->cur_mode = mode;
+    gc08a3_update_cur_mode_controls(gc08a3);
 
 	mutex_unlock(&gc08a3->mutex);
 
@@ -1765,6 +1800,8 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 
 	case V4L2_CID_VBLANK:
+		dev_info(gc08a3->dev, "V4L2_CID_VBLANK:height:%d, V_BLNK:%d\n",
+        		 gc08a3->cur_mode->height, ctrl->val);
 		ret = gc08a3_write_reg(gc08a3, GC08A3_FL_REG,
 		                       GC08A3_REG_VALUE_16BIT,
 		                       gc08a3->cur_mode->height + ctrl->val);
@@ -2185,8 +2222,9 @@ static int gc08a3_start_streaming(struct gc08a3 *gc08a3)
 	}
 
 	mode = gc08a3->cur_mode;
-	dev_info(gc08a3->dev, "----write regtbl: mode(W x H:%d x %d)",
-	         mode->width, mode->height);
+	dev_info(gc08a3->dev, "----write regtbl: mode(id:%d, WxH:%dx%d)",
+            mode->mode_id,
+            mode->width, mode->height);
 	reg_list = &mode->reg_list;
 
 	ret = gc08a3_write_reg_list(gc08a3,  reg_list);
@@ -2452,22 +2490,20 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 	int ret;
 
 	ctrl_hdlr = &gc08a3->ctrls;
-	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 8);
+	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 10);
 	if (ret)
 		return ret;
 
 	ctrl_hdlr->lock = &gc08a3->mutex;
 
-	gc08a3->link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr,
-	                    &gc08a3_ctrl_ops,
+	gc08a3->link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr, &gc08a3_ctrl_ops,
 	                    V4L2_CID_LINK_FREQ,
 	                    ARRAY_SIZE(link_freq_menu_items) - 1,
 	                    0, link_freq_menu_items);
 	if (gc08a3->link_freq)
 		gc08a3->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
-	gc08a3->pixel_rate = v4l2_ctrl_new_std
-	                     (ctrl_hdlr, &gc08a3_ctrl_ops,
+	gc08a3->pixel_rate = v4l2_ctrl_new_std(ctrl_hdlr, &gc08a3_ctrl_ops,
 	                      V4L2_CID_PIXEL_RATE, 0,
 	                      to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG),
 	                      1,
@@ -2488,9 +2524,6 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 	                                   h_blank);
 	if (gc08a3->hblank)
 		gc08a3->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-
-
-
 
 	v4l2_ctrl_new_std(&gc08a3->ctrls, &gc08a3_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
 	                  GC08A3_AGAIN_MIN, GC08A3_AGAIN_MAX,
@@ -2629,7 +2662,6 @@ static int gc08a3_probe(struct i2c_client *client)
 		goto free_ctrl;
 	}
 
-	gc08a3_entity_init_cfg(&gc08a3->sd, NULL);
 
 	ret = v4l2_async_register_subdev_sensor(&gc08a3->sd);
 	if (ret < 0) {

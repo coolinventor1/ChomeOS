@@ -51,7 +51,7 @@
 #define WDT_SWRST		0x14
 #define WDT_SWRST_KEY		0x1209
 
-#define WDT_SWSYSRST		0x18U
+#define WDT_SWSYSRST		0x18
 #define WDT_SWSYS_RST_KEY	0x88000000
 
 #define DRV_NAME		"mtk-wdt"
@@ -240,10 +240,10 @@ static int mtk_wdt_start(struct watchdog_device *wdt_dev)
 		return ret;
 
 	reg = ioread32(wdt_base + WDT_MODE);
-	if (wdt_dev->pretimeout)
+	//if (wdt_dev->pretimeout)
 		reg |= (WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
-	else
-		reg &= ~(WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
+	//else
+	//	reg &= ~(WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
 	if (mtk_wdt->disable_wdt_extrst)
 		reg &= ~WDT_MODE_EXRST_EN;
 	reg |= (WDT_MODE_EN | WDT_MODE_KEY);
@@ -251,6 +251,37 @@ static int mtk_wdt_start(struct watchdog_device *wdt_dev)
 
 	return 0;
 }
+
+static int mtk_wdt_clear_irq(struct watchdog_device *wdt_dev)
+{
+
+	u32 reg;
+	struct mtk_wdt_dev *mtk_wdt = watchdog_get_drvdata(wdt_dev);
+	void __iomem *wdt_base = mtk_wdt->wdt_base;
+
+
+	reg = ioread32(wdt_base + WDT_MODE);
+	reg |=  WDT_MODE_KEY;
+
+	iowrite32(reg, wdt_base + WDT_MODE);
+
+}
+
+
+static int mtk_wdt_reset(struct watchdog_device *wdt_dev)
+{
+	
+	u32 reg;
+	
+	struct mtk_wdt_dev *mtk_wdt = watchdog_get_drvdata(wdt_dev);
+	void __iomem *wdt_base = mtk_wdt->wdt_base;
+
+
+	iowrite32(WDT_SWRST_KEY, wdt_base + WDT_SWRST);
+
+}
+
+
 
 static int mtk_wdt_set_pretimeout(struct watchdog_device *wdd,
 				  unsigned int timeout)
@@ -277,9 +308,16 @@ static int mtk_wdt_set_pretimeout(struct watchdog_device *wdd,
 
 static irqreturn_t mtk_wdt_isr(int irq, void *arg)
 {
+
+	mtk_wdt_clear_irq(arg);
+
 	struct watchdog_device *wdd = arg;
 
+	show_stack(task, sp);
+
 	watchdog_notify_pretimeout(wdd);
+	
+	mtk_wdt_reset(arg);
 
 	return IRQ_HANDLED;
 }

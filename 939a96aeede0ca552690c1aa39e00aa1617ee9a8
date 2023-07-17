@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d9d36d_431eaf6b",
+        "filename": "arch/arm64/include/asm/thread_info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-17T16:20:51Z",
+      "side": 1,
+      "message": "Does that really solve the problem ? I would have assumed that the problem is the missing include of arch/arm64/include/asm/syscall.h.",
+      "revId": "939a96aeede0ca552690c1aa39e00aa1617ee9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

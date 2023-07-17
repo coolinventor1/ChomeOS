@@ -58,13 +58,13 @@ struct thread_info {
 #ifdef CONFIG_COMPAT
 #define INIT_THREAD_INFO_SYSCALL_COMPAT				\
 	.compat_nr_syscalls	= __NR_compat_syscalls,		\
-	.compat_sys_call_table	= &compat_sys_call_table,
+	.compat_sys_call_table	= compat_sys_call_table,
 #else
 #define INIT_THREAD_INFO_SYSCALL_COMPAT
 #endif
 #define INIT_THREAD_INFO_SYSCALL				\
 	.nr_syscalls		= __NR_syscalls,		\
-	.sys_call_table		= &sys_call_table,		\
+	.sys_call_table		= sys_call_table,		\
 	INIT_THREAD_INFO_SYSCALL_COMPAT
 #else
 #define INIT_THREAD_INFO_SYSCALL

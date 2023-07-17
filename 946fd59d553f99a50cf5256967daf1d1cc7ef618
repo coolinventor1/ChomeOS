@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d2d58b_7919690f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 116
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-07-17T07:34:51Z",
+      "side": 1,
+      "message": "Add series: https://lore.kernel.org/all/20230627063946.14935-1-shawn.sung@mediatek.com/\nAdd CL: 4601352, CL:4603290.",
+      "revId": "946fd59d553f99a50cf5256967daf1d1cc7ef618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

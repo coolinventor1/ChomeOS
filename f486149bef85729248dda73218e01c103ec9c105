@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d02e6a1_2f04cf21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-17T15:55:29Z",
+      "side": 1,
+      "message": "How about the Fixup: patches mentioned by Seanbot ? At least \"Drop __weak attribute\" applies cleanly.",
+      "revId": "f486149bef85729248dda73218e01c103ec9c105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

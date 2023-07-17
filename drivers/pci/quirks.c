@@ -3753,6 +3753,55 @@ DECLARE_PCI_FIXUP_SUSPEND_LATE(PCI_VENDOR_ID_INTEL,
 #endif
 
 /*
+ * JHL6540 Thunderbolt 3 bridges are set incorrectly as removable
+ * despite being built into the device. This happens because
+ * they're attached to a PCI Express Root Port with the label
+ * "ExternalFacingPort".
+ */
+static void quirk_usb_bridges_not_removable(struct pci_dev *dev)
+{
+/*
+ * Based on where the bridge is attached in the JHL6540 controller,
+ * we can infer if it is  non-removable and/or external-facing,
+ * and set the properties accordingly.
+ */
+	struct pci_dev *parent = pci_upstream_bridge(dev);
+
+	if (dmi_match(DMI_PRODUCT_NAME, "20U9001PUS") ||
+	    dmi_match(DMI_PRODUCT_NAME, "20QD001TUS")) {
+		if (parent &&
+		    parent->vendor == PCI_VENDOR_ID_INTEL &&
+		    parent->device == 0x02b4 &&
+		    dev->device == 0x15d3) {
+			dev_set_removable(&dev->dev, DEVICE_FIXED);
+			dev->external_facing = false;
+		}
+		if (parent &&
+		    parent->vendor == PCI_VENDOR_ID_INTEL &&
+		    parent->device == 0x15d3 &&
+		    !parent->external_facing &&
+		    !dev_is_removable(&parent->dev) &&
+		    dev->device == 0x15d3) {
+			dev->external_facing = true;
+			dev_set_removable(&dev->dev, DEVICE_FIXED);
+		}
+		if (parent &&
+		    parent->vendor == PCI_VENDOR_ID_INTEL &&
+		    parent->device == 0x15d3 &&
+		    !dev_is_removable(&parent->dev) &&
+		    (dev->device == 0x15d2 || dev->device == 0x15d4)) {
+			parent->external_facing = false;
+			dev->external_facing = true;
+			dev_set_removable(&dev->dev, DEVICE_FIXED);
+		}
+	}
+}
+
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x15d3, quirk_usb_bridges_not_removable);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x15d2, quirk_usb_bridges_not_removable);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x15d4, quirk_usb_bridges_not_removable);
+
+/*
  * Following are device-specific reset methods which can be used to
  * reset a single function if other methods (e.g. FLR, PM D0->D3) are
  * not available.

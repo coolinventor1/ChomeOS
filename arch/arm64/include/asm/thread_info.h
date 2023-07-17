@@ -16,6 +16,7 @@ struct task_struct;
 
 #include <asm/memory.h>
 #include <asm/stack_pointer.h>
+#include <asm/syscall.h>
 #include <asm/types.h>
 #include <asm/unistd.h>
 

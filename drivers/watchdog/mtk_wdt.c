@@ -240,10 +240,10 @@ static int mtk_wdt_start(struct watchdog_device *wdt_dev)
 		return ret;
 
 	reg = ioread32(wdt_base + WDT_MODE);
-	if (wdt_dev->pretimeout)
+	//if (wdt_dev->pretimeout)
 		reg |= (WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
-	else
-		reg &= ~(WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
+	//else
+	//	reg &= ~(WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
 	if (mtk_wdt->disable_wdt_extrst)
 		reg &= ~WDT_MODE_EXRST_EN;
 	reg |= (WDT_MODE_EN | WDT_MODE_KEY);
@@ -278,6 +278,8 @@ static int mtk_wdt_set_pretimeout(struct watchdog_device *wdd,
 static irqreturn_t mtk_wdt_isr(int irq, void *arg)
 {
 	struct watchdog_device *wdd = arg;
+
+	show_stack(task, sp);
 
 	watchdog_notify_pretimeout(wdd);
 

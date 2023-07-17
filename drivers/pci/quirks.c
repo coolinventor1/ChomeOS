@@ -12,6 +12,7 @@
  * file, where their drivers can use them.
  */
 
+#include "../thunderbolt/nhi.h"
 #include <linux/bitfield.h>
 #include <linux/types.h>
 #include <linux/kernel.h>
@@ -3769,6 +3770,172 @@ DECLARE_PCI_FIXUP_SUSPEND_LATE(PCI_VENDOR_ID_INTEL,
 			       PCI_DEVICE_ID_INTEL_CACTUS_RIDGE_4C,
 			       quirk_apple_poweroff_thunderbolt);
 #endif
+
+/*
+ * When a discrete Thunderbolt Controller chip is used on a device, it is by
+ * default set as "removable" even though the chip is internal to the computer.
+ *
+ * This is the side effect of how removable vs. fixed devices are usually
+ * identified.
+ *
+ * Normally, Thunderbolt functionality is integrated to the SoC and its root
+ * ports.
+ *
+ *                 Most devices with Thunderbolt:
+ *                Thunderbolt root port --> USB-C port
+ *
+ * But some devices use SoCs that don't come with Thunderbolt functionality.
+ * Therefore, a discrete Thunderbolt Host PCI controller is added between the
+ * root port and the USB-C port.
+ *
+ *                Devices with discrete Thunderbolt chips:
+ *             root port -->  Thunderbolt chip  --> USB-C port
+ *
+ * Because the root port is labeled by FW as "ExternalFacingPort", (as per the
+ * Windows ACPI spec), the Thunderbolt chip is inaccurately assumed by default
+ * to be DEVICE_REMOVABLE by the kernel pci driver.
+ *
+ * This has implications for downstream pci policies that need to differentiate
+ * between built-in Thunderbolt devices and ones that are plugged into the
+ * usb-c port.
+ *
+ * This fix relabels the PCI components in the built-in Thunderbolt chip as
+ * DEVICE_FIXED, ensuring that the built-in USB-C ports always enumerate
+ * properly as intended.
+ *
+ * This fix also labels the external-facing bridges of the Thunderbolt chip as
+ * external_facing, so that the pci attach policy works as intended.
+ *
+ * The ASCII diagram below describes the pci layout of a discrete Alpine Ridge
+ * or Titan Ridge chip.
+ *
+ *                         Root Port
+ *                             |
+ *                        JHL6540 Chip
+ *     ___________________________________________________
+ *    |     PCI_EXP_TYPE -> Upstream                      |
+ *    |                      Bridge                       |
+ *    |            DEVFN ->   (00)                        |
+ *    |       _________________|__________________        |
+ *    |      |           |            |           |       |
+ *    |      |           |            |       [4C Only]   |
+ *    |  Downstream  Downstream   Downstream  Downstream  |
+ *    |    Bridge     Bridge        Bridge      Bridge    |
+ *    |    (00)        (08)         (10)         (20)     |
+ *    |      |           |            |           |       |
+ *    |   Endpoint       |         Endpoint       |       |
+ *    |     NHI          |     USB Controller     |       |
+ *    |    (00)          |          (00)          |       |
+ *    |                  |                        |       |
+ *    |__________________|________________________|_______|
+ *                       |                        |
+ *                   USB-C Port               [4C Only]
+ *                                            USB-C Port
+ *
+ *
+ * Based on a component's pci id, PCI Express Capability label, and devfn, we
+ * can infer if it is fixed and if it faces a usb port; which would mean it is
+ * external facing.
+ * This quirk uses these values to identify the pci components and set the
+ * properties accordingly.
+ */
+static bool get_pci_exp_upstream_port(struct pci_dev *dev,
+				    struct pci_dev **upstream_port)
+{
+	struct pci_dev *parent = dev;
+
+	// If the dev is an upstream port, return itself
+	if (pci_pcie_type(dev) == PCI_EXP_TYPE_UPSTREAM) {
+		*upstream_port = dev;
+		return true;
+	}
+
+	// Iterate through the dev's parents to find its upstream port
+	while ((parent = pci_upstream_bridge(parent))) {
+		if (pci_pcie_type(parent) == PCI_EXP_TYPE_UPSTREAM) {
+			*upstream_port = parent;
+			return true;
+		}
+	}
+	return false;
+}
+
+static void relabel_internal_thunderbolt_chip(struct pci_dev *dev)
+{
+	struct pci_dev *upstream_port;
+	struct pci_dev *upstream_ports_parent;
+
+	// Get the upstream port closest to the dev
+	if (!(get_pci_exp_upstream_port(dev, &upstream_port)))
+		return;
+
+	// Next, we confirm if the upstream port is directly behind a PCIe root
+	// port.
+	if (!(upstream_ports_parent == pci_upstream_bridge(upstream_port)))
+		return;
+	if (!(pci_pcie_type(upstream_ports_parent) == PCI_EXP_TYPE_ROOT_PORT))
+		return; // quirk does not apply
+
+	// If a device's root port already has thunderbolt capabilities, then
+	// it shouldn't have a discrete thunderbolt chip.
+	if (!(upstream_ports_parent->is_thunderbolt))
+		return; // thunderbolt functionality is built into root port
+
+	// Apply quirk
+	dev_set_removable(&dev->dev, DEVICE_FIXED);
+
+	// External facing bridges must be marked as such so that devices
+	// below them can correctly be labeled as REMOVABLE
+	if ((pci_pcie_type(dev) == PCI_EXP_TYPE_DOWNSTREAM)
+	     && (dev->devfn == 0x08 | dev->devfn == 0x20))
+		dev->external_facing = true;
+}
+
+// JHL6240
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	PCI_DEVICE_ID_INTEL_ALPINE_RIDGE_LP_BRIDGE,
+	relabel_internal_thunderbolt_chip);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	PCI_DEVICE_ID_INTEL_ALPINE_RIDGE_LP_NHI,
+	relabel_internal_thunderbolt_chip);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	0x15c1, relabel_internal_thunderbolt_chip);
+// JHL6340
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	PCI_DEVICE_ID_INTEL_ALPINE_RIDGE_C_2C_BRIDGE,
+	relabel_internal_thunderbolt_chip);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	PCI_DEVICE_ID_INTEL_ALPINE_RIDGE_C_2C_NHI,
+	relabel_internal_thunderbolt_chip);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	0x15db, relabel_internal_thunderbolt_chip);
+// JHL6540
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	PCI_DEVICE_ID_INTEL_ALPINE_RIDGE_C_4C_BRIDGE,
+	relabel_internal_thunderbolt_chip);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	PCI_DEVICE_ID_INTEL_ALPINE_RIDGE_C_4C_NHI,
+	relabel_internal_thunderbolt_chip);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	0x15d4, relabel_internal_thunderbolt_chip);
+// JHL7540 2C
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	PCI_DEVICE_ID_INTEL_TITAN_RIDGE_2C_BRIDGE,
+	relabel_internal_thunderbolt_chip);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	PCI_DEVICE_ID_INTEL_TITAN_RIDGE_2C_NHI,
+	relabel_internal_thunderbolt_chip);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	0x15e9, relabel_internal_thunderbolt_chip);
+// JHL7540 4C
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	PCI_DEVICE_ID_INTEL_TITAN_RIDGE_4C_BRIDGE,
+	relabel_internal_thunderbolt_chip);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	PCI_DEVICE_ID_INTEL_TITAN_RIDGE_4C_NHI,
+	relabel_internal_thunderbolt_chip);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL,
+	0x15ec, relabel_internal_thunderbolt_chip);
 
 /*
  * Following are device-specific reset methods which can be used to

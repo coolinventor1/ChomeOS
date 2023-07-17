@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d41ae22_cd130f5d",
+        "filename": "drivers/media/platform/camx/cam_cdm/cam_cdm_virtual_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-07-17T08:48:02Z",
+      "side": 1,
+      "message": "nit: I think it would have look nicer with a switch",
+      "revId": "68994d4a58a17e5b20aa28419ca9b7a958636932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

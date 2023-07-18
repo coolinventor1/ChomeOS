@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e446aec_58439500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2023-07-18T14:51:35Z",
+      "side": 1,
+      "message": "There is a merge conflict because this change is made on top of CL:4695274. Is adding a dep okay for solving the merge-conflict?",
+      "revId": "b7b7e76118bfe3c8c5b5782ecca3aa0be51c4adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

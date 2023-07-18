@@ -22,6 +22,30 @@
       },
       "revId": "741fecd3f450bca82ac6e809aaf9cdd9589af0b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d1d2d0_fa96b432",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-07-18T06:15:48Z",
+      "side": 1,
+      "message": "Ah, added in the next patch.",
+      "parentUuid": "e0fec030_db44eff8",
+      "range": {
+        "startLine": 713,
+        "startChar": 0,
+        "endLine": 718,
+        "endChar": 2
+      },
+      "revId": "741fecd3f450bca82ac6e809aaf9cdd9589af0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

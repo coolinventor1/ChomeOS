@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42137d50_7a3bb807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2023-07-18T10:28:52Z",
+      "side": 1,
+      "message": "All,\n\nI have added redirection of thunderbolt logs to tracefs instance.\nThis work is heavily based on what Sean did for the drm subsystem.\n\nI have ommitted redirection to tracefs for:\n1) thunderbolt_dma_test module as this is for test purposes,\n2) WARN functions as logs from these are clearly visible in kernel log.\n\nIf you think any of the above should be redirected to tracefs also please let me know.\n\n\nI would love to hear your suggestions/comments.\n\nThanks,\nLukasz",
+      "revId": "d8e1559eafbde2d95577eacbc8e96c71739f2dd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

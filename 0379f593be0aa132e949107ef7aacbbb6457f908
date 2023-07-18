@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a1ee34_82a5317a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2023-07-18T14:59:14Z",
+      "side": 1,
+      "message": "Just to make it clear I would like to get your feedback on the changes and then try to upstream it. My goal is not to create new private ChromeOS patches.",
+      "revId": "0379f593be0aa132e949107ef7aacbbb6457f908",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

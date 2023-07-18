@@ -215,6 +215,12 @@ struct tee_shm {
 	int id;
 };
 
+#define BUFER_ENTRY_CNT	8
+struct buffer_entry {
+	unsigned long va;
+	uint8_t valid;
+};
+
 /**
  * struct tee_shm_pool_mgr - shared memory manager
  * @ops:		operations
@@ -223,6 +229,7 @@ struct tee_shm {
 struct tee_shm_pool_mgr {
 	const struct tee_shm_pool_mgr_ops *ops;
 	void *private_data;
+	struct buffer_entry bufs[BUFER_ENTRY_CNT];
 };
 
 /**

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0520e182_ec52eb37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-18T14:22:46Z",
+      "side": 1,
+      "message": "We really really really should not make private changes like this in ChromeOS kernels. This should really be a CR-2, and I\u0027ll do just that if it shows up in chromeos-6.1. Whatever your problem is, find a better solution than to hack our kernels.",
+      "revId": "76233daa0649ec0f459f331130b69a48ea1b3193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

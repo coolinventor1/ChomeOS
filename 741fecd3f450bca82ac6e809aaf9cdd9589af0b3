@@ -46,6 +46,30 @@
       },
       "revId": "741fecd3f450bca82ac6e809aaf9cdd9589af0b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fac23b8_3a685a16",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-07-18T06:29:09Z",
+      "side": 1,
+      "message": "Thanks for pointing this.\n\nI think it is actually a bug in this version. I had mixed up `ipu_psys_dev_release` and `ipu_psys_remove`, and by putting the device I had mistakenly expected that whatever necessary to clean-up will be executed. But that\u0027s wrong.",
+      "parentUuid": "e0fec030_db44eff8",
+      "range": {
+        "startLine": 713,
+        "startChar": 0,
+        "endLine": 718,
+        "endChar": 2
+      },
+      "revId": "741fecd3f450bca82ac6e809aaf9cdd9589af0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

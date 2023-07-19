@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0439769b_fcf05ae0",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-19T16:14:46Z",
+      "side": 1,
+      "message": "looks like an empty line with two tabs, which would be a coding style violation",
+      "revId": "694f802ba5eac4cee03274258fc8a0572e949cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47aa4e4c_91ac55a5",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-19T16:14:46Z",
+      "side": 1,
+      "message": "This isn\u0027t mentioned or explained anywhere. Why would it be needed, given that the function is protected with a mutex ?",
+      "revId": "694f802ba5eac4cee03274258fc8a0572e949cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

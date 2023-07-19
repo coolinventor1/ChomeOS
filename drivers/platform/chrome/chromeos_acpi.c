@@ -86,9 +86,9 @@ static int chromeos_acpi_handle_package(struct device *dev, union acpi_object *o
 
 	switch (element->type) {
 	case ACPI_TYPE_INTEGER:
-		return sysfs_emit(buf, "%d\n", (int)element->integer.value);
+		return sysfs_emit(buf, "%d", (int)element->integer.value);
 	case ACPI_TYPE_STRING:
-		return sysfs_emit(buf, "%s\n", element->string.pointer);
+		return sysfs_emit(buf, "%s", element->string.pointer);
 	case ACPI_TYPE_BUFFER:
 		{
 			int i, n;

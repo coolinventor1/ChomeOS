@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b571363_8a457a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-19T16:04:09Z",
+      "side": 1,
+      "message": "The patch does not provide information about its origin, making it impossible to review and to figure out what went wrong with the backport.",
+      "revId": "6ff027665a736b5bc8fc1a9ffadae3ed866b0fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

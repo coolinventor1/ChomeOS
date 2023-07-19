@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90b4ef7_aefc8e81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547043
+      },
+      "writtenOn": "2023-07-19T05:04:15Z",
+      "side": 1,
+      "message": "Hi Drew,\nValidation is completed(1087 Patches) from Intel side for Rex, No Regression observed. If Google side OK, Please merge.",
+      "revId": "9ba1973ccb5b05ec4b6ef2d075d4d16e7d883ad6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

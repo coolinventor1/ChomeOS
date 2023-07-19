@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b399907_a86cc2c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569907
+      },
+      "writtenOn": "2023-07-19T06:38:20Z",
+      "side": 1,
+      "message": "updated bug id as b:279527866",
+      "revId": "ed3ceedf6052ad9b610fbdd9b3bfc0fa4fd19f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

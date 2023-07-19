@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b857e184_943c11ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1587500
+      },
+      "writtenOn": "2023-07-19T09:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edea023a_0b75397b",
+      "revId": "2248a107263034210b5e92e243dc49f290fe4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e21eb3de_d9b89dee",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-07-14T05:37:09Z",
       "side": 1,
       "message": "Is it necessary to put mutex_lock outside the if statement?\ni.e. where\u0027s the exact region of critical section that required to be protected.",
+      "revId": "2248a107263034210b5e92e243dc49f290fe4d6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911a0f25_37836aaf",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1587500
+      },
+      "writtenOn": "2023-07-19T09:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e21eb3de_d9b89dee",
       "revId": "2248a107263034210b5e92e243dc49f290fe4d6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

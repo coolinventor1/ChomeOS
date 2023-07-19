@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34312c3_33736031",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5178,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-19T16:02:00Z",
+      "side": 0,
+      "message": "This is obviously wrong since the label is still used.",
+      "revId": "126c79ceb1a0019be0788339ced0e18768078145",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

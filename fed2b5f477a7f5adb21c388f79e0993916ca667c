@@ -33,6 +33,23 @@
       "message": "R-100 stabilize (or Release) has not been Merge-Requested or Approved.",
       "revId": "fed2b5f477a7f5adb21c388f79e0993916ca667c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d934d2_60ed71bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2023-07-19T23:08:05Z",
+      "side": 1,
+      "message": "Please Abandon.  This has landed in 14588.98.B",
+      "revId": "fed2b5f477a7f5adb21c388f79e0993916ca667c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

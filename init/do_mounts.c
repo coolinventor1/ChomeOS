@@ -595,6 +595,59 @@ void __init mount_root(void)
 #endif
 }
 
+static unsigned int __initdata blkio_read_iops_limit = 0;
+static int __init blkio_read_iops_limit_setup(char *str)
+{
+	blkio_read_iops_limit = simple_strtoul(str, NULL, 0);
+	return 1;
+}
+__setup("blkio_read_iops_limit=", blkio_read_iops_limit_setup);
+
+static unsigned int __initdata blkio_write_iops_limit = 0;
+static int __init blkio_write_iops_limit_setup(char *str)
+{
+	blkio_write_iops_limit = simple_strtoul(str, NULL, 0);
+	return 1;
+}
+__setup("blkio_write_iops_limit=", blkio_write_iops_limit_setup);
+
+static u64 __initdata blkio_read_bps_limit = 0;
+static int __init blkio_read_bps_limit_setup(char *str)
+{
+	blkio_read_bps_limit = simple_strtoull(str, NULL, 0);
+	return 1;
+}
+__setup("blkio_read_bps_limit=", blkio_read_bps_limit_setup);
+
+static u64 __initdata blkio_write_bps_limit = 0;
+static int __init blkio_write_bps_limit_setup(char *str)
+{
+	blkio_write_bps_limit = simple_strtoull(str, NULL, 0);
+	return 1;
+}
+__setup("blkio_write_bps_limit=", blkio_write_bps_limit_setup);
+
+extern int __init tg_hack_set_limit(dev_t, u64, u64, u64, u64);
+
+static void __init throttle_storage(void)
+{
+	int ret;
+	dev_t phys_dev = MKDEV(MAJOR(ROOT_DEV), MINOR(ROOT_DEV) & 0xf0);
+
+	printk(KERN_INFO "Throtling storage (%d:%d) params: r_iops: %lu, w_iops: %lu, r_bps: %llu, w_bps: %llu\n",
+	       MAJOR(phys_dev), MINOR(phys_dev),
+	       blkio_read_iops_limit, blkio_write_iops_limit, blkio_read_bps_limit, blkio_write_bps_limit);
+
+	ret = tg_hack_set_limit(phys_dev,
+				blkio_read_iops_limit,
+				blkio_write_iops_limit,
+				blkio_read_bps_limit,
+				blkio_write_bps_limit);
+
+	if (ret)
+		printk(KERN_INFO "Throtling rootdev error: %d\n", ret);
+}
+
 /*
  * Prepare the namespace - decide what/where to mount, load ramdisks, etc.
  */
@@ -645,6 +698,7 @@ void __init prepare_namespace(void)
 	mount_root();
 out:
 	devtmpfs_mount();
+	throttle_storage();
 	init_mount(".", "/", NULL, MS_MOVE, NULL);
 	init_chroot(".");
 }

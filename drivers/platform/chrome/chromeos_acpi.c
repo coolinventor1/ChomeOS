@@ -163,8 +163,11 @@ static unsigned int get_gpio_pkg_num(struct device *dev)
 	return count;
 }
 
+DEV_ATTR(binf0, BINF.0)
+DEV_ATTR(binf1, BINF.1)
 DEV_ATTR(binf2, BINF.2)
 DEV_ATTR(binf3, BINF.3)
+DEV_ATTR(binf4, BINF.4)
 DEV_ATTR(chsw, CHSW)
 DEV_ATTR(fmap, FMAP)
 DEV_ATTR(frid, FRID)
@@ -176,8 +179,11 @@ DEV_ATTR(vbnv1, VBNV.1)
 DEV_ATTR(vdat, VDAT)
 
 static struct attribute *first_level_attrs[] = {
+	&dev_attr_binf0.attr,
+	&dev_attr_binf1.attr,
 	&dev_attr_binf2.attr,
 	&dev_attr_binf3.attr,
+	&dev_attr_binf4.attr,
 	&dev_attr_chsw.attr,
 	&dev_attr_fmap.attr,
 	&dev_attr_frid.attr,

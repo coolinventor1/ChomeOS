@@ -4026,8 +4026,12 @@ static void intel_ddi_sync_state(struct intel_encoder *encoder,
 	enum phy phy = intel_port_to_phy(i915, encoder->port);
 
 	if (intel_phy_is_tc(i915, phy))
+<<<<<<< HEAD   (b98aa1 CHROMIUM: add configs to support audio legacy driver.)
 		intel_tc_port_sanitize_mode(enc_to_dig_port(encoder),
 					    crtc_state);
+=======
+		intel_tc_port_sanitize_mode(enc_to_dig_port(encoder));
+>>>>>>> BRANCH (a456e1 Linux 6.1.39)
 
 	if (crtc_state && intel_crtc_has_dp_encoder(crtc_state))
 		intel_dp_sync_state(encoder, crtc_state);

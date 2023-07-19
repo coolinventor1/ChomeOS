@@ -71,7 +71,11 @@
 			d-cache-sets = <128>;
 			next-level-cache = <&l2_0>;
 			performance-domains = <&performance 0>;
+<<<<<<< HEAD   (b98aa1 CHROMIUM: add configs to support audio legacy driver.)
 			capacity-dmips-mhz = <530>;
+=======
+			capacity-dmips-mhz = <427>;
+>>>>>>> BRANCH (a456e1 Linux 6.1.39)
 		};
 
 		cpu1: cpu@100 {
@@ -89,7 +93,11 @@
 			d-cache-sets = <128>;
 			next-level-cache = <&l2_0>;
 			performance-domains = <&performance 0>;
+<<<<<<< HEAD   (b98aa1 CHROMIUM: add configs to support audio legacy driver.)
 			capacity-dmips-mhz = <530>;
+=======
+			capacity-dmips-mhz = <427>;
+>>>>>>> BRANCH (a456e1 Linux 6.1.39)
 		};
 
 		cpu2: cpu@200 {
@@ -107,7 +115,11 @@
 			d-cache-sets = <128>;
 			next-level-cache = <&l2_0>;
 			performance-domains = <&performance 0>;
+<<<<<<< HEAD   (b98aa1 CHROMIUM: add configs to support audio legacy driver.)
 			capacity-dmips-mhz = <530>;
+=======
+			capacity-dmips-mhz = <427>;
+>>>>>>> BRANCH (a456e1 Linux 6.1.39)
 		};
 
 		cpu3: cpu@300 {
@@ -125,7 +137,11 @@
 			d-cache-sets = <128>;
 			next-level-cache = <&l2_0>;
 			performance-domains = <&performance 0>;
+<<<<<<< HEAD   (b98aa1 CHROMIUM: add configs to support audio legacy driver.)
 			capacity-dmips-mhz = <530>;
+=======
+			capacity-dmips-mhz = <427>;
+>>>>>>> BRANCH (a456e1 Linux 6.1.39)
 		};
 
 		cpu4: cpu@400 {

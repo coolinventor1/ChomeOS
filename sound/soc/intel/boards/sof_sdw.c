@@ -452,6 +452,7 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 			DMI_MATCH(DMI_PRODUCT_FAMILY, "Intel_mtlrvp"),
 		},
 		.driver_data = (void *)(RT711_JD1),
+<<<<<<< HEAD   (b98aa1 CHROMIUM: add configs to support audio legacy driver.)
 	},
 	{
 		.callback = sof_sdw_quirk_cb,
@@ -477,6 +478,8 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "Lunar Lake Client Platform"),
 		},
 		.driver_data = (void *)(RT711_JD2_100K),
+=======
+>>>>>>> BRANCH (a456e1 Linux 6.1.39)
 	},
 	{}
 };

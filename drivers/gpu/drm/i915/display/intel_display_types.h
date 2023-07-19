@@ -1795,7 +1795,21 @@ struct intel_digital_port {
 	intel_wakeref_t ddi_io_wakeref;
 	intel_wakeref_t aux_wakeref;
 
+<<<<<<< HEAD   (b98aa1 CHROMIUM: add configs to support audio legacy driver.)
 	struct intel_tc_port *tc;
+=======
+	struct mutex tc_lock;	/* protects the TypeC port mode */
+	intel_wakeref_t tc_lock_wakeref;
+	enum intel_display_power_domain tc_lock_power_domain;
+	struct delayed_work tc_disconnect_phy_work;
+	int tc_link_refcount;
+	bool tc_legacy_port:1;
+	char tc_port_name[8];
+	enum tc_port_mode tc_mode;
+	enum tc_port_mode tc_init_mode;
+	enum phy_fia tc_phy_fia;
+	u8 tc_phy_fia_idx;
+>>>>>>> BRANCH (a456e1 Linux 6.1.39)
 
 	/* protects num_hdcp_streams reference count, hdcp_port_data and hdcp_auth_status */
 	struct mutex hdcp_mutex;

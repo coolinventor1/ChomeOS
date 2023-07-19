@@ -118,6 +118,30 @@
       },
       "revId": "74674cb2e9f5418059388f7c8537f41830f53b1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4dfa9d_ee2d1d6c",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2023-07-19T06:09:40Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "17b5f5df_19390c35",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 34
+      },
+      "revId": "74674cb2e9f5418059388f7c8537f41830f53b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

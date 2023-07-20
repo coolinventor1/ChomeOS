@@ -46,6 +46,47 @@
       },
       "revId": "affcc98ee3e64ca96bbed9508a497ad807768e83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd548b0_03f7aba7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-07-20T05:30:11Z",
+      "side": 1,
+      "message": "Zhengping,\n\nI have not been able to reproduce the crash, but I can infer the possible race condition from the call stack dump.\n\nGuenter,\n\nIf this is the right direction to fix the crash, I expect that the crash rate will decrease even if the patch is not sufficient. We can prepare another fix that requires a different way to manage the context kept in notifier_block. Thank you for pointing this out.",
+      "parentUuid": "ee181e9e_01f085fe",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 60
+      },
+      "revId": "affcc98ee3e64ca96bbed9508a497ad807768e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af0a14a_5ef6a41d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-07-20T05:30:11Z",
+      "side": 1,
+      "message": "We will abandon this CL as it\u0027s been landed on bluetooth-next.",
+      "revId": "affcc98ee3e64ca96bbed9508a497ad807768e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddff0e28_c234caca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-07-20T19:56:00Z",
+      "side": 1,
+      "message": "Which chipsets does this apply to?\n\nDoes it need to be CP\u0027ed to any other kernels also?\n* 5.10\n* 5.15",
+      "revId": "cea40b8ad0d7adc5e59d6a0f630d3807d6a5943b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1255,7 +1255,7 @@ void mtk_cam_set_sensor_full(struct mtk_cam_request_stream_data *s_data,
 			mtk_cam_set_sensor_mstream_mode(ctx, 0);
 	}
 
-	dev_dbg(cam->dev, "%s:%s:ctx(%d)req(%d):sensor done at SOF+%dms\n",
+	dev_info(cam->dev, "%s:%s:ctx(%d)req(%d):sensor done at SOF+%dms\n",
 		__func__, req->req.debug_str, ctx->stream_id,
 		s_data->frame_seq_no, time_after_sof);
 
@@ -1718,7 +1718,7 @@ static int mtk_camsys_raw_state_handle(struct mtk_raw_device *raw_dev,
 			    state_temp->estate == E_STATE_INNER_HW_DELAY) {
 				state_inner = state_temp;
 			}
-			dev_dbg(raw_dev->dev,
+			dev_info(raw_dev->dev,
 			"[SOF] STATE_CHECK [N-%d] Req:%d / State:%d\n",
 			stateidx, req_stream_data->frame_seq_no,
 			state_rec[stateidx]->estate);
@@ -3305,7 +3305,7 @@ static void mtk_cam_handle_frame_done(struct mtk_cam_ctx *ctx,
 	if (!need_dequeue)
 		return;
 
-	dev_dbg(ctx->cam->dev, "[%s] job done ctx-%d:pipe-%d:req(%d)\n",
+	dev_info(ctx->cam->dev, "[%s] job done ctx-%d:pipe-%d:req(%d)\n",
 			 __func__, ctx->stream_id, pipe_id, frame_seq_no);
 	if (mtk_cam_dequeue_req_frame(ctx, frame_seq_no, pipe_id)) {
 		mutex_lock(&ctx->cam->queue_lock);

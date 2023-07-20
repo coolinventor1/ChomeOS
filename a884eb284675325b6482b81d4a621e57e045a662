@@ -34,6 +34,24 @@
       "parentUuid": "309dbe05_33992040",
       "revId": "a884eb284675325b6482b81d4a621e57e045a662",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "154c6915_8a510051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-07-20T00:46:35Z",
+      "side": 1,
+      "message": "If vsh is able to resume communication with your reset hook, why would other users of vsock not be able to? Or with reset hook you still need to restart vshd? In the latter case I think it makes sense to modify maiterd to be aware of suspend/resume and reestablish communication when needed.\n\nRegrading splitting operations: I do not think this would be a valid approach, because long term we should not expect that we always use hibernate to handle suspending VMs, so we need to figure the way to save and restore enough state regardless of how VM is suspended.",
+      "parentUuid": "7a87993a_23870606",
+      "revId": "a884eb284675325b6482b81d4a621e57e045a662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

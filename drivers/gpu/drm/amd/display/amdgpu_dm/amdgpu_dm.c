@@ -2778,6 +2778,7 @@ static void dm_gpureset_commit_state(struct dc_state *dc_state,
 			bundle->surface_updates[m].surface->force_full_update =
 				true;
 		}
+<<<<<<< HEAD   (649fa7 CHROMIUM: config: amd stoneyridge: Enable USB role switch)
 
 		update_planes_and_stream_adapter(dm->dc,
 					 UPDATE_TYPE_FULL,
@@ -2785,6 +2786,12 @@ static void dm_gpureset_commit_state(struct dc_state *dc_state,
 					 dc_state->streams[k],
 					 &bundle->stream_update,
 					 bundle->surface_updates);
+=======
+		dc_commit_updates_for_stream(
+			dm->dc, bundle->surface_updates,
+			dc_state->stream_status->plane_count,
+			dc_state->streams[k], &bundle->stream_update, dc_state);
+>>>>>>> CHANGE (7793d4 Revert "drm/amd/display: Use dc_update_planes_and_stream")
 	}
 
 cleanup:
@@ -8274,12 +8281,25 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
 			spin_unlock_irqrestore(&pcrtc->dev->event_lock, flags);
 		}
 		mutex_lock(&dm->dc_lock);
+<<<<<<< HEAD   (649fa7 CHROMIUM: config: amd stoneyridge: Enable USB role switch)
 		update_planes_and_stream_adapter(dm->dc,
 					 acrtc_state->update_type,
 					 planes_count,
 					 acrtc_state->stream,
 					 &bundle->stream_update,
 					 bundle->surface_updates);
+=======
+		if ((acrtc_state->update_type > UPDATE_TYPE_FAST) &&
+				acrtc_state->stream->link->psr_settings.psr_allow_active)
+			amdgpu_dm_psr_disable(acrtc_state->stream);
+
+		dc_commit_updates_for_stream(dm->dc,
+						     bundle->surface_updates,
+						     planes_count,
+						     acrtc_state->stream,
+						     &bundle->stream_update,
+						     dc_state);
+>>>>>>> CHANGE (7793d4 Revert "drm/amd/display: Use dc_update_planes_and_stream")
 
 		/**
 		 * Enable or disable the interrupts on the backend.
@@ -8813,11 +8833,12 @@ static void amdgpu_dm_atomic_commit_tail(struct drm_atomic_state *state)
 
 
 		mutex_lock(&dm->dc_lock);
-		dc_update_planes_and_stream(dm->dc,
-					    dummy_updates,
-					    status->plane_count,
-					    dm_new_crtc_state->stream,
-					    &stream_update);
+		dc_commit_updates_for_stream(dm->dc,
+						     dummy_updates,
+						     status->plane_count,
+						     dm_new_crtc_state->stream,
+						     &stream_update,
+						     dc_state);
 		mutex_unlock(&dm->dc_lock);
 	}
 

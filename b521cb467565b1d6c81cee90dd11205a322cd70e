@@ -88,6 +88,24 @@
       "parentUuid": "c49c6093_93c9c0ea",
       "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b33563_388e79e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-07-20T09:44:58Z",
+      "side": 1,
+      "message": "Then that one doesn\u0027t apply cleanly, due to other backports. You\u0027re basically asking for reverting all backports, then forklifting everything from upstream again.",
+      "parentUuid": "f5eb91d1_5bae40b1",
+      "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

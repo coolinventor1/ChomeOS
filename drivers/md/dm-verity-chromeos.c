@@ -24,6 +24,7 @@
 #include <linux/efi.h>
 #include <linux/err.h>
 #include <linux/genhd.h>
+#include <linux/init.h>
 #include <linux/kernel.h>
 #include <linux/mm.h>
 #include <linux/module.h>
@@ -516,6 +517,15 @@ failed_bio_alloc:
 	return ret;
 }
 
+static bool retries_disabled;
+static int __init retries_setup(char *str)
+{
+	retries_disabled = !strncmp(str, "off", 3);
+
+	return 1;
+}
+__setup("dm_verity_chromeos.retries=", retries_setup);
+
 /*
  * Invalidate the kernel which corresponds to the root block device.
  *
@@ -543,7 +553,7 @@ static int error_handler(struct notifier_block *nb, unsigned long transient,
 		return 0;
 
 	// Do not invalidate kernel if successfully updated try count.
-	if (!chromeos_update_tries(err->dev))
+	if (!retries_disabled && !chromeos_update_tries(err->dev))
 		return 0;
 	chromeos_invalidate_kernel(err->dev);
 	return 0;

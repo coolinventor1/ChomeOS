@@ -160,6 +160,24 @@
       "parentUuid": "b59b27fc_544640a4",
       "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0eb8e0c_6cb2bcdb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-07-20T13:25:00Z",
+      "side": 1,
+      "message": "Thanks for checking! I think the churn around AP mode is probably not worth it considering we are in the process of tethering development and minimizing risk there is probably best. I\u0027ll CR+2 this series.",
+      "parentUuid": "c8a1622f_df6251ab",
+      "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

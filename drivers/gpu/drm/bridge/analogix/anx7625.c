@@ -28,7 +28,6 @@
 #include <drm/display/drm_hdcp_helper.h>
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_bridge.h>
-#include <drm/drm_crtc_helper.h>
 #include <drm/drm_edid.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_of.h>
@@ -2719,6 +2718,7 @@ static int anx7625_register_typec_switches(struct device *device, struct anx7625
 	return ret;
 }
 
+<<<<<<< HEAD   (a76d1d CHROMIUM: Merge 'v6.1.39' into chromeos-6.1)
 static int anx7625_link_bridge(struct drm_dp_aux *aux)
 {
 	struct anx7625_data *platform = container_of(aux, struct anx7625_data, aux);
@@ -2753,6 +2753,8 @@ static int anx7625_link_bridge(struct drm_dp_aux *aux)
 	return ret;
 }
 
+=======
+>>>>>>> BRANCH (9ba197 BACKPORT: drm/amd/display: hpd rx irq not working with eDP i)
 static int anx7625_i2c_probe(struct i2c_client *client)
 {
 	struct anx7625_data *platform;

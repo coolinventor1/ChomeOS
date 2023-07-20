@@ -142,6 +142,24 @@
       "parentUuid": "94e52ac8_df3c511e",
       "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a1622f_df6251ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-07-20T11:42:55Z",
+      "side": 1,
+      "message": "So this ended up looking like this:\n```\nBACKPORT: wifi: rtw88: handle station mode concurrent scan with AP mode\nUPSTREAM: wifi: rtw88: refine reserved page flow for AP mode\nUPSTREAM: wifi: rtw88: add port switch for AP mode\nUPSTREAM: wifi: rtw88: fix uninitialized use of primary channel index\nUPSTREAM: wifi: rtw88: add the update channel flow to support setting by parameters\nUPSTREAM: wifi: rtw88: add mutex when set SAR\nUPSTREAM: wifi: rtw88: add a work to correct atomic scheduling warning of ::set_tim\nUPSTREAM: rtw88: Add update beacon flow for AP mode\nUPSTREAM: rtw88: 8822ce: add support for TX/RX 1ss mode\nUPSTREAM: rtw88: support SAR via kernel common API\nRevert \"FROMLIST: rtw88: sar: add SAR of TX power limit\"\nRevert \"FROMLIST: nl80211: vendor-cmd: realtek: Add vendor command to set SAR power limit\"\nRevert \"FROMLIST: rtw88: vndcmd: sar: Apply SAR power limit via vendor command\"\nRevert \"CHROMIUM: rtw88: add mutex when set SAR\"\nRevert \"BACKPORT: FROMGIT: wifi: rtw88: add the update channel flow to support setting by parameters\"\nRevert \"FROMGIT: wifi: rtw88: fix uninitialized use of primary channel index\"\nRevert \"BACKPORT: rtw88: Add update beacon flow for AP mode\"\nRevert \"UPSTREAM: wifi: rtw88: add a work to correct atomic scheduling warning of ::set_tim\"\nRevert \"UPSTREAM: wifi: rtw88: add port switch for AP mode\"\nRevert \"UPSTREAM: wifi: rtw88: refine reserved page flow for AP mode\"\nRevert \"BACKPORT: wifi: rtw88: handle station mode concurrent scan with AP mode\"\n```\n\nEverything applied cleanly, however I\u0027m not familiar with the driver overall so I can\u0027t confidently say everything is OK. At least not many additional patches were required for patch context.\n\nIf you think the churn is worth it, then I\u0027ll upload the whole series.",
+      "parentUuid": "b59b27fc_544640a4",
+      "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

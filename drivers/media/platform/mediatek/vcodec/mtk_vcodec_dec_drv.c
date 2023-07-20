@@ -507,12 +507,62 @@ static void mtk_vcodec_dec_remove(struct platform_device *pdev)
 	mtk_vcodec_fw_release(dev->fw_handler);
 }
 
+static __maybe_unused int mtk_vcodec_dec_pm_suspend(struct device *dev)
+{
+	//struct mtk_vcodec_dev *jpeg = dev_get_drvdata(dev);
+
+	//mtk_jpeg_clk_off(jpeg);
+	pr_err("dyf : %s %d \n", __FUNCTION__, __LINE__);
+
+	return 0;
+}
+
+static __maybe_unused int mtk_vcodec_dec_pm_resume(struct device *dev)
+{
+	//struct mtk_vcodec_dev *jpeg = dev_get_drvdata(dev);
+
+	//mtk_vcodec_dec_enable_hardware(ctx, MTK_VDEC_CORE);
+	pr_err("dyf : %s %d \n", __FUNCTION__, __LINE__);
+
+	return 0;
+}
+
+static __maybe_unused int mtk_vcodec_dec_suspend(struct device *dev)
+{
+	struct mtk_vcodec_dev *vdev = dev_get_drvdata(dev);
+
+	v4l2_m2m_suspend(vdev->m2m_dev_dec);
+	pr_err("dyf : %s %d \n", __FUNCTION__, __LINE__);
+	return pm_runtime_force_suspend(dev);
+}
+
+static __maybe_unused int mtk_vcodec_dec_resume(struct device *dev)
+{
+	struct mtk_vcodec_dev *vdev = dev_get_drvdata(dev);
+	int ret;
+
+	ret = pm_runtime_force_resume(dev);
+	if (ret < 0)
+		return ret;
+
+	v4l2_m2m_resume(vdev->m2m_dev_dec);
+	pr_err("dyf : %s %d \n", __FUNCTION__, __LINE__);
+	return ret;
+}
+
+static const struct dev_pm_ops mtk_vcodec_dec_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(mtk_vcodec_dec_suspend, mtk_vcodec_dec_resume)
+	SET_RUNTIME_PM_OPS(mtk_vcodec_dec_pm_suspend, mtk_vcodec_dec_pm_resume, NULL)
+};
+
+
 static struct platform_driver mtk_vcodec_dec_driver = {
 	.probe	= mtk_vcodec_probe,
 	.remove_new = mtk_vcodec_dec_remove,
 	.driver	= {
 		.name	= MTK_VCODEC_DEC_NAME,
 		.of_match_table = mtk_vcodec_match,
+		.pm             = &mtk_vcodec_dec_pm_ops,
 	},
 };
 

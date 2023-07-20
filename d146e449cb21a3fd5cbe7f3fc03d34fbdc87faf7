@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a19b92d_6201d85b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2023-07-20T17:33:35Z",
+      "side": 1,
+      "message": "Looks like you did not use cherry pick from gerrit, so these cp are not linked in gerrit and have different change Id. I guess this is just for tracking, so it is ok?",
+      "revId": "d146e449cb21a3fd5cbe7f3fc03d34fbdc87faf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

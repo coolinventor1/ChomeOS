@@ -106,6 +106,24 @@
       "parentUuid": "f5eb91d1_5bae40b1",
       "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e52ac8_df3c511e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-07-20T10:01:35Z",
+      "side": 1,
+      "message": "Not really, I\u0027m just trying to understand where the dependencies end. If they\u0027re isolated enough such that we can revert-and-reapply just a couple patches for clean ports from upstream, I prefer to do it that way. If not, I\u0027m happy to review this backport. No need for hyperbole.",
+      "parentUuid": "c2b33563_388e79e1",
+      "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

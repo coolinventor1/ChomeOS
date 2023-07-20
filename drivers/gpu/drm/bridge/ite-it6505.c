@@ -2522,7 +2522,7 @@ static irqreturn_t it6505_int_threaded_handler(int unused, void *data)
 	};
 	int int_status[3], i;
 
-	if (it6505->enable_drv_hold || pm_runtime_get_if_in_use(dev) <= 0)
+	if (it6505->enable_drv_hold || pm_runtime_resume_and_get(dev))
 		return IRQ_HANDLED;
 
 	int_status[0] = it6505_read(it6505, INT_STATUS_01);
@@ -2700,7 +2700,7 @@ static void it6505_extcon_work(struct work_struct *work)
 {
 	struct it6505 *it6505 = container_of(work, struct it6505, extcon_wq);
 	struct device *dev = &it6505->client->dev;
-	int state, ret;
+	int state;
 
 	if (it6505->enable_drv_hold)
 		return;
@@ -2716,16 +2716,7 @@ static void it6505_extcon_work(struct work_struct *work)
 	if (state) {
 		DRM_DEV_DEBUG_DRIVER(dev, "start to power on");
 		msleep(100);
-		ret = pm_runtime_get_sync(dev);
-
-		/*
-		 * On system resume, extcon_work can be triggered before
-		 * pm_runtime_force_resume re-enables runtime power management.
-		 * Handling the error here to make sure the bridge is powered on.
-		 */
-		if (ret < 0)
-			it6505_poweron(it6505);
-
+		pm_runtime_get_sync(dev);
 		complete_all(&it6505->extcon_completion);
 	} else {
 		DRM_DEV_DEBUG_DRIVER(dev, "start to power off");
@@ -3480,16 +3471,7 @@ static int it6505_typec_mux_set(struct typec_mux_dev *mux,
 	it6505_typec_ports_update(it6505);
 
 	if (!old_dp_connected && new_dp_connected) {
-		int ret = pm_runtime_get_sync(dev);
-
-		/*
-		 * On system resume, mux_set can be triggered before
-		 * pm_runtime_force_resume re-enables runtime power management.
-		 * Handling the error here to make sure the bridge is powered on.
-		 */
-		if (ret < 0)
-			it6505_poweron(it6505);
-
+		pm_runtime_get_sync(dev);
 		complete_all(&it6505->extcon_completion);
 	}
 

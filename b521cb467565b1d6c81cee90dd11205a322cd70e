@@ -124,6 +124,24 @@
       "parentUuid": "c2b33563_388e79e1",
       "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59b27fc_544640a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-07-20T10:09:20Z",
+      "side": 1,
+      "message": "Sorry about that. The problem I see is that it is hard to estimate without actually doing the work. And the downstream branches have a whole bunch of patches cherry-picked out of order compared to upstream.\n\nInitially it will conflict with some of the AP patches. I haven\u0027t gone further.",
+      "parentUuid": "94e52ac8_df3c511e",
+      "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

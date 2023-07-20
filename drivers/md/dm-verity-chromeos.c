@@ -342,6 +342,15 @@ static int chromeos_gpt_io_submit(struct bio *bio,
 	return 0;
 }
 
+static bool retries_disabled;
+static int __init retries_setup(char *str)
+{
+	retries_disabled = !strncmp(str, "off", 3);
+
+	return 1;
+}
+__setup("dm_verity_chromeos.retries=", retries_setup);
+
 static int chromeos_increment_gpt_err_count(struct page *hdr_page,
 					    struct page *tbl_pages,
 					    u8 active_gpt_entry_id)
@@ -354,6 +363,9 @@ static int chromeos_increment_gpt_err_count(struct page *hdr_page,
 		le32_to_cpu(header->sizeof_partition_entry);
 
 	if (gpt_table_size > GPT_TABLE_SIZE)
+		return -1;
+
+	if (retries_disabled)
 		return -1;
 
 	if (active_entry->attributes.verity_error_counter == 1)

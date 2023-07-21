@@ -1205,23 +1205,17 @@ mt7921_start_ap(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
 	int err;
 
-	mt792x_mutex_acquire(dev);
-
 	err = mt76_connac_mcu_uni_add_bss(phy->mt76, vif, &mvif->sta.wcid,
 					  true, mvif->mt76.ctx);
 	if (err)
-		goto out;
+		return err;
 
 	err = mt7921_mcu_set_bss_pm(dev, vif, true);
 	if (err)
-		goto out;
+		return err;
 
-	err = mt7921_mcu_sta_update(dev, NULL, vif, true,
-				    MT76_STA_INFO_STATE_NONE);
-out:
-	mt792x_mutex_release(dev);
-
-	return err;
+	return mt7921_mcu_sta_update(dev, NULL, vif, true,
+				     MT76_STA_INFO_STATE_NONE);
 }
 
 static void
@@ -1233,17 +1227,12 @@ mt7921_stop_ap(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
 	int err;
 
-	mt792x_mutex_acquire(dev);
-
 	err = mt7921_mcu_set_bss_pm(dev, vif, false);
 	if (err)
-		goto out;
+		return;
 
 	mt76_connac_mcu_uni_add_bss(phy->mt76, vif, &mvif->sta.wcid, false,
 				    mvif->mt76.ctx);
-
-out:
-	mt792x_mutex_release(dev);
 }
 
 static int
@@ -1310,6 +1299,9 @@ static void mt7921_mgd_complete_tx(struct ieee80211_hw *hw,
 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
 
 	mt7921_abort_roc(mvif->phy, mvif);
+=======
+	mt76_connac_mcu_uni_add_bss(phy->mt76, vif, &mvif->sta.wcid, false);
+>>>>>>> CHANGE (3c9652 Revert "UPSTREAM: wifi: mt76: mt7921: add mt7921_mutex_acqui)
 }
 
 const struct ieee80211_ops mt7921_ops = {

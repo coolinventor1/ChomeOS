@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9df36f_04d5dfee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 117
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-07-21T05:44:29Z",
+      "side": 1,
+      "message": "Remove CL:4544493, CL:4570106\nAdd CL:4705132, CL:4705133, CL:4705134, CL:4705586, CL:4680534, CL:4705135, CL:4513647, CL:4547107, CL:4544492",
+      "revId": "ef441d0fa7cb5f13eb5129e27e1329cb3cdba073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

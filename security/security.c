@@ -2646,4 +2646,19 @@ int security_uring_sqpoll(void)
 {
 	return call_int_hook(uring_sqpoll, 0);
 }
+
+int security_uring_enter(void)
+{
+	return call_int_hook(uring_enter, 0);
+}
+
+int security_uring_setup(void)
+{
+	return call_int_hook(uring_setup, 0);
+}
+
+int security_uring_register(void)
+{
+	return call_int_hook(uring_register, 0);
+}
 #endif /* CONFIG_IO_URING */

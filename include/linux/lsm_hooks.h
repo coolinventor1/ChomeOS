@@ -1571,6 +1571,15 @@
  *      Check whether the current task is allowed to spawn a io_uring polling
  *      thread (IORING_SETUP_SQPOLL).
  *
+ * @uring_enter:
+ *      Check whether io_uring_enter() syscall is allowed for the current task.
+ *
+ * @uring_setup:
+ *      Check whether io_uring_setup() syscall is allowed for the current task.
+ *
+ * @uring_register:
+ *      Check whether io_uring_register() syscall is allowed for the current task.
+ *
  */
 union security_list_options {
 	#define LSM_HOOK(RET, DEFAULT, NAME, ...) RET (*NAME)(__VA_ARGS__);

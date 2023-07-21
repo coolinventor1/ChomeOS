@@ -10226,6 +10226,10 @@ SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
 	struct fd f;
 	long ret;
 
+	ret = security_uring_enter();
+	if (ret)
+		return ret;
+
 	io_run_task_work();
 
 	if (unlikely(flags & ~(IORING_ENTER_GETEVENTS | IORING_ENTER_SQ_WAKEUP |
@@ -10676,6 +10680,10 @@ static long io_uring_setup(u32 entries, struct io_uring_params __user *params)
 SYSCALL_DEFINE2(io_uring_setup, u32, entries,
 		struct io_uring_params __user *, params)
 {
+	int ret = security_uring_setup();
+	if (ret)
+		return ret;
+
 	return io_uring_setup(entries, params);
 }
 
@@ -11222,6 +11230,10 @@ SYSCALL_DEFINE4(io_uring_register, unsigned int, fd, unsigned int, opcode,
 	struct io_ring_ctx *ctx;
 	long ret = -EBADF;
 	struct fd f;
+
+	ret = security_uring_register();
+	if (ret)
+		return ret;
 
 	if (opcode >= IORING_REGISTER_LAST)
 		return -EINVAL;

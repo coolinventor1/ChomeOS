@@ -406,4 +406,7 @@ LSM_HOOK(int, 0, perf_event_write, struct perf_event *event)
 #ifdef CONFIG_IO_URING
 LSM_HOOK(int, 0, uring_override_creds, const struct cred *new)
 LSM_HOOK(int, 0, uring_sqpoll, void)
+LSM_HOOK(int, 0, uring_enter, void)
+LSM_HOOK(int, 0, uring_setup, void)
+LSM_HOOK(int, 0, uring_register, void)
 #endif /* CONFIG_IO_URING */

@@ -51,6 +51,8 @@
 #define SOF_DMA_DL3 "SOF_DMA_DL3"
 #define SOF_DMA_UL4 "SOF_DMA_UL4"
 #define SOF_DMA_UL5 "SOF_DMA_UL5"
+#define SOF_DMA_UL10 "SOF_DMA_UL10"
+
 
 /* FE */
 SND_SOC_DAILINK_DEFS(playback2,
@@ -203,6 +205,12 @@ SND_SOC_DAILINK_DEFS(AFE_SOF_UL5,
 		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
 		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
+SND_SOC_DAILINK_DEFS(AFE_SOF_UL10,
+		     DAILINK_COMP_ARRAY(COMP_CPU("SOF_UL10")),
+		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
+		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
+
+
 static const struct sof_conn_stream g_sof_conn_streams[] = {
 	{
 		.sof_link = "AFE_SOF_DL2",
@@ -222,6 +230,11 @@ static const struct sof_conn_stream g_sof_conn_streams[] = {
 	{
 		.sof_link = "AFE_SOF_UL5",
 		.sof_dma = SOF_DMA_UL5,
+		.stream_dir = SNDRV_PCM_STREAM_CAPTURE
+	},
+	{
+		.sof_link = "AFE_SOF_UL10",
+		.sof_dma = SOF_DMA_UL10,
 		.stream_dir = SNDRV_PCM_STREAM_CAPTURE
 	},
 };
@@ -300,6 +313,7 @@ static const struct snd_soc_dapm_widget mt8188_mt6359_widgets[] = {
 	SND_SOC_DAPM_MIXER(SOF_DMA_DL3, SND_SOC_NOPM, 0, 0, NULL, 0),
 	SND_SOC_DAPM_MIXER(SOF_DMA_UL4, SND_SOC_NOPM, 0, 0, NULL, 0),
 	SND_SOC_DAPM_MIXER(SOF_DMA_UL5, SND_SOC_NOPM, 0, 0, NULL, 0),
+	SND_SOC_DAPM_MIXER(SOF_DMA_UL10, SND_SOC_NOPM, 0, 0, NULL, 0),
 
 	/* dynamic pinctrl */
 	SND_SOC_DAPM_PINCTRL("ETDM_SPK_PIN", "aud_etdm_spk_on", "aud_etdm_spk_off"),
@@ -326,6 +340,10 @@ static const struct snd_soc_dapm_route mt8188_mt6359_routes[] = {
 	{SOF_DMA_UL4, NULL, "O035"},
 	{SOF_DMA_UL5, NULL, "O036"},
 	{SOF_DMA_UL5, NULL, "O037"},
+	{SOF_DMA_UL10, NULL, "O038"},
+	{SOF_DMA_UL10, NULL, "O039"},
+	{SOF_DMA_UL10, NULL, "O182"},
+	{SOF_DMA_UL10, NULL, "O183"},
 	/* SOF Downlink */
 	{"I070", NULL, SOF_DMA_DL2},
 	{"I071", NULL, SOF_DMA_DL2},
@@ -544,6 +562,7 @@ enum {
 	DAI_LINK_SOF_DL3_BE,
 	DAI_LINK_SOF_UL4_BE,
 	DAI_LINK_SOF_UL5_BE,
+	DAI_LINK_SOF_UL10_BE,
 	DAI_LINK_SOF_END = DAI_LINK_SOF_UL5_BE,
 };
 
@@ -1138,6 +1157,13 @@ static struct snd_soc_dai_link mt8188_mt6359_dai_links[] = {
 		.dpcm_capture = 1,
 		.ops = &mt8188_sof_be_ops,
 		SND_SOC_DAILINK_REG(AFE_SOF_UL5),
+	},
+	[DAI_LINK_SOF_UL10_BE] = {
+		.name = "AFE_SOF_UL10",
+		.no_pcm = 1,
+		.dpcm_capture = 1,
+		.ops = &mt8188_sof_be_ops,
+		SND_SOC_DAILINK_REG(AFE_SOF_UL10),
 	},
 };
 

@@ -1223,7 +1223,7 @@
 	mediatek,adsp = <&adsp>;
 	mediatek,dai-link = "DL10_FE", "ETDM1_IN_BE", "ETDM2_IN_BE",
 			"ETDM1_OUT_BE", "ETDM2_OUT_BE", "DPTX_BE", "UL_SRC_BE",
-			"AFE_SOF_DL2", "AFE_SOF_DL3", "AFE_SOF_UL4", "AFE_SOF_UL5";
+			"AFE_SOF_DL2", "AFE_SOF_DL3", "AFE_SOF_UL4", "AFE_SOF_UL5", "AFE_SOF_UL10";
 	pinctrl-names = "aud_etdm_hp_on",
 			"aud_etdm_hp_off",
 			"aud_etdm_spk_on",
@@ -1236,6 +1236,7 @@
 	pinctrl-3 = <&aud_etdm_spk_off>;
 	pinctrl-4 = <&aud_mtkaif_on>;
 	pinctrl-5 = <&aud_mtkaif_off>;
+
 	audio-routing =
 		"ETDM1_OUT", "ETDM_SPK_PIN",
 		"ETDM2_OUT", "ETDM_HP_PIN",
@@ -1274,6 +1275,9 @@
 	dai-link-3 {
 		link-name = "ETDM1_IN_BE";
 		mediatek,clk-provider = "cpu";
+		codec {
+			sound-dai = <&aw882xx_smartpa_0>;
+		};
 	};
 
 	dai-link-4 {

@@ -885,11 +885,13 @@ static const struct snd_kcontrol_new o037_mix[] = {
 
 static const struct snd_kcontrol_new o038_mix[] = {
 	SOC_DAPM_SINGLE_AUTODISABLE("I022 Switch", AFE_CONN38, 22, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I072 Switch", AFE_CONN38_2, 8, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I168 Switch", AFE_CONN38_5, 8, 1, 0),
 };
 
 static const struct snd_kcontrol_new o039_mix[] = {
 	SOC_DAPM_SINGLE_AUTODISABLE("I023 Switch", AFE_CONN39, 23, 1, 0),
+	SOC_DAPM_SINGLE_AUTODISABLE("I073 Switch", AFE_CONN39_2, 9, 1, 0),
 	SOC_DAPM_SINGLE_AUTODISABLE("I169 Switch", AFE_CONN39_5, 9, 1, 0),
 };
 
@@ -1303,6 +1305,9 @@ static const struct snd_soc_dapm_route mt8188_memif_routes[] = {
 	{"O039", "I023 Switch", "I023"},
 	{"O182", "I024 Switch", "I024"},
 	{"O183", "I025 Switch", "I025"},
+
+	{"O038", "I072 Switch", "I072"},
+	{"O039", "I073 Switch", "I073"},
 
 	{"O038", "I168 Switch", "I168"},
 	{"O039", "I169 Switch", "I169"},

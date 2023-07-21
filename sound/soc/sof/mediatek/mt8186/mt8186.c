@@ -623,7 +623,7 @@ static const struct sof_dev_desc sof_of_mt8186_desc = {
 };
 
 /*
- * DL2, DL3, UL4, UL5 are registered as SOF FE, so creating the corresponding
+ * DL2, DL3, UL4, UL5, UL10 are registered as SOF FE, so creating the corresponding
  * SOF BE to complete the pipeline.
  */
 static struct snd_soc_dai_driver mt8188_dai[] = {
@@ -653,6 +653,13 @@ static struct snd_soc_dai_driver mt8188_dai[] = {
 	.capture = {
 		.channels_min = 1,
 		.channels_max = 2,
+	},
+},
+{
+	.name = "SOF_UL10",
+	.capture = {
+		.channels_min = 1,
+		.channels_max = 4,
 	},
 },
 };

@@ -178,6 +178,24 @@
       "parentUuid": "c8a1622f_df6251ab",
       "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9229266_3b020c74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-07-21T03:19:54Z",
+      "side": 1,
+      "message": "Cool! It looks like we still have to do the backports for v5.10 and v5.15. I would hold off on v5.15 for now since the device that has it is currently being upreved to v5.15. We don\u0027t want to complicate things for them.",
+      "parentUuid": "e0eb8e0c_6cb2bcdb",
+      "revId": "b521cb467565b1d6c81cee90dd11205a322cd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

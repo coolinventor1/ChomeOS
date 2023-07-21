@@ -16,6 +16,24 @@
       "message": "Which chipsets does this apply to?\n\nDoes it need to be CP\u0027ed to any other kernels also?\n* 5.10\n* 5.15",
       "revId": "cea40b8ad0d7adc5e59d6a0f630d3807d6a5943b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bf93d1_24ac5ae4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2023-07-21T04:04:55Z",
+      "side": 1,
+      "message": "Hi Tim,\nThis is applicable for v5.15 kernel. Fixed in crrev.com/c/4692701.\nNot applicable for v5.10 as the faulty patch \"drm/amd/display: Use dc_update_planes_and_stream\" doesn\u0027t exist there.",
+      "parentUuid": "ddff0e28_c234caca",
+      "revId": "cea40b8ad0d7adc5e59d6a0f630d3807d6a5943b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -4505,6 +4505,8 @@ static int hci_disconnect_sync(struct hci_dev *hdev, struct hci_conn *conn,
 			       u8 reason)
 {
 	struct hci_cp_disconnect cp;
+	unsigned long timeout = 0;
+	int err = 0;
 
 	if (conn->type == AMP_LINK)
 		return hci_disconnect_phy_link_sync(hdev, conn->handle, reason);
@@ -4515,17 +4517,26 @@ static int hci_disconnect_sync(struct hci_dev *hdev, struct hci_conn *conn,
 
 	/* Wait for HCI_EV_DISCONN_COMPLETE, not HCI_EV_CMD_STATUS, when the
 	 * reason is anything but HCI_ERROR_REMOTE_POWER_OFF. This reason is
-	 * used when suspending or powering off, where we don't want to wait
-	 * for the peer's response.
+	 * used when suspending or powering off, where we don't need to get
+	 * the peer's response to proceed. However, some controllers are known
+	 * to ignore unexecuted HCI commands if HCI reset is received. Wait for
+	 * a small amount of time so that the controller has a better chance to
+	 * execute the disconnect command.
 	 */
 	if (reason != HCI_ERROR_REMOTE_POWER_OFF)
-		return __hci_cmd_sync_status_sk(hdev, HCI_OP_DISCONNECT,
-						sizeof(cp), &cp,
-						HCI_EV_DISCONN_COMPLETE,
-						HCI_CMD_TIMEOUT, NULL);
+		timeout = HCI_CMD_TIMEOUT;
+	else
+		timeout = HCI_DISCONN_ON_POWER_OFF_TIMEOUT;
 
-	return __hci_cmd_sync_status(hdev, HCI_OP_DISCONNECT, sizeof(cp), &cp,
-				     HCI_CMD_TIMEOUT);
+	err = __hci_cmd_sync_status_sk(hdev, HCI_OP_DISCONNECT,
+				       sizeof(cp), &cp,
+						HCI_EV_DISCONN_COMPLETE,
+						timeout, NULL);
+	if (reason != HCI_ERROR_REMOTE_POWER_OFF)
+		return err;
+
+	// Ignore the error in suspend or powering off case.
+	return 0;
 }
 
 static int hci_le_connect_cancel_sync(struct hci_dev *hdev,

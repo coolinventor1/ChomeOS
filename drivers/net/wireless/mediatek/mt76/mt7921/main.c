@@ -1205,23 +1205,31 @@ mt7921_start_ap(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
 	int err;
 
+<<<<<<< HEAD   (697cad FROMGIT: arm64: dts: qcom: sc7180: Switch pompom to the gene)
 	mt792x_mutex_acquire(dev);
 
+=======
+>>>>>>> CHANGE (3c9652 Revert "UPSTREAM: wifi: mt76: mt7921: add mt7921_mutex_acqui)
 	err = mt76_connac_mcu_uni_add_bss(phy->mt76, vif, &mvif->sta.wcid,
 					  true, mvif->mt76.ctx);
 	if (err)
-		goto out;
+		return err;
 
 	err = mt7921_mcu_set_bss_pm(dev, vif, true);
 	if (err)
-		goto out;
+		return err;
 
+<<<<<<< HEAD   (697cad FROMGIT: arm64: dts: qcom: sc7180: Switch pompom to the gene)
 	err = mt7921_mcu_sta_update(dev, NULL, vif, true,
 				    MT76_STA_INFO_STATE_NONE);
 out:
 	mt792x_mutex_release(dev);
 
 	return err;
+=======
+	return mt7921_mcu_sta_update(dev, NULL, vif, true,
+				     MT76_STA_INFO_STATE_NONE);
+>>>>>>> CHANGE (3c9652 Revert "UPSTREAM: wifi: mt76: mt7921: add mt7921_mutex_acqui)
 }
 
 static void
@@ -1233,12 +1241,16 @@ mt7921_stop_ap(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
 	int err;
 
+<<<<<<< HEAD   (697cad FROMGIT: arm64: dts: qcom: sc7180: Switch pompom to the gene)
 	mt792x_mutex_acquire(dev);
 
+=======
+>>>>>>> CHANGE (3c9652 Revert "UPSTREAM: wifi: mt76: mt7921: add mt7921_mutex_acqui)
 	err = mt7921_mcu_set_bss_pm(dev, vif, false);
 	if (err)
-		goto out;
+		return;
 
+<<<<<<< HEAD   (697cad FROMGIT: arm64: dts: qcom: sc7180: Switch pompom to the gene)
 	mt76_connac_mcu_uni_add_bss(phy->mt76, vif, &mvif->sta.wcid, false,
 				    mvif->mt76.ctx);
 
@@ -1310,6 +1322,9 @@ static void mt7921_mgd_complete_tx(struct ieee80211_hw *hw,
 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
 
 	mt7921_abort_roc(mvif->phy, mvif);
+=======
+	mt76_connac_mcu_uni_add_bss(phy->mt76, vif, &mvif->sta.wcid, false);
+>>>>>>> CHANGE (3c9652 Revert "UPSTREAM: wifi: mt76: mt7921: add mt7921_mutex_acqui)
 }
 
 const struct ieee80211_ops mt7921_ops = {

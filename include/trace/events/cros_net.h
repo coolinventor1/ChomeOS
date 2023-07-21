@@ -23,7 +23,167 @@
 		entry->daddr4 = sk->__sk_common.skc_daddr;	\
 		entry->protocol = sk->sk_protocol;		\
 	} while (0)
+	//protocol is also avable in sk_buff
+	//skb_network_header from skba
+	// struct iphdr *ip_header = (struct iphdr *) (skb_network_header(skb))
+#define CROS_IP_PROTOCOL_NAME(val) { IPPROTO_#val, #val }
+#define CROS_SHOW_IP_PROTOCOL(val)				\
+	__print_symbolic(val,					\
+		{IPPROTO_UDP, "UDP"},				\
+		{IPPROTO_TCP, "TCP"},				\
+		{IPPROTO_ICMP, "ICMP"},				\
+		{IPPROTO_RAW, "RAW"})
 
+TRACE_EVENT(cros_ip6_input,
+	TP_PROTO(struct sk_buff *skb, int rv),
+	TP_ARGS(skb, rv),
+	TP_STRUCT__entry(
+		__array(__u8, saddr, 16)
+		__array(__u8, daddr, 16)
+		__field(int, rv)
+		__array(char, dev_name, 20)
+		__field(int, dev_if)
+		__field(int, len)
+		__field(short, source_port)
+		__field(short, dest_port)
+		__field(int, proto)
+	),
+	TP_fast_assign(
+		struct ipv6hdr *ip_header = (struct ipv6hdr *)(skb->head + skb->network_header);
+		char *transport = (char *)(skb->head + skb->transport_header);
+		u16 protocol = skb->sk->sk_protocol;
+		struct tcphdr *tcp = (struct tcphdr *)transport;
+		struct udphdr *udp = (struct udphdr *)transport;
+		struct net_device *dev;
+		bool has_transport = skb->transport_header != (typeof(skb->transport_header))~0U;
+
+		memmove(__entry->saddr, ip_header->saddr.in6_u.u6_addr8, 16);
+		memmove(__entry->daddr, ip_header->daddr.in6_u.u6_addr8, 16);
+		__entry->rv = rv;
+		__entry->len = ip_header->payload_len;
+		if (has_transport) {
+			switch (protocol) {
+			case IPPROTO_TCP:
+				__entry->source_port = ntohs(tcp->source);
+				__entry->dest_port = ntohs(tcp->dest);
+				break;
+			case IPPROTO_UDP:
+				__entry->source_port = ntohs(udp->source);
+				__entry->dest_port = ntohs(udp->dest);
+				break;
+			default:
+				break;
+			};
+		}
+		dev = ((struct dst_entry *)(skb->_skb_refdst & SKB_DST_PTRMASK))->dev;
+		strscpy(__entry->dev_name, dev->name, 20);
+		__entry->dev_if = dev->ifindex;
+	),
+	TP_printk("%pI6:%d-%pI6:%d %s %s %d", __entry->saddr, __entry->source_port, __entry->daddr,
+		  __entry->dest_port, CROS_SHOW_IP_PROTOCOL(__entry->proto), __entry->dev_name,
+		  __entry->len))
+
+TRACE_EVENT(cros_ip_protocol_deliver_rcu_enter,
+	TP_PROTO(struct net *net, struct sk_buff *skb, int protocol),
+	TP_ARGS(net, skb, protocol),
+	TP_STRUCT__entry(
+		__field(__be32, saddr)
+		__field(__be32, daddr)
+		__array(char, dev_name, 20)
+		__field(int, dev_if)
+		__field(int, len)
+		__field(short, source_port)
+		__field(short, dest_port)
+		__field(int, proto)
+	),
+	TP_fast_assign(
+		struct iphdr *ip_header = (struct iphdr *)(skb->head + skb->network_header);
+		char *transport = (char *)(skb->head + skb->transport_header);
+		struct tcphdr *tcp = (struct tcphdr *)transport;
+		struct udphdr *udp = (struct udphdr *)transport;
+		struct net_device *dev;
+		bool has_transport = skb->transport_header != (typeof(skb->transport_header))~0U;
+
+		__entry->saddr = ip_header->saddr;
+		__entry->daddr = ip_header->daddr;
+		__entry->proto = ip_header->protocol;
+		__entry->len = ip_header->tot_len;
+		if (has_transport) {
+			switch (ip_header->protocol) {
+			case IPPROTO_TCP:
+				__entry->source_port = ntohs(tcp->source);
+				__entry->dest_port = ntohs(tcp->dest);
+				break;
+			case IPPROTO_UDP:
+				__entry->source_port = ntohs(udp->source);
+				__entry->dest_port = ntohs(udp->dest);
+				break;
+			default:
+				break;
+			};
+		}
+		dev = ((struct dst_entry *)(skb->_skb_refdst & SKB_DST_PTRMASK))->dev;
+		strscpy(__entry->dev_name, dev->name, 20);
+		__entry->dev_if = dev->ifindex;
+	),
+	TP_printk("%pI4:%d-%pI4:%d %s %s %d", &__entry->saddr, __entry->source_port,
+		  &__entry->daddr, __entry->dest_port, CROS_SHOW_IP_PROTOCOL(__entry->proto),
+		  __entry->dev_name, __entry->len))
+
+TRACE_EVENT(cros__ip_local_out_exit,
+	TP_PROTO(struct net *net, struct sock *sk, struct sk_buff *skb, int rv),
+	TP_ARGS(net, sk, skb, rv),
+	TP_STRUCT__entry(
+		__field(__be32, saddr)
+		__field(__be32, daddr)
+		__field(int, rv)
+		__array(char, dev_name, 20)
+		__field(int, dev_if)
+		__field(uintptr_t, sock_id)
+		__field(int, len)
+		__field(short, source_port)
+		__field(short, dest_port)
+		__field(int, proto)
+		__field(short, ip_checksum)
+	),
+	TP_fast_assign(
+		struct iphdr *ip_header = (struct iphdr *)(skb->head + skb->network_header);
+		char *transport = (char *)(skb->head + skb->transport_header);
+		struct tcphdr *tcp = (struct tcphdr *)transport;
+		struct udphdr *udp = (struct udphdr *)transport;
+		struct net_device *dev;
+		bool has_transport = skb->transport_header != (typeof(skb->transport_header))~0U;
+
+		__entry->saddr = ip_header->saddr;
+		__entry->daddr = ip_header->daddr;
+		__entry->rv = rv;
+		__entry->proto = ip_header->protocol;
+		__entry->ip_checksum = ip_header->check;
+		__entry->len = ip_header->tot_len - sizeof(struct iphdr);
+		if (has_transport) {
+			switch (ip_header->protocol) {
+			case IPPROTO_TCP:
+				__entry->source_port = ntohs(tcp->source);
+				__entry->dest_port = ntohs(tcp->dest);
+				__entry->len = __entry->len - sizeof(struct tcphdr);
+				break;
+			case IPPROTO_UDP:
+				__entry->source_port = ntohs(udp->source);
+				__entry->dest_port = ntohs(udp->dest);
+				__entry->len = __entry->len - sizeof(struct udphdr);
+				break;
+			default:
+				break;
+			};
+		}
+		dev = ((struct dst_entry *)(skb->_skb_refdst & SKB_DST_PTRMASK))->dev;
+		strscpy(__entry->dev_name, dev->name, 20);
+		__entry->dev_if = dev->ifindex;
+		__entry->sock_id = (uintptr_t)sk;
+	),
+	TP_printk("%pI4:%d-%pI4:%d %s %s cs:%0X %d", &__entry->saddr, __entry->source_port,
+		  &__entry->daddr, __entry->dest_port, CROS_SHOW_IP_PROTOCOL(__entry->proto),
+		  __entry->dev_name, __entry->ip_checksum, __entry->len))
 
 TRACE_EVENT(cros_inet_listen_exit,
 	/* The tracepoint signature matches the signature of inet_listen with
@@ -110,7 +270,7 @@ TRACE_EVENT_CONDITION(cros_inet_sendmsg_exit,
 		__entry->bytes_sent = rv;
 	),
 	TP_printk(
-		"informational_only_will_be_removed:%pi4:%d-%pi4:%d-%z-prot:%d",
+		":%pI4:%d-%pI4:%d-%zu-prot:%d",
 		&__entry->saddr4,
 		__entry->sport,
 		&__entry->daddr4,

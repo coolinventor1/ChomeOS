@@ -1483,7 +1483,6 @@ static int test_remove_operations(struct libkc *cam)
 	for_each_cam_operation(lco, i, op) {
 		op->operation_type		= CAM_OPERATION_TYPE_REMOVE;
 		op->operation_remove.id		= i;
-		op->operation_remove.mode	= CAM_REMOVE_RECURSIVE;
 	}
 
 	ret = libkc_operation_ioctl(cam, lco);

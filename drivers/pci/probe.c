@@ -1598,6 +1598,9 @@ static void set_pcie_untrusted(struct pci_dev *dev)
 	parent = pci_upstream_bridge(dev);
 	if (parent && (parent->untrusted || parent->external_facing))
 		dev->untrusted = true;
+
+	if (dev->class == PCI_CLASS_STORAGE_EXPRESS)
+		dev->untrusted = true;
 }
 
 static void pci_set_removable(struct pci_dev *dev)

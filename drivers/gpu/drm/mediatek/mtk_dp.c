@@ -1717,6 +1717,7 @@ static int mtk_dp_training(struct mtk_dp *mtk_dp)
 	mtk_dp->train_info.link_rate = link_rate;
 	mtk_dp->train_info.lane_count = lane_count;
 
+	pr_notice("[shuijing111]%s link_rate=%d, lane_count=%d\n", __func__, link_rate, lane_count);
 	/*
 	 * After training done, we need to output normal stream instead of TPS,
 	 * so we need to enable scramble.
@@ -2261,6 +2262,8 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 	if (rate < mode->clock * bpp / 8)
 		return MODE_CLOCK_HIGH;
 
+	pr_notice("[shuijing111]%s OK Mode: %dx%d @ %d Hz\n", __func__, mode->hdisplay, mode->vdisplay,
+			 mode->clock*1000/mode->htotal/mode->vtotal);
 	return MODE_OK;
 }
 

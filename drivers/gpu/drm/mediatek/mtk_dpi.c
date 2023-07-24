@@ -716,6 +716,9 @@ static void mtk_dpi_bridge_mode_set(struct drm_bridge *bridge,
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
 
+	pr_notice("[shuijing111]mtk_dpi_bridge_mode_set mode=%dx%d@%d\n", adjusted_mode->hdisplay, adjusted_mode->vdisplay,
+			 mode->clock * 1000 / adjusted_mode->htotal / adjusted_mode->vtotal);
+
 	drm_mode_copy(&dpi->mode, adjusted_mode);
 }
 

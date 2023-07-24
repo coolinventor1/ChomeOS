@@ -58,6 +58,7 @@
 #define   INTF_PROG_ROT_START           0x174
 #define   INTF_MUX                      0x25C
 #define   INTF_STATUS                   0x26C
+<<<<<<< HEAD   (1940a3 FROMGIT: Bluetooth: Fix hci_suspend_sync crash)
 
 #define INTF_CFG_ACTIVE_H_EN	BIT(29)
 #define INTF_CFG_ACTIVE_V_EN	BIT(30)
@@ -67,6 +68,8 @@
 
 #define INTF_MISR_CTRL			0x180
 #define INTF_MISR_SIGNATURE		0x184
+=======
+>>>>>>> BRANCH (cdd3cd Linux 5.15.121)
 
 static const struct dpu_intf_cfg *_intf_offset(enum dpu_intf intf,
 		const struct dpu_mdss_cfg *m,

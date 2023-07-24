@@ -34,6 +34,24 @@
       "parentUuid": "7a19b92d_6201d85b",
       "revId": "d146e449cb21a3fd5cbe7f3fc03d34fbdc87faf7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e856251_653c7889",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1536202
+      },
+      "writtenOn": "2023-07-24T02:46:36Z",
+      "side": 1,
+      "message": "Zhengping was expecting cherrypick from gerrit and i went for `landit` one by one as there\u0027s a merge conflict on earlier branches.",
+      "parentUuid": "297fa2ed_5038c5f6",
+      "revId": "d146e449cb21a3fd5cbe7f3fc03d34fbdc87faf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

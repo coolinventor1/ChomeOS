@@ -1088,7 +1088,7 @@ void mt7915_mac_write_txwi(struct mt7915_dev *dev, __le32 *txwi,
 		else
 			rateidx = ffs(vif->bss_conf.basic_rates) - 1;
 
-		rate = mt76_calculate_default_rate(mphy, rateidx);
+		rate = mt76_calculate_default_rate(mphy, vif, rateidx);
 		mode = rate >> 8;
 		rate &= GENMASK(7, 0);
 		rate |= FIELD_PREP(MT_TX_RATE_MODE, mode);

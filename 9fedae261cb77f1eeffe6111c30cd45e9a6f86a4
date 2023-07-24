@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac63c329_4ea03681",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-07-24T10:30:36Z",
+      "side": 1,
+      "message": "I think we should start the commit message with `virtio_ring: ` tag.\nThe linux kernel has a different commit message format than ChromeOS or crosvm. \nSee https://www.kernel.org/doc/html/latest/process/submitting-patches.html.\n\nIf you run `git log --online ./drivers/virtio/virtio_ring.c` to see the previous commit messages, you\u0027ll find the most of them start with `virtio_ring: `. Let\u0027s do so.",
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64c42f8_09725a43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-07-24T10:30:36Z",
+      "side": 1,
+      "message": "Can you explain it more concretely with referring to the actual variable names in the source code?\nIt\u0027s nice to give the example of values of `wrap_count`, new and old `available index`, etc like you explained in b/291838028#comment4.",
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf30961_10b1cb40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-07-24T10:30:36Z",
+      "side": 1,
+      "message": "Can you explain the reproduction step before explaining the details of the fix?\nAlso, it\u0027d be much nicer to have concrete commands to reproduce it on QEMU.",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e045d9a_5d40d014",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-07-24T10:30:36Z",
+      "side": 1,
+      "message": "Please don\u0027t forget to remove these lines when you send these lines before sending upstream.\nI think it\u0027s okay to remove this for now because this CL is supposed to be a place for initial internal review before upstreaming.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1b6b92_f671caa8",
+        "filename": "drivers/virtio/virtio_ring.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-07-24T10:30:36Z",
+      "side": 1,
+      "message": "Isn\u0027t it possible that this line is executed more than once in one loop?\nSince `^\u003d 1` is not idempotent, if it\u0027s executed twice, the result will be inverted.",
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

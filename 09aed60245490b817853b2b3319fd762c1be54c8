@@ -16,6 +16,23 @@
       "message": "Gentle ping - can we merge this in v5.15? These are required for Gladios.",
       "revId": "09aed60245490b817853b2b3319fd762c1be54c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eda3c79_1eebfd7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464808
+      },
+      "writtenOn": "2023-07-24T07:34:33Z",
+      "side": 1,
+      "message": "Hi Google team, we will need this CL to merge to test EMMC boot time, may I ask is there a target date when this CL can merge? Thanks!",
+      "revId": "09aed60245490b817853b2b3319fd762c1be54c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -96,6 +96,24 @@
       "message": "Isn\u0027t it possible that this line is executed more than once in one loop?\nSince `^\u003d 1` is not idempotent, if it\u0027s executed twice, the result will be inverted.",
       "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc7173f_1672e2be",
+        "filename": "drivers/virtio/virtio_ring.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2023-07-24T18:18:28Z",
+      "side": 1,
+      "message": "I believe the new behavior from this change is correct - the spec says (regarding the Driver Ring Wrap Counter):\n\n\u003e The driver changes the value of this counter each time it makes available the last descriptor in the ring (after making the last descriptor available).\n\nSo the wrap counter should be flipped each time the driver places an available descriptor in the last entry in the ring (which is detected with the `i \u003d\u003d vq-\u003epacked.vring.num` condition here).\n\nThe only way it could be executed more than once is if the chain is longer than the queue size, which is not possible (such a case would mean the chain would not be terminated).",
+      "parentUuid": "4e1b6b92_f671caa8",
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

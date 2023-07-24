@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4092c0d_7a8b62bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-07-24T05:38:56Z",
+      "side": 1,
+      "message": "describe what the corner case is and maybe how to reproduce it, as the reviewer can\u0027t tell what the problem is.",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "887cd07991373bd03d7ed10223aba50589fe9b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce40633f_b86414ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-07-24T05:38:56Z",
+      "side": 1,
+      "message": "Do you know which change introduced the issue or did this exist forever?",
+      "revId": "887cd07991373bd03d7ed10223aba50589fe9b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

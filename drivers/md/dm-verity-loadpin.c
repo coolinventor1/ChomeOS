@@ -58,7 +58,11 @@ bool dm_verity_loadpin_is_bdev_trusted(struct block_device *bdev)
 	int srcu_idx;
 	bool trusted = false;
 
+<<<<<<< HEAD   (dd66e0 UPSTREAM: ASoC: cs35l45: Select REGMAP_IRQ)
 	if (!bdev)
+=======
+	if (bdev == NULL)
+>>>>>>> BRANCH (5f0622 Revert "drm/client: Send hotplug event after registering a c)
 		return false;
 
 	if (list_empty(&dm_verity_loadpin_trusted_root_digests))

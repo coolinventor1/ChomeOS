@@ -318,3 +318,28 @@ intel_nhlt_get_endpoint_blob(struct device *dev, struct nhlt_acpi_table *nhlt,
 	return NULL;
 }
 EXPORT_SYMBOL(intel_nhlt_get_endpoint_blob);
+
+int intel_nhlt_ssp_dir_mask(struct nhlt_acpi_table *nhlt, u8 dir)
+{
+	struct nhlt_endpoint *epnt;
+	int dir_mask = 0;
+	int i;
+
+	if (!nhlt)
+		return 0;
+
+	epnt = (struct nhlt_endpoint *)nhlt->desc;
+	for (i = 0; i < nhlt->endpoint_count; i++) {
+		/* we only care about endpoints connected to an audio codec over SSP */
+		if (epnt->linktype == NHLT_LINK_SSP &&
+		    epnt->device_type == NHLT_DEVICE_I2S &&
+		    epnt->direction == dir)
+			/* for SSP the virtual bus id is the SSP port */
+			dir_mask |= BIT(epnt->virtual_bus_id);
+
+		epnt = (struct nhlt_endpoint *)((u8 *)epnt + epnt->length);
+	}
+
+	return dir_mask;
+}
+EXPORT_SYMBOL(intel_nhlt_ssp_dir_mask);

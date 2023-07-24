@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "970c83db_2fbd2289",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-07-24T09:08:57Z",
+      "side": 1,
+      "message": "Described the corner case and how to reproduce it in more detail.",
+      "parentUuid": "b4092c0d_7a8b62bb",
+      "range": {
+        "startLine": 12,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "887cd07991373bd03d7ed10223aba50589fe9b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce40633f_b86414ff",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-07-24T05:38:56Z",
       "side": 1,
       "message": "Do you know which change introduced the issue or did this exist forever?",
+      "revId": "887cd07991373bd03d7ed10223aba50589fe9b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e959507_6e277ebb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-07-24T09:08:57Z",
+      "side": 1,
+      "message": "It exists from the scratch, this commit introduced the packed virtqueue support: https://lore.kernel.org/netdev/20181121100330.24846-11-tiwei.bie@intel.com/ from here the problem exists.",
+      "parentUuid": "ce40633f_b86414ff",
       "revId": "887cd07991373bd03d7ed10223aba50589fe9b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

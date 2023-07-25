@@ -215,6 +215,17 @@ static int pmc_usb_command(struct pmc_usb_port *port, u8 *msg, u32 len)
 	int retry_count = 3;
 	int ret;
 
+#if 1
+	{
+	int i;
+	printk(KERN_ERR "\n***P%d ", port->num);
+	for (i = 0; i < len; i++)
+		printk(KERN_ERR "[%d]=0x%x ", i, msg[i]);
+
+	printk(KERN_ERR "\n");
+	}
+#endif
+
 	/*
 	 * If PMC is busy then retry the command once again
 	 */

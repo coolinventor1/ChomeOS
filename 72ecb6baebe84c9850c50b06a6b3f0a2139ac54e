@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37219a9f_3feef7c1",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 4537,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-07-25T11:05:52Z",
+      "side": 1,
+      "message": "Apply the WRITE_ONCE here",
+      "range": {
+        "startLine": 4537,
+        "startChar": 3,
+        "endLine": 4537,
+        "endChar": 32
+      },
+      "revId": "72ecb6baebe84c9850c50b06a6b3f0a2139ac54e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

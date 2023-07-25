@@ -99,6 +99,24 @@
       "parentUuid": "1e959507_6e277ebb",
       "revId": "887cd07991373bd03d7ed10223aba50589fe9b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70292f2_c3abfe33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-07-25T09:27:18Z",
+      "side": 1,
+      "message": "nit: `Fixes` tag should contain the commit title, too. An example is available in https://www.kernel.org/doc/html/latest/process/submitting-patches.html#describe-your-changes",
+      "parentUuid": "2d65da3d_35dd0c33",
+      "revId": "887cd07991373bd03d7ed10223aba50589fe9b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -83,6 +83,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22ee9496_fe7fb3e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-07-25T09:25:24Z",
+      "side": 1,
+      "message": "nit: it\u0027s better to use your name instead of ldap.\nI think you can set it with `git config --global user.name \"Your Name\"`.",
+      "range": {
+        "startLine": 25,
+        "startChar": 15,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e1b6b92_f671caa8",
         "filename": "drivers/virtio/virtio_ring.c",
         "patchSetId": 2

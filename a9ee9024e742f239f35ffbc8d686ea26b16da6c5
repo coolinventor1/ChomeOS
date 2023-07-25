@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91aaa735_2fe2fcff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530042
+      },
+      "writtenOn": "2023-07-25T16:25:29Z",
+      "side": 1,
+      "message": "TBH I find this approach (i.e. adding ad-hoc LSM hooks to block specific syscalls, while the same can be achieved with seccomp) a bit hacky. So I don\u0027t feel like convincing upstream maintainers that it\u0027s a good idea, since I\u0027m not convinced of that myself. :)",
+      "parentUuid": "640ea723_73b0f3af",
+      "revId": "a9ee9024e742f239f35ffbc8d686ea26b16da6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fc3b3fb_cf270400",

@@ -16,6 +16,24 @@
       "message": "PTAL, thanks!",
       "revId": "27b41446a019bb937a880167a1d7fa261fa59e86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9414c7f_2d395b55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-07-25T10:01:08Z",
+      "side": 1,
+      "message": "Seanbot seems to disagree with your conflict note.\nCould you double check?",
+      "parentUuid": "22d82cb1_212e1bef",
+      "revId": "27b41446a019bb937a880167a1d7fa261fa59e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

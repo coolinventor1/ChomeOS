@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c21bb88_3b457f13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-07-25T16:53:43Z",
+      "side": 1,
+      "message": "I\u0027m not in disagreement :), allow-only lsm is a short term measure before we could have a long term solution to secure this at user space. \n\nThe kernel team does require every change being tracked for upstream effort, ideally ChromeOS wants to carry the minimum patches from release to release, so if this security hook is generic enough, I hope upstream is willing to accept it.",
+      "parentUuid": "91aaa735_2fe2fcff",
+      "revId": "a9ee9024e742f239f35ffbc8d686ea26b16da6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fc3b3fb_cf270400",

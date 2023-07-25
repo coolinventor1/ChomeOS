@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640ea723_73b0f3af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-07-25T16:04:18Z",
+      "side": 1,
+      "message": "We should consider upstream this patch sometimes.",
+      "revId": "a9ee9024e742f239f35ffbc8d686ea26b16da6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc3b3fb_cf270400",
+        "filename": "io_uring/io_uring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10229,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-07-25T16:04:18Z",
+      "side": 1,
+      "message": "I would consider adding other augments here for upstream purposes.",
+      "range": {
+        "startLine": 10229,
+        "startChar": 7,
+        "endLine": 10229,
+        "endChar": 27
+      },
+      "revId": "a9ee9024e742f239f35ffbc8d686ea26b16da6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -81,6 +81,24 @@
       "parentUuid": "ce40633f_b86414ff",
       "revId": "887cd07991373bd03d7ed10223aba50589fe9b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d65da3d_35dd0c33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-07-25T09:18:39Z",
+      "side": 1,
+      "message": "then if you know the commit, please add a `Fixes: 1ce9e6055fa0` tag",
+      "parentUuid": "1e959507_6e277ebb",
+      "revId": "887cd07991373bd03d7ed10223aba50589fe9b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

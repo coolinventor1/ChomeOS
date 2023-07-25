@@ -815,6 +815,8 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 	else
 		complete(&shid->ready_done);
 
+	mutex_unlock(&shid->power_lock);
+
 	if (hid) {
 		/* Function hid_destroy_device() must wait for spi_hid_ll_open()
 		 * to finish, because hid_hw_open() and hid_hw_close()
@@ -835,7 +837,8 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 	shid->refresh_in_progress = false;
 	mutex_unlock(&shid->hid_lock);
 out:
-	mutex_unlock(&shid->power_lock);
+	if (mutex_is_locked(&shid->power_lock))
+		mutex_unlock(&shid->power_lock);
 }
 
 static int spi_hid_get_request(struct spi_hid *shid, u8 content_id)

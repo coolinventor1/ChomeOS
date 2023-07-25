@@ -34,6 +34,24 @@
       "parentUuid": "22d82cb1_212e1bef",
       "revId": "27b41446a019bb937a880167a1d7fa261fa59e86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc44fddc_27f7a154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-07-25T10:26:00Z",
+      "side": 1,
+      "message": "I think what Sean printed was just what was the conflict? The conflict was caused by reverting \"Bluetooth: MGMT: Fix Get Device Flags\".",
+      "parentUuid": "c9414c7f_2d395b55",
+      "revId": "27b41446a019bb937a880167a1d7fa261fa59e86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

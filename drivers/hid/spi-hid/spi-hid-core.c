@@ -772,8 +772,10 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 	mutex_lock(&shid->power_lock);
 	if (shid->power_state == SPI_HID_POWER_MODE_OFF) {
 		dev_err(dev, "%s: Powered off, returning", __func__);
+		mutex_unlock(&shid->power_lock);
 		goto out;
 	}
+	mutex_unlock(&shid->power_lock);
 
 	mutex_lock(&shid->output_lock);
 	ret = spi_hid_report_descriptor_request(shid);
@@ -835,7 +837,7 @@ static void spi_hid_refresh_device_work(struct work_struct *work)
 	shid->refresh_in_progress = false;
 	mutex_unlock(&shid->hid_lock);
 out:
-	mutex_unlock(&shid->power_lock);
+	return;
 }
 
 static int spi_hid_get_request(struct spi_hid *shid, u8 content_id)

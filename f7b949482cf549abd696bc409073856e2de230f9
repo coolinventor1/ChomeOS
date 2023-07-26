@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e71c48be_adec6269",
+        "filename": "drivers/cam/cam-pipeline.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-07-26T02:34:23Z",
+      "side": 1,
+      "message": "Is it correct that this `cam_op_set_state` can fail when this op\u0027s state is already set to DELETED?\n\nIf so, I have two questions:\n- Why do we need WARN_ON?\n- Why do we jump to done? (Or why is `done` there?)\n\nFor the second question in particular, my thinking was:\n- wouldn\u0027t it fail again if we try to set the op\u0027s state to EXECUTED?\n- doesn\u0027t the DELETE path also do `cam_op_completion_event`?",
+      "revId": "f7b949482cf549abd696bc409073856e2de230f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -255,8 +255,6 @@
 };
 
 &dp_intf1 {
-	status = "okay";
-
 	port {
 		dp_intf1_out: endpoint {
 			remote-endpoint = <&dptx_in>;

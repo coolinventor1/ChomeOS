@@ -516,20 +516,6 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 					goto err_component_unbind;
 
 				continue;
-			} else if (i == 1 && priv_n->data->ext_len) {
-				ret = mtk_drm_crtc_create(drm, priv_n->data->ext_path,
-							  priv_n->data->ext_len, j, NULL, 0);
-				if (ret)
-					goto err_component_unbind;
-
-				continue;
-			} else if (i == 2 && priv_n->data->third_len) {
-				ret = mtk_drm_crtc_create(drm, priv_n->data->third_path,
-							  priv_n->data->third_len, j, NULL, 0);
-				if (ret)
-					goto err_component_unbind;
-
-				continue;
 			}
 		}
 	}

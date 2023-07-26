@@ -16,6 +16,23 @@
       "message": "The CL is tested on \nguybrush \nhttps://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform/b8774927830997045361/overview \ntast.wifi.RandomMACAddress is flaky on this host \nhttps://cros-test-analytics.appspot.com/p/chromeos/search?filters\u003dboard%7Eguybrush+test%7Etast.wifi.RandomMACAddress+hostname%7Echromeos15-row14-rack7-host5\u0026startDate\u003d2023-06-24\u0026endDate\u003d2023-07-21\u0026rowAxes\u003dtest\u0026columnAxes\u003dbuild\u0026union\u003dAND\u0026viewMode\u003dMatrix\u0026accountId\u003d1 \njacuzzi\nhttps://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform/b8774917223573180433/overview \ntast.wifi.BSSTMRequest.disassoc_imminent is flaky on this board\nhttps://tests.chromeos.goog/p/chromeos/search?filters\u003dboard%7Ejacuzzi+test%7Etast.wifi.BSSTMRequest.disassoc_imminent\u0026rowAxes\u003dtest\u0026columnAxes\u003dbuild\u0026union\u003dAND\u0026viewMode\u003dMatrix\u0026accountId\u003d1\u0026days\u003d14",
       "revId": "0c55e6e8b2c48af61ccb27240eea5336bbd7238a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9b9809_96028861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-07-26T17:41:31Z",
+      "side": 1,
+      "message": "comment on the patch on 5.10",
+      "revId": "0c55e6e8b2c48af61ccb27240eea5336bbd7238a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

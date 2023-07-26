@@ -140,14 +140,14 @@ static int mtk_ccifreq_target(struct device *dev, unsigned long *freq,
 
 	inter_voltage = drv->inter_voltage;
 
+	mutex_lock(&drv->reg_lock);
+
 	opp_rate = *freq;
 	opp = devfreq_recommended_opp(dev, &opp_rate, 1);
 	if (IS_ERR(opp)) {
 		dev_err(dev, "failed to find opp for freq: %ld\n", opp_rate);
 		return PTR_ERR(opp);
 	}
-
-	mutex_lock(&drv->reg_lock);
 
 	voltage = dev_pm_opp_get_voltage(opp);
 	dev_pm_opp_put(opp);
@@ -227,9 +227,9 @@ static int mtk_ccifreq_opp_notifier(struct notifier_block *nb,
 	drv = container_of(nb, struct mtk_ccifreq_drv, opp_nb);
 
 	if (event == OPP_EVENT_ADJUST_VOLTAGE) {
+		mutex_lock(&drv->reg_lock);
 		freq = dev_pm_opp_get_freq(opp);
 
-		mutex_lock(&drv->reg_lock);
 		/* current opp item is changed */
 		if (freq == drv->pre_freq) {
 			volt = dev_pm_opp_get_voltage(opp);

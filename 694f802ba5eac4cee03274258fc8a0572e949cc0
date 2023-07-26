@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2a3e60_43e06955",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1587500
+      },
+      "writtenOn": "2023-07-26T01:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60041443_f3c1f2ce",
+      "revId": "694f802ba5eac4cee03274258fc8a0572e949cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0439769b_fcf05ae0",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c302c1a_9941dd1c",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1587500
+      },
+      "writtenOn": "2023-07-26T01:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0439769b_fcf05ae0",
+      "revId": "694f802ba5eac4cee03274258fc8a0572e949cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47aa4e4c_91ac55a5",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-07-19T16:14:46Z",
       "side": 1,
       "message": "This isn\u0027t mentioned or explained anywhere. Why would it be needed, given that the function is protected with a mutex ?",
+      "revId": "694f802ba5eac4cee03274258fc8a0572e949cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "487401ed_ceb251fa",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1587500
+      },
+      "writtenOn": "2023-07-26T01:22:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47aa4e4c_91ac55a5",
       "revId": "694f802ba5eac4cee03274258fc8a0572e949cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

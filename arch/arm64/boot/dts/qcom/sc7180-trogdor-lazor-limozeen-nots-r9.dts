@@ -13,7 +13,7 @@
 #include "sc7180-trogdor-lte-sku.dtsi"
 
 / {
-	model = "Google Lazor Limozeen without Touchscreen (rev9+)";
+	model = "Google Lazor Limozeen without Touchscreen (rev9)";
 	compatible = "google,lazor-sku6", "google,lazor-sku18", "qcom,sc7180";
 };
 

@@ -13,7 +13,7 @@
 #include "sc7180-lite.dtsi"
 
 / {
-	model = "Google Lazor (rev9+) with KB Backlight";
+	model = "Google Lazor (rev9) with KB Backlight";
 	compatible = "google,lazor-sku2", "qcom,sc7180";
 };
 

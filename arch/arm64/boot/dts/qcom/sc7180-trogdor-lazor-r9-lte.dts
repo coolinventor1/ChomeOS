@@ -13,7 +13,7 @@
 #include "sc7180-trogdor-lte-sku.dtsi"
 
 / {
-	model = "Google Lazor (rev9+) with LTE";
+	model = "Google Lazor (rev9) with LTE";
 	compatible = "google,lazor-sku0", "google,lazor-sku10", "qcom,sc7180";
 };
 

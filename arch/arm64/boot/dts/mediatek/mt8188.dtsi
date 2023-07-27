@@ -3037,5 +3037,31 @@
 			compatible = "mediatek,clk-bring-up";
 			clocks = <&infracfg_ao CLK_INFRA_AO_UART0>;
 		};
+		
+		leakage {
+			compatible = "mediatek,mtk-static-power";
+			nvmem = <&efuse>;
+			nvmem-names = "mtk_efuse";
+			hrid = <0x140 0x144 0x148 0x14c>;
+			domain = "GPU", "VCORE", "ISP", "ISP_SRAM",
+				 "MCU", "ADSP", "APU",
+				 "VCORE_SRAM", "VCORE_OFF", "BCPU", "LCPU",
+				 "BCPU_SRAM", "LCPU_SRAM", "GPU_SRAM", "APU_SRAM";
+			GPU =		<0x7B4 0xff000000 800 30 1 0>;
+			VCORE =		<0x7B4   0xff0000 725 30 1 0>;
+			ISP =		<0x7B4     0xff00 725 30 1 0>;
+			ISP_SRAM =	<0x7B4       0xff 750 30 1 0>;
+			MCU =		<0x7B8 0xff000000 900 30 1 0>;
+			ADSP =		<0x7B8   0xff0000 725 30 1 0>;
+			APU =		<0x7B8     0xff00 775 30 1 0>;
+			VCORE_SRAM =	<0x7BC 0xff000000 750 30 1 0>;
+			VCORE_OFF =	<0x7BC   0xff0000 550 30 1 0>;
+			BCPU =		<0x7BC     0xff00 900 30 2 0>;
+			LCPU =		<0x7BC       0xff 900 30 6 0>;
+			BCPU_SRAM =	<0x7C0 0xff000000 900 30 1 0>;
+			LCPU_SRAM =	<0x7C0   0xff0000 900 30 1 0>;
+			GPU_SRAM =	<0x7C0     0xff00 800 30 1 0>;
+			APU_SRAM =	<0x7C0       0xff 800 30 1 0>;
+		};
 	};
 };

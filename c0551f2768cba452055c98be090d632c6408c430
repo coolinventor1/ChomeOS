@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9b2eaa_bcddb3d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-07-27T16:27:05Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the -rev10 ones have the new audio codec? Also, in addition to fixing issues this will eventually need to be posted to upstream mailing lists and eventually we\u0027ll need to update `Documentation/devicetree/bindings/arm/qcom.yaml` too (in a separate patch).",
+      "revId": "c0551f2768cba452055c98be090d632c6408c430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61288b1c_04d291b5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-lazor-limozeen-nots-r9.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-07-27T16:27:05Z",
+      "side": 1,
+      "message": "All of these now need revisions in them. The only dts that doesn\u0027t have revisions listed is the newest one since it is the \"default\". See, for instance, how all the entries in `sc7180-trogdor-lazor-limozeen-nots-r5.dts` have revisions in them.",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "c0551f2768cba452055c98be090d632c6408c430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

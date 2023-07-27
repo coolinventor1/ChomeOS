@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fed5d7_a971b990",
+        "filename": "net/netfilter/nf_tables_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-07-27T11:42:54Z",
+      "side": 1,
+      "message": "Stable branch has latest changes. Use that.",
+      "revId": "e9d0c4de8cece031210788bdd18e783aaa65aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

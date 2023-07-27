@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9e028b_95394584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-07-27T16:22:15Z",
+      "side": 1,
+      "message": "Can you explain what the purposes of these new SKUs is? Also:\n* This needs to be posted to upstream mailing lists.\n* Upstream, we\u0027ll also need to update `Documentation/devicetree/bindings/arm/qcom.yaml` in a separate CL.",
+      "revId": "74b5a4ac1582ee3319684e54bdf19cd448c65739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

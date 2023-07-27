@@ -104,5 +104,6 @@ config MTK_SOCINFO_DEBUG
 	  Say y here to enables a debug node which shows MTK SOC information.
 
 source "drivers/soc/mediatek/systracker/Kconfig"
+source "drivers/soc/mediatek/leakage_table/Kconfig"
 
 endmenu

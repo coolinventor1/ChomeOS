@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5991f9f6_00c7eba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-28T00:59:23Z",
+      "side": 1,
+      "message": "bad conflict resolution causes build failure",
+      "revId": "e9d0c4de8cece031210788bdd18e783aaa65aa2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a0fed5d7_a971b990",
         "filename": "net/netfilter/nf_tables_api.c",
         "patchSetId": 1

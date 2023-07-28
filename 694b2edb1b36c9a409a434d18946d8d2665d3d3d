@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd3d2792_837f5c3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-07-28T18:19:30Z",
+      "side": 1,
+      "message": "Rubber stamper can\u0027t handle \"Merge Conflict\". :(",
+      "revId": "694b2edb1b36c9a409a434d18946d8d2665d3d3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

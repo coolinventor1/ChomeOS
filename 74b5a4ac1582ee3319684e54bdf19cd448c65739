@@ -34,6 +34,24 @@
       "parentUuid": "2f9e028b_95394584",
       "revId": "74b5a4ac1582ee3319684e54bdf19cd448c65739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b58d7d74_cb764a09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-07-28T13:46:43Z",
+      "side": 1,
+      "message": "\u003e New SKU was added for non-eSIM, we determined it in b/195968639.\n\nAh, right. That was long enough ago that I had forgotten about it. It would probably be a good idea say something in the description of the CL something like:\n\nEven though the \"no esim\" boards are strapped differently than ones that have an esim, the esim isn\u0027t represented in the device tree so the same device tree can be used for LTE w/ esim and LTE w/out esim.",
+      "parentUuid": "9de32b28_61e06ae4",
+      "revId": "74b5a4ac1582ee3319684e54bdf19cd448c65739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

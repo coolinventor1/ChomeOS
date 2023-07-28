@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb45facd_0f62c9c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-07-28T14:43:45Z",
+      "side": 1,
+      "message": "Similar comments to CL:4722890 where you don\u0027t need the `||` for the lockup detector. Just keep what we had downstream.",
+      "revId": "87754e501403b9fee3ebd398024b17938f564050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

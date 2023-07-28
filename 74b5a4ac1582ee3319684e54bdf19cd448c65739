@@ -16,6 +16,24 @@
       "message": "Can you explain what the purposes of these new SKUs is? Also:\n* This needs to be posted to upstream mailing lists.\n* Upstream, we\u0027ll also need to update `Documentation/devicetree/bindings/arm/qcom.yaml` in a separate CL.",
       "revId": "74b5a4ac1582ee3319684e54bdf19cd448c65739",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de32b28_61e06ae4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187265
+      },
+      "writtenOn": "2023-07-28T07:49:46Z",
+      "side": 1,
+      "message": "New SKU was added for non-eSIM, we determined it in b/195968639.",
+      "parentUuid": "2f9e028b_95394584",
+      "revId": "74b5a4ac1582ee3319684e54bdf19cd448c65739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f764ea70_12db1c0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-07-28T07:33:55Z",
+      "side": 1,
+      "message": "please update the version to v4 as well: https://patchwork.kernel.org/project/dri-devel/cover/20230727171750.633410-1-dianders@chromium.org/",
+      "revId": "2ad7d4eccbafbfa3c240147175a98100f60dc57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

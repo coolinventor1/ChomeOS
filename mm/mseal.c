@@ -73,19 +73,22 @@ bool can_modify_mm(struct mm_struct *mm, unsigned long start, unsigned long end,
 
 {
 	struct vm_area_struct *vma;
+	vma = find_vma_intersection(mm, start, end);
+	if (!vma)
+		return true;
 
 	while (true) {
-		vma = find_vma_intersection(mm, start, end);
-		if (!vma)
-			break;
-
 		if (!can_modify_vma(vma, action, called))
 			return false;
 
 		if (end < vma->vm_end)
 			break;
 
-		start = vma->vm_end;
+		vma = vma->vm_next;
+		if (!vma)
+			break;
+		if (vma->vm_start >= end)
+			break;
 	}
 
 	// Allow by default.

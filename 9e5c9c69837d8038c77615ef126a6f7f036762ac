@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf6db84_e95def14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-29T15:27:41Z",
+      "side": 1,
+      "message": "cq noise: nami is on chromeos-5.4, not chromeos-5.15.",
+      "revId": "9e5c9c69837d8038c77615ef126a6f7f036762ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

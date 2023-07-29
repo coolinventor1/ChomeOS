@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa224f6_5e7187b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-29T15:25:39Z",
+      "side": 1,
+      "message": "jacuzzi-cq fails for all CLs, and nissa isn\u0027t on chromeos-5.10 but on chromeos-5.15 (and also seems to fail all over the place).",
+      "revId": "b1d7b3df49277a159a9d43f903951b62db12a43f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

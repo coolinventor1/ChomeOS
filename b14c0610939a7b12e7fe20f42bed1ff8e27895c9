@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa473f73_acb07258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-29T14:57:56Z",
+      "side": 1,
+      "message": "nissa and jacuzzi don\u0027t run a 6.1 kernel. CQ acting up ....",
+      "revId": "b14c0610939a7b12e7fe20f42bed1ff8e27895c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

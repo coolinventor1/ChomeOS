@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143a1473_5ca75f87",
+        "filename": "drivers/gpu/drm/panel/panel-ilitek-ili9882t.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-01T06:21:48Z",
+      "side": 1,
+      "message": "nit: you need to document why the 40ms is required.",
+      "range": {
+        "startLine": 532,
+        "startChar": 1,
+        "endLine": 532,
+        "endChar": 28
+      },
+      "revId": "0f1ee654859d86796e858f647bcef9d0706e57d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

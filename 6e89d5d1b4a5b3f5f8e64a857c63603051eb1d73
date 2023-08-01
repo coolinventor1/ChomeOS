@@ -52,6 +52,24 @@
       "parentUuid": "f4346c86_6847da7d",
       "revId": "6e89d5d1b4a5b3f5f8e64a857c63603051eb1d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94100d25_be08cced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-08-01T20:34:08Z",
+      "side": 1,
+      "message": "\u003e Iiiinteresting - I just saw a file named `./kernel/upstream/security/chromiumos/read_write_test_whitelists.h`, so made an incorrect assumption.\n\nAh, yeah, that could be confusing. I believe that checkout is the \"continuous rebase\" kernel, which is more upstream-like, but still contains a rebased version of most of our downstream work.\n\n\u003e In the interim, since it doesn\u0027t sound like this needs to go upstream, I\u0027ll see if I can get a more definitive list of kernels this should be picked to\n\nForgot about that question: I don\u0027t know the nature of the glibc behavior, but if the man pages are to believed, its use is unconditional, and the kernel has supported exit_group for a very long time. So, the answer is probably \"all active kernels\"? Which is probably 4.14, 4.19, 5.4, 5.10, 6.1. (I believe 4.4 is dead, but just waiting on some cleanup before it\u0027s truly dropped -- b/253301414.)\n\nWith luck, HW tests will give you the answer.",
+      "parentUuid": "4a30fccc_960826f4",
+      "revId": "6e89d5d1b4a5b3f5f8e64a857c63603051eb1d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -70,6 +70,24 @@
       "parentUuid": "4a30fccc_960826f4",
       "revId": "6e89d5d1b4a5b3f5f8e64a857c63603051eb1d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bcd15d3_35a632e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-01T20:50:05Z",
+      "side": 1,
+      "message": "just add a note to the CL saying that UPSTREAM-TASK doesn\u0027t apply because this is a ChromeOS-only feature. And, yes, this patch will be needed in all kernel branches.",
+      "parentUuid": "94100d25_be08cced",
+      "revId": "6e89d5d1b4a5b3f5f8e64a857c63603051eb1d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

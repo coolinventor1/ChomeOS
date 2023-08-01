@@ -16,6 +16,24 @@
       "message": "Overall LGTM. Jintao, did you explore pulling in different patches to avoid backporting?",
       "revId": "f8a952111f6b37b41d3d48fdaffe9e91e0514c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44eacf75_05dec89e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405522
+      },
+      "writtenOn": "2023-08-01T20:50:55Z",
+      "side": 1,
+      "message": "The last nl80211 attribute supported in kernel 5.4 is `NL80211_ATTR_WIPHY_EDMG_BW_CONFIG`, [link](https://elixir.bootlin.com/linux/v5.4.251/source/include/uapi/linux/nl80211.h#L2836). The later attributes were backported to support SAR or WiFi 6. If we skip backporting, that means we have to port ~20 CLs between 5.4 and 5.15 which does not sound worth the cost to me (from `NL80211_ATTR_VLAN_ID` to `NL80211_ATTR_SAR_SPEC` in kernel [5.15](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/include/uapi/linux/nl80211.h;l\u003d3058?q\u003dNL80211_ATTR_SAR_SPEC\u0026ss\u003dchromiumos\u0026start\u003d11)). So I would suggest to skip the enum which is not used in 5.4 and jump to the ones which are needed and assign the value to it like how we did for `NL80211_ATTR_SAR_SPEC`.",
+      "parentUuid": "b19e4410_9440c65d",
+      "revId": "f8a952111f6b37b41d3d48fdaffe9e91e0514c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b1c90e_38c5f170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-01T15:10:26Z",
+      "side": 1,
+      "message": "Actually, apply patch 45018a3caf9b3c65 (\"Bluetooth: coredump: fix building with coredump disabled\") from linux-next instead.",
+      "revId": "cc2e271a996398c64a7176f28fb199f8e7a55fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3581558_eb810e32",

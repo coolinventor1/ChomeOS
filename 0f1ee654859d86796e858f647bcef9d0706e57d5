@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc6554b2_e3f6c3b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2023-08-01T07:31:19Z",
+      "side": 1,
+      "message": "I feel the reason should be explained here, may be say\n\nswitch to page0 before entering sleep mode",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "0f1ee654859d86796e858f647bcef9d0706e57d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "143a1473_5ca75f87",
         "filename": "drivers/gpu/drm/panel/panel-ilitek-ili9882t.c",
         "patchSetId": 1

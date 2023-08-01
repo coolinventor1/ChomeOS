@@ -16,6 +16,24 @@
       "message": "Hey Brian,\n\nLooks like we need this kernel patch for the glibc 2.37 upgrade (crrev.com/c/4660815) to go smoothly. I\u0027m not sure what combination of kernel versions it\u0027s needed in - do you know what standard procedure is for this? \"Upstream, then cherrypick to everything for consistency,\" \"upstream, then identify every kernel that has existing test failures and just backport to those,\" \"land locally where needed then worry about upstream later,\" ...?",
       "revId": "6e89d5d1b4a5b3f5f8e64a857c63603051eb1d73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4346c86_6847da7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2023-08-01T18:14:33Z",
+      "side": 1,
+      "message": "Upstream ain\u0027t involved here at all. Looks like this is a downstream-only feature:\n\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/381b3c8dc0046218c1524299ff29e8cf029fa7c2\n\nSuch CLs should be prefixed \"CHROMIUM:\" according to:\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#commit-messages-summary-lines-chromium_upstream_fromlist_backport\n\nYou might possibly also butt up against go/kernel-upstream-tracking-process; I don\u0027t know if we have an UPSTREAM-TASK\u003d bug for alt-syscall.",
+      "parentUuid": "66db8385_8e01dc67",
+      "revId": "6e89d5d1b4a5b3f5f8e64a857c63603051eb1d73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

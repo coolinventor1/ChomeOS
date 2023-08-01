@@ -189,17 +189,9 @@ static const unsigned int mt8188_mtk_ddp_main[] = {
 	DDP_COMPONENT_DITHER0,
 };
 
-static const unsigned int mt8188_mtk_ddp_main_routes_0[] = {
-	DDP_COMPONENT_DP_INTF0
-};
-
-static const unsigned int mt8188_mtk_ddp_main_routes_1[] = {
-	DDP_COMPONENT_DSI0
-};
-
 static const struct mtk_drm_route mt8188_mtk_ddp_main_routes[] = {
-	{0, ARRAY_SIZE(mt8188_mtk_ddp_main_routes_0), mt8188_mtk_ddp_main_routes_0},
-	{0, ARRAY_SIZE(mt8188_mtk_ddp_main_routes_1), mt8188_mtk_ddp_main_routes_1},
+	{0, DDP_COMPONENT_DP_INTF0},
+	{0, DDP_COMPONENT_DSI0},
 };
 
 static const unsigned int mt8192_mtk_ddp_main[] = {
@@ -302,7 +294,7 @@ static const struct mtk_mmsys_driver_data mt8188_vdosys0_driver_data = {
 	.main_path = mt8188_mtk_ddp_main,
 	.main_len = ARRAY_SIZE(mt8188_mtk_ddp_main),
 	.conn_routes = mt8188_mtk_ddp_main_routes,
-	.conn_routes_num = ARRAY_SIZE(mt8188_mtk_ddp_main_routes),
+	.num_conn_routes = ARRAY_SIZE(mt8188_mtk_ddp_main_routes),
 	.mmsys_dev_num = 2,
 };
 
@@ -420,7 +412,7 @@ static bool mtk_drm_get_all_drm_priv(struct device *dev)
 static bool mtk_drm_find_mmsys_comp(struct mtk_drm_private *private, int comp_id)
 {
 	const struct mtk_mmsys_driver_data *drv_data = private->data;
-	int i, j;
+	int i;
 
 	if (drv_data->main_path)
 		for (i = 0; i < drv_data->main_len; i++)
@@ -437,11 +429,10 @@ static bool mtk_drm_find_mmsys_comp(struct mtk_drm_private *private, int comp_id
 			if (drv_data->third_path[i] == comp_id)
 				return true;
 
-	if (drv_data->conn_routes_num)
-		for (i = 0; i < drv_data->conn_routes_num; i++)
-			for (j = 0; j < drv_data->conn_routes[i].route_len; j++)
-				if (drv_data->conn_routes[i].route_ddp[j] == comp_id)
-					return true;
+	if (drv_data->num_conn_routes)
+		for (i = 0; i < drv_data->num_conn_routes; i++)
+			if (drv_data->conn_routes[i].route_ddp == comp_id)
+				return true;
 
 	return false;
 }
@@ -503,7 +494,7 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 				ret = mtk_drm_crtc_create(drm, priv_n->data->main_path,
 							  priv_n->data->main_len, j,
 							  priv_n->data->conn_routes,
-							  priv_n->data->conn_routes_num);
+							  priv_n->data->num_conn_routes);
 				if (ret)
 					goto err_component_unbind;
 

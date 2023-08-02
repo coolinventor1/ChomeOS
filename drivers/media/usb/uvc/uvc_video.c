@@ -1174,6 +1174,26 @@ static int uvc_submit_urb(struct uvc_urb *uvc_urb, gfp_t mem_flags)
 }
 
 /*
+ * uvc_video_recover_work: Recovering from usb halt
+ *
+ * Call usb_clear_halt() to clear stalled endpoint and resubmit urb.
+ */
+static void uvc_video_recover_work(struct work_struct *work)
+{
+	struct uvc_urb *uvc_urb = container_of(work, struct uvc_urb, recover_work);
+	int ret;
+
+	dev_warn(&uvc_urb->urb->dev->dev,
+		"device stalled, trying to recover\n");
+	usb_clear_halt(uvc_urb->urb->dev, uvc_urb->urb->pipe);
+
+	ret = uvc_submit_urb(uvc_urb, GFP_KERNEL);
+	if (ret < 0)
+		dev_err(&uvc_urb->urb->dev->dev,
+			"Failed to resubmit video URB (%d).\n", ret);
+}
+
+/*
  * uvc_video_decode_data_work: Asynchronous memcpy processing
  *
  * Copy URB data to video buffers in process context, releasing buffer
@@ -1584,8 +1604,9 @@ static void uvc_video_complete(struct urb *urb)
 
 	switch (urb->status) {
 	case 0:
+	case -EPIPE:		/* STALL */
+	case -EPROTO:		/* STALL */
 		break;
-
 	default:
 		dev_warn(&stream->intf->dev,
 			 "Non-zero status (%d) in video completion handler.\n",
@@ -1627,6 +1648,11 @@ static void uvc_video_complete(struct urb *urb)
 	 * to be deferred to a work queue.
 	 */
 	stream->decode(uvc_urb, buf, buf_meta);
+
+	if (urb->status == -EPIPE || urb->status == -EPROTO) {
+		queue_work(stream->async_wq, &uvc_urb->recover_work);
+		return;
+	}
 
 	/* If no async work is needed, resubmit the URB immediately. */
 	if (!uvc_urb->async_operations) {
@@ -2189,8 +2215,10 @@ int uvc_video_init(struct uvc_streaming *stream)
 	}
 
 	/* Prepare asynchronous work items. */
-	for_each_uvc_urb(uvc_urb, stream)
+	for_each_uvc_urb(uvc_urb, stream) {
 		INIT_WORK(&uvc_urb->work, uvc_video_copy_data_work);
+		INIT_WORK(&uvc_urb->recover_work, uvc_video_recover_work);
+	}
 
 	return 0;
 }

@@ -599,6 +599,7 @@ struct uvc_urb {
 	unsigned int async_operations;
 	struct uvc_copy_op copy_operations[UVC_MAX_PACKETS];
 	struct work_struct work;
+	struct work_struct recover_work;
 };
 
 struct uvc_streaming {

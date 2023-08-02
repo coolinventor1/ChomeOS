@@ -128,7 +128,7 @@ static int chromiumos_resolve_path(const char __user *buf, size_t len,
 	canonical_buf = kzalloc(len + 1, GFP_KERNEL);
 	if (!canonical_buf) {
 		ret = -ENOMEM;
-		goto out;
+		goto out2;
 	}
 
 	canonical = d_absolute_path(path, canonical_buf, len + 1);
@@ -139,15 +139,17 @@ static int chromiumos_resolve_path(const char __user *buf, size_t len,
 		if (ret == -ENAMETOOLONG)
 			ret = -EMLINK;
 
-		goto out;
+		goto out3;
 	}
 
 	ret = strcmp(filename, canonical) ? -EMLINK : 0;
 
-out:
+out3:
 	kfree(canonical_buf);
+out2:
 	if (ret < 0)
 		path_put(path);
+out:
 	kfree(filename);
 	return ret;
 }

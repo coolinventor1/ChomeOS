@@ -34,6 +34,24 @@
       "parentUuid": "835c8392_55c46c1d",
       "revId": "cf785cf774dcc50bdf8e6fa908c6fe3f372f4d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af834715_a105d201",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-08-02T21:22:05Z",
+      "side": 1,
+      "message": "Actually, I guess I should say that I _did_ think of that (as evidenced by the commit message of the one fixing it) but I hadn\u0027t realized that my own commit was the one that introduced it. :( I guess without that commit I should have put a \"disable_irq()\" here to match the `IRQF_NO_AUTOEN`.\n\nIn any case, at the end of the series I think we\u0027re still OK...",
+      "parentUuid": "80eab085_cd4ed2f3",
+      "revId": "cf785cf774dcc50bdf8e6fa908c6fe3f372f4d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "Actually, I believe putting this underneath the previous CL is slightly better so that the other CL lands with the config in the right place. wdyt?",
       "revId": "5c5d0027ff1df0b66285cd7ba0ccd335706d2585",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc8d2b9_d94d8beb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405522
+      },
+      "writtenOn": "2023-08-02T20:34:39Z",
+      "side": 1,
+      "message": "I thought about that approach, too. But I decided to go this way. In that case, the reordering CL would skip the `NL80211_ATTR_VLAN_ID` and would not be a \"complete\" fix.\n\nIf we put this before the backport, it would look like,\n\n```\n{...\nNL80211_ATTR_WIPHY_EDMG_CHANNELS (value X)\nNL80211_ATTR_WIPHY_EDMG_BW_CONFIG (X + 1)\n\u003e\u003e\u003e missing NL80211_ATTR_VLAN_ID (X + 2)\nNL80211_ATTR_HE_BSS_COLOR (should be X + 3, but is X + 2 if this CL is before the backport)\n...}\n```",
+      "parentUuid": "e067ddd6_610551b9",
+      "revId": "5c5d0027ff1df0b66285cd7ba0ccd335706d2585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

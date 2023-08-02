@@ -11,6 +11,7 @@
 #include <linux/of_device.h>
 #include <linux/pm_runtime.h>
 #include <linux/slab.h>
+#include <linux/semaphore.h>
 
 #include "mtk_vcodec_drv.h"
 #include "mtk_vcodec_dec.h"
@@ -18,6 +19,7 @@
 #include "mtk_vcodec_dec_pm.h"
 #include "mtk_vcodec_intr.h"
 #include "mtk_vcodec_util.h"
+#include "vdec_msg_queue.h"
 
 static const struct of_device_id mtk_vdec_hw_match[] = {
 	{
@@ -200,12 +202,77 @@ static int mtk_vdec_hw_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static __maybe_unused int mtk_vcodec_dec_hw_pm_suspend(struct device *dev)
+{
+
+	struct mtk_vdec_hw_dev *hw_dev = dev_get_drvdata(dev);
+	struct mtk_vcodec_dev *vdec_dev = hw_dev->main_dev;
+
+	if(atomic_read(&vdec_dev->runtime_sem[hw_dev->hw_idx]) == 0)
+		return 0;
+	else
+		return -EBUSY;
+}
+
+static __maybe_unused int mtk_vcodec_dec_hw_pm_resume(struct device *dev)
+{
+	return 0;
+}
+
+static __maybe_unused int mtk_vcodec_dec_hw_suspend(struct device *dev)
+{
+	struct mtk_vdec_hw_dev *hw_dev = dev_get_drvdata(dev);
+	struct mtk_vcodec_dev *main_dev = hw_dev->main_dev;
+
+	mutex_lock(&main_dev->is_suspend_mutex);
+	if (!main_dev->is_suspend) {
+		v4l2_m2m_suspend(main_dev->m2m_dev_dec);
+		vdec_msg_queue_suspend(main_dev);
+		main_dev->is_suspend = true;
+	}
+	main_dev->is_resume = false;
+
+	mutex_unlock(&main_dev->is_suspend_mutex);
+
+	pr_err("dyf : %s %d \n", __FUNCTION__, __LINE__);
+	return pm_runtime_force_suspend(dev);
+}
+
+static __maybe_unused int mtk_vcodec_dec_hw_resume(struct device *dev)
+{
+	struct mtk_vdec_hw_dev *hw_dev = dev_get_drvdata(dev);
+	struct mtk_vcodec_dev *main_dev = hw_dev->main_dev;
+	int ret;
+
+	mutex_lock(&main_dev->is_resume_mutex);
+	if (!main_dev->is_resume) {
+		v4l2_m2m_resume(main_dev->m2m_dev_dec);
+		vdec_msg_queue_resume(main_dev);
+		main_dev->is_resume = true;
+	}
+	main_dev->is_suspend= false;
+	mutex_unlock(&main_dev->is_resume_mutex);
+
+	ret = pm_runtime_force_resume(dev);
+	if (ret < 0)
+		return ret;
+
+	pr_err("dyf : %s %d \n", __FUNCTION__, __LINE__);
+	return ret;
+}
+
+static const struct dev_pm_ops mtk_vcodec_dec_hw_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(mtk_vcodec_dec_hw_suspend, mtk_vcodec_dec_hw_resume)
+	SET_RUNTIME_PM_OPS(mtk_vcodec_dec_hw_pm_suspend, mtk_vcodec_dec_hw_pm_resume, NULL)
+};
+
 static struct platform_driver mtk_vdec_driver = {
 	.probe	= mtk_vdec_hw_probe,
 	.remove = mtk_vdec_hw_remove,
 	.driver	= {
 		.name	= "mtk-vdec-comp",
 		.of_match_table = mtk_vdec_hw_match,
+		.pm             = &mtk_vcodec_dec_hw_pm_ops,
 	},
 };
 module_platform_driver(mtk_vdec_driver);

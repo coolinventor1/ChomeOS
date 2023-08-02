@@ -322,8 +322,10 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 		}
 	}
 
-	for (i = 0; i < MTK_VDEC_HW_MAX; i++)
+	for (i = 0; i < MTK_VDEC_HW_MAX; i++) {
 		mutex_init(&dev->dec_mutex[i]);
+		atomic_set(&dev->runtime_sem[i], 0);
+	}
 	mutex_init(&dev->dev_mutex);
 	spin_lock_init(&dev->irqlock);
 
@@ -389,6 +391,9 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	atomic_set(&dev->dec_active_cnt, 0);
 	memset(dev->vdec_racing_info, 0, sizeof(dev->vdec_racing_info));
 	mutex_init(&dev->dec_racing_info_mutex);
+
+	mutex_init(&dev->is_suspend_mutex);
+	mutex_init(&dev->is_resume_mutex);
 
 	ret = video_register_device(vfd_dec, VFL_TYPE_VIDEO, -1);
 	if (ret) {

@@ -281,6 +281,31 @@ static void vdec_msg_queue_core_work(struct work_struct *work)
 	}
 }
 
+void vdec_msg_queue_suspend(struct mtk_vcodec_dev *vdev)
+{
+	struct mtk_vcodec_ctx *ctx;
+
+	pr_err("dyf : %s %d \n", __FUNCTION__, __LINE__);
+	list_for_each_entry(ctx, &vdev->ctx_list, list) {
+		if (!IS_ERR_OR_NULL(ctx))
+			vdec_msg_queue_wait_lat_buf_full(&ctx->msg_queue);
+	}
+}
+EXPORT_SYMBOL_GPL(vdec_msg_queue_suspend);
+
+void vdec_msg_queue_resume(struct mtk_vcodec_dev *vdev)
+{
+	struct mtk_vcodec_ctx *ctx;
+
+	pr_err("dyf : %s %d \n", __FUNCTION__, __LINE__);
+
+	list_for_each_entry(ctx, &vdev->ctx_list, list) {
+		if (!IS_ERR_OR_NULL(ctx))
+			queue_work(vdev->core_workqueue, &ctx->msg_queue.core_work);
+	}
+}
+EXPORT_SYMBOL_GPL(vdec_msg_queue_resume);
+
 int vdec_msg_queue_init(struct vdec_msg_queue *msg_queue,
 			struct mtk_vcodec_ctx *ctx, core_decode_cb_t core_decode,
 			int private_size)

@@ -53,6 +53,8 @@ struct mtk_vdec_hw_dev {
 	int dec_irq;
 	struct mtk_vcodec_pm pm;
 	int hw_idx;
+	unsigned long suspend;
+	unsigned long resume;
 };
 
 #endif /* _MTK_VCODEC_DEC_HW_H_ */

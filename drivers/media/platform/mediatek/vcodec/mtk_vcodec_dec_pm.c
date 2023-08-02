@@ -197,6 +197,11 @@ static void mtk_vcodec_dec_child_dev_on(struct mtk_vcodec_dev *vdec_dev,
 {
 	struct mtk_vcodec_pm *pm;
 
+	atomic_inc(&vdec_dev->runtime_sem[hw_idx]);
+
+	if (atomic_read(&vdec_dev->runtime_sem[hw_idx]) > 1)
+		return;
+
 	pm = mtk_vcodec_dec_get_pm(vdec_dev, hw_idx);
 	if (pm) {
 		mtk_vcodec_dec_pw_on(pm);
@@ -216,6 +221,11 @@ static void mtk_vcodec_dec_child_dev_off(struct mtk_vcodec_dev *vdec_dev,
 					 int hw_idx)
 {
 	struct mtk_vcodec_pm *pm;
+
+	atomic_inc(&vdec_dev->runtime_sem[hw_idx]);
+
+	if (atomic_read(&vdec_dev->runtime_sem[hw_idx]) != 0)
+		return;
 
 	pm = mtk_vcodec_dec_get_pm(vdec_dev, hw_idx);
 	if (pm) {
@@ -260,6 +270,7 @@ void mtk_vcodec_dec_disable_hardware(struct mtk_vcodec_ctx *ctx, int hw_idx)
 	    hw_idx == MTK_VDEC_CORE)
 		mtk_vcodec_dec_child_dev_off(ctx->dev, MTK_VDEC_LAT0);
 
+	atomic_dec(&ctx->dev->runtime_sem[hw_idx]);
 	mutex_unlock(&ctx->dev->dec_mutex[hw_idx]);
 }
 EXPORT_SYMBOL_GPL(mtk_vcodec_dec_disable_hardware);

@@ -524,6 +524,13 @@ struct mtk_vcodec_dev {
 	struct mutex dec_racing_info_mutex;
 
 	struct mtk_vcodec_dbgfs dbgfs;
+
+	atomic_t runtime_sem[MTK_VDEC_HW_MAX];
+
+	bool is_suspend;
+	bool is_resume;
+	struct mutex is_suspend_mutex;
+	struct mutex is_resume_mutex;
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)

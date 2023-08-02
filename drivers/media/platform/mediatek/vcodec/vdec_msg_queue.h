@@ -188,4 +188,7 @@ bool vdec_msg_queue_wait_lat_buf_full(struct vdec_msg_queue *msg_queue);
 void vdec_msg_queue_deinit(struct vdec_msg_queue *msg_queue,
 			   struct mtk_vcodec_ctx *ctx);
 
+void vdec_msg_queue_suspend(struct mtk_vcodec_dev *vdev);
+void vdec_msg_queue_resume(struct mtk_vcodec_dev *vdev);
+
 #endif

@@ -245,7 +245,7 @@
 };
 
 &dp_intf0 {
-	status = "disabled";
+	status = "okay";
 
 	port {
 		dp_intf0_out: endpoint {
@@ -291,7 +291,7 @@
 };
 
 &edp_tx {
-	status = "disabled";
+	status = "okay";
 
 	pinctrl-names = "default";
 	pinctrl-0 = <&edp_pins_default>;

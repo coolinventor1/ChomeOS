@@ -33,6 +33,24 @@
       "message": "That is too late becasue it doesn\u0027t return anything. The ifdef will have to be one line above, and err will have to be initialized with 0. Also, the if statement in line 375 is then useless. But then \u0027struct btmediatek_data *data\u0027 is unused.\nOverall, it would be much easier to use the ifdef around the entire function, and to define a dummy function if it is not enabled.",
       "revId": "cc2e271a996398c64a7176f28fb199f8e7a55fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a62ba94_33d5a457",
+        "filename": "drivers/bluetooth/btmtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-08-02T01:36:50Z",
+      "side": 1,
+      "message": "Applied the linux-next patch.",
+      "parentUuid": "d3581558_eb810e32",
+      "revId": "cc2e271a996398c64a7176f28fb199f8e7a55fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

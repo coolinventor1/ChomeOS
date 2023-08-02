@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b68f48_95559afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-08-02T07:31:28Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4708649/3 doesn\u0027t fully remove the function definition of \u0027dc_update_planes_and_stream\u0027.",
+      "revId": "c0ebbe19c148a5a7e29ff570bf61876a0ea22455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

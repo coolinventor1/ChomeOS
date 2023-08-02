@@ -3056,6 +3056,7 @@ static void copy_stream_update_to_stream(struct dc *dc,
 	}
 }
 
+<<<<<<< HEAD   (9600f3 CHROMIUM: Skyrim: drm/amdgpu/nv: use software decoder for 8k)
 static bool update_planes_and_stream_state(struct dc *dc,
 		struct dc_surface_update *srf_updates, int surface_count,
 		struct dc_stream_state *stream,
@@ -3196,6 +3197,8 @@ fail:
 
 }
 
+=======
+>>>>>>> CHANGE (bbe012 FIXUP: Revert "drm/amd/display: Use dc_update_planes_and_str)
 static void commit_planes_do_stream_update(struct dc *dc,
 		struct dc_stream_state *stream,
 		struct dc_stream_update *stream_update,
@@ -3803,6 +3806,7 @@ static void commit_planes_for_stream(struct dc *dc,
 	}
 }
 
+<<<<<<< HEAD   (9600f3 CHROMIUM: Skyrim: drm/amdgpu/nv: use software decoder for 8k)
 /**
  * could_mpcc_tree_change_for_active_pipes - Check if an OPP associated with MPCC might change
  *
@@ -4137,6 +4141,8 @@ bool dc_update_planes_and_stream(struct dc *dc,
 	return true;
 }
 
+=======
+>>>>>>> CHANGE (bbe012 FIXUP: Revert "drm/amd/display: Use dc_update_planes_and_str)
 void dc_commit_updates_for_stream(struct dc *dc,
 		struct dc_surface_update *srf_updates,
 		int surface_count,

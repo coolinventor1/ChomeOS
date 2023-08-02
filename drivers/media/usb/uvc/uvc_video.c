@@ -1586,6 +1586,11 @@ static void uvc_video_complete(struct urb *urb)
 	case 0:
 		break;
 
+	case -EPROTO:		/* STALL */
+		// TODO: Not sure if device specific reset is needed.
+		usb_clear_halt(stream->dev->udev, urb->pipe);
+		break; // TODO: assuming the buffer content is good, but this might be wrong.
+
 	default:
 		dev_warn(&stream->intf->dev,
 			 "Non-zero status (%d) in video completion handler.\n",

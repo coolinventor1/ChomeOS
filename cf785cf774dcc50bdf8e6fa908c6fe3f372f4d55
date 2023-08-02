@@ -16,6 +16,24 @@
       "message": "I know this is upstream, but is it safe to power down the chip at this point? I wonder if we may still try to communicate with it while hid_destroy_device() is runnig. Maybe put it below the call to free_irq()?",
       "revId": "cf785cf774dcc50bdf8e6fa908c6fe3f372f4d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80eab085_cd4ed2f3",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-08-02T21:17:12Z",
+      "side": 1,
+      "message": "Ah, I hadn\u0027t thought of that. ...by the end of this series, though, it should be fixed. Specifically, it should be fixed by \u003chttps://crrev.com/c/4740940\u003e which will disable the irq.",
+      "parentUuid": "835c8392_55c46c1d",
+      "revId": "cf785cf774dcc50bdf8e6fa908c6fe3f372f4d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

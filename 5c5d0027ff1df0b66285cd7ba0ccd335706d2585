@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d62b5be_00864abe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-08-02T20:27:18Z",
+      "side": 1,
+      "message": "@cros-kernel-upstream-debt-review, is this an acceptable solution?",
+      "revId": "5c5d0027ff1df0b66285cd7ba0ccd335706d2585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -787,7 +787,7 @@ int mtk_dpi_encoder_index(struct device *dev)
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);
 	int encoder_index = drm_encoder_index(&dpi->encoder);
 
-	dev_dbg(dev, "encoder index:%d", encoder_index);
+	dev_dbg(dev, "encoder index:%d\n", encoder_index);
 	return encoder_index;
 }
 

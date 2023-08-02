@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835c8392_55c46c1d",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-08-02T21:12:18Z",
+      "side": 1,
+      "message": "I know this is upstream, but is it safe to power down the chip at this point? I wonder if we may still try to communicate with it while hid_destroy_device() is runnig. Maybe put it below the call to free_irq()?",
+      "revId": "cf785cf774dcc50bdf8e6fa908c6fe3f372f4d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

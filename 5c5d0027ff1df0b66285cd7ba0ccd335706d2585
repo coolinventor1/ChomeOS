@@ -16,6 +16,23 @@
       "message": "@cros-kernel-upstream-debt-review, is this an acceptable solution?",
       "revId": "5c5d0027ff1df0b66285cd7ba0ccd335706d2585",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e067ddd6_610551b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2023-08-02T20:29:16Z",
+      "side": 1,
+      "message": "Actually, I believe putting this underneath the previous CL is slightly better so that the other CL lands with the config in the right place. wdyt?",
+      "revId": "5c5d0027ff1df0b66285cd7ba0ccd335706d2585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -51,6 +51,24 @@
       "message": "The backport itself looks fine to me, but squashing the reorder change into this one is a little sketchy. I don\u0027t really like this, but I agree that it\u0027s the lesser of two evils and I can\u0027t think of a great alternative. I suppose we could submit a CHROMIUM patch to do the reordering, indicating that it Fixes the backports, and then stack this one on top? How does that sound?",
       "revId": "f8a952111f6b37b41d3d48fdaffe9e91e0514c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65c162ac_abd74c01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1405522
+      },
+      "writtenOn": "2023-08-02T17:49:27Z",
+      "side": 1,
+      "message": "A following CHROMIUM patch sgtm. I can put more fix reasons in that patch and keep this backporting specific to backport only. Thanks for the suggestion. I will prepare a CL soon.",
+      "parentUuid": "eb8c3608_c4d4898f",
+      "revId": "f8a952111f6b37b41d3d48fdaffe9e91e0514c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

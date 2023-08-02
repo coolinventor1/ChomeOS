@@ -9,10 +9,16 @@
 #include <linux/io.h>
 #include "mtk_drm_ddp_comp.h"
 
-#define MAX_CRTC	3
 #define MAX_CONNECTOR	2
 #define DDP_COMPONENT_DRM_OVL_ADAPTOR (DDP_COMPONENT_ID_MAX + 1)
 #define DDP_COMPONENT_DRM_ID_MAX (DDP_COMPONENT_DRM_OVL_ADAPTOR + 1)
+
+enum mtk_drm_crtc_path {
+	CRTC_MAIN,
+	CRTC_EXT,
+	CRTC_THIRD,
+	MAX_CRTC,
+};
 
 struct device;
 struct device_node;
@@ -24,8 +30,7 @@ struct regmap;
 
 struct mtk_drm_route {
 	const unsigned int crtc_id;
-	const unsigned int route_len;
-	const unsigned int *route_ddp;
+	const unsigned int route_ddp;
 };
 
 struct mtk_mmsys_driver_data {
@@ -36,7 +41,7 @@ struct mtk_mmsys_driver_data {
 	const unsigned int *third_path;
 	unsigned int third_len;
 	const struct mtk_drm_route *conn_routes;
-	unsigned int conn_routes_num;
+	unsigned int num_conn_routes;
 
 	bool shadow_register;
 	unsigned int mmsys_id;

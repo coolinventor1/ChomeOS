@@ -258,7 +258,7 @@
 };
 
 &dp_intf0 {
-	status = "disabled";
+	status = "disabled"; /* need disabled if no eDP panel connected */
 
 	port {
 		dp_intf0_out: endpoint {
@@ -304,7 +304,7 @@
 };
 
 &edp_tx {
-	status = "disabled";
+	status = "disabled"; /* need disabled if no eDP panel connected */
 
 	pinctrl-names = "default";
 	pinctrl-0 = <&edp_pins_default>;

@@ -948,12 +948,12 @@ err_cleanup_encoder:
 	return ret;
 }
 
-int mtk_dsi_encoder_index(struct device *dev)
+unsigned int mtk_dsi_encoder_index(struct device *dev)
 {
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
-	int encoder_index = drm_encoder_index(&dsi->encoder);
+	unsigned int encoder_index = drm_encoder_index(&dsi->encoder);
 
-	dev_dbg(dev, "encoder index:%d", encoder_index);
+	dev_dbg(dev, "encoder index:%d\n", encoder_index);
 	return encoder_index;
 }
 

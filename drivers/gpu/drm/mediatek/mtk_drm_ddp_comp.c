@@ -509,22 +509,27 @@ static bool mtk_drm_find_comp_in_ddp(struct device *dev,
 	return false;
 }
 
-static int mtk_drm_find_comp_in_ddp_conn_path(struct device *dev,
-					      const struct mtk_drm_route *routes,
-					      unsigned int routes_num,
-					      struct mtk_ddp_comp *ddp_comp)
+static unsigned int mtk_drm_find_comp_in_ddp_conn_path(struct device *dev,
+						       const struct mtk_drm_route *routes,
+						       unsigned int num_routes,
+						       struct mtk_ddp_comp *ddp_comp)
 {
+	int ret;
 	unsigned int i;
 
-	if (!routes)
-		return 0;
+	if (!routes) {
+		ret = -EINVAL;
+		goto err;
+	}
 
-	for (i = 0; i < routes_num; i++)
-		if (mtk_drm_find_comp_in_ddp(dev, routes[i].route_ddp,
-					     routes[i].route_len, ddp_comp))
+	for (i = 0; i < num_routes; i++)
+		if (dev == ddp_comp[routes[i].route_ddp].dev)
 			return BIT(routes[i].crtc_id);
 
-	DRM_INFO("Failed to find comp in ddp connector table\n");
+	ret = -ENODEV;
+
+err:
+	DRM_INFO("Failed to find comp in ddp table, ret = %d\n", ret);
 
 	return 0;
 }
@@ -562,11 +567,8 @@ unsigned int mtk_drm_find_possible_crtc_by_comp(struct drm_device *drm,
 	else
 		ret = mtk_drm_find_comp_in_ddp_conn_path(dev,
 							 private->data->conn_routes,
-							 private->data->conn_routes_num,
+							 private->data->num_conn_routes,
 							 private->ddp_comp);
-
-	if (ret == 0)
-		DRM_INFO("Failed to find comp in ddp table\n");
 
 	return ret;
 }

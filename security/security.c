@@ -2646,4 +2646,9 @@ int security_uring_sqpoll(void)
 {
 	return call_int_hook(uring_sqpoll, 0);
 }
+
+int security_uring_allowed(void)
+{
+	return call_int_hook(uring_allowed, 0);
+}
 #endif /* CONFIG_IO_URING */

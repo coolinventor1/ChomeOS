@@ -27,6 +27,7 @@
 #include <linux/uaccess.h>
 
 #include "inode_mark.h"
+#include "utils.h"
 
 static struct dentry *chromiumos_dir;
 static struct dentry *chromiumos_inode_policy_dir;
@@ -93,8 +94,6 @@ static int chromiumos_resolve_path(const char __user *buf, size_t len,
 				   struct path *path)
 {
 	char *filename = NULL;
-	char *canonical_buf = NULL;
-	char *canonical;
 	int ret;
 
 	if (len + 1 > PATH_MAX)
@@ -113,46 +112,14 @@ static int chromiumos_resolve_path(const char __user *buf, size_t len,
 		ret = -EFAULT;
 		goto out;
 	}
+	filename[len] = '\0';
 
 	ret = kern_path(filename, 0, path);
 	if (ret)
 		goto out;
 
-	/* Check if the file itself (basename) is not a symlink. */
-	if (S_ISLNK(path->dentry->d_inode->i_mode)) {
-		ret = -EMLINK;
-		goto out2;
-	}
+	ret = check_realpath(filename, path);
 
-	/*
-	 * Make sure the path is canonical, i.e. it didn't contain symlinks. To
-	 * check this we convert |path| back to an absolute path (within the
-	 * global root) and compare the resulting path name with the passed-in
-	 * |filename|. This is stricter than needed (i.e. consecutive slashes
-	 * don't get ignored), but that's fine for our purposes.
-	 */
-	canonical_buf = kzalloc(len + 1, GFP_KERNEL);
-	if (!canonical_buf) {
-		ret = -ENOMEM;
-		goto out2;
-	}
-
-	canonical = d_absolute_path(path, canonical_buf, len + 1);
-	if (IS_ERR(canonical)) {
-		ret = PTR_ERR(canonical);
-
-		/* Buffer too short implies |filename| wasn't canonical. */
-		if (ret == -ENAMETOOLONG)
-			ret = -EMLINK;
-
-		goto out3;
-	}
-
-	ret = strcmp(filename, canonical) ? -EMLINK : 0;
-
-out3:
-	kfree(canonical_buf);
-out2:
 	if (ret < 0)
 		path_put(path);
 out:

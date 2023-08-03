@@ -16,6 +16,24 @@
       "message": "`git am`s of this on other branches are:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4744443\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4744208\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4744442\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4744207 (though this is 4.4, so maybe not important?)\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4744206\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4742821\n\nis anyone here willing to TAL, or should i dump them in someone\u0027s inbox? :)",
       "revId": "8fbbc610bef340ff27e2a8d5dfff257de005afd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "073c4958_aa707dfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265562
+      },
+      "writtenOn": "2023-08-03T13:01:30Z",
+      "side": 1,
+      "message": "It is easy to navigate between changes if they are cherry-picked through gerrit, but I will take a look, since AFAICT all the comments have been addressed and this code was added by my team.",
+      "parentUuid": "3561f867_ff760219",
+      "revId": "8fbbc610bef340ff27e2a8d5dfff257de005afd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

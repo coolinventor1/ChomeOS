@@ -118,6 +118,12 @@ static int chromiumos_resolve_path(const char __user *buf, size_t len,
 	if (ret)
 		goto out;
 
+	/* Check if the file itself (basename) is not a symlink. */
+	if (S_ISLNK(path->dentry->d_inode->i_mode)) {
+		ret = -EMLINK;
+		goto out2;
+	}
+
 	/*
 	 * Make sure the path is canonical, i.e. it didn't contain symlinks. To
 	 * check this we convert |path| back to an absolute path (within the

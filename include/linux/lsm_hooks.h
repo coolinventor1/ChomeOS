@@ -1571,6 +1571,11 @@
  *      Check whether the current task is allowed to spawn a io_uring polling
  *      thread (IORING_SETUP_SQPOLL).
  *
+ * @uring_allowed:
+ *      Check whether the current task is allowed to use io_uring at all.
+ *      This provides a way to reduce the risk of attacks exploiting
+ *      vulnerabilities in io_uring.
+ *
  */
 union security_list_options {
 	#define LSM_HOOK(RET, DEFAULT, NAME, ...) RET (*NAME)(__VA_ARGS__);

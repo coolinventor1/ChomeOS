@@ -4971,6 +4971,7 @@ static inline void fill_dc_dirty_rect(struct drm_plane *plane,
 				      int32_t y, int32_t width, int32_t height,
 				      int *i, bool ffu)
 {
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
 	if (*i > DC_MAX_DIRTY_RECTS)
 		return;
 
@@ -4992,6 +4993,24 @@ static inline void fill_dc_dirty_rect(struct drm_plane *plane,
 			plane->base.id, x, y, width, height);
 
 out:
+=======
+	WARN_ON(*i >= DC_MAX_DIRTY_RECTS);
+
+	dirty_rect->x = x;
+	dirty_rect->y = y;
+	dirty_rect->width = width;
+	dirty_rect->height = height;
+
+	if (ffu)
+		drm_dbg(plane->dev,
+			"[PLANE:%d] PSR FFU dirty rect size (%d, %d)\n",
+			plane->base.id, width, height);
+	else
+		drm_dbg(plane->dev,
+			"[PLANE:%d] PSR SU dirty rect at (%d, %d) size (%d, %d)",
+			plane->base.id, x, y, width, height);
+
+>>>>>>> BRANCH (52a953 Linux 6.1.43)
 	(*i)++;
 }
 
@@ -5073,6 +5092,7 @@ static void fill_dc_dirty_rects(struct drm_plane *plane,
 		new_plane_state->plane->base.id,
 		bb_changed, fb_changed, num_clips);
 
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
 	if (bb_changed) {
 		fill_dc_dirty_rect(new_plane_state->plane, &dirty_rects[i],
 				   new_plane_state->crtc_x,
@@ -5086,6 +5106,38 @@ static void fill_dc_dirty_rects(struct drm_plane *plane,
 				   old_plane_state->crtc_y,
 				   old_plane_state->crtc_w,
 				   old_plane_state->crtc_h, &i, false);
+=======
+	if ((num_clips + (bb_changed ? 2 : 0)) > DC_MAX_DIRTY_RECTS)
+		goto ffu;
+
+	if (bb_changed) {
+		fill_dc_dirty_rect(new_plane_state->plane, &dirty_rects[i],
+				   new_plane_state->crtc_x,
+				   new_plane_state->crtc_y,
+				   new_plane_state->crtc_w,
+				   new_plane_state->crtc_h, &i, false);
+
+		/* Add old plane bounding-box if plane is moved or resized */
+		fill_dc_dirty_rect(new_plane_state->plane, &dirty_rects[i],
+				   old_plane_state->crtc_x,
+				   old_plane_state->crtc_y,
+				   old_plane_state->crtc_w,
+				   old_plane_state->crtc_h, &i, false);
+	}
+
+	if (num_clips) {
+		for (; i < num_clips; clips++)
+			fill_dc_dirty_rect(new_plane_state->plane,
+					   &dirty_rects[i], clips->x1,
+					   clips->y1, clips->x2 - clips->x1,
+					   clips->y2 - clips->y1, &i, false);
+	} else if (fb_changed && !bb_changed) {
+		fill_dc_dirty_rect(new_plane_state->plane, &dirty_rects[i],
+				   new_plane_state->crtc_x,
+				   new_plane_state->crtc_y,
+				   new_plane_state->crtc_w,
+				   new_plane_state->crtc_h, &i, false);
+>>>>>>> BRANCH (52a953 Linux 6.1.43)
 	}
 
 	if (num_clips) {

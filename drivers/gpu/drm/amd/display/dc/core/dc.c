@@ -382,16 +382,18 @@ static void dc_perf_trace_destroy(struct dc_perf_trace **perf_trace)
 }
 
 /**
- *  dc_stream_adjust_vmin_vmax:
+ *  dc_stream_adjust_vmin_vmax - look up pipe context & update parts of DRR
+ *  @dc:     dc reference
+ *  @stream: Initial dc stream state
+ *  @adjust: Updated parameters for vertical_total_min and vertical_total_max
  *
  *  Looks up the pipe context of dc_stream_state and updates the
  *  vertical_total_min and vertical_total_max of the DRR, Dynamic Refresh
  *  Rate, which is a power-saving feature that targets reducing panel
  *  refresh rate while the screen is static
  *
- *  @dc:     dc reference
- *  @stream: Initial dc stream state
- *  @adjust: Updated parameters for vertical_total_min and vertical_total_max
+ *  Return: %true if the pipe context is found and adjusted;
+ *          %false if the pipe context is not found.
  */
 bool dc_stream_adjust_vmin_vmax(struct dc *dc,
 		struct dc_stream_state *stream,
@@ -427,14 +429,30 @@ bool dc_stream_adjust_vmin_vmax(struct dc *dc,
 }
 
 /**
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
  * dc_stream_get_last_used_drr_vtotal - dc_stream_get_last_vrr_vtotal
+=======
+ * dc_stream_get_last_used_drr_vtotal - Looks up the pipe context of
+ * dc_stream_state and gets the last VTOTAL used by DRR (Dynamic Refresh Rate)
+>>>>>>> BRANCH (52a953 Linux 6.1.43)
  *
  * @dc: [in] dc reference
  * @stream: [in] Initial dc stream state
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
  * @adjust: [in] Updated parameters for vertical_total_min and
+=======
+ * @refresh_rate: [in] new refresh_rate
+>>>>>>> BRANCH (52a953 Linux 6.1.43)
  *
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
  * Looks up the pipe context of dc_stream_state and gets the last VTOTAL used
  * by DRR (Dynamic Refresh Rate)
+=======
+ * Return: %true if the pipe context is found and there is an associated
+ *         timing_generator for the DC;
+ *         %false if the pipe context is not found or there is no
+ *         timing_generator for the DC.
+>>>>>>> BRANCH (52a953 Linux 6.1.43)
  */
 bool dc_stream_get_last_used_drr_vtotal(struct dc *dc,
 		struct dc_stream_state *stream,
@@ -574,7 +592,10 @@ dc_stream_forward_crc_window(struct dc *dc,
  *              once.
  *
  * By default, only CRC0 is configured, and the entire frame is used to
- * calculate the crc.
+ * calculate the CRC.
+ *
+ * Return: %false if the stream is not found or CRC capture is not supported;
+ *         %true if the stream has been configured.
  */
 bool dc_stream_configure_crc(struct dc *dc, struct dc_stream_state *stream,
 			     struct crc_params *crc_window, bool enable, bool continuous)
@@ -643,7 +664,7 @@ bool dc_stream_configure_crc(struct dc *dc, struct dc_stream_state *stream,
  * dc_stream_configure_crc needs to be called beforehand to enable CRCs.
  *
  * Return:
- * false if stream is not found, or if CRCs are not enabled.
+ * %false if stream is not found, or if CRCs are not enabled.
  */
 bool dc_stream_get_crc(struct dc *dc, struct dc_stream_state *stream,
 		       uint32_t *r_cr, uint32_t *g_y, uint32_t *b_cb)
@@ -1752,6 +1773,8 @@ void dc_z10_save_init(struct dc *dc)
  *
  * Applies given context to the hardware and copy it into current context.
  * It's up to the user to release the src context afterwards.
+ *
+ * Return: an enum dc_status result code for the operation
  */
 static enum dc_status dc_commit_state_no_check(struct dc *dc, struct dc_state *context)
 {
@@ -1918,6 +1941,7 @@ static enum dc_status dc_commit_state_no_check(struct dc *dc, struct dc_state *c
 	return result;
 }
 
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
 /**
  * dc_commit_streams - Commit current stream state
  *
@@ -2001,6 +2025,97 @@ context_alloc_fail:
 	DC_LOG_DC("%s Finished.\n", __func__);
 
 	return res;
+=======
+static bool commit_minimal_transition_state(struct dc *dc,
+		struct dc_state *transition_base_context);
+
+/**
+ * dc_commit_streams - Commit current stream state
+ *
+ * @dc: DC object with the commit state to be configured in the hardware
+ * @streams: Array with a list of stream state
+ * @stream_count: Total of streams
+ *
+ * Function responsible for commit streams change to the hardware.
+ *
+ * Return:
+ * Return DC_OK if everything work as expected, otherwise, return a dc_status
+ * code.
+ */
+enum dc_status dc_commit_streams(struct dc *dc,
+				 struct dc_stream_state *streams[],
+				 uint8_t stream_count)
+{
+	int i, j;
+	struct dc_state *context;
+	enum dc_status res = DC_OK;
+	struct dc_validation_set set[MAX_STREAMS] = {0};
+	struct pipe_ctx *pipe;
+	bool handle_exit_odm2to1 = false;
+
+	if (!streams_changed(dc, streams, stream_count))
+		return res;
+
+	DC_LOG_DC("%s: %d streams\n", __func__, stream_count);
+
+	for (i = 0; i < stream_count; i++) {
+		struct dc_stream_state *stream = streams[i];
+		struct dc_stream_status *status = dc_stream_get_status(stream);
+
+		dc_stream_log(dc, stream);
+
+		set[i].stream = stream;
+
+		if (status) {
+			set[i].plane_count = status->plane_count;
+			for (j = 0; j < status->plane_count; j++)
+				set[i].plane_states[j] = status->plane_states[j];
+		}
+	}
+
+	/* Check for case where we are going from odm 2:1 to max
+	 *  pipe scenario.  For these cases, we will call
+	 *  commit_minimal_transition_state() to exit out of odm 2:1
+	 *  first before processing new streams
+	 */
+	if (stream_count == dc->res_pool->pipe_count) {
+		for (i = 0; i < dc->res_pool->pipe_count; i++) {
+			pipe = &dc->current_state->res_ctx.pipe_ctx[i];
+			if (pipe->next_odm_pipe)
+				handle_exit_odm2to1 = true;
+		}
+	}
+
+	if (handle_exit_odm2to1)
+		res = commit_minimal_transition_state(dc, dc->current_state);
+
+	context = dc_create_state(dc);
+	if (!context)
+		goto context_alloc_fail;
+
+	dc_resource_state_copy_construct_current(dc, context);
+
+	/*
+	 * Previous validation was perfomred with fast_validation = true and
+	 * the full DML state required for hardware programming was skipped.
+	 *
+	 * Re-validate here to calculate these parameters / watermarks.
+	 */
+	res = dc_validate_global_state(dc, context, false);
+	if (res != DC_OK) {
+		DC_LOG_ERROR("DC commit global validation failure: %s (%d)",
+			     dc_status_to_str(res), res);
+		return res;
+	}
+
+	res = dc_commit_state_no_check(dc, context);
+
+context_alloc_fail:
+
+	DC_LOG_DC("%s Finished.\n", __func__);
+
+	return (res == DC_OK);
+>>>>>>> BRANCH (52a953 Linux 6.1.43)
 }
 
 /* TODO: When the transition to the new commit sequence is done, remove this
@@ -2585,8 +2700,11 @@ static enum surface_update_type check_update_surfaces_for_stream(
 
 		if (stream_update->mst_bw_update)
 			su_flags->bits.mst_bw = 1;
-		if (stream_update->crtc_timing_adjust && dc_extended_blank_supported(dc))
-			su_flags->bits.crtc_timing_adjust = 1;
+
+		if (stream_update->stream && stream_update->stream->freesync_on_desktop &&
+			(stream_update->vrr_infopacket || stream_update->allow_freesync ||
+				stream_update->vrr_active_variable))
+			su_flags->bits.fams_changed = 1;
 
 		if (su_flags->raw != 0)
 			overall_type = UPDATE_TYPE_FULL;
@@ -3819,6 +3937,7 @@ static bool could_mpcc_tree_change_for_active_pipes(struct dc *dc,
 		}
 	}
 
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
 	for (i = 0; i < dc->res_pool->pipe_count; i++) {
 		struct pipe_ctx *pipe = &dc->current_state->res_ctx.pipe_ctx[i];
 
@@ -3836,6 +3955,11 @@ static bool could_mpcc_tree_change_for_active_pipes(struct dc *dc,
 	 * a plane is being added / removed from a subvp stream (MPO plane can be added
 	 * to a DRR pipe of SubVP + DRR config, in which case we still want to run through
 	 * a min transition to disable subvp.
+=======
+	/* For SubVP when adding or removing planes we need to add a minimal transition
+	 * (even when disabling all planes). Whenever disabling a phantom pipe, we
+	 * must use the minimal transition path to disable the pipe correctly.
+>>>>>>> BRANCH (52a953 Linux 6.1.43)
 	 */
 	if (cur_stream_status && subvp_active) {
 		/* determine if minimal transition is required due to SubVP*/
@@ -3879,6 +4003,10 @@ static bool commit_minimal_transition_state(struct dc *dc,
 	unsigned int i, j;
 	unsigned int pipe_in_use = 0;
 	bool subvp_in_use = false;
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
+=======
+	bool odm_in_use = false;
+>>>>>>> BRANCH (52a953 Linux 6.1.43)
 
 	if (!transition_context)
 		return false;
@@ -3907,6 +4035,21 @@ static bool commit_minimal_transition_state(struct dc *dc,
 		}
 	}
 
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
+=======
+	/* If ODM is enabled and we are adding or removing planes from any ODM
+	 * pipe, we must use the minimal transition.
+	 */
+	for (i = 0; i < dc->res_pool->pipe_count; i++) {
+		struct pipe_ctx *pipe = &dc->current_state->res_ctx.pipe_ctx[i];
+
+		if (pipe->stream && pipe->next_odm_pipe) {
+			odm_in_use = true;
+			break;
+		}
+	}
+
+>>>>>>> BRANCH (52a953 Linux 6.1.43)
 	/* When the OS add a new surface if we have been used all of pipes with odm combine
 	 * and mpc split feature, it need use commit_minimal_transition_state to transition safely.
 	 * After OS exit MPO, it will back to use odm and mpc split with all of pipes, we need
@@ -3915,7 +4058,11 @@ static bool commit_minimal_transition_state(struct dc *dc,
 	 * Reduce the scenarios to use dc_commit_state_no_check in the stage of flip. Especially
 	 * enter/exit MPO when DCN still have enough resources.
 	 */
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
 	if (pipe_in_use != dc->res_pool->pipe_count && !subvp_in_use) {
+=======
+	if (pipe_in_use != dc->res_pool->pipe_count && !subvp_in_use && !odm_in_use) {
+>>>>>>> BRANCH (52a953 Linux 6.1.43)
 		dc_release_state(transition_context);
 		return true;
 	}
@@ -4731,7 +4878,11 @@ bool dc_enable_dmub_notifications(struct dc *dc)
 /**
  * dc_enable_dmub_outbox - Enables DMUB unsolicited notification
  *
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
  * dc: [in] dc structure
+=======
+ * @dc: [in] dc structure
+>>>>>>> BRANCH (52a953 Linux 6.1.43)
  *
  * Enables DMUB unsolicited notifications to x86 via outbox.
  */
@@ -4932,8 +5083,13 @@ enum dc_status dc_process_dmub_set_mst_slots(const struct dc *dc,
 /**
  * dc_process_dmub_dpia_hpd_int_enable - Submits DPIA DPD interruption
  *
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
  * @dc [in]: dc structure
  * @hpd_int_enable [in]: 1 for hpd int enable, 0 to disable
+=======
+ * @dc: [in] dc structure
+ * @hpd_int_enable: [in] 1 for hpd int enable, 0 to disable
+>>>>>>> BRANCH (52a953 Linux 6.1.43)
  *
  * Submits dpia hpd int enable command to dmub via inbox message
  */
@@ -5012,6 +5168,7 @@ void dc_notify_vsync_int_state(struct dc *dc, struct dc_stream_state *stream, bo
 	if (pipe->stream_res.abm && pipe->stream_res.abm->funcs->set_abm_pause)
 		pipe->stream_res.abm->funcs->set_abm_pause(pipe->stream_res.abm, !enable, i, pipe->stream_res.tg->inst);
 }
+<<<<<<< HEAD   (ea3b07 CHROMIUM: media: camx: drop CAM_CDM_BL_CMD_TYPE_KERNEL_IOVA )
 
 /**
  * dc_extended_blank_supported 0 Decide whether extended blank is supported
@@ -5030,3 +5187,5 @@ bool dc_extended_blank_supported(struct dc *dc)
 	return dc->debug.extended_blank_optimization && !dc->debug.disable_z10
 		&& dc->caps.zstate_support && dc->caps.is_apu;
 }
+=======
+>>>>>>> BRANCH (52a953 Linux 6.1.43)

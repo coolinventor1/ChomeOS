@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b110c1f_48050c13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-08-03T07:04:57Z",
+      "side": 1,
+      "message": "Changed the commit message tag to virtio_ring: fix avail wrap counter in virtqueue_add_packed",
+      "parentUuid": "ac63c329_4ea03681",
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d64c42f8_09725a43",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f053f2a6_bea551ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-08-03T07:04:57Z",
+      "side": 1,
+      "message": "I used the actual variable names to explain the error situation. Also, had a example to show the error, just the commit message will be more messy.",
+      "parentUuid": "d64c42f8_09725a43",
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcf30961_10b1cb40",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -48,6 +84,30 @@
       "writtenOn": "2023-07-24T10:30:36Z",
       "side": 1,
       "message": "Can you explain the reproduction step before explaining the details of the fix?\nAlso, it\u0027d be much nicer to have concrete commands to reproduce it on QEMU.",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac2752ca_5397a8fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-08-03T07:04:57Z",
+      "side": 1,
+      "message": "I paste the qemu commands to reproduce the but, but looks a little bit mess in commit message.",
+      "parentUuid": "fcf30961_10b1cb40",
       "range": {
         "startLine": 14,
         "startChar": 42,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89110831_7b8e7dbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-08-03T07:04:57Z",
+      "side": 1,
+      "message": "Yes. Thanks for reminding.",
+      "parentUuid": "2e045d9a_5d40d014",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22ee9496_fe7fb3e0",
@@ -94,6 +178,30 @@
       "writtenOn": "2023-07-25T09:25:24Z",
       "side": 1,
       "message": "nit: it\u0027s better to use your name instead of ldap.\nI think you can set it with `git config --global user.name \"Your Name\"`.",
+      "range": {
+        "startLine": 25,
+        "startChar": 15,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f22ccea_64f3bc61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-08-03T07:04:57Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "22ee9496_fe7fb3e0",
       "range": {
         "startLine": 25,
         "startChar": 15,
@@ -135,6 +243,24 @@
       "side": 1,
       "message": "I believe the new behavior from this change is correct - the spec says (regarding the Driver Ring Wrap Counter):\n\n\u003e The driver changes the value of this counter each time it makes available the last descriptor in the ring (after making the last descriptor available).\n\nSo the wrap counter should be flipped each time the driver places an available descriptor in the last entry in the ring (which is detected with the `i \u003d\u003d vq-\u003epacked.vring.num` condition here).\n\nThe only way it could be executed more than once is if the chain is longer than the queue size, which is not possible (such a case would mean the chain would not be terminated).",
       "parentUuid": "4e1b6b92_f671caa8",
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09fb929c_2c34312d",
+        "filename": "drivers/virtio/virtio_ring.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-08-03T07:04:57Z",
+      "side": 1,
+      "message": "Driver won\u0027t create descriptor chain which length is longer to queue size. Also, this kind of error should be handled when the descriptor chain is created, which is out of this function scope.",
+      "parentUuid": "0cc7173f_1672e2be",
       "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

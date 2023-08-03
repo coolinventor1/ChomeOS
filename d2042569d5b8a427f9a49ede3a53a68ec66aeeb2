@@ -16,6 +16,24 @@
       "message": "I guess this could instead be changed to `if (i \u003c\u003d head)` to make the change as small as possible (but please double check the math).\n\nI believe that should produce the correct wrap counter behavior (the same as the proposed change) without any extra work inside the loop.\n\nIt would also mean that we have to be sure there are no zero-length descriptor chains, but I don\u0027t think it should be possible to get here with a 0-length chain in practice (there is a check for this above: `BUG_ON(total_sg \u003d\u003d 0)`).",
       "revId": "d2042569d5b8a427f9a49ede3a53a68ec66aeeb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "659a79a2_effc7928",
+        "filename": "drivers/virtio/virtio_ring.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1193,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-08-03T07:04:57Z",
+      "side": 0,
+      "message": "Yes, since there\u0027s a check for no zero-length descriptor chain, it is safe to use ```if (i \u003c\u003d head)```. Changed.",
+      "parentUuid": "57e01be0_339b873d",
+      "revId": "d2042569d5b8a427f9a49ede3a53a68ec66aeeb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

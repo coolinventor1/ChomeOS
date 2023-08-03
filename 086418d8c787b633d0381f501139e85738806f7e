@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c021c6_3224d750",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297374
+      },
+      "writtenOn": "2023-08-03T19:43:06Z",
+      "side": 1,
+      "message": "The updated patch and new commit message look good to me.\n\nI am not sure what the guidelines are for the -arcvm kernel in particular, but generally we should send fixes to upstream Linux first and then backport them into the ChromeOS kernels as needed: https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#how-do-i-send-a-patch-upstream",
+      "revId": "086418d8c787b633d0381f501139e85738806f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

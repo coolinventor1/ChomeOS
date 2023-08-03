@@ -155,3 +155,48 @@ out_mm:
 out:
 	return buffer;
 }
+
+/*
+ * Check if path is canonical, i.e. does not contain symlinks.
+ *
+ * Return: 0 if path is canonical, an error code otherwise.
+ */
+int is_realpath(const char *filename, const struct path *path)
+{
+	char *canonical_buf = NULL;
+	char *canonical;
+	int buflen = strlen(filename) + 1;
+	int ret;
+
+	/* Check if the file itself (basename) is not a symlink. */
+	if (S_ISLNK(path->dentry->d_inode->i_mode))
+		return -EMLINK;
+
+	/*
+	 * Check if the file path (dirname) does not contain symlinks. To
+	 * check this we convert |path| back to an absolute path (within the
+	 * global root) and compare the resulting path name with the passed-in
+	 * |filename|. This is stricter than needed (i.e. consecutive slashes
+	 * don't get ignored), but that's fine for our purposes.
+	 */
+	canonical_buf = kzalloc(buflen, GFP_KERNEL);
+	if (!canonical_buf)
+		return -ENOMEM;
+
+	canonical = d_absolute_path(path, canonical_buf, buflen);
+	if (IS_ERR(canonical)) {
+		ret = PTR_ERR(canonical);
+
+		/* Buffer too short implies |filename| wasn't canonical. */
+		if (ret == -ENAMETOOLONG)
+			ret = -EMLINK;
+
+		goto out;
+	}
+
+	ret = strcmp(filename, canonical) ? -EMLINK : 0;
+
+out:
+	kfree(canonical_buf);
+	return ret;
+}

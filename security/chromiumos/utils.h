@@ -26,5 +26,6 @@
 
 char *printable(char *source, size_t max_len);
 char *printable_cmdline(struct task_struct *task);
+int is_realpath(const char *filename, const struct path *path);
 
 #endif /* _SECURITY_CHROMIUMOS_UTILS_H */

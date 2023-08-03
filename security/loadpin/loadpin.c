@@ -112,6 +112,11 @@ static void check_pinning_enforcement(struct super_block *mnt_sb)
 }
 #endif
 
+bool is_pinned_root(struct super_block *sb)
+{
+	return !IS_ERR_OR_NULL(pinned_root) && sb == pinned_root;
+}
+
 static void loadpin_sb_free_security(struct super_block *mnt_sb)
 {
 	/*

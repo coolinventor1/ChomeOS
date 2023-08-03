@@ -29,6 +29,32 @@ config SECURITY_CHROMIUMOS_NO_UNPRIVILEGED_UNSAFE_MOUNTS
 	  or dev flags if the caller does not have the CAP_SYS_ADMIN capability
 	  in the init namespace.
 
+config SECURITY_CHROMIUMOS_ALLOW_ONLY
+	string "Chromium OS Security: allow-only policy config"
+	depends on SECURITY_CHROMIUMOS
+	default ""
+	help
+	  A comma-separated list of strings specifying which userspace
+	  processes are allowed to use certain kernel functionalities that are
+	  denied to all other processes. Currently it is only used for allowing
+	  to use io_uring.
+
+	  Each string has a format:
+	    io_uring:(path):(uid):(procsc):(filesc)
+	  where:
+	    path is the executable file path
+	    uid is the real UID of the process (in the init namespace)
+	    procsc is the SELinux context of the process
+	    filesc is the SELinux context of the executable file
+
+	  A process is allowed to use io_uring if it matches all the above
+	  values in any of the comma-separated config strings. In addition, the
+	  executable's filesystem must be the pinned rootfs, and the executable
+	  path must not contain symlinks.
+
+	  Example:
+	    io_uring:(/usr/bin/crosvm):(299):(u:r:cros_crosvm:s0):(u:object_r:cros_crosvm_exec:s0)
+
 config ALT_SYSCALL_CHROMIUMOS
 	bool "Chromium OS Alt-Syscall Tables"
 	depends on ALT_SYSCALL

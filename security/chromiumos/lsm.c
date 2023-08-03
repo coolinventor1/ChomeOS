@@ -27,6 +27,7 @@
 #include <linux/fs.h>
 #include <linux/fs_parser.h>
 #include <linux/fs_struct.h>
+#include <linux/loadpin.h>
 #include <linux/lsm_hooks.h>
 #include <linux/module.h>
 #include <linux/mount.h>
@@ -36,6 +37,7 @@
 #include <linux/sched/task_stack.h>
 #include <linux/sched.h>	/* current and other task related stuff */
 #include <linux/security.h>
+#include <linux/selinux.h>
 #include <linux/shmem_fs.h>
 #include <uapi/linux/mount.h>
 
@@ -280,9 +282,59 @@ static int chromiumos_sb_eat_lsm_opts(char *options, void **mnt_opts)
 	return 0;
 }
 
+struct chromiumos_cred {
+	bool uring_allowed;
+};
+
+static struct lsm_blob_sizes chromiumos_blob_sizes __lsm_ro_after_init = {
+	.lbs_cred = sizeof(struct chromiumos_cred),
+};
+
+static struct chromiumos_cred *chromiumos_cred(const struct cred *cred)
+{
+	return cred->security + chromiumos_blob_sizes.lbs_cred;
+}
+
+#ifdef CONFIG_IO_URING
+/* TODO: replace these hardcodes with a config */
+#define URING_ALLOWED_UID	299
+#define URING_ALLOWED_PATH	"/usr/bin/crosvm"
+#define URING_ALLOWED_PROCSC	"u:r:cros_vm_concierge:s0"
+#define URING_ALLOWED_FILESC	"u:object_r:cros_unconfined_exec:s0"
+
+static bool chromiumos_uring_allowed(struct linux_binprm *bprm)
+{
+	if (__kuid_val(bprm->cred->uid) != URING_ALLOWED_UID)
+		return false;
+
+	if (strcmp(bprm->filename, URING_ALLOWED_PATH))
+		return false;
+
+	if (check_realpath(bprm->filename, &bprm->file->f_path))
+		return false;
+
+	if (!is_pinned_root(file_inode(bprm->file)->i_sb))
+		return false;
+
+	if (!compare_selinux_task_context(bprm->cred, URING_ALLOWED_PROCSC))
+		return false;
+
+	if (!compare_selinux_inode_context(file_inode(bprm->file), URING_ALLOWED_FILESC))
+		return false;
+
+	return true;
+}
+#else /* CONFIG_IO_URING */
+static bool chromiumos_uring_allowed(struct linux_binprm *bprm)
+{
+	return false;
+}
+#endif /* CONFIG_IO_URING */
+
 static int chromiumos_bprm_creds_for_exec(struct linux_binprm *bprm)
 {
 	struct file *file = bprm->file;
+	struct chromiumos_cred *cred = chromiumos_cred(bprm->cred);
 
 	if (shmem_file(file)) {
 		char *cmdline = printable_cmdline(current);
@@ -299,6 +351,20 @@ static int chromiumos_bprm_creds_for_exec(struct linux_binprm *bprm)
 		pr_notice_ratelimited("memfd execution blocked\n");
 		return -EACCES;
 	}
+
+	cred->uring_allowed = chromiumos_uring_allowed(bprm);
+
+	return 0;
+}
+
+static int chromiumos_cred_prepare(struct cred *new, const struct cred *old,
+				   gfp_t gfp)
+{
+	const struct chromiumos_cred *old_cred = chromiumos_cred(old);
+	struct chromiumos_cred *new_cred = chromiumos_cred(new);
+
+	/* inherit cred->uring_allowed when forking */
+	*new_cred = *old_cred;
 	return 0;
 }
 
@@ -352,6 +418,19 @@ static int chromiumos_security_inode_mknod(struct inode *dir, struct dentry *den
 	return chromiumos_security_dm_mknod(dentry, mode, dev);
 }
 
+#ifdef CONFIG_IO_URING
+static int chromiumos_security_uring_allowed(void)
+{
+	struct chromiumos_cred *cred = chromiumos_cred(current_cred());
+
+	if (unlikely(!cred->uring_allowed)) {
+		pr_notice_ratelimited("io_uring syscall blocked\n");
+		return -EPERM;
+	}
+
+	return 0;
+}
+#endif /* CONFIG_IO_URING */
 
 static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(sb_mount, chromiumos_security_sb_mount),
@@ -359,9 +438,13 @@ static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(file_open, chromiumos_security_file_open),
 	LSM_HOOK_INIT(sb_eat_lsm_opts, chromiumos_sb_eat_lsm_opts),
 	LSM_HOOK_INIT(bprm_creds_for_exec, chromiumos_bprm_creds_for_exec),
+	LSM_HOOK_INIT(cred_prepare, chromiumos_cred_prepare),
 	LSM_HOOK_INIT(locked_down, chromiumos_locked_down),
 	LSM_HOOK_INIT(path_mknod, chromiumos_security_path_mknod),
 	LSM_HOOK_INIT(inode_mknod, chromiumos_security_inode_mknod),
+#ifdef CONFIG_IO_URING
+	LSM_HOOK_INIT(uring_allowed, chromiumos_security_uring_allowed),
+#endif
 };
 
 static int __init chromiumos_security_init(void)
@@ -375,5 +458,6 @@ static int __init chromiumos_security_init(void)
 }
 DEFINE_LSM(chromiumos) = {
 	.name = "chromiumos",
-	.init = chromiumos_security_init
+	.init = chromiumos_security_init,
+	.blobs = &chromiumos_blob_sizes,
 };

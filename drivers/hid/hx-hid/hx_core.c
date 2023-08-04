@@ -2424,7 +2424,7 @@ static const struct dev_pm_ops hx_hid_pm = {
 
 #if defined(CONFIG_OF)
 static const struct of_device_id himax_match_table[] = {
-	{.compatible = "hid-over-hx-spi" },
+	{.name = "hid-over-hx-spi", .compatible = "himax,hid-over-hx-spi" },
 	{},
 };
 MODULE_DEVICE_TABLE(of, himax_match_table);
@@ -2459,6 +2459,8 @@ static struct spi_driver himax_hid_over_spi_driver = {
 int himax_spi_drv_init(void)
 {
 	int ret = -ENODEV;
+
+	printk("xzq-2463");
 
 	I("Himax touch panel driver for HID init");
 	D("Himax check double loading");

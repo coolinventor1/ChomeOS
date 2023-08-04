@@ -16,6 +16,23 @@
       "message": "Andrey, if you don\u0027t have time to look into this series, can you recommend someone else as reviewer ?",
       "revId": "f5b819fd8c196b96dcaaf98950e8d4ab30ffe723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed77c9d_c31241f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1152319
+      },
+      "writtenOn": "2023-08-04T16:32:55Z",
+      "side": 1,
+      "message": "Same comment as in https://crrev.com/c/4718986. I can give +2, so we can get closer to upstream, because in practice it should work for us fine, though I believe generally we shall have checks for suspended state in a more common place than hwrng path.",
+      "revId": "f5b819fd8c196b96dcaaf98950e8d4ab30ffe723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

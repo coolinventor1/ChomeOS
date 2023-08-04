@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b51b35_c44ebb7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-08-04T05:50:29Z",
+      "side": 1,
+      "message": "I failed to parse this part. There are two `cam_obj_deinit()` in this line. I guess you meant something else for one of them?",
+      "revId": "e5ac2bb12f0c5b9315765746557037ac9ccfe01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

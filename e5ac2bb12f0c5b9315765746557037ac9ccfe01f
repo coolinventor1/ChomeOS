@@ -16,6 +16,24 @@
       "message": "I failed to parse this part. There are two `cam_obj_deinit()` in this line. I guess you meant something else for one of them?",
       "revId": "e5ac2bb12f0c5b9315765746557037ac9ccfe01f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8b9d5f_aff7a56e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-04T05:54:23Z",
+      "side": 1,
+      "message": "Yes, I meant to say obj_add_user()",
+      "parentUuid": "33b51b35_c44ebb7e",
+      "revId": "e5ac2bb12f0c5b9315765746557037ac9ccfe01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

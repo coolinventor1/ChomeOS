@@ -70,6 +70,24 @@
       "parentUuid": "af834715_a105d201",
       "revId": "cf785cf774dcc50bdf8e6fa908c6fe3f372f4d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ad1f75_e8a6ee17",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-08-04T00:48:43Z",
+      "side": 1,
+      "message": "Summarizing offline discussion. If we change the order to:\n```\nhid_destroy_device(ihid-\u003ehid);\ni2c_hid_core_final_power_down(ihid);\nfree_irq(client-\u003eirq, ihid);\n```\nThat will crash because `i2c_hid_core_final_power_down()` will call `hid_driver_suspend() and that\u0027s not valid to do after `hid_destroy_device()`.\n\nFor now, we think it should be OK to keep this as-is. It\u0027s unlikely that generic devices need to communicate in `remove()` since they\u0027d need to work over USB and USB can\u0027t always communicate in `remove()` (if the cable was yanked). Also, we\u0027re just about to put the device in as low power state as we can (and we turn off its rails), so presumably this will put the device in a good state.\n\nSo leaving this alone.",
+      "parentUuid": "7ab44372_5754400a",
+      "revId": "cf785cf774dcc50bdf8e6fa908c6fe3f372f4d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

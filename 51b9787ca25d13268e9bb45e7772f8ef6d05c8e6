@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "823cface_a0331d96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 120
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520832
+      },
+      "writtenOn": "2023-08-04T02:46:51Z",
+      "side": 1,
+      "message": "Remove CL:4546813\nrebase ToT onto f2058b25f6 CHROMIUM: read_write_test_whitelists: add exit_group",
+      "revId": "51b9787ca25d13268e9bb45e7772f8ef6d05c8e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

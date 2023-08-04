@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac63174f_672194f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-04T15:40:03Z",
+      "side": 1,
+      "message": "Andrey, if you don\u0027t have time to look into this series, can you recommend someone else as reviewer ?",
+      "revId": "f5b819fd8c196b96dcaaf98950e8d4ab30ffe723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

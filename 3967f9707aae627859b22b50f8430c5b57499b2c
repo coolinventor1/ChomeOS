@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36570e50_e97a6d98",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1530042
+      },
+      "writtenOn": "2023-08-05T13:32:29Z",
+      "side": 1,
+      "message": "On more thought, no point in converting URING_ALLOWED_PROCSC and URING_ALLOWED_FILESC context strings to sids every time, we can just convert them once in chromiumos_security_init() and here just compare the sids. That would also simplify CL:4750920.",
+      "revId": "3967f9707aae627859b22b50f8430c5b57499b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

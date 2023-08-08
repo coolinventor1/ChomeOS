@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cef7bc_c1db24b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-08-08T10:48:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f053f2a6_bea551ce",
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcf30961_10b1cb40",
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "I paste the qemu commands to reproduce the but, but looks a little bit mess in commit message.",
       "parentUuid": "fcf30961_10b1cb40",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "9fedae261cb77f1eeffe6111c30cd45e9a6f86a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f358cae7_6d331c6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-08-08T10:48:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac2752ca_5397a8fc",
       "range": {
         "startLine": 14,
         "startChar": 42,

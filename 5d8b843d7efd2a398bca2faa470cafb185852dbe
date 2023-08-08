@@ -34,6 +34,24 @@
       "parentUuid": "950da972_52328b7a",
       "revId": "5d8b843d7efd2a398bca2faa470cafb185852dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36962e15_84c81f7c",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1394748
+      },
+      "writtenOn": "2023-08-08T00:26:35Z",
+      "side": 0,
+      "message": "Ok.",
+      "parentUuid": "46088b21_6e968067",
+      "revId": "5d8b843d7efd2a398bca2faa470cafb185852dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

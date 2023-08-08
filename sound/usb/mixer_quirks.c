@@ -3369,6 +3369,16 @@ void snd_usb_mixer_fu_apply_quirk(struct usb_mixer_interface *mixer,
 		if (strstr(kctl->id.name, "Playback"))
 			cval->min_mute = 1;
 		break;
-	}
+        case USB_ID(0x047f, 0x02e6): /* Poly BT700 */
+        case USB_ID(0x047f, 0x02e9): /* Poly BT700 */
+          if (unitid == 6 && cval->control == UAC_FU_VOLUME) {
+            // A scale table that produces mappings of [1,3,4,6,8,11,14,19,25,33,38,50,57,66,100]
+            static const DECLARE_TLV_DB_MINMAX(scale, -0x3900, 0);
+            kctl->tlv.p = scale;
+            kctl->vd[0].access |= SNDRV_CTL_ELEM_ACCESS_TLV_READ;
+            kctl->vd[0].access &= ~SNDRV_CTL_ELEM_ACCESS_TLV_CALLBACK;
+          }
+          break;
+        }
 }
 

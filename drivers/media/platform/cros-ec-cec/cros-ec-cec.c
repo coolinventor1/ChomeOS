@@ -293,9 +293,15 @@ struct cec_dmi_match {
 
 static const struct cec_dmi_match cec_dmi_match_table[] = {
 	/* Google Fizz */
+<<<<<<< PATCH SET (fa9ff5 WIP: media: cros-ec-cec: Add Boxy to the match table)
+	{ "Google", "Fizz", "0000:00:02.0", "Port B" },
+	/* Google Boxy */
+	{ "Google", "Boxy", "0000:00:02.0", { "Port D" } },
+=======
 	{ "Google", "Fizz", "0000:00:02.0", { "Port B" } },
 	/* Google Dibbi */
 	{ "Google", "Dibbi", "0000:00:02.0", { "Port D", "Port B" } },
+>>>>>>> BASE      (f456a9 WIP: media: cros-ec-cec: Add Dibbi to the match table)
 };
 
 static struct device *cros_ec_cec_find_hdmi_dev(struct device *dev,

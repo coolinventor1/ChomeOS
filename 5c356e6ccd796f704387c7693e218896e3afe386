@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42bd1cdb_88748914",
+        "filename": "drivers/media/platform/qcom/venus/hfi_parser.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-08-09T22:44:34Z",
+      "side": 1,
+      "message": "Is this supposed to be simply `\u003e`? `i` is incremented above and starts as zero, so if `MAX_FMT_ENTRIES` is `1` then this will bail out halfway through this loop.",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 10
+      },
+      "revId": "5c356e6ccd796f704387c7693e218896e3afe386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

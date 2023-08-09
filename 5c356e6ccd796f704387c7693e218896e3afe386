@@ -22,6 +22,30 @@
       },
       "revId": "5c356e6ccd796f704387c7693e218896e3afe386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c539a31_4dfd4b04",
+        "filename": "drivers/media/platform/qcom/venus/hfi_parser.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2023-08-09T23:01:32Z",
+      "side": 1,
+      "message": "I think bailing out halfway through the loop is fine since the loop only updates `pinfo`, and `entries`, which are both local variables.\n\nMaybe they were thinking that breaking here avoids a bit of unnecessary arithmetic?",
+      "parentUuid": "42bd1cdb_88748914",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 10
+      },
+      "revId": "5c356e6ccd796f704387c7693e218896e3afe386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a6236f_f842ec5e",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-09T04:55:28Z",
+      "side": 1,
+      "message": "If `dma_fd` changes then you\u0027ll never find the mapping. `i_ino` comparison should work just fine. No?",
+      "range": {
+        "startLine": 653,
+        "startChar": 0,
+        "endLine": 655,
+        "endChar": 19
+      },
+      "revId": "98485d283e3219ddeca1abe6cb29f0887bb18ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8416072e_8e42b6a2",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1591,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-09T04:55:28Z",
+      "side": 1,
+      "message": "Ditto. If `dma_fd` is unstable then you need to look at `i_ino`. No?",
+      "range": {
+        "startLine": 1591,
+        "startChar": 2,
+        "endLine": 1591,
+        "endChar": 65
+      },
+      "revId": "98485d283e3219ddeca1abe6cb29f0887bb18ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -19,6 +19,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce118eff_3ed91d7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-08-09T09:04:33Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "02ab28ff_c8ae5525",
+      "revId": "7c60ce7bbd9159ddd83eafcdc9aaad2f9fa23d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b09ba3f0_f6b37666",

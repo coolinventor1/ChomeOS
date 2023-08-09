@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a4b2a2e_93951e69",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-09T04:56:46Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like `dma_fd` argument is needed at this point. Unless I\u0027m missing something.",
+      "range": {
+        "startLine": 638,
+        "startChar": 1,
+        "endLine": 638,
+        "endChar": 12
+      },
+      "revId": "98485d283e3219ddeca1abe6cb29f0887bb18ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45a6236f_f842ec5e",
         "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
         "patchSetId": 2

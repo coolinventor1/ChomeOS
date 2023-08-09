@@ -46,6 +46,30 @@
       },
       "revId": "5c356e6ccd796f704387c7693e218896e3afe386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b132e36e_5437028b",
+        "filename": "drivers/media/platform/qcom/venus/hfi_parser.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-08-09T23:07:00Z",
+      "side": 1,
+      "message": "Ah I see. It\u0027s a while loop that should really be a for loop because everything after this line is updating state tracking variables and moving through memory. Gross.",
+      "parentUuid": "4c539a31_4dfd4b04",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 10
+      },
+      "revId": "5c356e6ccd796f704387c7693e218896e3afe386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

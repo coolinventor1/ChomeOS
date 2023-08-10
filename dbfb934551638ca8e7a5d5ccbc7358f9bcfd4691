@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c8b6ae_9689717f",
+        "filename": "include/uapi/linux/isp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1547413
+      },
+      "writtenOn": "2023-08-10T10:04:01Z",
+      "side": 1,
+      "message": "I guess the size change is intentional, right?",
+      "revId": "dbfb934551638ca8e7a5d5ccbc7358f9bcfd4691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

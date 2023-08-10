@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d722320b_54182d3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2023-08-10T18:04:16Z",
+      "side": 1,
+      "message": "Hi QF, please follow the bot\u0027s feedback here. In this case, this CL requires your signed-off-by tag. And it also appears that the contents of the patch have changed. If this is expected, I believe you should replace the UPSTREAM: tag with BACKPORT: in the commit heading. Once everything is correct, Sean Paul will give a Code Review +1. Please do the same with the next CL in this chain. We can not submit the CL until Sean Paul approves. Let me know if you have questions.",
+      "revId": "d41aa0a9fbfdef8cb152559b0152e50e0118f54b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

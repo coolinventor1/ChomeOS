@@ -321,7 +321,7 @@ noinstr irqentry_state_t irqentry_enter(struct pt_regs *regs)
 #ifdef CONFIG_KVM_VCPU_BOOST_GUEST
 	instrumentation_begin();
 	if (sched_kvm_vcpu_sched_enabled())
-		sched_kvm_boost_vcpu();
+		sched_kvm_boost_vcpu_lazy();
 	instrumentation_end();
 #endif
 
@@ -482,7 +482,7 @@ irqentry_state_t noinstr irqentry_nmi_enter(struct pt_regs *regs)
 
 #ifdef CONFIG_KVM_VCPU_BOOST_GUEST
 	if (sched_kvm_vcpu_sched_enabled())
-		sched_kvm_boost_vcpu();
+		sched_kvm_boost_vcpu_lazy();
 #endif
 	instrumentation_end();
 

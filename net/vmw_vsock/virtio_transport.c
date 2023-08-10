@@ -105,6 +105,8 @@ virtio_transport_send_pkt_work(struct work_struct *work)
 		struct scatterlist hdr, buf, *sgs[2];
 		int ret, in_sg = 0, out_sg = 0;
 		bool reply;
+		struct vm_struct *area = NULL;
+		struct sg_table sgt;
 
 		spin_lock_bh(&vsock->send_pkt_list_lock);
 		if (list_empty(&vsock->send_pkt_list)) {
@@ -124,11 +126,28 @@ virtio_transport_send_pkt_work(struct work_struct *work)
 		sg_init_one(&hdr, &pkt->hdr, sizeof(pkt->hdr));
 		sgs[out_sg++] = &hdr;
 		if (pkt->buf) {
-			sg_init_one(&buf, pkt->buf, pkt->len);
-			sgs[out_sg++] = &buf;
+			if (is_vmalloc_addr(pkt->buf)) {
+				area = find_vm_area(pkt->buf);
+				ret = sg_alloc_table_from_pages(&sgt,
+								area->pages, area->nr_pages, 0,
+								pkt->len, GFP_KERNEL);
+				if (ret) {
+					spin_lock_bh(&vsock->send_pkt_list_lock);
+					list_add(&pkt->list,
+						 &vsock->send_pkt_list);
+					spin_unlock_bh(&vsock->send_pkt_list_lock);
+					break;
+				}
+				sgs[out_sg++] = sgt.sgl;
+			} else {
+				sg_init_one(&buf, pkt->buf, pkt->len);
+				sgs[out_sg++] = &buf;
+			}
 		}
 
 		ret = virtqueue_add_sgs(vq, sgs, out_sg, in_sg, pkt, GFP_KERNEL);
+		if (pkt->buf && is_vmalloc_addr(pkt->buf))
+			sg_free_table(&sgt);
 		/* Usually this means that there is no more space available in
 		 * the vq
 		 */

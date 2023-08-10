@@ -230,6 +230,11 @@ ktime_t alarm_expires_remaining(const struct alarm *alarm)
 EXPORT_SYMBOL_GPL(alarm_expires_remaining);
 
 #ifdef CONFIG_RTC_CLASS
+
+#define SEC_PER_DAY	(24 * 60 * 60)
+#define MSEC_PER_DAY	(SEC_PER_DAY * MSEC_PER_SEC)
+#define MSEC_PER_WEEK	(MSEC_PER_DAY * 7)
+
 /**
  * alarmtimer_suspend - Suspend time callback
  * @dev: unused
@@ -290,11 +295,26 @@ static int alarmtimer_suspend(struct device *dev)
 	/* Setup an rtc timer to fire that far in the future */
 	rtc_timer_cancel(rtc, &rtctimer);
 	rtc_read_time(rtc, &tm);
-	now = rtc_tm_to_ktime(tm);
-	now = ktime_add(now, min);
 
 	/* Set alarm, if in the past reject suspend briefly to handle */
-	ret = rtc_timer_start(rtc, &rtctimer, now, 0);
+
+	do {
+		now = rtc_tm_to_ktime(tm);
+		now = ktime_add(now, min);
+		ret = rtc_timer_start(rtc, &rtctimer, now, 0);
+		if (!ret || (ret != -EINVAL && ret != -ERANGE) ||
+		    ktime_to_ms(min) < MSEC_PER_DAY)
+			break;
+		/*
+		 * Keep trying with smaller timeouts if the rtc can not handle
+		 * the requested timeout.
+		 */
+		if (ktime_to_ms(min) >= MSEC_PER_WEEK)
+			min = ms_to_ktime(MSEC_PER_WEEK - MSEC_PER_SEC);
+		else
+			min = ms_to_ktime(MSEC_PER_DAY - MSEC_PER_SEC);
+	} while (true);
+
 	if (ret < 0)
 		pm_wakeup_event(dev, MSEC_PER_SEC);
 	return ret;

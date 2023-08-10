@@ -807,6 +807,21 @@ struct kvm_vcpu_arch {
 		 */
 		bool enforce;
 	} pv_cpuid;
+
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST
+	/*
+	 * MSR to setup a shared memory for scheduling related data
+	 * sharing between host and guest vcpus.
+	 * As of now, its only a 64bit value to communicate
+	 * whether cpu is boosted or not.
+	 */
+	struct {
+		bool enabled;
+		bool boosted;
+		u64 msr_val;
+		struct gfn_to_hva_cache data;
+	} vcpu_sched;
+#endif
 };
 
 struct kvm_lpage_info {
@@ -1739,6 +1754,23 @@ static inline void kvm_arch_vcpu_unblocking(struct kvm_vcpu *vcpu)
 }
 
 static inline void kvm_arch_vcpu_block_finish(struct kvm_vcpu *vcpu) {}
+
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST
+static inline bool kvm_arch_vcpu_sched_enabled(struct kvm_vcpu_arch *arch)
+{
+	return arch->vcpu_sched.enabled;
+}
+
+static inline void kvm_arch_vcpu_set_boosted(struct kvm_vcpu_arch *arch, bool boosted)
+{
+	arch->vcpu_sched.boosted = boosted;
+}
+
+static inline bool kvm_arch_vcpu_boosted(struct kvm_vcpu_arch *arch)
+{
+	return arch->vcpu_sched.boosted;
+}
+#endif
 
 static inline int kvm_cpu_get_apicid(int mps_cpu)
 {

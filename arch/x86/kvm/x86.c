@@ -9090,6 +9090,32 @@ void kvm_vcpu_update_apicv(struct kvm_vcpu *vcpu)
 }
 EXPORT_SYMBOL_GPL(kvm_vcpu_update_apicv);
 
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST
+static bool kvm_vcpu_needs_boost(struct kvm_vcpu *vcpu)
+{
+	u64 boost_req;
+
+	if (!kvm_arch_vcpu_sched_enabled(&vcpu->arch) || kvm_arch_vcpu_boosted(&vcpu->arch))
+		return false;
+
+	kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.vcpu_sched.data,
+		&boost_req, offsetof(struct vcpu_sched_data, boost_request), sizeof(u64));
+	return (boost_req == VCPU_REQ_BOOST);
+}
+
+static bool kvm_vcpu_needs_unboost(struct kvm_vcpu *vcpu)
+{
+	u64 boost_req;
+
+	if (!kvm_arch_vcpu_sched_enabled(&vcpu->arch) || !kvm_arch_vcpu_boosted(&vcpu->arch))
+		return false;
+
+	kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.vcpu_sched.data,
+		&boost_req, offsetof(struct vcpu_sched_data, boost_request), sizeof(u64));
+	return (boost_req == VCPU_REQ_UNBOOST);
+}
+#endif
+
 /*
  * NOTE: Do not hold any lock prior to calling this.
  *
@@ -9586,6 +9612,12 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 	}
 
 	local_irq_enable();
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST
+	if (kvm_vcpu_needs_boost(vcpu))
+		kvm_vcpu_set_sched(vcpu, true);
+	else if (kvm_vcpu_needs_unboost(vcpu))
+		kvm_vcpu_set_sched(vcpu, false);
+#endif
 	preempt_enable();
 
 	vcpu->srcu_idx = srcu_read_lock(&vcpu->kvm->srcu);

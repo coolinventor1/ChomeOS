@@ -168,10 +168,20 @@ typedef enum {
 } kvm_vcpu_boost_state;
 
 /*
+ * Boost Request from guest to host for lazy boosting.
+ */
+typedef enum {
+	VCPU_REQ_NONE = 0,
+	VCPU_REQ_UNBOOST,
+	VCPU_REQ_BOOST,
+} kvm_vcpu_boost_request;
+
+/*
  * Structure passed in via MSR_KVM_SCHED_REGION
  */
 struct vcpu_sched_data {
 	__u64 boost_status;
+	__u64 boost_request;
 };
 
 #endif /* _UAPI_ASM_X86_KVM_PARA_H */

@@ -109,6 +109,12 @@ struct clone {
 	struct bio_list deferred_flush_bios;
 	struct bio_list deferred_flush_completions;
 
+	/*
+	 * If discard_src_rw is enabled, issue deferred discard bios after the
+	 * metadata has been committed to disk.
+	 */
+	struct bio_list deferred_src_discard_bios;
+
 	/* Maximum number of regions being copied during background hydration. */
 	unsigned int hydration_threshold;
 
@@ -143,6 +149,7 @@ struct clone {
 #define DM_CLONE_DISCARD_PASSDOWN 0
 #define DM_CLONE_HYDRATION_ENABLED 1
 #define DM_CLONE_HYDRATION_SUSPENDED 2
+#define DM_CLONE_DISCARD_SOURCE_ON_HYDRATION 3
 
 /*---------------------------------------------------------------------------*/
 
@@ -720,6 +727,24 @@ static int hydration_update_metadata(struct dm_clone_region_hydration *hd)
 	return r;
 }
 
+
+/*
+ * Construct a discard bio to the clone device for the source region to send on
+ * metadata completion.
+ */
+static void hydration_discard_source_region(struct dm_clone_region_hydration *hd)
+{
+	struct bio *bio = NULL;
+	bio = blk_next_bio(bio, hd->clone->source_dev->bdev, 0, REQ_OP_DISCARD,
+				GFP_KERNEL);
+	bio->bi_iter.bi_sector = region_to_sector(hd->clone, hd->region_nr);
+	bio->bi_iter.bi_size = hd->clone->region_size;
+
+	spin_lock_irq(&hd->clone->lock);
+	bio_list_add(&hd->clone->deferred_src_discard_bios, bio);
+	spin_unlock_irq(&hd->clone->lock);
+}
+
 /*
  * Complete a region's hydration:
  *
@@ -743,6 +768,8 @@ static void hydration_complete(struct dm_clone_region_hydration *hd)
 			complete_overwrite_bio(clone, hd->overwrite_bio);
 
 		issue_deferred_bios(clone, &hd->deferred_bios);
+		if (test_bit(DM_CLONE_DISCARD_SOURCE_ON_HYDRATION, &clone->flags))
+			hydration_discard_source_region(hd);
 	} else {
 		status = r ? BLK_STS_IOERR : hd->status;
 
@@ -1129,6 +1156,7 @@ static bool need_commit_due_to_time(struct clone *clone)
 static int commit_metadata(struct clone *clone, bool *dest_dev_flushed)
 {
 	int r = 0;
+	struct bio_list bios = BIO_EMPTY_LIST;
 
 	if (dest_dev_flushed)
 		*dest_dev_flushed = false;
@@ -1143,16 +1171,23 @@ static int commit_metadata(struct clone *clone, bool *dest_dev_flushed)
 		goto out;
 	}
 
+	if (test_bit(DM_CLONE_DISCARD_SOURCE_ON_HYDRATION, &clone->flags)) {
+		spin_lock_irq(&clone->lock);
+		bio_list_merge(&bios, &clone->deferred_src_discard_bios);
+		bio_list_init(&clone->deferred_src_discard_bios);
+		spin_unlock_irq(&clone->lock);
+	}
+
 	r = dm_clone_metadata_pre_commit(clone->cmd);
 	if (unlikely(r)) {
 		__metadata_operation_failed(clone, "dm_clone_metadata_pre_commit", r);
-		goto out;
+		goto out_discard;
 	}
 
 	r = blkdev_issue_flush(clone->dest_dev->bdev);
 	if (unlikely(r)) {
 		__metadata_operation_failed(clone, "flush destination device", r);
-		goto out;
+		goto out_discard;
 	}
 
 	if (dest_dev_flushed)
@@ -1161,11 +1196,20 @@ static int commit_metadata(struct clone *clone, bool *dest_dev_flushed)
 	r = dm_clone_metadata_commit(clone->cmd);
 	if (unlikely(r)) {
 		__metadata_operation_failed(clone, "dm_clone_metadata_commit", r);
-		goto out;
+		goto out_discard;
 	}
 
 	if (dm_clone_is_hydration_done(clone->cmd))
 		dm_table_event(clone->ti->table);
+
+	submit_bios(&bios);
+	goto out;
+
+out_discard:
+	spin_lock_irq(&clone->lock);
+	bio_list_merge(&clone->deferred_src_discard_bios, &bios);
+	spin_unlock_irq(&clone->lock);
+
 out:
 	mutex_unlock(&clone->commit_lock);
 
@@ -1391,6 +1435,7 @@ static void emit_flags(struct clone *clone, char *result, unsigned int maxlen,
 
 	count = !test_bit(DM_CLONE_HYDRATION_ENABLED, &clone->flags);
 	count += !test_bit(DM_CLONE_DISCARD_PASSDOWN, &clone->flags);
+	count += test_bit(DM_CLONE_DISCARD_SOURCE_ON_HYDRATION, &clone->flags);
 
 	DMEMIT("%u ", count);
 
@@ -1399,6 +1444,9 @@ static void emit_flags(struct clone *clone, char *result, unsigned int maxlen,
 
 	if (!test_bit(DM_CLONE_DISCARD_PASSDOWN, &clone->flags))
 		DMEMIT("no_discard_passdown ");
+
+	if (test_bit(DM_CLONE_DISCARD_SOURCE_ON_HYDRATION, &clone->flags))
+		DMEMIT("discard_source_on_hydration ");
 
 	*sz_ptr = sz;
 }
@@ -1567,6 +1615,8 @@ static int parse_feature_args(struct dm_arg_set *as, struct clone *clone)
 			__clear_bit(DM_CLONE_HYDRATION_ENABLED, &clone->flags);
 		} else if (!strcasecmp(arg_name, "no_discard_passdown")) {
 			__clear_bit(DM_CLONE_DISCARD_PASSDOWN, &clone->flags);
+		} else if (strcasecmp(arg_name, "discard_sourc_on_hydration")) {
+			__set_bit(DM_CLONE_DISCARD_SOURCE_ON_HYDRATION, &clone->flags);
 		} else {
 			ti->error = "Invalid feature argument";
 			return -EINVAL;
@@ -1725,7 +1775,7 @@ static int parse_source_dev(struct clone *clone, struct dm_arg_set *as, char **e
 	int r;
 	sector_t source_dev_size;
 
-	r = dm_get_device(clone->ti, dm_shift_arg(as), FMODE_READ,
+	r = dm_get_device(clone->ti, dm_shift_arg(as), FMODE_READ | FMODE_WRITE,
 			  &clone->source_dev);
 	if (r) {
 		*error = "Error opening source device";
@@ -1798,6 +1848,7 @@ static int clone_ctr(struct dm_target *ti, unsigned int argc, char **argv)
 	__set_bit(DM_CLONE_HYDRATION_ENABLED, &clone->flags);
 	__set_bit(DM_CLONE_HYDRATION_SUSPENDED, &clone->flags);
 	__set_bit(DM_CLONE_DISCARD_PASSDOWN, &clone->flags);
+	__clear_bit(DM_CLONE_DISCARD_SOURCE_ON_HYDRATION, &clone->flags);
 
 	r = parse_metadata_dev(clone, &as, &ti->error);
 	if (r)
@@ -1878,6 +1929,7 @@ static int clone_ctr(struct dm_target *ti, unsigned int argc, char **argv)
 	bio_list_init(&clone->deferred_discard_bios);
 	bio_list_init(&clone->deferred_flush_bios);
 	bio_list_init(&clone->deferred_flush_completions);
+	bio_list_init(&clone->deferred_src_discard_bios);
 	clone->hydration_offset = 0;
 	atomic_set(&clone->hydrations_in_flight, 0);
 

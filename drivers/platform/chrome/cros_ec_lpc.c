@@ -534,25 +534,37 @@ static const struct dmi_system_id cros_ec_lpc_dmi_table[] __initconst = {
 MODULE_DEVICE_TABLE(dmi, cros_ec_lpc_dmi_table);
 
 #ifdef CONFIG_PM_SLEEP
-static int cros_ec_lpc_prepare(struct device *dev)
+static int cros_ec_lpc_suspend(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
 
 	return cros_ec_suspend(ec_dev);
 }
 
+<<<<<<< PATCH SET (50fb4e Revert "FROMGIT: platform/chrome: cros_ec_lpc: Move host com)
+static int cros_ec_lpc_resume(struct device *dev)
+{
+	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
+
+	return cros_ec_resume(ec_dev);
+=======
 static void cros_ec_lpc_complete(struct device *dev)
 {
 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
 	cros_ec_resume(ec_dev);
+>>>>>>> BASE      (7527e0 Revert "FROMLIST: platform/chrome: cros_ec_lpc: Separate hos)
 }
 #endif
 
 static const struct dev_pm_ops cros_ec_lpc_pm_ops = {
+<<<<<<< PATCH SET (50fb4e Revert "FROMGIT: platform/chrome: cros_ec_lpc: Move host com)
+	SET_LATE_SYSTEM_SLEEP_PM_OPS(cros_ec_lpc_suspend, cros_ec_lpc_resume)
+=======
 #ifdef CONFIG_PM_SLEEP
 	.prepare = cros_ec_lpc_prepare,
 	.complete = cros_ec_lpc_complete
 #endif
+>>>>>>> BASE      (7527e0 Revert "FROMLIST: platform/chrome: cros_ec_lpc: Separate hos)
 };
 
 static struct platform_driver cros_ec_lpc_driver = {

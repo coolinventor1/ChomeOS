@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d101b06_28854c94",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1530042
+      },
+      "writtenOn": "2023-08-11T15:48:02Z",
+      "side": 1,
+      "message": "Crosvm folks are actually considering using sqpoll (for even better performance), so we may zap this restriction.",
+      "revId": "ae0eb4a48871cce4f397759562e7f54ed2c75492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

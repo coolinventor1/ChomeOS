@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0323429_978455ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-08-11T08:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cce6d3bc_2cf5cc29",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 70
+      },
+      "revId": "da1dd90657865d3e5d133a6232f20a407c4e0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f400bad7_91f610e1",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-11T06:57:32Z",
       "side": 1,
       "message": "change this to CL:4736999, as this commit hash will change. Also, you\u0027re fixing \"drm/panel: ili9882t: Break out as separate driver\", right?",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "da1dd90657865d3e5d133a6232f20a407c4e0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4fe0fa_5a13f101",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-08-11T08:13:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f400bad7_91f610e1",
       "range": {
         "startLine": 9,
         "startChar": 20,

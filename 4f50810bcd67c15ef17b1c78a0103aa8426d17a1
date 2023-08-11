@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0602f2b_55c6de41",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1532958
+      },
+      "writtenOn": "2023-08-11T23:51:51Z",
+      "side": 1,
+      "message": "Why this patch can\u0027t be send to upstream first?",
+      "revId": "4f50810bcd67c15ef17b1c78a0103aa8426d17a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -33,6 +33,24 @@
       "message": "\\+ lukasz\n\nI don\u0027t think we normally land things directly in the continuous-rebase kernel branch. I could be wrong though",
       "revId": "dbe9aeeef050f3667bef9c3926fba223c58b7c4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dfa18f0_c2881587",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498599
+      },
+      "writtenOn": "2023-08-11T08:33:45Z",
+      "side": 1,
+      "message": "I see that the change is to be landed on chromeos-6.1 branch (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4756796). After landing \nduring next kernel continuous rebase (kcr) the change will be automatically included in the kcr so there is no need to land it on chromeos-kernelupstream-6.4 branch. But even if the change was landed on chromeos-kernelupstream-6.4 branch then nobody would pick it up later ;). That said please don\u0027t land any patches on kcr branches directly but instead on latest chromeos branch (chromeos-6.1) because this is the branch that is being rebased during kcr.",
+      "parentUuid": "c1ae59eb_93fca44d",
+      "revId": "dbe9aeeef050f3667bef9c3926fba223c58b7c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

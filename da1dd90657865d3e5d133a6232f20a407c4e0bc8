@@ -45,6 +45,23 @@
       },
       "revId": "da1dd90657865d3e5d133a6232f20a407c4e0bc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b81518_c0fb8aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-11T07:03:27Z",
+      "side": 1,
+      "message": "for fixup, please also provide link https://patchwork.kernel.org/project/dri-devel/patch/20230703-fix-boe-tv101wum-nl6-v3-3-bd6e9432c755@linaro.org/#25451035 to the discussion, thanks",
+      "revId": "da1dd90657865d3e5d133a6232f20a407c4e0bc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

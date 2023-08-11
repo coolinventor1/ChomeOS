@@ -8,4 +8,5 @@
 / {
 	model = "Google Geralt board";
 	compatible = "google,geralt", "mediatek,mt8188";
+
 };

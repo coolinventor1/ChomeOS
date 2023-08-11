@@ -34,6 +34,24 @@
       "parentUuid": "36570e50_e97a6d98",
       "revId": "3967f9707aae627859b22b50f8430c5b57499b2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f81a0a4_db52c05e",
+        "filename": "security/chromiumos/lsm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1530042
+      },
+      "writtenOn": "2023-08-11T09:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "890d72f6_9a0254eb",
+      "revId": "3967f9707aae627859b22b50f8430c5b57499b2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

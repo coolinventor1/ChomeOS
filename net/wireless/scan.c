@@ -1867,6 +1867,7 @@ int cfg80211_get_ies_channel_number(const u8 *ie, size_t ielen,
 	if (band == NL80211_BAND_6GHZ) {
 		const struct element *elem;
 		struct ieee80211_he_operation *he_oper;
+		pr_info("6GHz band");
 
 		elem = cfg80211_find_ext_elem(WLAN_EID_EXT_HE_OPERATION, ie,
 					      ielen);
@@ -1874,15 +1875,19 @@ int cfg80211_get_ies_channel_number(const u8 *ie, size_t ielen,
 		    elem->datalen >= ieee80211_he_oper_size(&elem->data[1])) {
 			const struct ieee80211_he_6ghz_oper *he_6ghz_oper;
 
+			pr_info("he_oper is correct size");
 			he_oper = (void *)&elem->data[1];
 
 			he_6ghz_oper = ieee80211_he_6ghz_oper(he_oper);
 			if (!he_6ghz_oper)
 				return channel_number;
 
+			pr_info("he_6ghz_oper translated");
 			if (ftype != CFG80211_BSS_FTYPE_BEACON ||
-			    he_6ghz_oper->control & IEEE80211_HE_6GHZ_OPER_CTRL_DUP_BEACON)
+			    he_6ghz_oper->control & IEEE80211_HE_6GHZ_OPER_CTRL_DUP_BEACON) {
 				channel_number = he_6ghz_oper->primary;
+				pr_info("Channel number: %d\n", channel_number);
+			}
 		}
 	} else if (band == NL80211_BAND_S1GHZ) {
 		tmp = cfg80211_find_ie(WLAN_EID_S1G_OPERATION, ie, ielen);

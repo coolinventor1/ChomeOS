@@ -435,6 +435,7 @@ static int spi_nor_parse_bfpt(struct spi_nor *nor,
 	struct spi_nor_flash_parameter *params = nor->params;
 	struct spi_nor_erase_map *map = &params->erase_map;
 	struct spi_nor_erase_type *erase_type = map->erase_type;
+	struct device_node *np = spi_nor_get_flash_node(nor);
 	struct sfdp_bfpt bfpt;
 	size_t len;
 	int i, cmd, err;
@@ -605,6 +606,9 @@ static int spi_nor_parse_bfpt(struct spi_nor *nor,
 		dev_dbg(nor->dev, "BFPT QER reserved value used\n");
 		break;
 	}
+
+	if (of_property_read_bool(np, "disable-quad-mode"))
+		params->quad_enable = NULL;
 
 	/* Soft Reset support. */
 	if (bfpt.dwords[BFPT_DWORD(16)] & BFPT_DWORD16_SWRST_EN_RST)

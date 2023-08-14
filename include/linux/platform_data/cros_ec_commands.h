@@ -4498,6 +4498,7 @@ struct ec_params_cec_write_v1 {
 	uint8_t msg[MAX_CEC_MSG_LEN];
 } __ec_align1;
 
+<<<<<<< HEAD   (ee7d5c CHROMIUM: mediatek: mt8183: mfgcfg: Do runtime PM get in the)
 /* CEC message read from a CEC bus reported back to the AP */
 #define EC_CMD_CEC_READ_MSG 0x00B9
 
@@ -4519,6 +4520,8 @@ struct ec_response_cec_read {
 	uint8_t msg[MAX_CEC_MSG_LEN];
 } __ec_align1;
 
+=======
+>>>>>>> CHANGE (e7db3c FROMLIST: media: cros-ec-cec: Support multiple ports in writ)
 /* Set various CEC parameters */
 #define EC_CMD_CEC_SET 0x00BA
 

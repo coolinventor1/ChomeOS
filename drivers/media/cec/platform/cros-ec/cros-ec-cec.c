@@ -365,6 +365,7 @@ static struct device *cros_ec_cec_find_hdmi_dev(struct device *dev,
 
 #endif
 
+<<<<<<< HEAD   (ee7d5c CHROMIUM: mediatek: mt8183: mfgcfg: Do runtime PM get in the)
 static int cros_ec_cec_get_num_ports(struct cros_ec_cec *cros_ec_cec)
 {
 	struct ec_response_cec_port_count response;
@@ -397,6 +398,8 @@ static int cros_ec_cec_get_num_ports(struct cros_ec_cec *cros_ec_cec)
 	return 0;
 }
 
+=======
+>>>>>>> CHANGE (e7db3c FROMLIST: media: cros-ec-cec: Support multiple ports in writ)
 static int cros_ec_cec_get_write_cmd_version(struct cros_ec_cec *cros_ec_cec)
 {
 	struct cros_ec_device *cros_ec = cros_ec_cec->cros_ec;
@@ -503,6 +506,10 @@ static int cros_ec_cec_probe(struct platform_device *pdev)
 	device_init_wakeup(&pdev->dev, 1);
 
 	ret = cros_ec_cec_get_num_ports(cros_ec_cec);
+	if (ret)
+		return ret;
+
+	ret = cros_ec_cec_get_write_cmd_version(cros_ec_cec);
 	if (ret)
 		return ret;
 

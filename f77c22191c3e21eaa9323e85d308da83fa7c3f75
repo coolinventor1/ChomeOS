@@ -16,6 +16,24 @@
       "message": "Are you going to populate always the `v4l2_size`, or only for compound controls?\n\nIf only for compound, I would call this:\n\n\n`compound_size`  and `uvc_size`",
       "revId": "f77c22191c3e21eaa9323e85d308da83fa7c3f75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edba0ae3_27f56041",
+        "filename": "drivers/media/usb/uvc/uvcvideo.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1548197
+      },
+      "writtenOn": "2023-08-14T06:41:31Z",
+      "side": 1,
+      "message": "Can we keep it as it is for now and wait for Laurent\u0027s review? I remember the v4l2_size name came from his review in an earlier version...",
+      "parentUuid": "93d7fdb1_76460880",
+      "revId": "f77c22191c3e21eaa9323e85d308da83fa7c3f75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

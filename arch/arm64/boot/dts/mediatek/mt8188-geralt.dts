@@ -7,6 +7,7 @@
 #include "mt8188.dtsi"
 #include "mt6359.dtsi"
 #include "mt8188_geralt_camera_v4l2.dtsi"
+//#include "mt8188_geralt_camera_v4l2_gc05a.dtsi"
 
 / {
 	model = "Google Geralt board";

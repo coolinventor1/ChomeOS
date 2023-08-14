@@ -16,6 +16,24 @@
       "message": "Aashish,\n\nThe FIXUP makes less sense to me.  It declares and defines the function immediately.  Do you have some more context?",
       "revId": "a5433cbfd563ae4d8c6f9f5fb387495e47f177e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b079e1a8_b7d5527a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-14T14:11:51Z",
+      "side": 1,
+      "message": "Code was introduced by Android, and is messed up there. We could check if they fixed it by now and pull the updated patch(es) from there. Otherwise Aashish\u0027s hack is easier than declaring the function in an include file.",
+      "parentUuid": "a8448004_4c7c1ae9",
+      "revId": "a5433cbfd563ae4d8c6f9f5fb387495e47f177e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -118,11 +118,19 @@ static void handle_cec_event(struct cros_ec_cec *cros_ec_cec)
 {
 	struct cros_ec_device *cros_ec = cros_ec_cec->cros_ec;
 	uint32_t cec_events = cros_ec->event_data.data.cec_events;
+<<<<<<< HEAD   (ee7d5c CHROMIUM: mediatek: mt8183: mfgcfg: Do runtime PM get in the)
 	uint32_t port_num = EC_MKBP_EVENT_CEC_GET_PORT(cec_events);
 	uint32_t events = EC_MKBP_EVENT_CEC_GET_EVENTS(cec_events);
 	struct cros_ec_cec_port *port;
 
 	if (port_num >= cros_ec_cec->num_ports) {
+=======
+	int port_num = EC_MKBP_EVENT_CEC_GET_PORT(cec_events);
+	uint32_t events = EC_MKBP_EVENT_CEC_GET_EVENTS(cec_events);
+	struct cros_ec_cec_port *port;
+
+	if (port_num < 0 || port_num >= cros_ec_cec->num_ports) {
+>>>>>>> CHANGE (41e001 FROMLIST: media: cros-ec-cec: Support multiple ports in MKBP)
 		dev_err(cros_ec->dev,
 			"received CEC event for invalid port %d\n", port_num);
 		return;

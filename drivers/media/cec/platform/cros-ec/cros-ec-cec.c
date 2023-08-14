@@ -21,6 +21,27 @@
 
 #define DRV_NAME	"cros-ec-cec"
 
+/* Only one port is supported for now */
+#define CEC_NUM_PORTS	1
+#define CEC_PORT	0
+
+/**
+ * struct cros_ec_cec_port - Driver data for a single EC CEC port
+ *
+ * @port_num: port number
+ * @adap: CEC adapter
+ * @notify: CEC notifier pointer
+ * @rx_msg: storage for a received message
+ * @cros_ec_cec: pointer to the parent struct
+ */
+struct cros_ec_cec_port {
+	int port_num;
+	struct cec_adapter *adap;
+	struct cec_notifier *notify;
+	struct cec_msg rx_msg;
+	struct cros_ec_cec *cros_ec_cec;
+};
+
 /**
  * struct cros_ec_cec_port - Driver data for a single EC CEC port
  *
@@ -43,14 +64,20 @@ struct cros_ec_cec_port {
  *
  * @cros_ec: Pointer to EC device
  * @notifier: Notifier info for responding to EC events
+<<<<<<< HEAD   (ee7d5c CHROMIUM: mediatek: mt8183: mfgcfg: Do runtime PM get in the)
  * @write_cmd_version: Highest supported version of EC_CMD_CEC_WRITE_MSG.
+=======
+>>>>>>> CHANGE (0b361a FROMLIST: media: cros-ec-cec: Manage an array of ports)
  * @num_ports: Number of CEC ports
  * @ports: Array of ports
  */
 struct cros_ec_cec {
 	struct cros_ec_device *cros_ec;
 	struct notifier_block notifier;
+<<<<<<< HEAD   (ee7d5c CHROMIUM: mediatek: mt8183: mfgcfg: Do runtime PM get in the)
 	int write_cmd_version;
+=======
+>>>>>>> CHANGE (0b361a FROMLIST: media: cros-ec-cec: Manage an array of ports)
 	int num_ports;
 	struct cros_ec_cec_port *ports[EC_CEC_MAX_PORTS];
 };
@@ -72,6 +99,7 @@ static void handle_cec_message(struct cros_ec_cec *cros_ec_cec)
 	struct cros_ec_device *cros_ec = cros_ec_cec->cros_ec;
 	uint8_t *cec_message = cros_ec->event_data.data.cec_message;
 	unsigned int len = cros_ec->event_size;
+<<<<<<< HEAD   (ee7d5c CHROMIUM: mediatek: mt8183: mfgcfg: Do runtime PM get in the)
 	struct cros_ec_cec_port *port;
 	/*
 	 * There are two ways of receiving CEC messages:
@@ -90,10 +118,21 @@ static void handle_cec_message(struct cros_ec_cec *cros_ec_cec)
 		return;
 	}
 	port = cros_ec_cec->ports[0];
+=======
+	struct cros_ec_cec_port *port = cros_ec_cec->ports[CEC_PORT];
+>>>>>>> CHANGE (0b361a FROMLIST: media: cros-ec-cec: Manage an array of ports)
 
+<<<<<<< HEAD   (ee7d5c CHROMIUM: mediatek: mt8183: mfgcfg: Do runtime PM get in the)
 	cros_ec_cec_received_message(port, cec_message, len);
 }
+=======
+	if (len > CEC_MAX_MSG_SIZE)
+		len = CEC_MAX_MSG_SIZE;
+	port->rx_msg.len = len;
+	memcpy(port->rx_msg.msg, cec_message, len);
+>>>>>>> CHANGE (0b361a FROMLIST: media: cros-ec-cec: Manage an array of ports)
 
+<<<<<<< HEAD   (ee7d5c CHROMIUM: mediatek: mt8183: mfgcfg: Do runtime PM get in the)
 static void cros_ec_cec_read_message(struct cros_ec_cec_port *port)
 {
 	struct cros_ec_device *cros_ec = port->cros_ec_cec->cros_ec;
@@ -112,11 +151,15 @@ static void cros_ec_cec_read_message(struct cros_ec_cec_port *port)
 	}
 
 	cros_ec_cec_received_message(port, response.msg, response.msg_len);
+=======
+	cec_received_msg(port->adap, &port->rx_msg);
+>>>>>>> CHANGE (0b361a FROMLIST: media: cros-ec-cec: Manage an array of ports)
 }
 
 static void handle_cec_event(struct cros_ec_cec *cros_ec_cec)
 {
 	struct cros_ec_device *cros_ec = cros_ec_cec->cros_ec;
+<<<<<<< HEAD   (ee7d5c CHROMIUM: mediatek: mt8183: mfgcfg: Do runtime PM get in the)
 	uint32_t cec_events = cros_ec->event_data.data.cec_events;
 	uint32_t port_num = EC_MKBP_EVENT_CEC_GET_PORT(cec_events);
 	uint32_t events = EC_MKBP_EVENT_CEC_GET_EVENTS(cec_events);
@@ -128,6 +171,10 @@ static void handle_cec_event(struct cros_ec_cec *cros_ec_cec)
 		return;
 	}
 	port = cros_ec_cec->ports[port_num];
+=======
+	uint32_t events = cros_ec->event_data.data.cec_events;
+	struct cros_ec_cec_port *port = cros_ec_cec->ports[CEC_PORT];
+>>>>>>> CHANGE (0b361a FROMLIST: media: cros-ec-cec: Manage an array of ports)
 
 	if (events & EC_MKBP_CEC_SEND_OK)
 		cec_transmit_attempt_done(port->adap, CEC_TX_STATUS_OK);
@@ -365,6 +412,7 @@ static struct device *cros_ec_cec_find_hdmi_dev(struct device *dev,
 
 #endif
 
+<<<<<<< HEAD   (ee7d5c CHROMIUM: mediatek: mt8183: mfgcfg: Do runtime PM get in the)
 static int cros_ec_cec_get_num_ports(struct cros_ec_cec *cros_ec_cec)
 {
 	struct ec_response_cec_port_count response;
@@ -457,6 +505,30 @@ static int cros_ec_cec_init_port(struct device *dev,
 	}
 
 	port->notify = cec_notifier_cec_adap_register(hdmi_dev, conns[port_num],
+=======
+static int cros_ec_cec_init_port(struct device *dev,
+				 struct cros_ec_cec *cros_ec_cec,
+				 int port_num, struct device *hdmi_dev,
+				 const char *conn)
+{
+	struct cros_ec_cec_port *port;
+	int ret;
+
+	port = devm_kzalloc(dev, sizeof(*port), GFP_KERNEL);
+	if (!port)
+		return -ENOMEM;
+
+	port->cros_ec_cec = cros_ec_cec;
+	port->port_num = port_num;
+
+	port->adap = cec_allocate_adapter(&cros_ec_cec_ops, port, DRV_NAME,
+					  CEC_CAP_DEFAULTS |
+					  CEC_CAP_CONNECTOR_INFO, 1);
+	if (IS_ERR(port->adap))
+		return PTR_ERR(port->adap);
+
+	port->notify = cec_notifier_cec_adap_register(hdmi_dev, conn,
+>>>>>>> CHANGE (0b361a FROMLIST: media: cros-ec-cec: Manage an array of ports)
 						      port->adap);
 	if (!port->notify) {
 		ret = -ENOMEM;
@@ -502,10 +574,15 @@ static int cros_ec_cec_probe(struct platform_device *pdev)
 
 	device_init_wakeup(&pdev->dev, 1);
 
+<<<<<<< HEAD   (ee7d5c CHROMIUM: mediatek: mt8183: mfgcfg: Do runtime PM get in the)
 	ret = cros_ec_cec_get_num_ports(cros_ec_cec);
 	if (ret)
 		return ret;
+=======
+	cros_ec_cec->num_ports = CEC_NUM_PORTS;
+>>>>>>> CHANGE (0b361a FROMLIST: media: cros-ec-cec: Manage an array of ports)
 
+<<<<<<< HEAD   (ee7d5c CHROMIUM: mediatek: mt8183: mfgcfg: Do runtime PM get in the)
 	ret = cros_ec_cec_get_write_cmd_version(cros_ec_cec);
 	if (ret)
 		return ret;
@@ -513,6 +590,11 @@ static int cros_ec_cec_probe(struct platform_device *pdev)
 	for (int i = 0; i < cros_ec_cec->num_ports; i++) {
 		ret = cros_ec_cec_init_port(&pdev->dev, cros_ec_cec, i,
 					    hdmi_dev, conns);
+=======
+	for (int i = 0; i < cros_ec_cec->num_ports; i++) {
+		ret = cros_ec_cec_init_port(&pdev->dev, cros_ec_cec, i,
+					    hdmi_dev, conn);
+>>>>>>> CHANGE (0b361a FROMLIST: media: cros-ec-cec: Manage an array of ports)
 		if (ret)
 			goto unregister_ports;
 	}

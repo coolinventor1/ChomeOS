@@ -132,7 +132,8 @@
 
 	sensor1 {
 		status = "okay";
-		compatible = "GalaxyCore,gc08a3";
+		compatible = "GalaxyCore,gc08a3",
+                     "GalaxyCore,gc05a2";
 		reg = <0x31>;
 
 		clocks = <&topckgen CLK_TOP_CAMTG2>,

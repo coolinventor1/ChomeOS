@@ -34,6 +34,24 @@
       "parentUuid": "3ff19c58_f1c8f1db",
       "revId": "3f593e5bc8cf6517df94da05d115c5aeeb23e69b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49129543_a849e50e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2023-08-15T03:45:32Z",
+      "side": 1,
+      "message": "Did you mean some CLs already land on TOT instead of squash by kernel patch ?\nIf you\u0027d like to revert these CLs and replace by cherry-pick TOT CLs, could you set up the relation chain and sequence so we won\u0027t break the factory branch ?",
+      "parentUuid": "8d7dea7c_82d9e785",
+      "revId": "3f593e5bc8cf6517df94da05d115c5aeeb23e69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

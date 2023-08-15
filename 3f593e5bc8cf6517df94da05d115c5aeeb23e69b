@@ -16,6 +16,24 @@
       "message": "Why do you want to revert this?",
       "revId": "3f593e5bc8cf6517df94da05d115c5aeeb23e69b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7dea7c_82d9e785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-08-15T03:39:36Z",
+      "side": 1,
+      "message": "TOT had squash some CL after this CL.",
+      "parentUuid": "3ff19c58_f1c8f1db",
+      "revId": "3f593e5bc8cf6517df94da05d115c5aeeb23e69b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

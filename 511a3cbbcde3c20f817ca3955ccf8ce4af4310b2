@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3960063a_3275b123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-15T18:40:41Z",
+      "side": 1,
+      "message": "This was merged into chromeos-6.1. That doesn\u0027t mean it was merged into chromeos-5.15. Applying.",
+      "revId": "511a3cbbcde3c20f817ca3955ccf8ce4af4310b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

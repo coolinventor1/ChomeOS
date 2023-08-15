@@ -16,6 +16,24 @@
       "message": "already merged",
       "revId": "1733f151fbe4ffdf296f6c2f6f95433093b11026",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "771abd94_67c811eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-15T18:39:06Z",
+      "side": 1,
+      "message": "Really ? What makes you say that ? Why is the patch not empty after rebasing it if it was already merged ?",
+      "parentUuid": "ec21e044_ae2a6944",
+      "revId": "1733f151fbe4ffdf296f6c2f6f95433093b11026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

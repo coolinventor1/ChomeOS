@@ -2004,8 +2004,10 @@ static int vdec_vp9_slice_single_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		return vdec_vp9_slice_flush(h_vdec, bs, fb, res_chg);
 
 	fb = ctx->dev->vdec_pdata->get_cap_buffer(ctx);
-	if (!fb)
+	if (!fb) {
+		pr_err("GL test: %s %d\n", __FUNCTION__, __LINE__);
 		return -EBUSY;
+	}
 
 	vsi = &pfc->vsi;
 
@@ -2057,6 +2059,7 @@ static int vdec_vp9_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		return -EINVAL;
 	ctx = instance->ctx;
 
+	pr_err("GL test: %s %d\n", __FUNCTION__, __LINE__);
 	/* init msgQ for the first time */
 	if (vdec_msg_queue_init(&ctx->msg_queue, ctx,
 				vdec_vp9_slice_core_decode,

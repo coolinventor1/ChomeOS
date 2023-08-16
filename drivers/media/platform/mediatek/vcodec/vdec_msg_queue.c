@@ -118,6 +118,7 @@ struct vdec_lat_buf *vdec_msg_queue_dqbuf(struct vdec_msg_queue_ctx *msg_ctx)
 	struct list_head *head;
 	int ret;
 
+	pr_err("GL test: %s %d\n", __FUNCTION__, __LINE__);
 	spin_lock(&msg_ctx->ready_lock);
 	if (list_empty(&msg_ctx->ready_queue)) {
 		mtk_v4l2_debug(3, "queue is NULL, type:%d num: %d",
@@ -183,6 +184,7 @@ bool vdec_msg_queue_wait_lat_buf_full(struct vdec_msg_queue *msg_queue)
 	int ret, i, in_core_count = 0, count = 0;
 	long timeout_jiff;
 
+	pr_err("GL test: %s %d\n", __FUNCTION__, __LINE__);
 	core_ctx = &msg_queue->ctx->dev->msg_queue_core_ctx;
 	spin_lock(&core_ctx->ready_lock);
 	list_for_each_entry_safe(buf, tmp, &core_ctx->ready_queue, core_list) {
@@ -262,6 +264,7 @@ static void vdec_msg_queue_core_work(struct work_struct *work)
 	ctx->msg_queue.status &= ~CONTEXT_LIST_QUEUED;
 	spin_unlock(&ctx->dev->msg_queue_core_ctx.ready_lock);
 
+	pr_err("GL test: %s %d\n", __FUNCTION__, __LINE__);
 	lat_buf = vdec_msg_queue_dqbuf(&dev->msg_queue_core_ctx);
 	if (!lat_buf)
 		return;
@@ -297,6 +300,7 @@ int vdec_msg_queue_init(struct vdec_msg_queue *msg_queue,
 	if (msg_queue->wdma_addr.size)
 		return 0;
 
+	pr_err("GL test: %s %d\n", __FUNCTION__, __LINE__);
 	msg_queue->ctx = ctx;
 	vdec_msg_queue_init_ctx(&msg_queue->lat_ctx, MTK_VDEC_LAT0);
 	INIT_WORK(&msg_queue->core_work, vdec_msg_queue_core_work);

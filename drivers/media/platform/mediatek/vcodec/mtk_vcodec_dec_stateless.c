@@ -258,7 +258,9 @@ static void mtk_vdec_worker(struct work_struct *work)
 		if (src_buf_req)
 			v4l2_ctrl_request_complete(src_buf_req, &ctx->ctrl_hdl);
 	} else {
+		pr_err("GL test: %s %d\n", __FUNCTION__, __LINE__);
 		if (ret != -EAGAIN) {
+			pr_err("GL test: %s %d\n", __FUNCTION__, __LINE__);
 			v4l2_m2m_src_buf_remove(ctx->m2m_ctx);
 			v4l2_m2m_buf_done(vb2_v4l2_src, state);
 		}

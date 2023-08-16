@@ -573,6 +573,7 @@ static int vdec_h264_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	unsigned char *buf;
 	struct mtk_vcodec_mem *mem;
 
+	pr_err("GL test: %s %d\n", __FUNCTION__, __LINE__);
 	if (vdec_msg_queue_init(&inst->ctx->msg_queue, inst->ctx,
 				vdec_h264_slice_core_decode,
 				sizeof(*share_info)))

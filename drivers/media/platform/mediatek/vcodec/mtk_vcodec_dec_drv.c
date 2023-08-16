@@ -217,7 +217,7 @@ static int fops_vcodec_open(struct file *file)
 	list_add(&ctx->list, &dev->ctx_list);
 
 	mutex_unlock(&dev->dev_mutex);
-	mtk_v4l2_debug(0, "%s decoder [%d]", dev_name(&dev->plat_dev->dev),
+	mtk_v4l2_err("%s decoder [%d]", dev_name(&dev->plat_dev->dev),
 			ctx->id);
 	return ret;
 

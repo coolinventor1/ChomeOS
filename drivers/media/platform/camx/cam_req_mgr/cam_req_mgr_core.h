@@ -41,6 +41,8 @@
 
 #define MAXIMUM_LINKS_PER_SESSION  4
 
+#define MAX_SOF_EVT_TRACK 3
+
 #define VERSION_1  1
 #define VERSION_2  2
 
@@ -366,7 +368,7 @@ struct cam_req_mgr_core_link {
 	int32_t                              open_req_cnt;
 	uint32_t                             last_flush_id;
 	int32_t                              num_sof_src;
-	struct cam_req_mgr_dev_sof_evt       dev_sof_evt[3];
+	struct cam_req_mgr_dev_sof_evt       dev_sof_evt[MAX_SOF_EVT_TRACK];
 	atomic_t                             is_used;
 	bool                                 is_master;
 	bool                                 initial_skip;

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed0b4c6_36b678a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2023-08-16T10:09:03Z",
+      "side": 1,
+      "message": "I ran matfunc on a DUT in the lab.  Please re-review.",
+      "parentUuid": "a7cd73f8_b6c3d69d",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "cdcbb53a4702af571213fcaaf22626af8c1a1bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cdd5027_681499ba",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-03T23:51:08Z",
       "side": 1,
       "message": "Is MTK driver consuming this function to determine beacon channels and channel info in IE ? Just FYI, similar change was done for Qcom https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3340329/2/drivers/net/wireless/ath/ath10k/wmi.c and was later reverted because it was causing device to miss beacons and regression. https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3914263",
+      "range": {
+        "startLine": 1860,
+        "startChar": 4,
+        "endLine": 1860,
+        "endChar": 35
+      },
+      "revId": "cdcbb53a4702af571213fcaaf22626af8c1a1bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "584bb96d_792eb3fe",
+        "filename": "net/wireless/scan.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2023-08-16T10:09:03Z",
+      "side": 1,
+      "message": "I believe most drivers use the cfg80211 subsystem to scan, but the mt76 drivers definitely do.  I believe this is not similar to the change you\u0027ve cited, as this change is already upstream and in use, and only reads additional information from the beacon and uses it correctly if it\u0027s there.\n\nIn other words, rather than dropping beacons, this change reads additional information from them, and if that information isn\u0027t present, preserves the previous behavior.",
+      "parentUuid": "0cdd5027_681499ba",
       "range": {
         "startLine": 1860,
         "startChar": 4,

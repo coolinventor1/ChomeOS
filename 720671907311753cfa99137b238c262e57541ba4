@@ -16,6 +16,23 @@
       "message": "Please help review! This is another upstream series aiming to fix the hci_connect_le_scan_cleanup kernel crash. Thanks.",
       "revId": "720671907311753cfa99137b238c262e57541ba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c1920e_65990cfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-08-16T06:03:43Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "720671907311753cfa99137b238c262e57541ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

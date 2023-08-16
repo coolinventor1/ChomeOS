@@ -31,7 +31,42 @@ enum sof_ssp_codec {
 	CODEC_RT1308
 };
 
+struct sof_ssp_dai_links_init {
+	int num_links;
+	int dmic_be_num;
+	int hdmi_num;
+
+	enum sof_ssp_codec codec_type;
+	enum sof_ssp_codec amp_type;
+
+	int ssp_codec;
+	int ssp_amp;
+	int ssp_bt;
+
+	int codec_idx;
+	int amp_idx;
+
+	u32 is_legacy_cpu:1;
+	u32 idisp_codec:1;
+	u32 bt_offload_present:1;
+};
+
+struct sof_ssp_common {
+	struct list_head hdmi_pcm_list;
+	void *private_data;
+
+	u32 common_hdmi_codec_drv:1;
+	u32 idisp_codec:1;
+	u32 is_legacy_cpu:1;
+};
+
 enum sof_ssp_codec sof_ssp_codec_probe(struct device *dev);
 enum sof_ssp_codec sof_ssp_amp_probe(struct device *dev);
+
+int sof_ssp_create_dai_links(struct device *dev, struct sof_ssp_dai_links_init *init);
+int sof_ssp_set_codec_conf(struct device *dev, struct snd_soc_card *card,
+			   enum sof_ssp_codec amp_type);
+
+int sof_ssp_late_probe(struct snd_soc_card *card);
 
 #endif /* __SOF_SSP_COMMON_H */

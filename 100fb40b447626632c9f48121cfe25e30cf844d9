@@ -16,6 +16,210 @@
       "message": "Here\u0027s v1 of the dm-clone patch",
       "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3a1dd2_4858ebda",
+        "filename": "drivers/md/dm-clone-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-16T00:12:54Z",
+      "side": 1,
+      "message": "misleading: comment on line 100 mentions io coming from above layered, deferred because the hydration is in progress.\n\nHere the io are not deferred:\n```suggestion\n\t * If discard_src_rw is enabled, issue final discard bios after the\n```",
+      "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c8a402_57177d11",
+        "filename": "drivers/md/dm-clone-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-16T00:12:54Z",
+      "side": 1,
+      "message": "nit: name somewhat confusing with `deferred_discard_bios`.",
+      "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b88f032_f6f3045b",
+        "filename": "drivers/md/dm-clone-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-16T00:12:54Z",
+      "side": 1,
+      "message": "You are mostly using hd-\u003eclone. ```suggestion\nstatic void hydration_discard_source_region(struct clone *clone, ... region_start, ... region_end)\n```",
+      "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475f1798_e26f2d49",
+        "filename": "drivers/md/dm-clone-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-16T00:12:54Z",
+      "side": 1,
+      "message": "You can pass NULL to blk_next_bio:\n```suggestion\n\tbio \u003d blk_next_bio(NULL, hd-\u003eclone-\u003esource_dev-\u003ebdev, 0, REQ_OP_DISCARD,\n```",
+      "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3547fee_2b5ebde7",
+        "filename": "drivers/md/dm-clone-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-16T00:12:54Z",
+      "side": 1,
+      "message": "Use trim_bio() maybe.",
+      "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ab44b0_787f0c55",
+        "filename": "drivers/md/dm-clone-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-16T00:12:54Z",
+      "side": 1,
+      "message": "in hydration_copy(), the end of the device can happen before clone-\u003eregion_size. Don\u0027t we have to the same computation here?",
+      "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde142e9_879c70b7",
+        "filename": "drivers/md/dm-clone-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-16T00:12:54Z",
+      "side": 1,
+      "message": "Issue discard bios to source.",
+      "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd21693b_3967ec90",
+        "filename": "drivers/md/dm-clone-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-16T00:12:54Z",
+      "side": 1,
+      "message": "Normally, that would be done through callbacks. Indicate the discard are on best effort basis.",
+      "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a18ac01_88332edd",
+        "filename": "drivers/md/dm-clone-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-16T00:12:54Z",
+      "side": 1,
+      "message": "Don\u0027t you have to wait for the discard to complete? |hd| will be in the hydration_pool after this call.",
+      "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632430a2_bde904c2",
+        "filename": "drivers/md/dm-clone-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-16T00:12:54Z",
+      "side": 1,
+      "message": "```suggestion\n\tstruct bio_list discard_bios \u003d BIO_EMPTY_LIST;\n```",
+      "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c42484_bd8124ac",
+        "filename": "drivers/md/dm-clone-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-16T00:12:54Z",
+      "side": 1,
+      "message": "Should we dropped them or keep accumulating them?",
+      "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431f0e2f_e45a627e",
+        "filename": "drivers/md/dm-clone-target.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1619,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2023-08-16T00:12:54Z",
+      "side": 1,
+      "message": "what is the source does not support discard?",
+      "revId": "100fb40b447626632c9f48121cfe25e30cf844d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

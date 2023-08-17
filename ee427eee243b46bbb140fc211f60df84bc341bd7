@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "729bad3f_09056f84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-17T05:24:30Z",
+      "side": 1,
+      "message": "sorry, this should be CHROMIUM. Due to ili9882t_switch_page() is introduced in \"drm/panel: ili9882t: Break out function for switching page\". This fixup may not be updated in \"drm/panel: Break out as separate driver\" patch.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "ee427eee243b46bbb140fc211f60df84bc341bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869e7be1_33fc1a0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-17T05:24:30Z",
+      "side": 1,
+      "message": "switch page in .disable() or some better title.",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "ee427eee243b46bbb140fc211f60df84bc341bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feac36e3_35a02fd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-17T05:24:30Z",
+      "side": 1,
+      "message": "remove this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "ee427eee243b46bbb140fc211f60df84bc341bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d38f5fd_9aa61280",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9

@@ -908,7 +908,6 @@ static const struct gc08a3_mode {
 	u32 vts_def; /* Default vertical timining size */
 	u32 vts_min; /* Min vertical timining size */
 	u32 link_freq_index; /* Link frequency needed for this resolution */
-	u32 mipi_pixel_rate;
 	u32 max_framerate;
 
 } gc08a3_modes[] = {
@@ -925,7 +924,6 @@ static const struct gc08a3_mode {
 		.hts = GC08A3_HTS_30FPS,
 		.vts_def = GC08A3_VTS_30FPS,
 		.vts_min = GC08A3_VTS_30FPS_MIN,
-		.mipi_pixel_rate = 672000000,
 		.max_framerate = 300,
 	},
 	{
@@ -941,7 +939,6 @@ static const struct gc08a3_mode {
 		.hts = GC08A3_HTS_60FPS,
 		.vts_def = GC08A3_VTS_60FPS,
 		.vts_min = GC08A3_VTS_60FPS_MIN,
-		.mipi_pixel_rate = 414000000,
 		.max_framerate = 600,
 	},
 };

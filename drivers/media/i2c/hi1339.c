@@ -4460,7 +4460,6 @@ static const struct hi1339_mode {
 	u32 vts_def; /* Default vertical timining size */
 	u32 vts_min; /* Min vertical timining size */
 	u32 link_freq_index; /* Link frequency needed for this resolution */
-	u32 mipi_pixel_rate;
 	u32 max_framerate;
 } hi1339_modes[] = {
 	{

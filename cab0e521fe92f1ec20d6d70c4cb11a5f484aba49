@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210dd9bb_d9a263ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-17T14:06:26Z",
+      "side": 1,
+      "message": "remove FIXUP. Just CHROMIUM",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "cab0e521fe92f1ec20d6d70c4cb11a5f484aba49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41a9a4b_ee37cef1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-08-17T14:06:26Z",
+      "side": 1,
+      "message": "Ilitek vendor suggested switching the page before entering sleep to avoid panel IC not receiving 0x28/0x10 command.\n\nPlease also comment what is 0x28/0x10 command used for.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "cab0e521fe92f1ec20d6d70c4cb11a5f484aba49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

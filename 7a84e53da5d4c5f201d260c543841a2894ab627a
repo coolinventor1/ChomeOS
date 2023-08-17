@@ -16,6 +16,24 @@
       "message": "Interestingly, the maintainer thinks this should be fixed in the core, and posted a patch for it: https://lore.kernel.org/linux-media/e75ff985-2499-9a16-21fe-ee2e81547e6f@xs4all.nl/T/\n\nWe should probably track the progress of it. I don\u0027t have access to the issue though.",
       "revId": "7a84e53da5d4c5f201d260c543841a2894ab627a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb04104_a00e168a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2023-08-17T15:29:38Z",
+      "side": 1,
+      "message": "Thanks, Chen-Yu for the update. I added a note to the UPSTREAM task about the patch from Hans.",
+      "parentUuid": "38b06c5f_77de1a2b",
+      "revId": "7a84e53da5d4c5f201d260c543841a2894ab627a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

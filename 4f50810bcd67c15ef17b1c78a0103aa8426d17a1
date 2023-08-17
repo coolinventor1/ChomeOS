@@ -16,6 +16,24 @@
       "message": "Why this patch can\u0027t be send to upstream first?",
       "revId": "4f50810bcd67c15ef17b1c78a0103aa8426d17a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9454b6d_c6dd234f",
+        "filename": "drivers/usb/typec/mux/intel_pmc_mux.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1307439
+      },
+      "writtenOn": "2023-08-17T05:49:31Z",
+      "side": 1,
+      "message": "its in progress - in the mean time - can this be pushed as chromium patch and later can be reverted and use from upstream?",
+      "parentUuid": "b0602f2b_55c6de41",
+      "revId": "4f50810bcd67c15ef17b1c78a0103aa8426d17a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

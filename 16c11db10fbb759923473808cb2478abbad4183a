@@ -69,6 +69,24 @@
       "parentUuid": "8a706176_1ae662ed",
       "revId": "16c11db10fbb759923473808cb2478abbad4183a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2aae1a_d2395ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2023-08-17T23:03:57Z",
+      "side": 1,
+      "message": "I found out trogdor upreved to 5.15 and uses ath11k. Then the vanila patch `wifi: ath11k: Enable threaded NAPI` is required to make trogdor wifi Tput meet perf bar.",
+      "parentUuid": "37178048_a425c77d",
+      "revId": "16c11db10fbb759923473808cb2478abbad4183a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

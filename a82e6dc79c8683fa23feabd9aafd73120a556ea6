@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d1d8492_acbd52ab",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-17T02:46:52Z",
+      "side": 1,
+      "message": "A quick question. Do we need `fd` at all?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "a82e6dc79c8683fa23feabd9aafd73120a556ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

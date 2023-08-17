@@ -51,6 +51,24 @@
       "parentUuid": "9661223b_9da5d098",
       "revId": "16c11db10fbb759923473808cb2478abbad4183a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37178048_a425c77d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2023-08-17T22:54:16Z",
+      "side": 1,
+      "message": "I think it\u0027s the case that the specifically reverting commit \"wifi: ath11k: Enable threaded NAPI\" will increase the maintenance burden, not the case that reverting all unused patches increase the burden. Sorry I made a strong statement without listing detailed evidence. Here is my explantion:\n\n1. The commit \"wifi: ath11k: Enable threaded NAPI\" was verified well tested by scheduled tests that it could increase the WiFi Tput by a big margin without negatively impacting the WiFi, on the platform for herobrine (WCN6750). Before landing this patch, the wifi couldn\u0027t even meet AVL Tput bar. So the original patch did fix bugs in the history, although the project ended up being cancelled.\n\n2. I need to actually test the wifi patches on hardware before signing off. Since the reverting patch significantly changed the behavior of wifi stack, I have to run a full `wifi_matfunc` suite for validation. The devices using kernel-5.15 and ath11k have been decommissioned from wificell labs. It cost overhead to find the spare device in inventory and deploy it the the lab for running `wifi_matfunc`.\n\n3. A counter-argument, Revert \"wifi: ath11k: Enable threaded NAPI\" itself is a workaround IMO. The effort to find and the root cause and fix it is tracked in https://bugzilla.kernel.org/show_bug.cgi?id\u003d217536. The discussion is ongoing. [Some upstream kernel dev believed the reverting was a workaround]( https://patchwork.kernel.org/project/linux-wireless/patch/20230809073432.4193-1-johan+linaro@kernel.org/#25463838). I didn\u0027t see the symptom in the project before cancellation, so the workaround isn\u0027t needed.\n\nHope I made myself clear. Thanks.",
+      "parentUuid": "8a706176_1ae662ed",
+      "revId": "16c11db10fbb759923473808cb2478abbad4183a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

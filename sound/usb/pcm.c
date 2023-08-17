@@ -210,6 +210,9 @@ int snd_usb_init_pitch(struct snd_usb_audio *chip,
 		return 0;
 	}
 
+        usb_audio_err(chip, "[TEST] just return 0 when failed to enable PITCH");
+        return 0;
+
 	if (err < 0) {
 		usb_audio_err(chip, "failed to enable PITCH for EP 0x%x\n",
 			      fmt->endpoint);

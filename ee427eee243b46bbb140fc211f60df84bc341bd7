@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4636309_9101d848",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-08-17T10:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "729bad3f_09056f84",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "ee427eee243b46bbb140fc211f60df84bc341bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf61420_52b550d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-08-17T10:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "869e7be1_33fc1a0d",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "ee427eee243b46bbb140fc211f60df84bc341bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feac36e3_35a02fd4",
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0dac24_d56d9c5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-08-17T10:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feac36e3_35a02fd4",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "ee427eee243b46bbb140fc211f60df84bc341bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d38f5fd_9aa61280",
@@ -83,6 +155,24 @@
       "writtenOn": "2023-08-17T05:18:45Z",
       "side": 1,
       "message": "Please list the reason to add the switch. Vendor suggest to switch, due to?",
+      "revId": "ee427eee243b46bbb140fc211f60df84bc341bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16091b85_0a30b480",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-08-17T10:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d38f5fd_9aa61280",
       "revId": "ee427eee243b46bbb140fc211f60df84bc341bd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

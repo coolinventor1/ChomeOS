@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "950096bc_3b250fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-18T01:06:02Z",
+      "side": 1,
+      "message": "We need to run complete CTS on all CLs that introduce more or less serious changes to code base.",
+      "parentUuid": "4470a730_2fc4ebdf",
+      "revId": "a82e6dc79c8683fa23feabd9aafd73120a556ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d1d8492_acbd52ab",

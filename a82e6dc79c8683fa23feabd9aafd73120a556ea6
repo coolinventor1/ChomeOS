@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5210fc85_344f19b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-18T00:42:19Z",
+      "side": 1,
+      "message": "\u003e TEST\u003dtools/cts-tradefed run commandAndExit cts -m CtsCameraTestCases -t \\\n     android.hardware.camera2.cts.AllocationTest#testBlackWhite\u0027\n     \n     \n     \nDo you mean to say that you ran only a single specific test? Why not all  CTS camera tests?",
+      "revId": "a82e6dc79c8683fa23feabd9aafd73120a556ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d1d8492_acbd52ab",

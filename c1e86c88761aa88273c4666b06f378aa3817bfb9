@@ -16,6 +16,86 @@
       "message": "Hi Joseph, please help review this and the CLs in the same topic.\n\nThis is to make the MGMT event align with bluez userspace. Currently the userspace is 0x0031 but in kernel 6.1 is 0x0033.\n\nThe CLs in this topic must be submitted together. It is done by adding a circular dependency from kernel 4.14 -\u003e kernel 4.19 -\u003e ... kernel 6.1 -\u003e bluez -\u003e kernel 4.14\n\nThanks!",
       "revId": "c1e86c88761aa88273c4666b06f378aa3817bfb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "805c0b5b_2bd5014c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2023-08-18T03:22:27Z",
+      "side": 1,
+      "message": "The grace gap of 0x40 looks sufficient. Thank you for the patches!\n\nHave you verified the patch on any one of the kernel?\n\nJust minor nits. Could you modify the other patches too? Will +2 on them once fixed.",
+      "revId": "c1e86c88761aa88273c4666b06f378aa3817bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b2ffd0b_4deb67bd",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2023-08-18T03:22:27Z",
+      "side": 1,
+      "message": "Prefer to have 2 blank lines to separate from the upstream events.\n\n(Some other kernel branches seem to have one blank line only.)",
+      "revId": "c1e86c88761aa88273c4666b06f378aa3817bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1629616_7ed530d7",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2023-08-18T03:22:27Z",
+      "side": 1,
+      "message": "Events",
+      "range": {
+        "startLine": 1242,
+        "startChar": 17,
+        "endLine": 1242,
+        "endChar": 22
+      },
+      "revId": "c1e86c88761aa88273c4666b06f378aa3817bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b10457d_e423ea29",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1249,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2023-08-18T03:22:27Z",
+      "side": 1,
+      "message": "Events",
+      "range": {
+        "startLine": 1249,
+        "startChar": 17,
+        "endLine": 1249,
+        "endChar": 22
+      },
+      "revId": "c1e86c88761aa88273c4666b06f378aa3817bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

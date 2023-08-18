@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af107e44_62141b2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2023-08-18T03:26:13Z",
+      "side": 1,
+      "message": "It seems that the distance of op codes is larger. But I think 0x40 is sufficient too.",
+      "parentUuid": "e22a1373_46fc32a9",
+      "revId": "c1e86c88761aa88273c4666b06f378aa3817bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b2ffd0b_4deb67bd",

@@ -876,43 +876,12 @@ static int spi_hid_set_request(struct spi_hid *shid, u8 *arg_buf, u16 arg_len,
 	return spi_hid_sync_request(shid, &report);
 }
 
-static irqreturn_t spi_hid_dev_irq(int irq, void *_shid)
+static void spi_hid_dev_irq_work(struct work_struct *work)
 {
-	struct spi_hid *shid = _shid;
+	struct spi_hid *shid = container_of(work, struct spi_hid, dev_irq_work);
 	struct device *dev = &shid->spi->dev;
 	struct spi_hid_input_header header;
 	int ret = 0;
-
-	trace_spi_hid_dev_irq(shid, irq);
-	trace_spi_hid_header_transfer(shid);
-
-	ret = spi_hid_input_sync(shid, shid->input.header,
-				 sizeof(shid->input.header), true);
-	if (ret) {
-		dev_err(dev, "Failed to transfer header: %d.", ret);
-		goto out;
-	}
-
-	if (shid->power_state == SPI_HID_POWER_MODE_OFF) {
-		dev_warn(dev, "Device is off after header was received.");
-		goto out;
-	}
-
-	trace_spi_hid_input_header_complete(shid,
-					    shid->input_transfer[0].tx_buf,
-					    shid->input_transfer[0].len,
-					    shid->input_transfer[1].rx_buf,
-					    shid->input_transfer[1].len,
-					    shid->input_message.status);
-
-	if (shid->input_message.status < 0) {
-		dev_warn(dev, "Error reading header: %d.",
-			 shid->input_message.status);
-		shid->bus_error_count++;
-		shid->bus_last_error = shid->input_message.status;
-		schedule_work(&shid->error_work);
-		goto out;
-	}
 
 	spi_hid_populate_input_header(shid->input.header, &header);
 
@@ -954,6 +923,48 @@ static irqreturn_t spi_hid_dev_irq(int irq, void *_shid)
 	}
 
 	spi_hid_process_input_report(shid, &shid->input);
+
+out: ;
+}
+
+static irqreturn_t spi_hid_dev_irq(int irq, void *_shid)
+{
+	struct spi_hid *shid = _shid;
+	struct device *dev = &shid->spi->dev;
+	int ret = 0;
+
+	trace_spi_hid_dev_irq(shid, irq);
+	trace_spi_hid_header_transfer(shid);
+
+	ret = spi_hid_input_sync(shid, shid->input.header,
+				 sizeof(shid->input.header), true);
+	if (ret) {
+		dev_err(dev, "Failed to transfer header: %d.", ret);
+		goto out;
+	}
+
+	if (shid->power_state == SPI_HID_POWER_MODE_OFF) {
+		dev_warn(dev, "Device is off after header was received.");
+		goto out;
+	}
+
+	trace_spi_hid_input_header_complete(shid,
+					    shid->input_transfer[0].tx_buf,
+					    shid->input_transfer[0].len,
+					    shid->input_transfer[1].rx_buf,
+					    shid->input_transfer[1].len,
+					    shid->input_message.status);
+
+	if (shid->input_message.status < 0) {
+		dev_warn(dev, "Error reading header: %d.",
+			 shid->input_message.status);
+		shid->bus_error_count++;
+		shid->bus_last_error = shid->input_message.status;
+		schedule_work(&shid->error_work);
+		goto out;
+	}
+
+	schedule_work(&shid->dev_irq_work);
 
 out:
 	return IRQ_HANDLED;
@@ -1299,6 +1310,7 @@ int spi_hid_core_probe(struct spi_device *spi, struct spihid_ops *ops,
 	INIT_WORK(&shid->create_device_work, spi_hid_create_device_work);
 	INIT_WORK(&shid->refresh_device_work, spi_hid_refresh_device_work);
 	INIT_WORK(&shid->error_work, spi_hid_error_work);
+	INIT_WORK(&shid->dev_irq_work, spi_hid_dev_irq_work);
 
 	/*
 	 * At the end of probe we initialize the device:

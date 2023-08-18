@@ -29,14 +29,18 @@ bool ____mt76_poll_msec(struct mt76_dev *dev, u32 offset, u32 mask, u32 val,
 {
 	u32 cur;
 
-	timeout /= tick;
 	do {
 		cur = __mt76_rr(dev, offset) & mask;
 		if (cur == val)
 			return true;
+		if (tick < 20)
+			usleep_range(1000 * tick, 2000 * tick);
+		else
+			msleep(tick);
 
-		usleep_range(1000 * tick, 2000 * tick);
-	} while (timeout-- > 0);
+		timeout = timeout - tick;
+		tick = tick << 1;
+	} while (timeout > 0);
 
 	return false;
 }

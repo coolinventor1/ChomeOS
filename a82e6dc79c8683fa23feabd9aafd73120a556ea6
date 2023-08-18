@@ -56,6 +56,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba35ea36_fba63573",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-18T05:16:22Z",
+      "side": 1,
+      "message": "May I ask why doesn\u0027t it get() the buffer?",
+      "range": {
+        "startLine": 717,
+        "startChar": 0,
+        "endLine": 720,
+        "endChar": 5
+      },
+      "revId": "a82e6dc79c8683fa23feabd9aafd73120a556ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d1d8492_acbd52ab",
         "filename": "drivers/media/platform/camx/cam_req_mgr/cam_mem_mgr.h",
         "patchSetId": 3

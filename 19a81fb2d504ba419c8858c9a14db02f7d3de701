@@ -16,6 +16,23 @@
       "message": "Hi Archie, could you help review this change? Thanks!",
       "revId": "19a81fb2d504ba419c8858c9a14db02f7d3de701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192b01b6_84f324e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-08-18T12:25:41Z",
+      "side": 1,
+      "message": "I think you can use UPSTREAM instead of BACKPORT and seanbot won\u0027t complain because the diff isn\u0027t what this CL modify.",
+      "revId": "19a81fb2d504ba419c8858c9a14db02f7d3de701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

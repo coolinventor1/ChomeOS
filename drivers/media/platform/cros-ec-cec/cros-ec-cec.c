@@ -214,9 +214,24 @@ struct cec_dmi_match {
 	const char *conn;
 };
 
+<<<<<<< HEAD   (7c312d UPSTREAM: net: sched: sch_qfq: Fix UAF in qfq_dequeue())
+=======
+static const char *const fizz_conns[] = { "Port B", NULL };
+static const char *const dibbi_conns[] = { "Port D", "Port B", NULL };
+static const char *const boxy_conns[] = { "Port D", NULL };
+
+>>>>>>> CHANGE (f7b41a BACKPORT: FROMGIT: media: platform: cros-ec: Add Boxy to the)
 static const struct cec_dmi_match cec_dmi_match_table[] = {
 	/* Google Fizz */
+<<<<<<< HEAD   (7c312d UPSTREAM: net: sched: sch_qfq: Fix UAF in qfq_dequeue())
 	{ "Google", "Fizz", "0000:00:02.0", "Port B" },
+=======
+	{ "Google", "Fizz", "0000:00:02.0", fizz_conns },
+	/* Google Dibbi */
+	{ "Google", "Dibbi", "0000:00:02.0", dibbi_conns },
+	/* Google Boxy */
+	{ "Google", "Boxy", "0000:00:02.0", boxy_conns },
+>>>>>>> CHANGE (f7b41a BACKPORT: FROMGIT: media: platform: cros-ec: Add Boxy to the)
 };
 
 static struct device *cros_ec_cec_find_hdmi_dev(struct device *dev,

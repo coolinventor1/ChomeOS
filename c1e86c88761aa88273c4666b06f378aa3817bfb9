@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e22a1373_46fc32a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2023-08-18T03:25:02Z",
+      "side": 1,
+      "message": "FYI: for MGMT OP codes, we have a similar 0x40 grace distance. And 2 blank lines of separation from the upstream defined op codes. https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.15/include/net/bluetooth/mgmt.h;l\u003d846?q\u003dMGMT_OP_GET_SCO_CODEC_CAPABILITIES\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch:src%2Fthird_party%2Fkernel%2Fv5.15%2Finclude%2Fnet%2Fbluetooth%2F",
+      "revId": "c1e86c88761aa88273c4666b06f378aa3817bfb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b2ffd0b_4deb67bd",

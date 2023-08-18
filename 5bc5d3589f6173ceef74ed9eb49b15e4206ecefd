@@ -55,6 +55,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1eeaea5f_3dbccfe0",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-08-18T04:14:02Z",
+      "side": 1,
+      "message": "Oh...I see.  It sets `dev_mode` to 0 here to indicate the `bdev` doesn\u0027t need to be `put`.",
+      "revId": "5bc5d3589f6173ceef74ed9eb49b15e4206ecefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "965c7080_7d832710",
         "filename": "drivers/md/dm-verity-chromeos.c",
         "patchSetId": 1
@@ -84,6 +101,24 @@
       "side": 1,
       "message": "Yes, I noticecd that and we can fix this in other ChromeOS kernels.",
       "parentUuid": "965c7080_7d832710",
+      "revId": "5bc5d3589f6173ceef74ed9eb49b15e4206ecefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3273513_5a2f3748",
+        "filename": "drivers/md/dm-verity-chromeos.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-08-18T04:14:02Z",
+      "side": 1,
+      "message": "Oh..I misunderstood.  It sets `dev_mode` to 0 explicit to indicate the `bdev` doesn\u0027t need to be `put`.\n\nI guess I need to add the check back.",
+      "parentUuid": "4db1be3b_35a99b2c",
       "revId": "5bc5d3589f6173ceef74ed9eb49b15e4206ecefd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

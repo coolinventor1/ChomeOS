@@ -13,7 +13,7 @@
 #include "shm_pool_cma.h"
 
 static struct cma *amdtee_cma;
-unsigned long amdtee_cma_size __initdata = CONFIG_AMDTEE_CMA_SIZE * SZ_1M;
+unsigned long amdtee_cma_size  = CONFIG_AMDTEE_CMA_SIZE * SZ_1M;
 
 static int __init early_parse_amdtee_cma(char *p)
 {

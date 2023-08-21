@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5df0529c_1d1e70fd",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-08-21T09:36:11Z",
+      "side": 0,
+      "message": "I wonder if `clk_bulk_prepare_enable()` must come before `spmi_controller_add()` for any solid reason, or the order was just unintentional when the driver was made. They looks orthogonal to me, but I could be wrong.\n\nAnd, sounds like not only I should roll back to `spmi_controller_add()`, I need another patch to reorder `spmi_controller_remove()`.",
+      "parentUuid": "84a861de_d8fc3e56",
+      "revId": "fbc12f47fa0a33be1b7275078e399476701c743c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c3e1265_bc340b44",
         "filename": "drivers/spmi/spmi-pmic-arb.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-21T09:02:47Z",
       "side": 0,
       "message": "This might not be a good idea, as it means the SPMI controller will still be registered even after the IRQ chaining and IRQ domain have been teared down. It might be OK, but needs more input from maintainer.",
+      "revId": "fbc12f47fa0a33be1b7275078e399476701c743c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad909af2_75be7e53",
+        "filename": "drivers/spmi/spmi-pmic-arb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-08-21T09:36:11Z",
+      "side": 0,
+      "message": "I can revert my changes here.",
+      "parentUuid": "8c3e1265_bc340b44",
       "revId": "fbc12f47fa0a33be1b7275078e399476701c743c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

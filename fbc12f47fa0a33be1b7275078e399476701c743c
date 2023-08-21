@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82de4955_b5d60174",
+        "filename": "drivers/spmi/spmi-mtk-pmif.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-08-21T09:38:55Z",
+      "side": 0,
+      "message": "And I think I need to wait and rebase this anyway until Yu-Che\u0027s change gets picked up.",
+      "parentUuid": "5df0529c_1d1e70fd",
+      "revId": "fbc12f47fa0a33be1b7275078e399476701c743c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c3e1265_bc340b44",
         "filename": "drivers/spmi/spmi-pmic-arb.c",
         "patchSetId": 1

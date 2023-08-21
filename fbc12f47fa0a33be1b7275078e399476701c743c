@@ -16,6 +16,23 @@
       "message": "SPMI draft, tested on Geralt. Commit message will be added when upstreaming.\nNot sure if I need other metadata or used the right license in the new file.",
       "revId": "fbc12f47fa0a33be1b7275078e399476701c743c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbc8163_e9cba880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-08-21T08:47:11Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "fbc12f47fa0a33be1b7275078e399476701c743c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

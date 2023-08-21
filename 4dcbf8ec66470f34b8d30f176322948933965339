@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e618cc0b_9a0cb0ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-08-21T08:51:25Z",
+      "side": 1,
+      "message": "Strictly speaking, this should be the parent of \"UPSTREAM: drm/panel: introduce ebbg,ft8719 panel\", but not a big issue in the factory I think.",
+      "revId": "4dcbf8ec66470f34b8d30f176322948933965339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

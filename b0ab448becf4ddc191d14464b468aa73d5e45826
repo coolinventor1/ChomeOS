@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b4ca5b_4bc4b7fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-08-21T10:11:34Z",
+      "side": 1,
+      "message": "Seanbot is not in the mood of reviewing it  :shrug\n\nThe patch looks unaltered from my local diff.",
+      "revId": "b0ab448becf4ddc191d14464b468aa73d5e45826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "You would also need to fix up all call sites in the same patch.",
       "revId": "c520c81803bab8ae0f0a0ee7c2136d57e7c9cf4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c9ef53_1072f4bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-08-21T09:09:49Z",
+      "side": 1,
+      "message": "I think that\u0027s all - all `spmi_controller_alloc()` have been replaced by `devm_spmi_controller_alloc()`.",
+      "parentUuid": "e6a99b30_036065d2",
+      "revId": "c520c81803bab8ae0f0a0ee7c2136d57e7c9cf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

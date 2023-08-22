@@ -33,6 +33,10 @@
 #include <video/videomode.h>
 
 #include "mtk_dp_reg.h"
+#include "mtk_dp_hdcp.h"
+#include "mtk_dp_hdcp1x.h"
+#include "mtk_dp_hdcp2.h"
+#include "ca/tlcDpHdcp.h"
 
 #define MTK_DP_SIP_CONTROL_AARCH32	MTK_SIP_SMC_CMD(0x523)
 #define MTK_DP_SIP_ATF_EDP_VIDEO_UNMUTE	(BIT(0) | BIT(5))
@@ -118,6 +122,9 @@ struct mtk_dp {
 	const struct mtk_dp_data *data;
 	struct mtk_dp_info info;
 	struct mtk_dp_train_info train_info;
+	struct mtk_hdcp_info hdcp_info;
+	struct work_struct hdcp_work;
+	struct workqueue_struct *hdcp_workqueue;
 
 	struct platform_device *phy_dev;
 	struct phy *phy;
@@ -1986,6 +1993,42 @@ static void mtk_dp_init_port(struct mtk_dp *mtk_dp)
 	mtk_dp_digital_sw_reset(mtk_dp);
 }
 
+static void mtk_dp_check_sink_ESI(struct mtk_dp *mtk_dp, u8* sink_count_200, u8 *sink_count)
+{
+	if (mtk_dp->hdcp_info.hdcp2_info.bEnable) {
+		mdrv_DPTx_HDCP2_irq(&mtk_dp->hdcp_info);
+	}
+	/*hdcp 1.x do not need irq*/
+}
+
+
+static void mtk_dp_hpd_sink_event(struct mtk_dp *mtk_dp)
+{
+	ssize_t ret;
+	u8 sink_count;
+	u8 sink_count_200;
+	u32 sink_count_reg;
+
+	sink_count_reg = DP_SINK_COUNT_ESI;
+
+	ret = drm_dp_dpcd_readb(&mtk_dp->aux, sink_count_reg, &sink_count);
+	if (ret < 0) {
+		drm_info(mtk_dp->drm_dev, "Read sink count failed: %ld\n", ret);
+		return;
+	}
+
+	ret = drm_dp_dpcd_readb(&mtk_dp->aux, DP_SINK_COUNT, &sink_count_200);
+	if (ret < 0) {
+		drm_info(mtk_dp->drm_dev,
+			 "Read DP_SINK_COUNT_ESI failed: %ld\n", ret);
+		return;
+	}
+
+	mtk_dp_check_sink_ESI(mtk_dp, &sink_count_200, &sink_count);
+
+}
+
+
 static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 {
 	struct mtk_dp *mtk_dp = dev;
@@ -2015,9 +2058,11 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 		}
 	}
 
-	if (status & MTK_DP_THREAD_HPD_EVENT)
-		dev_dbg(mtk_dp->dev, "Receive IRQ from sink devices\n");
-
+	if (status & MTK_DP_THREAD_HPD_EVENT) {
+		dev_dbg(mtk_dp->dev, "Receive IRQ frome sink devices\n");
+		/*check if need clear hpd irq*/
+		mtk_dp_hpd_sink_event(mtk_dp);
+	}
 	return IRQ_HANDLED;
 }
 
@@ -2393,7 +2438,7 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	mtk_dp->enabled = true;
 	mtk_dp_update_plugged_status(mtk_dp);
-
+	mdrv_DPTx_reAuthentication(&mtk_dp->hdcp_info);
 	return;
 power_off_aux:
 	mtk_dp_update_bits(mtk_dp, MTK_DP_TOP_PWR_STATE,
@@ -2662,6 +2707,72 @@ static int mtk_dp_register_audio_driver(struct device *dev)
 	return PTR_ERR_OR_ZERO(mtk_dp->audio_pdev);
 }
 
+void mdrv_DPTx_reAuthentication(struct mtk_hdcp_info *hdcp_info)
+{
+	struct mtk_dp *mtk_dp = container_of(hdcp_info, struct mtk_dp, hdcp_info);
+
+	if (!mtk_dp->train_info.cable_plugged_in)
+		return;
+
+	hdcp_info->bAuthStatus = AUTH_ZERO;
+
+	queue_work(mtk_dp->hdcp_workqueue, &mtk_dp->hdcp_work);
+}
+
+void mdrv_DPTx_CheckHDCPVersion(struct mtk_dp *mtk_dp, bool only_hdcp1x)
+{
+	if (!only_hdcp1x && mdrv_DPTx_HDCP2_Support(&mtk_dp->hdcp_info))
+		return;
+
+	if (mdrv_DPTx_HDCP1x_Support(&mtk_dp->hdcp_info))
+		return;
+
+	if (tee_addDevice(HDCP_NONE) != RET_SUCCESS)
+		mtk_dp->hdcp_info.bAuthStatus = AUTH_FAIL;
+}
+
+static void mdrv_DPTx_hdcp_handle(struct work_struct *data)
+{
+	struct mtk_dp *mtk_dp = container_of(data, struct mtk_dp, hdcp_work);
+
+	if (!mtk_dp->train_info.cable_plugged_in)
+		return;
+
+	if (mtk_dp->hdcp_info.bAuthStatus == AUTH_ZERO) {
+		mdrv_DPTx_CheckHDCPVersion(mtk_dp, false);
+		if (mtk_dp->hdcp_info.hdcp2_info.bEnable) {
+			mdrv_DPTx_HDCP2_SetStartAuth(&mtk_dp->hdcp_info, true);
+			}
+		else if (mtk_dp->hdcp_info.hdcp1x_info.bEnable) {
+			mdrv_DPTx_HDCP1X_SetStartAuth(&mtk_dp->hdcp_info, true);
+			}
+	}
+
+	if (mtk_dp->hdcp_info.hdcp2_info.bEnable) {
+		HDCPTx_Hdcp2FSM(&mtk_dp->hdcp_info);
+		if (mtk_dp->hdcp_info.bAuthStatus == AUTH_FAIL) {
+			tee_removeDevice();
+			mdrv_DPTx_CheckHDCPVersion(mtk_dp, true);
+			if (mtk_dp->hdcp_info.hdcp1x_info.bEnable) {
+				mtk_dp->hdcp_info.hdcp2_info.bEnable = false;
+				mdrv_DPTx_HDCP1X_SetStartAuth(&mtk_dp->hdcp_info, true);
+			}
+		}
+	}
+
+	if (mtk_dp->hdcp_info.hdcp1x_info.bEnable) {
+		mdrv_DPTx_HDCP1X_FSM(&mtk_dp->hdcp_info);
+	}
+
+	if ((mtk_dp->hdcp_info.hdcp1x_info.bEnable
+			|| mtk_dp->hdcp_info.hdcp2_info.bEnable)
+		&& (mtk_dp->hdcp_info.bAuthStatus != AUTH_FAIL)
+		&& (mtk_dp->hdcp_info.bAuthStatus != AUTH_PASS)) {
+		queue_work(mtk_dp->hdcp_workqueue, &mtk_dp->hdcp_work);
+	}
+}
+
+
 static int mtk_dp_probe(struct platform_device *pdev)
 {
 	struct mtk_dp *mtk_dp;
@@ -2728,6 +2839,16 @@ static int mtk_dp_probe(struct platform_device *pdev)
 				     "Failed to create device mediatek-dp-phy\n");
 
 	mtk_dp_get_calibration_data(mtk_dp);
+
+	INIT_WORK(&mtk_dp->hdcp_work, mdrv_DPTx_hdcp_handle);
+	mtk_dp->hdcp_workqueue = create_workqueue("mtk_dp_hdcp_work");
+	if (!mtk_dp->hdcp_workqueue) {
+		dev_err(mtk_dp->dev, "failed to create hdcp work queue");
+		return -ENOMEM;
+	}
+
+	mtk_dp->hdcp_info.aux = &mtk_dp->aux;
+	mtk_dp->hdcp_info.regs = mtk_dp->regs;
 
 	mtk_dp->phy = devm_phy_get(&mtk_dp->phy_dev->dev, "dp");
 

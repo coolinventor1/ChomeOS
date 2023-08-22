@@ -2491,7 +2491,7 @@
 
 		ovl0: ovl@1c000000 {
 			compatible = "mediatek,mt8188-disp-ovl",
-				     "mediatek,mt8192-disp-ovl";
+				     "mediatek,mt8195-disp-ovl";
 			reg = <0 0x1c000000 0 0x1000>;
 			interrupts = <GIC_SPI 636 IRQ_TYPE_LEVEL_HIGH 0>;
 			power-domains = <&spm MT8188_POWER_DOMAIN_VDOSYS0>;
@@ -2499,6 +2499,9 @@
 			iommus = <&vdo_iommu M4U_PORT_L0_DISP_OVL0_RDMA0>;
 			mediatek,gce-client-reg =
 				<&gce0 SUBSYS_1c00XXXX 0x0000 0x1000>;
+			mboxes = <&gce0 10 CMDQ_THR_PRIO_1>;
+			mediatek,gce-events =
+				<CMDQ_EVENT_VDO0_DISP_OVL0_O_FRAME_DONE>;
 		};
 
 		rdma0: rdma@1c002000 {
@@ -2622,8 +2625,6 @@
 			mboxes = <&gce0 0 CMDQ_THR_PRIO_4>;
 			#clock-cells = <1>;
 			#reset-cells = <1>;
-			mediatek,gce-events =
-				<CMDQ_EVENT_VDO0_DISP_STREAM_DONE_0>;
 		};
 
 		larb0: larb@1c022000 {
@@ -2934,6 +2935,9 @@
 				 <&vdosys1 MT8188_VDO1_RST_HDR_GFX_FE0_DL_ASYNC>,
 				 <&vdosys1 MT8188_VDO1_RST_HDR_GFX_FE1_DL_ASYNC>,
 				 <&vdosys1 MT8188_VDO1_RST_HDR_VDO_BE_DL_ASYNC>;
+			mboxes = <&gce0 11 CMDQ_THR_PRIO_1>;
+			mediatek,gce-events =
+				<CMDQ_EVENT_VDO1_DISP_MIXER_FRAME_DONE_MM>;
 		};
 
 		padding0: padding@1c11d000 {

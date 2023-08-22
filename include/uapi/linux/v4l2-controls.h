@@ -985,6 +985,7 @@ enum v4l2_mpeg_mfc51_video_force_frame_type {
 /*  MPEG-class control IDs specific to the Mediatek Decoder driver as defined by V4L2 */
 #define V4L2_CID_MPEG_MTK_BASE                                  (V4L2_CTRL_CLASS_CODEC | 0x2000)
 #define V4L2_CID_MPEG_MTK_GET_SECURE_HANDLE                     (V4L2_CID_MPEG_MTK_BASE+8)
+#define V4L2_CID_MPEG_MTK_SET_SECURE_MODE                       (V4L2_CID_MPEG_MTK_BASE+9)
 
 /*  Camera class control IDs */
 

@@ -93,6 +93,30 @@
       },
       "revId": "189e1760a368e89a432a25a551cf64d65dba595f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5210a4d1_443df616",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-22T07:16:57Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "ea27a348_460d4c9c",
+      "range": {
+        "startLine": 1667,
+        "startChar": 0,
+        "endLine": 1671,
+        "endChar": 2
+      },
+      "revId": "189e1760a368e89a432a25a551cf64d65dba595f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

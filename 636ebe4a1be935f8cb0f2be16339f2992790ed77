@@ -16,6 +16,24 @@
       "message": "Maintainers might ask why are you changing function names, is it to better match the semantics?",
       "revId": "636ebe4a1be935f8cb0f2be16339f2992790ed77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c4694a_0a93fe54",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-08-22T19:59:31Z",
+      "side": 0,
+      "message": "Yes, that\u0027s the idea - the suspend/resume callbacks are not shared, so they do not require a generic name. It\u0027s customary to name them after the device they\u0027re used for, just like the runtime_suspend|resume callbacks. If the maintainer(s) object, easy to change them back.",
+      "parentUuid": "64da6f60_fa7d63e5",
+      "revId": "636ebe4a1be935f8cb0f2be16339f2992790ed77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

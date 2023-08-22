@@ -16,6 +16,24 @@
       "message": "Are you sure this should be run after other platform suspend functions? I would expect it to be the first call in this function.",
       "revId": "2c4a8eb1b694e731b9e3c8694f0ee93b2c7f0e1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330d706c_f3300e5a",
+        "filename": "drivers/mmc/host/sdhci-pci-gli.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1046,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-08-22T19:59:31Z",
+      "side": 1,
+      "message": "I don\u0027t believe the order here matters, as the functions called just before (i.e. cqhci_suspend and sdhci_suspend_host) do not depend on the negotiation flag. Please let me know if you are aware of such a dependency. If the order does not matter, setting the flag at the end of the function is cleaner, because there\u0027s no need to roll back the flag if any of the previous functions fail.",
+      "parentUuid": "675472e6_58091f9d",
+      "revId": "2c4a8eb1b694e731b9e3c8694f0ee93b2c7f0e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

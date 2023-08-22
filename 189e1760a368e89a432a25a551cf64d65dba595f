@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d97d342_f3275076",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-08-22T07:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74e0800b_f8d1cf06",
+      "range": {
+        "startLine": 1242,
+        "startChar": 6,
+        "endLine": 1242,
+        "endChar": 28
+      },
+      "revId": "189e1760a368e89a432a25a551cf64d65dba595f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0eb98c5_12725265",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-22T01:43:43Z",
       "side": 1,
       "message": "So `irq_line` is set in `cam_soc_util_get_dt_properties()` while `devm_request_irq()` is called from another function - `cam_soc_util_request_platform_resource()`.\n\nCan `cam_soc_util_release_platform_resource()` be called without calling `cam_soc_util_request_platform_resource()`? If so `devm_free_irq()` doesn\u0027t look entirely safe, or does it?",
+      "range": {
+        "startLine": 1667,
+        "startChar": 0,
+        "endLine": 1671,
+        "endChar": 2
+      },
+      "revId": "189e1760a368e89a432a25a551cf64d65dba595f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea27a348_460d4c9c",
+        "filename": "drivers/media/platform/camx/cam_utils/cam_soc_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-08-22T07:11:57Z",
+      "side": 1,
+      "message": "Is that a problem added by this CL? Maybe we should discuss that in another b/ cl?\n\n(I agree with you that the resource allocation pattern smells funny)",
+      "parentUuid": "e0eb98c5_12725265",
       "range": {
         "startLine": 1667,
         "startChar": 0,

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cecef451_e1be237f",
+        "filename": "Documentation/driver-api/isp.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-22T07:03:19Z",
+      "side": 1,
+      "message": "@ribalda wanna take a quick look?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "67337207ba9fe6da5504d315f3ff243959a1a0b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -2108,7 +2108,7 @@ static int __udp_queue_rcv_skb(struct sock *sk, struct sk_buff *skb)
 				      is_udplite);
 		UDP_INC_STATS(sock_net(sk), UDP_MIB_INERRORS, is_udplite);
 		kfree_skb(skb);
-		trace_udp_fail_queue_rcv_skb(rc, sk);
+		trace_udp_fail_queue_rcv_skb(rc, sk, skb);
 		return -1;
 	}
 
@@ -2128,6 +2128,7 @@ static int udp_queue_rcv_one_skb(struct sock *sk, struct sk_buff *skb)
 	struct udp_sock *up = udp_sk(sk);
 	int is_udplite = IS_UDPLITE(sk);
 
+	trace_udp_queue_rcv_one_skb(sk, skb);
 	/*
 	 *	Charge it to the socket, dropping if the queue is full.
 	 */
@@ -2221,6 +2222,7 @@ csum_error:
 	__UDP_INC_STATS(sock_net(sk), UDP_MIB_CSUMERRORS, is_udplite);
 drop:
 	__UDP_INC_STATS(sock_net(sk), UDP_MIB_INERRORS, is_udplite);
+	trace_udp_drop_queue_rcv_one_skb(sk, skb);
 	atomic_inc(&sk->sk_drops);
 	kfree_skb(skb);
 	return -1;

@@ -121,7 +121,7 @@ static void mtk_pll_set_rate_regs(struct mtk_clk_pll *pll, u32 pcw,
 
 	/* restore tuner_en */
 	__mtk_pll_tuner_enable(pll);
-
+	dsb(SY);
 	udelay(20);
 }
 
@@ -218,10 +218,12 @@ int mtk_pll_prepare(struct clk_hw *hw)
 
 	r = readl(pll->pwr_addr) | CON0_PWR_ON;
 	writel(r, pll->pwr_addr);
+	dsb(SY);
 	udelay(1);
 
 	r = readl(pll->pwr_addr) & ~CON0_ISO_EN;
 	writel(r, pll->pwr_addr);
+	dsb(SY);
 	udelay(1);
 
 	r = readl(pll->en_addr) | BIT(pll->data->pll_en_bit);
@@ -233,7 +235,7 @@ int mtk_pll_prepare(struct clk_hw *hw)
 	}
 
 	__mtk_pll_tuner_enable(pll);
-
+	dsb(SY);
 	udelay(20);
 
 	if (pll->data->flags & HAVE_RST_BAR) {

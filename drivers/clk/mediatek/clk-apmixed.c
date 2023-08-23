@@ -43,6 +43,7 @@ static int mtk_ref2usb_tx_prepare(struct clk_hw *hw)
 
 	val |= REF2USB_TX_EN;
 	writel(val, tx->base_addr);
+	dsb(SY);
 	udelay(100);
 
 	val |= REF2USB_TX_LPF_EN;

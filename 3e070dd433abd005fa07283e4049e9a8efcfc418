@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "856760ba_160ad0c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-08-23T09:00:11Z",
+      "side": 1,
+      "message": "Conflicts:\nkernel/sched/fair.c\nKeep both changes of the conflicts as they are unrelated.\n\nmm/zsmalloc.c\nThe incoming patch  [6b6fd80616a9c zsmalloc: consolidate zs_pool\u0027s migrate_lock and size_class\u0027s locks] conflicts with \n[84a994281128 BACKPORT: UPSTREAM: zsmalloc: fine-grained inuse ratio based fullness grouping].\nResolve the conflicts by referencing the upstream version - https://chromium.googlesource.com/chromiumos/third_party/kernel/+/f7757129e3dea336c407551c98f50057c22bb266/mm/zsmalloc.c\n\nsound/soc/intel/boards/sof_sdw.c:\nThe incoming patches, which affect this file, have already been in the CrOS branch. Keep using the CrOS version.",
+      "revId": "3e070dd433abd005fa07283e4049e9a8efcfc418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

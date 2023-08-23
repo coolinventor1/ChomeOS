@@ -3565,6 +3565,65 @@ int drm_dp_get_vc_payload_bw(const struct drm_dp_mst_topology_mgr *mgr,
 EXPORT_SYMBOL(drm_dp_get_vc_payload_bw);
 
 /**
+ * drm_dp_set_mst_topology_link_status() - set all downstream MST ports' link status
+ * @mgr: MST topology manager to set state for
+ * @status: The new status to set the MST topology to
+ *
+ * Set all downstream ports' link-status within the topology to the given status.
+ */
+void drm_dp_set_mst_topology_link_status(struct drm_dp_mst_topology_mgr *mgr,
+					 enum drm_link_status status)
+{
+	struct drm_dp_mst_branch *mstb =
+		drm_dp_mst_topology_get_mstb_validated(mgr, mgr->mst_primary);
+
+	if (!mstb) {
+		drm_dbg_kms(
+			mgr->dev,
+			"Could not get MST branch from the MST topolgy. Aborting link-status change to %d.",
+			status);
+		return;
+	}
+
+	drm_dp_set_mst_topology_link_status_recursive(mstb, status);
+	drm_dp_mst_topology_put_mstb(mstb);
+}
+EXPORT_SYMBOL(drm_dp_set_mst_topology_link_status);
+
+void drm_dp_set_mst_topology_link_status_recursive(
+	struct drm_dp_mst_branch *mstb, enum drm_link_status status)
+{
+	struct drm_dp_mst_branch *rmstb;
+	struct drm_dp_mst_port *port;
+
+	list_for_each_entry_reverse(port, &mstb->ports, next) {
+		struct drm_connector *connector = port->connector;
+
+		if (connector) {
+			drm_modeset_lock(
+				&connector->dev->mode_config.connection_mutex,
+				NULL);
+			drm_dbg_kms(
+				connector->dev,
+				"[MST-CONNECTOR:%d:%s] link status %d -> %d\n",
+				connector->base.id, connector->name,
+				connector->state->link_status, status);
+			connector->state->link_status = status;
+			drm_modeset_unlock(
+				&connector->dev->mode_config.connection_mutex);
+		}
+
+		rmstb = drm_dp_mst_topology_get_mstb_validated(mstb->mgr,
+							       port->mstb);
+		if (rmstb) {
+			drm_dp_set_mst_topology_link_status_recursive(rmstb,
+								      status);
+			drm_dp_mst_topology_put_mstb(rmstb);
+		}
+	}
+}
+
+/**
  * drm_dp_read_mst_cap() - check whether or not a sink supports MST
  * @aux: The DP AUX channel to use
  * @dpcd: A cached copy of the DPCD capabilities for this sink

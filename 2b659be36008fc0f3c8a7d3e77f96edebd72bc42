@@ -16,6 +16,24 @@
       "message": "How is this revert related to the cros-ec-pd-update driver ? It seems completely unrelated to me.",
       "revId": "2b659be36008fc0f3c8a7d3e77f96edebd72bc42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9ea49a_be72661c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-08-23T05:05:01Z",
+      "side": 1,
+      "message": "ACK, I misunderstood.",
+      "parentUuid": "056a51d6_bc28fe6f",
+      "revId": "2b659be36008fc0f3c8a7d3e77f96edebd72bc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

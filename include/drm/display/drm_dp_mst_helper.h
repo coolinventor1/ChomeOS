@@ -835,6 +835,11 @@ fixed20_12 drm_dp_get_vc_payload_bw(const struct drm_dp_mst_topology_mgr *mgr,
 
 int drm_dp_calc_pbn_mode(int clock, int bpp);
 
+void drm_dp_set_mst_topology_link_status(struct drm_dp_mst_topology_mgr *mgr,
+					 enum drm_link_status status);
+void drm_dp_set_mst_topology_link_status_recursive(
+	struct drm_dp_mst_branch *mstb, enum drm_link_status status);
+
 void drm_dp_mst_update_slots(struct drm_dp_mst_topology_state *mst_state, uint8_t link_encoding_cap);
 
 int drm_dp_add_payload_part1(struct drm_dp_mst_topology_mgr *mgr,

@@ -34,6 +34,24 @@
       "parentUuid": "58be1a72_10a1f5b8",
       "revId": "837bd04edf3ae3b69c73f3639225197d1ee2dc0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4738dad7_20cfbd85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-08-23T11:06:32Z",
+      "side": 1,
+      "message": "SGTM, let\u0027s merge this one.",
+      "parentUuid": "5fd343b2_86445ebe",
+      "revId": "837bd04edf3ae3b69c73f3639225197d1ee2dc0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

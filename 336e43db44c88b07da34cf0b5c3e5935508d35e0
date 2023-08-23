@@ -22,6 +22,30 @@
       },
       "revId": "336e43db44c88b07da34cf0b5c3e5935508d35e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b73bcaab_95387097",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-23T09:02:21Z",
+      "side": 1,
+      "message": "I don\u0027t know that test and couldn\u0027t find it.\n\nI ran CTS (several tests). But the problem in question is reproducible without any tests, you simply need to boot the kernel with lockdep.",
+      "parentUuid": "19499d50_b3478200",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "336e43db44c88b07da34cf0b5c3e5935508d35e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

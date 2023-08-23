@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "377f9bdb_8ff7d3f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "Hi pmalani, it is hard to break into 4 parts, I\u0027ll break this CL into 2 parts. I\u0027ll upload changed driver later.",
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4671bf20_a0a67dda",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "Why do you need this?\n\nCan you please sort through the headers and only include what you need?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878965ae_f6544c37",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK, I\u0027ll remove unused headers.",
+      "parentUuid": "4671bf20_a0a67dda",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -66,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ca36a6c_85905373",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK, will move to header",
+      "parentUuid": "401c37e7_b11addf6",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 59
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d131c06_f0b1563e",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -77,6 +142,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "Who defines this? Why can\u0027t there be 8 retimers (1 on each possible Type-C port).",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8d3a33_91d6e8a4",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "I don\u0027t know the exactly re-timer number, will change it to 8.",
+      "parentUuid": "0d131c06_f0b1563e",
       "range": {
         "startLine": 40,
         "startChar": 8,
@@ -112,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fefd102f_019bf6c6",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "No, they are our re-timer register define.",
+      "parentUuid": "e207b14b_f69bf652",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74f1e337_547042e7",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -123,6 +236,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "Please embed this into retimer_private. I don\u0027t see it is necessary to break it out into a separate data structure.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 2
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d01a6b61_15b4e600",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "74f1e337_547042e7",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -158,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e40db27_b5ee638a",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "57bad6ce_bdc5951d",
+      "range": {
+        "startLine": 78,
+        "startChar": 13,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14065bf5_702922d3",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -169,6 +330,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "Prefer boolean with 1 bit width if possible.",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 15
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b98c06_d3b18e21",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "14065bf5_702922d3",
       "range": {
         "startLine": 82,
         "startChar": 1,
@@ -204,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9ed265c_b853ec2b",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "280d93f7_d3879747",
+      "range": {
+        "startLine": 87,
+        "startChar": 20,
+        "endLine": 87,
+        "endChar": 24
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8e442b2_78acb518",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -215,6 +424,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "Where are these defined in the EC code base?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 29
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25923a5a_57146702",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "They are not defined in EC code. Will remove these define.",
+      "parentUuid": "d8e442b2_78acb518",
       "range": {
         "startLine": 87,
         "startChar": 0,
@@ -250,6 +483,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0af235d0_ab934888",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "Will move to header.",
+      "parentUuid": "911734a4_61d345d5",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 11
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1c20079_6b5669cf",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -261,6 +518,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "Please use a more descriptive name than \"rp\", just \"rt\" is better (or even \"port\", since you are assuming 1 retimer per port). Otherwise it is difficult to follow what is going on in code.",
+      "range": {
+        "startLine": 107,
+        "startChar": 24,
+        "endLine": 107,
+        "endChar": 26
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9763fb_efdf83c3",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "f1c20079_6b5669cf",
       "range": {
         "startLine": 107,
         "startChar": 24,
@@ -290,6 +571,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73fa321c_ac4257f6",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "57b8b702_4aa03698",
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68629451_d214818d",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -301,6 +600,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "params",
+      "range": {
+        "startLine": 178,
+        "startChar": 32,
+        "endLine": 178,
+        "endChar": 34
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2aa3654_0c3d229c",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "68629451_d214818d",
       "range": {
         "startLine": 178,
         "startChar": 32,
@@ -336,6 +659,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b88a604a_bc9e5e9d",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "31ad4046_b50b33a4",
+      "range": {
+        "startLine": 179,
+        "startChar": 33,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd4511e3_e5b2d21a",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -347,6 +694,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "Why are these stubs here? I don\u0027t think you need to defin them if the are just stubs and you are using ioctls anyway.\n\nFTR, I would *much* prefer standard file operations to ioctls.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 1
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d52b31_2653bb52",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "Will remove it.",
+      "parentUuid": "dd4511e3_e5b2d21a",
       "range": {
         "startLine": 266,
         "startChar": 0,
@@ -382,6 +753,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4040bf14_86223b36",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "cca6bb47_fbdab9f4",
+      "range": {
+        "startLine": 311,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 2
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eebc57f1_fb51c838",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -393,6 +788,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "Please don\u0027t consume legitimate error codes generated by the system and replace them with your own.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 14
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d2830d_5d61dc18",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "eebc57f1_fb51c838",
       "range": {
         "startLine": 311,
         "startChar": 0,
@@ -428,6 +847,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bb89feb_5318c8a0",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "b15c25b4_f2ed61c5",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 36
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b007f94d_a25d5d99",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -439,6 +882,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "Please don\u0027t compare the number of ports to the number of retimers. You are comparing two different things. If you are pulling the number of ports, you should only compare it to the maximum number of allowable ports on a Chromebook).",
+      "range": {
+        "startLine": 504,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 0
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd658c8c_f652a148",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "This is overflow checking, as driver declared the buffer array by EC_RETIMER_MAX_NUM, so it cannot exceed EC_RETIMER_MAX_NUM re-timers.",
+      "parentUuid": "b007f94d_a25d5d99",
       "range": {
         "startLine": 504,
         "startChar": 0,
@@ -474,6 +941,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "faf491d6_a8de52d9",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "be470cd6_cedcc549",
+      "range": {
+        "startLine": 536,
+        "startChar": 2,
+        "endLine": 539,
+        "endChar": 3
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b57c5a56_88f58d41",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -485,6 +976,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "cros_ec_free_chr_devices",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 549,
+        "endChar": 27
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee9ebd8_18ff4196",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "b57c5a56_88f58d41",
       "range": {
         "startLine": 549,
         "startChar": 12,
@@ -520,6 +1035,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3626847_fca807fb",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "As the \"retimer_count\" is get from ACPI table, it is total re-timer count. As driver will register chr device for each re-timer, so need check every re-timer.",
+      "parentUuid": "7c93a0b4_731fb49c",
+      "range": {
+        "startLine": 554,
+        "startChar": 17,
+        "endLine": 554,
+        "endChar": 27
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b551e64b_27a9c194",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -531,6 +1070,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "I don\u0027t see this being used any where else in this function. Please drop.",
+      "range": {
+        "startLine": 577,
+        "startChar": 0,
+        "endLine": 577,
+        "endChar": 38
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed5fda7_f8015970",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "b551e64b_27a9c194",
       "range": {
         "startLine": 577,
         "startChar": 0,
@@ -566,6 +1129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8c0fdc6_3754b974",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "OK, change to rt_data",
+      "parentUuid": "0bcbd8e2_184d9676",
+      "range": {
+        "startLine": 578,
+        "startChar": 30,
+        "endLine": 578,
+        "endChar": 33
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9a7ddee_5c71dce5",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -589,6 +1176,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c012ad22_2021def3",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "Yes, will remove class_create",
+      "parentUuid": "a9a7ddee_5c71dce5",
+      "range": {
+        "startLine": 594,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 2
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2eb09511_7552248c",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 5
@@ -600,6 +1211,30 @@
       "writtenOn": "2023-08-22T17:04:14Z",
       "side": 1,
       "message": "Have you been able to test this out on a DT system? If not, please remove DT support. If you add it, you need to add the corresponding DT bindings, which is a long winding process, and not necessary for this platform.",
+      "range": {
+        "startLine": 628,
+        "startChar": 0,
+        "endLine": 634,
+        "endChar": 6
+      },
+      "revId": "e66e44f9ea0b1886fb31230697f4ee38d20056db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "729d05df_d80636d2",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1520485
+      },
+      "writtenOn": "2023-08-23T09:31:20Z",
+      "side": 1,
+      "message": "Will remove DT support",
+      "parentUuid": "2eb09511_7552248c",
       "range": {
         "startLine": 628,
         "startChar": 0,

@@ -88,6 +88,24 @@
       "parentUuid": "c329c3a1_4f109285",
       "revId": "a5433cbfd563ae4d8c6f9f5fb387495e47f177e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2011dc5c_3d24fe15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-08-23T07:23:53Z",
+      "side": 1,
+      "message": "I see.\n\n\nThere are some remaining errors:\n\n```\n../drivers/usb/gadget/function/f_accessory.c:965:5: error: no previous prototype for ‘acc_ctrlrequest’ [-Werror\u003dmissing-prototypes]\n  965 | int acc_ctrlrequest(struct usb_composite_dev *cdev,\n      |     ^~~~~~~~~~~~~~~\n../drivers/usb/gadget/function/f_accessory.c:1421:6: error: no previous prototype for ‘acc_disconnect’ [-Werror\u003dmissing-prototypes]\n 1421 | void acc_disconnect(void)\n      |      ^~~~~~~~~~~~~~\n../drivers/usb/gadget/function/f_accessory.c:1526:5: error: no previous prototype for ‘acc_ctrlrequest_configfs’ [-Werror\u003dmissing-prototypes]\n 1526 | int acc_ctrlrequest_configfs(struct usb_function *f,\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~\n```\n\n\nProposed https://crrev.com/c/4805765 and https://crrev.com/c/4805766 to fix them.",
+      "parentUuid": "9be149a2_25fa1dbb",
+      "revId": "a5433cbfd563ae4d8c6f9f5fb387495e47f177e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

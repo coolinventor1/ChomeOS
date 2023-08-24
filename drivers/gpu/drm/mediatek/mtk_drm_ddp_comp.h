@@ -81,6 +81,8 @@ struct mtk_ddp_comp_funcs {
 	void (*add)(struct device *dev, struct mtk_mutex *mutex);
 	void (*remove)(struct device *dev, struct mtk_mutex *mutex);
 	int (*encoder_index)(struct device *dev);
+	size_t (*crc_count)(struct device *dev);
+	void (*crc_read)(struct device *dev, uint32_t *entry);
 };
 
 struct mtk_ddp_comp {

@@ -25,6 +25,23 @@
 #include "mtk_drm_plane.h"
 
 /*
+ * struct mtk_drm_crc - CRC info of the CRTC
+ * @comp: component which is chosen as CRC generator
+ * @count: how many CRCs the CRTC supports
+ * @entry: value of the CRCs (array)
+ *
+ * Hardware components could generate more than one CRC,
+ * for example, one for odd lines, another for even lines of the frame buffer,
+ * and each CRC takes 4 bytes in memory, here we record how many CRC the
+ * generator supports, and access them as an array.
+ */
+struct mtk_drm_crc {
+	struct mtk_ddp_comp *comp;
+	size_t count;
+	uint32_t *entry;
+};
+
+/*
  * struct mtk_drm_crtc - MediaTek specific crtc structure.
  * @base: crtc object.
  * @enabled: records whether crtc_enable succeeded
@@ -34,6 +51,7 @@
  * @mutex: handle to one of the ten disp_mutex streams
  * @ddp_comp_nr: number of components in ddp_comp
  * @ddp_comp: array of pointers the mtk_ddp_comp structures used by this crtc
+ * @crc: CRC information
  *
  * TODO: Needs update: this header is missing a bunch of member descriptions.
  */
@@ -71,6 +89,8 @@ struct mtk_drm_crtc {
 	/* lock for display hardware access */
 	struct mutex			hw_lock;
 	bool				config_updating;
+
+	struct mtk_drm_crc		crc;
 };
 
 struct mtk_crtc_state {
@@ -625,6 +645,16 @@ static void mtk_crtc_ddp_irq(void *data)
 	struct drm_crtc *crtc = data;
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
+	struct mtk_ddp_comp *comp = mtk_crtc->crc.comp;
+	static uint32_t frame;
+
+	if (crtc->crc.opened) {
+		if (comp->funcs->crc_read)
+			comp->funcs->crc_read(comp->dev, mtk_crtc->crc.entry);
+		else
+			DRM_ERROR("crtc-%d: .crc_read is undefined\n",
+				  drm_crtc_index(&mtk_crtc->base));
+	}
 
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	if (!priv->data->shadow_register && !mtk_crtc->cmdq_client.chan)
@@ -636,6 +666,21 @@ static void mtk_crtc_ddp_irq(void *data)
 	if (!priv->data->shadow_register)
 		mtk_crtc_ddp_config(crtc, NULL);
 #endif
+
+	if (crtc->crc.opened) {
+		if (++frame > 1) {
+			/*
+			 * skip the first crc because when the first vblank arrived,
+			 * the first frame is just being prepared and will show at
+			 * the next vsync
+			 */
+			drm_crtc_add_crc_entry(crtc, true,
+					       drm_crtc_vblank_count(crtc),
+					       mtk_crtc->crc.entry);
+		}
+	} else {
+		frame = 0;
+	}
 	mtk_drm_finish_page_flip(mtk_crtc);
 }
 
@@ -655,6 +700,31 @@ static void mtk_drm_crtc_disable_vblank(struct drm_crtc *crtc)
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 
 	mtk_ddp_comp_disable_vblank(comp);
+}
+
+static int mtk_drm_crtc_set_crc_source(struct drm_crtc *crtc, const char *source)
+{
+	if (source && strcmp(source, "auto") != 0) {
+		DRM_DEBUG_DRIVER("%s(crtc-%d): unknown source '%s'\n",
+				 __func__, drm_crtc_index(crtc), source);
+		return -EINVAL;
+	}
+	return 0;
+}
+
+static int mtk_drm_crtc_verify_crc_source(struct drm_crtc *crtc,
+					  const char *source,
+					  size_t *count)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+	if (source && strcmp(source, "auto") != 0) {
+		DRM_DEBUG_DRIVER("%s(crtc-%d): unknown source '%s'\n",
+				 __func__, drm_crtc_index(crtc), source);
+		return -EINVAL;
+	}
+	*count = mtk_crtc->crc.count;
+	return 0;
 }
 
 static unsigned int mtk_drm_crtc_max_num_route_comp(struct mtk_drm_crtc *mtk_crtc)
@@ -874,6 +944,8 @@ static const struct drm_crtc_funcs mtk_crtc_funcs = {
 	.atomic_destroy_state	= mtk_drm_crtc_destroy_state,
 	.enable_vblank		= mtk_drm_crtc_enable_vblank,
 	.disable_vblank		= mtk_drm_crtc_disable_vblank,
+	.set_crc_source		= mtk_drm_crtc_set_crc_source,
+	.verify_crc_source	= mtk_drm_crtc_verify_crc_source,
 };
 
 static const struct drm_crtc_helper_funcs mtk_crtc_helper_funcs = {
@@ -1075,6 +1147,18 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 
 			if (comp->funcs->ctm_set)
 				has_ctm = true;
+
+			if (comp->funcs->crc_count && !mtk_crtc->crc.comp) {
+				mtk_crtc->crc.comp = comp;
+				mtk_crtc->crc.count = comp->funcs->crc_count(comp->dev);
+				mtk_crtc->crc.entry = kcalloc(mtk_crtc->crc.count,
+							      sizeof(*mtk_crtc->crc.entry),
+							      GFP_ATOMIC);
+				if (!mtk_crtc->crc.entry) {
+					dev_err(dev, "crc: failed to allocate memory\n");
+					return -ENOMEM;
+				}
+			}
 		}
 
 		mtk_ddp_comp_register_vblank_cb(comp, mtk_crtc_ddp_irq,

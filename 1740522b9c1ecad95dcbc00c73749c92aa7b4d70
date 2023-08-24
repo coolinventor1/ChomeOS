@@ -141,6 +141,24 @@
       "parentUuid": "71fa6a72_1c520405",
       "revId": "1740522b9c1ecad95dcbc00c73749c92aa7b4d70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbc4f27_18732cea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-24T05:39:11Z",
+      "side": 1,
+      "message": "Alright... My apologies. It seems that we need \"zsmalloc: fix races between modifications of fullness and isolated\" after all (for 6.1 and 5.15). That race condition got me once again, it\u0027s not trivial to spot. I\u0027ll create separate CLs once I\u0027m done with conflict resolution and testing.",
+      "parentUuid": "90c3ed46_de5b4919",
+      "revId": "1740522b9c1ecad95dcbc00c73749c92aa7b4d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

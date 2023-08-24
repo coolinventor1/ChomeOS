@@ -467,9 +467,13 @@ static const struct dmi_system_id sof_sdw_quirk_table[] = {
 			DMI_MATCH(DMI_SYS_VENDOR, "Google"),
 			DMI_MATCH(DMI_PRODUCT_NAME, "Rex"),
 		},
+<<<<<<< HEAD   (95969a FIXUP: FROMGIT: ANDROID: usb: f_accessory: Check buffer size)
 		.driver_data = (void *)(SOF_SDW_PCH_DMIC |
 					SOF_BT_OFFLOAD_SSP(1) |
 					SOF_SSP_BT_OFFLOAD_PRESENT),
+=======
+		.driver_data = (void *)(SOF_SDW_PCH_DMIC),
+>>>>>>> BRANCH (b2c3d6 Revert "zsmalloc: consolidate zs_pool's migrate_lock and siz)
 	},
 	/* LunarLake devices */
 	{

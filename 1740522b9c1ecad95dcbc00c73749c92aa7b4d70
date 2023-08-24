@@ -69,6 +69,24 @@
       "parentUuid": "53f41615_68069ce8",
       "revId": "1740522b9c1ecad95dcbc00c73749c92aa7b4d70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5beeb6_40b2cbc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-24T04:27:23Z",
+      "side": 1,
+      "message": "Hmm, we probably don\u0027t even need \"zsmalloc: fix races between modifications of fullness and isolated\". Looking at v6.1 zsmalloc, we update fullness and isolated under zspage\u0027s migrate_write_lock(), so we should not see overlapped stores.",
+      "parentUuid": "68ff7e95_ab1da101",
+      "revId": "1740522b9c1ecad95dcbc00c73749c92aa7b4d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

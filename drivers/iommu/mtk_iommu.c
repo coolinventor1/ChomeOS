@@ -462,6 +462,7 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 	const struct mtk_iommu_plat_data *plat_data = data->plat_data;
 	void __iomem *base = bank->base;
 	u64 fault_iova, fault_pa;
+	phys_addr_t fault_pa_sw;
 	bool layer, write;
 
 	/* Read error info from registers */
@@ -506,11 +507,12 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 
 	if (!dom || report_iommu_fault(&dom->domain, bank->parent_dev, fault_iova,
 			       write ? IOMMU_FAULT_WRITE : IOMMU_FAULT_READ)) {
+		fault_pa_sw = dom ? iommu_iova_to_phys(&dom->domain, fault_iova) : 0;
 		dev_err_ratelimited(
 			bank->parent_dev,
-			"fault type=0x%x iova=0x%llx pa=0x%llx master=0x%x(larb=%d port=%d) layer=%d %s\n",
-			int_state, fault_iova, fault_pa, regval, fault_larb, fault_port,
-			layer, write ? "write" : "read");
+			"fault type=0x%x iova=0x%llx pa=0x%llx(%pa) master=0x%x(larb=%d port=%d) layer=%d %s pgd=0x%llx\n",
+			int_state, fault_iova, fault_pa, &fault_pa_sw, regval, fault_larb, fault_port,
+			layer, write ? "write" : "read", readl_relaxed(base + REG_MMU_PT_BASE_ADDR));
 	}
 
 	/* Interrupt clear */
@@ -757,6 +759,8 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 		}
 		bank->m4u_dom = dom;
 		writel(dom->cfg.arm_v7s_cfg.ttbr, bank->base + REG_MMU_PT_BASE_ADDR);
+		dev_info(m4udev, "set pgd 0x%llx for 0x%x.\n",
+			 dom->cfg.arm_v7s_cfg.ttbr, bank->base);
 
 		pm_runtime_put(m4udev);
 	}

@@ -33,6 +33,23 @@
       "message": "TPM approved the M117 in b/285880470#comment41",
       "revId": "b0e1ebd8dfcdbfcd39e1233171b74f5ed5e245cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "514e312d_195af233",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318626
+      },
+      "writtenOn": "2023-08-24T03:36:45Z",
+      "side": 1,
+      "message": "Ricardo, can you help merge this cherry-pick? Thanks!",
+      "revId": "b0e1ebd8dfcdbfcd39e1233171b74f5ed5e245cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -13,7 +13,252 @@
 #include <linux/iopoll.h>
 #include <linux/miscdevice.h>
 #include <linux/platform_data/cros_ec_anx_retimer.h>
+#include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_device.h>
+
+static long cros_ec_retimer_i2c_write(struct retimer_private *rt,
+				      u8 offset,
+				      u8 len,
+				      u8 *data)
+{
+	long size;
+	struct cros_ec_dev *ec = rt->ec;
+	u8 cmd_buffer[256];
+	struct ec_params_i2c_passthru *params;
+	struct ec_response_i2c_passthru *resp;
+	struct ec_params_i2c_passthru_msg *msg;
+	u8 *pdata;
+
+	params = (struct ec_params_i2c_passthru *)cmd_buffer;
+	resp = (struct ec_response_i2c_passthru *)cmd_buffer;
+	msg = params->msg;
+
+	params->port = rt->retimer_on_usbc_port;
+	params->num_msgs = 1;
+	msg->addr_flags = rt->retimer_slave_addr;
+	msg->len = len + 1;
+
+	/* header length */
+	size = sizeof(*params) + params->num_msgs * sizeof(*msg);
+	pdata = (u8 *)params + size;
+	/* set I2C offset */
+	*pdata++ = offset;
+	/* copy I2C payload */
+	memcpy(pdata, data, len);
+
+	return cros_ec_cmd(ec->ec_dev, 0, EC_CMD_I2C_PASSTHRU,
+			   params, size + len + 1, resp, sizeof(*resp));
+}
+
+static long cros_ec_retimer_i2c_read(struct retimer_private *rt,
+				     u8 offset,
+				     u8 len,
+				     u8 *data)
+{
+	long size;
+	struct cros_ec_dev *ec = rt->ec;
+	u8 cmd_buffer[256];
+	struct ec_params_i2c_passthru *params;
+	struct ec_response_i2c_passthru *resp;
+	struct ec_params_i2c_passthru_msg *msg;
+	u8 *pdata;
+
+	params = (struct ec_params_i2c_passthru *)cmd_buffer;
+	resp = (struct ec_response_i2c_passthru *)cmd_buffer;
+	msg = params->msg;
+
+	params->port = rt->retimer_on_usbc_port;
+	params->num_msgs = 2;
+	msg->addr_flags = rt->retimer_slave_addr;
+	msg->len = 1;
+
+	/* header length */
+	size = sizeof(*params) + params->num_msgs * sizeof(*msg);
+	pdata = (u8 *)params + size;
+	/* set I2C offset */
+	*pdata++ = offset;
+
+	msg++;
+	msg->addr_flags = rt->retimer_slave_addr | EC_I2C_FLAG_READ;
+	msg->len = len;
+
+	return cros_ec_cmd(ec->ec_dev, 0, EC_CMD_I2C_PASSTHRU,
+			   params, size + 1, resp, sizeof(*resp) + len);
+}
+
+static long cros_ec_retimer_ioctl_get_ver(struct retimer_private *rt,
+					  void __user *arg)
+{
+	struct device *dev = rt->dev;
+	long ret;
+	u8 data[4];
+
+	ret = cros_ec_retimer_i2c_read(rt, ANX7452_FLASH_OCM_VER, 2, data);
+	if (ret < 0) {
+		dev_err(dev, "I2C read 1 byte from 0x%x fail: %ld\n",
+			ANX7452_FLASH_OCM_VER, ret);
+		return ret;
+	}
+
+	if (copy_to_user(arg, data, 2))
+		return -EFAULT;
+
+	return 0;
+}
+
+static long cros_ec_retimer_ioctl_init(struct retimer_private *rt)
+{
+	struct device *dev = rt->dev;
+	u8 data[4];
+	long ret;
+
+	rt->current_chunks = 0;
+
+	/* Enable firmware update */
+	data[0] = FLASH_UPDATE_EN;
+	ret = cros_ec_retimer_i2c_write(rt, ANX7452_UPDATE_MODE, 1, data);
+	if (ret < 0) {
+		dev_err(dev, "I2C write 1 byte to 0x%x fail: %ld\n",
+			ANX7452_UPDATE_MODE, ret);
+		return ret;
+	}
+
+	memset(data, 0, sizeof(data));
+	/* Set flash address */
+	ret = cros_ec_retimer_i2c_write(rt, ANX7452_UPDATE_ADDR_L, 3, data);
+	if (ret < 0) {
+		dev_err(dev, "I2C write 3 bytes to 0x%x fail: %ld\n",
+			ANX7452_UPDATE_ADDR_L, ret);
+		return ret;
+	}
+
+	data[0] = DISABLE_FW_VER_CHK;
+	ret = cros_ec_retimer_i2c_write(rt, ANX7452_FLASH_MODE, 1, data);
+	if (ret < 0) {
+		dev_err(dev, "I2C write 1 byte to 0x%x fail: %ld\n",
+			ANX7452_FLASH_MODE, ret);
+		return ret;
+	}
+
+	dev_dbg(dev, "retimer firmware update initial finish\n");
+
+	return 0;
+}
+
+static long cros_ec_retimer_get_update_mode(struct retimer_private *rt)
+{
+	long ret;
+	u8 data;
+	struct device *dev = rt->dev;
+
+	ret = cros_ec_retimer_i2c_read(rt, ANX7452_UPDATE_MODE, 1, &data);
+	if (ret < 0) {
+		dev_err(dev, "I2C read 1 byte from 0x%x fail: %ld\n",
+			ANX7452_UPDATE_MODE, ret);
+		return ret;
+	}
+
+	return data;
+}
+
+static long cros_ec_retimer_ioctl_write(struct retimer_private *rt,
+					void __user *arg)
+{
+	struct device *dev = rt->dev;
+	struct anx_retimer_firmware arf;
+	long ret, val;
+
+	if (copy_from_user(&arf, arg, sizeof(arf)))
+		return -EFAULT;
+
+	if (arf.current_chunks != rt->current_chunks)
+		return -EINVAL;
+
+	for (int i = 0; i < BUFFER_SLICE_NUM; i++) {
+		ret = cros_ec_retimer_i2c_write(rt, FLASH_BUFFER,
+						BUFFER_LENGTH,
+						&arf.data[i * BUFFER_LENGTH]);
+		if (ret < 0) {
+			dev_err(dev, "I2C write 16 bytes to 0x%x fail: %ld\n",
+				FLASH_BUFFER, ret);
+			return ret;
+		}
+	}
+
+	ret = readx_poll_timeout(cros_ec_retimer_get_update_mode, rt, val,
+				 ((val == -EIO) || (val & FLASH_WRITE_DONE)),
+				 2000, 2000 * 100);
+	if (ret) {
+		dev_err(dev, "I2C read 1 byte from 0x%x fail: %ld\n",
+			ANX7452_UPDATE_MODE, ret);
+		return ret;
+	}
+
+	dev_dbg(dev, "chunks: %d \tretimer write finish\n", arf.current_chunks);
+	arf.current_chunks++;
+
+	return 0;
+}
+
+static long cros_ec_retimer_get_update_status(struct retimer_private *rt)
+{
+	long ret;
+	u8 data;
+	struct device *dev = rt->dev;
+
+	ret = cros_ec_retimer_i2c_read(rt, ANX7452_UPDATE_STATUS, 1, &data);
+	if (ret < 0) {
+		dev_err(dev, "I2C read 1 byte from 0x%x fail: %ld\n",
+			ANX7452_UPDATE_STATUS, ret);
+		return ret;
+	}
+
+	return data;
+}
+
+static long cros_ec_retimer_ioctl_write_done(struct retimer_private *rt)
+{
+	struct device *dev = rt->dev;
+	u8 data;
+	long ret, val;
+
+	data = FLASH_UPDATE_DONE;
+	ret = cros_ec_retimer_i2c_write(rt, ANX7452_UPDATE_OP, 1, &data);
+	if (ret < 0) {
+		dev_err(dev, "I2C write 1 byte to 0x%x fail: %ld\n",
+			ANX7452_UPDATE_OP, ret);
+		return ret;
+	}
+
+	ret = readx_poll_timeout(cros_ec_retimer_get_update_status, rt, val,
+				 ((val == -EIO) ||
+				  ((val & FLASH_UPDATE_SUCC) ==
+				   FLASH_UPDATE_SUCC)),
+				 2000, 2000 * 100);
+	if (ret) {
+		dev_dbg(dev, "I2C read 1 byte from 0x%x fail: %ld\n",
+			ANX7452_UPDATE_STATUS, ret);
+		return ret;
+	}
+
+	ret = cros_ec_retimer_i2c_read(rt, ANX7452_UPDATE_ERR, 1, &data);
+	if (ret < 0) {
+		dev_err(dev, "I2C read 1 byte from 0x%x fail: %ld\n",
+			ANX7452_UPDATE_ERR, ret);
+		return ret;
+	}
+
+	if (data & 0xF0) {
+		dev_dbg(dev, "firmware update fail: 0x%x\n", data & 0xF0);
+		return -EFAULT;
+	}
+
+	rt->current_chunks = 0;
+
+	dev_dbg(dev, "retimer firmware update finish\n");
+
+	return 0;
+}
 
 static int ec_retimer_open(struct inode *inode, struct file *fp)
 {
@@ -47,7 +292,23 @@ static int ec_retimer_release(struct inode *inode, struct file *fp)
 static long ec_retimer_ioctl(struct file *fp,
 			     unsigned int cmd, unsigned long arg)
 {
-	return 0;
+	struct retimer_private *rt = fp->private_data;
+
+	if (_IOC_TYPE(cmd) != RETIMER_IOC)
+		return -ENOTTY;
+
+	switch (cmd) {
+	case CMD_RETIMER_GET_VER:
+		return cros_ec_retimer_ioctl_get_ver(rt, (void __user *)arg);
+	case CMD_RETIMER_INIT:
+		return cros_ec_retimer_ioctl_init(rt);
+	case CMD_RETIMER_WRITE:
+		return cros_ec_retimer_ioctl_write(rt, (void __user *)arg);
+	case CMD_RETIMER_WRITE_DONE:
+		return cros_ec_retimer_ioctl_write_done(rt);
+	}
+
+	return -ENOTTY;
 }
 
 /*

@@ -123,6 +123,24 @@
       "parentUuid": "cb7859d5_c1affaa1",
       "revId": "1740522b9c1ecad95dcbc00c73749c92aa7b4d70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c3ed46_de5b4919",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-24T04:57:01Z",
+      "side": 1,
+      "message": "I\u0027ll take another look at \"zsmalloc: fix races between modifications of fullness and isolated\". If we need that patch then I\u0027ll create a separate CL.",
+      "parentUuid": "71fa6a72_1c520405",
+      "revId": "1740522b9c1ecad95dcbc00c73749c92aa7b4d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,47 @@
       "message": "Stephen,\n\ndo you have any comments/feedback about this patch as one of the maintainers of this file ?\nSorry, I guess I should have asked earlier. I did copy you on the upstream submission, but neglected to add you as reviewer here.",
       "revId": "bae8b1c6f5904ba8ceee927c3d455b6465e31f34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faac7a52_c822e3fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-08-24T17:47:42Z",
+      "side": 1,
+      "message": "I can review upstream. My inbox is backlogged from summer vacation.",
+      "parentUuid": "92b59b0a_15256b57",
+      "revId": "bae8b1c6f5904ba8ceee927c3d455b6465e31f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "842ee69d_0d3be0b8",
+        "filename": "kernel/time/alarmtimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-08-24T17:47:42Z",
+      "side": 1,
+      "message": "Is this assuming that the system is configured for autosuspend?",
+      "range": {
+        "startLine": 298,
+        "startChar": 55,
+        "endLine": 299,
+        "endChar": 47
+      },
+      "revId": "bae8b1c6f5904ba8ceee927c3d455b6465e31f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

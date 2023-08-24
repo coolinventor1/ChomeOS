@@ -160,6 +160,8 @@ static void apu_reset_mp(struct mtk_apu *apu)
 		spin_lock_irqsave(&apu->reg_lock, flags);
 		/* reset uP */
 		iowrite32(0, apu->md32_sysctrl + MD32_SYS_CTRL);
+		/* push the writtten value onto the device */
+		ioread32(apu->md32_sysctrl + MD32_SYS_CTRL);
 		spin_unlock_irqrestore(&apu->reg_lock, flags);
 
 		udelay(10);

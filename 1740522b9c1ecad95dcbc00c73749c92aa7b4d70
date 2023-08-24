@@ -105,6 +105,24 @@
       "parentUuid": "9b5beeb6_40b2cbc7",
       "revId": "1740522b9c1ecad95dcbc00c73749c92aa7b4d70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71fa6a72_1c520405",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-08-24T04:41:30Z",
+      "side": 1,
+      "message": "Thanks I will upload another patchset with zsmalloc patches reverted.",
+      "parentUuid": "cb7859d5_c1affaa1",
+      "revId": "1740522b9c1ecad95dcbc00c73749c92aa7b4d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

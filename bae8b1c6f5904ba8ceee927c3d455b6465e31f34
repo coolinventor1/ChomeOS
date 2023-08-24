@@ -57,6 +57,30 @@
       },
       "revId": "bae8b1c6f5904ba8ceee927c3d455b6465e31f34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed01ff6_68e49e1c",
+        "filename": "kernel/time/alarmtimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-24T18:06:38Z",
+      "side": 1,
+      "message": "It assumes that the system is exactly in the same situation that caused it to suspend in the first place and to wake it up after the requested period of time (or earlier). The behavior is quite similar to what already happens with many alarm timers who limit the time internally (for example by truncating alarms more than 24 hours in the future, worst case by turning 24h1m of sleep time into 1m). I don\u0027t know how else to express that; I am open to suggestions.",
+      "parentUuid": "842ee69d_0d3be0b8",
+      "range": {
+        "startLine": 298,
+        "startChar": 55,
+        "endLine": 299,
+        "endChar": 47
+      },
+      "revId": "bae8b1c6f5904ba8ceee927c3d455b6465e31f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

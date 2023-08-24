@@ -16,6 +16,41 @@
       "message": "@senozhatsky could you help take a look at the conflict resolution of mm/zsmalloc.c? Thanks.",
       "revId": "1740522b9c1ecad95dcbc00c73749c92aa7b4d70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f41615_68069ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-24T04:21:29Z",
+      "side": 1,
+      "message": "We",
+      "revId": "1740522b9c1ecad95dcbc00c73749c92aa7b4d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ff7e95_ab1da101",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-24T04:21:29Z",
+      "side": 1,
+      "message": "We have \"zsmalloc: allow only one active pool compaction context\" backported crrev/c/4521167\n\nWe probably don\u0027t need \"zsmalloc: consolidate zs_pool\u0027s migrate_lock and size_class\u0027s locks\".\n\nI think the only needed one is \"zsmalloc: fix races between modifications of fullness and isolated\"",
+      "parentUuid": "799db620_4c5b8657",
+      "revId": "1740522b9c1ecad95dcbc00c73749c92aa7b4d70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

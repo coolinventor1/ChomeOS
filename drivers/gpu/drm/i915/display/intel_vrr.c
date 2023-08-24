@@ -8,7 +8,9 @@
 #include "i915_reg.h"
 #include "intel_de.h"
 #include "intel_display_types.h"
+#include "intel_panel.h"
 #include "intel_vrr.h"
+#include "intel_dp.h"
 
 bool intel_vrr_is_capable(struct intel_connector *connector)
 {
@@ -105,6 +107,9 @@ intel_vrr_compute_config(struct intel_crtc_state *crtc_state,
 	struct intel_connector *connector =
 		to_intel_connector(conn_state->connector);
 	struct drm_display_mode *adjusted_mode = &crtc_state->hw.adjusted_mode;
+	const struct drm_display_mode *panel_preferred_mode =
+		intel_dp_is_edp(intel_attached_dp(connector)) ?
+		intel_panel_preferred_fixed_mode(connector) : NULL;
 	const struct drm_display_info *info = &connector->base.display_info;
 	int vmin, vmax;
 
@@ -157,6 +162,19 @@ intel_vrr_compute_config(struct intel_crtc_state *crtc_state,
 	if (crtc_state->uapi.vrr_enabled) {
 		crtc_state->vrr.enable = true;
 		crtc_state->mode_flags |= I915_MODE_FLAG_VRR;
+	}
+
+	/*
+	 * FIXME: Currently since VRR + DRR fastset cannot work together
+	 * disable VRR enable if we are in downclock mode of DRR.
+	 *
+	 * Remove this once we start handling updating VRR parameters
+	 * in DRR fastset.
+	 */
+	if (panel_preferred_mode &&
+	    panel_preferred_mode->clock != adjusted_mode->clock) {
+		crtc_state->vrr.enable = false;
+		crtc_state->mode_flags &= ~I915_MODE_FLAG_VRR;
 	}
 }
 

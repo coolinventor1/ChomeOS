@@ -405,6 +405,11 @@ PVRSRVBridgeRGXCreateHWRTDataSet(IMG_UINT32 ui32DispatchTableEntry,
 						      _RGXCreateHWRTDataSetpsKmHwRTDataSetIntRelease);
 			if (unlikely(psRGXCreateHWRTDataSetOUT->eError != PVRSRV_OK))
 			{
+				/* Ensure the remaining handles are set to NULL */
+				OSCachedMemSet(&hKmHwRTDataSetInt2[i + 1],
+					       0,
+					       sizeof(*hKmHwRTDataSetInt2) * (RGXMKIF_NUM_RTDATAS -
+									      i));
 				UnlockHandle(psConnection->psHandleBase);
 				goto RGXCreateHWRTDataSet_exit;
 			}
@@ -455,20 +460,66 @@ RGXCreateHWRTDataSet_exit:
 
 	if (psRGXCreateHWRTDataSetOUT->eError != PVRSRV_OK)
 	{
+		if (hKmHwRTDataSetInt2)
 		{
-			IMG_UINT32 i;
+			PVRSRV_ERROR eError;
 
-			if (hKmHwRTDataSetInt2)
+			/* Lock over handle creation cleanup. */
+			LockHandle(psConnection->psHandleBase);
+
 			{
-				for (i = 0; i < RGXMKIF_NUM_RTDATAS; i++)
+				IMG_UINT32 idx;
+				for (idx = 0; idx < RGXMKIF_NUM_RTDATAS; idx++)
 				{
-					if (hKmHwRTDataSetInt2[i])
+					if (hKmHwRTDataSetInt2[idx])
 					{
-						RGXDestroyHWRTDataSet(hKmHwRTDataSetInt2[i]);
+
+						eError =
+						    PVRSRVDestroyHandleUnlocked(psConnection->
+										psHandleBase,
+										hKmHwRTDataSetInt2
+										[idx],
+										PVRSRV_HANDLE_TYPE_RGX_KM_HW_RT_DATASET);
+						if (unlikely
+						    ((eError != PVRSRV_OK)
+						     && (eError != PVRSRV_ERROR_RETRY)))
+						{
+							PVR_DPF((PVR_DBG_ERROR,
+								 "%s: %s",
+								 __func__,
+								 PVRSRVGetErrorString(eError)));
+						}
+						/* Releasing the handle should free/destroy/release the resource.
+						 * This should never fail... */
+						PVR_ASSERT((eError == PVRSRV_OK)
+							   || (eError == PVRSRV_ERROR_RETRY));
+
+					}
+					else
+					{
+						/* Free/Destroy/Release the resource  */
+						RGXDestroyHWRTDataSet(psKmHwRTDataSetInt[idx]);
 					}
 				}
 			}
+
+			/* Release now we have cleaned up creation handles. */
+			UnlockHandle(psConnection->psHandleBase);
+
 		}
+
+		else if (psKmHwRTDataSetInt)
+		{
+			IMG_UINT32 i;
+			for (i = 0; i < RGXMKIF_NUM_RTDATAS; i++)
+			{
+				if (psKmHwRTDataSetInt[i])
+				{
+					RGXDestroyHWRTDataSet(psKmHwRTDataSetInt[i]);
+				}
+			}
+		}
+
 	}
 
 	/* Allocated space should be equal to the last updated offset */

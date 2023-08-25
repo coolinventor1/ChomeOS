@@ -260,6 +260,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac3009f2_5552e9b1",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T16:50:31Z",
+      "side": 1,
+      "message": "Sorry, I should have been more descriptive in my comment.\n\nWhat I should have said is: that header should *only* contain the structs and #defines that are needed by both userspace and kernel. struct definitions that are only for the kernel driver should be in a local header or should be in the .c file itself.",
+      "parentUuid": "c1f6eeec_cc01b9dc",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ce6d8ed_12765e36",
         "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
         "patchSetId": 6
@@ -530,6 +554,30 @@
       "side": 1,
       "message": "I want to use dev_dbg() to print out debug message. I don\u0027t know how to get platform device pointer if use cdev_set_parent() to set parent.",
       "parentUuid": "1cb4ba30_8bd9873f",
+      "range": {
+        "startLine": 120,
+        "startChar": 23,
+        "endLine": 120,
+        "endChar": 35
+      },
+      "revId": "64eefb8a1a00cbb5734075317b04223ba106a60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893c754c_c2ffa2ca",
+        "filename": "drivers/platform/chrome/cros_ec_anx_retimer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T16:50:31Z",
+      "side": 1,
+      "message": "What debug prints do you have? Are those necessary?\n\nIn any case, if the prints are added in the next patch, add the device in the next patch too.",
+      "parentUuid": "99dc42eb_09b68deb",
       "range": {
         "startLine": 120,
         "startChar": 23,

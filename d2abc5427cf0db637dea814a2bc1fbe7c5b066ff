@@ -16,6 +16,230 @@
       "message": "Hi pmalani, please help to review this patch, thanks!",
       "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38e0511_1b2600bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T17:29:21Z",
+      "side": 1,
+      "message": "One question. Does all this actually need an IOCTL interface? Can\u0027t we use a regular character device and have simple reads and writes (with a separate sysfs RO attribute for version) ?",
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761da86f_ba3a360e",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T17:29:21Z",
+      "side": 1,
+      "message": "Only add these in the next patch where you actually use them.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf769512_984e3cf3",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T17:29:21Z",
+      "side": 1,
+      "message": "I don\u0027t see this being filled in anywhere..",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe61ce5_91512412",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T17:29:21Z",
+      "side": 1,
+      "message": "Just `buf`",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 14
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9766b81f_f1f2f538",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T17:29:21Z",
+      "side": 1,
+      "message": "Would prefer to use some kind of #define here. Even  if it is as simple as I2C_BUF_LEN",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b7efa6_d6301dd5",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T17:29:21Z",
+      "side": 1,
+      "message": "This cast shouldn\u0027t be necessary, right?",
+      "range": {
+        "startLine": 88,
+        "startChar": 9,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006221cd_f6d9107f",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T17:29:21Z",
+      "side": 1,
+      "message": "Can you explain this a bit better. Why is the offset being set at this location in the pdata struct? It\u0027s like it is in between the two messages.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 19
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1232dc1d_7703842d",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T17:29:21Z",
+      "side": 1,
+      "message": "Don\u0027t use magic numbers.",
+      "range": {
+        "startLine": 105,
+        "startChar": 9,
+        "endLine": 105,
+        "endChar": 10
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b2d5232_2c8d41ab",
+        "filename": "drivers/platform/chrome/cros_ec_anx_update.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T17:29:21Z",
+      "side": 1,
+      "message": "Isn\u0027t it 2 bytes?",
+      "range": {
+        "startLine": 109,
+        "startChar": 25,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f5e288f_435baed1",
+        "filename": "include/linux/platform_data/cros_ec_anx_update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T17:29:21Z",
+      "side": 1,
+      "message": "Unused in this patch. Please remove and only add in the patch where it is used.",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "d2abc5427cf0db637dea814a2bc1fbe7c5b066ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2fb8a3d_0c67dbfc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T18:21:57Z",
+      "side": 1,
+      "message": "nit: just \"config\" is sufficient here.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "4f4fdec3fe600e91b900a4582088a1f24f9f29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c326b0_20fc5270",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T18:21:57Z",
+      "side": 1,
+      "message": "Which system is this targetting? brya has moved on to 5.15.",
+      "range": {
+        "startLine": 18,
+        "startChar": 44,
+        "endLine": 18,
+        "endChar": 48
+      },
+      "revId": "4f4fdec3fe600e91b900a4582088a1f24f9f29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150d7b20_3a000629",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T18:21:57Z",
+      "side": 1,
+      "message": "Can you add another test line beyond just building?\nAnything additional would be helpful (boots successfully, USB enumeration still works, ADB debug works after poking the appropriate sysfs node etc.)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 4
+      },
+      "revId": "4f4fdec3fe600e91b900a4582088a1f24f9f29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e20111_df947a8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T18:21:57Z",
+      "side": 1,
+      "message": "Looks good, but a few nits.",
+      "revId": "4f4fdec3fe600e91b900a4582088a1f24f9f29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a36699_f026e469",
+        "filename": "chromeos/config/chromeos/x86_64/common.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-25T18:21:57Z",
+      "side": 1,
+      "message": "Can this be built as a module?",
+      "range": {
+        "startLine": 141,
+        "startChar": 23,
+        "endLine": 141,
+        "endChar": 24
+      },
+      "revId": "4f4fdec3fe600e91b900a4582088a1f24f9f29cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

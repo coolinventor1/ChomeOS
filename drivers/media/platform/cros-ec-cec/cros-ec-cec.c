@@ -53,7 +53,21 @@ static void handle_cec_message(struct cros_ec_cec *cros_ec_cec)
 static void handle_cec_event(struct cros_ec_cec *cros_ec_cec)
 {
 	struct cros_ec_device *cros_ec = cros_ec_cec->cros_ec;
+<<<<<<< HEAD   (3f9ccb FROMGIT: ASoC: rt5645: improve the depop sequences of CBJ de)
 	uint32_t events = cros_ec->event_data.data.cec_events;
+=======
+	uint32_t cec_events = cros_ec->event_data.data.cec_events;
+	uint32_t port_num = EC_MKBP_EVENT_CEC_GET_PORT(cec_events);
+	uint32_t events = EC_MKBP_EVENT_CEC_GET_EVENTS(cec_events);
+	struct cros_ec_cec_port *port;
+
+	if (port_num >= cros_ec_cec->num_ports) {
+		dev_err(cros_ec->dev,
+			"received CEC event for invalid port %d\n", port_num);
+		return;
+	}
+	port = cros_ec_cec->ports[port_num];
+>>>>>>> CHANGE (4db7cc BACKPORT: FROMGIT: media: cros-ec-cec: Support multiple port)
 
 	if (events & EC_MKBP_CEC_SEND_OK)
 		cec_transmit_attempt_done(cros_ec_cec->adap,

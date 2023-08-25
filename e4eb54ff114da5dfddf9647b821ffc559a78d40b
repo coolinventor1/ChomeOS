@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9195aff4_8cc1ee0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580416
+      },
+      "writtenOn": "2023-08-25T07:45:14Z",
+      "side": 1,
+      "message": "Chromeos-5.10 is termina vm guest kernel.\nThe bug fix should for virtio should be cherry picked.\nCherry picked from:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4709550",
+      "revId": "e4eb54ff114da5dfddf9647b821ffc559a78d40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
